@@ -226,6 +226,20 @@ Before asking, the agent:
 | C6 | Step 8: DRC at zero, before the user's own KiCad review |
 | C7 | Step 9 done: Gerbers / drill files written and checked (before board D) |
 
+**After C1 the agent works as an orchestrator** (user's OK, 2026-11-22). Drafter agents do the image-heavy
+measuring and write decision entries with evidence notes. Each drafter writes its own file, so parallel agents
+never collide. Independent reviewer agents check every area. The orchestrator writes the briefs, verifies drafts
+(mostly text checks: draw problems, readback, DRC, comparing the two netlist readings), resolves disagreements and
+stays accountable for every accepted decision.
+- First task after C1: `DRAFTING.md` (conventions, tools, file formats, evidence rules for every agent) and
+  per-drafter track files in `draw.py`.
+- Order: netlist, then vias for the whole board, then tracks layer by layer.
+- C2-C7 become on-demand: at each one the orchestrator reports roughly how full its context is, and the user
+  decides whether to compact.
+
+Datasheets (manufacturer PDFs) are kept in `datasheets/<part>/` with `datasheets/INDEX.md` (pinout / land pages).
+The PDFs are not in git; the index is.
+
 There is also a checkpoint whenever a session gets long in the middle of a step: only right after a committed
 sub-step (one area, one layer), never with uncommitted findings or reviewer results held only in context.
 
