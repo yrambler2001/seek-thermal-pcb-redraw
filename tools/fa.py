@@ -30,6 +30,15 @@ def load_yaml(path: Path):
         return yaml.safe_load(f)
 
 
+def work_dir(board: str, name: str | None = None) -> Path:
+    """The build folder: work/<board>, or a drafter's private one, work/<board>/drafts/<name> (draw.py --work)."""
+    if not name:
+        return ROOT / "work" / board
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        die(f"--work name {name!r}: use letters, digits, '_' or '-' only")
+    return ROOT / "work" / board / "drafts" / name
+
+
 class Board:
     """One board: its inputs (photos) and its frame (pixel <-> board transform)."""
 

@@ -82,7 +82,11 @@ class Design:
         p = self.dir / rel
         if not p.exists():
             return []
-        data = fa.load_yaml(p) or []
+        try:
+            data = fa.load_yaml(p) or []
+        except Exception as ex:  # e.g. another drafter's file half written: report it, draw the rest
+            self.problems.append(f"{rel}: not readable as YAML, skipped ({str(ex).splitlines()[0]})")
+            return []
         if not isinstance(data, list):
             self.problems.append(f"{rel}: expected a list of entries")
             return []

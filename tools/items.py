@@ -1,4 +1,4 @@
-"""items.py BOARD X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L]
+"""items.py BOARD X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L] [--work NAME]
 List what the generated KiCad board contains inside a box (board units), from work/<B>/readback.json.
 Shows geometry and nets only -- never the decision notes -- so reviewers can use it without seeing the
 drafter's reasoning.
@@ -15,8 +15,9 @@ def main():
     ap.add_argument("box", nargs=4, type=float)
     ap.add_argument("--kind")
     ap.add_argument("--layer")
+    ap.add_argument("--work", metavar="NAME", help="private build of draw.py --work NAME")
     a = ap.parse_args()
-    rb = json.loads((fa.ROOT / "work" / a.board / "readback.json").read_text(encoding="utf-8"))
+    rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
     x0, y0, x1, y1 = a.box
     kinds = set(a.kind.split(",")) if a.kind else None
 

@@ -1,4 +1,5 @@
-"""draw.py BOARD [--drc] -- turn the decision files into the KiCad project, exactly as written.
+"""draw.py BOARD [--drc] [--work NAME] -- turn the decision files into the KiCad project, exactly as written.
+(--work NAME: a private build in work/<B>/drafts/NAME, so parallel drafters do not overwrite each other.)
 
   1. load and check the decision files (tools/decisions.py) -> problems are listed, never fixed
   2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml)
@@ -32,6 +33,9 @@ def main():
     ap.add_argument("board")
     ap.add_argument("--drc", action="store_true")
     ap.add_argument("--no-fill", action="store_true", help="do not fill zones while building")
+    ap.add_argument("--work", metavar="NAME",
+                    help="private build: everything (plan, board, readback, DRC) goes to work/<B>/drafts/NAME "
+                         "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
     a = ap.parse_args()
     D = decisions.Design(a.board)
     b = D.b
@@ -181,8 +185,8 @@ def main():
                 q[k] = mm(z[k])
         plan["zones"].append(q)
 
-    work = fa.ROOT / "work" / a.board
-    out = fa.ROOT / "out" / a.board
+    work = fa.work_dir(a.board, a.work)
+    out = work if a.work else fa.ROOT / "out" / a.board
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")

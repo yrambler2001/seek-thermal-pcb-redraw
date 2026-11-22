@@ -9,7 +9,8 @@
       --fill          fill the drawn copper (translucent) instead of outlines only
       --labels        write pad names / net names / ids next to the drawn items
       --mark X,Y[,TEXT]  extra cross at a point (repeatable)
-      --out PATH      output file (default work/<board>/views/<layer>_<x>_<y>_<w>.png)
+      --out PATH      output file (default <work>/views/<layer>_<x>_<y>_<w>.png)
+      --work NAME     use the private build of draw.py --work NAME (work/<board>/drafts/NAME)
 The drawing comes from work/<board>/readback.json, which draw.py writes by reading the generated KiCad board
 back with KiCad's own Python: the overlay shows what is in the .kicad_pcb, not what the decision files say.
 """
@@ -49,6 +50,7 @@ def args():
     ap.add_argument("--labels", action="store_true")
     ap.add_argument("--mark", action="append", default=[])
     ap.add_argument("--out")
+    ap.add_argument("--work", metavar="NAME")
     return ap.parse_args()
 
 
@@ -90,7 +92,7 @@ def main():
         return np.array([[(x - x0) * zoom * 16, (y - y0) * zoom * 16] for x, y in pts], np.int32)
 
     # ---- overlay -------------------------------------------------------------
-    rb_path = fa.ROOT / "work" / a.board / "readback.json"
+    rb_path = fa.work_dir(a.board, a.work) / "readback.json"
     if a.overlay != "none" and not a.px and rb_path.exists():
         rb = json.loads(rb_path.read_text(encoding="utf-8"))
         if a.overlay == "auto":
@@ -156,7 +158,7 @@ def main():
     if a.out:
         op = Path(a.out)
     else:
-        op = fa.ROOT / "work" / a.board / "views" / f"{a.layer}_{a.x:g}_{a.y:g}_{a.w:g}{'_px' if a.px else ''}.png"
+        op = fa.work_dir(a.board, a.work) / "views" / f"{a.layer}_{a.x:g}_{a.y:g}_{a.w:g}{'_px' if a.px else ''}.png"
     op.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(op), canvas)
     print(op)
