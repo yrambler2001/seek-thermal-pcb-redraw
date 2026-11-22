@@ -332,14 +332,18 @@ sub-step (one area, one layer), never with uncommitted findings or reviewer resu
 
 ## Open questions (user)
 
-1. C20 / C21 / C23 values (list 18 / 18 / 22 pF; photo notes 4 pF).
-2. R1 / R24: 237k or 182k.
-3. L1 / L4 part on 0603-like lands.
-4. C2 / C14 ratings.
-5. R3's part number.
-6. Separately routed ground groups (near J3 / L5 and C9 / C10 / C22): keep isolated from the pours as on the original?
-(Answered 2026-11-22: outline centred on the copper, width 645; J1 numbered in pairs across: 1 top-left
-(squared pad), 2 top-right, 3 row-2 left ... 10 bottom-right.)
+None open. Answered 2026-11-22:
+- C20 / C21 / C23: values from the part list, 18 / 18 / 22 pF C0G (not the photo note's 4 pF). C8 follows the list
+  too: 0.1 uF (parts.yaml had 4.7 uF without a recorded source).
+- R1 / R24: 237k (U4 output 0.6 x (1 + 665k / 237k) = 2.28 V).
+- L1 / L4: TDK MPZ1608S121ATAH0 (120 R, 0603; the user updated `parts A.txt`).
+- C2 / C14: common ratings -> 2.2 uF 10 V X5R 0402 / 1 uF 16 V X5R 0402 (Murata GRM155R61A225KE95D /
+  GRM155R61C105KA12D as common parts).
+- R3: common part -> Panasonic EXB-18V103JX (4 x 10k isolated, 1.4 x 0.6 mm, 0.4 mm pitch; fits the lands).
+- Separately routed ground groups (near J3 / L5 and C9 / C10 / C22): the netlist joins them all to the one GND net
+  through the planes; the pour shapes follow the original in the zones step.
+- Earlier: outline centred on the copper, width 645; J1 numbered in pairs across: 1 top-left (squared pad),
+  2 top-right, 3 row-2 left ... 10 bottom-right.
 
 ## Next steps
 
