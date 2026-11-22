@@ -1,0 +1,85 @@
+# team 1, B.Cu (photo 3BottomNoMask, final set; plain layer B.Cu). Reader n1_B.
+# How: checklist = items.py A 0 0 645 725 --layer B.Cu (239 objects). As an aid, the photo was warped to board
+# coordinates (5 px/mil), thresholded at Otsu 160.5 (closing 1 mil, opening 1.2 mil against scratches) and split into
+# connected copper regions; every object was assigned by its via ring / pad centre. That draft was then checked by eye
+# on 20 overlapping labelled tiles (175 x 165 mil) plus view.py zooms at every junction, spoke, near-miss and pour edge.
+# Robustness: re-running with threshold 125 / 195 changed only (a) a scratch fibre at (514, 343) and (b) a discoloured
+# spot at (278, 75) -- both decided below -- and two thin but continuous traces (to C19.1 at (281, 323); R3.5-VU061 at
+# (583, 300)). All label pairs closer than 4 mil were zoomed (all clean dark gaps except the (278, 75) spot, which is
+# continuous copper). Every isolated via shows only dark laminate on circles r 9.5 / 10.5 / 11.5 mil around it.
+# Overall doubts: none that change a group; the top trace (g15) clears five pads by only 2.3-3.7 mil (clean gaps).
+- {group: g01, members: [C19.2, C24.1, H1.1, J3.24, R1.2, R26.1, U4.6, U4.7, VL001, VL002, VL009, VL013, VL014, VL046, VL048, VL049, VU001, VU012, VU020, VU031, VU048, VU054, VU057, VU063, VU068], note: "largest pour, one region (stays one piece after a 2 mil erosion): left column x 15..160, band along the top edge y 15..30 to x 330 with fingers between the top pads, middle strip x 220..330 y 260..560, area round U4 and J3.24 down to y 690. VU012/VU020/VU031/VU048/VU068/VL001/VL002/VL013/VL046/VL048 thermal spokes (3-4), VU001/VU054/VL009/VL014/VL049 2-3 spokes, VU057 and VU063 one wide spoke south; H1.1 ring by spokes at top (98, 408) and right (166, 477); R26.1, C19.2 thermal spokes; J3.24 spokes top and left; C24.1, U4.6, U4.7 solid; R1.2 solid with VL046 directly under it"}
+- {group: g02, members: [R22.2, VL012, VU073, VU081], note: "pour x 300..475, y 295..490 east of the g01 strip (separate from it: VU065-VL024 and VL004 traces run between): R22.2 thermal spokes, VU081 spokes N and E, VU073 spokes W and N, VL012 4 spokes; R22.1/VU072 in a cut-out (own group), VL005/VL008 in a dark pocket (isolated)"}
+- {group: g03, members: [C14.1, U1.2, U1.5, VL019, VL030, VL052], note: "pour x 440..625, y 445..690 plus a band x 305..470 y 478..510 (VL020-VL023 in its anti-pads) joined to the main part by an ~8 mil neck at (465..500, 470..478) between R4.1 and R4.2; VL019, VL030 4 spokes; C14.1 thermal spokes N, E and S; VL052 ring and U1.2 land joined to C14.1 along y 625..640; U1.5 exposed pad joined to the U1.2 land at its NE corner (552, 642)"}
+- {group: g04, members: [C2.2, VL067], note: "pour along the bottom edge x 365..605, y 625..710 (below J3 pins 1-7 vias, east to below C14.2): C2.2 thermal spokes W and S plus a land E to VL067; the J3.1-VL065 trace runs in a cut-out of it (not joined); separated from U1.3/U1.4/C14.2 (g06) by the dark band y 683..695 and from C2.1 (g10) by the dark band x 472..480"}
+- {group: g05, members: [R3.1, R3.2, R3.3, R3.4, VU076], note: "R3 west column lands R3.4-R3.3-R3.2-R3.1 joined by a vertical land x 555..562; trace from R3.3 west to VU076"}
+- {group: g06, members: [C14.2, U1.3, U1.4, VL066], note: "U1.4 and U1.3 joined by a land below the notch at (538, 681); U1.3 land continues east through the VL066 ring to C14.2; separated from pour g03 by a gap along y 659..665 (6.4 mil, measure width --dark at (590, 661)) and x 600..607, and from g04 by the band y 683..695"}
+- {group: g07, members: [L27.2, U4.4, U4.5, VL068], note: "U4.5-U4.4 land at y 665..680, from U4.4 east along y 688 to L27.2 and on to VL068; U4.6 not joined (dark band x 64..76)"}
+- {group: g08, members: [C23.1, R19.1, U4.3, VL038], note: "R19.1-C23.1 one land; trace from C23.1 SW and S to (170, 575), W to VL038, land to U4.3"}
+- {group: g09, members: [C19.1, R3.6, VL018, VU043], note: "VU043 S, SE, then E along y 268; T at (281, 268) with a branch S along x 281 (3-4 mil, thin at (281, 323) but continuous) to C19.1 in a cut-out of g01; main trace E to x 590, S along x 597 where R3.6's land joins it at (590, 330), SE to x 617, S to y 460, SW into VL018"}
+- {group: g10, members: [C2.1, U1.1, VL051], note: "C2.1-VL051-U1.1 one land along y 625..640; C2.1 separated from pour g04 on its west side (dark x 472..480)"}
+- {group: g11, members: [R1.1, U4.2, VL036], note: "VL036 land S to U4.2; trace from VL036 E along y 567 to R1.1"}
+- {group: g12, members: [C23.2, R19.2, VL027], note: "R19.2-C23.2 one land; C23.2 S to VL027"}
+- {group: g13, members: [C12.2, R25.2, VU079], note: "C12.2-R25.2 one land; trace from C12.2 E along y 330 then SE to VU079 (passes VU078, not joined)"}
+- {group: g14, members: [C12.1, R26.2, VU080], note: "R26.2-C12.1 one land; trace from C12.1 E along y 305 then S to VU080"}
+- {group: g15, members: [C3.2, R9.2, VU005], note: "VU005 under R9.2; trace from R9.2 NE to y 27, E along y 25..28 (x 330..520), drops into the NW corner of C3.2; not joined to the top-right pour (5 mil gap at (530, 22)) nor to the g01 band (5 mil at (328, 28))", doubt: "the y 27 trace clears C25.1 (354, 30) by 3.7, C25.2 (384, 30) 3.6, R8.1 (420, 30) 2.3, C3.1 (494, 30) 2.5 mil (measure width --dark): narrow but clean, continuous dark gaps at zoom 20, so not joined"}
+- {group: g16, members: [C3.1, R8.2, VU008], note: "VU008 under R8.2; trace from R8.2 E along y 45 to C3.1"}
+- {group: g17, members: [VU009, VU062], note: "VU062 trace NW to (150, 205), N along x 150 to y 100, NE to (180, 75), E along y 75 (3 mil wide) to (335, 76), E along y 80 to (555, 77), NE into VU009; VU009 sits in a clearance of the top-right pour (not joined to it)", doubt: "(278, 75.5): brownish discoloured spot, the trace narrows to 2.3 mil (measure width; 2.95-3.4 elsewhere) but stays light and continuous at zoom 20; the threshold draft split it there"}
+- {group: g18, members: [U5.1, VU051], note: "trace from U5.1 NE to VU051"}
+- {group: g19, members: [U5.2, VU035], note: "trace from VU035 SE to (285, 185), S into U5.2"}
+- {group: g20, members: [U5.3, VU034], note: "trace from VU034 NE then E along y 150 into U5.3"}
+- {group: g21, members: [U5.4, VU026], note: "U5.4 sits in a large land x 226..336 y 90..122 that reaches VU026; separate from the y 130 trace (g23) and the y 86 trace (g22) by clean gaps (3.3 mil at (291, 90))"}
+- {group: g22, members: [U5.6, VU033], note: "VU033 N, NE, E along y 85 to (310, 85), SE to (345, 120), S to y 165, E along y 178 to x 460, NE into U5.6"}
+- {group: g23, members: [U5.7, VU024], note: "VU024 NE, E along y 118 to (265, 118), SE, S along x 315, SE to (350, 205), E along y 210, into U5.7"}
+- {group: g24, members: [U5.5, VU022], note: "short trace from U5.5 SW to VU022"}
+- {group: g25, members: [U5.8, VU055], note: "land from U5.8 E to VU055"}
+- {group: g26, members: [C24.2, VU003], note: "via directly S of the pad, joined by land"}
+- {group: g27, members: [R9.1, VU004], note: "via directly S of the pad, joined by land"}
+- {group: g28, members: [C25.1, VU011], note: "land from C25.1 SE to VU011"}
+- {group: g29, members: [C25.2, VU006], note: "via directly S of the pad, joined by land"}
+- {group: g30, members: [R8.1, VU007], note: "via directly S of the pad, joined by land"}
+- {group: g31, members: [R22.1, VU072], note: "trace from R22.1 N to VU072, both in a cut-out of pour g02"}
+- {group: g32, members: [R25.1, VU075], note: "land from R25.1 W to VU075"}
+- {group: g33, members: [R4.1, VU074], note: "VU074 E, S along x 500 to y 430, SW into R4.1"}
+- {group: g34, members: [R3.5, VU061], note: "thin trace from VU061 S along x 584 to R3.5 (continuous at (583, 300))"}
+- {group: g35, members: [R3.7, VL007], note: "trace from R3.7 S along x 588 to VL007; gap to the g09 trace at (593, 345)"}
+- {group: g36, members: [R3.8, VL006], note: "trace from R3.8 SW to VL006"}
+- {group: g37, members: [VL016, VU066], note: "VU066 E along y 288 to x 465, NE to y 273, E to x 490, SE, S along x 518 to y 420, SE into VL016"}
+- {group: g38, members: [VL017, VU067], note: "VU067 SE, S along x 509 to y 440, E along y 450 to VL017", doubt: "(514, 343): a curved grey fibre / scratch crosses the 4 mil gap between this trace (x 509) and the g37 trace (x 518); not copper (grey-blue, curved, also crosses laminate), not joined"}
+- {group: g39, members: [VL024, VU065], note: "VU065 S along x 320, SW to VL024"}
+- {group: g40, members: [VU041, VU058], note: "VU041 E, S along x 550 to y 225, W along y 228, SW, W along y 240 to VU058"}
+- {group: g41, members: [VL031, VL040], note: "VL031 E along y 527 to x 470, SE, E to VL040"}
+- {group: g42, members: [VL032, VL039], note: "VL032 E along y 533, SE, E to VL039; 3.7 mil clean gap to the g41 trace at (388, 532)"}
+- {group: g43, members: [J3.22, VL004], note: "VL004 SW, S, W along y 470, SW to J3.22"}
+- {group: g44, members: [J3.18, R4.2], note: "R4.2 S, W along y 517, SW to J3.18"}
+- {group: g45, members: [J3.2, VL042], note: "J3.2 runs N into a copper area x 412..470 y 545..600 that reaches VL042"}
+- {group: g46, members: [J3.8, VL043], note: "J3.8 S, E along y 612, NE to VL043"}
+- {group: g47, members: [J3.6, VL037], note: "J3.6 S, E, NE to VL037"}
+- {group: g48, members: [J3.4, VL034], note: "VL034 directly N of J3.4, short trace"}
+- {group: g49, members: [J3.10, VL047], note: "J3.10 S, SE to VL047"}
+- {group: g50, members: [J3.12, VL045], note: "J3.12 S to VL045"}
+- {group: g51, members: [J3.14, VL050], note: "J3.14 S, SW to VL050"}
+- {group: g52, members: [J3.16, VL044], note: "J3.16 S, SW to VL044"}
+- {group: g53, members: [J3.20, VL033], note: "VL033 directly N of J3.20, short trace"}
+- {group: g54, members: [J3.1, VL065], note: "J3.1 N, NE to VL065 (in a cut-out of pour g04)"}
+- {group: g55, members: [J3.3, VL064], note: "J3.3 N, NE to VL064"}
+- {group: g56, members: [J3.5, VL063], note: "J3.5 N to VL063"}
+- {group: g57, members: [J3.7, VL062], note: "J3.7 N to VL062"}
+- {group: g58, members: [J3.9, VL056], note: "J3.9 N to VL056"}
+- {group: g59, members: [J3.11, VL054], note: "J3.11 N to VL054"}
+- {group: g60, members: [J3.13, VL060], note: "J3.13 N to VL060"}
+- {group: g61, members: [J3.15, VL057], note: "J3.15 N to VL057"}
+- {group: g62, members: [J3.17, VL059], note: "J3.17 N to VL059"}
+- {group: g63, members: [J3.19, VL053], note: "J3.19 N, NW to VL053 (anti-pad edge of g01)"}
+- {group: g64, members: [J3.21, VL055], note: "J3.21 N, NW to VL055 (anti-pad edge of g01)"}
+- {group: g65, members: [J3.23, VL061], note: "J3.23 N, NW to VL061"}
+- {group: g66, members: [U4.1, VL041], note: "land from U4.1 W to VL041"}
+- {group: g67, members: [TP7.1, VL035], note: "land from TP7.1 SE to VL035"}
+- {group: g68, members: [L27.1, VL058], note: "trace from L27.1 SW to VL058"}
+- {isolated: [VU027], note: "VU027 joined by spokes W and E to a copper island x 358..447 y 106..169 that touches no other object (VU015, VU028, VU037 sit in its clearances)"}
+- {isolated: [VU045], note: "VU045 carries a wide copper strip x 336..462 y 165..202 that ends at (336, 172) with clearance all round (zoom 12); joins nothing else"}
+- {isolated: [VU056], note: "VU056 joined by one spoke N at (613, 241) to the top-right pour x 520..628 y 14..257, which joins no other object (VU002, VU019, VU030, VU039, VU047 in its anti-pads; C3.2, VU009, VU018, VU029 at its edge not joined)"}
+- {isolated: [VU010, VU013, VU021, VU032, VU049, VU071, VL010, VL026, VL028], note: "rings in anti-pads inside or at the edge of pour g01 (dark clearance all round, no spoke)"}
+- {isolated: [VU002, VU018, VU019, VU029, VU030, VU039, VU047], note: "rings in anti-pads inside or at the west edge of the top-right pour (no spoke)"}
+- {isolated: [VU014, VU015, VU016, VU017, VU023, VU025, VU028, VU036, VU037, VU038, VU040, VU042, VU044, VU046, VU050, VU052, VU053, VU059, VU060, VU064, VU069, VU070, VU077, VU078, VU082, VU083], note: "rings on laminate between traces, no trace reaches them"}
+- {isolated: [VL003, VL005, VL008, VL011, VL015, VL020, VL021, VL022, VL023, VL025, VL029], note: "VL005/VL008 in a dark pocket of pour g02; VL020-VL023, VL025, VL029 in anti-pads of pour g03; VL003, VL011, VL015 on laminate; no spoke or trace"}

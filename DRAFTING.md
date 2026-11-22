@@ -140,6 +140,14 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 Short: the file you wrote, how many entries, the doubtful places with coordinates, and anything you could not
 decide. The orchestrator reads it; the user may too, so plain language.
 
+## Readers: visual reading only (the user's choice for step 4b)
+
+Connectivity is read **by eye** on `view.py` crops. Do not write or run scripts that extract connectivity or
+copper regions (thresholding + connected components, flood fill, region growing, contour tracing), not even as
+a first draft or a cross-check: two readings made with such a script share its mistakes, which defeats the two
+independent readings. `measure.py` (single measurements at chosen spots) and small scripts that only batch
+`measure.py`-style measurements at points you chose are fine.
+
 ## Temporary files
 
 Several agents run at the same time and share the session's scratchpad folder. Put every helper script or
