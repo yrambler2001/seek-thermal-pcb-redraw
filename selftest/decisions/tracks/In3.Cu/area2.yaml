@@ -1,0 +1,2 @@
+# per-drafter file (tracks/<layer>/<area>.yaml): the layer comes from the folder name
+- {id: I3a, net: GND, w: 6, path: [V1, [30, 110], V2], note: "test track on an inner layer from a per-area file"}

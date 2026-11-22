@@ -49,11 +49,13 @@ A/decisions/outline.yaml Edge.Cuts: lines / arcs / circles
 A/decisions/footprints/<name>.yaml   land patterns (pads, courtyard, fab, silk)
 A/decisions/parts.yaml   placed parts
 A/decisions/nets.yaml    netlist (net -> pads)
-A/decisions/tracks/<layer>.yaml      tracks per copper layer (F.Cu, In1.Cu .. In4.Cu, B.Cu)
-A/decisions/vias.yaml    vias
-A/decisions/zones.yaml   copper zones and keep-outs
-A/decisions/graphics.yaml silkscreen / mask / other drawings and texts
+A/decisions/tracks/<layer>.yaml      tracks per copper layer (F.Cu, In1.Cu .. In4.Cu, B.Cu);
+                         also tracks/<layer>/<area>.yaml (one file per drafter; layer = folder name)
+A/decisions/vias.yaml    vias (also vias/<area>.yaml)
+A/decisions/zones.yaml   copper zones and keep-outs (also zones/<area>.yaml)
+A/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
 A/reviews/               reviewer reports (text)
+DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
 tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py
 out/A/                   generated KiCad project (git-ignored, regenerate with draw.py)

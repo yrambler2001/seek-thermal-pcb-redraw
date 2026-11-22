@@ -43,18 +43,26 @@ class Design:
         self.footprints = self._footprints()
         self.parts = self._list("parts.yaml", "part")
         self.nets = self._list("nets.yaml", "net")
-        self.vias = self._list("vias.yaml", "via")
-        self.zones = self._list("zones.yaml", "zone")
-        self.graphics = self._list("graphics.yaml", "graphic")
+        # per-drafter files: KIND.yaml and/or KIND/<area>.yaml (each drafter writes its own file)
+        self.vias = self._multi("vias", "via")
+        self.zones = self._multi("zones", "zone")
+        self.graphics = self._multi("graphics", "graphic")
+        # tracks: tracks/<layer>.yaml and/or tracks/<layer>/<area>.yaml; the layer comes from the file / folder name
         self.tracks = []
         tdir = self.dir / "tracks"
         if tdir.is_dir():
-            for f in sorted(tdir.glob("*.yaml")):
-                layer = f.stem
+            files = [(f.stem, f) for f in sorted(tdir.glob("*.yaml"))]
+            files += [(d.name, f) for d in sorted(tdir.iterdir()) if d.is_dir() for f in sorted(d.glob("*.yaml"))]
+            for d in sorted(tdir.iterdir()):
+                if d.is_dir() and d.name not in COPPER:
+                    self.problems.append(f"tracks/{d.name}/: folder name is not a copper layer ({', '.join(COPPER)})")
+            for layer, f in files:
+                rel = f.relative_to(self.dir).as_posix()
                 if layer not in COPPER:
-                    self.problems.append(f"tracks/{f.name}: file name is not a copper layer ({', '.join(COPPER)})")
+                    if f.parent == tdir:
+                        self.problems.append(f"{rel}: file name is not a copper layer ({', '.join(COPPER)})")
                     continue
-                for e in self._list(f"tracks/{f.name}", "track"):
+                for e in self._list(rel, "track"):
                     e["layer"] = layer
                     self.tracks.append(e)
         self._check_ids()
@@ -87,6 +95,15 @@ class Design:
             self._fields(e, kind, where)
             e["_where"] = where
             out.append(e)
+        return out
+
+    def _multi(self, base, kind):
+        """KIND.yaml plus every KIND/*.yaml, in file-name order."""
+        out = self._list(f"{base}.yaml", kind)
+        d = self.dir / base
+        if d.is_dir():
+            for f in sorted(d.glob("*.yaml")):
+                out += self._list(f"{base}/{f.name}", kind)
         return out
 
     def _fields(self, e, kind, where):

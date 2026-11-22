@@ -1,0 +1,2 @@
+# per-drafter file (vias/<area>.yaml) -- loaded together with vias.yaml
+- {id: V2, at: [150, 110], drill: 8, dia: 16, net: GND, note: "test via from a per-area file"}
