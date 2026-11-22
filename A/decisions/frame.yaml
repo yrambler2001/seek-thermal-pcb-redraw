@@ -3,9 +3,12 @@
 units: mil
 px_per_mm: 319.2377
 rotation_deg: 0.1160
-origin_px: [1699.64, 868.85]
+origin_px: [190.630, 190.604]
 note: >-
-  PROVISIONAL (origin = centre of the BGA corner pad at top-left, for measuring the outline).
-  Scale and rotation: similarity fit of 73 of the 100 U2 BGA pad centres on F.Cu (4TopNoMask) to a
-  0.8 mm grid; rms residual 2.66 px (0.33 mil), max 5.0 px; affine fit gives the same (x/y scale ratio 0.9991,
-  skew -0.03 deg), so a similarity is enough. 27 pads skipped (fits disturbed by joined traces: radius off or rms > 3 px).
+  Scale and rotation: similarity fit of 73 of the 100 U2 BGA pad centres on F.Cu (4TopNoMask) to a 0.8 mm grid;
+  rms residual 2.66 px (0.33 mil), max 5.0 px; an affine fit is no better (x/y scale ratio 0.9991, skew -0.03 deg).
+  27 pads skipped (fits disturbed by joined traces). J1's pad holes, 400 mil from the BGA, repeat at 50.0 mil.
+  Origin = top-left corner of the 645 x 725 mil outline (step 2, width chosen by the user from the evidence in
+  outline.yaml): the BGA centre (photo px 2846.56, 2020.43) is at exactly (328, 225) mil.
+  History: step 1 origin = BGA corner pad (px 1699.64, 868.85) = (145.268, 83.268) now; first step-2 draft had the
+  640-wide outline from x = 3.0 now (BGA at (325, 225)).

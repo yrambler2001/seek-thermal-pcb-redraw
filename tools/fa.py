@@ -125,12 +125,17 @@ class Board:
 
 def sample(img: np.ndarray, px: np.ndarray, py: np.ndarray) -> np.ndarray:
     """Bilinear sample of a float32 image at pixel coordinates (arrays of the same shape)."""
-    mx = np.ascontiguousarray(px, dtype=np.float32)
-    my = np.ascontiguousarray(py, dtype=np.float32)
-    shp = mx.shape
-    out = cv2.remap(img, mx.reshape(1, -1), my.reshape(1, -1), cv2.INTER_LINEAR,
-                    borderMode=cv2.BORDER_CONSTANT, borderValue=float("nan"))
-    return out.reshape(shp)
+    mx = np.ascontiguousarray(px, dtype=np.float32).ravel()
+    my = np.ascontiguousarray(py, dtype=np.float32).ravel()
+    shp = np.shape(px)
+    n = mx.size
+    W = 4096  # cv2.remap needs maps smaller than 32767 in each direction
+    rows = max(1, -(-n // W))
+    pad = rows * W - n
+    mx = np.pad(mx, (0, pad), constant_values=-1e6).reshape(rows, W)
+    my = np.pad(my, (0, pad), constant_values=-1e6).reshape(rows, W)
+    out = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=float("nan"))
+    return out.ravel()[:n].reshape(shp)
 
 
 def otsu(values: np.ndarray) -> float:

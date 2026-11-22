@@ -189,7 +189,10 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 3, int(Y) - 3),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.35, COL["track"], 1, cv2.LINE_AA)
         elif k == "pad" and on(it["layers"]):
-            for poly in it["polys"]:
+            pbl = it.get("polys_by_layer") or {}
+            shown = [l for l in pbl if show is None or l in show]
+            polys = pbl[shown[0]] if shown else it["polys"]
+            for poly in polys:
                 cv2.polylines(img, [P(poly)], True, COL["pad"], 1, cv2.LINE_AA, shift=4)
                 if a.fill:
                     cv2.fillPoly(fill, [P(poly)], COL["pad"], cv2.LINE_AA, shift=4)

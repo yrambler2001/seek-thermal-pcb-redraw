@@ -131,6 +131,13 @@ def main():
                     D.problems.append(f"{where}: corner radius larger than half the pad")
             if pd["shape"] == "custom":
                 q["pts"] = [Pl(D.pt(v, where)) for v in pd.get("pts", [])]
+            if pd.get("sizes"):  # per-copper-layer sizes (KiCad custom padstack); other layers use `size`
+                q["sizes"] = {}
+                for ln, sv in pd["sizes"].items():
+                    sz = [D.L(sv[0]), D.L(sv[1])] if isinstance(sv, list) else [D.L(sv)] * 2
+                    q["sizes"][ln] = [sz[0] * mpu, sz[1] * mpu]
+                    if ln not in layers:
+                        D.problems.append(f"{where}: sizes names {ln}, which is not one of the pad's layers")
             if pd.get("mask") is not None:
                 q["mask"] = mm(pd["mask"])
             if pd.get("zone"):

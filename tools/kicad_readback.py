@@ -71,12 +71,15 @@ def readback(b, idmap, ox, oy, mpu, out_path):
         for pad in fp.Pads():
             lays = [p.LSET.Name(l) for l in pad.GetLayerSet().Seq()]
             cu = [l for l in pad.GetLayerSet().Seq() if p.IsCopperLayer(l)]
-            ps = p.SHAPE_POLY_SET()
-            if cu:
-                pad.TransformShapeToPolygon(ps, cu[0], 0, MAXERR, p.ERROR_INSIDE)
+            by_layer = {}
+            for l in cu:
+                ps = p.SHAPE_POLY_SET()
+                pad.TransformShapeToPolygon(ps, l, 0, MAXERR, p.ERROR_INSIDE)
+                by_layer[p.LSET.Name(l)] = polys(ps)
             d = pad.GetDrillSize()
             items.append({"kind": "pad", "ref": ref, "pad": pad.GetNumber(), "net": pad.GetNetname(),
-                          "at": U(pad.GetPosition()), "layers": lays, "polys": polys(ps),
+                          "at": U(pad.GetPosition()), "layers": lays,
+                          "polys": by_layer[p.LSET.Name(cu[0])] if cu else [], "polys_by_layer": by_layer,
                           "angle": pad.GetOrientationDegrees(),
                           "drill": [L(d.x), L(d.y)] if d.x > 0 else None,
                           "attrib": {p.PAD_ATTRIB_SMD: "smd", p.PAD_ATTRIB_PTH: "pth", p.PAD_ATTRIB_NPTH: "npth",

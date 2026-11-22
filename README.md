@@ -69,8 +69,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **outline.yaml**: `{id, kind: line, pts: [[x,y],...]}` (polyline), `{id, kind: arc, c: [x,y], r, a0, a1}`,
   `{id, kind: circle, c, r}`; optional `w`, `note`.
 - **footprints/NAME.yaml**: `name`, `type` (smd | tht | other), `pads`: `{num, shape (rect | roundrect | circle |
-  oval | custom), at, size ([w,h] or d), r (roundrect corner radius), rot, drill (d or [w,h]), plated (default
-  true), layers (default by type; "*.Cu" = all copper), mask (mask expansion), zone (solid | thermal | none),
+  oval | custom), at, size ([w,h] or d), sizes ({copper layer: size} overrides), r (roundrect corner radius), rot,
+  drill (d or [w,h]), plated (default true), layers (default by type; "*.Cu" = all copper), mask (mask expansion), zone (solid | thermal | none),
   pts (custom polygon), note}`, `graphics`: `{layer, kind (line | rect | circle | arc | poly | text), pts, c, r,
   a0, a1, w, fill, text, at, size, thick}`.
 - **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, note}`.
@@ -84,10 +84,13 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 
 ## Tools (run with the project venv: `.venv\Scripts\python.exe tools\<tool>.py ...`)
 
-- `measure.py A width|circle|rect|edges|level LAYER X Y ...` (`--px` = photo pixels, `--at X,Y` repeatable,
-  `--thr`, `--angle`, `--dark`; `fit POINTS.yaml` fits a px -> nominal transform). Prints board units, mm, mil, px,
-  and the threshold and brightness levels used. Edges are where the brightness crosses Otsu's threshold of the
-  surroundings (the 50 % point between copper and laminate).
+- `measure.py A width|circle|rect|level LAYER X Y ...`, `edges|edgeline|holes LAYER X1 Y1 X2 Y2` (`--px` = photo
+  pixels, `--at=X,Y` repeatable, `--thr`, `--angle`, `--dark`, `--band`; circle `--rmax --a0 --a1` (ray angle range,
+  e.g. one board corner); edgeline samples an edge along a segment and fits a line (`--step --len --pick
+  --rising`); holes lists dark round blobs in a box (`--dmin --dmax`); `fit POINTS.yaml` fits a px -> nominal
+  transform). Prints board units, mm, mil, px, and the threshold and brightness levels used. Edges are where the
+  brightness crosses Otsu's threshold of the surroundings (the 50 % point between copper and laminate); against
+  the black photo background use `--thr 50`.
 - `view.py A LAYER X Y W [H]` (`--overlay auto|none|all|L1,L2`, `--fill`, `--labels`, `--grid`, `--zoom`,
   `--mark X,Y[,text]`): writes `work/A/views/*.png`. Photo layers: F.Cu, In1.Cu .. In4.Cu, B.Cu, F.Mask (1Top),
   B.Mask (2Bottom), F.Notes / B.Notes (the user's red notes). The overlay is the KiCad board read back.
@@ -98,7 +101,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
 missing GUI program object), so the readback runs inside the build process on the BOARD object just saved.
-NPTH pads lose their number in KiCad (compared by position instead).
+NPTH pads lose their number in KiCad (compared by position instead). Per-layer pad sizes (`sizes:`) become a
+KiCad custom padstack. The build also writes the footprints to `out/A/A.pretty` + `fp-lib-table` (library
+copies are saved with `PCB_IO_KICAD_SEXPR().FootprintSave`; `pcbnew.FootprintSave` does not work standalone).
 
 ## Inputs
 
@@ -130,24 +135,47 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Conventions above (units mil, top-left / y down, one-line YAML, named track ends): user's choice 2026-11-22.
 - The user wants to be consulted ("discuss/consult") before larger steps.
 
-## Measurements so far
+## Measurements and decisions so far
 
-- Frame: 73 of the 100 BGA pad centres (F.Cu) fit a 0.8 mm grid with a similarity: **319.238 px/mm
-  (8.109 px/mil), rotation 0.116 deg**, rms 2.66 px (0.33 mil); an affine fit is no better (x/y ratio 0.9991).
-  J1's pad holes 400 mil away from the BGA repeat at 50.0 mil, so the scale holds across the board.
-- Board size from the photo edges: height **725 mil** (top / bottom edges straight to ~1-2 mil); width 644-654
-  mil (both side edges bulge ~5 mil at mid height and lean by ~0.5 deg; edges differ by ~3 mil between layers).
-  The copper pour edges are straight and square (F.Cu: x = -167.5 / 440.7, y = -67.6 / 623.4 relative to the
-  BGA corner pad), so the physical edge carries routing tolerance; the pull-back is ~20 mil at left, right and
-  bottom but ~14 mil at the top -> the "centre the outline on the copper?" question.
-- Vias: drill ~7.3 mil, ring ~16.7 mil (one sample) -- consistent with 8/16 mil.
+- **Frame** (`frame.yaml`): 73 of the 100 BGA pad centres (F.Cu) fit a 0.8 mm grid with a similarity:
+  **319.238 px/mm (8.109 px/mil), rotation 0.116 deg**, rms 2.66 px (0.33 mil); an affine fit is no better (x/y
+  ratio 0.9991). J1's pad holes 400 mil away from the BGA repeat at 50.0 mil, so the scale holds across the board.
+- **Origin** (step 2): top-left corner of the 645 x 725 outline; the BGA centre is then at exactly
+  **(328, 225) mil**. (First draft: 640 wide with the BGA at (325, 225) and the hole near (95, 480) -- the "round
+  numbers" argument faded once the hole's design position turned out to be its pad centre, see H1.) Other parts
+  are not on a coarse grid (e.g. the C8/C6/C26/C27 column pitch 36-39 mil; vias scattered mod 5 mil).
+- **Outline** (`outline.yaml`): **645 x 725 mil, corner radius 80 mil**, centred on the copper.
+  - Top / bottom edges are routed and straight (rms 0.07 / 0.05 mil); the F.Mask and B.Mask photos put them
+    3.3 mil apart (edge bevel) -> mean y -0.3 and 725.4; reviewer 725.6-725.8 on four layers.
+  - The side edges are break-off edges: 7 mouse-bite holes per side (~18 mil, pitch ~27.5, y ~279-444, centred
+    on the edge lines), and the edges look sanded (they bow out 5-9 mil at mid height on both mask photos; not
+    photo distortion). Mouse bites are panel features: not drawn.
+  - Width: physical >= 642 almost everywhere (sanding only removes material), equal plane / pour pull-back on all
+    four sides -> 643.6-644.8, mouse-bite rows ~644 apart. My first draft said 640 (pull-back taken from the top
+    edge only); the reviewer disagreed with numbers; the user chose **645** from the three options
+    (645 / 650 / 640). Centre x = pour / plane centre.
+  - Corner radius: In4 plane corner arc r 62.7 (rms 0.4 px) + 17-20 pull-back; reviewer: plane arcs 61.1-62.9 on
+    5 layers, physical corners average 79.4 -> 80.
+  - Copper pull-back from the edge is not one global value (zones step): ~20 on the In1 / In4 planes, ~17 on
+    F.Cu, ~15 on B.Cu; bottom 2-6 mil larger than top on F.Cu / In4 / In1.
+- **Mounting hole H1** (`parts.yaml`, `footprints/MH_PTH_91_139.yaml`): plated, at its **pad centre (97.25,
+  480.9)** (the drill sits 1.4 mil off: drill wander); finished hole 91; pads per layer as measured (custom
+  padstack): F.Cu 139, B.Cu 141, In1 106, In2 140, In3 141, **no pad on In4** (plane cleared to d ~114).
+  Connections (thermal spokes ~7-12 wide: F.Cu 0 deg, B.Cu and In2 0 / 270 deg, In3 270 deg, In1 relief with 4
+  spokes at 45 deg, gap ~9) and the net (presumably the In1 plane's, GND) come with the netlist / zones.
+- No other non-via holes, slots, cut-outs or castellations (reviewer scanned 12-200 mil holes on six layers).
+- Vias: drill ~7.3 mil visible, ring ~16.7 mil (one sample) -- consistent with 8/16 mil. Vias on top are not
+  tented (copper rings visible through mask openings on 1Top).
+- J1 (step 3 preview): 2 x 5 SMD oval pads, 50 mil pitch, columns x ~543 / 593, rows y ~385 .. 585, each with a
+  via in the pad; the top-left pad is squarer (pin 1, also the user's red dot); right-column pads in rows 3 and 4
+  have thermal spokes to the top GND pour.
 
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
-| 2. Outline and holes | next (frame provisional: origin at the BGA corner pad until the outline is decided) |
+| 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | |
 | 4. Netlist (two independent readings) | |
 | 5. Routing, layer by layer, area by area | |
@@ -164,11 +192,11 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 4. C2 / C14 ratings.
 5. R3's part number.
 6. Separately routed ground groups (near J3 / L5 and C9 / C10 / C22): keep isolated from the pours as on the original?
-7. Centre the outline on the copper? (see Measurements: top pull-back ~14 mil vs ~20 mil elsewhere)
+(Answered 2026-11-22: outline centred on the copper, width 645; J1 numbered in pairs across: 1 top-left
+(squared pad), 2 top-right, 3 row-2 left ... 10 bottom-right.)
 
 ## Next steps
 
-1. Step 2: decide the outline (size, corner radii, position against the copper; the mil grid hypothesis via
-   via / pad positions), the mounting hole and any other non-part holes; set the frame origin to the outline's
-   top-left corner; reviewer check; discuss with the user.
-2. Step 3: footprints from measured lands, parts placed (pin 1 from the user's notes), reviewer checks per area.
+1. Step 3 (after the user's go): part inventory from the notes + part list; footprints from measured lands
+   (free lands: copper edges; lands inside pours: mask openings on 1Top / 2Bottom); pin numbering from
+   datasheets (J1: pairs across); placement from measured pad centres and pin-1 marks; reviewer checks per area.

@@ -2,5 +2,5 @@ name: TTHT
 type: tht
 pads:
   - {num: 1, shape: oval, at: [0, 0], size: [36, 50], drill: 12}
-  - {num: 2, shape: circle, at: [0, 50], size: 36, drill: 12}
+  - {num: 2, shape: circle, at: [0, 50], size: 36, drill: 12, layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, B.Cu, F.Mask, B.Mask], sizes: {B.Cu: 40, In1.Cu: 24}, note: "per-layer sizes, no pad on In4"}
   - {num: MH, shape: circle, at: [0, 100], size: 20, drill: 20, plated: false, layers: ["*.Cu", F.Mask, B.Mask]}

@@ -11,6 +11,11 @@ the measured spot (printed, with the two brightness levels, so the result can be
                                                    from X,Y (drill, ring, clearance ...): centre + radius
   measure.py A rect    LAYER X Y                  pad/blob at X,Y: 4 sides, centre, size, corner radius
   measure.py A edges   LAYER X1 Y1 X2 Y2          every edge crossing along a segment
+  measure.py A edgeline LAYER X1 Y1 X2 Y2 --angle DEG   edge points sampled along a segment (profiles in
+                                                   direction DEG, +-len), with a straight-line fit
+                                                   (--step, --pick near|first|last, --rising up|down)
+  measure.py A holes   LAYER X1 Y1 X2 Y2          dark round blobs (drill holes) in a box: centre, diameter
+                                                   (--dmin, --dmax)
   measure.py A level   LAYER X Y [--r R]          brightness statistics in a disc
   measure.py A fit     POINTS.yaml                fit px -> nominal transform (similarity + affine) and residuals
 Batch: several --at X,Y options instead of X Y run the same measurement at each point.
@@ -20,8 +25,11 @@ from __future__ import annotations
 import argparse
 import math
 import sys
+import warnings
 
 import numpy as np
+
+warnings.filterwarnings("ignore", message="Mean of empty slice")
 
 import fa
 
@@ -29,7 +37,13 @@ import fa
 def get_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
-    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "level", "fit"])
+    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "edgeline", "holes", "level", "fit"])
+    ap.add_argument("--dmin", default=None, help="holes: smallest diameter (default 4 mil)")
+    ap.add_argument("--dmax", default=None, help="holes: largest diameter (default 14 mil)")
+    ap.add_argument("--step", default=None, help="edgeline: spacing of the edge samples (default 5 mil)")
+    ap.add_argument("--pick", choices=["near", "first", "last"], default="near",
+                    help="edgeline: which crossing of each profile (default: nearest to the line)")
+    ap.add_argument("--rising", choices=["up", "down"], help="edgeline: only dark->light (up) or light->dark (down)")
     ap.add_argument("rest", nargs="*", help="layer and coordinates (or POINTS.yaml for fit)")
     ap.add_argument("--px", action="store_true", help="coordinates in photo pixels (before the frame exists)")
     ap.add_argument("--at", action="append", default=[], help="X,Y (repeatable) instead of X Y")
@@ -37,6 +51,8 @@ def get_args():
     ap.add_argument("--len", default=None, help="half length of the search (default 40 mil)")
     ap.add_argument("--rmax", default=None, help="max ray length for circle (default 30 mil)")
     ap.add_argument("--r", default=None, help="disc radius for level (default 5 mil)")
+    ap.add_argument("--a0", type=float, help="circle: cast rays only from this angle (deg, 0 = +x, 90 = +y down)")
+    ap.add_argument("--a1", type=float, help="circle: ... to this angle (e.g. a board corner arc)")
     ap.add_argument("--thr", type=float, help="fixed brightness threshold (0..255)")
     ap.add_argument("--ch", default="gray", help="channel: gray (default), r, g, b, h, s, v")
     ap.add_argument("--band", type=float, default=2.0, help="half width (px) of the band averaged across a profile")
@@ -204,8 +220,11 @@ def cmd_width(m, layer, p):
 
 def ray_crossings(m, img, c, rmax, band, thr, nrays=72):
     out = []
+    a0 = m.a.a0 if m.a.a0 is not None else 0.0
+    a1 = m.a.a1 if m.a.a1 is not None else 360.0
+    full = m.a.a0 is None and m.a.a1 is None
     for k in range(nrays):
-        th = 2 * math.pi * k / nrays
+        th = math.radians(a0 + (a1 - a0) * k / (nrays if full else nrays - 1))
         d = np.array([math.cos(th), math.sin(th)])
         s, prof = profile(img, c, d, 0, rmax, band)
         cr = fa.crossings(prof, thr)
@@ -363,6 +382,103 @@ def cmd_edges(m, layer, p1, p2):
         prev = sp
 
 
+def cmd_edgeline(m, layer, p0, p1):
+    """Edge points along p0->p1: at every --step, a profile in direction --angle (+-len) gives the crossing
+    nearest to the line (or the first / last with --pick); a straight line is fitted to them."""
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    if a.angle is None:
+        fa.die("edgeline needs --angle (profile direction, deg)")
+    d = m.dir_px(a.angle)
+    half = m.L(a.len, 15)
+    step = m.L(a.step, 5)
+    seg = p1 - p0
+    Ls = float(np.hypot(*seg))
+    n = max(2, int(Ls // step) + 1)
+    thr = a.thr if a.thr is not None else local_thr(m, img, (p0 + p1) / 2, max(half, 20))[0]
+    pts, rows = [], []
+    for k in range(n):
+        c = p0 + seg * (k / (n - 1))
+        s, prof = profile(img, c, d, -half, half, a.band)
+        cr = fa.crossings(prof, thr)
+        if a.rising is not None:
+            cr = [q for q in cr if q[1] == (a.rising == "up")]
+        if not cr:
+            rows.append((m.from_px(c), None))
+            continue
+        st = s[1] - s[0]
+        pos = [s[0] + i * st for i, _ in cr]
+        if a.pick == "first":
+            sp = pos[0]
+        elif a.pick == "last":
+            sp = pos[-1]
+        else:
+            sp = min(pos, key=abs)
+        e = c + d * sp
+        pts.append(m.from_px(e))
+        rows.append((m.from_px(c), m.from_px(e)))
+    u = "px" if m.px_mode else m.b.units
+    print(f"edgeline on {layer}: {len(pts)}/{n} edge points, threshold {thr:.1f}, profile dir {a.angle:g} deg")
+    if len(pts) >= 2:
+        P = np.array(pts)
+        keep = np.ones(len(P), bool)
+        for _ in range(3):
+            q = P[keep]
+            cen = q.mean(0)
+            _, _, vt = np.linalg.svd(q - cen)
+            dirv = vt[0]
+            nrm = np.array([-dirv[1], dirv[0]])
+            res = (P - cen) @ nrm
+            mad = np.median(np.abs(res[keep])) + 1e-6
+            keep = np.abs(res) < max(4 * mad, 0.3 if not m.px_mode else 2)
+        ang = math.degrees(math.atan2(dirv[1], dirv[0]))
+        print(f"  line fit ({keep.sum()} points, {len(P) - keep.sum()} outliers > {max(4 * mad, 0.3):.2f}): "
+              f"through ({cen[0]:.3f}, {cen[1]:.3f}) {u}, direction {ang:.3f} deg, rms {np.sqrt(np.mean(res[keep] ** 2)):.3f} {u}")
+    if a.quiet:
+        return
+    for c, e in rows:
+        if e is None:
+            print(f"  at ({c[0]:.2f}, {c[1]:.2f}): no edge")
+        else:
+            print(f"  at ({c[0]:.2f}, {c[1]:.2f}): edge ({e[0]:.3f}, {e[1]:.3f})")
+
+
+def cmd_holes(m, layer, p0, p1):
+    """Dark round blobs (drill holes) inside the box p0-p1: centre (refined by a circle fit of the first
+    dark->light edge) and diameter. Only lists what the photo shows; deciding what they are is the agent's job."""
+    import cv2
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    x0, x1 = sorted([int(p0[0]), int(p1[0])])
+    y0, y1 = sorted([int(p0[1]), int(p1[1])])
+    win = img[y0:y1, x0:x1]
+    thr = a.thr if a.thr is not None else fa.otsu(win)
+    dmin = m.L(a.dmin, 4)
+    dmax = m.L(a.dmax, 14)
+    mask = (win < thr).astype(np.uint8)
+    n, lab, stats, cents = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    found = []
+    for i in range(1, n):
+        x, y, w, h, area = stats[i]
+        deq = 2 * math.sqrt(area / math.pi)
+        if not (dmin <= deq <= dmax) or max(w, h) > 1.6 * min(w, h) or area < 0.6 * w * h * math.pi / 4:
+            continue
+        c = np.array([cents[i][0] + x0, cents[i][1] + y0])
+        rays = ray_crossings(m, img, c, deq, 1.0, thr, nrays=48)
+        pts = [c + d * cr[0][0] for d, cr in rays if cr and cr[0][1]]
+        rc = robust_circle(pts) if len(pts) >= 12 else None
+        if rc:
+            c, r, rms, k, kt = rc
+            found.append((c, 2 * r, rms))
+        else:
+            found.append((c, deq, float("nan")))
+    found.sort(key=lambda f: (round(m.from_px(f[0])[1] / 2), m.from_px(f[0])[0]))
+    print(f"holes on {layer} in box: {len(found)} dark round blobs {m.ln(dmin)} .. {m.ln(dmax)} (thr {thr:.1f})")
+    for c, d, rms in found:
+        q = m.from_px(c)
+        print(f"  ({q[0]:9.3f}, {q[1]:9.3f})  d {d / m.ppu:6.2f} {'px' if m.px_mode else m.b.units}  rms {rms:.1f}px")
+
+
 def cmd_level(m, layer, p):
     img = m.b.channel(layer, m.a.ch)
     r = m.L(m.a.r, 5)
@@ -420,10 +536,11 @@ def main():
     m = M(a)
     layer = a.rest[0]
     nums = [float(v) for v in a.rest[1:]]
-    if a.cmd == "edges":
+    if a.cmd in ("edges", "edgeline", "holes"):
         if len(nums) != 4:
-            fa.die("edges needs X1 Y1 X2 Y2")
-        cmd_edges(m, layer, m.to_px(nums[0], nums[1]), m.to_px(nums[2], nums[3]))
+            fa.die(f"{a.cmd} needs X1 Y1 X2 Y2")
+        fn = {"edges": cmd_edges, "edgeline": cmd_edgeline, "holes": cmd_holes}[a.cmd]
+        fn(m, layer, m.to_px(nums[0], nums[1]), m.to_px(nums[2], nums[3]))
         return
     pts = [tuple(float(v) for v in s.split(",")) for s in a.at]
     if len(nums) == 2:

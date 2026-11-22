@@ -112,6 +112,16 @@ AT = {"smd": p.PAD_ATTRIB_SMD, "pth": p.PAD_ATTRIB_PTH, "npth": p.PAD_ATTRIB_NPT
 ZC = {"solid": p.ZONE_CONNECTION_FULL, "thermal": p.ZONE_CONNECTION_THERMAL, "none": p.ZONE_CONNECTION_NONE,
       "inherit": p.ZONE_CONNECTION_INHERITED}
 
+lib_dir = os.path.join(os.path.dirname(os.path.abspath(out_path)), plan["fp_lib"] + ".pretty")
+if os.path.isdir(lib_dir):  # regenerated every time from the decisions
+    for fn in os.listdir(lib_dir):
+        if fn.endswith(".kicad_mod"):
+            os.remove(os.path.join(lib_dir, fn))
+saved_fps = set()
+with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "fp-lib-table"), "w", encoding="utf-8") as t:
+    t.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")'
+            '(descr "footprints generated from the decision files"))\n)\n' % (plan["fp_lib"], plan["fp_lib"]))
+
 for f in plan["footprints"]:
     fp = p.FOOTPRINT(b)
     fp.SetPosition(p.VECTOR2I(0, 0))
@@ -147,6 +157,18 @@ for f in plan["footprints"]:
         for ln in pd["layers"]:
             ls.AddLayer(layer_id(ln))
         pad.SetLayerSet(ls)
+        if pd.get("sizes"):  # per-copper-layer sizes: KiCad custom padstack, every copper layer set explicitly
+            ps = pad.Padstack()
+            ps.SetMode(p.PADSTACK.MODE_CUSTOM)
+            for ln in pd["layers"]:
+                if not ln.endswith(".Cu"):
+                    continue
+                lid = layer_id(ln)
+                ps.SetShape(SH[pd["shape"]], lid)
+                ps.SetSize(V(pd["sizes"].get(ln, pd["size"])), lid)
+                if pd["shape"] == "roundrect":
+                    sz = pd["sizes"].get(ln, pd["size"])
+                    ps.SetRoundRectRadiusRatio(pd["rr_ratio"] * min(pd["size"]) / min(sz), lid)
         pad.SetPosition(V(pd["at"]))
         pad.SetOrientationDegrees(pd.get("rot", 0))
         if pd.get("mask") is not None:
@@ -165,6 +187,13 @@ for f in plan["footprints"]:
             fp.Add(t)
             continue
         fp.Add(shape(fp, g, g["layer"]))
+    if f["fp"] not in saved_fps:  # library copy: unplaced, top side, as defined in the decision file
+        try:
+            os.makedirs(lib_dir, exist_ok=True)
+            p.PCB_IO_KICAD_SEXPR().FootprintSave(lib_dir, fp)
+            saved_fps.add(f["fp"])
+        except Exception as e:  # report, never fix
+            errors.append(f"could not save footprint {f['fp']} to the library: {e}")
     b.Add(fp)
     if f["side"] == "bottom":
         fp.Flip(fp.GetPosition(), p.FLIP_DIRECTION_LEFT_RIGHT)

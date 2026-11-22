@@ -16,7 +16,7 @@ FIELDS = {
     "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text"}),
     "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description"}),
     "pad": ({"num", "shape", "at", "size"}, {"rot", "r", "layers", "drill", "note", "mask", "paste",
-                                             "zone", "pts", "plated"}),
+                                             "zone", "pts", "plated", "sizes"}),
     "fpgraphic": ({"layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                       "rot", "note"}),
     "net": ({"net", "pads"}, {"note"}),

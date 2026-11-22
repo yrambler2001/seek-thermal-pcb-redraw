@@ -1,0 +1,2 @@
+# Placed parts. at = footprint origin (board mil), rot = KiCad orientation; side bottom = flipped (see README).
+- {ref: H1, fp: MH_PTH_91_139, side: top, at: [97.25, 480.9], rot: 0, value: MountingHole, note: "pad centre: F.Cu ring fit (97.23, 480.88), reviewer mean of F.Cu/B.Cu/In2/In3 pads (97.3, 480.85); the drill sits 1.4 mil off at (98.32, 479.90) (drill wander), so the pad centre is the design position"}

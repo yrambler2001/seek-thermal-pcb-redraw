@@ -1,0 +1,24 @@
+# Board A outline (Edge.Cuts): 645 x 725 mil rounded rectangle, corner radius 80 mil, origin at its top-left corner.
+# Width 645: the user's choice (2026-11-22) from the evidence below; outline centred on the copper.
+# Evidence (step 2; my measurements + independent review A/reviews/step2_outline_holes_review1.md):
+#  - top / bottom edges are routed and straight (edgeline rms 0.07 / 0.05 mil on F.Mask): top at +1.4 (F.Mask) and
+#    -1.9 (B.Mask), bottom 727.0 / 723.8 -> mean -0.3 and 725.4 (the two mask photos differ by ~3.3 mil at the
+#    edges only: edge bevel). Reviewer: 725.6-725.8 on F.Mask, B.Cu, B.Mask, In3. Height 725.
+#  - side edges are break-off edges: 7 mouse-bite holes per side (~18 mil, pitch ~27.5, y ~279-444) centred on
+#    the edge lines at x ~0.8 and ~645 (reviewer -2.2 / 642.0 in the 640 frame), and sanded (they bow out 5-9 mil
+#    at mid height). Physical width >= 642 almost everywhere (sanding only removes material), 642-649 near the
+#    top corners.
+#  - etched copper: inner planes / pours are pulled back from the edge by a near-uniform band; equal pull-back on
+#    all four sides (In4, In1, F.Cu give pour height - width = 80.2-81.4) means width 643.6-644.8; pour centre
+#    x = 319.2-320.1 (F.Cu 320.05, In4 319.4, In1 319.2; reviewer 319.45) in the 640 frame -> centre x 319.5 there,
+#    i.e. x = 322.5 here.
+#  - corner radius: In4 plane corner arc r 62.7 (rms 0.4 px) + ~17-20 pull-back = 79-82; reviewer: top-left
+#    plane / pour arcs 61.1-62.9 on 5 layers, physical corners average 79.4. Radius 80.
+- {id: E_top,    kind: line, pts: [[80, 0], [565, 0]], note: "routed top edge, measured y -0.3 (mean of F/B mask photos)"}
+- {id: E_tr,     kind: arc, c: [565, 80], r: 80, a0: 270, a1: 360, note: "corner r 80 (plane arc 62.7 + pull-back)"}
+- {id: E_right,  kind: line, pts: [[645, 80], [645, 645]], note: "break-off edge; width 645 (user) centred on the copper"}
+- {id: E_br,     kind: arc, c: [565, 645], r: 80, a0: 0, a1: 90, note: "corner r 80"}
+- {id: E_bottom, kind: line, pts: [[565, 725], [80, 725]], note: "routed bottom edge, measured y 725.4 (mean of F/B mask photos)"}
+- {id: E_bl,     kind: arc, c: [80, 645], r: 80, a0: 90, a1: 180, note: "corner r 80"}
+- {id: E_left,   kind: line, pts: [[0, 645], [0, 80]], note: "break-off edge; width 645 (user) centred on the copper"}
+- {id: E_tl,     kind: arc, c: [80, 80], r: 80, a0: 180, a1: 270, note: "corner r 80"}
