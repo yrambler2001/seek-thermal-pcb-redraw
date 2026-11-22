@@ -191,7 +191,25 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 - **Area borders:** draw every trace with at least one end in your box. A trace with its ends in two areas belongs
   to the area of its west end (if level, its north end).
 
-Width classes (mil): to be set from the width survey (`A/reviews/step5a_width_survey.md`).
+**Width classes** (orchestrator, 2026-11-23, from the width survey `A/reviews/step5a_width_survey.md`). Each
+layer's photo reads all copper a little wider or narrower (etch, grinding, photo): the same offset shows on the via
+rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width = raw reading + layer offset:**
+
+| layer | offset | raw thin traces read | raw wide traces read |
+|---|---|---|---|
+| F.Cu | +0.5 | 2.1 - 2.9 | 7.9 - 8.4 |
+| B.Cu | -0.4 | 2.5 - 4.2 | 8.4 - 9.6 (one 7.0 - 7.3) |
+| In2.Cu | -0.5 | 2.3 - 4.0 | none seen |
+| In3.Cu | -0.5 | 2.7 - 4.5 | none seen |
+
+- **thin: `w: 3`** -- every trace whose raw readings are <= ~4.6 mil (all signal traces).
+- **wide: `w: 8.5`** -- traces whose design width (raw + offset) is 8.0 - 9.2.
+- **own width** -- a trace clearly outside both (e.g. F.Cu VBUS ~6.5 - 7.2, B.Cu VSSA ~6.8 design): `w` = the
+  mean design width of >= 3 spots, to 0.1 mil, with the raw values in the note.
+- One local thin or wide spot on a trace (scratch, stain, a grinding band, a flare into a land) does not change
+  its class; note it.
+- BGA dogbone necks on F.Cu (ball to via, ~7 mil long): measure the narrowest point and note it; the
+  orchestrator decides their width when F.Cu is drafted (neck-downs read 3.4 - 4.2 raw, between the classes).
 
 ## Temporary files
 

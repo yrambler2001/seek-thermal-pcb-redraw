@@ -6,12 +6,12 @@ outline_width: 2             # Edge.Cuts line width (drawing only)
 teardrops: true              # user
 rules:
   clearance: 5               # user approved 5 mil
-  min_track: 4               # hypothesis 4/8 mil tracks; to be confirmed by measuring
+  min_track: 3               # measured (step 5a width survey): thin class 3, wide 8.5; was 4 (hypothesis)
   min_via_dia: 16            # vias measured: ring 16.5 (F.Cu ~16.0, B.Cu ~17.0), step 4a
   min_hole: 6                # vias measured: finished hole 6.3 (drilled 8.5-8.8), step 4a; was 8 (hypothesis)
   min_annular: 4
   edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
   hole_to_hole: 8            # PROVISIONAL
   hole_clearance: 5
-netclass_default: {clearance: 5, track: 4, via_dia: 16.5, via_drill: 6.3}   # via = the board's one via type (step 4a)
+netclass_default: {clearance: 5, track: 3, via_dia: 16.5, via_drill: 6.3}   # via = the board's one via type (step 4a); track = thin class (step 5a)
 note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."

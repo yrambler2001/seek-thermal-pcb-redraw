@@ -332,6 +332,26 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   show it); `trackcheck.py A LAYER [--work NAME] [--box X0 Y0 X1 Y1]` (report-only: which reading groups the drawn
   copper joins, open ones, extra joins, loose copper; the agreed reading `A/netlist/team1` is the reference).
 
+### Step 5a results: width survey and width classes (2026-11-23)
+
+- Survey (`A/reviews/step5a_width_survey.md`, agent `ws`): 29-48 spots per routed layer, noise runs, smallest
+  gaps. Orchestrator re-measured 4 spots: identical (2.44 / 8.25 / 3.26 / 2.97).
+- Two groups only: thin (raw F.Cu 2.46 +- 0.22, B.Cu 3.25 +- 0.31, In2 3.15 +- 0.37, In3 3.58 +- 0.48) and wide (F.Cu
+  8.15 +- 0.22; B.Cu 7.2-9.6), nothing between 4.6 and 5.9. The per-layer difference of the thin group equals the
+  via rings' (F.Cu 16.0 / B.Cu 16.9 / inner ~17 for the decided 16.5): a reading offset per layer, not a design
+  width. Fixed vs Otsu threshold: <= 0.06 mil; one reading scatters +-0.2-0.3 (outer) / +-0.4 (inner).
+- **Decided (orchestrator): thin 3 mil, wide 8.5 mil; design width = raw reading + layer offset (F.Cu +0.5, B.Cu
+  -0.4, inner -0.5); traces clearly outside both keep their own design width** (rules and table in DRAFTING.md).
+  Corrected thin means 2.96 / 2.85 / 2.65 / 3.08; F.Cu wide - thin = 5.69 (offset-free) fits 3 / 8.5 (5.5) or
+  0.075 / 0.22 mm (5.7); 4 / 8 mil (the old hypothesis) does not. Mil vs metric cannot be told; the board's
+  other sizes are round mils (645 x 725, r 80), so mils. `board.yaml`: min_track 3, net class track 3.
+- For the user / step 8: the original is a **3-mil-line design**, and some of its gaps are below the 5-mil
+  clearance: B.Cu top-edge trace vs R8.1 / C3.1 2.3-2.5 (photo; rough land edges, maybe 0.5-1 more) and vs C25
+  3.7, B.Cu g22 vs U5.4 3.8, In2 3.8-4.7, In3 4.2, B.Cu g41 / g42 4.7. The fab must make 3-mil lines.
+- Land corners: at U5.6 / J3.1 / J3.3 / L3.7 the photo gaps (5.05-7.3) are larger than the drawn ones (4.35-4.9):
+  the photo lands have rounded corners (relevant for the 5 DRC clearance errors in step 8).
+- Open for F.Cu: the BGA dogbone necks (~7 mil long) read 3.4-4.2 raw (narrow ones) and 8.5-8.7 (wide ones).
+
 ## Status
 
 | Step | State |
@@ -340,7 +360,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey running |
+| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); In3 pilot running |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -399,4 +419,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5, 2026-11-22):** the user chose the step 5 method ("Step 5 method": width classes, exact 0/45/90 corners, In3 pilot then layer by layer, only plain traces as tracks). Tools ready (`draw.py --work`, `trackcheck.py`). Running: step 5a width survey (`A/reviews/step5a_width_survey.md`) -> set the width classes in DRAFTING.md -> In3 pilot drafter (one area, prefix T3) -> reviewer -> adopt -> F.Cu.
+**Resume here (step 5, 2026-11-22):** the user chose the step 5 method ("Step 5 method": width classes, exact 0/45/90 corners, In3 pilot then layer by layer, only plain traces as tracks). Tools ready (`draw.py --work`, `trackcheck.py`). Step 5a done (width classes 3 / 8.5 mil, layer offsets; DRAFTING.md). Running: In3 pilot drafter `t3` (`A/decisions/tracks/In3.Cu/all.yaml`, prefix T3) -> orchestrator checks -> independent reviewer -> adopt -> report to the user -> F.Cu.
