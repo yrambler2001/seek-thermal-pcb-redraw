@@ -182,6 +182,14 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Bottom parts: footprint defined in component view (as on its datasheet), `side: bottom`, KiCad flip.
 - Pin-1 / numbering checks against datasheets: J2, L3, X1, U4, U5, U1, J3 (research running; step 4 confirms
   with the connectivity).
+- Measured but not yet drawn (waiting for datasheet pin numbering):
+  - **U1** (LP5907SNX, X2SON-4 DQN, bottom): four corner lands ~12.5 x 17.5 at (+-0.325 mm, +-19.25 mil) about the
+    centre (540.7, 654.7); centre pad = square 22.2 mil rotated 45 deg (diamond; from both diagonal profiles);
+    land a (527.67, 635.49), b (527.82, 674.02) free; right-hand lands merge with copper (to vias at x ~571).
+    User's pin 1 = top-left land (top view). On the bottom side a counter-clockwise numbering (component view) cannot
+    put pin 1 top-left by rotation alone for this 2 x 2 layout -> check the DQN numbering first.
+  - **J3** (DF40C-24DS-0.4V, bottom): 2 rows x 12 lands 8.2 x 28.4 mil, pitch 0.4 mm (15.74), rows at y 579.3 /
+    695.7 (116.4 apart), centre x 317.3; user's pin 1 = right end of the lower row (top view).
 - Measurement uncertainty: ~0.3-0.5 mil on free edges (BGA fit rms 0.33); F/B mask vs copper registration up to
   ~1.5 mil locally (copper preferred for positions).
 
