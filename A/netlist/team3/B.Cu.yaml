@@ -1,0 +1,81 @@
+# team 3, B.Cu (photo 3BottomNoMask): read by eye on view.py crops (labelled + bare, 100-170 mil tiles at zoom 5-8,
+# 20-60 mil zooms at 12-40 for every junction), followed every trace end to end; gaps/joins checked with measure.py
+# edges/width at chosen points and with 8 rays (measure.py edges) around every via (ring edge at r~8.3, then dark
+# >= 4 mil = not joined; light beyond the ring = joined). No region extraction.
+# Overall: one big pour (g01) covers the left half; separate pours g02 (top right), g03 (right middle + U1 area),
+# g04 (centre), g05 (bottom strip). Several thin traces (~3 mil): C19.1->TH, VU065->VL024, R9.2->g02, part of g22.
+# Two vias sit alone in small closed pours (VU027 in pour (358..445,105..170), VU045 in pour (337..450,172..200));
+# they are listed as isolated because those pours touch no other pad or via.
+- {group: g01, members: [VU001, C24.1, VU012, VU020, VU031, VU048, VU054, VU057, VU068, R26.1, VL001, VL002, VL009, VL013, H1.1, VU063, C19.2, VL014, J3.24, R1.2, VL046, VL049, VL048, U4.7, U4.6], note: "big left pour: top strip y15..27 x20..335 (C24.1 joined from above, VU001 spokes) + left pour x20..185 y15..290 (VU012/020/031/048 X-spokes, VU054/057/068 spokes, R26.1 thermal) -> column x83.5..90.7 between R25/R26 outlines -> pour around H1 (H1.1 spoke x94..100 y402..412, VL001/VL002/VL009/VL013 spokes) -> region x180..300 y360..455 (C19.2 thermal, VL014 solid; up via x230..275 to VU063) -> channel x216..224 y420..600 (6..10 mil) -> pour x165..262 y555..650 (J3.24 spokes left/top/bottom, R1.2 right side, VL046) -> VL049 path (x143 y622..630) -> U4.7 (VL048 thermal) -> U4.6 top/left", doubt: "the channel x216..224, y420..600 is the only link of the J3.24/R1.2/U4.6/U4.7 part to the rest; light continuous at x=219 (no edges 420..600), width 6.3 mil at y=460"}
+- {group: g02, members: [R9.2, VU005, VU056], note: "top-right pour x525..628 y14..253 (VU056 joined by a neck from above at (610..617,240)); thin trace (~3 mil) y25..28 from x518 left to x336, diag down-left into R9.2 top-right; VU005 joined below R9.2", doubt: "the thin trace passes 3.3..4.3 mil above R8.1/R8.2/C3.1/C25.1/C25.2 (dark y28..32 continuous, read as gap); 7.9 mil gap to the g01 top strip end at (325,28)"}
+- {group: g03, members: [VL019, VL030, C14.1, U1.2, U1.5, VL052], note: "right pour x480..628 y450..560 (VL019 3 spokes, VL030 4 spokes) -> right edge strip x605..627 (y560..600) -> region x535..627 y595..625 -> U1.2 top (x=553 light 599..648), C14.1 top/right spokes; VL052 ring between U1.2 and C14.1 (y=636 light 547..627 except drill); U1.5 joined to U1.2 at (545..553,638..645); right strip x607..625 continues down to y688", doubt: "TR2 band to VL018 runs 4..6 mil from this pour at (553,467) and (606..618,450..470)"}
+- {group: g04, members: [R22.2, VL012, VU073, VU081], note: "centre pour x335..452 y296..462: R22.2 (x=359 light 365..462), VL012 thermal, VU073 left spoke (y=319 light 375..452), VU081 right/up spokes; bounded by the VU065 thin trace (left), dark y462..469 (bottom), T1 x451..455 (right)"}
+- {group: g05, members: [C2.2, VL067], note: "bottom strip y690..708 x422..598 (y=700 light 422.6..598) + region x376..470 y624..700 (tongue to x490 at y655..660 between C2.1 and C2.2); C2.2 bottom spoke x485..492 y688..698; VL067 ring merged with C2.2 (y=673 light 479..503)"}
+- {group: g06, members: [C24.2, VU003], note: "VU003 ring joined up into C24.2; island (top strip 6.9 mil above, finger x212..217 5.9 mil left)"}
+- {group: g07, members: [R9.1, VU004], note: "VU004 joined up into R9.1; island"}
+- {group: g08, members: [C25.1, VU011], note: "VU011 neck up-left into C25.1; island"}
+- {group: g09, members: [C25.2, VU006], note: "VU006 neck up into C25.2; island"}
+- {group: g10, members: [R8.1, VU007], note: "VU007 neck up into R8.1; island"}
+- {group: g11, members: [R8.2, VU008, C3.1], note: "VU008 neck up into R8.2; trace y40.4..43.6 x472..485 from R8.2 right to C3.1 left"}
+- {group: g12, members: [VU009, VU062], note: "trace from VU009 left: y~81 x345..580, y~76 x222..340, down-left to (157,100), down x~152 to y~205, diag down-right into VU062 ring (dark 4.5 mil below VU003/VU004/VU005/VU011 rings)"}
+- {group: g13, members: [VU033, U5.6], note: "trace from VU033 up-right: x185..189 up, y108..112, y84..88 (x235..300), diag to (345,118), x345..352 down, diag to (372,175), y175..179 to x465, up-right into U5.6 left"}
+- {group: g14, members: [VU024, U5.7], note: "trace from VU024 up-right, y116..121, diag, y131..137 (6.6 mil above U5.3), down x306..312, diag to (345,205), y207..211 to x465, up-right into U5.7 left"}
+- {group: g15, members: [VU034, U5.3], note: "trace from VU034 top-right up to y145..150, right into U5.3 left"}
+- {group: g16, members: [VU035, U5.2], note: "trace from VU035 bottom-right y173..177 right, down x282..287 into U5.2 top"}
+- {group: g17, members: [U5.4, VU026], note: "U5.4 network: left extension x228..265 y94..112, band y118..125 right to region x300..325 y100..125 merging VU026 ring"}
+- {group: g18, members: [U5.1, VU051], note: "diag trace from VU051 lower-left to U5.1 right side"}
+- {group: g19, members: [U5.5, VU022], note: "VU022 neck up into U5.5 bottom; U5.5 right side 7 mil from VU018 dark / top-right pour"}
+- {group: g20, members: [U5.8, VU055], note: "U5.8 continues right into VU055 ring (y=250 light 484..532); 9 mil from top-right pour"}
+- {group: g21, members: [VU041, VU058], note: "trace from VU041 right to x545, down x549..552, left y222..228, diag to (462,240), left y239..243 to (375,240), diag down-left into VU058 ring"}
+- {group: g22, members: [VU043, C19.1, R3.6, VL018], note: "VU043 tail down x217..222, diag, y263..268 right (thin ~3 mil trace x279..283 from C19.1 up into it), continues right (jog at x322) to x465, up to y258..261 (~3 mil, x550..595), down x596..600 to R3.6 (y=329 light 577..599), diag to x616..620 down to y440, diag down-left, band y468.5..471.7 into VL018 ring (spiral opening upper right)", doubt: "dark blip 0.75 mil across the thin C19.1 trace at (281,297.5) read as scratch; R3.7 trace runs 4..4.5 mil beside this trace at (594,345), read as gap"}
+- {group: g23, members: [VU061, R3.5], note: "trace from VU061 down x580..584 into R3.5 top"}
+- {group: g24, members: [R3.1, R3.2, R3.3, R3.4, VU076], note: "bar x558..562 joining R3.4..R3.1 (x=560.5 light 309..365); VU076 trace up-right y327..331 into R3.3 left (y=329 light 540..566)"}
+- {group: g25, members: [R3.7, VL007], note: "trace from R3.7 right, diag down-right, down x594..598 into VL007 top"}
+- {group: g26, members: [VL006, R3.8], note: "trace from VL006 ring right, up-right into R3.8"}
+- {group: g27, members: [VU066, VL016], note: "trace from VU066 right y~287, up to y271..275 (4.7 mil above VU067 ring), diag, down x517..520 (y305..400), diag down-right into VL016 ring left"}
+- {group: g28, members: [VU067, VL017], note: "VU067 tail down-right, down x507..511 (y330..425), diag, y452..457 right, up-right into VL017 ring"}
+- {group: g29, members: [VU074, R4.1], note: "VU074 tail down-right, down x499..502, diag down-left, down x469..472 into R4.1 top (x=470 light 416..450)"}
+- {group: g30, members: [VU065, VL024], note: "thin trace (3.2..3.6 mil) from VU065 down x326..330 to y~410, diag down-left, down x276..281 into VL024 ring top; VL024 ring 5 mil above T1 (x=272..284 dark 517..523)"}
+- {group: g31, members: [VU072, R22.1], note: "VU072 neck down into R22.1; dark outline around both (x=359 dark 358.8..365.4 below R22.1)"}
+- {group: g32, members: [R26.2, C12.1, VU080], note: "R26.2-C12.1 neck x117..130 y298..306 inside one outline; band from C12.1 right y298..306 to x210, diag down-right into VU080 ring top"}
+- {group: g33, members: [R25.2, C12.2, VU079], note: "R25.2-C12.2 neck x117..130 y339..345; band from C12.2 right y330..337, diag down-right into VU079 ring top-left"}
+- {group: g34, members: [VU075, R25.1], note: "short trace from VU075 right into R25.1 left; island (column x83.5..90.7 of g01 is 6 mil to the right of R25.1)"}
+- {group: g35, members: [VL004, J3.22], note: "T1: VL004 lower-left, down x448..455, left y469..472.3 (x340..410), diag down-left, down x292..296, diag to y523..526 left to x263, diag down-left, down x245..249 into J3.22 top"}
+- {group: g36, members: [R4.2, J3.18], note: "R4.2 bottom neck x468..472 y503..513 curving left into trace y516.6..520 (x340..465), diag down-left, down x277..281 into J3.18 top; R4.2 right side 6.7 mil from g03 (y=492 dark 480..486.7)", doubt: "narrow neck at (470,510)"}
+- {group: g37, members: [VL031, VL040], note: "trace y524.6..528.6 (x340..430), diag down-right, y555..558.5 right to x575, diag down-right into VL040 ring; left end diag down-left into VL031 ring"}
+- {group: g38, members: [VL032, VL039], note: "trace y532.3..537 (x340..430), diag down-right, y563..566 right to x525, diag into VL039 ring top; left end merges into VL032 ring top (x325..332)"}
+- {group: g39, members: [VL033, J3.20], note: "VL033 ring merges into J3.20 top"}
+- {group: g40, members: [VL034, J3.4], note: "VL034 ring column down into J3.4 top"}
+- {group: g41, members: [VL042, J3.2], note: "J3.2 right neck y575..582 into closed region x401..465 y543..598, which reaches VL042 ring (opens left)"}
+- {group: g42, members: [VL037, J3.6], note: "diag from J3.6 bottom down-right, trace y603..608 right to x478, up-right into VL037 ring bottom"}
+- {group: g43, members: [VL043, J3.8], note: "diag from J3.8 bottom down-right, trace y613..617 right to x500, up-right into VL043 ring left"}
+- {group: g44, members: [VL047, J3.10], note: "diag from J3.10 bottom down-right into VL047 ring top; VL047 ring 7.5 mil from g05 region"}
+- {group: g45, members: [VL045, J3.12], note: "column x324.4..327.7 from J3.12 bottom down into VL045 ring upper-left"}
+- {group: g46, members: [VL050, J3.14], note: "column x308.7..311.9 from J3.14 bottom, diag down-left (y620 x300..304, y628 x292..296) into VL050 ring right side"}
+- {group: g47, members: [VL044, J3.16], note: "diag from J3.16 bottom down-left (y596 x291..296, y605 x282..287) into VL044 ring top-right"}
+- {group: g48, members: [VL053, J3.19], note: "VL053 tail down-right (x240 y652..657, x252 y665..669) into J3.19 top"}
+- {group: g49, members: [VL055, J3.21], note: "band from VL055 ring bottom right (x215 y656..661, x231 y660..664), down-right into J3.21 top"}
+- {group: g50, members: [VL061, J3.23], note: "band from VL061 ring bottom right (x215 y667..670, x225 y671..675) into J3.23 top"}
+- {group: g51, members: [VL059, J3.17], note: "VL059 tail down-right into J3.17 top (x=278.6 light from 670)"}
+- {group: g52, members: [VL057, J3.15], note: "thin column x292..296 from VL057 ring down into J3.15 top"}
+- {group: g53, members: [VL060, J3.13], note: "VL060 ring bottom down into J3.13 (x=310.1 light 664.6..690)"}
+- {group: g54, members: [VL054, J3.11], note: "VL054 ring bottom down into J3.11 (x=325.8 light 643.7..690)"}
+- {group: g55, members: [VL056, J3.9], note: "column x338..345 from VL056 ring lower-left down into J3.9 (x=341.6 light 652.8..690)"}
+- {group: g56, members: [VL062, J3.7], note: "VL062 ring bottom into J3.7 (x=357.3 light 670..690)"}
+- {group: g57, members: [VL063, J3.5], note: "neck x371..375 y674..680 from VL063 ring lower-left into J3.5 top (x=373 light 663.8..690)", doubt: "narrow neck at (373,677)"}
+- {group: g58, members: [VL064, J3.3], note: "neck x390..396 y672..678 from VL064 ring lower-left into J3.3 top-right"}
+- {group: g59, members: [VL065, J3.1], note: "tail from VL065 ring bottom down-left (x428 y677..685, x421 y688..692) into J3.1 right side at y693..697; dark 692..702 separates it from the g05 strip", doubt: "join at (410..418,693..697)"}
+- {group: g60, members: [C2.1, VL051, U1.1], note: "C2.1 - VL051 ring (y=634 light 478.8..534.4 except drill) - band y627..638 x510..520 - U1.1"}
+- {group: g61, members: [U1.4, U1.3, VL066, C14.2], note: "bridge below U1.4/U1.3 at y679..686 (y=683 light 530..550); U1.3 - VL066 ring - C14.2 (y=668 light 550..601 except drill); C14.2 6 mil from right strip, 6.5 mil above bottom strip", doubt: "1.7 mil dark sliver between U1.3 and VL066 ring at y=674 (joined at y=668)"}
+- {group: g62, members: [R19.1, C23.1, U4.3, VL038], note: "R19.1-C23.1 neck (x=200.3 light 460..517); C23.1 left side into strip x172..183 down to y583, band y579..588 left to VL038 ring, down-left into U4.3 right side y591..600; strip 7 mil from g01 (dark x182..189), band 4..9 mil from R1.1/g01"}
+- {group: g63, members: [R19.2, C23.2, VL027], note: "R19.2 - neck - C23.2 - VL027 ring, one closed island (x=239.5 light 459.5..538.4 except drill; dark outline all round)"}
+- {group: g64, members: [VL036, U4.2, R1.1], note: "VL036 ring bottom into U4.2 (x=83 light 570..608); band y565..570 from VL036 ring right to x135, up-right into R1.1 left"}
+- {group: g65, members: [TP7.1, VL035], note: "neck (45..52,562..568) from TP7.1 to VL035 ring; VL035 separated from U4.1 by dark y576..582"}
+- {group: g66, members: [VL041, U4.1], note: "VL041 ring opens right into U4.1 (y590..598)"}
+- {group: g67, members: [VL058, L27.1], note: "VL058 ring up-right into L27.1 left opening (x=139 light 646.5..654.8); L27.1 otherwise dark all round"}
+- {group: g68, members: [U4.4, U4.5, L27.2, VL068], note: "U4.5-U4.4 bridge y672..680 (y=674 light 77.3..118.9); diag band from U4.4 right down-right to L27.2 (x=125 y679..689, x=132 y685..691) and VL068 ring (x=163 light 678.5..693.4); all 7 mil below U4.7"}
+- {isolated: [VU002, VU010, VU013, VU014, VU015, VU016, VU017, VU018, VU019, VU021, VU023, VU025, VU028, VU029, VU030, VU032, VU036, VU037, VU038, VU039, VU040, VU042, VU044, VU046, VU047, VU049, VU050, VU052, VU053, VU059, VU060, VU064, VU069, VU070, VU071, VU077, VU078, VU082, VU083], note: "via rings with dark all round (anti-pads in pours or plain rings between traces); 8 rays each: dark >= 4 mil after the ring edge in every direction"}
+- {isolated: [VU027], note: "joined by left/right spokes to a closed pour (358..445, 105..170) that touches no other pad or via (VU014/015/016 7 mil above, VU028/VU038/VU037 in anti-pads)"}
+- {isolated: [VU045], note: "joined to a closed pour (337..450, 172..200) by a band y186..200; the pour touches no other pad or via (T_b 5 mil above, T_e 5 mil below, VU036 7 mil away)"}
+- {isolated: [VL003, VL005, VL008, VL010, VL011, VL015, VL020, VL021, VL022, VL023, VL025, VL026, VL028, VL029], note: "via rings with dark all round (VL020..023 in one scalloped dark blob, VL025/VL029 full anti-pads in g03, VL026 in dark area below C23.1, 5 mil from it)"}
+- {isolated: [C3.2], note: "C3.2 enclosed by dark: top gap 6.5 mil to g02 (x=533.6 dark 25.8..32.3), sides and bottom dark"}
