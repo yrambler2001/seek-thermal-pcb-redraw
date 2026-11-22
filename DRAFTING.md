@@ -22,8 +22,9 @@ and never round a value to make it look nice.
 | Reviewer | photos and the drawing only (`view.py`, `items.py`, `measure.py`); **not** the decision files' notes, not the drafter's report | only its review in `A/reviews/` |
 
 The orchestrator (the main session) writes the briefs, checks drafts, resolves disagreements, redraws, runs DRC
-and commits. **Agents never run git, never run `draw.py` unless the brief says so** (parallel runs would
-overwrite each other's `out/` and `work/` files), and never edit files other than their own.
+and commits. **Agents never run git, never run `draw.py` unless the brief says so, and then only as
+`draw.py A --work <your-id>`** (a private build; plain runs would overwrite the shared `out/` and `work/` files),
+and never edit files other than their own.
 
 ## Board, units, coordinates
 
@@ -83,6 +84,13 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   `--overlay none` shows the bare photo; `--labels` writes pad / via / net names on the drawing.
 - **items**: `tools\items.py A X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L]` ->
   what the drawn board has in a box (positions, sizes, nets), without notes.
+- **private build** (only when your brief says so): `tools\draw.py A --work <your-id> [--drc]` draws the board
+  from all decision files (yours included) into `work\A\drafts\<your-id>\` only; then pass `--work <your-id>` to
+  `view.py` and `items.py` to see your own drawing. Never run `draw.py` without `--work`.
+- **trackcheck** (report-only): `tools\trackcheck.py A LAYER --work <your-id> [--box X0 Y0 X1 Y1]` -> which
+  groups of the agreed netlist reading (`A\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
+  `joined`, `open` (in several pieces), `not drawn yet`, `EXTRA JOIN` (drawn copper joins different groups:
+  a mistake) and `loose` (copper touching no pad / via).
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark]`: copper (or gap) width across a line.
   - `circle LAYER X Y [--rmax R]`: circles met along rays from a point (drill, ring, anti-pad): centre + radius.
@@ -148,6 +156,43 @@ a first draft or a cross-check: two readings made with such a script share its m
 independent readings. `measure.py` (single measurements at chosen spots) and small scripts that only batch
 `measure.py`-style measurements at points you chose are fine.
 
+## Drafting tracks (step 5; the user's choices 2026-11-22)
+
+Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped necks are **not** drawn in step
+5: list each one in your report (place, which pads / vias it joins) for the zones step.
+
+- **Entry:** `- {id: <PREFIX>001, net: NET, w: W, path: [END, CORNER, ..., END], note: "..."}` in the file your
+  brief names (`A/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
+  continuous trace between two ends; a branch is its own entry ending on the trunk.
+- **Net:** the net of the pads / vias it joins (`items.py` shows them; `A/decisions/nets.yaml`). `draw.py` reports
+  a track whose end names a pad or via of another net.
+- **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's
+  axis passes within ~1 mil of that centre; otherwise it ends at an explicit point inside the land, on the
+  trace's axis. A branch ends on a point of the trunk's centreline (use the trunk's own coordinates).
+- **Corners: exact 0 / 45 / 90 degrees** wherever the photo shows that: choose each corner point so every
+  segment is exactly horizontal, vertical or diagonal (|dx| = |dy|), on the measured centreline. Another angle
+  only where the photo clearly shows one (say so in the note; `draw.py` lists every off-45 segment). Curves
+  become short 45-degree steps.
+- **Centreline:** measure it, do not guess: `measure.py ... edges` across the trace (centre = midpoint of the two
+  edges) or `edgeline` along both edges of a long run. Note the numbers.
+- **Width:** measure at least 2 spots on straight runs (`measure.py A width LAYER X Y --angle DEG`, the angle
+  across the trace) and write the values in the note (`w meas 4.2 / 4.4`). `w` is the **width class** from the
+  table below that the measurements fit; a real outlier (clearly outside every class, the same along its run)
+  keeps its measured width and says so.
+- **Visual drafting only:** find and follow traces by eye on `view.py` crops. No scripts that trace copper
+  automatically (skeletons, contours, connected components, Hough lines); scripts that only batch `measure.py`
+  calls at points you chose are fine.
+- **Self-check before reporting:** `draw.py A --work <your-id> --drc`: no PROBLEM line for your file; off-45 notes
+  only where you meant them; DRC (`work\A\drafts\<your-id>\drc.json`): no clearance error or short involving
+  your tracks unless the photo shows that gap (then give the measured gap). `trackcheck.py A LAYER --work
+  <your-id> --box <your area>`: every group your tracks serve `joined`, no `EXTRA JOIN`, no `loose`; the open
+  groups left are pours / areas for the zones step (list them). Check your drawing over the photo with
+  `view.py --work <your-id> --overlay auto` along every trace.
+- **Area borders:** draw every trace with at least one end in your box. A trace with its ends in two areas belongs
+  to the area of its west end (if level, its north end).
+
+Width classes (mil): to be set from the width survey (`A/reviews/step5a_width_survey.md`).
+
 ## Temporary files
 
 Several agents run at the same time and share the session's scratchpad folder. Put every helper script or
@@ -158,5 +203,6 @@ temporary file in a subfolder named after your id (the same id as your view fold
 
 - touch anything outside `pcb_faithful\` (other projects in `uploads\` belong to other sessions);
 - write into `A/decisions/` files other than your own, `README.md`, `DRAFTING.md`, `tools/`;
-- run git, `draw.py` (unless the brief says so), or anything that changes the input photos;
+- run git, `draw.py` (unless the brief says so, and then only with `--work <your-id>`), or anything that changes
+  the input photos;
 - copy images anywhere outside `work\A\views\<your-id>\`.

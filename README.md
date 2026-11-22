@@ -99,8 +99,12 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - `items.py A X0 Y0 X1 Y1 [--kind ...]`: what the board contains in a box (geometry and nets, no notes).
 - `netcheck.py A DIR [DIR2]`: bookkeeping of the netlist readings (step 4b): completeness per layer, merge into
   nets through shared vias / plated holes, comparison of two teams. Report-only.
+- `trackcheck.py A LAYER [--work NAME] [--box X0 Y0 X1 Y1]`: what the drawn copper of a layer joins, compared with
+  the agreed reading (`A/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
 - `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_pcb` (KiCad's Python)
   -> readback (`work/A/readback.json`) -> plan-vs-board check -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
+  `--work NAME` builds privately into `work/A/drafts/NAME` (for parallel drafters; `view.py` / `items.py` take the
+  same `--work NAME`).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
@@ -302,6 +306,32 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   / J3_5 vias (4.8 / 4.5), VL014 (GND) vs L3.7 (4.35). For step 8 (local rule or a measured size correction), as
   are the B.Cu top-edge trace's 2.7-3.8 mil gaps to C25 / R8 / C3.1 (spot check 13).
 
+### Step 5 method (routing; user's choices 2026-11-22)
+
+- **Widths: width classes.** Drafters measure every track (`measure.py width`, at least 2 spots on straight runs;
+  the values go in the note). The orchestrator groups the measurements board-wide into the few widths the original
+  used (first a width survey, step 5a: `A/reviews/step5a_width_survey.md`), as was done for the one via size. Each
+  track gets its class width; a real outlier (clearly above the measurement noise, the same along its run) keeps
+  its own measured width, with a note.
+- **Corners: exact 0 / 45 / 90 degrees** wherever the photo shows that, with the corner points on the measured
+  centreline. Another angle only where the photo clearly shows one (noted). Curved traces become short 45-degree
+  steps. (KiCad tracks are straight segments; `draw.py` reports any segment off the 45-degree directions.)
+- **Order: pilot, then layer by layer.** First In3 alone (small: 22 copper groups), drafted and reviewed end to
+  end, to settle the brief and the review method. Then F.Cu (111 groups), B.Cu (68) and In2 (19), one layer at a
+  time with its areas drafted in parallel; a commit and a check-in with the user after each layer (checkpoint C3).
+  In1 / In4 are planes: zones only (step 6).
+- **Tracks vs zones: only plain traces in step 5.** Step 5 draws only traces of constant width. Pours, wide areas
+  and odd-shaped necks (such as the B.Cu necks joining VU003 / VU007 / VU008 to their lands) are left for step 6 as
+  zone polygons outlined to their photo shape; the drafters list each one they leave.
+- **Flow per area:** a drafter writes `A/decisions/tracks/<layer>/<area>.yaml` (rules in `DRAFTING.md`, "Drafting
+  tracks"), builds privately (`draw.py A --work <id>`) and checks itself with `trackcheck.py` (every traced group of
+  its area joined, no extra joins, no loose copper). The orchestrator redraws the whole board, checks the draw
+  problems, readback, DRC (no new clearance errors or shorts) and `trackcheck.py` for the layer, then an
+  independent reviewer (photos and drawing only) checks the area; findings are re-measured before adopting.
+- **Tools:** `draw.py A --work NAME` (private build in `work/A/drafts/NAME`; `view.py` / `items.py --work NAME`
+  show it); `trackcheck.py A LAYER [--work NAME] [--box X0 Y0 X1 Y1]` (report-only: which reading groups the drawn
+  copper joins, open ones, extra joins, loose copper; the agreed reading `A/netlist/team1` is the reference).
+
 ## Status
 
 | Step | State |
@@ -310,7 +340,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | |
+| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey running |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -369,10 +399,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (checkpoint C2, 2026-11-22):** step 4 is done and committed (nets.yaml, via nets). Next, step 5
-(routing), discussed with the user first. Proposal: drafters per layer and area write
-`A/decisions/tracks/<layer>/<area>.yaml` (widths measured; ends on pads / via ids; 45-degree paths as on the photo),
-drawn in a private build dir per drafter (draw.py needs an --out / --work option first, so parallel drafters do not
-overwrite each other), each area checked by an independent reviewer; zones (planes, pours) are step 6. Inputs for
-routing: the readings' notes describe every copper path (`A/netlist/team*/<layer>.yaml`); via-to-pad stubs on B.Cu
-(VU003 / VU007 / VU008); In1 / In4 are planes (zones only, no tracks).
+**Resume here (step 5, 2026-11-22):** the user chose the step 5 method ("Step 5 method": width classes, exact 0/45/90 corners, In3 pilot then layer by layer, only plain traces as tracks). Tools ready (`draw.py --work`, `trackcheck.py`). Running: step 5a width survey (`A/reviews/step5a_width_survey.md`) -> set the width classes in DRAFTING.md -> In3 pilot drafter (one area, prefix T3) -> reviewer -> adopt -> F.Cu.
