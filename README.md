@@ -287,7 +287,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
-| 4. Netlist (two independent readings) | in progress: 4a done (151 vias, registration, reviewed); final photo set in use; 4b: 12 readers running |
+| 4. Netlist (two independent readings) | in progress: 4a done; 4b teams 1+2 agree 100%; third visual reading of F.Cu / In2 / In3 / B.Cu + sense / spot checks running |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -343,11 +343,12 @@ sub-step (one area, one layer), never with uncommitted findings or reviewer resu
 
 ## Next steps
 
-**Resume here (2026-11-22, orchestrator mode):** step 4a done and reviewed (151 vias; registration; bottom parts
-re-placed). Inputs switched to the user's FINAL photo set (same geometry; old set = `LAYER@preview`). Running: a
-change auditor (`A/reviews/step4_final_photos_audit.md`: what the repairs changed, whether any drawn via / land /
-outline pull-back is affected) and step 4b: 2 teams x 6 layer readers on the final photos ->
-`A/netlist/team1|team2/<layer>.yaml` (briefs: one per team / layer; readers see neither the other team nor the
-decision notes). Then: adopt audit findings; `netcheck.py A A/netlist/team1 A/netlist/team2`; re-check every
-disagreement on the photo -> `nets.yaml` + via nets. Check the pin numbering against the connectivity (X1 crystal
-diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins). Then checkpoint C2 (on demand).
+**Resume here (2026-11-22, orchestrator mode):** step 4a done (151 vias, registration, reviewed); final photo
+set in use (audit: no changes). 4b: all 12 readings in (`A/netlist/team1|team2`), the two teams agree 100%
+(`work/A/netcheck.txt`: 67 nets of 2+ pads, 22 unconnected pads). But on F.Cu, In2, In3, B.Cu both readers used
+region-extraction scripts (against the user's visual-only choice; DRAFTING.md now forbids it) -> the user chose a
+third strictly visual reading: `A/netlist/team3/{F.Cu,In2.Cu,In3.Cu,B.Cu}.yaml` (running). Also running: datasheet
+sense check (`A/reviews/step4_netlist_sense_check.md`) and a by-eye check of 16 doubtful spots
+(`A/reviews/step4_doubt_spots.md`). Then: compare team3 with the agreed reading (netcheck, team1 + team3 files),
+re-check every difference on the photo, write `nets.yaml` (net names from the sense check) + via nets, redraw,
+DRC. Doubt to look at myself: In4 VL058 narrow links. Then checkpoint C2 (on demand).
