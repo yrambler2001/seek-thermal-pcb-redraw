@@ -7,6 +7,9 @@ the measured spot (printed, with the two brightness levels, so the result can be
 
   measure.py A width   LAYER X Y [--angle DEG]    copper (or gap, --dark) width across a line through X,Y;
                                                    without --angle the direction of the narrowest cut is used
+  measure.py A cut     LAYER X Y --angle DEG      one profile through X,Y in direction DEG (+-len, default 20 mil):
+                                                   every copper plateau crossed (gap with --dark): centre, width,
+                                                   x+y and x-y of the centre (for diagonal runs)
   measure.py A circle  LAYER X Y [--rmax R]       circles fitted to the 1st, 2nd, ... edge met along rays
                                                    from X,Y (drill, ring, clearance ...): centre + radius
   measure.py A rect    LAYER X Y [--hint W,H]     pad/blob at X,Y: 4 sides, centre, size, corner radius;
@@ -40,7 +43,7 @@ import fa
 def get_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
-    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "edgeline", "holes", "pads", "level", "fit"])
+    ap.add_argument("cmd", choices=["width", "cut", "circle", "rect", "edges", "edgeline", "holes", "pads", "level", "fit"])
     ap.add_argument("--open", default=None, help="pads: opening radius (default 4 mil; traces < 2x removed)")
     ap.add_argument("--res", default=20, help="pads: resampling, px per board unit (default 20)")
     ap.add_argument("--amin", default=None, help="pads: smallest blob area (board units^2)")
@@ -223,6 +226,44 @@ def cmd_width(m, layer, p):
     print(f"  width   {m.ln(w)}")
     print(f"  centre  {m.pt(c)}")
     print(f"  edges   {m.pt(e1)}  and  {m.pt(e2)}")
+
+
+def cmd_cut(m, layer, p):
+    """One profile through p in direction --angle (+-len, default 20 mil): every light plateau (copper; dark with
+    --dark) it crosses, with its centre, width and the centre's x+y / x-y (constant along a diagonal run)."""
+    a = m.a
+    if a.angle is None:
+        fa.die("cut needs --angle (the direction of the profile, across the traces)")
+    img = m.b.channel(layer, a.ch)
+    half = m.L(a.len, 20)
+    thr, lo, hi = local_thr(m, img, p, half)
+    d = m.dir_px(a.angle)
+    s, prof = profile(img, p, d, -half, half, a.band)
+    inside = (prof >= thr) if not a.dark else (prof < thr)
+    cr = fa.crossings(prof, thr)
+    step = s[1] - s[0]
+    edges = [s[0] + i * step for i, _ in cr]
+    print(f"cut on {layer} through {m.pt(p)} at {a.angle:g} deg, +-{m.ln(half)}; threshold {thr:.1f} "
+          f"(levels {lo:.0f}/{hi:.0f}); {'dark' if a.dark else 'light'} plateaus:")
+    bounds = [s[0]] + edges + [s[-1]]
+    k = 0
+    for i in range(len(bounds) - 1):
+        sa, sb = bounds[i], bounds[i + 1]
+        mid = int(round(((sa + sb) / 2 - s[0]) / step))
+        if not inside[min(max(mid, 0), len(inside) - 1)]:
+            continue
+        open_end = (i == 0) or (i == len(bounds) - 2)
+        c = m.from_px(p + d * (sa + sb) / 2)
+        w = sb - sa
+        k += 1
+        tag = "  (runs past the end of the cut: not a full width)" if open_end else ""
+        if m.px_mode:
+            print(f"  {k}: centre {m.pt(p + d * (sa + sb) / 2)}  width {m.ln(w)}{tag}")
+        else:
+            print(f"  {k}: centre ({c[0]:.2f}, {c[1]:.2f})  x+y {c[0] + c[1]:.2f}  x-y {c[0] - c[1]:.2f}  "
+                  f"width {w / m.ppu:.2f} {m.b.units}{tag}")
+    if not k:
+        print("  none")
 
 
 def ray_crossings(m, img, c, rmax, band, thr, nrays=72):
@@ -654,7 +695,7 @@ def main():
         pts.insert(0, (nums[0], nums[1]))
     if not pts:
         fa.die("give X Y or --at X,Y")
-    fn = {"width": cmd_width, "circle": cmd_circle, "rect": cmd_rect, "level": cmd_level}[a.cmd]
+    fn = {"width": cmd_width, "cut": cmd_cut, "circle": cmd_circle, "rect": cmd_rect, "level": cmd_level}[a.cmd]
     for x, y in pts:
         if not m.px_mode:  # this layer's photo registration, linearised at the point
             m.b.use_layer(layer, at=(x, y))

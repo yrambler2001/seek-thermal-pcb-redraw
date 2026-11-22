@@ -86,7 +86,7 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 
 ## Tools (run with the project venv: `.venv\Scripts\python.exe tools\<tool>.py ...`)
 
-- `measure.py A width|circle|rect|level LAYER X Y ...`, `edges|edgeline|holes LAYER X1 Y1 X2 Y2` (`--px` = photo
+- `measure.py A width|cut|circle|rect|level LAYER X Y ...`, `edges|edgeline|holes LAYER X1 Y1 X2 Y2` (`--px` = photo
   pixels, `--at=X,Y` repeatable, `--thr`, `--angle`, `--dark`, `--band`; circle `--rmax --a0 --a1` (ray angle range,
   e.g. one board corner); edgeline samples an edge along a segment and fits a line (`--step --len --pick
   --rising`); holes lists dark round blobs in a box (`--dmin --dmax`); `fit POINTS.yaml` fits a px -> nominal

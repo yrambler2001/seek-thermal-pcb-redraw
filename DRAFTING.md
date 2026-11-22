@@ -92,7 +92,9 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   `joined`, `open` (in several pieces), `not drawn yet`, `EXTRA JOIN` (drawn copper joins different groups:
   a mistake) and `loose` (copper touching no pad / via).
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
-  - `width LAYER X Y [--angle DEG] [--dark]`: copper (or gap) width across a line.
+  - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
+  - `cut LAYER X Y --angle DEG [--len L] [--dark]`: one profile through a point: every copper plateau (gap with
+    `--dark`) it crosses, with centre, width, x+y and x-y.
   - `circle LAYER X Y [--rmax R]`: circles met along rays from a point (drill, ring, anti-pad): centre + radius.
   - `rect LAYER X Y --hint W,H`: a land's 4 sides, centre and size (median of 9 profiles per side).
   - `edges LAYER X1 Y1 X2 Y2`: every edge crossing along a segment.
@@ -167,16 +169,27 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 - **Net:** the net of the pads / vias it joins (`items.py` shows them; `A/decisions/nets.yaml`). `draw.py` reports
   a track whose end names a pad or via of another net.
 - **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's
-  axis passes within ~1 mil of that centre; otherwise it ends at an explicit point inside the land, on the
-  trace's axis. A branch ends on a point of the trunk's centreline (use the trunk's own coordinates).
+  axis passes within ~1 mil of that centre (the last segment then aims at the centre; the measured axis is not
+  followed for that last bit). Otherwise it ends inside the land on the trace's axis, at the axis point nearest
+  the centre. **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
+  (the via has a pad there only because a track joins it): the end must lie within drill / 2 + w / 2 (= 4.6 mil
+  for a thin track) of the via centre. If the axis passes farther off, add a short last segment, inside the
+  land, to the via (name it). On F.Cu / B.Cu and SMD lands the end only has to lie inside the land.
+  A branch ends on a point of the trunk's centreline (use the trunk's own coordinates).
+- **Coordinates** to 0.1 mil (diagonals: |dx| = |dy| exactly).
 - **Corners: exact 0 / 45 / 90 degrees** wherever the photo shows that: choose each corner point so every
   segment is exactly horizontal, vertical or diagonal (|dx| = |dy|), on the measured centreline. Another angle
   only where the photo clearly shows one (say so in the note; `draw.py` lists every off-45 segment). Curves
   become short 45-degree steps.
-- **Centreline:** measure it, do not guess: `measure.py ... edges` across the trace (centre = midpoint of the two
-  edges) or `edgeline` along both edges of a long run. Note the numbers.
+- **Centreline:** measure it, do not guess. Best: `measure.py A cut LAYER X Y --angle DEG [--len L]` (one profile
+  across the trace(s): each copper plateau's centre, width, and x+y / x-y for diagonals; `--at` repeats it at
+  more points); also `edges` (centre = midpoint of the two edges) or `edgeline` along a long run. Note the
+  numbers. Coordinates read by eye off a crop can be 2-5 mil off even at high zoom: confirm a position with
+  `view.py --mark X,Y` or a cut before you use it.
 - **Width:** measure at least 2 spots on straight runs (`measure.py A width LAYER X Y --angle DEG`, the angle
-  across the trace) and write the values in the note (`w meas 4.2 / 4.4`). `w` is the **width class** from the
+  across the trace, **with `--len 10`** or a fixed `--thr` at the mid-level of the printed laminate / copper
+  levels: the default +-40 mil search can take in neighbouring copper and give false 1-2 mil readings; `cut`
+  gives the width too) and write the values in the note (`w meas 4.2 / 4.4`). `w` is the **width class** from the
   table below that the measurements fit; a real outlier (clearly outside every class, the same along its run)
   keeps its measured width and says so.
 - **Visual drafting only:** find and follow traces by eye on `view.py` crops. No scripts that trace copper
@@ -184,7 +197,8 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   calls at points you chose are fine.
 - **Self-check before reporting:** `draw.py A --work <your-id> --drc`: no PROBLEM line for your file; off-45 notes
   only where you meant them; DRC (`work\A\drafts\<your-id>\drc.json`): no clearance error or short involving
-  your tracks unless the photo shows that gap (then give the measured gap). `trackcheck.py A LAYER --work
+  your tracks unless the photo shows that gap (then give the measured gap; a centreline shift of up to 0.2 mil,
+  below the measurement noise, to keep the 5-mil clearance is fine: note it; never more). `trackcheck.py A LAYER --work
   <your-id> --box <your area>`: every group your tracks serve `joined`, no `EXTRA JOIN`, no `loose`; the open
   groups left are pours / areas for the zones step (list them). Check your drawing over the photo with
   `view.py --work <your-id> --overlay auto` along every trace.
