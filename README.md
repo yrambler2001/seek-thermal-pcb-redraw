@@ -250,6 +250,14 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     (which step 3 had blamed); sample lands (C3, L27, TP7, U4) re-measure within 0.1-0.4 mil of the drawing.
   - The step-3 top parts and H1 came from F.Cu: unchanged.
 
+- **Via review** (`A/reviews/step4a_vias_upper_review1.md`, `..._lower_review1.md`, independent, photos + drawing
+  only): 0 missing, 0 extra, no blind / buried; F.Cu rings within 0.15-0.2 mil of the drawing, B.Cu within 0.6
+  (two at 0.6-0.7: noise); 16.5 / 6.3 fair as one value (both: F.Cu 15.9-16.1 vs B.Cu 16.9 is etch / photo).
+  Adopted after re-measuring: VL009 -> (31.2, 410.45) (F.Cu copper ground away; B.Cu ring + In4 anti-pad),
+  VL068 y -> 680.5. Not adopted (below noise): VL011 / VL031 0.2-0.4, the J1 vias as a group y +0.4.
+  For the tracks step: on B.Cu VU003 / VU007 / VU008 join the 0402 land above them by a broad copper neck (short
+  stubs needed); VU064 (U2.E4), VL014 (L3.8), VL067 (C2.2) rings overlap their pads (same net).
+
 ### Step 4 method (netlist; user's choices 2026-11-22)
 
 - **4a Via inventory** first: two via drafters (y < 362.5 / y >= 362.5) list every via with its measured ring
@@ -271,7 +279,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
-| 4. Netlist (two independent readings) | in progress: 4a vias drawn (151) + photo registration; via review next |
+| 4. Netlist (two independent readings) | in progress: 4a done (151 vias, registration, reviewed); 4b readings next |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |

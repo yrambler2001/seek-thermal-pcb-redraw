@@ -136,6 +136,12 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 Short: the file you wrote, how many entries, the doubtful places with coordinates, and anything you could not
 decide. The orchestrator reads it; the user may too, so plain language.
 
+## Temporary files
+
+Several agents run at the same time and share the session's scratchpad folder. Put every helper script or
+temporary file in a subfolder named after your id (the same id as your view folder), e.g.
+`<scratchpad>\vu\ringfit.py`, never directly in the scratchpad root.
+
 ## Do not
 
 - touch anything outside `pcb_faithful\` (other projects in `uploads\` belong to other sessions);
