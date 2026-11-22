@@ -1,0 +1,11 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: they are pre-aligned to A_1Top).
+# board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 319.2377
+rotation_deg: 0.1160
+origin_px: [1699.64, 868.85]
+note: >-
+  PROVISIONAL (origin = centre of the BGA corner pad at top-left, for measuring the outline).
+  Scale and rotation: similarity fit of 73 of the 100 U2 BGA pad centres on F.Cu (4TopNoMask) to a
+  0.8 mm grid; rms residual 2.66 px (0.33 mil), max 5.0 px; affine fit gives the same (x/y scale ratio 0.9991,
+  skew -0.03 deg), so a similarity is enough. 27 pads skipped (fits disturbed by joined traces: radius off or rms > 3 px).

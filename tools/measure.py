@@ -1,0 +1,439 @@
+"""measure.py -- report-only measurements on the layer photos. It never changes the design.
+
+Coordinates are board coordinates (units from decisions/frame.yaml, x right, y down) unless --px is given,
+in which case they are photo pixels. Every answer is printed in board units, mm and mil (and px).
+Edges are taken where the brightness crosses a threshold: by default Otsu's threshold of the pixels around
+the measured spot (printed, with the two brightness levels, so the result can be judged); --thr fixes it.
+
+  measure.py A width   LAYER X Y [--angle DEG]    copper (or gap, --dark) width across a line through X,Y;
+                                                   without --angle the direction of the narrowest cut is used
+  measure.py A circle  LAYER X Y [--rmax R]       circles fitted to the 1st, 2nd, ... edge met along rays
+                                                   from X,Y (drill, ring, clearance ...): centre + radius
+  measure.py A rect    LAYER X Y                  pad/blob at X,Y: 4 sides, centre, size, corner radius
+  measure.py A edges   LAYER X1 Y1 X2 Y2          every edge crossing along a segment
+  measure.py A level   LAYER X Y [--r R]          brightness statistics in a disc
+  measure.py A fit     POINTS.yaml                fit px -> nominal transform (similarity + affine) and residuals
+Batch: several --at X,Y options instead of X Y run the same measurement at each point.
+"""
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+
+import numpy as np
+
+import fa
+
+
+def get_args():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("board")
+    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "level", "fit"])
+    ap.add_argument("rest", nargs="*", help="layer and coordinates (or POINTS.yaml for fit)")
+    ap.add_argument("--px", action="store_true", help="coordinates in photo pixels (before the frame exists)")
+    ap.add_argument("--at", action="append", default=[], help="X,Y (repeatable) instead of X Y")
+    ap.add_argument("--angle", type=float, help="profile direction in degrees (0 = +x, 90 = +y i.e. down)")
+    ap.add_argument("--len", default=None, help="half length of the search (default 40 mil)")
+    ap.add_argument("--rmax", default=None, help="max ray length for circle (default 30 mil)")
+    ap.add_argument("--r", default=None, help="disc radius for level (default 5 mil)")
+    ap.add_argument("--thr", type=float, help="fixed brightness threshold (0..255)")
+    ap.add_argument("--ch", default="gray", help="channel: gray (default), r, g, b, h, s, v")
+    ap.add_argument("--band", type=float, default=2.0, help="half width (px) of the band averaged across a profile")
+    ap.add_argument("--dark", action="store_true", help="width: measure a dark feature (gap) instead of light copper")
+    ap.add_argument("--quiet", action="store_true", help="one line per result")
+    return ap.parse_intermixed_args()
+
+
+class M:
+    """Measurement context: conversion between the user's coordinates and pixels."""
+
+    def __init__(self, a):
+        self.a = a
+        self.b = fa.Board(a.board)
+        self.px_mode = a.px
+        if not self.px_mode:
+            self.b.need_frame()
+        self.ppu = 1.0 if self.px_mode else self.b.px_per_unit  # px per user unit
+
+    def L(self, v, default_mil):
+        """Length option -> px."""
+        if v is None:
+            return default_mil * 0.0254 * self.px_per_mm()
+        if self.px_mode:
+            # in px mode a bare number is px; suffixed values use the nominal scale if known
+            try:
+                return float(v)
+            except ValueError:
+                return self.b.length(v) * self.b.px_per_unit
+        return self.b.length(v) * self.ppu
+
+    def px_per_mm(self):
+        if self.b.frame:
+            return float(self.b.frame["px_per_mm"])
+        return 310.0  # rough value, only for default search lengths before the frame exists
+
+    def to_px(self, x, y):
+        if self.px_mode:
+            return np.array([x, y], float)
+        return self.b.to_px([x, y])
+
+    def from_px(self, p):
+        if self.px_mode:
+            return np.asarray(p, float)
+        return self.b.to_board(p)
+
+    def dir_px(self, angle_deg):
+        """Unit vector in px of a board direction (board and photo may be rotated)."""
+        th = math.radians(angle_deg)
+        d = np.array([math.cos(th), math.sin(th)])
+        if not self.px_mode:
+            d = self.b.A @ d
+            d /= np.linalg.norm(d)
+        return d
+
+    def pt(self, p):
+        q = self.from_px(p)
+        if self.px_mode:
+            return f"px ({q[0]:.1f}, {q[1]:.1f})"
+        return f"({q[0]:.3f}, {q[1]:.3f}) {self.b.units}  [px {p[0]:.1f}, {p[1]:.1f}]"
+
+    def ln(self, n_px):
+        if self.px_mode:
+            mm = n_px / self.px_per_mm()
+            return f"{n_px:.1f} px (~{mm:.4f} mm ~{mm / 0.0254:.2f} mil at nominal scale)"
+        return self.b.fmt(n_px / self.ppu) + f" [{n_px:.1f} px]"
+
+
+def profile(img, p0, d, s0, s1, band, step=0.25):
+    """Brightness along p0 + s*d for s in [s0, s1] (px), averaged across a band of +-band px."""
+    s = np.arange(s0, s1 + 1e-9, step)
+    n = np.array([-d[1], d[0]])
+    offs = np.linspace(-band, band, max(1, int(round(2 * band)) + 1)) if band > 0 else np.array([0.0])
+    acc = []
+    for o in offs:
+        px = p0[0] + s * d[0] + o * n[0]
+        py = p0[1] + s * d[1] + o * n[1]
+        acc.append(fa.sample(img, px, py))
+    return s, np.nanmean(np.array(acc), axis=0)
+
+
+def local_thr(m, img, p, rad_px):
+    if m.a.thr is not None:
+        thr = m.a.thr
+    else:
+        r = int(max(8, rad_px))
+        x0, y0 = int(p[0]) - r, int(p[1]) - r
+        win = img[max(0, y0):y0 + 2 * r + 1, max(0, x0):x0 + 2 * r + 1]
+        thr = fa.otsu(win)
+    r = int(max(8, rad_px))
+    x0, y0 = int(p[0]) - r, int(p[1]) - r
+    win = img[max(0, y0):y0 + 2 * r + 1, max(0, x0):x0 + 2 * r + 1]
+    lo = float(np.median(win[win < thr])) if (win < thr).any() else float("nan")
+    hi = float(np.median(win[win >= thr])) if (win >= thr).any() else float("nan")
+    return thr, lo, hi
+
+
+def width_at(m, img, p, angle, half, band, dark):
+    d = m.dir_px(angle)
+    s, prof = profile(img, p, d, -half, half, band)
+    return s, prof, d
+
+
+def cut_width(s, prof, thr, dark):
+    """Width of the plateau that contains s=0 (light if not dark)."""
+    i0 = int(np.argmin(np.abs(s)))
+    inside = (prof >= thr) if not dark else (prof < thr)
+    if not inside[i0]:
+        return None
+    cr = fa.crossings(prof, thr)
+    left = [c for c in cr if c[0] < i0]
+    right = [c for c in cr if c[0] >= i0]
+    if not left or not right:
+        return None
+    step = s[1] - s[0]
+    a = s[0] + left[-1][0] * step
+    b = s[0] + right[0][0] * step
+    return a, b
+
+
+def cmd_width(m, layer, p):
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    half = m.L(a.len, 40)
+    thr, lo, hi = local_thr(m, img, p, half)
+    if a.angle is not None:
+        angles = [a.angle]
+    else:
+        coarse = []
+        for ang in np.arange(0, 180, 2.0):
+            s, prof, d = width_at(m, img, p, ang, half, a.band, a.dark)
+            ab = cut_width(s, prof, thr, a.dark)
+            if ab:
+                coarse.append((ab[1] - ab[0], ang))
+        if not coarse:
+            print(f"width {layer} at {m.pt(p)}: the point is not on {'a dark' if a.dark else 'a light'} feature "
+                  f"(thr {thr:.1f}, levels {lo:.0f}/{hi:.0f}) or no edge within the search length")
+            return
+        w0, ang0 = min(coarse)
+        angles = list(np.arange(ang0 - 2, ang0 + 2.01, 0.25))
+    best = None
+    for ang in angles:
+        s, prof, d = width_at(m, img, p, ang, half, a.band, a.dark)
+        ab = cut_width(s, prof, thr, a.dark)
+        if ab and (best is None or ab[1] - ab[0] < best[0]):
+            best = (ab[1] - ab[0], ang, ab, d, prof, s)
+    if best is None:
+        print(f"width {layer} at {m.pt(p)}: no plateau (thr {thr:.1f})")
+        return
+    w, ang, (sa, sb), d, prof, s = best
+    c = p + d * (sa + sb) / 2
+    e1 = p + d * sa
+    e2 = p + d * sb
+    trk = (ang + 90) % 180
+    if a.quiet:
+        print(f"width {layer} {m.pt(p)}: {m.ln(w)} centre {m.pt(c)} cut {ang:.2f} deg (feature runs {trk:.2f} deg)")
+        return
+    print(f"width on {layer} through {m.pt(p)}")
+    print(f"  threshold {thr:.1f} (levels dark {lo:.0f} / light {hi:.0f}, channel {a.ch})")
+    print(f"  cut direction {ang:.2f} deg -> feature runs at {trk:.2f} deg")
+    print(f"  width   {m.ln(w)}")
+    print(f"  centre  {m.pt(c)}")
+    print(f"  edges   {m.pt(e1)}  and  {m.pt(e2)}")
+
+
+def ray_crossings(m, img, c, rmax, band, thr, nrays=72):
+    out = []
+    for k in range(nrays):
+        th = 2 * math.pi * k / nrays
+        d = np.array([math.cos(th), math.sin(th)])
+        s, prof = profile(img, c, d, 0, rmax, band)
+        cr = fa.crossings(prof, thr)
+        step = s[1] - s[0]
+        out.append((d, [(s[0] + i * step, rising) for i, rising in cr]))
+    return out
+
+
+def fit_circle(pts):
+    pts = np.asarray(pts, float)
+    x, y = pts[:, 0], pts[:, 1]
+    A = np.c_[2 * x, 2 * y, np.ones_like(x)]
+    b = x * x + y * y
+    sol, *_ = np.linalg.lstsq(A, b, rcond=None)
+    cx, cy = sol[0], sol[1]
+    r = math.sqrt(max(sol[2] + cx * cx + cy * cy, 0))
+    res = np.hypot(x - cx, y - cy) - r
+    return np.array([cx, cy]), r, res
+
+
+def robust_circle(pts):
+    pts = np.asarray(pts, float)
+    keep = np.ones(len(pts), bool)
+    for _ in range(4):
+        if keep.sum() < 5:
+            return None
+        c, r, res = fit_circle(pts[keep])
+        allres = np.hypot(pts[:, 0] - c[0], pts[:, 1] - c[1]) - r
+        mad = np.median(np.abs(allres[keep] - np.median(allres[keep]))) + 0.3
+        keep = np.abs(allres) < 3.5 * mad + 0.5
+    c, r, res = fit_circle(pts[keep])
+    return c, r, float(np.sqrt(np.mean(res ** 2))), int(keep.sum()), len(pts)
+
+
+def cmd_circle(m, layer, p):
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    rmax = m.L(a.rmax, 30)
+    thr, lo, hi = local_thr(m, img, p, rmax)
+    c = np.array(p, float)
+    results = []
+    for it in range(3):  # re-centre on the first circle and cast again
+        rays = ray_crossings(m, img, c, rmax, 1.0, thr)
+        results = []
+        for k in range(4):
+            pts, rising = [], []
+            for d, cr in rays:
+                if len(cr) > k:
+                    pts.append(c + d * cr[k][0])
+                    rising.append(cr[k][1])
+            if len(pts) < 0.5 * len(rays):
+                break
+            rc = robust_circle(pts)
+            if rc is None:
+                break
+            kind = "dark->light" if np.mean(rising) > 0.5 else "light->dark"
+            results.append((k + 1, kind) + rc)
+        if not results:
+            break
+        newc = results[0][2]
+        if np.hypot(*(newc - c)) < 0.2:
+            break
+        c = newc
+    centre_level = float(fa.sample(img, np.array([c[0]]), np.array([c[1]]))[0])
+    if not results:
+        print(f"circle {layer} at {m.pt(p)}: no consistent edge (thr {thr:.1f})")
+        return
+    if a.quiet:
+        k, kind, cc, r, rms, n, nt = results[0]
+        extra = "; ".join(f"edge{k2} r {m.ln(r2)}" for k2, _, _, r2, _, _, _ in results[1:])
+        print(f"circle {layer} {m.pt(p)}: centre {m.pt(cc)} r1 {m.ln(r)} rms {rms:.1f}px n {n}/{nt}; {extra}")
+        return
+    print(f"circle on {layer} from {m.pt(p)}; threshold {thr:.1f} (levels dark {lo:.0f} / light {hi:.0f}); "
+          f"centre brightness {centre_level:.0f}")
+    for k, kind, cc, r, rms, n, nt in results:
+        print(f"  edge {k} ({kind}): centre {m.pt(cc)}")
+        print(f"      radius {m.ln(r)}  diameter {m.ln(2 * r)}  rms {rms:.2f} px  rays {n}/{nt}")
+
+
+def cmd_rect(m, layer, p):
+    import cv2
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    half = m.L(a.len, 60)
+    thr, lo, hi = local_thr(m, img, p, half)
+    r = int(half)
+    x0, y0 = int(p[0]) - r, int(p[1]) - r
+    win = img[y0:y0 + 2 * r + 1, x0:x0 + 2 * r + 1]
+    light = float(fa.sample(img, np.array([p[0]]), np.array([p[1]]))[0]) >= thr
+    mask = ((win >= thr) if light else (win < thr)).astype(np.uint8)
+    n, lab = cv2.connectedComponents(mask, connectivity=4)
+    l0 = lab[int(p[1]) - y0, int(p[0]) - x0]
+    if l0 == 0:
+        print("rect: start point not inside a blob")
+        return
+    blob = (lab == l0)
+    ys, xs = np.nonzero(blob)
+    touches = xs.min() == 0 or ys.min() == 0 or xs.max() == blob.shape[1] - 1 or ys.max() == blob.shape[0] - 1
+    pts_px = np.c_[xs + x0, ys + y0].astype(float)
+    q = m.from_px(pts_px)
+    # sides refined with profiles across the middle half of the blob, in board axes
+    xmin, xmax, ymin, ymax = q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max()
+    cx, cy = (xmin + xmax) / 2, (ymin + ymax) / 2
+    sides = {}
+    span = 2 * half
+    for name, ang, along in (("left", 180, "y"), ("right", 0, "y"), ("top", 270, "x"), ("bottom", 90, "x")):
+        vals = []
+        lo_, hi_ = (ymin, ymax) if along == "y" else (xmin, xmax)
+        for f in np.linspace(0.3, 0.7, 7):
+            t = lo_ + f * (hi_ - lo_)
+            start = np.array([cx, t]) if along == "y" else np.array([t, cy])
+            sp = m.to_px(*start)
+            d = m.dir_px(ang)
+            s, prof = profile(img, sp, d, 0, span, a.band)
+            cr = fa.crossings(prof, thr)
+            if cr:
+                step = s[1] - s[0]
+                e = sp + d * (s[0] + cr[0][0] * step)
+                vals.append(m.from_px(e)[0 if along == "y" else 1])
+        sides[name] = (float(np.median(vals)), float(np.ptp(vals))) if vals else (float("nan"), float("nan"))
+    L, R, T, B = sides["left"][0], sides["right"][0], sides["top"][0], sides["bottom"][0]
+    area_u = blob.sum() / (m.ppu ** 2)
+    rect_area = (R - L) * (B - T)
+    deficit = max(rect_area - area_u, 0)
+    rcorner = math.sqrt(deficit / (4 - math.pi))
+    u = "px" if m.px_mode else m.b.units
+    print(f"rect on {layer} at {m.pt(p)}: {'light' if light else 'dark'} blob, threshold {thr:.1f} "
+          f"(levels {lo:.0f}/{hi:.0f}){'  WARNING: blob reaches the search window edge (use --len)' if touches else ''}")
+    for k in ("left", "right", "top", "bottom"):
+        print(f"  {k:6s} {sides[k][0]:9.3f} {u}  (spread {sides[k][1]:.3f})")
+    w, h = R - L, B - T
+    cpx = m.to_px((L + R) / 2, (T + B) / 2)
+    print(f"  centre {m.pt(cpx)}")
+    print(f"  size   {m.ln(w * m.ppu)}  x  {m.ln(h * m.ppu)}")
+    print(f"  corner radius from area deficit ~ {m.ln(rcorner * m.ppu)}")
+
+
+def cmd_edges(m, layer, p1, p2):
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    d = p2 - p1
+    L = float(np.hypot(*d))
+    d = d / L
+    thr, lo, hi = local_thr(m, img, (p1 + p2) / 2, L / 2)
+    s, prof = profile(img, p1, d, 0, L, a.band)
+    cr = fa.crossings(prof, thr)
+    step = s[1] - s[0]
+    print(f"edges on {layer} from {m.pt(p1)} to {m.pt(p2)}; threshold {thr:.1f} (levels {lo:.0f}/{hi:.0f})")
+    prev = None
+    for i, rising in cr:
+        sp = s[0] + i * step
+        e = p1 + d * sp
+        gap = f"  (+{m.ln(sp - prev)} from previous)" if prev is not None else ""
+        print(f"  {'dark->light' if rising else 'light->dark'} at {m.pt(e)}  s={m.ln(sp)}{gap}")
+        prev = sp
+
+
+def cmd_level(m, layer, p):
+    img = m.b.channel(layer, m.a.ch)
+    r = m.L(m.a.r, 5)
+    ri = int(math.ceil(r))
+    yy, xx = np.mgrid[-ri:ri + 1, -ri:ri + 1]
+    msk = xx ** 2 + yy ** 2 <= r * r
+    v = fa.sample(img, (p[0] + xx[msk]).astype(float), (p[1] + yy[msk]).astype(float))
+    v = v[np.isfinite(v)]
+    print(f"level on {layer} at {m.pt(p)} r {m.ln(r)}: mean {v.mean():.1f} median {np.median(v):.1f} "
+          f"p10 {np.percentile(v, 10):.1f} p90 {np.percentile(v, 90):.1f}")
+
+
+def cmd_fit(path):
+    """POINTS.yaml: list of {px: [x, y], nom: [x, y]} (nom in any consistent unit)."""
+    pts = fa.load_yaml(path)
+    P = np.array([q["px"] for q in pts], float)
+    N = np.array([q["nom"] for q in pts], float)
+    n = len(P)
+    # similarity px = s R nom + t
+    A = []
+    b = []
+    for (x, y), (u, v) in zip(N, P):
+        A.append([x, -y, 1, 0]); b.append(u)
+        A.append([y, x, 0, 1]); b.append(v)
+    sol, *_ = np.linalg.lstsq(np.array(A), np.array(b), rcond=None)
+    a_, b_, tx, ty = sol
+    s = math.hypot(a_, b_)
+    th = math.degrees(math.atan2(b_, a_))
+    pred = np.c_[a_ * N[:, 0] - b_ * N[:, 1] + tx, b_ * N[:, 0] + a_ * N[:, 1] + ty]
+    res = np.hypot(*(pred - P).T)
+    print(f"similarity from {n} points: scale {s:.5f} px per nominal unit, rotation {th:.4f} deg, "
+          f"nominal origin at px ({tx:.2f}, {ty:.2f})")
+    print(f"  residuals px: rms {np.sqrt(np.mean(res ** 2)):.2f}  max {res.max():.2f}  "
+          f"(worst: {', '.join(str(i) for i in np.argsort(-res)[:5])})")
+    # affine
+    Aa = np.c_[N, np.ones(n)]
+    solx, *_ = np.linalg.lstsq(Aa, P[:, 0], rcond=None)
+    soly, *_ = np.linalg.lstsq(Aa, P[:, 1], rcond=None)
+    pa = np.c_[Aa @ solx, Aa @ soly]
+    ra = np.hypot(*(pa - P).T)
+    sx = math.hypot(solx[0], soly[0])
+    sy = math.hypot(solx[1], soly[1])
+    shear = math.degrees(math.atan2(solx[1], soly[1]) + math.atan2(soly[0], solx[0]))
+    print(f"affine: scale x {sx:.5f} y {sy:.5f} (ratio {sy / sx:.5f}), axes skew {shear:.4f} deg; "
+          f"residual rms {np.sqrt(np.mean(ra ** 2)):.2f} max {ra.max():.2f}")
+    for i, (q, r) in enumerate(zip(pts, res)):
+        print(f"  [{i}] {q.get('name', '')} residual {r:.2f} px  ({(pred[i] - P[i])[0]:+.2f}, {(pred[i] - P[i])[1]:+.2f})")
+
+
+def main():
+    a = get_args()
+    if a.cmd == "fit":
+        cmd_fit(a.rest[0])
+        return
+    m = M(a)
+    layer = a.rest[0]
+    nums = [float(v) for v in a.rest[1:]]
+    if a.cmd == "edges":
+        if len(nums) != 4:
+            fa.die("edges needs X1 Y1 X2 Y2")
+        cmd_edges(m, layer, m.to_px(nums[0], nums[1]), m.to_px(nums[2], nums[3]))
+        return
+    pts = [tuple(float(v) for v in s.split(",")) for s in a.at]
+    if len(nums) == 2:
+        pts.insert(0, (nums[0], nums[1]))
+    if not pts:
+        fa.die("give X Y or --at X,Y")
+    fn = {"width": cmd_width, "circle": cmd_circle, "rect": cmd_rect, "level": cmd_level}[a.cmd]
+    for x, y in pts:
+        fn(m, layer, m.to_px(x, y))
+
+
+if __name__ == "__main__":
+    main()

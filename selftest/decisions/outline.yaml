@@ -1,0 +1,10 @@
+# self-test: rounded rectangle 200 x 150 with r 20 corners
+- {id: E1, kind: line, pts: [[20, 0], [180, 0]], note: "test"}
+- {id: E2, kind: arc, c: [180, 20], r: 20, a0: 270, a1: 360, note: "top-right corner"}
+- {id: E3, kind: line, pts: [[200, 20], [200, 130]]}
+- {id: E4, kind: arc, c: [180, 130], r: 20, a0: 0, a1: 90}
+- {id: E5, kind: line, pts: [[180, 150], [20, 150]]}
+- {id: E6, kind: arc, c: [20, 130], r: 20, a0: 90, a1: 180}
+- {id: E7, kind: line, pts: [[0, 130], [0, 20]]}
+- {id: E8, kind: arc, c: [20, 20], r: 20, a0: 180, a1: 270}
+- {id: H1, kind: circle, c: [100, 75], r: 10, note: "a hole in the outline"}

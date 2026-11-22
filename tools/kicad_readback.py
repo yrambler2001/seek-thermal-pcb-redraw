@@ -1,0 +1,134 @@
+"""kicad_readback.py -- read a built board (pcbnew BOARD object) back into board-unit polygons / polylines
+for view.py's overlay and draw.py's plan-vs-board comparison. Called by kicad_build.py right after it saved the
+board (KiCad 10's standalone Python cannot LoadBoard() a board that contains text: its font code needs the
+GUI program object), so the readback is of the very BOARD object that was written to the .kicad_pcb.
+"""
+import json
+import math
+
+import pcbnew as p
+
+MAXERR = p.FromMM(0.001)
+
+
+def readback(b, idmap, ox, oy, mpu, out_path):
+    def U(v):
+        return [round((p.ToMM(v.x) - ox) / mpu, 6), round((p.ToMM(v.y) - oy) / mpu, 6)]
+
+
+    def L(n):
+        return round(p.ToMM(n) / mpu, 6)
+
+
+    def polys(ps):
+        out = []
+        for i in range(ps.OutlineCount()):
+            ch = ps.Outline(i)
+            out.append([U(ch.CPoint(j)) for j in range(ch.PointCount())])
+        return out
+
+
+    def shape_line(s):
+        """Centre line of a graphic as a polyline (+ closed flag)."""
+        k = s.GetShape()
+        if k == p.SHAPE_T_SEGMENT:
+            return [U(s.GetStart()), U(s.GetEnd())], False
+        if k in (p.SHAPE_T_ARC, p.SHAPE_T_CIRCLE):
+            c = s.GetCenter()
+            r = s.GetRadius()
+            if k == p.SHAPE_T_CIRCLE:
+                a0, sweep = 0.0, 360.0
+            else:
+                st = s.GetStart()
+                a0 = math.degrees(math.atan2(st.y - c.y, st.x - c.x))
+                sweep = s.GetArcAngle().AsDegrees()
+                mid = s.GetArcMid()
+                # make the sweep direction pass through the mid point
+                am = math.degrees(math.atan2(mid.y - c.y, mid.x - c.x))
+                if (am - a0) % 360 > 180 and sweep > 0:
+                    sweep = -sweep
+                elif (am - a0) % 360 < 180 and sweep < 0:
+                    sweep = -sweep
+            n = max(8, int(abs(sweep) / 3))
+            pts = []
+            for i in range(n + 1):
+                a = math.radians(a0 + sweep * i / n)
+                pts.append([round((p.ToMM(c.x) + p.ToMM(r) * math.cos(a) - ox) / mpu, 6),
+                            round((p.ToMM(c.y) + p.ToMM(r) * math.sin(a) - oy) / mpu, 6)])
+            return pts, k == p.SHAPE_T_CIRCLE
+        if k == p.SHAPE_T_RECTANGLE:
+            a, e = s.GetStart(), s.GetEnd()
+            return [U(a), U(p.VECTOR2I(e.x, a.y)), U(e), U(p.VECTOR2I(a.x, e.y))], True
+        if k == p.SHAPE_T_POLY:
+            ps = s.GetPolyShape()
+            return (polys(ps)[0] if ps.OutlineCount() else []), True
+        return [], False
+
+
+    items = []
+    for fp in b.GetFootprints():
+        ref = fp.GetReference()
+        for pad in fp.Pads():
+            lays = [p.LSET.Name(l) for l in pad.GetLayerSet().Seq()]
+            cu = [l for l in pad.GetLayerSet().Seq() if p.IsCopperLayer(l)]
+            ps = p.SHAPE_POLY_SET()
+            if cu:
+                pad.TransformShapeToPolygon(ps, cu[0], 0, MAXERR, p.ERROR_INSIDE)
+            d = pad.GetDrillSize()
+            items.append({"kind": "pad", "ref": ref, "pad": pad.GetNumber(), "net": pad.GetNetname(),
+                          "at": U(pad.GetPosition()), "layers": lays, "polys": polys(ps),
+                          "angle": pad.GetOrientationDegrees(),
+                          "drill": [L(d.x), L(d.y)] if d.x > 0 else None,
+                          "attrib": {p.PAD_ATTRIB_SMD: "smd", p.PAD_ATTRIB_PTH: "pth", p.PAD_ATTRIB_NPTH: "npth",
+                                     p.PAD_ATTRIB_CONN: "conn"}.get(pad.GetAttribute(), "?")})
+        for g in fp.GraphicalItems():
+            if isinstance(g, p.PCB_SHAPE):
+                pts, closed = shape_line(g)
+                ln = p.LSET.Name(g.GetLayer())
+                items.append({"kind": "court" if "CrtYd" in ln else "graphic", "layer": ln, "ref": ref,
+                              "poly": pts, "closed": closed})
+        items.append({"kind": "footprint", "ref": ref, "at": U(fp.GetPosition()), "rot": fp.GetOrientationDegrees(),
+                      "side": "bottom" if fp.IsFlipped() else "top", "fp": fp.GetFPID().GetLibItemName().wx_str()})
+
+    for t in b.GetTracks():
+        tid = idmap.get(t.m_Uuid.AsString(), "")
+        if t.Type() == p.PCB_VIA_T:
+            via = p.Cast_to_PCB_VIA(t) if hasattr(p, "Cast_to_PCB_VIA") else t
+            top, bot = via.TopLayer(), via.BottomLayer()
+            lays = [p.LSET.Name(l) for l in p.LSET.AllCuMask(b.GetCopperLayerCount()).Seq()
+                    if via.IsOnLayer(l)]
+            items.append({"kind": "via", "id": tid, "at": U(via.GetPosition()), "dia": L(via.GetWidth(top)),
+                          "drill": L(via.GetDrillValue()), "net": via.GetNetname(), "layers": lays,
+                          "span": [p.LSET.Name(top), p.LSET.Name(bot)]})
+        else:
+            ps = p.SHAPE_POLY_SET()
+            t.TransformShapeToPolygon(ps, t.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+            items.append({"kind": "track", "id": tid, "layer": p.LSET.Name(t.GetLayer()), "net": t.GetNetname(),
+                          "a": U(t.GetStart()), "b": U(t.GetEnd()), "w": L(t.GetWidth()), "poly": polys(ps)[0]})
+
+    for z in b.Zones():
+        zid = idmap.get(z.m_Uuid.AsString(), "")
+        for l in z.GetLayerSet().Seq():
+            ln = p.LSET.Name(l)
+            filled = []
+            if not z.GetIsRuleArea() and z.HasFilledPolysForLayer(l):
+                fp_ = z.GetFilledPolysList(l)
+                filled = polys(fp_)
+            items.append({"kind": "zone", "id": zid, "layer": ln, "net": z.GetNetname(),
+                          "outline": polys(z.Outline())[0], "filled": filled, "rule_area": z.GetIsRuleArea()})
+
+    for d in b.GetDrawings():
+        gid = idmap.get(d.m_Uuid.AsString(), "")
+        ln = p.LSET.Name(d.GetLayer())
+        if isinstance(d, p.PCB_SHAPE):
+            pts, closed = shape_line(d)
+            items.append({"kind": "edge" if ln == "Edge.Cuts" else "graphic", "id": gid, "layer": ln,
+                          "poly": pts, "closed": closed, "w": L(d.GetWidth())})
+        elif isinstance(d, p.PCB_TEXT):
+            ps = p.SHAPE_POLY_SET()
+            d.TransformShapeToPolygon(ps, d.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+            for poly in polys(ps):
+                items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True})
+
+    json.dump({"units_per_mm": 1 / mpu, "items": items}, open(out_path, "w", encoding="utf-8"))
+    return len(items)

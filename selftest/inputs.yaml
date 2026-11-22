@@ -1,0 +1,30 @@
+# Board A inputs (read-only photos). Not design decisions.
+# Paths are relative to this folder. All photos are 5632 x 6272 px and pre-aligned to A_1Top.
+# `mirror: true` = the file is as seen from the bottom and is mirrored on loading (KiCad draws in top view).
+# Stack order (top to bottom) as proposed earlier and not contradicted by the user; inner layers were ground
+# from the bottom (5 = first internal layer reached from the bottom).
+layers:
+  F.Cu:    {file: ../../aligned_canon-v2-repaired-preview/A/top/A_4TopNoMask_top.jpg, copper: light}
+  In1.Cu:  {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_8BottomMinus4Internal_bottom_flipped.jpg, copper: light}
+  In2.Cu:  {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_7BottomMinus3Internal_bottom_flipped.jpg, copper: see-through dielectric, read by brightness}
+  In3.Cu:  {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_6BottomMinus2Internal_bottom_flipped.jpg, copper: light}
+  In4.Cu:  {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_5BottomMinus1Internal_bottom_flipped.jpg, copper: light}
+  B.Cu:    {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_3BottomNoMask_bottom_flipped.jpg, copper: light}
+  F.Mask:  {file: ../../aligned_canon-v2-repaired-preview/A/top/A_1Top_top.jpg, copper: mask + silk photo}
+  B.Mask:  {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_2Bottom_bottom_flipped.jpg, copper: mask + silk photo}
+  # the user's own notes: designators, values, pin-1 marks drawn in red
+  F.Notes: {file: "../../A_1Top_top copy.jpg"}
+  B.Notes: {file: "../../A_2Bottom_bottom copy.jpg", mirror: true}
+# Photo layer used for each KiCad layer when nothing else is said.
+kicad_layer_photo:
+  F.Cu: F.Cu
+  In1.Cu: In1.Cu
+  In2.Cu: In2.Cu
+  In3.Cu: In3.Cu
+  In4.Cu: In4.Cu
+  B.Cu: B.Cu
+  F.Mask: F.Mask
+  F.SilkS: F.Mask
+  B.Mask: B.Mask
+  B.SilkS: B.Mask
+  Edge.Cuts: F.Cu

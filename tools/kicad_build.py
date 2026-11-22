@@ -1,0 +1,252 @@
+"""kicad_build.py PLAN.json OUT.kicad_pcb IDMAP.json READBACK.json -- run with KiCad's own Python (has pcbnew).
+
+Builds the board exactly as the plan says (the plan is written by draw.py from the decision files; all
+values in mm, KiCad page coordinates). No geometry is changed here. Prints a line for anything it cannot draw.
+After saving, the same BOARD object is read back into READBACK.json (board units) by kicad_readback.py.
+"""
+import json
+import math
+import os
+import sys
+
+import pcbnew as p
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kicad_readback  # noqa: E402
+
+plan = json.load(open(sys.argv[1], encoding="utf-8"))
+out_path = sys.argv[2]
+idmap_path = sys.argv[3]
+readback_path = sys.argv[4]
+
+b = p.BOARD()
+B = plan["board"]
+b.SetCopperLayerCount(int(B["copper_layers"]))
+ds = b.GetDesignSettings()
+ds.SetBoardThickness(p.FromMM(B["thickness_mm"]))
+org = p.VECTOR2I(p.FromMM(B["origin_mm"][0]), p.FromMM(B["origin_mm"][1]))
+ds.SetAuxOrigin(org)
+ds.SetGridOrigin(org)
+idmap = {}
+errors = []
+
+
+def V(xy):
+    return p.VECTOR2I(p.FromMM(xy[0]), p.FromMM(xy[1]))
+
+
+def layer_id(name):
+    """Canonical short layer name (F.Cu, In1.Cu, F.SilkS, F.CrtYd, User.1 ...) -> pcbnew layer id."""
+    lid = getattr(p, name.replace(".", "_"), None)
+    if lid is None:
+        lid = b.GetLayerID(name)
+    if lid is None or lid < 0:
+        errors.append(f"unknown layer {name}")
+        return p.UNDEFINED_LAYER
+    return lid
+
+
+nets = {}
+for name in plan["nets"]:
+    ni = p.NETINFO_ITEM(b, name)
+    b.Add(ni)
+    nets[name] = ni
+
+
+def shape(owner, g, layer):
+    """PCB_SHAPE from a plan graphic (coordinates already in the owner's frame)."""
+    s = p.PCB_SHAPE(owner)
+    k = g["kind"]
+    if k == "line":
+        s.SetShape(p.SHAPE_T_SEGMENT)
+        s.SetStart(V(g["a"]))
+        s.SetEnd(V(g["b"]))
+    elif k == "arc":
+        s.SetShape(p.SHAPE_T_ARC)
+        s.SetArcGeometry(V(g["start"]), V(g["mid"]), V(g["end"]))
+    elif k == "circle":
+        s.SetShape(p.SHAPE_T_CIRCLE)
+        s.SetCenter(V(g["c"]))
+        s.SetEnd(V((g["c"][0] + g["r"], g["c"][1])))
+    elif k == "rect":
+        s.SetShape(p.SHAPE_T_RECTANGLE)
+        s.SetStart(V(g["a"]))
+        s.SetEnd(V(g["b"]))
+    elif k == "poly":
+        s.SetShape(p.SHAPE_T_POLY)
+        vv = p.VECTOR_VECTOR2I()
+        for q in g["pts"]:
+            vv.append(V(q))
+        s.SetPolyPoints(vv)
+    else:
+        errors.append(f"unknown graphic kind {k}")
+    s.SetLayer(layer_id(layer))
+    s.SetWidth(p.FromMM(g.get("w", 0)))
+    if g.get("fill"):
+        s.SetFilled(True)
+    return s
+
+
+# ---- outline and board graphics --------------------------------------------------
+for g in plan["outline"] + plan["graphics"]:
+    if g["kind"] == "text":
+        t = p.PCB_TEXT(b)
+        t.SetText(g["text"])
+        t.SetLayer(layer_id(g["layer"]))
+        t.SetPosition(V(g["at"]))
+        t.SetTextSize(p.VECTOR2I(p.FromMM(g["size"][0]), p.FromMM(g["size"][1])))
+        t.SetTextThickness(p.FromMM(g["thick"]))
+        t.SetTextAngleDegrees(g.get("rot", 0))
+        t.SetMirrored(bool(g.get("mirror")))
+        b.Add(t)
+        idmap[t.m_Uuid.AsString()] = g["id"]
+        continue
+    s = shape(b, g, g["layer"])
+    b.Add(s)
+    idmap[s.m_Uuid.AsString()] = g["id"]
+
+# ---- footprints ---------------------------------------------------------------------
+SH = {"rect": p.PAD_SHAPE_RECTANGLE, "roundrect": p.PAD_SHAPE_ROUNDRECT, "circle": p.PAD_SHAPE_CIRCLE,
+      "oval": p.PAD_SHAPE_OVAL, "custom": p.PAD_SHAPE_CUSTOM}
+AT = {"smd": p.PAD_ATTRIB_SMD, "pth": p.PAD_ATTRIB_PTH, "npth": p.PAD_ATTRIB_NPTH, "conn": p.PAD_ATTRIB_CONN}
+ZC = {"solid": p.ZONE_CONNECTION_FULL, "thermal": p.ZONE_CONNECTION_THERMAL, "none": p.ZONE_CONNECTION_NONE,
+      "inherit": p.ZONE_CONNECTION_INHERITED}
+
+for f in plan["footprints"]:
+    fp = p.FOOTPRINT(b)
+    fp.SetPosition(p.VECTOR2I(0, 0))
+    fp.SetFPID(p.LIB_ID(plan["fp_lib"], f["fp"]))
+    fp.SetReference(f["ref"])
+    fp.SetValue(f.get("value", ""))
+    fp.SetAttributes(p.FP_SMD if f["type"] == "smd" else (p.FP_THROUGH_HOLE if f["type"] == "tht" else 0))
+    fp.Reference().SetLayer(p.F_Fab)
+    fp.Reference().SetPosition(p.VECTOR2I(0, 0))
+    fp.Reference().SetTextSize(p.VECTOR2I(p.FromMM(0.3), p.FromMM(0.3)))
+    fp.Reference().SetTextThickness(p.FromMM(0.05))
+    fp.Value().SetLayer(p.F_Fab)
+    fp.Value().SetVisible(False)
+    for pd in f["pads"]:
+        pad = p.PAD(fp)
+        pad.SetNumber(str(pd["num"]))
+        pad.SetAttribute(AT[pd["attrib"]])
+        pad.SetShape(p.F_Cu, SH[pd["shape"]])
+        pad.SetSize(p.F_Cu, V(pd["size"]))
+        if pd["shape"] == "roundrect":
+            pad.SetRoundRectRadiusRatio(p.F_Cu, pd["rr_ratio"])
+        if pd.get("drill"):
+            pad.SetDrillSize(V(pd["drill"]))
+            if abs(pd["drill"][0] - pd["drill"][1]) > 1e-9:
+                pad.SetDrillShape(p.PAD_DRILL_SHAPE_OBLONG)
+        if pd["shape"] == "custom":
+            pad.SetAnchorPadShape(p.F_Cu, p.PAD_SHAPE_CIRCLE)
+            vv = p.VECTOR_VECTOR2I()
+            for q in pd["pts"]:
+                vv.append(V(q))
+            pad.AddPrimitivePoly(p.F_Cu, vv, 0, True)
+        ls = p.LSET()
+        for ln in pd["layers"]:
+            ls.AddLayer(layer_id(ln))
+        pad.SetLayerSet(ls)
+        pad.SetPosition(V(pd["at"]))
+        pad.SetOrientationDegrees(pd.get("rot", 0))
+        if pd.get("mask") is not None:
+            pad.SetLocalSolderMaskMargin(p.FromMM(pd["mask"]))
+        if pd.get("zone"):
+            pad.SetLocalZoneConnection(ZC[pd["zone"]])
+        fp.Add(pad)
+    for g in f["graphics"]:
+        if g["kind"] == "text":
+            t = p.PCB_TEXT(fp)
+            t.SetText(g["text"])
+            t.SetLayer(layer_id(g["layer"]))
+            t.SetPosition(V(g["at"]))
+            t.SetTextSize(p.VECTOR2I(p.FromMM(g["size"][0]), p.FromMM(g["size"][1])))
+            t.SetTextThickness(p.FromMM(g["thick"]))
+            fp.Add(t)
+            continue
+        fp.Add(shape(fp, g, g["layer"]))
+    b.Add(fp)
+    if f["side"] == "bottom":
+        fp.Flip(fp.GetPosition(), p.FLIP_DIRECTION_LEFT_RIGHT)
+    fp.SetPosition(V(f["at"]))
+    fp.SetOrientationDegrees(f["rot"])
+    for pad in fp.Pads():
+        nn = f["pad_nets"].get(pad.GetNumber())
+        if nn:
+            pad.SetNet(nets[nn])
+    idmap[fp.m_Uuid.AsString()] = f["ref"]
+
+# ---- tracks and vias ------------------------------------------------------------------
+for t in plan["tracks"]:
+    tr = p.PCB_TRACK(b)
+    tr.SetStart(V(t["a"]))
+    tr.SetEnd(V(t["b"]))
+    tr.SetWidth(p.FromMM(t["w"]))
+    tr.SetLayer(layer_id(t["layer"]))
+    tr.SetNet(nets[t["net"]])
+    b.Add(tr)
+    idmap[tr.m_Uuid.AsString()] = t["id"]
+
+VT = {"through": p.VIATYPE_THROUGH, "blind": p.VIATYPE_BLIND, "buried": p.VIATYPE_BURIED, "micro": p.VIATYPE_MICROVIA}
+for v in plan["vias"]:
+    via = p.PCB_VIA(b)
+    via.SetViaType(VT[v["type"]])
+    via.SetPosition(V(v["at"]))
+    via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))
+    via.SetWidth(p.FromMM(v["dia"]))
+    via.SetDrill(p.FromMM(v["drill"]))
+    via.SetNet(nets[v["net"]])
+    b.Add(via)
+    idmap[via.m_Uuid.AsString()] = v["id"]
+
+# ---- zones ------------------------------------------------------------------------------
+for z in plan["zones"]:
+    zn = p.ZONE(b)
+    ls = p.LSET()
+    for ln in z["layers"]:
+        ls.AddLayer(layer_id(ln))
+    zn.SetLayerSet(ls)
+    zn.Outline().NewOutline()
+    for q in z["pts"]:
+        zn.AppendCorner(V(q), -1)
+    if z.get("name"):
+        zn.SetZoneName(z["name"])
+    if z.get("keepout"):
+        ko = set(z["keepout"])
+        zn.SetIsRuleArea(True)
+        zn.SetDoNotAllowTracks("tracks" in ko)
+        zn.SetDoNotAllowVias("vias" in ko)
+        zn.SetDoNotAllowPads("pads" in ko)
+        zn.SetDoNotAllowZoneFills("copper" in ko)
+        zn.SetDoNotAllowFootprints("footprints" in ko)
+    else:
+        if z.get("net"):
+            zn.SetNet(nets[z["net"]])
+        zn.SetAssignedPriority(int(z.get("priority", 0)))
+        if z.get("clearance") is not None:
+            zn.SetLocalClearance(p.FromMM(z["clearance"]))
+        if z.get("min_width") is not None:
+            zn.SetMinThickness(p.FromMM(z["min_width"]))
+        zn.SetPadConnection(ZC[z.get("connect", "solid")])
+        if z.get("thermal_gap") is not None:
+            zn.SetThermalReliefGap(p.FromMM(z["thermal_gap"]))
+        if z.get("thermal_spoke") is not None:
+            zn.SetThermalReliefSpokeWidth(p.FromMM(z["thermal_spoke"]))
+        zn.SetIslandRemovalMode({"always": p.ISLAND_REMOVAL_MODE_ALWAYS, "never": p.ISLAND_REMOVAL_MODE_NEVER}
+                                [z.get("island", "always")])
+    b.Add(zn)
+    idmap[zn.m_Uuid.AsString()] = z["id"]
+
+if plan["zones"] and plan.get("fill_zones", True):
+    filler = p.ZONE_FILLER(b)
+    filler.Fill(b.Zones())
+
+p.SaveBoard(out_path, b)
+json.dump(idmap, open(idmap_path, "w", encoding="utf-8"), indent=0)
+o = B["origin_mm"]
+n_rb = kicad_readback.readback(b, idmap, o[0], o[1], plan["mm_per_unit"], readback_path)
+print(f"readback: {n_rb} items")
+for e in errors:
+    print("BUILD:", e)
+print(f"built {out_path}: {len(plan['footprints'])} footprints, {len(plan['tracks'])} track segments, "
+      f"{len(plan['vias'])} vias, {len(plan['zones'])} zones, {len(plan['outline'])} outline items")

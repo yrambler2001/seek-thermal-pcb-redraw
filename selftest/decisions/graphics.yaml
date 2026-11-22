@@ -1,0 +1,2 @@
+- {id: S1, layer: F.SilkS, kind: text, text: "TEST", at: [150, 130], size: [30, 30], thick: 5}
+- {id: S2, layer: F.SilkS, kind: line, pts: [[120, 120], [190, 120]], w: 5}

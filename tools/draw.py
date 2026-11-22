@@ -1,0 +1,311 @@
+"""draw.py BOARD [--drc] -- turn the decision files into the KiCad project, exactly as written.
+
+  1. load and check the decision files (tools/decisions.py) -> problems are listed, never fixed
+  2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml)
+  3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py)
+  4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
+     and every pad / track end / via is compared with the plan (any difference is reported)
+  5. --drc: kicad-cli DRC on the board, summarised (report in work/<B>/drc.json)
+Exit code 0 even with problems: they are reported for the agent to decide.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+import decisions
+import fa
+
+KICAD_BIN = Path(r"C:\Program Files\KiCad\10.0\bin")
+KPY = KICAD_BIN / "python.exe"
+KCLI = KICAD_BIN / "kicad-cli.exe"
+TOOLS = Path(__file__).resolve().parent
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("board")
+    ap.add_argument("--drc", action="store_true")
+    ap.add_argument("--no-fill", action="store_true", help="do not fill zones while building")
+    a = ap.parse_args()
+    D = decisions.Design(a.board)
+    b = D.b
+    mpu = b.mm_per_unit
+    BD = D.board
+    if not BD:
+        fa.die("decisions/board.yaml is missing")
+    org = [D.L(v) for v in BD["kicad_origin"]]
+
+    def mm(v):
+        return D.L(v) * mpu
+
+    def P(xy):  # board units -> KiCad page mm
+        return [(org[0] + xy[0]) * mpu, (org[1] + xy[1]) * mpu]
+
+    def Pl(xy):  # footprint-local units -> mm (no origin)
+        return [xy[0] * mpu, xy[1] * mpu]
+
+    def graphic_plan(g, conv, where):
+        k = g["kind"]
+        w = mm(g.get("w", 0))
+        out = {"id": g.get("id", ""), "layer": g["layer"], "kind": k, "w": w}
+        if k == "line":
+            pts = [D.pt(q, where) for q in g.get("pts", [])]
+            segs = []
+            for i in range(len(pts) - 1):
+                segs.append(dict(out, id=f"{out['id']}/{i + 1}" if len(pts) > 2 else out["id"],
+                                 a=conv(pts[i]), b=conv(pts[i + 1])))
+            if len(pts) < 2:
+                D.problems.append(f"{where}: a line needs at least 2 points")
+            return segs
+        if k in ("arc", "circle"):
+            c = D.pt(g["c"], where)
+            r = D.L(g["r"])
+            if k == "circle":
+                return [dict(out, c=conv(c), r=r * mpu, fill=bool(g.get("fill")))]
+            a0, a1 = math.radians(float(g["a0"])), math.radians(float(g["a1"]))
+            am = (a0 + a1) / 2
+            f = lambda a: conv((c[0] + r * math.cos(a), c[1] + r * math.sin(a)))
+            return [dict(out, start=f(a0), mid=f(am), end=f(a1))]
+        if k == "rect":
+            pts = [D.pt(q, where) for q in g["pts"]]
+            return [dict(out, a=conv(pts[0]), b=conv(pts[1]), fill=bool(g.get("fill")))]
+        if k == "poly":
+            return [dict(out, pts=[conv(D.pt(q, where)) for q in g["pts"]], fill=bool(g.get("fill", True)))]
+        if k == "text":
+            sz = g.get("size", [40, 40])
+            return [dict(out, text=str(g["text"]), at=conv(D.pt(g["at"], where)), size=[mm(sz[0]), mm(sz[1])],
+                         thick=mm(g.get("thick", 6)), rot=float(g.get("rot", 0)), mirror=bool(g.get("mirror")))]
+        D.problems.append(f"{where}: unknown kind {k!r}")
+        return []
+
+    plan = {"board": {"copper_layers": int(BD.get("copper_layers", 6)), "thickness_mm": mm(BD["thickness"]),
+                      "origin_mm": P((0, 0))},
+            "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
+            "vias": [], "zones": [], "fill_zones": not a.no_fill}
+    plan["nets"] = [n["net"] for n in D.nets]
+    for e in D.outline:
+        e = dict(e, layer="Edge.Cuts", w=e.get("w", BD.get("outline_width", 2)))
+        plan["outline"] += graphic_plan(e, P, e["_where"])
+    for e in D.graphics:
+        plan["graphics"] += graphic_plan(e, P, e["_where"])
+
+    # footprints
+    for pt in D.parts:
+        fp = D.footprints.get(pt.get("fp"))
+        if fp is None:
+            continue
+        pads = []
+        for pd in fp["pads"]:
+            where = f"{fp['name']} pad {pd.get('num')}"
+            size = [D.L(pd["size"][0]), D.L(pd["size"][1])] if isinstance(pd["size"], list) else [D.L(pd["size"])] * 2
+            drill = None
+            if pd.get("drill") is not None:
+                dr = pd["drill"]
+                drill = [mm(dr[0]), mm(dr[1])] if isinstance(dr, list) else [mm(dr), mm(dr)]
+            if fp["type"] == "smd" and drill is None:
+                attrib = "smd"
+                layers = pd.get("layers") or ["F.Cu", "F.Mask", "F.Paste"]
+            elif drill is not None and pd.get("plated", True):
+                attrib = "pth"
+                layers = pd.get("layers") or ["*.Cu", "F.Mask", "B.Mask"]
+            elif drill is not None:
+                attrib = "npth"
+                layers = pd.get("layers") or ["*.Cu", "F.Mask", "B.Mask"]
+            else:
+                attrib = "smd"
+                layers = pd.get("layers") or ["F.Cu", "F.Mask", "F.Paste"]
+            if "*.Cu" in layers:  # all copper layers (6-layer board)
+                layers = [l for l in layers if l != "*.Cu"] + decisions.COPPER
+            q = {"num": str(pd["num"]), "shape": pd["shape"], "at": Pl(D.pt(pd["at"], where)),
+                 "size": [size[0] * mpu, size[1] * mpu], "rot": float(pd.get("rot", 0)), "attrib": attrib,
+                 "layers": layers, "drill": drill}
+            if pd["shape"] == "roundrect":
+                q["rr_ratio"] = D.L(pd["r"]) / min(size)
+                if q["rr_ratio"] > 0.5 + 1e-9:
+                    D.problems.append(f"{where}: corner radius larger than half the pad")
+            if pd["shape"] == "custom":
+                q["pts"] = [Pl(D.pt(v, where)) for v in pd.get("pts", [])]
+            if pd.get("mask") is not None:
+                q["mask"] = mm(pd["mask"])
+            if pd.get("zone"):
+                q["zone"] = pd["zone"]
+            pads.append(q)
+        gr = []
+        for g in fp.get("graphics", []) or []:
+            gr += graphic_plan(g, Pl, f"{fp['name']} graphic")
+        pad_nets = {}
+        for pk, net in D.pad_net.items():
+            r, n = pk.split(".", 1)
+            if r == pt["ref"]:
+                pad_nets[n] = net
+        plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
+                                   "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
+                                   "pads": pads, "graphics": gr, "pad_nets": pad_nets})
+    for t in D.tracks:
+        pts = t["_pts"]
+        for i in range(len(pts) - 1):
+            plan["tracks"].append({"id": f"{t['id']}/{i + 1}", "layer": t["layer"], "net": t["net"],
+                                   "w": mm(t["w"]), "a": P(pts[i]), "b": P(pts[i + 1])})
+    for v in D.vias:
+        span = v.get("span", ["F.Cu", "B.Cu"])
+        typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
+        plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
+                             "dia": mm(v["dia"]), "span": span, "type": typ, "net": v["net"]})
+    for z in D.zones:
+        layers = z.get("layers") or [z["layer"]]
+        q = {"id": z["id"], "layers": layers, "pts": [P(D.pt(v, z["_where"])) for v in z["pts"]],
+             "net": z.get("net"), "priority": z.get("priority", 0), "connect": z.get("connect", "solid"),
+             "keepout": z.get("keepout"), "island": z.get("island", "always"), "name": z.get("name")}
+        for k in ("clearance", "min_width", "thermal_gap", "thermal_spoke"):
+            if z.get(k) is not None:
+                q[k] = mm(z[k])
+        plan["zones"].append(q)
+
+    work = fa.ROOT / "work" / a.board
+    out = fa.ROOT / "out" / a.board
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
+    write_project(out / f"{a.board}.kicad_pro", BD, mm)
+
+    # report decision problems before building
+    print(f"decision files: {len(D.parts)} parts, {len(D.footprints)} footprints, {len(D.nets)} nets, "
+          f"{len(D.tracks)} tracks, {len(D.vias)} vias, {len(D.zones)} zones, {len(D.outline)} outline items, "
+          f"{len(D.graphics)} graphics")
+    for msg in D.problems:
+        print("PROBLEM:", msg)
+    for msg in D.info:
+        print("NOTE:", msg)
+
+    pcb = out / f"{a.board}.kicad_pcb"
+    r = subprocess.run([str(KPY), str(TOOLS / "kicad_build.py"), str(work / "plan.json"), str(pcb),
+                        str(work / "idmap.json"), str(work / "readback.json")], capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode:
+        print(r.stderr)
+        fa.die("KiCad build / readback failed")
+    compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
+    if a.drc:
+        drc(pcb, work)
+
+
+def compare(D, rb):
+    """Every pad / via / track end in the board must be where the decision files put it."""
+    tol = 1e-4  # board units
+    worst = 0.0
+    bad = []
+    got = {}
+    for it in rb["items"]:
+        if it["kind"] == "pad":
+            got.setdefault(f"{it['ref']}.{it['pad']}", []).append(it)
+    for key, poss in D.pad_index.items():
+        items = got.get(key, [])
+        if not items:  # KiCad keeps no number on NPTH pads: compare with the part's unnumbered pads
+            items = [it for it in got.get(key.split(".", 1)[0] + ".", []) if it["attrib"] == "npth"]
+        if len(items) != len(poss):
+            bad.append(f"pad {key}: {len(poss)} in decisions, {len(items)} in the board")
+            continue
+        for pos in poss:
+            d = min(math.hypot(pos[0] - it["at"][0], pos[1] - it["at"][1]) for it in items)
+            worst = max(worst, d)
+            if d > tol:
+                bad.append(f"pad {key}: board position differs by {d:.4f} {D.b.units}")
+        want_net = D.pad_net.get(key, "")
+        for it in items:
+            if it["net"] != want_net:
+                bad.append(f"pad {key}: net in board {it['net']!r}, decisions {want_net!r}")
+    vias = {it["id"]: it for it in rb["items"] if it["kind"] == "via"}
+    for v in D.vias:
+        it = vias.get(v["id"])
+        if not it:
+            bad.append(f"via {v['id']} missing in the board")
+            continue
+        at = D.pt(v["at"], v["_where"])
+        d = math.hypot(at[0] - it["at"][0], at[1] - it["at"][1])
+        worst = max(worst, d)
+        if d > tol:
+            bad.append(f"via {v['id']}: position differs by {d:.4f}")
+    segs = {it["id"]: it for it in rb["items"] if it["kind"] == "track"}
+    for t in D.tracks:
+        for i in range(len(t["_pts"]) - 1):
+            it = segs.get(f"{t['id']}/{i + 1}")
+            if not it:
+                bad.append(f"track {t['id']} segment {i + 1} missing in the board")
+                continue
+            for want, have in ((t["_pts"][i], it["a"]), (t["_pts"][i + 1], it["b"])):
+                d = math.hypot(want[0] - have[0], want[1] - have[1])
+                worst = max(worst, d)
+                if d > tol:
+                    bad.append(f"track {t['id']}/{i + 1}: end differs by {d:.4f}")
+    print(f"readback check: {len(bad)} differences (largest position difference {worst:.6f} {D.b.units})")
+    for m in bad:
+        print("READBACK:", m)
+
+
+def drc(pcb, work):
+    rep = work / "drc.json"
+    r = subprocess.run([str(KCLI), "pcb", "drc", "--format", "json", "--units", "mm", "--severity-all",
+                        "--refill-zones", "-o", str(rep), str(pcb)], capture_output=True, text=True)
+    if not rep.exists():
+        print(r.stdout, r.stderr)
+        return
+    d = json.loads(rep.read_text(encoding="utf-8"))
+    c = Counter()
+    for v in d.get("violations", []):
+        c[(v["severity"], v["type"])] += 1
+    print(f"DRC: {sum(c.values())} violations, {len(d.get('unconnected_items', []))} unconnected")
+    for (sev, typ), n in sorted(c.items()):
+        print(f"  {sev:8s} {typ:30s} {n}")
+
+
+def write_project(path, BD, mm):
+    R = BD.get("rules", {})
+    NC = BD.get("netclass_default", {})
+
+    def g(dct, k, default):
+        return mm(dct[k]) if k in dct else default
+
+    proj = {
+        "board": {"design_settings": {
+            "defaults": {"board_outline_line_width": g(BD, "outline_width", 0.05)},
+            "rules": {
+                "min_clearance": g(R, "clearance", 0.127),
+                "min_track_width": g(R, "min_track", 0.1016),
+                "min_via_diameter": g(R, "min_via_dia", 0.4064),
+                "min_through_hole_diameter": g(R, "min_hole", 0.2032),
+                "min_via_annular_width": g(R, "min_annular", 0.1016),
+                "min_copper_edge_clearance": g(R, "edge_clearance", 0.2),
+                "min_hole_to_hole": g(R, "hole_to_hole", 0.25),
+                "min_hole_clearance": g(R, "hole_clearance", 0.127),
+                "min_silk_clearance": g(R, "silk_clearance", 0.0),
+                "solder_mask_to_copper_clearance": g(R, "mask_to_copper", 0.0),
+                "allow_blind_buried_vias": bool(R.get("blind_buried", False)),
+                "allow_microvias": bool(R.get("microvias", False)),
+                "max_error": 0.001,
+            },
+            "teardrop_options": [{"td_onpthpad": bool(BD.get("teardrops")), "td_onsmdpad": bool(BD.get("teardrops")),
+                                  "td_onvia": bool(BD.get("teardrops")), "td_ontrackend": False,
+                                  "td_onroundshapesonly": False}],
+        }},
+        "meta": {"filename": path.name, "version": 1},
+        "net_settings": {"classes": [{
+            "name": "Default", "priority": 2147483647,
+            "clearance": g(NC, "clearance", 0.127), "track_width": g(NC, "track", 0.1016),
+            "via_diameter": g(NC, "via_dia", 0.4064), "via_drill": g(NC, "via_drill", 0.2032),
+            "microvia_diameter": g(NC, "via_dia", 0.4064), "microvia_drill": g(NC, "via_drill", 0.2032),
+            "diff_pair_gap": 0.127, "diff_pair_via_gap": 0.127, "diff_pair_width": 0.1016,
+            "wire_width": 6, "bus_width": 12, "line_style": 0,
+            "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}],
+            "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []},
+    }
+    path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

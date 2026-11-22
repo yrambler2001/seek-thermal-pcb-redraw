@@ -1,0 +1,9 @@
+name: T0402
+type: smd
+note: "self-test 2-pad footprint, pad 1 at -x"
+pads:
+  - {num: 1, shape: roundrect, at: [-20, 0], size: [20, 24], r: 3}
+  - {num: 2, shape: rect, at: [20, 0], size: [20, 24]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-35, -17], [35, 17]], w: 2}
+  - {layer: F.SilkS, kind: line, pts: [[-35, -20], [-25, -20]], w: 5}

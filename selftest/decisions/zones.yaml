@@ -1,0 +1,1 @@
+- {id: Z1, layer: In1.Cu, net: GND, pts: [[10, 10], [190, 10], [190, 140], [10, 140]], clearance: 5, min_width: 4, connect: solid, note: "test plane"}

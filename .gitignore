@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+out/
+work/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.kicad_prl
+*-backups/
+fp-info-cache

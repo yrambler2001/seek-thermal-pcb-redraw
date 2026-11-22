@@ -1,0 +1,17 @@
+# Board-level decisions for A (units: see frame.yaml -> mil).
+kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
+copper_layers: 6
+thickness: 1.2mm             # user
+outline_width: 2             # Edge.Cuts line width (drawing only)
+teardrops: true              # user
+rules:
+  clearance: 5               # user approved 5 mil
+  min_track: 4               # hypothesis 4/8 mil tracks; to be confirmed by measuring
+  min_via_dia: 16            # hypothesis 8/16 mil vias; to be confirmed
+  min_hole: 8
+  min_annular: 4
+  edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
+  hole_to_hole: 8            # PROVISIONAL
+  hole_clearance: 5
+netclass_default: {clearance: 5, track: 4, via_dia: 16, via_drill: 8}
+note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."
