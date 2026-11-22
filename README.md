@@ -207,6 +207,28 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
+## Compaction checkpoints (user, 2026-11-22)
+
+At each checkpoint the agent stops and asks the user to run a manual context compaction, then waits. It does
+not start the next piece of work until the user says the compaction is done, or says to continue without one.
+Before asking, the agent:
+- commits everything, with the README current: decisions, measurements, status, open questions, next steps;
+- writes a one-line **"Resume here"** entry under Next steps;
+- updates the memory note.
+
+| # | Checkpoint |
+|---|---|
+| C1 | Step 3 done: U1 / J3 placed, area reviews applied, committed (before the netlist) |
+| C2 | Step 4 done: both independent netlist readings reconciled, nets.yaml committed |
+| C3 | Step 5: after each copper layer's routing is reviewed and committed (up to 6 checkpoints; two thin inner layers may share one) |
+| C4 | Step 6 done: zones drawn, reviewed, DRC on zones clean |
+| C5 | Step 7 done: silkscreen and mask |
+| C6 | Step 8: DRC at zero, before the user's own KiCad review |
+| C7 | Step 9 done: Gerbers / drill files written and checked (before board D) |
+
+There is also a checkpoint whenever a session gets long in the middle of a step: only right after a committed
+sub-step (one area, one layer), never with uncommitted findings or reviewer results held only in context.
+
 ## Open questions (user)
 
 1. C20 / C21 / C23 values (list 18 / 18 / 22 pF; photo notes 4 pF).
