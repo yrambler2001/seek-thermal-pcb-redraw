@@ -1,19 +1,24 @@
 name: QFN8_L3_P0.5mm
 type: smd
-description: "L3 (ECMF02-4CMX8) 8 lands 9 x 24.4 mil at 0.5 mm in two rows 42.4 mil apart; pin 1 bottom-left, counter-clockwise (1-4 bottom row left to right, 5-8 top row right to left)"
+description: "L3 (ECMF02-4CMX8, uQFN-8 2.5 x 1.2 mm) 8 lands 8 x 23.6 mil (0.2 x 0.6 mm) at 0.5 mm, inner edges 17.6 apart; the 4 corner lands carry a 3 x 5 mil foot outward at their inner end (L-shape, as ST's Fig. 21 but smaller); pin 1 bottom-left, counter-clockwise (1-4 bottom row left to right, 5-8 top row right to left)"
 note: >-
-  Copper lands continue as traces, so the land ends come from the mask openings (mask expansion ~0 elsewhere):
-  top row 435.2 .. 460.5, bottom row 478.5 .. 501.9 -> inner edges +-9.0 about y 469.5, outer +-33.3 (mean);
-  widths 8.0-9.5 (Cu), 7.8-10 (mask); x centres 279.0 / 299.0 / 318.0 / 337.9 (pitch 19.65). Pin 1 = user's red dot
-  at the bottom-left land. Numbering to be checked against the datasheet in the netlist step.
+  Step-3 review (A/reviews/step3_top_lower_review1.md) + my re-measurement on F.Cu: inner ends at y 459.2-460.8 (top
+  row) and 477.3-477.9 (bottom row) -> gap 17.6 about y 468.8; widths 6.3-9.9 along the lands (scratches), mostly
+  7-8 -> 0.2 mm (ST 0.20); feet at the inner ends: top-left reaches x 272.2 (land edge ~275.2), top-right 344.4,
+  bottom-right 344.9, bottom-left ~274.3 (weak) over ~5 mil of the land. The outer ends run on as traces (not
+  measurable on copper; the mask-photo silver overstates them by the mask expansion) -> ST's 0.6 mm length.
+  Columns 279.3 / 299.0 / 317.9 / 338.0 (pitch 19.6). Pin 1 = user's red dot (bottom-left); ST: dot side VBUS, D-,
+  D+, ID; other side GND, D-, D+, GND (no numbers from ST: counter-clockwise by convention).
+  Custom pads: `size` is the anchor circle (inside the polygon); `pts` is the copper outline relative to the pad.
 pads:
-  - {num: 1, shape: rect, at: ["-0.75mm", 21.2], size: [9, 24.4]}
-  - {num: 2, shape: rect, at: ["-0.25mm", 21.2], size: [9, 24.4]}
-  - {num: 3, shape: rect, at: ["0.25mm", 21.2], size: [9, 24.4]}
-  - {num: 4, shape: rect, at: ["0.75mm", 21.2], size: [9, 24.4]}
-  - {num: 5, shape: rect, at: ["0.75mm", -21.2], size: [9, 24.4]}
-  - {num: 6, shape: rect, at: ["0.25mm", -21.2], size: [9, 24.4]}
-  - {num: 7, shape: rect, at: ["-0.25mm", -21.2], size: [9, 24.4]}
-  - {num: 8, shape: rect, at: ["-0.75mm", -21.2], size: [9, 24.4]}
+  - {num: 1, shape: custom, at: ["-0.75mm", 20.6], size: 6, pts: [[-7, -11.8], [4, -11.8], [4, 11.8], [-4, 11.8], [-4, -6.8], [-7, -6.8]], note: "foot -x at the inner (upper) end"}
+  - {num: 2, shape: rect, at: ["-0.25mm", 20.6], size: [8, 23.6]}
+  - {num: 3, shape: rect, at: ["0.25mm", 20.6], size: [8, 23.6]}
+  - {num: 4, shape: custom, at: ["0.75mm", 20.6], size: 6, pts: [[-4, -11.8], [7, -11.8], [7, -6.8], [4, -6.8], [4, 11.8], [-4, 11.8]], note: "foot +x at the inner end"}
+  - {num: 5, shape: custom, at: ["0.75mm", -20.6], size: 6, pts: [[-4, -11.8], [4, -11.8], [4, 6.8], [7, 6.8], [7, 11.8], [-4, 11.8]], note: "foot +x at the inner (lower) end"}
+  - {num: 6, shape: rect, at: ["0.25mm", -20.6], size: [8, 23.6]}
+  - {num: 7, shape: rect, at: ["-0.25mm", -20.6], size: [8, 23.6]}
+  - {num: 8, shape: custom, at: ["-0.75mm", -20.6], size: 6, pts: [[-4, -11.8], [4, -11.8], [4, 11.8], [-7, 11.8], [-7, 6.8], [-4, 6.8]], note: "foot -x at the inner end"}
 graphics:
-  - {layer: F.CrtYd, kind: rect, pts: [[-36, -34.5], [36, 34.5]], w: 2}
+  - {layer: F.CrtYd, kind: rect, pts: [[-38, -34], [38, 34]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-1.25mm", "-0.6mm"], ["1.25mm", "0.6mm"]], w: 2, note: "body 2.5 x 1.2 mm"}
