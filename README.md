@@ -260,6 +260,12 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   For the tracks step: on B.Cu VU003 / VU007 / VU008 join the 0402 land above them by a broad copper neck (short
   stubs needed); VU064 (U2.E4), VL014 (L3.8), VL067 (C2.2) rings overlap their pads (same net).
 
+- **Final photo set audit** (`A/reviews/step4_final_photos_audit.md`, 20 changed boxes): no decision changes; drawn
+  items within 0.27 mil on both sets; no copper connected or cut by the repairs; edge pull-back unchanged (In3
+  right edge 16.7-17.0, top-left 16.3-18.3, B.Cu bottom 16.1-16.8). Notes for later: In3 pour at (63-97, 31-47) has
+  a brown stain that is copper (not a gap); In1 anti-pads of VU047 / VL040 have stains beside them -> measure them
+  with a fixed threshold ~140-150 (or on `In1.Cu@preview`) in the zones step.
+
 ### Step 4 method (netlist; user's choices 2026-11-22)
 
 - **4a Via inventory** first: two via drafters (y < 362.5 / y >= 362.5) list every via with its measured ring
