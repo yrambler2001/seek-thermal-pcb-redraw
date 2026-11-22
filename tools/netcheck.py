@@ -2,6 +2,7 @@
 
   netcheck.py A DIR              check one team's per-layer readings and merge them into nets
   netcheck.py A DIR1 DIR2        ... and compare two teams, layer by layer and net by net
+  netcheck.py A DIR --layer L    check one layer's file only (completeness, names, duplicates)
 
 A reading folder holds one file per copper layer (F.Cu.yaml, In1.Cu.yaml, ... B.Cu.yaml). Each file lists what
 the copper of that layer joins, as read on the photo by an agent:
@@ -42,12 +43,12 @@ def objects(board):
     return obj
 
 
-def load_team(board, d, obj, out):
+def load_team(board, d, obj, out, layers=COPPER):
     """-> {layer: [(group id, set(members), entry)]}, problems printed to out."""
     d = Path(d)
     team = {}
     nprob = 0
-    for layer in COPPER:
+    for layer in layers:
         f = d / f"{layer}.yaml"
         if not f.exists():
             print(f"  {layer}: file missing ({f.name})", file=out)
@@ -158,13 +159,19 @@ def main():
     ap.add_argument("board")
     ap.add_argument("dirs", nargs="+")
     ap.add_argument("--all", action="store_true", help="print every net (default: nets with 2+ pads)")
+    ap.add_argument("--layer", help="check only this layer's file (bookkeeping only, no merging)")
     a = ap.parse_args()
     obj = objects(a.board)
     out = sys.stdout
     teams = []
     for d in a.dirs:
         print(f"== reading {d}", file=out)
-        team, nprob = load_team(a.board, d, obj, out)
+        team, nprob = load_team(a.board, d, obj, out, [a.layer] if a.layer else COPPER)
+        if a.layer:
+            g = team.get(a.layer, [])
+            print(f"  bookkeeping problems: {nprob}; {a.layer}: {sum(1 for x in g if len(x[1]) > 1)} groups, "
+                  f"{sum(1 for x in g if len(x[1]) == 1)} single", file=out)
+            continue
         print(f"  bookkeeping problems: {nprob}", file=out)
         nets = merge(team, obj)
         pads_only = [n for n in nets if any(not key(m)[0] for m in n)]
