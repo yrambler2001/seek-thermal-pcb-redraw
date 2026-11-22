@@ -100,9 +100,10 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             top, bot = via.TopLayer(), via.BottomLayer()
             lays = [p.LSET.Name(l) for l in p.LSET.AllCuMask(b.GetCopperLayerCount()).Seq()
                     if via.IsOnLayer(l)]
+            flashed = [l for l in lays if via.FlashLayer(getattr(p, l.replace(".", "_")))]
             items.append({"kind": "via", "id": tid, "at": U(via.GetPosition()), "dia": L(via.GetWidth(top)),
                           "drill": L(via.GetDrillValue()), "net": via.GetNetname(), "layers": lays,
-                          "span": [p.LSET.Name(top), p.LSET.Name(bot)]})
+                          "flashed": flashed, "span": [p.LSET.Name(top), p.LSET.Name(bot)]})
         else:
             ps = p.SHAPE_POLY_SET()
             t.TransformShapeToPolygon(ps, t.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)

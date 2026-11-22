@@ -89,7 +89,7 @@ def main():
         return []
 
     plan = {"board": {"copper_layers": int(BD.get("copper_layers", 6)), "thickness_mm": mm(BD["thickness"]),
-                      "origin_mm": P((0, 0))},
+                      "origin_mm": P((0, 0)), "via_unconnected": BD.get("via_unconnected_layers")},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]

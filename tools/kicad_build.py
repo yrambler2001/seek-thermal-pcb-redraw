@@ -19,12 +19,18 @@ out_path = sys.argv[2]
 idmap_path = sys.argv[3]
 readback_path = sys.argv[4]
 
+
+def nm(mm):
+    """mm -> KiCad nm, rounded (pcbnew.FromMM truncates: 3 mil would become 76199 nm)."""
+    return int(round(mm * 1e6))
+
+
 b = p.BOARD()
 B = plan["board"]
 b.SetCopperLayerCount(int(B["copper_layers"]))
 ds = b.GetDesignSettings()
-ds.SetBoardThickness(p.FromMM(B["thickness_mm"]))
-org = p.VECTOR2I(p.FromMM(B["origin_mm"][0]), p.FromMM(B["origin_mm"][1]))
+ds.SetBoardThickness(nm(B["thickness_mm"]))
+org = p.VECTOR2I(nm(B["origin_mm"][0]), nm(B["origin_mm"][1]))
 ds.SetAuxOrigin(org)
 ds.SetGridOrigin(org)
 idmap = {}
@@ -32,7 +38,7 @@ errors = []
 
 
 def V(xy):
-    return p.VECTOR2I(p.FromMM(xy[0]), p.FromMM(xy[1]))
+    return p.VECTOR2I(nm(xy[0]), nm(xy[1]))
 
 
 def layer_id(name):
@@ -81,7 +87,7 @@ def shape(owner, g, layer):
     else:
         errors.append(f"unknown graphic kind {k}")
     s.SetLayer(layer_id(layer))
-    s.SetWidth(p.FromMM(g.get("w", 0)))
+    s.SetWidth(nm(g.get("w", 0)))
     if g.get("fill"):
         s.SetFilled(True)
     return s
@@ -94,8 +100,8 @@ for g in plan["outline"] + plan["graphics"]:
         t.SetText(g["text"])
         t.SetLayer(layer_id(g["layer"]))
         t.SetPosition(V(g["at"]))
-        t.SetTextSize(p.VECTOR2I(p.FromMM(g["size"][0]), p.FromMM(g["size"][1])))
-        t.SetTextThickness(p.FromMM(g["thick"]))
+        t.SetTextSize(p.VECTOR2I(nm(g["size"][0]), nm(g["size"][1])))
+        t.SetTextThickness(nm(g["thick"]))
         t.SetTextAngleDegrees(g.get("rot", 0))
         t.SetMirrored(bool(g.get("mirror")))
         b.Add(t)
@@ -132,8 +138,8 @@ for f in plan["footprints"]:
     fp.SetAttributes(p.FP_SMD if f["type"] == "smd" else (p.FP_THROUGH_HOLE if f["type"] == "tht" else 0))
     fp.Reference().SetLayer(p.F_Fab)
     fp.Reference().SetPosition(p.VECTOR2I(0, 0))
-    fp.Reference().SetTextSize(p.VECTOR2I(p.FromMM(0.3), p.FromMM(0.3)))
-    fp.Reference().SetTextThickness(p.FromMM(0.05))
+    fp.Reference().SetTextSize(p.VECTOR2I(nm(0.3), nm(0.3)))
+    fp.Reference().SetTextThickness(nm(0.05))
     fp.Value().SetLayer(p.F_Fab)
     fp.Value().SetVisible(False)
     for pd in f["pads"]:
@@ -177,7 +183,7 @@ for f in plan["footprints"]:
         pad.SetPosition(V(pd["at"]))
         pad.SetOrientationDegrees(pd.get("rot", 0))
         if pd.get("mask") is not None:
-            pad.SetLocalSolderMaskMargin(p.FromMM(pd["mask"]))
+            pad.SetLocalSolderMaskMargin(nm(pd["mask"]))
         if pd.get("zone"):
             pad.SetLocalZoneConnection(ZC[pd["zone"]])
         fp.Add(pad)
@@ -187,8 +193,8 @@ for f in plan["footprints"]:
             t.SetText(g["text"])
             t.SetLayer(layer_id(g["layer"]))
             t.SetPosition(V(g["at"]))
-            t.SetTextSize(p.VECTOR2I(p.FromMM(g["size"][0]), p.FromMM(g["size"][1])))
-            t.SetTextThickness(p.FromMM(g["thick"]))
+            t.SetTextSize(p.VECTOR2I(nm(g["size"][0]), nm(g["size"][1])))
+            t.SetTextThickness(nm(g["thick"]))
             fp.Add(t)
             continue
         fp.Add(shape(fp, g, g["layer"]))
@@ -215,22 +221,26 @@ for t in plan["tracks"]:
     tr = p.PCB_TRACK(b)
     tr.SetStart(V(t["a"]))
     tr.SetEnd(V(t["b"]))
-    tr.SetWidth(p.FromMM(t["w"]))
+    tr.SetWidth(nm(t["w"]))
     tr.SetLayer(layer_id(t["layer"]))
     tr.SetNet(nets[t["net"]])
     b.Add(tr)
     idmap[tr.m_Uuid.AsString()] = t["id"]
 
+VIA_UNCONN = {"keep_all": p.UNCONNECTED_LAYER_MODE_KEEP_ALL, "remove_all": p.UNCONNECTED_LAYER_MODE_REMOVE_ALL,
+              "remove_except_start_end": p.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END}
 VT = {"through": p.VIATYPE_THROUGH, "blind": p.VIATYPE_BLIND, "buried": p.VIATYPE_BURIED, "micro": p.VIATYPE_MICROVIA}
 for v in plan["vias"]:
     via = p.PCB_VIA(b)
     via.SetViaType(VT[v["type"]])
     via.SetPosition(V(v["at"]))
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))
-    via.SetWidth(p.FromMM(v["dia"]))
-    via.SetDrill(p.FromMM(v["drill"]))
+    via.SetWidth(nm(v["dia"]))
+    via.SetDrill(nm(v["drill"]))
     if v.get("net"):
         via.SetNet(nets[v["net"]])
+    if B.get("via_unconnected"):  # board.yaml via_unconnected_layers: which unconnected copper layers keep a pad
+        via.Padstack().SetUnconnectedLayerMode(VIA_UNCONN[B["via_unconnected"]])
     b.Add(via)
     idmap[via.m_Uuid.AsString()] = v["id"]
 
@@ -259,14 +269,14 @@ for z in plan["zones"]:
             zn.SetNet(nets[z["net"]])
         zn.SetAssignedPriority(int(z.get("priority", 0)))
         if z.get("clearance") is not None:
-            zn.SetLocalClearance(p.FromMM(z["clearance"]))
+            zn.SetLocalClearance(nm(z["clearance"]))
         if z.get("min_width") is not None:
-            zn.SetMinThickness(p.FromMM(z["min_width"]))
+            zn.SetMinThickness(nm(z["min_width"]))
         zn.SetPadConnection(ZC[z.get("connect", "solid")])
         if z.get("thermal_gap") is not None:
-            zn.SetThermalReliefGap(p.FromMM(z["thermal_gap"]))
+            zn.SetThermalReliefGap(nm(z["thermal_gap"]))
         if z.get("thermal_spoke") is not None:
-            zn.SetThermalReliefSpokeWidth(p.FromMM(z["thermal_spoke"]))
+            zn.SetThermalReliefSpokeWidth(nm(z["thermal_spoke"]))
         zn.SetIslandRemovalMode({"always": p.ISLAND_REMOVAL_MODE_ALWAYS, "never": p.ISLAND_REMOVAL_MODE_NEVER}
                                 [z.get("island", "always")])
     b.Add(zn)
@@ -276,6 +286,7 @@ if plan["zones"] and plan.get("fill_zones", True):
     filler = p.ZONE_FILLER(b)
     filler.Fill(b.Zones())
 
+b.BuildConnectivity()  # needed for the readback of the vias' flashed layers
 p.SaveBoard(out_path, b)
 json.dump(idmap, open(idmap_path, "w", encoding="utf-8"), indent=0)
 o = B["origin_mm"]

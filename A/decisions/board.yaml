@@ -4,6 +4,7 @@ copper_layers: 6
 thickness: 1.2mm             # user
 outline_width: 2             # Edge.Cuts line width (drawing only)
 teardrops: true              # user
+via_unconnected_layers: remove_except_start_end   # orchestrator (step 5 pilot): the photos show only the plated barrel where a via joins nothing on an inner layer (step 4a, the readings' 'barrel only'); F.Cu / B.Cu rings on every via
 rules:
   clearance: 5               # user approved 5 mil
   min_track: 3               # measured (step 5a width survey): thin class 3, wide 8.5; was 4 (hypothesis)

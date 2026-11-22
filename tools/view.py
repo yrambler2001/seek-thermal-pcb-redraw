@@ -210,7 +210,9 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
         elif k == "via" and (show is None or any(l in show for l in it["layers"])):
             X, Y = U(*it["at"])
             c = (int(X * 16), int(Y * 16))
-            cv2.circle(img, c, int(it["dia"] / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
+            fl = it.get("flashed", it["layers"])  # copper layers where the via has a pad (others: barrel only)
+            if show is None or any(l in show for l in fl):
+                cv2.circle(img, c, int(it["dia"] / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
             cv2.circle(img, c, int(it["drill"] / 2 * zoom * 16), COL["drill"], 1, cv2.LINE_AA, shift=4)
             if a.labels:
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 5, int(Y) - 5),

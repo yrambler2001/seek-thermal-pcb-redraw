@@ -60,7 +60,8 @@ def main():
             where[n] = it["at"]
         elif k == "via" and L in it.get("layers", []):
             n = str(it["id"])
-            names.append(n); geoms.append(Point(it["at"]).buffer(it["dia"] / 2, 32))
+            r = it["dia"] / 2 if L in it.get("flashed", it["layers"]) else it["drill"] / 2  # no pad: barrel only
+            names.append(n); geoms.append(Point(it["at"]).buffer(r, 32))
             where[n] = it["at"]
         elif k == "track" and it.get("layer") == L:
             n = f"track {it['id']}"
