@@ -1,0 +1,131 @@
+# team 2, F.Cu (photo 4TopNoMask): netlist reading by the n2_F reader.
+# How: went over the whole layer in 42 overlapping 130 x 130 mil tiles (view.py zoom 6, labels), followed every
+# trace, then 20-40 mil crops at zoom 14-20 for every pour edge, thermal, anti-pad and close gap. As a cross-check
+# (measurement aid only) the photo was thresholded at Otsu (158; copper ~220-250, laminate ~85) on a 0.25 mil grid
+# and split into connected copper regions; the same partition came out at threshold -40 (more copper: no new
+# joins, so no scratch bridges) and every disagreement with the eye reading was resolved on zoomed crops (one eye
+# misread, the A2/A3 island, was corrected that way). Joined members of every multi-member group were checked
+# with a maximin-brightness path: the weakest point of each link stays >= 167 (well above the 158 threshold).
+# Scratches: light-blue lines on laminate (~100-140) and dark lines across copper; none bridges or cuts anything.
+# Gaps quoted are measure.py width/edges on F.Cu. Copper with no pad or via (not in the list): a rectangle
+# x 23.5-39, y 356.5-395 (below VU075), and tiny specks. Overall doubts: none that changes a group; see doubt:.
+- {group: g01, members: [C9.2, C10.2, J1.6, J1.8, L4.1, VL019, VL030, VL042, VL052, VL059, VL067, VU070, VU077], note: "large pour: right side (x 515-628, y 185-705, around J1), band along the bottom (y 655-705, x 180-630) and middle part (x 345-460, y 450-575). J1.6/VL019 and J1.8/VL030 by 4 thermal spokes each; VL052 3 spokes (top/left/right); VL067 4 spokes; VL059 spokes down and left; VL042 copper above and below; L4.1 by spokes at its top (x ~430) and right (y ~560); C9.2 via a strip x 571-576 that links to the left part (finger y 316-321) and down to the J1 area; C10.2 joined below its bottom edge; VU070 / VU077 touch C9.2 / C10.2. The other vias inside this pour sit in dark anti-pads (isolated list)."}
+- {group: g02, members: [C6.1, C8.1, C21.2, C26.1, C27.1, VU001, VU012, VU020, VU031, VU048, VU054, VU068], note: "pour on the left (x 17-170, y 15-330) continuing as a 7-11 mil wide strip along the top edge (y ~13-22, x 150-560, measured continuous at every x) into a pour in the top-right corner (x 500-630, y 15-100, holds no pad or via). VU001 (4 spokes) and VU068 (spokes left and up) by thermals; VU012/VU020/VU031/VU048 solid, each touching C8.1/C6.1/C26.1/C27.1; C21.2 joined at its top (neck x 124-129, y 232-238), VU054 touches C21.2."}
+- {group: g03, members: [H1.1, C13.1, L7.1, VL013, R24.2, VL046, C1.1], note: "H1 annular ring joined at (170, 480) (neck between two dark blocks) to a copper structure of strips (x 165-265, y 400-605): strip x 172-185 into C13.1 left side, link x 200-206 to L7.1 bottom, VL013 touches L7.1 left, strip down to y ~600 and R24.2 right side; R24.2 -> VL046 -> C1.1 by short links (x ~152). Separate from L1.1, L7.2, C13.2 and the J2.1 trace by dark gaps."}
+- {group: g04, members: [U2.D1, U2.D2, VL010, C13.2, L6.2], note: "D2 joined down x 281 to D1; trace from D1 down then down-left to VL010 (260, 411); thin (~2 mil) trace from VL010 down x 260 and into C13.2 top-right corner (249, 469); C13.2 - L6.2 link at x 240.", doubt: "thin trace x 259-261, y 420-466: continuous at zoom 20 (weakest brightness 174 at (260, 463))"}
+- {group: g05, members: [U2.A2, U2.A3, U2.B3, VU071, VU078], note: "A3 - VU071 - B3 joined, A2 joined to VU071 and VU078; a small pour island (x 143-175, y 265-372) joins A3 by a wide neck at (175, 303) and VU078 by a neck at (162, 350)."}
+- {group: g06, members: [J2.1, L1.1, L3.1, VL024], note: "L3.1 bottom - VL024; trace from VL024 down x 280 into J2.1; L1.1 right side runs as a band east and diagonally (x 220-272, y 557-588) into J2.1 left side."}
+- {group: g07, members: [U2.E4, U2.E5, U2.F4, VU064], note: "E5 trace down to E4, branch east along y ~267 to F4; VU064 touches E4."}
+- {group: g08, members: [U2.H8, U2.J9, U2.K10, VU017], note: "trace from H8 up-right to J9; J9 - VU017 - K10 diagonal links."}
+- {group: g09, members: [U2.J7, U2.K7, U2.J4, VU040], note: "J7 - K7 - VU040 joined along y ~177; trace from there down-left to x ~425 and down to J4."}
+- {group: g10, members: [L1.2, VL068, C1.2], note: "trace from L1.2 bottom-left corner down-left and down x ~175 to VL068; VL068 - C1.2 link."}
+- {group: g11, members: [X1.1, C20.2, U2.B1], note: "X1.1 - C20.2 link at x 122 (a dark scratch crosses it at y 368, copper continues); thin trace from C20.2 east along y ~390 and up-right to B1."}
+- {group: g12, members: [C21.1, X1.3, U2.C1], note: "C21.1 - X1.3 link at x 84; thin trace from X1.3 bottom down-left to x 47, down to y 398, east along y ~403 and up-right to C1."}
+- {group: g13, members: [U2.H2, J1.1, VL006], note: "trace from H2 down-right, east along y ~395 and into J1.1 left side (y 386-389); VL006 is the via inside J1.1. The loop of the B10 trace runs round J1.1 without touching it."}
+- {group: g14, members: [L3.2, VL031, J2.2], note: "trace from L3.2 down x ~298 through VL031 to J2.2."}
+- {group: g15, members: [L3.3, VL032, J2.3], note: "trace from L3.3 down x ~318-324 through VL032 to J2.3."}
+- {group: g16, members: [U2.F1, L3.4, J2.4], note: "trace from F1 down x 344-352 into L3.4 upper right; from L3.4 down x ~340 to J2.4."}
+- {group: g17, members: [U2.D3, U2.F2, L7.2], note: "D3 trace east/down-right to F2; second branch from D3 down-left, down x ~268, then down-left to x ~243 into L7.2 top. D2 stays 7 mil clear of it."}
+- {group: g18, members: [U2.A4, U2.A5, VU057], note: "VU057 joined to A5 and A4 by short links."}
+- {group: g19, members: [U2.B10, U2.H1, VL011], note: "thin trace from B10 up to y ~30, east along the top (y ~30) to x ~505, down x ~505 to y ~345, then a loop round J1.1 (y ~366, x ~566, y ~410) to VL011; from VL011 west along y ~410-415 and up-left to H1."}
+- {group: g20, members: [U2.C8, U2.C9, VU025], note: "C9 trace down-left to VU025; VU025 - C8 link."}
+- {group: g21, members: [U2.D4, U2.D5, VU063], note: "D5 trace down to D4; D4 down-left to VU063."}
+- {group: g22, members: [U2.F6, U2.G5, VU059], note: "F6 trace down-right to G5; G5 - VU059 link."}
+- {group: g23, members: [U2.J5, U2.K4, VU053], note: "VU053 - J5 link; trace from VU053 east and round K5 down to K4."}
+- {group: g24, members: [U2.J6, U2.K6, VU045], note: "J6 - VU045 - K6 links; K6 also joins a copper stub east of it (x 478-500, y 188-276) that ends free 8.5 mil above VU067 (measure width --dark at (489, 278.5))."}
+- {group: g25, members: [C6.2, VU021], note: "pad and via joined, dark U-shaped clearance all round"}
+- {group: g26, members: [C8.2, VU013], note: "pad and via joined, dark U-shaped clearance all round"}
+- {group: g27, members: [C26.2, VU032], note: "pad and via joined, dark U-shaped clearance all round"}
+- {group: g28, members: [C27.2, VU049], note: "pad and via joined, dark U-shaped clearance all round"}
+- {group: g29, members: [C20.1, VL001], note: "pad and via joined, dark all round"}
+- {group: g30, members: [C22.1, VU055], note: "pad and via joined inside a dark U-cutout of the right pour"}
+- {group: g31, members: [C9.1, VU069], note: "pad and via joined inside a dark U-cutout of the right pour"}
+- {group: g32, members: [C10.1, VU076], note: "pad and via joined inside a dark U-cutout of the right pour"}
+- {group: g33, members: [C22.2, VU056], note: "pad and via joined; C22.2 top-left joins a pour piece (x 577-628, y 186-259, wide neck x 587-597) that touches nothing else (VU047 and the VU002 trace stay clear)"}
+- {group: g34, members: [J1.2, VL007], note: "via inside the J1.2 pad, dark anti-pad ring all round"}
+- {group: g35, members: [J1.3, VL016], note: "via inside the J1.3 pad, dark anti-pad ring all round"}
+- {group: g36, members: [J1.4, VL017], note: "via inside the J1.4 pad, dark anti-pad ring all round"}
+- {group: g37, members: [J1.5, VL018], note: "via inside the J1.5 pad, dark anti-pad ring all round"}
+- {group: g38, members: [J1.7, VL029], note: "via inside the J1.7 pad, dark anti-pad ring all round"}
+- {group: g39, members: [J1.9, VL039], note: "via inside the J1.9 pad, dark anti-pad ring all round"}
+- {group: g40, members: [J1.10, VL040], note: "via inside the J1.10 pad, dark anti-pad ring all round"}
+- {group: g41, members: [J2.5, L4.2], note: "wide trace from J2.5 east along y ~585 and down-right into L4.2"}
+- {group: g42, members: [L2.1, VL020], note: "short link land -> via below"}
+- {group: g43, members: [L2.2, VL021], note: "short link land -> via below"}
+- {group: g44, members: [L2.3, VL022], note: "short link land -> via below"}
+- {group: g45, members: [L2.4, VL023], note: "short link land -> via below"}
+- {group: g46, members: [L2.5, VL008], note: "trace from VL008 (410.5, 396.7) down-right into L2.5 top"}
+- {group: g47, members: [L2.6, VL005], note: "trace from VL005 (389.8, 385.8) down-right into L2.6 top"}
+- {group: g48, members: [L2.7, U2.G1], note: "trace from G1 down x ~378, then down-right into L2.7"}
+- {group: g49, members: [L2.8, U2.G2], note: "trace from G2 down-left, down x ~362, then down-right into L2.8"}
+- {group: g50, members: [L3.5, VL012], note: "short link via -> land below"}
+- {group: g51, members: [L3.6, U2.E1], note: "trace from E1 straight down x ~318 to L3.6"}
+- {group: g52, members: [L3.7, U2.E2], note: "trace from E2 down-left, then down x ~300 to L3.7"}
+- {group: g53, members: [L3.8, VL014], note: "short link via -> land below"}
+- {group: g54, members: [L5.1, VU018], note: "via touches the land"}
+- {group: g55, members: [L5.2, VU029], note: "via touches the land (checked at zoom 20)"}
+- {group: g56, members: [L5.3, VU041], note: "short trace via -> land"}
+- {group: g57, members: [L5.4, VU046], note: "short trace land -> via"}
+- {group: g58, members: [L5.5, VU047], note: "short link land -> via; dark gap between VU047 and the pour piece below (zoom 18)"}
+- {group: g59, members: [L5.6, VU039], note: "short link land -> via"}
+- {group: g60, members: [L5.7, VU030], note: "short link land -> via"}
+- {group: g61, members: [L5.8, VU019], note: "short link land -> via"}
+- {group: g62, members: [L6.1, VL026], note: "short link land bottom -> via"}
+- {group: g63, members: [L8.1, VL035], note: "neck from VL035 down into L8.1 top; VL036 next to it stays 6.2 mil clear (measure width --dark at (83, 578.5))"}
+- {group: g64, members: [L8.2, VL041], note: "trace from VL041 down x ~25-30, then east into L8.2 left side"}
+- {group: g65, members: [R2.1, VL015], note: "short link via -> pad below, dark all round"}
+- {group: g66, members: [R2.2, VL025], note: "short link pad -> via below, dark all round"}
+- {group: g67, members: [R24.1, VL038], note: "trace from R24.1 left side down-left to VL038"}
+- {group: g68, members: [U2.A1, VL002], note: "short dog-bone link ball -> via"}
+- {group: g69, members: [U2.A10, VU010], note: "short dog-bone link ball -> via"}
+- {group: g70, members: [U2.A6, VU042], note: "short dog-bone link ball -> via"}
+- {group: g71, members: [U2.A7, VU033], note: "short dog-bone link ball -> via"}
+- {group: g72, members: [U2.A8, VU023], note: "short dog-bone link ball -> via"}
+- {group: g73, members: [U2.B2, VU079], note: "short dog-bone link ball -> via"}
+- {group: g74, members: [U2.B6, VU043], note: "short dog-bone link ball -> via"}
+- {group: g75, members: [U2.B7, VU034], note: "short dog-bone link ball -> via"}
+- {group: g76, members: [U2.B8, VU024], note: "short dog-bone link ball -> via"}
+- {group: g77, members: [U2.C10, VU003], note: "short trace ball -> via"}
+- {group: g78, members: [U2.C2, VU080], note: "short dog-bone link ball -> via"}
+- {group: g79, members: [U2.C4, VU062], note: "short dog-bone link ball -> via"}
+- {group: g80, members: [U2.C6, VU044], note: "short dog-bone link ball -> via"}
+- {group: g81, members: [U2.C7, VU035], note: "short dog-bone link ball -> via"}
+- {group: g82, members: [U2.D10, VU004], note: "short trace ball -> via"}
+- {group: g83, members: [U2.D7, VU050], note: "trace from D7 down-right to VU050"}
+- {group: g84, members: [U2.D8, VU008], note: "long thin trace from D8 up-right between the D/E balls, east along y ~45 to x ~455 and down to VU008 (461.9, 60.7)"}
+- {group: g85, members: [U2.D9, VU005], note: "trace from VU005 down-left to D9"}
+- {group: g86, members: [U2.E3, VU065], note: "short dog-bone link ball -> via"}
+- {group: g87, members: [U2.E7, VU051], note: "trace from E7 down-right to VU051"}
+- {group: g88, members: [U2.E8, VU036], note: "short dog-bone link ball -> via"}
+- {group: g89, members: [U2.F10, VU011], note: "short dog-bone link ball -> via"}
+- {group: g90, members: [U2.F3, VU072], note: "short dog-bone link ball -> via"}
+- {group: g91, members: [U2.F5, VU058], note: "short dog-bone link ball -> via"}
+- {group: g92, members: [U2.F8, VU026], note: "short dog-bone link ball -> via"}
+- {group: g93, members: [U2.G10, VU014], note: "short dog-bone link ball -> via"}
+- {group: g94, members: [U2.G3, VU066], note: "short dog-bone link ball -> via"}
+- {group: g95, members: [U2.G7, VU037], note: "short dog-bone link ball -> via"}
+- {group: g96, members: [U2.G8, VU027], note: "short dog-bone link ball -> via"}
+- {group: g97, members: [U2.G9, VU015], note: "short dog-bone link ball -> via"}
+- {group: g98, members: [U2.H10, VU007], note: "short trace ball -> via"}
+- {group: g99, members: [U2.H3, VU067], note: "thin trace from H3 up-right and east along y ~290 to VU067 (484.5, 288.6)"}
+- {group: g100, members: [U2.H6, VU052], note: "short dog-bone link ball -> via"}
+- {group: g101, members: [U2.H9, VU016], note: "short dog-bone link ball -> via"}
+- {group: g102, members: [U2.J1, VL003], note: "short dog-bone link ball -> via"}
+- {group: g103, members: [U2.J2, VU082], note: "short dog-bone link ball -> via"}
+- {group: g104, members: [U2.J3, VU073], note: "short dog-bone link ball -> via"}
+- {group: g105, members: [U2.J8, VU028], note: "short dog-bone link ball -> via"}
+- {group: g106, members: [U2.K1, VL004], note: "short dog-bone link ball -> via"}
+- {group: g107, members: [U2.K2, VU083], note: "short dog-bone link ball -> via"}
+- {group: g108, members: [U2.K3, VU074], note: "short dog-bone link ball -> via"}
+- {group: g109, members: [U2.K5, VU060], note: "short dog-bone link ball -> via"}
+- {group: g110, members: [U2.K8, VU038], note: "short dog-bone link ball -> via"}
+- {group: g111, members: [VU002, VU061], note: "thin (~2.5 mil) trace from VU002 (563, 45) down x ~561-577 between the L5 pad rows to VU061 (583, 275); 7-8 mil clear of the pours on both sides (measure edges at y 70 / 95)", doubt: "very thin trace: continuous at zoom 12 everywhere (weakest brightness 203 at (568, 122))"}
+- {isolated: [U2.A9, U2.B4, U2.B5, U2.B9, U2.C3, U2.C5, U2.D6, U2.E6, U2.E9, U2.E10, U2.F7, U2.F9, U2.G4, U2.G6, U2.H4, U2.H5, U2.H7, U2.J10, U2.K9], note: "BGA balls with dark clearance all round and no trace on this layer"}
+- {isolated: [X1.2, X1.4, J2.MP], note: "X1.2 / X1.4 and both J2 mounting pads: dark all round, no trace"}
+- {isolated: [VU006, VU009, VU022, VU075, VU081], note: "via rings in dark areas or anti-pads, no trace (VU009 in an anti-pad of the top-right pour; VU075 clear of the left pour by a dark gap at (25, 330))"}
+- {isolated: [VL034, VL037, VL043, VL051, VL066], note: "vias inside the right / middle pour, each in a dark anti-pad ring with no spokes"}
+- {isolated: [VL044, VL045, VL047, VL050, VL053, VL054, VL055, VL056, VL057, VL060, VL061, VL062, VL063, VL064, VL065], note: "vias in the dark area above the bottom pour band, rings with dark all round (VL057 / VL060 5-7 mil clear of the pour, zoom 16)"}
+- {isolated: [VL027, VL033, VL036, VL048], note: "via rings in laminate, no trace"}
+- {isolated: [VL049, VL058], note: "via rings in laminate, no trace", doubt: "matte blue-grey blobs at (117-123, 644-655) and (127-133, 650-655) between the two rings: level ~145 (copper ~217, laminate ~70), not copper-coloured and separated from both rings by dark; read as residue, not copper"}
+- {isolated: [VL009], note: "only a small ring (d ~6-7) around the hole in laminate, no trace", doubt: "no full via land visible at (31, 410); isolated either way"}
+- {isolated: [VL028], note: "VL028 joins a copper patch below it (x 19-56, y 526-591) that touches no other pad or via: 9+ mil clear of the H1 ring, 7.6-8.4 mil clear of VL041 and 7.8 mil of VL035 (measure width --dark)"}
