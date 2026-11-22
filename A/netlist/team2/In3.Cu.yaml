@@ -1,0 +1,36 @@
+# team 2, In3.Cu (photo 6BottomMinus2Internal, registered). How: 49 labelled tiles (view.py, 125 mil, zoom 6) plus
+# 40-60 mil crops at zoom 10-16 on every junction; thresholded copper maps (copper = gray >= 155 on the registered
+# photo, display aid only) to follow every trace end to end, re-run at 140 and 175 to find places where a lower or
+# higher threshold joins / splits copper; each of those places was looked at on the bare photo (montages, zoom 9-12):
+# at 140 the extra joins are all grey grinding scratches across dark gaps (e.g. (187.7, 99.7), (157.6, 525),
+# (590.9, 222), (555.5, 287), (508.7, 509), (509.3, 441)) -> not copper; at 175 the splits are dim / pitted spots
+# inside continuous traces (e.g. (221, 664), (410, 254), (248, 636), (385.4, 586.5)) -> continuous.
+# Pad or barrel: brightness in a ring r 5.5-8 mil around each via centre (light fraction at gray >= 160) is >= 0.92
+# for the 65 vias with a pad and <= 0.15 for the 86 with only the plated barrel; every via checked on crops too.
+# Overall doubt: one dim section on the VU082 - VL044 trace (g19). Seven vias have a pad on a copper fragment that
+# reaches no other via (last entry).
+- {group: g01, members: [H1.1, VL001, VL002, VL009, VL013, VU001, VU012, VU020, VU025, VU031, VU048, VU054, VU057, VU068, VU078], note: "large pour over the left part (x 17..352, y 14..551, around H1): thermal spokes into VU001 VU012 VU020 VU025 VU031 VU048 VU054 VU057 VU068 VU078 VL001 VL002 VL009 VL013; H1's plated ring joined by a 7.2 mil spoke at x 93.4..100.6, y ~404..412 (measure edges y 410) through the dark ring around it"}
+- {group: g02, members: [VL028, VL046, VL048, VL049], note: "bottom-left pour (x 16..247, y 526..717): VL046 VL048 VL049 by thermal spokes, VL028 by a neck from its pad down into the pour"}
+- {group: g03, members: [VL012, VL014], note: "centre pour (x 232..449, y 350..523): VL012 and VL014 by thermal spokes (4 spokes each)"}
+- {group: g04, members: [VL052, VL067], note: "bottom-right pour (x 454..629, y 590..710, with a finger up along x ~624 to y ~347 that ends at no via): VL052 and VL067 by thermal spokes"}
+- {group: g05, members: [VU063, VU071], note: "pour piece x 194..352, y 258..349: VU063 by thermal spokes, VU071 pad by a neck to its east; VU062 VU064 VU065 sit in its anti-pads"}
+- {group: g06, members: [VU026, VU027], note: "pour piece x 304..400, y 121..233: VU026 pad joined on its east side, VU027 pad on its west side; VU036 VU051 sit in its anti-pads"}
+- {group: g07, members: [VU002, VU042], note: "thin trace (~3 mil, measure width at (185, 120..170)): VU002 west along y ~35, SW diagonal to (300, 95), west along y ~97 to x ~190, south along x ~186 between the dark via block and the pour, into VU042 from the NE"}
+- {group: g08, members: [VU005, VL043], note: "VU005 NE to (350, 22), east along y ~22 to x ~560, SE to (602, 62), south along the right side x ~602..613 (jogs east near y ~270 and y ~350), at y ~580 turns SW, west along y ~603 into VL043"}
+- {group: g09, members: [VU009, VL007], note: "VU009 south along x ~585 (jogs east round VU061 at y ~260..290) into VL007"}
+- {group: g10, members: [VU008, VL037], note: "VU008 east along y ~61 to x ~530, SE, south along x ~548..552 to y ~545, SW and west along y ~555, SW diagonal into VL037"}
+- {group: g11, members: [VU017, VL055], note: "VU017 north along x ~445 to y ~45, east along y ~45, SE, south along x ~568..577 to y ~540, SW to x ~495, south, SW, west along y ~700 to x ~250, NW diagonal into VL055"}
+- {group: g12, members: [VU022, VU050], note: "VU022 west along y ~117 to x ~300, south along x ~297 into VU050"}
+- {group: g13, members: [VU028, VL061], note: "VU028 west (y ~130..145) to x ~365, south and east round to x ~410, south along x ~410 to y ~335, SW, west along y ~343, SW diagonal to x ~215, south along x ~215 then x ~190, into VL061 from its NW"}
+- {group: g14, members: [VU029, VU037], note: "VU037 NE, east along y ~147 to x ~520, into VU029 from below"}
+- {group: g15, members: [VU040, VL053], note: "VU040 south, SW, west along y ~205 to x ~440, south along x ~437 to y ~340, SW, west along y ~365, SW diagonal to x ~222, south along x ~222 into VL053 from the north"}
+- {group: g16, members: [VU052, VL036], note: "VU052 SW, west along y ~240, SW, west along y ~255 to x ~250, SW to x ~195, south along x ~195 to y ~480, SW diagonal to (125, 570), west along y ~570 into VL036"}
+- {group: g17, members: [VU053, VL047], note: "VU053 SE diagonal to (510, 285), south along x ~513 to y ~520, SW diagonal to (440, 600), west along y ~603, SW into VL047"}
+- {group: g18, members: [VU083, VL015], note: "VU083 SE, south along x ~495 into VL015"}
+- {group: g19, members: [VU082, VL044], note: "VU082 SE, south along x ~478 to y ~505, SW diagonal to (420, 568), west along y ~568.5 to x ~322, SW diagonal into VL044", doubt: "dim section of this trace at x 409..417, y ~569 (gray 145-165 on the trace centre vs ~200 copper / ~120 laminate, measure level): edges stay parallel and continuous at the same ~3.5 mil width and no dark gap crosses it (zoom 30 crop) -> read as continuous; at gray 155 it splits here"}
+- {group: g20, members: [VL003, VL033], note: "VL003 south along x ~455 to y ~525, SW, west along y ~528 to x ~300, SW into VL033"}
+- {group: g21, members: [VL025, VL045], note: "VL025 SW diagonal, west along y ~585 (small pit at (385.4, 586.5), trace continuous), SW diagonal into VL045"}
+- {group: g22, members: [VL024, VL029], note: "VL024 SW, south along x ~250 to y ~680, east along y ~683 to x ~450, NE, north along x ~475, NE diagonal, east along y ~540 into VL029"}
+- {isolated: [VU003, VU004, VU010, VU013, VU021, VU023, VU024, VU032, VU033, VU034, VU035, VU043, VU044, VU049, VU075, VL035, VL038, VL041, VL058, VL068, VL005, VL008, VL010, VL020, VL021, VL022, VL023, VL051, VL066, VU062, VU064, VU065, VU036, VU051, VU038, VU041, VL039, VL040, VU066, VU072, VU080], note: "barrel only (no pad) inside dark anti-pads of the pours / pour pieces (big left pour, bottom-left, centre, bottom-right pours, pieces of g05 g06 and of VU045 VL030 VU059)"}
+- {isolated: [VU007, VU011, VU014, VU015, VU016, VU018, VU019, VU030, VU039, VU046, VU047, VU055, VU056, VU058, VU060, VU061, VU067, VU069, VU070, VU074, VU076, VU077, VU079, VL004, VL006, VL011, VL016, VL017, VL018, VL019, VL026, VL027, VL031, VL032, VL034, VL050, VL054, VL056, VL057, VL059, VL060, VL062, VL063, VL064, VL065], note: "barrel only (no pad), in bare laminate between traces; no trace reaches them"}
+- {isolated: [VU006, VU045, VU059, VU073, VU081, VL030, VL042], note: "pad joined to a copper piece that reaches no other via or pad on this layer: VU006 neck down to a blob x 367..445, y 51..92; VU045 in a pour piece x 394..542, y 139..348; VU059 neck down to a piece x 365..401, y 248..320; VU073 neck up to a piece x 441..487, y 256..328; VU081 at the east end of a wide finger x 274..400, y 342..359; VL030 neck down to a piece x 556..604, y 528..596; VL042 neck down to a piece x 365..469, y 583..666 (checked also at gray 140: still alone)"}
