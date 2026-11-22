@@ -1,0 +1,128 @@
+# team 1, F.Cu (photo 4TopNoMask), reader n1_F.
+# How: whole layer read in overlapping 130-mil tiles at zoom 6 (view.py --labels), BGA in 100-mil tiles at zoom 8,
+# every narrow link / near gap / via in a pour at zoom 10-22 (bare photo). Cross-check: connected components of the
+# photo at Otsu's threshold (~157; copper ~215-230, laminate ~70-110), repeated at threshold 130 and 185 and with
+# morphological close (bridges gaps < ~4 mil) / open (cuts necks < ~1.6 mil): the partition below is identical in all
+# runs except the doubtful places named in the doubt fields. Every remaining gap between groups is >= ~5 mil, clean.
+# A via counts as joined to a pour when copper reaches its land (solid or by thermal spokes); vias in dark anti-pads
+# are isolated. Pours are not named (not sure of the nets).
+# Overall doubts: (209, 395.5) narrowed trace, (123, 369) scratched neck, faint patches at (128, 648), VL009 without land.
+- {group: F01, members: [C10.2, C9.2, J1.6, J1.8, L4.1, VL019, VL030, VL042, VL052, VL059, VL067, VU070, VU077], note: "large pour on the right and bottom: x ~440..630, y ~190..700 around the J1 / R2 / C9 / C10 / C22 islands, the area below the L2 vias (x ~340..460, y ~510..560) and a strip along the bottom edge west to x ~175 (y ~650..700); a pour finger at x 516..519 (y 190..355) ends at (531,355) with no object. J1.6 / J1.8 (vias VL019 / VL030 inside them), L4.1 (spokes N and E), C9.2, C10.2 by thermal spokes; VU070, VU077, VL042, VL052, VL067 by spokes; VL059 solid on its SW side. All other vias inside it sit in dark anti-pads (see isolated)."}
+- {group: F02, members: [C21.2, C26.1, C27.1, C6.1, C8.1, VU001, VU012, VU020, VU031, VU048, VU054, VU068], note: "pour over the left side (x ~16..150, y ~15..330) continuing as a band along the top edge (y ~16..22) to an area in the top-right corner (x ~490..630, y ~15..95, no pads in it). C8.1, C6.1, C26.1, C27.1 and VU012, VU020, VU031, VU048 by thermal spokes; VU001 (spokes), VU054, VU068 joined; C21.2 joined at its west side. Islands inside it (C8.2/VU013, C6.2/VU021, C26.2/VU032, C27.2/VU049, VU075) are cut out by dark rings."}
+- {group: F03, members: [H1.1, VL013, L7.1, C13.1, R24.2, VL046, C1.1], note: "H1's annulus has a single exit, a ~5 mil neck east at (171,481) (ring scan r 71..77: light only at 0 deg), into a copper area x ~165..225, y ~405..625 around C13.1; it joins VL013 (179.7,430.3), L7.1 and C13.1; a strip x ~166..176 runs south to y ~623 with a branch at y ~600 west to R24.2; R24.2 -> VL046 -> C1.1 by short necks along x ~153. Clean ~5.8 mil gap between C1.1 / the strip end and the L1.2 copper at (163..172, 630..649)."}
+- {group: F04, members: [U2.D2, U2.D1, VL010, C13.2, L6.2], note: "D2 -> D1 short link along x 281; trace from D1 south (x ~275..281) then SW to VL010 (260.3,410.9); from VL010 a trace SSW to C13.2's NE corner; C13.2 -> L6.2 thin link along x ~240 (y 479..497)"}
+- {group: F05, members: [U2.A2, U2.A3, U2.B3, VU071, VU078], note: "pour x ~143..210, y ~265..375 west of the BGA: A3 joined to it directly; VU071 (202.4,318.3) in the copper between A3 and B3 (joined to both); A2 joined to VU078 (171.1,349.8) by a wide neck and VU078 to the pour (around the dark finger that ends at x ~155, y ~345). Direct line VU071 -> A2 crosses a 7 mil dark gap (measure edges)."}
+- {group: F06, members: [L3.1, VL024, J2.1, L1.1], note: "L3.1 -> VL024 (278.8,509.7) neck; trace from VL024 south along x ~279 to J2.1; a band from J2.1's west side (y ~580..586) runs WNW to the copper around L1.1 (x ~185..245, y ~540..590)"}
+- {group: F07, members: [U2.H8, U2.J9, VU017, U2.K10], note: "one diagonal trace NE: H8 -> J9 -> VU017 (454.2,98.2) -> K10"}
+- {group: F08, members: [U2.J7, U2.K7, VU040, U2.J4], note: "J7 and K7 joined along y ~180, K7 -> VU040 (489.6,174.3) east; from the J7/K7 link a trace west along y ~183 to x ~422, south along x ~422 to y ~255, then SE to J4"}
+- {group: F09, members: [U2.E5, U2.E4, U2.F4, VU064], note: "wide copper: E5 south to E4 (x ~312), a branch east along y ~262 to F4; VU064 (303.8,282.4) joined to E4's SW side"}
+- {group: F10, members: [L1.2, VL068, C1.2], note: "L1.2's copper leaves its SW corner (184,630) diagonally to x ~172 and runs south to VL068 (171.9,680.5), which touches C1.2"}
+- {group: F11, members: [U2.F1, L3.4, J2.4], note: "trace from F1 south along x ~345 to L3.4's NE notch (y ~478); trace from L3.4 south along x ~339 to J2.4"}
+- {group: F12, members: [L3.3, VL032, J2.3], note: "trace from L3.3 south (x ~318..322) through VL032 (323.8,544.9) to J2.3"}
+- {group: F13, members: [L3.2, VL031, J2.2], note: "trace from L3.2 south (x ~297) through VL031 (296.1,545.5) to J2.2"}
+- {group: F14, members: [U2.F2, U2.D3, L7.2], note: "trace from F2 north-west to y ~318, west along y ~318 to D3; from D3 a trace south-west (x ~265..275) down to L7.2's top"}
+- {group: F15, members: [U2.J6, VU045, U2.K6], note: "J6, VU045 (454.2,193.3) and K6 in one copper area, which also includes a block x ~478..500, y ~185..270"}
+- {group: F16, members: [U2.J5, VU053, U2.K4], note: "J5 -> VU053 (454.3,224.6) neck; trace from VU053 east and around K5's east side (x ~483, y 232..258) into K4's top"}
+- {group: F17, members: [U2.H2, J1.1, VL006], note: "trace from H2 SE to (420,370), on SE to (445,395), east along y ~397 to x ~517, NE to (527,388) and east into J1.1; VL006 inside J1.1"}
+- {group: F18, members: [U2.B10, U2.H1, VL011], note: "trace from B10 north along x ~207 to y ~33, east along y ~33 to x ~490, SE to x ~506, south along x ~506 to y ~345, east along y ~365 to x ~565, south along x ~565 to y ~411, west along y ~411 through VL011 (533.2,411.9) to x ~445, then NW to H1"}
+- {group: F19, members: [U2.F6, U2.G5, VU059], note: "diagonal trace from F6 SE to G5; G5 -> VU059 (391.2,256.0) by a short neck"}
+- {group: F20, members: [U2.D5, U2.D4, VU063], note: "wide copper D5 south to D4 (x ~281); VU063 (265.3,287.5) joined to D4's SW side"}
+- {group: F21, members: [U2.C9, VU025, U2.C8], note: "C9 -> VU025 (233.9,130.7) -> C8 by short necks"}
+- {group: F22, members: [X1.3, C21.1, U2.C1], note: "X1.3 and C21.1 joined (x ~84, y 260..276); trace from X1.3 west then south along x ~47 to y ~388, east along y ~401 to x ~195, NE (y ~395 at x 209) to U2.C1", doubt: "(209, 395.5): the trace narrows to ~1..1.7 mil (measure width, x 207..213) where a dark scratch runs along its lower edge; the light copper is continuous along the upper edge (zoom 20), so read as joined. At threshold 185 it splits (U2.C1 would then be isolated)."}
+- {group: F23, members: [X1.1, C20.2, U2.B1], note: "X1.1 -> C20.2 by a neck x 121.5..125, y 358..372 (width 2.2..2.6 mil, measure width); trace from C20.2's east side ESE to y ~396, east to x ~180, NE to U2.B1", doubt: "(123, 369): a scratch crosses the X1.1-C20.2 neck; copper continues on both sides, read as joined"}
+- {group: F24, members: [U2.A5, VU057, U2.A4], note: "Y-shaped copper: A5 and A4 both joined to VU057 (172.9,256.1)"}
+- {group: F25, members: [L8.2, VL041], note: "strip from VL041 (37.7,594.6) SW and south along x ~25 to y ~655, then east into L8.2's west side"}
+- {group: F26, members: [L8.1, VL035], note: "VL035 (57.3,567.4) joined to L8.1's NW corner"}
+- {group: F27, members: [R24.1, VL038], note: "trace from R24.1's west side SW to VL038 (127.9,587.9)"}
+- {group: F28, members: [J2.5, L4.2], note: "band from J2.5's east side (y ~580..588) east to x ~400, then SE into L4.2's NW corner; dark clearance around it"}
+- {group: F29, members: [R2.2, VL025], note: "R2.2 -> VL025 (498.8,514.7) south; island in a dark clearance in F01"}
+- {group: F30, members: [R2.1, VL015], note: "R2.1 -> VL015 (498.9,436.1) north; island in a dark clearance in F01"}
+- {group: F31, members: [U2.G2, L2.8], note: "trace from G2 SW then south along x ~362 to y ~405, SE to L2.8's top"}
+- {group: F32, members: [U2.G1, L2.7], note: "trace from G1 south (x ~378) then SE to L2.7's top"}
+- {group: F33, members: [L2.6, VL005], note: "trace from VL005 (389.8,385.8) south then SE to L2.6's top"}
+- {group: F34, members: [L2.5, VL008], note: "trace from VL008 (410.5,396.7) SE then south to L2.5's top"}
+- {group: F35, members: [L2.4, VL023], note: "neck from L2.4's lower end south to VL023 (441.8,502.8); 5.8..7.2 mil clean gap to F01 east of L2.4 (measure edges y 478 / 483)"}
+- {group: F36, members: [L2.3, VL022], note: "neck from L2.3's lower end south to VL022 (417.1,502.5)"}
+- {group: F37, members: [L2.2, VL021], note: "neck from L2.2's lower end south to VL021 (389.8,502.4)"}
+- {group: F38, members: [L2.1, VL020], note: "neck from L2.1's lower end SW to VL020 (366.0,502.3)"}
+- {group: F39, members: [L3.8, VL014], note: "VL014 (283.8,430.0) joined to L3.8's top"}
+- {group: F40, members: [U2.E2, L3.7], note: "trace from E2 SW, then south along x ~297 to L3.7"}
+- {group: F41, members: [U2.E1, L3.6], note: "trace from E1 south along x ~316 to L3.6"}
+- {group: F42, members: [L3.5, VL012], note: "VL012 (337.9,424.9) joined to L3.5's top"}
+- {group: F43, members: [L6.1, VL026], note: "neck south from L6.1 to VL026 (200.3,530.8)"}
+- {group: F44, members: [U2.K8, VU038], note: "dogbone K8 -> VU038 (454.2,161.2)"}
+- {group: F45, members: [U2.K5, VU060], note: "dogbone K5 -> VU060 (454.2,255.9)"}
+- {group: F46, members: [U2.K3, VU074], note: "dogbone K3 -> VU074 (485.4,319.0)"}
+- {group: F47, members: [U2.K2, VU083], note: "dogbone K2 -> VU083 (485.2,350.6)"}
+- {group: F48, members: [U2.K1, VL004], note: "dogbone K1 -> VL004 (485.2,382.1)"}
+- {group: F49, members: [U2.J8, VU028], note: "dogbone J8 -> VU028 (454.0,129.8)"}
+- {group: F50, members: [U2.J3, VU073], note: "trace from J3 SE to VU073 (453.9,318.9); 6.7 mil clean gap to the H3 trace above J3 at (437,290)"}
+- {group: F51, members: [U2.J2, VU082], note: "dogbone J2 -> VU082 (453.9,350.5)"}
+- {group: F52, members: [U2.J1, VL003], note: "dogbone J1 -> VL003 (453.7,381.1)"}
+- {group: F53, members: [U2.H10, VU007], note: "dogbone H10 -> VU007 (422.5,59.7)"}
+- {group: F54, members: [U2.H9, VU016], note: "dogbone H9 -> VU016 (422.4,98.5)"}
+- {group: F55, members: [U2.H6, VU052], note: "dogbone H6 -> VU052 (391.0,224.5)"}
+- {group: F56, members: [U2.H3, VU067], note: "trace from H3 NE to y ~289, east along y ~289 (passing 6.7 mil above J3) to VU067 (484.5,288.6)"}
+- {group: F57, members: [U2.G10, VU014], note: "dogbone G10 -> VU014 (359.6,98.4)"}
+- {group: F58, members: [U2.G9, VU015], note: "dogbone G9 -> VU015 (391.0,98.6)"}
+- {group: F59, members: [U2.G8, VU027], note: "dogbone G8 -> VU027 (390.9,130.0)"}
+- {group: F60, members: [U2.G7, VU037], note: "dogbone G7 -> VU037 (391.1,161.5)"}
+- {group: F61, members: [U2.G3, VU066], note: "dogbone G3 -> VU066 (358.8,287.4)"}
+- {group: F62, members: [U2.F10, VU011], note: "F10 -> VU011 (359.5,67.0) short trace"}
+- {group: F63, members: [U2.F8, VU026], note: "dogbone F8 -> VU026 (328.1,130.3)"}
+- {group: F64, members: [U2.F5, VU058], note: "dogbone F5 -> VU058 (359.7,256.0)"}
+- {group: F65, members: [U2.F3, VU072], note: "dogbone F3 -> VU072 (359.6,318.8)"}
+- {group: F66, members: [U2.E8, VU036], note: "dogbone E8 -> VU036 (327.9,162.5)"}
+- {group: F67, members: [U2.E7, VU051], note: "trace from E7 SE then south (x ~330) to VU051 (328.1,224.3)"}
+- {group: F68, members: [U2.E3, VU065], note: "dogbone E3 -> VU065 (328.2,287.4)"}
+- {group: F69, members: [U2.D10, VU004], note: "trace from D10 NW to VU004 (265.1,60.5)"}
+- {group: F70, members: [U2.D9, VU005], note: "trace from D9 NE then north along x ~300 to VU005 (304.3,59.3)"}
+- {group: F71, members: [U2.D8, VU008], note: "long trace: from D8 NE to x ~296, north to y ~100, east to x ~337, north to y ~50, NE and east along y ~38 to x ~445, SE to VU008 (461.9,60.7)"}
+- {group: F72, members: [U2.D7, VU050], note: "trace from D7 SE then south (x ~298) to VU050 (296.7,223.4)"}
+- {group: F73, members: [U2.C10, VU003], note: "dogbone C10 -> VU003 (232.6,61.1)"}
+- {group: F74, members: [U2.C7, VU035], note: "dogbone C7 -> VU035 (233.7,162.0)"}
+- {group: F75, members: [U2.C6, VU044], note: "dogbone C6 -> VU044 (233.6,193.3)"}
+- {group: F76, members: [U2.C4, VU062], note: "dogbone C4 -> VU062 (234.1,287.3)"}
+- {group: F77, members: [U2.C2, VU080], note: "dogbone C2 -> VU080 (233.9,350.0)"}
+- {group: F78, members: [U2.B8, VU024], note: "dogbone B8 -> VU024 (202.3,131.0)"}
+- {group: F79, members: [U2.B7, VU034], note: "dogbone B7 -> VU034 (202.2,162.2)"}
+- {group: F80, members: [U2.B6, VU043], note: "dogbone B6 -> VU043 (202.3,193.6)"}
+- {group: F81, members: [U2.B2, VU079], note: "dogbone B2 -> VU079 (202.5,350.0)"}
+- {group: F82, members: [U2.A10, VU010], note: "dogbone A10 -> VU010 (170.6,68.0)"}
+- {group: F83, members: [U2.A8, VU023], note: "dogbone A8 -> VU023 (170.6,130.7)"}
+- {group: F84, members: [U2.A7, VU033], note: "dogbone A7 -> VU033 (170.7,162.2)"}
+- {group: F85, members: [U2.A6, VU042], note: "dogbone A6 -> VU042 (170.7,193.7)"}
+- {group: F86, members: [U2.A1, VL002], note: "dogbone A1 -> VL002 (171.1,381.4)"}
+- {group: F87, members: [J1.10, VL040], note: "VL040 inside J1.10; dark clearance ring around the pad"}
+- {group: F88, members: [J1.9, VL039], note: "VL039 inside J1.9; dark clearance ring around the pad"}
+- {group: F89, members: [J1.7, VL029], note: "VL029 inside J1.7; dark clearance ring around the pad"}
+- {group: F90, members: [J1.5, VL018], note: "VL018 inside J1.5; dark clearance ring around the pad"}
+- {group: F91, members: [J1.4, VL017], note: "VL017 inside J1.4; dark clearance ring around the pad"}
+- {group: F92, members: [J1.3, VL016], note: "VL016 inside J1.3; dark clearance ring around the pad"}
+- {group: F93, members: [J1.2, VL007], note: "VL007 inside J1.2; dark clearance ring around the pad"}
+- {group: F94, members: [C10.1, VU076], note: "C10.1 joined to VU076 (534.3,337.7) west of it; island in a dark clearance in F01"}
+- {group: F95, members: [C9.1, VU069], note: "C9.1 joined to VU069 (534.8,299.9) west of it; island in a dark clearance in F01"}
+- {group: F96, members: [C22.2, VU056], note: "C22.2 and VU056 (613.4,249.6) in one copper area x ~575..620, y ~190..265, in a dark clearance"}
+- {group: F97, members: [C22.1, VU055], note: "C22.1 joined to VU055 (534.9,249.4) west of it; island in a dark clearance in F01"}
+- {group: F98, members: [L5.8, VU019], note: "short trace L5.8 -> VU019 (612.8,105.9)"}
+- {group: F99, members: [L5.7, VU030], note: "short trace L5.7 -> VU030 (612.8,132.7)"}
+- {group: F100, members: [L5.6, VU039], note: "short trace L5.6 -> VU039 (613.9,160.5)"}
+- {group: F101, members: [L5.5, VU047], note: "short trace L5.5 -> VU047 (611.8,188.2)"}
+- {group: F102, members: [L5.4, VU046], note: "short trace L5.4 -> VU046 (533.9,192.0)"}
+- {group: F103, members: [L5.3, VU041], note: "trace from L5.3 west then SW to VU041 (522.1,171.2)"}
+- {group: F104, members: [L5.2, VU029], note: "short trace L5.2 -> VU029 (525.2,131.0)"}
+- {group: F105, members: [L5.1, VU018], note: "short link L5.1 -> VU018 (533.1,97.2)"}
+- {group: F106, members: [C20.1, VL001], note: "C20.1 joined to VL001 (64.2,382.9) west of it"}
+- {group: F107, members: [C27.2, VU049], note: "C27.2 joined to VU049 (123.7,199.4) east of it; island in a dark clearance in F02"}
+- {group: F108, members: [C26.2, VU032], note: "C26.2 joined to VU032 (123.4,160.2) east of it; island in a dark clearance in F02"}
+- {group: F109, members: [C6.2, VU021], note: "C6.2 joined to VU021 (123.5,123.4) east of it; island in a dark clearance in F02"}
+- {group: F110, members: [C8.2, VU013], note: "C8.2 joined to VU013 (123.3,86.3) east of it; island in a dark clearance in F02"}
+- {group: F111, members: [VU002, VU061], note: "VU002 (563.1,45.1) sits in a dark ring inside the top-right part of F02; a trace from it runs south along x ~568 between the two L5 rows to y ~240, then to VU061 (583.1,275.1)"}
+- {isolated: [U2.A9, U2.B4, U2.B5, U2.B9, U2.C3, U2.C5, U2.D6, U2.E6, U2.E9, U2.E10, U2.F7, U2.F9, U2.G4, U2.G6, U2.H4, U2.H5, U2.H7, U2.J10, U2.K9], note: "BGA balls with no trace or via on F.Cu: dark all around (light fraction 0.00..0.02 in a ring 1..3 mil outside each ball)"}
+- {isolated: [X1.2, X1.4, J2.MP], note: "X1.2 and X1.4 lands and both J2 mounting lands: dark clearance all around, no trace"}
+- {isolated: [VU006, VU009, VU022, VU075, VU081], note: "via lands with a fully dark ring around: VU075 in an anti-pad of F02, VU009 in the dark area between F02's top-right part and the L5 copper, VU006 / VU022 / VU081 between BGA traces"}
+- {isolated: [VL034, VL037, VL043, VL051, VL060, VL061, VL062, VL063, VL064, VL065, VL066], note: "via lands inside or at the edge of pour F01, each in a closed dark anti-pad (light fraction 0.00..0.01 just outside the land)"}
+- {isolated: [VL027, VL033, VL036, VL044, VL045, VL047, VL048, VL050, VL053, VL054, VL055, VL056, VL057], note: "via lands in open laminate, no trace (dark all around)"}
+- {isolated: [VL049, VL058], note: "via lands in open laminate west of C1; no trace", doubt: "faint grey patches (brightness ~140..180, copper ~215..230, laminate ~70..110; measure level) between and west of the two vias around (121..138, 643..655); blob-shaped, not trace-like, and the straight line x 128 between the lands is dark for 7 mil (measure edges): not read as copper"}
+- {isolated: [VL009], note: "no land on F.Cu: only the plated barrel shows (d 8.6 mil, measure circle), dark around"}
+- {isolated: [VL028], note: "land joined only to a copper area with no other pad or via (x ~19..56, y ~526..591, south of the via)"}
