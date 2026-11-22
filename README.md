@@ -182,14 +182,23 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Bottom parts: footprint defined in component view (as on its datasheet), `side: bottom`, KiCad flip.
 - Pin-1 / numbering checks against datasheets: J2, L3, X1, U4, U5, U1, J3 (research running; step 4 confirms
   with the connectivity).
-- Measured but not yet drawn (waiting for datasheet pin numbering):
-  - **U1** (LP5907SNX, X2SON-4 DQN, bottom): four corner lands ~12.5 x 17.5 at (+-0.325 mm, +-19.25 mil) about the
-    centre (540.7, 654.7); centre pad = square 22.2 mil rotated 45 deg (diamond; from both diagonal profiles);
-    land a (527.67, 635.49), b (527.82, 674.02) free; right-hand lands merge with copper (to vias at x ~571).
-    User's pin 1 = top-left land (top view). On the bottom side a counter-clockwise numbering (component view) cannot
-    put pin 1 top-left by rotation alone for this 2 x 2 layout -> check the DQN numbering first.
-  - **J3** (DF40C-24DS-0.4V, bottom): 2 rows x 12 lands 8.2 x 28.4 mil, pitch 0.4 mm (15.74), rows at y 579.3 /
-    695.7 (116.4 apart), centre x 317.3; user's pin 1 = right end of the lower row (top view).
+- Datasheet facts (`datasheets/INDEX.md`, research agent 2026-11-22) used for numbering:
+  - U1 LP5907 (DQN): 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad (diamond); the 0.65 mm pitch runs along a pad pair,
+    pin 4 faces pin 1 -> on the board 1 / 2 share the top row; corner lands chamfered toward the diamond
+    (measured: land a's copper ends 5.5 mil before the diamond along the diagonal).
+  - U4 TPS62590 (DRV): 1 SW, 2 MODE, 3 FB, 4 EN, 5 VIN, 6 GND, 7 EP (GND), counter-clockwise from the top.
+  - U5 W25Q32JV: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC (counter-clockwise); the package has a
+    3.4 x 4.3 mm centre pad (not connected inside); the original board has no centre land -> none drawn.
+  - L3 ECMF02-4CMX8: ST gives no numbers; dot side VBUS, D-, D+, ID; other side GND, D-, D+, GND (flow-through).
+    ST's land has L-shaped corner pads; the original's are plain rectangles (drawn as measured).
+  - X1 XRCGB: crystal on one diagonal (1, 3), the other diagonal not connected; ST/Murata land pitch 1.35 x 1.0 mm,
+    the original 1.40 x 1.0 (drawn as measured).
+  - J2 Amphenol 59453 (5-contact 0.5 mm FPC, ZIF): contact 1 leftmost seen from the component side with the tails
+    at the rear -> pin 1 at -x as drawn; datasheet land 1.4 mm long, the original's copper lands 34 mil (checked
+    along each land: 10.7-11.9 wide from y 595 to 575, narrowing to a 6-8 mil trace by 558-565).
+  - J3 DF40C: Hirose gives no numbering (no polarity): odd / even rows by convention, pin 1 at the user's mark.
+  - U2 LPC4330 TFBGA100: NXP land 0.33 mm (resist 0.48); the original's pads measure 0.35 mm (drawn as measured).
+- U1 / J3 drawn (pad shape `chamfrect` added; corner rounding of chamfered pads explicit, 0 unless `r`).
 - Measurement uncertainty: ~0.3-0.5 mil on free edges (BGA fit rms 0.33); F/B mask vs copper registration up to
   ~1.5 mil locally (copper preferred for positions).
 
@@ -199,7 +208,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
-| 3. Parts placed on their pads | in progress: 47 parts on 14 land types drawn (all but U1, J3: waiting for datasheet pin numbering); then reviewer checks per area |
+| 3. Parts placed on their pads | all 49 parts on 16 land types drawn, DRC 0; four independent area reviews running (A/reviews/step3_*) |
 | 4. Netlist (two independent readings) | |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
