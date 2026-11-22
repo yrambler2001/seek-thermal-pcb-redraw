@@ -170,7 +170,7 @@ def main():
         span = v.get("span", ["F.Cu", "B.Cu"])
         typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
         plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
-                             "dia": mm(v["dia"]), "span": span, "type": typ, "net": v["net"]})
+                             "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net")})
     for z in D.zones:
         layers = z.get("layers") or [z["layer"]]
         q = {"id": z["id"], "layers": layers, "pts": [P(D.pt(v, z["_where"])) for v in z["pts"]],

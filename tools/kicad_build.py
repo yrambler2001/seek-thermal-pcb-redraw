@@ -229,7 +229,8 @@ for v in plan["vias"]:
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))
     via.SetWidth(p.FromMM(v["dia"]))
     via.SetDrill(p.FromMM(v["drill"]))
-    via.SetNet(nets[v["net"]])
+    if v.get("net"):
+        via.SetNet(nets[v["net"]])
     b.Add(via)
     idmap[via.m_Uuid.AsString()] = v["id"]
 

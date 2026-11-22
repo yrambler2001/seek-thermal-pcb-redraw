@@ -21,7 +21,7 @@ FIELDS = {
                                       "rot", "note"}),
     "net": ({"net", "pads"}, {"note"}),
     "track": ({"id", "net", "w", "path"}, {"note"}),
-    "via": ({"id", "at", "drill", "dia", "net"}, {"span", "note", "tent"}),
+    "via": ({"id", "at", "drill", "dia"}, {"net", "span", "note", "tent"}),
     "zone": ({"id", "layer", "pts"}, {"net", "priority", "clearance", "min_width", "connect", "thermal_gap",
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name"}),
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
@@ -251,8 +251,12 @@ class Design:
                                      f"(length {L:.3f} {self.b.units})")
             if t.get("net") not in nets:
                 self.problems.append(f"{where}: net {t.get('net')!r} is not in nets.yaml")
+        no_net = [str(v["id"]) for v in self.vias if v.get("net") is None]
+        if no_net:
+            self.info.append(f"{len(no_net)} vias have no net yet (drawn without one): {', '.join(no_net[:8])}"
+                             f"{' ...' if len(no_net) > 8 else ''}")
         for v in self.vias:
-            if v.get("net") not in nets:
+            if v.get("net") is not None and v.get("net") not in nets:
                 self.problems.append(f"{v['_where']}: net {v.get('net')!r} is not in nets.yaml")
         for z in self.zones:
             if z.get("net") is not None and z.get("net") not in nets:

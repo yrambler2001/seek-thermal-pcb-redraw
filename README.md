@@ -97,6 +97,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   `--mark X,Y[,text]`): writes `work/A/views/*.png`. Photo layers: F.Cu, In1.Cu .. In4.Cu, B.Cu, F.Mask (1Top),
   B.Mask (2Bottom), F.Notes / B.Notes (the user's red notes). The overlay is the KiCad board read back.
 - `items.py A X0 Y0 X1 Y1 [--kind ...]`: what the board contains in a box (geometry and nets, no notes).
+- `netcheck.py A DIR [DIR2]`: bookkeeping of the netlist readings (step 4b): completeness per layer, merge into
+  nets through shared vias / plated holes, comparison of two teams. Report-only.
 - `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_pcb` (KiCad's Python)
   -> readback (`work/A/readback.json`) -> plan-vs-board check -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
@@ -222,6 +224,20 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   r 3.5 -> adopted; C2 lands ~20.4 tall, J3 inner ends up to ~1 mil long, TP7 d 19.3 -> within noise, no change.
 - R3 footprint renamed ARRAY4R_8P_P0.4mm (+ body outline).
 
+### Step 4 method (netlist; user's choices 2026-11-22)
+
+- **4a Via inventory** first: two via drafters (y < 362.5 / y >= 362.5) list every via with its measured ring
+  centre, drill, ring size and span, without a net (`A/decisions/vias/upper.yaml`, `lower.yaml`; ids VU... /
+  VL...); vias are then drawn and labelled, an independent reviewer checks completeness and positions.
+- **4b Two independent readings, both visual** (the user chose plain visual reading over a flood-fill aid). Each
+  team has one reader per copper layer; a reader lists which pads and vias the copper of its layer joins
+  (`A/netlist/team<N>/<layer>.yaml`: `{group, members, note, doubt}` and `{isolated: [...]}` entries) and never
+  sees the other team's files.
+- `tools/netcheck.py A DIR [DIR2]` (report-only bookkeeping): every pad and via with copper on a layer must be
+  listed exactly once on that layer; groups sharing a via / plated hole are merged into nets (the only rule
+  applied); two teams are compared layer by layer and net by net. Every disagreement is re-checked on the photo
+  by the orchestrator before `nets.yaml` (net names, pads) and the vias' nets are written.
+
 ## Status
 
 | Step | State |
@@ -229,7 +245,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
-| 4. Netlist (two independent readings) | |
+| 4. Netlist (two independent readings) | in progress: 4a via inventory (two drafters running) |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -285,9 +301,9 @@ sub-step (one area, one layer), never with uncommitted findings or reviewer resu
 
 ## Next steps
 
-**Resume here (checkpoint C1, 2026-11-22):** step 3 is done and committed. Next, switch to orchestrator mode:
-1. Write `DRAFTING.md` (conventions, tools, file formats, evidence rules, the mask-photo caveat) for drafter and
-   reviewer agents. Let `draw.py` read per-drafter track files (e.g. `tracks/<layer>/<area>.yaml`).
-2. Step 4, netlist: two independent agent readings of which pads connect (copper photos of all 6 layers + vias),
-   reconciled by the orchestrator -> `nets.yaml`. Check the pin numbering against the connectivity: X1 crystal
-   diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins. Then compaction checkpoint C2 (on demand).
+**Resume here (2026-11-22, orchestrator mode):** `DRAFTING.md` written; per-drafter files and vias without a
+net supported; `netcheck.py` ready. Step 4a running: two via drafters write `A/decisions/vias/upper.yaml` /
+`lower.yaml`. Then: check both files (draw problems, overlaps at y 362.5), draw, one independent via reviewer,
+commit. Then 4b: 2 teams x 6 layer readers -> `A/netlist/team1|team2/<layer>.yaml`, `netcheck.py` comparison,
+every disagreement re-checked on the photo -> `nets.yaml` + via nets. Check the pin numbering against the
+connectivity (X1 crystal diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins). Then checkpoint C2 (on demand).
