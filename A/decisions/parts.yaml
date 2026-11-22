@@ -28,3 +28,25 @@
 - {ref: R24, fp: SMD0402_19x19_P1.0mm, side: top, at: [153.4, 583.1], rot: 270, value: 237k/182k (open), note: "upper land free (153.20, 563.88) 18.3 x 18.4; lower land T 593.03; inner edges 573.10 / 593.03"}
 - {ref: C1,  fp: SMD0402_19x19_P1.0mm, side: top, at: [153.3, 668.5], rot: 270, value: 4.7uF, note: "upper land (153.35, 648.43) 17.9 x 19.2; lower land T 679.02 (neck right); inner edges 658.03 / 679.02"}
 - {ref: L8,  fp: SMD0805L_45.5x54_P62.5, side: top, at: [82.5, 635.4], rot: 270, value: 2.2uH MLZ2012M2R2HT000, note: "lands (82.86, 604.23) / (82.16, 666.71) 54 x 45.5; inner edges 626.87 / 643.91"}
+# ==== bottom side (coordinates in top view; side bottom = KiCad flip) ====
+- {ref: C24, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [214.0, 41.5], rot: 0, value: 0.1uF, note: "inner edges 204.09 / 223.82 (B.Cu); land tops 31.70 / 32.21 (+9.5)"}
+- {ref: R9,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [285.4, 41.9], rot: 0, value: 100R, note: "land centres 265.85 / 304.98; tops 32.23 / 32.19 (B.Cu), 32.76 / 32.46 (mask)"}
+- {ref: C25, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [370.6, 41.9], rot: 0, value: 0.1uF, note: "inner edges 360.78 / 380.38; tops 31.99 / 32.37"}
+- {ref: R8,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [442.1, 41.9], rot: 0, value: 100R, note: "inner edges 432.09 / 452.13; tops 32.08 / 32.44"}
+- {ref: C3,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [513.6, 42.4], rot: 0, value: 0.1uF, note: "both lands free: (493.82, 42.37) 19.4 x 19.5 and (533.34, 42.48) 19.2 x 19.4"}
+- {ref: U5,  fp: WSON8_6x5_P1.27mm, side: bottom, at: [393.05, 174.85], rot: 0, value: W25Q32JVZPIQ, note: "lands: columns 285.25 / 500.85, rows 99.85 .. 249.9; pin 1 = user's mark at the bottom-left land (top view), which the standard WSON numbering gives on the bottom side at rot 0"}
+- {ref: R26, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [88.85, 301.3], rot: 0, value: 0R jumper, note: "left land in the pour with thermal spokes (R edge 79.58), right land L 98.12 (joined by copper to C12's upper land); y 301.27 / 301.29"}
+- {ref: R25, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [87.95, 340.7], rot: 0, value: 10R, note: "inner edges 78.0 / 97.9 (B.Cu / mask); y 340.3 / 340.67 (Cu), 340.88 / 341.05 (mask)"}
+- {ref: C12, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [140.1, 321.3], rot: 270, value: 0.1uF, note: "lands (140.32, 301.45) / (139.86, 340.80); inner edges 311.30 / 331.29; each joined by copper to R26 / R25"}
+- {ref: C19, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [280.9, 369.6], rot: 270, value: 0.1uF, note: "lands x 280.80 / 280.96; inner edges 359.90 / 379.28"}
+- {ref: R22, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [359.2, 368.6], rot: 270, value: 12k, note: "lands x 359.27 / 359.02; inner edges 358.65 / 378.60"}
+- {ref: R3,  fp: ARRAY0404_8P_P0.4mm, side: bottom, at: [570.7, 336.4], rot: 0, value: 4x10k array, note: "columns 558.7 / 582.7, rows 312.85 / 328.3 / 344.2 / 360.3"}
+- {ref: R4,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [470.1, 475.4], rot: 270, value: 100R, note: "lands (470.15, 455.60) / (469.97, 495.34) both ~19.6 x 19.8; inner edges 465.51 / 485.29"}
+- {ref: R19, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [219.85, 470.1], rot: 0, value: 665k, note: "top row of a 2 x 2 block whose columns are joined by copper (R19 parallel to C23); lands (200.28, 470.16) / (239.36, 470.01) (mask)"}
+- {ref: C23, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [219.6, 505.0], rot: 0, value: 22pF, note: "bottom row of the block; land tops 494.3-495.9 (+9.5); x 199.93 / 239.21"}
+- {ref: R1,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [151.7, 585.1], rot: 270, value: 237k/182k (open), note: "upper land (151.79, 565.53) 19.4 x 19.8; lower land T 594.83; inner edges 575.43 / 594.83"}
+- {ref: L27, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [150.4, 671.9], rot: 270, value: 2.2uH MLF1005G2R2JT000, note: "upper land (150.34, 652.25); lower land T 681.81 (neck right); inner edges 662.06 / 681.81"}
+- {ref: TP7, fp: TP_ROUND_19, side: bottom, at: [35.95, 558.5], rot: 0, value: TP, note: "circle fit (B.Cu) centre (35.95, 558.47) r 9.60; trace to a via at (58, 571)"}
+- {ref: U4,  fp: WSON6_DRV_EP, side: bottom, at: [81.8, 638.4], rot: 0, value: TPS62590DRV, note: "pin columns 56.2 / 81.8 / 107.3, rows 596.9 / 679.9; EP mask (82.6, 635.3) / Cu (81.9, 638.3); pin 1 = user's mark at the top-left land (top view)"}
+- {ref: C2,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [488.9, 660.0], rot: 270, value: 2.2uF, note: "upper land (488.33, 640.46) 19.4 x 20.1; lower land T 669.40; inner edges 650.53 / 669.40"}
+- {ref: C14, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [590.0, 656.0], rot: 270, value: 1uF, note: "lower land free (590.37, 675.40) 19.2 x 19.1; upper land (mask) (589.98, 636.41); inner edges 646.28 / 665.83"}

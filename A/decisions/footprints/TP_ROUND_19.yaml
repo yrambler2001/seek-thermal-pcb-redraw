@@ -1,0 +1,8 @@
+name: TP_ROUND_19
+type: smd
+description: "round SMD test-point land, d 19 mil (TP7)"
+note: "TP7 (B.Cu) circle fit r 9.60 (rms 1.9 px), mask opening r 9.37 -> d 19"
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 19}
+graphics:
+  - {layer: F.CrtYd, kind: circle, c: [0, 0], r: 11, w: 2}

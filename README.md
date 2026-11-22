@@ -170,13 +170,28 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   via in the pad; the top-left pad is squarer (pin 1, also the user's red dot); right-column pads in rows 3 and 4
   have thermal spokes to the top GND pour.
 
+### Step 3 method (parts)
+
+- Inventory: the user's red notes (`F.Notes`, `B.Notes`) + `parts A.txt`; every land checked on the photo.
+- Lands: `measure.py rect --hint W,H` (median of 9 profiles per side from the land centre outwards) on the copper
+  photo, the mask photo as a cross-check (mask expansion ~0, J2 ~1.2 mil); `pads` (opened blobs) for fill / corner
+  radius; full-width `edges` profiles where a land holds a via hole (J1). Lands hidden in pours or with via necks
+  take the size of the same land type where free (user's rule); their position comes from the free / inner edges.
+- One footprint per land type (`footprints/*.yaml`), numbered per datasheet (pending checks are noted in each file);
+  pin 1 orientation from the user's marks. Two-terminal parts: pad 1 at -x; horizontal rot 0, vertical rot 270.
+- Bottom parts: footprint defined in component view (as on its datasheet), `side: bottom`, KiCad flip.
+- Pin-1 / numbering checks against datasheets: J2, L3, X1, U4, U5, U1, J3 (research running; step 4 confirms
+  with the connectivity).
+- Measurement uncertainty: ~0.3-0.5 mil on free edges (BGA fit rms 0.33); F/B mask vs copper registration up to
+  ~1.5 mil locally (copper preferred for positions).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
-| 3. Parts placed on their pads | |
+| 3. Parts placed on their pads | in progress: 47 parts on 14 land types drawn (all but U1, J3: waiting for datasheet pin numbering); then reviewer checks per area |
 | 4. Netlist (two independent readings) | |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |

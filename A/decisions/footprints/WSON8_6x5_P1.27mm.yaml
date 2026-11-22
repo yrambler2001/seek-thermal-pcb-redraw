@@ -1,0 +1,19 @@
+name: WSON8_6x5_P1.27mm
+type: smd
+description: "WSON-8 6 x 5 mm (U5 W25Q32JVZPIQ) without a centre pad (the original routes traces under the part): 8 lands 33.5 x 17.5 mil, 1.27 mm pitch, columns 215.6 mil apart; component view: pin 1 top-left, 1-4 down the left, 5-8 up the right"
+note: >-
+  U5 lands (B.Cu; mask the same within 1): 33.2-33.7 x 16.6-17.9; columns 285.25 / 500.85 (215.6 apart = 5.48 mm),
+  rows 99.85 / 149.8 / 199.8 / 249.9 (pitch 50.0 = 1.27 mm). No centre land on the photos (traces and vias pass
+  under the part).
+pads:
+  - {num: 1, shape: rect, at: [-107.8, "-1.905mm"], size: [33.5, 17.5]}
+  - {num: 2, shape: rect, at: [-107.8, "-0.635mm"], size: [33.5, 17.5]}
+  - {num: 3, shape: rect, at: [-107.8, "0.635mm"], size: [33.5, 17.5]}
+  - {num: 4, shape: rect, at: [-107.8, "1.905mm"], size: [33.5, 17.5]}
+  - {num: 5, shape: rect, at: [107.8, "1.905mm"], size: [33.5, 17.5]}
+  - {num: 6, shape: rect, at: [107.8, "0.635mm"], size: [33.5, 17.5]}
+  - {num: 7, shape: rect, at: [107.8, "-0.635mm"], size: [33.5, 17.5]}
+  - {num: 8, shape: rect, at: [107.8, "-1.905mm"], size: [33.5, 17.5]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-126, -126], [126, 126]], w: 2, note: "6 x 5 mm body: 6 mm across the columns (x), 5 mm along"}
+  - {layer: F.Fab, kind: rect, pts: [["-3.0mm", "-2.5mm"], ["3.0mm", "2.5mm"]], w: 2}
