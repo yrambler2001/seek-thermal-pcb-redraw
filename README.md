@@ -327,9 +327,10 @@ sub-step (one area, one layer), never with uncommitted findings or reviewer resu
 
 ## Next steps
 
-**Resume here (2026-11-22, orchestrator mode):** `DRAFTING.md` written; per-drafter files and vias without a
-net supported; `netcheck.py` ready. Step 4a running: two via drafters write `A/decisions/vias/upper.yaml` /
-`lower.yaml`. Then: check both files (draw problems, overlaps at y 362.5), draw, one independent via reviewer,
-commit. Then 4b: 2 teams x 6 layer readers -> `A/netlist/team1|team2/<layer>.yaml`, `netcheck.py` comparison,
-every disagreement re-checked on the photo -> `nets.yaml` + via nets. Check the pin numbering against the
-connectivity (X1 crystal diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins). Then checkpoint C2 (on demand).
+**Resume here (2026-11-22, orchestrator mode):** step 4a done and committed (151 vias, one type 16.5 / 6.3;
+per-layer photo registration in frame.yaml; bottom parts re-placed). Running: two independent via reviewers
+(`A/reviews/step4a_vias_upper_review1.md`, `..._lower_review1.md`). Then: verify and adopt their findings, commit;
+then 4b: 2 teams x 6 layer readers -> `A/netlist/team1|team2/<layer>.yaml` (brief: one per layer, readers see
+neither the other team nor A/decisions notes), `netcheck.py A A/netlist/team1 A/netlist/team2`, every
+disagreement re-checked on the photo -> `nets.yaml` + via nets. Check the pin numbering against the connectivity
+(X1 crystal diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins). Then checkpoint C2 (on demand).
