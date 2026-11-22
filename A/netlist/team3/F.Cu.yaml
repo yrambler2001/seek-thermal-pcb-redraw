@@ -1,0 +1,123 @@
+# team 3, F.Cu: read by eye on view.py crops (130-mil labelled tiles at zoom 6, then 30-90 mil crops at zoom 9-28,
+# bare and labelled); edges checked with measure.py edges / level at chosen points (single measurements and small
+# batches of rays from pad centres; no region extraction). Every pad / via was checked on all sides.
+# Overall: three large copper areas: P1 = top-left pour + 7-mil band along the whole top edge + top-right pour
+# (g01); BP = right/bottom pour around J1, R2, L4, along the bottom edge (g81); G_left = strip / pour fingers left of
+# the L7/C13/L6/L1 parts tied to the H1 ring (g106). Most BGA balls fan out with one trace to one via.
+# Doubts: C13.2-L6.2 neck at (240,495.5); faint grey patches between VL049/VL058 at (121,648); see the doubt fields.
+- {group: g01, members: [C8.1, VU012, C6.1, VU020, C26.1, VU031, C27.1, VU048, VU001, VU068, C21.2, VU054], note: "P1: pour x17-200 y15-333 left of the C8/C6/C26/C27 column, joined to the light band y15-22 running along the whole top edge (edges at x60..620) into the top-right pour x515-628 y14-95; VU001 and VU068 by thermal spokes; C21.2 by neck x120-128 y233-241, VU054 on C21.2's right side", doubt: "top band is only ~7 mil wide over x200-490 (continuous on every profile)"}
+- {group: g02, members: [C8.2, VU013], note: "island in pour, pad + via in one closed moat"}
+- {group: g03, members: [C6.2, VU021], note: "island in pour, pad + via in one closed moat"}
+- {group: g04, members: [C26.2, VU032], note: "island in pour, pad + via in one closed moat"}
+- {group: g05, members: [C27.2, VU049], note: "island in pour, pad + via in one closed moat"}
+- {group: g06, members: [U2.A10, VU010], note: "short trace ball to via"}
+- {group: g07, members: [U2.C10, VU003], note: "diagonal trace C10 up-left to VU003"}
+- {group: g08, members: [U2.D10, VU004], note: "short trace ball to via"}
+- {group: g09, members: [U2.D9, VU005], note: "trace ball to via"}
+- {group: g10, members: [U2.F10, VU011], note: "short trace ball to via"}
+- {group: g11, members: [U2.G10, VU014], note: "short trace ball to via"}
+- {group: g12, members: [U2.G9, VU015], note: "short trace ball to via"}
+- {group: g13, members: [U2.H9, VU016], note: "short trace ball to via"}
+- {group: g14, members: [U2.H10, VU007], note: "short trace ball to via"}
+- {group: g15, members: [U2.K10, VU017, U2.J9, U2.H8], note: "K10 down-left to VU017, VU017 to J9, diagonal trace J9 to H8"}
+- {group: g16, members: [U2.J8, VU028], note: "short trace ball to via"}
+- {group: g17, members: [U2.K8, VU038], note: "short trace ball to via"}
+- {group: g18, members: [U2.J7, U2.K7, VU040, U2.J4], note: "trace y175-179 J7-K7, K7 right to VU040; J7 down-left, vertical x421.8-423.9 y192-255, down-right into J4"}
+- {group: g19, members: [U2.J6, VU045, U2.K6], note: "VU045 between J6 and K6, joined to both; dead-end U-shaped stub x490-498 y190-277 hangs off K6 side"}
+- {group: g20, members: [U2.J5, VU053, U2.K4], note: "J5 to VU053, trace right along y222-229 to x486, down x483-487 to y257, diagonal down-left into K4"}
+- {group: g21, members: [U2.K5, VU060], note: "short trace ball to via"}
+- {group: g22, members: [U2.C9, VU025, U2.C8], note: "VU025 between C9 and C8, joined to both"}
+- {group: g23, members: [U2.C7, VU035], note: "short trace ball to via"}
+- {group: g24, members: [U2.D8, VU008], note: "trace from D8 up, along y~43 right to VU008 (inner loop under the top band)"}
+- {group: g25, members: [U2.B10, U2.H1, VL011], note: "B10 up to y38, right along y30-33, diagonal to x505.6-508.5, down to y352, loop y362-367 right, down x563-567, left y404-411 into VL011; VL011 left along y408-413 to x445, up-left to H1", doubt: "loop passes 6.7-7 mil from BP at (566,364) (gap measured, not joined)"}
+- {group: g26, members: [U2.F8, VU026], note: "short trace ball to via"}
+- {group: g27, members: [U2.E8, VU036], note: "short trace ball to via"}
+- {group: g28, members: [U2.A8, VU023], note: "short trace ball to via"}
+- {group: g29, members: [U2.B8, VU024], note: "short trace ball to via"}
+- {group: g30, members: [U2.A7, VU033], note: "short trace ball to via"}
+- {group: g31, members: [U2.B7, VU034], note: "short trace ball to via"}
+- {group: g32, members: [U2.A6, VU042], note: "short trace ball to via"}
+- {group: g33, members: [U2.B6, VU043], note: "short trace ball to via"}
+- {group: g34, members: [U2.C6, VU044], note: "short trace ball to via"}
+- {group: g35, members: [U2.A5, U2.A4, VU057], note: "copper patch x178-200 y240-285 holding A5, A4 and VU057; 6.8-7 mil dark gap to the P2 pour on the left"}
+- {group: g36, members: [U2.C1, C21.1, X1.3], note: "C1 down-left, y406-409 left, y401-403 to x52, up x47-52, diagonal up-right to X1.3; X1.3 to C21.1 by neck x82-85 y265-273"}
+- {group: g37, members: [U2.B1, C20.2, X1.1], note: "B1 down-left trace, along y382-384 left into C20.2; C20.2 up to X1.1 (x124 light 350-380)"}
+- {group: g38, members: [C20.1, VL001], note: "VL001 ring touches C20.1 left side"}
+- {group: g39, members: [U2.D7, VU050], note: "trace D7 down-right between D6/E6 to VU050"}
+- {group: g40, members: [U2.E7, VU051], note: "trace E7 down-right between E6/F6 to VU051"}
+- {group: g41, members: [U2.F6, U2.G5, VU059], note: "F6 down-right to G5, G5 to VU059"}
+- {group: g42, members: [U2.H6, VU052], note: "short trace ball to via"}
+- {group: g43, members: [U2.F5, VU058], note: "short trace ball to via"}
+- {group: g44, members: [U2.E5, U2.E4, U2.F4, VU064], note: "E5-E4 vertical, trace y~264-267 E4 to F4, E4 down-left to VU064"}
+- {group: g45, members: [U2.E3, VU065], note: "short trace ball to via"}
+- {group: g46, members: [U2.G3, VU066], note: "short trace ball to via"}
+- {group: g47, members: [U2.F3, VU072], note: "short trace ball to via"}
+- {group: g48, members: [U2.C4, VU062], note: "short trace ball to via"}
+- {group: g49, members: [U2.D5, U2.D4, VU063], note: "D5-D4 vertical link, D4 down-left to VU063"}
+- {group: g50, members: [U2.C2, VU080], note: "short trace ball to via"}
+- {group: g51, members: [U2.D3, U2.F2, L7.2], note: "D3 down-right y~320 to F2; D3 down-left to x265, diagonal to vertical x240-244 y398-421 into top of L7.2"}
+- {group: g52, members: [U2.D2, U2.D1, VL010, C13.2, L6.2], note: "D2-D1 vertical, D1 down x281-285 to y393, diagonal to VL010, tail x257-261 down to y465 into C13.2 right side; C13.2 bottom neck x238-241 y479-497 into L6.2", doubt: "neck C13.2-L6.2 is only ~3.5 mil wide and has a grey line across it at (240,495.5) (level 130 vs Cu 230 / laminate 90-117): read as scratch; if it is a cut, L6.2 is isolated"}
+- {group: g53, members: [U2.E2, L3.7], note: "E2 down-left to x293-299, straight down into L3.7"}
+- {group: g54, members: [U2.E1, L3.6], note: "E1 straight down x313-320 into L3.6"}
+- {group: g55, members: [U2.F1, L3.4, J2.4], note: "F1 down x343-346, diagonal, x350-353 down, left y483-490 into L3.4 right side; L3.4 down x338-341 into J2.4"}
+- {group: g56, members: [U2.G1, L2.7], note: "G1 down x375-378, diagonal into L2.7"}
+- {group: g57, members: [U2.G2, L2.8], note: "G2 down-left, x357-360 down, diagonal into L2.8"}
+- {group: g58, members: [U2.H2, J1.1, VL006], note: "H2 down-right to (450,398), along y396-400 right, up at x505-515, y385-389 into J1.1 left side (y386.5 continuous 515-543); VL006 inside J1.1"}
+- {group: g59, members: [U2.H3, VU067], note: "trace along y~289 H3 to VU067"}
+- {group: g60, members: [U2.J3, VU073], note: "short trace ball to via"}
+- {group: g61, members: [U2.K3, VU074], note: "short trace ball to via"}
+- {group: g62, members: [U2.J2, VU082], note: "short trace ball to via"}
+- {group: g63, members: [U2.K2, VU083], note: "short trace ball to via"}
+- {group: g64, members: [U2.J1, VL003], note: "short trace ball to via"}
+- {group: g65, members: [U2.K1, VL004], note: "short trace ball to via"}
+- {group: g66, members: [U2.G8, VU027], note: "short trace ball to via"}
+- {group: g67, members: [U2.G7, VU037], note: "short trace ball to via"}
+- {group: g68, members: [U2.A3, VU071, U2.B3, U2.A2, VU078], note: "P2: pour x145-180 y262-358; A3 joined on its left; VU071 bridges A3 and B3; VU078 ring joined to pour on its left and to A2 on its upper right"}
+- {group: g69, members: [U2.A1, VL002], note: "short trace ball to via"}
+- {group: g70, members: [U2.B2, VU079], note: "B2 lower-left to VU079; dark to A2, A1, B1, VU071"}
+- {group: g71, members: [L5.5, VU047], note: "diagonal (600,173)-(612,182) from L5.5 right end to VU047 ring; ring dark below"}
+- {group: g72, members: [C22.2, VU056], note: "VU056 on C22.2 right; C22.2 top bridge x588-598 y228-240 to a free copper area x583-628 y198-240 (no other member)"}
+- {group: g73, members: [VU002, VU061], note: "trace x566-570 from VU002 down (between the L5 rows, touching no L5 pad), jog x573-576, into VU061 ring left side; dark below the ring y283-293"}
+- {group: g74, members: [L5.1, VU018], note: "neck from VU018 down-right into L5.1"}
+- {group: g75, members: [L5.8, VU019], note: "L5.8 right end to VU019 (light at 601-606, 113-117)"}
+- {group: g76, members: [L5.2, VU029], note: "trace y133-136"}
+- {group: g77, members: [L5.3, VU041], note: "trace from VU041 up and right along y~155"}
+- {group: g78, members: [L5.7, VU030], note: "short trace"}
+- {group: g79, members: [L5.6, VU039], note: "short trace"}
+- {group: g80, members: [L5.4, VU046], note: "link x536-539 y179-187 from L5.4 lower-left corner to VU046 ring; ring in dark moat below/left/right; VU041 ring 4 mil away (dark)"}
+- {group: g81, members: [C9.2, VU070, C10.2, VU077, J1.6, VL019, J1.8, VL030, VL042, VL052, VL067, L4.1, VL059], note: "BP: band x570-576 from y293 down (bridge to C9.2 y296-304, channel to C10.2 y334.7-341 and C10.2 bottom x590-597) widening at y355 into the pour right of J1 x575-628, then whole area around R2/J1 left column, L4 and along the bottom edge y652-703 west to x180; left pour x516-566 y185-352 joins band at y316.5-320.8; VU070/VU077 rings on C9.2/C10.2; J1.6/J1.8 and VL052/VL067 by thermal spokes; VL042 by strip x457-463; L4.1 via top gap x427-433; VL059 ring joined left and below", doubt: "VL059 ring joins only through two short necks at (258,662) and (268,674)"}
+- {group: g82, members: [C22.1, VU055], note: "island in left pour, closed moat"}
+- {group: g83, members: [C9.1, VU069], note: "island in left pour, closed moat"}
+- {group: g84, members: [C10.1, VU076], note: "island in left pour, closed moat"}
+- {group: g85, members: [J1.2, VL007], note: "via in pad, closed moat"}
+- {group: g86, members: [J1.3, VL016], note: "via in pad, closed moat"}
+- {group: g87, members: [J1.4, VL017], note: "via in pad, closed moat"}
+- {group: g88, members: [J1.5, VL018], note: "via in pad, closed moat"}
+- {group: g89, members: [J1.7, VL029], note: "via in pad, closed moat"}
+- {group: g90, members: [J1.9, VL039], note: "via in pad, closed moat (shared with VL043's moat, VL043 not touching)"}
+- {group: g91, members: [J1.10, VL040], note: "via in pad, closed moat"}
+- {group: g92, members: [R2.1, VL015], note: "keyhole pad + via in closed moat"}
+- {group: g93, members: [R2.2, VL025], note: "keyhole pad + via in closed moat"}
+- {group: g94, members: [L2.1, VL020], note: "slanted neck x372-376 y488-494"}
+- {group: g95, members: [L2.2, VL021], note: "neck x393-395"}
+- {group: g96, members: [L2.3, VL022], note: "neck straight down"}
+- {group: g97, members: [L2.4, VL023], note: "neck x432-437 y488-495"}
+- {group: g98, members: [L2.6, VL005], note: "tail from VL005 down-right into L2.6"}
+- {group: g99, members: [L2.5, VL008], note: "tail from VL008 down-right into L2.5"}
+- {group: g100, members: [L3.3, VL032, J2.3], note: "strip x312-320 from L3.3 down to J2.3, VL032 ring merged on its right"}
+- {group: g101, members: [L3.2, VL031, J2.2], note: "strip x295-303 from L3.2 through VL031 down to J2.2"}
+- {group: g102, members: [L3.1, VL024, J2.1, L1.1], note: "L3.1 down into VL024, x276-282 down to J2.1; L1.1 right side diagonal band down-right into J2.1 left side"}
+- {group: g103, members: [L3.5, VL012], note: "keyhole VL012 into L3.5 top"}
+- {group: g104, members: [L3.8, VL014], note: "keyhole VL014 into L3.8 top"}
+- {group: g105, members: [J2.5, L4.2], note: "band y577-588 from J2.5 right, diagonal into L4.2 top-left; 7.6 mil gap above J2.5 to BP"}
+- {group: g106, members: [H1.1, VL013, L7.1, C13.1, R24.2, VL046, C1.1], note: "G_left: VL013 ring in L7.1 left; link x196-205 L7.1 to C13.1; strip x218-224 y404-537 on L7.1 right; strip x172-183 y445-625 joined to C13.1 (y468-474) and to the H1 ring (y477-484); band y578-597 from that strip under L1.1 to x262 (dead end); R24.2 up x148-157 into that band; R24.2 down through VL046 into C1.1"}
+- {group: g107, members: [L1.2, VL068, C1.2], note: "L1.2 lower-left corner diagonal to strip x167-176 y639-680 into VL068 ring, ring into C1.2 right side; dark 4-5 mil to the bottom band"}
+- {group: g108, members: [L6.1, VL026], note: "neck down from L6.1 into VL026"}
+- {group: g109, members: [R24.1, VL038], note: "trace from R24.1 left side curving down-left to VL038 ring top"}
+- {group: g110, members: [L8.1, VL035], note: "VL035 ring joined to L8.1 top-left corner (x54-62 y572-582)"}
+- {group: g111, members: [L8.2, VL041], note: "band from VL041 down the left edge x20-30 y600-651, diagonal into L8.2 left side y664-668"}
+- {isolated: [U2.A9, U2.B9, U2.E9, U2.F9, U2.K9, U2.E10, U2.J10, U2.F7, U2.H7, U2.D6, U2.E6, U2.G6, U2.B5, U2.C5, U2.H5, U2.B4, U2.G4, U2.H4, U2.C3], note: "BGA balls with no trace: ray profiles show the ball edge at 6.4-7.9 mil and dark beyond to >= 13 mil in all 8 directions"}
+- {isolated: [VU006, VU009, VU022, VU075, VU081], note: "via rings in dark (rays: ring edge ~8 mil, dark to >= 13); VU009 in its own moat in the top-right pour; VU075 7 mil below the P1 edge"}
+- {isolated: [X1.2, X1.4, J2.MP], note: "X1.2, X1.4 dark all round; both J2.MP pads in closed dark moats (J2.MP right 8 mil from a BP finger)"}
+- {isolated: [VL009, VL027, VL028, VL033, VL034, VL036, VL037, VL043, VL044, VL045, VL047, VL048, VL050, VL051, VL053, VL054, VL055, VL056, VL057, VL060, VL061, VL062, VL063, VL064, VL065, VL066], note: "via rings in dark or in closed moats; VL009 bare barrel; VL027 6 mil below L6.2; VL028 sits in a free copper patch x20-55 y543-590 that touches nothing else (8.8 mil to VL035, 9 mil to the H1 ring); VL036 5.8 mil above L8.1; VL054/VL057/VL060/VL062/VL063 7-14 mil above the bottom band"}
+- {isolated: [VL049, VL058], note: "two rings in dark between C1 and L8", doubt: "faint grey patches between them at (121,648) and (133,652): level ~140 vs copper 230 and laminate 90, read as not copper"}
