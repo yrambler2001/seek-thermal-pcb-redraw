@@ -63,6 +63,9 @@ class Board:
     # registration field (board units): d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2 for x and y,
     # u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y. No entry = no correction (F.Cu, the reference).
     def _field(self, layer):
+        # a photo layer may borrow another layer's registration (inputs.yaml `registration:`, e.g. LAYER@preview)
+        info = (self.inputs.get("layers") or {}).get(layer) or {}
+        layer = info.get("registration", layer)
         ent = ((self.frame or {}).get("layers") or {}).get(layer)
         if not ent:
             return None
@@ -102,8 +105,8 @@ class Board:
         self.Ainv = np.linalg.inv(self.A)
 
     def _centre(self):
-        ent = ((self.frame or {}).get("layers") or {}).get(self.layer) or {}
-        return ent.get("centre", [0.0, 0.0])
+        f = self._field(self.layer)
+        return f[0] if f is not None else [0.0, 0.0]
 
     # ---- units -------------------------------------------------------------
     def length(self, v) -> float:
