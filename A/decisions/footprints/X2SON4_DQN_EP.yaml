@@ -15,7 +15,7 @@ pads:
   - {num: 2, shape: chamfrect, at: ["0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tl]}
   - {num: 3, shape: chamfrect, at: ["0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [bl]}
   - {num: 4, shape: chamfrect, at: ["-0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [br]}
-  - {num: 5, shape: rect, at: [0, 0], size: [22, 22], rot: 45, note: "thermal pad, diamond"}
+  - {num: 5, shape: roundrect, at: [0, 0], size: [22, 22], r: 3.5, rot: 45, note: "thermal pad, diamond; corner radius ~3.5 (step-3 review), side 22.1-22.5"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-21, -30], [21, 30]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-0.5mm", "-0.5mm"], ["0.5mm", "0.5mm"]], w: 2}

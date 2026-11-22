@@ -12,7 +12,7 @@ pads:
   - {num: 4, shape: rect, at: ["0.65mm", -41.5], size: [11.5, 26.5]}
   - {num: 5, shape: rect, at: [0, -41.5], size: [11.5, 26.5]}
   - {num: 6, shape: rect, at: ["-0.65mm", -41.5], size: [11.5, 26.5]}
-  - {num: 7, shape: rect, at: [0, 0], size: [56, 31], note: "exposed pad"}
+  - {num: 7, shape: chamfrect, at: [0, 0], size: [54, 30], chamfer: 8, corners: [bl], note: "exposed pad; chamfer at the pin-1 corner (component-view bottom-left = top-left in the board's top view): step-3 review: tinned area 53.8 x 30.2, 45-deg edge x+y ~686.5, legs ~8; in a pour, so only the mask opening is visible (B.Mask sits 1-2.4 mil off B.Cu here) -> centred on the package"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-35, -56], [35, 56]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-1.0mm", "-1.0mm"], ["1.0mm", "1.0mm"]], w: 2}

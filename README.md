@@ -174,7 +174,11 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 - Inventory: the user's red notes (`F.Notes`, `B.Notes`) + `parts A.txt`; every land checked on the photo.
 - Lands: `measure.py rect --hint W,H` (median of 9 profiles per side from the land centre outwards) on the copper
-  photo, the mask photo as a cross-check (mask expansion ~0, J2 ~1.2 mil); `pads` (opened blobs) for fill / corner
+  photo, the mask photo as a cross-check. CORRECTION (step-3 reviews): `rect` on the mask photo measures the
+  silver copper inside the opening, not the green mask edge; the real openings are ~1-2 mil per side larger than
+  the lands (top) and the B.Mask photo sits 1-2.4 mil off B.Cu around x 50-160. So copper is the evidence for
+  positions; land ends that continue as traces cannot be read from the mask silver (it overstates them by the
+  expansion); `pads` (opened blobs) for fill / corner
   radius; full-width `edges` profiles where a land holds a via hole (J1). Lands hidden in pours or with via necks
   take the size of the same land type where free (user's rule); their position comes from the free / inner edges.
 - One footprint per land type (`footprints/*.yaml`), numbered per datasheet (pending checks are noted in each file);
@@ -202,13 +206,27 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Measurement uncertainty: ~0.3-0.5 mil on free edges (BGA fit rms 0.33); F/B mask vs copper registration up to
   ~1.5 mil locally (copper preferred for positions).
 
+### Step 3 review outcome (2026-11-22)
+
+- Bottom upper: no disagreement (72 lands within 0.9 mil).
+- Top upper: X1 pads 2-4 rounded (r 5; pad 1 square = pin-1 mark) -> adopted; C21 / C10 x +0.45 / +0.5 (aligned with
+  neighbours) -> adopted; U2 A1 "larger land" = a wide trace neck (checked) -> no change; mask openings ~+2 mil.
+- Top lower: L3 lands 0.2 x 0.6 mm with L-shaped corner lands (3 x 5 mil feet at the inner ends), centre y 468.8
+  (re-measured inner ends 459.2-460.8 / 477.3-477.9) -> adopted; J1.1 corner r 6 -> adopted; L2 top-row lands may
+  be ~1 mil longer (traces on the outer ends, not decidable) -> no change; 0402 lands 18.3 x 18.6 on top vs 19.3 x
+  19.4 on the bottom -> 19 x 19 kept for all.
+- Bottom lower: C23 y 507.55 (copper; the first value came from the shifted mask photo) -> adopted; U4 EP 54 x 30
+  with an 8-mil chamfer at the pin-1 corner (tinned area only: it sits in a pour) -> adopted; U1 diamond corners
+  r 3.5 -> adopted; C2 lands ~20.4 tall, J3 inner ends up to ~1 mil long, TP7 d 19.3 -> within noise, no change.
+- R3 footprint renamed ARRAY4R_8P_P0.4mm (+ body outline).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
-| 3. Parts placed on their pads | all 49 parts on 16 land types drawn, DRC 0; four independent area reviews running (A/reviews/step3_*) |
+| 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
@@ -265,6 +283,9 @@ sub-step (one area, one layer), never with uncommitted findings or reviewer resu
 
 ## Next steps
 
-1. Step 3 (after the user's go): part inventory from the notes + part list; footprints from measured lands
-   (free lands: copper edges; lands inside pours: mask openings on 1Top / 2Bottom); pin numbering from
-   datasheets (J1: pairs across); placement from measured pad centres and pin-1 marks; reviewer checks per area.
+**Resume here (checkpoint C1, 2026-11-22):** step 3 is done and committed. Next, switch to orchestrator mode:
+1. Write `DRAFTING.md` (conventions, tools, file formats, evidence rules, the mask-photo caveat) for drafter and
+   reviewer agents. Let `draw.py` read per-drafter track files (e.g. `tracks/<layer>/<area>.yaml`).
+2. Step 4, netlist: two independent agent readings of which pads connect (copper photos of all 6 layers + vias),
+   reconciled by the orchestrator -> `nets.yaml`. Check the pin numbering against the connectivity: X1 crystal
+   diagonal, L3 flow-through, J2, U1 / U4 / U5 power pins. Then compaction checkpoint C2 (on demand).

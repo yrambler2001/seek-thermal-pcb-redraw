@@ -40,10 +40,10 @@
 - {ref: C12, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [140.1, 321.3], rot: 270, value: 0.1uF, note: "lands (140.32, 301.45) / (139.86, 340.80); inner edges 311.30 / 331.29; each joined by copper to R26 / R25"}
 - {ref: C19, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [280.9, 369.6], rot: 270, value: 0.1uF, note: "lands x 280.80 / 280.96; inner edges 359.90 / 379.28"}
 - {ref: R22, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [359.2, 368.6], rot: 270, value: 12k, note: "lands x 359.27 / 359.02; inner edges 358.65 / 378.60"}
-- {ref: R3,  fp: ARRAY0404_8P_P0.4mm, side: bottom, at: [570.7, 336.4], rot: 0, value: 4x10k array, note: "columns 558.7 / 582.7, rows 312.85 / 328.3 / 344.2 / 360.3"}
+- {ref: R3,  fp: ARRAY4R_8P_P0.4mm, side: bottom, at: [570.7, 336.4], rot: 0, value: 4x10k array, note: "columns 558.7 / 582.7, rows 312.85 / 328.3 / 344.2 / 360.3"}
 - {ref: R4,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [470.1, 475.4], rot: 270, value: 100R, note: "lands (470.15, 455.60) / (469.97, 495.34) both ~19.6 x 19.8; inner edges 465.51 / 485.29"}
 - {ref: R19, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [219.85, 470.1], rot: 0, value: 665k, note: "top row of a 2 x 2 block whose columns are joined by copper (R19 parallel to C23); lands (200.28, 470.16) / (239.36, 470.01) (mask)"}
-- {ref: C23, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [219.6, 505.0], rot: 0, value: 22pF, note: "bottom row of the block; land tops 494.3-495.9 (+9.5); x 199.93 / 239.21"}
+- {ref: C23, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [219.6, 507.55], rot: 0, value: 22pF, note: "bottom row of the block; y from B.Cu (step-3 review + my profiles): land tops at the corners 496.3-497.9, bottoms 517.3-518.2 -> centre 507.55 (the first value 505.0 came from the B.Mask photo, which sits 1-2.4 mil high here); x 199.93 / 239.21"}
 - {ref: R1,  fp: SMD0402_19x19_P1.0mm, side: bottom, at: [151.7, 585.1], rot: 270, value: 237k/182k (open), note: "upper land (151.79, 565.53) 19.4 x 19.8; lower land T 594.83; inner edges 575.43 / 594.83"}
 - {ref: L27, fp: SMD0402_19x19_P1.0mm, side: bottom, at: [150.4, 671.9], rot: 270, value: 2.2uH MLF1005G2R2JT000, note: "upper land (150.34, 652.25); lower land T 681.81 (neck right); inner edges 662.06 / 681.81"}
 - {ref: TP7, fp: TP_ROUND_19, side: bottom, at: [35.95, 558.5], rot: 0, value: TP, note: "circle fit (B.Cu) centre (35.95, 558.47) r 9.60; trace to a via at (58, 571)"}

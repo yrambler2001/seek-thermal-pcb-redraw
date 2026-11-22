@@ -1,4 +1,4 @@
-name: ARRAY0404_8P_P0.4mm
+name: ARRAY4R_8P_P0.4mm
 type: smd
 description: "4-element 0.4 mm pitch array (R3, 4 x 10k; EXB-14V-like 1.4 x 0.6 mm): 8 lands 11 x 8.5 mil, columns 24 mil apart; component view: 1-4 down the left, 5-8 up the right"
 note: >-
@@ -15,3 +15,4 @@ pads:
   - {num: 8, shape: rect, at: [12, "-0.6mm"], size: [11, 8.5]}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-18.5, -30], [18.5, 30]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-0.3mm", "-0.7mm"], ["0.3mm", "0.7mm"]], w: 2, note: "EXB-14V-like body 0.6 x 1.4 mm"}
