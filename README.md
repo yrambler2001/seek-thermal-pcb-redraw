@@ -111,8 +111,10 @@ copies are saved with `PCB_IO_KICAD_SEXPR().FootprintSave`; `pcbnew.FootprintSav
 
 ## Inputs
 
-Photos: `..\aligned_canon-v2-repaired-preview\A\` (user's chosen set; grinding cuts repaired; user confirmed
-the In2 repairs), all 5632 x 6272 px, aligned to 1Top; the bottom-side files are used from `bottom_flipped\`
+Photos: `..\aligned_canon-v2-repaired\A\` = the user's **final** repaired set (2026-11-22). Steps 1-4a were measured
+on the preview set `..\aligned_canon-v2-repaired-preview\A\`: identical geometry (zero shift on every layer); the
+content differs only in small repaired spots on F.Cu, B.Cu, In1, In3, In4 (audit: `A/reviews/step4_final_photos_audit.md`);
+the preview files stay viewable as `LAYER@preview`. All 5632 x 6272 px, aligned to 1Top; the bottom-side files are used from `bottom_flipped\`
 (checked: exact mirror of `bottom\`, mirrored silk text confirms top view). Copper looks light, laminate dark.
 
 | KiCad layer | Photo |

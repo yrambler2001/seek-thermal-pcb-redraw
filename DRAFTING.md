@@ -61,6 +61,10 @@ correction). `frame.yaml` holds a measured correction per layer (fitted on the 1
 `view.py` and `measure.py` apply it automatically, so (x, y) means the same design point on every layer. The
 mask and notes photos (F.Mask, B.Mask, F.Notes, B.Notes) are not corrected yet: expect ~1-2 mil there.
 
+The photos are the user's **final** repaired set. `A/inputs.yaml` also lists `LAYER@preview` (the older preview
+photos, same geometry): use those only when a brief asks for a before / after comparison; otherwise always use
+the plain layer names of the table above.
+
 **Vias** (step 4a, drawn, no nets yet): 151 through vias, ids `VU001`..`VU083` (y < 362.5) and `VL001`..
 `VL068`, all one type (ring d 16.5, finished hole 6.3). Ten of them sit inside the J1 pads. On In1 / In4
 (planes) a via is either joined to the plane (solid, no gap) or sits in a dark anti-pad of d ~26.4 with no pad.
