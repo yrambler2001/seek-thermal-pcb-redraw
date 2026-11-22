@@ -1,0 +1,37 @@
+name: DF40C_24DS_P0.4mm
+type: smd
+description: "Hirose DF40C(2.0)-24DS-0.4V receptacle (J3): 2 x 12 lands 8.2 x 28.4 mil at 0.4 mm, rows 116.4 mil apart; component view: odd pins 1..23 on the +y row from -x, even pins 2..24 on the -y row (pin 2 faces pin 1)"
+note: >-
+  J3 (B.Cu / B.Mask): widths 7.7-8.5, lengths 27-30 (traces on the inner ends); x pitch 15.74 (0.4 mm); rows
+  579.3 / 695.7 (outer ends free: 565.1 and 709.9); centre (317.3, 637.5). Hirose gives no contact numbering
+  (no polarity; drawing EDC3-315166-02): the usual CAD odd / even-row convention is used, with pin 1 at the
+  user's mark. Hirose's land: 0.20 x 0.70 mm, rows 3.08 mm apart; the original's rows are 2.96 mm apart (drawn
+  as measured).
+pads:
+  - {num: 1, shape: rect, at: ["-2.2mm", 58.2], size: [8.2, 28.4]}
+  - {num: 2, shape: rect, at: ["-2.2mm", -58.2], size: [8.2, 28.4]}
+  - {num: 3, shape: rect, at: ["-1.8mm", 58.2], size: [8.2, 28.4]}
+  - {num: 4, shape: rect, at: ["-1.8mm", -58.2], size: [8.2, 28.4]}
+  - {num: 5, shape: rect, at: ["-1.4mm", 58.2], size: [8.2, 28.4]}
+  - {num: 6, shape: rect, at: ["-1.4mm", -58.2], size: [8.2, 28.4]}
+  - {num: 7, shape: rect, at: ["-1.0mm", 58.2], size: [8.2, 28.4]}
+  - {num: 8, shape: rect, at: ["-1.0mm", -58.2], size: [8.2, 28.4]}
+  - {num: 9, shape: rect, at: ["-0.6mm", 58.2], size: [8.2, 28.4]}
+  - {num: 10, shape: rect, at: ["-0.6mm", -58.2], size: [8.2, 28.4]}
+  - {num: 11, shape: rect, at: ["-0.2mm", 58.2], size: [8.2, 28.4]}
+  - {num: 12, shape: rect, at: ["-0.2mm", -58.2], size: [8.2, 28.4]}
+  - {num: 13, shape: rect, at: ["0.2mm", 58.2], size: [8.2, 28.4]}
+  - {num: 14, shape: rect, at: ["0.2mm", -58.2], size: [8.2, 28.4]}
+  - {num: 15, shape: rect, at: ["0.6mm", 58.2], size: [8.2, 28.4]}
+  - {num: 16, shape: rect, at: ["0.6mm", -58.2], size: [8.2, 28.4]}
+  - {num: 17, shape: rect, at: ["1.0mm", 58.2], size: [8.2, 28.4]}
+  - {num: 18, shape: rect, at: ["1.0mm", -58.2], size: [8.2, 28.4]}
+  - {num: 19, shape: rect, at: ["1.4mm", 58.2], size: [8.2, 28.4]}
+  - {num: 20, shape: rect, at: ["1.4mm", -58.2], size: [8.2, 28.4]}
+  - {num: 21, shape: rect, at: ["1.8mm", 58.2], size: [8.2, 28.4]}
+  - {num: 22, shape: rect, at: ["1.8mm", -58.2], size: [8.2, 28.4]}
+  - {num: 23, shape: rect, at: ["2.2mm", 58.2], size: [8.2, 28.4]}
+  - {num: 24, shape: rect, at: ["2.2mm", -58.2], size: [8.2, 28.4]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [["-2.55mm", -75], ["2.55mm", 75]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-3.7mm", "-1.47mm"], ["3.7mm", "1.47mm"]], w: 2, note: "body 7.4 x 2.94 mm"}

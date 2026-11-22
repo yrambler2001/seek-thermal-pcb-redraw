@@ -1,0 +1,21 @@
+name: X2SON4_DQN_EP
+type: smd
+description: "X2SON-4 DQN 1 x 1 mm (U1 LP5907SNX): 4 lands 12.5 x 17.5 mil, 0.65 mm pitch along x, rows 38.5 mil apart, centre thermal pad (5) = 22 mil square rotated 45 deg; component view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left (counter-clockwise; = the datasheet's top-view land pattern rotated 90 deg)"
+note: >-
+  U1 (B.Cu): free lands a (527.67, 635.49) 12.7 x 17.8, b (527.82, 674.02) 12.65 x 17.4; right-hand lands merge with
+  copper (vias at x ~571), placed by symmetry about the diamond. Diamond: diagonal profiles give edges 22.2 apart
+  about (540.7, 654.7). TI LP5907 SNVS798Q p.3 / p.50: pins 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad; the 0.65 mm
+  pitch runs along a pad pair (1-2, 4-3), pin 4 faces pin 1; TI's own land is smaller (0.36 x 0.21 mm pads,
+  0.48 mm diamond, columns 0.86 mm apart): the original used larger lands -> drawn as measured.
+  Inner corners chamfered: along the diagonal y - x = 114 land a's copper ends at (528.99, 642.99), 5.49 mil before
+  the diamond edge (532.87, 646.87) -> chamfer line x + y = 1172.0, i.e. legs ~6.3 on the 12.5 x 17.5 land (as on
+  TI's land pattern, chamfer parallel to the diamond); drawn 6.25 (KiCad's maximum ratio 0.5), gap to the diamond 5.5.
+pads:
+  - {num: 1, shape: chamfrect, at: ["-0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tr]}
+  - {num: 2, shape: chamfrect, at: ["0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tl]}
+  - {num: 3, shape: chamfrect, at: ["0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [bl]}
+  - {num: 4, shape: chamfrect, at: ["-0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [br]}
+  - {num: 5, shape: rect, at: [0, 0], size: [22, 22], rot: 45, note: "thermal pad, diamond"}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-21, -30], [21, 30]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-0.5mm", "-0.5mm"], ["0.5mm", "0.5mm"]], w: 2}

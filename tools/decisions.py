@@ -16,7 +16,7 @@ FIELDS = {
     "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text"}),
     "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description"}),
     "pad": ({"num", "shape", "at", "size"}, {"rot", "r", "layers", "drill", "note", "mask", "paste",
-                                             "zone", "pts", "plated", "sizes"}),
+                                             "zone", "pts", "plated", "sizes", "chamfer", "corners"}),
     "fpgraphic": ({"layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                       "rot", "note"}),
     "net": ({"net", "pads"}, {"note"}),
@@ -28,7 +28,7 @@ FIELDS = {
                                           "rot", "mirror", "justify", "note"}),
 }
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
-PAD_SHAPES = {"rect", "roundrect", "circle", "oval", "custom"}
+PAD_SHAPES = {"rect", "roundrect", "chamfrect", "circle", "oval", "custom"}
 
 
 class Design:
@@ -119,6 +119,8 @@ class Design:
                     self.problems.append(f"{pw}: shape must be one of {', '.join(sorted(PAD_SHAPES))}")
                 if pd.get("shape") == "roundrect" and "r" not in pd:
                     self.problems.append(f"{pw}: roundrect needs r (corner radius)")
+                if pd.get("shape") == "chamfrect" and ("chamfer" not in pd or not pd.get("corners")):
+                    self.problems.append(f"{pw}: chamfrect needs chamfer (leg length) and corners [tl, tr, bl, br]")
                 nums.setdefault(str(pd.get("num")), 0)
                 nums[str(pd.get("num"))] += 1
             for n, c in nums.items():

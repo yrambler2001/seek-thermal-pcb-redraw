@@ -107,6 +107,7 @@ for g in plan["outline"] + plan["graphics"]:
 
 # ---- footprints ---------------------------------------------------------------------
 SH = {"rect": p.PAD_SHAPE_RECTANGLE, "roundrect": p.PAD_SHAPE_ROUNDRECT, "circle": p.PAD_SHAPE_CIRCLE,
+      "chamfrect": p.PAD_SHAPE_CHAMFERED_RECT,
       "oval": p.PAD_SHAPE_OVAL, "custom": p.PAD_SHAPE_CUSTOM}
 AT = {"smd": p.PAD_ATTRIB_SMD, "pth": p.PAD_ATTRIB_PTH, "npth": p.PAD_ATTRIB_NPTH, "conn": p.PAD_ATTRIB_CONN}
 ZC = {"solid": p.ZONE_CONNECTION_FULL, "thermal": p.ZONE_CONNECTION_THERMAL, "none": p.ZONE_CONNECTION_NONE,
@@ -143,6 +144,10 @@ for f in plan["footprints"]:
         pad.SetSize(p.F_Cu, V(pd["size"]))
         if pd["shape"] == "roundrect":
             pad.SetRoundRectRadiusRatio(p.F_Cu, pd["rr_ratio"])
+        if pd["shape"] == "chamfrect":
+            pad.SetRoundRectRadiusRatio(p.F_Cu, pd["rr_ratio"])
+            pad.SetChamferRectRatio(p.F_Cu, pd["chamfer_ratio"])
+            pad.SetChamferPositions(p.F_Cu, pd["chamfer_corners"])
         if pd.get("drill"):
             pad.SetDrillSize(V(pd["drill"]))
             if abs(pd["drill"][0] - pd["drill"][1]) > 1e-9:

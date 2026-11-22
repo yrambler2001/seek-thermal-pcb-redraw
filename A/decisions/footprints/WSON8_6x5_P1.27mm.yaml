@@ -15,5 +15,5 @@ pads:
   - {num: 7, shape: rect, at: [107.8, "-0.635mm"], size: [33.5, 17.5]}
   - {num: 8, shape: rect, at: [107.8, "-1.905mm"], size: [33.5, 17.5]}
 graphics:
-  - {layer: F.CrtYd, kind: rect, pts: [[-126, -126], [126, 126]], w: 2, note: "6 x 5 mm body: 6 mm across the columns (x), 5 mm along"}
+  - {layer: F.CrtYd, kind: rect, pts: [[-126.5, -100.5], [126.5, 100.5]], w: 2, note: "lands reach x +-124.55; 6 x 5 mm body (y +-98.4); +2 mil"}
   - {layer: F.Fab, kind: rect, pts: [["-3.0mm", "-2.5mm"], ["3.0mm", "2.5mm"]], w: 2}

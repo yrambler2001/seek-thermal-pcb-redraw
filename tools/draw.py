@@ -129,6 +129,13 @@ def main():
                 q["rr_ratio"] = D.L(pd["r"]) / min(size)
                 if q["rr_ratio"] > 0.5 + 1e-9:
                     D.problems.append(f"{where}: corner radius larger than half the pad")
+            if pd["shape"] == "chamfrect":
+                q["chamfer_ratio"] = D.L(pd["chamfer"]) / min(size)
+                bits = {"tl": 1, "tr": 2, "bl": 4, "br": 8}
+                q["chamfer_corners"] = sum(bits[c] for c in pd["corners"])
+                q["rr_ratio"] = D.L(pd["r"]) / min(size) if pd.get("r") is not None else 0.0  # no hidden KiCad default
+                if q["chamfer_ratio"] > 0.5 + 1e-9:
+                    D.problems.append(f"{where}: chamfer longer than half the pad's short side")
             if pd["shape"] == "custom":
                 q["pts"] = [Pl(D.pt(v, where)) for v in pd.get("pts", [])]
             if pd.get("sizes"):  # per-copper-layer sizes (KiCad custom padstack); other layers use `size`
