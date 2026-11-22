@@ -280,6 +280,28 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   applied); two teams are compared layer by layer and net by net. Every disagreement is re-checked on the photo
   by the orchestrator before `nets.yaml` (net names, pads) and the vias' nets are written.
 
+### Step 4b results: the netlist (2026-11-22)
+
+- **Readings** (`A/netlist/`): team 1 and team 2 (one reader per layer each) agree on every layer and every merged
+  net: 67 nets of 2+ pads, 22 unconnected pads, no via without a pad. Most of those readers used region-extraction
+  scripts as a draft or check (against the user's visual-only choice; now forbidden in DRAFTING.md), so the user
+  chose a **third, strictly visual reading** of F.Cu / In2 / In3 / B.Cu (team 3): identical on F.Cu, In2, In3; on
+  B.Cu one difference -- the end of R9.2's top-edge trace at (518-524, 26-33): it bends into C3.2, 6.8 mil clear
+  of the top-right pour (orchestrator, view + `measure.py width --dark`); team 3 had read it into the pour.
+- **Checks**: 16 doubtful spots re-checked by eye (`A/reviews/step4_doubt_spots.md`): all agree. Datasheet sense
+  check (`A/reviews/step4_netlist_sense_check.md`): no reading error, no part mirrored / rotated; ~40 independent
+  pin-function matches; 8 odd items that are the original's design (USB0 supply pins on 2.8 V; boot pins P2_8 high
+  and P2_9 high -> needs OTP boot source; CLK2 K6 on GND; C3 across J3_6 / J3_8; P2_9-P1_0 joined; 4 unused GPIOs
+  on GND; J3 pins shared by 2-3 balls).
+- **`A/decisions/nets.yaml`**: 67 nets named after the sense check (GND, VDD = buck output 2.28 V, +2V8, VBUS, VIN,
+  VIN_LDO, XTAL1/2, USB0_*, SPIFI_*, JTAG, J3_n, ...); every via has its net in `vias/*.yaml`.
+- Pin numbering confirmed by connectivity: X1 crystal on 1 / 3; L3 flow-through (2 <-> 7, 3 <-> 6, VBUS on the dot
+  pin); J2 micro-USB order; U1 / U4 / U5 pins as their datasheets.
+- DRC with nets (no tracks / zones yet): 314 unconnected and 151 dangling vias (expected) and **5 clearance errors
+  of the original's tight spots** (4.35-4.9 mil < 5): VU vias at U5.6 (U0_RXD 4.9, P2_2 4.76), J3.1 / J3.3 vs the J3_3
+  / J3_5 vias (4.8 / 4.5), VL014 (GND) vs L3.7 (4.35). For step 8 (local rule or a measured size correction), as
+  are the B.Cu top-edge trace's 2.7-3.8 mil gaps to C25 / R8 / C3.1 (spot check 13).
+
 ## Status
 
 | Step | State |
@@ -287,7 +309,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
-| 4. Netlist (two independent readings) | in progress: 4a done; 4b teams 1+2 agree 100%; third visual reading of F.Cu / In2 / In3 / B.Cu + sense / spot checks running |
+| 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -347,12 +369,10 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (2026-11-22, orchestrator mode):** step 4a done (151 vias, registration, reviewed); final photo
-set in use (audit: no changes). 4b: all 12 readings in (`A/netlist/team1|team2`), the two teams agree 100%
-(`work/A/netcheck.txt`: 67 nets of 2+ pads, 22 unconnected pads). But on F.Cu, In2, In3, B.Cu both readers used
-region-extraction scripts (against the user's visual-only choice; DRAFTING.md now forbids it) -> the user chose a
-third strictly visual reading: `A/netlist/team3/{F.Cu,In2.Cu,In3.Cu,B.Cu}.yaml` (running). Also running: datasheet
-sense check (`A/reviews/step4_netlist_sense_check.md`) and a by-eye check of 16 doubtful spots
-(`A/reviews/step4_doubt_spots.md`). Then: compare team3 with the agreed reading (netcheck, team1 + team3 files),
-re-check every difference on the photo, write `nets.yaml` (net names from the sense check) + via nets, redraw,
-DRC. Doubt to look at myself: In4 VL058 narrow links. Then checkpoint C2 (on demand).
+**Resume here (checkpoint C2, 2026-11-22):** step 4 is done and committed (nets.yaml, via nets). Next, step 5
+(routing), discussed with the user first. Proposal: drafters per layer and area write
+`A/decisions/tracks/<layer>/<area>.yaml` (widths measured; ends on pads / via ids; 45-degree paths as on the photo),
+drawn in a private build dir per drafter (draw.py needs an --out / --work option first, so parallel drafters do not
+overwrite each other), each area checked by an independent reviewer; zones (planes, pours) are step 6. Inputs for
+routing: the readings' notes describe every copper path (`A/netlist/team*/<layer>.yaml`); via-to-pad stubs on B.Cu
+(VU003 / VU007 / VU008); In1 / In4 are planes (zones only, no tracks).

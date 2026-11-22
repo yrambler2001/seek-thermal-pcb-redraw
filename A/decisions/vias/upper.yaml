@@ -56,86 +56,86 @@
 #   VU075: In1 anti-pad at the plane edge | In2 barrel (~7) in a clearance at a pour edge | In3 same | In4 joined
 #   VU076: In1 anti-pad 25.8 | In2 barrel only | In3 barrel (8.2) | In4 joined
 #   VU081: In1 joined | In2 thermal relief | In3 pad 17.0 | In4 anti-pad
-- {id: VU001, at: [170.4, 43.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.6, 43/55 rays); drill +0.6,-0.6 off; F.Cu: 3 thermal spokes W/N/E in the pour; B.Cu: 3 thermal spokes W/N/E in the pour, ring d 17.4"}
-- {id: VU002, at: [563.1, 45.1], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 52/69 rays); drill +2.1,-1.3 off; F.Cu: neck S; B.Cu: free ring, ring d 16.8; drill wander large: drill centre 2.1 E / 1.3 N of the ring on F.Cu, 2.2 E on B.Cu"}
-- {id: VU003, at: [232.6, 61.1], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 55/64 rays); drill +1.1,-0.9 off; F.Cu: neck SSE wide; B.Cu: wide neck N to land C24.2, ring d 16.8"}
-- {id: VU004, at: [265.1, 60.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 53/71 rays); drill +1.0,-1.2 off; F.Cu: neck SE; B.Cu: wide neck N to land R9.1, ring d 16.7"}
-- {id: VU005, at: [304.3, 59.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 56/70 rays); drill +1.1,-1.2 off; F.Cu: neck SW; B.Cu: wide neck N to land R9.2, ring d 16.8"}
-- {id: VU006, at: [390.0, 59.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 64/72 rays); drill +0.6,-0.8 off; F.Cu: free ring; B.Cu: wide neck N to land C25.2, ring d 16.9"}
-- {id: VU007, at: [422.5, 59.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 65/70 rays); drill +0.9,-0.9 off; F.Cu: neck SW; B.Cu: wide neck N to land R8.1, ring d 16.6"}
-- {id: VU008, at: [461.9, 60.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 47/70 rays); drill +0.7,-0.5 off; F.Cu: neck NW; B.Cu: wide neck N to land R8.2, ring d 16.8"}
-- {id: VU009, at: [585.3, 64.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 66/72 rays); drill +0.8,-0.6 off; F.Cu: free ring; B.Cu: neck W, ring d 17.1"}
-- {id: VU010, at: [170.6, 68.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 60/69 rays); drill +0.3,-0.7 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.9"}
-- {id: VU011, at: [359.5, 67.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 58/65 rays); drill +1.3,-1.6 off; F.Cu: neck SW; B.Cu: neck NW, ring d 16.8"}
-- {id: VU012, at: [45.0, 86.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 33/56 rays); drill +1.0,-0.9 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 3 thermal spokes W/N/E in the pour, ring d 17.2"}
-- {id: VU013, at: [123.3, 86.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 55/61 rays); drill +1.5,-1.9 off; F.Cu: ring merges W into the copper tongue from land C8.2; B.Cu: free ring, ring d 17.0; large drill wander also on B.Cu (+1.7,-0.9)"}
-- {id: VU014, at: [359.6, 98.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 57/69 rays); drill +0.6,-0.7 off; F.Cu: neck NE; B.Cu: free ring, ring d 16.9"}
-- {id: VU015, at: [391.0, 98.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 59/69 rays); drill +0.6,-0.7 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.9"}
-- {id: VU016, at: [422.4, 98.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 63/69 rays); drill +1.0,-1.4 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.8"}
-- {id: VU017, at: [454.2, 98.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 45/64 rays); drill +0.5,-1.2 off; F.Cu: necks SW/NE; B.Cu: free ring, ring d 16.7"}
-- {id: VU018, at: [533.1, 97.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 56/70 rays); drill +0.8,-1.1 off; F.Cu: neck SSE; B.Cu: free ring, ring d 17.0"}
-- {id: VU019, at: [612.8, 105.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/72 rays); drill +0.8,-1.9 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.6"}
-- {id: VU020, at: [44.8, 123.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 45/52 rays); drill +0.9,-0.8 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 2 thermal spokes W/E in the pour, ring d 16.8"}
-- {id: VU021, at: [123.5, 123.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 41/66 rays); drill +0.3,-1.5 off; F.Cu: ring merges W into the copper tongue from land C6.2; B.Cu: free ring, ring d 17.0"}
-- {id: VU022, at: [486.7, 127.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 65/72 rays); drill +0.4,-0.8 off; F.Cu: free ring; B.Cu: neck N, ring d 16.8"}
-- {id: VU023, at: [170.6, 130.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 59/69 rays); drill +1.0,-1.0 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.9"}
-- {id: VU024, at: [202.3, 131.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 54/71 rays); drill +0.7,-1.5 off; F.Cu: neck SE; B.Cu: neck NE, ring d 16.9"}
-- {id: VU025, at: [233.9, 130.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle --a0 -10 --a1 290, d 16.6, 50/62 rays); drill +0.4,-1.7 off; F.Cu: necks SE/NE; B.Cu: free ring, ring d 16.9"}
-- {id: VU026, at: [328.1, 130.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 51/64 rays); drill +0.4,-1.0 off; F.Cu: neck SE; B.Cu: neck NW, ring d 16.9"}
-- {id: VU027, at: [390.9, 130.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/64 rays); drill +0.9,-1.0 off; F.Cu: neck SW; B.Cu: 2 thermal spokes W/E in the pour, ring d 16.9"}
-- {id: VU028, at: [454.0, 129.8], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/69 rays); drill +1.0,-1.8 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.6"}
-- {id: VU029, at: [525.2, 131.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 48/66 rays); drill +0.6,-0.5 off; F.Cu: neck ESE; B.Cu: free ring, ring d 16.7"}
-- {id: VU030, at: [612.8, 132.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 50/68 rays); drill +0.9,-1.9 off; F.Cu: neck W; B.Cu: free ring, ring d 16.5"}
-- {id: VU031, at: [44.8, 160.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 44/53 rays); drill +0.9,-1.0 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 3 thermal spokes W/S/E in the pour, ring d 17.1"}
-- {id: VU032, at: [123.4, 160.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 49/62 rays); drill +0.7,-1.6 off; F.Cu: ring merges W into the copper tongue from land C26.2; B.Cu: free ring, ring d 17.0"}
-- {id: VU033, at: [170.7, 162.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 58/69 rays); drill +1.1,-1.1 off; F.Cu: neck SE; B.Cu: neck NE, ring d 17.1"}
-- {id: VU034, at: [202.2, 162.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 63/69 rays); drill +0.6,-1.6 off; F.Cu: neck SE; B.Cu: neck NE, ring d 16.8"}
-- {id: VU035, at: [233.7, 162.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 62/69 rays); drill +0.8,-1.1 off; F.Cu: neck SE; B.Cu: neck SE, ring d 16.8"}
-- {id: VU036, at: [327.9, 162.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 61/70 rays); drill +0.3,-1.5 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.9"}
-- {id: VU037, at: [391.1, 161.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 61/68 rays); drill +0.9,-0.5 off; F.Cu: neck SW; B.Cu: free ring, ring d 17.0"}
-- {id: VU038, at: [454.2, 161.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 47/69 rays); drill +0.9,-0.7 off; F.Cu: neck NE; B.Cu: free ring, ring d 17.0"}
-- {id: VU039, at: [613.9, 160.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 46/70 rays); drill +0.0,-1.2 off; F.Cu: neck WNW; B.Cu: free ring, ring d 16.4"}
-- {id: VU040, at: [489.6, 174.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 59/68 rays); drill +1.0,-1.2 off; F.Cu: neck W; B.Cu: free ring, ring d 16.7"}
-- {id: VU041, at: [522.1, 171.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 50/71 rays); drill +1.1,-1.1 off; F.Cu: neck N; B.Cu: neck E, ring d 17.0"}
-- {id: VU042, at: [170.7, 193.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 64/69 rays); drill +1.2,-1.6 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.8"}
-- {id: VU043, at: [202.3, 193.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 58/69 rays); drill +0.8,-1.4 off; F.Cu: neck SE; B.Cu: neck SE, ring d 16.9"}
-- {id: VU044, at: [233.6, 193.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 53/65 rays); drill +0.7,-1.1 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.7; F.Cu hole has a light core; re-measured from (233.9,192.6)"}
-- {id: VU045, at: [454.2, 193.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.5, 43/58 rays); drill +0.7,-1.6 off; F.Cu: necks SE/SW; B.Cu: neck W, ring d 17.1"}
-- {id: VU046, at: [533.9, 192.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 53/69 rays); drill +0.7,-1.3 off; F.Cu: neck NNE; B.Cu: free ring, ring d 16.6"}
-- {id: VU047, at: [611.8, 188.2], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 55/70 rays); drill -0.1,-1.8 off; F.Cu: neck NNW; B.Cu: free ring, ring d 16.7"}
-- {id: VU048, at: [44.8, 199.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 38/52 rays); drill +1.8,-0.7 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 4 thermal spokes in the pour, ring d 17.4; drill also 1.6 E of the ring on B.Cu"}
-- {id: VU049, at: [123.7, 199.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 51/65 rays); drill +0.7,-2.0 off; F.Cu: ring merges W into the copper tongue from land C27.2; B.Cu: free ring, ring d 17.1"}
-- {id: VU050, at: [296.7, 223.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 59/69 rays); drill +0.9,-1.3 off; F.Cu: neck N; B.Cu: free ring, ring d 16.7"}
-- {id: VU051, at: [328.1, 224.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/70 rays); drill +0.6,-0.8 off; F.Cu: neck N; B.Cu: neck SW, ring d 16.8"}
-- {id: VU052, at: [391.0, 224.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (edges, d ~16); drill (B.Cu) +0.7,-0.2 off the B.Cu ring; F.Cu: neck NE; B.Cu: free ring, ring d 16.9; F.Cu hole speckled (circle unusable); centre from edges profiles across the ring (H: 382.88/399.09, V: 216.60/232.36)"}
-- {id: VU053, at: [454.3, 224.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 50/66 rays); drill +0.5,-1.7 off; F.Cu: necks SW/E; B.Cu: free ring, ring d 17.2"}
-- {id: VU054, at: [142.5, 249.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 51/59 rays); drill +0.9,-0.8 off; F.Cu: wide neck W to land C21.2; B.Cu: 3 thermal spokes W/N/S in the pour, ring d 17.2"}
-- {id: VU055, at: [534.9, 249.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 55/59 rays); drill +0.8,-0.4 off; F.Cu: wide neck E to land C22.1; B.Cu: neck W, ring d 16.9"}
-- {id: VU056, at: [613.4, 249.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 44/61 rays); drill +0.1,-1.6 off; F.Cu: wide neck W to land C22.2; B.Cu: neck N, ring d 16.6"}
-- {id: VU057, at: [172.9, 256.1], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 40/55 rays); drill +0.3,-0.6 off; F.Cu: necks SE wide/NE wide; B.Cu: neck S, ring d 17.0"}
-- {id: VU058, at: [359.7, 256.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 57/69 rays); drill +1.1,-1.0 off; F.Cu: neck NW; B.Cu: neck NE, ring d 16.9"}
-- {id: VU059, at: [391.2, 256.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 61/70 rays); drill +0.8,-1.1 off; F.Cu: neck NW; B.Cu: free ring, ring d 17.0"}
-- {id: VU060, at: [454.2, 255.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 47/64 rays); drill +0.6,-0.8 off; F.Cu: neck NE; B.Cu: free ring, ring d 17.1"}
-- {id: VU061, at: [583.1, 275.1], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/70 rays); drill +1.0,-1.1 off; F.Cu: neck NW; B.Cu: neck S, ring d 17.0"}
-- {id: VU062, at: [234.1, 287.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 53/69 rays); drill +0.8,-0.9 off; F.Cu: neck NE; B.Cu: neck NW, ring d 16.9"}
-- {id: VU063, at: [265.3, 287.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 56/64 rays); drill +0.6,-1.3 off; F.Cu: neck NE; B.Cu: neck S, ring d 17.0"}
-- {id: VU064, at: [303.8, 282.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 48/58 rays); drill +0.4,-1.0 off; F.Cu: ring merges NE with ball land U2.E4 (centres 13.2 apart; vertical edges profile gives y 282.1); B.Cu: free ring, ring d 17.0"}
-- {id: VU065, at: [328.2, 287.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 57/69 rays); drill +0.8,-1.1 off; F.Cu: neck SW; B.Cu: neck S, ring d 17.0"}
-- {id: VU066, at: [358.8, 287.4], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 60/71 rays); drill +0.9,-0.7 off; F.Cu: neck SE; B.Cu: neck E, ring d 17.1"}
-- {id: VU067, at: [484.5, 288.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/69 rays); drill +0.5,-1.1 off; F.Cu: neck W; B.Cu: neck SE, ring d 17.2"}
-- {id: VU068, at: [46.0, 302.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 50/62 rays); drill +1.5,-0.8 off; F.Cu: in a pour tongue, necks W/N; B.Cu: 4 thermal spokes in the pour, ring d 17.4"}
-- {id: VU069, at: [534.8, 299.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 52/65 rays); drill +0.7,-1.0 off; F.Cu: wide neck E to land C9.1; B.Cu: free ring, ring d 16.5"}
-- {id: VU070, at: [613.6, 300.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.6, 40/62 rays); drill +0.7,-1.6 off; F.Cu: wide neck W to land C9.2; B.Cu: free ring, ring d 16.7"}
-- {id: VU071, at: [202.4, 318.3], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.5, 43/56 rays); drill +0.8,-0.9 off; F.Cu: necks NW/NE; B.Cu: free ring, ring d 17.1"}
-- {id: VU072, at: [359.6, 318.8], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 63/69 rays); drill +1.0,-0.4 off; F.Cu: neck NW; B.Cu: neck S, ring d 16.9"}
-- {id: VU073, at: [453.9, 318.9], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 57/66 rays); drill +1.0,-0.7 off; F.Cu: neck NW; B.Cu: thermal spokes W/N in the pour, ring d 17.2"}
-- {id: VU074, at: [485.4, 319.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 55/70 rays); drill +1.1,-1.2 off; F.Cu: neck NW; B.Cu: neck SE, ring d 16.9"}
-- {id: VU075, at: [31.7, 341.8], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 62/72 rays); drill +0.4,-0.9 off; F.Cu: free ring; B.Cu: neck E, ring d 16.9; near the left edge; measure holes misses the F.Cu hole (small pit, partly filled) but it is round on B.Cu (d 5.8), In1 (anti-pad) and In4: through via"}
-- {id: VU076, at: [534.3, 337.7], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle --a0 90 --a1 270, d 15.7, 66/72 rays); drill +1.2,-0.9 off; F.Cu: wide neck E to land C10.1; B.Cu: neck NE, ring d 16.8; F.Cu hole filled (grey-teal), ring fitted on its free W half"}
-- {id: VU077, at: [613.3, 337.8], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 48/58 rays); drill +0.5,-1.5 off; F.Cu: wide neck W to land C10.2; B.Cu: free ring, ring d 16.7 (pass 1)"}
-- {id: VU078, at: [171.1, 349.8], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 41/61 rays); drill +1.2,-0.9 off; F.Cu: necks W/NE; B.Cu: free ring, ring d 16.7"}
-- {id: VU079, at: [202.5, 350.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 53/63 rays); drill +1.1,-0.8 off; F.Cu: neck NE; B.Cu: neck NW, ring d 16.7"}
-- {id: VU080, at: [233.9, 350.0], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/66 rays); drill +0.8,-0.7 off; F.Cu: neck NE; B.Cu: neck N, ring d 16.8"}
-- {id: VU081, at: [390.9, 350.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 68/72 rays); drill +0.7,-0.4 off; F.Cu: free ring; B.Cu: thermal spokes N/E in the pour, ring d 17.0"}
-- {id: VU082, at: [453.9, 350.5], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 44/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
-- {id: VU083, at: [485.2, 350.6], drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
+- {id: VU001, at: [170.4, 43.0], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.6, 43/55 rays); drill +0.6,-0.6 off; F.Cu: 3 thermal spokes W/N/E in the pour; B.Cu: 3 thermal spokes W/N/E in the pour, ring d 17.4"}
+- {id: VU002, at: [563.1, 45.1], net: DBGEN, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 52/69 rays); drill +2.1,-1.3 off; F.Cu: neck S; B.Cu: free ring, ring d 16.8; drill wander large: drill centre 2.1 E / 1.3 N of the ring on F.Cu, 2.2 E on B.Cu"}
+- {id: VU003, at: [232.6, 61.1], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 55/64 rays); drill +1.1,-0.9 off; F.Cu: neck SSE wide; B.Cu: wide neck N to land C24.2, ring d 16.8"}
+- {id: VU004, at: [265.1, 60.5], net: P2_5, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 53/71 rays); drill +1.0,-1.2 off; F.Cu: neck SE; B.Cu: wide neck N to land R9.1, ring d 16.7"}
+- {id: VU005, at: [304.3, 59.3], net: J3_8, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 56/70 rays); drill +1.1,-1.2 off; F.Cu: neck SW; B.Cu: wide neck N to land R9.2, ring d 16.8"}
+- {id: VU006, at: [390.0, 59.7], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 64/72 rays); drill +0.6,-0.8 off; F.Cu: free ring; B.Cu: wide neck N to land C25.2, ring d 16.9"}
+- {id: VU007, at: [422.5, 59.7], net: P1_17, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 65/70 rays); drill +0.9,-0.9 off; F.Cu: neck SW; B.Cu: wide neck N to land R8.1, ring d 16.6"}
+- {id: VU008, at: [461.9, 60.7], net: J3_6, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 47/70 rays); drill +0.7,-0.5 off; F.Cu: neck NW; B.Cu: wide neck N to land R8.2, ring d 16.8"}
+- {id: VU009, at: [585.3, 64.6], net: TMS_SWDIO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 66/72 rays); drill +0.8,-0.6 off; F.Cu: free ring; B.Cu: neck W, ring d 17.1"}
+- {id: VU010, at: [170.6, 68.0], net: J3_16, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 60/69 rays); drill +0.3,-0.7 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.9"}
+- {id: VU011, at: [359.5, 67.0], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 58/65 rays); drill +1.3,-1.6 off; F.Cu: neck SW; B.Cu: neck NW, ring d 16.8"}
+- {id: VU012, at: [45.0, 86.5], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 33/56 rays); drill +1.0,-0.9 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 3 thermal spokes W/N/E in the pour, ring d 17.2"}
+- {id: VU013, at: [123.3, 86.3], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 55/61 rays); drill +1.5,-1.9 off; F.Cu: ring merges W into the copper tongue from land C8.2; B.Cu: free ring, ring d 17.0; large drill wander also on B.Cu (+1.7,-0.9)"}
+- {id: VU014, at: [359.6, 98.4], net: U0_TXD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 57/69 rays); drill +0.6,-0.7 off; F.Cu: neck NE; B.Cu: free ring, ring d 16.9"}
+- {id: VU015, at: [391.0, 98.6], net: P2_6, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 59/69 rays); drill +0.6,-0.7 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.9"}
+- {id: VU016, at: [422.4, 98.5], net: P1_16, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 63/69 rays); drill +1.0,-1.4 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.8"}
+- {id: VU017, at: [454.2, 98.2], net: J3_21, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 45/64 rays); drill +0.5,-1.2 off; F.Cu: necks SW/NE; B.Cu: free ring, ring d 16.7"}
+- {id: VU018, at: [533.1, 97.2], net: U0_TXD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 56/70 rays); drill +0.8,-1.1 off; F.Cu: neck SSE; B.Cu: free ring, ring d 17.0"}
+- {id: VU019, at: [612.8, 105.9], net: J3_7, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/72 rays); drill +0.8,-1.9 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.6"}
+- {id: VU020, at: [44.8, 123.9], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 45/52 rays); drill +0.9,-0.8 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 2 thermal spokes W/E in the pour, ring d 16.8"}
+- {id: VU021, at: [123.5, 123.4], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 41/66 rays); drill +0.3,-1.5 off; F.Cu: ring merges W into the copper tongue from land C6.2; B.Cu: free ring, ring d 17.0"}
+- {id: VU022, at: [486.7, 127.9], net: SPIFI_MOSI, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 65/72 rays); drill +0.4,-0.8 off; F.Cu: free ring; B.Cu: neck N, ring d 16.8"}
+- {id: VU023, at: [170.6, 130.7], net: J3_20, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 59/69 rays); drill +1.0,-1.0 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.9"}
+- {id: VU024, at: [202.3, 131.0], net: SPIFI_SIO3, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 54/71 rays); drill +0.7,-1.5 off; F.Cu: neck SE; B.Cu: neck NE, ring d 16.9"}
+- {id: VU025, at: [233.9, 130.7], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle --a0 -10 --a1 290, d 16.6, 50/62 rays); drill +0.4,-1.7 off; F.Cu: necks SE/NE; B.Cu: free ring, ring d 16.9"}
+- {id: VU026, at: [328.1, 130.3], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 51/64 rays); drill +0.4,-1.0 off; F.Cu: neck SE; B.Cu: neck NW, ring d 16.9"}
+- {id: VU027, at: [390.9, 130.0], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/64 rays); drill +0.9,-1.0 off; F.Cu: neck SW; B.Cu: 2 thermal spokes W/E in the pour, ring d 16.9"}
+- {id: VU028, at: [454.0, 129.8], net: J3_23, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/69 rays); drill +1.0,-1.8 off; F.Cu: neck SW; B.Cu: free ring, ring d 16.6"}
+- {id: VU029, at: [525.2, 131.0], net: U0_RXD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 48/66 rays); drill +0.6,-0.5 off; F.Cu: neck ESE; B.Cu: free ring, ring d 16.7"}
+- {id: VU030, at: [612.8, 132.7], net: J3_5, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 50/68 rays); drill +0.9,-1.9 off; F.Cu: neck W; B.Cu: free ring, ring d 16.5"}
+- {id: VU031, at: [44.8, 160.7], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 44/53 rays); drill +0.9,-1.0 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 3 thermal spokes W/S/E in the pour, ring d 17.1"}
+- {id: VU032, at: [123.4, 160.2], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 49/62 rays); drill +0.7,-1.6 off; F.Cu: ring merges W into the copper tongue from land C26.2; B.Cu: free ring, ring d 17.0"}
+- {id: VU033, at: [170.7, 162.2], net: SPIFI_SCK, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 58/69 rays); drill +1.1,-1.1 off; F.Cu: neck SE; B.Cu: neck NE, ring d 17.1"}
+- {id: VU034, at: [202.2, 162.2], net: SPIFI_SIO2, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 63/69 rays); drill +0.6,-1.6 off; F.Cu: neck SE; B.Cu: neck NE, ring d 16.8"}
+- {id: VU035, at: [233.7, 162.0], net: SPIFI_MISO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 62/69 rays); drill +0.8,-1.1 off; F.Cu: neck SE; B.Cu: neck SE, ring d 16.8"}
+- {id: VU036, at: [327.9, 162.5], net: J3_14, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 61/70 rays); drill +0.3,-1.5 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.9"}
+- {id: VU037, at: [391.1, 161.5], net: U0_RXD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 61/68 rays); drill +0.9,-0.5 off; F.Cu: neck SW; B.Cu: free ring, ring d 17.0"}
+- {id: VU038, at: [454.2, 161.2], net: P1_15, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 47/69 rays); drill +0.9,-0.7 off; F.Cu: neck NE; B.Cu: free ring, ring d 17.0"}
+- {id: VU039, at: [613.9, 160.5], net: J3_3, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 46/70 rays); drill +0.0,-1.2 off; F.Cu: neck WNW; B.Cu: free ring, ring d 16.4"}
+- {id: VU040, at: [489.6, 174.3], net: J3_19, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 59/68 rays); drill +1.0,-1.2 off; F.Cu: neck W; B.Cu: free ring, ring d 16.7"}
+- {id: VU041, at: [522.1, 171.2], net: P2_2, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 50/71 rays); drill +1.1,-1.1 off; F.Cu: neck N; B.Cu: neck E, ring d 17.0"}
+- {id: VU042, at: [170.7, 193.7], net: DBGEN, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 64/69 rays); drill +1.2,-1.6 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.8"}
+- {id: VU043, at: [202.3, 193.6], net: RESET_N, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 58/69 rays); drill +0.8,-1.4 off; F.Cu: neck SE; B.Cu: neck SE, ring d 16.9"}
+- {id: VU044, at: [233.6, 193.3], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 53/65 rays); drill +0.7,-1.1 off; F.Cu: neck SE; B.Cu: free ring, ring d 16.7; F.Cu hole has a light core; re-measured from (233.9,192.6)"}
+- {id: VU045, at: [454.2, 193.3], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.5, 43/58 rays); drill +0.7,-1.6 off; F.Cu: necks SE/SW; B.Cu: neck W, ring d 17.1"}
+- {id: VU046, at: [533.9, 192.0], net: P2_6, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.3, 53/69 rays); drill +0.7,-1.3 off; F.Cu: neck NNE; B.Cu: free ring, ring d 16.6"}
+- {id: VU047, at: [611.8, 188.2], net: J3_1, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 55/70 rays); drill -0.1,-1.8 off; F.Cu: neck NNW; B.Cu: free ring, ring d 16.7"}
+- {id: VU048, at: [44.8, 199.7], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 38/52 rays); drill +1.8,-0.7 off; F.Cu: 2 thermal spokes W/E in the pour; B.Cu: 4 thermal spokes in the pour, ring d 17.4; drill also 1.6 E of the ring on B.Cu"}
+- {id: VU049, at: [123.7, 199.4], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 51/65 rays); drill +0.7,-2.0 off; F.Cu: ring merges W into the copper tongue from land C27.2; B.Cu: free ring, ring d 17.1"}
+- {id: VU050, at: [296.7, 223.4], net: SPIFI_MOSI, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 59/69 rays); drill +0.9,-1.3 off; F.Cu: neck N; B.Cu: free ring, ring d 16.7"}
+- {id: VU051, at: [328.1, 224.3], net: SPIFI_CS, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/70 rays); drill +0.6,-0.8 off; F.Cu: neck N; B.Cu: neck SW, ring d 16.8"}
+- {id: VU052, at: [391.0, 224.5], net: BUCK_MODE, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (edges, d ~16); drill (B.Cu) +0.7,-0.2 off the B.Cu ring; F.Cu: neck NE; B.Cu: free ring, ring d 16.9; F.Cu hole speckled (circle unusable); centre from edges profiles across the ring (H: 382.88/399.09, V: 216.60/232.36)"}
+- {id: VU053, at: [454.3, 224.6], net: J3_10, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 50/66 rays); drill +0.5,-1.7 off; F.Cu: necks SW/E; B.Cu: free ring, ring d 17.2"}
+- {id: VU054, at: [142.5, 249.9], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 51/59 rays); drill +0.9,-0.8 off; F.Cu: wide neck W to land C21.2; B.Cu: 3 thermal spokes W/N/S in the pour, ring d 17.2"}
+- {id: VU055, at: [534.9, 249.4], net: +2V8, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.4, 55/59 rays); drill +0.8,-0.4 off; F.Cu: wide neck E to land C22.1; B.Cu: neck W, ring d 16.9"}
+- {id: VU056, at: [613.4, 249.6], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 44/61 rays); drill +0.1,-1.6 off; F.Cu: wide neck W to land C22.2; B.Cu: neck N, ring d 16.6"}
+- {id: VU057, at: [172.9, 256.1], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 40/55 rays); drill +0.3,-0.6 off; F.Cu: necks SE wide/NE wide; B.Cu: neck S, ring d 17.0"}
+- {id: VU058, at: [359.7, 256.0], net: P2_2, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 57/69 rays); drill +1.1,-1.0 off; F.Cu: neck NW; B.Cu: neck NE, ring d 16.9"}
+- {id: VU059, at: [391.2, 256.0], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 61/70 rays); drill +0.8,-1.1 off; F.Cu: neck NW; B.Cu: free ring, ring d 17.0"}
+- {id: VU060, at: [454.2, 255.9], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 47/64 rays); drill +0.6,-0.8 off; F.Cu: neck NE; B.Cu: free ring, ring d 17.1"}
+- {id: VU061, at: [583.1, 275.1], net: DBGEN, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/70 rays); drill +1.0,-1.1 off; F.Cu: neck NW; B.Cu: neck S, ring d 17.0"}
+- {id: VU062, at: [234.1, 287.3], net: TMS_SWDIO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 53/69 rays); drill +0.8,-0.9 off; F.Cu: neck NE; B.Cu: neck NW, ring d 16.9"}
+- {id: VU063, at: [265.3, 287.5], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 56/64 rays); drill +0.6,-1.3 off; F.Cu: neck NE; B.Cu: neck S, ring d 17.0"}
+- {id: VU064, at: [303.8, 282.4], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 48/58 rays); drill +0.4,-1.0 off; F.Cu: ring merges NE with ball land U2.E4 (centres 13.2 apart; vertical edges profile gives y 282.1); B.Cu: free ring, ring d 17.0"}
+- {id: VU065, at: [328.2, 287.4], net: VBUS, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 57/69 rays); drill +0.8,-1.1 off; F.Cu: neck SW; B.Cu: neck S, ring d 17.0"}
+- {id: VU066, at: [358.8, 287.4], net: TDI, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 60/71 rays); drill +0.9,-0.7 off; F.Cu: neck SE; B.Cu: neck E, ring d 17.1"}
+- {id: VU067, at: [484.5, 288.6], net: TDO_SWO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 61/69 rays); drill +0.5,-1.1 off; F.Cu: neck W; B.Cu: neck SE, ring d 17.2"}
+- {id: VU068, at: [46.0, 302.3], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 50/62 rays); drill +1.5,-0.8 off; F.Cu: in a pour tongue, necks W/N; B.Cu: 4 thermal spokes in the pour, ring d 17.4"}
+- {id: VU069, at: [534.8, 299.9], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.2, 52/65 rays); drill +0.7,-1.0 off; F.Cu: wide neck E to land C9.1; B.Cu: free ring, ring d 16.5"}
+- {id: VU070, at: [613.6, 300.0], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.6, 40/62 rays); drill +0.7,-1.6 off; F.Cu: wide neck W to land C9.2; B.Cu: free ring, ring d 16.7"}
+- {id: VU071, at: [202.4, 318.3], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.5, 43/56 rays); drill +0.8,-0.9 off; F.Cu: necks NW/NE; B.Cu: free ring, ring d 17.1"}
+- {id: VU072, at: [359.6, 318.8], net: USB0_RREF, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 63/69 rays); drill +1.0,-0.4 off; F.Cu: neck NW; B.Cu: neck S, ring d 16.9"}
+- {id: VU073, at: [453.9, 318.9], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 57/66 rays); drill +1.0,-0.7 off; F.Cu: neck NW; B.Cu: thermal spokes W/N in the pour, ring d 17.2"}
+- {id: VU074, at: [485.4, 319.0], net: CLK0, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 55/70 rays); drill +1.1,-1.2 off; F.Cu: neck NW; B.Cu: neck SE, ring d 16.9"}
+- {id: VU075, at: [31.7, 341.8], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 62/72 rays); drill +0.4,-0.9 off; F.Cu: free ring; B.Cu: neck E, ring d 16.9; near the left edge; measure holes misses the F.Cu hole (small pit, partly filled) but it is round on B.Cu (d 5.8), In1 (anti-pad) and In4: through via"}
+- {id: VU076, at: [534.3, 337.7], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle --a0 90 --a1 270, d 15.7, 66/72 rays); drill +1.2,-0.9 off; F.Cu: wide neck E to land C10.1; B.Cu: neck NE, ring d 16.8; F.Cu hole filled (grey-teal), ring fitted on its free W half"}
+- {id: VU077, at: [613.3, 337.8], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.9, 48/58 rays); drill +0.5,-1.5 off; F.Cu: wide neck W to land C10.2; B.Cu: free ring, ring d 16.7 (pass 1)"}
+- {id: VU078, at: [171.1, 349.8], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 41/61 rays); drill +1.2,-0.9 off; F.Cu: necks W/NE; B.Cu: free ring, ring d 16.7"}
+- {id: VU079, at: [202.5, 350.0], net: VDDA, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 53/63 rays); drill +1.1,-0.8 off; F.Cu: neck NE; B.Cu: neck NW, ring d 16.7"}
+- {id: VU080, at: [233.9, 350.0], net: VSSA, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/66 rays); drill +0.8,-0.7 off; F.Cu: neck NE; B.Cu: neck N, ring d 16.8"}
+- {id: VU081, at: [390.9, 350.5], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 68/72 rays); drill +0.7,-0.4 off; F.Cu: free ring; B.Cu: thermal spokes N/E in the pour, ring d 17.0"}
+- {id: VU082, at: [453.9, 350.5], net: J3_16, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 44/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
+- {id: VU083, at: [485.2, 350.6], net: P1_1_BOOT0, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
