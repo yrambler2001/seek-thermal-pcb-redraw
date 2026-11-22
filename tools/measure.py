@@ -644,6 +644,8 @@ def main():
     if a.cmd in ("edges", "edgeline", "holes", "pads"):
         if len(nums) != 4:
             fa.die(f"{a.cmd} needs X1 Y1 X2 Y2")
+        if not m.px_mode:  # this layer's photo registration (frame.yaml `layers:`), linearised at the box centre
+            m.b.use_layer(layer, at=((nums[0] + nums[2]) / 2, (nums[1] + nums[3]) / 2))
         fn = {"edges": cmd_edges, "edgeline": cmd_edgeline, "holes": cmd_holes, "pads": cmd_pads}[a.cmd]
         fn(m, layer, m.to_px(nums[0], nums[1]), m.to_px(nums[2], nums[3]))
         return
@@ -654,6 +656,8 @@ def main():
         fa.die("give X Y or --at X,Y")
     fn = {"width": cmd_width, "circle": cmd_circle, "rect": cmd_rect, "level": cmd_level}[a.cmd]
     for x, y in pts:
+        if not m.px_mode:  # this layer's photo registration, linearised at the point
+            m.b.use_layer(layer, at=(x, y))
         fn(m, layer, m.to_px(x, y))
 
 

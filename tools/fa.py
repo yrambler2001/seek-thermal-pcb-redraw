@@ -52,8 +52,58 @@ class Board:
             self.t = np.array(f["origin_px"], dtype=float)
             self.Ainv = np.linalg.inv(self.A)
             self.px_per_unit = s
+            self.A0, self.t0 = self.A.copy(), self.t.copy()
         else:
             self.A = None
+            self.A0 = self.t0 = None
+        self.layer = None
+
+    # ---- per-layer photo registration (frame.yaml `layers:`) -----------------------------------------
+    # A design point b is shown on layer L's photo at px = A0 @ (b + d_L(b)) + t0, where d_L is that layer's
+    # registration field (board units): d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2 for x and y,
+    # u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y. No entry = no correction (F.Cu, the reference).
+    def _field(self, layer):
+        ent = ((self.frame or {}).get("layers") or {}).get(layer)
+        if not ent:
+            return None
+        return (np.asarray(ent["centre"], float), np.asarray(ent["scale"], float),
+                np.asarray(ent["dx"], float), np.asarray(ent["dy"], float))
+
+    def displacement(self, xy, layer=None):
+        """Registration field d_L at board points xy (N x 2) -> N x 2 (board units)."""
+        xy = np.atleast_2d(np.asarray(xy, dtype=float))
+        f = self._field(self.layer if layer is None else layer)
+        if f is None:
+            return np.zeros_like(xy)
+        c, s, cx, cy = f
+        u = (xy[:, 0] - c[0]) / s[0]
+        v = (xy[:, 1] - c[1]) / s[1]
+        B = np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], 1)
+        return np.stack([B @ cx, B @ cy], 1)
+
+    def use_layer(self, layer, at=None):
+        """Use the photo registration of `layer`. Points are mapped exactly (to_px / to_board); A, t, Ainv become
+        the local linear mapping at `at` (board point; default the board centre), used for image warps and
+        directions. Tools that look at one layer call this first."""
+        if self.A0 is None:
+            return
+        self.layer = layer
+        if self._field(layer) is None:
+            self.A, self.t = self.A0.copy(), self.t0.copy()
+        else:
+            p0 = np.asarray(at if at is not None else self._centre(), dtype=float)
+            h = 0.5
+            d0 = self.displacement(p0)[0]
+            J = np.stack([(self.displacement(p0 + [h, 0])[0] - self.displacement(p0 - [h, 0])[0]) / (2 * h),
+                          (self.displacement(p0 + [0, h])[0] - self.displacement(p0 - [0, h])[0]) / (2 * h)], 1)
+            M = np.eye(2) + J  # local: b -> b + d0 + J (b - p0)
+            self.A = self.A0 @ M
+            self.t = self.A0 @ (d0 - J @ p0) + self.t0
+        self.Ainv = np.linalg.inv(self.A)
+
+    def _centre(self):
+        ent = ((self.frame or {}).get("layers") or {}).get(self.layer) or {}
+        return ent.get("centre", [0.0, 0.0])
 
     # ---- units -------------------------------------------------------------
     def length(self, v) -> float:
@@ -78,14 +128,27 @@ class Board:
             die("decisions/frame.yaml is missing: use --px (pixel coordinates) until the frame is decided")
 
     def to_px(self, xy):
+        """Board point(s) -> photo px of the current layer (exact, including its registration field)."""
         self.need_frame()
         xy = np.asarray(xy, dtype=float)
-        return xy @ self.A.T + self.t
+        if self.layer is None or self._field(self.layer) is None:
+            return xy @ self.A0.T + self.t0
+        q = xy.reshape(-1, 2)
+        q = q + self.displacement(q)
+        return (q @ self.A0.T + self.t0).reshape(xy.shape)
 
     def to_board(self, pxy):
+        """Photo px of the current layer -> board point(s) (exact inverse of to_px, by iteration)."""
         self.need_frame()
         pxy = np.asarray(pxy, dtype=float)
-        return (pxy - self.t) @ self.Ainv.T
+        q = (pxy - self.t0) @ np.linalg.inv(self.A0).T
+        if self.layer is None or self._field(self.layer) is None:
+            return q
+        flat = q.reshape(-1, 2)
+        b = flat.copy()
+        for _ in range(8):
+            b = flat - self.displacement(b)
+        return b.reshape(q.shape)
 
     # ---- photos ------------------------------------------------------------
     def layer_names(self):

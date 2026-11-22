@@ -180,7 +180,8 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Lands: `measure.py rect --hint W,H` (median of 9 profiles per side from the land centre outwards) on the copper
   photo, the mask photo as a cross-check. CORRECTION (step-3 reviews): `rect` on the mask photo measures the
   silver copper inside the opening, not the green mask edge; the real openings are ~1-2 mil per side larger than
-  the lands (top) and the B.Mask photo sits 1-2.4 mil off B.Cu around x 50-160. So copper is the evidence for
+  the lands (top) and the B.Mask photo sits 1-2.4 mil off B.Cu around x 50-160 (step 4a: it was mostly the B.Cu
+  photo that was off; see "Photo registration"). So copper is the evidence for
   positions; land ends that continue as traces cannot be read from the mask silver (it overstates them by the
   expansion); `pads` (opened blobs) for fill / corner
   radius; full-width `edges` profiles where a land holds a via hole (J1). Lands hidden in pours or with via necks
@@ -224,6 +225,31 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   r 3.5 -> adopted; C2 lands ~20.4 tall, J3 inner ends up to ~1 mil long, TP7 d 19.3 -> within noise, no change.
 - R3 footprint renamed ARRAY4R_8P_P0.4mm (+ body outline).
 
+### Step 4a results: vias and photo registration (2026-11-22)
+
+- **Vias** (`A/decisions/vias/upper.yaml` VU001-VU083, `lower.yaml` VL001-VL068): 151, all through, one type.
+  Position = ring centre on F.Cu (18 lower vias whose F.Cu ring is hidden: B.Cu ring with a local photo
+  correction; re-measured with the registration below, all within 0.5 mil -> kept). Ten sit inside the J1 pads.
+  - Ring: F.Cu median 16.0 / B.Cu 16.9-17.0 (F.Cu reads every edge ~0.5 smaller; also the 0402 lands) ->
+    **dia 16.5** (mean of the outer layers, the step-3 land rule). Finished hole 6.2-6.3, drilled hole (plating
+    outer edge on the inner layers) 8.5-8.8 -> **drill 6.3** (finished size, as H1). `board.yaml`: min_hole 6,
+    net class via 16.5 / 6.3. The 8/16 mil hypothesis fits the drilled hole and the ring.
+  - The drill sits (+0.8, -1.05) from the F.Cu ring and (+0.7, -0.4) from the B.Cu ring everywhere: the fab's
+    artwork-to-drill registration (real, not a photo error).
+  - Inner layers: In1 / In4 planes: vias joined solid or in anti-pads d ~26.4 without a pad; In2 / In3: a pad
+    (d ~17, teardrops, thermal spokes in pours) only where connected -> unused inner via pads removed (via
+    setting for the routing step).
+- **Photo registration** (`frame.yaml: layers`): the same drill holes / via artwork sit up to ~3 mil apart
+  between the layer photos (both via drafters reported it). Per layer a 2nd-order displacement field fitted on
+  via artwork vs the F.Cu ring centres (B.Cu rings 137, In4 anti-pads 71, In1 anti-pads 35 + holes 61, In2 pads 26
+  + holes 33, In3 pads 29): residual 0.32 / 0.32 / 0.60 / 0.46 / 0.43 mil (affine fits left 0.6-1.4).
+  `view.py` / `measure.py` apply it (exact point mapping, local linear warp for crops). F.Cu = reference.
+  Not done yet: F.Mask, B.Mask, notes (step 7).
+  - **Bottom parts re-placed** by it (`parts.yaml` notes give the old value): shifts 0.1-2.8 mil, largest at
+    the bottom-left (U4 (+1.1, -2.5), L27 (+1.2, -2.8)). Check: U4's EP now agrees with the B.Mask photo
+    (which step 3 had blamed); sample lands (C3, L27, TP7, U4) re-measure within 0.1-0.4 mil of the drawing.
+  - The step-3 top parts and H1 came from F.Cu: unchanged.
+
 ### Step 4 method (netlist; user's choices 2026-11-22)
 
 - **4a Via inventory** first: two via drafters (y < 362.5 / y >= 362.5) list every via with its measured ring
@@ -245,7 +271,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
-| 4. Netlist (two independent readings) | in progress: 4a via inventory (two drafters running) |
+| 4. Netlist (two independent readings) | in progress: 4a vias drawn (151) + photo registration; via review next |
 | 5. Routing, layer by layer, area by area | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |

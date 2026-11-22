@@ -50,9 +50,22 @@ overwrite each other's `out/` and `work/` files), and never edit files other tha
 | B.Mask | 2Bottom | bottom with mask and silk |
 | F.Notes / B.Notes | the user's photos with red notes | designators, values, pin-1 marks |
 
-Copper looks light, laminate dark (on In layers the laminate is light-grey with grinding marks and copper is
-green-grey or pink-grey; always compare with a nearby known copper area). Never modify, copy into git, or
+On every copper photo **copper is light** (whitish, on In3 beige-pink, with grinding marks) and **laminate is
+dark** green-grey. On In2 copper of the deeper layers shows through faintly as brownish / pinkish bands: only
+the clearly light areas are In2 copper. On In3 the via holes often do not show (the barrel looks light-grey).
+When in doubt, compare with a nearby known copper area (`measure.py level`). Never modify, copy into git, or
 re-save the photos.
+
+**Photo registration**: the layer photos are not perfectly aligned to each other (up to ~3 mil before
+correction). `frame.yaml` holds a measured correction per layer (fitted on the 151 vias, residual 0.3-0.6 mil);
+`view.py` and `measure.py` apply it automatically, so (x, y) means the same design point on every layer. The
+mask and notes photos (F.Mask, B.Mask, F.Notes, B.Notes) are not corrected yet: expect ~1-2 mil there.
+
+**Vias** (step 4a, drawn, no nets yet): 151 through vias, ids `VU001`..`VU083` (y < 362.5) and `VL001`..
+`VL068`, all one type (ring d 16.5, finished hole 6.3). Ten of them sit inside the J1 pads. On In1 / In4
+(planes) a via is either joined to the plane (solid, no gap) or sits in a dark anti-pad of d ~26.4 with no pad.
+On In2 / In3 a via has a pad (d ~17, often with a teardrop or thermal spokes in a pour) only where copper
+connects to it; unconnected vias show only the plated barrel (d ~8.7).
 
 ## Tools (run from the project root `pcb_faithful\`)
 
@@ -85,7 +98,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
    write comes from `measure.py` (state which command and layer in the note), or is marked as an estimate.
 2. **Copper photos give positions and sizes.** The mask photos (F.Mask, B.Mask) show the silver copper *inside*
    a mask opening, not the green mask edge: the real openings are ~1-2 mil per side larger than the lands. The
-   B.Mask photo also sits 1-2.4 mil off B.Cu locally (around x 50-160). Use mask photos only for the mask itself.
+   mask photos are not registration-corrected yet. Use mask photos only for the mask itself.
 3. **Scratches are not copper.** Grinding scratches are thin straight lines at random angles crossing everything
    (traces, pads and laminate alike). Real traces have constant width, parallel edges, 45-degree / orthogonal
    bends, and end at pads, vias or pours. Where a scratch cuts a trace, the trace continues on the other side.

@@ -7,11 +7,11 @@ teardrops: true              # user
 rules:
   clearance: 5               # user approved 5 mil
   min_track: 4               # hypothesis 4/8 mil tracks; to be confirmed by measuring
-  min_via_dia: 16            # hypothesis 8/16 mil vias; to be confirmed
-  min_hole: 8
+  min_via_dia: 16            # vias measured: ring 16.5 (F.Cu ~16.0, B.Cu ~17.0), step 4a
+  min_hole: 6                # vias measured: finished hole 6.3 (drilled 8.5-8.8), step 4a; was 8 (hypothesis)
   min_annular: 4
   edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
   hole_to_hole: 8            # PROVISIONAL
   hole_clearance: 5
-netclass_default: {clearance: 5, track: 4, via_dia: 16, via_drill: 8}
+netclass_default: {clearance: 5, track: 4, via_dia: 16.5, via_drill: 6.3}   # via = the board's one via type (step 4a)
 note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."

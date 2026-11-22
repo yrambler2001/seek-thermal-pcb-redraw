@@ -73,6 +73,7 @@ def main():
         ppu = 1.0
     else:
         b.need_frame()
+        b.use_layer(a.layer, at=(a.x, a.y))  # this layer's photo registration, linearised at the crop centre
         S = np.array([[1 / zoom, 0], [0, 1 / zoom]])
         A2 = b.A @ S
         t2 = b.A @ np.array([x0, y0]) + b.t
