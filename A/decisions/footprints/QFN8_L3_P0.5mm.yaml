@@ -1,0 +1,19 @@
+name: QFN8_L3_P0.5mm
+type: smd
+description: "L3 (ECMF02-4CMX8) 8 lands 9 x 24.4 mil at 0.5 mm in two rows 42.4 mil apart; pin 1 bottom-left, counter-clockwise (1-4 bottom row left to right, 5-8 top row right to left)"
+note: >-
+  Copper lands continue as traces, so the land ends come from the mask openings (mask expansion ~0 elsewhere):
+  top row 435.2 .. 460.5, bottom row 478.5 .. 501.9 -> inner edges +-9.0 about y 469.5, outer +-33.3 (mean);
+  widths 8.0-9.5 (Cu), 7.8-10 (mask); x centres 279.0 / 299.0 / 318.0 / 337.9 (pitch 19.65). Pin 1 = user's red dot
+  at the bottom-left land. Numbering to be checked against the datasheet in the netlist step.
+pads:
+  - {num: 1, shape: rect, at: ["-0.75mm", 21.2], size: [9, 24.4]}
+  - {num: 2, shape: rect, at: ["-0.25mm", 21.2], size: [9, 24.4]}
+  - {num: 3, shape: rect, at: ["0.25mm", 21.2], size: [9, 24.4]}
+  - {num: 4, shape: rect, at: ["0.75mm", 21.2], size: [9, 24.4]}
+  - {num: 5, shape: rect, at: ["0.75mm", -21.2], size: [9, 24.4]}
+  - {num: 6, shape: rect, at: ["0.25mm", -21.2], size: [9, 24.4]}
+  - {num: 7, shape: rect, at: ["-0.25mm", -21.2], size: [9, 24.4]}
+  - {num: 8, shape: rect, at: ["-0.75mm", -21.2], size: [9, 24.4]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-36, -34.5], [36, 34.5]], w: 2}

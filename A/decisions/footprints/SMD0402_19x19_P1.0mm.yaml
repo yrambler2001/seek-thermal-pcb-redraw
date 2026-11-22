@@ -1,0 +1,14 @@
+name: SMD0402_19x19_P1.0mm
+type: smd
+description: "0402 two-terminal land (C, R, L): 19 x 19 mil lands, 1.0 mm centre pitch; pad 1 at -x"
+note: >-
+  Free lands measured (rect --hint, median of 9 profiles per side): top C21-left 18.8 x 18.8, C20-right
+  18.5 x 19.1 (F.Cu; mask openings equal within 0.3 -> mask expansion ~0); bottom C3 pair 19.4 x 19.5 /
+  19.2 x 19.4, R8 / C25 / R9 19.3-19.6 wide (B.Cu). Centre pitch of pairs 38.5-39.5, mean 39.3 -> 1.0 mm
+  (39.37). Lands inside pours or with via necks use this size (user's rule: same type where free).
+pads:
+  - {num: 1, shape: rect, at: ["-0.5mm", 0], size: [19, 19]}
+  - {num: 2, shape: rect, at: ["0.5mm", 0], size: [19, 19]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [["-0.75mm", -11.5], ["0.75mm", 11.5]], w: 2, note: "courtyard tight around the lands (+0.25 mil-ish), dense original layout"}
+  - {layer: F.Fab, kind: rect, pts: [["-0.5mm", "-0.25mm"], ["0.5mm", "0.25mm"]], w: 2, note: "0402 body 1.0 x 0.5 mm"}

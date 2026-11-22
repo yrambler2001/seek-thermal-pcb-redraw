@@ -1,2 +1,30 @@
 # Placed parts. at = footprint origin (board mil), rot = KiCad orientation; side bottom = flipped (see README).
 - {ref: H1, fp: MH_PTH_91_139, side: top, at: [97.25, 480.9], rot: 0, value: MountingHole, note: "pad centre: F.Cu ring fit (97.23, 480.88), reviewer mean of F.Cu/B.Cu/In2/In3 pads (97.3, 480.85); the drill sits 1.4 mil off at (98.32, 479.90) (drill wander), so the pad centre is the design position"}
+# ---- top side, left column (step 3) ----
+- {ref: C8,  fp: SMD0402_19x19_P1.0mm, side: top, at: [84.5, 86.5], rot: 0, value: 4.7uF, note: "right land free: F.Cu L edge 94.67, T/B 77.31/95.60; left land in the GND pour (mask R edge 74.93); x from right land - 0.5 mm"}
+- {ref: C6,  fp: SMD0402_19x19_P1.0mm, side: top, at: [84.6, 123.8], rot: 0, value: 4.7uF, note: "right land L 94.79, T/B 114.56/133.08; left land in pour (mask R 74.74)"}
+- {ref: C26, fp: SMD0402_19x19_P1.0mm, side: top, at: [84.4, 160.3], rot: 0, value: 0.1uF, note: "right land L 94.56, T/B 150.87/169.69; left land in pour (mask R 74.75)"}
+- {ref: C27, fp: SMD0402_19x19_P1.0mm, side: top, at: [84.5, 199.6], rot: 0, value: 0.1uF, note: "right land L 94.70, T/B 190.33/208.84; left land in pour (mask R 74.33)"}
+- {ref: C21, fp: SMD0402_19x19_P1.0mm, side: top, at: [102.85, 250.3], rot: 0, value: 18pF, note: "left land free (83.51, 250.66) 18.8 x 18.8; right land L 112.71, T/B 240.81/259.09 (via neck right); value per list, open question C20/C21/C23"}
+- {ref: X1,  fp: XTAL_2016_4P, side: top, at: [103.25, 316.95], rot: 90, value: 24MHz XRCGB24M000F0L00R0, note: "land centres (83.64, 289.60) (122.91, 289.28) (83.50, 344.41) (122.95, 344.46); pin 1 = bottom-right land (user's red '1')"}
+- {ref: C20, fp: SMD0402_19x19_P1.0mm, side: top, at: [103.3, 383.2], rot: 0, value: 18pF, note: "right land free (123.02, 382.90); left land R edge 92.79 (via neck left), T/B 374.26/392.75"}
+# ---- top side, right column ----
+- {ref: L5,  fp: ARRAY0804_8P, side: top, at: [568.5, 145.15], rot: 0, value: BK20104M121-T, note: "lands: columns 546.85 / 590.2, rows 115.44 .. 174.8; no pin-1 mark (symmetric array): pin 1 top-left by convention"}
+- {ref: C22, fp: SMD0402_19x19_P1.0mm, side: top, at: [574.1, 249.8], rot: 0, value: 0.1uF, note: "outer land edges hidden by via necks; inner edges 563.65 / 584.51 (gap 20.9 = 0402), T/B 240.4/259.2"}
+- {ref: C9,  fp: SMD0402_19x19_P1.0mm, side: top, at: [574.0, 300.25], rot: 0, value: 10nF, note: "inner edges 563.81 / 584.13, T/B 290.85/309.15 and 291.18/309.83"}
+- {ref: C10, fp: SMD0402_19x19_P1.0mm, side: top, at: [573.5, 337.75], rot: 0, value: 1nF, note: "inner edges 563.71 / 583.24, T/B 328.37/346.46 and 328.77/347.37"}
+- {ref: J1,  fp: J1_USER_2x5_P50, side: top, at: [570.05, 486.9], rot: 0, value: JTAG/USB pads, note: "land centres: columns 545.0 / 595.1, rows 387.1 / 437.3 / 486.9 / 536.7 / 586.6; pin 1 top-left (squared land, user's red dot)"}
+# ---- top side, around and below U2 ----
+- {ref: U2,  fp: BGA100_P0.8mm_10x10, side: top, at: [328, 225], rot: 90, value: LPC4330FET100, note: "BGA centre = frame definition (fit of 73 pad centres); ball A1 bottom-left (user's red '1' at the bottom-left ball) -> rot 90"}
+- {ref: L7,  fp: SMD0402_19x19_P1.0mm, side: top, at: [220.1, 430.8], rot: 0, value: 600R CIM05U601NC, note: "right land free (239.63, 430.69) 18.3 x 18.6; left land R edge 209.70 (via neck left)"}
+- {ref: C13, fp: SMD0402_19x19_P1.0mm, side: top, at: [220.2, 469.5], rot: 0, value: 0.1uF, note: "inner edges 210.03 / 230.38; y 469.08 / 469.91"}
+- {ref: L6,  fp: SMD0402_19x19_P1.0mm, side: top, at: [220.0, 506.6], rot: 0, value: 600R CIM05U601NC, note: "right land (239.33, 506.62) 17.5 x 18.6 free; left land R 209.38, T 497.06 (neck down)"}
+- {ref: L3,  fp: QFN8_L3_P0.5mm, side: top, at: [308.5, 469.5], rot: 0, value: ECMF02-4CMX8, note: "see footprint note; pin 1 bottom-left (user's red dot)"}
+- {ref: L2,  fp: ARRAY0804_8P, side: top, at: [404.6, 456.7], rot: 90, value: BK20104M121-T, note: "columns 375.0 / 394.7 / 414.4 / 434.2 (pitch 19.73); inner land edges 445.45 / 467.9 (lands 8.5 x ~21, traces on the outer ends); pin 1 bottom-left by convention (symmetric array)"}
+- {ref: R2,  fp: SMD0402_19x19_P1.0mm, side: top, at: [498.9, 475.9], rot: 270, value: 100R, note: "inner edges 465.80 / 486.06 (vias on the outer ends); x 499.06 / 498.73 (Cu)"}
+- {ref: L1,  fp: SMD0603L_34x30.5_P54.5, side: top, at: [201.35, 587.5], rot: 270, value: 600R CIM05U601NC (to confirm), note: "lands (201.52, 560.36) / (201.18, 614.68); inner edges 575.41 / 599.56, outer 545.29 / 629.81"}
+- {ref: L4,  fp: SMD0603L_34x30.5_P54.5, side: top, at: [429.95, 588.9], rot: 270, value: 600R CIM05U601NC (to confirm), note: "lands (430.02, 561.53) / (429.87, 616.29); inner edges 576.69 / 601.15, outer 546.35 / 631.40"}
+- {ref: J2,  fp: J2_5P_P0.5mm, side: top, at: [318.0, 582.7], rot: 0, value: 59453-051110ECHLF, note: "see footprint note"}
+- {ref: R24, fp: SMD0402_19x19_P1.0mm, side: top, at: [153.4, 583.1], rot: 270, value: 237k/182k (open), note: "upper land free (153.20, 563.88) 18.3 x 18.4; lower land T 593.03; inner edges 573.10 / 593.03"}
+- {ref: C1,  fp: SMD0402_19x19_P1.0mm, side: top, at: [153.3, 668.5], rot: 270, value: 4.7uF, note: "upper land (153.35, 648.43) 17.9 x 19.2; lower land T 679.02 (neck right); inner edges 658.03 / 679.02"}
+- {ref: L8,  fp: SMD0805L_45.5x54_P62.5, side: top, at: [82.5, 635.4], rot: 270, value: 2.2uH MLZ2012M2R2HT000, note: "lands (82.86, 604.23) / (82.16, 666.71) 54 x 45.5; inner edges 626.87 / 643.91"}

@@ -1,0 +1,21 @@
+name: J1_USER_2x5_P50
+type: smd
+description: "the user's own JTAG/USB pad layout: 2 x 5 SMD lands on a 50 x 50 mil grid; pin 1 rounded rectangle, others oval; numbered in pairs across (user, 2026-11-22)"
+note: >-
+  Lands on F.Cu (full-width profiles beside / through the in-pad via holes, + pads tool for shape): ovals
+  17.4-19.2 x 25.4-26.5 (fill ~0.81 incl. the hole -> stadium), pin 1 19.6 x 26.5 with corner r ~4 (zoom).
+  Each land holds a via (separate, vias step). Columns 545.0 / 595.1, rows 387.1 .. 586.6 (pitch 49.9).
+pads:
+  - {num: 1, shape: roundrect, at: [-25, -100], size: [19.5, 26.5], r: 4}
+  - {num: 2, shape: oval, at: [25, -100], size: [18.5, 26]}
+  - {num: 3, shape: oval, at: [-25, -50], size: [18.5, 26]}
+  - {num: 4, shape: oval, at: [25, -50], size: [18.5, 26]}
+  - {num: 5, shape: oval, at: [-25, 0], size: [18.5, 26]}
+  - {num: 6, shape: oval, at: [25, 0], size: [18.5, 26]}
+  - {num: 7, shape: oval, at: [-25, 50], size: [18.5, 26]}
+  - {num: 8, shape: oval, at: [25, 50], size: [18.5, 26]}
+  - {num: 9, shape: oval, at: [-25, 100], size: [18.5, 26]}
+  - {num: 10, shape: oval, at: [25, 100], size: [18.5, 26]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-37, -116], [37, 116]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [[-35, -114], [35, 114]], w: 2}

@@ -1,0 +1,10 @@
+name: SMD0805L_45.5x54_P62.5
+type: smd
+description: "0805 inductor land (L8 MLZ2012M2R2HT000): lands 45.5 (along) x 54 mil, 62.5 mil pitch; pad 1 at -x"
+note: "L8 lands (F.Cu): 53.4-54.3 x 45.3-45.6, centres (82.86, 604.23) / (82.16, 666.71): pitch 62.5, gap 17.0; mask the same within 1"
+pads:
+  - {num: 1, shape: rect, at: [-31.25, 0], size: [45.5, 54]}
+  - {num: 2, shape: rect, at: [31.25, 0], size: [45.5, 54]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-55, -28], [55, 28]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-1.0mm", "-0.625mm"], ["1.0mm", "0.625mm"]], w: 2, note: "2.0 x 1.25 mm body"}

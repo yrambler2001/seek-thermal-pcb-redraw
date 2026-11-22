@@ -1,0 +1,18 @@
+name: J2_5P_P0.5mm
+type: smd
+description: "J2 (Amphenol FCI 59453-051110ECHLF per list): 5 signal lands 10.8 x 34 mil at 0.5 mm + 2 side lands 19.2 x 38; origin = centre of the signal row; pin 1 at -x"
+note: >-
+  Signal lands (F.Cu): widths 10.7-11.1, bottom edges 599.4-600.0, top edges hidden by traces (mask tops 564.1-566.5;
+  J2's mask openings are ~1.2 mil per side larger than its copper) -> 34 long, centre y 582.7; x centres 278.8 /
+  298.4 / 317.95 / 337.55 / 357.4 (pitch 19.65 = 0.5 mm). Side lands (F.Cu) 19.0-19.4 x 37.7-38.1 at (249.5, 629.4)
+  and (386.1, 630.7). Pin 1 side not marked by the user: left by convention (check with the netlist / datasheet).
+pads:
+  - {num: 1, shape: rect, at: ["-1.0mm", 0], size: [10.8, 34]}
+  - {num: 2, shape: rect, at: ["-0.5mm", 0], size: [10.8, 34]}
+  - {num: 3, shape: rect, at: [0, 0], size: [10.8, 34]}
+  - {num: 4, shape: rect, at: ["0.5mm", 0], size: [10.8, 34]}
+  - {num: 5, shape: rect, at: ["1.0mm", 0], size: [10.8, 34]}
+  - {num: MP, shape: rect, at: [-68.3, 47.3], size: [19.2, 38]}
+  - {num: MP, shape: rect, at: [68.3, 47.3], size: [19.2, 38]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-79, -18], [79, 67.5]], w: 2}

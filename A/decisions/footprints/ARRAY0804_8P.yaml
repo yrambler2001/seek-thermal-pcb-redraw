@@ -1,0 +1,18 @@
+name: ARRAY0804_8P
+type: smd
+description: "2.0 x 1.0 mm 4-element array (BK2010 ferrite array L5 / L2): 8 lands 20 x 9 mil, 0.5 mm row pitch, 1.1 mm column pitch; 1-4 down the left column, 5-8 up the right"
+note: >-
+  L5 lands (F.Cu, free sides): 19.6-20.0 x 8.8-9.2 mil; rows 115.44 / 135.25 / 155.06 / 174.8 -> pitch 19.79
+  (0.5 mm); columns 546.85 / 590.2 -> pitch 43.35 (1.1 mm = 43.31). Line pairs 1-8, 2-7, 3-6, 4-5.
+pads:
+  - {num: 1, shape: rect, at: ["-0.55mm", "-0.75mm"], size: [20, 9]}
+  - {num: 2, shape: rect, at: ["-0.55mm", "-0.25mm"], size: [20, 9]}
+  - {num: 3, shape: rect, at: ["-0.55mm", "0.25mm"], size: [20, 9]}
+  - {num: 4, shape: rect, at: ["-0.55mm", "0.75mm"], size: [20, 9]}
+  - {num: 5, shape: rect, at: ["0.55mm", "0.75mm"], size: [20, 9]}
+  - {num: 6, shape: rect, at: ["0.55mm", "0.25mm"], size: [20, 9]}
+  - {num: 7, shape: rect, at: ["0.55mm", "-0.25mm"], size: [20, 9]}
+  - {num: 8, shape: rect, at: ["0.55mm", "-0.75mm"], size: [20, 9]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-33, -36], [33, 36]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-0.5mm", "-1.0mm"], ["0.5mm", "1.0mm"]], w: 2, note: "body 1.0 x 2.0 mm"}

@@ -9,13 +9,16 @@ the measured spot (printed, with the two brightness levels, so the result can be
                                                    without --angle the direction of the narrowest cut is used
   measure.py A circle  LAYER X Y [--rmax R]       circles fitted to the 1st, 2nd, ... edge met along rays
                                                    from X,Y (drill, ring, clearance ...): centre + radius
-  measure.py A rect    LAYER X Y                  pad/blob at X,Y: 4 sides, centre, size, corner radius
+  measure.py A rect    LAYER X Y [--hint W,H]     pad/blob at X,Y: 4 sides, centre, size, corner radius;
+                                                   with --hint: median of 9 profiles per side (robust to traces)
   measure.py A edges   LAYER X1 Y1 X2 Y2          every edge crossing along a segment
   measure.py A edgeline LAYER X1 Y1 X2 Y2 --angle DEG   edge points sampled along a segment (profiles in
                                                    direction DEG, +-len), with a straight-line fit
                                                    (--step, --pick near|first|last, --rising up|down)
   measure.py A holes   LAYER X1 Y1 X2 Y2          dark round blobs (drill holes) in a box: centre, diameter
                                                    (--dmin, --dmax)
+  measure.py A pads    LAYER X1 Y1 X2 Y2          lands in a box after removing traces by an opening of
+                                                   radius --open: centre, size, fill, corner radius
   measure.py A level   LAYER X Y [--r R]          brightness statistics in a disc
   measure.py A fit     POINTS.yaml                fit px -> nominal transform (similarity + affine) and residuals
 Batch: several --at X,Y options instead of X Y run the same measurement at each point.
@@ -37,7 +40,11 @@ import fa
 def get_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
-    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "edgeline", "holes", "level", "fit"])
+    ap.add_argument("cmd", choices=["width", "circle", "rect", "edges", "edgeline", "holes", "pads", "level", "fit"])
+    ap.add_argument("--open", default=None, help="pads: opening radius (default 4 mil; traces < 2x removed)")
+    ap.add_argument("--res", default=20, help="pads: resampling, px per board unit (default 20)")
+    ap.add_argument("--amin", default=None, help="pads: smallest blob area (board units^2)")
+    ap.add_argument("--hint", default=None, help="rect: approximate land size W,H (profile-based measurement)")
     ap.add_argument("--dmin", default=None, help="holes: smallest diameter (default 4 mil)")
     ap.add_argument("--dmax", default=None, help="holes: largest diameter (default 14 mil)")
     ap.add_argument("--step", default=None, help="edgeline: spacing of the edge samples (default 5 mil)")
@@ -304,9 +311,54 @@ def cmd_circle(m, layer, p):
         print(f"      radius {m.ln(r)}  diameter {m.ln(2 * r)}  rms {rms:.2f} px  rays {n}/{nt}")
 
 
+def rect_hint(m, layer, p):
+    """Land of about --hint W,H at p: 4 sides from the median of 9 profiles per side (from the land's middle
+    outwards, across the central 70 % of the side), re-centred twice. A trace on a side only spoils the
+    profiles that hit it (median); a side merged with a pour shows as 'no edge' or a large spread."""
+    a = m.a
+    img = m.b.channel(layer, a.ch)
+    W, H = (m.b.length(v) for v in a.hint.split(","))
+    thr, lo, hi = local_thr(m, img, p, max(W, H) * m.ppu)
+    c = m.from_px(p)
+    sides = {}
+    for it in range(3):
+        sides = {}
+        for name, ang, along, half_other, half_own in (("left", 180, "y", H, W), ("right", 0, "y", H, W),
+                                                       ("top", 270, "x", W, H), ("bottom", 90, "x", W, H)):
+            vals = []
+            for f in np.linspace(-0.35, 0.35, 9):
+                st = np.array([c[0], c[1] + f * half_other]) if along == "y" else np.array([c[0] + f * half_other, c[1]])
+                sp = m.to_px(*st)
+                d = m.dir_px(ang)
+                s, prof = profile(img, sp, d, 0, (0.5 + 0.6) * half_own * m.ppu, a.band)
+                cr = [q for q in fa.crossings(prof, thr) if q[1] == (a.dark is True)]
+                if cr:
+                    e = sp + d * (s[0] + cr[0][0] * (s[1] - s[0]))
+                    vals.append(m.from_px(e)[0 if along == "y" else 1])
+            sides[name] = (float(np.median(vals)), float(np.ptp(vals)), len(vals)) if vals else (float("nan"),) * 2 + (0,)
+        L, R, T, B = (sides[k][0] for k in ("left", "right", "top", "bottom"))
+        nc = np.array([(L + R) / 2 if np.isfinite(L + R) else c[0], (T + B) / 2 if np.isfinite(T + B) else c[1]])
+        if np.hypot(*(nc - c)) < 0.02:
+            break
+        c = nc
+    u = m.b.units
+    if a.quiet:
+        sp_ = max(sides[k][1] for k in sides)
+        print(f"rect {layer} {m.pt(p).split('[')[0]}-> centre ({c[0]:.2f}, {c[1]:.2f}) size {R - L:.2f} x {B - T:.2f} "
+              f"(L {L:.2f} R {R:.2f} T {T:.2f} B {B:.2f}; max spread {sp_:.2f}; n "
+              f"{'/'.join(str(sides[k][2]) for k in ('left', 'right', 'top', 'bottom'))})")
+        return
+    print(f"rect on {layer} at {m.pt(p)} (hint {W:g} x {H:g}): threshold {thr:.1f} (levels {lo:.0f}/{hi:.0f})")
+    for k in ("left", "right", "top", "bottom"):
+        print(f"  {k:6s} {sides[k][0]:9.3f} {u}  (spread {sides[k][1]:.3f}, {sides[k][2]}/9 profiles)")
+    print(f"  centre ({c[0]:.3f}, {c[1]:.3f}) {u}   size {R - L:.3f} x {B - T:.3f} {u}")
+
+
 def cmd_rect(m, layer, p):
     import cv2
     a = m.a
+    if a.hint:
+        return rect_hint(m, layer, p)
     img = m.b.channel(layer, a.ch)
     half = m.L(a.len, 60)
     thr, lo, hi = local_thr(m, img, p, half)
@@ -479,6 +531,59 @@ def cmd_holes(m, layer, p0, p1):
         print(f"  ({q[0]:9.3f}, {q[1]:9.3f})  d {d / m.ppu:6.2f} {'px' if m.px_mode else m.b.units}  rms {rms:.1f}px")
 
 
+def cmd_pads(m, layer, p0, p1):
+    """Light (or --dark) lands in a box: the box is resampled into the board frame at --res px per unit,
+    thresholded, and opened with a disc of radius --open (removes traces narrower than 2*open but keeps the
+    lands' straight sides exactly); each remaining blob is listed with its bbox centre and size (board units),
+    fill ratio (rect ~1.0, oval/circle ~0.79) and corner radius from the area deficit. Lands merged with a pour
+    come out as one big blob (flagged): they cannot be measured on that photo."""
+    import cv2
+    a = m.a
+    if m.px_mode:
+        fa.die("pads works in board coordinates (needs the frame)")
+    img = m.b.channel(layer, a.ch)
+    q0, q1 = m.from_px(p0), m.from_px(p1)
+    x0, x1 = sorted([q0[0], q1[0]])
+    y0, y1 = sorted([q0[1], q1[1]])
+    res = float(a.res)
+    W, H = int(round((x1 - x0) * res)), int(round((y1 - y0) * res))
+    S = np.array([[1 / res, 0], [0, 1 / res]])
+    A2 = m.b.A @ S
+    t2 = m.b.A @ np.array([x0, y0]) + m.b.t
+    crop = cv2.warpAffine(img, np.c_[A2, t2], (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                          borderMode=cv2.BORDER_REPLICATE)
+    thr = a.thr if a.thr is not None else fa.otsu(crop)
+    mask = ((crop < thr) if a.dark else (crop >= thr)).astype(np.uint8)
+    r_open = m.b.length(a.open) if a.open is not None else 4.0
+    k = int(round(r_open * res))
+    if k > 0:
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, ker)
+    n, lab, stats, cents = cv2.connectedComponentsWithStats(mask, connectivity=4)
+    amin = m.b.length(a.amin) if a.amin is not None else (2 * r_open + 1) ** 2
+    rows = []
+    for i in range(1, n):
+        bx, by, bw, bh, area = stats[i]
+        au = area / res ** 2
+        if au < amin:
+            continue
+        edge = bx == 0 or by == 0 or bx + bw == W or by + bh == H
+        w, h = bw / res, bh / res
+        cx, cy = x0 + (bx + bw / 2) / res, y0 + (by + bh / 2) / res
+        fill = au / (w * h)
+        rc = math.sqrt(max(w * h - au, 0) / (4 - math.pi))
+        rows.append((cy, cx, w, h, fill, rc, edge, au))
+    rows.sort(key=lambda r: (round(r[0] / 5), r[1]))
+    u = m.b.units
+    print(f"pads on {layer} in ({x0:.1f},{y0:.1f})-({x1:.1f},{y1:.1f}) {u}: {len(rows)} blobs; threshold {thr:.1f} "
+          f"({'dark' if a.dark else 'light'}), opening radius {r_open:g} {u} (traces < {2 * r_open:g} wide removed), "
+          f"{res:g} px/{u}")
+    for cy, cx, w, h, fill, rc, edge, au in rows:
+        flag = "  TOUCHES BOX EDGE" if edge else ""
+        big = "  (large: merged with a pour?)" if au > 2500 else ""
+        print(f"  centre ({cx:8.2f}, {cy:8.2f})  size {w:6.2f} x {h:6.2f}  fill {fill:4.2f}  corner r ~{rc:4.1f}{flag}{big}")
+
+
 def cmd_level(m, layer, p):
     img = m.b.channel(layer, m.a.ch)
     r = m.L(m.a.r, 5)
@@ -536,10 +641,10 @@ def main():
     m = M(a)
     layer = a.rest[0]
     nums = [float(v) for v in a.rest[1:]]
-    if a.cmd in ("edges", "edgeline", "holes"):
+    if a.cmd in ("edges", "edgeline", "holes", "pads"):
         if len(nums) != 4:
             fa.die(f"{a.cmd} needs X1 Y1 X2 Y2")
-        fn = {"edges": cmd_edges, "edgeline": cmd_edgeline, "holes": cmd_holes}[a.cmd]
+        fn = {"edges": cmd_edges, "edgeline": cmd_edgeline, "holes": cmd_holes, "pads": cmd_pads}[a.cmd]
         fn(m, layer, m.to_px(nums[0], nums[1]), m.to_px(nums[2], nums[3]))
         return
     pts = [tuple(float(v) for v in s.split(",")) for s in a.at]

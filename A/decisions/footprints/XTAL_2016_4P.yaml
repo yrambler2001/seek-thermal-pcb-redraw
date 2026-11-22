@@ -1,0 +1,15 @@
+name: XTAL_2016_4P
+type: smd
+description: "2.0 x 1.6 mm 4-pad crystal land (X1 Murata XRCGB24M000F0L00R0); long pitch along x; pin 1 bottom-left, counter-clockwise"
+note: >-
+  X1 lands (F.Cu / F.Mask agree): 26.2-26.6 x 27.9-28.7 mil; centre pitch 39.36 x 54.99 mil = 1.0 x 1.4 mm.
+  Lands 26.5 x 28.5 (measured; across the long pitch 28.5). Numbering counter-clockwise from pin 1 bottom-left
+  (to check against the datasheet in the netlist step: 1 / 3 crystal, 2 / 4 GND).
+pads:
+  - {num: 1, shape: rect, at: ["-0.7mm", "0.5mm"], size: [28.5, 26.5]}
+  - {num: 2, shape: rect, at: ["0.7mm", "0.5mm"], size: [28.5, 26.5]}
+  - {num: 3, shape: rect, at: ["0.7mm", "-0.5mm"], size: [28.5, 26.5]}
+  - {num: 4, shape: rect, at: ["-0.7mm", "-0.5mm"], size: [28.5, 26.5]}
+graphics:
+  - {layer: F.CrtYd, kind: rect, pts: [[-42, -34], [42, 34]], w: 2}
+  - {layer: F.Fab, kind: rect, pts: [["-1.0mm", "-0.8mm"], ["1.0mm", "0.8mm"]], w: 2, note: "body 2.0 x 1.6 mm"}
