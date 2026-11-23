@@ -39,19 +39,19 @@ def main():
             size = f"{max(xs) - min(xs):.2f} x {max(ys) - min(ys):.2f}" if xs else "?"
             dr = f" drill {it['drill'][0]:.2f}" if it.get("drill") else ""
             cu = [l for l in it["layers"] if l.endswith(".Cu")]
-            print(f"pad   {it['ref']}.{it['pad']:4s} at ({it['at'][0]:.2f}, {it['at'][1]:.2f}) bbox {size}{dr} "
+            print(f"pad   {it['ref']}.{it['pad']:4s} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) bbox {size}{dr} "
                   f"{it['attrib']} {','.join(cu)} net {it['net'] or '-'}")
         elif k == "via":
             if inside([it["at"]]):
-                print(f"via   {it['id']:6s} at ({it['at'][0]:.2f}, {it['at'][1]:.2f}) dia {it['dia']:.2f} drill "
+                print(f"via   {it['id']:6s} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) dia {it['dia']:.2f} drill "
                       f"{it['drill']:.2f} {it['span'][0]}-{it['span'][1]} net {it['net']}")
         elif k == "track":
             if inside([it["a"], it["b"]]):
-                print(f"track {it['id']:8s} {it['layer']} w {it['w']:.2f} ({it['a'][0]:.2f}, {it['a'][1]:.2f}) -> "
-                      f"({it['b'][0]:.2f}, {it['b'][1]:.2f}) net {it['net']}")
+                print(f"track {it['id']:8s} {it['layer']} w {it['w']:.2f} ({it['a'][0]:.3f}, {it['a'][1]:.3f}) -> "
+                      f"({it['b'][0]:.3f}, {it['b'][1]:.3f}) net {it['net']}")
         elif k == "footprint":
             if inside([it["at"]]):
-                print(f"part  {it['ref']:6s} {it['fp']} {it['side']} at ({it['at'][0]:.2f}, {it['at'][1]:.2f}) "
+                print(f"part  {it['ref']:6s} {it['fp']} {it['side']} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) "
                       f"rot {it['rot']:g}")
         elif k == "zone":
             if inside(it["outline"]):

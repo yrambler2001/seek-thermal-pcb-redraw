@@ -101,7 +101,11 @@ def main():
     pieces = defaultdict(set)
     for i, n in enumerate(names):
         pieces[find(i)].add(n)
-    drawn = [p for p in pieces.values() if any(n.startswith(("track ", "zone ")) for n in p)]
+    def is_cu(n):  # drawn copper: a track or zone piece
+        return n.startswith(("track ", "zone "))
+
+    # a piece is drawn copper when it holds a track / zone, or two pads / vias whose copper overlaps directly
+    drawn = [p for p in pieces.values() if any(is_cu(n) for n in p) or len(p) > 1]
     piece_of = {}
     for k, p in enumerate(drawn):
         for n in p:

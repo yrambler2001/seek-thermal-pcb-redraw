@@ -76,7 +76,7 @@ connects to it; unconnected vias show only the plated barrel (d ~8.7).
 
 Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (Bash).
 
-- **view**: `tools\view.py A LAYER X Y W [H] --zoom Z --overlay auto|none|all|L1,L2 [--fill] [--labels]
+- **view** (X Y = the crop's centre): `tools\view.py A LAYER X Y W [H] --zoom Z --overlay auto|none|all|L1,L2 [--fill] [--labels]
   [--grid G] [--mark X,Y,TEXT] --out work\A\views\<your-id>\<name>.png` -> a PNG crop with a coordinate grid
   (labels in mil) and the current drawing over it; open the PNG with your file-reading tool to see it.
   **Always use `--out` under your own folder** `work\A\views\<your-id>\` (several agents run at once).
@@ -93,8 +93,9 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   a mistake) and `loose` (copper touching no pad / via).
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
-  - `cut LAYER X Y --angle DEG [--len L] [--dark]`: one profile through a point: every copper plateau (gap with
-    `--dark`) it crosses, with centre, width, x+y and x-y.
+  - `cut LAYER X Y --angle DEG [--len L] [--dark]` (DEG = the direction of the profile line, across the trace):
+    one profile through a point: every copper plateau (gap with `--dark`) it crosses, with centre, width, x+y and
+    x-y.
   - `circle LAYER X Y [--rmax R]`: circles met along rays from a point (drill, ring, anti-pad): centre + radius.
   - `rect LAYER X Y --hint W,H`: a land's 4 sides, centre and size (median of 9 profiles per side).
   - `edges LAYER X1 Y1 X2 Y2`: every edge crossing along a segment.
@@ -230,6 +231,10 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   class follows the narrowest reading of the neck: raw <= ~5 mil -> thin, raw ~8 or more -> wide. The extra width
   of a thin neck (raw 3.4 - 4.2 on F.Cu) and the flares at lands are **teardrops**: they are not drawn as tracks
   (KiCad adds teardrops later; `board.yaml teardrops: true`, the user's choice). Note the neck readings.
+- **Very short links** (a land joined to an adjacent via or land across a 2 - 5 mil gap: the whole link is flare):
+  the same rule, from the narrowest reading: raw <= ~5 -> thin; raw ~7 or more -> wide (8.5), even where the link
+  reads 10 - 12 (the rest is teardrop). Between (~5 - 7 raw): thin when neighbours of the same kind are thin, else
+  say so in the report. (Orchestrator, 2026-11-23, after the first F.Cu drafts.)
 
 ## Temporary files
 
