@@ -67,7 +67,7 @@ class Design:
         self.board = self._map("board.yaml") or {}
         self.outline = self._list("outline.yaml", "outline")
         self.footprints = self._footprints()
-        self.parts = self._list("parts.yaml", "part")
+        self.parts = self._multi("parts", "part")  # parts.yaml and/or parts/<area>.yaml (board D step 3: one per drafter)
         self.nets = self._list("nets.yaml", "net")
         # per-drafter files: KIND.yaml and/or KIND/<area>.yaml (each drafter writes its own file)
         self.vias = self._multi("vias", "via")
