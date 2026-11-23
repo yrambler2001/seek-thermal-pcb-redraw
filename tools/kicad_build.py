@@ -188,6 +188,10 @@ for f in plan["footprints"]:
                     ps.SetRoundRectRadiusRatio(pd["rr_ratio"] * min(pd["size"]) / min(sz), lid)
         pad.SetPosition(V(pd["at"]))
         pad.SetOrientationDegrees(pd.get("rot", 0))
+        # KiCad's thermal spokes default to 45 deg for pads created as circles (the PAD default shape); the
+        # original's spokes are at 0 / 90 deg everywhere (step 6a surveys): spokes along the pad's axes
+        # (a join with `angle` may change it)
+        pad.SetThermalSpokeAngleDegrees(90)
         if pd.get("mask") is not None:
             pad.SetLocalSolderMaskMargin(nm(pd["mask"]))
         if pd.get("zone"):

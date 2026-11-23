@@ -289,6 +289,10 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
     four at 0 / 90 deg: `join: spokes` (one entry per pad and layer).
 - **min_width:** from your brief (layer's narrowest necks: planes 2, pours 3). Slivers thinner than that vanish
   in the fill (they join nothing); necks that carry connectivity must stay (check with `trackcheck`).
+- **KiCad quirks** (found by the drafters): two zones of the **same** net that touch or overlap are a DRC error
+  (`zones_intersect`) unless their `priority` differs; give them different priorities or keep ~1 mil apart where
+  the gap lies inside a clearance anyway. H1 has copper on an inner layer only where a zone outline contains
+  its centre (its pad's unconnected copper is removed): run the outline over the pad's centre.
 - **Necks and bridges** that are not plain traces (a land joined to a via by a broad neck, U1.4-U1.3 on B.Cu):
   small zones of their net outlined to their photo shape.
 - **Visual drafting only:** outlines are traced by you from measurements at points you chose; no scripts that
