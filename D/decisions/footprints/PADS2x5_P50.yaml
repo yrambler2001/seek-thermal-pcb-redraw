@@ -1,0 +1,14 @@
+name: PADS2x5_P50
+type: smd
+note: "J1: the unlabelled 2 x 5 array of large round top-side lands at the right of the board (not in parts D.txt; name J1 by the orchestrator). SMD only: no drill in any of them (step 2: no holes besides the vias), copper on F.Cu only, each with its own mask opening (gold on the F.Mask photo). Measured on F.Cu (p3t): measure.py circle on the 8 free round lands: d 35.16 / 35.49 / 35.14 / 35.21 / 35.21 / 35.12 / 34.95 (+ 35.25 by a 45-deg cut) -> 35.2; pitch 49.92 between the columns, 50.03 between the rows (5 rows 424.6 / 474.6 / 524.7 / 574.9 / 624.7). One land is distinct: the top-left one is a rounded square (cuts through its centre 35.94 x 35.82, diagonals 38.80 / 39.35 -> corner r 14.1; diagonal insets 4.8-5.8 -> r 11.6-13.9; taken r 13.8): taken as pin 1. Numbering assumed IDC-like (odd pads in the left column, even in the right, 1-2 the top row): no other evidence. Two lands of the right column (pads 6 and 8 in this numbering) lie inside the top pour with no clearance ring (joined solid); the other 8 have a clearance ring (d ~51), and 7 of them a via next to them on a short neck (pad 1 has none on F.Cu). Columns drift 0.5 mil in x over the 200-mil height (both columns alike, ~0.14 deg): at the noise level, drawn at rot 0."
+pads:
+  - {num: 1, shape: roundrect, at: [-24.96, -100.07], size: [35.9, 35.8], r: 13.8}
+  - {num: 2, shape: circle, at: [24.96, -100.07], size: 35.2}
+  - {num: 3, shape: circle, at: [-24.96, -50.03], size: 35.2}
+  - {num: 4, shape: circle, at: [24.96, -50.03], size: 35.2}
+  - {num: 5, shape: circle, at: [-24.96, 0], size: 35.2}
+  - {num: 6, shape: circle, at: [24.96, 0], size: 35.2}
+  - {num: 7, shape: circle, at: [-24.96, 50.03], size: 35.2}
+  - {num: 8, shape: circle, at: [24.96, 50.03], size: 35.2}
+  - {num: 9, shape: circle, at: [-24.96, 100.07], size: 35.2}
+  - {num: 10, shape: circle, at: [24.96, 100.07], size: 35.2}

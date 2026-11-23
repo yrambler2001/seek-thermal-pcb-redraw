@@ -1,0 +1,12 @@
+name: ARRAY0804_8P
+type: smd
+note: "Taiyo Yuden BK20104M121-T, 4-line ferrite-bead array 0804 (2.0 x 1.0 mm, terminal pitch 0.5 mm): L2 (rot 0) and L5 (rot 90). The spec sheet gives no terminal numbering and the part has no polarity: numbered like a 4-element array, 1-4 along the bottom row (left to right), 5-8 along the top row (right to left), bead k between pad k and pad 9-k. Measured on F.Cu (p3t): rect --hint on all 16 lands + edge scans along both rows of each part. Land width along the array: L2 10.11 / 10.47 / 10.81 / 10.72 / 10.34 / 10.72 / 10.12 / 10.52, L5 10.46 / 10.55 / 10.46 / 9.87 / 11.14 / 9.85 / 10.81 / 10.04 -> 10.45. Land length across: L2 21.9 / 22.2 / 22.0, L5 22.06 / 21.46 / 21.40 / 21.54 -> 21.8 (outer ends often carry a trace or via neck). Gap between the rows: L2 21.87 (482.57 -> 504.44), L5 21.82 (558.33 -> 580.15) -> 21.84, so row centres +-21.82. Pitch along the row: L2 19.57 / 19.61, L5 19.75 / 19.80 -> mean 19.68 (0.5 mm); the drawn positions differ from each measured land centre by <= 0.4. Corners drawn square."
+pads:
+  - {num: 1, shape: rect, at: [-29.52, 21.82], size: [10.45, 21.8]}
+  - {num: 2, shape: rect, at: [-9.84, 21.82], size: [10.45, 21.8]}
+  - {num: 3, shape: rect, at: [9.84, 21.82], size: [10.45, 21.8]}
+  - {num: 4, shape: rect, at: [29.52, 21.82], size: [10.45, 21.8]}
+  - {num: 5, shape: rect, at: [29.52, -21.82], size: [10.45, 21.8]}
+  - {num: 6, shape: rect, at: [9.84, -21.82], size: [10.45, 21.8]}
+  - {num: 7, shape: rect, at: [-9.84, -21.82], size: [10.45, 21.8]}
+  - {num: 8, shape: rect, at: [-29.52, -21.82], size: [10.45, 21.8]}

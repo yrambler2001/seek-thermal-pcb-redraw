@@ -1,0 +1,6 @@
+name: SMD0805_P63
+type: smd
+note: "0805 land pattern of L8 (Murata LQM21PN2R2NGCD, 2.0 x 1.25 mm), the only instance. Axis along x, pad 1 at -x (L8 is placed vertical, rot 90). measure.py on F.Cu (p3t, 2026-11-23): edge scans along the axis at x 65 / 90 and across at y 590 / 615 / 650 / 675, rect --hint 58,54 on both lands. Lands along the axis 47.8 / 47.4 -> 47.6 (top 569.2-617.0, bottom 632.6-680.0); gap 15.58 (a 4-mil pour line runs in it at y 622.6-626.6); width across 55.15 (left edges 49.81 / 50.21 / 49.89 / 49.81, right 105.21 / 104.52 / 105.35 / 105.24; rect 55.5 / 55.7). Left side of both lands touches a via neck at y ~600 / ~690 (not part of the land). Corners drawn square (same apparent rounding as the square fingers)."
+pads:
+  - {num: 1, shape: rect, at: [-31.59, 0], size: [47.6, 55.15]}
+  - {num: 2, shape: rect, at: [31.59, 0], size: [47.6, 55.15]}
