@@ -113,13 +113,28 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 - To re-check after step 4a (bottom photos registered: B.Cu is ~0.45 % larger than F.Cu before registration): the
   edges against B.Mask / B.Cu.
 
+### Step 3 method (parts; user's choices 2026-11-23)
+
+- 3a inventory (orchestrator): `parts D.txt` (53 parts) = the red notes: top U2, U3, U7, X1, L2, L5, L8, FB1, FB2,
+  FB4, FB6, C1, C4, C6, C8, C9, C10, C13, C20, C21, C22, C26, C27, R2, R24; bottom U1, U4, U5, U6, J3, R1, R3-R9,
+  R19, R22, R25, R26, FB3, C2, C3, C5, C12, C14, C19, C23, C24, C25; P1's fingers on both faces. Not in the list: a
+  2 x 5 array of large round pads at the right of the top side (named **J1** by the orchestrator, like A's
+  programming pads). New datasheet: FSUSB42 (onsemi; `datasheets/INDEX.md`).
+- 3b drafters by side (user): p3t top (and P1, J1), p3b bottom; every land type measured fresh on D's photos (F.Cu /
+  B.Cu), datasheets only for pin numbering and sense checks; placements in `parts/top.yaml` / `parts/bottom.yaml`
+  (draw.py now also reads `parts/<area>.yaml`); the bottom drafter's footprint names end in `_B` (merged with the
+  top's where the land type is the same, after the reviews). Bottom parts are placed on the not-yet-registered
+  B.Cu photo and re-placed after step 4a's registration (as on A).
+- P1 pads named after the plug's pins `A1`..`A12` / `B1`..`B12` (user), shell pads `S1`..`S4`.
+- 3c one independent reviewer per side (photos + drawing only); the orchestrator re-measures each finding.
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
-| 3. Parts placed on their pads | |
+| 3. Parts placed on their pads | in progress (2026-11-23): method agreed (user: drafters by side, then one independent reviewer per side; P1 pads A1..A12 / B1..B12); drafters p3t (top) and p3b (bottom) running |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |
 | 6. Zones | |
