@@ -684,6 +684,26 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   note): the designators touching the U2 outline, C13's "3" in C13.1's opening (the fab clips silk at openings).
 - Then DRC at zero (checkpoint C6) and the user's own review in KiCad.
 
+### Step 8a results: lands re-measured (2026-11-23)
+
+- Drafter `la` (`A/reviews/step8a_land_remeasure.md`). **Etch baseline**: square-drawn lands read r ~3 along the
+  45-degree diagonal (B.Cu 0402 2.92, 32 corners; F.Cu 3.16, 64 corners), so a land type is rounded by design
+  only when clearly rounder than that.
+- Changed: **U5** pins 2-8 `roundrect` r 5.5 (24 corners mean 5.27-5.49), pin 1 square (r ~2.3: the original marks
+  pin 1 by a different land shape, as at X1.1 / J1.1); columns +-107.8 -> +-108.24 (orchestrator re-measured: 216.4
+  apart vs 216.48 drawn). **U4** pin rows +-41.5 -> +-40.74 (B.Mask openings 81.15 apart support it). **J3** lands
+  28.4 -> 27.35 long (free ends 0.4-0.55 inside the drawn ones). **J1.1** width 19.5 -> 18.4 (the oval lands'
+  width). TBS006 gets a 0.76 stub inside U4.3 (keeps its measured axis).
+- Unchanged (within the noise): R3 / L3 corners (3.69 / 3.95, not alike from land to land; L3.7's flagged corner
+  is where a trace leaves the land, photo gap to VL014 ~7.0 raw), L2 (inner ends +0.48), U1 (free edges within
+  0.25), U2.A1 (a normal ball with an irregular copper bulge; its mask opening has the other balls' size), C14.2 /
+  C2.2 / C23.1. Doubtful (for the review): C14 ~0.7 right of its drawn place, C2's lands 0.7-1.1 taller.
+- Not applied: the B.Cu reading offset (raw copper ~0.4 wider, step 5a) on bottom-only lands (~0.2 per side, below
+  the noise per land; the 0402 type is shared by both sides).
+- Clearance errors gone: U5.3 (2.76), U5.6 vs P2_2 / U0_RXD, J3.1, J3.3 (4.98, inside KiCad's tolerance). DRC
+  now runs with `--all-track-errors` (KiCad otherwise reports one error per track segment, varying from run to
+  run): 23 clearance pairs at 11 spots, all 4.29-4.95 mil -> step 8c.
+
 ### Step 8 results so far: rules and accepted findings (orchestrator, 2026-11-23)
 
 - **Silk text rule** (`board.yaml rules`): `min_text_height: 14` (the smallest decided height, top designators),
@@ -769,4 +789,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 8 started, 2026-11-23):** the user chose the step 8 method ("Step 8 method"): 8a land re-check (drafter + reviewer), then the clearance spots to 5 mil, silk text rule, silk exceptions; then DRC zero (C6) and the user's KiCad review.
+**Resume here (step 8 in progress, 2026-11-23):** rules / silk exceptions / exclusions done ("Step 8 results so far"), lands re-measured ("Step 8a results"); running: land review `rl` (`A/reviews/step8a_land_review1.md`) and clearance drafter `cl` (step 8c, `A/reviews/step8c_clearance.md`); then DRC zero (C6) and the user's KiCad review.
