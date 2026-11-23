@@ -1,0 +1,60 @@
+# Step 6c: how the GND pads and vias join the B.Cu pours (drafter zb, 2026-11-23). Every GND via and pad inside a
+# B.Cu zone was looked at on the photo (zoom 8-16) and checked against the build with zonecheck (no MISSING / EXTRA
+# blob above ~10 mil^2 at a via / pad except where a note says so). Values: via relief gap 9.6, pad gap 9.1, spoke 6.4
+# (rules / survey A/reviews/step6a_pour_survey_outer.md B3, "survey" below: raw spoke widths, B.Cu reads 0.4 wide)
+# unless the note gives own measurements (measure.py cut B.Cu ...; radial = cut --dark through the via centre at
+# 0 / 45 / 90 / 135 deg, +-26). GND pads with no entry join by their zone's connect: thermal (gap 9.1, spoke 6.4,
+# KiCad's spokes at 0 / 90 deg, a spoke that finds no copper is dropped); looked at on the photo, they match:
+#   R26.1: four relief blocks at the land's corners, spokes N, E, S, W (zoom 11; the survey's 'no E spoke' is not what
+#          the photo shows: the E spoke runs to the strip at x 86-91); W = the drawn link TBM027 to VU068.
+#   R22.2: survey spokes N 6.53, W 7.06, S 7.60 raw; E = the bare pocket (ZB02 hole 1): no copper there, spoke dropped.
+#   C24.1: spokes N (cut a0 at y 31) 6.62, E (a90 at x 206) 7.05, S (a0 at y 55 / 57) 6.68 / 6.81 raw (zoom 12; the
+#          netlist reading's 'solid' is a relief); W = the drawn link TBM028 to VU001.
+#   C14.1: survey spokes N 6.50, E 6.32, S 6.15 raw (E spoke at x 605: y 632.9-639.1); W = the drawn land TBR017.
+#   J3.24: W spoke at y 573-580 between two relief blocks (x 221-229), N and S joined at the pin's ends (zoom 12;
+#          survey N 7.05, W 6.78 raw); E faces J3.22 (no copper).
+#   U1.5:  the exposed pad: dark round it except the drawn link TBR018 to U1.2 (zoom 11); no pour copper beyond its relief.
+# Vias with spokes (relief keep-outs, the spokes the photo shows):
+- {id: JB01, at: VU012, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, N], note: "survey: spokes W 7.04, E 7.14, N 7.38 raw; S merges with VU020's relief (no copper)"}
+- {id: JB02, at: VU020, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E], note: "survey: W 6.89, E 6.75 raw; N / S merged reliefs of VU012 / VU031"}
+- {id: JB03, at: VU031, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, S], note: "survey: W 7.15, E 6.74, S 6.81 raw; N merged with VU020's relief"}
+- {id: JB04, at: VU048, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, N, S], note: "survey: W 7.16, E 7.10, N 6.52, S 6.58 raw"}
+- {id: JB05, at: VL001, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, N, S], note: "survey: W 6.99, E 7.30, N 7.22, S 6.82 raw"}
+- {id: JB06, at: VL030, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, N, S], note: "survey: W 6.71, E 7.29, N 6.77, S 7.05 raw"}
+- {id: JB07, at: VL002, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, S], note: "survey: W 5.48, E 7.12, S 7.26 raw; N: dark into VU078's closed gap (no copper)"}
+- {id: JB08, at: VU068, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, N, S], note: "survey: W 6.74, N 6.88, S 6.64 raw; E = the drawn link TBM027 to R26.1"}
+- {id: JB09, at: VL013, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N, E, S], note: "survey: N 6.84, E 6.87, S 6.90 raw; W: relief 9.6 to a 4.2-wide strip, no spoke (brief: missing spoke)"}
+- {id: JB10, at: VL048, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: [6.4, 6.4, 6.4, 12.0], spokes: [W, N, S, E], note: "cuts B.Cu: N (a0 at y 625) 6.65, W (a90 at x 30) 7.05, S (a0 at y 650) 6.97 raw; E = a 12-wide link into U4.7's solid copper (a90 at x 52: 12.36 raw, centred y 637.41; at x 54 all copper). zonecheck: 20 mil^2 MISSING each side of the E link at x 53-57 (it flares into U4.7)"}
+- {id: JB11, at: VL049, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: [8.0, 6.4, 7.3], spokes: [W, N, NE], note: "cuts B.Cu: W (a90 at x 120) 8.36 raw, centred y 636.8; N (a0 at y 625) 6.80 raw at x 128.34; NE: a link from the ring to the W-E copper band of VL046 / R1.2, cut perpendicular (a60) at r 10-14 along 315 deg: 7.37 / 7.69 / 8.21 raw, centres on the 316.8-deg line (zoom 15); E / S dark (a90 at x 137: dark 634.3-647.5). This NE link is what joins the U4 part of g01 to the rest (trackcheck)"}
+- {id: JB12, at: VU001, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, N], note: "survey: W 6.79, N 7.45 raw; E = the drawn link TBM028 to C24.1; S faces VU010 (J3_16 anti-pad)"}
+- {id: JB13, at: VU054, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N, S, W], note: "survey: N 7.07, S 7.16 raw, W copper (no arc); E open laminate"}
+- {id: JB14, at: VL009, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N, E], note: "survey: N 6.68, E 6.55 raw; W / S toward the board edge / H1's relief (no copper)"}
+- {id: JB15, at: VL014, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, N], note: "survey: W 6.75, N 6.98 raw; E / S face the VBUS trace"}
+- {id: JB16, at: VU073, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, N], note: "survey: W 6.79, N 7.26 raw; E, S open (ZB02's outline runs inside its relief there)"}
+- {id: JB17, at: VU081, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N, E], note: "survey: N 7.07, E 6.63 raw; W gap 13.6 (R22.1's clearance), S open (the VL005 pocket)"}
+- {id: JB18, at: VL019, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E, S], note: "survey: W 6.77, E 6.85, S 6.88 raw; N faces the RESET_N trace"}
+- {id: JB19, at: VU027, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W, E], note: "survey: W 6.71, E 7.25 raw; N / S face the VU015 / VU037 anti-pads. Its only joins: the island ZB06"}
+- {id: JB20, at: VU057, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [S], note: "survey: S 6.91 raw only; W / E / N open"}
+- {id: JB21, at: VU063, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [S], note: "survey: S 7.15 raw only; ZB01's outline dips round the via inside its relief so the spoke reaches the ring"}
+- {id: JB23, at: VU056, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N], note: "survey: N 6.50 raw (only); my cut a0 across it at y 240: 6.81 raw, centred x 613.45; W relief without spoke (brief: missing spoke), E / S open. The whole top-right pour ZB05 hangs on this spoke (1-spoke join)"}
+- {id: JB24, at: VL042, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W], note: "g45: cuts a90 at x 447 / 449 / 451: 7.11 / 7.32 / 8.24 raw (flaring to the ring), centred y 590.75-590.92; relief edge r ~18.1-18.3 (NW / S); N, E, S dark. The photo's NW relief is thinner (a tongue of pour reaches x ~458 at y 571-576): ~25 mil^2 there (zoom-level) (1-spoke join)"}
+- {id: JB25, at: VU045, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [W], note: "the 'VU045 neck' of the brief / step-5 north review D2 (x 437-446, 6.9-7.4 raw = 6.5-7.0): the W spoke of VU045's relief into the strip ZB07; dark round the rest of the ring (1-spoke join)"}
+- {id: JB35, at: VL012, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: [6.4, 6.4, 4.4], spokes: [E, S, NE], note: "radial cuts: W dark r 9-19.7, N dark r 8.5-21.6 (no W / N spoke), SE / SW arcs r 8.2-17.6 / 9.1-18.3, E and S copper (a90 at x 351: 6.92 raw; a0 at y 434: 7.60 raw), NE copper: a tapering link (a45 at r 10 / 13: 6.01 / 3.52 raw) -> 4.4. Survey: 'E, S, NE copper; W 10.8, N 13.1'"}
+- {id: JB47, at: VU026, layer: B.Cu, join: spokes, gap: 9.6, spoke_w: 9.0, spokes: [NW], note: "g21: radial cuts: dark r 8.3-24 S, 8.4-20+ N, 8.5-20.1 E (then SCK), to r 26 W, 8.4-21.2 NE, 8.4-20.5 SW; NW copper: a 9-wide link into the U5.4 pour (a135 across it at r 11-14: 9.01 / 9.50 / 9.81 raw); unusual 45-deg join (zoom 16)"}
+# Vias of the pour's net in a closed gap (no spoke; join none = keep-out ring of width gap):
+- {id: JB22, at: VL052, layer: B.Cu, join: none, gap: 9.6, note: "joined only through the drawn 8.5 lands TBR016 / TBR017 (U1.2, C14.1); N relief 9.54 raw (r 8.3-17.8) without spoke (brief: missing spoke), S open"}
+- {id: JB26, at: VL067, layer: B.Cu, join: none, gap: 9.6, note: "g04: joined only through C2.2's land (the ring overlaps it); dark N, E and S of the ring to r ~17-18 (zoom 10: the pour strip below starts at y ~690)"}
+- {id: JB27, at: VU071, layer: B.Cu, join: none, gap: 9.6, note: "radial cuts: dark r 8.7-19.1 W, 8.8-18.2 SW, 7.3-16.6 NW, 8.9-23.3 S, E / N into the VSSA trace's clearance; no spoke (netlist: ring in a clearance of g01)"}
+- {id: JB28, at: VL028, layer: B.Cu, join: none, gap: 9.6, note: "radial cuts: dark r 8.8-18.7 S, 7.6-16.9 NE, 8-22.6 E (H1's relief beyond), W / N no pour (board edge / H1); no spoke"}
+- {id: JB29, at: VL059, layer: B.Cu, join: none, gap: 9.6, note: "radial cuts: dark r 8.4-18.6 W, 8.3-20.7 N, 8.5-19.2 S, 8.4-17.6 NW, 8.3-17.7 NE; SE = the drawn GND trace TBS020 to J3.17 (its only join, netlist g62); not joined to g01"}
+- {id: JB36, at: VU078, layer: B.Cu, join: none, gap: 9.6, note: "radial cuts: dark r 8.2-22.8 W (C12.2's clearance beyond), 8.1-22.85 E (VU079's anti-pad), 8.5-17.8 SE, 8.6-18.3 SW, 8.1-17.1 NE, N to the VDDA trace, S merged with VL002's relief; no spoke (netlist: isolated; step-5 middle review 'unsure')"}
+# Pads:
+- {id: JB30, at: H1.1, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [N, E], note: "survey: spokes N 6.73, E 6.66 raw; NE relief 8.7 raw; S gap 15.4 (the BUCK_MODE trace), W no pour; no spoke S / NE although copper is there (brief)"}
+- {id: JB32, at: C2.2, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [W, S], note: "cuts: W spoke (a90 at x 478) 7.23 raw centred y 679.17; S spoke (a0 at y 694) 6.46 raw centred x 488.35; N: relief gap 7.5 raw to a 4.2-4.9-raw strip of pour (a90 at x 475 / 482 / 488, centres y 658.5-658.7) but no spoke; E = the land joined to VL067"}
+- {id: JB33, at: U4.6, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [N, W], note: "W spoke: cuts a90 at x 45 / 49: 6.90 / 6.87 raw centred y 676.0 (1.4 above the land centre: ~12 mil^2 zonecheck sliver); N: joined to U4.7's copper across the land's whole top (solid on the photo; drawn as the N spoke, 2.5 mil narrower each side); E faces U4.5 (VIN), S no pour"}
+- {id: JB34, at: J3.2, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [E], note: "g45: relief gap N (y 553.5-563) and E above / below a single E spoke at y ~577-584 (zoom 7-12); W faces J3.4 / VL034 (VIN_LDO), S the J3_6 trace (1-spoke join)"}
+- {id: JB37, at: U4.7, layer: B.Cu, join: solid, note: "the exposed pad sits in solid copper on every side (zoom 8: no relief gap; survey 'solid N'); its W / E neighbours are VL048's / VL049's reliefs"}
+- {id: JB38, at: U1.2, layer: B.Cu, join: thermal, gap: 5.5, note: "N spoke: cut a0 at y 623 6.90 raw centred x 553.62 (= the land centre), flaring into the pour above (13.3 at y 621); N relief gap only 4.82 / 5.32 raw (a90 --dark at x 549 / 558.5) -> 5.5; W dark 534.4-547.3 (U1.1); E = the drawn land TBR016 to VL052; S = the drawn link TBR018 to U1.5"}
+- {id: JB39, at: C19.2, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [N, W, E], note: "spokes N (a0 at y 375) 6.80, W (a90 at x 268) 6.59, E (a90 at x 294) 6.84 raw; S: only a 3-mil sliver at x 282-285.5 (a0 at y 402 / 405: 3.25 / 3.47 raw, 3 east of the centre) between the two S relief blocks: not drawn (~28 mil^2 MISSING; survey 'S open')"}
+- {id: JB44, at: R1.2, layer: B.Cu, join: spokes, gap: 9.1, spoke_w: 6.4, spokes: [E, S], note: "E spoke (a90 at x 165) 7.29 raw centred y 602.81; S = the drawn link TBM029 to VL046 (photo 9.5 raw between the relief blocks); relief blocks W / SW (a0 --dark at y 614: x 133.9-147.6) and SE (157.1-170.8), bottom at y 622-623; no W or N spoke (VL038's anti-pad, the BUCK_FB trace)"}
+- {id: JB46, at: U5.4, layer: B.Cu, join: solid, note: "g21: the land sits in the small pour ZB09 whose bare pockets (ZB09 holes) give its relief-like pattern: joins W, E and a 14.9-raw-wide S link (see ZB09)"}
