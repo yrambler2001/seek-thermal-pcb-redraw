@@ -1,6 +1,6 @@
 """trackcheck.py -- what the DRAWN copper of one layer joins, compared with a netlist reading (report-only).
 
-  trackcheck.py A LAYER [--work NAME] [--reading DIR] [--box X0 Y0 X1 Y1]
+  trackcheck.py A LAYER [--work NAME] [--reading DIR] [--box X0 Y0 X1 Y1] [--groups G1,G2,...]
 
 The drawn copper is taken from the KiCad board as read back (work/<B>/readback.json, or the private build of
 draw.py --work NAME): pads with copper on LAYER, vias, track segments and filled zones on LAYER. Two pieces are
@@ -16,7 +16,8 @@ joined when their copper shapes touch or overlap. The result is compared with th
                track, or a reading to look at again
   loose        drawn tracks that touch no pad and no via on this layer (pieces of copper on their own)
 
-With --box only groups with a member (or loose copper) inside the box are reported. It decides nothing.
+With --box only groups with a member (or loose copper) inside the box are reported; with --groups only the
+named reading groups (and drawn pieces touching them). It decides nothing.
 """
 from __future__ import annotations
 
@@ -46,6 +47,7 @@ def main():
     ap.add_argument("--work", metavar="NAME")
     ap.add_argument("--reading", default=None, help="reading folder (default <B>/netlist/team1)")
     ap.add_argument("--box", nargs=4, type=float)
+    ap.add_argument("--groups", help="comma list of reading group ids (e.g. F05,F09) to report")
     a = ap.parse_args()
     L = a.layer
     rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
@@ -129,8 +131,13 @@ def main():
     print(f"{a.board} {L}: drawn {n_tr} track segments, {n_z} zone fill pieces; reading {rdir} ({len(groups)} entries)"
           + (f"; box {a.box}" if a.box else ""))
     joined, opened, extra = [], [], []
+    want = {g.strip() for g in a.groups.split(",")} if a.groups else None
+
+    def wanted(gid):
+        return want is None or gid.split(":", 1)[-1] in want
+
     for gid, mem, _ in groups:
-        if not any(inbox(m) for m in mem):
+        if not any(inbox(m) for m in mem) or not wanted(gid):
             continue
         ks = defaultdict(set)
         for m in mem:
@@ -140,7 +147,7 @@ def main():
     for k, p in enumerate(drawn):
         mem = {n for n in p if not n.startswith(("track ", "zone "))}
         gs = {group_of.get(m, "?") for m in mem}
-        if len(gs) > 1 and any(inbox(m) for m in mem):
+        if len(gs) > 1 and any(inbox(m) for m in mem) and (want is None or any(wanted(g) for g in gs)):
             extra.append((k, mem, gs))
     loose = [p for p in drawn if not any(not n.startswith(("track ", "zone ")) for n in p)
              and any(inbox(n) for n in p)]

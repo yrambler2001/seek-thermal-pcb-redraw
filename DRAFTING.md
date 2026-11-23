@@ -202,8 +202,11 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   <your-id> --box <your area>`: every group your tracks serve `joined`, no `EXTRA JOIN`, no `loose`; the open
   groups left are pours / areas for the zones step (list them). Check your drawing over the photo with
   `view.py --work <your-id> --overlay auto` along every trace.
-- **Area borders:** draw every trace with at least one end in your box. A trace with its ends in two areas belongs
-  to the area of its west end (if level, its north end).
+- **Ownership:** your brief lists the reading groups you own (ids and members from
+  `A/netlist/team1/<layer>.yaml`, whose notes describe each copper path). Draw every plain trace of those groups
+  completely, also where it runs outside your area; draw nothing of other groups (other drafters work at the same
+  time, so their tracks may appear in your build, or a half-written file of theirs may be reported: ignore it).
+  `trackcheck.py ... --groups G1,G2,...` reports just your groups.
 
 **Width classes** (orchestrator, 2026-11-23, from the width survey `A/reviews/step5a_width_survey.md`). Each
 layer's photo reads all copper a little wider or narrower (etch, grinding, photo): the same offset shows on the via
@@ -222,8 +225,10 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   mean design width of >= 3 spots, to 0.1 mil, with the raw values in the note.
 - One local thin or wide spot on a trace (scratch, stain, a grinding band, a flare into a land) does not change
   its class; note it.
-- BGA dogbone necks on F.Cu (ball to via, ~7 mil long): measure the narrowest point and note it; the
-  orchestrator decides their width when F.Cu is drafted (neck-downs read 3.4 - 4.2 raw, between the classes).
+- **BGA dogbone necks and flares** (F.Cu ball to via, ~7 mil long; traces widening where they meet a land): the
+  class follows the narrowest reading of the neck: raw <= ~5 mil -> thin, raw ~8 or more -> wide. The extra width
+  of a thin neck (raw 3.4 - 4.2 on F.Cu) and the flares at lands are **teardrops**: they are not drawn as tracks
+  (KiCad adds teardrops later; `board.yaml teardrops: true`, the user's choice). Note the neck readings.
 
 ## Temporary files
 
