@@ -379,8 +379,12 @@ class Design:
                     self.problems.append(f"{where}: join spokes needs gap")
                 if angs and j.get("spoke_w") is None:
                     self.problems.append(f"{where}: join spokes needs spoke_w")
+                if isinstance(j.get("spoke_w"), list) and len(j["spoke_w"]) != len(angs):
+                    self.problems.append(f"{where}: spoke_w list needs one width per spoke ({len(angs)})")
             if kind == "none" and j["_kind"] == "via" and j.get("gap") is None:
                 self.problems.append(f"{where}: join none on a via needs gap (the drawn clearance ring)")
+            if kind != "spokes" and isinstance(j.get("spoke_w"), list):
+                self.problems.append(f"{where}: a spoke_w list (one width per spoke) only goes with join: spokes")
             if kind != "spokes" and j.get("spokes"):
                 self.problems.append(f"{where}: spokes are only used with join: spokes")
 

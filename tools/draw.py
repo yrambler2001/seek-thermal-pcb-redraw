@@ -198,9 +198,11 @@ def main():
             v = D.via_index[str(j["at"])]
             q["centre"] = P(D.pt(v["at"], v["_where"]))
             q["dia"] = mm(v["dia"])
-        for k in ("gap", "spoke_w"):
-            if j.get(k) is not None:
-                q[k] = mm(j[k])
+        if j.get("gap") is not None:
+            q["gap"] = mm(j["gap"])
+        if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke
+            sw = j["spoke_w"]
+            q["spoke_w"] = [mm(v) for v in sw] if isinstance(sw, list) else mm(sw)
         plan["joins"].append(q)
 
     work = fa.work_dir(a.board, a.work)

@@ -86,7 +86,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   name, note}`. `pts` / each of `holes` (bare pockets inside the outline): points `[x, y]`, pad / via names, or
   `{arc: [cx, cy, r, a0, a1]}` (degrees, 0 = +x, 90 = +y down; drawn as straight pieces, sagitta <= 0.05 mil).
 - **joins.yaml** (and `joins/<area>.yaml`): how a pad or via joins the pours of a layer: `{id, at (via id or
-  REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w, spokes, angle, note}`.
+  REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w (one width, or a list with
+  one width per spoke for join: spokes), spokes, angle, note}`.
   `thermal` (pads only): KiCad's own relief with these gap / spoke width / spoke angle overrides. `spokes`: the
   item joins solid and the relief gap between the listed spokes (angles, or N / NE / E / SE / S / SW / W / NW;
   N = up) is drawn as fill keep-outs named `relief <id>` (KiCad 10 joins vias to zones solid only, so via spokes

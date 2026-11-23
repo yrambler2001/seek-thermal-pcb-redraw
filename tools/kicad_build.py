@@ -325,6 +325,11 @@ def rect_poly(c, ang, length, w):
     return ps
 
 
+def nmw(w):
+    """spoke width(s) mm -> nm: one number, or a list with one width per spoke"""
+    return [nm(v) for v in w] if isinstance(w, list) else nm(w or 0)
+
+
 def relief(jid, layer, shape, centre, gap, spokes, spoke_w):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by 0.5 mil, so they overlap the land) - spoke strips."""
     ring = shape.CloneDropTriangulation()
@@ -334,8 +339,9 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w):
     ring.BooleanSubtract(inner)
     bb = ring.BBox()
     reach = int(math.hypot(bb.GetWidth(), bb.GetHeight()))
-    for a in spokes:
-        ring.BooleanSubtract(rect_poly(centre, a, reach, spoke_w))
+    widths = spoke_w if isinstance(spoke_w, list) else [spoke_w] * len(spokes)
+    for a, w in zip(spokes, widths):
+        ring.BooleanSubtract(rect_poly(centre, a, reach, w))
     ring.Simplify()
     for i in range(ring.OutlineCount()):
         zn = p.ZONE(b)
@@ -381,14 +387,14 @@ for j in plan.get("joins", []):
                     shp = p.SHAPE_POLY_SET()
                     pd.TransformShapeToPolygon(shp, layer_id(ln), 0, MAXERR, p.ERROR_INSIDE)
                     c = pd.GetPosition()
-                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nm(j.get("spoke_w") or 0))
+                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")))
     else:
         if j["join"] == "solid":
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
             relief(j["id"], ln, circle_poly(c, nm(j["dia"]) / 2), c, nm(j["gap"]),
-                   j["spokes"] if j["join"] == "spokes" else [], nm(j.get("spoke_w") or 0))
+                   j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))
 
 if plan["zones"] and plan.get("fill_zones", True):
     filler = p.ZONE_FILLER(b)

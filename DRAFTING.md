@@ -281,7 +281,8 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   - Vias with **thermal spokes**: `{id, at: VIA, layer: L, join: spokes, gap: G, spoke_w: W, spokes: [N, E, ...],
     note}` with the spokes the photo shows (0 / 90 deg: N, E, S, W). Values from the surveys unless your
     measurement differs clearly: via relief gap 9.6, spoke width 6.4 (outer and inner layers). Measure a spoke's
-    width across the middle of the relief gap: spokes flare where they meet the pour and the ring.
+    width across the middle of the relief gap: spokes flare where they meet the pour and the ring. A spoke that
+    is clearly narrower or wider than the others: `spoke_w: [w1, w2, ...]`, one width per listed spoke.
   - Vias of the zone's net that sit in a **closed gap** (no spoke; joined only through a track or not at all on
     this layer): `join: none, gap: G` (the ring is drawn as a keep-out).
   - Pads: by default they join as the zone's `connect` says (brief); a pad with other spokes than KiCad's
