@@ -393,6 +393,30 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   design) + F40 USB0_DM vs U2.D1 4.70 (photo ~4.44 design; vs E1 photo ~4.1). VL014 / L3.7 4.35 comes from the drawn
   land's square corner (photo 6.5 design toward the corner): rounding the L3 land corners is for step 8.
 
+### Step 5 results: B.Cu and In2 (2026-11-23)
+
+- Drafted at the same time (user's choice): B.Cu in four areas (`A/decisions/tracks/B.Cu/north.yaml` fbn 8 entries,
+  `middle.yaml` fbm 29, `sw.yaml` fbs 23, `se.yaml` fbr 18) and In2 (`A/decisions/tracks/In2.Cu/all.yaml` fi2, 15).
+  Own widths on B.Cu: VIN U4.5-U4.4-L27.2 and VIN_LDO L27.1-VL058 6.6, VSSA (g14) 6.6, VDDA link R25.2-C12.2 6.2.
+- Five independent reviews (`A/reviews/step5_B.Cu_<area>_review1.md`, `step5_In2.Cu_all_review1.md`; ~1700 cuts):
+  no missing or extra trace, every width class right. Adopted after re-measuring:
+  - B.Cu sw W1 = se W1 (found by both): TBR002's short diagonal out of VL032 moved onto the measured axis x+y 865.2
+    (was 2.5-3.5 off), starting inside the ring 2.5 mil off the via centre.
+  - B.Cu middle: TBM020's first diagonal 0.1 mil away from VU071 (photo gap ~5.3 design; the via ring sits ~0.35 off
+    the drawn centre), which removes that DRC error.
+  - In2 W1: T2007's long run is one 0.55-degree segment (the photo centreline climbs 1.4 mil over 155 mil while the
+    neighbouring via pads sit on their centres, so it is the trace); In2 W2: T2006 level at 633.95, then a 2.6-degree
+    segment to its west corner. Both are the "another angle only where the photo clearly shows one" case.
+  - Not adopted: B.Cu north D1 / D2 and sw D1 / D2 (broad necks and spokes: zones, as the user chose for VU003 /
+    VU007 / VU008; the drawn L27.2-VL068 short link stays), In2 D1 (faint copper), 0.5-0.7 mil photo-tilt readings.
+- **For the zones step (must be drawn there):** the B.Cu U1.4-U1.3 bridge (VIN_LDO, y 679-686; U1.4 has no other
+  copper on B.Cu); the land-to-via necks along the B.Cu top row (C24.2-VU003, R8.1-VU007, R8.2-VU008, R9.1-VU004,
+  C25.2-VU006, C25.1-VU011 (VDD)) and VU045's neck; every pour group the trackchecks list as open / not drawn; the
+  reviews list each pour with the pads / vias it touches (some marked unsure: re-check when outlining).
+- Result: readback 0 differences; trackcheck B.Cu 58 groups joined, In2 15, F.Cu 106, In3 16; all others are pour
+  groups; 0 extra joins, 0 loose on every layer. DRC 21 clearance errors, all photo-true tight spots of the original
+  or drawn lands with square corners where the photo's are rounded (U5.3, U5.6, R3.8, J3.1, J3.3, L3.7): step 8.
+
 ## Status
 
 | Step | State |
@@ -401,7 +425,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3, F.Cu done** (reviewed); B.Cu (4 areas) + In2 drafting |
+| 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -460,4 +484,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5, 2026-11-23, after C3 for F.Cu):** In3 and F.Cu done. Running (user: both at once, no compaction): B.Cu drafters fbn / fbm / fbs / fbr (`A/decisions/tracks/B.Cu/{north,middle,sw,se}.yaml`, prefixes TBN / TBM / TBS / TBR; 14 / 20 / 18 / 16 groups; areas y < 250 / 250-520 / y >= 520 split at x 330) and In2 drafter fi2 (`A/decisions/tracks/In2.Cu/all.yaml`, T2, 19 groups). Then orchestrator checks, 5 reviewers, adopt (misreads, shifts >= ~0.7 mil), commit; then step 6 (zones).
+**Resume here (step 5 done, 2026-11-23):** all four routed layers drafted and reviewed ("Step 5 results"). Next: step 6 (zones: In1 / In4 planes, the pours on F.Cu / In2 / In3 / B.Cu, the necks and bridges listed above), discussed with the user first.
