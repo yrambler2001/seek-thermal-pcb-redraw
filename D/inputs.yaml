@@ -1,0 +1,32 @@
+# Board D inputs (read-only photos). Not design decisions.
+# The user's final repaired set (aligned_canon-v2-repaired, written 2026-11-22 by the photo-repair project from its
+# confirmed fixes), as for board A. Paths are relative to this folder. All photos are 5696 x 8256 px and
+# pre-aligned to D_1Top (step 1 checks: D/README.md "Step 1").
+# `mirror: true` = the file is as seen from the bottom and is mirrored on loading (KiCad draws in top view).
+# Stack order (top to bottom) as for board A: inner layers ground from the bottom (5 = first internal layer reached
+# from the bottom, 8 = the fourth, next to F.Cu).
+layers:
+  F.Cu:    {file: ../../aligned_canon-v2-repaired/D/top/D_4TopNoMask_top.jpg, copper: light}
+  In1.Cu:  {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_8BottomMinus4Internal_bottom_flipped.jpg, copper: light}
+  In2.Cu:  {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_7BottomMinus3Internal_bottom_flipped.jpg, copper: light}
+  In3.Cu:  {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_6BottomMinus2Internal_bottom_flipped.jpg, copper: light}
+  In4.Cu:  {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_5BottomMinus1Internal_bottom_flipped.jpg, copper: light}
+  B.Cu:    {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_3BottomNoMask_bottom_flipped.jpg, copper: light}
+  F.Mask:  {file: ../../aligned_canon-v2-repaired/D/top/D_1Top_top.jpg, copper: mask + silk photo}
+  B.Mask:  {file: ../../aligned_canon-v2-repaired/D/bottom_flipped/D_2Bottom_bottom_flipped.jpg, copper: mask + silk photo}
+  # the user's own notes: designators and pin-1 marks drawn in red (the bottom one as seen from the bottom)
+  F.Notes: {file: "../../D_1Top_top copy.jpg"}
+  B.Notes: {file: "../../D_2Bottom_bottom copy.jpg", mirror: true}
+# Photo layer used for each KiCad layer when nothing else is said.
+kicad_layer_photo:
+  F.Cu: F.Cu
+  In1.Cu: In1.Cu
+  In2.Cu: In2.Cu
+  In3.Cu: In3.Cu
+  In4.Cu: In4.Cu
+  B.Cu: B.Cu
+  F.Mask: F.Mask
+  F.SilkS: F.Mask
+  B.Mask: B.Mask
+  B.SilkS: B.Mask
+  Edge.Cuts: F.Cu

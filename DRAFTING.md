@@ -1,7 +1,9 @@
 # DRAFTING.md -- rules for drafter, reader and reviewer agents
 
 You are helping redraw PCB **board A** in KiCad 10 from photos of its ground-down layers. Read this file
-completely before you start. Your brief (the task message) says what your job is, which area or layer, and
+completely before you start. **Board D** uses the same rules: when your brief names board D, every `A` in the
+commands and paths below reads `D` (`tools\view.py D ...`, `D/decisions/...`, `work\D\views\<your-id>\`), and
+`D/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
 which single file you write. `README.md` has the background, the measurements so far and the decision-file field
 reference ("Decision file fields").
 

@@ -21,11 +21,10 @@ import numpy as np
 import fa
 
 # photo -> KiCad user layer (User.n; KiCad 9+ ids). "F.Silk" is the F.Mask photo moved by the fab's top silk
-# registration (fa.FAB_SHIFT, step 7), so the printed silk sits on the drawn silk (the user's choice 2026-11-23: silk
+# registration (frame.yaml fab_shift, step 7), so the printed silk sits on the drawn silk (the user's choice 2026-11-23: silk
 # drawn at the design positions, compared on this photo)
 PHOTOS = [("F.Cu", 1), ("In1.Cu", 2), ("In2.Cu", 3), ("In3.Cu", 4), ("In4.Cu", 5), ("B.Cu", 6),
           ("F.Mask", 7), ("B.Mask", 8), ("F.Notes", 9), ("B.Notes", 10), ("F.Silk", 11)]
-SOURCE = {"F.Silk": ("F.Mask", fa.FAB_SHIFT["F.Mask"]["silk"])}  # photo name -> (photo layer, shift of the print)
 USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 12)}  # User.1 = 39, User.2 = 41, ... (KiCad 9+ layer ids)
 LID = {"F.Cu": 0, "B.Cu": 2, "In1.Cu": 4, "In2.Cu": 6, "In3.Cu": 8, "In4.Cu": 10, "F.Mask": 1, "B.Mask": 3,
        "F.SilkS": 5, "B.SilkS": 7, "Edge.Cuts": 25, "B.CrtYd": 29, "F.CrtYd": 31, "B.Fab": 33, "F.Fab": 35}
@@ -135,6 +134,8 @@ def main():
     ap.add_argument("--variant", metavar="NAME", help="a fab variant's build: out/<B>-NAME (draw.py --variant)")
     a = ap.parse_args()
     b = fa.Board(a.board)
+    # photo name -> (photo layer, shift of the print)
+    source = {"F.Silk": ("F.Mask", b.fab_shift("F.Mask").get("silk", (0.0, 0.0)))}
     out_dir = (fa.work_dir(a.board, a.work) if a.work else
                fa.ROOT / "out" / (f"{a.board}-{a.variant}" if a.variant else a.board))
     pcb = out_dir / f"{a.board}.kicad_pcb"
@@ -160,7 +161,7 @@ def main():
     text = pcb.read_text(encoding="utf-8")
     have, names, blocks, uids = [], {}, [], []
     for layer, n in PHOTOS:
-        src_layer, shift = SOURCE.get(layer, (layer, (0.0, 0.0)))
+        src_layer, shift = source.get(layer, (layer, (0.0, 0.0)))
         if src_layer not in b.layer_names():
             continue
         jp = cache / f"{layer}_r{a.res:g}.jpg"

@@ -183,9 +183,11 @@ def main():
             kname = decisions.FINISHES[fin]
             ftext = F["finish_text"][fin]
             tag = f"{B}_{name}_{fin}"
-            title = [("title", f"Board {B} redraw: {name} set, {ftext.split(' (')[0]}"), ("date", today), ("rev", "B"),
+            mk = F["marking"]
+            title = [("title", f"Board {B} redraw: {name} set, {ftext.split(' (')[0]}"), ("date", today),
+                     ("rev", str(mk["rev"])),
                      ("comment1", "Fab drawing: outline, notes, stack-up (page 1); drill map (page 2)"),
-                     ("comment2", f"Original marking PCB604 Rev B; set '{name}'; finish {fin}")]
+                     ("comment2", f"Original marking {mk['text']}; set '{name}'; finish {fin}")]
             text = set_finish(set_setup(base, aux, title), kname)
             board = tmp / f"{B}.kicad_pcb"
             board.write_text(text, encoding="utf-8")

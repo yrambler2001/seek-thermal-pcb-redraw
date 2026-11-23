@@ -1,0 +1,98 @@
+# Board D -- redrawn from its layer photos, every element decided by the agent
+
+Same principle, conventions, tools and agent rules as board A: the top-level `README.md` (principle, conventions,
+decision-file fields, tools) and `DRAFTING.md` (rules for drafter / reader / reviewer agents; for board D every
+`A` in its commands and paths reads `D`). This file holds board D's inputs, user decisions, measurements,
+results, status and next steps.
+
+## Inputs
+
+Photos: `..\aligned_canon-v2-repaired\D\` (the user's final repaired set, written 2026-11-22 by the photo-repair
+project from its confirmed fixes; same set as board A's). All 5696 x 8256 px, aligned to D_1Top; the bottom-side
+files are used from `bottom_flipped\`. Copper looks light, laminate dark. `D/inputs.yaml` lists them.
+
+| KiCad layer | Photo |
+|---|---|
+| F.Cu | 4TopNoMask |
+| In1.Cu | 8BottomMinus4Internal |
+| In2.Cu | 7BottomMinus3Internal |
+| In3.Cu | 6BottomMinus2Internal |
+| In4.Cu | 5BottomMinus1Internal |
+| B.Cu | 3BottomNoMask |
+| F mask / silk | 1Top |
+| B mask / silk | 2Bottom |
+
+The user's own files in `uploads\`: `D_1Top_top copy.jpg`, `D_2Bottom_bottom copy.jpg` (designators and pin-1
+marks in red; the bottom one as seen from the bottom -> mirrored on loading) and `parts D.txt` (part list).
+
+## User facts and decisions (board D)
+
+- Board D is **0.6 mm** thick (user, 2026-11-22).
+- From the photo-repair project (user's answer 2026-11-22): the In2 spot **D7-c023 must NOT connect to the GND
+  plane** (its repair was reverted to the unjoined version). There, the via listed at photo px (2587, 4047) is a
+  false detection: no hole on any D layer.
+- User's choices for board D (2026-11-23):
+  - **Footprints: every land type measured fresh on D's photos** (board A's footprints are not used as
+    candidates), with the user's red notes and `parts D.txt`.
+  - **Net names: board A's names where the signal is the same** (same chip pin / function), new names for D-only
+    nets; for the joint A + D schematic later.
+  - **Each step's method is discussed again** with the user before steps 2-9 (board A's choices are not carried
+    over by default).
+- Same method as A otherwise: the agent works as orchestrator from the start (drafters and independent reviewers
+  for the image-heavy work), compaction checkpoints C1-C7 on demand.
+
+## The board (first look, step 1)
+
+- 6 copper layers like A: In1 a plane, In2 / In3 signal layers, In4 a split plane.
+- About 16 x 24 mm. A paddle card: the bottom tongue carries 12 gold fingers on each side (P1, CX60-24S, a USB-C
+  plug's paddle card; 0.5 mm pitch measured); the outline has a chamfered top-left corner, a rounded top-right
+  corner and notches beside the tongue.
+- 53 parts in `parts D.txt`. Shared part numbers with A (measured fresh all the same, user's choice): U1 LP5907,
+  U2 LPC4330FET100 (10 x 10 BGA, 0.8 mm), U4 TPS62590, U5 W25Q32JV, X1, L2 / L5, R3, J3 DF40C-24DS, the 0402
+  passives. New: U3 ECMF02-4CMX8, U6 MFi343S00176 (WLCSP4; the user's ball spec in `parts D.txt`), U7 FSUSB42UMX
+  (UMLP10), L8 LQM21PN2R2 (0805), FB1-FB6, P1's fingers.
+- Markings: top silk "PCB5070 REV8"; bottom silk "2433", "XY-M4" and "94V-0" (the fab's date code / UL marks).
+
+## Measurements and decisions so far
+
+### Step 1 results: inputs and frame (orchestrator, 2026-11-23)
+
+- **Photo checks** (report-only, numbers from a scratch script):
+  - `bottom_flipped\` is an exact mirror of `bottom\` on all six bottom photos (mean |difference| 0.00-0.02, max
+    2 grey levels: JPEG noise).
+  - The photo pipeline's own alignment report (`aligned_canon-v2-repaired\report.json`): each layer fitted on its
+    drill holes (51-235 hole pairs) with median residuals 1.8-3.2 px (0.22-0.39 mil), p90 3.5-5.2 px; as on A, the
+    remaining per-layer misregistration is measured on the vias in step 4a (frame.yaml `layers:`).
+  - The note photos: `D_1Top_top copy.jpg` sits exactly on 1Top (shift 0.0, 0.0 px); `D_2Bottom_bottom copy.jpg` is
+    6 px narrower (5690 px) and, mirrored, sits 6.8 px (0.8 mil) left of 2Bottom: irrelevant for reading notes.
+- **Frame** (`decisions/frame.yaml`): 80 of U2's 100 ball centres (each measured with `measure.py circle`) fit a
+  0.8 mm grid with a similarity: **319.059 px/mm (8.104 px/mil), rotation 0.020 deg**, rms 2.18 px (0.27 mil), max
+  7.5 px; an affine fit is hardly better (rms 2.01, x/y ratio 1.0015). Cross-check 650 mil away: the 11 narrow
+  edge fingers repeat at 0.5004 mm (USB-C: 0.5 mm). The fit points are kept in `D/frame_points.yaml`.
+  **Origin provisional**: U2's top-left ball on the photo; step 2 moves it to the outline's top-left corner.
+- U2's ball lands look larger than A's (circle radius median 8.45 mil, d ~16.9, vs A's 13.78): measured properly in
+  step 3.
+- Tools: board A's two hard-coded values moved into decision files, so every tool is board-neutral: the fab's
+  mask / silk registration (`frame.yaml fab_shift`, was `fa.FAB_SHIFT`) and the original's marking in the fab
+  drawing's title block (`fab.yaml marking`). Checked on board A: maskcheck / view / kicad_photos output unchanged.
+
+## Status
+
+| Step | State |
+|---|---|
+| 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
+| 2. Outline and holes | next: discuss the method with the user first |
+| 3. Parts placed on their pads | |
+| 4. Netlist (two independent readings) | |
+| 5. Routing | |
+| 6. Zones | |
+| 7. Silkscreen and mask | |
+| 8. DRC to zero, then the user's review in KiCad | |
+| 9. Gerbers and drill files | |
+
+## Next steps
+
+**Resume here (board D step 1 done, 2026-11-23):** step 2, outline and holes. Propose its method to the user and
+wait for the OK (user: each step's method discussed again for D): the outline's shapes (chamfer, rounded corner,
+notches, the tongue with the fingers), how the edges are measured (photos, mask photos, plane pull-back), the
+origin, holes; then drafter + independent reviewer as on A.

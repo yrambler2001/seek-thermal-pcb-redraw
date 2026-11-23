@@ -1,8 +1,11 @@
-# pcb_faithful -- board A redrawn from its layer photos, every element decided by the agent
+# pcb_faithful -- boards A and D redrawn from their layer photos, every element decided by the agent
 
 Goal: a production-ready, faithful KiCad 10 design of PCB **board A** (6 copper layers, outline, holes, mask,
 silkscreen, footprints; KiCad project + Gerber and drill files), redrawn from the photos of its ground-down layers.
-Board D follows later with the same method.
+**Board A is complete** (steps 1-9). **Board D** follows with the same method and tools (started 2026-11-23): its
+inputs, user decisions, measurements, status and next steps are in **`D/README.md`**; this file keeps the
+principle, conventions, decision-file fields and tools (shared by both boards) and board A's own record. Every
+tool takes the board as its first argument (`draw.py D`, `view.py D ...`).
 
 ## The principle (the user's, non-negotiable)
 
@@ -42,6 +45,7 @@ measurements, outputs); everything here comes from the photos and the user's own
 ## Layout
 
 ```
+D/                       board D, same layout as A/ (D/README.md: its inputs, decisions, results, status)
 A/inputs.yaml            photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
 A/decisions/frame.yaml   photo pixel <-> board mapping (units, scale, rotation, origin)
 A/decisions/board.yaml   stackup, thickness, rules, net class, KiCad origin
@@ -72,7 +76,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 
 ### Decision file fields (units: mil unless suffixed)
 
-- **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`.
+- **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`; `layers`
+  (per-layer photo registration, step 4a / 7); `fab_shift` (`{F.Mask|B.Mask: {mask: [dx, dy], silk: [dx, dy],
+  note}}`: the fab's own registration of the printed mask / silk against the copper on that mask photo, step 7;
+  not part of the design; maskcheck / view / kicad_photos move the drawn openings / silk by it).
 - **board.yaml**: `kicad_origin`, `copper_layers`, `thickness`, `outline_width`, `teardrops`, `rules`
   {clearance, min_track, min_via_dia, min_hole, min_annular, edge_clearance, hole_to_hole, hole_clearance,
   mask_to_copper, silk_clearance, min_text_height, min_text_thick (silk texts), blind_buried, microvias},
@@ -141,7 +148,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   `layers` (the Gerber layers; never the User photo layers), `origin` (`{at, note}`: the fab files' (0, 0) in board
   units), `gerber` {x2, netlist_attributes, subtract_mask_from_silk, precision}, `drill` {units, zeros, oval,
   separate_pth_npth, map}, `assembly` {units, not_placed}, `step`, `finish_text` (finish -> words), `notes`
-  (per set; `{finish}` is replaced).
+  (per set; `{finish}` is replaced), `marking` (`{text, rev, note}`: the original's own marking, for the
+  drawing's title block).
 - **variants/NAME.yaml** (step 9): `fab`, `source`, `note`, and what changes, each `{value, note}` or a list of
   entries with notes: `min_track` (narrower tracks drawn at it), `zone_min_width`, `silk_min_line` (silk lines /
   arcs / unfilled shapes widened; filled polygons get an outline stroke; texts unchanged), `rules` (board.yaml
@@ -941,6 +949,8 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ## Status
 
+Board A below; board D: `D/README.md`.
+
 | Step | State |
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
@@ -1006,4 +1016,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 9 done, 2026-11-23; checkpoint C7, then the PCBWay / JLCPCB 4/4 sets, variant presets, OSP / HASL finishes):** everything committed; board A complete: fab outputs in `out/A/fab/` (faithful, jlcpcb, pcbway; each ENIG / HASL_SnPb / HASL_leadfree / OSP). Rebuild: `draw.py A --drc`, `draw.py A --variant jlcpcb|pcbway --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb|pcbway` (KiCad closed). **Next (user, 2026-11-23): board D** with the same method and tools (discuss the plan first: its photo set, frame / registration, steps 1-9, what carries over from A); the schematic (PCB -> schematic, agents and checks) after board D, for A and D together.
+**Resume here (board D, 2026-11-23): `D/README.md` "Next steps"** (board D step 1 done: inputs, frame; next its step 2, method discussed with the user first). Board A is complete: fab outputs in `out/A/fab/` (faithful, jlcpcb, pcbway; each ENIG / HASL_SnPb / HASL_leadfree / OSP). Rebuild A: `draw.py A --drc`, `draw.py A --variant jlcpcb|pcbway --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb|pcbway` (KiCad closed). After board D: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23).

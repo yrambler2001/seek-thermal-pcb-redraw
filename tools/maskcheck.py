@@ -176,8 +176,8 @@ def main():
         opened, silk = gm, gs
 
     # the fab's mask / silk registration (measured by the step 7 surveys; not part of the design)
-    msh = tuple(a.mask_shift) if a.mask_shift else fa.FAB_SHIFT[ML]["mask"]
-    ssh = tuple(a.silk_shift) if a.silk_shift else fa.FAB_SHIFT[ML]["silk"]
+    msh = tuple(a.mask_shift) if a.mask_shift else b.fab_shift(ML).get("mask", (0.0, 0.0))
+    ssh = tuple(a.silk_shift) if a.silk_shift else b.fab_shift(ML).get("silk", (0.0, 0.0))
 
     def shifted(m, d):
         if not any(d):

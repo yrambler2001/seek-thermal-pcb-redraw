@@ -6,6 +6,8 @@ sets:
   - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-23): a set adapted to PCBWay's standard 4 / 4 mil (decisions/variants/pcbway.yaml), all three finishes, then OSP too (user, same day; PCBWay lists OSP); position file / BOM in the default columns (PCBWay asks ref, X, Y, rotation, side / qty, refs, part number, package)"}
   - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "user (2026-11-23, later): OSP, and leaded / lead-free HASL 'as if JLCPCB would support it' (JLCPCB's page says no HASL on 6+ layers: check before ordering those); user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml; 4 / 4 mil for margin, user 2026-11-23); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
 
+marking: {text: "PCB604 Rev B", rev: B, note: "the original's own top print (step 7 board text); fab.py puts it in the drawing's title block (rev, comment 2)"}
+
 # Gerber layers (never the User.* photo layers: viewing aid only)
 layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
 origin: {at: [0, 725], note: "the outline's bottom-left corner: Gerber, drill, position and STEP coordinates all positive (x right, y up), the usual fab convention; the board's own origin (top-left, y down) stays for the design"}

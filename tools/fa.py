@@ -127,6 +127,17 @@ class Board:
         f = self._field(self.layer)
         return f[0] if f is not None else [0.0, 0.0]
 
+    # ---- the fab's registration of the printed mask / silk (frame.yaml `fab_shift:`) ----------------------
+    def fab_shift(self, layer) -> dict:
+        """The fab's own registration of the printed mask / silk against the copper on mask photo `layer`
+        (frame.yaml `fab_shift: {F.Mask: {mask: [dx, dy], silk: [dx, dy], note}}`, board units; measured by the
+        step 7 surveys, not part of the design). maskcheck.py, view.py and kicad_photos.py move the drawn openings /
+        silk by it before comparing them with the photo. {} when none is recorded for that layer."""
+        e = ((self.frame or {}).get("fab_shift") or {}).get(layer)
+        if not e:
+            return {}
+        return {k: tuple(float(v) for v in e.get(k, (0.0, 0.0))) for k in ("mask", "silk")}
+
     # ---- units -------------------------------------------------------------
     def length(self, v) -> float:
         """Number (board units) or string with unit suffix ('0.8mm', '4mil') -> board units."""
@@ -207,12 +218,6 @@ class Board:
             die(f"unknown channel {ch}")
         return np.ascontiguousarray(out).astype(np.float32)
 
-
-# The fab's own registration of the printed mask / silk against the copper, per mask photo (step 7 surveys,
-# board units; not part of the design: the user chose openings centred on the lands). maskcheck.py and view.py
-# move the drawn openings / silk by it before comparing them with the photo.
-FAB_SHIFT = {"F.Mask": {"mask": (0.1, -1.4), "silk": (2.1, -2.5)},
-             "B.Mask": {"mask": (1.0, -0.6), "silk": (0.0, 0.0)}}
 
 
 def sample(img: np.ndarray, px: np.ndarray, py: np.ndarray) -> np.ndarray:

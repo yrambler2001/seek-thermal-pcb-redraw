@@ -1,0 +1,16 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: they are pre-aligned to D_1Top).
+# board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 319.0592
+rotation_deg: 0.0204
+origin_px: [1716.67, 1235.92]
+note: >-
+  Step 1 (orchestrator, 2026-11-23). Scale and rotation: similarity fit of 80 of U2's 100 BGA ball centres on F.Cu
+  (4TopNoMask) to a 0.8 mm grid (LPC4330FET100, as on board A): every ball measured with measure.py circle (rays,
+  robust circle fit; ball radius median 8.45 mil); 20 skipped (circle rms > 3 px: traces or dogbones joined to the
+  ball); residual rms 2.18 px (0.27 mil), max 7.5 px; an affine fit is hardly better (rms 2.01, x/y scale ratio 1.0015,
+  skew -0.04 deg). Points: D/frame_points.yaml (measure.py D fit D/frame_points.yaml repeats the fit).
+  Cross-check 650 mil away: the 11 narrow edge fingers on F.Cu (y ~790 here) repeat at 19.701 mil = 0.5004 mm
+  (rms 0.29 mil about a straight line; USB-C contact pitch 0.5 mm), so the scale holds across the board.
+  Origin PROVISIONAL: U2's ball at the top-left of the photo (column 0, row 0 of the fit). Step 2 moves it to the
+  outline's top-left corner, as for board A.

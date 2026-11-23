@@ -55,7 +55,7 @@ def args():
     ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME)")
     ap.add_argument("--no-fab-shift", action="store_true",
                     help="on a mask photo, draw mask openings / silk at their design positions (default: moved by "
-                         "the fab's measured registration, fa.FAB_SHIFT, so they sit on the printed ones)")
+                         "the fab's measured registration, frame.yaml fab_shift, so they sit on the printed ones)")
     return ap.parse_args()
 
 
@@ -109,7 +109,7 @@ def main():
             show = None
         else:
             show = set(a.overlay.split(","))
-        fab = {} if a.no_fab_shift else fa.FAB_SHIFT.get(a.layer, {})
+        fab = {} if a.no_fab_shift else b.fab_shift(a.layer)
         draw_overlay(lay, rb, show, P, U, zoom, a, fab)
     out = cv2.addWeighted(lay, 1.0, crop, 0.0, 0)
 
@@ -160,7 +160,7 @@ def main():
     unit = "px" if a.px else b.units
     title = (f"{a.board} {a.layer}  centre ({a.x:g}, {a.y:g}) {unit}  {a.w:g} x {h:g} {unit}  grid {g:g} {unit} "
              f"(labels every {5 * g:g})  zoom {zoom:.2f} out-px/{unit}")
-    if a.layer in fa.FAB_SHIFT and not a.no_fab_shift and a.overlay != "none":
+    if b.fab_shift(a.layer) and not a.no_fab_shift and a.overlay != "none":
         title += "  [mask / silk overlay moved by the fab shift]"
     cv2.putText(canvas, title, (M, 18), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
     if a.out:

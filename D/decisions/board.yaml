@@ -1,0 +1,5 @@
+# Board-level decisions for D (units: see frame.yaml -> mil). Step 1: only what is known; the rest (rules, net
+# class, stack-up, finish, teardrops) is decided in its step, as for board A.
+kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
+copper_layers: 6             # photos: F.Cu, four ground-down inner layers, B.Cu
+thickness: 0.6mm             # user (2026-11-22, with board A's facts)
