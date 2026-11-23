@@ -1,0 +1,15 @@
+name: R0402_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). 2-pad 0402 land with the narrower pitch (used by every R 0402 and by C5, C12).
+  Measured on B.Cu (3BottomNoMask, not yet registered; the copper land = the light finish core, the teal ring
+  around it is bare laminate inside the mask opening and reads dark): copper edges at Otsu's threshold, 5
+  profiles per side from the land centre outwards (measure.py profile / local_thr batch), the centre profile
+  skipped where a via stub leaves the land; 13 parts / 24 lands (R1 R4 R5 R6 R7 R8 R9 R19 R22 R25 R26 C5 C12).
+  Pad length along the part axis 19.95 (median of 24, spread 19.05-20.60), width across 21.73 (median of 17
+  free lands, spread 20.90-22.38); pitch 35.6 (median of 13 parts, spread 35.2-36.4; the outer gap ~15.4-16.6).
+  = 0.507 x 0.552 mm at 0.904 mm. The B.Cu photo reads ~0.1-0.9 % large locally (via pairs B.Cu vs F.Cu): below
+  0.3 mil here, not corrected. Corners: etch-rounded (~1 mil), drawn square. Pad 1 at -x (no polarity).
+pads:
+  - {num: 1, shape: rect, at: [-17.8, 0], size: [19.95, 21.73]}
+  - {num: 2, shape: rect, at: [17.8, 0], size: [19.95, 21.73]}

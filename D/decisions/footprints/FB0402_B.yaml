@@ -1,0 +1,12 @@
+name: FB0402_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). FB3's land (TDK MMZ1005Y601CT000, an 0402 bead); one instance only. Measured on
+  B.Cu (3BottomNoMask, not yet registered), Otsu edges, 5 profiles per side: pad 1 (y 680.0-705.1, x
+  137.9-159.7), pad 2 (y 714.2-738.9; its right side runs into the pour, left 137.5). Length along the axis 24.91
+  (25.10 / 24.72), width 21.8 (pad 1 free; one profile at y 692 reads 23.7 through a stained edge), pitch 34.03,
+  gap 9.1 = 0.633 x 0.554 mm at 0.864 mm. Clearly not R0402_B / C0402_B (pads 5 mil longer, gap 9 instead of
+  15-19). Corners etch-rounded, drawn square. Pad 1 at -x (no polarity).
+pads:
+  - {num: 1, shape: rect, at: [-17.015, 0], size: [24.91, 21.8]}
+  - {num: 2, shape: rect, at: [17.015, 0], size: [24.91, 21.8]}

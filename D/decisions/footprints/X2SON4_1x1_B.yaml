@@ -1,0 +1,18 @@
+name: X2SON4_1x1_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). U1 LP5907SNX (TI DQN0004A X2SON 1 x 1 mm). Defined in TI's land-pattern top view
+  (p. 50: pin 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right, thermal pad 5 a 45-degree square); on the
+  board the part sits at rot -90. The original's land is its own (larger than TI's example): measured on B.Cu
+  (3BottomNoMask, not yet registered), Otsu edges, 5 profiles per side on the free sides: 4 lands 12.1 wide x
+  18.65 long (along the pin-1-to-4 line; 18.4-19.0), centres +-19.07 along it (rows 677.95 / 716.1) and +-13.54
+  across (columns 528.25 / 555.3); the inner corner (towards the thermal pad) cut at 45 degrees: chamfer leg
+  5.95 (4 lands: 6.0 / 5.9 / 7.1 / 5.8 from cuts along the diagonal; B.Mask shows the same cut on all four
+  openings). Thermal pad: square 23.35 (cuts across its sides at 45 / 135 deg: 23.30 23.45 23.47 / 22.99 23.38)
+  turned 45 deg, centre (541.85, 696.95) = the lands' centre (541.8, 697.0); its tips etch-rounded.
+pads:
+  - {num: 1, shape: chamfrect, at: [-19.07, -13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [br]}
+  - {num: 2, shape: chamfrect, at: [-19.07, 13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [tr]}
+  - {num: 3, shape: chamfrect, at: [19.07, 13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [tl]}
+  - {num: 4, shape: chamfrect, at: [19.07, -13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [bl]}
+  - {num: 5, shape: rect, at: [0, 0], size: [23.35, 23.35], rot: 45, note: "thermal pad"}

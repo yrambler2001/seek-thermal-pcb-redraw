@@ -1,0 +1,24 @@
+name: WSON6_2x2_P0.65_EP_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). U4 TPS62590DRV (TI DRV0006D: pins 1-3 down the left, 4-6 up the right in the
+  top view, exposed pad 7). Defined in TI's top view (rows vertical); on the board the part sits at rot -90
+  (rows horizontal). Measured on B.Cu (3BottomNoMask, not yet registered), Otsu edges, 5 profiles per side:
+  6 lands 12.88 wide (12.40-12.98; one 11.62 with a ragged side) x 27.45 long (top row 621.8-649.6, bottom row
+  705.9-733.0), pitch 25.83 (columns 51.71 / 77.65 / 103.37), the two rows 83.75 apart (centres 635.7 / 719.45).
+  TI's own example land is 0.45 x 0.30 at 1.95 mm: the original's lands are longer (0.70 mm) and reach outwards.
+  Exposed pad: 40.0 across the rows (free edges y 656.9 / 696.9, 5 profiles each, spread ~3); along the rows
+  the copper runs into the GND pour on both sides, so its length is taken from the solderable area = the mask
+  opening on copper, read on B.Cu by colour (finish r < b vs pour r > b, profile at y 677): x 45.5-112.5 = 67.0
+  (B.Mask white 65.6); on this part's free lands the opening reads about as wide as the copper (U4 pin 2:
+  finish 73-84.3 on copper 70.8-84.6), so 67.0 is taken as the pad (estimate, +-2). Its centre is put on the
+  lands' centre (the finish centre is 1.4 off, as the mask is on the free lands); measured EP centre 0.7 off the
+  rows' centre along the pins, inside its edge spread: drawn centred.
+pads:
+  - {num: 1, shape: rect, at: [-41.875, -25.83], size: [27.45, 12.88]}
+  - {num: 2, shape: rect, at: [-41.875, 0], size: [27.45, 12.88]}
+  - {num: 3, shape: rect, at: [-41.875, 25.83], size: [27.45, 12.88]}
+  - {num: 4, shape: rect, at: [41.875, 25.83], size: [27.45, 12.88]}
+  - {num: 5, shape: rect, at: [41.875, 0], size: [27.45, 12.88]}
+  - {num: 6, shape: rect, at: [41.875, -25.83], size: [27.45, 12.88]}
+  - {num: 7, shape: rect, at: [0, 0], size: [40.0, 67.0], note: "exposed pad; length = mask opening on copper (estimate)"}

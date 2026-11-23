@@ -1,0 +1,17 @@
+name: WLCSP4_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). U6 MFI343S00176, WLCSP4 1.45 x 1.15 mm (no public datasheet; the user's spec in
+  parts D.txt: A1 = SCL, B1 = SDA, A2 = Vcc, B2 = GND; A1-B1 = A2-B2 = 0.5 mm, A1-A2 = B1-B2 = 0.4 mm; ball pad
+  on the IC d 0.250). Defined in top (component) view with A1 top-left, A2 to its right (0.4 mm), B1 below
+  (0.5 mm); on the board the part sits at rot -90. Measured on B.Cu (3BottomNoMask, not yet registered): ball
+  lands d 10.1 (circle fits r 4.99 / 5.02 / 5.12; free-edge chords 9.0-10.6), spacing 20.1 across the 0.5 mm
+  direction (columns 104.5 / 124.6 from edge pairs on 3 rows) and 16.3 across the 0.4 mm direction (top balls
+  368.3, bottom balls' top edge 379.6 + r); the B.Mask white discs give 19.8 / 16.0. The photo values are 0.3-0.5
+  mil larger than the user's 0.5 / 0.4 mm (19.69 / 15.75): the lands are small and joined to traces / pour, so
+  this is near the measurement noise; kept as measured (question in the report).
+pads:
+  - {num: A1, shape: circle, at: [-8.15, -10.05], size: 10.1}
+  - {num: A2, shape: circle, at: [8.15, -10.05], size: 10.1}
+  - {num: B1, shape: circle, at: [-8.15, 10.05], size: 10.1}
+  - {num: B2, shape: circle, at: [8.15, 10.05], size: 10.1}

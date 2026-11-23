@@ -1,0 +1,21 @@
+name: WSON8_6x5_P1.27_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). U5 W25Q32JVZPIQ, WSON 6x5 mm (Winbond ZP: D 6.00 across the pad rows, E 5.00,
+  e 1.27, L 0.60; pad numbering per Fig. 1b top view: 1-4 down the left, 5-8 up the right). Defined in top
+  (component) view: pin 1 top-left. Measured on B.Cu (3BottomNoMask, not yet registered), Otsu edges, 5
+  profiles per side, 8 lands: width (across the row) 33.65 (left column 33.24-34.18, right 31.25 (via in pad)
+  -33.75), height 18.1 (17.70-18.43); columns 216.74 apart (left edges 265.39-265.82 / right 299.06-299.57,
+  right column 482.11-482.89 / 515.70-515.87; = 5.505 mm; via pairs B.Cu vs F.Cu show the photo ~0.1 % large in
+  x here, i.e. ~0.2 mil: not corrected); pitch 50.02 (left 49.91, right 50.12 mean over 3 pitches; = 1.270 mm).
+  No exposed pad: the original runs traces and vias under the part (the datasheet's EP is unconnected inside).
+  Corners etch-rounded, drawn square.
+pads:
+  - {num: 1, shape: rect, at: [-108.37, -75.03], size: [33.65, 18.1]}
+  - {num: 2, shape: rect, at: [-108.37, -25.01], size: [33.65, 18.1]}
+  - {num: 3, shape: rect, at: [-108.37, 25.01], size: [33.65, 18.1]}
+  - {num: 4, shape: rect, at: [-108.37, 75.03], size: [33.65, 18.1]}
+  - {num: 5, shape: rect, at: [108.37, 75.03], size: [33.65, 18.1]}
+  - {num: 6, shape: rect, at: [108.37, 25.01], size: [33.65, 18.1]}
+  - {num: 7, shape: rect, at: [108.37, -25.01], size: [33.65, 18.1]}
+  - {num: 8, shape: rect, at: [108.37, -75.03], size: [33.65, 18.1]}

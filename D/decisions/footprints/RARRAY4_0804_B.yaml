@@ -1,0 +1,20 @@
+name: RARRAY4_0804_B
+type: smd
+note: >-
+  Board D bottom, p3b (step 3). R3, 4 x 10k convex array (0804 = 2.0 x 1.0 mm body, isolated: 1-8, 2-7, 3-6,
+  4-5; Bourns CAY10 as the example). Defined in top view: pins 1-4 down the left column, 5-8 up the right.
+  Measured on B.Cu (3BottomNoMask, not yet registered), Otsu edges, 5 profiles per side, 8 lands (the right
+  column free; the left column's 4 lands are joined by necks into one bus, its outer edges agree): land width
+  across the array 19.9 (19.52-20.23 on free sides), columns 39.75 apart (549.85 / 589.6); end lands 15.0 long
+  (15.27 / 14.81 / ~14.6), inner lands 10.1 (10.26 / 9.92); all three gaps between lands 9.7 (9.6-9.8), so the
+  end lands reach outwards: centres +-32.3 (32.36 / 32.26) and +-9.88 (9.82 / 9.94) from the middle; outer span
+  79.6. (CAY10's example: 0.5 pitch, 0.40 / 0.30 lands, 1.0 mm between columns.) No polarity (isolated array).
+pads:
+  - {num: 1, shape: rect, at: [-19.875, -32.3], size: [19.9, 15.0]}
+  - {num: 2, shape: rect, at: [-19.875, -9.88], size: [19.9, 10.1]}
+  - {num: 3, shape: rect, at: [-19.875, 9.88], size: [19.9, 10.1]}
+  - {num: 4, shape: rect, at: [-19.875, 32.3], size: [19.9, 15.0]}
+  - {num: 5, shape: rect, at: [19.875, 32.3], size: [19.9, 15.0]}
+  - {num: 6, shape: rect, at: [19.875, 9.88], size: [19.9, 10.1]}
+  - {num: 7, shape: rect, at: [19.875, -9.88], size: [19.9, 10.1]}
+  - {num: 8, shape: rect, at: [19.875, -32.3], size: [19.9, 15.0]}
