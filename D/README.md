@@ -27,7 +27,7 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
 
 ## User facts and decisions (board D)
 
-- Board D is **0.6 mm** thick (user, 2026-11-22).
+- Board D is **0.8 mm** thick (user, 2026-11-23: the plug drawing's t = 0.80; replaces the earlier 0.6 mm).
 - From the photo-repair project (user's answer 2026-11-22): the In2 spot **D7-c023 must NOT connect to the GND
   plane** (its repair was reverted to the unjoined version). There, the via listed at photo px (2587, 4047) is a
   false detection: no hole on any D layer.
@@ -48,7 +48,7 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
 ## The board (first look, step 1)
 
 - 6 copper layers like A: In1 a plane, In2 / In3 signal layers, In4 a split plane.
-- About 16 x 24 mm. A paddle card: the bottom tongue carries 12 gold fingers on each side (P1, CX60-24S, a USB-C
+- About 16 x 24 mm, 0.8 mm thick. A paddle card: the bottom tongue carries 12 gold fingers on each side (P1, CX60-24S, a USB-C
   plug's paddle card; 0.5 mm pitch measured); the outline has a chamfered top-left corner, a rounded top-right
   corner and notches beside the tongue.
 - 53 parts in `parts D.txt`. Shared part numbers with A (measured fresh all the same, user's choice): U1 LP5907,
@@ -59,8 +59,8 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
   1.5 mm). hirose.com refuses automated fetches; the user downloaded its drawing and 3D model (2026-11-23):
   `datasheets/CX60-24S-UNIT/` (index: `datasheets/INDEX.md`) and `D/models/Hirose_CX60-24S-UNIT.step` (index:
   `D/models/INDEX.md`; not in git). Its "recommended PCB lay out" (mm, +-0.05): paddle 8.70 wide, tip corners
-  C0.15 x 0.30, 24 pads 0.30 wide at 0.50 pitch + 4 end pads 0.89, **PCB thickness 0.80** (the user's fact for
-  board D is 0.6 mm: asked, 2026-11-23). A recommendation only: the outline and lands are measured on the photos
+  C0.15 x 0.30, 24 pads 0.30 wide at 0.50 pitch + 4 end pads 0.89, **PCB thickness 0.80** (the user chose it for board
+  D, 2026-11-23, over the earlier 0.6 mm). A recommendation only: the outline and lands are measured on the photos
   and compared with it.
 - Markings: top silk "PCB5070 REV8"; bottom silk "2433", "XY-M4" and "94V-0" (the fab's date code / UL marks).
 

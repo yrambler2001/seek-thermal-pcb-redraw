@@ -2,4 +2,4 @@
 # class, stack-up, finish, teardrops) is decided in its step, as for board A.
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 copper_layers: 6             # photos: F.Cu, four ground-down inner layers, B.Cu
-thickness: 0.6mm             # user (2026-11-22, with board A's facts)
+thickness: 0.8mm             # user (2026-11-23): the plug drawing's t = 0.80 (Hirose CX60-24S-UNIT, ADC3-631979); was 0.6 mm (user, 2026-11-22)

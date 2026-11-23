@@ -248,7 +248,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ## User facts and decisions
 
-- Board A 1.2 mm thick (board D 0.6 mm). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
+- Board A 1.2 mm thick (board D: 0.8 mm, user 2026-11-23, see D/README.md). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
 - U1 = LP5907SNX-2.8/NOPB. J1 = the user's own non-standard pad layout (JTAG/USB); no library part.
 - Clearance 5 mil (approved). Teardrops on. Ground pours follow the original's areas. Vias and pads join pours
   as on the photo: thermal spokes where the photo shows them, solid where it is solid (user, 2026-11-23; this
