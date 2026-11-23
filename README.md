@@ -700,6 +700,21 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   C2.2 / C23.1. Doubtful (for the review): C14 ~0.7 right of its drawn place, C2's lands 0.7-1.1 taller.
 - Not applied: the B.Cu reading offset (raw copper ~0.4 wider, step 5a) on bottom-only lands (~0.2 per side, below
   the noise per land; the 0402 type is shared by both sides).
+- Independent review (`A/reviews/step8a_land_review1.md`, `rl`, photos and drawing only): U5 (sizes, columns
+  216.4, r ~5.4, U5.1 square), J3, U4, L2 / L5, J1, the U1 diamond and the etch-only corners confirmed. Adopted after
+  re-measuring:
+  - **U2.A1 d 16.6** (W1; the drafter had read a bulge): F.Cu cuts through A1 16.63 / 15.83 raw vs B1 13.37 / 13.33;
+    pad-level `mask: 1.12` keeps its opening at the other balls' d 18.84 (as the photo shows).
+  - **L3 lands 6.7 wide** (W2; orchestrator cuts 6.17-6.97 raw on the middle lands; J2 / L2 / L5 read their drawn
+    widths on the same photo), feet's outer edges kept; **L3.1's foot to x 273.65** (W3); **L3 mask back to 2.0**
+    (the step 7 openings, 1.4 on 8-wide lands, are ~2.0 on 6.7-wide ones). Left: the openings around the four feet
+    reach ~3 past the photo's (68 mil^2, zoom-level, as accepted in step 7).
+  - **C2 x 489.26 -> 488.5** (W6; lands' clean left edge 478.98 vs 479.76) and **C14 x 590.13 -> 590.7** (la ~0.7, rl
+    ~0.5, orchestrator +0.59 on the free land's right edge).
+  - Not adopted: U1's inner land ends (W4: the photo's inner ends reach ~0.9 nearer the centre pad, the chamfer
+    lines match; drawing it needs custom pad polygons, KiCad's chamfer is at its maximum; no electrical change,
+    below 1x); R3 width (W5: 11.65 raw = ~11.25 with the B.Cu reading offset, drawn 11.0); J3.1's short inner end
+    (D1, keep the uniform type), C2's ~0.8 taller lands (D3), L3.5's foot 0.7 (D4), A1's centre (D5, row reads high).
 - Clearance errors gone: U5.3 (2.76), U5.6 vs P2_2 / U0_RXD, J3.1, J3.3 (4.98, inside KiCad's tolerance). DRC
   now runs with `--all-track-errors` (KiCad otherwise reports one error per track segment, varying from run to
   run): 23 clearance pairs at 11 spots, all 4.29-4.95 mil -> step 8c.

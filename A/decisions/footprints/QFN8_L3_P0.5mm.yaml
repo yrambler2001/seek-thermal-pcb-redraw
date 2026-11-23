@@ -1,6 +1,6 @@
 name: QFN8_L3_P0.5mm
 type: smd
-mask: 1.4   # step 7c (orchestrator): own value: L3 openings ~1.65 (survey, 1.22-2.27, n 8) and ~1.15 (review rst W4: sides 0.5-1.1 smaller than the 2.0 drawn) on F.Mask; was the class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
+mask: 2   # step 8a (orchestrator): back to the class value 2.0: the step 7 openings (survey ~1.65, review ~1.15 per side on 8.0-wide lands) are ~2.0 on the re-measured 6.7-wide lands (rl W2); was 1.4 (step 7c)
 description: "L3 (ECMF02-4CMX8, uQFN-8 2.5 x 1.2 mm) 8 lands 8 x 23.6 mil (0.2 x 0.6 mm) at 0.5 mm, inner edges 17.6 apart; the 4 corner lands carry a 3 x 5 mil foot outward at their inner end (L-shape, as ST's Fig. 21 but smaller); pin 1 bottom-left, counter-clockwise (1-4 bottom row left to right, 5-8 top row right to left)"
 note: >-
   Step-3 review (A/reviews/step3_top_lower_review1.md) + my re-measurement on F.Cu: inner ends at y 459.2-460.8 (top
@@ -12,14 +12,14 @@ note: >-
   D+, ID; other side GND, D-, D+, GND (no numbers from ST: counter-clockwise by convention).
   Custom pads: `size` is the anchor circle (inside the polygon); `pts` is the copper outline relative to the pad.
 pads:
-  - {num: 1, shape: custom, at: ["-0.75mm", 20.6], size: 6, pts: [[-7, -11.8], [4, -11.8], [4, 11.8], [-4, 11.8], [-4, -6.8], [-7, -6.8]], note: "foot -x at the inner (upper) end"}
-  - {num: 2, shape: rect, at: ["-0.25mm", 20.6], size: [8, 23.6]}
-  - {num: 3, shape: rect, at: ["0.25mm", 20.6], size: [8, 23.6]}
-  - {num: 4, shape: custom, at: ["0.75mm", 20.6], size: 6, pts: [[-4, -11.8], [7, -11.8], [7, -6.8], [4, -6.8], [4, 11.8], [-4, 11.8]], note: "foot +x at the inner end"}
-  - {num: 5, shape: custom, at: ["0.75mm", -20.6], size: 6, pts: [[-4, -11.8], [4, -11.8], [4, 6.8], [7, 6.8], [7, 11.8], [-4, 11.8]], note: "foot +x at the inner (lower) end"}
-  - {num: 6, shape: rect, at: ["0.25mm", -20.6], size: [8, 23.6]}
-  - {num: 7, shape: rect, at: ["-0.25mm", -20.6], size: [8, 23.6]}
-  - {num: 8, shape: custom, at: ["-0.75mm", -20.6], size: 6, pts: [[-4, -11.8], [4, -11.8], [4, 11.8], [-7, 11.8], [-7, 6.8], [-4, 6.8]], note: "foot -x at the inner end"}
+  - {num: 1, shape: custom, at: ["-0.75mm", 20.6], size: 6, pts: [[-5.3, -11.8], [3.35, -11.8], [3.35, 11.8], [-3.35, 11.8], [-3.35, -6.8], [-5.3, -6.8]], note: "foot -x at the inner (upper) end. step 8a review (rl W3): the foot's outer edge is at x 273.65 (rl), 273.89 (orchestrator, cut at y 482), not 271.97: foot to -5.3; width 6.7 (see pad 2)"}
+  - {num: 2, shape: rect, at: ["-0.25mm", 20.6], size: [6.7, 23.6], note: "step 8a review (rl W2, orchestrator re-measured): lands 6.7 wide, not 8.0: where no trace covers them the lands read 6.2-7.7 (rl, mean ~6.7); orchestrator cuts at y 455.5 / 482 on the middle lands 6.17 / 6.97 / 6.40 / 6.60 raw (F.Cu, cut --angle 0); other top lands (J2, L2, L5) read their drawn widths on the same photo, so the photo does not read narrow here. Inner ends and the 8.5 traces unchanged. This also explains the narrower L3 openings of step 7 (1.4 on 8-wide lands = ~2.0 on 6.7-wide lands)"}
+  - {num: 3, shape: rect, at: ["0.25mm", 20.6], size: [6.7, 23.6], note: "step 8a: width 8 -> 6.7 (see pad 2)"}
+  - {num: 4, shape: custom, at: ["0.75mm", 20.6], size: 6, pts: [[-3.35, -11.8], [7, -11.8], [7, -6.8], [3.35, -6.8], [3.35, 11.8], [-3.35, 11.8]], note: "foot +x at the inner end; step 8a: land width 6.7 (see pad 2), the foot's outer edge unchanged (rl: matches)"}
+  - {num: 5, shape: custom, at: ["0.75mm", -20.6], size: 6, pts: [[-3.35, -11.8], [3.35, -11.8], [3.35, 6.8], [7, 6.8], [7, 11.8], [-3.35, 11.8]], note: "foot +x at the inner (lower) end; step 8a: land width 6.7 (see pad 2); the foot's outer edge reads 344.31 vs 345.03 (rl D4, 0.7: at the noise limit, unchanged)"}
+  - {num: 6, shape: rect, at: ["0.25mm", -20.6], size: [6.7, 23.6], note: "step 8a: width 8 -> 6.7 (see pad 2)"}
+  - {num: 7, shape: rect, at: ["-0.25mm", -20.6], size: [6.7, 23.6], note: "step 8a: width 8 -> 6.7 (see pad 2)"}
+  - {num: 8, shape: custom, at: ["-0.75mm", -20.6], size: 6, pts: [[-3.35, -11.8], [3.35, -11.8], [3.35, 11.8], [-7, 11.8], [-7, 6.8], [-3.35, 6.8]], note: "foot -x at the inner end; step 8a: land width 6.7 (see pad 2), the foot's outer edge unchanged (rl: matches)"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-38, -34], [38, 34]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-1.25mm", "-0.6mm"], ["1.25mm", "0.6mm"]], w: 2, note: "body 2.5 x 1.2 mm"}

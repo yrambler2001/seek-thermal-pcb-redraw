@@ -6,7 +6,7 @@ note: >-
   Pad centres: 73 of 100 fit a 0.8 mm grid with rms 0.33 mil (frame fit). Clean pads (no trace attached) fit
   circles of radius 56.0-56.4 px = d 13.8-13.9 mil -> 0.35 mm (13.78). Mask openings on 1Top look the same size.
 pads:
-  - {num: A1, shape: circle, at: ["-3.6mm", "-3.6mm"], size: "0.35mm"}
+  - {num: A1, shape: circle, at: ["-3.6mm", "-3.6mm"], size: 16.6, mask: 1.12, note: "step 8a review (rl W1, orchestrator re-measured): ball A1's land is larger than the others: F.Cu cuts through its centre 16.63 (0 deg) / 15.83 (90 deg) raw vs B1 13.37 / 13.33 (drawn 13.71, i.e. raw + ~0.36); rl 15.8-16.6 vs 13.2-14.8 for A2 / B1 / B2 and 16 others; plus the neck to its via (the drafter la had read the size as a bulge) -> d 16.6. Its mask opening has the other balls' size (d 18.84, step 7; la): mask 1.12 keeps it"}
   - {num: A2, shape: circle, at: ["-2.8mm", "-3.6mm"], size: "0.35mm"}
   - {num: A3, shape: circle, at: ["-2.0mm", "-3.6mm"], size: "0.35mm"}
   - {num: A4, shape: circle, at: ["-1.2mm", "-3.6mm"], size: "0.35mm"}
