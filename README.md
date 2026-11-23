@@ -785,9 +785,12 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - **3D models** (user's choice: KiCad's exact models, else the manufacturer's; `A/reviews/step8_3d_models.md`,
   drafter `m3`): 45 of 49 parts. KiCad exact: the 0402 C / R / L parts (each kind its own model), L8, U2, U5, U4;
   manufacturer: J3 (Hirose DF40C, `A/models/`, not in git: Hirose allows personal, non-commercial use only);
-  KiCad's closest where the maker offers its model only through login portals or not at all: U1, L2 / L5, X1 /
-  L1 / L4 / L3 / R3 (scaled to the datasheet sizes). None: J1, TP7, H1 (no component), J2 (Amphenol's download
-  server blocks scripts; the user can download "3D Model (STP)" from Amphenol's product page into `A/models/`).
+  KiCad's closest where the maker offers its model only through login portals or not at all: U1, X1 / L1 / L4 /
+  R3 (scaled to the datasheet sizes). None: J1, TP7, H1 (no component). Then (the user's downloads, SamacSys
+  packages of the makers' models): **J2** Amphenol 59453 (coloured copy: black housing, gold contacts, as
+  Amphenol's page), **L3** ST ECMF02-4CMX8 (real 2.5 x 1.2 x 0.5 body); **L2 / L5** KiCad's concave 4 x 0402 array
+  with a black body (Taiyo Yuden's photo: black body, silver terminals). J3 stays grey (Hirose's terms forbid
+  changing its model; a SamacSys DF40C model could be coloured).
 
 ### Your review in KiCad (step 8, after C6)
 
