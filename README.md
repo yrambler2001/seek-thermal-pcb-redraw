@@ -59,7 +59,7 @@ A/reviews/               reviewer reports (text)
 DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
 tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py,
-                         netcheck.py, trackcheck.py, zonecheck.py (report-only checks)
+                         netcheck.py, trackcheck.py, zonecheck.py, maskcheck.py (report-only checks)
 out/A/                   generated KiCad project (git-ignored, regenerate with draw.py)
 work/A/                  generated plan / readback / views / DRC report (git-ignored)
 ```
@@ -139,6 +139,11 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   where the drawn copper and the photo's copper differ (MISSING / EXTRA blobs with place and size).
   `--work NAME` builds privately into `work/A/drafts/NAME` (for parallel drafters; `view.py` / `items.py` take the
   same `--work NAME`).
+- `maskcheck.py A F|B [--work NAME] [--box ...] [--vmin V] [--smax S] [--tol 1.5] [--png FILE]` (step 7,
+  report-only, the user's choice): where the drawn mask openings / silkscreen of one side and the mask photo
+  differ. The photo is split into white (opening finish or silk ink: HSV V >= 200 and S <= 80, from the step 7
+  colour survey) and mask; lists `WHITE` (photo white that is neither a drawn opening nor drawn silk, with the
+  share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk on photo mask).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the

@@ -102,6 +102,13 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   compared. Teardrop flares at lands / vias show as small MISSING slivers (KiCad adds teardrops later). The
   picture shows the photo grey, MISSING red, EXTRA blue, the drawn outline green. Look at every listed spot
   with `view.py` and measure it: the tool decides nothing.
+- **maskcheck** (report-only, step 7): `tools\maskcheck.py A F|B [--work <your-id>] [--box X0 Y0 X1 Y1]
+  [--tol 1.5] [--png work\A\views\<your-id>\<name>.png]` -> where the drawn mask openings / silkscreen of one
+  side differ from the mask photo (F = F.Mask photo, B = B.Mask photo): `WHITE` (white on the photo -- opening
+  finish or silk ink -- that is neither a drawn opening nor drawn silk; `cu` = share on drawn copper),
+  `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk where the photo has mask), with
+  centre, box, area and thickness. Bright reflections along copper edges under the mask and via rings seen
+  through the mask also read white: look at every spot with `view.py`; the tool decides nothing.
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
   - `cut LAYER X Y --angle DEG [--len L] [--dark]` (DEG = the direction of the profile line, across the trace):

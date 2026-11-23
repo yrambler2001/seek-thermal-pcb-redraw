@@ -107,12 +107,12 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                 g.TransformShapeToPolygon(ps, g.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
                 for poly in polys(ps):
                     items.append({"kind": "graphic", "layer": p.LSET.Name(g.GetLayer()), "ref": ref, "poly": poly,
-                                  "closed": True})
+                                  "closed": True, "filled": True})
             if isinstance(g, p.PCB_SHAPE):
                 pts, closed = shape_line(g)
                 ln = p.LSET.Name(g.GetLayer())
                 items.append({"kind": "court" if "CrtYd" in ln else "graphic", "layer": ln, "ref": ref,
-                              "poly": pts, "closed": closed})
+                              "poly": pts, "closed": closed, "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
         items.append({"kind": "footprint", "ref": ref, "at": U(fp.GetPosition()), "rot": fp.GetOrientationDegrees(),
                       "side": "bottom" if fp.IsFlipped() else "top", "fp": fp.GetFPID().GetLibItemName().wx_str()})
 
@@ -152,12 +152,12 @@ def readback(b, idmap, ox, oy, mpu, out_path):
         if isinstance(d, p.PCB_SHAPE):
             pts, closed = shape_line(d)
             items.append({"kind": "edge" if ln == "Edge.Cuts" else "graphic", "id": gid, "layer": ln,
-                          "poly": pts, "closed": closed, "w": L(d.GetWidth())})
+                          "poly": pts, "closed": closed, "w": L(d.GetWidth()), "filled": bool(d.IsSolidFill())})
         elif isinstance(d, p.PCB_TEXT):
             ps = p.SHAPE_POLY_SET()
             d.TransformShapeToPolygon(ps, d.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
             for poly in polys(ps):
-                items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True})
+                items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True, "filled": True})
 
     tmp = out_path + ".tmp"  # written whole, then renamed: tools reading it meanwhile never see half a file
     with open(tmp, "w", encoding="utf-8") as fh:

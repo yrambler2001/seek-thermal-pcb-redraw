@@ -1,0 +1,212 @@
+"""maskcheck.py BOARD SIDE [--work NAME] [--box X0 Y0 X1 Y1] [--vmin V] [--smax S] [--tol MIL] [--png OUT]
+-- report-only: where the drawn solder mask openings / silkscreen of one side and the mask photo differ.
+
+SIDE: F (photo F.Mask = 1Top, layers F.Mask / F.SilkS) or B (photo B.Mask, layers B.Mask / B.SilkS).
+The mask photo (registration applied, as view.py / measure.py) is split into WHITE = not mask (the opening's
+finish on the copper, or silkscreen ink: brightness V >= --vmin and saturation S <= --smax in HSV, defaults 200 /
+80 from the step 7 colour survey: finish V ~250 S ~15; mask over copper V ~165 S ~110; mask over laminate
+V ~125 S ~195) and MASK (everything else).
+Drawn (the board read back by draw.py, or --work NAME):
+  OPEN = the side's mask openings: lands grown by their mask expansion, untented vias (ring + expansion),
+         mask graphics (filled shapes, lines with their width)
+  SILK = the side's silkscreen: designators (reference texts), board / footprint texts and lines
+Differences, cleaned of slivers thinner than --tol (default 1.5 mil: edge noise, registration, ink spread) and
+listed as blobs, largest first:
+  WHITE    photo white that is neither a drawn opening nor drawn silk (a missing opening or silk element, or a
+           drawn one too small); `cu` = how much of it lies on drawn copper of the side (an opening shows copper
+           finish; silk can be anywhere)
+  OPEN+    a drawn opening where the photo has mask (opening drawn too large / not on the photo)
+  SILK+    drawn silk where the photo has mask (outside drawn openings: the fab clips silk there)
+Around every drill hole (vias: d 10, holes: drill + 4) nothing is compared (holes / plugs look dark).
+Nothing is decided or changed: look at every listed spot with view.py and measure it with measure.py.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+
+import cv2
+import numpy as np
+from shapely.geometry import LineString
+from shapely.ops import polygonize, unary_union
+
+import fa
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("board")
+    ap.add_argument("side", choices=["F", "B"])
+    ap.add_argument("--work", metavar="NAME")
+    ap.add_argument("--box", nargs=4, type=float, metavar=("X0", "Y0", "X1", "Y1"))
+    ap.add_argument("--res", type=float, default=0.25, help="grid step in board units (default 0.25 mil)")
+    ap.add_argument("--vmin", type=float, default=200, help="photo white: HSV value at least this (default 200)")
+    ap.add_argument("--smax", type=float, default=80, help="photo white: HSV saturation at most this (default 80)")
+    ap.add_argument("--tol", type=float, default=1.5, help="ignore differences thinner than this (mil, default 1.5)")
+    ap.add_argument("--min-area", type=float, default=4.0, help="list blobs of at least this area (mil^2)")
+    ap.add_argument("--top", type=int, default=40, help="list at most this many blobs per kind")
+    ap.add_argument("--png", help="picture: photo grey, WHITE red, OPEN+ blue, SILK+ magenta, drawn outlines")
+    a = ap.parse_args()
+    S = a.side
+    ML, SL, CL = f"{S}.Mask", f"{S}.SilkS", f"{S}.Cu"
+    b = fa.Board(a.board)
+    b.use_layer(ML)
+    rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
+
+    edges = [LineString(it["poly"]) for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
+    polys = list(polygonize(unary_union(edges)))
+    board = max(polys, key=lambda g: g.area) if polys else None
+    if a.box:
+        x0, y0, x1, y1 = a.box
+    elif board is not None:
+        x0, y0, x1, y1 = board.bounds
+    else:
+        fa.die("no board outline in the readback: give --box")
+    r = a.res
+    W, H = int(math.ceil((x1 - x0) / r)), int(math.ceil((y1 - y0) / r))
+
+    def px(poly):
+        q = (np.asarray(poly, float) - [x0, y0]) / r - 0.5
+        return np.round(q * 16).astype(np.int32).reshape(-1, 1, 2)
+
+    def fillp(img, poly):
+        if len(poly) >= 3:
+            cv2.fillPoly(img, [px(poly)], 255, cv2.LINE_8, shift=4)
+
+    def disc(img, c, rad):
+        q = (np.asarray(c, float) - [x0, y0]) / r - 0.5
+        cv2.circle(img, (int(round(q[0] * 16)), int(round(q[1] * 16))), int(round(rad / r * 16)), 255, -1,
+                   cv2.LINE_8, shift=4)
+
+    def line(img, pts, w):
+        """a polyline of width w (round ends, like KiCad's lines)"""
+        if len(pts) >= 2 and w > 0:
+            g = LineString(pts).buffer(w / 2, 16)
+            for pg in getattr(g, "geoms", [g]):
+                fillp(img, list(pg.exterior.coords))
+
+    def shape(img, it):
+        if it.get("closed") and (it.get("filled") or len(it["poly"]) >= 3 and it.get("filled") is None):
+            fillp(img, it["poly"])
+        if it.get("w"):
+            pts = it["poly"] + ([it["poly"][0]] if it.get("closed") else [])
+            line(img, pts, it["w"])
+
+    opened = np.zeros((H, W), np.uint8)
+    silk = np.zeros((H, W), np.uint8)
+    copper = np.zeros((H, W), np.uint8)
+    ignore = np.zeros((H, W), np.uint8)
+    inside = np.zeros((H, W), np.uint8)
+    if board is not None:
+        fillp(inside, list(board.exterior.coords))
+    else:
+        inside[:] = 255
+    n_open = n_silk = 0
+    for it in rb["items"]:
+        k = it["kind"]
+        if k == "pad":
+            for pl in (it.get("mask_by_layer") or {}).get(ML, []):
+                fillp(opened, pl)
+                n_open += 1
+            for pl in (it.get("polys_by_layer") or {}).get(CL, []):
+                fillp(copper, pl)
+            if it.get("drill"):
+                d = max(it["drill"]) if isinstance(it["drill"], list) else it["drill"]
+                disc(ignore, it["at"], d / 2 + 2)
+        elif k == "via":
+            if ML in it.get("mask", []):
+                disc(opened, it["at"], it["mask_dia"] / 2)
+                n_open += 1
+            if CL in it.get("flashed", it.get("layers", [])):
+                disc(copper, it["at"], it["dia"] / 2)
+            disc(ignore, it["at"], 5.0)
+        elif k == "zone" and it.get("layer") == CL and not it.get("rule_area"):
+            for pl in it.get("filled") or []:
+                fillp(copper, pl)
+        elif k == "track" and it.get("layer") == CL:
+            fillp(copper, it["poly"])
+        elif k == "graphic" and it.get("layer") == ML:
+            shape(opened, it)
+            n_open += 1
+        elif k == "graphic" and it.get("layer") == SL:
+            shape(silk, it)
+            n_silk += 1
+        elif k == "label" and it.get("visible") and it.get("layer") == SL:
+            for pl in it.get("polys", []):
+                fillp(silk, pl)
+            n_silk += 1
+
+    # photo on the same grid (HSV)
+    xs = x0 + (np.arange(W) + 0.5) * r
+    ys = y0 + (np.arange(H) + 0.5) * r
+    chs = {c: b.channel(ML, c) for c in ("s", "v")}
+    img = {c: np.empty((H, W), np.float32) for c in chs}
+    for i0 in range(0, H, 256):
+        yy, xx = np.meshgrid(ys[i0:i0 + 256], xs, indexing="ij")
+        p = b.to_px(np.stack([xx.ravel(), yy.ravel()], 1))
+        for c, im in chs.items():
+            img[c][i0:i0 + 256] = fa.sample(im, p[:, 0], p[:, 1]).reshape(xx.shape)
+    valid = (inside > 0) & (ignore == 0) & np.isfinite(img["v"])
+    white = (img["v"] >= a.vmin) & (img["s"] <= a.smax)
+
+    kt = max(1, int(round(a.tol / r)))
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kt, kt))
+
+    def clean(m):
+        return cv2.morphologyEx((m & valid).astype(np.uint8), cv2.MORPH_OPEN, ker)
+
+    w_un = clean(white & (opened == 0) & (silk == 0))
+    o_ex = clean((opened > 0) & ~white)
+    s_ex = clean((silk > 0) & (opened == 0) & ~white)
+
+    print(f"{a.board} side {S}: box x {x0:.1f}..{x1:.1f} y {y0:.1f}..{y1:.1f}, grid {r} {b.units}; drawn {n_open} "
+          f"opening shapes on {ML}, {n_silk} silk items on {SL}; photo white = V >= {a.vmin:g} and S <= {a.smax:g} "
+          f"({100 * (white & valid).sum() / max(1, valid.sum()):.1f} % of the board); differences thinner than "
+          f"{kt * r:.2f} ignored, blobs >= {a.min_area} {b.units}^2 listed")
+
+    def blobs(mask, name, cu=False):
+        n, lab, st, cen = cv2.connectedComponentsWithStats(mask, connectivity=8)
+        dist = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+        out = []
+        for i in range(1, n):
+            area = st[i, cv2.CC_STAT_AREA] * r * r
+            if area < a.min_area:
+                continue
+            bx, by, bw, bh = st[i, 0], st[i, 1], st[i, 2], st[i, 3]
+            m = lab[by:by + bh, bx:bx + bw] == i
+            sub = dist[by:by + bh, bx:bx + bw][m]
+            frac = float((copper[by:by + bh, bx:bx + bw][m] > 0).mean()) if cu else None
+            out.append((area, x0 + (cen[i][0] + 0.5) * r, y0 + (cen[i][1] + 0.5) * r,
+                        x0 + bx * r, y0 + by * r, x0 + (bx + bw) * r, y0 + (by + bh) * r, 2 * float(sub.max()) * r, frac))
+        out.sort(key=lambda o: -o[0])
+        tot = sum(o[0] for o in out)
+        print(f"{name}: {len(out)} blobs, {tot:.0f} {b.units}^2")
+        for o in out[:a.top]:
+            extra = f"  cu {100 * o[8]:.0f} %" if o[8] is not None else ""
+            print(f"  {name:6s} at ({o[1]:.1f}, {o[2]:.1f})  box x {o[3]:.1f}..{o[5]:.1f} y {o[4]:.1f}..{o[6]:.1f}"
+                  f"  area {o[0]:.1f}  thick {o[7]:.1f}{extra}")
+        if len(out) > a.top:
+            print(f"  ... {len(out) - a.top} smaller {name} blobs not listed (--top)")
+        return len(out)
+
+    n1 = blobs(w_un, "WHITE", cu=True)
+    n2 = blobs(o_ex, "OPEN+")
+    n3 = blobs(s_ex, "SILK+")
+    print(f"summary: {n1} WHITE, {n2} OPEN+, {n3} SILK+ (report only: look at each with view.py, measure with measure.py)")
+
+    if a.png:
+        g8 = np.nan_to_num(img["v"], nan=0).clip(0, 255).astype(np.uint8)
+        pic = (cv2.cvtColor(g8, cv2.COLOR_GRAY2BGR) * 0.6).astype(np.uint8)
+        pic[w_un > 0] = (0, 0, 255)
+        pic[o_ex > 0] = (255, 80, 0)
+        pic[s_ex > 0] = (255, 0, 255)
+        for m, col in ((opened, (0, 140, 255)), (silk, (255, 200, 0))):
+            cnt, _ = cv2.findContours((m > 0).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(pic, cnt, -1, col, 1)
+        cv2.imwrite(a.png, pic)
+        print(f"picture: {a.png} ({W} x {H} px, {1 / r:.0f} px per {b.units})")
+
+
+if __name__ == "__main__":
+    main()
