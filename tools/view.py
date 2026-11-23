@@ -31,6 +31,7 @@ COL = {  # BGR
     "drill": (0, 0, 255), "zone": (0, 255, 0), "edge": (0, 255, 255), "hole": (0, 0, 255),
     "graphic": (255, 128, 0), "court": (128, 128, 255), "mark": (0, 0, 255), "grid": (60, 60, 255),
     "grid5": (0, 0, 255), "text": (255, 255, 255), "keepout": (200, 60, 255),
+    "mask": (0, 140, 255), "silk": (255, 160, 0),
 }
 
 
@@ -194,6 +195,12 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 3, int(Y) - 3),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.35, COL["track"], 1, cv2.LINE_AA)
         elif k == "pad" and on(it["layers"]):
+            for ml, mpolys in (it.get("mask_by_layer") or {}).items():  # mask openings (on a mask photo)
+                if show is not None and ml in show:
+                    for poly in mpolys:
+                        cv2.polylines(img, [P(poly)], True, COL["mask"], 1, cv2.LINE_AA, shift=4)
+                        if a.fill:
+                            cv2.fillPoly(fill, [P(poly)], COL["mask"], cv2.LINE_AA, shift=4)
             pbl = it.get("polys_by_layer") or {}
             shown = [l for l in pbl if show is None or l in show]
             polys = pbl[shown[0]] if shown else it["polys"]
@@ -209,9 +216,11 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
                 X, Y = U(*it["at"])
                 cv2.putText(img, f"{it['ref']}.{it['pad']} {it.get('net', '')}", (int(X) - 10, int(Y) + 4),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.35, COL["pad"], 1, cv2.LINE_AA)
-        elif k == "via" and (show is None or any(l in show for l in it["layers"])):
+        elif k == "via" and (show is None or any(l in show for l in it["layers"] + it.get("mask", []))):
             X, Y = U(*it["at"])
             c = (int(X * 16), int(Y * 16))
+            if show is not None and any(l in show for l in it.get("mask", [])):  # mask opening (not tented)
+                cv2.circle(img, c, int(it["mask_dia"] / 2 * zoom * 16), COL["mask"], 1, cv2.LINE_AA, shift=4)
             fl = it.get("flashed", it["layers"])  # copper layers where the via has a pad (others: barrel only)
             if show is None or any(l in show for l in fl):
                 cv2.circle(img, c, int(it["dia"] / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
@@ -220,8 +229,20 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 5, int(Y) - 5),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.35, COL["via"], 1, cv2.LINE_AA)
         elif k in ("edge", "graphic", "court") and on(it["layer"]):
-            col = COL["edge"] if k == "edge" else COL[k]
+            col = COL["edge"] if k == "edge" else (COL["silk"] if "SilkS" in it["layer"] else
+                                                   COL["mask"] if "Mask" in it["layer"] else COL[k])
             cv2.polylines(img, [P(it["poly"])], bool(it.get("closed")), col, 1, cv2.LINE_AA, shift=4)
+            if a.fill and it.get("closed") and ("SilkS" in it["layer"] or "Mask" in it["layer"]):
+                cv2.fillPoly(fill, [P(it["poly"])], col, cv2.LINE_AA, shift=4)
+        elif k == "label" and it.get("visible") and on(it["layer"]):  # a designator (reference text)
+            col = COL["silk"] if "SilkS" in it["layer"] else COL["graphic"]
+            for poly in it.get("polys", []):
+                cv2.polylines(img, [P(poly)], True, col, 1, cv2.LINE_AA, shift=4)
+                if a.fill:
+                    cv2.fillPoly(fill, [P(poly)], col, cv2.LINE_AA, shift=4)
+            if a.labels:
+                X, Y = U(*it["at"])
+                cv2.drawMarker(img, (int(X), int(Y)), col, cv2.MARKER_TILTED_CROSS, 8, 1, cv2.LINE_AA)
         elif k == "hole":
             X, Y = U(*it["at"])
             cv2.circle(img, (int(X * 16), int(Y * 16)), int(it["drill"] / 2 * zoom * 16), COL["hole"], 1, cv2.LINE_AA, shift=4)

@@ -60,7 +60,10 @@ re-save the photos.
 **Photo registration**: the layer photos are not perfectly aligned to each other (up to ~3 mil before
 correction). `frame.yaml` holds a measured correction per layer (fitted on the 151 vias, residual 0.3-0.6 mil);
 `view.py` and `measure.py` apply it automatically, so (x, y) means the same design point on every layer. The
-mask and notes photos (F.Mask, B.Mask, F.Notes, B.Notes) are not corrected yet: expect ~1-2 mil there.
+mask photos F.Mask / B.Mask are corrected too (step 7: fitted on the via holes and the via rings seen through
+the mask, residual 0.4 / 0.65 mil), so a mask opening and its land are compared directly; what remains between
+them is the fab's own mask registration. The notes photos (F.Notes, B.Notes) are not corrected (~1-3 mil off):
+use them only to read texts and marks, never for positions or sizes.
 
 The photos are the user's **final** repaired set. `A/inputs.yaml` also lists `LAYER@preview` (the older preview
 photos, same geometry): use those only when a brief asks for a before / after comparison; otherwise always use
@@ -120,8 +123,8 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 1. **Measure, do not estimate by eye.** Eye estimates on the crops were off by up to 4 mil. Every number you
    write comes from `measure.py` (state which command and layer in the note), or is marked as an estimate.
 2. **Copper photos give positions and sizes.** The mask photos (F.Mask, B.Mask) show the silver copper *inside*
-   a mask opening, not the green mask edge: the real openings are ~1-2 mil per side larger than the lands. The
-   mask photos are not registration-corrected yet. Use mask photos only for the mask itself.
+   a mask opening, not the green mask edge: the real openings are ~1-2 mil per side larger than the lands. Use
+   mask photos only for the mask and the silkscreen.
 3. **Scratches are not copper.** Grinding scratches are thin straight lines at random angles crossing everything
    (traces, pads and laminate alike). Real traces have constant width, parallel edges, 45-degree / orthogonal
    bends, and end at pads, vias or pours. Where a scratch cuts a trace, the trace continues on the other side.

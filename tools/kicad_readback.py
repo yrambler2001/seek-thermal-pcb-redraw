@@ -79,14 +79,35 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                 pad.TransformShapeToPolygon(ps, l, 0, MAXERR, p.ERROR_INSIDE)
                 by_layer[p.LSET.Name(l)] = polys(ps)
             d = pad.GetDrillSize()
+            mask = {}  # mask openings: the pad grown by its solder mask expansion (as KiCad plots it)
+            for l in pad.GetLayerSet().Seq():
+                if l in (p.F_Mask, p.B_Mask):
+                    ps = p.SHAPE_POLY_SET()
+                    pad.TransformShapeToPolygon(ps, l, pad.GetSolderMaskExpansion(l), MAXERR, p.ERROR_INSIDE)
+                    mask[p.LSET.Name(l)] = polys(ps)
             items.append({"kind": "pad", "ref": ref, "pad": pad.GetNumber(), "net": pad.GetNetname(),
+                          "mask_by_layer": mask,
                           "at": U(pad.GetPosition()), "layers": lays, "flashed": [p.LSET.Name(l) for l in cu],
                           "polys": by_layer[p.LSET.Name(cu[0])] if cu else [], "polys_by_layer": by_layer,
                           "angle": pad.GetOrientationDegrees(),
                           "drill": [L(d.x), L(d.y)] if d.x > 0 else None,
                           "attrib": {p.PAD_ATTRIB_SMD: "smd", p.PAD_ATTRIB_PTH: "pth", p.PAD_ATTRIB_NPTH: "npth",
                                      p.PAD_ATTRIB_CONN: "conn"}.get(pad.GetAttribute(), "?")})
+        r = fp.Reference()  # the designator (draw.py labels)
+        ps = p.SHAPE_POLY_SET()
+        if r.IsVisible():
+            r.TransformShapeToPolygon(ps, r.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+        sz = r.GetTextSize()
+        items.append({"kind": "label", "ref": ref, "layer": p.LSET.Name(r.GetLayer()), "visible": bool(r.IsVisible()),
+                      "at": U(r.GetPosition()), "rot": r.GetTextAngleDegrees(), "size": [L(sz.y), L(sz.x)],
+                      "thick": L(r.GetTextThickness()), "mirror": bool(r.IsMirrored()), "polys": polys(ps)})
         for g in fp.GraphicalItems():
+            if isinstance(g, p.PCB_TEXT):
+                ps = p.SHAPE_POLY_SET()
+                g.TransformShapeToPolygon(ps, g.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+                for poly in polys(ps):
+                    items.append({"kind": "graphic", "layer": p.LSET.Name(g.GetLayer()), "ref": ref, "poly": poly,
+                                  "closed": True})
             if isinstance(g, p.PCB_SHAPE):
                 pts, closed = shape_line(g)
                 ln = p.LSET.Name(g.GetLayer())
@@ -103,9 +124,11 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             lays = [p.LSET.Name(l) for l in p.LSET.AllCuMask(b.GetCopperLayerCount()).Seq()
                     if via.IsOnLayer(l)]
             flashed = [l for l in lays if via.FlashLayer(getattr(p, l.replace(".", "_")))]
+            mask = [n for l, n in ((p.F_Mask, "F.Mask"), (p.B_Mask, "B.Mask")) if via.IsOnLayer(l)]  # not tented
             items.append({"kind": "via", "id": tid, "at": U(via.GetPosition()), "dia": L(via.GetWidth(top)),
                           "drill": L(via.GetDrillValue()), "net": via.GetNetname(), "layers": lays,
-                          "flashed": flashed, "span": [p.LSET.Name(top), p.LSET.Name(bot)]})
+                          "flashed": flashed, "span": [p.LSET.Name(top), p.LSET.Name(bot)], "mask": mask,
+                          "mask_dia": L(via.GetWidth(top) + 2 * via.GetSolderMaskExpansion())})
         else:
             ps = p.SHAPE_POLY_SET()
             t.TransformShapeToPolygon(ps, t.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)

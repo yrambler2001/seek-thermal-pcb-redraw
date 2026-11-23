@@ -1,0 +1,4 @@
+# selftest labels: a printed top, a printed bottom (mirrored by default), a hidden one; J1 without an entry
+- {ref: R1, at: [50, 15], rot: 0, size: [25, 22], thick: 5, note: "top, centred"}
+- {ref: R2, at: [70, 110], rot: 90, size: [25, 22], thick: 5, justify: left, note: "bottom"}
+- {ref: R3, hide: true, note: "no printed designator"}

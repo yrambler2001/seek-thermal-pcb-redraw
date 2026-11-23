@@ -33,6 +33,15 @@ ds.SetBoardThickness(nm(B["thickness_mm"]))
 org = p.VECTOR2I(nm(B["origin_mm"][0]), nm(B["origin_mm"][1]))
 ds.SetAuxOrigin(org)
 ds.SetGridOrigin(org)
+# solder mask (step 7): only what board.yaml decides; otherwise KiCad's defaults stay (expansion 0, min web 0,
+# vias tented on both sides)
+if B.get("mask_expansion") is not None:
+    ds.m_SolderMaskExpansion = int(round(B["mask_expansion"] * 1e6))
+if B.get("mask_min_web") is not None:
+    ds.m_SolderMaskMinWidth = int(round(B["mask_min_web"] * 1e6))
+if B.get("via_tent"):
+    ds.m_TentViasFront = B["via_tent"] in ("both", "front")
+    ds.m_TentViasBack = B["via_tent"] in ("both", "back")
 idmap = {}
 errors = []
 
@@ -93,6 +102,19 @@ def shape(owner, g, layer):
     return s
 
 
+HJ = {"left": p.GR_TEXT_H_ALIGN_LEFT, "center": p.GR_TEXT_H_ALIGN_CENTER, "right": p.GR_TEXT_H_ALIGN_RIGHT}
+
+
+def text_style(t, g):
+    """Size ([height, width] in the decisions; KiCad's VECTOR2I is (width, height)), stroke, justification;
+    no 'keep upright' (the text is drawn at exactly the decided angle)."""
+    t.SetTextSize(p.VECTOR2I(nm(g["size"][1]), nm(g["size"][0])))
+    t.SetTextThickness(nm(g["thick"]))
+    t.SetHorizJustify(HJ[g.get("justify") or "center"])
+    t.SetVertJustify(p.GR_TEXT_V_ALIGN_CENTER)
+    t.SetKeepUpright(False)
+
+
 # ---- outline and board graphics --------------------------------------------------
 for g in plan["outline"] + plan["graphics"]:
     if g["kind"] == "text":
@@ -100,8 +122,7 @@ for g in plan["outline"] + plan["graphics"]:
         t.SetText(g["text"])
         t.SetLayer(layer_id(g["layer"]))
         t.SetPosition(V(g["at"]))
-        t.SetTextSize(p.VECTOR2I(nm(g["size"][0]), nm(g["size"][1])))
-        t.SetTextThickness(nm(g["thick"]))
+        text_style(t, g)
         t.SetTextAngleDegrees(g.get("rot", 0))
         t.SetMirrored(bool(g.get("mirror")))
         b.Add(t)
@@ -203,8 +224,8 @@ for f in plan["footprints"]:
             t.SetText(g["text"])
             t.SetLayer(layer_id(g["layer"]))
             t.SetPosition(V(g["at"]))
-            t.SetTextSize(p.VECTOR2I(nm(g["size"][0]), nm(g["size"][1])))
-            t.SetTextThickness(nm(g["thick"]))
+            text_style(t, g)
+            t.SetTextAngleDegrees(g.get("rot", 0))
             fp.Add(t)
             continue
         fp.Add(shape(fp, g, g["layer"]))
@@ -225,6 +246,24 @@ for f in plan["footprints"]:
         if nn:
             pad.SetNet(nets[nn])
     idmap[fp.m_Uuid.AsString()] = f["ref"]
+
+# ---- designators (labels/*.yaml): each part's reference text where the photo prints it ---------------
+# (after the flip and placement: position and angle are absolute board values; hidden = stays on the Fab layer)
+fp_by_ref0 = {fp.GetReference(): fp for fp in b.GetFootprints()}
+for lb in plan.get("labels", []):
+    fp = fp_by_ref0.get(lb["ref"])
+    if fp is None:
+        errors.append(f"label {lb['ref']}: no such footprint")
+        continue
+    if lb["hide"]:
+        continue
+    r = fp.Reference()
+    r.SetLayer(layer_id(lb["layer"]))
+    text_style(r, lb)
+    r.SetMirrored(bool(lb["mirror"]))
+    r.SetTextAngleDegrees(lb["rot"])
+    r.SetPosition(V(lb["at"]))
+    r.SetVisible(True)
 
 # ---- tracks and vias ------------------------------------------------------------------
 for t in plan["tracks"]:
@@ -251,6 +290,9 @@ for v in plan["vias"]:
         via.SetNet(nets[v["net"]])
     if B.get("via_unconnected"):  # board.yaml via_unconnected_layers: which unconnected copper layers keep a pad
         via.Padstack().SetUnconnectedLayerMode(VIA_UNCONN[B["via_unconnected"]])
+    if v.get("tent"):  # this via's own tenting (both / none / front / back); otherwise the board's
+        via.SetFrontTentingMode(p.TENTING_MODE_TENTED if v["tent"] in ("both", "front") else p.TENTING_MODE_NOT_TENTED)
+        via.SetBackTentingMode(p.TENTING_MODE_TENTED if v["tent"] in ("both", "back") else p.TENTING_MODE_NOT_TENTED)
     b.Add(via)
     idmap[via.m_Uuid.AsString()] = v["id"]
 

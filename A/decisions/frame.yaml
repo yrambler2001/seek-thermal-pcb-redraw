@@ -20,7 +20,7 @@ note: >-
 # ring centres, A/decisions/vias): ring outer edge on B.Cu, pads (r ~8.5) on In2 / In3, anti-pads (r ~13) on the
 # In1 / In4 planes; drill holes added with one constant hole-to-artwork offset where they help. Second order
 # because an affine fit leaves 0.86 mil rms on B.Cu (leave-one-out: affine 0.89, 2nd order 0.33, 3rd order 0.31).
-# F.Cu is the reference (no entry). F.Mask / B.Mask / notes: not registered yet (step 7). The field extrapolates
+# F.Cu is the reference (no entry). F.Mask / B.Mask: step 7 (below); notes: not registered (read only). The field extrapolates
 # beyond the via area (x 29..614, y 43..681): the board corners are rounded and hold no copper there.
 layers:
   In1.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.5419, 0.1674, -0.4790, -1.0417, -0.0370, 1.7894], dy: [-1.2891, -0.7627, 0.2816, 0.2032, -5.0669, -0.8964], note: "via anti-pads 35 (rms 0.60) + drill holes 61 (rms 0.73; hole-to-artwork offset (-0.73, +0.81)); leave-one-out 0.66 (affine 1.39)"}
@@ -28,3 +28,10 @@ layers:
   In3.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [1.1161, 0.7310, 0.5075, -1.2359, 0.3382, 0.8027], dy: [-2.5475, -1.2257, 1.1815, -0.0481, -3.1552, 2.0804], note: "via pads 29 (rms 0.43); holes too faint on In3; leave-one-out 0.57 (affine 1.43)"}
   In4.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.5612, 0.1356, -0.3904, -0.2217, -1.2696, -0.4999], dy: [-1.0974, -0.3676, 0.3082, 1.1321, -0.6200, -0.2312], note: "via anti-pads 71 (rms 0.32) + drill holes 14 (rms 0.76; offset (-0.11, +0.85)); leave-one-out 0.35 (affine 0.63)"}
   B.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.0896, -0.4692, -0.8850, 0.0081, 1.4534, -0.1425], dy: [-0.2965, 0.2799, 1.6333, -0.4838, -2.1465, 1.4136], note: "via rings 137 (rms 0.32) + drill holes 98 (rms 0.70; offset (+0.72, -0.42)); leave-one-out 0.33 (affine 0.89); bottom parts re-placed with it (parts.yaml notes)"}
+  # Step 7 (orchestrator, 2026-11-23): the mask / silk photos, fitted on the vias seen on them (combined fit):
+  # drill holes (dark->light, r 2.5-4.8; design = via at + the hole offset of that side's copper photo from step 4a:
+  # F (+0.80, -1.05), B (+0.72, -0.42)) and via rings seen through the mask (light->dark, r 7.0-9.6; design = via at).
+  # The two kinds agree (mean residual per kind <= 0.26). So the mask photos sit on their copper photos as the
+  # physical board does: what remains between a mask opening and its land is the fab's mask registration.
+  F.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.1281, 0.3907, -0.2074, -0.1678, 1.5377, -0.3182], dy: [0.0756, -0.1616, 1.3799, -0.3047, -1.2217, 1.4877], note: "70 vias (45 holes + 44 rings; many holes plugged / ragged on 1Top); rms 0.42, leave-one-out 0.45 (affine 0.73); largest at the bottom-left (-1.9, +3.2), where 3 rings agree"}
+  B.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.0934, -0.0976, -0.6523, 0.4334, 0.3477, -0.8115], dy: [-0.3229, 0.0511, 0.7517, -0.3301, -0.1844, 1.123], note: "139 vias (137 holes + 47 rings); rms 0.65, leave-one-out 0.67 (affine 0.77)"}

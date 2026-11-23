@@ -54,6 +54,7 @@ A/decisions/tracks/<layer>.yaml      tracks per copper layer (F.Cu, In1.Cu .. In
 A/decisions/vias.yaml    vias (also vias/<area>.yaml)
 A/decisions/zones.yaml   copper zones and keep-outs (also zones/<area>.yaml)
 A/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
+A/decisions/labels/<area>.yaml       designators: where each part's reference text is printed (step 7)
 A/reviews/               reviewer reports (text)
 DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
@@ -68,7 +69,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`.
 - **board.yaml**: `kicad_origin`, `copper_layers`, `thickness`, `outline_width`, `teardrops`, `rules`
   {clearance, min_track, min_via_dia, min_hole, min_annular, edge_clearance, hole_to_hole, hole_clearance,
-  mask_to_copper, silk_clearance, blind_buried, microvias}, `netclass_default` {clearance, track, via_dia, via_drill}.
+  mask_to_copper, silk_clearance, blind_buried, microvias}, `netclass_default` {clearance, track, via_dia, via_drill},
+  solder mask (step 7): `mask_expansion` (the board default, used by vias and by pads without their own `mask`),
+  `mask_min_web` (KiCad's minimum mask web: openings closer than this merge), `via_tent` (both | none | front |
+  back: the sides where the mask covers the vias; KiCad's default both). Not written = KiCad's default stays.
 - **outline.yaml**: `{id, kind: line, pts: [[x,y],...]}` (polyline), `{id, kind: arc, c: [x,y], r, a0, a1}`,
   `{id, kind: circle, c, r}`; optional `w`, `note`.
 - **footprints/NAME.yaml**: `name`, `type` (smd | tht | other), `pads`: `{num, shape (rect | roundrect | circle |
@@ -79,7 +83,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, note}`.
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
-- **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), note}`.
+- **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), tent (both | none | front |
+  back; default board.yaml via_tent), note}`. A via's opening = ring + 2 x the board's `mask_expansion` (KiCad 10
+  does not save a per-via mask margin).
 - **zones.yaml** (and `zones/<area>.yaml`): `{id, layer (or layers), net, pts, holes, priority, clearance,
   min_width, connect (solid | thermal | none: how pads join by default), thermal_gap, thermal_spoke, island
   (always | never), smoothing (chamfer | fillet), smooth_r, keepout: [tracks, vias, pads, copper, footprints],
@@ -97,7 +103,14 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   clearance), min, opt, max, layer, condition (KiCad expression), note}`. The zones are filled by kicad-cli
   (`draw.py`), so these rules shape the fill as well as the DRC (KiCad's standalone Python fill ignores them).
 - **graphics.yaml**: `{id, layer, kind (line | arc | circle | rect | poly | text), pts, c, r, a0, a1, w, fill,
-  text, at, size [h, w], thick, rot, mirror, note}`.
+  text, at, size [h, w], thick, rot, mirror, justify (left | center | right), note}`. Texts use KiCad's stroke
+  font: `size` = [height, width] of a character (KiCad's text size), `thick` = stroke width; the ink of a capital
+  is height + thick tall; vertically centred on `at`; drawn at exactly `rot` (no "keep upright").
+  Mask openings that are not lands: filled `poly` / `circle` / `rect` on F.Mask / B.Mask.
+- **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
+  F.SilkS / B.SilkS), mirror (default true on B.*), hide, note}`: the part's own KiCad reference text, placed where
+  the photo prints the designator (absolute position and angle as seen from the top; it stays linked to the
+  part). `hide: true` = the original prints no designator: the reference stays on the Fab layer (not printed).
 
 ## Tools (run with the project venv: `.venv\Scripts\python.exe tools\<tool>.py ...`)
 
@@ -110,7 +123,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   the black photo background use `--thr 50`.
 - `view.py A LAYER X Y W [H]` (`--overlay auto|none|all|L1,L2`, `--fill`, `--labels`, `--grid`, `--zoom`,
   `--mark X,Y[,text]`): writes `work/A/views/*.png`. Photo layers: F.Cu, In1.Cu .. In4.Cu, B.Cu, F.Mask (1Top),
-  B.Mask (2Bottom), F.Notes / B.Notes (the user's red notes). The overlay is the KiCad board read back.
+  B.Mask (2Bottom), F.Notes / B.Notes (the user's red notes). The overlay is the KiCad board read back. On the
+  mask photos `--overlay auto` shows that side's mask openings (orange: lands grown by their mask expansion,
+  untented vias, mask graphics) and silkscreen (light blue: designators, lines, texts).
 - `items.py A X0 Y0 X1 Y1 [--kind ...]`: what the board contains in a box (geometry and nets, no notes).
 - `netcheck.py A DIR [DIR2]`: bookkeeping of the netlist readings (step 4b): completeness per layer, merge into
   nets through shared vias / plated holes, comparison of two teams. Report-only.
@@ -131,6 +146,10 @@ missing GUI program object), so the readback runs inside the build process on th
 NPTH pads lose their number in KiCad (compared by position instead). Per-layer pad sizes (`sizes:`) become a
 KiCad custom padstack. The build also writes the footprints to `out/A/A.pretty` + `fp-lib-table` (library
 copies are saved with `PCB_IO_KICAD_SEXPR().FootprintSave`; `pcbnew.FootprintSave` does not work standalone).
+Step 7: KiCad's text size is (width, height) while the decisions write [height, width] (the build converts; until
+step 7 every text was square). A footprint field's `SetTextAngleDegrees` is the absolute angle on the board.
+The readback's mask opening of a land is KiCad's own shape grown by the expansion (rounded corners on a
+rectangle), to be checked against the plotted Gerber in step 9.
 
 ## Inputs
 
@@ -541,6 +560,25 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   (B.Cu review); one-spoke joins (drawn as keep-outs, so KiCad reports no starved thermal); the minimum widths
   2 / 2.5 (fab capability).
 
+### Step 7 method (silkscreen and mask; user's choices 2026-11-23)
+
+- **Order**: register the F.Mask / B.Mask photos to the copper, a survey per side (mask expansion per land
+  type, via tenting, other openings, silk inventory, text and line sizes), then one drafter per side in parallel
+  (mask + silk of its side), independent reviewers, a report-only compare tool for the mask openings.
+- **Mask openings**: each land type's own expansion (measured), centred on the lands; the photo's mask-to-copper
+  offsets are the fab's misregistration (like the photo distortion in step 6). Via tenting and special openings
+  (H1, others) as the photo shows.
+- **Silkscreen text**: KiCad's stroke font; height, stroke width, position, rotation and mirroring measured from the
+  photo (the blobby ink is printing spread). The user's notes photos (F.Notes / B.Notes) help to read worn
+  designators (texts only; they sit a few pixels off).
+- **Designators**: the parts' own reference texts (`labels/<area>.yaml`), placed where the photo prints them;
+  parts with no printed designator: `hide: true`.
+- **Registration** (orchestrator, `frame.yaml` F.Mask / B.Mask): 2nd-order fields fitted on the vias seen on the
+  mask photos: drill holes (at the hole offset of that side's copper photo from step 4a) and via rings seen
+  through the mask, both kinds agree; F.Mask 70 vias (many holes plugged or ragged on 1Top), rms 0.42 (leave-one-out
+  0.45), largest correction (-1.9, +3.2) at the bottom-left; B.Mask 139 vias, rms 0.65 (leave-one-out 0.67). Check:
+  VL048's ring now measures 0.2 mil from its design position on F.Mask.
+
 ## Status
 
 | Step | State |
@@ -551,7 +589,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
-| 7. Silkscreen and mask | |
+| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask photos registered; tools (labels, via tenting, mask in readback / view); survey of both sides running |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
@@ -608,4 +646,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 6 done, 2026-11-23, checkpoint C4):** zones drawn and reviewed ("Step 6a/6b/6c results"). Next: step 7 (silkscreen and mask: F.Mask / B.Mask registration first, then mask openings and silk), discussed with the user first.
+**Resume here (step 7 in progress, 2026-11-23):** method chosen ("Step 7 method"), mask photos registered, tools ready; the two side surveys (`A/reviews/step7a_survey_{top,bottom}.md`) are next to process, then the mask / silk decisions, then one drafter per side.

@@ -31,7 +31,12 @@ FIELDS = {
     "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "note"}),
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                           "rot", "mirror", "justify", "note"}),
+    # where a part's designator (its KiCad reference text) is printed (step 7); hide: true = not printed
+    "label": ({"ref"}, {"at", "rot", "size", "thick", "hide", "justify", "layer", "mirror", "note"}),
 }
+LABEL_LAYERS = {"F.SilkS", "B.SilkS", "F.Fab", "B.Fab"}
+JUSTIFY = {"left", "center", "right"}
+TENT = {"both", "none", "front", "back"}
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
 PAD_SHAPES = {"rect", "roundrect", "chamfrect", "circle", "oval", "custom"}
 
@@ -54,6 +59,7 @@ class Design:
         self.graphics = self._multi("graphics", "graphic")
         self.joins = self._multi("joins", "join")
         self.rules = self._multi("rules", "rule")
+        self.labels = self._multi("labels", "label")
         # tracks: tracks/<layer>.yaml and/or tracks/<layer>/<area>.yaml; the layer comes from the file / folder name
         self.tracks = []
         tdir = self.dir / "tracks"
@@ -80,6 +86,8 @@ class Design:
         self._check_zones()
         self._check_joins()
         self._check_rules()
+        self._check_labels()
+        self._check_mask()
 
     # ---- loading -----------------------------------------------------------
     def _map(self, rel):
@@ -168,9 +176,9 @@ class Design:
                                  ("track", self.tracks, "id"), ("via", self.vias, "id"),
                                  ("zone", self.zones, "id"), ("graphic", self.graphics, "id"),
                                  ("join", self.joins, "id"), ("rule", self.rules, "id"),
-                                 ("net", self.nets, "net")):
+                                 ("net", self.nets, "net"), ("label", self.labels, "ref")):
             for e in items:
-                k = (kind if kind == "net" else "id", str(e.get(key)))
+                k = (kind if kind in ("net", "label") else "id", str(e.get(key)))
                 if k in seen:
                     self.problems.append(f"duplicate {key} {e.get(key)!r}: {seen[k]} and {e['_where']}")
                 seen[k] = e["_where"]
@@ -387,6 +395,38 @@ class Design:
                 self.problems.append(f"{where}: a spoke_w list (one width per spoke) only goes with join: spokes")
             if kind != "spokes" and j.get("spokes"):
                 self.problems.append(f"{where}: spokes are only used with join: spokes")
+
+    def _check_labels(self):
+        parts = {p["ref"]: p for p in self.parts}
+        for e in self.labels:
+            where = e["_where"]
+            p = parts.get(str(e.get("ref")))
+            if p is None:
+                self.problems.append(f"{where}: no part {e.get('ref')!r}")
+                continue
+            if e.get("hide"):
+                continue
+            for k in ("at", "size", "thick"):
+                if e.get(k) is None:
+                    self.problems.append(f"{where}: a printed designator needs {k} (or hide: true)")
+            if e.get("size") is not None and not (isinstance(e["size"], list) and len(e["size"]) == 2):
+                self.problems.append(f"{where}: size must be [height, width]")
+            if e.get("layer") is not None and e["layer"] not in LABEL_LAYERS:
+                self.problems.append(f"{where}: layer must be one of {', '.join(sorted(LABEL_LAYERS))}")
+            if e.get("justify", "center") not in JUSTIFY:
+                self.problems.append(f"{where}: justify must be left, center or right")
+        missing = sorted(set(parts) - {str(e.get("ref")) for e in self.labels})
+        if self.labels and missing:
+            self.info.append(f"{len(missing)} part(s) without a label entry (reference stays on the Fab layer): "
+                             + " ".join(missing))
+
+    def _check_mask(self):
+        for v in self.vias:
+            if v.get("tent") is not None and v["tent"] not in TENT:
+                self.problems.append(f"{v['_where']}: tent must be one of {', '.join(sorted(TENT))}")
+        bt = self.board.get("via_tent")
+        if bt is not None and bt not in TENT:
+            self.problems.append(f"board.yaml: via_tent must be one of {', '.join(sorted(TENT))}")
 
     def _check_rules(self):
         for r in self.rules:

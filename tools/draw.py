@@ -86,12 +86,17 @@ def main():
         if k == "text":
             sz = g.get("size", [40, 40])
             return [dict(out, text=str(g["text"]), at=conv(D.pt(g["at"], where)), size=[mm(sz[0]), mm(sz[1])],
-                         thick=mm(g.get("thick", 6)), rot=float(g.get("rot", 0)), mirror=bool(g.get("mirror")))]
+                         thick=mm(g.get("thick", 6)), rot=float(g.get("rot", 0)), mirror=bool(g.get("mirror")),
+                         justify=g.get("justify", "center"))]
         D.problems.append(f"{where}: unknown kind {k!r}")
         return []
 
     plan = {"board": {"copper_layers": int(BD.get("copper_layers", 6)), "thickness_mm": mm(BD["thickness"]),
-                      "origin_mm": P((0, 0)), "via_unconnected": BD.get("via_unconnected_layers")},
+                      "origin_mm": P((0, 0)), "via_unconnected": BD.get("via_unconnected_layers"),
+                      # solder mask (step 7): board defaults; None = not decided (KiCad's own default stays)
+                      "mask_expansion": mm(BD["mask_expansion"]) if BD.get("mask_expansion") is not None else None,
+                      "mask_min_web": mm(BD["mask_min_web"]) if BD.get("mask_min_web") is not None else None,
+                      "via_tent": BD.get("via_tent")},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]
@@ -176,7 +181,26 @@ def main():
         span = v.get("span", ["F.Cu", "B.Cu"])
         typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
         plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
-                             "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net")})
+                             "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net"),
+                             "tent": v.get("tent")})
+    # designators: the parts' reference texts (labels/*.yaml); parts without an entry keep it on the Fab layer
+    plan["labels"] = []
+    side_of = {str(pt["ref"]): pt.get("side") for pt in D.parts}
+    for e in D.labels:
+        ref = str(e["ref"])
+        if ref not in side_of:
+            continue
+        if e.get("hide"):
+            plan["labels"].append({"ref": ref, "hide": True})
+            continue
+        if e.get("at") is None or e.get("size") is None or e.get("thick") is None:
+            continue  # reported by decisions.py
+        layer = e.get("layer") or ("B.SilkS" if side_of[ref] == "bottom" else "F.SilkS")
+        sz = e["size"]
+        plan["labels"].append({"ref": ref, "hide": False, "layer": layer, "at": P(D.pt(e["at"], e["_where"])),
+                               "rot": float(e.get("rot", 0)), "size": [mm(sz[0]), mm(sz[1])],
+                               "thick": mm(e["thick"]), "justify": e.get("justify", "center"),
+                               "mirror": bool(e.get("mirror", layer.startswith("B.")))})
     for z in D.zones:
         layers = z.get("layers") or [z["layer"]]
         q = {"id": z["id"], "layers": layers, "pts": [P(v) for v in z["_pts"]],
@@ -216,7 +240,7 @@ def main():
     # report decision problems before building
     print(f"decision files: {len(D.parts)} parts, {len(D.footprints)} footprints, {len(D.nets)} nets, "
           f"{len(D.tracks)} tracks, {len(D.vias)} vias, {len(D.zones)} zones, {len(D.outline)} outline items, "
-          f"{len(D.graphics)} graphics")
+          f"{len(D.graphics)} graphics, {len(D.labels)} labels")
     for msg in D.problems:
         print("PROBLEM:", msg)
     for msg in D.info:
@@ -324,6 +348,55 @@ def compare(D, rb):
                 bad.append(f"zone {z['id']} on {ln}: net in board {it.get('net')!r}, decisions {z.get('net')!r}")
             if not z.get("keepout") and not it.get("filled"):
                 print(f"NOTE: zone {z['id']} on {ln} has no fill")
+    # labels (designators): layer, printed or not, position, angle, size, stroke
+    lab = {it["ref"]: it for it in rb["items"] if it["kind"] == "label"}
+    side_of = {str(pt["ref"]): pt.get("side") for pt in D.parts}
+    for e in D.labels:
+        ref = str(e["ref"])
+        it = lab.get(ref)
+        if ref not in side_of:
+            continue
+        if not it:
+            bad.append(f"label {ref}: no reference text in the board")
+            continue
+        printed = it["visible"] and it["layer"].endswith("SilkS")
+        if e.get("hide"):
+            if printed:
+                bad.append(f"label {ref}: hidden in decisions, printed on {it['layer']} in the board")
+            continue
+        if e.get("at") is None or e.get("size") is None or e.get("thick") is None:
+            continue
+        layer = e.get("layer") or ("B.SilkS" if side_of[ref] == "bottom" else "F.SilkS")
+        if it["layer"] != layer or not it["visible"]:
+            bad.append(f"label {ref}: on {it['layer']} (visible {it['visible']}) in the board, decisions {layer}")
+        at = D.pt(e["at"], e["_where"])
+        d = math.hypot(at[0] - it["at"][0], at[1] - it["at"][1])
+        worst = max(worst, d)
+        if d > tol:
+            bad.append(f"label {ref}: position differs by {d:.4f}")
+        da = (float(e.get("rot", 0)) - it["rot"] + 180) % 360 - 180
+        if abs(da) > 0.01:
+            bad.append(f"label {ref}: angle {it['rot']:g} in the board, decisions {float(e.get('rot', 0)):g}")
+        want = [D.L(e["size"][0]), D.L(e["size"][1]), D.L(e["thick"])]
+        have = [it["size"][0], it["size"][1], it["thick"]]
+        if max(abs(w - h) for w, h in zip(want, have)) > 1e-3:
+            bad.append(f"label {ref}: size / stroke {have} in the board, decisions {want}")
+        if bool(e.get("mirror", layer.startswith("B."))) != bool(it["mirror"]):
+            bad.append(f"label {ref}: mirrored {it['mirror']} in the board")
+    # via tenting: which mask layers have an opening over the via
+    tent_def = D.board.get("via_tent", "both")  # KiCad's default: tented on both sides
+    open_on = {"both": set(), "none": {"F.Mask", "B.Mask"}, "front": {"B.Mask"}, "back": {"F.Mask"}}
+    for v in D.vias:
+        it = vias.get(v["id"])
+        t = v.get("tent") or tent_def
+        if it is not None and t in open_on and set(it.get("mask", [])) != open_on[t]:
+            bad.append(f"via {v['id']}: mask openings on {sorted(it.get('mask', []))} in the board, decisions tent {t}")
+    # board graphics: every decided id is in the board
+    gids = {str(it.get("id", "")) for it in rb["items"] if it["kind"] in ("graphic", "edge")}
+    for g in list(D.graphics):
+        gid = str(g["id"])
+        if gid not in gids and not any(x.startswith(gid + "/") for x in gids):
+            bad.append(f"graphic {gid} missing in the board")
     n_rel = sum(1 for it in rb["items"] if it["kind"] == "zone" and str(it["id"]).startswith("relief "))
     if D.joins:
         print(f"joins: {len(D.joins)} entries; {n_rel} relief keep-out pieces drawn")

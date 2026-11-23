@@ -1,2 +1,5 @@
 - {id: S1, layer: F.SilkS, kind: text, text: "TEST", at: [150, 130], size: [30, 30], thick: 5}
 - {id: S2, layer: F.SilkS, kind: line, pts: [[120, 120], [190, 120]], w: 5}
+- {id: S3, layer: B.SilkS, kind: text, text: "BOT", at: [150, 160], size: [25, 20], thick: 4, mirror: true, justify: left, rot: 90}
+- {id: M1, layer: F.Mask, kind: poly, pts: [[120, 140], [140, 140], [140, 150], [120, 150]], fill: true}
+- {id: M2, layer: B.Mask, kind: circle, c: [130, 170], r: 6, fill: true}
