@@ -635,7 +635,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
-| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask registered; tools; both side surveys done, mask expansions / tenting / text classes decided ("Step 7a results"); one drafter per side drafting |
+| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask registered; tools; surveys, decisions ("Step 7a results"); both sides drafted (`dst` / `dsb`, commit d380db3); two independent reviews running |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
@@ -692,4 +692,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 7 in progress, 2026-11-23):** surveys processed and mask / silk classes decided ("Step 7a results"); two drafters (`dst` top, `dsb` bottom: `labels/{top,bottom}.yaml`, `graphics/{silk,mask}_{top,bottom}.yaml`, footprint marks) are drafting; next: verify their files, then one independent reviewer per side, then step 7 done (checkpoint C5).
+**Resume here (step 7 in progress, 2026-11-23):** both sides drafted (labels, board text, marks; all vias tented: the user's decision); reviews `A/reviews/step7_{top,bottom}_review1.md` running (reviewers `rst` / `rsb`); next: re-measure and adopt their findings, README "Step 7b/7c results", then step 7 done (checkpoint C5).
