@@ -1,5 +1,6 @@
 name: ARRAY0804_8P
 type: smd
+mask: 2   # step 7 (orchestrator): L2 x 2.07 (sd 0.09, n 8), L5 y 2.11 (sd 0.10, n 8) on F.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "2.0 x 1.0 mm 4-element array (BK2010 ferrite array L5 / L2): 8 lands 20 x 9 mil, 0.5 mm row pitch, 1.1 mm column pitch; 1-4 down the left column, 5-8 up the right"
 note: >-
   L5 lands (F.Cu, free sides): 19.6-20.0 x 8.8-9.2 mil; rows 115.44 / 135.25 / 155.06 / 174.8 -> pitch 19.79

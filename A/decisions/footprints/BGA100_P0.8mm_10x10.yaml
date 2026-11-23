@@ -1,5 +1,6 @@
 name: BGA100_P0.8mm_10x10
 type: smd
+mask: 2.57   # step 7 (orchestrator): own value: round openings d 18.84 = 0.48 mm (NXP's resist opening) on 13.71 lands, 2.57 sd 0.14 (n 90) on F.Mask
 description: "TFBGA100 (U2 LPC4330FET100): 10 x 10 balls, 0.8 mm pitch, round pads 0.35 mm; ball A1 top-left at rot 0, rows A..K (no I) downwards, columns 1..10 to the right"
 note: >-
   Pad centres: 73 of 100 fit a 0.8 mm grid with rms 0.33 mil (frame fit). Clean pads (no trace attached) fit

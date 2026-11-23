@@ -1,5 +1,6 @@
 name: TP_ROUND_19
 type: smd
+mask: 2   # step 7 (orchestrator): TP7 2.0 on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "round SMD test-point land, d 19 mil (TP7)"
 note: "TP7 (B.Cu) circle fit r 9.60 (rms 1.9 px), mask opening r 9.37 -> d 19"
 pads:

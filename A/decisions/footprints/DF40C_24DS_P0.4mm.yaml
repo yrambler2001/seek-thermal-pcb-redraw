@@ -1,5 +1,6 @@
 name: DF40C_24DS_P0.4mm
 type: smd
+mask: 2   # step 7 (orchestrator): J3 x 1.67 (sd 0.14) / y 1.98 on B.Mask; narrowest web 2.8 in the worn bottom band; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "Hirose DF40C(2.0)-24DS-0.4V receptacle (J3): 2 x 12 lands 8.2 x 28.4 mil at 0.4 mm, rows 116.4 mil apart; component view: odd pins 1..23 on the +y row from -x, even pins 2..24 on the -y row (pin 2 faces pin 1)"
 note: >-
   J3 (B.Cu / B.Mask): widths 7.7-8.5, lengths 27-30 (traces on the inner ends); x pitch 15.74 (0.4 mm); rows

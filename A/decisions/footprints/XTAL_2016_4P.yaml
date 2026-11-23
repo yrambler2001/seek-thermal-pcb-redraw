@@ -1,5 +1,6 @@
 name: XTAL_2016_4P
 type: smd
+mask: 2   # step 7 (orchestrator): X1 x 1.97 / y 1.86 (n 8) on F.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "2.0 x 1.6 mm 4-pad crystal land (X1 Murata XRCGB24M000F0L00R0); long pitch along x; pin 1 bottom-left, counter-clockwise"
 note: >-
   X1 lands (F.Cu / F.Mask agree): 26.2-26.6 x 27.9-28.7 mil; centre pitch 39.36 x 54.99 mil = 1.0 x 1.4 mm.

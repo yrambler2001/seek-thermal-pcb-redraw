@@ -14,7 +14,7 @@ import fa
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
     "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text"}),
-    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description"}),
+    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask"}),
     "pad": ({"num", "shape", "at", "size"}, {"rot", "r", "layers", "drill", "note", "mask", "paste",
                                              "zone", "pts", "plated", "sizes", "chamfer", "corners"}),
     "fpgraphic": ({"layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",

@@ -1,5 +1,6 @@
 name: J1_USER_2x5_P50
 type: smd
+mask: 2   # step 7 (orchestrator): J1 ovals x 2.01 (n 6) / y 2.15 (n 7) on F.Mask; J1.1 x 1.35 (n 1, doubtful); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "the user's own JTAG/USB pad layout: 2 x 5 SMD lands on a 50 x 50 mil grid; pin 1 rounded rectangle, others oval; numbered in pairs across (user, 2026-11-22)"
 note: >-
   Lands on F.Cu (full-width profiles beside / through the in-pad via holes, + pads tool for shape): ovals

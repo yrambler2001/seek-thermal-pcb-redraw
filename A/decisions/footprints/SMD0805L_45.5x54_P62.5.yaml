@@ -1,5 +1,6 @@
 name: SMD0805L_45.5x54_P62.5
 type: smd
+mask: 2   # step 7 (orchestrator): L8 x 1.54 / y 2.09 (n 2) on F.Mask (KiCad has one expansion per pad); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "0805 inductor land (L8 MLZ2012M2R2HT000): lands 45.5 (along) x 54 mil, 62.5 mil pitch; pad 1 at -x"
 note: "L8 lands (F.Cu): 53.4-54.3 x 45.3-45.6, centres (82.86, 604.23) / (82.16, 666.71): pitch 62.5, gap 17.0; mask the same within 1"
 pads:

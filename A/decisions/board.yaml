@@ -5,6 +5,11 @@ thickness: 1.2mm             # user
 outline_width: 2             # Edge.Cuts line width (drawing only)
 teardrops: true              # user
 via_unconnected_layers: remove_except_start_end   # orchestrator (step 5 pilot): the photos show only the plated barrel where a via joins nothing on an inner layer (step 4a, the readings' 'barrel only'); F.Cu / B.Cu rings on every via
+mask_expansion: 2             # step 7 (orchestrator): the board's class value; every land type also states its own
+                              #   (footprints/*.yaml mask:), so this applies to nothing else (vias are tented)
+mask_min_web: 0               # step 7: KiCad keeps every web as drawn (the original's narrowest webs 2.8-3.5)
+via_tent: both                # step 7 surveys: vias tented on both sides (rings show through the mask; silk printed
+                              #   over rings); the few open spots (VU064 / U2.E4 neck, VL066, VL067) are mask graphics
 rules:
   clearance: 5               # user approved 5 mil
   min_track: 3               # measured (step 5a width survey): thin class 3, wide 8.5; was 4 (hypothesis)

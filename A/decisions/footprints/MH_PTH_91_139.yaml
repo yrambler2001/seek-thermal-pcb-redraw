@@ -1,5 +1,6 @@
 name: MH_PTH_91_139
 type: tht
+mask: 2   # step 7 (orchestrator): H1 openings d 143-144 on the F.Cu pad 139 (F.Mask), d ~144.5 on the B.Cu pad 141 (B.Mask); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "plated mounting hole, finished hole 91 mil; round pads F.Cu 139, B.Cu 141, In1 104, In2 140, In3 139, none on In4"
 note: >-
   Hole: copper ring inner edge circle fits F.Cu d 91.0, B.Cu d 92.0 (reviewer: 90.3-91.3 on the outer surfaces;

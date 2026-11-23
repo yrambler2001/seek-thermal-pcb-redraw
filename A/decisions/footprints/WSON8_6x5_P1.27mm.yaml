@@ -1,5 +1,6 @@
 name: WSON8_6x5_P1.27mm
 type: smd
+mask: 2   # step 7 (orchestrator): U5 x 1.49 / y 1.91 (n 8) on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "WSON-8 6 x 5 mm (U5 W25Q32JVZPIQ) without a centre pad (the original routes traces under the part): 8 lands 33.5 x 17.5 mil, 1.27 mm pitch, columns 215.6 mil apart; component view: pin 1 top-left, 1-4 down the left, 5-8 up the right"
 note: >-
   U5 lands (B.Cu; mask the same within 1): 33.2-33.7 x 16.6-17.9; columns 285.25 / 500.85 (215.6 apart = 5.48 mm),

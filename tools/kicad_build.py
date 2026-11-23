@@ -163,6 +163,8 @@ for f in plan["footprints"]:
     fp.Reference().SetTextThickness(nm(0.05))
     fp.Value().SetLayer(p.F_Fab)
     fp.Value().SetVisible(False)
+    if f.get("mask") is not None:  # the land type's solder mask expansion (a pad's own `mask` overrides it)
+        fp.SetLocalSolderMaskMargin(nm(f["mask"]))
     for pd in f["pads"]:
         pad = p.PAD(fp)
         pad.SetNumber(str(pd["num"]))

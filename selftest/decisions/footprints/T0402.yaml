@@ -1,8 +1,9 @@
 name: T0402
 type: smd
+mask: 2.5                    # selftest: the land type's mask expansion (pad 1 overrides it)
 note: "self-test 2-pad footprint, pad 1 at -x"
 pads:
-  - {num: 1, shape: roundrect, at: [-20, 0], size: [20, 24], r: 3}
+  - {num: 1, shape: roundrect, at: [-20, 0], size: [20, 24], r: 3, mask: 1}
   - {num: 2, shape: rect, at: [20, 0], size: [20, 24]}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-35, -17], [35, 17]], w: 2}

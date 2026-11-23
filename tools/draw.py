@@ -171,7 +171,9 @@ def main():
                 pad_nets[n] = net
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
-                                   "pads": pads, "graphics": gr, "pad_nets": pad_nets})
+                                   "pads": pads, "graphics": gr, "pad_nets": pad_nets,
+                                   # the land type's mask expansion (pads may override it with their own `mask`)
+                                   "mask": mm(fp["mask"]) if fp.get("mask") is not None else None})
     for t in D.tracks:
         pts = t["_pts"]
         for i in range(len(pts) - 1):

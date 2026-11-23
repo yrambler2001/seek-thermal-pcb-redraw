@@ -1,5 +1,6 @@
 name: ARRAY4R_8P_P0.4mm
 type: smd
+mask: 2   # step 7 (orchestrator): R3 x 1.71 / y 1.63 (n 8) on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "4-element 0.4 mm pitch array (R3, 4 x 10k; Panasonic EXB-18V103JX, 1.4 x 0.6 mm): 8 lands 11 x 8.5 mil, columns 24 mil apart; component view: 1-4 down the left, 5-8 up the right"
 note: >-
   R3 lands (B.Cu; mask within 1): 10.4-12.5 x 7.4-10.4 (traces on some sides); columns 558.7 / 582.7; rows

@@ -1,5 +1,6 @@
 name: X2SON4_DQN_EP
 type: smd
+mask: 2   # step 7 (orchestrator): U1 corner lands ~2.1, diamond ~2.45 (one axis) on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "X2SON-4 DQN 1 x 1 mm (U1 LP5907SNX): 4 lands 12.5 x 17.5 mil, 0.65 mm pitch along x, rows 38.5 mil apart, centre thermal pad (5) = 22 mil square rotated 45 deg; component view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left (counter-clockwise; = the datasheet's top-view land pattern rotated 90 deg)"
 note: >-
   U1 (B.Cu): free lands a (527.67, 635.49) 12.7 x 17.8, b (527.82, 674.02) 12.65 x 17.4; right-hand lands merge with

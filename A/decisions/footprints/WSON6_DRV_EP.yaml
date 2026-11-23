@@ -1,5 +1,6 @@
 name: WSON6_DRV_EP
 type: smd
+mask: 2   # step 7 (orchestrator): U4 pins x 2.00 / y ~1.9 on B.Mask; the EP has its own 0 (pad 7); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "WSON-6 2 x 2 mm with exposed pad (U4 TPS62590DRV): pin rows horizontal, 0.65 mm pitch, rows 83 mil apart; lands 11.5 x 26.5; EP 56 x 31 (pad 7); component view: pin 1 bottom-left, counter-clockwise (1-3 along the bottom row, 4-6 back along the top)"
 note: >-
   U4 lands (B.Cu): widths 11.3-11.6, lengths 25.8-27.0 (traces on some ends); x centres 56.2 / 81.8 / 107.3 (pitch
@@ -12,7 +13,8 @@ pads:
   - {num: 4, shape: rect, at: ["0.65mm", -41.5], size: [11.5, 26.5]}
   - {num: 5, shape: rect, at: [0, -41.5], size: [11.5, 26.5]}
   - {num: 6, shape: rect, at: ["-0.65mm", -41.5], size: [11.5, 26.5]}
-  - {num: 7, shape: chamfrect, at: [0, 0], size: [54, 30], chamfer: 8, corners: [bl], note: "exposed pad; chamfer at the pin-1 corner (component-view bottom-left = top-left in the board's top view): step-3 review: tinned area 53.8 x 30.2, 45-deg edge x+y ~686.5, legs ~8; in a pour, so only the mask opening is visible (B.Mask sits 1-2.4 mil off B.Cu here) -> centred on the package"}
+  - {num: 7, shape: chamfrect, at: [0, 0], size: [54, 30], chamfer: 8, corners: [bl], mask: 0, note: "exposed pad; chamfer at the pin-1 corner (component-view bottom-left = top-left in the board's top view): step-3 review: tinned area 53.8 x 30.2, 45-deg edge x+y ~686.5, legs ~8; in a pour, so only the mask opening is visible (B.Mask sits 1-2.4 mil off B.Cu here) -> centred on the package"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-35, -56], [35, 56]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-1.0mm", "-1.0mm"], ["1.0mm", "1.0mm"]], w: 2}
+# step 7: pads 7 mask 0: U4 EP: opening 53.6 x 28.9 = the pad itself (expansion ~0) with the pin-1 chamfer (legs ~8.8) on B.Mask

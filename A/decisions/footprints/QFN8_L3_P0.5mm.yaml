@@ -1,5 +1,6 @@
 name: QFN8_L3_P0.5mm
 type: smd
+mask: 2   # step 7 (orchestrator): L3 ~1.65 (1.22-2.27, n 8) on F.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "L3 (ECMF02-4CMX8, uQFN-8 2.5 x 1.2 mm) 8 lands 8 x 23.6 mil (0.2 x 0.6 mm) at 0.5 mm, inner edges 17.6 apart; the 4 corner lands carry a 3 x 5 mil foot outward at their inner end (L-shape, as ST's Fig. 21 but smaller); pin 1 bottom-left, counter-clockwise (1-4 bottom row left to right, 5-8 top row right to left)"
 note: >-
   Step-3 review (A/reviews/step3_top_lower_review1.md) + my re-measurement on F.Cu: inner ends at y 459.2-460.8 (top

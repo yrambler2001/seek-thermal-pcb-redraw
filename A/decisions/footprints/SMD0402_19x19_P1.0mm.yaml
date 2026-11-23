@@ -1,5 +1,6 @@
 name: SMD0402_19x19_P1.0mm
 type: smd
+mask: 2   # step 7 (orchestrator): 0402 1.95 (n 26) on F.Mask, 2.15 (sd 0.39, n 50) on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "0402 two-terminal land (C, R, L): 19 x 19 mil lands, 1.0 mm centre pitch; pad 1 at -x"
 note: >-
   Free lands measured (rect --hint, median of 9 profiles per side): top C21-left 18.8 x 18.8, C20-right
