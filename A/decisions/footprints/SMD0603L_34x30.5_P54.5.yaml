@@ -5,6 +5,7 @@ description: "0603-like two-terminal land (L1, L4): lands 30.5 (along the part) 
 note: >-
   L1 / L4 lands (F.Cu; mask the same within 1): 33.9-34.6 across x 30.1-30.9 along; pitches 54.3 (L1), 54.8 (L4);
   gaps 24.2 / 24.5. The user's open question: which part sits on these 0603-like lands (list says 0402 ferrite).
+model: {file: "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 0.75], source: "KiCad 10 library (Inductor_SMD), height scaled to TDK's data", note: "L1 / L4 TDK MPZ1608S121ATAH0 chip bead: L 1.60 +-0.15, W 0.80 +-0.15, T 0.60 +-0.15 mm (TDK product page, 2026-11-23). KiCad's L_0603_1608Metric is 1.6 x 0.8 mm but 0.8 mm high (33 % taller): the manufacturer's model would be the choice, but TDK's product page offers no 3D model, so KiCad's model is used with its height scaled 0.75 (-> 0.600 mm). Pad 1 at -x, centred, as KiCad's 0603 footprint: no offset / rotation. Checked in private build m3: kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/A/views/m3): body 1.600 x 0.800 x 0.600 mm centred on L1 and L4, its terminals (0.5-0.8 mm from the centre) on the inner parts of the larger lands (12-42.5 mil from the centre)."}
 pads:
   - {num: 1, shape: rect, at: [-27.25, 0], size: [30.5, 34]}
   - {num: 2, shape: rect, at: [27.25, 0], size: [30.5, 34]}

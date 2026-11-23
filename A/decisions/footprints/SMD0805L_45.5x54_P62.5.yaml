@@ -3,6 +3,7 @@ type: smd
 mask: 2   # step 7 (orchestrator): L8 x 1.54 / y 2.09 (n 2) on F.Mask (KiCad has one expansion per pad); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
 description: "0805 inductor land (L8 MLZ2012M2R2HT000): lands 45.5 (along) x 54 mil, 62.5 mil pitch; pad 1 at -x"
 note: "L8 lands (F.Cu): 53.4-54.3 x 45.3-45.6, centres (82.86, 604.23) / (82.16, 666.71): pitch 62.5, gap 17.0; mask the same within 1"
+model: {file: "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Inductor_SMD)", note: "L8 TDK MLZ2012M2R2HT000: 2.00 x 1.25 x 1.25 mm (MLZ2012 catalog p.1: the 2.2 uH part has t = 1.25; p.11 shape and dimensions). KiCad's L_0805_2012Metric is 2.0 x 1.25 x 1.25 mm: exact. Pad 1 at -x, centred, as KiCad's footprint: no offset / rotation. Checked in private build m3: kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/A/views/m3): body 2.000 x 1.250 x 1.250 mm centred, terminals on both lands."}
 pads:
   - {num: 1, shape: rect, at: [-31.25, 0], size: [45.5, 54]}
   - {num: 2, shape: rect, at: [31.25, 0], size: [45.5, 54]}

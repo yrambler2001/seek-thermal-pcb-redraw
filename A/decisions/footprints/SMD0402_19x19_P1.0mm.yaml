@@ -7,6 +7,7 @@ note: >-
   18.5 x 19.1 (F.Cu; mask openings equal within 0.3 -> mask expansion ~0); bottom C3 pair 19.4 x 19.5 /
   19.2 x 19.4, R8 / C25 / R9 19.3-19.6 wide (B.Cu). Centre pitch of pairs 38.5-39.5, mean 39.3 -> 1.0 mm
   (39.37). Lands inside pours or with via necks use this size (user's rule: same type where free).
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Capacitor_SMD)", note: "the capacitors on this land type (19 of its 32 parts: C1 C2 C3 C6 C8 C9 C10 C12 C13 C14 C19 C20 C21 C22 C23 C24 C25 C26 C27): 0402 / 1005-metric MLCC 1.0 x 0.5 mm, 0.5 mm thick (C2 / C14 Murata GRM155...: size code 15 = 1.0 x 0.5 mm, thickness code 5 = 0.5 mm; the others have no MPN: the standard 0402 MLCC). KiCad's C_0402_1005Metric is 1.0 x 0.5 x 0.5 mm: exact. The 10 resistors and the 3 inductors / beads have their own model in parts.yaml. KiCad's 0402 footprint has pad 1 at -x and the body centred on the origin, as ours: no offset / rotation. Checked in private build m3: kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/A/views/m3): every capacitor's body 1.000 x 0.500 x 0.500 mm centred on its footprint (within 0.01 mil), terminals on both lands, seated on the board surface (top and bottom parts)."}
 pads:
   - {num: 1, shape: rect, at: ["-0.5mm", 0], size: [19, 19]}
   - {num: 2, shape: rect, at: ["0.5mm", 0], size: [19, 19]}

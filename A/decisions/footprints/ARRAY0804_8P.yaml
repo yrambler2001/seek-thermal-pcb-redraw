@@ -5,6 +5,7 @@ description: "2.0 x 1.0 mm 4-element array (BK2010 ferrite array L5 / L2): 8 lan
 note: >-
   L5 lands (F.Cu, free sides): 19.6-20.0 x 8.8-9.2 mil; rows 115.44 / 135.25 / 155.06 / 174.8 -> pitch 19.79
   (0.5 mm); columns 546.85 / 590.2 -> pitch 43.35 (1.1 mm = 43.31). Line pairs 1-8, 2-7, 3-6, 4-5.
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Concave_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Resistor_SMD), closest model", note: "L5 / L2 Taiyo Yuden BK20104M121-T, BK Array 0804 / 2010: L 2.0 +-0.15, W 1.0 +-0.15, T 0.45 +-0.05 mm, pitch 0.5 (spec sheet p.1). KiCad has no ferrite-array model and Taiyo Yuden offers none (its product page has the dimension drawing, S-parameters and SPICE models only). KiCad's closest: R_Array_Concave_4x0402, a 4 x 0402 array 1.0 x 2.0 x 0.45 mm at 0.5 mm pitch: the same body size, height and pitch (the terminal shape could not be compared: Taiyo Yuden's drawing is an image). Pins 1-4 down the left, 5-8 up the right, as ours: no offset / rotation (the model is symmetric). Checked in private build m3: kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/A/views/m3): body 1.000 x 2.000 x 0.450 mm centred on L5 (rot 0) and L2 (rot 90), its 8 terminals on the 8 lands."}
 pads:
   - {num: 1, shape: rect, at: ["-0.55mm", "-0.75mm"], size: [20, 9]}
   - {num: 2, shape: rect, at: ["-0.55mm", "-0.25mm"], size: [20, 9]}
