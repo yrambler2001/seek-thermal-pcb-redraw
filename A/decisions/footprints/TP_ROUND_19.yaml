@@ -4,6 +4,6 @@ mask: 2   # step 7 (orchestrator): TP7 2.0 on B.Mask; class value 2.0 (step 7: o
 description: "round SMD test-point land, d 19 mil (TP7)"
 note: "TP7 (B.Cu) circle fit r 9.60 (rms 1.9 px), mask opening r 9.37 -> d 19"
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 19}
+  - {num: 1, shape: circle, at: [0, 0], size: 19, layers: [F.Cu, F.Mask], note: "step 8 (the user, 2026-11-23): no solder paste: a test contact, not soldered (as J1); KiCad flips the layers with the bottom part; the 3D view shows it in the copper finish (gold)"}
 graphics:
   - {layer: F.CrtYd, kind: circle, c: [0, 0], r: 11, w: 2}
