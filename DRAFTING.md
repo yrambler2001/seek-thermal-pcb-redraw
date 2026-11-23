@@ -171,7 +171,9 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   a track whose end names a pad or via of another net.
 - **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's
   axis passes within ~1 mil of that centre (the last segment then aims at the centre; the measured axis is not
-  followed for that last bit). Otherwise it ends inside the land on the trace's axis, at the axis point nearest
+  followed for that last bit). But never shift a run longer than ~10 mil by more than ~0.5 mil to make it pass
+  through a centre: keep the run on its measured axis and join the centre with a short stub inside the land
+  (orchestrator, after the F.Cu reviews). Otherwise it ends inside the land on the trace's axis, at the axis point nearest
   the centre. **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
   (the via has a pad there only because a track joins it): the end must lie within drill / 2 + w / 2 (= 4.6 mil
   for a thin track) of the via centre. If the axis passes farther off, add a short last segment, inside the

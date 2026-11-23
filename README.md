@@ -370,6 +370,29 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Result: `trackcheck` In3 16 of 16 traced groups joined, 0 extra joins, 0 loose; DRC 6 clearance errors (the 5
   known tight spots + T3007 SPIFI_MOSI vs VU028 4.95 mil, photo gap ~4.7: faithful, for step 8), 0 dangling tracks.
 
+### Step 5 results: F.Cu (2026-11-23)
+
+- Five area drafters in parallel (user's choice), each owning an explicit list of reading groups (ownership = the
+  area holding most of the group's pads / vias): `A/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 28 entries),
+  `bga_e.yaml` (fbe, 29), `nw.yaml` (fnw, 25 + 4), `e.yaml` (fe, 12 + 2), `s.yaml` (fs, 29). Own widths: VIN
+  F10 L1.2-VL068 6.4, BUCK_SW F25 strip 6.9 (raw means + 0.5). BGA dogbones: thin + teardrops, wide where they read
+  ~8.5; very short pad-to-via links classed by their narrowest reading (DRAFTING.md).
+- Five independent area reviews (`A/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~1600 cuts in
+  all): no missing or extra trace anywhere, every width class right. Adopted after re-measuring:
+  - e W1 / W2 and nw D1: six GND pad-to-via links inside pour groups F01 / F02 (C9.2-VU070, C10.2-VU077,
+    VU012-C8.1, VU020-C6.1, VU031-C26.1, VU048-C27.1) are solid 13-14.5 raw links on the photo, not only pour
+    spokes: added as wide tracks TFR013-014, TFN026-029 (orchestrator entries).
+  - bga_w W1: TFS015's D3 diagonal moved onto the measured axis (was ~0.8-1 mil off to pass the ball centre), with a
+    1-mil stub inside the land; DRAFTING.md now says never to shift a run > ~10 mil by more than ~0.5 to hit a centre.
+  - s W1: the USB pair's jogs into J2.2 / J2.3 start at y 561.0 (photo ~560; were 563.7, up to 1.8 mil off).
+  - Not adopted (zoom-only, 0.52-0.63 mil, at the noise limit): bga_e W1-W4, s W2 / W3. Doubtful and ok notes kept
+    in the reviews (pour shapes for the zones step; photo tilt of the long top run).
+- Result: readback 0 differences; trackcheck F.Cu 106 groups joined, 5 open = pours (F01 F02 F03 F05 F15), 0 extra
+  joins, 0 loose; In3 unchanged (16 joined). DRC 10 clearance errors at 8 spots, all photo-true tight spots of the
+  original (reviewers measured): the 5 known + T3007 / VU028 (In3) + F70 / F71 J3_8 / J3_6 4.76 (photo ~4.73
+  design) + F40 USB0_DM vs U2.D1 4.70 (photo ~4.44 design; vs E1 photo ~4.1). VL014 / L3.7 4.35 comes from the drawn
+  land's square corner (photo 6.5 design toward the corner): rounding the L3 land corners is for step 8.
+
 ## Status
 
 | Step | State |
@@ -378,7 +401,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3 done** (pilot, reviewed); F.Cu drafted (5 areas), in review |
+| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3, F.Cu done** (reviewed); B.Cu, In2 next |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -437,4 +460,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5, 2026-11-23):** In3 done. F.Cu drafted (commit 86c02f1: 5 area files `A/decisions/tracks/F.Cu/{bga_w,bga_e,nw,e,s}.yaml`, 123 entries; trackcheck 106 joined, 5 open = pours; DRC 9 clearance = 6 known + F70/F71 4.76 + F40 vs U2.D1 4.70). Running: 5 area reviewers rfw / rfe / rfn / rfr / rfs -> `A/reviews/step5_F.Cu_<area>_review1.md`; then verify findings, adopt, commit, checkpoint C3 (F.Cu).
+**Resume here (step 5, 2026-11-23, checkpoint C3 for F.Cu):** In3 and F.Cu done and reviewed ("Step 5 results: F.Cu"). Next: B.Cu (68 groups) and In2 (19), discussed with the user; same flow (area drafters with group lists, private builds, orchestrator checks, area reviewers, adopt shifts >= ~0.7 mil and misreads only).
