@@ -145,7 +145,8 @@ def main():
     org = [D.L(v) for v in BD["kicad_origin"]]
     oat = [D.L(v) for v in F["origin"]["at"]]
     aux = ((org[0] + oat[0]) * mpu, (org[1] + oat[1]) * mpu)
-    newest = max(p.stat().st_mtime for p in (b.dir / "decisions").rglob("*.yaml") if p.name != "fab.yaml")
+    ddir = b.dir / "decisions"
+    base_files = [q for q in ddir.rglob("*.yaml") if q.name != "fab.yaml" and "variants" not in q.relative_to(ddir).parts]
     sets = [s for s in F["sets"] if not a.set or s["name"] == a.set]
     if not sets:
         fa.die(f"no set {a.set!r} in fab.yaml")
@@ -157,6 +158,7 @@ def main():
         src = fa.ROOT / "out" / (f"{B}-{var}" if var else B)
         plan_p = fa.work_dir(B) / ("variants/" + var if var else "") / "plan.json"
         pcb = src / f"{B}.kicad_pcb"
+        newest = max(q.stat().st_mtime for q in base_files + ([ddir / "variants" / f"{var}.yaml"] if var else []))
         if not pcb.exists() or pcb.stat().st_mtime < newest:
             fa.die(f"{pcb} is missing or older than the decision files: run draw.py {B}"
                    f"{' --variant ' + var if var else ''} --drc first")

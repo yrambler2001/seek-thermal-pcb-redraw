@@ -109,7 +109,7 @@ def main():
                       # solder mask (step 7): board defaults; None = not decided (KiCad's own default stays)
                       "mask_expansion": mm(BD["mask_expansion"]) if BD.get("mask_expansion") is not None else None,
                       "mask_min_web": mm(BD["mask_min_web"]) if BD.get("mask_min_web") is not None else None,
-                      "via_tent": BD.get("via_tent")},
+                      "via_tent": BD.get("via_tent"), "teardrops": teardrop_plan(BD.get("teardrops"), mm)},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]
@@ -187,6 +187,9 @@ def main():
                                    "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
                                    "lib_name": (f'{pt["fp"]}__{Path(str(pt["model"]["file"])).stem}'
                                                 if isinstance(pt.get("model"), dict) and pt["model"].get("file") else None),
+                                   # the land type's own teardrops (false: none; a mapping: one class for its pads)
+                                   "teardrops": (False if fp.get("teardrops") is False else
+                                                 teardrop_class(fp.get("teardrops"), mm) if fp.get("teardrops") else None),
                                    # the land type's mask expansion (pads may override it with their own `mask`)
                                    "mask": mm(fp["mask"]) if fp.get("mask") is not None else None})
     for t in D.tracks:
@@ -300,6 +303,10 @@ def main():
         n = fills_into_readback(pcb, work / "idmap.json", work / "readback.json", P((0, 0)), mpu)
         if D.zones:
             print(f"zone fills: kicad-cli refilled and saved the board; {n} fill pieces read back")
+        rb_ = json.loads((work / "readback.json").read_text(encoding="utf-8"))
+        ntd = sum(len(it["filled"]) for it in rb_["items"] if it["kind"] == "zone" and it.get("id") == "teardrop")
+        if plan["board"]["teardrops"] or ntd:
+            print(f"teardrops: {ntd} teardrop fill pieces (kicad-cli, from the pads' / vias' teardrop settings)")
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
     if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
         got = read_stackup(pcb)
@@ -544,6 +551,8 @@ def write_project(path, BD, mm):
             "teardrop_options": [{"td_onpthpad": bool(BD.get("teardrops")), "td_onsmdpad": bool(BD.get("teardrops")),
                                   "td_onvia": bool(BD.get("teardrops")), "td_ontrackend": False,
                                   "td_onroundshapesonly": False}],
+            # the same sizes for KiCad's own teardrop tool (the build sets them on every pad / via)
+            "teardrop_parameters": teardrop_project(teardrop_plan(BD.get("teardrops"), mm)),
         }},
         "meta": {"filename": path.name, "version": 1},
         "net_settings": {"classes": [{
@@ -616,6 +625,40 @@ def read_stackup(pcb):
             items.append((lm.group(1), float(t.group(1))))
     f = re.search(r'\(copper_finish "([^"]*)"\)', m.group(1))
     return {"items": items, "finish": f.group(1) if f else None}
+
+
+TD_DEFAULT = {"length_ratio": 0.5, "width_ratio": 1.0, "max_length": "1mm", "max_width": "2mm", "curved": False,
+              "filter_ratio": 0.9, "two_segments": True, "prefer_zone": True}  # KiCad 10's own defaults
+
+
+def teardrop_class(c, mm):
+    """One teardrop class (board.yaml / footprint `teardrops`) -> plan values (mm); KiCad's defaults fill gaps."""
+    c = dict(TD_DEFAULT, **{k: v for k, v in (c or {}).items() if k != "note"})
+    return {"length_ratio": float(c["length_ratio"]), "width_ratio": float(c["width_ratio"]),
+            "max_length": mm(c["max_length"]), "max_width": mm(c["max_width"]), "curved": bool(c["curved"]),
+            "filter_ratio": float(c["filter_ratio"]), "two_segments": bool(c["two_segments"]),
+            "prefer_zone": bool(c["prefer_zone"])}
+
+
+def teardrop_plan(td, mm):
+    """board.yaml `teardrops` -> {via, round, rect}: a class each (None = no teardrops there), or None."""
+    if not td:
+        return None
+    if td is True:
+        return {k: teardrop_class({}, mm) for k in ("via", "round", "rect")}
+    return {k: (None if td.get(k) is False else teardrop_class(td.get(k), mm)) for k in ("via", "round", "rect")}
+
+
+def teardrop_project(tp):
+    out = []
+    for name, k in (("td_round_shape", "round"), ("td_rect_shape", "rect"), ("td_track_end", None)):
+        c = (tp or {}).get(k) or teardrop_class({}, lambda v: float(str(v)[:-2]) if str(v).endswith("mm") else v)
+        out.append({"td_allow_use_two_tracks": c["two_segments"], "td_curve_segcount": 1 if c["curved"] else 0,
+                    "td_height_ratio": c["width_ratio"], "td_length_ratio": c["length_ratio"],
+                    "td_maxheight": c["max_width"], "td_maxlen": c["max_length"],
+                    "td_on_pad_in_zone": not c["prefer_zone"], "td_target_name": name,
+                    "td_width_to_size_filter_ratio": c["filter_ratio"]})
+    return out
 
 
 def write_exclusions(pro_path, pcb, excl):
@@ -707,6 +750,9 @@ def fills_into_readback(pcb, idmap_path, rb_path, org_mm, mpu):
             continue
         uid = next((x[1] for x in node if isinstance(x, list) and x and x[0] == "uuid"), None)
         zid = idmap.get(uid, "")
+        if any(isinstance(x, list) and x and x[0] == "attr" and any(isinstance(y, list) and y and y[0] == "teardrop"
+                                                                     for y in x) for x in node):
+            zid = "teardrop"  # made by kicad-cli's fill from the pads' / vias' teardrop settings (board.yaml)
         for x in node:
             if isinstance(x, list) and x and x[0] == "filled_polygon":
                 ln = next(y[1] for y in x if isinstance(y, list) and y[0] == "layer")
@@ -715,10 +761,16 @@ def fills_into_readback(pcb, idmap_path, rb_path, org_mm, mpu):
                         for q in pts[1:] if isinstance(q, list) and q[0] == "xy"]
                 fills.setdefault((zid, ln), []).append(poly)
     n = 0
+    rb["items"] = [it for it in rb["items"] if not (it["kind"] == "zone" and it.get("id") == "teardrop")]
     for it in rb["items"]:
         if it["kind"] == "zone" and not it.get("rule_area"):
             it["filled"] = fills.get((it["id"], it["layer"]), [])
             n += len(it["filled"])
+    for (zid, ln), pls in fills.items():  # teardrops: one readback zone per layer holding all their fill pieces
+        if zid == "teardrop":
+            rb["items"].append({"kind": "zone", "id": "teardrop", "layer": ln, "net": None, "filled": pls,
+                                "outline": [], "teardrop": True})
+            n += len(pls)
     tmp = Path(str(rb_path) + ".tmp")  # whole file, then rename (other agents may be reading it)
     tmp.write_text(json.dumps(rb), encoding="utf-8")
     tmp.replace(rb_path)

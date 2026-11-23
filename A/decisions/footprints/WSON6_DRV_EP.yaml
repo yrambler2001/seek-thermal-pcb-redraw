@@ -1,6 +1,7 @@
 name: WSON6_DRV_EP
 type: smd
 mask: 2   # step 7 (orchestrator): U4 pins x 2.00 / y ~1.9 on B.Mask; the EP has its own 0 (pad 7); class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
+teardrops: {length_ratio: 0.3, width_ratio: 1.0, curved: false, note: "step 9 (drafter td): U4 lands carry 6.6-8.5 tracks (5 of 6 junctions): U4.1 (8.5) 11.1 / 9.7 / 8.7 / 7.9 wide at 0.5 / 1 / 2 / 3 mil from the land edge, U4.5 (6.6) 11.5 / 10.7 / 9.5 / 8.0. Drawn (11.5 wide = the land, 3.45 long, straight: curved fits worse, rms 1.06-1.37): 11.0 / 10.4 / 9.3 / 8.1, rms 0.78; U4.2 (3-mil track) gets the same and is ~5 too wide at the land"}
 description: "WSON-6 2 x 2 mm with exposed pad (U4 TPS62590DRV): pin rows horizontal, 0.65 mm pitch, rows 83 mil apart; lands 11.5 x 26.5; EP 56 x 31 (pad 7); component view: pin 1 bottom-left, counter-clockwise (1-3 along the bottom row, 4-6 back along the top)"
 note: >-
   U4 lands (B.Cu): widths 11.3-11.6, lengths 25.8-27.0 (traces on some ends); x centres 56.2 / 81.8 / 107.3 (pitch

@@ -85,6 +85,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
   (Board Setup > Physical Stackup; the Gerber job file takes it from there) and checked after KiCad's save;
   `rules.min_connection` (KiCad's minimum copper connection width, DRC only).
+  `teardrops`: `true` (KiCad's default sizes) or `{via, round (circle / oval pads), rect (other pads), note}`, each
+  `{length_ratio, width_ratio, max_length, max_width, curved, filter_ratio, two_segments, prefer_zone, note}` or
+  `false`: set on every via / pad by the build; kicad-cli's zone fill then makes KiCad's teardrop zones (read back
+  as zone `teardrop`). A footprint's own `teardrops` (`false` or one class) overrides the class for its pads.
 - **outline.yaml**: `{id, kind: line, pts: [[x,y],...]}` (polyline), `{id, kind: arc, c: [x,y], r, a0, a1}`,
   `{id, kind: circle, c, r}`; optional `w`, `note`.
 - **footprints/NAME.yaml**: `name`, `type` (smd | tht | other), `pads`: `{num, shape (rect | roundrect | circle |
@@ -884,6 +888,40 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - **Check** (user: independent render + agents): `gerbcheck.py` (gerbonara) fab files vs design and vs photos;
   three independent reviewers (outer copper, inner copper, mask / silk) on the Gerber-vs-photo differences.
 
+### Step 9 results (2026-11-23)
+
+- **Independent Gerber check** (`gerbcheck.py`, gerbonara): the fab files of both sets equal their designs on all
+  six copper layers, both masks and silks, the outline, the 152 drill hits and the paste (no difference beyond
+  edge pixels). It found one KiCad problem: **H1's mask openings were plotted without their margin** (KiCad 10
+  ignores the mask margin of a custom-padstack pad when plotting; tested on a one-pad board): the decided
+  openings (d 143 / 145) are now drawn as mask shapes in H1's footprint; C13's designator grazes that opening by
+  0.4 mil (`silk_C13_H1`, a documented silk exception).
+- **Three independent reviews of the fab files against the photos** (`A/reviews/step9_gerber_g9o.md` outer copper,
+  `..._g9i.md` inner copper, `..._g9m.md` mask / silk / outline / drill map):
+  - copper: no real finding on any layer; one doubtful In2 track (J3_1 at (621.3, 530.5), 2.0-2.9 on the photo,
+    kept at 3 = the fab minimum); the pour edges at the top / bottom board edges sit 2-3.5 mil off the original's
+    on every layer (the one symmetric setback the user chose in step 8d; the vias match, no layer shift).
+  - **the board had no teardrops**, although the user decided them at the start (the track drafters left the
+    flares to KiCad): the build never enabled them on the pads / vias. Now it does (`board.yaml teardrops`), and
+    kicad-cli's fill makes them. Drafter `td` measured the original's flares at 156 junctions (vias, U2's balls,
+    rect lands; F.Cu, B.Cu, In2, In3) and fitted KiCad's settings over ~100 private builds
+    (`A/reviews/step9_teardrops.md`): via 0.45 / 0.7 curved (11.55 wide at the ring, 7.4 long), round 0.4 / 0.95
+    curved, rect max 8 wide / 4 long curved, own classes for the 0402 lands (0.3 / 1.0), U4 (straight), L1 / L4,
+    L8; rms drawn - photo 0.5-0.9 mil per group (KiCad's defaults: 3-8 too large). Known compromise: 14 thin-track
+    0402 junctions get the 0402 class's larger flare (5-8 mil wider near the land; 31 of 47 0402 junctions carry
+    wide tracks). 450 teardrops; the photo comparison's MISSING copper fell from 158 / 65 / 45 blobs (F.Cu / In3 /
+    B.Cu) to 74 / 43 / 20.
+  - mask: **U1's diamond opening** was 2 mil too large (webs 1.47 against the original's 3.3-3.7, re-measured with
+    HSV profiles): pad 5 `mask: 0`, web 3.5 mil. Doubtful, kept: U2 E5-E4's VDD strap looks bare on the photo (lost
+    mask or solder from removing U2; the identical strap next to it is covered). Silk: all 48 designators within 2
+    mil of the print; outline and drill map as decided.
+- **JLCPCB set**: the teardrops made one pad-to-pour joint visible to the 0.09 mm connection check (U1.4 / ZB10,
+  0.0846 mm, the original's 1 x 3.3-mil overlap): a documented variant rule `jlc_U1_4_neck`.
+- **Final state**: faithful build DRC 0 (2 decided exclusions), JLCPCB build DRC 0 against JLCPCB's rules, readback
+  0 differences, self-test 0; fab outputs in `out/A/fab/faithful/` (ENIG, HASL_SnPb, HASL_leadfree) and
+  `out/A/fab/jlcpcb/` (ENIG), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
+  assembly files and STEP per set.
+
 ## Status
 
 | Step | State |
@@ -895,8 +933,8 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
 | 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
-| 8. DRC to zero, then the user's review in KiCad | **DRC at zero (C6)**: lands re-measured and reviewed (8a), silk text rule, silk / via / tight-spot exceptions as decided by the user, 9 clearance spots moved <= 0.72 mil (8c); 0 violations, 0 unconnected; **the user's KiCad review pending** ("Your review in KiCad") |
-| 9. Gerbers and drill files | |
+| 8. DRC to zero, then the user's review in KiCad | **done**: lands re-measured and reviewed (8a), silk text rule, silk / via / tight-spot exceptions as decided by the user, 9 clearance spots moved <= 0.72 mil (8c); 0 violations, 0 unconnected; the user's first KiCad findings done (8d) |
+| 9. Gerbers and drill files | **done (C7)**: two sets (faithful in 3 finishes, JLCPCB-adapted in ENIG), all outputs; stack-up; independent Gerber check (gerbonara) = design; 3 reviews vs photos; fixes: H1 / U1 mask openings, teardrops (fitted to the original's flares) |
 
 ## Compaction checkpoints (user, 2026-11-22)
 
@@ -951,4 +989,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 8, 2026-11-23, after the user's first KiCad findings; checkpoint C6 again):** DRC 0, everything committed; the user's findings done ("Step 8d": silk marks, F.Silk photo, presets, symmetric zone outlines, 3D models for 46 parts, J1 / TP7 without paste). Next: any further findings from the user's KiCad review (KiCad closed during rebuilds), then step 9 (Gerbers / drill files), discussed with the user first: fab capability (3-mil lines, 4.25-mil exception gaps, 6.3-mil via holes, silk 0.09 mm), finish, stackup, output set, a Gerber-vs-photo check; never plot the User photo layers. Then board D.
+**Resume here (step 9 done, 2026-11-23; checkpoint C7):** everything committed; board A complete: fab outputs in `out/A/fab/` (rebuild: `draw.py A --drc`, `draw.py A --variant jlcpcb --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb`; KiCad closed during rebuilds). Next: the user's look at the teardrops / fab files in KiCad if wanted, then board D (discuss first: reuse the method and tools, its own photos / frame / decisions).

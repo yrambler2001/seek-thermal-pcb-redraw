@@ -14,7 +14,7 @@ import fa
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
     "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text", "model"}),
-    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model"}),
+    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model", "teardrops"}),
     # the footprint's 3D model (3D view only): KiCad's library ("${KICAD10_3DMODEL_DIR}/...") or models/<file>
     # (the board folder's models/, a manufacturer's model); offset in board units (or "0.1mm"), rotate in degrees
     "model": ({"file"}, {"offset", "rotate", "scale", "source", "note"}),
@@ -51,6 +51,10 @@ EXCLUDABLE = {"via_dangling"}  # checks whose marker the build can name (one via
 FINISHES = {"ENIG": "ENIG", "HASL_SnPb": "HAL SnPb", "HASL_leadfree": "HAL lead-free", "OSP": "OSP",
             "ImAg": "Immersion silver", "ImSn": "Immersion tin", "hard_gold": "Hard gold", "none": "None"}
 STACK_FIELDS = {"layer", "dielectric", "thickness", "color", "material", "er", "loss", "note"}
+# teardrops (board.yaml `teardrops`: true, or {via, round, rect} classes; a footprint's `teardrops`: false or one class)
+TD_FIELDS = {"length_ratio", "width_ratio", "max_length", "max_width", "curved", "filter_ratio", "two_segments",
+             "prefer_zone", "note"}
+TD_CLASSES = {"via", "round", "rect", "note"}
 
 
 class Design:
@@ -112,6 +116,7 @@ class Design:
         self._check_mask()
         self._check_exclusions()
         self._check_stackup()
+        self._check_teardrops()
 
     # ---- loading -----------------------------------------------------------
     def _map(self, rel):
@@ -487,6 +492,22 @@ class Design:
         bt = self.board.get("via_tent")
         if bt is not None and bt not in TENT:
             self.problems.append(f"board.yaml: via_tent must be one of {', '.join(sorted(TENT))}")
+
+    def _check_teardrops(self):
+        td = self.board.get("teardrops")
+        if isinstance(td, dict):
+            for k, v in td.items():
+                if k not in TD_CLASSES:
+                    self.problems.append(f"board.yaml teardrops: unknown class {k!r} ({', '.join(sorted(TD_CLASSES))})")
+                elif k != "note" and v is not False:
+                    if not isinstance(v, dict) or set(v) - TD_FIELDS:
+                        self.problems.append(f"board.yaml teardrops.{k}: false or a mapping of {', '.join(sorted(TD_FIELDS))}")
+        elif td not in (None, True, False):
+            self.problems.append("board.yaml teardrops: true / false or a mapping {via, round, rect}")
+        for name, fp in self.footprints.items():
+            v = fp.get("teardrops")
+            if v is not None and v is not False and (not isinstance(v, dict) or set(v) - TD_FIELDS):
+                self.problems.append(f"footprints/{name}.yaml teardrops: false or a mapping of {', '.join(sorted(TD_FIELDS))}")
 
     def _check_stackup(self):
         """board.yaml `stackup` (top to bottom) and `finish`: every copper layer in order, thicknesses add up."""

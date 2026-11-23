@@ -321,7 +321,7 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
 
 Decided already (orchestrator, from the surveys `A/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
 - **Land openings**: each land type's mask expansion (`mask:` in `footprints/*.yaml`; 2.0 for every type, U2 2.57,
-  J2 signal lands 2.5, L3 1.4 (step 7c), U4's EP 0), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
+  J2 signal lands 2.5, U4's EP 0; L3 1.4 in step 7c, back to 2.0 in step 8a; U1's diamond 0 in step 9), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
 - **Fab registration** (measured; not drawn): the mask sits (+0.1, -1.4) from the copper on the top, (+1.0, -0.6)
   on the bottom; the **top silk** sits (+2.1, -2.5) from the copper (the U2 body outline, 9.0 mm, is centred on U2
   by design). The bottom silk has no reference: taken as printed.

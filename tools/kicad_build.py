@@ -20,6 +20,22 @@ idmap_path = sys.argv[3]
 readback_path = sys.argv[4]
 
 
+def set_teardrops(item, c):
+    """board.yaml / footprint teardrop class on a pad or via (kicad-cli's fill makes the teardrop zones)."""
+    if not c:
+        item.SetTeardropsEnabled(False)
+        return
+    item.SetTeardropsEnabled(True)
+    item.SetTeardropBestLengthRatio(c["length_ratio"])
+    item.SetTeardropBestWidthRatio(c["width_ratio"])
+    item.SetTeardropMaxLength(nm(c["max_length"]))
+    item.SetTeardropMaxWidth(nm(c["max_width"]))
+    item.SetTeardropCurved(c["curved"])
+    item.SetTeardropMaxTrackWidth(c["filter_ratio"])
+    item.SetTeardropAllowSpanTwoTracks(c["two_segments"])
+    item.SetTeardropPreferZoneConnections(c["prefer_zone"])
+
+
 def nm(mm):
     """mm -> KiCad nm, rounded (pcbnew.FromMM truncates: 3 mil would become 76199 nm)."""
     return int(round(mm * 1e6))
@@ -226,6 +242,10 @@ for f in plan["footprints"]:
         pad.SetThermalSpokeAngleDegrees(90)
         if pd.get("mask") is not None:
             pad.SetLocalSolderMaskMargin(nm(pd["mask"]))
+        tdc = f.get("teardrops")
+        if tdc is None and B.get("teardrops"):
+            tdc = B["teardrops"]["round" if pd["shape"] in ("circle", "oval") else "rect"]
+        set_teardrops(pad, tdc)
         if pd.get("zone"):
             pad.SetLocalZoneConnection(ZC[pd["zone"]])
         fp.Add(pad)
@@ -292,6 +312,7 @@ VIA_UNCONN = {"keep_all": p.UNCONNECTED_LAYER_MODE_KEEP_ALL, "remove_all": p.UNC
 VT = {"through": p.VIATYPE_THROUGH, "blind": p.VIATYPE_BLIND, "buried": p.VIATYPE_BURIED, "micro": p.VIATYPE_MICROVIA}
 for v in plan["vias"]:
     via = p.PCB_VIA(b)
+    set_teardrops(via, (B.get("teardrops") or {}).get("via"))
     via.SetViaType(VT[v["type"]])
     via.SetPosition(V(v["at"]))
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))

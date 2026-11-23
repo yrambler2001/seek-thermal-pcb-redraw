@@ -17,7 +17,7 @@ pads:
   - {num: 2, shape: chamfrect, at: ["0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tl]}
   - {num: 3, shape: chamfrect, at: ["0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [bl]}
   - {num: 4, shape: chamfrect, at: ["-0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [br]}
-  - {num: 5, shape: roundrect, at: [0, 0], size: [22, 22], r: 3.5, rot: 45, note: "thermal pad, diamond; corner radius ~3.5 (step-3 review), side 22.1-22.5"}
+  - {num: 5, shape: roundrect, at: [0, 0], size: [22, 22], r: 3.5, rot: 45, mask: 0, note: "mask 0 (step 9, orchestrator, from reviewer g9m's finding: the webs between the corner lands and the diamond read 3.3 / 3.3 / 3.7 mil on B.Mask, the files had 1.47 with 2.0 on both): HSV profiles along the three readable web diagonals show mask (saturated core ~2 mil + darker edge band) ~4.0 mil from the land chamfer to the diamond's copper edge, and the opening's tip on the x axis at the diamond's copper tip; the corner lands' outer sides keep the light-green laminate band of the 2.0 class opening -> the diamond's opening = its copper, web 5.5 - 2.0 = 3.5 mil; thermal pad, diamond; corner radius ~3.5 (step-3 review), side 22.1-22.5"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-21, -30], [21, 30]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-0.5mm", "-0.5mm"], ["0.5mm", "0.5mm"]], w: 2}

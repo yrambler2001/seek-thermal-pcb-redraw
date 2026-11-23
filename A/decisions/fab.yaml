@@ -27,7 +27,7 @@ notes:
     - "Finest features (as the original board): tracks 0.076 mm (3 mil); copper spacing 0.127 mm (5 mil), down to 0.108 mm (4.25 mil) at 3 places; plane / pour necks down to 0.05 mm (2 mil)."
     - "Vias: 151 through vias, finished hole 0.16 mm, pad 0.42 mm, tented both sides (epoxy filled and capped is acceptable). No blind / buried / micro vias."
     - "H1: plated mounting hole, finished 2.31 mm."
-    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); thin webs (down to 0.04 mm at U1, 0.08 mm at R3, 0.09 mm at the 0.4 mm-pitch J3): keep where the process allows."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); thin webs (0.08 mm at R3, 0.09 mm at U1 and at the 0.4 mm-pitch J3): keep where the process allows."
     - "Silkscreen: white, both sides; texts 0.36-0.43 mm high, strokes 0.09-0.11 mm (as the original); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
     - "Electrical test: 100 % against the IPC-D-356 netlist (A.d356)."
