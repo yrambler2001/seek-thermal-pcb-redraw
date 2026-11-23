@@ -87,12 +87,38 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
   mask / silk registration (`frame.yaml fab_shift`, was `fa.FAB_SHIFT`) and the original's marking in the fab
   drawing's title block (`fab.yaml marking`). Checked on board A: maskcheck / view / kicad_photos output unchanged.
 
+### Step 2 results: outline and holes (2026-11-23)
+
+Drafter o2 (`D/reviews/step2_outline_draft_o2.md`), independent reviewer r2 (`D/reviews/step2_outline_review_r2.md`,
+with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D/decisions/frame.yaml` (origin).
+
+- **Outline: 638.5 x 957.9 mil (16.22 x 24.33 mm)**, every edge routed: 45-degree chamfer top-left (legs 104.2;
+  lower end r 20, upper end blended r 42), rounded top-right corner r 72, body bottom corners r 68.6 / 63.7 (mostly
+  hidden: +-6), body bottom at y 760.6 / 759.6, a stepped notch each side (concave r 19 / 16.5, convex r 9.9 / 8),
+  steps 59 mil wide, concave shoulders r 25.5 / 23 into the **tongue: 329.0 mil = 8.36 mm wide** (reviewer 328.6),
+  125 long, tip corners r 22 (an estimate: hidden by the photos' cut-out; only In4 shows them).
+- **Edge reference:** on the convex edges (top, left, right, tip, chamfer, top-right corner) every photo ends in the
+  photo pipeline's black cut-out (abrupt, a convex hull); on F.Mask it follows the mask's bright rim = the top
+  face's edge, so those edges are read there (+-1-1.5 mil: each photo's cut differs). Where the background shows
+  (notches, steps, shoulders, tongue) the edge is measured directly; drafter and reviewer agree within 0.7 mil.
+  The review moved the left edge 1.2 and the chamfer 1.5 mil out and rounded the chamfer's lower end (adopted).
+- **Origin:** the bounding-box top-left (user's choice); U2's top-left ball at (183.15, 121.30); U2's centre at
+  ~(324.9, 263.0).
+- **Holes:** none besides the vias (151 seen by the reviewer); no slots, castellations, mouse bites or tabs.
+- **Hirose CX60-24S-UNIT's recommended paddle** (8.70 mm wide, tip corners C0.15 x 0.30) does **not** match: the
+  original's tongue is 8.36 mm wide (about 7 mil inside the recommendation on each side) and its tip corners are cut
+  deeper.
+- **Grid:** neither round mm (0.05 mm: mean residual 0.41 mil vs 0.49 by chance) nor round mil fits better than
+  chance; the tongue (8.35-8.36 mm) slightly favours mm. Values kept as measured until the user decides.
+- To re-check after step 4a (bottom photos registered: B.Cu is ~0.45 % larger than F.Cu before registration): the
+  edges against B.Mask / B.Cu.
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
-| 2. Outline and holes | in progress: method agreed (2026-11-23); drafter o2 measuring |
+| 2. Outline and holes | drafted (o2), reviewed (r2), review adopted; open: the user's grid / tongue choice |
 | 3. Parts placed on their pads | |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |

@@ -3,7 +3,7 @@
 units: mil
 px_per_mm: 319.0592
 rotation_deg: 0.0204
-origin_px: [242.48, 252.37]
+origin_px: [232.76, 252.37]
 note: >-
   Step 1 (orchestrator, 2026-11-23). Scale and rotation: similarity fit of 80 of U2's 100 BGA ball centres on F.Cu
   (4TopNoMask) to a 0.8 mm grid (LPC4330FET100, as on board A): every ball measured with measure.py circle (rays,
@@ -12,7 +12,7 @@ note: >-
   skew -0.04 deg). Points: D/frame_points.yaml (measure.py D fit D/frame_points.yaml repeats the fit).
   Cross-check 650 mil away: the 11 narrow edge fingers on F.Cu (y ~911 in the step 2 frame) repeat at 19.701 mil = 0.5004 mm
   (rms 0.29 mil about a straight line; USB-C contact pitch 0.5 mm), so the scale holds across the board.
-  Origin (step 2, drafter o2): the outline's bounding-box top-left = the measured top edge line (mean of the F.Mask /
-  B.Mask mask faces) x the measured left edge line, found at (-181.95, -121.30) mil from U2's top-left ball (the
-  step 1 origin); U2's top-left ball is now at (181.95, 121.30). D/frame_points.yaml is unchanged (its fit gives the
-  step 1 origin at U2's ball).
+  Origin (step 2): the outline's bounding-box top-left = the top edge line x the left edge line: drafter o2 at
+  (-181.95, -121.30) mil from U2's top-left ball (the step 1 origin); review r2 moved the left edge 1.2 mil
+  further out (adopted): (-183.15, -121.30). U2's top-left ball is at (183.15, 121.30). D/frame_points.yaml is
+  unchanged (its fit gives the step 1 origin at U2's ball).
