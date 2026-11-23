@@ -1,20 +1,36 @@
 name: WSON8_6x5_P1.27mm
 type: smd
 mask: 2   # step 7 (orchestrator): U5 x 1.49 / y 1.91 (n 8) on B.Mask; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
-description: "WSON-8 6 x 5 mm (U5 W25Q32JVZPIQ) without a centre pad (the original routes traces under the part): 8 lands 33.5 x 17.5 mil, 1.27 mm pitch, columns 215.6 mil apart; component view: pin 1 top-left, 1-4 down the left, 5-8 up the right"
+description: "WSON-8 6 x 5 mm (U5 W25Q32JVZPIQ) without a centre pad (the original routes traces under the part): 8 lands 33.5 x 17.5 mil, 1.27 mm pitch, columns 216.48 mil apart (step 8a); pin 1 square, pins 2-8 corner r 5.5 (step 8a); component view: pin 1 top-left, 1-4 down the left, 5-8 up the right"
 note: >-
   U5 lands (B.Cu; mask the same within 1): 33.2-33.7 x 16.6-17.9; columns 285.25 / 500.85 (215.6 apart = 5.48 mm),
   rows 99.85 / 149.8 / 199.8 / 249.9 (pitch 50.0 = 1.27 mm). No centre land on the photos (traces and vias pass
   under the part).
+  step 8a (la): columns x +-107.8 -> +-108.24 (216.48 apart, +0.88). B.Cu, measure.py edges profiles across the
+  land ends at thr 158 (offsets -3..+3 from the row centre, free ends only): left column outer ends 268.11 / 267.73 /
+  267.93 / 267.65 (U5.1-U5.4, drawn 268.26), inner ends 301.58 / 301.29 / 301.21 (U5.1-U5.3, drawn 301.76) -> centre
+  284.61 (drawn 285.01); right column inner ends 484.73 / 484.22 / 484.06 / 484.09 (U5.5-U5.8, drawn 483.86), outer
+  ends 517.79 / 517.94 / 517.90 (U5.5-U5.7, drawn 517.36) -> centre 501.08 (drawn 500.61). Every land sits 0.4-0.5
+  outward, same length (33.55 raw); part centre 392.85 (drawn 392.81): placement unchanged. Size 33.5 x 17.5 kept
+  (raw heights 16.9-17.7, mean 17.27). The step 7a bottom survey read the same (~0.8 wider spacing).
+  step 8a (la): corners. measure.py rect --hint 33.5,17.5 for the sides, then an edges profile along each corner's
+  45-degree diagonal (r = 2.414 x the distance from the fitted corner to the copper edge), B.Cu: pins 2-8, 24 free
+  corners: 6.40 4.70 5.70 4.75 / 6.14 4.26 5.90 5.80 / 4.42 6.52 / 5.44 5.32 4.03 5.84 / 5.95 3.67 5.80 5.79 / 6.73 2.04
+  4.98 5.08 / 5.75 5.48 -> mean 5.27, median 5.59; 22 of 24 at 4.0-6.7 (mean 5.49), the two sharper ones are the
+  top-right corners of U5.6 / U5.7 (3.67 / 2.04); pin 1: 3.06 3.35 1.90 1.01 (mean 2.3). Etch baseline (lands drawn
+  square, same method): B.Cu 0402 free corners mean 2.92 (n 32, sd 0.68), U4 3.51 (n 12), J3 2.76 (n 41); F.Cu 3.16
+  (n 64). A side-profile arc fit agrees (U5.2 5.6 / 4.9, U5.3 6.5 / 5.7 / 3.9, U5.8 5.3; U5.1 1.9-3.7). So pins 2-8
+  roundrect r 5.5 (mean of the 22 clustered corners), pin 1 stays square (as X1.1 and J1.1, the original marks pin 1
+  by a different land shape).
 pads:
-  - {num: 1, shape: rect, at: [-107.8, "-1.905mm"], size: [33.5, 17.5]}
-  - {num: 2, shape: rect, at: [-107.8, "-0.635mm"], size: [33.5, 17.5]}
-  - {num: 3, shape: rect, at: [-107.8, "0.635mm"], size: [33.5, 17.5]}
-  - {num: 4, shape: rect, at: [-107.8, "1.905mm"], size: [33.5, 17.5]}
-  - {num: 5, shape: rect, at: [107.8, "1.905mm"], size: [33.5, 17.5]}
-  - {num: 6, shape: rect, at: [107.8, "0.635mm"], size: [33.5, 17.5]}
-  - {num: 7, shape: rect, at: [107.8, "-0.635mm"], size: [33.5, 17.5]}
-  - {num: 8, shape: rect, at: [107.8, "-1.905mm"], size: [33.5, 17.5]}
+  - {num: 1, shape: rect, at: [-108.24, "-1.905mm"], size: [33.5, 17.5], note: "step 8a: x -107.8 -> -108.24 (column, see note); square kept: corner r 3.06 / 3.35 / 1.90 / 1.01 (diagonal edges, B.Cu) = etch baseline"}
+  - {num: 2, shape: roundrect, at: [-108.24, "-0.635mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (corners 6.40 / 4.70 / 5.70 / 4.75), x -107.8 -> -108.24"}
+  - {num: 3, shape: roundrect, at: [-108.24, "0.635mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (corners 6.14 / 4.26 / 5.90 / 5.80), x -107.8 -> -108.24"}
+  - {num: 4, shape: roundrect, at: [-108.24, "1.905mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (free corners 4.42 / 6.52; the inner end joins the pour), x -107.8 -> -108.24"}
+  - {num: 5, shape: roundrect, at: [108.24, "1.905mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (corners 5.44 / 5.32 / 4.03 / 5.84), x 107.8 -> 108.24"}
+  - {num: 6, shape: roundrect, at: [108.24, "0.635mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (corners 5.95 / 3.67 / 5.80 / 5.79), x 107.8 -> 108.24"}
+  - {num: 7, shape: roundrect, at: [108.24, "-0.635mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (corners 6.73 / 2.04 / 4.98 / 5.08), x 107.8 -> 108.24"}
+  - {num: 8, shape: roundrect, at: [108.24, "-1.905mm"], size: [33.5, 17.5], r: 5.5, note: "step 8a: rect -> roundrect r 5.5 (free corners 5.75 / 5.48; the outer end carries a trace), x 107.8 -> 108.24"}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-126.5, -100.5], [126.5, 100.5]], w: 2, note: "lands reach x +-124.55; 6 x 5 mm body (y +-98.4); +2 mil"}
   - {layer: F.Fab, kind: rect, pts: [["-3.0mm", "-2.5mm"], ["3.0mm", "2.5mm"]], w: 2}

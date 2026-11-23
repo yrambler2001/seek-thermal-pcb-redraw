@@ -413,8 +413,10 @@ def compare(D, rb):
 
 def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
     rep = work / "drc.json"
+    # --all-track-errors: every clearance pair (without it KiCad reports one error per track segment, and which
+    # one varies from run to run; found by drafter la in step 8a)
     r = subprocess.run([str(KCLI), "pcb", "drc", "--format", "json", "--units", "mm", "--severity-all",
-                        "--refill-zones", "-o", str(rep), str(pcb)], capture_output=True, text=True)
+                        "--all-track-errors", "--refill-zones", "-o", str(rep), str(pcb)], capture_output=True, text=True)
     if not rep.exists():
         print(r.stdout, r.stderr)
         return

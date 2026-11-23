@@ -1,38 +1,50 @@
 name: DF40C_24DS_P0.4mm
 type: smd
 mask: 2   # step 7 (orchestrator): J3 x 1.67 (sd 0.14) / y 1.98 on B.Mask; narrowest web 2.8 in the worn bottom band; class value 2.0 (step 7: one value fits every land type within the ~0.5 mil noise except the BGA, J2 signal lands and U4's EP)
-description: "Hirose DF40C(2.0)-24DS-0.4V receptacle (J3): 2 x 12 lands 8.2 x 28.4 mil at 0.4 mm, rows 116.4 mil apart; component view: odd pins 1..23 on the +y row from -x, even pins 2..24 on the -y row (pin 2 faces pin 1)"
+description: "Hirose DF40C(2.0)-24DS-0.4V receptacle (J3): 2 x 12 lands 8.2 x 27.35 mil (step 8a; was 28.4) at 0.4 mm, rows 116.4 mil apart; component view: odd pins 1..23 on the +y row from -x, even pins 2..24 on the -y row (pin 2 faces pin 1)"
 note: >-
   J3 (B.Cu / B.Mask): widths 7.7-8.5, lengths 27-30 (traces on the inner ends); x pitch 15.74 (0.4 mm); rows
   579.3 / 695.7 (outer ends free: 565.1 and 709.9); centre (317.3, 637.5). Hirose gives no contact numbering
   (no polarity; drawing EDC3-315166-02): the usual CAD odd / even-row convention is used, with pin 1 at the
   user's mark. Hirose's land: 0.20 x 0.70 mm, rows 3.08 mm apart; the original's rows are 2.96 mm apart (drawn
   as measured).
+  step 8a (la): every land 28.4 -> 27.35 long, centres unchanged (all 24 pads). B.Cu, measure.py edges profiles
+  across the free land ends at thr 158 (offsets -1.5..+1.5 about each land's axis): board upper row (even pins)
+  outer ends 564.16 / 563.93 / 563.99 / 564.05 / 563.31 / 564.02 / 563.79 (J3.2 .. J3.16) -> 563.89 (drawn 563.34),
+  free inner ends 591.4 / 592.0 / 591.1 / 590.8 / 590.9 (J3.2, J3.4, J3.18, J3.20, J3.22) -> 591.24 (drawn 591.74):
+  land 27.35 long, centre 577.57 (drawn 577.54); board lower row (odd pins) outer ends 708.55 .. 706.77 (12 lands,
+  mean 707.75, drawn 708.14; the row reads tilted ~0.4 deg, the photo's bottom-edge distortion). The other inner ends
+  carry traces: their shoulders (2-3 mil off the axis, flared) are not usable. The 25 free ends lie on average
+  0.4-0.55 inside the drawn ones (20 inside; 5 outside by 0.03-0.41: J3.12 outer, J3.4 inner and the lower row's
+  three right-hand outer ends, where the tilt puts the row lowest). J3.1's free inner end reads 681.62 (1.35 inside the new end) with a faint greenish
+  band above it, and its B.Mask opening top (678.72) is only 0.4 lower than J3.3's (678.33): not drawn differently
+  (doubtful). Width 8.2 kept (rect widths 7.64-8.58, mean 8.1). Corners square kept: free corners measured along
+  the 45-degree diagonal (measure.py rect + edges) r 1.5-4.5, mean ~2.8, = the etch baseline (~3.0 on B.Cu).
 pads:
-  - {num: 1, shape: rect, at: ["-2.2mm", 58.2], size: [8.2, 28.4]}
-  - {num: 2, shape: rect, at: ["-2.2mm", -58.2], size: [8.2, 28.4]}
-  - {num: 3, shape: rect, at: ["-1.8mm", 58.2], size: [8.2, 28.4]}
-  - {num: 4, shape: rect, at: ["-1.8mm", -58.2], size: [8.2, 28.4]}
-  - {num: 5, shape: rect, at: ["-1.4mm", 58.2], size: [8.2, 28.4]}
-  - {num: 6, shape: rect, at: ["-1.4mm", -58.2], size: [8.2, 28.4]}
-  - {num: 7, shape: rect, at: ["-1.0mm", 58.2], size: [8.2, 28.4]}
-  - {num: 8, shape: rect, at: ["-1.0mm", -58.2], size: [8.2, 28.4]}
-  - {num: 9, shape: rect, at: ["-0.6mm", 58.2], size: [8.2, 28.4]}
-  - {num: 10, shape: rect, at: ["-0.6mm", -58.2], size: [8.2, 28.4]}
-  - {num: 11, shape: rect, at: ["-0.2mm", 58.2], size: [8.2, 28.4]}
-  - {num: 12, shape: rect, at: ["-0.2mm", -58.2], size: [8.2, 28.4]}
-  - {num: 13, shape: rect, at: ["0.2mm", 58.2], size: [8.2, 28.4]}
-  - {num: 14, shape: rect, at: ["0.2mm", -58.2], size: [8.2, 28.4]}
-  - {num: 15, shape: rect, at: ["0.6mm", 58.2], size: [8.2, 28.4]}
-  - {num: 16, shape: rect, at: ["0.6mm", -58.2], size: [8.2, 28.4]}
-  - {num: 17, shape: rect, at: ["1.0mm", 58.2], size: [8.2, 28.4]}
-  - {num: 18, shape: rect, at: ["1.0mm", -58.2], size: [8.2, 28.4]}
-  - {num: 19, shape: rect, at: ["1.4mm", 58.2], size: [8.2, 28.4]}
-  - {num: 20, shape: rect, at: ["1.4mm", -58.2], size: [8.2, 28.4]}
-  - {num: 21, shape: rect, at: ["1.8mm", 58.2], size: [8.2, 28.4]}
-  - {num: 22, shape: rect, at: ["1.8mm", -58.2], size: [8.2, 28.4]}
-  - {num: 23, shape: rect, at: ["2.2mm", 58.2], size: [8.2, 28.4]}
-  - {num: 24, shape: rect, at: ["2.2mm", -58.2], size: [8.2, 28.4]}
+  - {num: 1, shape: rect, at: ["-2.2mm", 58.2], size: [8.2, 27.35]}
+  - {num: 2, shape: rect, at: ["-2.2mm", -58.2], size: [8.2, 27.35]}
+  - {num: 3, shape: rect, at: ["-1.8mm", 58.2], size: [8.2, 27.35]}
+  - {num: 4, shape: rect, at: ["-1.8mm", -58.2], size: [8.2, 27.35]}
+  - {num: 5, shape: rect, at: ["-1.4mm", 58.2], size: [8.2, 27.35]}
+  - {num: 6, shape: rect, at: ["-1.4mm", -58.2], size: [8.2, 27.35]}
+  - {num: 7, shape: rect, at: ["-1.0mm", 58.2], size: [8.2, 27.35]}
+  - {num: 8, shape: rect, at: ["-1.0mm", -58.2], size: [8.2, 27.35]}
+  - {num: 9, shape: rect, at: ["-0.6mm", 58.2], size: [8.2, 27.35]}
+  - {num: 10, shape: rect, at: ["-0.6mm", -58.2], size: [8.2, 27.35]}
+  - {num: 11, shape: rect, at: ["-0.2mm", 58.2], size: [8.2, 27.35]}
+  - {num: 12, shape: rect, at: ["-0.2mm", -58.2], size: [8.2, 27.35]}
+  - {num: 13, shape: rect, at: ["0.2mm", 58.2], size: [8.2, 27.35]}
+  - {num: 14, shape: rect, at: ["0.2mm", -58.2], size: [8.2, 27.35]}
+  - {num: 15, shape: rect, at: ["0.6mm", 58.2], size: [8.2, 27.35]}
+  - {num: 16, shape: rect, at: ["0.6mm", -58.2], size: [8.2, 27.35]}
+  - {num: 17, shape: rect, at: ["1.0mm", 58.2], size: [8.2, 27.35]}
+  - {num: 18, shape: rect, at: ["1.0mm", -58.2], size: [8.2, 27.35]}
+  - {num: 19, shape: rect, at: ["1.4mm", 58.2], size: [8.2, 27.35]}
+  - {num: 20, shape: rect, at: ["1.4mm", -58.2], size: [8.2, 27.35]}
+  - {num: 21, shape: rect, at: ["1.8mm", 58.2], size: [8.2, 27.35]}
+  - {num: 22, shape: rect, at: ["1.8mm", -58.2], size: [8.2, 27.35]}
+  - {num: 23, shape: rect, at: ["2.2mm", 58.2], size: [8.2, 27.35]}
+  - {num: 24, shape: rect, at: ["2.2mm", -58.2], size: [8.2, 27.35]}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [["-2.55mm", -75], ["2.55mm", 75]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-3.7mm", "-1.47mm"], ["3.7mm", "1.47mm"]], w: 2, note: "body 7.4 x 2.94 mm"}
