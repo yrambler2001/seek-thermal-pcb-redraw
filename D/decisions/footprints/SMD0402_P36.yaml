@@ -1,6 +1,8 @@
 name: SMD0402_P36
 type: smd
 note: "0402 land pattern with 35.6 mil (0.90 mm) land pitch: C4 C13 C22 R2 R24 (top). Axis along x, pad 1 at -x. All numbers measure.py on F.Cu (p3t, 2026-11-23). Gap between the lands (edges along the part axis, 2 lines per part): C13 15.48, C4 15.42, R24 16.22, R2 15.35, C22 16.53 -> mean 15.8 (spread 1.2: no R / C pattern, taken as one type). Land length along the axis (free ends): C13 19.68 / 20.37, C4 19.86 / 20.23, R24 19.37 / 19.98, R2 19.35 / 19.60, C22.L 19.54 -> 19.8. Width across (rect --hint medians + edge scans): C13 22.92 / 21.91, C4 22.42 / 22.48, R24 22.58 / 23.05, R2 22.42, C22 21.57 / 21.66 -> 22.4. Clearly different from SMD0402_P39 (gap 18.9, width 19.9) by more than the noise. Corners: diagonal insets 1.45-1.71 (C4.B, C13.B), the same as the square-drawn fingers: drawn square (rect)."
+# Step 3: also the bottom side's R-type lands (merged from R0402_B: p3b 19.95 x 21.73 at pitch 35.6 on the
+# unregistered B.Cu; reviewer r3b ~19.9 x ~22.0 at 35.1-36.1): one land type, the top values.
 pads:
   - {num: 1, shape: rect, at: [-17.79, 0], size: [19.8, 22.4]}
   - {num: 2, shape: rect, at: [17.79, 0], size: [19.8, 22.4]}

@@ -1,4 +1,4 @@
-name: X2SON4_1x1_B
+name: X2SON4_1x1
 type: smd
 note: >-
   Board D bottom, p3b (step 3). U1 LP5907SNX (TI DQN0004A X2SON 1 x 1 mm). Defined in TI's land-pattern top view

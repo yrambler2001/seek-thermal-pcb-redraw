@@ -1,6 +1,10 @@
 name: SMD0402_P39
 type: smd
 note: "0402 land pattern with 38.9 mil (0.99 mm) land pitch: C1 C6 C8 C9 C10 C20 C21 C26 C27 (top). Axis along x, pad 1 at -x. All numbers measure.py on F.Cu (p3t, 2026-11-23). Gap between the lands (always free): edges along the part axis (2 lines per part): C8 19.08, C6 18.88, C26 19.03, C27 17.84, C21 18.52, C20 18.58, C9 19.37, C10 19.00, C1 19.60 -> mean 18.88 (C27 is the outlier: its right land sits 0.8 left). Land length along the axis, only where both ends are free (most lands have a via neck / pour spoke on the outer end): C21.L 20.00, C20.R 20.52, C1.T 20.00, C1.B 19.94, C10.R 19.84 -> 20.05. Land width across the axis (rect --hint medians + edge scans, 11 lands): 19.4-21.0, mean 19.9. Corners: diagonal insets 0.75-2.0 mil (apparent r 1.8-4.8) = the same as on the edge fingers (which are drawn square), i.e. etching: drawn square (rect). The thin 3-4 mil light line seen in the gap of C6/C8/C9/C10/C20/C26/C27 is pour copper, not part of the lands. A second 0402 type (SMD0402_P36: narrower gap, wider lands) and the ferrite type (SMD0402_P34) are separate."
+# Step 3 review r3t (adopted): pitch 39.5 (centres +-19.75; the draft had 38.94): per part 39.07-40.0, mean
+# 39.49 on F.Cu, 39.6 on F.Mask; land size kept. Also the bottom side's C-type lands (merged from C0402_B:
+# p3b measured 19.86 x 19.94 at pitch 39.26 on the unregistered B.Cu, which reads 0.45-0.8 % large; reviewer
+# r3b ~19.8 x 19.8 at 39.0-39.4): one land type on both sides, the top (reference photo) values.
 pads:
-  - {num: 1, shape: rect, at: [-19.47, 0], size: [20.05, 19.9]}
-  - {num: 2, shape: rect, at: [19.47, 0], size: [20.05, 19.9]}
+  - {num: 1, shape: rect, at: [-19.75, 0], size: [20.05, 19.9]}
+  - {num: 2, shape: rect, at: [19.75, 0], size: [20.05, 19.9]}

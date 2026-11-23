@@ -135,13 +135,40 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
   unregistered B.Cu). Orchestrator: J3 (no polarity) numbered with board A's J3 convention; U1's thermal-pad gaps
   (4.7-5.3 mil, as the original) become a DRC exception in step 8.
 
+### Step 3 results: parts (2026-11-23)
+
+Drafters p3t (top, `D/reviews/step3_top_draft_p3t.md`) and p3b (bottom, `..._bottom_draft_p3b.md`), independent
+reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each with the orchestrator's decisions).
+`D/decisions/parts/top.yaml` (27: the 25 listed top parts, P1, J1), `parts/bottom.yaml` (27), 17 land types in
+`D/decisions/footprints/`.
+
+- **54 parts** (53 listed + J1) on **17 land types**, all measured fresh on D's photos (top on F.Cu, bottom on the
+  not-yet-registered B.Cu). Three distinct 0402 land types, used on both sides: `SMD0402_P39` (C type, pitch 39.5,
+  20.05 x 19.9), `SMD0402_P36` (R type, pitch 35.6, 19.8 x 22.4; also caps C4, C13, C22, C5, C12),
+  `SMD0402_P34` (the ferrite beads, pitch 33.8, 24.6 x 23.1). U2's ball lands d 16.7 (NXP recommends 0.33 mm =
+  13.0: the original's are larger). U3's corner lands L-shaped, U7's pin-1 land longer, J1.1 an octagon.
+- **Pin 1** of every IC from the red notes, silk dots, datasheets and the copper (GND / VBUS lands joined to pours,
+  data traces); both reviewers agree (U3 also by the user: pin 1 bottom-left).
+- **P1:** row A on the bottom face (CC and D+ / D- traces there; the plug has no B6 / B7), A1 at the left in top
+  view (A1 under B12); row A drawn as the exact mirror of row B (the bottom photos disagree there by up to ~8 mil);
+  S1-S4 the wide end pads; B6 / B7 fingers exist on the original without plug contacts (drawn, bare).
+- **Fixed pitches** at the chips' exact values where the unregistered bottom photo reads large: J3 0.4 mm, U5
+  1.27 mm, U4 0.65 mm, U6 the user's 0.5 x 0.4 mm.
+- **J3** numbered with board A's J3 convention, pin 1 where A's is (the right end of the lower row in top view).
+- Build: readback 0 differences; DRC 8, all the original's own geometry for step 8: U1's thermal-pad gaps (4.7-5.3
+  mil, 4) and P1's end pads S1-S4 close to the tongue edge (4; the tongue-tip corners are step 2's estimate).
+- **For later steps:** step 4a re-places the bottom parts by the registration field and re-checks P1's row A, J3's
+  end lands and the lower-right bottom parts (C2, C14, R5); U5.5 has a via in its land (504.84, 137.02). Step 4: the
+  photo routes the plug's D+ to U2's USB0_DM (P1.A6 -> U7.1 -> U7.7 -> U3.2 -> U3.7 -> U2.E3): check it.
+  Step 8a: one land-size rule against F.Cu's read-thin effect (sub-mil differences between land types).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
-| 3. Parts placed on their pads | in progress (2026-11-23): method agreed (user: drafters by side, then one independent reviewer per side; P1 pads A1..A12 / B1..B12); drafts done (p3t top 27 parts, p3b bottom 27 parts); reviews r3t / r3b running |
+| 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |
 | 6. Zones | |
@@ -151,6 +178,7 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 
 ## Next steps
 
-**Resume here (board D step 2 done, 2026-11-23):** step 3, parts placed on their pads. Propose its method to the
-user and wait for the OK (user: each step's method discussed again for D; footprints all measured fresh on D's
-photos, with the red notes and `parts D.txt`; datasheets for the new parts from manufacturer sites only).
+**Resume here (board D step 3 done, 2026-11-23; checkpoint C1 for D):** step 4, the netlist (4a via inventory +
+photo registration of every layer, which also re-places the bottom parts and re-checks P1's row A; 4b two teams of
+visual readers, a third reading where they differ, datasheet sense check; A's net names where the signal is the
+same). Propose its method to the user and wait for the OK (user: each step discussed again for D).
