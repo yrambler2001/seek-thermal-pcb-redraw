@@ -45,7 +45,7 @@ def main():
                          "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
     ap.add_argument("--variant", metavar="NAME",
                     help="fab variant (step 9): decisions/variants/NAME.yaml applied to the decisions; the build goes "
-                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); no photos")
+                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); photos / presets as out/<B>")
     a = ap.parse_args()
     if a.variant and a.work:
         fa.die("--variant and --work cannot be combined")
@@ -319,9 +319,11 @@ def main():
                   f"(copper + dielectric), finish {got['finish']}")
     if a.drc:
         drc(pcb, work, P((0, 0)), mpu)
-    if not a.work and not a.variant and not a.no_photos:
-        # viewing aid for the user's review (after DRC / readback, which never see them): kicad_photos.py
-        r = subprocess.run([sys.executable, str(TOOLS / "kicad_photos.py"), a.board], capture_output=True, text=True)
+    if not a.work and not a.no_photos:
+        # viewing aid for the user's review (after DRC / readback, which never see them): kicad_photos.py; a
+        # variant's build gets the same photos and presets (fab.py strips them from its copies)
+        r = subprocess.run([sys.executable, str(TOOLS / "kicad_photos.py"), a.board] +
+                           (["--variant", a.variant] if a.variant else []), capture_output=True, text=True)
         print((r.stdout.strip() or r.stderr.strip()).splitlines()[-1])
 
 

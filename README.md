@@ -187,7 +187,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   colour survey) and mask; lists `WHITE` (photo white that is neither a drawn opening nor drawn silk, with the
   share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk on photo mask).
 - `draw.py A --variant NAME [--drc]` (step 9): the fab variant `decisions/variants/NAME.yaml` applied to the
-  decisions, built into `out/A-NAME/` (work files `work/A/variants/NAME/`; no photos).
+  decisions, built into `out/A-NAME/` (work files `work/A/variants/NAME/`), with the same photo layers and layer
+  presets as `out/A` (`kicad_photos.py --variant NAME`; fab.py strips the photos from its copies).
 - `fab.py A [--set NAME] [--no-step]` (step 9): the fab outputs of `fab.yaml` from the built boards (refuses a board
   older than its decision files) into `out/A/fab/<set>/`: per finish a folder with Gerber X2 + job file, Excellon
   drill files + map, IPC-D-356 netlist, `fab_notes.txt` and a drawing PDF (outline with dimensions, notes,

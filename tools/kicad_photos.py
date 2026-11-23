@@ -132,9 +132,11 @@ def main():
     ap.add_argument("board")
     ap.add_argument("--res", type=float, default=3.0)
     ap.add_argument("--work", metavar="NAME")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build: out/<B>-NAME (draw.py --variant)")
     a = ap.parse_args()
     b = fa.Board(a.board)
-    out_dir = fa.work_dir(a.board, a.work) if a.work else fa.ROOT / "out" / a.board
+    out_dir = (fa.work_dir(a.board, a.work) if a.work else
+               fa.ROOT / "out" / (f"{a.board}-{a.variant}" if a.variant else a.board))
     pcb = out_dir / f"{a.board}.kicad_pcb"
     pro = out_dir / f"{a.board}.kicad_pro"
     if not pcb.exists():
