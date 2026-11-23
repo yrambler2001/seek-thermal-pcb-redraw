@@ -656,6 +656,23 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   (KiCad's 0.8 mm default minimum vs the original's ~0.45-0.55 mm ink): for step 8. maskcheck top: OPEN+ 101 mil^2,
   SILK+ 291 mil^2 (letter-shape differences); bottom: OPEN+ 420, SILK+ 698 (worn designators, font).
 
+### Step 8 method (DRC to zero; user's choices 2026-11-23)
+
+- Start: DRC 80 items, 0 unconnected: 18 copper clearance errors (16 at 4.35-4.95 mil, U5.3 vs SPIFI_SIO3 2.8,
+  C3.1 vs the J3_8 top-edge trace 4.4 where the photo reads ~2.5), 51 silk text heights, 8 silk overlaps + 1 silk
+  over copper (as printed on the original), 2 dangling vias (near J1).
+- **Lands first: re-measure every flagged land** (8a, a drafter, then an independent reviewer): L2 length, U1's
+  right lands, U5 column spacing, J1.1 width, U2.A1 size, J3 / U4 / U5 land lengths, square vs rounded corners at
+  U5 / R3 / J3 / L3 (the lists in "Step 6c results" / "Step 7a results"). Several clearance errors sit on them.
+- **Copper clearance: fix the drawing, then 5 mil.** After the land corrections, each remaining tight spot is
+  moved by the <= ~0.65 mil it needs to reach the 5-mil clearance (about the photo's measurement noise), each move a
+  decision entry with its note. A spot that needs a clearly larger move goes back to the user.
+- **Silk text: the board rule set to the original's sizes** (minimum text height / thickness), texts stay as
+  printed. Note for the fab order: silk strokes ~0.09 mm, below some fabs' 0.1-0.15 mm minimum.
+- **Silk overlaps as printed: documented exceptions** (custom DRC rules for exactly those items, each with its photo
+  note): the designators touching the U2 outline, C13's "3" in C13.1's opening (the fab clips silk at openings).
+- Then DRC at zero (checkpoint C6) and the user's own review in KiCad.
+
 ## Status
 
 | Step | State |
@@ -667,7 +684,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
 | 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
-| 8. DRC to zero, then the user's review in KiCad | |
+| 8. DRC to zero, then the user's review in KiCad | in progress: method decided ("Step 8 method") |
 | 9. Gerbers and drill files | |
 
 ## Compaction checkpoints (user, 2026-11-22)
@@ -723,4 +740,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 7 done, 2026-11-23, checkpoint C5):** mask and silk drawn and reviewed ("Step 7a/7b/7c results"). Next: step 8 (DRC to zero: the known clearance spots, silk text height rule, the step 8 lists in "Step 6c results" / "Step 7a results" / "Step 7b/7c results"; then the user's own review in KiCad), discussed with the user first.
+**Resume here (step 8 started, 2026-11-23):** the user chose the step 8 method ("Step 8 method"): 8a land re-check (drafter + reviewer), then the clearance spots to 5 mil, silk text rule, silk exceptions; then DRC zero (C6) and the user's KiCad review.
