@@ -1,4 +1,4 @@
 - {ref: R1, fp: T0402, side: top, at: [50, 30], rot: 0, value: 10k, note: "test top"}
-- {ref: R2, fp: T0402, side: bottom, at: [50, 110], rot: 90, value: 1k, note: "test bottom rot 90"}
+- {ref: R2, fp: T0402, side: bottom, at: [50, 110], rot: 90, value: 1k, model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", rotate: [0, 0, 90], note: "test: a part's own model"}, note: "test bottom rot 90"}
 - {ref: R3, fp: T0402, side: top, at: [100, 30], rot: 45}
 - {ref: J1, fp: TTHT, side: top, at: [160, 25], rot: 0}

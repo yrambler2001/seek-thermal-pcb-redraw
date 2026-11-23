@@ -12,3 +12,6 @@ work/
 *-backups/
 fp-info-cache
 *.pdf
+# manufacturers' 3D models (their licences): not in git, listed in <board>/models/INDEX.md
+*/models/*
+!*/models/INDEX.md

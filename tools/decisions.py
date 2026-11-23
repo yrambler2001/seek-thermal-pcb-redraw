@@ -13,8 +13,11 @@ import fa
 # allowed fields per kind of entry: (required, optional)
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
-    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text"}),
-    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask"}),
+    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text", "model"}),
+    "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model"}),
+    # the footprint's 3D model (3D view only): KiCad's library ("${KICAD10_3DMODEL_DIR}/...") or models/<file>
+    # (the board folder's models/, a manufacturer's model); offset in board units (or "0.1mm"), rotate in degrees
+    "model": ({"file"}, {"offset", "rotate", "scale", "source", "note"}),
     "pad": ({"num", "shape", "at", "size"}, {"rot", "r", "layers", "drill", "note", "mask", "paste",
                                              "zone", "pts", "plated", "sizes", "chamfer", "corners"}),
     "fpgraphic": ({"layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
@@ -84,6 +87,15 @@ class Design:
                 for e in self._list(rel, "track"):
                     e["layer"] = layer
                     self.tracks.append(e)
+        for pt in self.parts:  # a part's own 3D model (overrides its footprint's; e.g. C vs R on one 0402 land type)
+            md = pt.get("model")
+            if md is not None:
+                if not isinstance(md, dict):
+                    self.problems.append(f"{pt['_where']}: model must be a mapping {{file, offset, rotate, scale, ...}}")
+                else:
+                    self._fields(md, "model", f"{pt['_where']} model")
+                    if md.get("file") and not fa.model_path(self.b.dir, str(md["file"])).is_file():
+                        self.problems.append(f"{pt['_where']} model: file {md['file']} not found")
         self._check_ids()
         self.pad_index = self._place_pads()
         self.pad_net = self._nets()
@@ -174,6 +186,17 @@ class Design:
                     self.info.append(f"{where}: pad number {n} used by {c} pads (they share one net)")
             for i, g in enumerate(fp.get("graphics", []) or []):
                 self._fields(g, "fpgraphic", f"{where} graphic entry {i + 1}")
+            md = fp.get("model")
+            if md is not None:
+                if not isinstance(md, dict):
+                    self.problems.append(f"{where}: model must be a mapping {{file, offset, rotate, scale, ...}}")
+                else:
+                    self._fields(md, "model", f"{where} model")
+                    if md.get("file") and not fa.model_path(self.b.dir, str(md["file"])).is_file():
+                        self.problems.append(f"{where} model: file {md['file']} not found")
+                    for k in ("offset", "rotate", "scale"):
+                        if md.get(k) is not None and (not isinstance(md[k], list) or len(md[k]) != 3):
+                            self.problems.append(f"{where} model: {k} must be [x, y, z]")
             out[fp.get("name", f.stem)] = fp
         return out
 

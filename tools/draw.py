@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -175,7 +176,9 @@ def main():
                 pad_nets[n] = net
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
-                                   "pads": pads, "graphics": gr, "pad_nets": pad_nets,
+                                   "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
+                                   "lib_name": (f'{pt["fp"]}__{Path(str(pt["model"]["file"])).stem}'
+                                                if isinstance(pt.get("model"), dict) and pt["model"].get("file") else None),
                                    # the land type's mask expansion (pads may override it with their own `mask`)
                                    "mask": mm(fp["mask"]) if fp.get("mask") is not None else None})
     for t in D.tracks:
@@ -239,6 +242,11 @@ def main():
     out = work if a.work else fa.ROOT / "out" / a.board
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    for f in plan["footprints"]:  # the board folder's own models go next to the built board (3dmodels/)
+        md = f.get("model")
+        if md and md.get("src"):
+            (out / "3dmodels").mkdir(exist_ok=True)
+            shutil.copyfile(md["src"], out / "3dmodels" / Path(md["src"]).name)
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
     write_rules(out / f"{a.board}.kicad_dru", D.rules, mm)
@@ -285,11 +293,41 @@ def main():
         print((r.stdout.strip() or r.stderr.strip()).splitlines()[-1])
 
 
+def model_plan(D, fp, mm):
+    """A footprint's (or a part's own) `model` decision -> KiCad's FP_3DMODEL values (file as KiCad references it,
+    offset in mm)."""
+    md = fp.get("model")
+    if not isinstance(md, dict) or not md.get("file"):
+        return None
+    f = str(md["file"])
+    src = None
+    if not f.startswith(fa.KICAD_3D_VAR):  # the board folder's models/: copied to <out>/3dmodels/
+        src = str(fa.model_path(D.b.dir, f))
+        f = "${KIPRJMOD}/3dmodels/" + Path(f).name
+    off = md.get("offset") or [0, 0, 0]
+    return {"file": f, "src": src, "offset": [mm(v) for v in off], "rotate": [float(v) for v in (md.get("rotate") or [0, 0, 0])],
+            "scale": [float(v) for v in (md.get("scale") or [1, 1, 1])]}
+
+
 def compare(D, rb):
     """Every pad / via / track end in the board must be where the decision files put it."""
     tol = 1e-4  # board units
     worst = 0.0
     bad = []
+    mm = lambda v: D.L(v) * D.b.mm_per_unit
+    for it in rb["items"]:  # 3D models as decided
+        if it["kind"] != "footprint":
+            continue
+        pt = next((q for q in D.parts if q.get("ref") == it["ref"]), None)
+        exp = (model_plan(D, pt if pt.get("model") else D.footprints.get(pt["fp"], {}), mm) if pt else None)
+        got_m = it.get("models", [])
+        if exp is None and got_m:
+            bad.append(f"{it['ref']}: has a 3D model, none decided")
+        elif exp is not None:
+            ok = len(got_m) == 1 and got_m[0]["file"] == exp["file"] and all(
+                abs(a - b) < 1e-6 for k in ("offset", "rotate", "scale") for a, b in zip(got_m[0][k], exp[k]))
+            if not ok:
+                bad.append(f"{it['ref']}: 3D model {got_m} differs from the decision {exp}")
     got = {}
     for it in rb["items"]:
         if it["kind"] == "pad":

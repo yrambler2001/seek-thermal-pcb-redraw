@@ -18,6 +18,16 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 MM_PER = {"mm": 1.0, "mil": 0.0254, "um": 0.001, "in": 25.4}
+# KiCad's own 3D model library (footprint `model: {file: "${KICAD10_3DMODEL_DIR}/..."}`) and its path variable
+KICAD_3D_VAR = "${KICAD10_3DMODEL_DIR}"
+KICAD_3D_DIR = Path(r"C:\Program Files\KiCad\10.0\share\kicad\3dmodels")
+
+
+def model_path(board_dir: Path, file: str) -> Path:
+    """A footprint model's file on disk: KiCad's library (KICAD_3D_VAR/...) or the board's own models/ folder."""
+    if file.startswith(KICAD_3D_VAR):
+        return KICAD_3D_DIR / file[len(KICAD_3D_VAR):].lstrip("/\\")
+    return board_dir / file
 
 
 def die(msg: str) -> None:

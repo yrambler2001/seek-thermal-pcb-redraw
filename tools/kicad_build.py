@@ -153,7 +153,8 @@ with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "fp-lib-table
 for f in plan["footprints"]:
     fp = p.FOOTPRINT(b)
     fp.SetPosition(p.VECTOR2I(0, 0))
-    fp.SetFPID(p.LIB_ID(plan["fp_lib"], f["fp"]))
+    lib_name = f.get("lib_name") or f["fp"]  # a part with its own 3D model has its own library variant
+    fp.SetFPID(p.LIB_ID(plan["fp_lib"], lib_name))
     fp.SetReference(f["ref"])
     fp.SetValue(f.get("value", ""))
     fp.SetAttributes(p.FP_SMD if f["type"] == "smd" else (p.FP_THROUGH_HOLE if f["type"] == "tht" else 0))
@@ -165,6 +166,14 @@ for f in plan["footprints"]:
     fp.Value().SetVisible(False)
     if f.get("mask") is not None:  # the land type's solder mask expansion (a pad's own `mask` overrides it)
         fp.SetLocalSolderMaskMargin(nm(f["mask"]))
+    if f.get("model"):  # 3D model (footprint-local, front side; KiCad flips it with a bottom part)
+        md = f["model"]
+        m3 = p.FP_3DMODEL()
+        m3.m_Filename = md["file"]
+        m3.m_Offset = p.VECTOR3D(*md["offset"])
+        m3.m_Rotation = p.VECTOR3D(*md["rotate"])
+        m3.m_Scale = p.VECTOR3D(*md["scale"])
+        fp.Add3DModel(m3)
     for pd in f["pads"]:
         pad = p.PAD(fp)
         pad.SetNumber(str(pd["num"]))
@@ -231,11 +240,11 @@ for f in plan["footprints"]:
             fp.Add(t)
             continue
         fp.Add(shape(fp, g, g["layer"]))
-    if f["fp"] not in saved_fps:  # library copy: unplaced, top side, as defined in the decision file
+    if lib_name not in saved_fps:  # library copy: unplaced, top side, as defined in the decision file
         try:
             os.makedirs(lib_dir, exist_ok=True)
             p.PCB_IO_KICAD_SEXPR().FootprintSave(lib_dir, fp)
-            saved_fps.add(f["fp"])
+            saved_fps.add(lib_name)
         except Exception as e:  # report, never fix
             errors.append(f"could not save footprint {f['fp']} to the library: {e}")
     b.Add(fp)

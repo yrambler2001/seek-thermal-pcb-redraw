@@ -116,7 +116,10 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                 items.append({"kind": "court" if "CrtYd" in ln else "graphic", "layer": ln, "ref": ref,
                               "poly": pts, "closed": closed, "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
         items.append({"kind": "footprint", "ref": ref, "at": U(fp.GetPosition()), "rot": fp.GetOrientationDegrees(),
-                      "side": "bottom" if fp.IsFlipped() else "top", "fp": fp.GetFPID().GetLibItemName().wx_str()})
+                      "side": "bottom" if fp.IsFlipped() else "top", "fp": fp.GetFPID().GetLibItemName().wx_str(),
+                      "models": [{"file": m.m_Filename, "offset": [m.m_Offset.x, m.m_Offset.y, m.m_Offset.z],
+                                  "rotate": [m.m_Rotation.x, m.m_Rotation.y, m.m_Rotation.z],
+                                  "scale": [m.m_Scale.x, m.m_Scale.y, m.m_Scale.z]} for m in fp.Models()]})
 
     for t in b.GetTracks():
         tid = idmap.get(t.m_Uuid.AsString(), "")

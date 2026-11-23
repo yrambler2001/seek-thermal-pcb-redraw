@@ -82,8 +82,13 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   oval | custom), at, size ([w,h] or d), sizes ({copper layer: size} overrides), r (roundrect corner radius), rot,
   drill (d or [w,h]), plated (default true), layers (default by type; "*.Cu" = all copper), mask (mask expansion), zone (solid | thermal | none),
   pts (custom polygon), note}`, `graphics`: `{layer, kind (line | rect | circle | arc | poly | text), pts, c, r,
-  a0, a1, w, fill, text, at, size, thick}`.
-- **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, note}`.
+  a0, a1, w, fill, text, at, size, thick}`, `model` (3D view only): `{file, offset [x, y, z] (board units or "0.1mm"),
+  rotate [x, y, z] (degrees), scale, source, note}`; `file` is KiCad's library (`${KICAD10_3DMODEL_DIR}/...`) or
+  `models/<name>.step` (the board folder's `models/`: manufacturers' models, not in git, listed in
+  `models/INDEX.md`; copied next to the built board as `3dmodels/`).
+- **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, model, note}`; a part's own `model`
+  (same fields as the footprint's) overrides its footprint's (e.g. C / R / L parts on one 0402 land type); the
+  build gives such a part its own library variant `<footprint>__<model>`.
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
 - **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), tent (both | none | front |

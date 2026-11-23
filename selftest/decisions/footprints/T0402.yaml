@@ -1,6 +1,7 @@
 name: T0402
 type: smd
 mask: 2.5                    # selftest: the land type's mask expansion (pad 1 overrides it)
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 90], note: "test: a KiCad library model"}
 note: "self-test 2-pad footprint, pad 1 at -x"
 pads:
   - {num: 1, shape: roundrect, at: [-20, 0], size: [20, 24], r: 3, mask: 1}
