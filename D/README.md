@@ -38,6 +38,10 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
     nets; for the joint A + D schematic later.
   - **Each step's method is discussed again** with the user before steps 2-9 (board A's choices are not carried
     over by default).
+- Step 2 (outline and holes), user's choices 2026-11-23 (all as recommended): **measure first, then a round
+  grid (round mm or round mil) only where the evidence supports it; where it is ambiguous the user chooses**;
+  **origin = the outline's bounding-box top-left** (where the top and left edge lines meet, just outside the
+  chamfer; same convention as A); **a drafter measures, an independent reviewer checks**, the orchestrator verifies.
 - Same method as A otherwise: the agent works as orchestrator from the start (drafters and independent reviewers
   for the image-heavy work), compaction checkpoints C1-C7 on demand.
 
@@ -51,6 +55,13 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
   U2 LPC4330FET100 (10 x 10 BGA, 0.8 mm), U4 TPS62590, U5 W25Q32JV, X1, L2 / L5, R3, J3 DF40C-24DS, the 0402
   passives. New: U3 ECMF02-4CMX8, U6 MFi343S00176 (WLCSP4; the user's ball spec in `parts D.txt`), U7 FSUSB42UMX
   (UMLP10), L8 LQM21PN2R2 (0805), FB1-FB6, P1's fingers.
+- P1 = Hirose CX60-24S-UNIT (a USB-C plug that straddles the paddle card's end; the PCB enters the plug's rear by
+  1.5 mm). hirose.com refuses automated fetches; the user downloaded its drawing and 3D model (2026-11-23):
+  `datasheets/CX60-24S-UNIT/` (index: `datasheets/INDEX.md`) and `D/models/Hirose_CX60-24S-UNIT.step` (index:
+  `D/models/INDEX.md`; not in git). Its "recommended PCB lay out" (mm, +-0.05): paddle 8.70 wide, tip corners
+  C0.15 x 0.30, 24 pads 0.30 wide at 0.50 pitch + 4 end pads 0.89, **PCB thickness 0.80** (the user's fact for
+  board D is 0.6 mm: asked, 2026-11-23). A recommendation only: the outline and lands are measured on the photos
+  and compared with it.
 - Markings: top silk "PCB5070 REV8"; bottom silk "2433", "XY-M4" and "94V-0" (the fab's date code / UL marks).
 
 ## Measurements and decisions so far
@@ -81,7 +92,7 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
 | Step | State |
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
-| 2. Outline and holes | next: discuss the method with the user first |
+| 2. Outline and holes | in progress: method agreed (2026-11-23); drafter o2 measuring |
 | 3. Parts placed on their pads | |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |
