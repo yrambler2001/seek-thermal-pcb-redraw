@@ -306,7 +306,14 @@ class Design:
             else:
                 xy, _ = self.resolve(q, where)
                 out.append(xy)
-        return out
+        # a polygon closes itself: drop repeated points (e.g. a full-circle arc ends where it began)
+        clean = []
+        for xy in out:
+            if not clean or math.hypot(xy[0] - clean[-1][0], xy[1] - clean[-1][1]) > 1e-6:
+                clean.append(xy)
+        if len(clean) > 2 and math.hypot(clean[0][0] - clean[-1][0], clean[0][1] - clean[-1][1]) <= 1e-6:
+            clean.pop()
+        return clean
 
     def _check_zones(self):
         for z in self.zones:

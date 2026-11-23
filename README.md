@@ -494,7 +494,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
-| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a survey running |
+| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a pour rules decided; 6b plane pilot running |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
@@ -552,4 +552,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 6 started, 2026-11-23):** method chosen ("Step 6 method"). 6a: two surveyors measure the pour rules (`A/reviews/step6a_pour_survey_*.md`); then the orchestrator decides the values, adds the zone tool support (zone holes, arc points, via thermals, `zonecheck.py`), and runs the In1 / In4 pilot.
+**Resume here (step 6, 2026-11-23):** 6a done (rules decided, `A/decisions/rules.yaml`, README "Step 6a results"). 6b pilot running: drafter `zp` draws the In1 / In4 planes (`A/decisions/zones/planes.yaml`); then an independent review, then the F.Cu / B.Cu / In2 / In3 pours in parallel (6c).
