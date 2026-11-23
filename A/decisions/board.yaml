@@ -2,6 +2,26 @@
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 copper_layers: 6
 thickness: 1.2mm             # user
+# stack-up (step 9, orchestrator): the photos show no thicknesses (ground-down layers), so a nominal symmetric
+# 6-layer 1.2 mm stack for the board setup, the Gerber job file and the fab notes; not impedance-controlled (the
+# original's widths are as measured). Outer copper 1 oz finished (0.5 oz base + plating: what fabs ask for 3-mil
+# lines), inner 0.5 oz. Top to bottom; copper + dielectric add up to `thickness` (decisions.py checks).
+stackup:
+  - {layer: F.Mask, thickness: 0.01mm, color: Green, note: "the original's mask: green (photos)"}
+  - {layer: F.Cu, thickness: 0.035mm}
+  - {dielectric: prepreg, thickness: 0.1mm, material: FR4, er: 4.4}
+  - {layer: In1.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.3mm, material: FR4, er: 4.6}
+  - {layer: In2.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.26mm, material: FR4, er: 4.4}
+  - {layer: In3.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.3mm, material: FR4, er: 4.6}
+  - {layer: In4.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.1mm, material: FR4, er: 4.4}
+  - {layer: B.Cu, thickness: 0.035mm}
+  - {layer: B.Mask, thickness: 0.01mm, color: Green}
+silk_color: White            # the original's ink (photos)
+finish: ENIG                 # the board file's finish; the fab sets (decisions/fab.yaml) write one set per finish
 outline_width: 2             # Edge.Cuts line width (drawing only)
 teardrops: true              # user
 via_unconnected_layers: remove_except_start_end   # orchestrator (step 5 pilot): the photos show only the plated barrel where a via joins nothing on an inner layer (step 4a, the readings' 'barrel only'); F.Cu / B.Cu rings on every via

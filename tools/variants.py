@@ -1,0 +1,153 @@
+"""Fab variants: decisions/variants/<name>.yaml adapts a copy of the decisions to one fab's limits (step 9).
+
+The faithful design stays as decided; `draw.py BOARD --variant NAME` loads the decisions, applies the variant's
+entries to them in memory (nothing is written back) and builds the variant into out/<B>-<NAME>/. Each entry is a
+decision with its note; this module only applies them as written and lists problems (unknown fields, names that
+do not exist), like decisions.py.
+
+Fields of a variant file (lengths in board units, or "0.09mm"):
+  fab, source, note                  who the variant is for, where its limits come from
+  min_track: {value, note}           every track narrower than `value` is drawn at `value`
+  zone_min_width: {value, note}      every zone whose minimum width is below `value` gets `value`
+  silk_min_line: {value, note}       silkscreen lines / arcs / rectangles / unfilled circles narrower than `value`
+                                     are drawn at `value`; filled polygons get an outline stroke of `value` (the
+                                     mark grows by value / 2 all round); filled circles smaller than `value` across
+                                     grow to `value`; texts are not changed
+  rules: {key: {value, note}}        board.yaml `rules` values replaced (min_track, clearance, hole_clearance, ...)
+  drop_rules: [{rule, note}]         rules.yaml entries left out
+  add_rules: [rule entries]          extra custom rules (the fields of rules.yaml entries)
+  mask: [{fp, mask, pads?, note}]    a land type's mask expansion (`pads`: those pads' own `mask` instead)
+"""
+from __future__ import annotations
+
+import fa
+
+TOP = {"fab", "source", "note", "min_track", "zone_min_width", "silk_min_line", "rules", "drop_rules", "add_rules",
+       "mask"}
+SILK = {"F.SilkS", "B.SilkS"}
+
+
+def load(D, name: str) -> dict:
+    f = D.dir / "variants" / f"{name}.yaml"
+    if not f.is_file():
+        fa.die(f"no variant file {f}")
+    V = fa.load_yaml(f) or {}
+    if not isinstance(V, dict):
+        fa.die(f"{f}: a variant file is a mapping")
+    return V
+
+
+def apply(D, name: str) -> dict:
+    """Apply variant `name` to the loaded decisions D (in place). Returns the variant's data."""
+    V = load(D, name)
+    where = f"variants/{name}.yaml"
+    for k in V:
+        if k not in TOP:
+            D.problems.append(f"{where}: unknown field {k!r} (allowed: {', '.join(sorted(TOP))})")
+
+    def value(key):
+        e = V.get(key)
+        if e is None:
+            return None
+        if not isinstance(e, dict) or "value" not in e or "note" not in e:
+            D.problems.append(f"{where}: {key} must be {{value, note}}")
+            return None
+        return D.L(e["value"])
+
+    v = value("min_track")
+    if v is not None:
+        n = 0
+        for t in D.tracks:
+            if D.L(t["w"]) < v - 1e-9:
+                t["w"] = v
+                n += 1
+        D.info.append(f"variant {name}: {n} tracks widened to {v:g} {D.b.units} (min_track)")
+    v = value("zone_min_width")
+    if v is not None:
+        n = 0
+        for z in D.zones:
+            if not z.get("keepout") and z.get("min_width") is not None and D.L(z["min_width"]) < v - 1e-9:
+                z["min_width"] = v
+                n += 1
+        D.info.append(f"variant {name}: {n} zones' minimum width set to {v:g} {D.b.units} (zone_min_width)")
+    v = value("silk_min_line")
+    if v is not None:
+        n = 0
+
+        def widen(g):
+            if g.get("layer") not in SILK:
+                return 0
+            k = g.get("kind")
+            w = D.L(g.get("w", 0) or 0)
+            if k in ("line", "arc") or (k in ("rect", "circle") and not g.get("fill")):
+                if w < v - 1e-9:
+                    g["w"] = v
+                    return 1
+            elif k == "poly" and g.get("fill", True):
+                if w < v - 1e-9:
+                    g["w"] = v
+                    return 1
+            elif k == "circle" and g.get("fill"):
+                if 2 * D.L(g["r"]) + w < v - 1e-9:
+                    g["w"] = v - 2 * D.L(g["r"])
+                    return 1
+            return 0
+
+        for g in D.graphics:
+            n += widen(g)
+        for fp in D.footprints.values():
+            for g in fp.get("graphics", []) or []:
+                n += widen(g)
+        D.info.append(f"variant {name}: {n} silkscreen shapes widened to {v:g} {D.b.units} (silk_min_line)")
+    rules = V.get("rules") or {}
+    if not isinstance(rules, dict):
+        D.problems.append(f"{where}: rules must be a mapping key: {{value, note}}")
+        rules = {}
+    D.board = dict(D.board)
+    D.board["rules"] = dict(D.board.get("rules") or {})
+    for k, e in rules.items():
+        if not isinstance(e, dict) or "value" not in e or "note" not in e:
+            D.problems.append(f"{where}: rules.{k} must be {{value, note}}")
+            continue
+        D.board["rules"][k] = e["value"]
+    have = {str(r["id"]) for r in D.rules}
+    drop = set()
+    for i, e in enumerate(V.get("drop_rules") or []):
+        if not isinstance(e, dict) or "rule" not in e or "note" not in e:
+            D.problems.append(f"{where}: drop_rules entry {i + 1} must be {{rule, note}}")
+            continue
+        if str(e["rule"]) not in have:
+            D.problems.append(f"{where}: drop_rules names {e['rule']!r}, which is not in rules.yaml")
+        drop.add(str(e["rule"]))
+    D.rules = [r for r in D.rules if str(r["id"]) not in drop]
+    for i, r in enumerate(V.get("add_rules") or []):
+        w = f"{where} add_rules entry {i + 1}"
+        if not isinstance(r, dict):
+            D.problems.append(f"{w}: must be a mapping")
+            continue
+        D._fields(r, "rule", w)
+        if str(r.get("id")) in have:
+            D.problems.append(f"{w}: id {r.get('id')!r} is already in rules.yaml")
+        r = dict(r, _where=w)
+        D.rules.append(r)
+    for i, e in enumerate(V.get("mask") or []):
+        w = f"{where} mask entry {i + 1}"
+        if not isinstance(e, dict) or "fp" not in e or "mask" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{fp, mask, pads?, note}}")
+            continue
+        fp = D.footprints.get(e["fp"])
+        if fp is None:
+            D.problems.append(f"{w}: no footprint {e['fp']!r}")
+            continue
+        if e.get("pads") is None:
+            fp["mask"] = e["mask"]
+        else:
+            nums = {str(p) for p in e["pads"]}
+            got = set()
+            for pd in fp["pads"]:
+                if str(pd.get("num")) in nums:
+                    pd["mask"] = e["mask"]
+                    got.add(str(pd.get("num")))
+            if got != nums:
+                D.problems.append(f"{w}: {e['fp']} has no pad(s) {', '.join(sorted(nums - got))}")
+    return V

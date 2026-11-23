@@ -47,6 +47,10 @@ PAD_SHAPES = {"rect", "roundrect", "chamfrect", "circle", "oval", "custom"}
 RULE_LAYERS = COPPER + ["outer", "inner", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask"]
 SEVERITY = {"error", "warning", "ignore"}
 EXCLUDABLE = {"via_dangling"}  # checks whose marker the build can name (one via)
+# surface finishes (board.yaml `finish`, fab.yaml sets) -> KiCad's stack-up names (they go into the Gerber job file)
+FINISHES = {"ENIG": "ENIG", "HASL_SnPb": "HAL SnPb", "HASL_leadfree": "HAL lead-free", "OSP": "OSP",
+            "ImAg": "Immersion silver", "ImSn": "Immersion tin", "hard_gold": "Hard gold", "none": "None"}
+STACK_FIELDS = {"layer", "dielectric", "thickness", "color", "material", "er", "loss", "note"}
 
 
 class Design:
@@ -107,6 +111,7 @@ class Design:
         self._check_labels()
         self._check_mask()
         self._check_exclusions()
+        self._check_stackup()
 
     # ---- loading -----------------------------------------------------------
     def _map(self, rel):
@@ -482,6 +487,44 @@ class Design:
         bt = self.board.get("via_tent")
         if bt is not None and bt not in TENT:
             self.problems.append(f"board.yaml: via_tent must be one of {', '.join(sorted(TENT))}")
+
+    def _check_stackup(self):
+        """board.yaml `stackup` (top to bottom) and `finish`: every copper layer in order, thicknesses add up."""
+        st = self.board.get("stackup")
+        fin = self.board.get("finish")
+        if fin is not None and fin not in FINISHES:
+            self.problems.append(f"board.yaml: finish {fin!r} is not one of {', '.join(FINISHES)}")
+        if st is None:
+            return
+        if not isinstance(st, list):
+            self.problems.append("board.yaml: stackup must be a list (top to bottom)")
+            return
+        cu, total = [], 0.0
+        for i, e in enumerate(st):
+            where = f"board.yaml stackup entry {i + 1}"
+            if not isinstance(e, dict) or ("layer" in e) == ("dielectric" in e) or "thickness" not in e:
+                self.problems.append(f"{where}: give layer or dielectric, and thickness")
+                continue
+            extra = set(e) - STACK_FIELDS
+            if extra:
+                self.problems.append(f"{where}: unknown field(s) {', '.join(sorted(extra))}")
+            t = self.L(e["thickness"]) * self.b.mm_per_unit
+            if "dielectric" in e:
+                if e["dielectric"] not in ("core", "prepreg"):
+                    self.problems.append(f"{where}: dielectric must be core or prepreg")
+                total += t
+            elif e["layer"] in COPPER:
+                cu.append(e["layer"])
+                total += t
+            elif e["layer"] not in ("F.Mask", "B.Mask"):
+                self.problems.append(f"{where}: layer {e['layer']!r} (copper or mask layers only)")
+        n = int(self.board.get("copper_layers", 6))
+        want = ["F.Cu"] + [f"In{k}.Cu" for k in range(1, n - 1)] + ["B.Cu"]
+        if cu != want:
+            self.problems.append(f"board.yaml stackup: copper layers {cu}, expected {want} top to bottom")
+        th = self.L(self.board["thickness"]) * self.b.mm_per_unit if self.board.get("thickness") else None
+        if th is not None and abs(total - th) > 0.001:
+            self.problems.append(f"board.yaml stackup: copper + dielectric = {total:.4f} mm, thickness {th:.4f} mm")
 
     def _check_rules(self):
         for r in self.rules:

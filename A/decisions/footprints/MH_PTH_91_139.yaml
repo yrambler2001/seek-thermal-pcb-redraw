@@ -10,3 +10,10 @@ note: >-
   plane clearance d ~114, zones step).
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 139, drill: 91, layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, B.Cu, F.Mask, B.Mask], sizes: {B.Cu: 141, In1.Cu: 104, In2.Cu: 140, In3.Cu: 139}, note: "per-layer pad sizes as measured; no pad on In4. In1 104 (was 106): step 6 plane pilot zp ring d 104.1 and inner survey zsi ~104 corrected, both independent; In3 139 (was 141): In3 review rz3 W1 r 69.2-69.6 and orchestrator 11 radial cuts r 69.7 raw = 69.45 corrected (orchestrator 2026-11-23)"}
+# step 9 (orchestrator, gerbcheck finding 2026-11-23): KiCad 10 plots a custom-padstack pad's mask opening at the bare
+# pad size (139 / 141, no margin; tested on a one-pad board, also with a pad-level margin), while the board, DRC and
+# 3D view use pad + 2 x 2. The decided openings (pad + mask 2: d 143 on F.Mask, d 145 on B.Mask; photos d 143-144 /
+# ~144.5) are drawn here as mask shapes, so the Gerbers carry them; the pads keep their mask layers (union: same opening).
+graphics:
+  - {layer: F.Mask, kind: circle, c: [0, 0], r: 71.5, fill: true, w: 0, note: "F.Cu pad 139 + 2 x mask 2 = d 143"}
+  - {layer: B.Mask, kind: circle, c: [0, 0], r: 72.5, fill: true, w: 0, note: "B.Cu pad 141 + 2 x mask 2 = d 145"}

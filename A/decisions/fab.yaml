@@ -1,0 +1,44 @@
+# Fab outputs of board A (step 9, user's choices 2026-11-23): tools/fab.py A writes them from the built boards
+# (out/A, out/A-<variant>) into out/A/fab/<set>/. Every value here is a decision; fab.py only exports as written.
+# Units mil unless written "mm".
+sets:
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG], assembly: jlcpcb, note: "user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
+
+# Gerber layers (never the User.* photo layers: viewing aid only)
+layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
+origin: {at: [0, 725], note: "the outline's bottom-left corner: Gerber, drill, position and STEP coordinates all positive (x right, y up), the usual fab convention; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "Gerber X2 with net attributes (fabs that read them can check the copper against the netlist); silk clipped at the mask openings as fabs do anyway (step 7: the original's ink never lies inside a land opening); 6 decimals (mm 4.6)"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "Excellon in mm with decimal points (no zero-suppression ambiguity); plated and unplated holes in separate files (board A has only plated holes: 151 vias, H1); drill map with its legend table in the drawing PDF"}
+assembly: {units: mm, not_placed: [H1, J1, TP7], note: "position file and BOM leave out the mounting hole H1 and the bare test / programming lands J1 and TP7 (no component); bottom parts in KiCad's convention (seen from the top, rotation as KiCad shows it)"}
+step: {note: "the board with its 3D models (KiCad library and the manufacturers' models of decisions: footprint / part `model`), drill origin as above"}
+
+# Fab notes (text file and drawing). {finish} = the set's finish written out; fab.py appends facts it reads from the
+# built board (size, layers, holes, widths) under "From the files".
+finish_text:
+  ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
+  HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
+  HASL_leadfree: "HASL, lead-free (RoHS)"
+notes:
+  faithful:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.2 mm +-10 %."
+    - "Stack-up: nominal, symmetric (job file / drawing); the fab's standard 6-layer 1.2 mm stack-up is acceptable. No impedance control."
+    - "Copper: outer layers 1 oz finished (0.5 oz base + plating, for the fine lines), inner layers 0.5 oz."
+    - "Finest features (as the original board): tracks 0.076 mm (3 mil); copper spacing 0.127 mm (5 mil), down to 0.108 mm (4.25 mil) at 3 places; plane / pour necks down to 0.05 mm (2 mil)."
+    - "Vias: 151 through vias, finished hole 0.16 mm, pad 0.42 mm, tented both sides (epoxy filled and capped is acceptable). No blind / buried / micro vias."
+    - "H1: plated mounting hole, finished 2.31 mm."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); thin webs (down to 0.04 mm at U1, 0.08 mm at R3, 0.09 mm at the 0.4 mm-pitch J3): keep where the process allows."
+    - "Silkscreen: white, both sides; texts 0.36-0.43 mm high, strokes 0.09-0.11 mm (as the original); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (A.d356)."
+    - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bottom-left corner."
+  jlcpcb:
+    - "Material FR-4, 6 copper layers, finished thickness 1.2 mm; JLCPCB standard 6-layer 1.2 mm stack-up (no impedance requirement)."
+    - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
+    - "Tracks 0.09 mm minimum (the original's 0.076 mm widened); copper spacing 0.10 mm minimum (JLCPCB 0.09 mm); copper connections 0.09 mm minimum."
+    - "Vias: 151 through vias, hole 0.16 mm, pad 0.42 mm (JLCPCB small-hole via: 0.15 mm class); epoxy filled and capped (JLCPCB's 6-layer default)."
+    - "H1: plated mounting hole, 2.31 mm."
+    - "Solder mask: green both sides; every web between openings >= 0.10 mm."
+    - "Silkscreen: white; outlines 0.15 mm; texts 0.36-0.43 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
+    - "Surface finish: {finish}."
+    - "Coordinates in mm from the outline's bottom-left corner."

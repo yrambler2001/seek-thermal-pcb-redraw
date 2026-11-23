@@ -57,13 +57,17 @@ def main():
                     help="fab mask registration applied to the drawn openings before comparing (default per side)")
     ap.add_argument("--silk-shift", nargs=2, type=float, metavar=("DX", "DY"),
                     help="fab silk registration applied to the drawn silk before comparing (default per side)")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME): its read back board")
+    ap.add_argument("--gerber", metavar="DIR", help="step 9: the fab files in DIR (read with gerbonara) take the place of "
+                                                     "the drawn layer; they are first compared with the design (GERBER blobs)")
     ap.add_argument("--png", help="picture: photo grey, WHITE red, OPEN+ blue, SILK+ magenta, drawn outlines")
     a = ap.parse_args()
     S = a.side
     ML, SL, CL = f"{S}.Mask", f"{S}.SilkS", f"{S}.Cu"
     b = fa.Board(a.board)
     b.use_layer(ML)
-    rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
+    rbdir = fa.work_dir(a.board) / "variants" / a.variant if a.variant else fa.work_dir(a.board, a.work)
+    rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
 
     edges = [LineString(it["poly"]) for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
     polys = list(polygonize(unary_union(edges)))
@@ -155,6 +159,22 @@ def main():
                 fillp(silk, pl)
             n_silk += 1
 
+    g_open = g_silk = None
+    if a.gerber:  # the fab files (gerbonara, not KiCad): compared with the design, then with the photo in their place
+        import gerber
+        cvs = gerber.Canvas(b, x0, y0, r, W, H)
+        pm, ps = gerber.find(a.gerber, ML), gerber.find(a.gerber, SL)
+        gm, gs = cvs.gerber(pm), cvs.gerber(ps)
+        kg = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+        raw_o = (((gm > 0) != (opened > 0)) & (inside > 0)).astype(np.uint8)
+        # the silk file is clipped at the mask openings (fab.yaml gerber: subtract_mask_from_silk): compared outside them
+        raw_s = (((gs > 0) != (silk > 0)) & (inside > 0) & (opened == 0) & (gm == 0)).astype(np.uint8)
+        g_open, g_silk = cv2.morphologyEx(raw_o, cv2.MORPH_OPEN, kg), cv2.morphologyEx(raw_s, cv2.MORPH_OPEN, kg)
+        print(f"gerber {pm.name} / {ps.name} vs the design: openings {raw_o.sum() * r * r:.1f} / silk "
+              f"{raw_s.sum() * r * r:.1f} {b.units}^2 differ (edge pixels included), {g_open.sum() * r * r:.1f} / "
+              f"{g_silk.sum() * r * r:.1f} after removing slivers thinner than {3 * r:.2f}")
+        opened, silk = gm, gs
+
     # the fab's mask / silk registration (measured by the step 7 surveys; not part of the design)
     msh = tuple(a.mask_shift) if a.mask_shift else fa.FAB_SHIFT[ML]["mask"]
     ssh = tuple(a.silk_shift) if a.silk_shift else fa.FAB_SHIFT[ML]["silk"]
@@ -225,7 +245,10 @@ def main():
     n1 = blobs(w_un, "WHITE", cu=True)
     n2 = blobs(o_ex, "OPEN+")
     n3 = blobs(s_ex, "SILK+")
-    print(f"summary: {n1} WHITE, {n2} OPEN+, {n3} SILK+ (report only: look at each with view.py, measure with measure.py)")
+    gtxt = ""
+    if g_open is not None:
+        gtxt = f", {blobs(g_open, 'G-OPEN')} G-OPEN / {blobs(g_silk, 'G-SILK')} G-SILK (fab files vs design)"
+    print(f"summary: {n1} WHITE, {n2} OPEN+, {n3} SILK+{gtxt} (report only: look at each with view.py, measure with measure.py)")
 
     if a.png:
         g8 = np.nan_to_num(img["v"], nan=0).clip(0, 255).astype(np.uint8)

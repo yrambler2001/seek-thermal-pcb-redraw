@@ -1,0 +1,17 @@
+# selftest: a fab variant exercising every field (draw.py selftest --variant t)
+fab: test fab
+source: "selftest"
+note: "every variant field once"
+min_track: {value: 6, note: "test: 4-mil tracks -> 6"}
+zone_min_width: {value: 5, note: "test"}
+silk_min_line: {value: 6, note: "test"}
+rules:
+  clearance: {value: 4, note: "test"}
+  min_connection: {value: 0.09mm, note: "test"}
+drop_rules:
+  - {rule: plane_hole, note: "test"}
+add_rules:
+  - {id: t_track, constraint: clearance, min: 4, condition: "A.Type == 'Track' && B.Type != 'Zone'", note: "test"}
+mask:
+  - {fp: T0402, mask: 1.5, note: "test: land type"}
+  - {fp: TTHT, pads: [1], mask: 1, note: "test: one pad's own"}

@@ -43,8 +43,16 @@ def main():
     ap.add_argument("--work", metavar="NAME",
                     help="private build: everything (plan, board, readback, DRC) goes to work/<B>/drafts/NAME "
                          "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
+    ap.add_argument("--variant", metavar="NAME",
+                    help="fab variant (step 9): decisions/variants/NAME.yaml applied to the decisions; the build goes "
+                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); no photos")
     a = ap.parse_args()
+    if a.variant and a.work:
+        fa.die("--variant and --work cannot be combined")
     D = decisions.Design(a.board)
+    if a.variant:
+        import variants
+        variants.apply(D, a.variant)
     b = D.b
     mpu = b.mm_per_unit
     BD = D.board
@@ -240,6 +248,10 @@ def main():
 
     work = fa.work_dir(a.board, a.work)
     out = work if a.work else fa.ROOT / "out" / a.board
+    if a.variant:
+        fa.work_dir(a.board, a.variant)  # name check
+        work = fa.work_dir(a.board) / "variants" / a.variant
+        out = fa.ROOT / "out" / f"{a.board}-{a.variant}"
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "3dmodels").is_dir():  # only the models in use (no copies left from earlier builds)
@@ -273,6 +285,8 @@ def main():
         fa.die("KiCad build / readback failed")
     if excl:
         write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl)
+    if BD.get("stackup"):
+        write_stackup(pcb, BD, mm)
     if D.zones and not a.no_fill or a.drc:
         # kicad-cli fills the zones with the project's rules (the custom rules too, which KiCad's standalone
         # Python fill ignores) and saves the board; that fill is what DRC, the Gerbers and the user see
@@ -287,9 +301,18 @@ def main():
         if D.zones:
             print(f"zone fills: kicad-cli refilled and saved the board; {n} fill pieces read back")
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
+    if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
+        got = read_stackup(pcb)
+        want = [(l, round(t, 6)) for l, t, *_ in stackup_items(BD, mm)]
+        fin = decisions.FINISHES.get(BD.get("finish", "none"))
+        if [(l, round(t, 6)) for l, t in got["items"]] != want or got["finish"] != fin:
+            print(f"READBACK: stack-up in the board {got} differs from board.yaml {want}, finish {fin}")
+        else:
+            print(f"stack-up: {len(want)} layers, {sum(t for l, t in want if not l.endswith('Mask')):.3f} mm "
+                  f"(copper + dielectric), finish {got['finish']}")
     if a.drc:
         drc(pcb, work, P((0, 0)), mpu)
-    if not a.work and not a.no_photos:
+    if not a.work and not a.variant and not a.no_photos:
         # viewing aid for the user's review (after DRC / readback, which never see them): kicad_photos.py
         r = subprocess.run([sys.executable, str(TOOLS / "kicad_photos.py"), a.board], capture_output=True, text=True)
         print((r.stdout.strip() or r.stderr.strip()).splitlines()[-1])
@@ -502,6 +525,7 @@ def write_project(path, BD, mm):
             "defaults": {"board_outline_line_width": g(BD, "outline_width", 0.05)},
             "rules": {
                 "min_clearance": g(R, "clearance", 0.127),
+                "min_connection": g(R, "min_connection", 0.0),  # copper connection width (necks), DRC only
                 "min_track_width": g(R, "min_track", 0.1016),
                 "min_via_diameter": g(R, "min_via_dia", 0.4064),
                 "min_through_hole_diameter": g(R, "min_hole", 0.2032),
@@ -533,6 +557,65 @@ def write_project(path, BD, mm):
             "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []},
     }
     path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+
+
+def stackup_items(BD, mm):
+    """board.yaml `stackup` -> [(KiCad layer name, thickness mm, type, extra s-expression lines)], top to bottom."""
+    out, nd = [], 0
+    side = {"F.Mask": "Top Solder Mask", "B.Mask": "Bottom Solder Mask"}
+    for e in BD["stackup"]:
+        t = mm(e["thickness"])
+        if "dielectric" in e:
+            nd += 1
+            ex = ['(color "FR4 natural")', f'(thickness {t:.6g})', f'(material "{e.get("material", "FR4")}")',
+                  f'(epsilon_r {float(e.get("er", 4.5)):g})', f'(loss_tangent {float(e.get("loss", 0.02)):g})']
+            out.append((f"dielectric {nd}", t, e["dielectric"], ex))
+        elif e["layer"] in side:
+            ex = ([f'(color "{e["color"]}")'] if e.get("color") else []) + [f"(thickness {t:.6g})"]
+            out.append((e["layer"], t, side[e["layer"]], ex))
+        else:
+            out.append((e["layer"], t, "copper", [f"(thickness {t:.6g})"]))
+    return out
+
+
+def write_stackup(pcb, BD, mm, finish=None):
+    """The stack-up (board.yaml) into the board file's setup, as KiCad writes it (Board Setup > Physical Stackup;
+    the Gerber job file takes it from there). `finish`: a decisions.FINISHES key (default board.yaml `finish`)."""
+    import re
+    text = pcb.read_text(encoding="utf-8")
+    text = re.sub(r"\n\t\t\(stackup\n.*?\n\t\t\)(?=\n)", "", text, count=1, flags=re.S)
+    silk = BD.get("silk_color")
+    L = ['\t\t(stackup', '\t\t\t(layer "F.SilkS"', '\t\t\t\t(type "Top Silk Screen")']
+    L += ([f'\t\t\t\t(color "{silk}")'] if silk else []) + ['\t\t\t)']
+    L += ['\t\t\t(layer "F.Paste"', '\t\t\t\t(type "Top Solder Paste")', '\t\t\t)']
+    for name, t, typ, ex in stackup_items(BD, mm):
+        L += [f'\t\t\t(layer "{name}"', f'\t\t\t\t(type "{typ}")'] + [f"\t\t\t\t{x}" for x in ex] + ["\t\t\t)"]
+    L += ['\t\t\t(layer "B.Paste"', '\t\t\t\t(type "Bottom Solder Paste")', '\t\t\t)']
+    L += ['\t\t\t(layer "B.SilkS"', '\t\t\t\t(type "Bottom Silk Screen")']
+    L += ([f'\t\t\t\t(color "{silk}")'] if silk else []) + ['\t\t\t)']
+    fin = decisions.FINISHES[finish or BD.get("finish", "none")]
+    L += [f'\t\t\t(copper_finish "{fin}")', "\t\t\t(dielectric_constraints no)", "\t\t)"]
+    k = text.index("\n\t(setup\n") + len("\n\t(setup\n")
+    text = text[:k] + "\n".join(L) + "\n" + text[k:]
+    tmp = pcb.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(pcb)
+
+
+def read_stackup(pcb):
+    """The board file's stack-up: [(layer, thickness mm)] (silk / paste have none) and the finish."""
+    import re
+    text = pcb.read_text(encoding="utf-8")
+    m = re.search(r"\n\t\t\(stackup\n(.*?)\n\t\t\)\n", text, re.S)
+    if not m:
+        return {"items": [], "finish": None}
+    items = []
+    for lm in re.finditer(r'\(layer "([^"]+)"\n(.*?)\n\t\t\t\)', m.group(1), re.S):
+        t = re.search(r"\(thickness ([0-9.eE+-]+)\)", lm.group(2))
+        if t:
+            items.append((lm.group(1), float(t.group(1))))
+    f = re.search(r'\(copper_finish "([^"]*)"\)', m.group(1))
+    return {"items": items, "finish": f.group(1) if f else None}
 
 
 def write_exclusions(pro_path, pcb, excl):

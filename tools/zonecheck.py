@@ -42,12 +42,16 @@ def main():
     ap.add_argument("--tol", type=float, default=1.0, help="ignore differences thinner than this (mil, default 1)")
     ap.add_argument("--min-area", type=float, default=4.0, help="list blobs of at least this area (mil^2)")
     ap.add_argument("--top", type=int, default=40, help="list at most this many blobs per kind")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME): its read back board")
+    ap.add_argument("--gerber", metavar="DIR", help="step 9: the fab files in DIR (read with gerbonara) take the place of "
+                                                     "the drawn layer; they are first compared with the design (GERBER blobs)")
     ap.add_argument("--png", help="write a picture: photo grey, MISSING red, EXTRA blue, drawn outline green")
     a = ap.parse_args()
     L = a.layer
     b = fa.Board(a.board)
     b.use_layer(L)
-    rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
+    rbdir = fa.work_dir(a.board) / "variants" / a.variant if a.variant else fa.work_dir(a.board, a.work)
+    rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
 
     # board outline (Edge.Cuts) -> inside mask
     edges = [LineString(it["poly"]) for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
@@ -108,6 +112,17 @@ def main():
                 n_items += 1
             disc(ignore, it["at"], 5.0)
 
+    gdiff = None
+    if a.gerber:  # the fab file (gerbonara, not KiCad): compared with the design, then with the photo in its place
+        import gerber
+        gpath = gerber.find(a.gerber, L)
+        gr = gerber.Canvas(b, x0, y0, r, W, H).gerber(gpath)
+        raw = (((gr > 0) != (drawn > 0)) & (inside > 0)).astype(np.uint8)
+        gdiff = cv2.morphologyEx(raw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+        print(f"gerber {gpath.name} vs the design: {raw.sum() * r * r:.1f} {b.units}^2 differ (edge pixels included), "
+              f"{gdiff.sum() * r * r:.1f} after removing slivers thinner than {3 * r:.2f}")
+        drawn = gr
+
     # photo grey on the same grid
     xs = x0 + (np.arange(W) + 0.5) * r
     ys = y0 + (np.arange(H) + 0.5) * r
@@ -163,7 +178,9 @@ def main():
 
     nm_ = blobs(missing_o, "MISSING")
     ne_ = blobs(extra_o, "EXTRA")
-    print(f"summary: {nm_} MISSING, {ne_} EXTRA (report only: look at each with view.py, measure with measure.py)")
+    ng_ = blobs(gdiff, "GERBER") if gdiff is not None else None
+    print(f"summary: {nm_} MISSING, {ne_} EXTRA{f', {ng_} GERBER (fab file vs design)' if ng_ is not None else ''} "
+          f"(report only: look at each with view.py, measure with measure.py)")
 
     if a.png:
         g8 = np.nan_to_num(grey, nan=0).clip(0, 255).astype(np.uint8)

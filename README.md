@@ -56,6 +56,10 @@ A/decisions/zones.yaml   copper zones and keep-outs (also zones/<area>.yaml)
 A/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
 A/decisions/labels/<area>.yaml       designators: where each part's reference text is printed (step 7)
 A/decisions/exclusions.yaml          DRC findings accepted as the original has them (step 8)
+A/decisions/fab.yaml     fab output sets, finishes, Gerber / drill / assembly options, fab notes (step 9)
+A/decisions/variants/<name>.yaml     a fab variant: the decisions adapted to one fab's limits (step 9)
+out/A/fab/<set>/         fab outputs (fab.py): one folder + zip per finish, assembly/, STEP (git-ignored)
+out/A-<variant>/         a variant's KiCad project (draw.py --variant; git-ignored)
 A/reviews/               reviewer reports (text)
 DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
@@ -76,6 +80,11 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   solder mask (step 7): `mask_expansion` (the board default, used by vias and by pads without their own `mask`),
   `mask_min_web` (KiCad's minimum mask web: openings closer than this merge), `via_tent` (both | none | front |
   back: the sides where the mask covers the vias; KiCad's default both). Not written = KiCad's default stays.
+  Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
+  prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`), `silk_color`, `finish`
+  (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
+  (Board Setup > Physical Stackup; the Gerber job file takes it from there) and checked after KiCad's save;
+  `rules.min_connection` (KiCad's minimum copper connection width, DRC only).
 - **outline.yaml**: `{id, kind: line, pts: [[x,y],...]}` (polyline), `{id, kind: arc, c: [x,y], r, a0, a1}`,
   `{id, kind: circle, c, r}`; optional `w`, `note`.
 - **footprints/NAME.yaml**: `name`, `type` (smd | tht | other), `pads`: `{num, shape (rect | roundrect | circle |
@@ -124,6 +133,17 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   font: `size` = [height, width] of a character (KiCad's text size), `thick` = stroke width; the ink of a capital
   is height + thick tall; vertically centred on `at`; drawn at exactly `rot` (no "keep upright").
   Mask openings that are not lands: filled `poly` / `circle` / `rect` on F.Mask / B.Mask.
+- **fab.yaml** (step 9): `sets` (`{name, variant, finishes, assembly (jlcpcb: JLCPCB's CPL / BOM columns), note}`),
+  `layers` (the Gerber layers; never the User photo layers), `origin` (`{at, note}`: the fab files' (0, 0) in board
+  units), `gerber` {x2, netlist_attributes, subtract_mask_from_silk, precision}, `drill` {units, zeros, oval,
+  separate_pth_npth, map}, `assembly` {units, not_placed}, `step`, `finish_text` (finish -> words), `notes`
+  (per set; `{finish}` is replaced).
+- **variants/NAME.yaml** (step 9): `fab`, `source`, `note`, and what changes, each `{value, note}` or a list of
+  entries with notes: `min_track` (narrower tracks drawn at it), `zone_min_width`, `silk_min_line` (silk lines /
+  arcs / unfilled shapes widened; filled polygons get an outline stroke; texts unchanged), `rules` (board.yaml
+  rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}).
+  `draw.py A --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
+  `out/A-NAME/`.
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
   F.SilkS / B.SilkS), mirror (default true on B.*), hide, note}`: the part's own KiCad reference text, placed where
   the photo prints the designator (absolute position and angle as seen from the top; it stays linked to the
@@ -161,6 +181,20 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   differ. The photo is split into white (opening finish or silk ink: HSV V >= 200 and S <= 80, from the step 7
   colour survey) and mask; lists `WHITE` (photo white that is neither a drawn opening nor drawn silk, with the
   share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk on photo mask).
+- `draw.py A --variant NAME [--drc]` (step 9): the fab variant `decisions/variants/NAME.yaml` applied to the
+  decisions, built into `out/A-NAME/` (work files `work/A/variants/NAME/`; no photos).
+- `fab.py A [--set NAME] [--no-step]` (step 9): the fab outputs of `fab.yaml` from the built boards (refuses a board
+  older than its decision files) into `out/A/fab/<set>/`: per finish a folder with Gerber X2 + job file, Excellon
+  drill files + map, IPC-D-356 netlist, `fab_notes.txt` and a drawing PDF (outline with dimensions, notes,
+  stack-up; drill map), and its zip; `assembly/` (position file and BOM; JLCPCB's CPL / BOM for `assembly:
+  jlcpcb`); the board as STEP with its 3D models. Works on a copy per finish (photos stripped, finish, fab origin,
+  title block).
+- `gerbcheck.py A [--set NAME]` (step 9, report-only): the fab files read with **gerbonara** (an independent
+  Gerber / Excellon reader in the venv, not KiCad) and compared with the design (every copper layer, mask openings,
+  silk, outline, drill hits, paste) and with the photos (`zonecheck.py` / `maskcheck.py --gerber DIR`, which put
+  the fab file in place of the drawn layer; pictures and blob lists in `work/A/views/gerbcheck/<set>/`).
+  `tools/gerber.py` is the shared reader / rasteriser.
+- `zonecheck.py` / `maskcheck.py` also take `--variant NAME` (a variant's build) and `--gerber DIR` (above).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
@@ -171,7 +205,9 @@ copies are saved with `PCB_IO_KICAD_SEXPR().FootprintSave`; `pcbnew.FootprintSav
 Step 7: KiCad's text size is (width, height) while the decisions write [height, width] (the build converts; until
 step 7 every text was square). A footprint field's `SetTextAngleDegrees` is the absolute angle on the board.
 The readback's mask opening of a land is KiCad's own shape grown by the expansion (rounded corners on a
-rectangle), to be checked against the plotted Gerber in step 9.
+rectangle); step 9 checked it against the plotted Gerbers: equal, except that **KiCad 10 plots a custom-padstack
+pad's mask opening at the bare pad size** (no footprint, board or pad margin; tested on a one-pad board), so H1's
+decided openings are drawn as mask shapes in its footprint.
 
 ## Inputs
 
@@ -822,6 +858,31 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Worth a look: each copper layer alone (the pours / planes and their reliefs), F.Mask / B.Mask openings, the
   silkscreen (designators, U2 outline, board text "PCB604 / Rev B / 15 Mar 2016"), parts' values / MPNs
   (Footprint properties), View -> 3D Viewer (board, mask, silk; parts have no 3D models).
+
+### Step 9 method (fab outputs; user's choices 2026-11-23)
+
+- **Two geometry sets** (user): the **faithful** set (the design as decided, with a fab spec sheet: the original's
+  3-mil tracks, 4.25-mil gaps at 3 places, 0.16 mm vias, 0.09 mm silk strokes need an advanced / fine-line
+  service) and a set adapted to **JLCPCB** (`decisions/variants/jlcpcb.yaml`, from JLCPCB's capabilities page read
+  2026-11-23: multilayer 0.09 mm track / space, via hole >= 0.15 mm, via hole to copper 0.2 mm, mask bridge 0.1 mm,
+  silk line 0.15 mm / text 1 mm, no HASL on 6+ layers).
+- **Finishes** (user): leaded HASL, lead-free HASL and ENIG, one zip each for the faithful set; the JLCPCB set ENIG
+  only (JLCPCB: no HASL on 6+ layer boards). The Gerbers are the same; the finish is in the job file, the notes
+  and the drawing.
+- **Outputs** (user: all extras): Gerber X2 + job file, Excellon + drill map, IPC-D-356 netlist, position file +
+  BOM, a fab drawing PDF, the board as STEP with its models. Fab origin (orchestrator): the outline's bottom-left
+  corner (positive coordinates); silk clipped at the mask openings (as fabs do); never the User photo layers.
+- **Stack-up** (orchestrator): not measurable from the photos; a nominal symmetric 6-layer 1.2 mm stack (outer
+  1 oz finished from 0.5 oz base, inner 0.5 oz, FR-4), green mask, white silk; no impedance control.
+- **JLCPCB set** (probe of the faithful build with JLCPCB's limits as DRC rules: 199 track-width errors (all 3-mil
+  tracks), pour necks down to 1.97 mil, 51 texts below their minimum; no hole / edge findings): 3-mil tracks ->
+  0.09 mm (152 tracks; narrowest gap left 0.1026 mm = 4.04 mil), zone minimum width 0.09 mm, the three `tight_*`
+  exceptions replaced by a 0.09 mm track clearance rule, JLCPCB's limits as the board rules (hole clearance 0.2 mm,
+  min connection 0.09 mm, ...); silk (user): outlines / filled marks to 0.15 mm, texts kept; mask (user: shrink
+  the openings just enough): J3 1.8, R3 1.6, U1 0.7, J2 signal lands 2.45, every web >= 0.1 mm. DRC 0 with
+  JLCPCB's rules, 0 unconnected.
+- **Check** (user: independent render + agents): `gerbcheck.py` (gerbonara) fab files vs design and vs photos;
+  three independent reviewers (outer copper, inner copper, mask / silk) on the Gerber-vs-photo differences.
 
 ## Status
 
