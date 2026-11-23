@@ -890,4 +890,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 8, the user's KiCad review in progress, 2026-11-23):** DRC 0 ("Step 8a / 8b / 8c results"); the user's first findings done ("Step 8d"); photos / presets / 3D models in the build. Next: more findings from the user's review (KiCad closed during rebuilds), then step 9 (Gerbers / drill files, discussed with the user first; never plot the User photo layers).
+**Resume here (step 8, 2026-11-23, after the user's first KiCad findings; checkpoint C6 again):** DRC 0, everything committed; the user's findings done ("Step 8d": silk marks, F.Silk photo, presets, symmetric zone outlines, 3D models for 46 parts, J1 / TP7 without paste). Next: any further findings from the user's KiCad review (KiCad closed during rebuilds), then step 9 (Gerbers / drill files), discussed with the user first: fab capability (3-mil lines, 4.25-mil exception gaps, 6.3-mil via holes, silk 0.09 mm), finish, stackup, output set, a Gerber-vs-photo check; never plot the User photo layers. Then board D.
