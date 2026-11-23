@@ -19,5 +19,7 @@ rules:
   edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
   hole_to_hole: 8            # PROVISIONAL
   hole_clearance: 5
+  min_text_height: 14         # step 8 (user's choice: the board's silk text rule at the original's sizes): the smallest decided text height (top designators [14, 14]; bottom 17, board text 16); KiCad's default 0.8 mm
+  min_text_thick: 3.45        # step 8: the thinnest decided stroke (board text line 3); KiCad's default 0.08 mm. Fab note: silk strokes 3.45-4.25 mil (0.088-0.108 mm) are below some fabs' 0.1-0.15 mm minimum
 netclass_default: {clearance: 5, track: 3, via_dia: 16.5, via_drill: 6.3}   # via = the board's one via type (step 4a); track = thin class (step 5a)
 note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."

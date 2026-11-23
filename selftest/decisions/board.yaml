@@ -13,6 +13,8 @@ rules:
   edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
   hole_to_hole: 8            # PROVISIONAL
   hole_clearance: 5
+  min_text_height: 12         # test: board silk text minimum
+  min_text_thick: 3
 netclass_default: {clearance: 5, track: 4, via_dia: 16, via_drill: 8}
 note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."
 mask_expansion: 2            # selftest: board default (vias)

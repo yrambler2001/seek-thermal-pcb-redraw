@@ -238,6 +238,8 @@ def main():
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
     write_rules(out / f"{a.board}.kicad_dru", D.rules, mm)
+    excl = [{"id": e["id"], "check": e["check"], "at": P(D.pt(D.via_index[str(e["item"])]["at"], e["_where"])),
+             "comment": f'{e["id"]}: {e.get("note", "")}'} for e in D.exclusions if str(e.get("item")) in D.via_index]
 
     # report decision problems before building
     print(f"decision files: {len(D.parts)} parts, {len(D.footprints)} footprints, {len(D.nets)} nets, "
@@ -255,6 +257,8 @@ def main():
     if r.returncode:
         print(r.stderr)
         fa.die("KiCad build / readback failed")
+    if excl:
+        write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl)
     if D.zones and not a.no_fill or a.drc:
         # kicad-cli fills the zones with the project's rules (the custom rules too, which KiCad's standalone
         # Python fill ignores) and saves the board; that fill is what DRC, the Gerbers and the user see
@@ -416,11 +420,16 @@ def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
         return
     d = json.loads(rep.read_text(encoding="utf-8"))
     c = Counter()
+    ex = [v for v in d.get("violations", []) if v.get("excluded")]
     for v in d.get("violations", []):
-        c[(v["severity"], v["type"])] += 1
-    print(f"DRC: {sum(c.values())} violations, {len(d.get('unconnected_items', []))} unconnected")
+        if not v.get("excluded"):
+            c[(v["severity"], v["type"])] += 1
+    print(f"DRC: {sum(c.values())} violations, {len(d.get('unconnected_items', []))} unconnected"
+          f"{f' ({len(ex)} more excluded as decided, exclusions/*.yaml)' if ex else ''}")
     for (sev, typ), n in sorted(c.items()):
         print(f"  {sev:8s} {typ:30s} {n}")
+    for v in ex:
+        print(f"  excluded {v['type']}: {v.get('comment', '')[:100]}")
     # every error, with positions in board units (drc.json has page mm)
     def bu(pos):
         return f"({(pos['x'] - org_mm[0]) / mpu:.1f}, {(pos['y'] - org_mm[1]) / mpu:.1f})"
@@ -451,6 +460,8 @@ def write_project(path, BD, mm):
                 "min_hole_to_hole": g(R, "hole_to_hole", 0.25),
                 "min_hole_clearance": g(R, "hole_clearance", 0.127),
                 "min_silk_clearance": g(R, "silk_clearance", 0.0),
+                "min_text_height": g(R, "min_text_height", 0.8),
+                "min_text_thickness": g(R, "min_text_thick", 0.08),
                 "solder_mask_to_copper_clearance": g(R, "mask_to_copper", 0.0),
                 "allow_blind_buried_vias": bool(R.get("blind_buried", False)),
                 "allow_microvias": bool(R.get("microvias", False)),
@@ -474,6 +485,27 @@ def write_project(path, BD, mm):
     path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
 
 
+def write_exclusions(pro_path, pcb, excl):
+    """Decided exclusions (exclusions/*.yaml) -> KiCad's drc_exclusions in the project file. A marker's key is
+    'check|x|y|uuid|uuid' (nm, the item's KiCad id), so it is made from the saved board each build."""
+    import re
+    text = pcb.read_text(encoding="utf-8")
+    vias = [(float(m.group(1)), float(m.group(2)), m.group(3)) for m in
+            re.finditer(r'\(via\s+\(at ([\d.\-]+) ([\d.\-]+)\).*?\(uuid "([0-9a-f\-]+)"\)', text, re.S)]
+    nil = "00000000-0000-0000-0000-000000000000"
+    keys = []
+    for e in excl:
+        hit = [v for v in vias if abs(v[0] - e["at"][0]) < 1e-4 and abs(v[1] - e["at"][1]) < 1e-4]
+        if len(hit) != 1:
+            print(f"PROBLEM: exclusion {e['id']}: no single via at its position in the built board")
+            continue
+        x, y, u = hit[0]
+        keys.append([f"{e['check']}|{round(x * 1e6)}|{round(y * 1e6)}|{u}|{nil}", e["comment"][:300]])
+    proj = json.loads(pro_path.read_text(encoding="utf-8"))
+    proj["board"]["design_settings"]["drc_exclusions"] = keys
+    pro_path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+
+
 def write_rules(path, rules, mm):
     """rules.yaml -> KiCad custom rules (.kicad_dru). One rule per entry, exactly as written."""
     if not rules:
@@ -486,10 +518,12 @@ def write_rules(path, rules, mm):
         if r.get("layer"):
             lay = r["layer"] if r["layer"] in ("outer", "inner") else f'"{r["layer"]}"'
             out.append(f'  (layer {lay})')
+        if r.get("severity"):
+            out.append(f'  (severity {r["severity"]})')
         if r.get("condition"):
             cond = str(r["condition"]).replace('"', "'")
             out.append(f'  (condition "{cond}")')
-        out.append(f'  (constraint {r["constraint"]} {vals}))')
+        out.append(f'  (constraint {r["constraint"]}{" " + vals if vals else ""}))')
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 

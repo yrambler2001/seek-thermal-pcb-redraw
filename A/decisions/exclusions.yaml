@@ -1,0 +1,4 @@
+# DRC findings accepted as the original has them (step 8, orchestrator, 2026-11-23): each is a KiCad DRC exclusion
+# of that one item's marker, written into the project by draw.py (with this id and note as the comment).
+- {id: EX01, check: via_dangling, item: VL010, note: "VL010 (USB0_VDDA3V3) joins only F.Cu: two F.Cu traces meet on it (U2.D1 -> VL010 -> C13.2); on B.Cu, In1, In2, In3 and In4 both netlist readings (team1 / team2, team3 on B.Cu) find it isolated in an anti-pad or on laminate. A through via used as a junction on one layer, as on the original"}
+- {id: EX02, check: via_dangling, item: VL011, note: "VL011 (P2_9_P1_0) joins only F.Cu: the U2.B10 -> U2.H1 trace runs through it along y 411.9; on B.Cu (on laminate), In1-In4 both netlist readings find it isolated. A through via on one layer only (a test point?), as on the original"}

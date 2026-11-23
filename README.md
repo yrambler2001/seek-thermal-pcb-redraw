@@ -55,6 +55,7 @@ A/decisions/vias.yaml    vias (also vias/<area>.yaml)
 A/decisions/zones.yaml   copper zones and keep-outs (also zones/<area>.yaml)
 A/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
 A/decisions/labels/<area>.yaml       designators: where each part's reference text is printed (step 7)
+A/decisions/exclusions.yaml          DRC findings accepted as the original has them (step 8)
 A/reviews/               reviewer reports (text)
 DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
@@ -69,7 +70,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`.
 - **board.yaml**: `kicad_origin`, `copper_layers`, `thickness`, `outline_width`, `teardrops`, `rules`
   {clearance, min_track, min_via_dia, min_hole, min_annular, edge_clearance, hole_to_hole, hole_clearance,
-  mask_to_copper, silk_clearance, blind_buried, microvias}, `netclass_default` {clearance, track, via_dia, via_drill},
+  mask_to_copper, silk_clearance, min_text_height, min_text_thick (silk texts), blind_buried, microvias},
+  `netclass_default` {clearance, track, via_dia, via_drill},
   solder mask (step 7): `mask_expansion` (the board default, used by vias and by pads without their own `mask`),
   `mask_min_web` (KiCad's minimum mask web: openings closer than this merge), `via_tent` (both | none | front |
   back: the sides where the mask covers the vias; KiCad's default both). Not written = KiCad's default stays.
@@ -100,8 +102,17 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   can only be drawn this way). `none` on a via: a closed ring of width `gap`. No entry: pads follow the zone's
   `connect`, vias join solid.
 - **rules.yaml**: custom rules -> `<board>.kicad_dru`: `{id, constraint (KiCad name, e.g. hole_clearance,
-  clearance), min, opt, max, layer, condition (KiCad expression), note}`. The zones are filled by kicad-cli
-  (`draw.py`), so these rules shape the fill as well as the DRC (KiCad's standalone Python fill ignores them).
+  clearance, silk_clearance), min, opt, max, layer (copper, outer / inner, F.SilkS / B.SilkS, F.Mask / B.Mask),
+  condition (KiCad expression), severity (error | warning | ignore: KiCad's severity for what the rule matches; a
+  rule with a severity needs no values), note}`. The zones are filled by kicad-cli (`draw.py`), so these rules
+  shape the fill as well as the DRC (KiCad's standalone Python fill ignores them). Condition names that work in
+  KiCad 10: `A.memberOfFootprint('REF')`, `A.Type == 'Zone' | 'Pad' | 'Track' | 'Via' | 'Graphic'` (a board-level
+  drawing).
+- **exclusions.yaml** (step 8): `{id, check, item, note}`: a DRC finding accepted as the original has it. `check`:
+  KiCad's check name (only `via_dangling` so far: the build can name that marker), `item`: a via id. `draw.py`
+  writes it into the project as KiCad's exclusion of that one marker (the id and note as its comment; the key holds
+  the item's KiCad id, so it is made from the saved board each build); `draw.py --drc` lists excluded findings
+  apart.
 - **graphics.yaml**: `{id, layer, kind (line | arc | circle | rect | poly | text), pts, c, r, a0, a1, w, fill,
   text, at, size [h, w], thick, rot, mirror, justify (left | center | right), note}`. Texts use KiCad's stroke
   font: `size` = [height, width] of a character (KiCad's text size), `thick` = stroke width; the ink of a capital

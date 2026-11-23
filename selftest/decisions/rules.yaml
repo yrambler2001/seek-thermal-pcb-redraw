@@ -1,1 +1,2 @@
 - {id: plane_hole, constraint: hole_clearance, min: 10, layer: In1.Cu, note: "test: custom rule"}
+- {id: silk_test, constraint: silk_clearance, severity: ignore, layer: F.SilkS, condition: "A.memberOfFootprint('R1') && B.memberOfFootprint('R1')", note: "test: a severity rule without values on a silk layer"}

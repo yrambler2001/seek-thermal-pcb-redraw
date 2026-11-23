@@ -1,0 +1,1 @@
+- {id: EXT1, check: via_dangling, item: V1, note: "test: an exclusion of one via's marker (if V1 is not dangling, KiCad simply has no marker to exclude)"}

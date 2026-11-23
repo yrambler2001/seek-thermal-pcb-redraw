@@ -28,7 +28,9 @@ FIELDS = {
     # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
     "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "note"}),
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
-    "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "note"}),
+    "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "severity", "note"}),
+    # a DRC finding accepted as the original has it (step 8): KiCad's exclusion of that one item's marker
+    "exclusion": ({"id", "check", "item"}, {"note"}),
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                           "rot", "mirror", "justify", "note"}),
     # where a part's designator (its KiCad reference text) is printed (step 7); hide: true = not printed
@@ -39,6 +41,9 @@ JUSTIFY = {"left", "center", "right"}
 TENT = {"both", "none", "front", "back"}
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
 PAD_SHAPES = {"rect", "roundrect", "chamfrect", "circle", "oval", "custom"}
+RULE_LAYERS = COPPER + ["outer", "inner", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask"]
+SEVERITY = {"error", "warning", "ignore"}
+EXCLUDABLE = {"via_dangling"}  # checks whose marker the build can name (one via)
 
 
 class Design:
@@ -60,6 +65,7 @@ class Design:
         self.joins = self._multi("joins", "join")
         self.rules = self._multi("rules", "rule")
         self.labels = self._multi("labels", "label")
+        self.exclusions = self._multi("exclusions", "exclusion")
         # tracks: tracks/<layer>.yaml and/or tracks/<layer>/<area>.yaml; the layer comes from the file / folder name
         self.tracks = []
         tdir = self.dir / "tracks"
@@ -88,6 +94,7 @@ class Design:
         self._check_rules()
         self._check_labels()
         self._check_mask()
+        self._check_exclusions()
 
     # ---- loading -----------------------------------------------------------
     def _map(self, rel):
@@ -176,6 +183,7 @@ class Design:
                                  ("track", self.tracks, "id"), ("via", self.vias, "id"),
                                  ("zone", self.zones, "id"), ("graphic", self.graphics, "id"),
                                  ("join", self.joins, "id"), ("rule", self.rules, "id"),
+                                 ("exclusion", self.exclusions, "id"),
                                  ("net", self.nets, "net"), ("label", self.labels, "ref")):
             for e in items:
                 k = (kind if kind in ("net", "label") else "id", str(e.get(key)))
@@ -422,6 +430,15 @@ class Design:
             self.info.append(f"{len(missing)} part(s) without a label entry (reference stays on the Fab layer): "
                              + " ".join(missing))
 
+    def _check_exclusions(self):
+        for e in self.exclusions:
+            where = e["_where"]
+            if e.get("check") not in EXCLUDABLE:
+                self.problems.append(f"{where}: check must be one of {', '.join(sorted(EXCLUDABLE))} "
+                                     f"(the build can name only these markers)")
+            elif str(e.get("item")) not in {str(v.get("id")) for v in self.vias}:
+                self.problems.append(f"{where}: item {e.get('item')!r} is not a via id")
+
     def _check_stroke(self, e):
         """KiCad draws a text's stroke at most 25 % of its smaller size: a thicker decided stroke would not be drawn
         as written (found by the step 7 top review)."""
@@ -446,7 +463,9 @@ class Design:
     def _check_rules(self):
         for r in self.rules:
             where = r["_where"]
-            if not any(r.get(k) is not None for k in ("min", "max", "opt")):
-                self.problems.append(f"{where}: give min, max or opt")
-            if r.get("layer") is not None and r["layer"] not in COPPER + ["outer", "inner"]:
-                self.problems.append(f"{where}: layer {r['layer']!r} is not a copper layer (or outer / inner)")
+            if not any(r.get(k) is not None for k in ("min", "max", "opt")) and r.get("severity") is None:
+                self.problems.append(f"{where}: give min, max or opt (or a severity)")
+            if r.get("severity") is not None and r["severity"] not in SEVERITY:
+                self.problems.append(f"{where}: severity must be one of {', '.join(sorted(SEVERITY))}")
+            if r.get("layer") is not None and r["layer"] not in RULE_LAYERS:
+                self.problems.append(f"{where}: layer {r['layer']!r} is not one of {', '.join(RULE_LAYERS)}")
