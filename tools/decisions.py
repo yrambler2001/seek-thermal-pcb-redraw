@@ -250,11 +250,16 @@ class Design:
                     continue
                 ang = math.degrees(math.atan2(y2 - y1, x2 - x1)) % 45
                 off = min(ang, 45 - ang)
-                if off > 1e-6:
+                if off > 0.02:
                     self.info.append(f"{where}: segment {k + 1} is {off:.3f} deg off 45-degree directions "
                                      f"(length {L:.3f} {self.b.units})")
+                elif off > 1e-6:  # rounding of written coordinates (e.g. corners next to metric-pitch BGA balls)
+                    self._tiny_off45 = getattr(self, "_tiny_off45", 0) + 1
             if t.get("net") not in nets:
                 self.problems.append(f"{where}: net {t.get('net')!r} is not in nets.yaml")
+        if getattr(self, "_tiny_off45", 0):
+            self.info.append(f"{self._tiny_off45} track segments are 0.000001-0.02 deg off 45-degree directions "
+                             f"(rounding of the written coordinates; not listed one by one)")
         no_net = [str(v["id"]) for v in self.vias if v.get("net") is None]
         if no_net:
             self.info.append(f"{len(no_net)} vias have no net yet (drawn without one): {', '.join(no_net[:8])}"

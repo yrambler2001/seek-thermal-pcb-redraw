@@ -210,7 +210,7 @@ def main():
         fa.die("KiCad build / readback failed")
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
     if a.drc:
-        drc(pcb, work)
+        drc(pcb, work, P((0, 0)), mpu)
 
 
 def compare(D, rb):
@@ -266,7 +266,7 @@ def compare(D, rb):
         print("READBACK:", m)
 
 
-def drc(pcb, work):
+def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
     rep = work / "drc.json"
     r = subprocess.run([str(KCLI), "pcb", "drc", "--format", "json", "--units", "mm", "--severity-all",
                         "--refill-zones", "-o", str(rep), str(pcb)], capture_output=True, text=True)
@@ -280,6 +280,14 @@ def drc(pcb, work):
     print(f"DRC: {sum(c.values())} violations, {len(d.get('unconnected_items', []))} unconnected")
     for (sev, typ), n in sorted(c.items()):
         print(f"  {sev:8s} {typ:30s} {n}")
+    # every error, with positions in board units (drc.json has page mm)
+    def bu(pos):
+        return f"({(pos['x'] - org_mm[0]) / mpu:.1f}, {(pos['y'] - org_mm[1]) / mpu:.1f})"
+    for v in d.get("violations", []):
+        if v["severity"] != "error":
+            continue
+        its = " ; ".join(f"{i['description']} @{bu(i['pos'])}" for i in v.get("items", []))
+        print(f"  ERROR {v['type']}: {v['description']} | {its}")
 
 
 def write_project(path, BD, mm):

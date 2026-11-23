@@ -176,7 +176,8 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   for a thin track) of the via centre. If the axis passes farther off, add a short last segment, inside the
   land, to the via (name it). On F.Cu / B.Cu and SMD lands the end only has to lie inside the land.
   A branch ends on a point of the trunk's centreline (use the trunk's own coordinates).
-- **Coordinates** to 0.1 mil (diagonals: |dx| = |dy| exactly).
+- **Coordinates** to 0.1 mil, or 0.01 mil where an exact 45-degree segment from a named pad needs it (BGA balls sit
+  on a metric pitch). Segments within 0.02 deg of the 45-degree directions are counted as rounding by `draw.py`.
 - **Corners: exact 0 / 45 / 90 degrees** wherever the photo shows that: choose each corner point so every
   segment is exactly horizontal, vertical or diagonal (|dx| = |dy|), on the measured centreline. Another angle
   only where the photo clearly shows one (say so in the note; `draw.py` lists every off-45 segment). Curves
