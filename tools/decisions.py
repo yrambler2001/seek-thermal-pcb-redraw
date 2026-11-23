@@ -415,10 +415,25 @@ class Design:
                 self.problems.append(f"{where}: layer must be one of {', '.join(sorted(LABEL_LAYERS))}")
             if e.get("justify", "center") not in JUSTIFY:
                 self.problems.append(f"{where}: justify must be left, center or right")
+        for e in self.labels + [g for g in self.graphics if g.get("kind") == "text"]:
+            self._check_stroke(e)
         missing = sorted(set(parts) - {str(e.get("ref")) for e in self.labels})
         if self.labels and missing:
             self.info.append(f"{len(missing)} part(s) without a label entry (reference stays on the Fab layer): "
                              + " ".join(missing))
+
+    def _check_stroke(self, e):
+        """KiCad draws a text's stroke at most 25 % of its smaller size: a thicker decided stroke would not be drawn
+        as written (found by the step 7 top review)."""
+        if e.get("hide") or e.get("size") is None or e.get("thick") is None:
+            return
+        try:
+            cap = 0.25 * min(self.L(e["size"][0]), self.L(e["size"][1]))
+            if self.L(e["thick"]) > cap + 1e-6:
+                self.problems.append(f"{e['_where']}: thick {e['thick']} is more than KiCad's 25 % of the text size "
+                                     f"(it would be drawn {cap:.3f}): choose a larger size or a thinner stroke")
+        except Exception:
+            pass
 
     def _check_mask(self):
         for v in self.vias:

@@ -625,6 +625,37 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   J1.1's land may be narrower than drawn (its opening has the oval lands' size); KiCad DRC silk text height
   (KiCad's default minimum 0.8 mm vs the original's ~0.34-0.43 mm).
 
+### Step 7b/7c results: drafting and reviews (2026-11-23)
+
+- Two drafters in parallel (`dst` top, `dsb` bottom): `labels/top.yaml` (26: 25 printed, H1 hidden),
+  `labels/bottom.yaml` (23 printed: J3 / C2 / C14 are faint worn remnants in the bottom-edge band, under the
+  user's red labels; the survey had missed them), `graphics/silk_top.yaml` (board text "PCB604" / "Rev B" /
+  "15 Mar 2016"; the printed blob above L7, which the user's notes mark with a red dot), `graphics/mask_top.yaml`
+  empty; part marks in the footprints: U2 body outline, pin-1 dots at U2 / L3 / J1 / U1 / U4 / U5 (U1 / U4 as
+  traced blobs).
+- The user looked at crops of the odd mask spots (U2.E4 / VU064, VL066 / VL067) and chose **all vias tented**.
+- Tool fixes on the way: texts read back as glyph outlines (they were boxes); maskcheck drew closed outlines
+  filled; view.py moves the mask / silk overlay by the fab shift (`fa.FAB_SHIFT`, `--no-fab-shift`).
+- Reviews (`A/reviews/step7_top_review1.md`, `step7_bottom_review1.md`, photos and drawing only): every
+  designator present with the right string and side, all within ~1 mil of the print except smeared ones; marks,
+  board text placement, land openings by type within +-0.7 mil. Adopted after re-measuring:
+  - **KiCad caps a text stroke at 25 % of its size** (top W1): the decided 4 / 4.5 / 5.5 strokes were drawn as
+    3.375 / 4.25 / 3.5-3.75. Classes now top [14, 14] / 3.5, bottom [17, 18] / 4.25, board text [16, W] / 4
+    (3.45 on line 3); `decisions.py` reports a stroke above the cap.
+  - U2 outline: its side at the board's bottom is printed ~7.3 wide (6.4-8.0 at five spots, also where no copper
+    is under it) vs ~5.2-6.0 elsewhere: drawn as four lines, that side w 6.8 (top W2).
+  - L3 openings: own expansion **1.4** (survey ~1.65, review ~1.15) (top W4).
+  - C2 designator 1.5 lower (bottom W1; re-measured: the worn print's top edge 695.2 vs ~694 drawn).
+  - Not adopted: L8's left opening edges (top W3: the average expansion ~1.8 is within the noise of 2.0; the
+    one-sided difference is the fab's local mask shift), L3's corner-tab openings (zoom-level), J3 ~1 mil (worn),
+    U4 lower lands (thin mask), the X1 smear (not ink of X1), L5 (smeared around VU018).
+  - The fab's mask shift varies over the board (bottom review: ~(-0.2, 0) at the lower right vs (+1.0, -0.6)):
+    maskcheck shows 1.5-2 mil slivers there although the openings are right.
+- Result: readback 0 differences; DRC 0 unconnected; DRC silk warnings as on the original (designators touching
+  the U2 outline, C13's "3" reaching C13.1's opening, cut off there on the print) plus 51 text-height warnings
+  (KiCad's 0.8 mm default minimum vs the original's ~0.45-0.55 mm ink): for step 8. maskcheck top: OPEN+ 101 mil^2,
+  SILK+ 291 mil^2 (letter-shape differences); bottom: OPEN+ 420, SILK+ 698 (worn designators, font).
+
 ## Status
 
 | Step | State |
@@ -635,7 +666,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
-| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask registered; tools; surveys, decisions ("Step 7a results"); both sides drafted (`dst` / `dsb`, commit d380db3); two independent reviews running |
+| 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
@@ -692,4 +723,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 7 in progress, 2026-11-23):** both sides drafted (labels, board text, marks; all vias tented: the user's decision); reviews `A/reviews/step7_{top,bottom}_review1.md` running (reviewers `rst` / `rsb`); next: re-measure and adopt their findings, README "Step 7b/7c results", then step 7 done (checkpoint C5).
+**Resume here (step 7 done, 2026-11-23, checkpoint C5):** mask and silk drawn and reviewed ("Step 7a/7b/7c results"). Next: step 8 (DRC to zero: the known clearance spots, silk text height rule, the step 8 lists in "Step 6c results" / "Step 7a results" / "Step 7b/7c results"; then the user's own review in KiCad), discussed with the user first.

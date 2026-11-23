@@ -321,19 +321,23 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
 
 Decided already (orchestrator, from the surveys `A/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
 - **Land openings**: each land type's mask expansion (`mask:` in `footprints/*.yaml`; 2.0 for every type, U2 2.57,
-  J2 signal lands 2.5, U4's EP 0), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
+  J2 signal lands 2.5, L3 1.4 (step 7c), U4's EP 0), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
 - **Fab registration** (measured; not drawn): the mask sits (+0.1, -1.4) from the copper on the top, (+1.0, -0.6)
   on the bottom; the **top silk** sits (+2.1, -2.5) from the copper (the U2 body outline, 9.0 mm, is centred on U2
   by design). The bottom silk has no reference: taken as printed.
 - **Text classes** (KiCad stroke font; the ink spreads ~0.5 mil, so drawn = printed ink - 0.5):
-  - top designators: `size: [13.5, 13.5], thick: 4` (printed ink height ~18.0, stroke ~4.6);
-  - bottom designators: `size: [17, 18], thick: 4.5` (printed ink height ~21.8, stroke ~5.0), mirrored (default);
-  - top board text: `size: [15, W], thick: 5.5` (ink height ~21, stroke ~6); W per line to match the line's
-    printed length (the original's font spaces differ from KiCad's); text (the user, 2026-11-23): "PCB604" /
-    "Rev B" / "15 Mar 2016", left-aligned.
-- **Lines**: the U2 body outline `w: 5` (ink 5.2-6.4). **Pin-1 dots**: filled circles, d = printed ink d - 0.5.
+  - top designators: `size: [14, 14], thick: 3.5` (printed ink height ~18.0, stroke ~4.6);
+  - bottom designators: `size: [17, 18], thick: 4.25` (printed ink height ~21.8, stroke ~5.0), mirrored (default);
+  - top board text: `size: [16, W], thick: 4` (3.45 where W < 16) (ink height ~20.5, stroke ~6); W per line to
+    match the line's printed length (the original's font spaces differ from KiCad's); text (the user,
+    2026-11-23): "PCB604" / "Rev B" / "15 Mar 2016", left-aligned.
+  - **KiCad draws a stroke of at most 25 % of the text's smaller size** (`decisions.py` reports a thicker one):
+    the original's strokes are bolder than that, so the classes keep the printed height with the largest stroke
+    KiCad allows (step 7c review).
+- **Lines**: the U2 body outline `w: 5` (ink 5.2-6.4), its side at the board's bottom `w: 6.8` (printed ~7.3).
+  **Pin-1 dots**: filled circles, d = printed ink d - 0.5.
 
-**KiCad's stroke font** (calibrated): for `size: [h, w]`, `thick: t`: the ink of a capital / digit is h + t tall;
+**KiCad's stroke font** (calibrated; t <= 0.25 x min(h, w)): for `size: [h, w]`, `thick: t`: the ink of a capital / digit is h + t tall;
 characters advance 0.952 w; a string of n characters is about (n - 1) x 0.952 w + 0.571 w + t long; with
 `justify: center` (default) the ink is centred on `at` horizontally (within ~0.6) and its centre sits 0.046 h
 **above** `at` (so `at` = printed ink-box centre + (0, 0.046 h) for unrotated text). `rot` = 0 for all texts
