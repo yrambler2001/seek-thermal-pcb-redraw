@@ -10,8 +10,11 @@ note: >-
   368.3, bottom balls' top edge 379.6 + r); the B.Mask white discs give 19.8 / 16.0. The photo values are 0.3-0.5
   mil larger than the user's 0.5 / 0.4 mm (19.69 / 15.75): the lands are small and joined to traces / pour, so
   this is near the measurement noise; kept as measured (question in the report).
+# Step 3 (orchestrator, 2026-11-23): ball centres on the user's spec, A1-A2 = 0.4 mm (local x +-7.874),
+# A1-B1 = 0.5 mm (local y +-9.843) (user's answer; the unregistered B.Cu read 16.3 x 20.1, reviewer r3b
+# 16.1-16.3 / 20.0-20.2: the photo reads 2-3 % large here); land d 10.1 kept (reviewer 10.0-10.2).
 pads:
-  - {num: A1, shape: circle, at: [-8.15, -10.05], size: 10.1}
-  - {num: A2, shape: circle, at: [8.15, -10.05], size: 10.1}
-  - {num: B1, shape: circle, at: [-8.15, 10.05], size: 10.1}
-  - {num: B2, shape: circle, at: [8.15, 10.05], size: 10.1}
+  - {num: A1, shape: circle, at: [-7.874, -9.843], size: 10.1}
+  - {num: A2, shape: circle, at: [7.874, -9.843], size: 10.1}
+  - {num: B1, shape: circle, at: [-7.874, 9.843], size: 10.1}
+  - {num: B2, shape: circle, at: [7.874, 9.843], size: 10.1}

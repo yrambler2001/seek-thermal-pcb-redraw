@@ -14,11 +14,15 @@ note: >-
   finish 73-84.3 on copper 70.8-84.6), so 67.0 is taken as the pad (estimate, +-2). Its centre is put on the
   lands' centre (the finish centre is 1.4 off, as the mask is on the free lands); measured EP centre 0.7 off the
   rows' centre along the pins, inside its edge spread: drawn centred.
+# Step 3 (orchestrator, 2026-11-23, review r3b): lead pitch = the chip's 0.65 mm (25.591) instead of the
+# photo's 25.83 (the unregistered B.Cu reads +0.8 % here, as at J3); rows (83.75) and sizes as measured.
+# Not adopted: the exposed pad 0.7 mil left (only evidence the B.Mask opening, which also carries the
+# fab's mask registration): the pad stays centred on the leads.
 pads:
-  - {num: 1, shape: rect, at: [-41.875, -25.83], size: [27.45, 12.88]}
+  - {num: 1, shape: rect, at: [-41.875, -25.591], size: [27.45, 12.88]}
   - {num: 2, shape: rect, at: [-41.875, 0], size: [27.45, 12.88]}
-  - {num: 3, shape: rect, at: [-41.875, 25.83], size: [27.45, 12.88]}
-  - {num: 4, shape: rect, at: [41.875, 25.83], size: [27.45, 12.88]}
+  - {num: 3, shape: rect, at: [-41.875, 25.591], size: [27.45, 12.88]}
+  - {num: 4, shape: rect, at: [41.875, 25.591], size: [27.45, 12.88]}
   - {num: 5, shape: rect, at: [41.875, 0], size: [27.45, 12.88]}
-  - {num: 6, shape: rect, at: [41.875, -25.83], size: [27.45, 12.88]}
+  - {num: 6, shape: rect, at: [41.875, -25.591], size: [27.45, 12.88]}
   - {num: 7, shape: rect, at: [0, 0], size: [40.0, 67.0], note: "exposed pad; length = mask opening on copper (estimate)"}

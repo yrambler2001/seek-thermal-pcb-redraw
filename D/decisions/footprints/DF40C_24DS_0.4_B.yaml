@@ -10,31 +10,31 @@ note: >-
   reference) show the B.Cu photo stretched by 0.79 % in x here (line fit of 12 pairs, rms 0.28), so the pitch is 15.88 /
   1.0079 = 15.755 (= 0.4002 mm). Drawn on the unregistered photo, the end lands therefore sit ~0.7 mil inside the photo's end
   lands. The row distance is not corrected (the local y-scale from the same vias is unclear, 0 to +1 %).
-  Pin numbers: the drawing has none and the catalog says the connector has no polarity; chosen: odd pins in the
-  -y row, even pins in the +y row, 1/2 at -x (top view) -- to be matched to board A's J3 (same connector) for
-  the joint schematic. Corners etch-rounded, drawn square.
+  Pin numbers: the drawing has none and the catalog says the connector has no polarity. Orchestrator (step 3,
+  2026-11-23): board A's J3 convention (KiCad's own DF40C footprint): component view, odd pins on the +y row from
+  -x, pin 2 facing pin 1 (the draft had the rows the other way round). Corners etch-rounded, drawn square.
 pads:
-  - {num: 1, shape: rect, at: [-86.653, -59.275], size: [8.55, 27.7]}
-  - {num: 2, shape: rect, at: [-86.653, 59.275], size: [8.55, 27.7]}
-  - {num: 3, shape: rect, at: [-70.898, -59.275], size: [8.55, 27.7]}
-  - {num: 4, shape: rect, at: [-70.898, 59.275], size: [8.55, 27.7]}
-  - {num: 5, shape: rect, at: [-55.143, -59.275], size: [8.55, 27.7]}
-  - {num: 6, shape: rect, at: [-55.143, 59.275], size: [8.55, 27.7]}
-  - {num: 7, shape: rect, at: [-39.388, -59.275], size: [8.55, 27.7]}
-  - {num: 8, shape: rect, at: [-39.388, 59.275], size: [8.55, 27.7]}
-  - {num: 9, shape: rect, at: [-23.633, -59.275], size: [8.55, 27.7]}
-  - {num: 10, shape: rect, at: [-23.633, 59.275], size: [8.55, 27.7]}
-  - {num: 11, shape: rect, at: [-7.877, -59.275], size: [8.55, 27.7]}
-  - {num: 12, shape: rect, at: [-7.877, 59.275], size: [8.55, 27.7]}
-  - {num: 13, shape: rect, at: [7.877, -59.275], size: [8.55, 27.7]}
-  - {num: 14, shape: rect, at: [7.877, 59.275], size: [8.55, 27.7]}
-  - {num: 15, shape: rect, at: [23.633, -59.275], size: [8.55, 27.7]}
-  - {num: 16, shape: rect, at: [23.633, 59.275], size: [8.55, 27.7]}
-  - {num: 17, shape: rect, at: [39.388, -59.275], size: [8.55, 27.7]}
-  - {num: 18, shape: rect, at: [39.388, 59.275], size: [8.55, 27.7]}
-  - {num: 19, shape: rect, at: [55.143, -59.275], size: [8.55, 27.7]}
-  - {num: 20, shape: rect, at: [55.143, 59.275], size: [8.55, 27.7]}
-  - {num: 21, shape: rect, at: [70.898, -59.275], size: [8.55, 27.7]}
-  - {num: 22, shape: rect, at: [70.898, 59.275], size: [8.55, 27.7]}
-  - {num: 23, shape: rect, at: [86.653, -59.275], size: [8.55, 27.7]}
-  - {num: 24, shape: rect, at: [86.653, 59.275], size: [8.55, 27.7]}
+  - {num: 1, shape: rect, at: [-86.653, 59.275], size: [8.55, 27.7]}
+  - {num: 2, shape: rect, at: [-86.653, -59.275], size: [8.55, 27.7]}
+  - {num: 3, shape: rect, at: [-70.898, 59.275], size: [8.55, 27.7]}
+  - {num: 4, shape: rect, at: [-70.898, -59.275], size: [8.55, 27.7]}
+  - {num: 5, shape: rect, at: [-55.143, 59.275], size: [8.55, 27.7]}
+  - {num: 6, shape: rect, at: [-55.143, -59.275], size: [8.55, 27.7]}
+  - {num: 7, shape: rect, at: [-39.388, 59.275], size: [8.55, 27.7]}
+  - {num: 8, shape: rect, at: [-39.388, -59.275], size: [8.55, 27.7]}
+  - {num: 9, shape: rect, at: [-23.633, 59.275], size: [8.55, 27.7]}
+  - {num: 10, shape: rect, at: [-23.633, -59.275], size: [8.55, 27.7]}
+  - {num: 11, shape: rect, at: [-7.877, 59.275], size: [8.55, 27.7]}
+  - {num: 12, shape: rect, at: [-7.877, -59.275], size: [8.55, 27.7]}
+  - {num: 13, shape: rect, at: [7.877, 59.275], size: [8.55, 27.7]}
+  - {num: 14, shape: rect, at: [7.877, -59.275], size: [8.55, 27.7]}
+  - {num: 15, shape: rect, at: [23.633, 59.275], size: [8.55, 27.7]}
+  - {num: 16, shape: rect, at: [23.633, -59.275], size: [8.55, 27.7]}
+  - {num: 17, shape: rect, at: [39.388, 59.275], size: [8.55, 27.7]}
+  - {num: 18, shape: rect, at: [39.388, -59.275], size: [8.55, 27.7]}
+  - {num: 19, shape: rect, at: [55.143, 59.275], size: [8.55, 27.7]}
+  - {num: 20, shape: rect, at: [55.143, -59.275], size: [8.55, 27.7]}
+  - {num: 21, shape: rect, at: [70.898, 59.275], size: [8.55, 27.7]}
+  - {num: 22, shape: rect, at: [70.898, -59.275], size: [8.55, 27.7]}
+  - {num: 23, shape: rect, at: [86.653, 59.275], size: [8.55, 27.7]}
+  - {num: 24, shape: rect, at: [86.653, -59.275], size: [8.55, 27.7]}
