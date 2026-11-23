@@ -71,6 +71,7 @@ def readback(b, idmap, ox, oy, mpu, out_path):
         for pad in fp.Pads():
             lays = [p.LSET.Name(l) for l in pad.GetLayerSet().Seq()]
             cu = [l for l in pad.GetLayerSet().Seq() if p.IsCopperLayer(l)]
+            cu = [l for l in cu if pad.FlashLayer(l)]  # copper only where the pad is flashed (removed when unconnected)
             by_layer = {}
             for l in cu:
                 ps = p.SHAPE_POLY_SET()
@@ -78,7 +79,7 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                 by_layer[p.LSET.Name(l)] = polys(ps)
             d = pad.GetDrillSize()
             items.append({"kind": "pad", "ref": ref, "pad": pad.GetNumber(), "net": pad.GetNetname(),
-                          "at": U(pad.GetPosition()), "layers": lays,
+                          "at": U(pad.GetPosition()), "layers": lays, "flashed": [p.LSET.Name(l) for l in cu],
                           "polys": by_layer[p.LSET.Name(cu[0])] if cu else [], "polys_by_layer": by_layer,
                           "angle": pad.GetOrientationDegrees(),
                           "drill": [L(d.x), L(d.y)] if d.x > 0 else None,

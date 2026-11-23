@@ -1,6 +1,6 @@
 name: MH_PTH_91_139
 type: tht
-description: "plated mounting hole, finished hole 91 mil; round pads F.Cu 139, B.Cu 141, In1 106, In2 140, In3 141, none on In4"
+description: "plated mounting hole, finished hole 91 mil; round pads F.Cu 139, B.Cu 141, In1 104, In2 140, In3 141, none on In4"
 note: >-
   Hole: copper ring inner edge circle fits F.Cu d 91.0, B.Cu d 92.0 (reviewer: 90.3-91.3 on the outer surfaces;
   ground inner layers read 92-93, chipped). Pads (my ray profiles from the pad centre + reviewer): F.Cu d 138.9
@@ -8,4 +8,4 @@ note: >-
   45 deg to the plane: zones step), In2 138-140, In3 140-141, In4 no pad (laminate from the hole wall to r ~57:
   plane clearance d ~114, zones step).
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 139, drill: 91, layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, B.Cu, F.Mask, B.Mask], sizes: {B.Cu: 141, In1.Cu: 106, In2.Cu: 140, In3.Cu: 141}, note: "per-layer pad sizes as measured; no pad on In4"}
+  - {num: 1, shape: circle, at: [0, 0], size: 139, drill: 91, layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, B.Cu, F.Mask, B.Mask], sizes: {B.Cu: 141, In1.Cu: 104, In2.Cu: 140, In3.Cu: 141}, note: "per-layer pad sizes as measured; no pad on In4. In1 104 (was 106): step 6 plane pilot zp ring d 104.1 and inner survey zsi ~104 corrected, both independent (orchestrator 2026-11-23)"}

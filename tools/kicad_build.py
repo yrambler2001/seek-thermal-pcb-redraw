@@ -168,6 +168,12 @@ for f in plan["footprints"]:
         for ln in pd["layers"]:
             ls.AddLayer(layer_id(ln))
         pad.SetLayerSet(ls)
+        n_cu = sum(1 for ln in pd["layers"] if ln.endswith(".Cu"))
+        if pd["attrib"] == "pth" and n_cu < int(B["copper_layers"]):
+            # KiCad keeps a plated pad on every copper layer; a decided pad without copper on some inner layer
+            # is drawn by removing the pad's copper where nothing connects to it (the readback lists where it
+            # is flashed, and draw.py compares that with the decision)
+            pad.Padstack().SetUnconnectedLayerMode(p.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
         if pd.get("sizes"):  # per-copper-layer sizes: KiCad custom padstack, every copper layer set explicitly
             ps = pad.Padstack()
             ps.SetMode(p.PADSTACK.MODE_CUSTOM)
@@ -276,8 +282,9 @@ for z in plan["zones"]:
         if z.get("net"):
             zn.SetNet(nets[z["net"]])
         zn.SetAssignedPriority(int(z.get("priority", 0)))
-        if z.get("clearance") is not None:
-            zn.SetLocalClearance(nm(z["clearance"]))
+        # KiCad's ZONE() starts with a 0.5 mm local clearance; without a decided value the zone has none of its
+        # own (0): the custom rules (rules.yaml) and the net class clearance apply (found by the plane pilot)
+        zn.SetLocalClearance(nm(z["clearance"]) if z.get("clearance") is not None else 0)
         if z.get("min_width") is not None:
             zn.SetMinThickness(nm(z["min_width"]))
         zn.SetPadConnection(ZC[z.get("connect", "solid")])

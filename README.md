@@ -190,7 +190,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     F.Cu, ~15 on B.Cu; bottom 2-6 mil larger than top on F.Cu / In4 / In1.
 - **Mounting hole H1** (`parts.yaml`, `footprints/MH_PTH_91_139.yaml`): plated, at its **pad centre (97.25,
   480.9)** (the drill sits 1.4 mil off: drill wander); finished hole 91; pads per layer as measured (custom
-  padstack): F.Cu 139, B.Cu 141, In1 106, In2 140, In3 141, **no pad on In4** (plane cleared to d ~114).
+  padstack): F.Cu 139, B.Cu 141, In1 104 (106 until the step 6 pilot), In2 140, In3 141, **no pad on In4** (plane cleared to d ~114).
   Connections (thermal spokes ~7-12 wide: F.Cu 0 deg, B.Cu and In2 0 / 270 deg, In3 270 deg, In1 relief with 4
   spokes at 45 deg, gap ~9) and the net (presumably the In1 plane's, GND) come with the netlist / zones.
 - No other non-via holes, slots, cut-outs or castellations (reviewer scanned 12-200 mil holes on six layers).

@@ -270,6 +270,12 @@ def compare(D, rb):
         for it in items:
             if it["net"] != want_net:
                 bad.append(f"pad {key}: net in board {it['net']!r}, decisions {want_net!r}")
+    for it in rb["items"]:  # plated pads whose copper KiCad removed on unconnected inner layers
+        if it["kind"] == "pad" and it.get("attrib") == "pth" and "flashed" in it:
+            dec = [l for l in it["layers"] if l.endswith(".Cu")]
+            if set(dec) != set(it["flashed"]):
+                print(f"NOTE: pad {it['ref']}.{it['pad']}: copper on {', '.join(it['flashed'])}; decided "
+                      f"{', '.join(dec)} (an unconnected layer's pad copper is removed until a zone / track joins it)")
     vias = {it["id"]: it for it in rb["items"] if it["kind"] == "via"}
     for v in D.vias:
         it = vias.get(v["id"])

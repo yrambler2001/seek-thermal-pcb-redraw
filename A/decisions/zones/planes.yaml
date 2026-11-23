@@ -1,0 +1,43 @@
+# Step 6b (pilot): the two plane layers, In1.Cu (GND plane) and In4.Cu (power plane split into 3 regions). Drafter zp.
+# Outer outline (DRAFTING.md "Drafting zones"): straight sides parallel to the board outline at the measured mean
+# pull-back per side, corner arcs concentric with the outline corners (r = 80 - mean pull-back measured round the
+# corner), joined to the sides by straight 10-mil pieces (each piece runs from the arc end to the side line 10 mil
+# further along the side; they absorb the 0.1-2.4 mil differences between corner and side pull-backs, which come
+# from the photo's tilt near the top / bottom edges).
+# Pull-back: measure.py edgeline (fixed --thr 183 on In1, 170 on In4, --len 8, 5-mil samples, outlier-rejecting
+# line fit) on 7-9 segments of 30-60 mil per side, value at each segment centre; corners: measure.py edges along
+# 13 rays every 7.5 deg from the corner centre (r 45-76), outermost light->dark crossing. Corrected = raw + 0.25
+# (inner-layer reading offset, copper 0.5 wider; provisional as in the survey). Helper: scratchpad zp/pullback.py.
+# Other-net vias are cut out by the hole-clearance rules (rules.yaml plane_hole_In1 / plane_hole_In4).
+- {id: ZP01, layer: In1.Cu, net: GND, min_width: 2, pts: [[90.0, 18.72], [555.0, 18.72], {arc: [565, 80, 61.4, 270.0, 360.0]}, [623.95, 90.0], [623.95, 635.0], {arc: [565, 645, 58.91, 0.0, 90.0]}, [555.0, 702.95], [90.0, 702.95], {arc: [80, 645, 57.75, 90.0, 180.0]}, [20.75, 635.0], [20.75, 90.0], {arc: [80, 80, 61.67, 180.0, 270.0]}], note: "the whole-layer GND plane (netlist team1 In1 g01: H1.1 + 38 GND vias, all solid except H1 = JP01 relief); no free edges, slots or pockets (looked over at zoom 1.6 and along the edges). Pull-back raw (edgeline --thr 183, segment centres): left 19.56 / 21.09* / 21.35* / 19.95 / 20.78 / 20.52 / 20.33 / 20.51 / 20.44 at y 115-625, mean 20.50 -> 20.75 (*rms 1.0-1.5: scratched edge; Otsu 174.5 over y 140-260 gives 20.56); right 20.70 / 19.98 / 20.36 / 20.66 / 21.28 / 21.27 / 21.34 at y 232-610 (y 92-202 skipped: VU019-VU047 anti-pads open into the edge), mean 20.80 -> 21.05; top 18.69 / 18.53 / 18.98 / 18.16 / 18.43 / 17.67 / 18.53 / 18.73 at x 120-535, mean 18.47 -> 18.72; bottom 22.87 / 22.42 / 22.65 / 21.97 / 21.86 / 21.17 / 20.83 / 20.67 at x 120-535 (tilt), mean 21.80 -> 22.05. Corners (13 rays each): TL r 61.92 raw (sd 0.40) -> r 61.67 (pull-back 18.33); TR 61.65 (sd 0.99) -> 61.40 (18.60); BR 59.16 (sd 0.75) -> 58.91 (21.09); BL 58.00 (sd 1.07; 56.4 at 97.5 deg .. 59.8 at 180 deg) -> 57.75 (22.25). Survey (corrected): 20.5 / 21.1 / 18.8 / 22.1, corners 18.3 / 18.2 / 22.1 / 20.7"}
+# In4.Cu: three regions separated by drawn slots (netlist team1 In4 header gives the paths). Slot centreline: every
+# straight run measured with measure.py cut --dark --thr 170 (helper scratchpad zp/cuts.py), each run an exact
+# 0 / 45 / 90-degree line at the mean of its cuts, corners = intersections of consecutive lines. Slot 1 (A | C), from
+# the right edge: y 218.00 (x 525-620, 13 cuts) / x+y 739.78 / x 509.14 / x-y 244.81 / y 273.04 / x-y 277.10 / x 571.04
+# (14 cuts) / x+y 1009.39 / y 461.49 (9 cuts, 461.2 at x 365-440, 461.8 at x 480-540) / x+y 816.45 (into VL033's
+# anti-pad) / y 558.64 / x-y -329.53 / x 220.27 / x-y -293.17 / y 503.73 / x+y 686.84 / x 171.12 (9 cuts, 171.6 at
+# y 518 .. 170.8 at y 628) down to the y 637 line. Corners: (521.78, 218) (509.14, 230.64) (509.14, 264.33)
+# (517.85, 273.04) (550.14, 273.04) (571.04, 293.94) (571.04, 438.35) (547.90, 461.49) (354.96, 461.49) (257.81,
+# 558.64) (229.11, 558.64) (220.27, 549.80) (220.27, 513.44) (210.56, 503.73) (183.11, 503.73) (171.12, 515.72)
+# (171.12, 636.87). Line y 636.87 (14 cuts x 24-259: 636.25 mean at x 24-105, 637.48 at x 178-259, i.e. the photo's
+# ~0.35-deg tilt near the bottom; one straight line at the mean) from the left plane edge (A | D west of the T,
+# C | D east of it) to (266.42, 636.87) inside VL050's anti-pad, then slot 2 (C | D): x+y 903.29 (passes between
+# VL044 / VL050: cut --dark at (284, 621) / (282, 624) / waist y 624.1 shows the slot's SE edge running straight at
+# x+y ~907-908.6 down into VL050's anti-pad) / y 526.01 / x-y -117.56 (into VL042's anti-pad) / x 469.37 / x-y
+# -170.87 / y 656.79 / x+y 1186.66 / y 636.04 (through VL052, 9 cuts x 553-620) to the right plane edge. Corners:
+# (266.42, 636.87) (377.28, 526.01) (408.45, 526.01) (469.37, 586.93) (469.37, 640.24) (485.92, 656.79) (529.87,
+# 656.79) (550.62, 636.04). Slot width: 105 clean cuts raw mean 5.85 (sd 0.25) -> 6.35 corrected (+0.5), constant;
+# each zone edge at +-3.18 from the centreline (mitred, so the bends keep their 45-degree edges); the slot ends are
+# square at the right plane edge (photo: sharp). The slots narrow to raw 4.5-5.4 over the last ~25 mil at the right
+# edge (x 600-620, y 218; the laminate there reads lighter): not drawn. Arithmetic: scratchpad zp/gen.py.
+# Outer pull-back (edgeline --thr 170): left 19.87 / 20.12 / 20.13 / 20.25 / 19.82 / 20.10 / 20.15 / 20.50 / 20.56 at
+# y 115-615 (VL009 / VL028 anti-pads and the y 637 slot end skipped), mean 20.17 -> 20.42; right 21.12 / 20.87 /
+# 20.81 / 20.34 / 20.14 / 20.51 / 20.81 at y 231-604 (anti-pads of VU019-VU077 and the slot ends skipped), mean
+# 20.66 -> 20.91; top 18.51 / 18.59 / 18.89 / 18.72 / 18.32 / 17.99 / 17.61 / 17.88 at x 120-535, mean 18.31 ->
+# 18.56; bottom 23.06 / 22.37 / 22.00 / 21.79 / 21.33 / 20.36 / 19.57 / 19.69 at x 120-535 (tilt), mean 21.27 ->
+# 21.52. Corners: TL r 60.62 raw (12 rays, sd 0.50; the 217.5-deg ray read 72.75, left out) -> 60.37 (pull-back
+# 19.63); TR 61.33 (sd 0.53) -> 61.08 (18.92); BR 58.37 (sd 1.43; the edge is chipped at (615-625, 650-670)) ->
+# 58.12 (21.88); BL 57.60 (11 rays; 172.5 / 180 deg left out: the y 637 slot end) -> 57.35 (22.65).
+- {id: ZP02, layer: In4.Cu, net: VDD, min_width: 2, pts: [[624.09, 90.0], {arc: [565, 80, 61.08, 360.0, 270.0]}, [555.0, 18.56], [90.0, 18.56], {arc: [80, 80, 60.37, 270.0, 180.0]}, [20.42, 90.0], [20.42, 633.7], [167.94, 633.7], [167.94, 514.4], [181.79, 500.56], [211.88, 500.56], [223.45, 512.12], [223.45, 548.48], [230.43, 555.47], [256.49, 555.47], [353.64, 458.31], [546.58, 458.31], [567.87, 437.03], [567.87, 295.26], [548.82, 276.22], [516.53, 276.22], [505.96, 265.65], [505.96, 229.32], [520.46, 214.82], [624.09, 214.82]], holes: [[{arc: [97.25, 480.9, 57.41, 0, 360]}]], note: "region A (netlist team1 In4 g01: VU003 VU011 VU013 VU021 VU032 VU044 VU049 VU060 VU064 VU069 VU075 VU076 VL027 VL035, all solid): top and left of the board, north / west of slot 1 and north of the y 637 line; outline = plane edge (header) + the slot edges. Hole: H1 (GND, no pad on In4) sits in a round clearance: radial edges --thr 170 at 16 angles r 50-70 from (97.25, 480.9): plane edge r 56.52-57.62, circle fit centre (97.22, 480.72) r 57.16 raw (rms 0.25) -> r 57.41 corrected (d 114.8), centred on the pad centre within 0.2"}
+- {id: ZP03, layer: In4.Cu, net: +2V8, min_width: 2, pts: [[624.09, 221.18], [523.1, 221.18], [512.31, 231.96], [512.31, 263.01], [519.17, 269.87], [551.46, 269.87], [574.21, 292.62], [574.21, 439.67], [549.22, 464.67], [356.28, 464.67], [259.13, 561.81], [227.79, 561.81], [217.09, 551.12], [217.09, 514.76], [209.24, 506.91], [184.43, 506.91], [174.3, 517.04], [174.3, 633.7], [265.1, 633.7], [375.96, 522.84], [409.77, 522.84], [472.55, 585.61], [472.55, 638.92], [487.24, 653.62], [528.55, 653.62], [549.3, 632.87], [624.09, 632.87]], note: "region C (netlist team1 In4 g02: VU055 VL026 VL051, all solid): the hook x 509-624 / y 218-273 (VU055), the strip east of x 571 to the right plane edge, the band between slot 1 and slot 2 (VL051) and the pocket x 171-220 / y 504-637 (VL026), reached past VL033 at y 567-600; outline = slot edges + the right plane edge (x 624.09, see the header)"}
+- {id: ZP04, layer: In4.Cu, net: VIN_LDO, min_width: 2, pts: [[90.0, 703.48], [555.0, 703.48], {arc: [565, 645, 58.12, 90.0, 0.0]}, [623.68, 639.21], [551.94, 639.21], [531.19, 659.96], [484.6, 659.96], [466.19, 641.56], [466.19, 588.25], [407.13, 529.18], [378.6, 529.18], [267.74, 640.04], [21.55, 640.04], {arc: [80, 645, 57.35, 180.0, 90.0]}], note: "region D (netlist team1 In4 g03: VL034 VL058 VL066, all solid): south of the y 637 line and of slot 2: the 'tent' under y 526 (VL034) and the bottom strip from the BL to the BR corner (VL058, VL066); outline = slot edges + the plane edge (bottom 703.48, corners, see the header). VL058 joins the rest only through the necks under VL068 (rule: 703.48 - 694.05 = 9.4; photo 7.9 corrected, the bottom pull-back there reads 22.6 against the side mean 21.52) and between the VL061 / VL068 anti-pads"}
