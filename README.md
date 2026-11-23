@@ -921,7 +921,11 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   0.0846 mm, the original's 1 x 3.3-mil overlap): a documented variant rule `jlc_U1_4_neck`.
 - **JLCPCB set at 4 / 4 mil** (user, 2026-11-23, "to be safe"): `variants/jlcpcb.yaml` now draws the PCBWay set's
   copper (4-mil tracks and pour minimum, the same three nudges and documented joints, mask webs >= 4 mil) with
-  JLCPCB's other limits (hole clearance 0.2 mm, ENIG only, CPL / BOM columns). The 0.09 mm version is in git history.
+  JLCPCB's other limits (hole clearance 0.2 mm, CPL / BOM columns). The 0.09 mm version is in git history.
+- **Finishes** (user, 2026-11-23, later): OSP added to all three sets; the JLCPCB set also gets leaded / lead-free
+  HASL 'as if JLCPCB would support it' (its page says no HASL on 6+ layers: check before ordering those). Every
+  set: ENIG, HASL_SnPb, HASL_leadfree, OSP (one zip each; the Gerbers are the same, the finish is in the job
+  file, the notes and the drawing).
 - **PCBWay set** (user, 2026-11-23: a separate variant; PCBWay's capabilities pages read the same day: standard
   4 / 4 mil, drill 0.15 mm (< 0.2 mm extra charge), inner hole to copper 8 mil, mask bridge 4 mil, silk 0.15 mm /
   0.8 mm, HASL and ENIG on 6 layers): `decisions/variants/pcbway.yaml`: 3-mil tracks -> 4 mil, zone minimum 4 mil,
@@ -931,8 +935,8 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   corridor was 0.11 mil short of 4 / 4 / 4); three original 3.2-3.8 mil copper joints as documented rules. DRC 0
   against PCBWay's limits; finishes ENIG / leaded / lead-free HASL (user); fab files = design (gerbcheck).
 - **Final state**: faithful build DRC 0 (2 decided exclusions), JLCPCB / PCBWay builds DRC 0 against their rules, readback
-  0 differences, self-test 0; fab outputs in `out/A/fab/faithful/` (ENIG, HASL_SnPb, HASL_leadfree) and
-  `out/A/fab/jlcpcb/` (ENIG), `out/A/fab/pcbway/` (ENIG, HASL_SnPb, HASL_leadfree), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
+  0 differences, self-test 0; fab outputs in `out/A/fab/faithful/`,
+  `out/A/fab/jlcpcb/`, `out/A/fab/pcbway/` (each ENIG, HASL_SnPb, HASL_leadfree, OSP), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
   assembly files and STEP per set.
 
 ## Status

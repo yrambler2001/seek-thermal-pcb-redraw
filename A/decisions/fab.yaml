@@ -2,9 +2,9 @@
 # (out/A, out/A-<variant>) into out/A/fab/<set>/. Every value here is a decision; fab.py only exports as written.
 # Units mil unless written "mm".
 sets:
-  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
-  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "user (2026-11-23): a set adapted to PCBWay's standard 4 / 4 mil (decisions/variants/pcbway.yaml), all three finishes; position file / BOM in the default columns (PCBWay asks ref, X, Y, rotation, side / qty, refs, part number, package)"}
-  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG], assembly: jlcpcb, note: "user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml; 4 / 4 mil for margin, user 2026-11-23); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "OSP added (user, 2026-11-23, later); the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
+  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-23): a set adapted to PCBWay's standard 4 / 4 mil (decisions/variants/pcbway.yaml), all three finishes, then OSP too (user, same day; PCBWay lists OSP); position file / BOM in the default columns (PCBWay asks ref, X, Y, rotation, side / qty, refs, part number, package)"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "user (2026-11-23, later): OSP, and leaded / lead-free HASL 'as if JLCPCB would support it' (JLCPCB's page says no HASL on 6+ layers: check before ordering those); user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml; 4 / 4 mil for margin, user 2026-11-23); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
 
 # Gerber layers (never the User.* photo layers: viewing aid only)
 layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
@@ -20,6 +20,7 @@ finish_text:
   ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
   HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
   HASL_leadfree: "HASL, lead-free (RoHS)"
+  OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
 notes:
   faithful:
     - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.2 mm +-10 %."
