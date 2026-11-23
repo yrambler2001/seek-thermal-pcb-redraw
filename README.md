@@ -789,8 +789,10 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   R3 (scaled to the datasheet sizes). None: J1, TP7, H1 (no component). Then (the user's downloads, SamacSys
   packages of the makers' models): **J2** Amphenol 59453 (coloured copy: black housing, gold contacts, as
   Amphenol's page), **L3** ST ECMF02-4CMX8 (real 2.5 x 1.2 x 0.5 body); **L2 / L5** KiCad's concave 4 x 0402 array
-  with a black body (Taiyo Yuden's photo: black body, silver terminals). J3 stays grey (Hirose's terms forbid
-  changing its model; a SamacSys DF40C model could be coloured).
+  replaced by the user's Taiyo Yuden BK20104M121-T model (dark body, silver electrodes); **J3** a coloured copy of
+  Hirose's model (black housing, gold contacts; the user's decision despite Hirose's no-modification terms, local
+  only, not in git). The user's DF40C-24DS-0.4V(51) zip is the 1.5 mm stacking version (J3 is DF40C(2.0), 1.95
+  mm high): not used. **J1 and TP7 without solder paste** (user: contacts golden; test / programming lands).
 
 ### Your review in KiCad (step 8, after C6)
 

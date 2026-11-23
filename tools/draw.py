@@ -242,6 +242,8 @@ def main():
     out = work if a.work else fa.ROOT / "out" / a.board
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    if (out / "3dmodels").is_dir():  # only the models in use (no copies left from earlier builds)
+        shutil.rmtree(out / "3dmodels")
     for f in plan["footprints"]:  # the board folder's own models go next to the built board (3dmodels/)
         md = f.get("model")
         if md and md.get("src"):
