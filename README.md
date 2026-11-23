@@ -378,7 +378,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3 done** (pilot, reviewed); F.Cu drafting (5 areas) |
+| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3 done** (pilot, reviewed); F.Cu drafted (5 areas), in review |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -437,4 +437,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5, 2026-11-23):** In3 done. F.Cu running (user: 5 areas, continue without compaction): drafters fbw / fbe / fnw / fe / fs write `A/decisions/tracks/F.Cu/{bga_w,bga_e,nw,e,s}.yaml` (prefixes TFW / TFE / TFN / TFR / TFS), each owning an explicit list of reading groups (21 / 28 / 21 / 12 / 29; ownership = the area holding most of the group's pads / vias). Then orchestrator checks, a reviewer per area, adopt, commit, checkpoint C3 for F.Cu. BGA necks: thin + teardrops (DRAFTING.md).
+**Resume here (step 5, 2026-11-23):** In3 done. F.Cu drafted (commit 86c02f1: 5 area files `A/decisions/tracks/F.Cu/{bga_w,bga_e,nw,e,s}.yaml`, 123 entries; trackcheck 106 joined, 5 open = pours; DRC 9 clearance = 6 known + F70/F71 4.76 + F40 vs U2.D1 4.70). Running: 5 area reviewers rfw / rfe / rfn / rfr / rfs -> `A/reviews/step5_F.Cu_<area>_review1.md`; then verify findings, adopt, commit, checkpoint C3 (F.Cu).
