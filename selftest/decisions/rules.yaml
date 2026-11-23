@@ -1,0 +1,1 @@
+- {id: plane_hole, constraint: hole_clearance, min: 10, layer: In1.Cu, note: "test: custom rule"}

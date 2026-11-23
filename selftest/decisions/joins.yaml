@@ -1,0 +1,3 @@
+- {id: JN1, at: V1, layer: F.Cu, join: spokes, gap: 6, spoke_w: 5, spokes: [N, E], note: "test: via relief with 2 spokes"}
+- {id: JN2, at: R2.1, layer: B.Cu, join: thermal, gap: 6, spoke_w: 5, angle: 0, note: "test: KiCad thermal on a pad"}
+- {id: JN3, at: V1, layer: In1.Cu, join: none, gap: 7, note: "test: via ring isolated in its own-net plane"}

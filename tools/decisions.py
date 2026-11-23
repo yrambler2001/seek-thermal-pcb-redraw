@@ -23,7 +23,12 @@ FIELDS = {
     "track": ({"id", "net", "w", "path"}, {"note"}),
     "via": ({"id", "at", "drill", "dia"}, {"net", "span", "note", "tent"}),
     "zone": ({"id", "layer", "pts"}, {"net", "priority", "clearance", "min_width", "connect", "thermal_gap",
-                                       "thermal_spoke", "keepout", "note", "island", "layers", "name"}),
+                                       "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",
+                                       "smoothing", "smooth_r"}),
+    # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
+    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "note"}),
+    # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
+    "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "note"}),
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                           "rot", "mirror", "justify", "note"}),
 }
@@ -47,6 +52,8 @@ class Design:
         self.vias = self._multi("vias", "via")
         self.zones = self._multi("zones", "zone")
         self.graphics = self._multi("graphics", "graphic")
+        self.joins = self._multi("joins", "join")
+        self.rules = self._multi("rules", "rule")
         # tracks: tracks/<layer>.yaml and/or tracks/<layer>/<area>.yaml; the layer comes from the file / folder name
         self.tracks = []
         tdir = self.dir / "tracks"
@@ -70,6 +77,9 @@ class Design:
         self.pad_net = self._nets()
         self.via_index = {v["id"]: v for v in self.vias}
         self._resolve_tracks()
+        self._check_zones()
+        self._check_joins()
+        self._check_rules()
 
     # ---- loading -----------------------------------------------------------
     def _map(self, rel):
@@ -157,6 +167,7 @@ class Design:
         for kind, items, key in (("outline", self.outline, "id"), ("part", self.parts, "ref"),
                                  ("track", self.tracks, "id"), ("via", self.vias, "id"),
                                  ("zone", self.zones, "id"), ("graphic", self.graphics, "id"),
+                                 ("join", self.joins, "id"), ("rule", self.rules, "id"),
                                  ("net", self.nets, "net")):
             for e in items:
                 k = (kind if kind == "net" else "id", str(e.get(key)))
@@ -270,3 +281,106 @@ class Design:
         for z in self.zones:
             if z.get("net") is not None and z.get("net") not in nets:
                 self.problems.append(f"{z['_where']}: net {z.get('net')!r} is not in nets.yaml")
+
+
+    # ---- zones, joins, rules (step 6) ---------------------------------------------------------------
+    def poly_pts(self, items, where, chord=0.05):
+        """Zone outline / hole points: [x, y], a pad / via name (its centre) or {arc: [cx, cy, r, a0, a1]}
+        (degrees, 0 = +x, 90 = +y i.e. down; from a0 to a1, either direction), drawn as straight pieces whose
+        sagitta is at most `chord` board units (KiCad zone outlines are polygons)."""
+        out = []
+        for q in items or []:
+            if isinstance(q, dict) and set(q) == {"arc"}:
+                try:
+                    a = q["arc"]
+                    cx, cy, r = self.L(a[0]), self.L(a[1]), self.L(a[2])
+                    a0, a1 = float(a[3]), float(a[4])
+                except Exception:
+                    self.problems.append(f"{where}: bad arc {q!r} (want {{arc: [cx, cy, r, a0, a1]}})")
+                    continue
+                step = 2 * math.degrees(math.acos(1 - chord / r)) if r > chord else 90.0
+                n = max(1, math.ceil(abs(a1 - a0) / step))
+                for i in range(n + 1):
+                    t = math.radians(a0 + (a1 - a0) * i / n)
+                    out.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+            else:
+                xy, _ = self.resolve(q, where)
+                out.append(xy)
+        return out
+
+    def _check_zones(self):
+        for z in self.zones:
+            where = z["_where"]
+            for ln in z.get("layers") or [z.get("layer")]:
+                if ln not in COPPER:
+                    self.problems.append(f"{where}: layer {ln!r} is not a copper layer")
+            z["_pts"] = self.poly_pts(z.get("pts"), where)
+            if len(z["_pts"]) < 3:
+                self.problems.append(f"{where}: outline needs at least 3 points")
+            z["_holes"] = [self.poly_pts(h, where) for h in (z.get("holes") or [])]
+            for h in z["_holes"]:
+                if len(h) < 3:
+                    self.problems.append(f"{where}: a hole needs at least 3 points")
+            if z.get("connect", "solid") not in ("solid", "thermal", "none"):
+                self.problems.append(f"{where}: connect must be solid, thermal or none")
+            if z.get("smoothing") not in (None, "chamfer", "fillet"):
+                self.problems.append(f"{where}: smoothing must be chamfer or fillet")
+
+    COMPASS = {"E": 0, "SE": 45, "S": 90, "SW": 135, "W": 180, "NW": 225, "N": 270, "NE": 315}
+
+    def _check_joins(self):
+        seen = {}
+        for j in self.joins:
+            where = j["_where"]
+            at = str(j.get("at"))
+            if at in self.via_index:
+                j["_kind"] = "via"
+            elif at in self.pad_index:
+                j["_kind"] = "pad"
+            else:
+                self.problems.append(f"{where}: at {at!r} is neither a via id nor a pad (REF.NUM)")
+                j["_kind"] = None
+            layers = j.get("layers") or ([j["layer"]] if j.get("layer") else [])
+            if not layers:
+                self.problems.append(f"{where}: give layer (or layers)")
+            for ln in layers:
+                if ln not in COPPER:
+                    self.problems.append(f"{where}: layer {ln!r} is not a copper layer")
+                k = (at, ln)
+                if k in seen:
+                    self.problems.append(f"{where}: {at} on {ln} has a join already ({seen[k]})")
+                seen[k] = where
+            j["_layers"] = layers
+            kind = j.get("join")
+            ok = {"via": ("solid", "spokes", "none"),
+                  "pad": ("solid", "thermal", "spokes", "none")}.get(j["_kind"], ("solid", "thermal", "spokes", "none"))
+            if kind not in ok:
+                self.problems.append(f"{where}: join {kind!r} not possible for a {j['_kind']} (use {', '.join(ok)};"
+                                     f" KiCad joins vias to zones solid only, so via spokes are drawn as fill keep-outs)")
+            angs = []
+            for sp in j.get("spokes") or []:
+                if isinstance(sp, str) and sp.upper() in self.COMPASS:
+                    angs.append(float(self.COMPASS[sp.upper()]))
+                else:
+                    try:
+                        angs.append(float(sp) % 360)
+                    except Exception:
+                        self.problems.append(f"{where}: spoke {sp!r} is not an angle or N/NE/E/SE/S/SW/W/NW")
+            j["_spokes"] = angs
+            if kind == "spokes":
+                if j.get("gap") is None:
+                    self.problems.append(f"{where}: join spokes needs gap")
+                if angs and j.get("spoke_w") is None:
+                    self.problems.append(f"{where}: join spokes needs spoke_w")
+            if kind == "none" and j["_kind"] == "via" and j.get("gap") is None:
+                self.problems.append(f"{where}: join none on a via needs gap (the drawn clearance ring)")
+            if kind != "spokes" and j.get("spokes"):
+                self.problems.append(f"{where}: spokes are only used with join: spokes")
+
+    def _check_rules(self):
+        for r in self.rules:
+            where = r["_where"]
+            if not any(r.get(k) is not None for k in ("min", "max", "opt")):
+                self.problems.append(f"{where}: give min, max or opt")
+            if r.get("layer") is not None and r["layer"] not in COPPER + ["outer", "inner"]:
+                self.problems.append(f"{where}: layer {r['layer']!r} is not a copper layer (or outer / inner)")

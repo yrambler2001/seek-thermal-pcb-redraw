@@ -254,6 +254,14 @@ for z in plan["zones"]:
     zn.Outline().NewOutline()
     for q in z["pts"]:
         zn.AppendCorner(V(q), -1)
+    for h in z.get("holes") or []:  # bare pockets inside the outline (zones.yaml holes:)
+        hi = zn.Outline().NewHole(0)
+        for q in h:
+            zn.Outline().Append(nm(q[0]), nm(q[1]), 0, hi)
+    if z.get("smoothing"):
+        zn.SetCornerSmoothingType({"chamfer": p.ZONE_SETTINGS.CORNER_SMOOTHING_CHAMFER,
+                                   "fillet": p.ZONE_SETTINGS.CORNER_SMOOTHING_FILLET}[z["smoothing"]])
+        zn.SetCornerRadius(nm(z.get("smooth_r", 0)))
     if z.get("name"):
         zn.SetZoneName(z["name"])
     if z.get("keepout"):
@@ -281,6 +289,99 @@ for z in plan["zones"]:
                                 [z.get("island", "always")])
     b.Add(zn)
     idmap[zn.m_Uuid.AsString()] = z["id"]
+
+# ---- joins: how pads / vias join the pours (joins.yaml) -------------------------------------
+# thermal (pads): KiCad's own relief with these gap / spoke width / spoke angle overrides; solid / none: the pad's
+# zone connection. spokes (pads and vias): the item joins solid and the relief gap between the written spokes is
+# drawn as fill keep-outs on that layer (KiCad 10 joins vias to zones solid only); none on a via: a full ring.
+MAXERR = nm(0.0005)
+fp_by_ref = {fp.GetReference(): fp for fp in b.GetFootprints()}
+
+
+def circle_poly(c, r):
+    ps = p.SHAPE_POLY_SET()
+    ps.NewOutline()
+    n = max(36, int(2 * math.pi * r / 20000))  # <= ~20 um chords
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        ps.Append(int(round(c[0] + r * math.cos(a))), int(round(c[1] + r * math.sin(a))))
+    return ps
+
+
+def rect_poly(c, ang, length, w):
+    ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    vx, vy = -uy, ux
+    ps = p.SHAPE_POLY_SET()
+    ps.NewOutline()
+    for t, q in ((0, -1), (length, -1), (length, 1), (0, 1)):
+        ps.Append(int(round(c[0] + ux * t + vx * q * w / 2)), int(round(c[1] + uy * t + vy * q * w / 2)))
+    return ps
+
+
+def relief(jid, layer, shape, centre, gap, spokes, spoke_w):
+    """Fill keep-outs = (shape grown by gap) - (shape shrunk by 0.5 mil, so they overlap the land) - spoke strips."""
+    ring = shape.CloneDropTriangulation()
+    ring.Inflate(gap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+    inner = shape.CloneDropTriangulation()
+    inner.Deflate(nm(0.0127), p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land by 0.5 mil
+    ring.BooleanSubtract(inner)
+    bb = ring.BBox()
+    reach = int(math.hypot(bb.GetWidth(), bb.GetHeight()))
+    for a in spokes:
+        ring.BooleanSubtract(rect_poly(centre, a, reach, spoke_w))
+    ring.Simplify()
+    for i in range(ring.OutlineCount()):
+        zn = p.ZONE(b)
+        # (ZONE.SetOutline takes ownership of a raw pointer: Python would free it -> crash; fill Outline() instead)
+        zn.Outline().AddOutline(ring.Outline(i))
+        for h in range(ring.HoleCount(i)):
+            zn.Outline().AddHole(ring.Hole(i, h))
+        zn.SetLayer(layer_id(layer))
+        zn.SetIsRuleArea(True)
+        zn.SetDoNotAllowZoneFills(True)
+        zn.SetDoNotAllowTracks(False)
+        zn.SetDoNotAllowVias(False)
+        zn.SetDoNotAllowPads(False)
+        zn.SetDoNotAllowFootprints(False)
+        zn.SetZoneName(f"relief {jid}")
+        b.Add(zn)
+        idmap[zn.m_Uuid.AsString()] = f"relief {jid}"
+
+
+for j in plan.get("joins", []):
+    if j["kind"] == "pad":
+        ref, num = j["at"].split(".", 1)
+        fp = fp_by_ref.get(ref)
+        pads = [pd for pd in (fp.Pads() if fp else []) if pd.GetNumber() == num]
+        if not pads:
+            errors.append(f"join {j['id']}: pad {j['at']} not found")
+            continue
+        for pd in pads:
+            if j["join"] == "thermal":
+                pd.SetLocalZoneConnection(p.ZONE_CONNECTION_THERMAL)
+                if j.get("gap") is not None:
+                    pd.SetThermalGap(nm(j["gap"]))  # SetLocalThermalGapOverride does not take an int in Python
+                if j.get("spoke_w") is not None:
+                    pd.SetLocalThermalSpokeWidthOverride(nm(j["spoke_w"]))
+                if j.get("angle") is not None:
+                    pd.SetThermalSpokeAngleDegrees(float(j["angle"]))
+            elif j["join"] == "none":
+                pd.SetLocalZoneConnection(p.ZONE_CONNECTION_NONE)
+            else:  # solid, spokes
+                pd.SetLocalZoneConnection(p.ZONE_CONNECTION_FULL)
+            if j["join"] == "spokes":
+                for ln in j["layers"]:
+                    shp = p.SHAPE_POLY_SET()
+                    pd.TransformShapeToPolygon(shp, layer_id(ln), 0, MAXERR, p.ERROR_INSIDE)
+                    c = pd.GetPosition()
+                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nm(j.get("spoke_w") or 0))
+    else:
+        if j["join"] == "solid":
+            continue
+        c = (nm(j["centre"][0]), nm(j["centre"][1]))
+        for ln in j["layers"]:
+            relief(j["id"], ln, circle_poly(c, nm(j["dia"]) / 2), c, nm(j["gap"]),
+                   j["spokes"] if j["join"] == "spokes" else [], nm(j.get("spoke_w") or 0))
 
 if plan["zones"] and plan.get("fill_zones", True):
     filler = p.ZONE_FILLER(b)

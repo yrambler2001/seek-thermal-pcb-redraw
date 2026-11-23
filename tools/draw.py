@@ -6,7 +6,9 @@
   3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py)
   4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
      and every pad / track end / via is compared with the plan (any difference is reported)
-  5. --drc: kicad-cli DRC on the board, summarised (report in work/<B>/drc.json)
+  5. zones (if any): kicad-cli fills them with the project's rules (incl. <B>.kicad_dru from rules.yaml) and saves
+     the board; the fills are read back from the saved file into readback.json
+  6. --drc: kicad-cli DRC on the board, summarised (report in work/<B>/drc.json)
 Exit code 0 even with problems: they are reported for the agent to decide.
 """
 from __future__ import annotations
@@ -177,13 +179,29 @@ def main():
                              "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net")})
     for z in D.zones:
         layers = z.get("layers") or [z["layer"]]
-        q = {"id": z["id"], "layers": layers, "pts": [P(D.pt(v, z["_where"])) for v in z["pts"]],
+        q = {"id": z["id"], "layers": layers, "pts": [P(v) for v in z["_pts"]],
+             "holes": [[P(v) for v in h] for h in z["_holes"]],
              "net": z.get("net"), "priority": z.get("priority", 0), "connect": z.get("connect", "solid"),
-             "keepout": z.get("keepout"), "island": z.get("island", "always"), "name": z.get("name")}
-        for k in ("clearance", "min_width", "thermal_gap", "thermal_spoke"):
+             "keepout": z.get("keepout"), "island": z.get("island", "always"), "name": z.get("name") or z["id"],
+             "smoothing": z.get("smoothing")}
+        for k in ("clearance", "min_width", "thermal_gap", "thermal_spoke", "smooth_r"):
             if z.get(k) is not None:
                 q[k] = mm(z[k])
         plan["zones"].append(q)
+    plan["joins"] = []
+    for j in D.joins:
+        if not j.get("_kind"):
+            continue
+        q = {"id": j["id"], "kind": j["_kind"], "at": str(j["at"]), "layers": j["_layers"], "join": j["join"],
+             "spokes": j["_spokes"], "angle": j.get("angle")}
+        if j["_kind"] == "via":
+            v = D.via_index[str(j["at"])]
+            q["centre"] = P(D.pt(v["at"], v["_where"]))
+            q["dia"] = mm(v["dia"])
+        for k in ("gap", "spoke_w"):
+            if j.get(k) is not None:
+                q[k] = mm(j[k])
+        plan["joins"].append(q)
 
     work = fa.work_dir(a.board, a.work)
     out = work if a.work else fa.ROOT / "out" / a.board
@@ -191,6 +209,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
+    write_rules(out / f"{a.board}.kicad_dru", D.rules, mm)
 
     # report decision problems before building
     print(f"decision files: {len(D.parts)} parts, {len(D.footprints)} footprints, {len(D.nets)} nets, "
@@ -208,6 +227,19 @@ def main():
     if r.returncode:
         print(r.stderr)
         fa.die("KiCad build / readback failed")
+    if D.zones and not a.no_fill or a.drc:
+        # kicad-cli fills the zones with the project's rules (the custom rules too, which KiCad's standalone
+        # Python fill ignores) and saves the board; that fill is what DRC, the Gerbers and the user see
+        rep = work / "drc.json"
+        rep.unlink(missing_ok=True)
+        r = subprocess.run([str(KCLI), "pcb", "drc", "--format", "json", "--units", "mm", "--severity-all",
+                            "--refill-zones", "--save-board", "-o", str(rep), str(pcb)], capture_output=True, text=True)
+        if not rep.exists():
+            print(r.stdout, r.stderr)
+            fa.die("kicad-cli fill / DRC failed")
+        n = fills_into_readback(pcb, work / "idmap.json", work / "readback.json", P((0, 0)), mpu)
+        if D.zones:
+            print(f"zone fills: kicad-cli refilled and saved the board; {n} fill pieces read back")
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
     if a.drc:
         drc(pcb, work, P((0, 0)), mpu)
@@ -261,6 +293,32 @@ def compare(D, rb):
                 worst = max(worst, d)
                 if d > tol:
                     bad.append(f"track {t['id']}/{i + 1}: end differs by {d:.4f}")
+    zb = {}
+    for it in rb["items"]:
+        if it["kind"] == "zone":
+            zb.setdefault((it["id"], it["layer"]), it)
+    for z in D.zones:
+        for ln in z.get("layers") or [z["layer"]]:
+            it = zb.get((z["id"], ln))
+            if not it:
+                bad.append(f"zone {z['id']} on {ln} missing in the board")
+                continue
+            want = z["_pts"]
+            have = it["outline"]
+            if len(have) != len(want):
+                bad.append(f"zone {z['id']} on {ln}: {len(want)} outline points in decisions, {len(have)} in the board")
+            else:
+                d = max(math.hypot(w[0] - h[0], w[1] - h[1]) for w, h in zip(want, have))
+                worst = max(worst, d)
+                if d > tol:
+                    bad.append(f"zone {z['id']} on {ln}: outline differs by {d:.4f}")
+            if (it.get("net") or None) != (z.get("net") or None) and not z.get("keepout"):
+                bad.append(f"zone {z['id']} on {ln}: net in board {it.get('net')!r}, decisions {z.get('net')!r}")
+            if not z.get("keepout") and not it.get("filled"):
+                print(f"NOTE: zone {z['id']} on {ln} has no fill")
+    n_rel = sum(1 for it in rb["items"] if it["kind"] == "zone" and str(it["id"]).startswith("relief "))
+    if D.joins:
+        print(f"joins: {len(D.joins)} entries; {n_rel} relief keep-out pieces drawn")
     print(f"readback check: {len(bad)} differences (largest position difference {worst:.6f} {D.b.units})")
     for m in bad:
         print("READBACK:", m)
@@ -331,6 +389,87 @@ def write_project(path, BD, mm):
             "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []},
     }
     path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+
+
+def write_rules(path, rules, mm):
+    """rules.yaml -> KiCad custom rules (.kicad_dru). One rule per entry, exactly as written."""
+    if not rules:
+        path.unlink(missing_ok=True)
+        return
+    out = ["(version 1)"]
+    for r in rules:
+        vals = " ".join(f"({k} {mm(r[k]):.6f}mm)" for k in ("min", "opt", "max") if r.get(k) is not None)
+        out.append(f'(rule "{r["id"]}"')
+        if r.get("layer"):
+            out.append(f'  (layer "{r["layer"]}")')
+        if r.get("condition"):
+            cond = str(r["condition"]).replace('"', "'")
+            out.append(f'  (condition "{cond}")')
+        out.append(f'  (constraint {r["constraint"]} {vals}))')
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def sexpr(text):
+    """Minimal s-expression reader for .kicad_pcb files: nested lists of str tokens."""
+    out, stack, i, n = [], [], 0, len(text)
+    cur = out
+    while i < n:
+        c = text[i]
+        if c == "(":
+            stack.append(cur)
+            new = []
+            cur.append(new)
+            cur = new
+            i += 1
+        elif c == ")":
+            cur = stack.pop()
+            i += 1
+        elif c in " \t\r\n":
+            i += 1
+        elif c == '"':
+            j = i + 1
+            buf = []
+            while text[j] != '"':
+                if text[j] == "\\":
+                    j += 1
+                buf.append(text[j])
+                j += 1
+            cur.append("".join(buf))
+            i = j + 1
+        else:
+            j = i
+            while j < n and text[j] not in ' ()\t\r\n"':
+                j += 1
+            cur.append(text[i:j])
+            i = j
+    return out
+
+
+def fills_into_readback(pcb, idmap_path, rb_path, org_mm, mpu):
+    """Replace the zone fills in readback.json by the ones kicad-cli saved in the board file."""
+    idmap = json.loads(Path(idmap_path).read_text(encoding="utf-8"))
+    rb = json.loads(Path(rb_path).read_text(encoding="utf-8"))
+    tree = sexpr(Path(pcb).read_text(encoding="utf-8"))[0]
+    fills = {}
+    for node in tree:
+        if not (isinstance(node, list) and node and node[0] == "zone"):
+            continue
+        uid = next((x[1] for x in node if isinstance(x, list) and x and x[0] == "uuid"), None)
+        zid = idmap.get(uid, "")
+        for x in node:
+            if isinstance(x, list) and x and x[0] == "filled_polygon":
+                ln = next(y[1] for y in x if isinstance(y, list) and y[0] == "layer")
+                pts = next(y for y in x if isinstance(y, list) and y[0] == "pts")
+                poly = [[round((float(q[1]) - org_mm[0]) / mpu, 6), round((float(q[2]) - org_mm[1]) / mpu, 6)]
+                        for q in pts[1:] if isinstance(q, list) and q[0] == "xy"]
+                fills.setdefault((zid, ln), []).append(poly)
+    n = 0
+    for it in rb["items"]:
+        if it["kind"] == "zone" and not it.get("rule_area"):
+            it["filled"] = fills.get((it["id"], it["layer"]), [])
+            n += len(it["filled"])
+    Path(rb_path).write_text(json.dumps(rb), encoding="utf-8")
+    return n
 
 
 if __name__ == "__main__":

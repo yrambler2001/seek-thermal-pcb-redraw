@@ -91,6 +91,14 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   groups of the agreed netlist reading (`A\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
   `joined`, `open` (in several pieces), `not drawn yet`, `EXTRA JOIN` (drawn copper joins different groups:
   a mistake) and `loose` (copper touching no pad / via).
+- **zonecheck** (report-only, zones step): `tools\zonecheck.py A LAYER [--work <your-id>] [--box X0 Y0 X1 Y1]
+  [--thr T] [--tol 1] [--png work\A\views\<your-id>\<name>.png]` -> the spots where the drawn copper of the
+  layer (fills, tracks, lands, flashed via rings) and the photo's copper differ: `MISSING` (photo copper not
+  drawn) and `EXTRA` (drawn copper over bare laminate), with centre, box, area and thickness, largest first;
+  differences thinner than `--tol` (edge noise, registration) and the drill holes (d 10 around each) are not
+  compared. Teardrop flares at lands / vias show as small MISSING slivers (KiCad adds teardrops later). The
+  picture shows the photo grey, MISSING red, EXTRA blue, the drawn outline green. Look at every listed spot
+  with `view.py` and measure it: the tool decides nothing.
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
   - `cut LAYER X Y --angle DEG [--len L] [--dark]` (DEG = the direction of the profile line, across the trace):

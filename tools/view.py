@@ -30,7 +30,7 @@ COL = {  # BGR
     "pad": (255, 0, 255), "track": (0, 200, 255), "trackc": (0, 120, 255), "via": (255, 255, 0),
     "drill": (0, 0, 255), "zone": (0, 255, 0), "edge": (0, 255, 255), "hole": (0, 0, 255),
     "graphic": (255, 128, 0), "court": (128, 128, 255), "mark": (0, 0, 255), "grid": (60, 60, 255),
-    "grid5": (0, 0, 255), "text": (255, 255, 255),
+    "grid5": (0, 0, 255), "text": (255, 255, 255), "keepout": (200, 60, 255),
 }
 
 
@@ -176,7 +176,9 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
 
     for it in rb["items"]:
         k = it["kind"]
-        if k == "zone" and on(it["layer"]):
+        if k == "zone" and on(it["layer"]) and it.get("rule_area"):  # keep-out (e.g. a via relief gap)
+            cv2.polylines(img, [P(it["outline"])], True, COL["keepout"], 1, cv2.LINE_AA, shift=4)
+        elif k == "zone" and on(it["layer"]):
             for poly in it.get("filled", []):
                 cv2.polylines(img, [P(poly)], True, COL["zone"], 1, cv2.LINE_AA, shift=4)
                 if a.fill:

@@ -57,7 +57,8 @@ A/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also gra
 A/reviews/               reviewer reports (text)
 DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
-tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py
+tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py,
+                         netcheck.py, trackcheck.py, zonecheck.py (report-only checks)
 out/A/                   generated KiCad project (git-ignored, regenerate with draw.py)
 work/A/                  generated plan / readback / views / DRC report (git-ignored)
 ```
@@ -79,8 +80,21 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
 - **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), note}`.
-- **zones.yaml**: `{id, layer (or layers), net, pts, priority, clearance, min_width, connect (solid | thermal |
-  none), thermal_gap, thermal_spoke, island (always | never), keepout: [tracks, vias, pads, copper, footprints], note}`.
+- **zones.yaml** (and `zones/<area>.yaml`): `{id, layer (or layers), net, pts, holes, priority, clearance,
+  min_width, connect (solid | thermal | none: how pads join by default), thermal_gap, thermal_spoke, island
+  (always | never), smoothing (chamfer | fillet), smooth_r, keepout: [tracks, vias, pads, copper, footprints],
+  name, note}`. `pts` / each of `holes` (bare pockets inside the outline): points `[x, y]`, pad / via names, or
+  `{arc: [cx, cy, r, a0, a1]}` (degrees, 0 = +x, 90 = +y down; drawn as straight pieces, sagitta <= 0.05 mil).
+- **joins.yaml** (and `joins/<area>.yaml`): how a pad or via joins the pours of a layer: `{id, at (via id or
+  REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w, spokes, angle, note}`.
+  `thermal` (pads only): KiCad's own relief with these gap / spoke width / spoke angle overrides. `spokes`: the
+  item joins solid and the relief gap between the listed spokes (angles, or N / NE / E / SE / S / SW / W / NW;
+  N = up) is drawn as fill keep-outs named `relief <id>` (KiCad 10 joins vias to zones solid only, so via spokes
+  can only be drawn this way). `none` on a via: a closed ring of width `gap`. No entry: pads follow the zone's
+  `connect`, vias join solid.
+- **rules.yaml**: custom rules -> `<board>.kicad_dru`: `{id, constraint (KiCad name, e.g. hole_clearance,
+  clearance), min, opt, max, layer, condition (KiCad expression), note}`. The zones are filled by kicad-cli
+  (`draw.py`), so these rules shape the fill as well as the DRC (KiCad's standalone Python fill ignores them).
 - **graphics.yaml**: `{id, layer, kind (line | arc | circle | rect | poly | text), pts, c, r, a0, a1, w, fill,
   text, at, size [h, w], thick, rot, mirror, note}`.
 
@@ -101,8 +115,12 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   nets through shared vias / plated holes, comparison of two teams. Report-only.
 - `trackcheck.py A LAYER [--work NAME] [--box X0 Y0 X1 Y1]`: what the drawn copper of a layer joins, compared with
   the agreed reading (`A/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
-- `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_pcb` (KiCad's Python)
-  -> readback (`work/A/readback.json`) -> plan-vs-board check -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
+- `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_dru` + `A.kicad_pcb`
+  (KiCad's Python) -> readback (`work/A/readback.json`) -> zones: kicad-cli fills them with the project's rules
+  and saves the board, the fills are read back from the file -> plan-vs-board check (pads, vias, track ends,
+  zone outlines) -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
+- `zonecheck.py A LAYER [--work NAME] [--box ...] [--png FILE]` (zones step, report-only; the user's choice):
+  where the drawn copper and the photo's copper differ (MISSING / EXTRA blobs with place and size).
   `--work NAME` builds privately into `work/A/drafts/NAME` (for parallel drafters; `view.py` / `items.py` take the
   same `--work NAME`).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
@@ -140,7 +158,9 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 - Board A 1.2 mm thick (board D 0.6 mm). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
 - U1 = LP5907SNX-2.8/NOPB. J1 = the user's own non-standard pad layout (JTAG/USB); no library part.
-- Clearance 5 mil (approved). Teardrops on. Vias join pours solid. Ground pours follow the original's areas.
+- Clearance 5 mil (approved). Teardrops on. Ground pours follow the original's areas. Vias and pads join pours
+  as on the photo: thermal spokes where the photo shows them, solid where it is solid (user, 2026-11-23; this
+  replaces the earlier note "vias join pours solid", which the photos contradict on F.Cu / B.Cu / In2 / In3).
 - Hypothesis to verify: drawn in mils (650 x 725 mil board, 4/8 mil tracks, 8/16 mil vias).
 - Conventions above (units mil, top-left / y down, one-line YAML, named track ends): user's choice 2026-11-22.
 - The user wants to be consulted ("discuss/consult") before larger steps.
@@ -417,6 +437,25 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   groups; 0 extra joins, 0 loose on every layer. DRC 21 clearance errors, all photo-true tight spots of the original
   or drawn lands with square corners where the photo's are rounded (U5.3, U5.6, R3.8, J3.1, J3.3, L3.7): step 8.
 
+### Step 6 method (zones; user's choices 2026-11-23)
+
+- **Pour shapes: outline + measured rules.** A drafter traces each pour's / plane's *outer* outline on the photo
+  (edge pull-back, borders to bare laminate, the In4 slots, splits between nets). KiCad cuts the fill around
+  other-net copper with clearance and thermal values measured on the photo. Where the photo's gap differs from
+  the rule, the drafter shapes the outline or adds a small keep-out (noted). Necks and bridges that are not plain
+  traces (B.Cu top-row land-to-via necks, U1.4-U1.3) are small zones outlined to their photo shape.
+- **Vias and pads join as on the photo**: thermal spokes (measured gap / spoke width, the photo's directions)
+  where the photo shows them, solid where it is solid (the In1 / In4 planes). A via with fewer spokes than KiCad
+  would make gets its connection set explicitly (noted); a 1-spoke join is a "starved thermal" note for step 8.
+- **Order: survey, pilot, parallel.** 6a: two surveyors (outer F.Cu / B.Cu, inner In1-In4) measure the original's
+  pour rules (clearance per object type, anti-pads, thermal gap / spokes, edge pull-back, narrowest necks, corner
+  style, places one rule cannot reproduce) -> `A/reviews/step6a_pour_survey_{outer,inner}.md`; the orchestrator
+  decides the values. 6b: pilot on the In1 / In4 planes (settles the zone build and the review). 6c: the F.Cu,
+  B.Cu, In2, In3 pours in parallel, then independent reviewers.
+- **Fill check (report-only):** `tools/zonecheck.py` lists the spots where KiCad's fill and the photo's copper
+  differ (position, size); drafters and reviewers judge each spot by eye and measure. It decides nothing (the user
+  chose it over visual-only checking for zones).
+
 ## Status
 
 | Step | State |
@@ -426,7 +465,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
-| 6. Zones | |
+| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a survey running |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
@@ -484,4 +523,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5 done, 2026-11-23):** all four routed layers drafted and reviewed ("Step 5 results"). Next: step 6 (zones: In1 / In4 planes, the pours on F.Cu / In2 / In3 / B.Cu, the necks and bridges listed above), discussed with the user first.
+**Resume here (step 6 started, 2026-11-23):** method chosen ("Step 6 method"). 6a: two surveyors measure the pour rules (`A/reviews/step6a_pour_survey_*.md`); then the orchestrator decides the values, adds the zone tool support (zone holes, arc points, via thermals, `zonecheck.py`), and runs the In1 / In4 pilot.

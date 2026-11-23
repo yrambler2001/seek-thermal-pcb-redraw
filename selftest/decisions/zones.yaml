@@ -1,1 +1,3 @@
 - {id: Z1, layer: In1.Cu, net: GND, pts: [[10, 10], [190, 10], [190, 140], [10, 140]], clearance: 5, min_width: 4, connect: solid, note: "test plane"}
+- {id: Z2, layer: F.Cu, net: GND, pts: [[10, 45], [90, 45], [90, 145], {arc: [30, 125, 20, 90, 180]}], holes: [[[60, 60], [75, 60], [75, 70], [60, 70]]], clearance: 6, min_width: 3, connect: thermal, thermal_gap: 6, thermal_spoke: 5, note: "test: arc corner, hole"}
+- {id: Z3, layer: B.Cu, net: GND, pts: [[20, 90], [80, 90], [80, 135], [20, 135]], clearance: 6, min_width: 3, smoothing: chamfer, smooth_r: 5, note: "test: chamfered corners"}
