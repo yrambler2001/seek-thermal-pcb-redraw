@@ -507,6 +507,40 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - Result: trackcheck In1 1 / 1, In4 3 / 3 groups joined, 0 extra joins; DRC only the 19 known clearance spots; 57 ->
   10 dangling vias.
 
+### Step 6c results: the pours on F.Cu / B.Cu / In2 / In3 (2026-11-23)
+
+- Four drafters in parallel, one per layer (`A/decisions/zones/{fcu,bcu,in2,in3}.yaml`, `joins/...`): F.Cu `zf` 7
+  zones / 35 joins, B.Cu `zb` 16 / 41 (incl. the U1.4-U1.3 bridge and six land-to-via necks as small solid zones),
+  In2 `z2` 6 / 32, In3 `z3` 13 / 34; plus `zx` (`zones/fcu_extra.yaml`): the GND area at L1 / J2 (ZX01, read as
+  VBUS in the brief: measured as GND, gaps to L1.1 and the VBUS track) and the GND piece on VL009 that grinding
+  removed from the F.Cu photo (ZX02, read from the copper under the mask on F.Mask); orchestrator `zones/orch.yaml`
+  ZO01 (L3.8-VL014 flare).
+- Build / method changes on the way: pads' KiCad thermal spokes at 0 / 90 deg (KiCad gave pads created as circles
+  45 deg); `spoke_w` may list one width per spoke; same-net zones that touch need different priorities (or ~1 mil
+  apart inside a clearance); H1 has inner-layer copper only where a zone outline covers its centre; readback
+  written atomically. Pours with photo necks of 2.85-3.4: `min_width` 2.5 (ZF01, ZF05, Z3N03, Z3N05).
+- Four independent reviews (`A/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity
+  right on every layer** (every GND via / pad joined or isolated as on the photo, every spoke set the photo's, all
+  other-net items isolated); gaps match the rules (e.g. In2: tracks 7.29 vs 7.3, anti-pads 31.62 vs 31.5).
+  Adopted after re-measuring:
+  - In2 W1: VL009 relief gap 7.7 (and its N spoke 3.7 from the drafter's cuts).
+  - In3 W1: H1 In3 pad 141 -> **139** (11 radial cuts, r 69.45 corrected); W2 / W3: bottom corner arcs tangent to
+    the sides (r 63.0 / 61.96).
+  - B.Cu W1-W5, W7, W8, D2 (drafter re-measured each and confirmed): traced holes / edges above L27.1, the C2
+    finger, the U4.7 border strip (VL048 / VL049 joined solid with traced relief pockets), C19.2's thin S spoke,
+    six free edges, the R9.1 neck edge, the bottom-right corner, the pocket "waists" at R19 / C23 / C12 / R25 / R26.
+  - F.Cu W3: the L3.8-VL014 flare (ZO01).
+  - Not adopted (zoom-level, no connectivity change; the no-over-polishing rule): KiCad's sharp fill tips where two
+    round cut-outs meet (2-5 mil past the photo's blunt ends, all layers), off-centre anti-pads (registration /
+    drill wander), corner-arc shapes of 1-2 mil (photo distortion), the In2 VL035 tongue, the F.Cu ZF04 foot.
+- Result: readback 0 differences; trackcheck F.Cu 111, B.Cu 68, In2 19, In3 22, In1 1, In4 3 groups joined, 0 open,
+  0 extra joins, 0 loose; **DRC 0 unconnected**, no error involving a zone; the remaining clearance errors are the
+  17 known track / land / via spots of the original (step 8).
+- For step 8: those 17 spots (incl. VL052's In2 ring 4.75 from T2007, a registration-level difference); U2.A1's land
+  reads ~2.3 mil larger than the other balls; several J3 / U5 / U4 lands are drawn 1-2 mil longer than the photo's
+  (B.Cu review); one-spoke joins (drawn as keep-outs, so KiCad reports no starved thermal); the minimum widths
+  2 / 2.5 (fab capability).
+
 ## Status
 
 | Step | State |
@@ -516,7 +550,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
-| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a pour rules decided; 6b planes In1 / In4 drawn and reviewed; 6c pours F.Cu / B.Cu / In2 / In3 running |
+| 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
@@ -574,4 +608,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 6, 2026-11-23):** 6a rules and 6b planes done (README "Step 6a results", "Step 6b results"). 6c running: four drafters (zf F.Cu, zb B.Cu, z2 In2, z3 In3) draw the pours (`A/decisions/zones/<layer>.yaml`, `joins/<layer>.yaml`); then four independent reviews, then the user's check-in (checkpoint C4).
+**Resume here (step 6 done, 2026-11-23, checkpoint C4):** zones drawn and reviewed ("Step 6a/6b/6c results"). Next: step 7 (silkscreen and mask: F.Mask / B.Mask registration first, then mask openings and silk), discussed with the user first.
