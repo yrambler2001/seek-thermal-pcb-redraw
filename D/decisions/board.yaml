@@ -3,3 +3,8 @@
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 copper_layers: 6             # photos: F.Cu, four ground-down inner layers, B.Cu
 thickness: 0.8mm             # user (2026-11-23): the plug drawing's t = 0.80 (Hirose CX60-24S-UNIT, ADC3-631979); was 0.6 mm (user, 2026-11-22)
+rules:
+  min_via_dia: 15.5          # step 4a: vias measured, ring d 15.82 (F.Cu 15.83, B.Cu 15.78); the build's default is 16
+  min_hole: 5.5              # step 4a: finished hole 5.77 (drilled ~9.0: the barrel's outer edge on the inner layers); default 8
+  min_annular: 4             # step 4a: (15.82 - 5.77) / 2 = 5.0
+netclass_default: {via_dia: 15.82, via_drill: 5.77}   # the board's one via type (step 4a); clearance / track: steps 5 / 8

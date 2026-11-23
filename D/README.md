@@ -162,6 +162,21 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
   photo routes the plug's D+ to U2's USB0_DM (P1.A6 -> U7.1 -> U7.7 -> U3.2 -> U3.7 -> U2.E3): check it.
   Step 8a: one land-size rule against F.Cu's read-thin effect (sub-mil differences between land types).
 
+### Step 4 method (netlist; user's choices 2026-11-23, all as recommended)
+
+- **4a Via inventory:** two via drafters by halves, `vu` (drill centre y < 350; `D/decisions/vias/upper.yaml`, ids
+  VU...) and `vl` (y >= 350; `lower.yaml`, VL...): every via with its measured ring centre (F.Cu; B.Cu with a local
+  correction where the F.Cu ring is hidden), drill, ring size and span, no nets; then one independent reviewer
+  (photos and drawing only) checks completeness and positions.
+- **4a Registration:** the copper photos (B.Cu, In1-In4) registered to F.Cu now, a 2nd-order displacement field per
+  layer fitted on the via artwork (as on A); F.Mask / B.Mask in step 7 (with the fab's mask shift). With it the
+  bottom parts are re-placed and P1's row A, J3's end lands and C2 / C14 / R5 re-checked.
+- **4b Readings:** two teams, strictly visual (no connectivity-extraction scripts, DRAFTING.md), **5 readers per
+  team**: F.Cu, In2, In3, B.Cu, and one for both planes In1 + In4. `netcheck.py` compares them; a third reader, then
+  the orchestrator, re-checks every difference and every spot a reader marks as doubtful.
+- **Sense check** against the datasheets, then `nets.yaml` with board A's net names where the signal is the same.
+  D-specific checks: the USB D+ / D- chain (step 3), In2's D7-c023 must not join GND (user), U5.5's via in its land.
+
 ## Status
 
 | Step | State |

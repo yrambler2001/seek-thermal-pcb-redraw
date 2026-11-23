@@ -16,3 +16,16 @@ note: >-
   (-181.95, -121.30) mil from U2's top-left ball (the step 1 origin); review r2 moved the left edge 1.2 mil
   further out (adopted): (-183.15, -121.30). U2's top-left ball is at (183.15, 121.30). D/frame_points.yaml is
   unchanged (its fit gives the step 1 origin at U2's ball).
+# Step 4a (orchestrator, 2026-11-24): per-layer photo registration, fitted on the 153 vias (D/decisions/vias/):
+# the via artwork on each layer (measure.py circle: B.Cu ring outer edge r 6.5-9.5; In1 / In4 anti-pad, In2 / In3 pad
+# or anti-pad, r 10-14.5) against the design point = the F.Cu ring centre, plus the drill holes (r 2-4.5) with one
+# constant hole-to-artwork offset per layer; degree 2 (a cubic fits only 0.01-0.05 better, leave-one-out equal or
+# worse). The inner layers' artwork sits ~3 mil (-x) off the drilled holes (the fab's inner-layer registration,
+# both via drafters): the fit is on the artwork (the design), the holes only with their offset. The tongue (y > 833)
+# has no via: the field is extrapolated there (checked on P1's fingers).
+layers:
+  In1.Cu: {centre: [319.25, 478.95], scale: [319.25, 478.95], dx: [-2.8749, -0.1401, 2.2556, 3.1840, 2.0804, 1.6849], dy: [1.9571, 2.3852, 0.4238, -1.0716, 2.3631, 1.0390], note: "via anti-pads 82 (rms 0.37) + drill holes 81 (rms 0.44; hole-to-artwork offset (+3.14, -0.64)); leave-one-out 0.42"}
+  In2.Cu: {centre: [319.25, 478.95], scale: [319.25, 478.95], dx: [-2.8423, 1.0035, 1.1370, -0.5147, -1.9071, 2.9112], dy: [1.9487, 1.5427, 0.7299, 0.3791, 2.4501, 0.4095], note: "via pads / anti-pads 67 (rms 0.33) + drill holes 105 (rms 0.41; hole-to-artwork offset (+3.47, -0.59)); leave-one-out 0.39"}
+  In3.Cu: {centre: [319.25, 478.95], scale: [319.25, 478.95], dx: [-2.7150, 0.8471, 1.4636, -0.2991, -2.0906, 3.1657], dy: [2.9151, 1.4677, 0.5816, 0.3631, 1.8433, -0.3983], note: "via pads / anti-pads 75 (rms 0.34) + drill holes 113 (rms 0.40; hole-to-artwork offset (+3.33, -1.48)); leave-one-out 0.39; dropped VL054"}
+  In4.Cu: {centre: [319.25, 478.95], scale: [319.25, 478.95], dx: [0.8340, 1.3625, 2.4247, -1.4200, 3.4369, 2.2174], dy: [1.6694, 0.7821, 1.8716, -0.7415, 1.5452, 2.5873], note: "via anti-pads 106 (rms 0.28) + drill holes 106 (rms 0.39; hole-to-artwork offset (+2.48, -0.47)); leave-one-out 0.35"}
+  B.Cu: {centre: [319.25, 478.95], scale: [319.25, 478.95], dx: [0.9225, 2.0092, -0.0274, -0.1139, 2.3367, -0.4807], dy: [1.2812, 1.3250, 1.4842, -0.9605, 3.3639, 2.4998], note: "via rings 110 (rms 0.32) + drill holes 145 (rms 0.40; hole-to-artwork offset (-0.69, +0.31)); leave-one-out 0.38"}
