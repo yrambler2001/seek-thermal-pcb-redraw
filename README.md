@@ -485,6 +485,27 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   the B.Cu pocket at VL005 / VL008, H1 on In1 (ring d ~104 on the photo vs the drawn 106: to re-check), H1 on In4
   (no pad, anti-pad d 114.9), the In4 slots (6.4, 45-degree bends, square ends).
 
+### Step 6b results: the plane pilot In1 / In4 (2026-11-23)
+
+- Drafter `zp`: `A/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD / +2V8 / VIN_LDO, slots 6.35 from
+  105 cuts with exact 0 / 45 / 90-degree centrelines; ZP02 hole d 114.8 around H1), `joins/planes.yaml` (JP01: H1
+  on In1, 4 spokes at 45 deg, gap 9.47, spoke 9.37). Pull-back per side 18.6-22.1, corner arcs 57.4-61.7.
+- Build problems found by the pilot (fixed in the tools): KiCad's `ZONE()` starts with a 0.5 mm clearance (the In4
+  slots came out ~26 wide): zones now have no clearance of their own unless decided; KiCad keeps a plated pad on
+  every copper layer (H1 got a d 139 pad on In4 cutting VL035 off): a plated pad decided without some inner layer
+  now has its copper removed where unconnected (`NOTE: pad ...` lists where it has copper). Custom rules win over
+  a zone's own clearance (tested), so the pour rules were never affected.
+- H1 In1 pad 106 -> **104** (pilot 104.1, inner survey ~104: independent).
+- Review (`A/reviews/step6_planes_review1.md`, `rzp`, photos and drawing only): all 151 vias on both layers joined /
+  isolated as on the photo, In4 vias in the right regions; slots 6.38 (90 cuts) vs 6.35, centreline -0.04;
+  anti-pads 26.73 (55) / 27.04 (64) vs 26.7 / 27.1; H1 In4 cut-out r 57.37 vs 57.35; edges within ~0.4 apart from
+  the accepted tilt. Adopted: **W1** In4 +2V8 tongue between VU070 / VU077 ends at x 621.3, not at the pull-back
+  (notch; the drafter had marked it doubtful; re-measured 620.5-621.4 raw). Not adopted: W2 (H1 In1 spokes: the
+  orchestrator's 9 cuts across the relief gap give 10.0 raw = 9.5, drawn 9.37; the review's wider readings were in
+  the flare), D1 (In1 right-edge bend, photo), D2 (In1 anti-pads up to 1.2 off the via centres: registration).
+- Result: trackcheck In1 1 / 1, In4 3 / 3 groups joined, 0 extra joins; DRC only the 19 known clearance spots; 57 ->
+  10 dangling vias.
+
 ## Status
 
 | Step | State |
@@ -494,7 +515,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
-| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a pour rules decided; 6b plane pilot running |
+| 6. Zones | in progress: method chosen (outline + measured rules, joins as on the photo, survey / pilot / parallel, report-only fill check); 6a pour rules decided; 6b planes In1 / In4 drawn and reviewed; 6c pours F.Cu / B.Cu / In2 / In3 running |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
@@ -552,4 +573,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 6, 2026-11-23):** 6a done (rules decided, `A/decisions/rules.yaml`, README "Step 6a results"). 6b pilot running: drafter `zp` draws the In1 / In4 planes (`A/decisions/zones/planes.yaml`); then an independent review, then the F.Cu / B.Cu / In2 / In3 pours in parallel (6c).
+**Resume here (step 6, 2026-11-23):** 6a rules and 6b planes done (README "Step 6a results", "Step 6b results"). 6c running: four drafters (zf F.Cu, zb B.Cu, z2 In2, z3 In3) draw the pours (`A/decisions/zones/<layer>.yaml`, `joins/<layer>.yaml`); then four independent reviews, then the user's check-in (checkpoint C4).
