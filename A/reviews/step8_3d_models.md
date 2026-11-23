@@ -7,10 +7,10 @@ J1 (2 x 5 test / programming pads), TP7 (test pad), H1 (mounting hole).
 
 Written: a `model:` line in 13 footprint files (one per land type that carries a component) and a part-own `model`
 for the 13 resistors / inductors / beads on the shared 0402 land type (`parts.yaml`); nothing else changed in those
-files. Model files in `A/models/` (listed in `A/models/INDEX.md`): Hirose's model for J3 (downloaded), the user's
-downloads for J2 and L3 (with a recoloured copy for J2), and a recoloured copy of KiCad's array model for L5 / L2.
-The follow-up of the same day (the user's two downloads, connector colours, L2 / L5) is in the table and in
-"Follow-up: colours and L2 / L5" below.
+files. Model files in `A/models/` (listed in `A/models/INDEX.md`): Hirose's model for J3 (downloaded; used in a
+copy coloured at the user's request), the user's downloads for J2 and L3 (a coloured copy for J2) and the user's
+Taiyo Yuden model for L5 / L2. The two follow-ups of the same day (the user's downloads, connector colours, L2 / L5)
+are in the table and in "Follow-up: colours and L2 / L5" below.
 
 ## How the models were chosen and checked
 
@@ -50,9 +50,9 @@ side, bottom parts on B.Cu's side); "lands" = the terminals touch every land of 
 | U1 | TI LP5907SNX, X2SON-4 DQN0004A 1 x 1 mm, 0.65 pitch, max 0.4 mm, diamond thermal pad (p.49) | OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm, rotate z -90 | KiCad (closest) | KiCad's own X2SON-4 footprint names a model KiCad 10 does not ship; TI's model only via Ultra Librarian (not used). The OnSemi XDFN4 has the same outline (1 x 1 mm, 0.65 pitch, diamond pad, 0.385 mm) | 1.000 x 1.002 x 0.385 mm, terminals on the land columns, pin-1 dimple at pin 1 (the user's mark) |
 | L3 | ST ECMF02-4CMX8, QFN-8L 2.5 x 1.2 x 0.5 mm, 0.5 pitch, leads 0.2 x 0.4 (p.7) | ECMF02-4CMX8 from the user's download LIB_ECMF02-4CMX8.zip (SamacSys), rotate [-90, 0, 0], offset z +0.02 mm | the user's download | the part's own package (body + 8 leads, pin 1's corner foot longer); replaces KiCad's scaled DFN-8 stand-in, which was 0.5 mm short | 2.500 x 1.200 x 0.50 mm, the 8 leads on the 8 lands, pin 1's foot at the bottom-left land (the user's dot) |
 | J2 | Amphenol FCI 59453-051110ECHLF, 0.5 mm FPC / FFC, side entry, ZIF, bottom contact, 5 pos., 0.90 mm high; black LCP housing, gold-flash contacts (Amphenol product page) | Amphenol's model from the user's download LIB_59453-051110ECHLF.zip (SamacSys), **coloured copy**, rotate [-90, 0, 180], offset y -3.35 mm | the user's download, colours added | KiCad has no model for it; the file has no colours (see below) | 4.000 x 3.600 x 0.900 mm, x centred, the 5 contact tails on the 5 signal lands and both hold-down feet on the side lands (1.20 mm in front of the tails, as ours), cable entry towards the board edge (+y); pin 1 at -x as the footprint's convention (as SamacSys's footprint) |
-| L5, L2 | Taiyo Yuden BK20104M121-T, 2.0 x 1.0 x 0.45 mm, 0.5 pitch (spec sheet p.1); black ferrite body, silver terminal bands (TY's photo) | R_Array_Concave_4x0402, **copy with a black body** | KiCad (closest), recoloured | no ferrite-array model in KiCad, none from Taiyo Yuden; this 4 x 0402 array has the same size, height and pitch (see below) | 1.000 x 2.000 x 0.450 mm, 8 lands (L5 rot 0, L2 rot 90) |
+| L5, L2 | Taiyo Yuden BK20104M121-T, 2.0 x 1.0 x 0.45 mm, 0.5 pitch (spec sheet p.1); black ferrite body, silver terminal bands (TY's photo) | the user's model BK20104M121-T (ferrite body + 8 electrodes, coloured dark / silver), rotate z 90 | the user's download | the part itself, already coloured like it; replaces KiCad's recoloured concave resistor array (see below) | 1.000 x 2.000 x 0.450 mm, the 4 electrodes per side along our land rows and on the lands (L5 rot 0, L2 rot 90) |
 | R3 | Panasonic EXB-18V103JX, 1.40 x 0.60 x 0.35 mm, 0.40 pitch, flat terminals (Panasonic catalog "Chip Resistors Array EXB type", 1-Mar-20) | R_Array_Convex_4x0402, scaled 0.6 / 0.7 / 1 | KiCad (closest), scaled | no 0201 x 4 model in KiCad; Panasonic's product / CAD pages in maintenance (2 days) | 0.600 x 1.400 x 0.350 mm; terminal pitch 0.35 instead of 0.40 and convex instead of flat, still on the 8 lands |
-| J3 | Hirose DF40C(2.0)-24DS-0.4V(51), 24 contacts at 0.4 mm (drawing EDC3-315166-02) | Hirose's STEP, rotate [-90, 0, 90], offset x 0.053 mm, z -0.3575 mm | Hirose product page (`A/models/INDEX.md`) | KiCad's own footprint for it names a model KiCad 10 does not ship | 7.400 x 3.380 x 1.950 mm, each of the 24 contact tails on its land, tails on the board surface; the model is symmetric both ways (Hirose: no polarity) |
+| J3 | Hirose DF40C(2.0)-24DS-0.4V(51), 24 contacts at 0.4 mm (drawing EDC3-315166-02); black LCP housing, gold-plated contacts (DF40 catalog) | Hirose's STEP in a **coloured copy** (the user's request, see below), rotate [-90, 0, 90], offset x 0.053 mm, z -0.3575 mm | Hirose product page (`A/models/INDEX.md`), colours changed | KiCad's own footprint for it names a model KiCad 10 does not ship | 7.400 x 3.380 x 1.950 mm, each of the 24 contact tails on its land, tails on the board surface; the model is symmetric both ways (Hirose: no polarity) |
 
 ## Parts without a model
 
@@ -67,12 +67,20 @@ The real colours were taken from the makers' own data and photos.
 
 - **J3** (the wide 24-pin Hirose board-to-board receptacle, bottom side): the real part has a **black** LCP housing and
   **gold**-plated phosphor-bronze contacts (Hirose DF40 catalog, "Materials / Finish"; Hirose's series photo on the
-  product page). Hirose's model is one grey solid (0.41 0.41 0.41), housing and contacts merged. Hirose's terms (the
-  zip's Read-me) forbid modifying the model without Hirose's written permission, so it was **not recoloured**: J3 stays
-  grey. Possible instead: (1) ask Hirose for permission to recolour it for this board (then: black body, gold faces on
-  the contacts, as done for J2); (2) a DF40C(2.0)-24DS-0.4V(51) model from another source whose terms allow it (for
-  example the same SamacSys library the user used for J2 / L3; its model may already be coloured); the placement check
-  takes a few minutes; (3) keep it grey.
+  product page); no other metal parts (the standard, non-shielded type). Hirose's model is one grey solid (0.41 0.41
+  0.41), housing and contacts merged, and Hirose's terms (the zip's Read-me) forbid modifying it without Hirose's
+  written permission. First round: not recoloured. **Second round: the user, knowing these terms, decided to have it
+  coloured for their own local use**, so J3 now uses a coloured copy (the original stays unchanged in `A/models/`): the
+  solid's grey changed to black, and the faces lying within +-0.065 mm (along the row) of one contact centre coloured
+  gold (576 faces = 24 contacts x 24 faces; 55 housing faces stay black); the geometry is unchanged; the copy must not
+  be redistributed (not in git; noted in the file's header, the model note and `A/models/INDEX.md`). Checked on the
+  angled bottom render: black housing, gold contact fingers in the slot and gold tails on the lands, nothing grey left.
+  The user's further download `LIB_DF40C-24DS-0.4V_51_.zip` (SamacSys) was checked and **not used**: it is
+  DF40C-24DS-0.4V(51), the receptacle for 1.5 mm stacking height, 1.45 mm high, while J3 is DF40C(2.0)-24DS-0.4V(51)
+  (parts list), the 2.0 mm stacking receptacle, 1.95 mm high (Hirose's model; DF40 catalog: separate drawings per
+  stacking height). Its outline (7.4 x 3.38 mm) and lands are the same, and it is also one grey solid (a TraceParts
+  conversion), so it would be 0.5 mm too low and no better in colour. (If the board actually carries the 1.5 mm
+  receptacle, that model is the right one: the user can tell by the part's height, ~1.45 vs ~1.95 mm.)
 - **J2** (Amphenol 59453): the real part has a **black** housing (glass-filled LCP; slider PPS, black on Amphenol's
   photo), **gold**-flash contacts and tin-coloured metal hold-down tabs (Amphenol product page: "Color - Housing:
   Black", contact and tail plating gold flash over nickel). The user's file has no colours (KiCad showed it light
@@ -86,24 +94,32 @@ The real colours were taken from the makers' own data and photos.
   with rounded ends (no notches, no bumps); 2.0 x 1.0 x 0.45 mm, 0.5 mm pitch (spec sheet). Taiyo Yuden offers no 3D
   model, KiCad has no ferrite-array model, and KiCad's two 4 x 0402 arrays are resistor arrays (white body, black top
   coat): the concave one (terminals in shallow notches of a full-width body) is nearer to the flush bands than the
-  convex one (terminals sticking out of a narrower body, also 0.1 mm too low; compared on a render). So L5 / L2 keep
-  KiCad's concave array, now in a copy whose white body is coloured black (the model's own GPL-3 licence allows the
-  change; one colour value changed, noted in the file). It now reads as a black part with silver terminals, as the
-  photo; the notches remain (small, at 1x hardly visible).
+  convex one (terminals sticking out of a narrower body, also 0.1 mm too low; compared on a render). First round: KiCad's
+  concave array in a copy with a black body. **Second round: the user supplied a model of the part itself**
+  (`BK20104M121-T.stp`; Open CASCADE 7.8 export of 2026-11-23, no author or terms stated): a ferrite body 2.00 x 0.97 x
+  0.42 mm (dark) and 8 electrode blocks 0.25 x 0.25 x 0.45 mm (silver) at -0.75 / -0.25 / +0.25 / +0.75 mm on both long
+  sides, already coloured like the part, used unchanged. Its long axis is the model's x, our land rows run along y:
+  rotate z 90 (symmetric, so the sense does not matter). Checked: body 1.000 x 2.000 x 0.450 mm centred on L5 and L2,
+  the electrodes along our land rows, each on its land (9.8-19.7 mil from the centre line; lands 11.7-31.7), seated on
+  the surface (GLB export and renders). The recoloured KiCad array copy was deleted.
 
 ## Could not get (manufacturer models)
 
-Murata (X1: SnapEDA plugin only), TI (U1: Ultra Librarian only), Panasonic (R3: site in maintenance), Taiyo Yuden
-(L5 / L2: none offered), TDK (L1 / L4: none offered on the product page). If the user wants any of these, the same
-placement check takes a few minutes per part once the STEP file is in `A/models/`.
+Murata (X1: SnapEDA plugin only), TI (U1: Ultra Librarian only), Panasonic (R3: site in maintenance), TDK (L1 / L4:
+none offered on the product page). (Taiyo Yuden offers none either; the user supplied L5 / L2's model.) If the user
+wants any of these, the same placement check takes a few minutes per part once the STEP file is in `A/models/`.
 
 ## Doubtful / for the user
 
 - **Scaled KiCad models** (X1, L1 / L4 heights; R3 body size): they show the datasheet's size, but they are stretched
   copies of another package's model.
-- **J3's colour**: grey instead of black / gold (Hirose's terms; options above).
+- **J3's colour**: a coloured copy of Hirose's model, made at the user's request despite Hirose's terms (local use
+  only, must not be redistributed).
+- **J3's variant**: DF40C(2.0) (1.95 mm high) as the parts list says; the user's SamacSys download is the 1.5 mm
+  variant (1.45 mm), not used.
 - **J2's pin 1**: the model's 5 contacts are symmetric in position; its orientation is fixed by the hold-down side, and
   pin 1 at -x follows our footprint's convention (the user did not mark J2's pin 1) and SamacSys's footprint.
-- **Terms**: Hirose's model is for personal, non-commercial use only, no redistribution; the SamacSys models (J2, L3)
-  must not be redistributed as library parts. All stay out of git.
+- **Terms**: Hirose's model is for personal, non-commercial use only, no redistribution, no modification without
+  permission (the coloured copy exists at the user's request); the SamacSys models (J2, L3) must not be redistributed
+  as library parts; the user's Taiyo Yuden file states no terms. All stay out of git.
 - U2's KiCad model sits its balls 0.01 mm into the board (KiCad's model design), invisible at any zoom.
