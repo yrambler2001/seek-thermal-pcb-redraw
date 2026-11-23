@@ -7,7 +7,8 @@
 # those edges are read there (uncertain +-1-1.5 mil: each photo's cut differs, F.Cu's lies up to 2.7 mil further out).
 # Where the background shows (notches, steps, shoulders, tongue) the edge is measured directly (draft and review
 # agree within 0.7). The bottom-side photos are not registered yet (step 4a): re-check the edges then.
-# Measured values, NOT rounded to a grid (user's choice pending). Origin = bounding-box top-left (user's choice).
+# Measured values, not rounded to a grid, and the tongue as measured, not Hirose's recommended paddle (user's
+# choices 2026-11-23). Origin = bounding-box top-left (user's choice).
 # --- drafter o2's evidence summary (provisional-frame numbers; x here = provisional + 183.15) ---
 # Shape: 637.3 x 957.9 body+tongue; 45-degree chamfer top-left (legs 105.1, upper end blended r 42); rounded top-right (r 72); rounded
 # bottom corners of the body; a stepped notch on each side (concave corner, vertical, convex corner, step); concave

@@ -107,9 +107,9 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 - **Holes:** none besides the vias (151 seen by the reviewer); no slots, castellations, mouse bites or tabs.
 - **Hirose CX60-24S-UNIT's recommended paddle** (8.70 mm wide, tip corners C0.15 x 0.30) does **not** match: the
   original's tongue is 8.36 mm wide (about 7 mil inside the recommendation on each side) and its tip corners are cut
-  deeper.
+  deeper. **User (2026-11-23): the tongue as measured** (faithful to the original), not Hirose's paddle.
 - **Grid:** neither round mm (0.05 mm: mean residual 0.41 mil vs 0.49 by chance) nor round mil fits better than
-  chance; the tongue (8.35-8.36 mm) slightly favours mm. Values kept as measured until the user decides.
+  chance; the tongue (8.35-8.36 mm) slightly favours mm. **User (2026-11-23): keep the measured values** (no grid).
 - To re-check after step 4a (bottom photos registered: B.Cu is ~0.45 % larger than F.Cu before registration): the
   edges against B.Mask / B.Cu.
 
@@ -118,7 +118,7 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 | Step | State |
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
-| 2. Outline and holes | drafted (o2), reviewed (r2), review adopted; open: the user's grid / tongue choice |
+| 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |
@@ -129,7 +129,6 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 
 ## Next steps
 
-**Resume here (board D step 1 done, 2026-11-23):** step 2, outline and holes. Propose its method to the user and
-wait for the OK (user: each step's method discussed again for D): the outline's shapes (chamfer, rounded corner,
-notches, the tongue with the fingers), how the edges are measured (photos, mask photos, plane pull-back), the
-origin, holes; then drafter + independent reviewer as on A.
+**Resume here (board D step 2 done, 2026-11-23):** step 3, parts placed on their pads. Propose its method to the
+user and wait for the OK (user: each step's method discussed again for D; footprints all measured fresh on D's
+photos, with the red notes and `parts D.txt`; datasheets for the new parts from manufacturer sites only).
