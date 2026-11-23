@@ -597,9 +597,10 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   d 18.84 = 0.48 mm, NXP's recommended resist opening; n 90), **J2 signal lands 2.5** (2.49, n 5; the 3.5 webs
   confirm), **U4 EP 0** (the opening is the pad with its chamfer). KiCad has one expansion per pad, so L8's
   x / y difference is not drawn.
-- **Vias tented** on both sides (`board.yaml via_tent: both`; 149 + 150 of 151 vias). The exceptions are drawn
-  as mask graphics: on the top U2.E4's opening runs over its neck onto VU064's right half; on the bottom VL066 /
-  VL067 look open (drafter decides open vs thin mask). No plugged or filled holes.
+- **Vias tented** on both sides, all 151 (`board.yaml via_tent: both`). The photo shows two odd spots: on the top
+  U2.E4's opening runs over its neck onto VU064's right half; on the bottom VL066 / VL067 have bright rings. The
+  user looked at the crops and chose (2026-11-23): **treat them as mask defects, tented like the rest** (no extra
+  openings). No plugged or filled holes.
 - **Fab registration** (not drawn): the mask openings sit (+0.1, -1.4) from the copper on the top and (+1.0, -0.6)
   on the bottom; the top silk sits (+2.1, -2.5) (the U2 body outline, 9.0 x 9.0 mm, is centred on U2 by design).
   Top silk positions are corrected by it (orchestrator, the same reasoning as the user's mask choice); the bottom

@@ -9,7 +9,7 @@ mask_expansion: 2             # step 7 (orchestrator): the board's class value; 
                               #   (footprints/*.yaml mask:), so this applies to nothing else (vias are tented)
 mask_min_web: 0               # step 7: KiCad keeps every web as drawn (the original's narrowest webs 2.8-3.5)
 via_tent: both                # step 7 surveys: vias tented on both sides (rings show through the mask; silk printed
-                              #   over rings); the few open spots (VU064 / U2.E4 neck, VL066, VL067) are mask graphics
+                              #   over rings); the bare spots at VU064 (top) / VL066, VL067 (bottom): mask defects, tented (user, 2026-11-23)
 rules:
   clearance: 5               # user approved 5 mil
   min_track: 3               # measured (step 5a width survey): thin class 3, wide 8.5; was 4 (hypothesis)
