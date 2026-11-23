@@ -219,8 +219,9 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   Connections (thermal spokes ~7-12 wide: F.Cu 0 deg, B.Cu and In2 0 / 270 deg, In3 270 deg, In1 relief with 4
   spokes at 45 deg, gap ~9) and the net (presumably the In1 plane's, GND) come with the netlist / zones.
 - No other non-via holes, slots, cut-outs or castellations (reviewer scanned 12-200 mil holes on six layers).
-- Vias: drill ~7.3 mil visible, ring ~16.7 mil (one sample) -- consistent with 8/16 mil. Vias on top are not
-  tented (copper rings visible through mask openings on 1Top).
+- Vias: drill ~7.3 mil visible, ring ~16.7 mil (one sample) -- consistent with 8/16 mil. (Step 2 read the vias
+  on top as not tented; corrected by the step 7 surveys: the rings show *through* the mask, cream against the
+  silver of real openings, with no laminate band and with silk printed over some: tented on both sides.)
 - J1 (step 3 preview): 2 x 5 SMD oval pads, 50 mil pitch, columns x ~543 / 593, rows y ~385 .. 585, each with a
   via in the pad; the top-left pad is squarer (pin 1, also the user's red dot); right-column pads in rows 3 and 4
   have thermal spokes to the top GND pour.
@@ -584,6 +585,45 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   0.45), largest correction (-1.9, +3.2) at the bottom-left; B.Mask 139 vias, rms 0.65 (leave-one-out 0.67). Check:
   VL048's ring now measures 0.2 mil from its design position on F.Mask.
 
+### Step 7a results: mask and silk surveys, decisions (2026-11-23)
+
+- Surveys (`A/reviews/step7a_survey_top.md` / `_bottom.md`, photos only): every land opening has the land's
+  shape; no mask-defined lands, no shared openings; narrowest webs 3.5 (J2) / 2.8 (J3, worn area); mask to the
+  board edge (no pull-back); no other openings, fiducials or bare copper areas.
+- **Mask expansion per land type** (orchestrator; footprint-level `mask:`, the user's choice "per land type,
+  centred"): one value, **2.0**, fits every type within the ~0.5 noise (0402 1.95 top / 2.15 bottom, X1 1.92,
+  L2 / L5 2.07 / 2.11, J1 2.08, L1 / L4 2.15, U4 pins 2.0, TP7 2.0, J3 1.67 / 1.98, R3 1.7, U5 1.49 / 1.91, U1
+  ~2.1, L3 ~1.65, L8 1.54 / 2.09; H1 openings 143-144 / 144.5 = pads + ~2) except: **U2 2.57** (round openings
+  d 18.84 = 0.48 mm, NXP's recommended resist opening; n 90), **J2 signal lands 2.5** (2.49, n 5; the 3.5 webs
+  confirm), **U4 EP 0** (the opening is the pad with its chamfer). KiCad has one expansion per pad, so L8's
+  x / y difference is not drawn.
+- **Vias tented** on both sides (`board.yaml via_tent: both`; 149 + 150 of 151 vias). The exceptions are drawn
+  as mask graphics: on the top U2.E4's opening runs over its neck onto VU064's right half; on the bottom VL066 /
+  VL067 look open (drafter decides open vs thin mask). No plugged or filled holes.
+- **Fab registration** (not drawn): the mask openings sit (+0.1, -1.4) from the copper on the top and (+1.0, -0.6)
+  on the bottom; the top silk sits (+2.1, -2.5) (the U2 body outline, 9.0 x 9.0 mm, is centred on U2 by design).
+  Top silk positions are corrected by it (orchestrator, the same reasoning as the user's mask choice); the bottom
+  silk has no reference and is taken as printed. `maskcheck.py` applies these shifts before comparing.
+- **Silk** (KiCad stroke font; drawn = printed ink - ~0.5 spread; calibration in DRAFTING):
+  - top: 25 designators (H1 none), one class **[13.5, 13.5] / 4** (ink height ~18.0, stroke ~4.6, string lengths
+    fitted); U2 body outline **w 5** (ink 5.2-6.4) and pin-1 dots at U2 / L3 / J1 (ink d 7.2-7.4); the board
+    text in the lower right, smeared, three lines: **"PCB604" / "Rev B" / "15 Mar 2016"** (the user, 2026-11-23),
+    class [15, W] / 5.5 (ink height ~21, stroke ~6), W per line to the printed length;
+  - bottom: 20 designators (J3, C2, C14, none), one class **[17, 18] / 4.5** (ink height ~21.8, stroke ~5.0),
+    mirrored; pin-1 dots at U1 / U4 / U5; no outlines, no board text;
+  - silk never inside a land opening; it is printed over tented via rings (the drill removes the ink at the
+    hole).
+- Part marks (body outline, pin-1 dots) are footprint graphics (they move with the part, like the designators);
+  `tools/fplocal.py` converts board points to footprint-local coordinates.
+- `maskcheck.py` colour classes (from the surveys' sample points): finish / silk S <= 55; bare laminate inside an
+  opening h 77-94, S 61-87 (teal, low saturation); mask over copper h 54-74, S 96-152; mask over laminate S
+  167-200; thin / worn mask (bottom right pour) h 16-19. With the expansions drawn, OPEN+ is down to L3 / L8 (top)
+  and U5 x / U1 (bottom) slivers of ~0.5 mil class differences.
+- For step 8: the L2 lands may be ~1 longer inwards (copper ends 0.3-0.8 past the drawn ones; survey top 6.6);
+  U1's right-hand lands may sit 1-1.5 off and U5's land columns ~0.8 farther apart (survey bottom 6.4 / 6.5);
+  J1.1's land may be narrower than drawn (its opening has the oval lands' size); KiCad DRC silk text height
+  (KiCad's default minimum 0.8 mm vs the original's ~0.34-0.43 mm).
+
 ## Status
 
 | Step | State |
@@ -594,7 +634,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
-| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask photos registered; tools (labels, via tenting, mask in readback / view); survey of both sides running |
+| 7. Silkscreen and mask | **in progress**: method chosen; F.Mask / B.Mask registered; tools; both side surveys done, mask expansions / tenting / text classes decided ("Step 7a results"); one drafter per side drafting |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
@@ -651,4 +691,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 7 in progress, 2026-11-23):** method chosen ("Step 7 method"), mask photos registered, tools ready; the two side surveys (`A/reviews/step7a_survey_{top,bottom}.md`) are next to process, then the mask / silk decisions, then one drafter per side.
+**Resume here (step 7 in progress, 2026-11-23):** surveys processed and mask / silk classes decided ("Step 7a results"); two drafters (`dst` top, `dsb` bottom: `labels/{top,bottom}.yaml`, `graphics/{silk,mask}_{top,bottom}.yaml`, footprint marks) are drafting; next: verify their files, then one independent reviewer per side, then step 7 done (checkpoint C5).
