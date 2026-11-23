@@ -20,10 +20,13 @@ import numpy as np
 
 import fa
 
-# photo layer -> KiCad user layer (number in KiCad 9+ ids) and its name
+# photo -> KiCad user layer (User.n; KiCad 9+ ids). "F.Silk" is the F.Mask photo moved by the fab's top silk
+# registration (fa.FAB_SHIFT, step 7), so the printed silk sits on the drawn silk (the user's choice 2026-11-23: silk
+# drawn at the design positions, compared on this photo)
 PHOTOS = [("F.Cu", 1), ("In1.Cu", 2), ("In2.Cu", 3), ("In3.Cu", 4), ("In4.Cu", 5), ("B.Cu", 6),
-          ("F.Mask", 7), ("B.Mask", 8), ("F.Notes", 9), ("B.Notes", 10)]
-USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 11)}  # User.1 = 39, User.2 = 41, ... (KiCad 9+ layer ids)
+          ("F.Mask", 7), ("B.Mask", 8), ("F.Notes", 9), ("B.Notes", 10), ("F.Silk", 11)]
+SOURCE = {"F.Silk": ("F.Mask", fa.FAB_SHIFT["F.Mask"]["silk"])}  # photo name -> (photo layer, shift of the print)
+USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 12)}  # User.1 = 39, User.2 = 41, ... (KiCad 9+ layer ids)
 LID = {"F.Cu": 0, "B.Cu": 2, "In1.Cu": 4, "In2.Cu": 6, "In3.Cu": 8, "In4.Cu": 10, "F.Mask": 1, "B.Mask": 3,
        "F.SilkS": 5, "B.SilkS": 7, "Edge.Cuts": 25, "B.CrtYd": 29, "F.CrtYd": 31, "B.Fab": 33, "F.Fab": 35}
 RENDER = ["vias", "footprint_text", "footprint_anchors", "ratsnest", "footprints_front", "footprints_back",
@@ -34,8 +37,9 @@ NS = uuid.UUID("6f1c2a55-4b0e-4f7e-9a51-3f0d2c7e8a10")  # our images' ids: uuid5
 MARGIN = 15  # board units around the outline
 
 
-def render(b: fa.Board, layer: str, box, res: float) -> np.ndarray:
-    """The photo of `layer` resampled onto the board grid (pixel centres at box[0] + (i + 0.5) / res)."""
+def render(b: fa.Board, layer: str, box, res: float, shift=(0.0, 0.0)) -> np.ndarray:
+    """The photo of `layer` resampled onto the board grid (pixel centres at box[0] + (i + 0.5) / res); with `shift`,
+    what the photo shows at p + shift is drawn at p (a print offset taken out)."""
     x0, y0, x1, y1 = box
     W, H = int(round((x1 - x0) * res)), int(round((y1 - y0) * res))
     b.use_layer(layer)
@@ -49,7 +53,7 @@ def render(b: fa.Board, layer: str, box, res: float) -> np.ndarray:
         rows = np.arange(r0, min(H, r0 + 128))
         ys = y0 + (rows + 0.5) / res
         gx, gy = np.meshgrid(xs, ys)
-        p = b.to_px(np.stack([gx.ravel(), gy.ravel()], 1))
+        p = b.to_px(np.stack([gx.ravel() + shift[0], gy.ravel() + shift[1]], 1))
         mx = p[:, 0].reshape(gx.shape).astype(np.float32)
         my = p[:, 1].reshape(gx.shape).astype(np.float32)
         out[rows] = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
@@ -107,7 +111,12 @@ def presets(have):
                 "layers": [LID[l] if isinstance(l, str) else l for l in layers], "renderLayers": RENDER}
     out = []
     side = {"F.Mask": ["F.Mask", "F.SilkS"], "B.Mask": ["B.Mask", "B.SilkS"], "F.Notes": ["F.Cu", "F.SilkS"],
-            "B.Notes": ["B.Cu", "B.SilkS"]}
+            "B.Notes": ["B.Cu", "B.SilkS"], "F.Silk": ["F.SilkS", "F.Mask"]}
+    # the layers alone (the user, 2026-11-23: the same presets without photos)
+    for name, lays in (("F.Cu", ["F.Cu"]), ("In1.Cu", ["In1.Cu"]), ("In2.Cu", ["In2.Cu"]), ("In3.Cu", ["In3.Cu"]),
+                       ("In4.Cu", ["In4.Cu"]), ("B.Cu", ["B.Cu"]), ("F.Mask + F.SilkS", ["F.Mask", "F.SilkS"]),
+                       ("B.Mask + B.SilkS", ["B.Mask", "B.SilkS"]), ("F.SilkS", ["F.SilkS"]), ("B.SilkS", ["B.SilkS"])):
+        out.append(p(f"Layer {name}", lays + ["Edge.Cuts"], lays[0]))
     for layer, n in PHOTOS:
         if layer not in have:
             continue
@@ -149,12 +158,13 @@ def main():
     text = pcb.read_text(encoding="utf-8")
     have, names, blocks, uids = [], {}, [], []
     for layer, n in PHOTOS:
-        if layer not in b.layer_names():
+        src_layer, shift = SOURCE.get(layer, (layer, (0.0, 0.0)))
+        if src_layer not in b.layer_names():
             continue
         jp = cache / f"{layer}_r{a.res:g}.jpg"
-        src = [b.photo_path(layer)] + deps
+        src = [b.photo_path(src_layer), Path(fa.__file__)] + deps
         if not jp.exists() or jp.stat().st_mtime < max(p.stat().st_mtime for p in src):
-            ok, buf = cv2.imencode(".jpg", render(b, layer, box, a.res), [cv2.IMWRITE_JPEG_QUALITY, 90])
+            ok, buf = cv2.imencode(".jpg", render(b, src_layer, box, a.res, shift), [cv2.IMWRITE_JPEG_QUALITY, 90])
             jp.write_bytes(buf.tobytes())
         uid = str(uuid.uuid5(NS, f"{a.board}/{layer}"))
         uids.append(uid)
@@ -178,7 +188,7 @@ def main():
     size = sum(len(x) for x in blocks) / 1e6
     print(f"photos: {len(have)} layer photos placed on User.1-{len(have)} ({a.res:g} px/{b.units}, "
           f"box {box[0]:g}..{box[2]:g} x {box[1]:g}..{box[3]:g} {b.units}, {size:.1f} MB in the board); "
-          f"{len(have) + 1} layer presets")
+          f"{len(presets(have))} layer presets")
 
 
 if __name__ == "__main__":

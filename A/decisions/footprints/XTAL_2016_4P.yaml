@@ -16,3 +16,4 @@ pads:
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-42, -34], [42, 34]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [["-1.0mm", "-0.8mm"], ["1.0mm", "0.8mm"]], w: 2, note: "body 2.0 x 1.6 mm"}
+  - {layer: F.SilkS, kind: circle, c: [-54.26, 37.61], r: 3.32, fill: true, w: 0, note: "X1's pin-1 dot (the user, 2026-11-23: the small dot near U2's outline corner marks X1's pin 1, the bottom-right land; step 7b had it as U2's). F.Mask circle --thr 190 (dst): centre (142.96, 368.71), ink d 7.15 -> design (140.86, 371.21) by the silk registration, fplocal on X1; r = (7.15 - 0.5) / 2"}
