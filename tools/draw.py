@@ -401,7 +401,8 @@ def write_rules(path, rules, mm):
         vals = " ".join(f"({k} {mm(r[k]):.6f}mm)" for k in ("min", "opt", "max") if r.get(k) is not None)
         out.append(f'(rule "{r["id"]}"')
         if r.get("layer"):
-            out.append(f'  (layer "{r["layer"]}")')
+            lay = r["layer"] if r["layer"] in ("outer", "inner") else f'"{r["layer"]}"'
+            out.append(f'  (layer {lay})')
         if r.get("condition"):
             cond = str(r["condition"]).replace('"', "'")
             out.append(f'  (condition "{cond}")')

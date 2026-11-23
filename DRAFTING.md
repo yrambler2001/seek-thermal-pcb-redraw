@@ -246,6 +246,60 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   reads 10 - 12 (the rest is teardrop). Between (~5 - 7 raw): thin when neighbours of the same kind are thin, else
   say so in the report. (Orchestrator, 2026-11-23, after the first F.Cu drafts.)
 
+## Drafting zones (step 6; the user's choices 2026-11-23)
+
+The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill
+around other-net copper by the measured pour rules. Those rules are already decided (orchestrator, from the
+step 6a surveys `A/reviews/step6a_pour_survey_outer.md` / `_inner.md`) in `A/decisions/rules.yaml`: pour to
+other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnected via holes 12.6 on In2 / In3
+(= the same anti-pad d 31.5 as with a pad), 10.2 on In1, 10.4 on In4. Do not write clearance values into zones.
+
+- **Files:** `A/decisions/zones/<your file>.yaml` (zones) and `A/decisions/joins/<your file>.yaml` (joins), names
+  and id prefixes from your brief. Entry formats: README "Decision file fields" (zones.yaml, joins.yaml).
+- **Zone entry:** `- {id: .., layer: L, net: NET, pts: [...], holes: [...], min_width: .., note: ".."}`; also
+  `connect` / `thermal_gap` / `thermal_spoke` for pads where your brief says. One zone per connected pour piece
+  (or per pour, if its pieces are joined only through the fill); the note lists the pads / vias it is meant to
+  join (the reading group) and the measurements behind its outline.
+- **Where the outline runs:**
+  - Along the **board edge** (pull-back): straight edges **parallel to the outline**, at the measured mean
+    pull-back of that side and layer (`measure.py edgeline` at >= 3 spots; the surveys give means). The photo
+    shows the pour edges tilted by up to 0.5 deg against the board edge, opposite at top and bottom on every
+    layer: photo distortion near the edges, not design (orchestrator's decision). Corner arcs: centred on the
+    outline's corner centres (80, 80), (565, 80), (80, 645), (565, 645), radius = 80 - measured pull-back there
+    (`{arc: [cx, cy, r, a0, a1]}`); where the arc and the two sides' pull-backs differ by more than ~0.3 mil,
+    join them with short straight pieces.
+  - Along **free edges** (the pour ends in bare laminate with no other-net item causing it), **slots and
+    splits** between pours of different nets: trace them on the photo, corners at 0 / 45 / 90 degrees where the
+    photo shows that (as for tracks), points on the measured edges (`cut --dark`, `edges`, `edgeline`).
+  - Where the pour meets **other-net copper** (lands, tracks, vias): the rules make the gap. Let the outline run
+    over / through that item (e.g. along the item's centre or past it), never closer to it than the photo's pour
+    edge would allow on its other side. Never let a zone overlap another zone of a different net on the same
+    layer (KiCad would then fill by priority).
+  - **Pockets** of bare laminate inside a pour with no item causing them: `holes` (traced), or a notch.
+- **Joins** (the user's choice: as on the photo): look at every pad and via of the zone's net inside it.
+  - Vias that join **solid** (copper right up to the ring / barrel): no entry (vias join solid by default).
+  - Vias with **thermal spokes**: `{id, at: VIA, layer: L, join: spokes, gap: G, spoke_w: W, spokes: [N, E, ...],
+    note}` with the spokes the photo shows (0 / 90 deg: N, E, S, W). Values from the surveys unless your
+    measurement differs clearly: via relief gap 9.6, spoke width 6.4 (outer and inner layers).
+  - Vias of the zone's net that sit in a **closed gap** (no spoke; joined only through a track or not at all on
+    this layer): `join: none, gap: G` (the ring is drawn as a keep-out).
+  - Pads: by default they join as the zone's `connect` says (brief); a pad with other spokes than KiCad's
+    four at 0 / 90 deg: `join: spokes` (one entry per pad and layer).
+- **min_width:** from your brief (layer's narrowest necks: planes 2, pours 3). Slivers thinner than that vanish
+  in the fill (they join nothing); necks that carry connectivity must stay (check with `trackcheck`).
+- **Necks and bridges** that are not plain traces (a land joined to a via by a broad neck, U1.4-U1.3 on B.Cu):
+  small zones of their net outlined to their photo shape.
+- **Visual drafting only:** outlines are traced by you from measurements at points you chose; no scripts that
+  extract the copper outline from the photo (thresholding + contours etc.). Scripts that only do arithmetic on
+  your own measured points (e.g. offsetting a slot centreline by half its width, arc points) are fine.
+- **Self-check before reporting:** `draw.py A --work <your-id> --drc` (no PROBLEM line for your files; the zones
+  are filled by kicad-cli; `NOTE: zone .. has no fill` means your outline is wrong); `zonecheck.py A LAYER --work
+  <your-id> [--box ...] --png work\A\views\<your-id>\zc_<layer>.png`: look at every MISSING / EXTRA blob larger
+  than a few mil^2 and either fix the outline / joins or say why it stays (teardrop slivers at lands and vias,
+  scratches, stains, the rounded clearance corners at lands); `trackcheck.py A LAYER --work <your-id>`: every
+  group of your layer `joined`, no `EXTRA JOIN`, no `loose`; DRC: no new error involving your zones; then look
+  over every zone with `view.py --work <your-id> --overlay auto --fill`.
+
 ## Temporary files
 
 Several agents run at the same time and share the session's scratchpad folder. Put every helper script or

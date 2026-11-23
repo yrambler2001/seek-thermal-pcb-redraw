@@ -456,6 +456,35 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   differ (position, size); drafters and reviewers judge each spot by eye and measure. It decides nothing (the user
   chose it over visual-only checking for zones).
 
+### Step 6a results: the original's pour rules (2026-11-23)
+
+- Two surveyors (`A/reviews/step6a_pour_survey_outer.md`, `_inner.md`; ~350 measurements at chosen points, values
+  corrected by the layer reading offsets; orchestrator re-measured 2 spots: identical). Every pour on F.Cu / B.Cu
+  / In2 / In3 is GND, all fills solid, no islands.
+- **Decided (orchestrator), `A/decisions/rules.yaml`** (custom rules, zones only, so the routed copper keeps its
+  5-mil clearance; the fill is done by kicad-cli with them -- tested):
+  - pour to other-net lands **6.9** (F.Cu 6.83, B.Cu 6.96; J1 ovals 7.24), to tracks **7.3** (7.2-7.4 on all four
+    signal layers), to via rings **7.5** (anti-pad d 31.6 on F.Cu / B.Cu);
+  - In2 / In3: vias without a pad there get the same d 31.5 cut-out -> hole clearance **12.6** for zones;
+  - planes: anti-pads d 26.7 (In1) / 27.1 (In4) -> hole clearance **10.2 / 10.4** (inner offset provisional).
+  - Reliefs: via gap **9.6** (9.5-9.7 on every layer), pad gap **9.1**, spoke width **6.4** (6.3-6.6), spokes at
+    0 / 90 deg only (H1 on In1: 4 spokes at 45 deg, ~9.7 wide). Plane vias (In1 / In4) join solid.
+  - Zone minimum width: planes **2** (In1 keeps 2.4-3.0 necks; In4's 0.7-1.8 slivers between anti-pads join
+    nothing and vanish), pours **3** (narrowest 3.2-3.9).
+  - Pull-back: traced per side and layer, drawn **parallel to the outline** (planes ~18.5 top / ~20.5 sides /
+    ~22 bottom; pours 14-18). Both surveys saw the pour edges tilted (top -0.2..-0.35 deg, bottom +0.4..+0.6) on
+    every layer; the board edge itself tilts +0.25 deg at the bottom on both mask photos: photo distortion near
+    the top / bottom edges, not the design. Corner arcs concentric with the outline's (r ~58-63).
+- Accepted differences (KiCad cannot draw them with one rule; zoom-level): the cut-outs around lands have square
+  corners on the photo (rounded r ~2-3), KiCad's are round (r = clearance): the pour comes ~1.5-2 mil closer at
+  land corners; the B.Cu top-row fingers sit 5.8-6.4 from their lands (rule 6.9); 7 In2 spots where the pour runs
+  3.8-5.9 from a track (rule 7.3; no connectivity change seen).
+- For the drafters (item 8 of both surveys): free edges and areas without pour, single-spoke joins (C9.2, C10.2,
+  C21.2, H1, VL028 on F.Cu; the B.Cu top-right pour on one VU056 spoke), missing spokes (VL013 W, VL052 N, VU056
+  W, H1 S / NE), GND vias in closed gaps (F.Cu VU054 / VU056 / VU077 / VU057), merged reliefs at x ~45 on In2 / In3,
+  the B.Cu pocket at VL005 / VL008, H1 on In1 (ring d ~104 on the photo vs the drawn 106: to re-check), H1 on In4
+  (no pad, anti-pad d 114.9), the In4 slots (6.4, 45-degree bends, square ends).
+
 ## Status
 
 | Step | State |
