@@ -104,11 +104,12 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   with `view.py` and measure it: the tool decides nothing.
 - **maskcheck** (report-only, step 7): `tools\maskcheck.py A F|B [--work <your-id>] [--box X0 Y0 X1 Y1]
   [--tol 1.5] [--png work\A\views\<your-id>\<name>.png]` -> where the drawn mask openings / silkscreen of one
-  side differ from the mask photo (F = F.Mask photo, B = B.Mask photo): `WHITE` (white on the photo -- opening
-  finish or silk ink -- that is neither a drawn opening nor drawn silk; `cu` = share on drawn copper),
-  `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk where the photo has mask), with
-  centre, box, area and thickness. Bright reflections along copper edges under the mask and via rings seen
-  through the mask also read white: look at every spot with `view.py`; the tool decides nothing.
+  side differ from the mask photo (F = F.Mask photo, B = B.Mask photo): `WHITE` (not mask on the photo --
+  opening finish, bare laminate inside an opening, or silk ink -- that is neither a drawn opening nor drawn silk;
+  `cu` = share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk where the
+  photo has mask), with centre, box, area and thickness. The fab's measured mask / silk shifts (step 7) are
+  applied to the drawing before comparing; via discs (d 20) are not compared. Bright reflections along copper
+  edges under the mask also read white: look at every spot with `view.py`; the tool decides nothing.
 - **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
   - `cut LAYER X Y --angle DEG [--len L] [--dark]` (DEG = the direction of the profile line, across the trace):
@@ -315,6 +316,51 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   scratches, stains, the rounded clearance corners at lands); `trackcheck.py A LAYER --work <your-id>`: every
   group of your layer `joined`, no `EXTRA JOIN`, no `loose`; DRC: no new error involving your zones; then look
   over every zone with `view.py --work <your-id> --overlay auto --fill`.
+
+## Drafting mask and silkscreen (step 7; the user's choices 2026-11-23)
+
+Decided already (orchestrator, from the surveys `A/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
+- **Land openings**: each land type's mask expansion (`mask:` in `footprints/*.yaml`; 2.0 for every type, U2 2.57,
+  J2 signal lands 2.5, U4's EP 0), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
+- **Fab registration** (measured; not drawn): the mask sits (+0.1, -1.4) from the copper on the top, (+1.0, -0.6)
+  on the bottom; the **top silk** sits (+2.1, -2.5) from the copper (the U2 body outline, 9.0 mm, is centred on U2
+  by design). The bottom silk has no reference: taken as printed.
+- **Text classes** (KiCad stroke font; the ink spreads ~0.5 mil, so drawn = printed ink - 0.5):
+  - top designators: `size: [13.5, 13.5], thick: 4` (printed ink height ~18.0, stroke ~4.6);
+  - bottom designators: `size: [17, 18], thick: 4.5` (printed ink height ~21.8, stroke ~5.0), mirrored (default);
+  - top board text: `size: [15, W], thick: 5.5` (ink height ~21, stroke ~6); W per line to match the line's
+    printed length (the original's font spaces differ from KiCad's); text (the user, 2026-11-23): "PCB604" /
+    "Rev B" / "15 Mar 2016", left-aligned.
+- **Lines**: the U2 body outline `w: 5` (ink 5.2-6.4). **Pin-1 dots**: filled circles, d = printed ink d - 0.5.
+
+**KiCad's stroke font** (calibrated): for `size: [h, w]`, `thick: t`: the ink of a capital / digit is h + t tall;
+characters advance 0.952 w; a string of n characters is about (n - 1) x 0.952 w + 0.571 w + t long; with
+`justify: center` (default) the ink is centred on `at` horizontally (within ~0.6) and its centre sits 0.046 h
+**above** `at` (so `at` = printed ink-box centre + (0, 0.046 h) for unrotated text). `rot` = 0 for all texts
+on board A.
+
+- **Files** (names and id prefixes from your brief):
+  - `A/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
+    `- {ref: C21, at: [x, y], size: [13.5, 13.5], thick: 4, note: "ink box x .. / y .. (command); ..."}`;
+    no printed designator: `- {ref: H1, hide: true, note: "..."}`.
+  - `A/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
+    `B.SilkS`, `kind: text`, `justify: left` where the line starts at a measured left edge.
+  - `A/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
+    F.Mask / B.Mask, `fill: true`), e.g. an opening running from a land over a neck onto a via.
+  - Part marks (body outlines, pin-1 dots) go into **the part's footprint file** (`graphics:` list, layer
+    **F.SilkS** even for bottom parts: footprints are defined in top / component view and KiCad flips them), in
+    footprint-local coordinates: `tools\fplocal.py A REF X Y` converts a board point (it prints a round-trip
+    check). Only the footprints named in your brief; add entries, change nothing else there.
+- **Positions**: measure the printed ink box (left / right / top / bottom edges of the whole string: `edges`,
+  `cut`, `--thr` ~190-200 on the grey photo, confirm on a crop with `--mark`); on the **top** side subtract the
+  silk registration: design = photo - (2.1, -2.5) = photo + (-2.1, +2.5). Mask graphics: subtract that side's
+  mask registration the same way.
+- **Worn / illegible designators**: place them on the ink blob where the user's notes photo puts that part's
+  label (F.Notes / B.Notes show the user's red labels; texts only). Say in the note which ones are doubtful.
+- **Self-check**: `draw.py A --work <your-id>` (no PROBLEM line for your files, readback 0 differences),
+  `maskcheck.py A F|B --work <your-id>` (whole side and `--box` around each text: little WHITE / SILK+ left
+  beyond ink spread; the listed spots looked at with `view.py --work <your-id> --overlay auto`), `view.py` crops of
+  every text / mark with the overlay.
 
 ## Temporary files
 
