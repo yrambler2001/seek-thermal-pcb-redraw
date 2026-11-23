@@ -4,7 +4,7 @@
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
   - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "user (2026-11-23): a set adapted to PCBWay's standard 4 / 4 mil (decisions/variants/pcbway.yaml), all three finishes; position file / BOM in the default columns (PCBWay asks ref, X, Y, rotation, side / qty, refs, part number, package)"}
-  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG], assembly: jlcpcb, note: "user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG], assembly: jlcpcb, note: "user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml; 4 / 4 mil for margin, user 2026-11-23); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
 
 # Gerber layers (never the User.* photo layers: viewing aid only)
 layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
@@ -47,10 +47,10 @@ notes:
   jlcpcb:
     - "Material FR-4, 6 copper layers, finished thickness 1.2 mm; JLCPCB standard 6-layer 1.2 mm stack-up (no impedance requirement)."
     - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
-    - "Tracks 0.09 mm minimum (the original's 0.076 mm widened); copper spacing 0.10 mm minimum (JLCPCB 0.09 mm); copper connections 0.09 mm minimum."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.076 mm widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum (three tracks nudged by <= 0.25 mil for it); copper connections 4 mil minimum except three original joints of 3.2-3.8 mil (U1.4 to its pour, two plane necks)."
     - "Vias: 151 through vias, hole 0.16 mm, pad 0.42 mm (JLCPCB small-hole via: 0.15 mm class); epoxy filled and capped (JLCPCB's 6-layer default)."
     - "H1: plated mounting hole, 2.31 mm."
-    - "Solder mask: green both sides; every web between openings >= 0.10 mm."
+    - "Solder mask: green both sides; every web between openings >= 4 mil (0.10 mm)."
     - "Silkscreen: white; outlines 0.15 mm; texts 0.36-0.43 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
     - "Surface finish: {finish}."
     - "Coordinates in mm from the outline's bottom-left corner."

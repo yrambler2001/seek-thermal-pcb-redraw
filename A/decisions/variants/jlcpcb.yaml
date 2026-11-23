@@ -1,30 +1,38 @@
 # Variant "jlcpcb" (step 9, user's choice 2026-11-23): board A adapted to JLCPCB's published limits for a
 # 6-layer 1.2 mm board, changing only what falls below them; everything else is the faithful design.
+# User, 2026-11-23 (after the PCBWay set): "use 4/4 for jlcpcb too to be safe": tracks / spacing 4 / 4 mil (JLCPCB's
+# own minimum is 0.09 mm = 3.5 mil), so the copper is the PCBWay set's (same widening, same three nudges, same
+# documented joints); JLCPCB's other limits stay (hole clearance 0.2 mm, mask bridge 0.1 mm, ENIG only).
 # Built with `tools/draw.py A --variant jlcpcb` into out/A-jlcpcb/. Units mil unless written "mm".
 fab: JLCPCB
 source: "https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-23): multilayer 1 oz min trace / space 0.09 mm (3.5 mil; '3 mil is acceptable in BGA fan-outs'); via hole >= 0.15 mm, via diameter >= 0.25 mm, via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm; copper to routed edge 0.2 mm; mask bridge >= 0.10 mm (green); silk line >= 0.15 mm, text >= 1.0 mm high; 6+ layers: no HASL (ENIG); epoxy filled and capped vias are the 6-layer default"
-note: "Probe on the faithful build (orchestrator, 2026-11-23, JLCPCB limits as DRC rules): 199 track_width errors (all 3-mil tracks, 667 mm on F.Cu, In2, In3, B.Cu), 199 connection_width warnings (pour necks down to 1.97 mil), 51 silk texts below 1 mm / 0.15 mm; no hole-clearance, hole-to-hole or edge findings. Mask webs < 0.1 mm: J3 22, R3 6, U1 4, J2 4 (shapely on the readback openings)."
+note: "Probe on the faithful build (orchestrator, 2026-11-23, JLCPCB limits as DRC rules): 199 track_width errors (all 3-mil tracks, 667 mm on F.Cu, In2, In3, B.Cu), 199 connection_width warnings (pour necks down to 1.97 mil), 51 silk texts below 1 mm / 0.15 mm; no hole-clearance, hole-to-hole or edge findings. First drawn at JLCPCB's 0.09 mm; then 4 / 4 mil (user, for margin): the PCBWay probe's 4 gaps of 3.79-3.91 mil are nudged as there."
 
-min_track: {value: 0.09mm, note: "JLCPCB multilayer 1 oz minimum 0.09 mm; the original's 3-mil class (both outer and inner layers) widened to it. The probe build: the narrowest gap that leaves is 0.1026 mm (4.04 mil, J3_8 at R8), above JLCPCB's 0.09 mm"}
-zone_min_width: {value: 0.09mm, note: "pour / plane necks: JLCPCB's minimum copper width; the probe build keeps every group joined (0 unconnected)"}
+min_track: {value: 4, note: "user (2026-11-23): 4 mil for margin over JLCPCB's 0.09 mm (3.5 mil) minimum; the original's 3-mil class (all layers) widened to it"}
+zone_min_width: {value: 4, note: "pour / plane necks 4 mil (as the tracks); every group stays joined (0 unconnected)"}
 silk_min_line: {value: 0.15mm, note: "user's choice (2026-11-23): outlines and pin-1 marks to JLCPCB's 0.15 mm minimum line, texts kept as the original (JLCPCB: smaller text may print unidentifiable). Changes U2's outline (5 mil lines) and the two filled ink-blob marks of U1 / U4 (stroke 0.15 mm round them); the round pin-1 dots are 0.17-0.30 mm across already"}
 rules:
-  clearance: {value: 0.09mm, note: "board minimum = JLCPCB's 0.09 mm; the netclass keeps 5 mil, the widened tracks get jlc_track_clearance"}
-  min_track: {value: 0.09mm, note: "JLCPCB minimum trace"}
-  min_connection: {value: 0.09mm, note: "JLCPCB minimum copper width, checked on every connection (pour necks)"}
+  clearance: {value: 4, note: "board minimum 4 mil (user: 4 / 4); the netclass keeps 5 mil, the widened tracks get jlc_track_clearance"}
+  min_track: {value: 4, note: "4 mil (user: 4 / 4; JLCPCB's own minimum 0.09 mm)"}
+  min_connection: {value: 4, note: "4 mil copper width on every connection (user: 4 / 4)"}
   hole_clearance: {value: 0.2mm, note: "JLCPCB: via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm"}
   min_hole: {value: 0.15mm, note: "JLCPCB multilayer via hole minimum (0.1 mm only for boards <= 1 mm); the vias stay 6.3 mil = 0.16 mm (JLCPCB's small-hole class, extra cost)"}
   min_via_dia: {value: 0.25mm, note: "JLCPCB multilayer via diameter minimum (the vias stay 16.5 mil = 0.42 mm)"}
   min_annular: {value: 0.05mm, note: "JLCPCB: via diameter at least 0.1 mm larger than the hole"}
 drop_rules:
-  - {rule: tight_USB0_DM_U2, note: "the faithful set's 4.4-mil exception; here jlc_track_clearance (0.09 mm) covers it"}
-  - {rule: tight_J3_8_top_edge, note: "as above (4.25 mil in the faithful set)"}
-  - {rule: tight_TMS_SWDIO_R3_8, note: "as above (4.3 mil in the faithful set)"}
+  - {rule: tight_USB0_DM_U2, note: "the faithful set's 4.4-mil exception; here jlc_track_clearance (4 mil) covers it"}
+  - {rule: tight_J3_8_top_edge, note: "as above (4.25 mil in the faithful set); TBN001 nudged below"}
+  - {rule: tight_TMS_SWDIO_R3_8, note: "as above (4.3 mil in the faithful set); TBM005 / TBM001 nudged below"}
 add_rules:
-  - {id: jlc_track_clearance, constraint: clearance, min: 0.09mm, condition: "(A.Type == 'Track' && B.Type != 'Zone') || (B.Type == 'Track' && A.Type != 'Zone')", note: "widened tracks (min_track) come closer to their neighbours by up to 0.0069 mm a side: JLCPCB's 0.09 mm spacing applies to tracks; zone fills keep their measured rules (pour_* above)"}
-  - {id: jlc_U1_4_neck, constraint: connection_width, min: 0.08mm, layer: B.Cu, condition: "A.NetName == 'VIN_LDO'", note: "step 9 (orchestrator, after the teardrops): pour ZB10 joins U1.4 by a 1 x 3.3-mil overlap at the land's corner, as on the original (B.Cu photo); its connection width 0.0846 mm is 0.14 mil under JLCPCB's 0.09 mm minimum trace, within etch tolerance for a land-to-pour joint; the only such place (DRC with min_connection 0.09 mm)"}
+  - {id: jlc_track_clearance, constraint: clearance, min: 4, condition: "(A.Type == 'Track' && B.Type != 'Zone') || (B.Type == 'Track' && A.Type != 'Zone')", note: "widened tracks come 0.5 mil a side closer to their neighbours: 4-mil spacing (user: 4 / 4) applies to tracks; zone fills keep their measured rules (pour_* above)"}
+  - {id: jlc_U1_4_neck, constraint: connection_width, min: 3.2, layer: B.Cu, condition: "A.NetName == 'VIN_LDO'", note: "pour ZB10 joins U1.4 by the original's 1 x 3.3-mil overlap at the land's corner (3.24 mil with the 4-mil zone minimum); a land-to-pour joint, kept as the original (as in the PCBWay set)"}
+  - {id: jlc_plane_necks, constraint: connection_width, min: 3.7, layer: inner, condition: "A.NetName == 'GND' || A.NetName == 'VDD'", note: "two plane necks between clearance holes near the board edge: In1 GND at (90, 20.4) 3.77 mil, In4 VDD at (624.6, 90) 3.83 mil; plane copper joined all round, harmless (as in the PCBWay set)"}
+track_paths:
+  - {track: TBN001, path: [R9.2, [319.95, 42.8], [336.5, 26.25], [517.905, 26.25], C3.2], note: "as the PCBWay set (user: nudge): the y-26.5 run past R8 / C3.1 up 0.25 mil (corners slid along their 45-degree legs): gaps 3.79 / 3.91 -> 4.04 / 4.16 mil with the 4-mil track"}
+  - {track: TBM005, path: [[584.1, 343.2], [595.1, 354.2], VL007], note: "as the PCBWay set: the SE diagonal out of R3.7 0.21 mil away from R3.8 (x-y 240.6 -> 240.9): gap 3.83 -> 4.04 mil"}
+  - {track: TBM001, path: [VU043, [218.0, 209.3], [218.0, 237.6], [247.4, 267.0], [319.4, 267.0], [323.4, 271.0], [460.7, 271.0], [466.0, 265.7], [543.7, 265.7], [549.8, 259.6], [588.7, 259.6], [598.0, 268.9], [598.0, 328.89], [596.7, 328.89], [596.7, 344.49], [617.1, 364.89], [617.1, 448.3], [595.3, 470.1], [561.0, 470.1], VL018], note: "as the PCBWay set: the RESET_N diagonal parallel to TMS_SWDIO's 0.15 mil away (x-y 252.0 -> 252.21): the corridor R3.8 - TMS_SWDIO - RESET_N was 0.11 mil short of 4 / 4 / 4"}
 mask:
-  - {fp: DF40C_24DS_P0.4mm, mask: 1.8, note: "J3: 22 webs below 0.1 mm (JLCPCB's green mask bridge minimum) with the faithful 2.0 (narrowest 3.55 mil); 1.8 a side leaves >= 3.95 mil (0.100 mm)"}
-  - {fp: ARRAY4R_8P_P0.4mm, mask: 1.6, note: "R3: webs 3.25 mil with 2.0; 1.6 leaves >= 4.05 mil (0.103 mm)"}
-  - {fp: X2SON4_DQN_EP, mask: 1.5, note: "U1: the corner lands' webs to the diamond (pad 5, own mask 0 since step 9) are 3.5 mil with 2.0; 1.5 leaves 3.97 mil (0.101 mm; checked on the readback)"}
-  - {fp: J2_5P_P0.5mm, pads: [1, 2, 3, 4, 5], mask: 2.45, note: "J2 signal lands: webs 3.89 mil with 2.5; 2.45 leaves 3.99 mil (0.101 mm)"}
+  - {fp: DF40C_24DS_P0.4mm, mask: 1.75, note: "J3: webs 3.55 mil with the faithful 2.0; 1.75 leaves 4.05 mil (>= JLCPCB's 0.1 mm bridge; the PCBWay set's value)"}
+  - {fp: ARRAY4R_8P_P0.4mm, mask: 1.6, note: "R3: webs 3.25 mil with 2.0; 1.6 leaves 4.05 mil (0.103 mm)"}
+  - {fp: X2SON4_DQN_EP, mask: 1.4, note: "U1: corner lands' webs to the diamond (own mask 0) 3.5 mil with 2.0; only the lands shrink (web +0.89 per mil): 1.4 leaves 4.03 mil (the PCBWay set's value)"}
+  - {fp: J2_5P_P0.5mm, pads: [1, 2, 3, 4, 5], mask: 2.4, note: "J2 signal lands: webs 3.89 mil with 2.5; 2.4 leaves 4.09 mil"}

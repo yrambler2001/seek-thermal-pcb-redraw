@@ -918,6 +918,9 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     mil of the print; outline and drill map as decided.
 - **JLCPCB set**: the teardrops made one pad-to-pour joint visible to the 0.09 mm connection check (U1.4 / ZB10,
   0.0846 mm, the original's 1 x 3.3-mil overlap): a documented variant rule `jlc_U1_4_neck`.
+- **JLCPCB set at 4 / 4 mil** (user, 2026-11-23, "to be safe"): `variants/jlcpcb.yaml` now draws the PCBWay set's
+  copper (4-mil tracks and pour minimum, the same three nudges and documented joints, mask webs >= 4 mil) with
+  JLCPCB's other limits (hole clearance 0.2 mm, ENIG only, CPL / BOM columns). The 0.09 mm version is in git history.
 - **PCBWay set** (user, 2026-11-23: a separate variant; PCBWay's capabilities pages read the same day: standard
   4 / 4 mil, drill 0.15 mm (< 0.2 mm extra charge), inner hole to copper 8 mil, mask bridge 4 mil, silk 0.15 mm /
   0.8 mm, HASL and ENIG on 6 layers): `decisions/variants/pcbway.yaml`: 3-mil tracks -> 4 mil, zone minimum 4 mil,
