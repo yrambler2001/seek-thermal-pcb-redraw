@@ -52,6 +52,7 @@ def args():
     ap.add_argument("--mark", action="append", default=[])
     ap.add_argument("--out")
     ap.add_argument("--work", metavar="NAME")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME)")
     ap.add_argument("--no-fab-shift", action="store_true",
                     help="on a mask photo, draw mask openings / silk at their design positions (default: moved by "
                          "the fab's measured registration, fa.FAB_SHIFT, so they sit on the printed ones)")
@@ -96,7 +97,7 @@ def main():
         return np.array([[(x - x0) * zoom * 16, (y - y0) * zoom * 16] for x, y in pts], np.int32)
 
     # ---- overlay -------------------------------------------------------------
-    rb_path = fa.work_dir(a.board, a.work) / "readback.json"
+    rb_path = (fa.work_dir(a.board) / "variants" / a.variant if a.variant else fa.work_dir(a.board, a.work)) / "readback.json"
     if a.overlay != "none" and not a.px and rb_path.exists():
         rb = json.loads(rb_path.read_text(encoding="utf-8"))
         if a.overlay == "auto":

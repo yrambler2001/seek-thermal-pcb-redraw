@@ -3,6 +3,7 @@
 # Units mil unless written "mm".
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
+  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree], note: "user (2026-11-23): a set adapted to PCBWay's standard 4 / 4 mil (decisions/variants/pcbway.yaml), all three finishes; position file / BOM in the default columns (PCBWay asks ref, X, Y, rotation, side / qty, refs, part number, package)"}
   - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG], assembly: jlcpcb, note: "user: a second set adapted to JLCPCB (decisions/variants/jlcpcb.yaml); JLCPCB offers no HASL on 6+ layer boards (capabilities page, 2026-11-23), so ENIG only"}
 
 # Gerber layers (never the User.* photo layers: viewing aid only)
@@ -32,6 +33,17 @@ notes:
     - "Surface finish: {finish}."
     - "Electrical test: 100 % against the IPC-D-356 netlist (A.d356)."
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bottom-left corner."
+  pcbway:
+    - "Material FR-4, Tg 150 or higher, 6 copper layers, finished thickness 1.2 mm +-10 %; PCBWay's standard 6-layer 1.2 mm stack-up (no impedance control)."
+    - "Copper: outer layers 0.5 oz base copper plated to ~1 oz (PCBWay's 4 / 4 mil class needs the 0.5 oz base), inner layers 0.5 oz."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 3 mil widened); copper spacing 4 mil minimum (three tracks nudged by <= 0.25 mil for it); copper connections 4 mil minimum except three original joints of 3.2-3.8 mil (U1.4 to its pour, two plane necks)."
+    - "Vias: 151 through vias, drill 0.16 mm (below 0.2 mm: PCBWay extra charge), pad 0.42 mm, tented both sides (epoxy plugging acceptable). No blind / buried / micro vias."
+    - "H1: plated mounting hole, finished 2.31 mm."
+    - "Solder mask: green LPI both sides; every web between openings >= 4 mil."
+    - "Silkscreen: white, both sides; outlines 0.15 mm; texts 0.36-0.43 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted)."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (A.d356)."
+    - "Coordinates in mm from the outline's bottom-left corner."
   jlcpcb:
     - "Material FR-4, 6 copper layers, finished thickness 1.2 mm; JLCPCB standard 6-layer 1.2 mm stack-up (no impedance requirement)."
     - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."

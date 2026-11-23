@@ -17,13 +17,14 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   drop_rules: [{rule, note}]         rules.yaml entries left out
   add_rules: [rule entries]          extra custom rules (the fields of rules.yaml entries)
   mask: [{fp, mask, pads?, note}]    a land type's mask expansion (`pads`: those pads' own `mask` instead)
+  track_paths: [{track, path, note}] a track's path replaced (a nudge for the fab's spacing; same fields as tracks)
 """
 from __future__ import annotations
 
 import fa
 
 TOP = {"fab", "source", "note", "min_track", "zone_min_width", "silk_min_line", "rules", "drop_rules", "add_rules",
-       "mask"}
+       "mask", "track_paths"}
 SILK = {"F.SilkS", "B.SilkS"}
 
 
@@ -54,6 +55,24 @@ def apply(D, name: str) -> dict:
             return None
         return D.L(e["value"])
 
+    by_id = {str(t["id"]): t for t in D.tracks}
+    for i, e in enumerate(V.get("track_paths") or []):
+        w = f"{where} track_paths entry {i + 1}"
+        if not isinstance(e, dict) or "track" not in e or "path" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{track, path, note}}")
+            continue
+        t = by_id.get(str(e["track"]))
+        if t is None:
+            D.problems.append(f"{w}: no track {e['track']!r}")
+            continue
+        pts = []
+        for q in e["path"]:
+            xy, named = D.resolve(q, w)
+            pts.append(xy)
+            if named and named[2] is not None and named[2] != t.get("net"):
+                D.problems.append(f"{w}: ends on {named[0]} {named[1]} of net {named[2]}, track net is {t.get('net')}")
+        t["path"], t["_pts"] = e["path"], pts
+        D.info.append(f"variant {name}: track {e['track']} path replaced ({len(pts)} points)")
     v = value("min_track")
     if v is not None:
         n = 0

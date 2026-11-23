@@ -1,0 +1,34 @@
+# Variant "pcbway" (step 9, user's request 2026-11-23): board A adapted to PCBWay's published limits for a 6-layer
+# 1.2 mm board (standard 4 / 4 mil), changing only what falls below them; everything else is the faithful design.
+# Built with `tools/draw.py A --variant pcbway` into out/A-pcbway/. Units mil unless written "mm".
+fab: PCBWay
+source: "https://www.pcbway.com/capabilities.html and https://www.pcbway.com/advanced-pcb-capabilities.html (read 2026-11-23): standard min trace / space 4 / 4 mil (advanced table: outer 0.5 oz base 4/5 normal, 4/4 medium; inner 0.5 oz 4/4); drill 0.15 mm (below 0.2 mm extra charge); via hole to hole 11 mil; inner hole to copper 8 mil; line to board edge 0.25 mm; mask bridge green 4 mil (3-4 mil at 7-8 mil pad spacing); silk character width 0.15 mm, height 0.8 mm; HASL (leaded / lead-free) and ENIG offered"
+note: "Probe on the faithful build with teardrops (orchestrator, 2026-11-23; 3-mil tracks widened to 4 mil, PCBWay's limits as DRC rules): 4 gaps 3.79-3.91 mil (J3_8 past R8 / C3, TMS_SWDIO past R3.8) and 3 connections 3.2-3.8 mil (U1.4 / ZB10, In1 / In4 plane necks); no hole-clearance, hole-to-hole or edge findings. User: nudge the two tracks, all three finishes."
+
+min_track: {value: 4, note: "PCBWay standard minimum trace 4 mil: the original's 3-mil class (all layers) widened to it"}
+zone_min_width: {value: 4, note: "PCBWay's minimum copper width for the pours / planes"}
+silk_min_line: {value: 0.15mm, note: "as the user chose for the JLCPCB set: outlines and filled marks to PCBWay's 0.15 mm character width, texts kept as the original (PCBWay: text below 0.8 mm may print unreadable)"}
+rules:
+  clearance: {value: 4, note: "board minimum = PCBWay's 4 mil; the netclass keeps 5 mil, the widened tracks get pw_track_clearance"}
+  min_track: {value: 4, note: "PCBWay minimum trace"}
+  min_connection: {value: 4, note: "PCBWay minimum copper width, checked on every connection"}
+  hole_clearance: {value: 8, note: "PCBWay: inner-layer hole to copper 8 mil (normal)"}
+  min_hole: {value: 0.15mm, note: "PCBWay minimum drill; the vias stay 6.3 mil = 0.16 mm (below 0.2 mm: extra charge)"}
+  min_annular: {value: 3, note: "PCBWay advanced: via annular ring 3 mil (the vias have 5.1)"}
+drop_rules:
+  - {rule: tight_USB0_DM_U2, note: "the faithful set's 4.4-mil exception; here pw_track_clearance (4 mil) covers it"}
+  - {rule: tight_J3_8_top_edge, note: "as above (4.25 mil in the faithful set); TBN001 nudged below"}
+  - {rule: tight_TMS_SWDIO_R3_8, note: "as above (4.3 mil in the faithful set); TBM005 nudged below"}
+add_rules:
+  - {id: pw_track_clearance, constraint: clearance, min: 4, condition: "(A.Type == 'Track' && B.Type != 'Zone') || (B.Type == 'Track' && A.Type != 'Zone')", note: "widened tracks come 0.5 mil a side closer to their neighbours: PCBWay's 4-mil spacing applies to tracks; zone fills keep their measured rules (pour_*)"}
+  - {id: pw_U1_4_neck, constraint: connection_width, min: 3.2, layer: B.Cu, condition: "A.NetName == 'VIN_LDO'", note: "pour ZB10 joins U1.4 by the original's 1 x 3.3-mil overlap at the land's corner (3.24 mil with the 4-mil zone minimum); a land-to-pour joint, kept as the original"}
+  - {id: pw_plane_necks, constraint: connection_width, min: 3.7, layer: inner, condition: "A.NetName == 'GND' || A.NetName == 'VDD'", note: "two plane necks between clearance holes near the board edge: In1 GND at (90, 20.4) 3.77 mil, In4 VDD at (624.6, 90) 3.83 mil; plane copper joined all round, harmless"}
+track_paths:
+  - {track: TBN001, path: [R9.2, [319.95, 42.8], [336.5, 26.25], [517.905, 26.25], C3.2], note: "user: nudge (2026-11-23). The y-26.5 run past R8 / C3.1 moved up 0.25 mil (corners slid along their 45-degree legs: x+y 362.75, x-y 491.655 kept): gaps 3.79 / 3.91 -> 4.04 / 4.16 mil with the 4-mil track; the pour above pulls back by itself"}
+  - {track: TBM005, path: [[584.1, 343.2], [595.1, 354.2], VL007], note: "user: nudge (2026-11-23). The SE diagonal out of R3.7 moved 0.21 mil away from R3.8 (x-y 240.6 -> 240.9; start still inside R3.7, the leg to VL007 stays vertical): gap 3.83 -> 4.04 mil"}
+  - {track: TBM001, path: [VU043, [218.0, 209.3], [218.0, 237.6], [247.4, 267.0], [319.4, 267.0], [323.4, 271.0], [460.7, 271.0], [466.0, 265.7], [543.7, 265.7], [549.8, 259.6], [588.7, 259.6], [598.0, 268.9], [598.0, 328.89], [596.7, 328.89], [596.7, 344.49], [617.1, 364.89], [617.1, 448.3], [595.3, 470.1], [561.0, 470.1], VL018], note: "user: nudge (2026-11-23). The second nudge TBM005's needs: the RESET_N diagonal parallel to TMS_SWDIO's (x-y 252.0) moved 0.15 mil away (x-y 252.21; its corners slid along the verticals x 596.7 / 617.1): the corridor R3.8 - TMS_SWDIO - RESET_N was 11.89 mil, 0.11 short of 4 / 4 / 4; now 4.04 / 4.0 mil; nothing of another net within 4.6 mil on the far side"}
+mask:
+  - {fp: DF40C_24DS_P0.4mm, mask: 1.75, note: "J3: webs 3.55 mil with the faithful 2.0; 1.75 leaves 4.05 mil (PCBWay green bridge 4 mil)"}
+  - {fp: ARRAY4R_8P_P0.4mm, mask: 1.6, note: "R3: webs 3.25 mil with 2.0; 1.6 leaves 4.05 mil"}
+  - {fp: X2SON4_DQN_EP, mask: 1.4, note: "U1: corner lands' webs to the diamond (own mask 0) 3.5 mil with 2.0; only the lands shrink (web +0.89 per mil, chamfer geometry): 1.4 leaves 4.03 mil (1.75 left 3.72, checked)"}
+  - {fp: J2_5P_P0.5mm, pads: [1, 2, 3, 4, 5], mask: 2.4, note: "J2 signal lands: webs 3.89 mil with 2.5; 2.4 leaves 4.09 mil"}

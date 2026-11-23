@@ -26,5 +26,5 @@ add_rules:
 mask:
   - {fp: DF40C_24DS_P0.4mm, mask: 1.8, note: "J3: 22 webs below 0.1 mm (JLCPCB's green mask bridge minimum) with the faithful 2.0 (narrowest 3.55 mil); 1.8 a side leaves >= 3.95 mil (0.100 mm)"}
   - {fp: ARRAY4R_8P_P0.4mm, mask: 1.6, note: "R3: webs 3.25 mil with 2.0; 1.6 leaves >= 4.05 mil (0.103 mm)"}
-  - {fp: X2SON4_DQN_EP, mask: 1.5, note: "U1: the corner lands' webs to the diamond (pad 5, own mask 0 since step 9) are 3.5 mil with 2.0; 1.5 leaves 4.0 mil (0.102 mm)"}
+  - {fp: X2SON4_DQN_EP, mask: 1.5, note: "U1: the corner lands' webs to the diamond (pad 5, own mask 0 since step 9) are 3.5 mil with 2.0; 1.5 leaves 3.97 mil (0.101 mm; checked on the readback)"}
   - {fp: J2_5P_P0.5mm, pads: [1, 2, 3, 4, 5], mask: 2.45, note: "J2 signal lands: webs 3.89 mil with 2.5; 2.45 leaves 3.99 mil (0.101 mm)"}

@@ -145,7 +145,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **variants/NAME.yaml** (step 9): `fab`, `source`, `note`, and what changes, each `{value, note}` or a list of
   entries with notes: `min_track` (narrower tracks drawn at it), `zone_min_width`, `silk_min_line` (silk lines /
   arcs / unfilled shapes widened; filled polygons get an outline stroke; texts unchanged), `rules` (board.yaml
-  rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}).
+  rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}),
+  `track_paths` ({track, path, note}: a track's path replaced in the variant, e.g. a nudge for the fab's spacing).
   `draw.py A --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
   `out/A-NAME/`.
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
@@ -917,9 +918,17 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     mil of the print; outline and drill map as decided.
 - **JLCPCB set**: the teardrops made one pad-to-pour joint visible to the 0.09 mm connection check (U1.4 / ZB10,
   0.0846 mm, the original's 1 x 3.3-mil overlap): a documented variant rule `jlc_U1_4_neck`.
-- **Final state**: faithful build DRC 0 (2 decided exclusions), JLCPCB build DRC 0 against JLCPCB's rules, readback
+- **PCBWay set** (user, 2026-11-23: a separate variant; PCBWay's capabilities pages read the same day: standard
+  4 / 4 mil, drill 0.15 mm (< 0.2 mm extra charge), inner hole to copper 8 mil, mask bridge 4 mil, silk 0.15 mm /
+  0.8 mm, HASL and ENIG on 6 layers): `decisions/variants/pcbway.yaml`: 3-mil tracks -> 4 mil, zone minimum 4 mil,
+  silk lines 0.15 mm (texts kept, as for JLCPCB), mask webs >= 4 mil (J3 1.75, R3 1.6, U1 1.4, J2 2.4); the probe
+  left 4 gaps of 3.79-3.91 mil -> **the user chose to nudge**: TBN001 (J3_8 past R8 / C3) up 0.25 mil, TBM005
+  (TMS_SWDIO past R3.8) 0.21 mil and the parallel RESET_N diagonal (TBM001) 0.15 mil (variant `track_paths`; the
+  corridor was 0.11 mil short of 4 / 4 / 4); three original 3.2-3.8 mil copper joints as documented rules. DRC 0
+  against PCBWay's limits; finishes ENIG / leaded / lead-free HASL (user); fab files = design (gerbcheck).
+- **Final state**: faithful build DRC 0 (2 decided exclusions), JLCPCB / PCBWay builds DRC 0 against their rules, readback
   0 differences, self-test 0; fab outputs in `out/A/fab/faithful/` (ENIG, HASL_SnPb, HASL_leadfree) and
-  `out/A/fab/jlcpcb/` (ENIG), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
+  `out/A/fab/jlcpcb/` (ENIG), `out/A/fab/pcbway/` (ENIG, HASL_SnPb, HASL_leadfree), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
   assembly files and STEP per set.
 
 ## Status
@@ -989,4 +998,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 9 done, 2026-11-23; checkpoint C7):** everything committed; board A complete: fab outputs in `out/A/fab/` (rebuild: `draw.py A --drc`, `draw.py A --variant jlcpcb --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb`; KiCad closed during rebuilds). Next: the user's look at the teardrops / fab files in KiCad if wanted, then board D (discuss first: reuse the method and tools, its own photos / frame / decisions).
+**Resume here (step 9 done, 2026-11-23; checkpoint C7):** everything committed; board A complete: fab outputs in `out/A/fab/` (rebuild: `draw.py A --drc`, `draw.py A --variant jlcpcb|pcbway --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb|pcbway`; KiCad closed during rebuilds). Next: the user's look at the teardrops / fab files in KiCad if wanted, then board D (discuss first: reuse the method and tools, its own photos / frame / decisions).
