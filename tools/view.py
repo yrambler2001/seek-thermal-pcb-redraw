@@ -52,6 +52,9 @@ def args():
     ap.add_argument("--mark", action="append", default=[])
     ap.add_argument("--out")
     ap.add_argument("--work", metavar="NAME")
+    ap.add_argument("--no-fab-shift", action="store_true",
+                    help="on a mask photo, draw mask openings / silk at their design positions (default: moved by "
+                         "the fab's measured registration, fa.FAB_SHIFT, so they sit on the printed ones)")
     return ap.parse_args()
 
 
@@ -105,7 +108,8 @@ def main():
             show = None
         else:
             show = set(a.overlay.split(","))
-        draw_overlay(lay, rb, show, P, U, zoom, a)
+        fab = {} if a.no_fab_shift else fa.FAB_SHIFT.get(a.layer, {})
+        draw_overlay(lay, rb, show, P, U, zoom, a, fab)
     out = cv2.addWeighted(lay, 1.0, crop, 0.0, 0)
 
     # ---- grid -----------------------------------------------------------------
@@ -155,6 +159,8 @@ def main():
     unit = "px" if a.px else b.units
     title = (f"{a.board} {a.layer}  centre ({a.x:g}, {a.y:g}) {unit}  {a.w:g} x {h:g} {unit}  grid {g:g} {unit} "
              f"(labels every {5 * g:g})  zoom {zoom:.2f} out-px/{unit}")
+    if a.layer in fa.FAB_SHIFT and not a.no_fab_shift and a.overlay != "none":
+        title += "  [mask / silk overlay moved by the fab shift]"
     cv2.putText(canvas, title, (M, 18), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
     if a.out:
         op = Path(a.out)
@@ -165,8 +171,18 @@ def main():
     print(op)
 
 
-def draw_overlay(img, rb, show, P, U, zoom, a):
+def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
     fill = img.copy()
+    fab = fab or {}
+    msx, msy = fab.get("mask", (0.0, 0.0))
+    ssx, ssy = fab.get("silk", (0.0, 0.0))
+
+    def PM(pts):  # mask openings, moved by the fab's mask registration (mask photos)
+        return P([(x + msx, y + msy) for x, y in pts])
+
+    def PS(pts):  # silk, moved by the fab's silk registration (mask photos)
+        return P([(x + ssx, y + ssy) for x, y in pts])
+
 
     def on(layers):
         if show is None:
@@ -198,9 +214,9 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
             for ml, mpolys in (it.get("mask_by_layer") or {}).items():  # mask openings (on a mask photo)
                 if show is not None and ml in show:
                     for poly in mpolys:
-                        cv2.polylines(img, [P(poly)], True, COL["mask"], 1, cv2.LINE_AA, shift=4)
+                        cv2.polylines(img, [PM(poly)], True, COL["mask"], 1, cv2.LINE_AA, shift=4)
                         if a.fill:
-                            cv2.fillPoly(fill, [P(poly)], COL["mask"], cv2.LINE_AA, shift=4)
+                            cv2.fillPoly(fill, [PM(poly)], COL["mask"], cv2.LINE_AA, shift=4)
             pbl = it.get("polys_by_layer") or {}
             shown = [l for l in pbl if show is None or l in show]
             polys = pbl[shown[0]] if shown else it["polys"]
@@ -220,7 +236,9 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
             X, Y = U(*it["at"])
             c = (int(X * 16), int(Y * 16))
             if show is not None and any(l in show for l in it.get("mask", [])):  # mask opening (not tented)
-                cv2.circle(img, c, int(it["mask_dia"] / 2 * zoom * 16), COL["mask"], 1, cv2.LINE_AA, shift=4)
+                Xm, Ym = U(it["at"][0] + msx, it["at"][1] + msy)
+                cv2.circle(img, (int(Xm * 16), int(Ym * 16)), int(it["mask_dia"] / 2 * zoom * 16), COL["mask"], 1,
+                           cv2.LINE_AA, shift=4)
             fl = it.get("flashed", it["layers"])  # copper layers where the via has a pad (others: barrel only)
             if show is None or any(l in show for l in fl):
                 cv2.circle(img, c, int(it["dia"] / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
@@ -231,17 +249,22 @@ def draw_overlay(img, rb, show, P, U, zoom, a):
         elif k in ("edge", "graphic", "court") and on(it["layer"]):
             col = COL["edge"] if k == "edge" else (COL["silk"] if "SilkS" in it["layer"] else
                                                    COL["mask"] if "Mask" in it["layer"] else COL[k])
-            cv2.polylines(img, [P(it["poly"])], bool(it.get("closed")), col, 1, cv2.LINE_AA, shift=4)
-            if a.fill and it.get("closed") and ("SilkS" in it["layer"] or "Mask" in it["layer"]):
-                cv2.fillPoly(fill, [P(it["poly"])], col, cv2.LINE_AA, shift=4)
+            PP = PS if "SilkS" in it["layer"] else PM if "Mask" in it["layer"] else P
+            if it.get("w") and ("SilkS" in it["layer"] or "Mask" in it["layer"]) and len(it["poly"]) >= 2:
+                cv2.polylines(img, [PP(it["poly"])], bool(it.get("closed")), col,  # the line with its width
+                              max(1, int(round(it["w"] * zoom))), cv2.LINE_AA, shift=4)
+            else:
+                cv2.polylines(img, [PP(it["poly"])], bool(it.get("closed")), col, 1, cv2.LINE_AA, shift=4)
+            if a.fill and it.get("filled") and ("SilkS" in it["layer"] or "Mask" in it["layer"]):
+                cv2.fillPoly(fill, [PP(it["poly"])], col, cv2.LINE_AA, shift=4)
         elif k == "label" and it.get("visible") and on(it["layer"]):  # a designator (reference text)
             col = COL["silk"] if "SilkS" in it["layer"] else COL["graphic"]
             for poly in it.get("polys", []):
-                cv2.polylines(img, [P(poly)], True, col, 1, cv2.LINE_AA, shift=4)
+                cv2.polylines(img, [PS(poly)], True, col, 1, cv2.LINE_AA, shift=4)
                 if a.fill:
-                    cv2.fillPoly(fill, [P(poly)], col, cv2.LINE_AA, shift=4)
+                    cv2.fillPoly(fill, [PS(poly)], col, cv2.LINE_AA, shift=4)
             if a.labels:
-                X, Y = U(*it["at"])
+                X, Y = U(it["at"][0] + ssx, it["at"][1] + ssy)
                 cv2.drawMarker(img, (int(X), int(Y)), col, cv2.MARKER_TILTED_CROSS, 8, 1, cv2.LINE_AA)
         elif k == "hole":
             X, Y = U(*it["at"])

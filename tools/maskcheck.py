@@ -95,7 +95,14 @@ def main():
         if len(pts) >= 2 and w > 0:
             g = LineString(pts).buffer(w / 2, 16)
             for pg in getattr(g, "geoms", [g]):
-                fillp(img, list(pg.exterior.coords))
+                if pg.interiors:  # a closed outline: a ring, not the area inside it
+                    tmp = np.zeros_like(img)
+                    fillp(tmp, list(pg.exterior.coords))
+                    for hole in pg.interiors:
+                        cv2.fillPoly(tmp, [px(list(hole.coords))], 0, cv2.LINE_8, shift=4)
+                    img |= tmp
+                else:
+                    fillp(img, list(pg.exterior.coords))
 
     def shape(img, it):
         if it.get("closed") and (it.get("filled") or len(it["poly"]) >= 3 and it.get("filled") is None):
@@ -149,9 +156,8 @@ def main():
             n_silk += 1
 
     # the fab's mask / silk registration (measured by the step 7 surveys; not part of the design)
-    SHIFT = {"F": {"mask": (0.1, -1.4), "silk": (2.1, -2.5)}, "B": {"mask": (1.0, -0.6), "silk": (0.0, 0.0)}}
-    msh = tuple(a.mask_shift) if a.mask_shift else SHIFT[S]["mask"]
-    ssh = tuple(a.silk_shift) if a.silk_shift else SHIFT[S]["silk"]
+    msh = tuple(a.mask_shift) if a.mask_shift else fa.FAB_SHIFT[ML]["mask"]
+    ssh = tuple(a.silk_shift) if a.silk_shift else fa.FAB_SHIFT[ML]["silk"]
 
     def shifted(m, d):
         if not any(d):

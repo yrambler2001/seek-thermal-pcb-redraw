@@ -198,6 +198,13 @@ class Board:
         return np.ascontiguousarray(out).astype(np.float32)
 
 
+# The fab's own registration of the printed mask / silk against the copper, per mask photo (step 7 surveys,
+# board units; not part of the design: the user chose openings centred on the lands). maskcheck.py and view.py
+# move the drawn openings / silk by it before comparing them with the photo.
+FAB_SHIFT = {"F.Mask": {"mask": (0.1, -1.4), "silk": (2.1, -2.5)},
+             "B.Mask": {"mask": (1.0, -0.6), "silk": (0.0, 0.0)}}
+
+
 def sample(img: np.ndarray, px: np.ndarray, py: np.ndarray) -> np.ndarray:
     """Bilinear sample of a float32 image at pixel coordinates (arrays of the same shape)."""
     mx = np.ascontiguousarray(px, dtype=np.float32).ravel()

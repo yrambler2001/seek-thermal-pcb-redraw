@@ -1,0 +1,7 @@
+# Top mask openings that are not land openings (step 7b, drafter dst): none.
+# - U2.E4 / VU064: the photo shows E4's opening running on over the neck onto VU064's right half; the user decided
+#   (orchestrator, 2026-11-23) that VU064 is tented like every other via (the bare half is a mask defect), so only
+#   E4's own round land opening stays and no extra opening is drawn.
+# - J1 in-pad vias (VL006 VL007 VL016 VL017 VL018 VL019 VL029 VL030 VL039 VL040): each lies within 0.4-1.1 of its
+#   land centre, ring r 8.25 inside the land opening (22.5 x 30, J1.1 23.5 x 30.5): covered by the land openings.
+[]

@@ -96,7 +96,8 @@ def readback(b, idmap, ox, oy, mpu, out_path):
         r = fp.Reference()  # the designator (draw.py labels)
         ps = p.SHAPE_POLY_SET()
         if r.IsVisible():
-            r.TransformShapeToPolygon(ps, r.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+            r.TransformTextToPolySet(ps, 0, MAXERR, p.ERROR_INSIDE)  # the glyphs (TransformShapeToPolygon gives the box)
+            ps.Fracture()  # holes (in 0, 4, 8, R ...) joined to the outline, so filling the outline is right
         sz = r.GetTextSize()
         items.append({"kind": "label", "ref": ref, "layer": p.LSET.Name(r.GetLayer()), "visible": bool(r.IsVisible()),
                       "at": U(r.GetPosition()), "rot": r.GetTextAngleDegrees(), "size": [L(sz.y), L(sz.x)],
@@ -104,7 +105,8 @@ def readback(b, idmap, ox, oy, mpu, out_path):
         for g in fp.GraphicalItems():
             if isinstance(g, p.PCB_TEXT):
                 ps = p.SHAPE_POLY_SET()
-                g.TransformShapeToPolygon(ps, g.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+                g.TransformTextToPolySet(ps, 0, MAXERR, p.ERROR_INSIDE)
+                ps.Fracture()
                 for poly in polys(ps):
                     items.append({"kind": "graphic", "layer": p.LSET.Name(g.GetLayer()), "ref": ref, "poly": poly,
                                   "closed": True, "filled": True})
@@ -155,7 +157,8 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                           "poly": pts, "closed": closed, "w": L(d.GetWidth()), "filled": bool(d.IsSolidFill())})
         elif isinstance(d, p.PCB_TEXT):
             ps = p.SHAPE_POLY_SET()
-            d.TransformShapeToPolygon(ps, d.GetLayer(), 0, MAXERR, p.ERROR_INSIDE)
+            d.TransformTextToPolySet(ps, 0, MAXERR, p.ERROR_INSIDE)  # glyphs, holes joined to the outline
+            ps.Fracture()
             for poly in polys(ps):
                 items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True, "filled": True})
 

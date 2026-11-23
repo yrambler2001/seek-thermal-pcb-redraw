@@ -18,3 +18,4 @@ pads:
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-126.5, -100.5], [126.5, 100.5]], w: 2, note: "lands reach x +-124.55; 6 x 5 mm body (y +-98.4); +2 mil"}
   - {layer: F.Fab, kind: rect, pts: [["-3.0mm", "-2.5mm"], ["3.0mm", "2.5mm"]], w: 2}
+  - {layer: F.SilkS, kind: circle, c: [-108.11, -98.22], r: 5.63, w: 0, fill: true, note: "step 7 (dsb): U5 pin-1 dot, printed ink d 11.76 (measure.py circle B.Mask at (285.5, 272.5) thr 200: centre (284.69, 273.55), rms 0.24, 57/72 rays; thr 190 / 215: d 11.96 / 11.10; edges x 279.0 .. 290.8, y 267.9 .. ~279.3) -> board centre (284.7, 273.55), drawn d 11.26 (ink - 0.5); local via fplocal.py; a trace shine under its lower-left (x 280.5-283.5, y 276-283, gray 193 / s 52) is not ink"}

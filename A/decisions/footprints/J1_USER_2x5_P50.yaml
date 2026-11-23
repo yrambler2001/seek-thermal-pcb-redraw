@@ -20,3 +20,4 @@ pads:
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-37, -116], [37, 116]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [[-35, -114], [35, 114]], w: 2}
+  - {layer: F.SilkS, kind: circle, c: [-25.137, -124.678], r: 3.46, fill: true, w: 0, note: "step 7b (dst): printed pin-1 dot above J1.1. F.Mask circle --thr 190: centre (547.013, 359.722), ink d 7.42 -> design (544.913, 362.222) (silk registration), fplocal; r = (7.42 - 0.5) / 2"}
