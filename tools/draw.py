@@ -9,6 +9,8 @@
   5. zones (if any): kicad-cli fills them with the project's rules (incl. <B>.kicad_dru from rules.yaml) and saves
      the board; the fills are read back from the saved file into readback.json
   6. --drc: kicad-cli DRC on the board, summarised (report in work/<B>/drc.json)
+  7. the layer photos as locked images on user layers + layer presets (kicad_photos.py; not with --work /
+     --no-photos): a viewing aid for comparing in KiCad, never plotted
 Exit code 0 even with problems: they are reported for the agent to decide.
 """
 from __future__ import annotations
@@ -35,6 +37,8 @@ def main():
     ap.add_argument("board")
     ap.add_argument("--drc", action="store_true")
     ap.add_argument("--no-fill", action="store_true", help="do not fill zones while building")
+    ap.add_argument("--no-photos", action="store_true",
+                    help="do not put the layer photos (user layers, viewing aid) and layer presets into out/<B>")
     ap.add_argument("--work", metavar="NAME",
                     help="private build: everything (plan, board, readback, DRC) goes to work/<B>/drafts/NAME "
                          "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
@@ -275,6 +279,10 @@ def main():
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
     if a.drc:
         drc(pcb, work, P((0, 0)), mpu)
+    if not a.work and not a.no_photos:
+        # viewing aid for the user's review (after DRC / readback, which never see them): kicad_photos.py
+        r = subprocess.run([sys.executable, str(TOOLS / "kicad_photos.py"), a.board], capture_output=True, text=True)
+        print((r.stdout.strip() or r.stderr.strip()).splitlines()[-1])
 
 
 def compare(D, rb):

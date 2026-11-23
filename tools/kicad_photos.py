@@ -1,0 +1,185 @@
+"""kicad_photos.py BOARD [--res R] [--work NAME] -- put the layer photos into the built KiCad board for comparing.
+
+Viewing aid only (not a decision, not part of the design): each photo layer is rendered in board coordinates (top
+view, with its registration field from frame.yaml, exactly as view.py / measure.py see it) and placed as a locked
+KiCad reference image on its own user layer ("Photo F.Cu" on User.1, ...). The project file gets layer presets that
+show one copper / mask / notes layer with its photo. The images live only in the generated board (out/, git-ignored);
+Gerbers plot only the layers they name, so the photos never reach the fab.
+
+  --res R   pixels per board unit (default 3 px/mil; the photos have ~8)
+"""
+import argparse
+import base64
+import json
+import re
+import uuid
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+import fa
+
+# photo layer -> KiCad user layer (number in KiCad 9+ ids) and its name
+PHOTOS = [("F.Cu", 1), ("In1.Cu", 2), ("In2.Cu", 3), ("In3.Cu", 4), ("In4.Cu", 5), ("B.Cu", 6),
+          ("F.Mask", 7), ("B.Mask", 8), ("F.Notes", 9), ("B.Notes", 10)]
+USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 11)}  # User.1 = 39, User.2 = 41, ... (KiCad 9+ layer ids)
+LID = {"F.Cu": 0, "B.Cu": 2, "In1.Cu": 4, "In2.Cu": 6, "In3.Cu": 8, "In4.Cu": 10, "F.Mask": 1, "B.Mask": 3,
+       "F.SilkS": 5, "B.SilkS": 7, "Edge.Cuts": 25, "B.CrtYd": 29, "F.CrtYd": 31, "B.Fab": 33, "F.Fab": 35}
+RENDER = ["vias", "footprint_text", "footprint_anchors", "ratsnest", "footprints_front", "footprints_back",
+          "footprint_values", "footprint_references", "tracks", "drc_errors", "drawing_sheet", "bitmaps", "pads",
+          "zones", "drc_warnings", "drc_exclusions", "locked_item_shadows", "conflict_shadows", "shapes",
+          "board_outline_area", "ly_points"]  # KiCad 10's names (as in its .kicad_prl visible_items)
+NS = uuid.UUID("6f1c2a55-4b0e-4f7e-9a51-3f0d2c7e8a10")  # our images' ids: uuid5(NS, layer) -> replaced on re-runs
+MARGIN = 15  # board units around the outline
+
+
+def render(b: fa.Board, layer: str, box, res: float) -> np.ndarray:
+    """The photo of `layer` resampled onto the board grid (pixel centres at box[0] + (i + 0.5) / res)."""
+    x0, y0, x1, y1 = box
+    W, H = int(round((x1 - x0) * res)), int(round((y1 - y0) * res))
+    b.use_layer(layer)
+    img = b.photo(layer)
+    k = b.px_per_unit / res  # photo px per output px: smooth before sampling (no aliasing of the grinding marks)
+    if k > 1.5:
+        img = cv2.GaussianBlur(img, (0, 0), 0.45 * k)
+    out = np.zeros((H, W, 3), np.uint8)
+    xs = x0 + (np.arange(W) + 0.5) / res
+    for r0 in range(0, H, 128):
+        rows = np.arange(r0, min(H, r0 + 128))
+        ys = y0 + (rows + 0.5) / res
+        gx, gy = np.meshgrid(xs, ys)
+        p = b.to_px(np.stack([gx.ravel(), gy.ravel()], 1))
+        mx = p[:, 0].reshape(gx.shape).astype(np.float32)
+        my = p[:, 1].reshape(gx.shape).astype(np.float32)
+        out[rows] = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    return out
+
+
+def image_block(jpg: bytes, layer_name: str, centre_mm, scale: float, uid: str) -> str:
+    b64 = base64.b64encode(jpg).decode()
+    lines = "\n".join(f'\t\t\t"{b64[i:i + 76]}"' for i in range(0, len(b64), 76))
+    return (f'\t(image\n\t\t(at {centre_mm[0]:.6f} {centre_mm[1]:.6f})\n\t\t(layer "{layer_name}")\n'
+            f'\t\t(scale {scale:.9f})\n\t\t(locked yes)\n\t\t(uuid "{uid}")\n\t\t(data\n{lines}\n\t\t)\n\t)\n')
+
+
+def drop_blocks(text: str, uids) -> str:
+    """Remove top-level (image ...) blocks carrying one of our ids (a re-run replaces them)."""
+    for uid in uids:
+        k = text.find(f'(uuid "{uid}")')
+        if k < 0:
+            continue
+        s = text.rfind("\t(image", 0, k)
+        depth, i = 0, s + 1
+        while True:
+            c = text[i]
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        e = text.find("\n", i) + 1
+        text = text[:s] + text[e:]
+    return text
+
+
+def set_user_layers(text: str, names: dict) -> str:
+    """The board's (layers ...) table: User.n lines with the photo names (added where missing)."""
+    m = re.search(r"\n\t\(layers\n(.*?)\n\t\)\n", text, re.S)
+    lines = m.group(1).split("\n")
+    keep = [l for l in lines if not re.match(r'\s*\((\d+) "User\.(\d+)"', l)]
+    users = {}
+    for l in lines:
+        u = re.match(r'\s*\((\d+) "User\.(\d+)"', l)
+        if u:
+            users[int(u.group(2))] = l
+    for n, name in names.items():
+        users[n] = f'\t\t({USER_ID[n]} "User.{n}" user "{name}")'
+    new = keep + [users[n] for n in sorted(users)]
+    return text[:m.start(1)] + "\n".join(new) + text[m.end(1):]
+
+
+def presets(have):
+    def p(name, layers, active):
+        return {"name": name, "activeLayer": LID.get(active, active), "flipBoard": False,
+                "layers": [LID[l] if isinstance(l, str) else l for l in layers], "renderLayers": RENDER}
+    out = []
+    side = {"F.Mask": ["F.Mask", "F.SilkS"], "B.Mask": ["B.Mask", "B.SilkS"], "F.Notes": ["F.Cu", "F.SilkS"],
+            "B.Notes": ["B.Cu", "B.SilkS"]}
+    for layer, n in PHOTOS:
+        if layer not in have:
+            continue
+        lays = side.get(layer, [layer])
+        out.append(p(f"Photo {layer}", lays + [USER_ID[n], "Edge.Cuts"], lays[0]))
+    out.append(p("Board, no photos", ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu", "F.Mask", "B.Mask",
+                                      "F.SilkS", "B.SilkS", "Edge.Cuts", "F.CrtYd", "B.CrtYd", "F.Fab", "B.Fab"], "F.Cu"))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("board")
+    ap.add_argument("--res", type=float, default=3.0)
+    ap.add_argument("--work", metavar="NAME")
+    a = ap.parse_args()
+    b = fa.Board(a.board)
+    out_dir = fa.work_dir(a.board, a.work) if a.work else fa.ROOT / "out" / a.board
+    pcb = out_dir / f"{a.board}.kicad_pcb"
+    pro = out_dir / f"{a.board}.kicad_pro"
+    if not pcb.exists():
+        fa.die(f"no built board {pcb}: run draw.py first")
+    bd = fa.load_yaml(b.dir / "decisions" / "board.yaml") or {}
+    org = [b.length(v) for v in bd.get("kicad_origin", [0, 0])]
+    pts = []
+    for e in fa.load_yaml(b.dir / "decisions" / "outline.yaml") or []:
+        pts += [list(map(b.length, q)) for q in e.get("pts", []) if isinstance(q, (list, tuple))]
+        if "c" in e and "r" in e:
+            c, r = list(map(b.length, e["c"])), b.length(e["r"])
+            pts += [[c[0] - r, c[1] - r], [c[0] + r, c[1] + r]]
+    P = np.array(pts)
+    box = (P[:, 0].min() - MARGIN, P[:, 1].min() - MARGIN, P[:, 0].max() + MARGIN, P[:, 1].max() + MARGIN)
+    cache = fa.work_dir(a.board) / "photos"
+    cache.mkdir(parents=True, exist_ok=True)
+    deps = [b.dir / "decisions" / "frame.yaml", b.dir / "inputs.yaml"]
+    mm = b.mm_per_unit
+    scale = (mm / a.res) / (25.4 / 300)  # KiCad sizes an image at 300 px per inch (no density in our JPEGs) x scale
+    centre = ((org[0] + (box[0] + box[2]) / 2) * mm, (org[1] + (box[1] + box[3]) / 2) * mm)
+    text = pcb.read_text(encoding="utf-8")
+    have, names, blocks, uids = [], {}, [], []
+    for layer, n in PHOTOS:
+        if layer not in b.layer_names():
+            continue
+        jp = cache / f"{layer}_r{a.res:g}.jpg"
+        src = [b.photo_path(layer)] + deps
+        if not jp.exists() or jp.stat().st_mtime < max(p.stat().st_mtime for p in src):
+            ok, buf = cv2.imencode(".jpg", render(b, layer, box, a.res), [cv2.IMWRITE_JPEG_QUALITY, 90])
+            jp.write_bytes(buf.tobytes())
+        uid = str(uuid.uuid5(NS, f"{a.board}/{layer}"))
+        uids.append(uid)
+        names[n] = f"Photo {layer}"
+        blocks.append(image_block(jp.read_bytes(), f"User.{n}", centre, scale, uid))
+        have.append(layer)
+    text = drop_blocks(text, uids)
+    text = set_user_layers(text, names)
+    t = text.rstrip()
+    if not t.endswith(")"):
+        fa.die("unexpected end of the board file")
+    text = t[:-1] + "".join(blocks) + ")\n"
+    tmp = pcb.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(pcb)
+    if pro.exists():
+        proj = json.loads(pro.read_text(encoding="utf-8"))
+        proj.setdefault("meta", {})["version"] = 3  # KiCad 9+ layer ids and named render layers in the presets
+        proj.setdefault("board", {})["layer_presets"] = presets(have)
+        pro.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+    size = sum(len(x) for x in blocks) / 1e6
+    print(f"photos: {len(have)} layer photos placed on User.1-{len(have)} ({a.res:g} px/{b.units}, "
+          f"box {box[0]:g}..{box[2]:g} x {box[1]:g}..{box[3]:g} {b.units}, {size:.1f} MB in the board); "
+          f"{len(have) + 1} layer presets")
+
+
+if __name__ == "__main__":
+    main()
