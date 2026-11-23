@@ -352,6 +352,24 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   the photo lands have rounded corners (relevant for the 5 DRC clearance errors in step 8).
 - Open for F.Cu: the BGA dogbone necks (~7 mil long) read 3.4-4.2 raw (narrow ones) and 8.5-8.7 (wide ones).
 
+### Step 5 pilot results: In3.Cu (2026-11-23)
+
+- Drafter `t3`: `A/decisions/tracks/In3.Cu/all.yaml`, 16 traces T3001-T3016 (reading groups g07-g22), all thin
+  (`w: 3`; raw 2.3-4.5), every segment exactly 0 / 45 / 90 degrees, centrelines from measured cuts. Six ends sit
+  inside the via land off its centre (1.3-5.9 mil, as on the photo). Left for zones: pours P1 / P3-P7 (g01-g06),
+  islands at VU006, VU045, VU059, VU073, VL030, VL042, the VU081 piece and the right-edge pour finger (x ~621-628).
+- Review 1 (`A/reviews/step5_In3_review1.md`, agent `r3`, photos and drawing only; 593 cuts over all 129
+  segments): no missing or extra trace, every width class right, 2 wrong, 2 doubtful. Adopted: **W1** (T3008 gets a
+  last 45-degree segment to VU037's centre, inside the land: KiCad joins an inner-layer end only where it touches
+  the via hole). Not adopted: **W2** (J3_8 run at y 603: the east 25 mil read 0.5-0.9 south; zoom-only, the
+  same photo slope as the other bottom-edge runs, the run is on VL043's centre), D1 / D2 (photo band / via
+  alignment, as the reviewer suggested). The photo band at y ~447-470 (centres shift <= 0.7 mil) is not corrected.
+- Build fixes found by the pilot: mm -> nm rounding (3 mil had become 76199 nm); vias have inner-layer pads only
+  where something joins them (`board.yaml via_unconnected_layers: remove_except_start_end`, as on the photos).
+  Tools: `measure.py cut`; DRAFTING.md lessons (ends, `--len 10`, `--mark`, 0.1 mil, <= 0.2 mil clearance shifts).
+- Result: `trackcheck` In3 16 of 16 traced groups joined, 0 extra joins, 0 loose; DRC 6 clearance errors (the 5
+  known tight spots + T3007 SPIFI_MOSI vs VU028 4.95 mil, photo gap ~4.7: faithful, for step 8), 0 dangling tracks.
+
 ## Status
 
 | Step | State |
@@ -360,7 +378,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 | 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (A/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
 | 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (A/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
-| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); In3 pilot running |
+| 5. Routing, layer by layer, area by area | method chosen by the user (width classes, exact 0/45/90, In3 pilot, plain traces only); tools ready; 5a width survey done (classes 3 / 8.5 mil); **In3 done** (pilot, reviewed); F.Cu next |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -419,4 +437,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (step 5, 2026-11-22):** the user chose the step 5 method ("Step 5 method": width classes, exact 0/45/90 corners, In3 pilot then layer by layer, only plain traces as tracks). Tools ready (`draw.py --work`, `trackcheck.py`). Step 5a done (width classes 3 / 8.5 mil, layer offsets; DRAFTING.md). Running: In3 pilot drafter `t3` (`A/decisions/tracks/In3.Cu/all.yaml`, prefix T3) -> orchestrator checks -> independent reviewer -> adopt -> report to the user -> F.Cu.
+**Resume here (step 5, 2026-11-23):** step 5a (width classes) and the In3 pilot are done and reviewed ("Step 5 pilot results"). Next: report the pilot to the user, then F.Cu: drafters per area with explicit reading-group lists, private builds, then a reviewer per area.
