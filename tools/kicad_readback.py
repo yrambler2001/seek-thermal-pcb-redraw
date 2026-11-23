@@ -4,6 +4,7 @@ board (KiCad 10's standalone Python cannot LoadBoard() a board that contains tex
 GUI program object), so the readback is of the very BOARD object that was written to the .kicad_pcb.
 """
 import json
+import os
 import math
 
 import pcbnew as p
@@ -135,5 +136,8 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             for poly in polys(ps):
                 items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True})
 
-    json.dump({"units_per_mm": 1 / mpu, "items": items}, open(out_path, "w", encoding="utf-8"))
+    tmp = out_path + ".tmp"  # written whole, then renamed: tools reading it meanwhile never see half a file
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"units_per_mm": 1 / mpu, "items": items}, fh)
+    os.replace(tmp, out_path)
     return len(items)

@@ -477,7 +477,9 @@ def fills_into_readback(pcb, idmap_path, rb_path, org_mm, mpu):
         if it["kind"] == "zone" and not it.get("rule_area"):
             it["filled"] = fills.get((it["id"], it["layer"]), [])
             n += len(it["filled"])
-    Path(rb_path).write_text(json.dumps(rb), encoding="utf-8")
+    tmp = Path(str(rb_path) + ".tmp")  # whole file, then rename (other agents may be reading it)
+    tmp.write_text(json.dumps(rb), encoding="utf-8")
+    tmp.replace(rb_path)
     return n
 
 
