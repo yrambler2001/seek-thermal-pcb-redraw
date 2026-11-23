@@ -684,6 +684,24 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   note): the designators touching the U2 outline, C13's "3" in C13.1's opening (the fab clips silk at openings).
 - Then DRC at zero (checkpoint C6) and the user's own review in KiCad.
 
+### Step 8 results so far: rules and accepted findings (orchestrator, 2026-11-23)
+
+- **Silk text rule** (`board.yaml rules`): `min_text_height: 14` (the smallest decided height, top designators),
+  `min_text_thick: 3.45` (board text line 3): the 51 text-height warnings are gone. Fab note: silk strokes
+  3.45-4.25 mil (0.088-0.108 mm).
+- **Silk overlaps as printed** (`rules.yaml`, `severity: ignore` for exactly these pairs; checked on the bare F.Mask
+  photo, ink continuous): U2's designator vs its outline corner; L5 / C22 / C9 / C10 / J1 designators vs the
+  outline's right side; L7's designator vs the blob above it; C13's "3" in C13.1's opening.
+- **VL010 / VL011** (`exclusions.yaml`, KiCad DRC exclusions): through vias joined on F.Cu only (both netlist
+  readings: isolated on every other layer), as on the original; KiCad's via_dangling warning excluded with a note.
+- **Rules no longer provisional**: `edge_clearance: 15` (drawn copper >= 15.8 from the outline), `hole_to_hole: 15`
+  (closest drills 15.3 apart edge to edge).
+- **Zone minimum widths stay 2 (planes) / 2.5 (four pours)**: a test fill with 3 everywhere changes no connection
+  but removes the original's ~3-mil necks (ZF05 -21 % area, Z3N05 -8 %; planes -30..-65 mil^2). The necks read
+  2.4-3.4 on the photos, the board's 3-mil feature size.
+- Tools: `rules.yaml` takes `severity` and silk / mask layers; new decision kind `exclusions.yaml`; `draw.py --drc`
+  lists excluded findings apart. Self-test extended (readback 0 differences).
+
 ## Status
 
 | Step | State |

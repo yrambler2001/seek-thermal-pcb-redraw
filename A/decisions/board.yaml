@@ -16,10 +16,10 @@ rules:
   min_via_dia: 16            # vias measured: ring 16.5 (F.Cu ~16.0, B.Cu ~17.0), step 4a
   min_hole: 6                # vias measured: finished hole 6.3 (drilled 8.5-8.8), step 4a; was 8 (hypothesis)
   min_annular: 4
-  edge_clearance: 10         # PROVISIONAL, decided in step 2 from the copper pull-back
-  hole_to_hole: 8            # PROVISIONAL
+  edge_clearance: 15         # step 8 (orchestrator): the drawn copper keeps >= 15.8 from the outline (DRC test at 1 mm: ZB05 top 15.8, In2 corner 16.1, the J3 lands 16.9; pour pull-backs 14-22 measured in step 6a, drawn parallel); was 10 (provisional, step 2)
+  hole_to_hole: 15           # step 8 (orchestrator): the closest drills are 15.3 apart edge to edge (J3_16 / J3_14 vias; then 15.6, 16.1 at J3_21; DRC test at 1 mm); was 8 (provisional)
   hole_clearance: 5
   min_text_height: 14         # step 8 (user's choice: the board's silk text rule at the original's sizes): the smallest decided text height (top designators [14, 14]; bottom 17, board text 16); KiCad's default 0.8 mm
   min_text_thick: 3.45        # step 8: the thinnest decided stroke (board text line 3); KiCad's default 0.08 mm. Fab note: silk strokes 3.45-4.25 mil (0.088-0.108 mm) are below some fabs' 0.1-0.15 mm minimum
 netclass_default: {clearance: 5, track: 3, via_dia: 16.5, via_drill: 6.3}   # via = the board's one via type (step 4a); track = thin class (step 5a)
-note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others provisional until measured."
+note: "thickness, clearance, teardrops: user decisions (2026-11-21/22). Others measured (steps 4a, 5a, 8)."
