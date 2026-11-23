@@ -1,5 +1,69 @@
 # Step 8: smooth zone corners (drafter zc, 2026-11-23)
 
+## Final: symmetric outlines (user and orchestrator, 2026-11-23; replaces the per-corner arcs further down)
+
+The user wants every board-edge outline symmetric, with one radius on all four corners. Model (orchestrator): the
+original designer drew each pour / plane as the board outline shrunk evenly by one edge distance d, so its sides lie
+at d from the board edge and its corners are arcs concentric with the board's corners ((80, 80), (565, 80),
+(565, 645), (80, 645); board r 80), r = 80 - d, tangent to the sides by construction. The per-side differences and
+the varied corner radii measured in steps 6 and 8 come from the photo's distortion near the board edges.
+
+**Edge distance per layer.** Each layer's mean is over all its board-edge measurements with equal weight: the four
+side pull-backs from the step 6 notes (edgeline, several segments per side, reading offset applied) and the corner
+pull-backs from my corner rays (`measure.py edges` along 19 rays per corner from the board corner centre, d = 80 - the
+mean ray distance; rays that hit traces, chips or slot ends left out as listed in the corner section below).
+
+| layer | top | left | right | bottom | sides mean | corners (TL / TR / BR / BL) | layer mean | d used | r = 80 - d | largest measured difference from d | largest zonecheck spot along the edge (thickness) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| F.Cu | 15.26 | 17.01 | 17.54 | 18.19 | 17.00 | 17.18 / 16.86 / 16.82 / no pour | 16.98 | **17.08** | **62.92** | top -1.82 | MISSING 3.0 along the top; EXTRA 3.6 along the bottom (x 171-372), 2.5 at ZF07 (the photo's edge there is at 19.2) |
+| B.Cu | 15.82 | 17.57 | 17.80 | 17.16 | 17.09 | 17.03 / 17.33 / 17.23 / 18.74 | 17.34 | **17.08** | **62.92** | BL corner +1.66 | MISSING 3.2 along the top; EXTRA 4.3 at the left edge at y 549-565 (near TP7, where step 6 found the edge irregular), 2.5 in the BL corner |
+| In2 | 14.65 | 16.69 | 16.37 | 17.73 | 16.36 | 16.27 / 18.00 / 15.77 / 18.44 | 16.74 | **17.08** | **62.92** | top -2.43 | MISSING 4.0 along the top (x 490-563); EXTRA 4.2 in the TR corner (the photo corner is flatter), 3.5 along the bottom |
+| In3 | 15.43 | 18.04 | 16.97 | 18.16 | 17.15 | 17.62 / no pour / 15.77 / 19.00 | 17.28 | **17.08** | **62.92** | BL corner +1.92 | EXTRA 5.0 on the ragged left edge (was 4.0-4.2 there), 5.1 in the BL corner, 4.5 along the bottom; MISSING 2.5 along the top |
+| In1 | 18.72 | 20.75 | 21.05 | 22.05 | 20.64 | 18.55 / 18.50 / 20.90 / 22.30 | 20.35 | **20.40** | **59.60** | TR corner -1.90, BL corner +1.90 | EXTRA 4.3 along the bottom (photo 20.7-22.9 there), MISSING 3.0 along the top |
+| In4 | 18.56 | 20.42 | 20.91 | 21.52 | 20.35 | 19.71 / 18.97 / 20.70 / 22.73 | 20.44 | **20.40** | **59.60** | BL corner +2.33 | EXTRA 4.6 in the BR corner (chipped copper), 3.7 along the bottom / BL; MISSING 3.0 along the top |
+
+(In3's bottom is the mean of its two pours, 19.91 / 16.41 corrected, as step 6 drew it.)
+
+**One d for each layer group.** The four pour layers' means (16.98 / 17.34 / 16.74 / 17.28) agree within 0.6, and
+the two planes' (20.35 / 20.44) within 0.1, so each group gets one design value: pours **d 17.08** (the mean of the
+four layer means), planes **d 20.40** (the mean of the two). Both stay above the board's 15-mil edge clearance rule.
+The pours' 17.08 is 0.6 off In2's own mean (the largest layer difference) and 0.3 off B.Cu's; In2's top edge is the
+one most distorted on the photo (14.65 there against 17.73 at the bottom). For information: the side means alone
+give 16.90 / 20.50, 0.18 / 0.1 from the values used.
+
+**What changed (17 zones in 6 files).** Every side that follows the board edge now lies on x = d, x = 645 - d,
+y = d or y = 725 - d. Every board corner the outline follows is `{arc: [corner centre, 80 - d, ...]}` over its
+quadrant, and a corner that only part of a zone covers (the outline leaves the edge mid-corner) uses the same
+circle: ZB01 BL (from the free edge y 690.1, now 134.21-180 deg), ZB03 / ZB04 BR (to / from the free tips y 688.4
+and x 603: 0-43.61 / 52.85-90 deg), Z2N01 BR (from the J3_1 line y 657.2: 11.18-90 deg). Zones on one layer share
+one edge line and one corner circle (ZB03 / ZB04; ZP02 / ZP03 / ZP04: the slot ends now meet x 624.6 and x 20.4).
+Inner edges, splits, slots, necks and holes are unchanged. Where an outline leaves the edge, only its meeting
+point moved onto the new edge line: along the inner edge when that edge is slanted. Those points are
+ZB01 [345, 15.82] -> [343.968, 17.08], ZB05 [510, 15.82] -> [510.962, 17.08] / [627.2, 99.5] -> [627.92, 99.18] /
+[627.2, 191.5] -> [627.92, 191.654], ZF02 [627.46, 95.9] -> [627.92, 96.086], ZF07 [19.2, 590.5] -> [17.08, 588.986],
+ZX02 [17.01, 392.93] -> [17.08, 393.0] / [17.01, 357.39] -> [17.08, 357.32] and Z2N01 [16.69, 563.4] -> [17.08, 562.856].
+One point was added: ZP04 [20.4, 640.04], where the y 637 slot's lower edge meets the left side. Changed zones:
+ZF01 ZF02 ZF06 ZF07 (F.Cu), ZX02 (F.Cu), ZB01 ZB03 ZB04 ZB05 (B.Cu), Z2N01 (In2), Z3N01 Z3N02 Z3N04 (In3),
+ZP01 (In1), ZP02 ZP03 ZP04 (In4). Each note ends with `step 8 (user: symmetric outline): ...`.
+
+**Checks (private build `zc`).**
+- `draw.py A --work zc --drc`: no PROBLEM line, readback 0 differences, DRC 0 violations, 0 unconnected (2 excluded:
+  VL010 / VL011 as decided); 58 fill pieces, as before.
+- `trackcheck`: F.Cu 111, In1 1, In2 19, In3 22, In4 3, B.Cu 68 groups joined, 0 open, 0 extra joins, 0 loose.
+  **No connection changed.**
+- `view.py --work zc` at all 22 board corners (zoom 6, 100-mil crops): every outline is smooth and concentric with
+  the board corner.
+- `zonecheck` over each whole layer, compared with the shared build (step 6 sides), in the band along the board
+  edge: the new spots are the expected ones from the photo distortion. Pours: MISSING along the top 1.5-3 (up to
+  4.0 on In2's top right) where the drawn top moved in by 1.3-2.4. Planes: EXTRA along the bottom 1.5-4.3 where the
+  photo's bottom lies 0.3-2.5 further in. The few spots above 3 mil are at places already known as irregular: In3's
+  ragged left edge and BL corner, In4's chipped BR corner, B.Cu's left edge near TP7, the flat In2 TR corner, and
+  ZF07, whose photo edge is at 19.2.
+
+---
+
+## Earlier in step 8: tangent corner arcs (superseded by the symmetric outlines above)
+
 The user saw in KiCad that the pour / plane outlines are not smooth at the board's rounded corners: where a corner
 arc ends, the straight side starts with a visible step or kink. Cause: step 6 drew each side at its own measured
 pull-back, but each corner arc was centred on the board outline's corner centre (concentric), so the arc could not
