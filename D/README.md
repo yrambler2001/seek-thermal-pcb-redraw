@@ -127,6 +127,13 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
   B.Cu photo and re-placed after step 4a's registration (as on A).
 - P1 pads named after the plug's pins `A1`..`A12` / `B1`..`B12` (user), shell pads `S1`..`S4`.
 - 3c one independent reviewer per side (photos + drawing only); the orchestrator re-measures each finding.
+- User's answers during step 3 (2026-11-23): **J1 is the same as board A's J1** (the 2 x 5 programming pads;
+  numbered as A's: pairs across the rows, 1 = the squarer top-left pad, 2 top-right, 3 row-2 left ... 10
+  bottom-right: the draft already numbers it so); **C4 = the right-hand, C13 = the left-hand cap** of the pair
+  below U2 (as drafted); **U3: pin A1 (pin 1) at the bottom-left** in top view (as drafted from the wiring); **U6's
+  ball lands on the user's spec, 0.5 x 0.4 mm** (19.69 x 15.75 mil; the photo gave 20.1 x 16.3 on the
+  unregistered B.Cu). Orchestrator: J3 (no polarity) numbered with board A's J3 convention; U1's thermal-pad gaps
+  (4.7-5.3 mil, as the original) become a DRC exception in step 8.
 
 ## Status
 
@@ -134,7 +141,7 @@ with the orchestrator's decisions), `D/decisions/outline.yaml` (26 elements), `D
 |---|---|
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
-| 3. Parts placed on their pads | in progress (2026-11-23): method agreed (user: drafters by side, then one independent reviewer per side; P1 pads A1..A12 / B1..B12); drafters p3t (top) and p3b (bottom) running |
+| 3. Parts placed on their pads | in progress (2026-11-23): method agreed (user: drafters by side, then one independent reviewer per side; P1 pads A1..A12 / B1..B12); drafts done (p3t top 27 parts, p3b bottom 27 parts); reviews r3t / r3b running |
 | 4. Netlist (two independent readings) | |
 | 5. Routing | |
 | 6. Zones | |
