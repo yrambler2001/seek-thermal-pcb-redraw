@@ -6,17 +6,19 @@ note: >-
   Lands on F.Cu (full-width profiles beside / through the in-pad via holes, + pads tool for shape): ovals
   17.4-19.2 x 25.4-26.5 (fill ~0.81 incl. the hole -> stadium), pin 1 19.6 x 26.5 with corner r ~4 (zoom).
   Each land holds a via (separate, vias step). Columns 545.0 / 595.1, rows 387.1 .. 586.6 (pitch 49.9).
+  step 8 (the user, 2026-11-23: J1's contacts golden): no solder paste on the 10 lands (layers F.Cu + F.Mask):
+  they are programming / test contacts, not soldered; KiCad's 3D view then shows them in the copper finish (gold).
 pads:
-  - {num: 1, shape: roundrect, at: [-25, -100], size: [18.4, 26.5], r: 6, note: "corner radius ~6 (step-3 review 6-7; zoom: rounder than 4); step 8a (la): width 19.5 -> 18.4. F.Cu, measure.py edges across the straight sides at thr 158: right edge 554.78 / 554.81 / 554.76 / 554.55 / 554.58 / 554.45 / 554.34 / 554.40 (y 379.9-393.9) -> 554.57 (drawn 554.80), left edge 536.12 / 536.20 / 536.00 / 536.20 / 536.34 / 536.36 away from the trace (y 379.9-381.4, 392.9-393.9; 535.0-535.4 where the trace's flare joins at y 382-391) -> 536.16 (drawn 535.30): width 18.41, centre 545.37 (drawn 545.05, kept). The oval lands read 18.22-18.89 wide (mean 18.57, drawn 18.5) the same way, so pin 1 has the ovals' width; height as drawn (top 373.78 / bottom 400.36 vs 373.65 / 400.15). F.Mask (supporting): its opening has the ovals' width (step 7a survey: 22.16 vs 21.97-22.89)."}
-  - {num: 2, shape: oval, at: [25, -100], size: [18.5, 26]}
-  - {num: 3, shape: oval, at: [-25, -50], size: [18.5, 26]}
-  - {num: 4, shape: oval, at: [25, -50], size: [18.5, 26]}
-  - {num: 5, shape: oval, at: [-25, 0], size: [18.5, 26]}
-  - {num: 6, shape: oval, at: [25, 0], size: [18.5, 26]}
-  - {num: 7, shape: oval, at: [-25, 50], size: [18.5, 26]}
-  - {num: 8, shape: oval, at: [25, 50], size: [18.5, 26]}
-  - {num: 9, shape: oval, at: [-25, 100], size: [18.5, 26]}
-  - {num: 10, shape: oval, at: [25, 100], size: [18.5, 26]}
+  - {num: 1, shape: roundrect, at: [-25, -100], size: [18.4, 26.5], layers: [F.Cu, F.Mask], r: 6, note: "corner radius ~6 (step-3 review 6-7; zoom: rounder than 4); step 8a (la): width 19.5 -> 18.4. F.Cu, measure.py edges across the straight sides at thr 158: right edge 554.78 / 554.81 / 554.76 / 554.55 / 554.58 / 554.45 / 554.34 / 554.40 (y 379.9-393.9) -> 554.57 (drawn 554.80), left edge 536.12 / 536.20 / 536.00 / 536.20 / 536.34 / 536.36 away from the trace (y 379.9-381.4, 392.9-393.9; 535.0-535.4 where the trace's flare joins at y 382-391) -> 536.16 (drawn 535.30): width 18.41, centre 545.37 (drawn 545.05, kept). The oval lands read 18.22-18.89 wide (mean 18.57, drawn 18.5) the same way, so pin 1 has the ovals' width; height as drawn (top 373.78 / bottom 400.36 vs 373.65 / 400.15). F.Mask (supporting): its opening has the ovals' width (step 7a survey: 22.16 vs 21.97-22.89)."}
+  - {num: 2, shape: oval, at: [25, -100], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 3, shape: oval, at: [-25, -50], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 4, shape: oval, at: [25, -50], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 5, shape: oval, at: [-25, 0], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 6, shape: oval, at: [25, 0], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 7, shape: oval, at: [-25, 50], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 8, shape: oval, at: [25, 50], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 9, shape: oval, at: [-25, 100], size: [18.5, 26], layers: [F.Cu, F.Mask]}
+  - {num: 10, shape: oval, at: [25, 100], size: [18.5, 26], layers: [F.Cu, F.Mask]}
 graphics:
   - {layer: F.CrtYd, kind: rect, pts: [[-37, -116], [37, 116]], w: 2}
   - {layer: F.Fab, kind: rect, pts: [[-35, -114], [35, 114]], w: 2}
