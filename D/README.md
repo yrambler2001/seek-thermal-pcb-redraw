@@ -313,6 +313,37 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 - Result (shared build): readback 0 differences; trackcheck In2 16 joined, In3 15, 0 extra joins, 1 loose (T2018,
   expected); DRC 25 inner clearance pairs at 4.05-4.95 drawn = the original's tight spacing (photo 3.7-5.1 design), for
   step 8; no via-size errors.
+
+### Step 5 batch 2 results: F.Cu (2026-11-24)
+
+- Five area drafters in parallel (reports `D/reviews/step5_F.Cu_<area>_draft_<id>.md`), each owning an explicit list of
+  reading groups plus the plain-trace parts of the g01 pour in its area: `D/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 37
+  entries), `bga_e.yaml` (fbe, 42), `ne.yaml` (fne, 21), `mid.yaml` (fm, 16), `s.yaml` (fs, 19). Dogbones and land-to-via
+  links are one segment centre to centre (off 45 where the via is not on a 45-degree line from the ball; the neck axis
+  lies on it). Own width: U2's two VDD links E5-E4 / E4-F4 5.2. Island links (C8.2-VU011 etc., J1's lands to their vias,
+  C22.1 / C9.1 / C10.1) and the GND cap links (C8.1 / C6.1 / C26.1 / C27.1 / C20.1 to their vias) are solid 10-16 raw:
+  wide tracks, so no island zones are needed there.
+- Five independent area reviews (`D/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~2900 cuts): no
+  missing or extra trace, every width class right, paths within +-0.5 except: adopted after re-measuring ne W1
+  (TFN003's tail into L5.8 turns vertical at x 534.2), mid W1 (TFN004 steps 1.9 mil at (446, 434.7): real, its neighbour
+  does not step), bga_w W3 (TFW015's diagonal at VU005 ~1.1 SW); adopted bga_w W1 / W2 / W4 (three ends on round balls
+  met far off-centre overhung the photo copper by 0.4-1.7: end where the trace meets the ball + a centre stub;
+  DRAFTING.md "Ends" now says so) and bga_e O1 (VDD links one width 5.2). Not changed (at or below noise, or step 8 /
+  step 6 matters): listed under "Orchestrator's decisions" in each review.
+- **Outer rings cut back** (like the inner pads, smaller): VU008 ~1 mil flat facing P2_6 (photo gap 5.9 vs 4.46 drawn),
+  VL068 ~0.6-0.7 facing VIN (5.55 vs 4.79), VL019 0.4-0.6 toward the XTAL traces; most rings read 0.3-0.6 small toward
+  a close track; some balls have bumps toward a trace (D10, E9, K10, E1: photo 3.0-3.7 vs 4.4-4.8 drawn). X1's lands have
+  rounded corners (r ~7; drawn square: XTAL2 vs X1.2 drawn 3.94, photo 6.67). All for step 8.
+- For step 6 (zones): the g01 pour with its thin pieces (strips 2.5-3.8 wide at x ~81.6, between the VDD islands, the
+  finger x ~99.4, the diagonal neck (575, 120)-(569, 136), the right-edge strip x 618-628, the line y 243.5 above VU055,
+  the strip between the L2 rows y ~493) and its relief spokes (listed in the reviews); g17 (GND area round U3.5 / VL041
+  with U3.4's bridge); g05 (U7.8's spoke into the VL057 area: its only link); the floating island x 222.8-258.2, y
+  771.8-882.9 (no pad or via); the GND chain of diamonds along x 388 (VL012), drawn for now as dead-end tracks TFE041 /
+  TFE042 (pour on the photo: decide in step 6).
+- Result (shared build): readback 0 differences; trackcheck F.Cu 105 groups joined, open g01 (pour) / g17 (area), g05
+  not drawn (area), 0 extra joins, 0 loose; In2 / In3 unchanged. DRC: 55 F.Cu track clearance pairs drawn 3.94-4.95, the
+  original's tight spacing (reviewers measured each: photo gaps 2.8-6.7, smaller where balls / lands read larger,
+  larger where rings read small), for step 8; track_dangling 3 (T2018 until the zones, TFE041 / TFE042 dead ends).
 - **For the zones step:** the 20 pad zones (d 18.2, clearance = the photo gap; VU035's S side faces the GND pour, 4.9);
   In2 pours g01 / g18-g22 (incl. the x+y ~1052 strip; doubtful: the strip at y ~415.9 in VL005's island, the necks at x
   ~467, the pour only 4.5 from VU035's pad); In3 pours g16-g18 and a floating pour strip between J3_20 and J3_16 (r3 D2,
@@ -326,7 +357,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
-| 5. Routing | **in progress**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); next batch 2 F.Cu (5 areas), then batch 3 B.Cu (4 areas) |
+| 5. Routing | **in progress**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) drafted, reviewed, adopted; next batch 3 B.Cu (4 areas) |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -334,4 +365,4 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 
 ## Next steps
 
-**Resume here (board D step 5 batch 2 drafting, 2026-11-24):** the user OK'd batch 2; five F.Cu drafters run (fbw bga_w 26 groups, fbe bga_e 31 + VL012's stub, fne ne 20, fm mid 17, fs s 13; each also owns the plain-trace parts of the g01 pour in its area; split in the scratchpad maker `briefs/D_t_make.py` F_AREAS, `batch2`). Then: the shared rebuild, the area reviews, adopt, commit, check in. Batch 2 plan: F.Cu in 5 areas (drafters own explicit reading-group lists from `D/netlist/team1/F.Cu.yaml`, ~20-25 groups each, ownership = the area holding most of a group's pads / vias; briefs from the scratchpad maker `briefs/D_t_make.py` with the templates `D_t_template.md` / `D_rt_template.md`; F.Cu offset 0, noise 0.5), then the area reviews, then batch 3 B.Cu (4 areas) the same way. F.Cu has no trimmed via rings to expect (outer rings 15.82 everywhere), but the reviewers should still report lands / rings cut back beside tracks. Open items: step 4a / 4b lists above and "Step 5 batch 1 results" (for the zones step).
+**Resume here (board D step 5 batch 2 done, 2026-11-24):** check in with the user (method: a check-in after each batch), then batch 3: B.Cu in 4 areas the same way (drafters own explicit reading-group lists from `D/netlist/team1/B.Cu.yaml` (72 groups; pours g01 g02 g03 g20 g21) plus the plain-trace parts of the pours in their area; briefs from the scratchpad maker `briefs/D_t_make.py` (add `batch3` / `batch3r` like F_AREAS / F_REV; templates `D_t_template.md`, `D_rt_template_outer.md`; DRC lists from `D/drcbox.py` with B.Cu boxes); B.Cu offset 0, noise 0.5), then the area reviews, adopt, commit, check in; then step 6. Open items: step 4a / 4b lists above and "Step 5 batch 1 / batch 2 results" (for the zones step and step 8).

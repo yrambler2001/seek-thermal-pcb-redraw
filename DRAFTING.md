@@ -195,7 +195,10 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   followed for that last bit). But never shift a run longer than ~10 mil by more than ~0.5 mil to make it pass
   through a centre: keep the run on its measured axis and join the centre with a short stub inside the land
   (orchestrator, after the F.Cu reviews). Otherwise it ends inside the land on the trace's axis, at the axis point nearest
-  the centre. **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
+  the centre. On a **round land** (BGA ball, via ring) whose centre the axis passes far off (more than ~1/3 of its
+  radius), that point lies near the rim and the track's round end overhangs the land: end the run where it meets the
+  land (its flare on the photo) and join the centre with a short stub, at 0 / 45 / 90 degrees where possible
+  (orchestrator, board D F.Cu reviews). **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
   (the via has a pad there only because a track joins it): the end must lie within drill / 2 + w / 2 (= 4.6 mil
   for a thin track) of the via centre. If the axis passes farther off, add a short last segment, inside the
   land, to the via (name it). On F.Cu / B.Cu and SMD lands the end only has to lie inside the land.
