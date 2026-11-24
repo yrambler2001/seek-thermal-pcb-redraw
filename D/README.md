@@ -380,6 +380,35 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   ~467, the pour only 4.5 from VU035's pad); In3 pours g16-g18 and a floating pour strip between J3_20 and J3_16 (r3 D2,
   no via); VU045 is a bare barrel on In2.
 
+### Step 6 method (zones; user's choices 2026-11-24)
+
+- **Order (as recommended): survey, pilot, pours.** 6a: two surveyors measure D's own pour rules (outer F.Cu / B.Cu,
+  inner In1-In4: clearance per object type, anti-pads, reliefs, edge pull-back, narrowest necks, free edges, islands,
+  places one rule cannot reproduce; board A's values are not used) -> `D/reviews/step6a_pour_survey_{outer,inner}.md`;
+  the orchestrator decides `D/decisions/rules.yaml`. 6b: pilot on the In1 / In4 planes. It settles two build
+  questions new on D: the plane reliefs (a joined via has a copper disc d ~24 inside a relief ring to d ~40 with four
+  diagonal spokes ~7.8, step 5a; A's plane vias joined solid), and the pad zones' own clearance against the zone-only
+  pour rules. 6c: the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (the In2 / In3 drafters also
+  draw the 20 pad zones), then one independent reviewer per layer. A commit and a check-in after the pilot and after
+  the pours.
+- **Method as on A** (DRAFTING.md "Drafting zones"): outline + measured rules, joins as on the photo, report-only
+  `zonecheck.py`.
+- **Floating copper islands (user): no-net zones** outlined to the photo, kept although unconnected (island removal
+  off): F.Cu / B.Cu x 222-258 and x 333-356 (y ~770-884, between the P1 feeds), the In3 strip between the J3_20 /
+  J3_16 traces, and any further island the survey finds.
+- **Edge pull-back (user): one value per class** (pours, planes) on every side and corner, from the survey's means, as
+  A's final drawing; a clearly designed difference found by the survey goes to the user.
+- **The step-5 GND tracks (user, after crops `work/D/views/gnd_tracks/`): per the orchestrator's reading.** Pour-fill
+  strips (equal gaps on both sides, edges following the clearance cut-outs of other-net items) become zone fill and
+  their tracks are removed: TFE041 / TFE042 (F.Cu chain of diamonds along x 388: diamonds between four balls, necks
+  between two, every edge ~5.5 from the balls), TBW031, TBW032 (equal 7.7 gaps, width 6.6: no class), TBW033-TBW039.
+  TBW040 / TBW041 are thermal spokes (U4.6's N spoke; R1.1's S spoke, which lands on VL059): joins of those pads.
+  T2018 (In2: gaps 5.2 / 7.7, unequal: a trace) and TBM021 (its lower edge runs straight along bare laminate, not a
+  clearance) stay tracks. Where D's rule would drop a strip the photo has (a join breaking), the drafter keeps a track
+  there with a note; the reviewer checks every piece.
+- **Pad zones** (the user's step-5 choice): a round d 18.2 zone of the via's net on each trimmed inner pad's layer, its
+  own clearance = the photo's gap (in the via's note), so KiCad's fill trims it as the fab did.
+
 ## Status
 
 | Step | State |
@@ -389,11 +418,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | |
+| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; one pull-back per class; step-5 GND fill strips -> zones); 6a survey started |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 5 done, 2026-11-24):** check in with the user, then step 6 (zones) for D: discuss the method with the user first (board A's step 6 method in the top README / DRAFTING.md "Drafting zones"; D's specifics: In1 / In4 planes with reliefs (step 4a / 5a notes), the trimmed inner pads' pad zones (dia_layers vias, user's choice), the pours on F.Cu / In2 / In3 / B.Cu with the thin pieces and spokes listed in the step 5 results and reviews, the GND pieces drawn as tracks (keep or replace by zones), the floating islands). Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
+**Resume here (board D step 6, 2026-11-24):** "Step 6 method" above is agreed; 6a: two surveyors (outer `dzo`, inner `dzi`; briefs in the orchestrator's scratchpad `briefs/D_zs_{outer,inner}.md`) write `D/reviews/step6a_pour_survey_{outer,inner}.md`; then the orchestrator decides `D/decisions/rules.yaml`, then the 6b plane pilot. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
