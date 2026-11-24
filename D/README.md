@@ -258,6 +258,12 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   outer rings' 15.82, much more than a reading offset (A: ~0.5). They are drawn as a KiCad via padstack: outer 15.82,
   inner at the size step 5a measures (offset-corrected); a pad only on the inner layers where something joins the
   via (`via_unconnected_layers`, as on the photos). `draw.py` gets the via padstack field.
+- **Trimmed inner via pads (user's choice 2026-11-24, after crops of VL013 / VL016 on In3 and VU016 on In2):** the
+  original's inner pads are round 18.2 except beside a close track of another net, where they are cut back flat
+  (~1.5-1.7 mil, keeping a ~4-5 mil gap; the fab's CAM pad shaving, most likely). Drawn as: on that layer a smaller
+  round via pad (`dia_layers`, sized to the trimmed side, so the gap is the photo's), plus in step 6 a round d 18.2 zone
+  of the via's net with its own clearance = the photo's gap, so KiCad's fill trims it as the fab did. The batch-1
+  reviewers measure every trimmed side (edge distance and gap).
 - **Order: inner first, then F.Cu, then B.Cu** (no separate pilot: the method is proven on A). Batch 1: In2 + In3
   (one drafter each); batch 2: F.Cu in 5 areas; batch 3: B.Cu in 4 areas. Every area: a drafter (private build,
   `trackcheck.py` self-check), then one independent reviewer (photos and drawing only); the orchestrator re-measures
@@ -289,6 +295,29 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 - For step 8: the original runs tighter than 5 mil in many places (raw smallest F.Cu 3.36 trace-pad / 4.09 trace-trace,
   B.Cu 3.45 / 3.97, In2 4.05 / 4.15, In3 2.35 VL073's pad to the g12 wide trace, then 3.2).
 
+### Step 5 batch 1 results: In2.Cu and In3.Cu (2026-11-24)
+
+- Drafters t2 / t3 (reports `D/reviews/step5_In2.Cu_all_draft_t2.md`, `..._In3.Cu_all_draft_t3.md`):
+  `D/decisions/tracks/In2.Cu/all.yaml` 18 entries (16 trace groups; VBUS leg VL073-VL078 own width 5.2, the wide part
+  9.4; a GND trace T2018 at x ~566 inside the pour group, loose until the zones), `In3.Cu/all.yaml` 15 entries (15
+  groups; USB_GND_CONN VL075-VL074 wide 9.4).
+- Reviews r2 / r3 (`D/reviews/step5_In2.Cu_all_review1.md`, `..._In3.Cu_all_review1.md`, photos and drawing only; ~3100
+  cuts): no missing or extra trace, every width class right, paths within +-0.2 (median); adopted after re-measuring:
+  In3 W1 (T3002's last leg into VL001 at x 104.5, was 1.2-1.6 off). In2's four jogs (x 210 / 320-325 / VBUS 480) are real
+  copper, not stitching seams (neighbours do not step). The survey's "2.35 gap" at VL073 was a light speck: 7.8 design.
+- **Trimmed inner via pads** (found by the drafters' DRC: drawn gaps 2.7-3.4 vs photo 3.7-5.1): the user chose (after
+  crops) a smaller round pad on that layer + a pad zone in step 6. The reviewers measured every trimmed side: 20 vias
+  (In2 11, In3 9) get `dia_layers` 14.0-16.6 (2 x the smallest trimmed edge; edges and photo gaps in each via's note);
+  `board.yaml` min_via_dia 14.0. VL058 (In2, -0.75 to a bare barrel) and VL065 (In3, a 0.7 flat with no neighbour) stay
+  round.
+- Result (shared build): readback 0 differences; trackcheck In2 16 joined, In3 15, 0 extra joins, 1 loose (T2018,
+  expected); DRC 25 inner clearance pairs at 4.05-4.95 drawn = the original's tight spacing (photo 3.7-5.1 design), for
+  step 8; no via-size errors.
+- **For the zones step:** the 20 pad zones (d 18.2, clearance = the photo gap; VU035's S side faces the GND pour, 4.9);
+  In2 pours g01 / g18-g22 (incl. the x+y ~1052 strip; doubtful: the strip at y ~415.9 in VL005's island, the necks at x
+  ~467, the pour only 4.5 from VU035's pad); In3 pours g16-g18 and a floating pour strip between J3_20 and J3_16 (r3 D2,
+  no via); VU045 is a bare barrel on In2.
+
 ## Status
 
 | Step | State |
@@ -297,7 +326,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
-| 5. Routing | |
+| 5. Routing | **in progress**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); next batch 2 F.Cu (5 areas), then batch 3 B.Cu (4 areas) |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -305,4 +334,4 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 
 ## Next steps
 
-**Resume here (board D step 4 done, 2026-11-24; checkpoint C2 for D):** step 5, routing. Propose its method to the user and wait for the OK (user: each step discussed again for D). Board A's step 5 (top README) as the starting point: width survey and classes, a pilot layer, then layer by layer with drafters and area reviewers, `trackcheck.py` against the reading (`D/netlist/team1` = the final reading). Carry in: the inner via pads (d 18.6 / 19.0 vs the 15.82 ring) and `via_unconnected_layers`; the open items of step 4a / 4b above.
+**Resume here (board D step 5 batch 1 done, 2026-11-24):** check in with the user (method: a check-in after each batch), then batch 2: F.Cu in 5 areas (drafters own explicit reading-group lists from `D/netlist/team1/F.Cu.yaml`, ~20-25 groups each, ownership = the area holding most of a group's pads / vias; briefs from the scratchpad maker `briefs/D_t_make.py` with the templates `D_t_template.md` / `D_rt_template.md`; F.Cu offset 0, noise 0.5), then the area reviews, then batch 3 B.Cu (4 areas) the same way. F.Cu has no trimmed via rings to expect (outer rings 15.82 everywhere), but the reviewers should still report lands / rings cut back beside tracks. Open items: step 4a / 4b lists above and "Step 5 batch 1 results" (for the zones step).
