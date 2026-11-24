@@ -214,6 +214,40 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   P1's long-pad tips on B.Cu read 0.8-1.6 longer than the top's (step 8, with P1's edge clearance); the outline
   against B.Mask after B.Mask's registration (step 7; B.Cu's background is too grainy for edge cuts).
 
+### Step 4b results: the netlist (2026-11-24)
+
+- **Readings** (`D/netlist/`): team 1 and team 2 (five strictly visual readers each: F.Cu, In2, In3, B.Cu, planes
+  In1 + In4) agree on F.Cu and all four inner layers; **one difference on B.Cu**: which of VL033 / VL034 / VL036 joins
+  J3.8 / J3.6. A third visual reader (`team3/spots.yaml`, seeing neither team's files) and the orchestrator (zoom 11
+  crops) read VL033 -> J3.8, VL034 -> J3.6, VL036 only to J3.15: team 1 (team 2 had shifted the three vias by one).
+  The third reader also re-read every spot a reader had marked as doubtful (36 answers): all agree with both teams
+  (`D/reviews/step4_doubt_spots.md`). The user's In2 fact (D7-c023 not joined to GND) is what every In2 reader saw: a
+  clean 6-7 mil gap.
+- **Structure:** In1 one unbroken plane (GND: 39 vias through 4-spoke reliefs, none solid); In4 split into three
+  regions (VDD 15 vias, +2V8 5, VIN_LDO 2) by ~7.5-8 mil gaps; In2 / In3 signal layers with a GND pour, traces between
+  vias, small islands; no via-only net.
+- **Sense check** (`D/reviews/step4_netlist_sense_check.md`, datasheets only): **no reading error, no part mirrored
+  or rotated.** The USB path is right: plug D+ (A6) -> U7 pin 2 -> HSD2- (6) -> U3 3 -> 6 -> U2.E1 USB0_DP, D- the
+  same way to E2 USB0_DM (U7's own D+ / D- labels used crossed on both sides: harmless). **The step 3 worry was a
+  ball misnamed** (E3 is USB0_VBUS, on VBUS; USB0_DM is E2). U7: SEL on VBUS (HSD2 selected), /OE on GND, HSD1 open.
+  P1: VBUS on A4 / A9 / B4 / B9; the plug's GND contacts (A1 / A12 / B1 / B12) reach GND through ferrite FB2; CC (A5)
+  with R5 5.1k = Rd (a USB-C sink); SBU, VCONN, the SuperSpeed pairs and S1-S4 open. Odd but the original's design (no
+  change): U7's VCC / SEL on 5 V VBUS (above its 4.4 V recommended max, below 5.6 V abs max; no VBUS cap); VDD 2.28 V
+  and the USB0 analogue supply on 2.8 V (as A); 18 pF load caps on a 6 pF crystal (as A); C3 across J3_6 / J3_8 (as
+  A); boot straps need the OTP boot source (as A); spare balls F6 / F8 on VDD, F9 / H7 / C9 / G5 / K6 on GND (F6 / F8 /
+  F9 / H7 differ from A: a board-ID strap?); the plug shell not grounded. **Unlike A: J3.14 and U2.E8 (P2_10) are
+  unconnected** (orchestrator, photos: J3.14 cut off from the pour above it, U2.E8 a free land) and there is no
+  USB0_ID net.
+- **`D/decisions/nets.yaml`: 70 nets** (team 1's merged reading; pad sets checked equal to the sense check's table),
+  **65 with board A's names** (GND, VDD, +2V8, VBUS, VIN, VIN_LDO, USB0_*, XTAL1 / 2, SPIFI_*, JTAG, J3_n, ...), 5 new:
+  USB_DP_SW, USB_DM_SW (between U7 and U3), USB_CC, I2C0_SCL, I2C0_SDA (U6, the authentication chip). 39 pads join
+  nothing (P1's 14 bare fingers / end pads, J3.14, X1.2 / X1.4, U7.4 / U7.5, 20 U2 balls). Every via has its net in
+  `vias/*.yaml` (all 153 join a net).
+- DRC with nets (no tracks / zones yet): 326 unconnected and 153 dangling vias (expected), P1's 4 edge clearances,
+  and **40 clearance pairs below 5 mil** (2.1-4.9): via rings against BGA balls / lands and 4 via pairs (the original's
+  dense layout, as A's 5), U1's 3 thermal-pad gaps (4.7), and 3 at U5's lands at 2.1-2.2 where the photo shows 4.5-4.8
+  (team 3, B9): U5's land corners are probably rounded, as A's U5 (r 5.5, A's step 8a). All for step 8 (8a lands).
+
 ## Status
 
 | Step | State |
@@ -221,7 +255,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
-| 4. Netlist (two independent readings) | 4a **done** (2026-11-24): 153 vias, one type; copper photos registered (rms 0.3); bottom parts re-placed; review r4v: no change. 4b: readings running |
+| 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -230,4 +264,4 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 
 ## Next steps
 
-**Resume here (board D step 4a done, 2026-11-24):** step 4b, the readings: two teams x 5 visual readers (F.Cu, In2, In3, B.Cu, planes In1 + In4) into `D/netlist/team1/`, `team2/` (briefs from board A's, D's facts); then `netcheck.py D D/netlist/team1 D/netlist/team2`, a third reader + the orchestrator on every difference and doubt, the datasheet sense check, `nets.yaml` with A's net names where the signal is the same.
+**Resume here (board D step 4 done, 2026-11-24; checkpoint C2 for D):** step 5, routing. Propose its method to the user and wait for the OK (user: each step discussed again for D). Board A's step 5 (top README) as the starting point: width survey and classes, a pilot layer, then layer by layer with drafters and area reviewers, `trackcheck.py` against the reading (`D/netlist/team1` = the final reading). Carry in: the inner via pads (d 18.6 / 19.0 vs the 15.82 ring) and `via_unconnected_layers`; the open items of step 4a / 4b above.
