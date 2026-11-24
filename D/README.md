@@ -450,6 +450,31 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   goes into `rules.yaml` after the pour rules as `A.Name == '<zone id>'` (tested: 4.0 then applies; `A.NetName` works
   too, `A.Zone_Name` does not). The pour-to-pad-zone gap needs its own rule (zone-zone; for the In2 / In3 drafters).
 
+### Step 6b results: the plane pilot In1 / In4 (2026-11-24)
+
+- Drafter `dzp` (`D/reviews/step6_planes_draft_dzp.md`): `D/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD /
+  +2V8 / VIN_LDO, `min_width` 2.5), `joins/planes.yaml` (JP001-JP061: In1 39, In4 22 joined vias; all `spokes`, disc 23.5,
+  gap 8.45; 51 standard (4 diagonal spokes 7.35), exceptions as on the photo: VU038 / VU061 / VU073 / VU052 a spoke
+  missing, VU074 two spokes, VL007 three narrower spokes, VU057 / VU058 and VL059 / VL061 solid copper between the pair
+  (the last pair missed by the survey)). Edges traced per outline segment (the user's choice), each corner the copper's
+  own arc (In1 / In4 top-right r 56.9 / 60.5 about their own centres; In1's tongue dent its own ~4-deep arc; In4's right
+  tongue side no dent). In4 split: 21 straight pieces (0 / 45 / 90) + the 45-degree chamfer (legs 9.06), gap 7.93 raw
+  (n 119) -> 8.5 drawn. In1's left column reads +0.68 in x (local photo registration): applied to its left edge.
+- Independent review `rdp` (`D/reviews/step6_planes_review1.md`, photos and drawing only): **every via joined / isolated
+  as on the photo on both layers**; edges within ~0.5 except the findings. Adopted after re-measuring (the drafter
+  re-measured and applied each): W1 In4's left edge bends in (up to ~4 at y 228-366, a round r 77.75 into the chamfer:
+  traced), W2 In1's left edge top (y < 235) traced, W3 VU061's In1 relief, W4 the VL066 / VL070 neck (a zone hole on each
+  layer), W5 the split narrower left of the T (upper edge 679.1 for x 143.5-160.6), W6 In4's right edge below VL031 (two
+  steps). Not changed: D1-D4 (registration, scratches, VU074's SE spoke ~1.45 narrower).
+- Tools on the way: `disc` for via joins; zonecheck: D's reading offsets and outline end points snapped within 0.01 (D's
+  ends missed by ~0.001); the tongue-dent arcs got exact angles.
+- Result (shared build): readback 0 differences; trackcheck In1 1 / 1, In4 3 / 3 joined, 0 open / extra / loose; DRC 500
+  (clearance 467 as before, edge 4 = P1's end pads, track_dangling 16, via_dangling 54 -> 13), nothing on a zone; zonecheck
+  In4 rest <= 19 mil^2 (~1.5 thick), In1's largest blobs are the light band along the board edge inside the pull-back (the
+  review: photo effect, no copper texture).
+- For 6c: rules can also live in `D/decisions/rules/<file>.yaml`, loaded after `rules.yaml` in file-name order (later
+  rules win in KiCad): the In2 / In3 drafters own `rules/in2.yaml` / `rules/in3.yaml` for their pad zones.
+
 ## Status
 
 | Step | State |
@@ -459,11 +484,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot next |
+| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot drafted, reviewed, adopted; 6c pours next (check-in first) |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 6, 2026-11-24):** "Step 6 method" and "Step 6a results" above: rules decided (`D/decisions/rules.yaml`), outline tongue dent drawn, tools take `disc` / zone-name rules. 6b plane pilot: drafter `dzp` (brief in the orchestrator's scratchpad `briefs/D_zp.md`) writes `D/decisions/zones/planes.yaml` + `joins/planes.yaml`; then an independent reviewer, a commit and a check-in with the user; then 6c (F.Cu / B.Cu / In2 / In3 pours, one drafter per layer: islands as no-net zones, the track-like GND strips as tracks (6a results), the 20 pad zones with `A.Name` rules after the pour rules and a pour-to-pad-zone rule). The shared build is stale (outline dent): rebuild with KiCad closed before reviews use it. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
+**Resume here (board D step 6, 2026-11-24):** 6a (rules) and 6b (planes) done, see "Step 6a / 6b results". Next: check in with the user, then 6c: the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (zones/<layer>.yaml, joins/<layer>.yaml; pull-back per segment from the 6a surveys; pad reliefs 9.0 / 6.0 with the photo's spokes; islands as no-net zones; the track-like GND strips stay / become tracks and TBW040 / TBW041 become pad joins (6a results); the 20 pad zones with `A.Name` rules in rules/in2.yaml / rules/in3.yaml plus a pour-to-pad-zone rule), then one independent reviewer per layer. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".

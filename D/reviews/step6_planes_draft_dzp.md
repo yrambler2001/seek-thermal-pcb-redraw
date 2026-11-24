@@ -73,3 +73,29 @@ dzi's (1-11 cuts each). Gap 7.93 raw (n 119), 7.96 (n 113 without cuts at mergin
 
 Working files: `work/D/views/dzp/` (zc_In1.png, zc_In4.png); helpers / logs / measured points in the orchestrator's
 scratchpad `dzp/`.
+
+## After review rdp (W1-W6 adopted by the orchestrator; drafter dzp re-measured and applied each, 2026-11-24)
+
+- W1 In4 left edge traced (ZP02, ZP04 below split 2; profile every 5 mil, y 85-700, drawn = raw + 0.25): y 445-677 x 16.43
+  (raw 16.18, 47 spots; bottom-left round refitted, r 63.05); ramp y 366-448 through (20.99, 366), (18.76, 376), (16.43,
+  448); y 228-366 one slanted straight piece (19.31, 228) -> (20.99, 366) (the edge moves out steadily: 19.27 at y
+  230-270, 20.26 at y 295-365; the review read two levels ~18.85 / ~20.6); y 158-222 x 18.78 (raw 18.53); the round into
+  the chamfer r 77.75 (a circle tangent to the chamfer through the y 95-145 points, r 78.0 raw, error 0.32; review ~80)
+  instead of the sharp corner. The orchestrator's raw readings agree within ~0.3 (y 240: a single nick).
+- W2 In1 left edge, top only (ZP01): raw 19.50 at y 120-150, 18.56 at y 155-205 -> with -0.68 and +0.25: x 19.07 from a
+  sharp corner on the chamfer (19.07, 116.96) to y 151, x 18.13 for y 156-205, a slant back to 17.18 at y 235; below
+  unchanged (y 215-325 read 17.0-17.5 drawn).
+- W3 VU061 In1 (JP015): no N lens (a 14-wide strip at 300 deg removes it, the E lens untouched); NE spoke ~10 (photo
+  9.94 / 10.33 raw at r 13.5 / 15, drawn 9.3 / 9.9: it fills from VU052's anti-pad to the E lens); NW spoke 9.35 so that
+  the photo's 2.66 web stays (VU052's anti-pad reaches 2.0 past the diagonal).
+- W4 VL066 / VL070 neck: a rectangular hole in the zone on each layer, both ends inside the neighbouring dark areas: In1
+  x 565.5-573.1, y 693.3-698.0 (neck 6.6-7.6 raw; centred 1.1 right of the photo's neck for In1's local shift); In4 x
+  565.6-573.0, y 684.8-689.8 (neck 6.6-7.1 raw).
+- W5 split left of the T (ZP02): the gap's upper edge reads 679.24-679.52 raw at x 145-160 (gap 6.1-6.6): drawn y 679.1 for
+  x 143.5-160.6 with 45-degree flanks back to 677.62 at x 142.0 / 162.1 (x 137-141 still reads the normal 7.9-8.2).
+- W6 right edge below VL031 (ZP03): two steps (raw 618.6 at y 506.5, ~620 for y 509.5-517, ~621.5 from y 521.5): drawn
+  (618.08, 505) -> (619.9, 509.5) -> (619.9, 517.5) -> (621.73, 522.5), within ~0.5.
+- D1-D4 untouched. Self-check: no PROBLEM / no-fill, readback 0 differences, DRC the same 500 items (none on a zone /
+  In1 / In4), trackcheck In1 1 / In4 3 joined, 0 open / extra / loose; zonecheck In4: the W1 / W4 / W5 / W6 blobs gone,
+  the rest <= 14 mil^2 (~2 thick: barrel crescents, edge nicks); In1: W2 / W3 blobs gone, W4's 31 -> 13 mil^2 (= D2's relief
+  offset), the rest D1's left-column crescents, scratches / stains, two slivers below y 235.
