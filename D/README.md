@@ -519,6 +519,43 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   T2007/6's last ~8 before VL056 bends ~2.5 (scratch); the step-5 trace-to-via joints at VL048 / VL022 / VL062 / VL019
   1.5-3 off (In3); VU026's ring ~1.5 off its hole.
 
+### Step 7 method (silkscreen and mask; user's choices 2026-11-24, all as recommended)
+
+The user looked at crops of the two mask photos first (top vias, bottom fab marks).
+
+- **Order (like A, plus a survey check-in):** the orchestrator registers the F.Mask / B.Mask photos on the vias
+  (`frame.yaml layers:`). Then one survey per side, from the photos only: mask openings per land type, which vias are
+  open, special openings, silk inventory, text and line sizes, the fab's mask / silk shift. **Check-in with the user
+  on the surveys' findings (crops) before the drafting.** Then one drafter per side in parallel (mask and silk of
+  that side), independent reviewers, and the `maskcheck.py` compare.
+- **Mask openings:** **per land type, centred** (as on A). Each land type gets its own measured expansion; the fab's
+  mask misregistration is measured (`frame.yaml fab_shift`) but not drawn. Special openings as the photo shows: the
+  finger field is one shared opening (on both sides the mask stops in a straight line above P1's fingers).
+- **Vias: as the photo shows.** On the top the vias in U2's ball field look covered (dark, holes filled), the others
+  show copper-coloured rings (openings?). The top survey classes every via, covered or open, and measures the
+  openings; unclear ones go to the user on crops after the survey. The bottom gets the same treatment (it looks all
+  covered).
+- **Silk (like A):** KiCad's stroke font at measured sizes (drawn = printed ink minus the printing spread; KiCad
+  caps a stroke at 25 % of the text size). Designators are the parts' own reference texts (`labels/<area>.yaml`;
+  `hide: true` where none is printed). Part marks (body outlines, pin-1 dots) are footprint graphics. The user's
+  notes photos help to read worn text. The top text "PCB5070 REV8" is the designer's: silk.
+- **The bottom's fab marks** ("2433", likely a date code; "XY-M4" with a triangle; "94V-0" with the UL recognition
+  logo): **drawn as the photo shows on B.Fab, not printed.** They belong to the original fab's UL file and
+  production; a new fab adds its own UL mark and date code, and the step 9 fab notes say where.
+
+### Step 7a results (2026-11-25)
+
+- **Mask photo registration** (orchestrator, `frame.yaml layers: F.Mask / B.Mask`): degree-2 fields fitted on the
+  vias seen on each mask photo. Each fit uses the drill holes (at that side's copper hole-to-ring offset from step 4a)
+  and the via rings (open copper rings or rings seen through the mask).
+  - F.Mask: 93 holes + 45 rings, rms 0.35, leave-one-out 0.37; the photo was nearly aligned already (field <= 1.9).
+  - B.Mask: 105 holes + 24 rings, rms 0.50, leave-one-out 0.52. The field (B.Cu's own plus the mask photo's) reaches
+    ~4 mil inside the board.
+  - **Check on the lands seen in their openings** (the silver finish is the copper itself, so the fab's mask shift
+    does not enter): F.Mask 169 lands at median (+0.02, -0.06) from the drawn lands, rms 0.52. B.Mask 107 lands at
+    median (-0.10, +0.02), rms 0.62 (2.46 without the field). P1's fingers in the tongue, where no via is, are within
+    0.5. A free hole offset fits the vias slightly better but puts the lands (-0.25, -0.55) off, so it was not taken.
+
 ## Status
 
 | Step | State |
@@ -529,7 +566,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
-| 7. Silkscreen and mask | |
+| 7. Silkscreen and mask | method agreed (2026-11-24): register, survey per side, check-in, side drafters, reviews; openings per land type centred; vias as the photo shows; fab marks on B.Fab |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
