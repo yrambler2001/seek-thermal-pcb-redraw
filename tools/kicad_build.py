@@ -483,7 +483,8 @@ for j in plan.get("joins", []):
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
-            d = (j.get("dia_layers") or {}).get(ln) or (
+            # disc: the relief starts at a copper disc of the zone larger than the via's pad (board D's planes)
+            d = j.get("disc") or (j.get("dia_layers") or {}).get(ln) or (
                 j["dia_inner"] if j.get("dia_inner") is not None and ln not in ("F.Cu", "B.Cu") else j["dia"])
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))

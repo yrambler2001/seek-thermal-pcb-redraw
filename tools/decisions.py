@@ -29,7 +29,7 @@ FIELDS = {
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",
                                        "smoothing", "smooth_r"}),
     # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
-    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "note"}),
+    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "note"}),
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
     "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "severity", "note"}),
     # a DRC finding accepted as the original has it (step 8): KiCad's exclusion of that one item's marker
@@ -436,6 +436,13 @@ class Design:
                 self.problems.append(f"{where}: a spoke_w list (one width per spoke) only goes with join: spokes")
             if kind != "spokes" and j.get("spokes"):
                 self.problems.append(f"{where}: spokes are only used with join: spokes")
+            # disc (board D's plane reliefs): a copper disc of the zone round the via, larger than its pad; the
+            # relief gap starts at the disc's edge instead of the pad's (the disc itself is the zone's solid fill)
+            if j.get("disc") is not None:
+                if j["_kind"] != "via" or kind not in ("spokes", "none"):
+                    self.problems.append(f"{where}: disc only goes with a via joined by spokes or none")
+                elif not isinstance(j["disc"], (int, float)) or j["disc"] <= 0:
+                    self.problems.append(f"{where}: disc must be a positive diameter")
 
     def _check_labels(self):
         parts = {p["ref"]: p for p in self.parts}

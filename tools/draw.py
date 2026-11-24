@@ -246,6 +246,7 @@ def main():
             q["dia"] = mm(v["dia"])
             q["dia_inner"] = mm(v["dia_inner"]) if v.get("dia_inner") is not None else None
             q["dia_layers"] = {ln: mm(d) for ln, d in (v.get("dia_layers") or {}).items()} or None
+            q["disc"] = mm(j["disc"]) if j.get("disc") is not None else None
         if j.get("gap") is not None:
             q["gap"] = mm(j["gap"])
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke

@@ -397,8 +397,10 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   off): F.Cu / B.Cu x 222-258 and x 333-356 (y ~770-884, between the P1 feeds), the In3 strip between the J3_20 /
   J3_16 traces, and any further island the survey finds.
 - **Edge pull-back (user): one value per class** (pours, planes) on every side and corner, from the survey's means, as
-  A's final drawing; a clearly designed difference found by the survey goes to the user.
-- **The step-5 GND tracks (user, after crops `work/D/views/gnd_tracks/`): per the orchestrator's reading.** Pour-fill
+  A's final drawing; a clearly designed difference found by the survey goes to the user. **Superseded after the survey
+  (user 2026-11-24): per segment as measured** (6a results).
+- **The step-5 GND tracks (user, after crops `work/D/views/gnd_tracks/`): per the orchestrator's reading** (corrected by
+  the survey's measurements, 6a results: most strips are track-like and stay tracks under the rule below). Pour-fill
   strips (equal gaps on both sides, edges following the clearance cut-outs of other-net items) become zone fill and
   their tracks are removed: TFE041 / TFE042 (F.Cu chain of diamonds along x 388: diamonds between four balls, necks
   between two, every edge ~5.5 from the balls), TBW031, TBW032 (equal 7.7 gaps, width 6.6: no class), TBW033-TBW039.
@@ -409,6 +411,45 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 - **Pad zones** (the user's step-5 choice): a round d 18.2 zone of the via's net on each trimmed inner pad's layer, its
   own clearance = the photo's gap (in the via's note), so KiCad's fill trims it as the fab did.
 
+### Step 6a results: D's pour rules (2026-11-24)
+
+- Two surveyors (`D/reviews/step6a_pour_survey_outer.md` `dzo`, `_inner.md` `dzi`; ~700 measurements at chosen points,
+  board A's files not opened). Orchestrator re-measured 3 spots (TBW036 gaps 5.49 / 6.33, TFE041 neck 5.69 / 5.59,
+  TBW032 7.66 / 7.43: identical).
+- **Decided (orchestrator), `D/decisions/rules.yaml`** (custom rules, zones only): F.Cu / B.Cu pour to lands / balls /
+  fingers / tracks **7.7**, to via rings **8.8**; In2 / In3 pour to via pads **7.45**, to tracks **7.3**, un-padded vias
+  anti-pad d 25.45 (hole clearance **9.85**); In1 / In4 anti-pads d 24.4 (hole clearance **9.3**). Drawn per element
+  (not rules): F.Cu / B.Cu pad reliefs gap **9.0**, spokes **6.0** at 0 / 90 deg (1-4 per pad, missing where blocked:
+  survey lists); GND vias in the pours **solid** (VL059 spokes on F.Cu / B.Cu); **plane reliefs** In1 / In4: copper
+  disc d **23.5** centred on the via, relief gap **8.45** (ring d 40.4), four spokes **7.35** at exactly 45 / 135 / 225 /
+  315 deg (exceptions per via in the survey); In4 split gap **8.5** (0 / 45 / 90 pieces, one 45-deg chamfer legs ~9 at
+  (506, 310.6)); minimum widths pours 2.5 (narrowest fill 2.6-2.7), planes 2.5 (webs 5.2-5.6). In1 / In4 reading offset
+  -0.5 (provisional; In1 may read 0.3 wider than In4).
+- **The step-5 GND strips: the survey overturned the orchestrator's crop reading.** The pour keeps 7.6-7.9 from
+  other-net copper everywhere; TBW031, TBW033-TBW039, TBM021, the necks of TFE041 / TFE042, the B.Cu top-band fingers x
+  247 / 282, the strip on U1.1's top, and on F.Cu the right-edge strip (VU029 4.0), the diagonal neck (572, 128), the
+  line above VU055 and the J1.2-J1.5 strips are 2.7-4.0 wide with only 4.0-6.3 gaps on both sides: thin GND traces
+  with the original's track spacing, joined by the pour. By the user's rule (a strip the zone rules cannot make stays /
+  becomes a track) they are tracks; the pour fill makes TBW032 (7.4-7.7 gaps), the B.Cu trunk x 184-194, the TFE041 /
+  TFE042 diamonds (7.2-8.5 to the balls) and the F.Cu cap-column / C9 / C10 / L2 strips. The F.Cu right-edge strip and
+  diagonal neck are the F.Cu top-right GND corner's only joins: tracks are needed there. In2: both R4 necks (3.6-4.9
+  wide, 5.3-6.2 gaps) are track-like too.
+- **Edge pull-back (user 2026-11-24, after the survey): per segment as measured**, not one value per class: the same
+  segments differ on every layer of a class (pours: top / left / right 9.4-11.0, chamfer 13.4-13.8, notch sides 11.5-11.8
+  / 14.1-14.3, steps 12.1-13.0, tongue left 8.7-9.2 / right 11.1-11.6; shoulder corners the pour's own fillets r 14-16;
+  planes 16.9 on the body sides, chamfer 20.1-22.3, tongue ~20.5). Traced per segment, straight pieces parallel to the
+  outline, own arcs where the copper's arcs are not concentric with the outline's.
+- **Outline re-check (user's choice: re-check, adopt if the edge shows it):** the top-right corner stays r 72 (the
+  copper arcs share a centre (562.4, 75.8) as with a tangent r 76 corner, but 15 F.Mask edge points fit the drawn r 72
+  within rms 0.66 and lie 1-2 outside r 76); **the tongue dent is real and now drawn** (`outline.yaml` E_dent_l /
+  E_dent_r): the board edge itself steps in on both sides between y 884 and 908 (F.Cu left 3.5, right ~2, In4 right ~3)
+  -> a shallow arc 3.0 deep on each side (r 25.5), symmetric.
+- **Tools (orchestrator, tested):** via joins take `disc` (the relief starts at the zone's copper disc, d 23.5, not at
+  the via pad: test build on VU001 In1 matches the photo); KiCad 10 applies a zone's own `clearance` only where no
+  custom rule matches (the pour rules win: tested 7.3 vs 4.0), and **a later custom rule wins**: a pad zone's clearance
+  goes into `rules.yaml` after the pour rules as `A.Name == '<zone id>'` (tested: 4.0 then applies; `A.NetName` works
+  too, `A.Zone_Name` does not). The pour-to-pad-zone gap needs its own rule (zone-zone; for the In2 / In3 drafters).
+
 ## Status
 
 | Step | State |
@@ -418,7 +459,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; one pull-back per class; step-5 GND fill strips -> zones); 6a survey started |
+| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot next |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
