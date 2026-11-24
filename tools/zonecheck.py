@@ -28,6 +28,8 @@ from shapely.ops import polygonize, unary_union
 import fa
 
 OFFSET = {"F.Cu": 0.5, "B.Cu": -0.4, "In1.Cu": -0.5, "In2.Cu": -0.5, "In3.Cu": -0.5, "In4.Cu": -0.5}
+# per board where it differs from A's (board D, step 5a: F / B 0, In2 -0.4, In3 -0.7; In1 / In4 -0.5 (step 6a))
+OFFSET_BOARD = {"D": {"F.Cu": 0.0, "B.Cu": 0.0, "In1.Cu": -0.5, "In2.Cu": -0.4, "In3.Cu": -0.7, "In4.Cu": -0.5}}
 
 
 def main():
@@ -135,7 +137,7 @@ def main():
     sel = (inside > 0) & np.isfinite(grey)
     thr = a.thr if a.thr is not None else fa.otsu(grey[sel])
     photo = ((grey > thr) & sel).astype(np.uint8) * 255
-    off = a.offset if a.offset is not None else OFFSET.get(L, 0.0)
+    off = a.offset if a.offset is not None else OFFSET_BOARD.get(a.board, OFFSET).get(L, 0.0)
     k_off = int(round(abs(off) / 2 / r))
     if k_off:
         ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k_off + 1, 2 * k_off + 1))
