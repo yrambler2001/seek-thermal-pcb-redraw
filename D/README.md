@@ -504,10 +504,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   (the tongue tip's pour corner r 4.5); In3 W1 (two bare gaps between via clearances: zone holes). Not changed: fill tips /
   overshoots <= ~2.5 (zoom-level), and **strips below the board's 3.5 minimum track width** (In2 right of VL022 2.2-2.9, In3
   two necks 2.3-2.95, B.Cu under R4.2 2.4-2.9; none joins anything): noted.
-- **Open question for the user:** the tongue tip's corners (step 2: r 22 +-5, an estimate; hidden by the photos' cut-out
-  on every layer, In4 too): the In2 / In3 pour corners there are nearly square (In2 r 4.5), so KiCad's edge clearance from
-  the r 22 arc rounds the fill off by a few mil^2; the copper suggests a tighter board corner (~r 13 if concentric), weak
-  evidence (D's pour corners are their own fillets elsewhere).
+- **The tongue tip's corners (orchestrator, 2026-11-24):** the outline keeps step 2's r 22: on In3 the photo's own edge
+  against the black cut-out follows the drawn r 22 arc within ~1 mil (crop `work/D/views/orch/tip_corner.png`). The
+  original's pours have a nearly square corner there, ~5 from the board edge on the diagonal (sides 8-10), so KiCad's
+  7.87 board-edge clearance rounds the fill off by a few mil^2 (In2 9.9 mil^2): a step-8 item (edge clearance), like P1's
+  end pads.
 - Result (shared build, commit f59ed13): readback 0 differences; **DRC 0 unconnected**; trackcheck F.Cu 108, In1 1, In2 22,
   In3 18, In4 3, B.Cu 72 joined, 0 open, 0 extra joins (loose: the 5 floating islands only); no DRC error on a zone;
   clearance 494 (the original's tight spacing: step 8), starved_thermal 2 (J3.17 / J3.24: one spoke each, as on the
@@ -527,11 +528,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined; open: the tongue tip corner radius (user) |
+| 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 6 done, 2026-11-24):** check in with the user (the tongue tip corner question in "Step 6c results"), then step 7 (silkscreen and mask) for D: discuss the method with the user first (board A's step 7 method in the top README; D: F.Mask / B.Mask registration first, the mask openings, silk). Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width (6c). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.
+**Resume here (board D step 6 done, 2026-11-24):** check in with the user, then step 7 (silkscreen and mask) for D: discuss the method with the user first (board A's step 7 method in the top README; D: F.Mask / B.Mask registration first, the mask openings, silk). Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width and the pour corners at the tongue tip inside the board-edge clearance (6c). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.
