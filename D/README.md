@@ -266,6 +266,29 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   clearly shows one (noted); only plain constant-width traces are tracks; pours, wide areas and odd-shaped necks are
   listed for step 6 (zones). Rules: DRAFTING.md "Drafting tracks" (D's width table added after step 5a).
 
+### Step 5a results: width survey, width classes, inner via pads (2026-11-24)
+
+- Survey (`D/reviews/step5a_width_survey.md`, agent `wsd`): ~270 width spots (49-52 thin per routed layer), 18
+  dogbones / links, 20 noise spots, 49 gaps, circle fits at all 153 vias on all six layers. Orchestrator re-measured 5
+  spots and one In3 pad: the same within 0.2 (F.Cu 3.26, B.Cu 9.57, In2 3.69 / 5.38, In3 9.96; VU013 pad 19.09).
+- **Offsets** (design = raw + offset): F.Cu 0, B.Cu 0 (rings 15.83 / 15.80 vs the decided 15.82), In2 -0.4, In3 -0.7
+  (In3 reads 0.3 wider than In2 on the same via artwork: pads, anti-pads, clearances, barrels; inner vs outer from the
+  trace classes, the plated holes say ~0.3 more). One reading scatters +-0.2 along a run; Otsu = mid-level threshold.
+- **Decided (orchestrator): thin 3.5, mid 7.4, wide 9.4 mil** (corrected means thin 3.52 / 3.47 / 3.52 / 3.55, mid
+  7.44 / 7.33 on F / B only, wide 9.34 / 9.49 / 9.40 / 9.28); own width only In2's VBUS leg VL073-VL078 (raw 5.3-5.6 ->
+  5.1, to be confirmed by the drafter). Board A's 3 / 8.5 does not fit D (thin 0.5 below on every layer, no wide reading
+  below 8.7 raw); A's method (raw + layer offset) does. Table and neck / link rules in DRAFTING.md "Width classes, board
+  D". `board.yaml`: min_track 3.5, net class track 3.5.
+- **Inner via pads: `dia_inner: 18.2` on all 153 vias** (raw medians In2 18.62, In3 18.95 -> 18.22 / 18.25; with the
+  hole-based offsets 17.9 / 18.05): a real larger pad, not a reading effect (that would need the inner layers to read
+  ~3 mil wider; they read 0.4-0.9). `via_unconnected_layers: remove_except_start_end` (pads only where joined, as on the
+  photos). Shared build: readback 0 differences, every via 15.82 outer / 18.2 inner, DRC the same 40 outer clearance
+  pairs as step 4.
+- For step 6 (survey): In1 / In4 joined vias sit in a relief: copper disc d ~24 (= the anti-pad size), relief ring
+  out to d ~39.5-40, four diagonal spokes ~7.8 wide; In2 / In3 pour-to-pad clearance ~7.4 (corrected), anti-pad ~25.4.
+- For step 8: the original runs tighter than 5 mil in many places (raw smallest F.Cu 3.36 trace-pad / 4.09 trace-trace,
+  B.Cu 3.45 / 3.97, In2 4.05 / 4.15, In3 2.35 VL073's pad to the g12 wide trace, then 3.2).
+
 ## Status
 
 | Step | State |
