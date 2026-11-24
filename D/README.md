@@ -495,7 +495,28 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   In4 3, B.Cu 72 groups joined, 0 open, 0 extra joins (loose = the floating islands only); no DRC error on a zone; clearance
   467 -> 494 (the GND vias' inner pads now present, the new GND strips: the original's tight spacing, step 8);
   starved_thermal 2 (J3.17 / J3.24: one spoke each, as on the photo); isolated_copper 6 (the no-net islands).
-- Four independent reviews started (`rdf`, `rdb`, `rd2`, `rd3`; briefs `briefs/D_rz6_common.md`, `D_rz6_layers.md`).
+- **Four independent reviews** (`D/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity right on
+  every layer**; edges within ~0.5 everywhere. Adopted after re-measuring (the drafters re-measured and applied each):
+  F.Cu W1-W3 (U3.8's relief pockets box-shaped (outer edge 262.4 / 261.0, drawn 258.7): U3.8 / U3.4 solid with traced holes;
+  the A4 notch line); B.Cu W1 (U5.4's relief pocket closes at y ~151, drawn 156.35), W2 (U1.5 has no spoke: a 9.6 gap on
+  the photo; joined only through its neck to U1.2), W4 (the straight pour edge above U4.4-U4.6), W5 (slivers by VL066), W6
+  / W7 (TBM021 extended to x 369.5; TBW015's corner chamfered); In2 W1 / W2 (two necks as GND tracks TGI2007 / TGI2008), W3
+  (the tongue tip's pour corner r 4.5); In3 W1 (two bare gaps between via clearances: zone holes). Not changed: fill tips /
+  overshoots <= ~2.5 (zoom-level), and **strips below the board's 3.5 minimum track width** (In2 right of VL022 2.2-2.9, In3
+  two necks 2.3-2.95, B.Cu under R4.2 2.4-2.9; none joins anything): noted.
+- **Open question for the user:** the tongue tip's corners (step 2: r 22 +-5, an estimate; hidden by the photos' cut-out
+  on every layer, In4 too): the In2 / In3 pour corners there are nearly square (In2 r 4.5), so KiCad's edge clearance from
+  the r 22 arc rounds the fill off by a few mil^2; the copper suggests a tighter board corner (~r 13 if concentric), weak
+  evidence (D's pour corners are their own fillets elsewhere).
+- Result (shared build, commit f59ed13): readback 0 differences; **DRC 0 unconnected**; trackcheck F.Cu 108, In1 1, In2 22,
+  In3 18, In4 3, B.Cu 72 joined, 0 open, 0 extra joins (loose: the 5 floating islands only); no DRC error on a zone;
+  clearance 494 (the original's tight spacing: step 8), starved_thermal 2 (J3.17 / J3.24: one spoke each, as on the
+  photo), isolated_copper 6 (the islands), track_dangling 4 (dead ends on the photo), copper_edge 4 (P1's end pads).
+- For step 8 (from the 6c reviews): P1.S4's drawn land runs past the photo (x 162.9 / y 946 vs 167 / 938.9), P1.S3 / S1 / S2
+  bottoms; U2.H1's neck (~2 NE); U3.8 / U3.1 / U3.4 lands narrower / offset; U4.7's land corner near (110, 695), U4.6 right,
+  U5.5 right end, R3 land ends, FB3.2 left, C25.2 right; the FB3.1 -> VL072 VIN link a broad neck (track / teardrop);
+  T2007/6's last ~8 before VL056 bends ~2.5 (scratch); the step-5 trace-to-via joints at VL048 / VL022 / VL062 / VL019
+  1.5-3 off (In3); VU026's ring ~1.5 off its hole.
 
 ## Status
 
@@ -506,11 +527,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot drafted, reviewed, adopted; 6c pours drafted (4 drafters; 0 unconnected), 4 reviews running |
+| 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined; open: the tongue tip corner radius (user) |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 6, 2026-11-24):** 6a (rules) and 6b (planes) done, see "Step 6a / 6b results". 6c started (user OK): drafters dzf / dzb / dz2 / dz3 (briefs `briefs/D_z6_common.md` + `D_z6_{fcu,bcu,in2,in3}.md` in the orchestrator's scratchpad); the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (zones/<layer>.yaml, joins/<layer>.yaml; pull-back per segment from the 6a surveys; pad reliefs 9.0 / 6.0 with the photo's spokes; islands as no-net zones; the track-like GND strips stay / become tracks and TBW040 / TBW041 become pad joins (6a results); the 20 pad zones with `A.Name` rules in rules/in2.yaml / rules/in3.yaml plus a pour-to-pad-zone rule), then one independent reviewer per layer. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
+**Resume here (board D step 6 done, 2026-11-24):** check in with the user (the tongue tip corner question in "Step 6c results"), then step 7 (silkscreen and mask) for D: discuss the method with the user first (board A's step 7 method in the top README; D: F.Mask / B.Mask registration first, the mask openings, silk). Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width (6c). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.
