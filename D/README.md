@@ -344,6 +344,37 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   not drawn (area), 0 extra joins, 0 loose; In2 / In3 unchanged. DRC: 55 F.Cu track clearance pairs drawn 3.94-4.95, the
   original's tight spacing (reviewers measured each: photo gaps 2.8-6.7, smaller where balls / lands read larger,
   larger where rings read small), for step 8; track_dangling 3 (T2018 until the zones, TFE041 / TFE042 dead ends).
+
+### Step 5 batch 3 results: B.Cu (2026-11-24)
+
+- Four area drafters in parallel (reports `D/reviews/step5_B.Cu_<area>_draft_<id>.md`), each owning an explicit list of
+  reading groups plus the plain-trace parts of the pours in its area: `D/decisions/tracks/B.Cu/north.yaml` (bbn, 16
+  entries), `west.yaml` (bbw, 41), `mid.yaml` (bbm, 21), `south.yaml` (bbs, 27). Land-to-via links centre to centre (wide
+  where solid 9-16 raw: C24.2 / R9.1 / R9.2 / C25.1 / R8.1 / U5.8 to their vias, VU056-R25.1, FB3.1-VL072, C2.2-VL063,
+  U1.3-VL070-C14.1, U1.2-VL066-C14.2; mid 7-8: VL053-U4.1, J3.2-VL043, VL064-J3.13, VL065-J3.5, the R3 necks). Own width:
+  +2V8 (R7 / R6 / C5 / U6.A2 / VL028) 5.2, the same as F.Cu's VDD links. GND pieces that read as plain traces (thin,
+  tighter to their neighbours than pour fill could be) are tracks ending ~3 mil inside the pour: TBW031 / 033-039,
+  TBM021 (`loose` until the zones).
+- Four independent area reviews (`D/reviews/step5_B.Cu_<area>_review1.md`, photos and drawing only, ~3500 cuts): no
+  missing or extra trace, every width class right; median offsets 0.09-0.3. Adopted after re-measuring: TBM001 (RESET_N)
+  bulges round VU059's ring and has a real hump at x ~244 (found by two reviewers; drawn 25.7 / 37.7 deg as on the
+  photo); TBM019 leaves VL036 at ~30 deg; TBW016 horizontal at U4.1's height; TBS014's corner is a 45-deg chamfer;
+  TBS013 turns 45 deg into VL076's ring. +2V8 one width 5.2. Kept as drawn for step 6 to decide: TBW032 (the 6.6 GND band
+  to VL003, maybe pour fill), TBW040 / TBW041 (maybe relief spokes).
+- **Outer rings are cut back flat** beside close other-net tracks on B.Cu too, systematically: 7.0-7.35 from the centre
+  instead of 7.91 (south: all 11 such vias), 0.5-1.45 small elsewhere (VU007, VU068, VL007, VL025, VL036, VL029, VU013,
+  VL068, VU074, VL003 ...). So photo gaps read 4.7-5.5 where the round rings give 3.8-4.5: most of the trace-to-ring DRC
+  errors on F.Cu / B.Cu come from the round rings, not the tracks. Rounded land corners: R25.2 (r ~4), C19.1 (r ~2.5),
+  U5 / C3; U5.1's land ~0.5 low; J3.22's land ~1 longer at the bottom. All for step 8 (how to model the ring flats: a
+  question for the user there, like the inner pads).
+- For step 6 (zones): the pours g01 / g02 / g03 with their thin pieces (the neck from the VU045 / VU046 island down to
+  VU061, ~3 wide: the island's only join; the top-band fingers x 210 / 247 / 282; the band y 404-411; the band y ~337-341
+  and the finger under R7.2; the trunk x 184-194), g20 / g21 (islands round U5.4 and VU045 / VU046), the relief spokes
+  listed in the reviews, the floating islands x 222-258 and x 333-356 (y ~770-884) between the P1 feeds.
+- Result (shared build): readback 0 differences; trackcheck B.Cu 67 groups joined, pours g01 / g02 / g03 open, g20 / g21
+  not drawn, 0 extra joins, 5 loose (the GND pieces above); F.Cu / In2 / In3 unchanged. DRC: 75 B.Cu track clearance
+  pairs drawn 3.33-4.98 (photo gaps measured by the reviewers: trace-trace within ~0.4, trace-ring / land-corner wider on
+  the photo), for step 8; track_dangling 16 (the GND pieces, T2018, TFE041 / TFE042).
 - **For the zones step:** the 20 pad zones (d 18.2, clearance = the photo gap; VU035's S side faces the GND pour, 4.9);
   In2 pours g01 / g18-g22 (incl. the x+y ~1052 strip; doubtful: the strip at y ~415.9 in VL005's island, the necks at x
   ~467, the pour only 4.5 from VU035's pad); In3 pours g16-g18 and a floating pour strip between J3_20 and J3_16 (r3 D2,
@@ -357,7 +388,7 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
-| 5. Routing | **in progress**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) drafted, reviewed, adopted; next batch 3 B.Cu (4 areas) |
+| 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
@@ -365,4 +396,4 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 
 ## Next steps
 
-**Resume here (board D step 5 batch 3 reviews, 2026-11-24):** B.Cu drafts in (reports `D/reviews/step5_B.Cu_<area>_draft_<id>.md`; shared build: B.Cu 67 groups joined, pours g01 / g02 / g03 open, g20 / g21 not drawn, 0 extra joins, 5 loose = GND pour pieces drawn as tracks); four area reviewers run (rcn / rcw / rcm / rcs, `briefs/D_t_make.py batch3r`, DRC lists `D/drcbox.py B.Cu`); then adopt (re-measure first), commit, check in; then step 6 (discuss first). Open items: step 4a / 4b lists above and "Step 5 batch 1 / batch 2 results" (for the zones step and step 8).
+**Resume here (board D step 5 done, 2026-11-24):** check in with the user, then step 6 (zones) for D: discuss the method with the user first (board A's step 6 method in the top README / DRAFTING.md "Drafting zones"; D's specifics: In1 / In4 planes with reliefs (step 4a / 5a notes), the trimmed inner pads' pad zones (dia_layers vias, user's choice), the pours on F.Cu / In2 / In3 / B.Cu with the thin pieces and spokes listed in the step 5 results and reviews, the GND pieces drawn as tracks (keep or replace by zones), the floating islands). Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
