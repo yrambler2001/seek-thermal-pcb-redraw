@@ -177,6 +177,43 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
 - **Sense check** against the datasheets, then `nets.yaml` with board A's net names where the signal is the same.
   D-specific checks: the USB D+ / D- chain (step 3), In2's D7-c023 must not join GND (user), U5.5's via in its land.
 
+### Step 4a results: vias and photo registration (2026-11-24)
+
+Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl.md`), independent reviewer r4v
+(`..._review_r4v.md`, with the orchestrator's decisions).
+
+- **153 vias** (`D/decisions/vias/upper.yaml` VU001-VU074, `lower.yaml` VL001-VL079), all through, **one type: ring d
+  15.82, finished hole 5.77** (pooled over all vias: F.Cu ring 15.83 / B.Cu 15.78; hole 5.56 / 5.97; drilled hole ~9.0,
+  the barrel's outer edge on the inner layers). Unlike A, F.Cu does not read the rings smaller than B.Cu. Position =
+  the F.Cu ring centre (128 vias; 25 with the ring hidden on both faces from the F.Cu drill minus the local drill-vs-
+  ring offset, 1 from B.Cu). Drill minus ring: F.Cu (+0.59, +1.01), B.Cu (-0.69, +0.31), the same everywhere (the
+  fab's artwork-to-drill registration). Specials: VU016 inside U5.5's land; eight vias at J1's pads (seven on necks);
+  (290.5, 468.2) is no via (In2 pour copper beside a gap; the user's D7-c023). `board.yaml`: min via 15.5, min hole
+  5.5, min annular 4, net class via 15.82 / 5.77 (the build's defaults 16 / 8 would flag every via).
+- **Inner layers:** In1 / In4 planes: a via joins through a 4-spoke thermal relief (spokes on the diagonals) or sits
+  in an anti-pad d ~23.5-24.2 without a pad; In2 / In3: a pad (d 18.6 / 19.0, larger than the outer rings) only where
+  connected, otherwise an anti-pad d ~25 in a pour or the bare barrel. **On every inner layer the artwork sits ~3 mil
+  (-x) off the drilled holes** (the fab's inner-layer registration; In1 (-3.1, +0.6), In2 (-3.5, +0.6), In3 (-3.3,
+  +1.5), In4 (-2.5, +0.5)).
+- **Photo registration** (`frame.yaml: layers`, as on A): a degree-2 field per layer fitted on the via artwork
+  (B.Cu rings 110, In1 / In4 anti-pads 82 / 106, In2 / In3 pads and anti-pads 67 / 75) against the F.Cu ring centres,
+  plus the drill holes with one constant offset per layer: rms 0.28-0.37 mil, leave-one-out 0.35-0.42 (a cubic gains
+  0.01-0.05). Before it, B.Cu read up to 1.1 % large at the bottom-right (the bottom parts' "large" pitches in step 3:
+  J3 +0.8 %, U4 +0.8 % were this). Review r4v: residuals median 0.20-0.30, p90 0.42-0.59 on every layer, no trend left.
+- **Bottom parts re-placed** by it (`parts/bottom.yaml` notes give the old value): shifts 0.1-5.3 mil, largest at the
+  bottom-right (C14 (-3.3, -4.2), U1 (-2.9, -3.9), C2 (-2.4, -3.7)); rotation not changed (the field turns <= 0.5 deg
+  locally: <= 0.4 mil at a part's ends). Check: free lands re-measure within 0.5 (U1, C2, R5, U4, C23, U5.1, R4,
+  C14.1); J3's end lands now within 0.2 in x (step 3's -0.9 / +0.7 was the photo).
+- **P1's row A confirmed:** the fingers the drafter had read on the raw B.Cu land on the drawn mirror of row B within
+  0.5 once registered (no tilt, no pitch error), and the registered B.Cu re-measures within 0.6 (reviewer: mean x
+  -0.15..-0.28); the field is extrapolated there (no via in the tongue) and the fingers confirm it.
+- Build: readback 0 differences; DRC without nets: hole clearance / dangling vias / mask bridges (no nets, no tenting
+  decision yet), U1's 4 gaps and P1's 4 end pads as in step 3.
+- **For later steps:** In1's left column (x < 60) reads +0.5..+1.4 in x (reliefs at the blurred edge, poorly fitted):
+  check locally in step 6 before In1's edge is drawn; inner via pads d 18.6 / 19.0 (a via padstack? steps 5 / 6);
+  P1's long-pad tips on B.Cu read 0.8-1.6 longer than the top's (step 8, with P1's edge clearance); the outline
+  against B.Mask after B.Mask's registration (step 7; B.Cu's background is too grainy for edge cuts).
+
 ## Status
 
 | Step | State |
@@ -184,7 +221,7 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
 | 1. Setup: inputs, photo checks, frame | **done** (2026-11-23): inputs.yaml, frame fitted on U2's balls (origin provisional), tools board-neutral |
 | 2. Outline and holes | **done** (2026-11-23): 638.5 x 957.9 mil, tongue 8.36 mm, no holes; drafted (o2), reviewed (r2), review adopted; user: measured values, measured tongue |
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
-| 4. Netlist (two independent readings) | |
+| 4. Netlist (two independent readings) | 4a **done** (2026-11-24): 153 vias, one type; copper photos registered (rms 0.3); bottom parts re-placed; review r4v: no change. 4b: readings running |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -193,7 +230,4 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
 
 ## Next steps
 
-**Resume here (board D step 3 done, 2026-11-23; checkpoint C1 for D):** step 4, the netlist (4a via inventory +
-photo registration of every layer, which also re-places the bottom parts and re-checks P1's row A; 4b two teams of
-visual readers, a third reading where they differ, datasheet sense check; A's net names where the signal is the
-same). Propose its method to the user and wait for the OK (user: each step discussed again for D).
+**Resume here (board D step 4a done, 2026-11-24):** step 4b, the readings: two teams x 5 visual readers (F.Cu, In2, In3, B.Cu, planes In1 + In4) into `D/netlist/team1/`, `team2/` (briefs from board A's, D's facts); then `netcheck.py D D/netlist/team1 D/netlist/team2`, a third reader + the orchestrator on every difference and doubt, the datasheet sense check, `nets.yaml` with A's net names where the signal is the same.
