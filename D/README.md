@@ -475,6 +475,28 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 - For 6c: rules can also live in `D/decisions/rules/<file>.yaml`, loaded after `rules.yaml` in file-name order (later
   rules win in KiCad): the In2 / In3 drafters own `rules/in2.yaml` / `rules/in3.yaml` for their pad zones.
 
+### Step 6c results: the pours on F.Cu / B.Cu / In2 / In3 (drafts, 2026-11-24)
+
+- Four drafters in parallel (reports `D/reviews/step6_<layer>_pours_draft_<id>.md`): F.Cu `dzf` (zones/fcu.yaml 3, joins 39,
+  tracks/F.Cu/gnd6.yaml 14, rules/fcu.yaml 1), B.Cu `dzb` (zones 6, joins 11, gnd6 20, rules 2; TBW032 / TBW040 / TBW041
+  deleted: TBW032 now pour fill, the other two U4.6 / R1.1 spoke joins), In2 `dz2` (zones 19: the pour, the floating
+  island, 17 pad zones; rules 20; gnd6 6), In3 `dz3` (zones 20: the pour, 2 floating islands (one new: x 328-372, y
+  338-450, missed by the survey and both readings), 17 pad zones; rules 18; gnd6 4). Pull-back per segment (survey
+  confirmed within ~0.4; bends traced); corners the copper's own arcs; pad reliefs 9.0 / 6.0 with per-pad spoke lists;
+  closed rings where the photo shows bare laminate round a GND via (F.Cu BGA field, B.Cu VU003 / VU024 / VL043).
+- **Trimmed GND-via pads** (found by dz2 / dz3: GND vias the pours now join show their trimmed inner pads): 14 vias get
+  `dia_layers` (orchestrator, from the drafters' radial cuts: In2 VU001 14.6, VU027 15.6, VU038 15.0, VU061 15.5, VL009 15.2,
+  VL043 15.5; In3 VL005 14.6, VL007 16.3, VL012 15.9, VL052 15.0, VL059 15.4, VU065 16.1, VU067 15.4, VU073 14.9) plus GND pad
+  zones with named rules, as the user chose for trimmed pads in step 5. With them the drafts' pad-to-track errors (2.65-3.5)
+  are gone; the inner pairs left are 4.05-4.95 (the original's spacing, step 8).
+- `join: none` on a pad keeps the fill touching it (same net, no rule applies): the drafters use `join: spokes` with no
+  spokes and a gap for a closed relief ring (the documented mechanism; no tool change).
+- Shared build (commit 3572383): readback 0 differences; **DRC 0 unconnected**; trackcheck F.Cu 108, In1 1, In2 22, In3 18,
+  In4 3, B.Cu 72 groups joined, 0 open, 0 extra joins (loose = the floating islands only); no DRC error on a zone; clearance
+  467 -> 494 (the GND vias' inner pads now present, the new GND strips: the original's tight spacing, step 8);
+  starved_thermal 2 (J3.17 / J3.24: one spoke each, as on the photo); isolated_copper 6 (the no-net islands).
+- Four independent reviews started (`rdf`, `rdb`, `rd2`, `rd3`; briefs `briefs/D_rz6_common.md`, `D_rz6_layers.md`).
+
 ## Status
 
 | Step | State |
@@ -484,11 +506,11 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
 | 3. Parts placed on their pads | **done** (2026-11-23): 54 parts, 17 land types; drafters p3t / p3b, reviews r3t / r3b adopted; DRC 8 (the original's geometry, step 8) |
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
-| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot drafted, reviewed, adopted; 6c pours next (check-in first) |
+| 6. Zones | method agreed (2026-11-24: survey, pilot, pours; islands as no-net zones; pull-back per segment as measured; GND strips by the photo: fill -> zones, track-like -> tracks); 6a survey done, rules decided, outline tongue dent added; 6b plane pilot drafted, reviewed, adopted; 6c pours drafted (4 drafters; 0 unconnected), 4 reviews running |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 6, 2026-11-24):** 6a (rules) and 6b (planes) done, see "Step 6a / 6b results". Next: check in with the user, then 6c: the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (zones/<layer>.yaml, joins/<layer>.yaml; pull-back per segment from the 6a surveys; pad reliefs 9.0 / 6.0 with the photo's spokes; islands as no-net zones; the track-like GND strips stay / become tracks and TBW040 / TBW041 become pad joins (6a results); the 20 pad zones with `A.Name` rules in rules/in2.yaml / rules/in3.yaml plus a pour-to-pad-zone rule), then one independent reviewer per layer. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
+**Resume here (board D step 6, 2026-11-24):** 6a (rules) and 6b (planes) done, see "Step 6a / 6b results". 6c started (user OK): drafters dzf / dzb / dz2 / dz3 (briefs `briefs/D_z6_common.md` + `D_z6_{fcu,bcu,in2,in3}.md` in the orchestrator's scratchpad); the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (zones/<layer>.yaml, joins/<layer>.yaml; pull-back per segment from the 6a surveys; pad reliefs 9.0 / 6.0 with the photo's spokes; islands as no-net zones; the track-like GND strips stay / become tracks and TBW040 / TBW041 become pad joins (6a results); the 20 pad zones with `A.Name` rules in rules/in2.yaml / rules/in3.yaml plus a pour-to-pad-zone rule), then one independent reviewer per layer. Step 8 question for the user: how to model the outer rings' flats (batch 2 / 3 results). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3 results".
