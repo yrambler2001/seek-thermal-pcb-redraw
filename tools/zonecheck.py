@@ -56,7 +56,23 @@ def main():
     rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
 
     # board outline (Edge.Cuts) -> inside mask
-    edges = [LineString(it["poly"]) for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
+    # snap outline end points that lie within 0.01 of each other (written coordinates and arc angles are rounded:
+    # board D's ends miss by ~0.001-0.002), else polygonize finds no closed outline
+    ends = []
+
+    def snap(p):
+        for q in ends:
+            if math.hypot(p[0] - q[0], p[1] - q[1]) < 0.01:
+                return q
+        ends.append(tuple(p))
+        return tuple(p)
+
+    edges = []
+    for it in rb["items"]:
+        if it["kind"] == "edge" and len(it["poly"]) >= 2:
+            pl = [tuple(p) for p in it["poly"]]
+            pl[0], pl[-1] = snap(pl[0]), snap(pl[-1])
+            edges.append(LineString(pl))
     polys = list(polygonize(unary_union(edges)))
     board = max(polys, key=lambda g: g.area) if polys else None
     if a.box:
