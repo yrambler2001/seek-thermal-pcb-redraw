@@ -104,6 +104,7 @@ def facts(plan, BD, stack, cr):
     y0, y1 = min(p[1] for p in xs), max(p[1] for p in xs)
     widths = sorted({round(t["w"], 4) for t in plan["tracks"]})
     vias = OrderedDict()
+    nper = sum(1 for v in plan["vias"] if v.get("dia_layers"))
     for v in plan["vias"]:
         k = (round(v["drill"], 4), round(v["dia"], 4), round(v["dia_inner"], 4) if v.get("dia_inner") else None)
         vias[k] = vias.get(k, 0) + 1
@@ -119,7 +120,8 @@ def facts(plan, BD, stack, cr):
          "Track widths (mm): " + ", ".join(f"{w:g}" for w in widths) + ".",
          "Zone minimum widths (mm): " + ", ".join(f"{w:g}" for w in zmin) + ".",
          "Vias: " + "; ".join(f"{n} x hole {d:g} mm / pad {p:g} mm" + (f" (inner layers {q:g} mm)" if q else "")
-                             for (d, p, q), n in vias.items()) + ".",
+                             for (d, p, q), n in vias.items()) + "."
+         + (f" {nper} of them have a smaller pad on some inner layer (per-layer sizes)." if nper else ""),
          "Plated holes in parts: " + "; ".join(f"{r} {d:g} mm ({a.upper()}) x {n}" for (r, d, a), n in holes.items()) + "."]
     L.append("Stack-up (top to bottom, mm): " + ", ".join(f"{l} {t:g}" for l, t, *_ in stack) + ".")
     return L

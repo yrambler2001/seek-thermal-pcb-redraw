@@ -203,7 +203,8 @@ def main():
         plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
                              "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net"),
                              "tent": v.get("tent"),
-                             "dia_inner": mm(v["dia_inner"]) if v.get("dia_inner") is not None else None})
+                             "dia_inner": mm(v["dia_inner"]) if v.get("dia_inner") is not None else None,
+                             "dia_layers": {ln: mm(d) for ln, d in (v.get("dia_layers") or {}).items()} or None})
     # designators: the parts' reference texts (labels/*.yaml); parts without an entry keep it on the Fab layer
     plan["labels"] = []
     side_of = {str(pt["ref"]): pt.get("side") for pt in D.parts}
@@ -244,6 +245,7 @@ def main():
             q["centre"] = P(D.pt(v["at"], v["_where"]))
             q["dia"] = mm(v["dia"])
             q["dia_inner"] = mm(v["dia_inner"]) if v.get("dia_inner") is not None else None
+            q["dia_layers"] = {ln: mm(d) for ln, d in (v.get("dia_layers") or {}).items()} or None
         if j.get("gap") is not None:
             q["gap"] = mm(j["gap"])
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke
@@ -345,6 +347,13 @@ def model_plan(D, fp, mm):
             "scale": [float(v) for v in (md.get("scale") or [1, 1, 1])]}
 
 
+def via_dia(v, ln):
+    """A via's decided pad diameter on copper layer ln: dia_layers, else dia_inner on inner layers, else dia."""
+    if ln in (v.get("dia_layers") or {}):
+        return v["dia_layers"][ln]
+    return v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"]
+
+
 def compare(D, rb):
     """Every pad / via / track end in the board must be where the decision files put it."""
     tol = 1e-4  # board units
@@ -402,7 +411,7 @@ def compare(D, rb):
         if d > tol:
             bad.append(f"via {v['id']}: position differs by {d:.4f}")
         for ln, got in (it.get("dia_by_layer") or {}).items():  # pad size per copper layer (via padstack)
-            want = D.L(v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"])
+            want = D.L(via_dia(v, ln))
             if abs(got - want) > 1e-3:
                 bad.append(f"via {v['id']}: pad d {got:.3f} on {ln}, decided {want:.3f}")
     segs = {it["id"]: it for it in rb["items"] if it["kind"] == "track"}

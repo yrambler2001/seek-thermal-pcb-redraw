@@ -24,7 +24,7 @@ FIELDS = {
                                       "rot", "note"}),
     "net": ({"net", "pads"}, {"note"}),
     "track": ({"id", "net", "w", "path"}, {"note"}),
-    "via": ({"id", "at", "drill", "dia"}, {"net", "span", "note", "tent", "dia_inner"}),
+    "via": ({"id", "at", "drill", "dia"}, {"net", "span", "note", "tent", "dia_inner", "dia_layers"}),
     "zone": ({"id", "layer", "pts"}, {"net", "priority", "clearance", "min_width", "connect", "thermal_gap",
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",
                                        "smoothing", "smooth_r"}),

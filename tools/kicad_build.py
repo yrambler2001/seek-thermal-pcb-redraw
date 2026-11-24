@@ -317,7 +317,14 @@ for v in plan["vias"]:
     via.SetPosition(V(v["at"]))
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))
     via.SetWidth(nm(v["dia"]))
-    if v.get("dia_inner") is not None:  # via padstack: one size on F.Cu / B.Cu, another on every inner layer
+    if v.get("dia_layers"):  # via padstack, one size per copper layer (custom): dia_layers, else dia_inner / dia
+        ps = via.Padstack()
+        ps.SetMode(p.PADSTACK.MODE_CUSTOM)
+        for i in range(int(B["copper_layers"])):
+            ln = "F.Cu" if i == 0 else ("B.Cu" if i == int(B["copper_layers"]) - 1 else f"In{i}.Cu")
+            d = v["dia_layers"].get(ln, v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"])
+            ps.SetSize(V((d, d)), layer_id(ln))
+    elif v.get("dia_inner") is not None:  # via padstack: one size on F.Cu / B.Cu, another on every inner layer
         ps = via.Padstack()
         ps.SetMode(p.PADSTACK.MODE_FRONT_INNER_BACK)
         for lid, d in ((p.F_Cu, v["dia"]), (p.B_Cu, v["dia"]), (p.PADSTACK.INNER_LAYERS, v["dia_inner"])):
@@ -476,7 +483,8 @@ for j in plan.get("joins", []):
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
-            d = j["dia_inner"] if j.get("dia_inner") is not None and ln not in ("F.Cu", "B.Cu") else j["dia"]
+            d = (j.get("dia_layers") or {}).get(ln) or (
+                j["dia_inner"] if j.get("dia_inner") is not None and ln not in ("F.Cu", "B.Cu") else j["dia"])
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))
 
