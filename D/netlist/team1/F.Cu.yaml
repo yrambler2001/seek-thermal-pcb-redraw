@@ -1,0 +1,122 @@
+# team 1, F.Cu (board D). Read by eye on view.py crops (overview, 100-150 mil tiles, 40-70 mil crops at zoom 10-35 at
+# every junction), every connection then checked with measure.py point measurements chosen by me: edges / cut
+# profiles across the copper at 1-mil steps along the path I traced by eye (continuity, width), and rays from each
+# pad / via centre (5-deg and 15-deg steps) to see where copper leaves an object. No region finding / thresholding.
+# Coordinates in mil. Thin traces read 3-4 mil wide, via rings ~15.8.
+# Overall: one large pour (left edge, top band, right edge, J1 area, lower right, west of U2) joins many GND-like
+# objects (g01). Pads in pours join through 4-spoke thermal reliefs (R24.1, C1.2, C21.2, C9.2, C10.2, C22.2, FB2.2,
+# FB6.1, C13.1, C4.1, C8.1..C27.1) or solid (J1.6, J1.8, vias). Doubts are listed per entry.
+- {group: g01, members: [VU001, VU010, VU019, VU030, VU039, VU074, VL030, VL039, VL067, VL061, VL059, VL026, VL018, C8.1, C6.1, C26.1, C27.1, C21.2, C20.1, FB6.1, R24.1, C1.2, VU057, VU058, VL009, VL015, U2.A1, U2.A2, U2.A3, U2.A4, U2.A5, VL003, U2.B3, C13.1, C4.1, U3.8, VL042, U2.K6, VU046, U2.J6, C22.2, VU065, VU073, C9.2, VL007, C10.2, J1.6, J1.8, VL043, VL052, VL071, VL066, FB2.2, U7.3], note: "one pour: left-edge strip x 5-50 y 95-730 (vias solid; C8.1/C6.1/C26.1/C27.1 spokes W + VU010/019/030/039 at their W ends), top band y 30-70 x 100-600 (VU001 solid), band y 255-272 x 50-160 to the pour W of U2 x 110-180 y 235-425 (VU057/VU058/VL009/VL015 solid; A1/A2/A4/A5 short necks W; A3 neck W at y 342 plus A3-VL003-B3 dogbones; C21.2 spokes N/E/W), lower-left pour x 5-200 y 340-760 (VL018+C20.1 S spoke, VL026+FB6.1 W spoke, VL030/039/067/061 solid, VL059 4 spokes N R24.1 / S C1.2 / E finger x 165-179 / W column x 112-135; R24.1 spokes E/W), pour x 170-265 y 500-575 (VL042 solid, C13.1 / C4.1 S spokes, U3.8 joined at its top y 518-534). Right part: top-right x 575-625 y 40-115 -> right-edge strip x 623-628 y 110-225 and a 3.3-wide diagonal neck (575,120)-(570,135) into the L5 centre band x 563-573 y 137-243 -> pour x 470-625 y 225-280 (K6 neck E; K6-VU046-J6 dogbones; C22.2 spokes N/S, VU065 in pour) -> right column x 600-625 (VU073 in C9.2 pad, C9.2 spokes W/N; VL007 in C10.2 pad, C10.2 spokes E/S/W) -> 5-mil band y 394-399 under C10.2 -> J1 area pour x 450-625 y 400-680 (J1.6, J1.8, VL043, VL052 solid) -> strip x 497-522 y 285-425 E of U2 back to the K6 pour -> lower right x 330-625 y 660-880 (VL071, VL066 solid, FB2.2 spokes N/E/S, U7.3 spoke E at y 734, pour around VL076/VL079 down to y 870). Also via strip y 491-497 between the L2 rows into pour x 315-350 y 383-500 (no pads).", doubt: "the left part (x<300) and right part meet only through the top band: top-right (575-625, 40-115) joins the rest by the right-edge strip x 623-628 (~4.7 wide, measured y 165-225) and the 3.3-mil diagonal neck (575,120)-(570,135); both measured continuous. Pour above VU055 crosses as a 3.0-mil line at y 243.5 x 510-526 (not needed: K6 pour also joins via x 490-520)."}
+- {group: g02, members: [U2.H2, VL021, J1.1], note: "trace from H2 SE: x 420 y 390-410, diagonal to (450,440), y 447 east to VL021; VL021 ring E side -> 4-mil band y 441-447 -> J1.1 bottom-left chamfer at (527-531, 438-443)", doubt: "J1.1-VL021 junction at (528, 440): band touches the chamfer, light ~4-5 mil wide at 35x zoom, x=528 profile shows only a 1-mil dark sliver, x=530 none; the pour finger y 449-454 just below (to the J1 area pour) is separated by a dark band y 445-452"}
+- {group: g03, members: [U2.D2, U2.D1, C4.2, C13.2, FB4.2], note: "D2-D1 joined (light between at x 278), wide trace x 274-282 from D1 down to C4.2 top-left; C4.2-C13.2-FB4.2 joined by copper at y 462-472 (profile y=465 light x 205.6-295.0)"}
+- {group: g04, members: [FB1.2, U3.1, U7.9, U7.10, VL078, P1.B9], note: "FB1.2 top -> band y 581-589 east to U3.1; FB1.2 lower-right -> wide trace (~9.5) SE to x 229, down x 224-234 to y 742 (U7.9 and U7.10 joined on their W ends x 234-242), diagonal SE through VL078, x 270 down to P1.B9"}
+- {group: g05, members: [U7.8, VL057], note: "U7.8 top neck x 251-257 y 690-697 into area x 241-271 y 630-690 holding VL057 (solid), up x 248-253 to bar y 596-607 x 218-262; closed by dark all round (VL050 keyhole anti-pad, VL049 anti-pad)"}
+- {group: g06, members: [FB1.1, VL072, C1.1], note: "C1.1 E side joins VL072 ring; trace w ~7.3 from VL072 up x 168.6 to y 688, NE to FB1.1 bottom-left (186,665)"}
+- {group: g07, members: [U2.D3, U2.F2, FB6.2], note: "D3 SE -> trace y ~359 east (x 292-328) -> F2 from NW; D3 SW -> x 262 down y 362-405 -> diagonal SW to (220,452) -> y 454 west -> FB6.2 top-right"}
+- {group: g08, members: [U2.C1, X1.1, C21.1], note: "C1 SW diagonal -> y 446 west to x 110 -> x 99.6 up to y 408 -> y 404.6 west -> x 59.3 up to y 352 -> X1.1 lower-left; X1.1 top neck to C21.1"}
+- {group: g09, members: [U2.B1, C20.2, X1.3], note: "B1 SW -> (182.5,425) -> y 435 west to x 158 -> NW to (145,422.5) -> y 422 west to C20.2; C20.2 top neck to X1.3"}
+- {group: g10, members: [U2.E2, U3.7], note: "E2 SW -> x 292.3 down y 400-417 -> SE to x 300.8 -> down to U3.7 top"}
+- {group: g11, members: [U2.E1, U3.6], note: "E1 bottom-left (300.6,414) -> SE to x 308.7 at y 426 -> down to U3.6 top"}
+- {group: g12, members: [U2.G2, L2.8], note: "G2 SW -> x 357.6 down y 387-425 -> SE to x 366 -> down to L2.8 top"}
+- {group: g13, members: [U2.G1, L2.7], note: "G1 SE -> x 385.5 down to L2.7 top"}
+- {group: g14, members: [U2.H1, VL025], note: "H1 SE diagonal (415,420)-(445,450) -> VL025"}
+- {group: g15, members: [U3.2, U7.7], note: "U3.2 bottom-right -> SW diagonal to x 280.5 at y 626 -> down x 280.5 to U7.7 top"}
+- {group: g16, members: [U3.3, U7.6], note: "U3.3 bottom-left -> SW diagonal to x 289 at y 626 -> down x 288.6 to U7.6 top"}
+- {group: g17, members: [U3.4, U3.5, VL041], note: "VL041 in U3.5 (right end); copper E of VL041 x 345-372 y 532-575 -> band x 346-356 down; U3.4 right side joins band by a link y 581-589; band continues past VL048 anti-pad into area x 310-357 y 614-640 (no other object)"}
+- {group: g18, members: [L2.2, VL064], note: "L2.2 down x 383, SW diagonal to x 365.9 at y 580, down, jog to x 369.4 y 620-647, W along y 650-656 (x 322-360), down x 316 to VL064"}
+- {group: g19, members: [L2.3, VL060], note: "L2.3 down x 405.5 to y 620, SW diagonal to (370,658), y 663.6 west to VL060"}
+- {group: g20, members: [U7.1, VL077], note: "U7.1 bottom -> down, E along y ~765-768 -> SE into VL077"}
+- {group: g21, members: [U7.2, VL076], note: "U7.2 bottom-left -> down then E along y ~757-760 -> VL076"}
+- {group: g22, members: [FB2.1, VL074, P1.B1], note: "FB2.1 bottom joins area x 420-440 y 735-760 with VL074; trace w ~9 x 428 down to P1.B1"}
+- {group: g23, members: [VL075, P1.B12], note: "VL075 S -> trace w ~9.4 x 210-211 down to P1.B12; VL075 dark-ringed otherwise"}
+- {group: g24, members: [VL079, P1.B4], note: "VL079 S -> trace w ~9.3 x 369 down to P1.B4"}
+- {group: g25, members: [U2.K10, U2.J9, U2.H8, VU043], note: "K10 SW diagonal into J9; J9 SE -> x 449.8 down y 165-190 -> y 198.3 west -> H8 from SE; H8 W -> y 199.8 west to x 335 -> x 325 down to VU043"}
+- {group: g26, members: [U2.J7, U2.K7, VU062, U2.J4], note: "J7-K7 short link at y 216; J7 SW -> x 418.5 down y 233-288 -> VU062; VU062 SE neck to J4"}
+- {group: g27, members: [U2.J5, VU054, U2.K4], note: "J5-VU054 dogbone; VU054 E along y 263 -> SE -> x 483.2 down y 272-290 -> SW into K4"}
+- {group: g28, members: [U2.H3, VU070], note: "H3 NE -> y 327.5 east x 418-470 -> VU070"}
+- {group: g29, members: [U2.K8, VU036], note: "K8 SE diagonal to VU036"}
+- {group: g30, members: [U2.D8, VU002], note: "D8 NE -> x 294.5 up y 150-165 -> NE to (305,137.5) -> x 325.2 up y 112-128 -> NE diagonal to (360,75) -> y 75 east to x 462 -> y 80.5 east -> VU002"}
+- {group: g31, members: [U2.G10, L5.5], note: "G10 NE -> y 83 east x 410-445 -> SE -> y 98 east x 464-485 -> SE diagonal (488,100)-(535,147) -> L5.5 top-left"}
+- {group: g32, members: [U2.G9, L5.8], note: "G9 NE -> y 135.7 -> x 419.5 up -> y 106.4 east x 435-465 -> SE -> x 490.6 down y 125-190 -> x 504 down y 205-220 -> under VU038 along y ~234 -> NE into L5.8 bottom-left"}
+- {group: g33, members: [U2.D6, VU025], note: "VU025 S -> x 261 down -> SE between D8 and D7 -> x 291 down y 205-222 -> SW into D6 top"}
+- {group: g34, members: [U2.D9, VU006], note: "VU006 bottom-left -> x 293.5 down y 104-133 -> SW into D9"}
+- {group: g35, members: [U2.D7, VU049], note: "D7 SW -> x 263 down to VU049"}
+- {group: g36, members: [U2.E7, VU050], note: "E7 SW -> x 294 down to VU050"}
+- {group: g37, members: [U2.C9, VU024, U2.C8], note: "VU024 dogbone necks to C9 (NE) and C8 (SE)"}
+- {group: g38, members: [U2.D4, VU067, U2.D5], note: "D4-VU067 dogbone (SW); D4-D5 joined N"}
+- {group: g39, members: [U2.E4, VU068, U2.E5, U2.F4], note: "E4-VU068 dogbone (SW); E4 joined N to E5 and E to F4"}
+- {group: g40, members: [U2.A10, VU009], note: "dogbone"}
+- {group: g41, members: [U2.B10, VU014], note: "dogbone"}
+- {group: g42, members: [U2.C10, VU004], note: "dogbone NW"}
+- {group: g43, members: [U2.D10, VU005], note: "dogbone NW"}
+- {group: g44, members: [U2.F10, VU007], note: "dogbone NW"}
+- {group: g45, members: [U2.F9, VU015], note: "dogbone NW"}
+- {group: g46, members: [U2.H10, VU008], note: "bent neck H10 NE (414.5,109) -> VU008"}
+- {group: g47, members: [U2.H9, VU018], note: "short neck"}
+- {group: g48, members: [U2.A8, VU022], note: "dogbone"}
+- {group: g49, members: [U2.B8, VU023], note: "dogbone"}
+- {group: g50, members: [U2.F8, VU026], note: "dogbone"}
+- {group: g51, members: [U2.G8, VU027], note: "dogbone"}
+- {group: g52, members: [U2.J8, VU028], note: "dogbone"}
+- {group: g53, members: [U2.A7, VU032], note: "dogbone"}
+- {group: g54, members: [U2.B7, VU033], note: "dogbone"}
+- {group: g55, members: [U2.C7, VU034], note: "dogbone"}
+- {group: g56, members: [U2.B6, VU041], note: "dogbone"}
+- {group: g57, members: [U2.C6, VU042], note: "dogbone"}
+- {group: g58, members: [U2.A6, VU048], note: "dogbone"}
+- {group: g59, members: [U2.G7, VU044], note: "dogbone"}
+- {group: g60, members: [U2.H7, VU045], note: "short neck"}
+- {group: g61, members: [U2.E6, VU051], note: "dogbone"}
+- {group: g62, members: [U2.F6, VU052], note: "dogbone"}
+- {group: g63, members: [U2.H6, VU053], note: "dogbone"}
+- {group: g64, members: [U2.G5, VU061], note: "short neck"}
+- {group: g65, members: [U2.K5, VU063], note: "dogbone"}
+- {group: g66, members: [U2.F5, VU060], note: "dogbone"}
+- {group: g67, members: [U2.E3, VU069], note: "dogbone"}
+- {group: g68, members: [U2.C4, VU066], note: "dogbone"}
+- {group: g69, members: [U2.G3, VU071], note: "short neck"}
+- {group: g70, members: [U2.F3, VL004], note: "dogbone"}
+- {group: g71, members: [U2.J3, VL005], note: "dogbone"}
+- {group: g72, members: [U2.K3, VL006], note: "dogbone"}
+- {group: g73, members: [U2.C2, VL011], note: "dogbone"}
+- {group: g74, members: [U2.B2, VL010], note: "dogbone"}
+- {group: g75, members: [U2.J2, VL013], note: "dogbone"}
+- {group: g76, members: [U2.J1, VL016], note: "dogbone"}
+- {group: g77, members: [U2.K2, VL014], note: "dogbone"}
+- {group: g78, members: [U2.K1, VL017], note: "dogbone"}
+- {group: g79, members: [C8.2, VU011], note: "C8.2 E side to VU011, dark-bordered island"}
+- {group: g80, members: [C6.2, VU020], note: "island"}
+- {group: g81, members: [C26.2, VU031], note: "island"}
+- {group: g82, members: [C27.2, VU040], note: "island"}
+- {group: g83, members: [C22.1, VU064], note: "island, neck W"}
+- {group: g84, members: [C9.1, VU072], note: "island, neck W"}
+- {group: g85, members: [C10.1, VL008], note: "island, neck W"}
+- {group: g86, members: [R24.2, VL047], note: "island, neck W"}
+- {group: g87, members: [L8.2, VL045], note: "L8.2 in dark border, neck W to VL045 at y ~600-608"}
+- {group: g88, members: [L8.1, VL053], note: "L8.1 in dark border, neck W to VL053 at y ~637"}
+- {group: g89, members: [FB4.1, VL035], note: "FB4.1 + VL035 inside one dark border (U around VL035)"}
+- {group: g90, members: [R2.2, VL027], note: "island, neck N"}
+- {group: g91, members: [R2.1, VL037], note: "island, neck W"}
+- {group: g92, members: [J1.2, VL022], note: "island, neck SE"}
+- {group: g93, members: [J1.3, VL029], note: "island, neck SW"}
+- {group: g94, members: [J1.4, VL031], note: "island, neck SE"}
+- {group: g95, members: [J1.5, VL040], note: "island, neck SE"}
+- {group: g96, members: [J1.7, VL044], note: "island, neck SW"}
+- {group: g97, members: [J1.9, VL051], note: "island, neck W"}
+- {group: g98, members: [J1.10, VL055], note: "island, VL055 ring overlaps J1.10 lower-left"}
+- {group: g99, members: [L2.1, VL036], note: "neck S"}
+- {group: g100, members: [L2.4, VL038], note: "neck S"}
+- {group: g101, members: [L2.5, VL023], note: "trace N x 425"}
+- {group: g102, members: [L2.6, VL020], note: "trace N x 404"}
+- {group: g103, members: [L5.4, VU017], note: "neck N"}
+- {group: g104, members: [L5.3, VU029], note: "neck E"}
+- {group: g105, members: [L5.1, VU037], note: "neck E"}
+- {group: g106, members: [L5.2, VU047], note: "L5.2 W end -> x 573.7 down y 196-236 -> VU047; separated from the L5 centre band (x 563-568) by ~4 mil dark"}
+- {group: g107, members: [L5.6, VU021], note: "VU021 SE to (527,171) -> E to L5.6"}
+- {group: g108, members: [L5.7, VU035], note: "short trace ENE"}
+- {isolated: [VU003, VU012, VU013, VU016, VU038, VU055, VU056, VU059, VL001, VL002, VL019, VL024, VL028, VL032, VL033, VL034, VL046, VL048, VL049, VL050, VL054, VL056, VL058, VL062, VL063, VL065, VL068, VL069, VL070, VL073], note: "via rings inside dark anti-pads (in pours or laminate), no copper leaving the ring (rays at 5-deg steps)"}
+- {isolated: [VL012], note: "VL012 has a stub trace N along x 388 up to y 286 (with diamond widenings between U2 G/H columns) that touches no other object", doubt: "stub end at (388, 286) below VU053 / between G5 and H5: dark gap >= 5 mil measured"}
+- {isolated: [U2.A9, U2.B9, U2.B5, U2.B4, U2.C5, U2.C3, U2.E10, U2.E9, U2.E8, U2.F7, U2.F1, U2.G6, U2.G4, U2.H5, U2.H4, U2.J10, U2.K9], note: "BGA balls with no trace / neck"}
+- {isolated: [X1.2, X1.4], note: "dark border all round (X1.4 top border separates it from C21.2)"}
+- {isolated: [U7.4, U7.5], note: "dark gap 6-8 mil to the pour on the right (x 325-333) and to the other U7 pads"}
+- {isolated: [P1.S3, P1.S4, P1.B2, P1.B3, P1.B5, P1.B6, P1.B7, P1.B8, P1.B10, P1.B11], note: "fingers / end pads cut off from the pour above by the channel y 870-879 (S3/S4) or y 882-890 (B2..B11); gaps between fingers dark"}
