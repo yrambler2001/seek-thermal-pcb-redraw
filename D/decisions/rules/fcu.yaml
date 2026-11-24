@@ -1,0 +1,5 @@
+# Step 6c, board D, F.Cu: named clearance rules for the small GND zones the pour rules (rules.yaml: 7.7 / 8.8) cannot
+# make (the user's rule for odd-shaped pieces). A later custom rule wins in KiCad and A.Name == '<zone id>' targets one
+# zone (README step 6a). Each value = a little below the smallest gap measured between that zone's traced outline and
+# its neighbours (measure.py D edges / cut on F.Cu), so the fill keeps the traced outline. Drafter dzf, 2026-11-24.
+- {id: RF01, constraint: clearance, min: 4.9, layer: F.Cu, condition: "A.Name == 'ZF03'", note: "ZF03 (GND ribbon W / S of J1.1 / J1.3): smallest photo gap 5.0 (the strip's top edge 447.2-447.7 at x 539-554 to J1.1's land, bottom 442.4-442.6); TCK trace 5.4-5.7, J1.3 6.0-8.1, VL027 7.0-7.5, VL021 7.8-9.4"}
