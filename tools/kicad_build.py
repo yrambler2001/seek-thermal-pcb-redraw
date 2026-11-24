@@ -317,6 +317,11 @@ for v in plan["vias"]:
     via.SetPosition(V(v["at"]))
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))
     via.SetWidth(nm(v["dia"]))
+    if v.get("dia_inner") is not None:  # via padstack: one size on F.Cu / B.Cu, another on every inner layer
+        ps = via.Padstack()
+        ps.SetMode(p.PADSTACK.MODE_FRONT_INNER_BACK)
+        for lid, d in ((p.F_Cu, v["dia"]), (p.B_Cu, v["dia"]), (p.PADSTACK.INNER_LAYERS, v["dia_inner"])):
+            ps.SetSize(V((d, d)), lid)  # (PCB_VIA.SetWidth(w, layer) is mis-bound in KiCad 10's Python)
     via.SetDrill(nm(v["drill"]))
     if v.get("net"):
         via.SetNet(nets[v["net"]])
@@ -471,7 +476,8 @@ for j in plan.get("joins", []):
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
-            relief(j["id"], ln, circle_poly(c, nm(j["dia"]) / 2), c, nm(j["gap"]),
+            d = j["dia_inner"] if j.get("dia_inner") is not None and ln not in ("F.Cu", "B.Cu") else j["dia"]
+            relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))
 
 if plan["zones"] and plan.get("fill_zones", True):

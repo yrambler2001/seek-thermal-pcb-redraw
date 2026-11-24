@@ -242,7 +242,9 @@ def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
                            cv2.LINE_AA, shift=4)
             fl = it.get("flashed", it["layers"])  # copper layers where the via has a pad (others: barrel only)
             if show is None or any(l in show for l in fl):
-                cv2.circle(img, c, int(it["dia"] / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
+                dl = it.get("dia_by_layer") or {}  # pad size per copper layer (via padstack): one circle per size shown
+                for d in sorted({dl.get(l, it["dia"]) for l in fl if show is None or l in show} or {it["dia"]}):
+                    cv2.circle(img, c, int(d / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
             cv2.circle(img, c, int(it["drill"] / 2 * zoom * 16), COL["drill"], 1, cv2.LINE_AA, shift=4)
             if a.labels:
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 5, int(Y) - 5),

@@ -62,7 +62,8 @@ def main():
             where[n] = it["at"]
         elif k == "via" and L in it.get("layers", []):
             n = str(it["id"])
-            r = it["dia"] / 2 if L in it.get("flashed", it["layers"]) else it["drill"] / 2  # no pad: barrel only
+            dia = (it.get("dia_by_layer") or {}).get(L, it["dia"])  # this layer's pad size (via padstack)
+            r = dia / 2 if L in it.get("flashed", it["layers"]) else it["drill"] / 2  # no pad: barrel only
             names.append(n); geoms.append(Point(it["at"]).buffer(r, 32))
             where[n] = it["at"]
         elif k == "track" and it.get("layer") == L:

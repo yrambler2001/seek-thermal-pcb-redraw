@@ -105,7 +105,7 @@ def facts(plan, BD, stack, cr):
     widths = sorted({round(t["w"], 4) for t in plan["tracks"]})
     vias = OrderedDict()
     for v in plan["vias"]:
-        k = (round(v["drill"], 4), round(v["dia"], 4))
+        k = (round(v["drill"], 4), round(v["dia"], 4), round(v["dia_inner"], 4) if v.get("dia_inner") else None)
         vias[k] = vias.get(k, 0) + 1
     holes = OrderedDict()
     for f in plan["footprints"]:
@@ -118,7 +118,8 @@ def facts(plan, BD, stack, cr):
          f", {plan['board']['copper_layers']} copper layers, {plan['board']['thickness_mm']:.2f} mm.",
          "Track widths (mm): " + ", ".join(f"{w:g}" for w in widths) + ".",
          "Zone minimum widths (mm): " + ", ".join(f"{w:g}" for w in zmin) + ".",
-         "Vias: " + "; ".join(f"{n} x hole {d:g} mm / pad {p:g} mm" for (d, p), n in vias.items()) + ".",
+         "Vias: " + "; ".join(f"{n} x hole {d:g} mm / pad {p:g} mm" + (f" (inner layers {q:g} mm)" if q else "")
+                             for (d, p, q), n in vias.items()) + ".",
          "Plated holes in parts: " + "; ".join(f"{r} {d:g} mm ({a.upper()}) x {n}" for (r, d, a), n in holes.items()) + "."]
     L.append("Stack-up (top to bottom, mm): " + ", ".join(f"{l} {t:g}" for l, t, *_ in stack) + ".")
     return L

@@ -133,6 +133,7 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             items.append({"kind": "via", "id": tid, "at": U(via.GetPosition()), "dia": L(via.GetWidth(top)),
                           "drill": L(via.GetDrillValue()), "net": via.GetNetname(), "layers": lays,
                           "flashed": flashed, "span": [p.LSET.Name(top), p.LSET.Name(bot)], "mask": mask,
+                          "dia_by_layer": {l: L(via.GetWidth(getattr(p, l.replace(".", "_")))) for l in lays},
                           "mask_dia": L(via.GetWidth(top) + 2 * via.GetSolderMaskExpansion())})
         else:
             ps = p.SHAPE_POLY_SET()

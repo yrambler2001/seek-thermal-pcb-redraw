@@ -141,7 +141,7 @@ def main():
                 disc(opened, it["at"], it["mask_dia"] / 2)
                 n_open += 1
             if CL in it.get("flashed", it.get("layers", [])):
-                disc(copper, it["at"], it["dia"] / 2)
+                disc(copper, it["at"], (it.get("dia_by_layer") or {}).get(CL, it["dia"]) / 2)
             disc(ignore, it["at"], 10.0)
         elif k == "zone" and it.get("layer") == CL and not it.get("rule_area"):
             for pl in it.get("filled") or []:

@@ -202,7 +202,8 @@ def main():
         typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
         plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
                              "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net"),
-                             "tent": v.get("tent")})
+                             "tent": v.get("tent"),
+                             "dia_inner": mm(v["dia_inner"]) if v.get("dia_inner") is not None else None})
     # designators: the parts' reference texts (labels/*.yaml); parts without an entry keep it on the Fab layer
     plan["labels"] = []
     side_of = {str(pt["ref"]): pt.get("side") for pt in D.parts}
@@ -242,6 +243,7 @@ def main():
             v = D.via_index[str(j["at"])]
             q["centre"] = P(D.pt(v["at"], v["_where"]))
             q["dia"] = mm(v["dia"])
+            q["dia_inner"] = mm(v["dia_inner"]) if v.get("dia_inner") is not None else None
         if j.get("gap") is not None:
             q["gap"] = mm(j["gap"])
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke
@@ -399,6 +401,10 @@ def compare(D, rb):
         worst = max(worst, d)
         if d > tol:
             bad.append(f"via {v['id']}: position differs by {d:.4f}")
+        for ln, got in (it.get("dia_by_layer") or {}).items():  # pad size per copper layer (via padstack)
+            want = D.L(v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"])
+            if abs(got - want) > 1e-3:
+                bad.append(f"via {v['id']}: pad d {got:.3f} on {ln}, decided {want:.3f}")
     segs = {it["id"]: it for it in rb["items"] if it["kind"] == "track"}
     for t in D.tracks:
         for i in range(len(t["_pts"]) - 1):

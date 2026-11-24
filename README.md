@@ -112,8 +112,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
 - **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), tent (both | none | front |
-  back; default board.yaml via_tent), note}`. A via's opening = ring + 2 x the board's `mask_expansion` (KiCad 10
-  does not save a per-via mask margin).
+  back; default board.yaml via_tent), dia_inner, note}`. A via's opening = ring + 2 x the board's `mask_expansion`
+  (KiCad 10 does not save a per-via mask margin). `dia_inner` (optional): the via's pad diameter on every inner
+  layer (KiCad via padstack "front / inner / back"; `dia` stays on F.Cu / B.Cu); the readback lists each layer's
+  size (`dia_by_layer`), and the checks / views use the layer's own size.
 - **zones.yaml** (and `zones/<area>.yaml`): `{id, layer (or layers), net, pts, holes, priority, clearance,
   min_width, connect (solid | thermal | none: how pads join by default), thermal_gap, thermal_spoke, island
   (always | never), smoothing (chamfer | fillet), smooth_r, keepout: [tracks, vias, pads, copper, footprints],

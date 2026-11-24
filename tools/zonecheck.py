@@ -108,7 +108,7 @@ def main():
                 disc(ignore, it["at"], d / 2 + 2)
         elif k == "via" and L in it.get("layers", []):
             if L in it.get("flashed", it["layers"]):
-                disc(drawn, it["at"], it["dia"] / 2)
+                disc(drawn, it["at"], (it.get("dia_by_layer") or {}).get(L, it["dia"]) / 2)
                 n_items += 1
             disc(ignore, it["at"], 5.0)
 

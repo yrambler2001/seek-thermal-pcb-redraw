@@ -248,6 +248,24 @@ Drafters vu / vl (`D/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl
   dense layout, as A's 5), U1's 3 thermal-pad gaps (4.7), and 3 at U5's lands at 2.1-2.2 where the photo shows 4.5-4.8
   (team 3, B9): U5's land corners are probably rounded, as A's U5 (r 5.5, A's step 8a). All for step 8 (8a lands).
 
+### Step 5 method (routing; user's choices 2026-11-24, all as recommended)
+
+- **5a Width survey, fresh on D:** one surveyor measures D's own photos: 30-50 width spots per routed layer (F.Cu,
+  B.Cu, In2, In3), the noise of one reading, the smallest gaps, and the via ring / pad / anti-pad / barrel diameters
+  per layer to calibrate each layer's reading offset. The orchestrator groups the widths into D's width classes
+  (board A's 3 / 8.5 mil only as a hypothesis to test); a real outlier keeps its own measured width, with a note.
+- **Vias: the inner pad size as measured.** D's inner-layer via pads read d 18.6 (In2) / 19.0 (In3) against the
+  outer rings' 15.82, much more than a reading offset (A: ~0.5). They are drawn as a KiCad via padstack: outer 15.82,
+  inner at the size step 5a measures (offset-corrected); a pad only on the inner layers where something joins the
+  via (`via_unconnected_layers`, as on the photos). `draw.py` gets the via padstack field.
+- **Order: inner first, then F.Cu, then B.Cu** (no separate pilot: the method is proven on A). Batch 1: In2 + In3
+  (one drafter each); batch 2: F.Cu in 5 areas; batch 3: B.Cu in 4 areas. Every area: a drafter (private build,
+  `trackcheck.py` self-check), then one independent reviewer (photos and drawing only); the orchestrator re-measures
+  findings, adopts misreads and shifts of ~0.7 mil or more. A commit and a check-in with the user after each batch.
+- **Geometry as on A:** exact 0 / 45 / 90 corners on the measured centreline, another angle only where the photo
+  clearly shows one (noted); only plain constant-width traces are tracks; pours, wide areas and odd-shaped necks are
+  listed for step 6 (zones). Rules: DRAFTING.md "Drafting tracks" (D's width table added after step 5a).
+
 ## Status
 
 | Step | State |

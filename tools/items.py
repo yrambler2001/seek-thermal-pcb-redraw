@@ -43,7 +43,9 @@ def main():
                   f"{it['attrib']} {','.join(cu)} net {it['net'] or '-'}")
         elif k == "via":
             if inside([it["at"]]):
-                print(f"via   {it['id']:6s} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) dia {it['dia']:.2f} drill "
+                inner = sorted({d for l, d in (it.get("dia_by_layer") or {}).items() if l not in ("F.Cu", "B.Cu")})
+                di = f" (inner {'/'.join(f'{d:.2f}' for d in inner)})" if inner and inner != [it["dia"]] else ""
+                print(f"via   {it['id']:6s} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) dia {it['dia']:.2f}{di} drill "
                       f"{it['drill']:.2f} {it['span'][0]}-{it['span'][1]} net {it['net']}")
         elif k == "track":
             if inside([it["a"], it["b"]]):
