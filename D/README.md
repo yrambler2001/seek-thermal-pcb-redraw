@@ -931,6 +931,55 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
   - Silk texts kept at the original's sizes (as A).
   - `variants.py` got the fields `via_drill`, per-part `mask`, `pads` and `vias` for this.
 
+### Step 9 results (2026-11-25)
+
+- **Faithful set** (`out/D/fab/faithful/`, ENIG / HASL_SnPb / HASL_leadfree / OSP): `gerbcheck.py` (gerbonara): the
+  fab files equal the design on all six copper layers, both masks / silks, the outline (16.218 x 24.361 mm), the 153
+  drill hits (one tool, 0.147 mm) and the paste (none on J1 / P1); B.Mask 6.9 mil^2 in pieces below 4 mil^2. Fixed
+  on the way: `gerbcheck.py` took the outline's extents from a polygon (D's arc pieces do not close one); `fab.py`'s
+  corner-radius note only for one-radius outlines, "no part holes" wording.
+- **Three independent reviews against the photos** (`D/reviews/step9_gerber_g9o.md` outer copper, `_g9i.md` inner
+  copper, `_g9m.md` mask / silk / outline / drills / paste, with the orchestrator's decisions):
+  - nothing lost in plotting (teardrops, ring flats, reliefs, pours, P1's lands, via pads per layer (612 checks),
+    anti-pads, In4's split, the fab marks absent from the silk); differences 2-4.5 mil, cosmetic: relief / clearance
+    corners, local pour shapes, one-sided original flares, the via - FB3 neck, R3.6 / R3.7 entries: accepted
+    (zoom-only); the pours' outer outline (In2's tongue left side 5.3-6.0 mil further in on the photo, In4's right
+    side without a dent, In1 / In4 shoulder corners, In3's lower-right corner, In4's left corners, B.Cu's chamfer
+    corners): kept by the user's step-8 choice (one symmetric shape on all layers).
+  - adopted: **J1.6 / J1.8** (GND lands in the pour) openings d ~36.7 (mask 0.75; photos 36.2-37.2, the file had
+    41.4); **U3.1 / U3.8** openings stop at their feet into the necks (GMT16 / GMT17, mask_pads null), as the photos.
+  - kept: openings over necks leaving lands (median 1.4-2 mil, standard land + expansion); the silk over 14 top vias
+    whose disc lacks ink (the sample's mask-defect vias, user step 7); no paste on P1 (the fab notes say it is
+    soldered by hand / hot bar after reflow); fab note on the thin webs corrected (P1 end pad - finger 0.043 mm,
+    U7 0.051, P1 fingers 0.066, J3 0.081).
+- **JLCPCB / PCBWay sets** (drafter v9, two rounds, `D/reviews/step9_variants_draft_v9.md` / `_v9b.md`; the variant
+  files `D/decisions/variants/jlcpcb.yaml` / `pcbway.yaml`): both **DRC 0 / 0** against their fab's limits (12
+  decided exclusions), readback 0 differences, fab files = their builds (gerbcheck).
+  - 4 / 4 mil: 210 tracks widened; **42 track pairs nudged** (0.04-0.38 mil; TBM001's run 0.62 in a corridor 0.56
+    short, VU067's B.Cu ring 15.6); every gap >= 4.00.
+  - via holes 0.15 mm; VU038's In1 / In3 pads 17.55 (VU035's hole 7.72 -> 8.05 from copper); VL036 F.Cu ring 15.0;
+    PCBWay: VL022 B.Cu ring 13.95.
+  - **P1's end pads trimmed** for the edge distance (corners along the tip arc plus slivers along the sides):
+    JLCPCB 7-46 mil^2 per pad (corners 2.4-4.1 deep, S1 / S4 sides 0.87), PCBWay 65-134 mil^2 (corners 4.4-6.0 deep,
+    sides 1.5-2.8, S4's dent edge 1.24); `edge_P1_S1_S4` dropped.
+  - PCBWay's 0.25 mm edge: TGB016, TGI2009, TBM003 moved to x 626.627 (9.87 mil from the edge); In2 / In3 lose a
+    1.1-mil strip along the tongue's left side (the edge rule clips the pour).
+  - **Necks widened to 4 mil** (the user's choice; round 1 had lost ~6,400 mil^2 of pour pieces joined by necks below
+    4 mil at the 4-mil zone minimum): ~6,230 mil^2 restored (C19's 2,533 mil^2 piece and C19.1's second spoke, the U5
+    area 1,318, the west piece 817, C2 / C14 / C24 / C1 / C6 / C8 / C9 / C10 / C21 strips, In2 / In3 pieces) by easing
+    the pour's clearance to the pinching neighbour (per-zone rules, down to >= 6.25 mil, nine of them by 1.0-1.47 mil
+    where the other side is a join relief); KiCad's rules are per net and layer, so thin pour bands (<= 1.47 mil wide)
+    grow along those nets' items (ZB01 +1,358 mil^2, ZF01 +980, In2 +258, In3 +268); ZB04 / ZB05's fingers widened
+    to >= 4.3 (`zones:`), the B.Cu sliver removed (ZB05's top edge flat). Not restored (176 mil^2, five small pieces
+    between a relief and the straight edge pull-back / In4's split line).
+  - documented exceptions: plane / pour loop necks with another path (In1 3.40-3.74, In4 3.76, In2 3.84, F.Cu ZF03
+    3.30-3.83), the C9 / C10 designators touching U2's 0.15 mm outline (0.09 / 0.19 mil).
+  - mask webs (orchestrator): openings shrunk just enough, measured exactly on the Gerbers (`webs_exact.py`, opening
+    polygons from gerbonara): JLCPCB >= 4.05 mil, PCBWay >= 4.55 (blue = coloured mask); P1's finger openings drawn as
+    graphics narrowed too (`graphics:`), the end pads' inner edges, U4.7's graphic GMB16, L2 alone (its L2.1 / L2.2
+    web meets the open via VL036's opening).
+  - `variants.py` also got `graphics`, `zones` and `exclusions` (variant-only) fields.
+
 ## Status
 
 | Step | State |
@@ -943,8 +992,8 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
 | 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), one tongue profile on all layers, the pours' upper-left corner sharp (the user); **step 8 done**, DRC 0 / 0 |
-| 9. Gerbers and drill files | |
+| 9. Gerbers and drill files | **done** (2026-11-25): method as A (user); three sets (faithful, JLCPCB, PCBWay at 4 / 4 mil) x ENIG / leaded HASL / lead-free HASL / OSP, all outputs; ENIG, 0.8 mm nominal stack-up, blue / white; gerbcheck = design for every set; 3 independent reviews (J1.6 / J1.8, U3.1 / U3.8 openings fixed); variants: 42 nudges, end pads trimmed, necks widened (user), mask webs >= 4.05 / 4.55; DRC 0 / 0 on all three |
 
 ## Next steps
 
-**Resume here (board D step 8 done, the user's review applied, 2026-11-25):** step 9 for D, Gerbers and drill files: discuss the method with the user first (A's step 9 method in the top README: fab sets, stack-up and finish, gerbcheck against the photos); D still has no `stackup` / `finish` in board.yaml (the photos show gold lands: ENIG as A). Then a schematic for A and D together.
+**Resume here (board D step 9 done, 2026-11-25):** both boards are redrawn and their fab files written (A: top README; D: `out/D/fab/faithful|jlcpcb|pcbway/`). Next: a schematic for A and D together: discuss the method with the user first.

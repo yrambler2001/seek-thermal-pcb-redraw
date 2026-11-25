@@ -22,6 +22,9 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   pads: [{fp, pad, note, <fields>}]  a land type's pad: the given pad fields replaced (pts, size, at, shape, r, ...;
                                      e.g. a land's corner trimmed for the fab's copper-to-edge distance)
   track_paths: [{track, path, note}] a track's path replaced (a nudge for the fab's spacing; same fields as tracks)
+  zones: [{zone, note, <fields>}]    a zone's fields replaced (pts, holes, clearance, min_width, thermal_gap,
+                                     thermal_spoke, priority, smoothing, smooth_r), applied after zone_min_width
+  exclusions: [exclusion entries]    DRC findings accepted in this variant only (the fields of exclusions.yaml)
   graphics: [{id, note, <fields>}]   a board graphic's geometry replaced (pts, c, r, w, a0, a1; e.g. a mask opening
                                      drawn as a graphic, narrowed for the fab's mask bridge)
   vias: [{via, note, <fields>}]      a via's fields replaced (at, dia, dia_inner, dia_layers: a nudge or a smaller pad
@@ -32,7 +35,9 @@ from __future__ import annotations
 import fa
 
 TOP = {"fab", "source", "note", "min_track", "via_drill", "zone_min_width", "silk_min_line", "rules", "drop_rules",
-       "add_rules", "mask", "pads", "graphics", "track_paths", "vias"}
+       "add_rules", "mask", "pads", "graphics", "track_paths", "vias", "zones", "exclusions"}
+ZONE_FIELDS = {"pts", "holes", "clearance", "min_width", "thermal_gap", "thermal_spoke", "priority", "smoothing",
+               "smooth_r"}
 GRAPHIC_FIELDS = {"pts", "c", "r", "w", "a0", "a1"}
 VIA_FIELDS = {"at", "dia", "dia_inner", "dia_layers"}
 PAD_FIELDS = {"shape", "at", "size", "rot", "r", "pts", "chamfer", "corners"}
@@ -156,6 +161,40 @@ def apply(D, name: str) -> dict:
             for g in fp.get("graphics", []) or []:
                 n += widen(g)
         D.info.append(f"variant {name}: {n} silkscreen shapes widened to {v:g} {D.b.units} (silk_min_line)")
+    zby = {str(z.get("id")): z for z in D.zones}
+    for i, e in enumerate(V.get("zones") or []):
+        w = f"{where} zones entry {i + 1}"
+        if not isinstance(e, dict) or "zone" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{zone, note, <zone fields>}}")
+            continue
+        bad = set(e) - ZONE_FIELDS - {"zone", "note"}
+        if bad:
+            D.problems.append(f"{w}: fields {', '.join(sorted(bad))} cannot be replaced (allowed: {', '.join(sorted(ZONE_FIELDS))})")
+        z = zby.get(str(e["zone"]))
+        if z is None:
+            D.problems.append(f"{w}: no zone {e['zone']!r}")
+            continue
+        for k in ZONE_FIELDS & set(e):
+            z[k] = e[k]
+        if "pts" in e:
+            z["_pts"] = D.poly_pts(z.get("pts"), w)
+        if "holes" in e:
+            z["_holes"] = [D.poly_pts(h, w) for h in (z.get("holes") or [])]
+        D.info.append(f"variant {name}: zone {e['zone']}: {', '.join(sorted(ZONE_FIELDS & set(e)))} replaced")
+    have_x = {str(x["id"]) for x in D.exclusions}
+    for i, r in enumerate(V.get("exclusions") or []):
+        w = f"{where} exclusions entry {i + 1}"
+        if not isinstance(r, dict):
+            D.problems.append(f"{w}: must be a mapping")
+            continue
+        D._fields(r, "exclusion", w)
+        if str(r.get("id")) in have_x:
+            D.problems.append(f"{w}: id {r.get('id')!r} is already in exclusions.yaml")
+        D.exclusions.append(dict(r, _where=w))
+    if V.get("exclusions"):
+        n0 = len(D.problems)
+        D._check_exclusions()
+        D.problems[n0:] = list(dict.fromkeys(D.problems[n0:]))
     rules = V.get("rules") or {}
     if not isinstance(rules, dict):
         D.problems.append(f"{where}: rules must be a mapping key: {{value, note}}")

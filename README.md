@@ -173,7 +173,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   variant, e.g. a nudge for the fab's spacing); added for board D: `via_drill` (smaller via holes drilled at it),
   `pads` ({fp, pad, note, pts / size / at / shape ...}: a land's geometry replaced, e.g. a corner trimmed for the
   fab's edge distance), `vias` ({via, note, at / dia / dia_inner / dia_layers}: a via moved or a pad made smaller;
-  tracks ending on a moved via follow it).
+  tracks ending on a moved via follow it), `graphics` ({id, note, pts / c / r / w ...}: a board graphic's geometry,
+  e.g. a mask opening drawn as a graphic narrowed for the fab's mask bridge), `zones` ({zone, note, pts / holes /
+  clearance / min_width / thermal_gap ...}, applied after `zone_min_width`), `exclusions` (DRC findings accepted in
+  that variant only).
   `draw.py A --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
   `out/A-NAME/`.
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
@@ -1035,4 +1038,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (board D, 2026-11-23): `D/README.md` "Next steps"** (board D step 1 done: inputs, frame; next its step 2, method discussed with the user first). Board A is complete: fab outputs in `out/A/fab/` (faithful, jlcpcb, pcbway; each ENIG / HASL_SnPb / HASL_leadfree / OSP). Rebuild A: `draw.py A --drc`, `draw.py A --variant jlcpcb|pcbway --drc`, `fab.py A`, `gerbcheck.py A --set faithful|jlcpcb|pcbway` (KiCad closed). After board D: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23).
+**Resume here (2026-11-25): boards A and D are complete** (redrawn, DRC 0, fab outputs written and checked: `out/A/fab/`, `out/D/fab/`, each faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP; D's details in `D/README.md`). Rebuild a board: `draw.py B --drc`, `draw.py B --variant jlcpcb|pcbway --drc`, `fab.py B`, `gerbcheck.py B --set faithful|jlcpcb|pcbway` (KiCad closed). Next: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
