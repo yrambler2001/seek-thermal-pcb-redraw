@@ -1,5 +1,6 @@
 name: SMD0402_P39_C25
 type: smd
+teardrops: {length_ratio: 1.0, width_ratio: 1.0, max_length: 2.5, curved: true, prefer_zone: false, note: "step 8d (drafter td8): the 0402 class, as SMD0402_P39 (fit and numbers in SMD0402_P34.yaml): drawn as wide as the land (here 18.97), 2.5 long, curved. C25.1's only junction is the 9.4 link TBN005 to VU007 (photo 10.8 / 11.2 at s 0.5 / 1, the cut then runs into the via)"}
 mask: 2.35   # = SMD0402_P39's bottom value (step 7a, orchestrator 2026-11-25: P39 bottom 2.35, sd 0.31, n 18 axes); kept
 note: >-
   step 8b (la8, orchestrator's request after review r8l W2, 2026-11-25): C25's own land, otherwise SMD0402_P39 (axis
@@ -14,6 +15,7 @@ note: >-
   disagree there (C25.1 top 70.69-70.75, bottom 90.31-90.36 where clear of the VU007 neck -> ~19.65; C25.2 top
   71.15-71.21, bottom 89.66-90.88 beside VU003 -> ~19.2), so no width change. Review r8l read 19.04 / 18.68 long and
   ~18.9 x 19.9 at pitch 39.15 (B.Mask and three thresholds agreeing): the same within 0.1-0.2.
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Capacitor_SMD)", note: "C25 (0.1 uF, 0402 MLCC 1.0 x 0.5 x 0.5 mm, no MPN): as SMD0402_P39, KiCad's C_0402_1005Metric, exact. No offset / rotation. Checked in private build m38 (step 8d): kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/D/views/m38): body 1.000 x 0.500 x 0.500 mm centred, seated on the bottom surface, terminals (11.8-19.7 mil) on both lands (10.1-29.1)."}
 pads:
   - {num: 1, shape: rect, at: [-19.58, 0], size: [18.97, 19.9], note: "step 8b (la8): C25's own land (see note): length 20.05 -> 18.97, centre -19.75 -> -19.58"}
   - {num: 2, shape: rect, at: [19.58, 0], size: [18.97, 19.9], note: "step 8b (la8): C25's own land (see note): length 20.05 -> 18.97, centre 19.75 -> 19.58"}
