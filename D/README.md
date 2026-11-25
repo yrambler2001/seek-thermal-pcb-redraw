@@ -888,6 +888,11 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
   154.80, In3 154.96, F.Cu 154.41, B.Cu 154.52). In4's right dent back, In2's left side symmetric again, In4's step
   corners square. The photo differences the user called artefacts now show as deviations (In2's upper left ~5, In4's
   right side without a dent up to 3.8, In4's left step round, rounder photo tip corners).
+- **Then the user:** "pcb corner on 102.6668 mm 104.73944 mm xy needs to be notrounded (check In2 and F.cu photo)"
+  (board (42.0, 123.6), VU010 beside the pours' upper-left corner): the copper fills the corner between the left side
+  and the chamfer on the F.Cu / In2 photos, where the drawing had S's round (R 53.16, r ~36-43 per layer): now a sharp
+  corner on every layer (crop work/D/views/u9/cl_before_after.png). The chamfer's top end keeps its small round
+  (~5 on the pours, as the photos).
 - Build (out/D, 2026-11-25): readback 0 differences, DRC 0 / 0 unconnected (12 excluded),
   every layer's groups joined as before.
 
