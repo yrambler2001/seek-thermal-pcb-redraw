@@ -1,0 +1,53 @@
+# Variant "pcbway" (step 9, the user's choices 2026-11-25: as board A, 4 / 4 mil): board D adapted to PCBWay's published
+# limits for a 6-layer 0.8 mm board, changing only what falls below them; everything else is the faithful design.
+# Built with `tools/draw.py D --variant pcbway --drc` into out/D-pcbway/. Units mil unless written "mm".
+fab: PCBWay
+source: "https://www.pcbway.com/capabilities.html (read 2026-11-25): thicknesses 0.2-3.2 mm incl. 0.8 (advanced table: 6 layers >= 0.9 mm normal, 0.70 medium: 0.8 mm is the medium class), tolerance +-0.1 mm below 1 mm; standard trace / space 4 / 4 mil (advanced: inner 0.5 oz 4/4, outer 0.5 oz base 4/5 normal); drill 0.15-6.0 mm (standard); line to board edge (CNC) 0.25 mm normal, 0.20 medium; inner hole to copper (6 layers) 8 mil normal, 6.5-8 medium; via hole to hole (<= 0.45 mm) 11 mil; mask bridge green 4 mil, 'variegated' (coloured) or black 4.5 mil; silk character width 0.15 mm, height 0.8 mm; HASL 0.5-3.5 mm thick; no inside-radius / router-bit value stated"
+note: "PROBE (orchestrator, 2026-11-25): the faithful design with 4 / 4 mil (user) and PCBWay's other limits (normal class) as DRC rules; findings and decisions follow"
+
+min_track: {value: 4, note: "user (2026-11-25): 4 mil as A (PCBWay's standard minimum); the original's 3.5-mil class and the two thin GND strips (2.1 / 2.5) widened to it"}
+via_drill: {value: 0.15mm, note: "PCBWay's minimum drill (the original's finished hole 0.147 mm = 5.77 mil; below 0.2 mm: extra charge); the pads stay 0.40 mm"}
+zone_min_width: {value: 4, note: "PCBWay's minimum copper width for the pours / planes"}
+silk_min_line: {value: 0.15mm, note: "as A (the user's choice there): outlines and marks to PCBWay's 0.15 mm character width, texts kept as the original"}
+rules:
+  clearance: {value: 4, note: "board minimum = PCBWay's 4 mil; the netclass keeps 0.1 mm, pw_clearance below sets 4 for every pair that is not a zone fill"}
+  min_track: {value: 4, note: "PCBWay minimum trace"}
+  min_connection: {value: 4, note: "PCBWay minimum copper width, checked on every connection"}
+  hole_clearance: {value: 8, note: "PCBWay: inner-layer hole to copper 8 mil (normal)"}
+  min_hole: {value: 0.15mm, note: "PCBWay minimum drill"}
+  min_annular: {value: 3, note: "PCBWay advanced: via annular ring 3 mil (as A); the vias have 4.96, ring flats down to 3.6"}
+  edge_clearance: {value: 0.25mm, note: "PROBE: PCBWay line to board edge (CNC) 0.25 mm normal (0.20 medium); the faithful design: 4 mil"}
+drop_rules:
+  - {rule: edge_P1_S1_S4, note: "PROBE: the faithful set's 2.75-mil exception for P1's end pads left out, so the probe lists them"}
+  - {rule: RB04, note: "faithful 3.94 (pad zone to pad zone, B.Cu): re-added at 4"}
+  - {rule: RB39, note: "faithful 3.94 (PZB_VL022): re-added at 4"}
+  - {rule: RF03, note: "faithful 3.94 (pad zone to pad zone, F.Cu): re-added at 4"}
+  - {rule: RF42, note: "faithful 3.94 (PZF_VL036): re-added at 4"}
+  - {rule: RI305, note: "faithful 3.74 (PZ3_VL023): re-added at 4"}
+  - {rule: RI311, note: "faithful 3.85 (PZ3_VL005): re-added at 4"}
+add_rules:
+  - {id: pw_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "PCBWay's 4-mil spacing between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, RF / RB / RI pad-zone rules >= 4)"}
+  - {id: pw_RB04, constraint: clearance, min: 4, layer: B.Cu, condition: "A.Name == 'PZB_*' && B.Name == 'PZB_*'", note: "RB04 at 4 (faithful 3.94)"}
+  - {id: pw_RB39, constraint: clearance, min: 4, layer: B.Cu, condition: "A.Name == 'PZB_VL022' && B.Type != 'Zone'", note: "RB39 at 4 (faithful 3.94)"}
+  - {id: pw_RF03, constraint: clearance, min: 4, layer: F.Cu, condition: "A.Name == 'PZF_*' && B.Name == 'PZF_*'", note: "RF03 at 4 (faithful 3.94)"}
+  - {id: pw_RF42, constraint: clearance, min: 4, layer: F.Cu, condition: "A.Name == 'PZF_VL036' && B.Type != 'Zone'", note: "RF42 at 4 (faithful 3.94)"}
+  - {id: pw_RI305, constraint: clearance, min: 4, layer: In3.Cu, condition: "A.Name == 'PZ3_VL023' && B.Type != 'Zone'", note: "RI305 at 4 (faithful 3.74)"}
+  - {id: pw_RI311, constraint: clearance, min: 4, layer: In3.Cu, condition: "A.Name == 'PZ3_VL005' && B.Type != 'Zone'", note: "RI311 at 4 (faithful 3.85)"}
+# Mask webs (orchestrator, 2026-11-25; as A, the user's choice there: shrink the openings just enough). Webs measured on
+# the faithful Gerbers (gerbonara raster 0.15 mil, distance-transform ridge between two openings); target >= 4.5 mil
+# (PCBWay: 4 mil on green, 4.5 on coloured ('variegated') or black mask; D's mask is blue); new expansion = old -
+# (4.5 - narrowest web) / 2 (both openings of a web shrink).
+mask:
+  - {fp: UQFN10_1.4x1.8_P0.4, mask: 0.8, note: "U7: webs 2.10-3.36 with 2.0 (the original's 1.7-2.5); 0.8 leaves >= 4.5"}
+  - {ref: FB1, mask: 2.3, note: "FB1: the web between its lands 3.30 with 2.9; 2.3 leaves 4.5 (FB3, same land type, has its own 2.2: no thin web)"}
+  - {ref: FB2, mask: 2.3, note: "FB2: 3.30 with 2.9 -> 4.5"}
+  - {ref: FB4, mask: 2.3, note: "FB4: 3.30 with 2.9 -> 4.5"}
+  - {ref: FB5, mask: 2.3, note: "FB5: 3.30 with 2.9 -> 4.5"}
+  - {ref: C4, mask: 2.15, note: "C4 / C13 side by side: webs 3.30 / 3.36 with 2.75 each; 2.15 leaves 4.5"}
+  - {ref: C13, mask: 2.15, note: "as C4"}
+  - {fp: ARRAY0804_8P, mask: 2.25, note: "L2 / L5: webs 3.60-3.90 with 2.7; 2.25 leaves >= 4.5"}
+  - {fp: WLCSP4, mask: 0.65, note: "U6: webs 3.06 with 1.4; 0.65 leaves 4.56"}
+  - {fp: WSON6_2x2_P0.65_EP, mask: 1.6, note: "U4: pin-to-pin webs 3.60 with 2.05; 1.6 leaves 4.5 (the exposed pad keeps its own 1.75)"}
+  - {fp: DF40C_24DS_P0.4, mask: 1.25, note: "J3: webs 3.00-3.30 with 2.0; 1.25 leaves >= 4.5"}
+  - {fp: P1, pads: [S4, B12, B11, B10, B9, B8, B7, B6, B5, B4, B3, B2, B1, S3], mask: 0.95, note: "P1 top fingers: webs 2.40-3.90 with 2.0 (the original's 2.3-3.6); 0.95 leaves >= 4.5"}
+  - {fp: P1, pads: [S1, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, S2], mask: 0.75, note: "P1 bottom fingers: webs 2.70-4.50 with 1.65; 0.75 leaves >= 4.5"}

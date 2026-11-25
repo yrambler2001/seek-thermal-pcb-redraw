@@ -8,6 +8,7 @@ do not exist), like decisions.py.
 Fields of a variant file (lengths in board units, or "0.09mm"):
   fab, source, note                  who the variant is for, where its limits come from
   min_track: {value, note}           every track narrower than `value` is drawn at `value`
+  via_drill: {value, note}           every via hole smaller than `value` is drilled at `value` (pads unchanged)
   zone_min_width: {value, note}      every zone whose minimum width is below `value` gets `value`
   silk_min_line: {value, note}       silkscreen lines / arcs / rectangles / unfilled circles narrower than `value`
                                      are drawn at `value`; filled polygons get an outline stroke of `value` (the
@@ -16,15 +17,22 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   rules: {key: {value, note}}        board.yaml `rules` values replaced (min_track, clearance, hole_clearance, ...)
   drop_rules: [{rule, note}]         rules.yaml entries left out
   add_rules: [rule entries]          extra custom rules (the fields of rules.yaml entries)
-  mask: [{fp, mask, pads?, note}]    a land type's mask expansion (`pads`: those pads' own `mask` instead)
+  mask: [{fp, mask, pads?, note}]    a land type's mask expansion (`pads`: those pads' own `mask` instead);
+        [{ref, mask, note}]          or one part's own mask expansion (parts.yaml `mask`), its land type unchanged
+  pads: [{fp, pad, note, <fields>}]  a land type's pad: the given pad fields replaced (pts, size, at, shape, r, ...;
+                                     e.g. a land's corner trimmed for the fab's copper-to-edge distance)
   track_paths: [{track, path, note}] a track's path replaced (a nudge for the fab's spacing; same fields as tracks)
+  vias: [{via, note, <fields>}]      a via's fields replaced (at, dia, dia_inner, dia_layers: a nudge or a smaller pad
+                                     for the fab's hole clearance); tracks that end on a moved via by name follow it
 """
 from __future__ import annotations
 
 import fa
 
-TOP = {"fab", "source", "note", "min_track", "zone_min_width", "silk_min_line", "rules", "drop_rules", "add_rules",
-       "mask", "track_paths"}
+TOP = {"fab", "source", "note", "min_track", "via_drill", "zone_min_width", "silk_min_line", "rules", "drop_rules",
+       "add_rules", "mask", "pads", "track_paths", "vias"}
+VIA_FIELDS = {"at", "dia", "dia_inner", "dia_layers"}
+PAD_FIELDS = {"shape", "at", "size", "rot", "r", "pts", "chamfer", "corners"}
 SILK = {"F.SilkS", "B.SilkS"}
 
 
@@ -55,6 +63,25 @@ def apply(D, name: str) -> dict:
             return None
         return D.L(e["value"])
 
+    moved = 0
+    for i, e in enumerate(V.get("vias") or []):
+        w = f"{where} vias entry {i + 1}"
+        if not isinstance(e, dict) or "via" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{via, note, <via fields>}}")
+            continue
+        bad = set(e) - VIA_FIELDS - {"via", "note"}
+        if bad:
+            D.problems.append(f"{w}: fields {', '.join(sorted(bad))} cannot be replaced (allowed: {', '.join(sorted(VIA_FIELDS))})")
+        v = D.via_index.get(str(e["via"]))
+        if v is None:
+            D.problems.append(f"{w}: no via {e['via']!r}")
+            continue
+        for k in VIA_FIELDS & set(e):
+            v[k] = e[k]
+        moved += "at" in e
+        D.info.append(f"variant {name}: via {e['via']}: {', '.join(sorted(VIA_FIELDS & set(e)))} replaced")
+    if moved:
+        D._resolve_tracks()  # tracks that end on a moved via by name follow it
     by_id = {str(t["id"]): t for t in D.tracks}
     for i, e in enumerate(V.get("track_paths") or []):
         w = f"{where} track_paths entry {i + 1}"
@@ -81,6 +108,14 @@ def apply(D, name: str) -> dict:
                 t["w"] = v
                 n += 1
         D.info.append(f"variant {name}: {n} tracks widened to {v:g} {D.b.units} (min_track)")
+    v = value("via_drill")
+    if v is not None:
+        n = 0
+        for via in D.vias:
+            if D.L(via["drill"]) < v - 1e-9:
+                via["drill"] = v
+                n += 1
+        D.info.append(f"variant {name}: {n} via holes set to {v:g} {D.b.units} (via_drill)")
     v = value("zone_min_width")
     if v is not None:
         n = 0
@@ -149,10 +184,35 @@ def apply(D, name: str) -> dict:
             D.problems.append(f"{w}: id {r.get('id')!r} is already in rules.yaml")
         r = dict(r, _where=w)
         D.rules.append(r)
+    for i, e in enumerate(V.get("pads") or []):
+        w = f"{where} pads entry {i + 1}"
+        if not isinstance(e, dict) or "fp" not in e or "pad" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{fp, pad, note, <pad fields>}}")
+            continue
+        bad = set(e) - PAD_FIELDS - {"fp", "pad", "note"}
+        if bad:
+            D.problems.append(f"{w}: fields {', '.join(sorted(bad))} cannot be replaced (allowed: {', '.join(sorted(PAD_FIELDS))})")
+        fp = D.footprints.get(e["fp"])
+        pd = next((q for q in (fp or {}).get("pads", []) if str(q.get("num")) == str(e["pad"])), None)
+        if pd is None:
+            D.problems.append(f"{w}: no pad {e['fp']}.{e['pad']}")
+            continue
+        for k in PAD_FIELDS & set(e):
+            pd[k] = e[k]
+        D.info.append(f"variant {name}: pad {e['fp']}.{e['pad']}: {', '.join(sorted(PAD_FIELDS & set(e)))} replaced")
+    parts = {str(p["ref"]): p for p in D.parts}
     for i, e in enumerate(V.get("mask") or []):
         w = f"{where} mask entry {i + 1}"
+        if isinstance(e, dict) and "ref" in e and "fp" not in e:
+            if "mask" not in e or "note" not in e or "pads" in e:
+                D.problems.append(f"{w}: a part's entry must be {{ref, mask, note}}")
+            elif str(e["ref"]) not in parts:
+                D.problems.append(f"{w}: no part {e['ref']!r}")
+            else:
+                parts[str(e["ref"])]["mask"] = e["mask"]
+            continue
         if not isinstance(e, dict) or "fp" not in e or "mask" not in e or "note" not in e:
-            D.problems.append(f"{w}: must be {{fp, mask, pads?, note}}")
+            D.problems.append(f"{w}: must be {{fp, mask, pads?, note}} or {{ref, mask, note}}")
             continue
         fp = D.footprints.get(e["fp"])
         if fp is None:

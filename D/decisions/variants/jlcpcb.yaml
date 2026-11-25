@@ -1,0 +1,53 @@
+# Variant "jlcpcb" (step 9, the user's choices 2026-11-25: as board A, 4 / 4 mil): board D adapted to JLCPCB's published
+# limits for a 6-layer 0.8 mm board, changing only what falls below them; everything else is the faithful design.
+# Built with `tools/draw.py D --variant jlcpcb --drc` into out/D-jlcpcb/. Units mil unless written "mm".
+fab: JLCPCB
+source: "https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-25): FR-4 thicknesses 0.4 / 0.6 / 0.8 / 1.0 / 1.2 / 1.6 / 2.0 mm (6 layers at 0.8 mm not stated per layer count: check on the order page); copper to routed edge >= 0.2 mm; multilayer 1 oz track / space 0.09 / 0.09 mm (3 mil in BGA fan-outs); via hole / diameter 0.15 / 0.25 mm (0.1 / 0.2 only on boards <= 1 mm with ENIG / OSP); via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm; via hole to hole 0.2 mm; mask bridge 0.10 mm (blue included, 1 oz); silk line >= 0.15 mm, text >= 1.0 mm; HASL not on 6+ layer FR-4 (ENIG, OSP yes); no inside-radius / router-bit value stated"
+note: "PROBE (orchestrator, 2026-11-25): the faithful design with 4 / 4 mil (user) and JLCPCB's other limits as DRC rules; findings and decisions follow"
+
+min_track: {value: 4, note: "user (2026-11-25): 4 mil as A (JLCPCB's own minimum 0.09 mm = 3.54 mil); the original's 3.5-mil class and the two thin GND strips (2.1 / 2.5) widened to it"}
+via_drill: {value: 0.15mm, note: "JLCPCB's multilayer via hole minimum (the original's finished hole 0.147 mm = 5.77 mil); the pads stay 0.40 mm"}
+zone_min_width: {value: 4, note: "pour / plane necks 4 mil (as the tracks)"}
+silk_min_line: {value: 0.15mm, note: "as A (the user's choice there): outlines and marks to JLCPCB's 0.15 mm line, texts kept as the original"}
+rules:
+  clearance: {value: 4, note: "board minimum 4 mil (user: 4 / 4); the netclass keeps 0.1 mm, jlc_clearance below sets 4 for every pair that is not a zone fill"}
+  min_track: {value: 4, note: "4 mil (user: 4 / 4)"}
+  min_connection: {value: 4, note: "4 mil copper width on every connection (user: 4 / 4)"}
+  hole_clearance: {value: 0.2mm, note: "JLCPCB: via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm"}
+  min_hole: {value: 0.15mm, note: "JLCPCB multilayer via hole minimum"}
+  min_via_dia: {value: 0.25mm, note: "JLCPCB multilayer via diameter minimum (the vias have 0.40 mm, ring flats down to 0.33 mm)"}
+  min_annular: {value: 0.05mm, note: "JLCPCB: via diameter at least 0.1 mm over the hole"}
+  edge_clearance: {value: 0.2mm, note: "JLCPCB: copper to routed edge >= 0.2 mm (the faithful design: 4 mil)"}
+drop_rules:
+  - {rule: edge_P1_S1_S4, note: "PROBE: the faithful set's 2.75-mil exception for P1's end pads left out, so the probe lists them against 0.2 mm"}
+  - {rule: RB04, note: "faithful 3.94 (pad zone to pad zone, B.Cu): re-added at 4 (jlc_RB04)"}
+  - {rule: RB39, note: "faithful 3.94 (PZB_VL022): re-added at 4"}
+  - {rule: RF03, note: "faithful 3.94 (pad zone to pad zone, F.Cu): re-added at 4"}
+  - {rule: RF42, note: "faithful 3.94 (PZF_VL036): re-added at 4"}
+  - {rule: RI305, note: "faithful 3.74 (PZ3_VL023): re-added at 4"}
+  - {rule: RI311, note: "faithful 3.85 (PZ3_VL005): re-added at 4"}
+add_rules:
+  - {id: jlc_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "4-mil spacing (user: 4 / 4) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, RF / RB / RI pad-zone rules >= 4)"}
+  - {id: jlc_RB04, constraint: clearance, min: 4, layer: B.Cu, condition: "A.Name == 'PZB_*' && B.Name == 'PZB_*'", note: "RB04 at 4 (faithful 3.94)"}
+  - {id: jlc_RB39, constraint: clearance, min: 4, layer: B.Cu, condition: "A.Name == 'PZB_VL022' && B.Type != 'Zone'", note: "RB39 at 4 (faithful 3.94)"}
+  - {id: jlc_RF03, constraint: clearance, min: 4, layer: F.Cu, condition: "A.Name == 'PZF_*' && B.Name == 'PZF_*'", note: "RF03 at 4 (faithful 3.94)"}
+  - {id: jlc_RF42, constraint: clearance, min: 4, layer: F.Cu, condition: "A.Name == 'PZF_VL036' && B.Type != 'Zone'", note: "RF42 at 4 (faithful 3.94)"}
+  - {id: jlc_RI305, constraint: clearance, min: 4, layer: In3.Cu, condition: "A.Name == 'PZ3_VL023' && B.Type != 'Zone'", note: "RI305 at 4 (faithful 3.74)"}
+  - {id: jlc_RI311, constraint: clearance, min: 4, layer: In3.Cu, condition: "A.Name == 'PZ3_VL005' && B.Type != 'Zone'", note: "RI311 at 4 (faithful 3.85)"}
+# Mask webs (orchestrator, 2026-11-25; as A, the user's choice there: shrink the openings just enough). Webs measured on
+# the faithful Gerbers (gerbonara raster 0.15 mil, distance-transform ridge between two openings); target >= 4.0 mil
+# (JLCPCB 0.10 mm bridge); new expansion = old - (4.0 - narrowest web) / 2 (both openings of a web shrink).
+mask:
+  - {fp: UQFN10_1.4x1.8_P0.4, mask: 1.05, note: "U7: webs 2.10-3.36 with 2.0 (the original's 1.7-2.5); 1.05 leaves >= 4.0"}
+  - {ref: FB1, mask: 2.55, note: "FB1: the web between its lands 3.30 with 2.9; 2.55 leaves 4.0 (FB3, same land type, has its own 2.2: no thin web)"}
+  - {ref: FB2, mask: 2.55, note: "FB2: 3.30 with 2.9 -> 4.0"}
+  - {ref: FB4, mask: 2.55, note: "FB4: 3.30 with 2.9 -> 4.0"}
+  - {ref: FB5, mask: 2.55, note: "FB5: 3.30 with 2.9 -> 4.0"}
+  - {ref: C4, mask: 2.4, note: "C4 / C13 side by side: webs 3.30 / 3.36 with 2.75 each; 2.4 leaves 4.0"}
+  - {ref: C13, mask: 2.4, note: "as C4"}
+  - {fp: ARRAY0804_8P, mask: 2.5, note: "L2 / L5: webs 3.60-3.90 with 2.7; 2.5 leaves >= 4.0"}
+  - {fp: WLCSP4, mask: 0.9, note: "U6: webs 3.06 with 1.4; 0.9 leaves 4.06"}
+  - {fp: WSON6_2x2_P0.65_EP, mask: 1.85, note: "U4: pin-to-pin webs 3.60 with 2.05; 1.85 leaves 4.0 (the exposed pad keeps its own 1.75)"}
+  - {fp: DF40C_24DS_P0.4, mask: 1.5, note: "J3: webs 3.00-3.30 with 2.0; 1.5 leaves >= 4.0"}
+  - {fp: P1, pads: [S4, B12, B11, B10, B9, B8, B7, B6, B5, B4, B3, B2, B1, S3], mask: 1.2, note: "P1 top fingers: webs 2.40-3.90 with 2.0 (the original's 2.3-3.6); 1.2 leaves >= 4.0"}
+  - {fp: P1, pads: [S1, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, S2], mask: 1.0, note: "P1 bottom fingers: webs 2.70-4.50 with 1.65; 1.0 leaves >= 4.0"}

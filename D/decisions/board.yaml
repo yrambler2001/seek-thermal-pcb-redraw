@@ -3,6 +3,28 @@
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 copper_layers: 6             # photos: F.Cu, four ground-down inner layers, B.Cu
 thickness: 0.8mm             # user (2026-11-23): the plug drawing's t = 0.80 (Hirose CX60-24S-UNIT, ADC3-631979); was 0.6 mm (user, 2026-11-22)
+# Step 9 (orchestrator, 2026-11-25; method as A, the user's choices): the layer thicknesses cannot be read from the
+# photos (ground-down layers, no cross-section): a nominal symmetric 6-layer 0.8 mm stack (outer 0.5 oz base plated to
+# ~1 oz for the 3.5-mil lines, inner 0.5 oz, FR-4); copper + dielectric = 0.14 + 0.66 = 0.80 mm. The fab's own 0.8 mm
+# 6-layer stack is acceptable (fab notes); no impedance control (as A).
+stackup:
+  - {layer: F.Mask, thickness: 0.01mm, color: Blue, note: "the original's mask: blue (photos 1Top / 2Bottom, pcb4)"}
+  - {layer: F.Cu, thickness: 0.035mm}
+  - {dielectric: prepreg, thickness: 0.08mm, material: FR4, er: 4.4}
+  - {layer: In1.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.2mm, material: FR4, er: 4.6}
+  - {layer: In2.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.1mm, material: FR4, er: 4.4}
+  - {layer: In3.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.2mm, material: FR4, er: 4.6}
+  - {layer: In4.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.08mm, material: FR4, er: 4.4}
+  - {layer: B.Cu, thickness: 0.035mm}
+  - {layer: B.Mask, thickness: 0.01mm, color: Blue}
+silk_color: White            # the original's ink (photos)
+finish: ENIG                 # step 9 (orchestrator, 2026-11-25): the open via rings at their lands (no solder) show pale gold on
+                             #   1Top (e.g. round (458, 462) / (494, 470), work/D/views/s9/fmask_j1.png); the silver on the lands is
+                             #   solder left from removing the parts. The fab sets (decisions/fab.yaml) write one set per finish
 rules:
   min_via_dia: 13.1          # step 4a: vias measured, ring d 15.82 (F.Cu 15.83, B.Cu 15.78); the build's default is 16. Step 5 (orchestrator): the trimmed inner pads are drawn round 14.0-16.6 on their layer (dia_layers; smallest VU016 In2 14.0, annular 4.1); was 15.5. Step 8b (orchestrator): the outer rings trimmed by the original (ring flats, dia_layers on F.Cu / B.Cu, drafter rf8) go down to 13.1 (VU007 B.Cu); was 14.0
   min_hole: 5.5              # step 4a: finished hole 5.77 (drilled ~9.0: the barrel's outer edge on the inner layers); default 8

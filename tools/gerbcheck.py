@@ -76,8 +76,8 @@ def main():
     rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
     # outline
     edges = [it for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
-    polys = list(polygonize(unary_union([LineString(it["poly"]) for it in edges])))
-    board = max(polys, key=lambda p: p.area)
+    # the outline's extents from its strokes (board D's arc pieces need not meet exactly, so no polygon is needed)
+    board = unary_union([LineString(it["poly"]) for it in edges])
     x0, y0, x1, y1 = board.bounds
     m = 10
     x0, y0, x1, y1 = x0 - m, y0 - m, x1 + m, y1 + m

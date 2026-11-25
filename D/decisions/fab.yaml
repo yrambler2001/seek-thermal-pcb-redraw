@@ -1,0 +1,37 @@
+# Fab outputs of board D (step 9, the user's choices 2026-11-25: as board A). tools/fab.py D writes them from the
+# built boards (out/D, out/D-<variant>) into out/D/fab/<set>/. Every value here is a decision; fab.py only exports as
+# written. Units mil unless written "mm".
+sets:
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-25): the design as decided with a spec sheet, finishes as A (ENIG = the original's, leaded / lead-free HASL, OSP); one zip per finish; the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
+
+marking: {text: "PCB5070 REV8", rev: "8", note: "the original's own top print (step 7 board text); fab.py puts it in the drawing's title block (rev, comment 2)"}
+
+# Gerber layers (never the User.* photo layers: viewing aid only; B.Fab holds the original fab's date code / UL marks:
+# documentation, not printed)
+layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
+origin: {at: [0, 959.1], note: "the outline's bounding-box bottom-left corner (left edge x 0, tongue tip y 959.1): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do (step 7: the original's ink never lies inside a land opening); 6 decimals"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A: Excellon in mm with decimal points; plated / unplated in separate files (board D has only plated holes: the 153 vias); drill map in the drawing PDF"}
+assembly: {units: mm, not_placed: [J1], note: "position file and BOM leave out J1 (the bare 2 x 5 test / programming lands: no part); P1 (the USB-C plug that straddles the tongue) is listed (a part, usually soldered by hand); bottom parts in KiCad's convention (seen from the top)"}
+step: {note: "the board with its 3D models (KiCad library and the manufacturers' models: P1's coloured Hirose copy and A's local models are not in git), drill origin as above"}
+
+finish_text:
+  ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
+  HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
+  HASL_leadfree: "HASL, lead-free (RoHS)"
+  OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
+notes:
+  faithful:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 0.80 mm +-0.08 mm: the tongue is the paddle card of a USB-C plug (Hirose CX60-24S-UNIT, drawn for a 0.80 mm board)."
+    - "Stack-up: nominal, symmetric (job file / drawing); the fab's standard 6-layer 0.8 mm stack-up is acceptable. No impedance control."
+    - "Copper: outer layers 1 oz finished (0.5 oz base + plating, for the fine lines), inner layers 0.5 oz."
+    - "Finest features (as the original board): tracks 0.089 mm (3.5 mil), two short copper strips 0.053 / 0.064 mm; copper spacing 0.1 mm, down to 0.095 mm at two pour spots on In3; pour necks as listed below."
+    - "Copper to the board edge: down to 0.098 mm at P1's end pads on the tongue (S1-S4, as the original), pours 0.14 mm, tracks 0.24 mm."
+    - "Vias: 153 through vias, finished hole 0.147 mm, pad 0.40 mm (outer rings partly trimmed by a flat, down to 0.33 mm; inner pads per layer), tented both sides except 5 vias open on the top inside their lands. No blind / buried / micro vias. No other holes."
+    - "Outline: routed all round, tolerance +-0.1 mm (the tongue enters the plug); inside radii down to 0.52 mm (the tongue's shallow side dents; notches 0.62 mm, shoulders 0.66 mm): router bit 1.0 mm or smaller."
+    - "P1's fingers are solder lands for the plug (it straddles the tongue), not a card-edge connector: no hard gold, no bevel."
+    - "Solder mask: blue LPI both sides, openings as in the Gerbers (expansion included); thin webs (0.04-0.06 mm at U7 and the 0.4 mm-pitch J3): keep where the process allows."
+    - "Silkscreen: white, both sides; texts 0.41-0.69 mm high, strokes 0.10-0.15 mm (as the original); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (D.d356)."
+    - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner (left edge, tongue tip)."
