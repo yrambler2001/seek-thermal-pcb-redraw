@@ -630,7 +630,8 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
   - Top W1: the five open vias at their lands have openings **smaller than the ring** (silver ends at r ~5.6; pcb4 r
     5-6): `board.yaml mask_expansion` -2.3 (only they use it), was 0.6. With it KiCad's false mask bridge is gone too.
   - Top W2: R2 1.3 lower (its bottom had been taken at VL027's ring). New: **a heart-shaped mask opening** over the GND
-    pour at the top edge (~297-306, 11-24), identical on pcb4: a designed opening (GMT15).
+    pour at the top edge (~297-306, 11-24), identical on pcb4: a designed opening (GMT15; removed at the user's
+    step-8 review, 2026-11-25).
   - Bottom W1: R9 is ~0.74 of the others (ink ~20.5; its faint ink had been read at the 190 level): h 16, t 4. W2: C12's
     left end (a trace's shine had been taken for the 2's hook). W3: **U6's pin-1 triangle** (in its box's A1 corner, on
     both samples). W4: **U5.3's opening runs out onto its trace** (finish on both samples): GMB15.
@@ -818,11 +819,51 @@ Three drafters in parallel, each on its own files (reports `D/reviews/step8b_lan
     exceptions (C13's line, U6's box), the thin strips' width rules (RS01 / RS03), P1.S1 / S4's edge rule.
 - **Worth a look:**
   - each copper layer alone: the pours, planes and reliefs, the ring flats' pad zones, the teardrops;
-  - F.Mask / B.Mask: the openings, the trims round tented vias, P1's finger openings, the heart;
+  - F.Mask / B.Mask: the openings, the trims round tented vias, P1's finger openings;
   - the silkscreen: designators, "PCB5070 / REV8", U2's outline and dot, U6's box and triangle;
   - B.Fab: the fab marks (not printed);
   - parts' values / MPNs (footprint properties), X1's pin 1 (renumbered: the square bottom-right land);
   - View -> 3D Viewer (models: P1's coloured plug, J3, L2 / L5, U3).
+
+### The user's step-8 review (2026-11-25): findings and what was done
+
+The user's findings in KiCad (verbatim where quoted), and the decisions:
+1. "make test pads golden": J1's ten lands have no solder paste (layers F.Cu + F.Mask), as A's J1 (the user's
+   2026-11-23 choice there): KiCad's 3D view shows them in the copper finish (gold), as the photos do.
+2. "remove mask chip on the top of the pcb" (at (296.97, 12.01) = GMT15's first point): the heart-shaped opening over
+   the GND pour below the top edge is not drawn any more (mask_top.yaml keeps a comment line).
+3. "J3_10 on In3 has a wire in a different location compared to the photo", "much closer to the via": T3008's end at
+   VL048 re-measured (vertical profiles every 1-4 mil): the NE run stops at (318.75, 616.3), a horizontal at y 616.3
+   enters the land's lower left and a 45-deg piece (x+y 942.7, the via's own) fills it, as the photo shows; it had run
+   NE into the land's left side at the via's y 609. Crop: work/D/views/u9/j3_10_fix.png.
+4. "layers have a rough edge for example In3 left side - they should have a straight and symmetrical where possible
+   edge as it was originally designed by estimating the proper edge" and 5. "usb has nonsymmetrical layers - they
+   should be similar and symmetrical across layers if possible": the user chose **one shape, all layers** (2026-11-25):
+   the step-6 pull-backs follow the same pattern on every layer (larger at the chamfer, smaller at the bottom flats),
+   so one designed shape S (straight lines and true arcs, mirror-symmetric below the top corners) is fitted to the
+   outer copper edges of all six layers together, and each layer's pour edge is S set in by the layer's own distance;
+   the other traced pour edges become straight lines / arcs at their measured places. Replaces step 6's per-segment
+   pull-backs (drafter p9).
+6. "edge cuts e.g. 115.4303 mm 121.31294 mm XY is placed over the pcb instead of the pcb edge, it should be
+   symmetrical where possible and follow the pcb edge": the notches' corners had been read on the blue mask's end;
+   there the mask stops short of the routed edge and leaves a band of bare laminate (2-6 mil). The outline is re-read
+   at the board's end (laminate -> background) on both mask photos, mirror-symmetric below the top corners (drafter o9).
+
+Drafts (2026-11-25; reports D/reviews/step8r_outline_draft_o9.md, step8r_pours_draft_p9.md; merged build: readback 0
+differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as before):
+- **Outline (o9):** the edge taken where the board's shadow band on the background starts (F.Mask + B.Mask, F.Cu / B.Cu
+  as checks); below the body's sides one mirror shape about x 320.27 (notch / tongue pairs; P1's fingers 319.6). The
+  notches' inner corners r 24.38 (were 16.5 / 19 on the mask's end: up to 6.3 further out; the user's point is now at
+  x 547.46), flats y 763.88 (were 759.6 / 760.6), body corners r 66.51 (63.7 / 68.6), outer corners r 9.23, steps
+  832.82, shoulders r 26.07, tongue 155.77 / 484.77, dents r 12.8, 1.94 deep (were r 25.5, 3.0 deep). Body sides, top,
+  chamfer, top-right corner and the tip as before (the body sides' centre 319.25 is ~1 off the axis: not mirrored).
+  P1.S2 / S3 now 4.20 / 4.76 from the edge (rule 4), S1 / S4 3.15 / 3.69 (exception 2.75).
+- **Pours (p9):** one shape S fitted to 7600 outer-edge readings of all six layers (robust least squares), mirror-
+  symmetric about x 319.34 below the top corners; each layer = S set in by d: F.Cu 10.48, B.Cu 10.21, In1 17.17, In2
+  10.06, In3 9.94, In4 16.97 (rms 0.6 / 0.6 / 1.2 / 1.1 / 1.0 / 1.8). Larger photo deviations (named in the report):
+  the planes' tongue sides (photo ~2.7 further in than S allows: drawn 1.2-2.9 out), In2's left tongue (~5 further
+  in), In4's left tongue below the dent, the ragged left sides of In2-In4 (3.5-5.5 at worst), In4's upper-left round.
+  Pockets / free edges straightened on line fits of their measured points; the small neck zones ZF03 / ZB04-06 kept.
 
 ## Status
 
@@ -835,9 +876,9 @@ Three drafters in parallel, each on its own files (reports `D/reviews/step8b_lan
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; next: the user's review in KiCad |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9) drafted and merged, DRC 0 |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 8 drawn, DRC 0, 2026-11-25):** the user's own review in KiCad (section "Your review in KiCad (step 8, board D)" above); apply what the user asks (in the decision files), then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
+**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), merged and built into out/D (DRC 0): the user looks again; an independent review of both drafts; then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.

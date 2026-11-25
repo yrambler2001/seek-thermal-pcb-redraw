@@ -17,6 +17,8 @@ rules:
                              #   follows the drawn outlines; the user chose it on the estimate ~5; was KiCad's 0.2 mm. P1.S1 / S4 come
                              #   3.58 from the tip's left arc: lands the 6c reviews found drawn past the photo (S4 x 162.9 / y 946 vs
                              #   167 / 938.9): step 8b re-measures them, then this value is final
+                             #   Step 8 review (2026-11-25, outline o9 + pour edges p9 merged): closest copper to the new outline: pours In3 5.65 /
+                             #   In2 5.82 (tongue-tip corners), planes 15.5; P1.S2 4.19 / S3 4.76; S1 / S4 3.15 / 3.68 (edge_P1_S1_S4, 2.75): kept 4
   hole_to_hole: 13           # step 8 (orchestrator): the closest drills 13.32 apart edge to edge (VU057 / VU058; then VU035 / VU038 14.0,
                              #   VL058 / VL062 14.32; DRC test at 40 mil); was KiCad's 0.25 mm
   hole_clearance: 7.75       # step 8c (orchestrator): the drawing's smallest copper-to-other-net-hole distance is 7.79 (VU038 / VU035,
