@@ -64,3 +64,25 @@ outline with its slit and leg notch.
 - Finger area: SILK+ 0, OPEN+ 166 mil^2 (thin side and corner slivers).
 
 Crops: `work/D/views/d7b/` (`ck*.png`, `ov_*.png`, `mc_after.png`).
+
+## After review r7b (d7b, 2026-11-25)
+
+- **W1, R9 applied** (h 16, t 4, w 27.62, `at` (282.29, 111.66)): R9's ink is fainter, so re-read at the 50 % level
+  (gray 150): top median 101.2 over 8 cuts, ends 257.98 / 304.56, bottom into a trace's shine at y 120.3-122.5 (the 9
+  reaches >= 120.3, the R's leg 121.4); on pcb4 R9 is ~21.5 tall against C24's 28.9 (0.74 of the others, ink ~20.5),
+  agreeing with B.Mask's 101.2-~121.5. The drawn top now 1.9 higher. maskcheck round R9: WHITE 237 -> 197, SILK+ 52.
+- **W2, C12 applied with another left end** (w 22.45, `at` x 143.42): the first draft's "hook" (x 105.4-110.2) is the
+  shine on a trace's edge (B.Cu trace edge 105.6-109.1; pcb4 shows a plain 2); the 2 starts at 111.8 (190 level;
+  110.7-112.0 lower down is VU040's ring rim), not the reviewer's 110.4.
+- **W3, U6's pin-1 triangle added** to WLCSP4: on B.Mask (edge traced on 8 rows / 7 columns, ~27 mil^2 = a right
+  triangle with legs ~7.4) and pcb4 (the other three inner corners square); legs 7.1 (spread off), board corners
+  (87.36, 354.5), (96.04, 354.5), (87.36, 363.18). maskcheck WHITE 25.5 -> 0, SILK+ 4.
+- **W4, U5.3's trace stub added** (GMB15 in mask_bottom.yaml): finish on both B.Mask and pcb4; silver y 187.19-189.85
+  from x 257.31 (photo), narrower than the trace (186.6-190.15): drawn design y 187.40-190.06 with a round left end at
+  257.82 into U5.3's own opening (measured width 2.66, not the proposed 4.5).
+- **D1, C3.1's stub not drawn:** pcb4 shows a clear finished stub, but on B.Mask there is no finish there (gray
+  115-137, low saturation: thin or stained mask wider than the copper, x 501-514, y 77-90, with a spot of bare copper
+  at (507-511, 83-87)); the U5.3 stub reads clear finish on the same photo: B.Mask contradicts an opening. Doubtful.
+- **D2, R5 not changed:** B.Mask reads R5 ~30.2 tall against C2 28.0, R4 28.4, R22 28.3, P1 28.6, but on pcb4 R5 is
+  30.1 against P1 29.4, J3 29.8, C2 30.1: this sample's ink spread.
+- maskcheck whole bottom: WHITE 39,612 -> 39,575, OPEN+ 985, SILK+ 3,142 -> 3,125.

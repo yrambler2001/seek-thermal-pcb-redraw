@@ -622,6 +622,24 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
   - Shared build: readback 0 differences, DRC 0 unconnected; new: text_height 55 (KiCad's 0.8 mm default vs the
     original's ~0.55-0.69 mm: step 8, as on A), silk_overlap 2. maskcheck top WHITE 27.6k / OPEN+ 1.7k / SILK+ 4.6k mil^2,
     bottom 39.6k (7.8k of it the B.Fab marks) / 1.0k / 3.1k.
+- **Step 7c reviews** (`D/reviews/step7_top_review1.md` by `r7t`, `step7_bottom_review1.md` by `r7b`, photos and drawing
+  only): every designator present with the right string, side, direction and mirroring; the land openings within ~0.5
+  of their types; **the trims right everywhere** (40+ places on the top, 22 trimmed lands and 5 near-misses on the
+  bottom: the photo trims where the drawing does and nowhere else); P1's finger openings right. Adopted after
+  re-measuring (the drafters re-measured and applied each):
+  - Top W1: the five open vias at their lands have openings **smaller than the ring** (silver ends at r ~5.6; pcb4 r
+    5-6): `board.yaml mask_expansion` -2.3 (only they use it), was 0.6. With it KiCad's false mask bridge is gone too.
+  - Top W2: R2 1.3 lower (its bottom had been taken at VL027's ring). New: **a heart-shaped mask opening** over the GND
+    pour at the top edge (~297-306, 11-24), identical on pcb4: a designed opening (GMT15).
+  - Bottom W1: R9 is ~0.74 of the others (ink ~20.5; its faint ink had been read at the 190 level): h 16, t 4. W2: C12's
+    left end (a trace's shine had been taken for the 2's hook). W3: **U6's pin-1 triangle** (in its box's A1 corner, on
+    both samples). W4: **U5.3's opening runs out onto its trace** (finish on both samples): GMB15.
+  - Not changed: C3.1's stub (open on pcb4, but D's own photo shows mask there: doubtful), R5's height (normal on
+    pcb4), J1's opening scatter, font spacing, worn texts, U1's pins (-1.2 vs -1.6, within the noise).
+- **Result (step 7 done):** readback 0 differences; DRC 0 unconnected; 567 items: the step 6 ones (clearance 494,
+  copper_edge 4, starved_thermal 2, isolated_copper 6, track_dangling 4) plus text_height 55 (KiCad's 0.8 mm default
+  vs the original's ~0.55-0.69 mm) and silk_overlap 2: step 8. maskcheck top WHITE 27.5k / OPEN+ 1.7k / SILK+ 4.6k
+  mil^2, bottom 39.6k (7.8k the B.Fab marks) / 1.0k / 3.1k: ink spread, letter shapes, shine, stains, mask defects.
 - Reading aid: the pcb4 photos show the silk intact (U3 and L5 legible, the rotated 0402 labels' directions). They
   are not registered (~3.16 px/mil): front px ~ (138 + 3.16 x, 99 + 3.16 y); back (as seen from the bottom) px ~
   (2176 - 3.16 x, 99 + 3.16 y), +-10 mil. Texts only, like the notes photos.
@@ -636,10 +654,10 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
 | 4. Netlist (two independent readings) | **done** (2026-11-24): 153 vias (reviewed), copper photos registered, bottom parts re-placed; 2 teams x 5 visual readers (1 difference, settled by a 3rd reader), spot checks, datasheet sense check (no error); nets.yaml 70 nets (65 with A's names) |
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
-| 7. Silkscreen and mask | method agreed (2026-11-24); 7a done (2026-11-25): mask photos registered, 2 surveys, the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot), mask expansions, fab shifts, 55 trimmed lands; 7b drafters d7t / d7b running |
+| 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
 | 8. DRC to zero, then the user's review in KiCad | |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 7a done, 2026-11-25):** step 7b: the drafters `d7t` / `d7b` draw labels, silk, P1's finger openings, the fab marks and part marks (briefs: scratchpad `briefs/D_ds_d7t.md` / `D_ds_d7b.md`, made by `D_ds_make.py`); save their reports in `D/reviews/`, then independent reviewers (7c), then check in with the user. Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width and the pour corners at the tongue tip inside the board-edge clearance (6c). Step 8 also: DRC's false mask bridge X1.4 / VL002 (DRC grows mask graphics by the board's 0.6), U3's GND lands (openings only 0-1 beyond them in x). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.
+**Resume here (board D step 7 done, 2026-11-25):** check in with the user, then step 8 (DRC to zero, then the user's review in KiCad) for D: discuss the method with the user first (board A's step 8 method in the top README). Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width and the pour corners at the tongue tip inside the board-edge clearance (6c); the silk text height rule (as A: the original's sizes). Step 8 lists: "Step 6c results" (lands, necks, joints), U3's GND lands (openings only 0-1 beyond them), P1's end pads (copper_edge), C3.1's stub (7c). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.

@@ -77,3 +77,16 @@ vertical line below C13 drawn as a silk line (printed on both samples).
   no other U3 pin-1 mark. Kept in silk_top.yaml.
 - maskcheck (box +-3): GST01 WHITE 725 -> 770, SILK+ 881 -> 750; GST02 WHITE 126 -> 130, SILK+ 214 -> 206; GST03 WHITE
   53, OPEN+ 0, SILK+ 0 (the 3's edge and two trace rims). Letter shapes (5, B, 0) and trace reflections remain.
+
+## After review r7t (d7t, 2026-11-25)
+
+- **R2 (W2) confirmed and moved:** re-measured ink box y 447.3-478.3 (was 447.2-476.0), x 466.3-513.0 (the R's stem
+  bottom, its leg end and the 2's faint bottom bar agree on ~478.3; the first pass took the R's leg end for VL027's
+  ring). New `at` (490.71, 462.24), w 27.36; drawn ink box on target within 0.01. maskcheck box: WHITE 136 -> 125, SILK+
+  100 -> 98, OPEN+ 0.
+- **Heart opening GMT15:** filled `poly` on F.Mask, 29 points (17 from `edges --ch s` along chosen rows / columns, 12 from
+  rays out of (301.8, 17.0) every 10 deg, a point counted where s rises past 95 and stays for 0.8 mil: inside the
+  opening s 31-55, the mask round it only 133-144), mask correction (-0.35, +0.35); ~9.4 x 12.8. Left out: three dark
+  spots inside and three rays running into the pour-edge reflection at y 9-11. pcb4 shows a shallow notch between the
+  lobes, 1Top none: the top edge drawn flat. maskcheck box 292-312 x 6-28: OPEN+ 0, SILK+ 0, WHITE 29 (the pour-edge
+  reflection).

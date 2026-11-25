@@ -10,9 +10,10 @@ rules:
   min_track: 3.5             # step 5a width survey (D/reviews/step5a_width_survey.md): thin class 3.5 (mid 7.4, wide 9.4)
 netclass_default: {track: 3.5, via_dia: 15.82, via_drill: 5.77}   # the board's one via type (step 4a); track = thin class (step 5a); clearance: step 8
 via_unconnected_layers: remove_except_start_end   # orchestrator (step 5a): on In2 / In3 a via has a pad only where a trace or the pour joins it (anti-pad d ~25 or the bare barrel d ~8.5 elsewhere: step 4a, survey); In1 / In4 join through reliefs (step 6); F.Cu / B.Cu rings on every via
-mask_expansion: 0.6            # step 7a (orchestrator, 2026-11-25): used only by the 5 open vias on their lands (vias.yaml tent: back;
-                               #   their bulge on 1Top / pcb4 ends at r ~8.3-8.8 = ring 7.91 + ~0.6); every land type (or part) states
-                               #   its own (footprints/*.yaml / parts mask:)
+mask_expansion: -2.3           # step 7c (review r7t W1, adopted 2026-11-25): used only by the 5 open vias at their lands (vias.yaml tent:
+                               #   back): their opening is smaller than the ring, the silver ends at r 5.1-6.6 (~5.6, 33 profiles away
+                               #   from the land; pcb4 bumps r 5-6) = ring 7.91 - 2.3 (was 0.6 in 7a); every land type (or part)
+                               #   states its own (footprints/*.yaml / parts mask:)
 mask_min_web: 0                # step 7a: KiCad keeps every web as drawn (the original's narrowest webs 1.7-2.5 at U7, 2.0-3.7 at J3)
 via_tent: both                 # step 7a: the vias tented on both sides (user, 2026-11-25, after crops and the pcb4 photos of an
                                #   intact board): the copper-coloured / partly bare top rings on 1Top (58 + VU035) and VU005's bare half
