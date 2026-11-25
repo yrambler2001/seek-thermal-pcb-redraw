@@ -121,8 +121,9 @@ def facts(plan, BD, stack, cr):
          "Zone minimum widths (mm): " + ", ".join(f"{w:g}" for w in zmin) + ".",
          "Vias: " + "; ".join(f"{n} x hole {d:g} mm / pad {p:g} mm" + (f" (inner layers {q:g} mm)" if q else "")
                              for (d, p, q), n in vias.items()) + "."
-         + (f" {nper} of them have a smaller pad on some inner layer (per-layer sizes)." if nper else ""),
-         "Plated holes in parts: " + "; ".join(f"{r} {d:g} mm ({a.upper()}) x {n}" for (r, d, a), n in holes.items()) + "."]
+         + (f" {nper} of them have a smaller pad on some layers (per-layer sizes)." if nper else ""),
+         "Plated holes in parts: " + ("; ".join(f"{r} {d:g} mm ({a.upper()}) x {n}" for (r, d, a), n in holes.items())
+                                      or "none (the vias are the only holes)") + "."]
     L.append("Stack-up (top to bottom, mm): " + ", ".join(f"{l} {t:g}" for l, t, *_ in stack) + ".")
     return L
 

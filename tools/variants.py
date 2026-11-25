@@ -22,6 +22,8 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   pads: [{fp, pad, note, <fields>}]  a land type's pad: the given pad fields replaced (pts, size, at, shape, r, ...;
                                      e.g. a land's corner trimmed for the fab's copper-to-edge distance)
   track_paths: [{track, path, note}] a track's path replaced (a nudge for the fab's spacing; same fields as tracks)
+  graphics: [{id, note, <fields>}]   a board graphic's geometry replaced (pts, c, r, w, a0, a1; e.g. a mask opening
+                                     drawn as a graphic, narrowed for the fab's mask bridge)
   vias: [{via, note, <fields>}]      a via's fields replaced (at, dia, dia_inner, dia_layers: a nudge or a smaller pad
                                      for the fab's hole clearance); tracks that end on a moved via by name follow it
 """
@@ -30,7 +32,8 @@ from __future__ import annotations
 import fa
 
 TOP = {"fab", "source", "note", "min_track", "via_drill", "zone_min_width", "silk_min_line", "rules", "drop_rules",
-       "add_rules", "mask", "pads", "track_paths", "vias"}
+       "add_rules", "mask", "pads", "graphics", "track_paths", "vias"}
+GRAPHIC_FIELDS = {"pts", "c", "r", "w", "a0", "a1"}
 VIA_FIELDS = {"at", "dia", "dia_inner", "dia_layers"}
 PAD_FIELDS = {"shape", "at", "size", "rot", "r", "pts", "chamfer", "corners"}
 SILK = {"F.SilkS", "B.SilkS"}
@@ -184,6 +187,22 @@ def apply(D, name: str) -> dict:
             D.problems.append(f"{w}: id {r.get('id')!r} is already in rules.yaml")
         r = dict(r, _where=w)
         D.rules.append(r)
+    gby = {str(g.get("id")): g for g in D.graphics}
+    for i, e in enumerate(V.get("graphics") or []):
+        w = f"{where} graphics entry {i + 1}"
+        if not isinstance(e, dict) or "id" not in e or "note" not in e:
+            D.problems.append(f"{w}: must be {{id, note, <graphic fields>}}")
+            continue
+        bad = set(e) - GRAPHIC_FIELDS - {"id", "note"}
+        if bad:
+            D.problems.append(f"{w}: fields {', '.join(sorted(bad))} cannot be replaced (allowed: {', '.join(sorted(GRAPHIC_FIELDS))})")
+        g = gby.get(str(e["id"]))
+        if g is None:
+            D.problems.append(f"{w}: no graphic {e['id']!r}")
+            continue
+        for k in GRAPHIC_FIELDS & set(e):
+            g[k] = e[k]
+        D.info.append(f"variant {name}: graphic {e['id']}: {', '.join(sorted(GRAPHIC_FIELDS & set(e)))} replaced")
     for i, e in enumerate(V.get("pads") or []):
         w = f"{where} pads entry {i + 1}"
         if not isinstance(e, dict) or "fp" not in e or "pad" not in e or "note" not in e:

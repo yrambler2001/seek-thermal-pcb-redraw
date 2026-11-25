@@ -168,8 +168,12 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **variants/NAME.yaml** (step 9): `fab`, `source`, `note`, and what changes, each `{value, note}` or a list of
   entries with notes: `min_track` (narrower tracks drawn at it), `zone_min_width`, `silk_min_line` (silk lines /
   arcs / unfilled shapes widened; filled polygons get an outline stroke; texts unchanged), `rules` (board.yaml
-  rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}),
-  `track_paths` ({track, path, note}: a track's path replaced in the variant, e.g. a nudge for the fab's spacing).
+  rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}
+  or {ref, mask, note}: one part's own value), `track_paths` ({track, path, note}: a track's path replaced in the
+  variant, e.g. a nudge for the fab's spacing); added for board D: `via_drill` (smaller via holes drilled at it),
+  `pads` ({fp, pad, note, pts / size / at / shape ...}: a land's geometry replaced, e.g. a corner trimmed for the
+  fab's edge distance), `vias` ({via, note, at / dia / dia_inner / dia_layers}: a via moved or a pad made smaller;
+  tracks ending on a moved via follow it).
   `draw.py A --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
   `out/A-NAME/`.
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:

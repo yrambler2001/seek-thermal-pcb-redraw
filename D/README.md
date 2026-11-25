@@ -896,6 +896,41 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
 - Build (out/D, 2026-11-25): readback 0 differences, DRC 0 / 0 unconnected (12 excluded),
   every layer's groups joined as before.
 
+### Step 9 method (fab outputs; the user's choices 2026-11-25, all as recommended unless said)
+
+- **Sets, finishes, outputs, check: as A** (user): three sets, the **faithful** one (the design as decided, with a
+  spec sheet) and two adapted to **JLCPCB** / **PCBWay** (`D/decisions/variants/jlcpcb.yaml`, `pcbway.yaml`); each in
+  ENIG, leaded HASL, lead-free HASL and OSP (one zip each; the Gerbers are the same, the finish is in the job file,
+  the notes and the drawing); Gerber X2 + job file, Excellon + drill map, IPC-D-356, position file + BOM (J1 not
+  placed; P1 listed), drawing PDF, STEP; fab origin the outline's bounding-box bottom-left (0, 959.1); the original
+  fab's marks stay on B.Fab (not plotted). Check: `gerbcheck.py` (gerbonara) and three independent reviewers (outer
+  copper g9o, inner copper g9i, mask / silk / outline / drills g9m) on the fab files against the photos.
+- **Finish ENIG** (orchestrator): the open via rings at their lands (no solder) are pale gold on 1Top
+  (`work/D/views/s9/fmask_j1.png`); the silver on the lands is solder left from removing the parts. Blue mask, white
+  silk. P1's fingers are solder lands for the plug (it straddles the tongue): no hard gold, no bevel.
+- **Stack-up** (orchestrator): not measurable on the photos; a nominal symmetric 6-layer 0.8 mm stack (outer 0.5 oz
+  base plated to ~1 oz, inner 0.5 oz, FR-4; prepreg 0.08 / core 0.2 / prepreg 0.1 / core 0.2 / prepreg 0.08); the
+  fab's own 0.8 mm 6-layer stack is acceptable; no impedance control.
+- **Fab limits** (read 2026-11-25): JLCPCB: 0.8 mm listed, copper to routed edge 0.2 mm, multilayer 0.09 / 0.09 mm,
+  via 0.15 / 0.25 mm, via hole to copper 0.2 mm, mask bridge 0.10 mm, silk 0.15 mm / text 1.0 mm, no HASL on 6+
+  layers. PCBWay: 6 layers under 0.9 mm = its medium class, edge 0.25 mm normal / 0.20 medium, 4 / 4 mil, drill
+  0.15 mm, inner hole to copper 8 mil, mask bridge 4 mil green / 4.5 coloured, silk 0.15 / 0.8 mm.
+- **Fab-adapted sets** (probe of the faithful design with each fab's limits as DRC rules, 2026-11-25):
+  - **4 / 4 mil on both** (user): 3.5-mil tracks to 4, the two thin GND strips to 4, zone minimum 4; widening left
+    **41 gaps of 3.65-3.98 mil**: the user chose **"nudge all 41"** (0.02-0.35 mil each).
+  - Via holes 0.147 -> 0.15 mm (both fabs' minimum); VU038 / VU035 hole to copper 7.72 mil -> the smallest fix.
+  - **P1's end pads S1-S4** sit 0.10-0.14 mm from the tongue-tip corners: the user chose **"trim the pad corners"**
+    (to the fab's edge distance, the pads unchanged elsewhere).
+  - **PCBWay edge 0.25 mm, its normal class** (user, not the recommended 0.20): five tracks at 0.23-0.24 mm from
+    the right edge move inward; the end pads are trimmed to 0.25 mm there.
+  - Mask webs (orchestrator, as A's "shrink the openings just enough"): webs measured on the faithful Gerbers
+    (U7 2.1, P1 2.4 / 2.7, J3 3.0, U6 3.1, FB1/2/4/5 and C4 / C13 3.3, L2 / L5 3.6, U4 3.6 mil) -> openings shrunk
+    for >= 4.0 (JLCPCB) / 4.5 mil (PCBWay, blue mask).
+  - Connections below 4 mil: plane / pour necks with another path documented as the original's (as A); a neck that
+    is a track's or pad's only joint widened to 4 mil.
+  - Silk texts kept at the original's sizes (as A).
+  - `variants.py` got the fields `via_drill`, per-part `mask`, `pads` and `vias` for this.
+
 ## Status
 
 | Step | State |
