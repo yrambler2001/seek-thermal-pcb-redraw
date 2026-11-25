@@ -161,3 +161,67 @@ maskcheck (box 35-125 x 615-745): shared 8a WHITE 441 / OPEN+ 78; U4 changes bef
 blobs) / 67 (5 blobs): the two big WHITE blobs below the pad back to their 8a sizes ((92, 700) 6.9 again, (47.7, 699.5)
 gone); the OPEN+ left is at the lands' ends (U4.4 / U4.5 bottom-row sides, U4.3's right side (111.7, 624.1), U4.2's inner
 corner (73.8, 651.4)), not at GMB16.
+
+## Addendum 3 (la8: review r8l W1 / W2)
+
+- **W1, U3.1's foot corner: applied, with the photo's own outline** (not the proposed 45-degree 5 x 5 chamfer; pad-level pts
+  in `footprints/QFN8_2.5x1.2_P0.5.yaml`, numbers in the note). The cut is real: F.Cu (threshold 158) top edge 579.55 /
+  579.24 / 578.24 / 576.77 / 575.69 / 575.20 / 573.63 at x 267.5-270.5, left edge 269.54 / 268.79 / 268.67 / 268.11 / 266.15
+  at y 576-580; diagonal inset 4.05 vs 1.68 at U3.4's matching corner and 1.33 at U3.8's (the etch baseline); F.Mask
+  shows the same cut (left edge 270.12 -> 267.17 at y 575-580). Steeper than 45 deg (~3.85 wide in x, 6.3 tall in y):
+  drawn through board (266.705, 579.95), (268.2, 579.1), (270.55, 573.61) (local [5.46, -8.525] / [6.31, -7.03] / [11.8,
+  -4.68]); the 5 x 5 chamfer would sit up to 1.4 off at y 578. Consistent with U3's pin 1 (VBUS) marked by its land shape
+  (as U5.1 / X1.3). Mask expansion 2.8 kept (the opening follows the cut). Crop `u3_1_after.png`.
+- **W2, C25: both lands shorter: own land** `footprints/SMD0402_P39_C25.yaml`, `parts/bottom.yaml` C25's `fp` points to it
+  (position unchanged). Lengths along the axis (B.Cu, fixed thresholds 145 / 152 / 160, 7 profiles per side): C25.1 19.31 /
+  19.18 / 19.10 (outer end ~0.5 inside, inner ~0.35 inside, centre 347.71); C25.2 18.86 / 18.75 / 18.64 (outer ~0.9, inner
+  ~0.45 inside, centre 386.87); C3.1 / C3.2 / C24.2 measured the same way 19.66-20.27 (the type's 20.05). New land: length
+  18.97 (mean of both at 152), pitch 39.16 (pads at +-19.58); width 19.9 and mask 2.35 kept (the two lands disagree on
+  width: C25.1 ~19.65, C25.2 ~19.2, both next to the via necks). r8l's 18.9 x 19.9 at 39.15 agrees within 0.1-0.2.
+- DRC 8, 0 unconnected, 12 excluded: clearance 6 (C19.1 / TBM014, C23.1 / TBW015, J3.22 / TBS003, L2.2 / VL036, R6.2 /
+  TBW010, F.Cu GND track vs the via at (611.3, 173.6)), copper_edge 2 (P1.S1 2.81, P1.S4 3.33). NOTE: TBN005's existing
+  off-45 link to C25.1 17.30 -> 17.75 deg (C25.1's centre moved 0.17); no new NOTE. trackcheck F.Cu 108 / B.Cu 72 joined,
+  0 open, 0 extra joins. maskcheck (8a -> la8): U3 (F, 255-355 x 525-605) WHITE 329 -> 329, OPEN+ 116 -> 92 (the blob at
+  U3.1's corner (266.2, 573.9) 23.9 mil^2 gone); C25 (B, 330-405 x 60-105) WHITE 81 -> 81, OPEN+ 0 -> 0.
+
+## Addendum 4 (la8: step 8c, the clearance spots)
+
+All five spots cleared, plus a sixth pair my U5.1 move had made; DRC 2 violations (the two P1 edge findings), 0
+unconnected, 12 excluded, readback 0, no PROBLEM line. Check "no new pair below 3.97": kicad-cli DRC on a copy of the
+build with the net class clearance at 3.97 (custom rules and the saved fills kept): 0 pairs below 3.97 (the same check
+on the shared 8b build: 7).
+
+| # | spot | photo (centreline cuts) | move | drawn gap |
+|---|---|---|---|---|
+| 1 | C19.1 / TBM014 | x+y 734.21-734.64 beside C19.1 (x 285-320, n 9, ~734.43); lower half 733.43-733.84 (x 215-260); gap at the etch-rounded corner 5.30 | the long SW run x+y 734.02 -> 734.31 (0.205 perpendicular); corners (334.57, 399.74) / (210.87, 523.44) | 3.77 -> 3.97 |
+| 2 | C23.1 / TBW015 | x+y 686.18 / 686.03 / 685.99 / 686.12 / 686.32 (mean 686.13); corner gap 4.57 | SW run 686.15 -> 686.24 (0.06) | 3.91 -> 3.97 |
+| 3 | J3.22 / TBS003 | x+y 852.40 / 852.28 / 851.87; centreline from the edges along J3.22's corner diagonal 852.50; gap 4.43 | SW run 852.15 -> 852.66 (0.36); corners (264.397, 588.263) / (254.42, 598.24); the stub in J3.20 0.51 longer | 3.61 -> 3.97 |
+| 4 | R6.2 / TBW010 | x 41.82 / 41.62 / 41.29 / 41.58 / 41.69 / 41.76 / 41.63 (y 340-366, mean 41.63); gap ~3.9 | vertical x 41.91 -> 41.57 (onto its measured axis); 0.34 stub inside R7.1; SE leg on R6.1's line, bend (41.57, 373.72) | 3.64 -> 3.98 |
+| 5 | VU029 / TGF002 (F.Cu) | x 625.56 / 625.45 / 625.38 / 625.49 / 625.75 / 625.34 / 625.64 (y 164-184, mean 625.52) | x 625.45 -> 625.54 | 3.89 -> 3.98 |
+| 6 | U5.1 / TBN015 | y 303.63 / 303.63 / 303.58; photo gap to U5.1 3.52-4.55 (median 3.82) | the run under U5.1 y 303.60 -> 303.64 (corners keep x-y -42.03 / x+y 605.19) | 3.94 -> 3.98 |
+
+Neighbours along the moved runs: VL035 (spot 1) limits TBM014: its drawn gap 4.19 -> 3.98 at x+y 734.31 (photo 4.99);
+its B.Cu ring reads 7.35 toward the trace (7.84 elsewhere); the run's lower half reads 0.4-0.6 NW of the single drawn
+axis (one 45-degree run kept, as the drafter did). VU074 (spot 4) 4.80 -> 4.46 drawn, photo 4.98 (its ring ~0.5 flat
+toward the trace). RESET_N under U5.1 (spot 6) 4.25 -> 4.21 (photo 3.30-4.25). Files: tracks/B.Cu/mid.yaml (TBM014),
+west.yaml (TBW015, TBW010), south.yaml (TBS003), north.yaml (TBN015), tracks/F.Cu/gnd6.yaml (TGF002). trackcheck F.Cu
+108 / B.Cu 72 joined, 0 open, 0 extra joins.
+
+## Addendum 5 (la8: TBM014 refit, TBW010 checked)
+
+- **TBM014: two 45-degree pieces with the photo's step, not one line.** 45-degree cuts every 4 (0.5-1 round x 266-282):
+  lower part x 216-272 centreline x+y 733.66 (sd 0.12, n 19), upper part x 276-328 734.48 (sd 0.16, n 17); a step between x
+  273 and 275.5 (733.56 -> 734.48), not a slope: both edges step (NW 731.1 -> 732.1, SE 736.4 -> 737.0), visible on the
+  crop, the pour edges beside it do not step. One best-fit line through all 29 cuts (0.296 deg off 45, rms 0.167, max
+  0.38) keeps the step in its residuals and leaves C19.1 at 3.926 (< 3.937): not used. Drawn: upper x+y 734.48 from
+  (334.57, 399.91) to (274.18, 460.3), a 0.82 horizontal step to (273.36, 460.3), lower x+y 733.66 to (210.87, 522.79);
+  ends join the vertical runs as before (crop `tbm014_jog_after.png`). Drawn gaps: C19.1 (square corner) 4.09 (photo 5.30
+  at the etch-rounded corner); VL035's round pad r 7.25 5.10 (photo 4.99: ring edge 7.35, trace edge 12.34 from the
+  centre), its fill (PZB_VL035, RB35) 5.05.
+- **TBW010: no change.** One line at x 41.57 fits: beside R6.2 / VU074 (y 346-370) 41.62 / 41.29 / 41.58 / 41.69 / 41.76 /
+  41.63 / 41.42 (mean 41.57); below R7.1 (y 334-342) 41.85-42.07 is the flare into that land. VU074 has a smaller round pad
+  on B.Cu (r 7.25) plus its pad zone cut by RB05: drawn 5.12 to the pad, 4.95 to the fill vs the photo 4.97-5.00 (ring edge
+  7.30-7.43, trace edge 12.27-12.55); the 4.46 quoted before was to a full ring not drawn there.
+- Checks: DRC 0 violations, 0 unconnected (the P1 edge findings now under the orchestrator's exception rule); readback 0;
+  the 3.97 test: 0 pairs below 3.97; trackcheck F.Cu 108 / B.Cu 72 joined, 0 open, 0 extra joins. Only
+  tracks/B.Cu/mid.yaml changed in this round.

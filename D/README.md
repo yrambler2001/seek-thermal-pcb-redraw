@@ -732,6 +732,42 @@ Three drafters in parallel, each on its own files (reports `D/reviews/step8b_lan
   - Copper_edge 2: P1.S1 / S4 at 2.81 / 3.33 from the tongue tip's left arc (the final edge rule after the reviews).
 - Next: two independent reviews (`r8l` lands, `r8r` rings and strips), then 8c.
 
+### Step 8b reviews and step 8c results (2026-11-25): DRC at zero
+
+- **Reviews** (`D/reviews/step8b_lands_review_r8l.md`, `step8b_rings_review_r8r.md`, photos and drawing only; each with
+  the orchestrator's decisions). The reviewers' etch baseline (r ~2.8) and the changed lands were confirmed; across 77
+  flat sectors the rings' edges are off by 0.15 on average (median 0.01), the gaps by 0.18 (median 0.04); the strips
+  were confirmed. Adopted after the drafters re-measured:
+  - **Lands:** **U3.1's foot corner cut** (~3.85 x 6.3, steeper than 45 degrees: U3's pin-1 mark, as U5.1 / X1.3), drawn
+    through the photo's points. **C25 its own land** (`SMD0402_P39_C25`, 18.97 long at pitch 39.16: both lands ~1 mil
+    shorter than the type).
+  - **Rings:** VL028 F.Cu one straight flat (y 484.80; the pad zone's outline cut straight); VU059 B.Cu a straight
+    45-degree cut (x + y 538.55); missed flats VL060 F.Cu and VU016 B.Cu drawn.
+  - Not adopted: flats 0.4-1.0 too shallow / deep where the neighbouring ball or track is drawn a little off its photo
+    edge (the gaps are right; zoom-level).
+- **Step 8c, clearance by the photo** (drafter `la8`; moves 0.04-0.36):
+  - Each spot was cleared to >= 3.97, every move onto the trace's measured axis: C19.1 / TBM014, C23.1 / TBW015, J3.22 /
+    TBS003, R6.2 / TBW010, VU029 / TGF002, and U5.1 / TBN015 (from U5.1's 8b move).
+  - **TBM014** is drawn as two 45-degree pieces with the photo's 0.82 step (x+y 733.66 / 734.48; a single fitted line
+    left C19.1 below the rule). VL035's gap is back at the photo's (5.10 drawn, 4.99 photo).
+  - **L2.2 / VL036:** the original's own gap is 3.69 (below 0.1 mm); VL036's F.Cu ring has a flat at its photo edge
+    7.55 (pad zone rule 3.94), drawn gap 3.94-3.97. Its top opening (it is open on the top) follows the ring: r 5.61 ->
+    5.25, inside the photo's scatter (accepted).
+  - Test: no pair below 3.97 anywhere.
+- **The user's choices (2026-11-25, after crops):**
+  - **X1 renumbered like A:** the original's squarer, marked land (bottom-right) is pin 1. The part is turned 180
+    degrees (rot 270); the pads' shapes and notes follow the lands; X1.1 <-> X1.3 and X1.2 <-> X1.4 are swapped in
+    nets.yaml (XTAL1 on X1.1, XTAL2 on X1.3), the tracks, a join note and the two F.Cu netlist readings (each with a
+    header note).
+  - **Board edge rule stays 4** with a documented exception for P1.S1 / S4 (`rules.yaml edge_P1_S1_S4`, min 2.75: they
+    sit 2.81 / 3.33 from the tongue tip's estimated left corner arc).
+- **Rules final:** `hole_clearance` **7.75** (the smallest is 7.79, VU038 / VU035; then J3_1 / J3_3 vias 8.10, R3.5 /
+  VL007 8.14). Tool: `draw.py --drc` no longer lists excluded findings among the errors.
+- **Result:** readback 0 differences; **DRC 0 violations, 0 unconnected**, 12 excluded as decided; trackcheck F.Cu 108,
+  In1 1, In2 22, In3 18, In4 3, B.Cu 72 groups joined, 0 open, 0 extra joins (loose only the islands).
+- Next: 8d, teardrops fitted to D's own flares (drafter `td8`) and 3D models as on A (drafter `m38`), in parallel;
+  then the user's own review in KiCad.
+
 ## Status
 
 | Step | State |
@@ -743,9 +779,9 @@ Three drafters in parallel, each on its own files (reports `D/reviews/step8b_lan
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b drafted**: lands (U5, X1, P1 tips, U4, U3.5), ring flats on 67 via layers, thin strips; DRC 8; next the 8b reviews |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **DRC 0, 0 unconnected**; next 8d (teardrops, 3D models), then the user's review |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 8b drafted, 2026-11-25):** two independent reviewers `r8l` (lands) and `r8r` (ring flats, thin strips), briefs `scratchpad/briefs/D_s8_r8l.md` / `D_s8_r8r.md`; adopt after re-measuring; then 8c (the 6 clearance spots, moves <= ~0.65), the final edge rule (P1.S1 2.81 from the tip arc) and hole clearance, 8d (teardrops fitted to D, 3D models as A), DRC at zero, the user's review in KiCad. Questions for the user at the check-in: X1's numbering (the original's marked land is our X1.3). Step 8 method, 8a results, 8b drafts above.
+**Resume here (board D step 8c done, DRC 0, 2026-11-25):** step 8d: drafters `td8` (teardrops fitted to D's own flares, as A's step 9) and `m38` (3D models as on A: KiCad's exact, else A's local models where the same part, else KiCad's closest; manufacturer downloads only with the user's OK), briefs `scratchpad/briefs/D_s8_td8.md` / `D_s8_m38.md`; then DRC at zero again and the user's own review in KiCad (as A's "Your review in KiCad"). Step 8 method and results above.

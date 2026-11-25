@@ -19,9 +19,10 @@ rules:
                              #   167 / 938.9): step 8b re-measures them, then this value is final
   hole_to_hole: 13           # step 8 (orchestrator): the closest drills 13.32 apart edge to edge (VU057 / VU058; then VU035 / VU038 14.0,
                              #   VL058 / VL062 14.32; DRC test at 40 mil); was KiCad's 0.25 mm
-  hole_clearance: 7.5        # step 8a (orchestrator, provisional until 8b's land corrections): other-net copper to a hole; the original's
-                             #   own smallest is VU038's In2 pad (d 18.2, pad zone) vs VU035's hole 7.79 (then VL058 / VL062 8.10); the
-                             #   U5.3 / U5.6 / U5.7 and X1.4 land corners 7.1-7.95 are square-drawn corners the photo rounds (8b)
+  hole_clearance: 7.75       # step 8c (orchestrator): the drawing's smallest copper-to-other-net-hole distance is 7.79 (VU038 / VU035,
+                             #   as in 8a); then J3_1 / J3_3 vias 8.10, R3.5 / VL007 8.14, the VDD / GND vias at (355.6, 262.2) / (360.7,
+                             #   281.7) 8.17, U2.C4 / VU059 8.36 (a build at 8.3 listed the via pairs; a DRC test at 12 on a copy had
+                             #   missed them). Was 7.5 (8a, provisional: U5's square-drawn corners at 7.1-7.24, rounded in 8b)
   min_text_height: 16        # step 8 (user: as A, the board's silk text rule at the original's sizes): the smallest decided text height
                              #   (R9; the other bottom designators 21.75, board text 26.5, top designators 27); KiCad's default 0.8 mm
   min_text_thick: 4          # step 8: the thinnest decided stroke (R9 4.0; C21 4.14); KiCad's default 0.08 mm. Fab note: silk strokes

@@ -548,7 +548,7 @@ def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
     def bu(pos):
         return f"({(pos['x'] - org_mm[0]) / mpu:.1f}, {(pos['y'] - org_mm[1]) / mpu:.1f})"
     for v in d.get("violations", []):
-        if v["severity"] != "error":
+        if v["severity"] != "error" or v.get("excluded"):  # excluded ones are listed above
             continue
         its = " ; ".join(f"{i['description']} @{bu(i['pos'])}" for i in v.get("items", []))
         print(f"  ERROR {v['type']}: {v['description']} | {its}")

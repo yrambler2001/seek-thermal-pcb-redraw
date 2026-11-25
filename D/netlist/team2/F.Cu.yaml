@@ -1,3 +1,5 @@
+# Step 8 (orchestrator, 2026-11-25): X1 renumbered like board A (the user's choice): X1.1 <-> X1.3 and X1.2 <-> X1.4
+# swapped in this reading (the same physical lands; old X1.1 = top-left, now X1.3).
 # team 2, F.Cu (board D): read by eye on view.py crops (labels on/off, zoom 5-40), every trace followed end to end;
 # point checks with measure.py (edges / cut / level) batched along chosen lines, rings and rays around each land
 # (brightness only, no region finding). Light = copper. One large pour covers most free area (see g_pour).
@@ -12,14 +14,14 @@
 - {group: g07, members: [U2.B7, VU033], note: "dogbone"}
 - {group: g08, members: [U2.B6, VU041], note: "dogbone"}
 - {group: g09, members: [U2.B2, VL010], note: "dogbone"}
-- {group: g10, members: [U2.B1, C20.2, X1.3], note: "B1 diagonal down-left (x+y~618), arc under VL015, y421 west to C20.2 east side; X1.3 bottom link x119.8 (w3.1) to C20.2 top"}
+- {group: g10, members: [U2.B1, C20.2, X1.1], note: "B1 diagonal down-left (x+y~618), arc under VL015, y421 west to C20.2 east side; X1.1 bottom link x119.8 (w3.1) to C20.2 top"}
 - {group: g11, members: [U2.C10, VU004], note: "dogbone"}
 - {group: g12, members: [U2.C8, U2.C9, VU024], note: "VU024 necks to C8 (SE) and C9 (NE)"}
 - {group: g13, members: [U2.C7, VU034], note: "dogbone"}
 - {group: g14, members: [U2.C6, VU042], note: "dogbone"}
 - {group: g15, members: [U2.C4, VU066], note: "dogbone"}
 - {group: g16, members: [U2.C2, VL011], note: "dogbone"}
-- {group: g17, members: [U2.C1, C21.1, X1.1], note: "C1 diagonal down-left (x+y~651), y446 west, x100 up, y404 west, x57 up to X1.1 bottom-left; C21.1 bottom link x80 (w3.3) to X1.1 top"}
+- {group: g17, members: [U2.C1, C21.1, X1.3], note: "C1 diagonal down-left (x+y~651), y446 west, x100 up, y404 west, x57 up to X1.3 bottom-left; C21.1 bottom link x80 (w3.3) to X1.3 top"}
 - {group: g18, members: [U2.D10, VU005], note: "neck"}
 - {group: g19, members: [U2.D9, VU006], note: "VU006 lower-left, x292.7 down (y105-134), to D9 right side"}
 - {group: g20, members: [U2.D8, VU002], note: "VU002 west along y80.5, y75 (x357-465), diagonal x+y~434, x325 down (y110-128), diagonal to x294.6, into D8 upper right"}
@@ -114,4 +116,4 @@
 - {isolated: [VU003, VU012, VU013, VU016, VU038, VU055, VU056, VU059], note: "vias in dark anti-pads / laminate, ring samples all dark"}
 - {isolated: [VL001, VL002, VL012, VL019, VL024, VL028, VL032, VL033, VL034, VL046, VL048, VL049, VL050, VL054, VL056, VL058, VL062, VL063, VL065, VL068, VL069, VL070, VL073], note: "vias in dark anti-pads; VL012 sits on a pour island (diamonds x378-398 between G2-G5 / H2-H5 plus blob (420-428,350-365)) joined to nothing else; VL024 anti-pad inside the pour area x310-355"}
 - {isolated: [P1.S3, P1.S4, P1.B2, P1.B3, P1.B5, P1.B6, P1.B7, P1.B8, P1.B10, P1.B11], note: "fingers with a dark gap (y883-890) to the pour above; S3/S4 gap y871-878; B1-S3 gap x435-440 dark"}
-- {isolated: [X1.2, X1.4, U7.4, U7.5], note: "X1 pads in dark laminate (X1.4 gaps ~5 mil to VL001 / VL002); U7.4 / U7.5 dark ring (frame x326-334)"}
+- {isolated: [X1.4, X1.2, U7.4, U7.5], note: "X1 pads in dark laminate (X1.2 gaps ~5 mil to VL001 / VL002); U7.4 / U7.5 dark ring (frame x326-334)"}

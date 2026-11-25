@@ -26,8 +26,8 @@
 - {net: VIN_LDO, pads: [C14.1, FB3.2, U1.3, U1.4], note: "A's name. U1 IN (4) + EN (3), C14 1 µF; vias VL069 VL070"}
 - {net: TCK_SWCLK, pads: [J1.1, R3.8, U2.H2], note: "A's name. TCK/SWDCLK H2, R3.8, J1.1; vias VL021"}
 - {net: USB0_VSSA, pads: [FB5.2, U2.D3, U2.F2], note: "A's name. USB0_VSSA_TERM D3 + USB0_VSSA_REF F2, FB5 to GND; vias none"}
-- {net: XTAL2, pads: [C21.1, U2.C1, X1.1], note: "A's name. XTAL2 C1, crystal terminal (1), C21 18 pF; vias none"}
-- {net: XTAL1, pads: [C20.2, U2.B1, X1.3], note: "A's name. XTAL1 B1, crystal terminal (3), C20 18 pF; vias none"}
+- {net: XTAL2, pads: [C21.1, U2.C1, X1.3], note: "A's name. XTAL2 C1, crystal terminal (3), C21 18 pF; vias none. Step 8: X1 renumbered like A (user; was X1.1)"}
+- {net: XTAL1, pads: [C20.2, U2.B1, X1.1], note: "A's name. XTAL1 B1, crystal terminal (1), C20 18 pF; vias none. Step 8: X1 renumbered like A (user; was X1.3)"}
 - {net: USB_DM_CONN, pads: [J1.10, P1.A7, U7.1], note: "A's name. Connector-side D- (plug A7), J1.10; enters U7 at pin 1; vias VL055 VL077"}
 - {net: USB_DP_CONN, pads: [J1.9, P1.A6, U7.2], note: "A's name. Connector-side D+ (plug A6), J1.9; enters U7 at pin 2; vias VL051 VL076"}
 - {net: J3_10, pads: [J3.10, U2.J5, U2.K4], note: "A's name. J3.10: P1_9 (J5) + P1_6 (K4); vias VL048 VU054"}

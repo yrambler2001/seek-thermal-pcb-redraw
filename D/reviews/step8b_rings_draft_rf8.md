@@ -227,3 +227,26 @@ earlier rules' ids unchanged).
   mil^2, B.Cu 5.4). zonecheck (22-mil boxes): no EXTRA; MISSING 1.1 mil^2 at VU061 / VL028, VL043 B 5.0 at (410.4, 595.9)
   r 9.3 (the neck toward J3.2, outside the ring). trackcheck F.Cu 108 / B.Cu 72 joined, 0 open, 0 extra joins, loose only
   the islands. Crop `add_VL028_F_fill.png`.
+
+## Addendum 2 (rf8): review r8r W3 / W4 / W5 and step 8c's VL036 / L2.2
+
+| item | via / layer | re-measured on the photo | drawn now | drawn - photo |
+|---|---|---|---|---|
+| W3 | VL028 F | top edge (vertical edges every 0.5): one straight flat y 484.70-484.94 for x 115.5-119.5 (mean 484.81); flanks 485.08-485.11 (x 114-115), 485.40 / 485.75 (x 113.5 / 113), 485.02 / 485.20 / 485.54 (x 120 / 120.5 / 121) | `PZF_VL028` = the d 15.82 circle cut straight at y 484.80 (chord x 113.92-120.48); ring 14.4 (2 x 7.20); one rule RF40 = 4.5 replaces 5.35 / 5.4 | flat (250-260 deg) +0.05..+0.11; corners (235-300) -0.25..+0.27; 305-315 -0.44..-0.59 where the photo ring reads 8.3-8.46 (wider than round; was -1.2) |
+| W4 | VU059 B | rays every 3 deg: edge x + y = 538.28-538.84 at 15-60 deg (mean 538.55: a straight 45-degree line 6.82 from the centre); 63-90 deg inside that line (the trace's own clearance) | `PZB_VU059` cut along x + y = 538.55 (chord 14.6-75.4 deg); ring 13.6 (2 x 6.80); RB11 5.2 -> 5.1 (gap at 90 deg 5.07-5.17; with the smaller ring 5.2 left the fill 0.15-0.36 inside the photo at 80-135) | 40-75 deg -0.10..+0.20 (was +0.6..+0.9); whole wrap -0.27..+0.24; one photo bump -0.44 at 170; +0.41..+0.63 at 225-230 where the wrap ends |
+| W5 | VL060 F | toward TFM011: flat at -90 deg, line fit 7.43 (rms 0.05, 13 rays), parallel 7.41; gap 4.74-5.23, 4.95 at the middle (drawn 4.44): both hold | `dia_layers` 14.9, `PZF_VL060`, RF41 = 4.95 | flat (260-280) -0.08..+0.04; the wrap (165-250) -0.35..+0.23 |
+| W5 | VU016 B | toward TGB015: radial edges 7.39-7.68, parallel 7.51 (the ring elsewhere 8.0-8.2); gap 4.40-4.75 (median 4.54) vs drawn 4.19-4.24: both hold | `dia_layers` 14.9, `PZB_VU016`, RB43 = 4.5 | flat (255-285) 0.00..+0.28; 290-295 +0.5 (photo edge 7.39 against a drawn gap 0.36-0.54 wider than the photo's); before, the side read +0.3..+0.5 |
+| 8c | VL036 F | toward L2.2: radial edges 7.53-7.64 (345-360 deg), parallel along 0 deg 7.59; gap 3.66-3.85 (reviewers 3.69-3.70), below the board's 0.1 mm | `dia_layers` 15.1 (2 x 7.55; keeps the ring 3.97 from the drawn L2.2, whose edge is 11.52 from the centre); `PZF_VL036`, RF42 = 3.94 (the board minimum): drawn gap 3.94 to the fill, 3.97 to the ring | 0 deg -0.03; 345-355 +0.07..+0.19; the finding cleared |
+
+VL036's top opening follows its F.Cu ring: d 11.22 -> 10.5 (r 5.61 -> 5.25). On F.Mask (blue channel, threshold 190, rays
+every 10 deg) VL036's silver edge is at r 4.4-7.6 (median 6.5), below the via away from the land 5.3-5.7: the drawn opening
+was already inside the photo's, the extra 0.36 is within the photo's scatter, hard to see at 1x (crop
+`r8r_VL036_FMask.png`); if the 7c size is wanted back: a filled F.Mask circle d 11.22 on VL036's centre in
+graphics/mask_top.yaml. Checks: no PROBLEM line, readback 0, DRC 2 (copper_edge P1.S1 / S4), 0 unconnected, no clearance
+finding left (the same files without these changes: 3); trackcheck F.Cu 108 / B.Cu 72, 0 open / extra; zonecheck (22-mil
+boxes round the 5 vias): no EXTRA, one 1.1 mil^2 MISSING at VU059 B (edge noise); copper changes only inside the 5 vias'
+rings, pour fills differ <= 0.4 mil^2 away from them. Totals: 70 ring-flat pad zones (F.Cu 32, B.Cu 38); rules RF02-RF42,
+RB03-RB43. Crops `r8r_VL028_F.png`, `r8r_VU059_B.png`, `r8r_VL036_F.png`, `r8r_VL036_FMask.png`.
+
+Orchestrator: VL036's top opening shrink (0.36 in radius, inside the photo's scatter and below 1x): accepted, no mask
+graphic.
