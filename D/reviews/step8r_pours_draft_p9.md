@@ -204,3 +204,46 @@ drawn line (83 mil^2). In1's lower left reads ~0.7 right of the mirror (+0.3 to 
 
 Pictures (work/D/views/p9/): diff_before_* / diff_after_* for in1_L, in1_R, in4_L, in4_R, in2_L, in4_step;
 zc_after_in1_tongue / in4_tongue / in2_L; tips_planes.png.
+
+## Addendum 2 (2026-11-25): one tongue profile on all layers (replaces addendum 1), drafter p9
+
+The user, after looking again (verbatim): "i see usb part on in1/2/3/4 is different - it should be very similar and
+symmetrical, only might be narrower or wider etc. i see a different cut and different rounding and different edge.
+different edge style is a cut/image editing artifact. In4's step corner should be fixed and symmetrical - not round."
+
+- **Reverted** (addendum 1's items 2-4): In4's right tongue side has its dent again (mirror of the left); In2's left
+  shoulder / upper side are the mirror of its right again; In4's left step corner is square like its right corner and
+  every other layer's.
+- **One tongue profile, a translated copy on every layer** (not an offset of S, so the radii no longer change with d),
+  mirror-symmetric about S's axis x 319.344: shoulder fillets concave r 16.297; dent 3.814 deep, straight bottom y
+  887.070-905.140, each transition a concave arc r 17.449 tangent to the bottom, meeting the side in a sharp corner
+  at y 876.182 / 916.028 (a rounded entry fitted to zero); tip corners sharp (fitted radius 0).
+- **Fit:** the readings of all six layers together (tongue region y > 806, x 126-513; F.Cu / B.Cu only above y 869),
+  each layer's half-width, step y and tip y free; robust (Huber), then readings > 2 mil off the first fit dropped and
+  refitted (In1 10, In2 45, In3 3, In4 63: In2's set-in left upper side, In4's dent-less right side, In4's left step
+  round, In4's left side not returning below the dent, the rounded tip corners). F.Cu / B.Cu get the same shoulder
+  radius with their own side / step positions (their outlines still close across the fingers at y 888 / 870.7). The
+  rest (body, notches, chamfer, top) stays S set in by d; the step lines take each layer's fitted y.
+
+| Layer | Side x left / right | Half-width | Step y | Tip y |
+|---|---|---|---|---|
+| In1 | 174.761 / 463.927 | 144.583 | 814.532 | 940.553 |
+| In2 | 164.547 / 474.141 | 154.797 | 820.911 | 947.511 |
+| In3 | 164.387 / 474.300 | 154.956 | 820.788 | 947.049 |
+| In4 | 174.112 / 464.575 | 145.232 | 813.956 | 939.887 |
+| F.Cu | 164.933 / 473.755 | 154.411 | 820.391 | - |
+| B.Cu | 164.828 / 473.859 | 154.516 | 820.516 | - |
+
+Drawn minus photo (diff1.py, mean / max), left | right: In1 +1.82 / +10.24 | -0.35 / -2.38; In2 +3.00 / +7.89 |
+-0.23 / +5.70; In3 -0.10 / -0.89 | +0.31 / +2.58; In4 +0.82 / +3.35 | -1.58 / -4.36; In4 step corners +2.74 / +9.52 |
++0.05 / +1.62. The drafter's own readings (photo minus drawn, all readings): In1 -0.52 / +0.29, In2 -0.92 / -0.32
+(-0.12 / +0.03 without the dropped ones), In3 +0.27 / -0.43, In4 -0.42 / +0.25 (+0.23 / -0.14), F.Cu / B.Cu within
++-0.15. The large values are the photo differences the user called artefacts, now deviations instead of drawn (In2's
+left upper side ~5 set in to y ~912, In4's right side without a dent (up to 3.8), In4's left side below the dent
+(~2.8), In4's left step round (r ~23, drawn square), rounder photo tip corners (In1 left r ~9, In2 right r ~17, In3
+right r ~9), In1's lower part ~0.7 right of the mirror).
+
+Build (work p9, r9's outline): readback 0, DRC 0 / 0 (12 excluded), trackcheck F.Cu 108 / In1 1 / In2 22 / In3 18 /
+In4 3 / B.Cu 72 joined, no EXTRA JOIN; closest drawn outline to the board edge 5.17 (In2, tongue tip left corner).
+Pictures (work/D/views/p9/): diff_tongue_<In1..In4>_<L|R>.png, diff_tongue_In4_stepL / stepR.png,
+tongue_In1-In4.png (composite), tongue_side_L_In1-In4.png / tongue_side_R_In1-In4.png.

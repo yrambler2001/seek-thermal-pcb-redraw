@@ -878,7 +878,18 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
   photo at those places, mean before -> after: In1 left +3.8 -> +1.5, In1 right +1.8 -> -0.4, In4 left +2.5 -> +0.3,
   In2 left +2.4 -> +0.1, In4 step +2.8 -> -0.1. Left as they are: In1's left tip corner (photo r ~9 against the
   shared r ~4: up to 9.7 at the corner, 51 mil^2) and In4's left side below the dent (no return on the photo, 55 mil^2).
-- Build (out/D): readback 0 differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as before.
+- **Then the user (verbatim):** "i see usb part on in1/2/3/4 is different - it should be very similar and
+  symmetrical, only might be narrower or wider etc. i see a different cut and different rounding and different edge.
+  different edge style is a cut/image editing artifact. In4's step corner should be fixed and symmetrical - not
+  round." So (p9's addendum 2, replacing the four exceptions): **one tongue profile on every layer**, a translated copy
+  (not an offset of S, whose radii change with d), mirror-symmetric about x 319.344: shoulder fillets r 16.30, dent
+  3.81 deep (straight bottom y 887.07-905.14, concave transitions r 17.45 meeting the side at y 876.18 / 916.03), tip
+  corners sharp; only each layer's side, step and tip positions differ (half-widths In1 144.58, In4 145.23, In2
+  154.80, In3 154.96, F.Cu 154.41, B.Cu 154.52). In4's right dent back, In2's left side symmetric again, In4's step
+  corners square. The photo differences the user called artefacts now show as deviations (In2's upper left ~5, In4's
+  right side without a dent up to 3.8, In4's left step round, rounder photo tip corners).
+- Build (work p9; out/D after the user closes KiCad): readback 0 differences, DRC 0 / 0 unconnected (12 excluded),
+  every layer's groups joined as before.
 
 ## Status
 
@@ -891,9 +902,9 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), four photo exceptions (the user), DRC 0 |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), one tongue profile on all layers (the user), DRC 0 |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), reviewed (r9), the user's four photo exceptions applied, built into out/D (DRC 0): the user looks again (open out/D/D.kicad_pro); then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
+**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), reviewed (r9), one tongue profile on all layers (the user's second look; in the decision files, built in work p9: rebuild out/D once KiCad is closed): the user looks again (open out/D/D.kicad_pro); then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
