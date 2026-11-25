@@ -13,3 +13,6 @@ pads:
   - {num: 8, shape: rect, at: [30.22, 15.78], size: [22.8, 9.75]}
   - {num: 9, shape: rect, at: [30.22, 0], size: [22.8, 9.75]}
   - {num: 10, shape: rect, at: [30.22, -15.78], size: [22.8, 9.75]}
+# step 7b (drafter d7t): U7's printed pin-1 mark (the user: silk), F.SilkS; local via tools/fplocal.py D U7 (rot 180).
+graphics:
+  - {layer: F.SilkS, kind: circle, c: [7.26, -55.1], r: 9.9, fill: true, w: 0, note: "the large silk dot below U7.1 (the user's F.Notes red dot sits on it). measure.py circle F.Mask 274.8 774.6 --ch b --thr 190 --rmax 15: centre (274.921, 775.065) photo, ink d 20.30 (65/72 rays, rms 0.56 mil: round) -> design (276.62, 773.27) (top silk registration), d = 20.30 - 0.5 = 19.80. Ink rows 772-776 263.9-265.4 .. 284.2-285.2, cols 272-276 764.2-765.0 .. 783.4-786.9 (two small lobes at the bottom at x 270-273 / 279-281: ink spread over the trace rims there, not drawn)"}

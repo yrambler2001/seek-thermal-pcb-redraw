@@ -20,3 +20,10 @@ pads:
   - {num: 6, shape: rect, at: [108.37, 25.01], size: [33.65, 18.1]}
   - {num: 7, shape: rect, at: [108.37, -25.01], size: [33.65, 18.1]}
   - {num: 8, shape: rect, at: [108.37, -75.03], size: [33.65, 18.1]}
+graphics:
+  # step 7b (d7b, 2026-11-25): the printed pin-1 dot below U5.1 (bottom silk; the user's red dot on B.Notes). B.Mask,
+  #   edges at gray thr 190: rows y 309-312 x 276.5 .. 287.2 (widest, row 310: 10.7), columns x 281-284 y 307.2 .. 319.4
+  #   (12.1, incl. a small drip at the bottom; trace shine crosses it at y 305 / 314); circle fit d 11.75 (rms 6.5 px);
+  #   ink d ~11.4 (mean of 10.7 / 12.1; survey 11.4), centre (281.75, 313.35) photo -> + (0.36, -0.6) = (282.11, 312.75);
+  #   fplocal. r = (11.4 - 0.5) / 2.
+  - {layer: F.SilkS, kind: circle, c: [-107.76, -99.42], r: 5.45, fill: true, w: 0, note: "U5 pin-1 dot (printed), board (282.11, 312.75)"}
