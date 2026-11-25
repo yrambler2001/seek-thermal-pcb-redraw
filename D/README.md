@@ -865,6 +865,21 @@ differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as
   in), In4's left tongue below the dent, the ragged left sides of In2-In4 (3.5-5.5 at worst), In4's upper-left round.
   Pockets / free edges straightened on line fits of their measured points; the small neck zones ZF03 / ZB04-06 kept.
 
+Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's decisions) and the user's choices:
+- **Adopted:** W1, the tongue dents in the outline r 20.5, 3.20 deep, chord y 886-908 (o9 had 1.94 deep); W8, the tip
+  at y 959.1 (+1.2, B.Mask). Not adopted: W5 (In3 alone at the two bottom body corners, opposite signs), W6 (the
+  layers disagree at the lower chamfer blend; the fitted radius is the compromise).
+- **The user's choice on W2 / W3 / W4 / W7** (after difference pictures, work/D/views/u9/diff_*.png: red = drawn
+  copper over bare laminate, blue = photo copper not drawn): "apply shape on 1-4": four exceptions to S, each as its
+  photo (p9's addendum): (1) the planes In1 / In4 get their own tongue (one symmetric shape for both: sides x
+  157.535 / 481.153 in S terms, shoulders r 8.5, dent 3.6 deep y 882.9-913.1, rounded tip corners r ~4); (2) In4's
+  right tongue side straight at x 464.87 (no dent on its photo); (3) In2's left shoulder r 16.75 and upper side at x
+  169.95 down to y 905, a step at the photo's angle back to S; (4) In4's left step corner a round r 23.25. Drawn minus
+  photo at those places, mean before -> after: In1 left +3.8 -> +1.5, In1 right +1.8 -> -0.4, In4 left +2.5 -> +0.3,
+  In2 left +2.4 -> +0.1, In4 step +2.8 -> -0.1. Left as they are: In1's left tip corner (photo r ~9 against the
+  shared r ~4: up to 9.7 at the corner, 51 mil^2) and In4's left side below the dent (no return on the photo, 55 mil^2).
+- Build (out/D): readback 0 differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as before.
+
 ## Status
 
 | Step | State |
@@ -876,9 +891,9 @@ differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9) drafted and merged, DRC 0 |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), four photo exceptions (the user), DRC 0 |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), merged and built into out/D (DRC 0): the user looks again; an independent review of both drafts; then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
+**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), reviewed (r9), the user's four photo exceptions applied, built into out/D (DRC 0): the user looks again (open out/D/D.kicad_pro); then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.

@@ -161,3 +161,46 @@ layers') ..." with d, the readings, the per-segment residuals and the changes.
 
 Helper scripts, readings and fit results: the session scratchpad `p9\` (not kept); the zone files as they were
 before the edit are in its `orig\` subfolder.
+
+## Addendum (2026-11-25): the user's "apply shape on 1-4" (r9 W2 / W3 / W4 / W7), drafter p9
+
+After review r9 the user saw difference pictures of four places (work/D/views/u9/diff_*.png) and chose: "apply shape
+on 1-4 (on all)": each place follows its own photo instead of the common shape S. Applied in `zones/in2.yaml` and
+`planes.yaml` (`fcu.yaml`, `bcu.yaml`, `in3.yaml` unchanged); build with r9's new outline: readback 0, DRC 0 / 0
+(12 excluded); trackcheck In1 / In2 / In4 1 / 22 / 3 joined, no EXTRA JOIN.
+
+1. **The planes' own tongue (ZP01 In1, ZP04 In4):** S's tongue parameters refitted to In1 + In4 readings together
+   (280 / 272 points, rms 0.80 / 1.07; In4's right dent window left out, item 2; S's axis, steps and tip kept):
+   tongue sides x 481.153 / 157.535 (S 483.263 / 155.424), shoulders concave r 8.498, dent 3.615 deep between y
+   882.86 and 913.14 (inner corner r 2.494), tip corners one symmetric radius (copper r 3.8 In1 / 4.0 In4). In1 copper
+   sides x 463.99 / 174.70, dent bottom 460.37 / 178.32; In4 copper left side 174.50.
+2. **In4's right tongue side (ZP04) without a dent:** straight at x 464.870 from the shoulder to the tip corner
+   (readings every 1 mil y 838-938, lean 0.58 deg: drawn vertical).
+3. **In2's left side (ZI201):** shoulder r 16.75 (rms 0.63); upper side x 169.946 down to y 905.08 (photo leans 0.9
+   deg: drawn vertical); a step line at the photo's own angle (18.9 deg off vertical) out to S's lower side at
+   (165.487, 918.13); the lower side stays S (photo 0.8 further out).
+4. **In4's left step corner (ZP04):** a round, copper r 23.25 (rms 0.64; the cut along the diagonal 9.63, r9 9.7; a
+   45-deg chamfer fits worse, rms 1.06); the right corner stays square.
+
+Before / after (diff1.py: drawn minus photo, + = drawn copper further out; mean / max):
+
+| Place | before | after |
+|---|---|---|
+| In1 tongue, left | +3.83 / +11.77 | +1.54 / +9.66 |
+| In1 tongue, right | +1.81 / +2.95 | -0.43 / -2.38 |
+| In4 tongue, left | +2.53 / +5.09 | +0.28 / +2.89 |
+| In4 right side | +0.02 / -2.61 | -0.07 / +0.58 |
+| In2 left shoulder and side | +2.44 / +6.80 | +0.10 / +2.34 |
+| In4 left step corner | +2.76 / +9.56 | -0.06 / -1.28 |
+
+zonecheck EXTRA (mil^2) before -> after: In1 tongue 751 -> 238, In4 tongue 530 -> 138, In4 step corner 132 -> 4, In2
+left side 333 -> 42 (In1's MISSING ~266 is the light band outside the copper, as before).
+
+Left: the tip corners read differently per corner against their own sides (In1 left ~r 9, In1 right 2-5, In4 right
+3-5, In4 left square; r9's ~16 for In4 left came from the drawn corner, In4's left side below the dent sitting 2.8
+further in): the one fitted radius leaves In1's left tip corner short (+9.7 max at y 928-935, 51 mil^2). In4's left
+side below the dent has no return on the photo (x ~177.3, drawn 174.5: 55 mil^2). In4's tip reads 0.4-1.5 inside the
+drawn line (83 mil^2). In1's lower left reads ~0.7 right of the mirror (+0.3 to +0.9).
+
+Pictures (work/D/views/p9/): diff_before_* / diff_after_* for in1_L, in1_R, in4_L, in4_R, in2_L, in4_step;
+zc_after_in1_tongue / in4_tongue / in2_L; tips_planes.png.
