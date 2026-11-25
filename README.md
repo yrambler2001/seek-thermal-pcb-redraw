@@ -79,14 +79,19 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`; `layers`
   (per-layer photo registration, step 4a / 7); `fab_shift` (`{F.Mask|B.Mask: {mask: [dx, dy], silk: [dx, dy],
   note}}`: the fab's own registration of the printed mask / silk against the copper on that mask photo, step 7;
-  not part of the design; maskcheck / view / kicad_photos move the drawn openings / silk by it).
+  not part of the design; maskcheck / view / kicad_photos move the drawn openings / silk by it); `maskcheck`
+  (`{F.Mask|B.Mask: {smax, slam, hlam}}`: maskcheck.py's colour classes for that mask photo, default 55 / 130 / 75).
 - **board.yaml**: `kicad_origin`, `copper_layers`, `thickness`, `outline_width`, `teardrops`, `rules`
   {clearance, min_track, min_via_dia, min_hole, min_annular, edge_clearance, hole_to_hole, hole_clearance,
   mask_to_copper, silk_clearance, min_text_height, min_text_thick (silk texts), blind_buried, microvias},
   `netclass_default` {clearance, track, via_dia, via_drill},
   solder mask (step 7): `mask_expansion` (the board default, used by vias and by pads without their own `mask`),
   `mask_min_web` (KiCad's minimum mask web: openings closer than this merge), `via_tent` (both | none | front |
-  back: the sides where the mask covers the vias; KiCad's default both). Not written = KiCad's default stays.
+  back: the sides where the mask covers the vias; KiCad's default both), `mask_via_trim` (`{F: r, B: r, note}`:
+  every land opening is cut back by a circle of radius r round each tented via next to it, as the original's fab
+  does (board D); a via whose centre lies on the land is skipped; the build draws each trimmed opening as a mask
+  polygon `mask trim REF.NUM`, takes the land's own opening away and gives the part its own library variant
+  `<land type>__<ref>`; it prints the list). Not written = KiCad's default stays.
   Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
   prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`), `silk_color`, `finish`
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
@@ -108,7 +113,10 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   `models/INDEX.md`; copied next to the built board as `3dmodels/`).
 - **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, model, note}`; a part's own `model`
   (same fields as the footprint's) overrides its footprint's (e.g. C / R / L parts on one 0402 land type); the
-  build gives such a part its own library variant `<footprint>__<model>`.
+  build gives such a part its own library variant `<footprint>__<model>`. A part's own `mask` (mask expansion)
+  overrides its footprint's (board D: one 0402 land type on both sides with different openings); `mask_pads:
+  {NUM: expansion | null}` sets one pad's value for this part only, `null` = the pad gets no opening of its own (its
+  opening is a mask graphic, e.g. trimmed round a covered via next to the land).
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
 - **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), tent (both | none | front |

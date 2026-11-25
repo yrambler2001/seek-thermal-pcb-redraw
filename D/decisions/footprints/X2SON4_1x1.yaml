@@ -1,5 +1,6 @@
 name: X2SON4_1x1
 type: smd
+mask: -1.6   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: U1: mask-defined openings, the silver smaller than the copper by -1.34..-2.0 per side (pins); the diamond -1.27 (pad-level -1.3)
 note: >-
   Board D bottom, p3b (step 3). U1 LP5907SNX (TI DQN0004A X2SON 1 x 1 mm). Defined in TI's land-pattern top view
   (p. 50: pin 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right, thermal pad 5 a 45-degree square); on the
@@ -15,4 +16,4 @@ pads:
   - {num: 2, shape: chamfrect, at: [-19.07, 13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [tr]}
   - {num: 3, shape: chamfrect, at: [19.07, 13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [tl]}
   - {num: 4, shape: chamfrect, at: [19.07, -13.54], size: [18.65, 12.1], chamfer: 5.95, corners: [bl]}
-  - {num: 5, shape: rect, at: [0, 0], size: [23.35, 23.35], rot: 45, note: "thermal pad"}
+  - {num: 5, mask: -1.3, shape: rect, at: [0, 0], size: [23.35, 23.35], rot: 45, note: "thermal pad"}

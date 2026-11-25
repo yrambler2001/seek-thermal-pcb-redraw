@@ -1,5 +1,6 @@
 name: RARRAY4_0804
 type: smd
+mask: 2.2   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: R3: 2.20 (n 14 axes)
 note: >-
   Board D bottom, p3b (step 3). R3, 4 x 10k convex array (0804 = 2.0 x 1.0 mm body, isolated: 1-8, 2-7, 3-6,
   4-5; Bourns CAY10 as the example). Defined in top view: pins 1-4 down the left column, 5-8 up the right.

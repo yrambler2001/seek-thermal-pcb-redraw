@@ -109,7 +109,10 @@ def main():
                       # solder mask (step 7): board defaults; None = not decided (KiCad's own default stays)
                       "mask_expansion": mm(BD["mask_expansion"]) if BD.get("mask_expansion") is not None else None,
                       "mask_min_web": mm(BD["mask_min_web"]) if BD.get("mask_min_web") is not None else None,
-                      "via_tent": BD.get("via_tent"), "teardrops": teardrop_plan(BD.get("teardrops"), mm)},
+                      "via_tent": BD.get("via_tent"), "teardrops": teardrop_plan(BD.get("teardrops"), mm),
+                      # land openings trimmed round tented vias: {F: r, B: r} (board D step 7)
+                      "mask_via_trim": ({k: mm(v) for k, v in BD["mask_via_trim"].items() if k in ("F", "B")}
+                                        if BD.get("mask_via_trim") else None)},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]
@@ -171,6 +174,14 @@ def main():
                         D.problems.append(f"{where}: sizes names {ln}, which is not one of the pad's layers")
             if pd.get("mask") is not None:
                 q["mask"] = mm(pd["mask"])
+            # the part's own value for this pad: a number (its mask expansion) or none (no opening of its own: the
+            # opening is a mask graphic, e.g. trimmed round a tented via next to the land)
+            mp = {str(k): v for k, v in (pt.get("mask_pads") or {}).items()}
+            if str(pd["num"]) in mp:
+                if mp[str(pd["num"])] is None:
+                    q["layers"] = [l for l in q["layers"] if not l.endswith(".Mask")]
+                else:
+                    q["mask"] = mm(mp[str(pd["num"])])
             if pd.get("zone"):
                 q["zone"] = pd["zone"]
             pads.append(q)
@@ -185,13 +196,18 @@ def main():
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
                                    "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
-                                   "lib_name": (f'{pt["fp"]}__{Path(str(pt["model"]["file"])).stem}'
+                                   # a part that differs from its land type gets its own library variant: its own
+                                   # mask values (<fp>__<ref>) or its own 3D model (<fp>__<model>)
+                                   "lib_name": (f'{pt["fp"]}__{pt["ref"]}' if pt.get("mask") is not None or pt.get("mask_pads") else
+                                                f'{pt["fp"]}__{Path(str(pt["model"]["file"])).stem}'
                                                 if isinstance(pt.get("model"), dict) and pt["model"].get("file") else None),
                                    # the land type's own teardrops (false: none; a mapping: one class for its pads)
                                    "teardrops": (False if fp.get("teardrops") is False else
                                                  teardrop_class(fp.get("teardrops"), mm) if fp.get("teardrops") else None),
-                                   # the land type's mask expansion (pads may override it with their own `mask`)
-                                   "mask": mm(fp["mask"]) if fp.get("mask") is not None else None})
+                                   # the land type's mask expansion, or the part's own (e.g. one land type on both
+                                   # sides with different openings); pads may override it with their own `mask`
+                                   "mask": (mm(pt["mask"]) if pt.get("mask") is not None else
+                                            mm(fp["mask"]) if fp.get("mask") is not None else None)})
     for t in D.tracks:
         pts = t["_pts"]
         for i in range(len(pts) - 1):

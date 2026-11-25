@@ -1,5 +1,6 @@
 name: DF40C_24DS_P0.4
 type: smd
+mask: 2.0   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: J3: 2.00 (sd 0.32, n 39 axes)
 note: >-
   Board D bottom, p3b (step 3). J3 Hirose DF40C(2.0)-24DS-0.4V receptacle, 2 x 12 lands. Measured on B.Cu
   (3BottomNoMask, not yet registered), Otsu edges on 3 lines along each row (x) and on 1-3 lines through each

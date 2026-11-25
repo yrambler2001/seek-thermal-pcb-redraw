@@ -1,5 +1,6 @@
 name: WSON8_6x5_P1.27
 type: smd
+mask: 2.35   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: U5: 2.33 (sd 0.34, n 14 axes)
 note: >-
   Board D bottom, p3b (step 3). U5 W25Q32JVZPIQ, WSON 6x5 mm (Winbond ZP: D 6.00 across the pad rows, E 5.00,
   e 1.27, L 0.60; pad numbering per Fig. 1b top view: 1-4 down the left, 5-8 up the right). Defined in top

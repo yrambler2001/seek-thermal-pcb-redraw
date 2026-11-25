@@ -16,6 +16,17 @@ note: >-
   (-181.95, -121.30) mil from U2's top-left ball (the step 1 origin); review r2 moved the left edge 1.2 mil
   further out (adopted): (-183.15, -121.30). U2's top-left ball is at (183.15, 121.30). D/frame_points.yaml is
   unchanged (its fit gives the step 1 origin at U2's ball).
+# The fab's own registration of the printed mask / silk against the copper (step 7a surveys; not drawn, the user's
+# choice): maskcheck / view / kicad_photos move the drawn openings / silk by it.
+fab_shift:
+  F.Mask: {mask: [0.35, -0.35], silk: [-1.7, 1.8], note: "step 7a survey top: openings vs their lands (BGA (+0.25, -0.20) n 75; x grows to +0.7..+0.9 at the right edge); silk: the U2 body outline's centre vs U2's (x uncertain +-1.5: the outline is 351.4 wide)"}
+  B.Mask: {mask: [-0.57, -0.21], silk: [-0.36, 0.6], note: "step 7a survey bottom: openings vs their lands (n 82 / 65 axes, sd 0.36 / 0.37); silk: U6's body box centre vs U6's (the only reference)"}
+# maskcheck.py's colour classes for D's blue-teal mask (step 7a surveys' sample points, HSV with h 0-180): finish /
+# silk S <= 67 (top) / 64 (bottom), bare laminate in an opening S 42-95 (h 80-100), olive laminate at P1's long pads
+# S 47-72; mask S 152-200 (over thin top traces 95-110, h 88-101). WHITE = S <= smax, or S <= slam with h >= hlam.
+maskcheck:
+  F.Mask: {smax: 75, slam: 98, hlam: 75}
+  B.Mask: {smax: 75, slam: 98, hlam: 75}
 # Step 4a (orchestrator, 2026-11-24): per-layer photo registration, fitted on the 153 vias (D/decisions/vias/):
 # the via artwork on each layer (measure.py circle: B.Cu ring outer edge r 6.5-9.5; In1 / In4 anti-pad, In2 / In3 pad
 # or anti-pad, r 10-14.5) against the design point = the F.Cu ring centre, plus the drill holes (r 2-4.5) with one

@@ -1,5 +1,6 @@
 name: WLCSP4
 type: smd
+mask: 1.4   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: U6: round openings d 12.3-13.3 on d 10.05 lands (+1.39, n 4)
 note: >-
   Board D bottom, p3b (step 3). U6 MFI343S00176, WLCSP4 1.45 x 1.15 mm (no public datasheet; the user's spec in
   parts D.txt: A1 = SCL, B1 = SDA, A2 = Vcc, B2 = GND; A1-B1 = A2-B2 = 0.5 mm, A1-A2 = B1-B2 = 0.4 mm; ball pad

@@ -1,6 +1,7 @@
 name: SMD0402_P34
 type: smd
-note: "0402 ferrite-bead land pattern (TDK MMZ1005Y601CT000): FB1 FB2 FB4 FB6 (top), land pitch 33.8 mil (0.86 mm). Axis along x, pad 1 at -x. All numbers measure.py on F.Cu (p3t, 2026-11-23). Gap (edges along the axis, 2 lines per part): FB6 8.99, FB2 9.09, FB4 9.28, FB1 9.46 -> 9.2. Land length along the axis: FB6 25.01 / 25.33, FB2 24.37 / 24.71, FB4 24.78 / 24.10, FB1 24.52 / 24.22 -> 24.6. Width across (rect --hint medians): FB6 23.05 / 22.83, FB2 22.91 / 23.48, FB4 23.65 / 22.79, FB1 ~23.0 -> 23.1. 4 parts, 8 lands, all with at least 3 free sides. Corners: diagonal insets 1.0-1.9 (FB6.R, FB2.R), as on the square-drawn fingers: drawn square (rect)."
+mask: 2.9   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: the top parts' value (FB1 FB2 FB4 FB5: x 2.73 / y 3.15, n 4 each); FB3 (bottom) has its own 2.2
+note: "0402 ferrite-bead land pattern (TDK MMZ1005Y601CT000): FB1 FB2 FB4 FB5 (top), land pitch 33.8 mil (0.86 mm). Axis along x, pad 1 at -x. All numbers measure.py on F.Cu (p3t, 2026-11-23). Gap (edges along the axis, 2 lines per part): FB5 8.99, FB2 9.09, FB4 9.28, FB1 9.46 -> 9.2. Land length along the axis: FB5 25.01 / 25.33, FB2 24.37 / 24.71, FB4 24.78 / 24.10, FB1 24.52 / 24.22 -> 24.6. Width across (rect --hint medians): FB5 23.05 / 22.83, FB2 22.91 / 23.48, FB4 23.65 / 22.79, FB1 ~23.0 -> 23.1. 4 parts, 8 lands, all with at least 3 free sides. Corners: diagonal insets 1.0-1.9 (FB5.R, FB2.R), as on the square-drawn fingers: drawn square (rect)."
 # Step 3: also FB3 on the bottom (merged from FB0402_B: p3b 24.91 x 21.8 at pitch 34.03 on the unregistered
 # B.Cu; reviewer r3b 25.0 x 22.2 at 34.09): one land type, the top values.
 pads:

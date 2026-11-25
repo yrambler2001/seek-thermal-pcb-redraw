@@ -489,6 +489,89 @@ for j in plan.get("joins", []):
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))
 
+# ---- land openings trimmed round tented vias (board.yaml mask_via_trim: {F: r, B: r}) ---------------------------
+# The original's fab keeps every tented via covered: a land's opening that would reach onto a tented via is cut back
+# by a circle of radius r round the via (board D, step 7). Vias that are not tented on that side trim nothing (e.g.
+# a via at its land, opened in vias.yaml), nor does a via whose centre lies on the land (a via in the pad). A
+# trimmed land gets no opening of its own; a filled mask polygon (the trimmed opening, id "mask trim REF.NUM")
+# takes its place.
+MT = (B.get("mask_via_trim") or {})
+trims = []
+trimmed = {}  # ref -> (footprint, [(pad number, mask layer)])
+if MT:
+    via_objs = [t for t in b.GetTracks() if isinstance(t, p.PCB_VIA)]
+    for side, mname, cname in (("F", "F.Mask", "F.Cu"), ("B", "B.Mask", "B.Cu")):
+        if not MT.get(side):
+            continue
+        rt, mlid, clid = nm(MT[side]), layer_id(mname), layer_id(cname)
+        tented = [(v.GetPosition(), v.GetWidth(clid) // 2) for v in via_objs if v.IsTented(mlid)]
+        for fp in b.GetFootprints():
+            for pd in fp.Pads():
+                if not pd.IsOnLayer(mlid) or not pd.IsOnLayer(clid):
+                    continue
+                margin = pd.GetSolderMaskExpansion(clid)
+                cu = p.SHAPE_POLY_SET()
+                pd.TransformShapeToPolygon(cu, clid, 0, MAXERR, p.ERROR_INSIDE)
+                bb = cu.BBox()
+                reach = max(margin, 0) + rt
+                near = [(c, rr) for c, rr in tented
+                        if bb.GetLeft() - reach < c.x < bb.GetRight() + reach and bb.GetTop() - reach < c.y < bb.GetBottom() + reach]
+                if not near:
+                    continue
+                opening = p.SHAPE_POLY_SET()
+                pd.TransformShapeToPolygon(opening, clid, max(margin, 0), MAXERR, p.ERROR_OUTSIDE)
+                if margin < 0:
+                    opening.Deflate(-margin, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+                cut = []
+                for c, rr in near:
+                    if cu.Contains(c):  # a via in the pad: inside the land's own opening, not trimmed
+                        continue
+                    disc = circle_poly((c.x, c.y), rt)
+                    test = opening.CloneDropTriangulation()
+                    test.BooleanIntersection(disc)
+                    if test.OutlineCount() and test.Area() > nm(0.0005) ** 2:
+                        opening.BooleanSubtract(disc)
+                        cut.append(c)
+                if not cut:
+                    continue
+                opening.Simplify()
+                ls = pd.GetLayerSet()
+                ls.RemoveLayer(mlid)
+                pd.SetLayerSet(ls)
+                s = p.PCB_SHAPE(b)
+                s.SetShape(p.SHAPE_T_POLY)
+                s.SetPolyShape(opening)
+                s.SetFilled(True)
+                s.SetWidth(0)
+                s.SetLayer(mlid)
+                b.Add(s)
+                tid = f"mask trim {fp.GetReference()}.{pd.GetNumber()}"
+                idmap[s.m_Uuid.AsString()] = tid
+                trims.append(f"{fp.GetReference()}.{pd.GetNumber()}({len(cut)})")
+                trimmed.setdefault(fp.GetReference(), (fp, []))[1].append((pd.GetNumber(), mname))
+    print(f"mask trims ({len(trims)} lands, number of vias): " + " ".join(trims))
+    # a part with trimmed lands gets its own library variant <land type>__<ref> (the library copy without those
+    # lands' openings), so the board's footprint matches its library footprint
+    io = p.PCB_IO_KICAD_SEXPR()
+    fp_type = {f["ref"]: f["fp"] for f in plan["footprints"]}
+    for ref, (fp, nums) in trimmed.items():
+        try:
+            lib = io.FootprintLoad(lib_dir, str(fp.GetFPID().GetLibItemName()))
+            for lp in lib.Pads():
+                for num, mname in nums:
+                    if lp.GetNumber() == num:  # the library copy is top side: a bottom land's B.Mask is F.Mask there
+                        mlid = layer_id(mname if lib.GetLayer() == fp.GetLayer() else
+                                        ("B.Mask" if mname == "F.Mask" else "F.Mask"))
+                        ls = lp.GetLayerSet()
+                        ls.RemoveLayer(mlid)
+                        lp.SetLayerSet(ls)
+            name = f"{fp_type[ref]}__{ref}"
+            lib.SetFPID(p.LIB_ID(plan["fp_lib"], name))
+            io.FootprintSave(lib_dir, lib)
+            fp.SetFPID(p.LIB_ID(plan["fp_lib"], name))
+        except Exception as e:  # report, never fix
+            errors.append(f"could not save the trimmed footprint {ref} to the library: {e}")
+
 if plan["zones"] and plan.get("fill_zones", True):
     filler = p.ZONE_FILLER(b)
     filler.Fill(b.Zones())

@@ -11,7 +11,7 @@
 # otherwise the end is the axis point nearest the centre, inside the land / ring. Teardrops / flares are not drawn.
 # Not drawn here (zones step, see the report): g05 (island area round VL057 with its neck to U7.8), g87 (VL045's ring
 # overlaps L8.2's land: no link copper of its own), g01's thermal spokes (R24.1 E/W, VL059 E/W, U7.3 E, FB2.2 N/E/S,
-# FB6.1 W/S, C20.1 S, C1.2's dead-end S spoke) and C20.1's solid W side.
+# FB5.1 W/S, C20.1 S, C1.2's dead-end S spoke) and C20.1's solid W side.
 
 # ---- g04 (VBUS): FB1.2 -> U3.1 band (mid); FB1.2 -> trunk -> U7.9 / U7.10 / VL078 -> P1.B9 (wide) ----
 - {id: TFS001, net: VBUS, w: 7.4, path: [[192.41, 608.42], [215.42, 585.41], U3.1], note: "g04 band FB1.2 top -> U3.1. NE out of FB1.2's top x+y 800.96/800.75/800.82/800.80 (801.18 at the land's flare) -> 800.83; horizontal y 585.03/585.11/585.11/585.01/585.06/584.97/584.97 -> 585.04 (x 220-263), drawn at U3.1's y 585.41 (0.37 mil, run ~60) so it ends in U3.1's centre. The diagonal's axis passes 8.6 mil off FB1.2's centre: it starts at the axis point nearest the centre, inside the land. w meas 7.38/7.10/7.07/7.09/7.45 (diagonal), 7.16/7.43/7.31/7.59/7.31/7.49/7.08 (horizontal) raw -> mid 7.4."}

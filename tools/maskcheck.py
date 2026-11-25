@@ -8,6 +8,7 @@ The mask photo (registration applied, as view.py / measure.py) is split into WHI
   laminate in an opening  h 77-94, S 61-87         mask over copper       h 54-74, S 96-152
   mask over laminate      h ~84, S 167-200         thin / worn mask (B)   h 16-19, S 65-86
 WHITE = S <= --smax (55), or S <= --slam (130) with h >= --hlam (75) (bare laminate inside an opening).
+A board's own values (another mask colour) come from frame.yaml `maskcheck:` (per mask photo).
 Drawn (the board read back by draw.py, or --work NAME):
   OPEN = the side's mask openings: lands grown by their mask expansion, untented vias (ring + expansion),
          mask graphics (filled shapes, lines with their width)
@@ -47,9 +48,9 @@ def main():
     ap.add_argument("--work", metavar="NAME")
     ap.add_argument("--box", nargs=4, type=float, metavar=("X0", "Y0", "X1", "Y1"))
     ap.add_argument("--res", type=float, default=0.25, help="grid step in board units (default 0.25 mil)")
-    ap.add_argument("--smax", type=float, default=55, help="photo white: HSV saturation at most this (default 55)")
-    ap.add_argument("--slam", type=float, default=130, help="laminate in an opening: S at most this (default 130) ...")
-    ap.add_argument("--hlam", type=float, default=75, help="... with hue at least this (default 75; OpenCV 0-180)")
+    ap.add_argument("--smax", type=float, default=None, help="photo white: HSV saturation at most this (default 55, or frame.yaml maskcheck)")
+    ap.add_argument("--slam", type=float, default=None, help="laminate in an opening: S at most this (default 130) ...")
+    ap.add_argument("--hlam", type=float, default=None, help="... with hue at least this (default 75; OpenCV 0-180)")
     ap.add_argument("--tol", type=float, default=1.5, help="ignore differences thinner than this (mil, default 1.5)")
     ap.add_argument("--min-area", type=float, default=4.0, help="list blobs of at least this area (mil^2)")
     ap.add_argument("--top", type=int, default=40, help="list at most this many blobs per kind")
@@ -66,10 +67,30 @@ def main():
     ML, SL, CL = f"{S}.Mask", f"{S}.SilkS", f"{S}.Cu"
     b = fa.Board(a.board)
     b.use_layer(ML)
+    # colour classes of this board's mask photo (frame.yaml `maskcheck: {F.Mask: {smax, slam, hlam}, ...}`, from the
+    # step 7 surveys' sample points); the options override them
+    cls = ((b.frame or {}).get("maskcheck") or {}).get(ML) or {}
+    for k, dv in (("smax", 55.0), ("slam", 130.0), ("hlam", 75.0)):
+        if getattr(a, k) is None:
+            setattr(a, k, float(cls.get(k, dv)))
     rbdir = fa.work_dir(a.board) / "variants" / a.variant if a.variant else fa.work_dir(a.board, a.work)
     rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
 
-    edges = [LineString(it["poly"]) for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
+    ends = []
+
+    def snap(q):  # outline pieces whose ends miss by rounding (arcs) still close the outline
+        for e in ends:
+            if math.hypot(q[0] - e[0], q[1] - e[1]) < 0.01:
+                return e
+        ends.append(tuple(q))
+        return tuple(q)
+
+    edges = []
+    for it in rb["items"]:
+        if it["kind"] == "edge" and len(it["poly"]) >= 2:
+            pl = [tuple(q) for q in it["poly"]]
+            pl[0], pl[-1] = snap(pl[0]), snap(pl[-1])
+            edges.append(LineString(pl))
     polys = list(polygonize(unary_union(edges)))
     board = max(polys, key=lambda g: g.area) if polys else None
     if a.box:

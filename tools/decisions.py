@@ -13,7 +13,7 @@ import fa
 # allowed fields per kind of entry: (required, optional)
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
-    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text", "model"}),
+    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text", "model", "mask", "mask_pads"}),
     "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model", "teardrops"}),
     # the footprint's 3D model (3D view only): KiCad's library ("${KICAD10_3DMODEL_DIR}/...") or models/<file>
     # (the board folder's models/, a manufacturer's model); offset in board units (or "0.1mm"), rotate in degrees
@@ -104,6 +104,21 @@ class Design:
                     self._fields(md, "model", f"{pt['_where']} model")
                     if md.get("file") and not fa.model_path(self.b.dir, str(md["file"])).is_file():
                         self.problems.append(f"{pt['_where']} model: file {md['file']} not found")
+        for pt in self.parts:  # a part's own mask expansion (overrides its footprint's)
+            if pt.get("mask") is not None and not isinstance(pt["mask"], (int, float)):
+                self.problems.append(f"{pt['_where']}: mask must be a number (mask expansion per side)")
+            mp = pt.get("mask_pads")
+            if mp is not None:
+                fpd = self.footprints.get(pt.get("fp")) or {}
+                nums = {str(q.get("num")) for q in fpd.get("pads", [])}
+                if not isinstance(mp, dict):
+                    self.problems.append(f"{pt['_where']}: mask_pads must be a mapping {{pad: expansion | null}}")
+                else:
+                    for k, v in mp.items():
+                        if str(k) not in nums:
+                            self.problems.append(f"{pt['_where']}: mask_pads names pad {k}, which {pt.get('fp')} does not have")
+                        elif v is not None and not isinstance(v, (int, float)):
+                            self.problems.append(f"{pt['_where']}: mask_pads {k} must be a number or null")
         self._check_ids()
         self.pad_index = self._place_pads()
         self.pad_net = self._nets()
@@ -499,6 +514,10 @@ class Design:
         bt = self.board.get("via_tent")
         if bt is not None and bt not in TENT:
             self.problems.append(f"board.yaml: via_tent must be one of {', '.join(sorted(TENT))}")
+        mt = self.board.get("mask_via_trim")
+        if mt is not None and (not isinstance(mt, dict) or not set(mt) - {"note"} <= {"F", "B"} or
+                               any(not isinstance(mt[k], (int, float)) or mt[k] <= 0 for k in mt if k != "note")):
+            self.problems.append("board.yaml: mask_via_trim must be {F: radius, B: radius, note} (positive numbers)")
 
     def _check_teardrops(self):
         td = self.board.get("teardrops")

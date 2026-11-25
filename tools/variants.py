@@ -160,6 +160,9 @@ def apply(D, name: str) -> dict:
             continue
         if e.get("pads") is None:
             fp["mask"] = e["mask"]
+            for pt in D.parts:  # the variant's value replaces the parts' own values too
+                if pt["fp"] == e["fp"]:
+                    pt.pop("mask", None)
         else:
             nums = {str(p) for p in e["pads"]}
             got = set()

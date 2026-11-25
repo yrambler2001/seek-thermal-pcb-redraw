@@ -555,6 +555,63 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
     does not enter): F.Mask 169 lands at median (+0.02, -0.06) from the drawn lands, rms 0.52. B.Mask 107 lands at
     median (-0.10, +0.02), rms 0.62 (2.46 without the field). P1's fingers in the tongue, where no via is, are within
     0.5. A free hole offset fits the vias slightly better but puts the lands (-0.25, -0.55) off, so it was not taken.
+- **Surveys** (`D/reviews/step7a_survey_top.md` by `dmt`, `step7a_survey_bottom.md` by `dmb`, photos only). Every
+  land has its own opening; no shared openings, no mask-defined lands except U1; the mask runs to the board edge.
+  - **P1's fingers have separate openings** with webs of 2.3-3.6 between them, not one shared window (corrects the
+    method's first impression). The openings run ~3.1 above and ~3.3-3.7 below the short fingers, and a mask strip
+    covers the tongue tip below them. The long pads' openings (S1-S4, A1 / A12, B1 / B12) run out to the tip, and S1-S4's
+    also out over the tongue's sides.
+  - On the bottom, land openings next to a covered via are trimmed round it (13 lands, e.g. C24.2 round VU004).
+  - Silk: top designators ink ~32 tall, stroke ~5.0; bottom ~27.6, stroke ~5.9 (both in the original's own rounded
+    font). Top board text "PCB5070" / "REV8" (two lines, ink ~35). Marks: the U2 body outline, U2's pin-1 dot, a
+    large pin-1 blob at U7 (top); U6's body box, U5's pin-1 dot (bottom). J1 has no designator; P1's is printed on
+    the bottom although P1 is a top part. The bottom's fab marks were measured for B.Fab.
+- **The user looked at crops (2026-11-25) and decided:**
+  - **The vias are tented on both sides** (`board.yaml via_tent: both`; five at their own lands open on the top, below). A photo of another sample of this board with
+    intact mask (`uploads\aligned\pcb4\front` / `back`, 2026-10-14) shows every via covered. So the copper-coloured top
+    rings (58), VU035's part opening and VU005's bare half are mask defects of the delayered sample.
+  - **Land openings that reach onto a covered via are trimmed round it** (the user, after an explanation; asked about
+    18 places, the 13 the survey found and the 5 KiCad flags as other-net mask bridges: U5.3 / U5.6 / U5.7 vs VU025 /
+    VU035 / VU038, X1.4 vs VL001 / VL002). Checked afterwards on 1Top / 2Bottom and the intact pcb4 photos: it is the
+    original fab's rule on **both sides** (U2.G5's opening has a bite round VU061, J1.7's round VL044, the C8-C27 column
+    round their vias), so it is drawn as a rule (`board.yaml mask_via_trim`, new tool feature): every land opening is
+    cut back by a circle round each tented via, radius **8.1 on the top, 8.7 on the bottom** (where the silver starts
+    round the covered vias: medians of 37 / 24 profiles, ring r 7.91). **55 lands** are trimmed (the build lists them).
+    Exceptions as the photos show: a via in its land (VU016 in U5.5) is inside the land's opening; five vias at their
+    own lands are **open on the top** (VU065 C22.2, VU073 C9.2, VL007 C10.2, VL036 L2.1, VL041 U3.5: the land's opening
+    bulges round the via on 1Top and pcb4; vias.yaml `tent: back`), their bulge r ~8.5 = ring + the board's
+    `mask_expansion` 0.6 (which applies to nothing else). KiCad's DRC grows mask graphics by that 0.6 and reports one
+    false bridge (X1.4 vs VL002); the Gerber plots the trimmed openings exactly (checked).
+  - **FB3's designator is "FB3"**, printed normally (the survey read an "L": a via sits in the F). The pcb4 back photo
+    shows it right-reading from the bottom.
+  - **FB6 is renamed FB5** (the printed designator, clear on the pcb4 front photo; on 1Top the last character is lost
+    round VL028; the user's part list said FB6). Decision files, nets, joins, tracks and the step-4 readings updated.
+  - **The blob next to U7 is a silk pin-1 dot** (U7's footprint).
+- **Orchestrator's decisions** (from the surveys):
+  - **Mask expansion per land type and side** (one value per type, x / y mean; footprint `mask:`, part `mask:` where
+    one land type sits on both sides): top 0402 P39 3.0, P36 2.75, P34 2.9 (FB1 FB2 FB4 FB5), L2 / L5 2.7, X1 3.0, L8
+    3.0, U3 2.8, U7 2.0, J1 3.15 (J1.1 2.6), **U2 1.68** (round openings d 20.16 = 0.512 mm); bottom P39 2.35, P36
+    2.5, FB3 2.2, U5 2.35, R3 2.2, U4 pins 2.05, U4's exposed pad 1.75 (its land shortened to 63.5: the copper runs
+    on into the pour, the opening is 67 x 43.5), J3 2.0, U6 1.4, **U1 -1.6 (pins) / -1.3 (diamond): mask-defined**
+    (the silver is smaller than the copper on every side). P1's fingers: pad-level x expansion (row B 2.0, row A
+    1.65); their y extents and the long pads' runs to the edge as mask graphics. The top openings are ~0.6 larger
+    than the bottom ones on the same 0402 types, and ~0.5 taller than wide on most types (KiCad has one value per
+    pad: the mean is drawn). `tools/draw.py`: a part's own `mask` overrides its footprint's (new).
+  - **Fab registration** (`frame.yaml fab_shift`, not drawn): mask top (+0.35, -0.35), bottom (-0.57, -0.21); silk
+    top (-1.7, +1.8) from the U2 body outline's centre (x uncertain +-1.5: the outline is 351.4 x 353.5, not
+    square), bottom (-0.36, +0.6) from U6's box. Both sides' silk positions are corrected by it (A: top only, the
+    bottom had no reference).
+  - **Text classes** (KiCad stroke font; ink = h + t, drawn = ink - 0.5; t <= 25 % of h): top designators h 27, t 4.5;
+    bottom designators h 21.75, t 5.4 (R9 smaller: h ~13.4, t 3.35); top board text h ~29.5, t ~5; widths per text
+    from the printed string length (the original's letters advance differently from KiCad's). Lines: U2 outline w 5
+    (measured size, not 9.0 mm), U6 box w 5.4; dots d = ink - 0.5 (U2 ~9.5, U7 ~19, U5 ~10.9).
+  - **The bottom's fab marks on B.Fab** (the user's choice): "2433", "XY-M4" + the filled triangle and dot, "94V-0"
+    + the UL logo (filled outline), mirrored, measured by the survey.
+  - `maskcheck.py` colour classes per mask photo from `frame.yaml maskcheck:` (new; D: white = S <= 75, or S <= 98
+    with h >= 75; A keeps 55 / 130 / 75).
+- Reading aid: the pcb4 photos show the silk intact (U3 and L5 legible, the rotated 0402 labels' directions). They
+  are not registered (~3.16 px/mil): front px ~ (138 + 3.16 x, 99 + 3.16 y); back (as seen from the bottom) px ~
+  (2176 - 3.16 x, 99 + 3.16 y), +-10 mil. Texts only, like the notes photos.
 
 ## Status
 
