@@ -420,13 +420,27 @@ def nmw(w):
     return [nm(v) for v in w] if isinstance(w, list) else nm(w or 0)
 
 
-def relief(jid, layer, shape, centre, gap, spokes, spoke_w):
-    """Fill keep-outs = (shape grown by gap) - (shape shrunk by 0.5 mil, so they overlap the land) - spoke strips."""
+def round_ring(v, ln):
+    """A via's round copper on layer ln: its pad there, or, where dia_layers trims the pad, the pad zone of the via's
+    net that restores the round ring (board D: d = dia on F.Cu / B.Cu, dia_inner inside), in mm."""
+    if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None:
+        return v["dia"]
+    return v["dia_inner"]
+
+
+def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None):
+    """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
+    - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers): their ring is
+    a pad zone there, and a keep-out (which stops every zone's fill) must not cut it, as it never cut a via's pad."""
     ring = shape.CloneDropTriangulation()
     ring.Inflate(gap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
     inner = shape.CloneDropTriangulation()
-    inner.Deflate(nm(0.0127), p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land by 0.5 mil
+    if overlap:
+        inner.Deflate(overlap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land
     ring.BooleanSubtract(inner)
+    for v in plan["vias"]:
+        if v["id"] != own and layer in (v.get("dia_layers") or {}):
+            ring.BooleanSubtract(circle_poly((nm(v["at"][0]), nm(v["at"][1])), nm(round_ring(v, layer)) / 2))
     bb = ring.BBox()
     reach = int(math.hypot(bb.GetWidth(), bb.GetHeight()))
     widths = spoke_w if isinstance(spoke_w, list) else [spoke_w] * len(spokes)
@@ -483,11 +497,18 @@ for j in plan.get("joins", []):
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
-            # disc: the relief starts at a copper disc of the zone larger than the via's pad (board D's planes)
-            d = j.get("disc") or (j.get("dia_layers") or {}).get(ln) or (
-                j["dia_inner"] if j.get("dia_inner") is not None and ln not in ("F.Cu", "B.Cu") else j["dia"])
+            # disc: the relief starts at a copper disc of the zone larger than the via's pad (board D's planes); a
+            # pad trimmed by dia_layers has a pad zone restoring its round ring: the relief starts at that ring's
+            # edge, without the 0.5-mil overlap (which would cut the pad zone); else at the via's pad, overlapped
+            ov = nm(0.0127)
+            if j.get("disc"):
+                d = j["disc"]
+            elif ln in (j.get("dia_layers") or {}):
+                d, ov = round_ring(j, ln), 0
+            else:
+                d = round_ring(j, ln)
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
-                   j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")))
+                   j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")), overlap=ov, own=j["at"])
 
 # ---- land openings trimmed round tented vias (board.yaml mask_via_trim: {F: r, B: r}) ---------------------------
 # The original's fab keeps every tented via covered: a land's opening that would reach onto a tented via is cut back

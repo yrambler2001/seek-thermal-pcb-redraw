@@ -2,8 +2,19 @@ name: XTAL_2016_4P
 type: smd
 mask: 3.0   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: x 2.79 / y 3.23 (n 4); the openings' corners round r ~7
 note: "X1 Murata XRCGB24M000F0L00R0 (2.0 x 1.6 mm, 4 bottom electrodes). Footprint in Murata's orientation (W = 2.0 along x) seen from the TOP: Murata's Fig 1 (spec p.3) is the electrode-side view, (1) top-left, (2) top-right, (3) bottom-right, the 4th electrode (bottom-left) joined to (2) inside; seen from the top that is (1) top-right, (2) top-left, (3) bottom-left, 4th bottom-right. Pads 1 / 3 = crystal terminals, 2 / 4 = no connect (Murata calls both (2); named 2 and 4 here). On the board the long axis is vertical (rot 90): pad 1 at the top-left land, which joins C21's land through a 3.5-mil neck (edges F.Cu x 80: copper 277.8-343.2 continuous), pad 3 at the bottom-right land, which joins C20's right land by a short link at x 117-120 (view fcu_x1_c20.png): so the crystal diagonal of the photo is the one Murata's numbering gives. Sizes from F.Cu (p3t): rect --hint 28,31 on all 4 lands + 8 edge scans: board x-size 27.96 / 28.22 / 28.35 / 28.17 -> 28.2, board y-size 29.83 / 29.50 / 29.70 / 29.82 -> 29.7; centre spacing board x 39.98 / 39.60 -> 39.78, board y 55.50 / 55.10 -> 55.30. Murata recommends 0.75 x 0.70 lands, gaps 0.60 / 0.30 (= pitches 1.35 / 1.00 mm); the original: 0.75 x 0.72 lands at 1.40 / 1.01 mm. Corners drawn square."
+# step 8b (la8, 2026-11-25): corners on F.Cu. Sides from profiles across each land, then one profile along each corner's
+#   45-degree diagonal (r = 2.414 x the distance from the sides' corner to the copper), cross-checked by an arc fit to 36 side
+#   profiles per corner. X1.1 / X1.2 / X1.4: diagonal 7.06 / 6.40 / 6.40 (X1.1; its bottom-left corner has the XTAL2 trace),
+#   6.20 / 7.07 (X1.2), 7.20 / 6.66 (X1.4; its lower corners lie within 4 mil of VL001 / VL002, diagonal start on the ring)
+#   -> mean 6.71 (n 7); arc fit 6.30 / 6.55, 5.60 / 6.95 / 7.35, 7.05 / 6.25 / 7.85 -> 6.74 (n 8) -> roundrect r 6.7 (step 5
+#   batch 2 estimated r ~7). X1.3 reads square: diagonal 1.95 / 1.95 / 3.37 / 3.58, arc 3.25 / 3.15 / 3.45 / 2.75 = the
+#   board's etch baseline for square-drawn lands (diagonal 2.62 F.Cu n 34, arc 2.99): stays rect. The squarer land is the
+#   original's marked terminal (as board A's X1.1 and U5.1); here it is the land our numbering calls 3 (bottom-right on the
+#   board), not 1: the crystal's terminals 1 / 3 are interchangeable, numbering not changed (for the orchestrator). Sizes and
+#   positions kept: edges F.Cu (7 profiles per side, the straight parts only) X1.1 W 28.19, X1.2 28.80 x 29.90, X1.3 27.81
+#   x 30.08, X1.4 28.35 x 30.12 (drawn 28.2 x 29.7: heights +0.2 per side, below the noise), centres within 0.35.
 pads:
-  - {num: 1, shape: rect, at: [27.65, -19.89], size: [29.7, 28.2]}
-  - {num: 2, shape: rect, at: [-27.65, -19.89], size: [29.7, 28.2]}
-  - {num: 3, shape: rect, at: [-27.65, 19.89], size: [29.7, 28.2]}
-  - {num: 4, shape: rect, at: [27.65, 19.89], size: [29.7, 28.2]}
+  - {num: 1, shape: roundrect, r: 6.7, at: [27.65, -19.89], size: [29.7, 28.2], note: "step 8b (la8): rect -> roundrect r 6.7 (corners diagonal 7.06 / 6.40 / 6.40, arc 6.30 / 6.55)"}
+  - {num: 2, shape: roundrect, r: 6.7, at: [-27.65, -19.89], size: [29.7, 28.2], note: "step 8b (la8): rect -> roundrect r 6.7 (corners diagonal 6.20 / 7.07, arc 5.60 / 6.95 / 7.35)"}
+  - {num: 3, shape: rect, at: [-27.65, 19.89], size: [29.7, 28.2], note: "step 8b (la8): square kept: corners diagonal 1.95 / 1.95 / 3.37 / 3.58, arc 3.25 / 3.15 / 3.45 / 2.75 = etch baseline (the original's squarer, marked terminal)"}
+  - {num: 4, shape: roundrect, r: 6.7, at: [27.65, 19.89], size: [29.7, 28.2], note: "step 8b (la8): rect -> roundrect r 6.7 (corners diagonal 7.20 / 6.66, arc 7.05 / 6.25 / 7.85)"}

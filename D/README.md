@@ -697,6 +697,41 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
   - copper_edge 2 (P1.S1 / S4);
   - hole_clearance 3 pairs (U5.3 / U5.6 / U5.7 vs via holes, 7.1-7.24).
 
+### Step 8b drafts: lands, ring flats, thin strips (2026-11-25)
+
+Three drafters in parallel, each on its own files (reports `D/reviews/step8b_lands_draft_la8.md`,
+`step8b_rings_draft_rf8.md`, `step8b_strips_draft_sg8.md`, with addenda after the orchestrator's follow-ups).
+
+- **Lands (`la8`):**
+  - Etch baseline: a square-drawn land reads r ~2.7 on its diagonal on both faces.
+  - No reading offset for lands: F.Cu does not read them thin, and B.Cu reads them as drawn (offset 0).
+  - **U5:** pins 2-8 roundrect r 4.5 (pin 1 square, as on A); columns 216.0 apart (was 216.74, measured on the
+    unregistered photo in step 3); U5.1 0.5 lower; U5.5 32.47 x 16.97.
+  - **X1:** X1.1 / X1.2 / X1.4 roundrect r 6.7; the squarer land, the one the original marks, is our X1.3 (a question
+    for the user).
+  - **P1:** the long pads' tips are longer than drawn (row A 947.35, row B 946.45), so the rows are no longer exact
+    mirrors at the tips.
+  - **U4 and U3:** U4's rows 0.55 nearer the exposed pad each (+-41.33, with stubs on TBW016 / TBW023); U4.7's bottom
+    edge 696.44, its opening kept where the photo has it (mask graphic GMB16); U3.5's top end +0.68.
+  - TBN013 gets a stub into U5.2.
+  - Checked, not changed: R3, the U2 balls, J3.22, L2.2, R6.2, C19.1, C23.1, C3, R25.2, the U3 lands, U4.6, FB3, C25.
+- **Ring flats (`rf8`):** 188 candidate via layers measured by radial rays; **flats drawn on 67 via layers** (F.Cu 30,
+  B.Cu 37), each with `dia_layers` = 2 x the flat's distance (13.1-15.0) and a pad zone `PZF_` / `PZB_` (d 15.82) whose
+  named rule (RF04-RF41, RB05-RB42) is the photo gap. Zone-to-zone rules RF02 / RB03 keep the pours 8.8 from the signal
+  pad zones; RF03 / RB04 set pad zone to pad zone at 3.94. Copper only removed inside the changed rings, nowhere added.
+- **Tool (orchestrator):** relief keep-outs now spare the round ring of every other via whose pad is trimmed on that
+  layer. A via's own relief starts at its pad zone's edge (no 0.5-mil overlap). This only affects F.Cu / B.Cu: A has no
+  trimmed vias, and D has no joins on In2 / In3. `board.yaml`: min_via_dia 13.1, min_annular 3.65 (VU007 B.Cu).
+- **Thin strips (`sg8`):** In2 TGI2009 w 2.1 and B.Cu TGB021 w 2.5, with width exceptions RS01 / RS03 (narrow width
+  windows, tested); In3 TGI3005 / TGI3006 at 3.5 / 3.6 (they read 3.0-3.8 design, not 2.3-2.95: the README's step 6
+  note had applied In3's offset twice), no exception.
+- **Shared build:** readback 0 differences; DRC **8**, 0 unconnected, 12 excluded; trackcheck unchanged (F.Cu 108, In2
+  22, In3 18, B.Cu 72 joined).
+  - Clearance 6, all 3.61-3.91 and needing at most 0.33 to reach 0.1 mm: VL036 / L2.2, C19.1 / TBM014, C23.1 / TBW015,
+    J3.22 / TBS003, R6.2 / TBW010, VU029 / TGF002 (step 8c).
+  - Copper_edge 2: P1.S1 / S4 at 2.81 / 3.33 from the tongue tip's left arc (the final edge rule after the reviews).
+- Next: two independent reviews (`r8l` lands, `r8r` rings and strips), then 8c.
+
 ## Status
 
 | Step | State |
@@ -708,9 +743,9 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); next 8b lands + ring flats |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b drafted**: lands (U5, X1, P1 tips, U4, U3.5), ring flats on 67 via layers, thin strips; DRC 8; next the 8b reviews |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 8a done, 2026-11-25):** step 8b: two drafters in parallel, `la8` (lands, both sides) and `rf8` (outer ring flats as the inner pads, the three thin GND strips), briefs in the scratchpad; then two independent reviewers; then 8c (the clearance spots left, moves <= ~0.65), the final edge / hole clearance values, 8d (teardrops fitted to D, 3D models as A), DRC at zero, the user's review in KiCad. Step 8 method and 8a results above.
+**Resume here (board D step 8b drafted, 2026-11-25):** two independent reviewers `r8l` (lands) and `r8r` (ring flats, thin strips), briefs `scratchpad/briefs/D_s8_r8l.md` / `D_s8_r8r.md`; adopt after re-measuring; then 8c (the 6 clearance spots, moves <= ~0.65), the final edge rule (P1.S1 2.81 from the tip arc) and hole clearance, 8d (teardrops fitted to D, 3D models as A), DRC at zero, the user's review in KiCad. Questions for the user at the check-in: X1's numbering (the original's marked land is our X1.3). Step 8 method, 8a results, 8b drafts above.

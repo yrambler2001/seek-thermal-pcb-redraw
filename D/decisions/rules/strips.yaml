@@ -1,0 +1,11 @@
+# Board D step 8b: track-width exceptions for the thin GND strips the zone rules drop (drafter sg8, 2026-11-25).
+# The user's step-8 decision: those strips are drawn as GND tracks of their measured width (tracks/<layer>/gnd6.yaml
+# TGI2009, TGB021) with a documented exception to the board's minimum track width (board.yaml rules
+# min_track 3.5). One rule per layer, loaded after rules.yaml and rules/bcu, fcu, in2, in3 (file-name order; a later
+# custom rule wins in KiCad). Each condition matches only GND tracks of that layer whose width lies in a window round
+# the strip's own width (KiCad's condition language has no position test without a rule area): a GND track narrower
+# than the rule's min is matched and flagged by it, one between the window's top and 3.5 is not matched and is flagged
+# by the board minimum (both tested in a private build, see the notes). TGI3006 (In3, w 3.6) needs no exception;
+# TGI3005 (In3, measured 3.34) is drawn at the thin class 3.5 (orchestrator, 2026-11-25): RS02 dropped.
+- {id: RS01, constraint: track_width, min: 2.0, layer: In2.Cu, condition: "A.NetName == 'GND' && A.Width < 2.2mil", note: "TGI2009, the In2 neck right of VL022 (w 2.1: narrowest raw 2.49 -> design 2.09). Allows GND tracks of 2.0-2.2 on In2 only"}
+- {id: RS03, constraint: track_width, min: 2.4, layer: B.Cu, condition: "A.NetName == 'GND' && A.Width < 2.6mil", note: "TGB021, the B.Cu strip under R4.2 toward VL037 (w 2.5: mean of the even core 2.51, narrowest 2.38). Allows GND tracks of 2.4-2.6 on B.Cu only"}

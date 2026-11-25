@@ -7,7 +7,7 @@ pads:
   - {num: 2, shape: rect, at: [-19.92, -9.87], size: [23.6, 8.65]}
   - {num: 3, shape: rect, at: [-19.92, 9.87], size: [23.6, 8.65]}
   - {num: 4, shape: custom, at: [-19.92, 29.61], size: 8, pts: [[-11.8, -4.325], [11.8, -4.325], [11.8, 8.525], [-2.9, 8.525], [-2.9, 4.325], [-11.8, 4.325]]}
-  - {num: 5, shape: custom, at: [19.92, 29.61], size: 8, pts: [[-11.8, -4.325], [11.8, -4.325], [11.8, 4.325], [2.9, 4.325], [2.9, 8.525], [-11.8, 8.525]]}
+  - {num: 5, shape: custom, at: [19.92, 29.61], size: 8, pts: [[-11.8, -4.325], [11.12, -4.325], [11.12, 4.325], [2.9, 4.325], [2.9, 8.525], [-11.8, 8.525]], note: "step 8b (la8, orchestrator's request): top end (board y, local +x) 533.77 -> 534.45 (local 11.8 -> 11.12). F.Cu edges, vertical profiles every 0.5 mil across the land's flat middle x 332.5-336.5, thr 158: 534.61 / 534.42 / 534.33 / 534.34 / 534.58 / 534.79 / 534.24 / 534.27 / 534.49 -> 534.45 (thr 150 / 166 medians 534.54 / 534.71 over x 331-338); the corners curve away from x 332 / 337 (535.5-537.8: rounded). The other top-row top ends carry traces (U3.6 / U3.7 tilted 532.3-534.9, U3.8 joins the pour); the bottom row's free outer ends read as drawn (596.78-597.50, drawn 597.21), so only U3.5 is short. Sides, foot as drawn"}
   - {num: 6, shape: rect, at: [19.92, 9.87], size: [23.6, 8.65]}
   - {num: 7, shape: rect, at: [19.92, -9.87], size: [23.6, 8.65]}
   - {num: 8, shape: custom, at: [19.92, -29.61], size: 8, pts: [[-11.8, -8.525], [2.9, -8.525], [2.9, -4.325], [11.8, -4.325], [11.8, 4.325], [-11.8, 4.325]]}

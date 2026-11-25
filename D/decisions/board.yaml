@@ -4,9 +4,9 @@ kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6
 copper_layers: 6             # photos: F.Cu, four ground-down inner layers, B.Cu
 thickness: 0.8mm             # user (2026-11-23): the plug drawing's t = 0.80 (Hirose CX60-24S-UNIT, ADC3-631979); was 0.6 mm (user, 2026-11-22)
 rules:
-  min_via_dia: 14.0          # step 4a: vias measured, ring d 15.82 (F.Cu 15.83, B.Cu 15.78); the build's default is 16. Step 5 (orchestrator): the trimmed inner pads are drawn round 14.0-16.6 on their layer (dia_layers; smallest VU016 In2 14.0, annular 4.1); was 15.5
+  min_via_dia: 13.1          # step 4a: vias measured, ring d 15.82 (F.Cu 15.83, B.Cu 15.78); the build's default is 16. Step 5 (orchestrator): the trimmed inner pads are drawn round 14.0-16.6 on their layer (dia_layers; smallest VU016 In2 14.0, annular 4.1); was 15.5. Step 8b (orchestrator): the outer rings trimmed by the original (ring flats, dia_layers on F.Cu / B.Cu, drafter rf8) go down to 13.1 (VU007 B.Cu); was 14.0
   min_hole: 5.5              # step 4a: finished hole 5.77 (drilled ~9.0: the barrel's outer edge on the inner layers); default 8
-  min_annular: 4             # step 4a: (15.82 - 5.77) / 2 = 5.0
+  min_annular: 3.65            # step 4a: (15.82 - 5.77) / 2 = 5.0. Step 8b: the smallest ring with a flat, (13.1 - 5.77) / 2 = 3.665 (VU007 B.Cu); was 4
   min_track: 3.5             # step 5a width survey (D/reviews/step5a_width_survey.md): thin class 3.5 (mid 7.4, wide 9.4)
   clearance: 0.1mm           # step 8 (user 2026-11-25: the original's clearance, 0.1 mm = 3.94 mil): the original's trace spacing (closest drawn
                              #   trace-to-trace 4.15; photo raw minimums F.Cu 4.09, B.Cu 3.97, In2 4.15: step 5a); was KiCad's 5 mil default
