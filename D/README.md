@@ -888,7 +888,7 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
   154.80, In3 154.96, F.Cu 154.41, B.Cu 154.52). In4's right dent back, In2's left side symmetric again, In4's step
   corners square. The photo differences the user called artefacts now show as deviations (In2's upper left ~5, In4's
   right side without a dent up to 3.8, In4's left step round, rounder photo tip corners).
-- Build (work p9; out/D after the user closes KiCad): readback 0 differences, DRC 0 / 0 unconnected (12 excluded),
+- Build (out/D, 2026-11-25): readback 0 differences, DRC 0 / 0 unconnected (12 excluded),
   every layer's groups joined as before.
 
 ## Status
@@ -907,4 +907,4 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
 
 ## Next steps
 
-**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), reviewed (r9), one tongue profile on all layers (the user's second look; in the decision files, built in work p9: rebuild out/D once KiCad is closed): the user looks again (open out/D/D.kicad_pro); then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
+**Resume here (board D step 8, the user's review being applied, 2026-11-25):** items 1-3 of "The user's step-8 review" are done; items 4-6 drafted (o9 / p9), reviewed (r9), one tongue profile on all layers (the user's second look), built into out/D (DRC 0): the user looks again (open out/D/D.kicad_pro); then step 9 (Gerbers and drill files: discuss the method with the user first; A's step 9 method in the top README), then a schematic for A and D together.
