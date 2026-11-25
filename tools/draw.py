@@ -288,8 +288,8 @@ def main():
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
     write_rules(out / f"{a.board}.kicad_dru", D.rules, mm)
-    excl = [{"id": e["id"], "check": e["check"], "at": P(D.pt(D.via_index[str(e["item"])]["at"], e["_where"])),
-             "comment": f'{e["id"]}: {e.get("note", "")}'} for e in D.exclusions if str(e.get("item")) in D.via_index]
+    excl = [{"id": e["id"], "check": e["check"], "item": str(e["item"]), "zone": e.get("zone"),
+             "comment": f'{e["id"]}: {e.get("note", "")}'} for e in D.exclusions]
 
     # report decision problems before building
     print(f"decision files: {len(D.parts)} parts, {len(D.footprints)} footprints, {len(D.nets)} nets, "
@@ -307,8 +307,6 @@ def main():
     if r.returncode:
         print(r.stderr)
         fa.die("KiCad build / readback failed")
-    if excl:
-        write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl)
     if BD.get("stackup"):
         write_stackup(pcb, BD, mm)
     if D.zones and not a.no_fill or a.drc:
@@ -328,6 +326,8 @@ def main():
         ntd = sum(len(it["filled"]) for it in rb_["items"] if it["kind"] == "zone" and it.get("id") == "teardrop")
         if plan["board"]["teardrops"] or ntd:
             print(f"teardrops: {ntd} teardrop fill pieces (kicad-cli, from the pads' / vias' teardrop settings)")
+    if excl:  # after the fill: an island's marker sits on its fill outline
+        write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl, work)
     compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
     if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
         got = read_stackup(pcb)
@@ -695,22 +695,48 @@ def teardrop_project(tp):
     return out
 
 
-def write_exclusions(pro_path, pcb, excl):
-    """Decided exclusions (exclusions/*.yaml) -> KiCad's drc_exclusions in the project file. A marker's key is
-    'check|x|y|uuid|uuid' (nm, the item's KiCad id), so it is made from the saved board each build."""
-    import re
-    text = pcb.read_text(encoding="utf-8")
-    vias = [(float(m.group(1)), float(m.group(2)), m.group(3)) for m in
-            re.finditer(r'\(via\s+\(at ([\d.\-]+) ([\d.\-]+)\).*?\(uuid "([0-9a-f\-]+)"\)', text, re.S)]
+def write_exclusions(pro_path, pcb, excl, work):
+    """Decided exclusions (exclusions/*.yaml) -> KiCad's drc_exclusions in the project file. KiCad keys a marker
+    'check|x|y|main uuid|aux uuid' (nm), x / y its position: a dangling via at the via, a dangling track at its loose
+    end (both ends are written: the other key matches nothing), an isolated fill island at its outline's first point
+    (every island of the zone is written), a starved thermal (zone, pad) at the pad, with the layer name as a 6th field
+    (KiCad 10; found by testing key variants on the built board). The uuids and positions come from
+    the saved, filled board (kicad_markers.py); `draw.py --drc` lists each exclusion KiCad applied."""
+    dump = work / "markers.json"
+    r = subprocess.run([str(KPY), str(TOOLS / "kicad_markers.py"), str(pcb), str(dump)], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stdout, r.stderr)
+        fa.die("kicad_markers.py failed")
+    m = json.loads(dump.read_text(encoding="utf-8"))
+    byname = {}
+    for u, n in json.loads((work / "idmap.json").read_text(encoding="utf-8")).items():
+        byname.setdefault(n, []).append(u)
+
+    def one(name, kind):
+        us = [u for u in byname.get(str(name), []) if u in m[kind]]
+        return us[0] if len(us) == 1 else None
+
     nil = "00000000-0000-0000-0000-000000000000"
     keys = []
     for e in excl:
-        hit = [v for v in vias if abs(v[0] - e["at"][0]) < 1e-4 and abs(v[1] - e["at"][1]) < 1e-4]
-        if len(hit) != 1:
-            print(f"PROBLEM: exclusion {e['id']}: no single via at its position in the built board")
-            continue
-        x, y, u = hit[0]
-        keys.append([f"{e['check']}|{round(x * 1e6)}|{round(y * 1e6)}|{u}|{nil}", e["comment"][:300]])
+        c, it, ks = e["check"], e["item"], []
+        if c == "via_dangling" and one(it, "vias"):
+            u = one(it, "vias")
+            ks = [(*m["vias"][u], u, nil)]
+        elif c == "track_dangling" and one(it, "tracks"):
+            u = one(it, "tracks")
+            ks = [(x, y, u, nil) for x, y in m["tracks"][u]]
+        elif c == "isolated_copper" and one(it, "zones"):
+            u = one(it, "zones")
+            ks = [(x, y, u, nil) for pts in m["zones"][u]["first"].values() for x, y in pts]
+        elif c == "starved_thermal" and it in m["pads"] and one(e.get("zone"), "zones"):
+            pu, px, py = m["pads"][it]
+            zu = one(e["zone"], "zones")
+            ks = [(px, py, zu, f"{pu}|{ln}") for ln in m["zones"][zu]["first"]]
+        if not ks:
+            print(f"PROBLEM: exclusion {e['id']}: {it} not found in the built board")
+        for x, y, u1, u2 in ks:
+            keys.append([f"{c}|{x}|{y}|{u1}|{u2}", e["comment"][:300]])
     proj = json.loads(pro_path.read_text(encoding="utf-8"))
     proj["board"]["design_settings"]["drc_exclusions"] = keys
     pro_path.write_text(json.dumps(proj, indent=2), encoding="utf-8")

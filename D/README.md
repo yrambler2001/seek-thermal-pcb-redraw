@@ -644,6 +644,59 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
   are not registered (~3.16 px/mil): front px ~ (138 + 3.16 x, 99 + 3.16 y); back (as seen from the bottom) px ~
   (2176 - 3.16 x, 99 + 3.16 y), +-10 mil. Texts only, like the notes photos.
 
+### Step 8 method (DRC to zero; user's choices 2026-11-25)
+
+- Start: DRC 567 items, 0 unconnected: clearance 494 (against KiCad's default 5 mil: D had no clearance rule; closest
+  drawn trace-to-trace 4.15, 268 below 4.5, 26 below 0.1 mm, every one at a via ring or a land corner: U5 / X1 corners,
+  U2 balls, rings the original cuts back flat), text_height 55, isolated_copper 6, copper_edge 4 (P1's end pads),
+  track_dangling 4, starved_thermal 2, silk_overlap 2.
+- **Clearance 0.1 mm (3.94 mil), the original's** (user; A has 5 mil): the board's net class clearance. The spots below
+  it are fixed by the land and ring corrections first, then by moves of <= ~0.65 mil each (as on A); a spot that needs
+  more goes to the user.
+- **Ring flats as the inner pads** (user: the step-5 choice, now on F.Cu / B.Cu): a via whose outer ring the original
+  cuts back flat beside close copper gets a smaller round ring on that layer (`dia_layers`, 2 x the smallest flat edge)
+  plus a pad zone of its net (d 15.82) with its own clearance = the photo gap, so the fill makes the flat.
+- **Board-edge clearance 5 mil, the original's smallest** (user): P1's end pads sit 5.4-7.4 from the tongue's edge, the
+  pours at the tongue tip ~5 on the diagonal; the fill then follows the drawn outlines there.
+- **Lands first** (as A): every flagged land re-measured (a drafter, then an independent reviewer): the lists in
+  "Step 5 batch 2 / 3", "Step 6c" and "Step 7c" results.
+- **Silk text rule as A** (user): the board's minimum text height and stroke at the original's smallest sizes (R9: h
+  16, t 4); the texts stay as printed.
+- **Documented exceptions** for what the original has (as A): the 6 no-net islands, the 4 dead ends, J3.17 / J3.24's
+  single spokes, the 2 silk overlaps as printed (C13's designator vs the line below it, U6's vs its box).
+- **The three thin GND strips drawn** (user): In2 right of VL022 (2.2-2.9 wide), In3's two necks (2.3-2.95), B.Cu under
+  R4.2 (2.4-2.9): GND tracks of their measured width with a documented track-width exception (min_track 3.5).
+- **Teardrops fitted to D's own flares** (user, as A's step 9) and **3D models as on A** (user: KiCad's exact model, else
+  the manufacturer's; A's models reused where D has the same part): in step 8, before the user's look.
+- Order (orchestrator): 8a rules and exceptions (orchestrator: clearance, edge, hole-to-hole and text from the drawn
+  minimums, exclusions), so the drafts see only the real findings; 8b lands, ring flats and the thin strips (two drafters
+  in parallel, then two independent reviewers); 8c the remaining clearance spots; 8d teardrops and 3D models; then DRC
+  at zero and the user's own review in KiCad.
+
+### Step 8a results: rules and exceptions (orchestrator, 2026-11-25)
+
+- **Rules** (`board.yaml rules`, from the drawn minimums: a DRC test build with large limits plus the zone outlines
+  measured against the board outline): clearance **0.1 mm** (net class too); `edge_clearance` **4** (the closest drawn
+  copper is In3's pour at the tongue tip's left corner, 4.03; In2 6.09 there. The user chose "5 mil, the original's
+  smallest" on my estimate of ~5; the measured smallest is 4.03, so 4); `hole_to_hole` **13** (VU057 / VU058 13.32);
+  `hole_clearance` **7.5** (VU038's In2 pad zone vs VU035's hole 7.79); text **16 / 4** (R9; fab note: silk strokes
+  0.10-0.15 mm). Edge and hole clearance stay provisional until 8b: P1.S1 / S4 come 3.58 from the tip's left arc (lands
+  the 6c reviews found drawn past the photo), and U5's square-drawn corners come 7.1-7.24 from via holes.
+- **Exceptions:** `exclusions.yaml` EXD01-EXD12 cover the 6 no-net islands (isolated_copper), the 4 GND dead ends
+  (track_dangling) and J3.17 / J3.24's single spokes (starved_thermal). `rules.yaml` has `silk_C13_line` (the line
+  below C13 hangs from its "3") and `silk_U6_box` (U6's letters merge with its box), both severity ignore.
+- **Tools:** an exclusion can now name a track segment, a zone, or a pad with its zone. `tools/kicad_markers.py`
+  reads the uuids and marker positions from the filled board, and the exclusions are written after the fill. KiCad 10
+  keys a starved-thermal marker with its layer as a 6th field (found by testing key variants on the built board). A's
+  build is unchanged: DRC 0 with its 2 exclusions.
+- **Result:** DRC 567 -> **32**, 0 unconnected, 12 excluded as decided, readback 0 differences, trackcheck unchanged
+  (F.Cu 108, In1 1, In2 22, In3 18, In4 3, B.Cu 72 joined; loose only the islands). The text_height and silk_overlap
+  findings are gone. Left, all at lands or via rings, for 8b:
+  - clearance 24 (2.08-3.91): U5.3 / U5.6 / U5.7 / U5.8, X1.4, R3.5, U2's C4 / C5 / G6 / E5 / J9 / J5 / E3 balls, J3.22,
+    L2.2, R6.2, C19.1, U3.4 and C23.1, against vias and traces;
+  - copper_edge 2 (P1.S1 / S4);
+  - hole_clearance 3 pairs (U5.3 / U5.6 / U5.7 vs via holes, 7.1-7.24).
+
 ## Status
 
 | Step | State |
@@ -655,9 +708,9 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
 | 5. Routing | **done**: method agreed (2026-11-24); 5a width survey done (classes 3.5 / 7.4 / 9.4, inner via pads 18.2); batch 1 In2 + In3 drafted, reviewed, adopted (trimmed inner pads per layer); batch 2 F.Cu (5 areas) and batch 3 B.Cu (4 areas) drafted, reviewed, adopted: **step 5 done** (2026-11-24); next step 6 zones (discuss first) |
 | 6. Zones | **done** (2026-11-24): method agreed (survey, pilot, pours; islands as no-net zones; pull-back per segment; GND strips by the photo); 6a rules decided, outline tongue dent added; 6b planes and 6c pours drafted, reviewed, adopted; 0 unconnected, all groups joined |
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
-| 8. DRC to zero, then the user's review in KiCad | |
+| 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); next 8b lands + ring flats |
 | 9. Gerbers and drill files | |
 
 ## Next steps
 
-**Resume here (board D step 7 done, 2026-11-25):** check in with the user, then step 8 (DRC to zero, then the user's review in KiCad) for D: discuss the method with the user first (board A's step 8 method in the top README). Step 8 questions for the user: how to model the outer rings' flats (step 5 batch 2 / 3 results); the strips below the minimum track width and the pour corners at the tongue tip inside the board-edge clearance (6c); the silk text height rule (as A: the original's sizes). Step 8 lists: "Step 6c results" (lands, necks, joints), U3's GND lands (openings only 0-1 beyond them), P1's end pads (copper_edge), C3.1's stub (7c). Open items: step 4a / 4b lists above and the "Step 5 batch 1 / 2 / 3" and "Step 6c" results.
+**Resume here (board D step 8a done, 2026-11-25):** step 8b: two drafters in parallel, `la8` (lands, both sides) and `rf8` (outer ring flats as the inner pads, the three thin GND strips), briefs in the scratchpad; then two independent reviewers; then 8c (the clearance spots left, moves <= ~0.65), the final edge / hole clearance values, 8d (teardrops fitted to D, 3D models as A), DRC at zero, the user's review in KiCad. Step 8 method and 8a results above.

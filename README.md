@@ -148,11 +148,12 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   shape the fill as well as the DRC (KiCad's standalone Python fill ignores them). Condition names that work in
   KiCad 10: `A.memberOfFootprint('REF')`, `A.Type == 'Zone' | 'Pad' | 'Track' | 'Via' | 'Graphic'` (a board-level
   drawing).
-- **exclusions.yaml** (step 8): `{id, check, item, note}`: a DRC finding accepted as the original has it. `check`:
-  KiCad's check name (only `via_dangling` so far: the build can name that marker), `item`: a via id. `draw.py`
-  writes it into the project as KiCad's exclusion of that one marker (the id and note as its comment; the key holds
-  the item's KiCad id, so it is made from the saved board each build); `draw.py --drc` lists excluded findings
-  apart.
+- **exclusions.yaml** (step 8): `{id, check, item, zone, note}`: a DRC finding accepted as the original has it.
+  `check` / `item`: `via_dangling` / a via id, `track_dangling` / a track segment `ID/N`, `isolated_copper` / a zone
+  id, `starved_thermal` / a pad `REF.NUM` with `zone` (the zone id). `draw.py` writes it into the project as KiCad's
+  exclusion of that one marker (the id and note as its comment). The key holds the item's KiCad id and the marker's
+  position, so it is made from the saved, filled board each build (`tools/kicad_markers.py`); `draw.py --drc`
+  lists excluded findings apart.
 - **graphics.yaml**: `{id, layer, kind (line | arc | circle | rect | poly | text), pts, c, r, a0, a1, w, fill,
   text, at, size [h, w], thick, rot, mirror, justify (left | center | right), note}`. Texts use KiCad's stroke
   font: `size` = [height, width] of a character (KiCad's text size), `thick` = stroke width; the ink of a capital

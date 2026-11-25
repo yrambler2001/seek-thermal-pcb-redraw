@@ -33,7 +33,7 @@ FIELDS = {
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
     "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "severity", "note"}),
     # a DRC finding accepted as the original has it (step 8): KiCad's exclusion of that one item's marker
-    "exclusion": ({"id", "check", "item"}, {"note"}),
+    "exclusion": ({"id", "check", "item"}, {"zone", "note"}),
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                           "rot", "mirror", "justify", "note"}),
     # where a part's designator (its KiCad reference text) is printed (step 7); hide: true = not printed
@@ -46,7 +46,9 @@ COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
 PAD_SHAPES = {"rect", "roundrect", "chamfrect", "circle", "oval", "custom"}
 RULE_LAYERS = COPPER + ["outer", "inner", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask"]
 SEVERITY = {"error", "warning", "ignore"}
-EXCLUDABLE = {"via_dangling"}  # checks whose marker the build can name (one via)
+# checks whose marker the build can name, and what `item` names: via_dangling a via id, track_dangling a track
+# segment "ID/N", isolated_copper a zone id, starved_thermal a pad "REF.NUM" with its `zone` id
+EXCLUDABLE = {"via_dangling", "track_dangling", "isolated_copper", "starved_thermal"}
 # surface finishes (board.yaml `finish`, fab.yaml sets) -> KiCad's stack-up names (they go into the Gerber job file)
 FINISHES = {"ENIG": "ENIG", "HASL_SnPb": "HAL SnPb", "HASL_leadfree": "HAL lead-free", "OSP": "OSP",
             "ImAg": "Immersion silver", "ImSn": "Immersion tin", "hard_gold": "Hard gold", "none": "None"}
@@ -491,8 +493,19 @@ class Design:
             if e.get("check") not in EXCLUDABLE:
                 self.problems.append(f"{where}: check must be one of {', '.join(sorted(EXCLUDABLE))} "
                                      f"(the build can name only these markers)")
-            elif str(e.get("item")) not in {str(v.get("id")) for v in self.vias}:
-                self.problems.append(f"{where}: item {e.get('item')!r} is not a via id")
+                continue
+            c, it = e["check"], str(e.get("item"))
+            zids = {str(z.get("id")) for z in self.zones}
+            if c == "via_dangling" and it not in {str(v.get("id")) for v in self.vias}:
+                self.problems.append(f"{where}: item {it!r} is not a via id")
+            elif c == "track_dangling" and (it.count("/") != 1 or it.split("/")[0] not in
+                                            {str(t.get("id")) for t in self.tracks}):
+                self.problems.append(f"{where}: item {it!r} is not a track segment 'ID/N'")
+            elif c == "isolated_copper" and it not in zids:
+                self.problems.append(f"{where}: item {it!r} is not a zone id")
+            elif c == "starved_thermal" and (it.count(".") != 1 or it.split(".")[0] not in
+                                             {str(q.get("ref")) for q in self.parts} or str(e.get("zone")) not in zids):
+                self.problems.append(f"{where}: starved_thermal needs item 'REF.NUM' (a pad) and zone (a zone id)")
 
     def _check_stroke(self, e):
         """KiCad draws a text's stroke at most 25 % of its smaller size: a thicker decided stroke would not be drawn

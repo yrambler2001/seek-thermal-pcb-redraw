@@ -18,3 +18,7 @@
 - {id: pour_hole_In3, constraint: hole_clearance, min: 9.85, layer: In3.Cu, condition: "A.Type == 'Zone'", note: "as In2: anti-pad d 25.43 corrected"}
 - {id: plane_hole_In1, constraint: hole_clearance, min: 9.3, layer: In1.Cu, condition: "A.Type == 'Zone'", note: "In1 GND plane anti-pads d 24.2 corrected (23.75 raw without the left column; offset -0.5 provisional) -> one value with In4"}
 - {id: plane_hole_In4, constraint: hole_clearance, min: 9.3, layer: In4.Cu, condition: "A.Type == 'Zone'", note: "In4 split plane anti-pads d 24.55 corrected (24.05 raw, n 108) -> d 24.4 for both planes: 9.3 from the 5.77 hole"}
+# ---- step 8a (orchestrator, 2026-11-25): silkscreen overlaps the original prints (the user's method: documented
+# exceptions, as on A; the items stay as printed). KiCad's silk_clearance checks between exactly these items are off.
+- {id: silk_C13_line, constraint: silk_clearance, severity: ignore, layer: F.SilkS, condition: "A.memberOfFootprint('C13') && B.Type == 'Graphic' && !B.memberOfFootprint('*')", note: "the vertical line below C13 (board graphic GST03) hangs from C13's '3' on the print: on 1Top and on the intact pcb4 sample the ink is continuous (step 7 draft d7t); drawn as printed"}
+- {id: silk_U6_box, constraint: silk_clearance, severity: ignore, layer: B.SilkS, condition: "A.memberOfFootprint('U6') && B.memberOfFootprint('U6')", note: "U6's designator: its letters' feet merge with the top line of U6's body box on the print (B.Mask y 350-356, step 7 draft d7b); drawn as printed"}

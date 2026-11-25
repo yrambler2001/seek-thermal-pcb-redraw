@@ -8,7 +8,25 @@ rules:
   min_hole: 5.5              # step 4a: finished hole 5.77 (drilled ~9.0: the barrel's outer edge on the inner layers); default 8
   min_annular: 4             # step 4a: (15.82 - 5.77) / 2 = 5.0
   min_track: 3.5             # step 5a width survey (D/reviews/step5a_width_survey.md): thin class 3.5 (mid 7.4, wide 9.4)
-netclass_default: {track: 3.5, via_dia: 15.82, via_drill: 5.77}   # the board's one via type (step 4a); track = thin class (step 5a); clearance: step 8
+  clearance: 0.1mm           # step 8 (user 2026-11-25: the original's clearance, 0.1 mm = 3.94 mil): the original's trace spacing (closest drawn
+                             #   trace-to-trace 4.15; photo raw minimums F.Cu 4.09, B.Cu 3.97, In2 4.15: step 5a); was KiCad's 5 mil default
+                             #   (494 findings; the 26 below 0.1 mm are all at a via ring or a land corner: D/README.md step 8)
+  edge_clearance: 4          # step 8 (user: the original's smallest edge distance): the drawn copper keeps >= 4.03 from the outline (In3's pour
+                             #   at the tongue tip's left corner (164.1, 947.1); In2 6.09 there, F.Cu 7.14 at the tongue dent, B.Cu 7.72;
+                             #   pads P1.S2 / S3 5.38, the fingers 11.9; tracks >= 9.56: zone outlines measured + DRC tests), so the fill
+                             #   follows the drawn outlines; the user chose it on the estimate ~5; was KiCad's 0.2 mm. P1.S1 / S4 come
+                             #   3.58 from the tip's left arc: lands the 6c reviews found drawn past the photo (S4 x 162.9 / y 946 vs
+                             #   167 / 938.9): step 8b re-measures them, then this value is final
+  hole_to_hole: 13           # step 8 (orchestrator): the closest drills 13.32 apart edge to edge (VU057 / VU058; then VU035 / VU038 14.0,
+                             #   VL058 / VL062 14.32; DRC test at 40 mil); was KiCad's 0.25 mm
+  hole_clearance: 7.5        # step 8a (orchestrator, provisional until 8b's land corrections): other-net copper to a hole; the original's
+                             #   own smallest is VU038's In2 pad (d 18.2, pad zone) vs VU035's hole 7.79 (then VL058 / VL062 8.10); the
+                             #   U5.3 / U5.6 / U5.7 and X1.4 land corners 7.1-7.95 are square-drawn corners the photo rounds (8b)
+  min_text_height: 16        # step 8 (user: as A, the board's silk text rule at the original's sizes): the smallest decided text height
+                             #   (R9; the other bottom designators 21.75, board text 26.5, top designators 27); KiCad's default 0.8 mm
+  min_text_thick: 4          # step 8: the thinnest decided stroke (R9 4.0; C21 4.14); KiCad's default 0.08 mm. Fab note: silk strokes
+                             #   4.0-6.0 mil (0.10-0.15 mm)
+netclass_default: {clearance: 0.1mm, track: 3.5, via_dia: 15.82, via_drill: 5.77}   # the board's one via type (step 4a); track = thin class (step 5a); clearance: step 8 (user: 0.1 mm)
 via_unconnected_layers: remove_except_start_end   # orchestrator (step 5a): on In2 / In3 a via has a pad only where a trace or the pour joins it (anti-pad d ~25 or the bare barrel d ~8.5 elsewhere: step 4a, survey); In1 / In4 join through reliefs (step 6); F.Cu / B.Cu rings on every via
 mask_expansion: -2.3           # step 7c (review r7t W1, adopted 2026-11-25): used only by the 5 open vias at their lands (vias.yaml tent:
                                #   back): their opening is smaller than the ring, the silver ends at r 5.1-6.6 (~5.6, 33 profiles away
