@@ -241,6 +241,11 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   zone vertices near the outline kept. Reports first; `--apply` once (it sets `applied:` and refuses a second run).
   `reshape.py A --square EXACT.json [--apply]`: restores the exact 0/45/90 track segments afterwards (EXACT.json:
   per path which segments were exact before, from the pre-reshape commit).
+- `compare_html.py --prev out/prev_73d4fe7` (report-only, the user 2026-11-26): `out/compare/index.html`, a local page
+  like the photo-repair transfer page: per board and photo layer the coloured diff (drawings: before red, after cyan,
+  both grey; or photos in the board frame), hold left = the previous drawing on its own (v2) photo, hold right = the
+  current drawing on the v3 photo; drag / wheel / double-click = fit, keys P / C / D. Both trees rendered at 4 px/mil
+  into the same board frame, each by its own tools (frame / fields). Open the file from disk (~140 MB of images).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
