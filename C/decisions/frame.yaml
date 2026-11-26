@@ -3,7 +3,7 @@
 units: mil
 px_per_mm: 320.645
 rotation_deg: -0.0095
-origin_px: [5122.51, 1093.49]
+origin_px: [365.787, 628.176]
 note: >-
   Step 1 (orchestrator, 2026-11-26): U2's 10 x 10 ball lands (0.8 mm BGA, on the BOTTOM of board C) measured on B.Cu
   (bottom_flipped photo, top view): 95 of 100 circle fits (C/frame_points.yaml). The original footprint's lands sit on
@@ -12,5 +12,6 @@ note: >-
   B.Mask 2.85 vs 3.87 px). Similarity on that pattern: 8.14437 px/mil = 320.645 px/mm, rotation -0.0095 deg; affine
   x/y ratio 0.9970 (the photo's own anisotropy, as on A / D). B.Mask alone gives 320.567 (-0.02 %). Cross-check on
   F.Cu: the five 0.5 mm-pitch top lands near L6 also sit on 1-mil positions (spacings 20 / 20 / 19 / 20 mil); their
-  79-mil span gives 8.135 px/mil (-0.11 %). ORIGIN PROVISIONAL: U2's top-left ball land (top view) on the photo;
-  step 2 moves it to the outline's top-left corner. F.Cu stays the reference photo for the per-layer fields (step 4a).
+  79-mil span gives 8.135 px/mil (-0.11 %). Origin (step 2, orchestrator 2026-11-26): the outline's bounding-box top-left (A / D convention),
+  = (-584.04, -57.23) in the step-1 frame (origin U2's top-left ball land, px (5122.51, 1093.49)): every step-1 / step-2
+  draft coordinate + (584.04, 57.23). F.Cu stays the reference photo for the per-layer fields (step 4a).

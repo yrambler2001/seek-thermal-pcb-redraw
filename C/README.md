@@ -38,6 +38,19 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
   - **Each step's method is discussed with the user first** (as for D), before steps 2-9.
   - **Footprints: every land type measured fresh on C's photos** (A's / D's footprints are not used as candidates).
   - **Part values: the user adds `parts C.txt`** in `uploads\` (like `parts A.txt` / `parts D.txt`); needed in step 3.
+- Step 2 (outline and holes), user's choices 2026-11-26 after the research r2c (crops `overview_marks_F.Cu.png`,
+  `p_leftend.png`, `p_bl.png`):
+  - **Bottom-left corner: follow the photos' cut** (every photo ends there in a straight cut-out 10-19 mil inside a
+    mirrored top-left arc; not drawn as the mirror).
+  - **Measured values everywhere** (no rounding to mm or mil), as on D.
+  - **r2c (the research agent) drafts** `outline.yaml` + mounting holes; **a fresh independent reviewer** re-measures;
+    the orchestrator resolves differences > 0.7 mil.
+  - Orchestrator (from the evidence, told to the user): origin = bounding-box top-left (A / D); edges parallel to the
+    axes (photo tilts differ in sign = distortion); bottom edge from the top-side photos, re-checked after step 4a;
+    H1-H5 = plated mounting holes (outer rings only, no net) as parts; H6 / H7 (netted THT holes) and the three
+    fiducial-like lands in step 3.
+- Open question for the user: **board C's thickness** (not readable from the layer photos; `board.yaml` has a
+  provisional 1.0 mm for the build only).
 - Same method as A and D otherwise: the agent works as orchestrator (drafters and independent reviewers for the
   image-heavy work), net names = A's / D's where the signal is the same (same chip pin / function), new names
   otherwise.
@@ -84,7 +97,7 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
 | Step | State |
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
-| 2. Outline and holes | next: discuss the method with the user first |
+| 2. Outline and holes | method chosen (2026-11-26); research r2c done (`C/reviews/step2_research_r2c.md`); r2c drafting, then an independent reviewer |
 | 3. Parts | needs `parts C.txt` from the user |
 | 4. Netlist | |
 | 5. Routing | |

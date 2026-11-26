@@ -1,0 +1,6 @@
+# Board-level decisions for C (units: see frame.yaml -> mil). Steps 1-2: only what the build needs; the rest (rules, net
+# class, stack-up, finish, teardrops) is decided in its step, as for boards A and D.
+kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
+copper_layers: 6             # photos: F.Cu, In1 / In2 ground from the top, In3 / In4 ground from the bottom, B.Cu
+thickness: 1.0mm             # PROVISIONAL placeholder (the build needs a value; it only affects the 3D view / stack-up):
+                             #   not readable from the layer photos; open question for the user (A 1.2 mm, D 0.8 mm)

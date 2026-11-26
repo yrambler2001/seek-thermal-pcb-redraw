@@ -1,0 +1,16 @@
+# ORIGIN MOVED (orchestrator, 2026-11-26): the structured coordinates (pts / c / at) are in the FINAL frame (origin =
+# the bounding-box top-left); numbers inside the notes and comments are in the step-1 provisional frame: final =
+# provisional + (584.04, 57.23).
+# Board C, step 2: the plated mounting holes H1-H5 (drafter r2c, 2026-11-26). Coordinates in the PROVISIONAL frame
+# (U2's top-left ball = (0, 0)); the orchestrator shifts them with the origin. Not here: H6 / H7 (plated holes with
+# copper on the inner layers and nets: parts, step 3) and the three round lands without holes at (-310, -15),
+# (-25, 367), (633, 18) (fiducials?, step 3).
+# Position = the PAD centre: the F.Cu ring's outer-edge circle fit (F.Cu is the reference photo for the per-layer
+# fields, frame.yaml). The drilled holes sit +0.5..+1.1 mil in x (-0.7..+0.2 in y) from the F.Cu rings: the fab's
+# drill registration, not design (as on board A). The B.Cu rings sit ~1.1-2.0 mil higher (y) than the F.Cu rings on
+# all five holes (F.Cu vs B.Cu registration, measured in step 4a). Fits: s_ring.py (120 rays, V threshold 150).
+- {ref: H1, fp: MH_PTH_61_97, side: top, at: [173.61, 81.31], rot: 0, value: MountingHole, note: "F.Cu ring centre (rms 0.16); F.Cu hole (-411.32, 24.43); B.Cu ring (-410.45, 22.67), hole (-411.29, 24.44); hole centre over 6 photos (-411.16, 24.59)"}
+- {ref: H2, fp: MH_PTH_61_97, side: top, at: [1296.10, 81.59], rot: 0, value: MountingHole, note: "F.Cu ring centre (rms 0.12); F.Cu hole (710.93, 24.17); B.Cu ring (712.38, 22.40), hole (711.04, 23.88); hole centre over 4 photos (711.03, 24.10)"}
+- {ref: H3, fp: MH_PTH_61_97, side: top, at: [1296.49, 395.82], rot: 0, value: MountingHole, note: "F.Cu ring centre (rms 0.12); F.Cu hole (711.82, 339.32); B.Cu ring (712.50, 337.51), hole (711.57, 339.49); hole centre over 6 photos (711.72, 339.19)"}
+- {ref: H4, fp: MH_PTH_41_57, side: top, at: [45.21, 200.71], rot: 0, value: MountingHole, note: "F.Cu ring centre (rms 0.19); F.Cu hole (-539.61, 143.85); B.Cu ring (-538.50, 141.83), hole (-539.54, 143.65); hole centre over 7 photos (-539.72, 143.78)"}
+- {ref: H5, fp: MH_PTH_41_57, side: top, at: [44.82, 377.88], rot: 0, value: MountingHole, note: "F.Cu ring centre (rms 0.24); F.Cu hole (-539.70, 320.72); B.Cu ring (-537.92, 319.20, noisy fit rms 0.97), hole (-539.72, 320.55); hole centre over 7 photos (-539.95, 320.77). Its ring comes within ~2.5 mil of the bottom-left edge (E_bl)"}

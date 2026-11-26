@@ -1,0 +1,12 @@
+name: MH_PTH_41_57
+type: tht
+description: "plated mounting hole, finished hole 41.0 mil (1.04 mm); round pad d 56.8 on F.Cu and B.Cu only, no pad on the inner layers; no net (H4, H5)"
+note: >-
+  Step 2, drafter r2c (2026-11-26). Hole = the plated hole wall read as the copper ring's INNER edge on the outer
+  layers (V-channel rays, 120 rays, circle fits rms 0.18-0.32, s_ring.py): F.Cu d 41.61 / 41.29, B.Cu 40.65 / 40.42
+  (H4 / H5) -> 40.99 (the top side reads ~0.9 larger, as on MH_PTH_61_97; the mask photos read 41.5-42.2). Pad = the
+  ring's outer edge: F.Cu d 56.72 / 56.62, B.Cu 57.07 (H4; H5's B.Cu fit is noisy, 56.25 rms 0.97) -> 56.8. Inner
+  layers: plated barrel only, no pad (anti-pad d ~57 on In1 / In4, ~60-65 on In2 / In3, zones step). The ring sits in
+  a closed gap on F.Cu / B.Cu (gap to the pour d ~75, opening to the left edge) -> no net. Mask: step 7.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 56.8, drill: 41.0, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 56.8 on F.Cu and B.Cu (measured F 56.67, B 57.07), finished hole 41.0 (ring inner edge, F 41.45 / B 40.54 mean); no inner-layer pads"}
