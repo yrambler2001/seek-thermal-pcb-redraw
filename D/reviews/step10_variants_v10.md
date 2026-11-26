@@ -71,3 +71,18 @@ outline (v9b declined those). The exceptions are per layer and net (KiCad). 2.8 
   base (PZB_VL022, PZ3_VL022, PZ3_VU029 centred on their vias), in PCBWay the two VL022 pad zones follow the moved via
   (variant `zones`); `reshape.py` no longer ties full circles.
 - The loop-neck exceptions: put to the user (2.8 on In1 is below the fabs' minimum width).
+
+## The user's decisions and v10's second round (2026-11-26)
+- Edge pours (asked with crops): "keep uniform" -- the pour / plane edges along the board edge stay with the kept
+  outline (A's top photo copper ~1.7-2.7 mil nearer the edge than the drawn 17.08 / 20.40, D's top ~1.5 further in).
+- Loop necks: "widen 2 keep 2" (variants only), done by v10:
+  - D In1 GND: the two vertices of ZP01's chamfer corner near VU010 moved by the reshape's own (untied) move,
+    (-0.48, +1.44) / (-0.47, +1.43), as a variant `zones` entry (moving only the neck vertex bent the chamfer into a
+    new 2.25 neck). The reshape had moved JP003's relief away from the chamfer, so the 2.87 was a thin bridge that
+    only formed after it; now the fill leaves gaps at the relief corners again, narrowest 3.42 / 3.46 (KiCad);
+    `necks_In1_GND` back to v9's 3.35.
+  - A F.Cu GND: new `jlc_/pw_neck_J3_8_via_F` (J3_8 vias to ZF01 on F.Cu 7.5 -> 7.15, hole 12.25 from the pour):
+    neck 3.78 -> 4.13; v10's `necks_F_GND` removed.
+  - Kept as documented loop exceptions: D In4 +2V8 3.05 (both), In4 VDD 3.25 (both: JLCPCB 3.7 -> 3.25 too, KiCad
+    now reads the same loop 3.31 in the JLCPCB build; the copper is the same).
+  - All four variant builds DRC 0 / 0. Crops: `work/D/views/v10/neck_*`, `work/A/views/v10/neck_*` (sent to the user).

@@ -1004,7 +1004,9 @@ Method and both boards' numbers: top README "The v3 photos and the reshape". D's
   dropped tip bulb), P1's end pads re-trimmed (P1 moved (-0.20, -0.38) against the kept tongue: edge 7.895 / 9.864),
   `neck_hole_TDI_In3` 9.85 -> 9.4 (a 3,885 mil^2 piece's neck 3.66 -> 4.11), PCBWay: right-edge tracks back to 9.873
   (VL022 0.739 left with its pad zones, In3 pad 14.9); loop necks as exceptions: In1 GND 2.87 (rule 3.35 -> 2.8),
-  In4 +2V8 3.11 (new 3.05), In4 VDD 3.31 PCBWay (3.7 -> 3.25): to the user. DRC 0 / 0 on both.
+  In4 +2V8 3.11 (new 3.05), In4 VDD 3.31 (3.7 -> 3.25). The user: "widen 2, keep 2": In1 back to 3.42 (ZP01's
+  chamfer corner follows the copper in the variants; rule 3.35 again), the In4 loops stay exceptions; edge pours kept
+  uniform. DRC 0 / 0 on both.
 
 ## Status
 
@@ -1019,9 +1021,9 @@ Method and both boards' numbers: top README "The v3 photos and the reshape". D's
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
 | 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), one tongue profile on all layers, the pours' upper-left corner sharp (the user); **step 8 done**, DRC 0 / 0 |
 | 9. Gerbers and drill files | **done** (2026-11-25): method as A (user); three sets (faithful, JLCPCB, PCBWay at 4 / 4 mil) x ENIG / leaded HASL / lead-free HASL / OSP, all outputs; ENIG, 0.8 mm nominal stack-up, blue / white; gerbcheck = design for every set; 3 independent reviews (J1.6 / J1.8, U3.1 / U3.8 openings fixed); variants: 42 nudges, end pads trimmed, necks widened (user), mask webs >= 4.05 / 4.55; DRC 0 / 0 on all three |
-| 10. Reshape to the v3 photos | **done** (2026-11-26): see "The v3 photos and the reshape"; DRC 0 / 0 on all three builds; fab files regenerated; open: the loop-neck exceptions and the top pour edges (the user) |
+| 10. Reshape to the v3 photos | **done** (2026-11-26): see "The v3 photos and the reshape"; DRC 0 / 0 on all three builds; fab files regenerated; the user: edge pours uniform, loop necks "widen 2, keep 2" |
 
 
 ## Next steps
 
-**Resume here (board D reshaped to v3, 2026-11-26):** see the top README's resume line (open: the user's word on the variants' loop-neck exceptions and the top pour edges). Then: a schematic for A and D together: discuss the method with the user first.
+**Resume here (board D reshaped to v3, 2026-11-26):** see the top README's resume line (the user's follow-ups done: edge pours uniform, loop necks "widen 2, keep 2"). Then: a schematic for A and D together: discuss the method with the user first.

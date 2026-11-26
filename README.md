@@ -1023,12 +1023,15 @@ D 5632 x 8320). Both boards' inputs now point there.
   0.45-0.95 (the rigid parts: v3's BGA grid is 0.22 % wider than tall; D's P1 row reads 0.3-0.5 % wider than its exact
   0.5 mm pitch); A's inner via features in the left part 0.5-1.8 (In2 / In3 off in opposite x: the inner photos'
   registration, as in v2). The pour edges kept with the outline read 1-2.7 mil off the photo along the TOP edge on both
-  boards (the copper moved up ~1.5-2 there), up to 1.6 at D's right edge: the consequence of keeping the outline.
+  boards (the copper moved up ~1.5-2 there), up to 1.6 at D's right edge: the consequence of keeping the outline. The user
+  (with crops): keep them uniform.
 - **Fab variants** (drafter v10, `D/reviews/step10_variants_v10.md`): the step-9 tuning (to ~0.03 mil) re-done: D ~10
   nudges of 0.07-0.30, P1's end pads re-trimmed (P1 moved (-0.20, -0.38) against the kept tongue), one In3 hole
   clearance eased 9.85 -> 9.4, PCBWay's right-edge tracks back to 9.873 from the edge (VL022 0.739 left, its pad zones
   with it); four loop necks kept as exceptions (D In1 GND 2.87, D In4 +2V8 3.11, D In4 VDD 3.31 PCBWay, A F.Cu GND
-  3.78): to the user. A reshape bug found by v10 and fixed: three pad zones near D's right edge (full circles) had been
+  3.78); the user (with crops): "widen 2, keep 2": D In1 3.42 (ZP01's chamfer corner follows the copper in the
+  variants), A F.Cu 4.13 (J3_8 via clearance 7.15); D's In4 loops stay exceptions (3.05 / 3.25). A reshape bug found by
+  v10 and fixed: three pad zones near D's right edge (full circles) had been
   kept by the tie band (0.8-1.0 off their vias); `reshape.py` no longer ties full circles.
 - **State**: all six builds (A, D x faithful / jlcpcb / pcbway) DRC 0 violations, 0 unconnected, readback 0.
   The previous version stays buildable (tag `pre-v3-reshape`, below).
@@ -1048,7 +1051,7 @@ Board A below; board D: `D/README.md`.
 | 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
 | 8. DRC to zero, then the user's review in KiCad | **done**: lands re-measured and reviewed (8a), silk text rule, silk / via / tight-spot exceptions as decided by the user, 9 clearance spots moved <= 0.72 mil (8c); 0 violations, 0 unconnected; the user's first KiCad findings done (8d) |
 | 9. Gerbers and drill files | **done (C7)**: two sets (faithful in 3 finishes, JLCPCB-adapted in ENIG), all outputs; stack-up; independent Gerber check (gerbonara) = design; 3 reviews vs photos; fixes: H1 / U1 mask openings, teardrops (fitted to the original's flares) |
-| 10. Reshape to the v3 photos (A and D, 2026-11-26) | **done**: v2 -> v3 measured (smooth: A twist max 2.1, D stretch max 1.1), the user's choices (BGA scale, outline kept, scripts + 1 reviewer per board); drawing moved, tracks squared, photo frame / cubic fields on v3; 2 independent reviews (~0.3 mil rms); variants re-tuned (v10); DRC 0 / 0 on all 6 builds; fab files regenerated; open: the user's word on 4 loop-neck exceptions and the top pour edges |
+| 10. Reshape to the v3 photos (A and D, 2026-11-26) | **done**: v2 -> v3 measured (smooth: A twist max 2.1, D stretch max 1.1), the user's choices (BGA scale, outline kept, scripts + 1 reviewer per board); drawing moved, tracks squared, photo frame / cubic fields on v3; 2 independent reviews (~0.3 mil rms); variants re-tuned (v10); DRC 0 / 0 on all 6 builds; fab files regenerated; the user: edge pours kept uniform, loop necks "widen 2, keep 2" |
 
 ## Compaction checkpoints (user, 2026-11-22)
 
@@ -1103,4 +1106,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (2026-11-26): boards A and D reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `out/A/fab/`, `out/D/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). Open with the user: the 4 loop-neck exceptions of the variants and the top pour edges (kept with the outline, 1-2.7 mil off v3). Rebuild a board: `draw.py B --drc`, `draw.py B --variant jlcpcb|pcbway --drc`, `fab.py B`, `gerbcheck.py B --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
+**Resume here (2026-11-26): boards A and D reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `out/A/fab/`, `out/D/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). The user's word on the follow-ups: edge pours kept uniform (1-2.7 mil off v3 along the top), loop necks "widen 2, keep 2". Rebuild a board: `draw.py B --drc`, `draw.py B --variant jlcpcb|pcbway --drc`, `fab.py B`, `gerbcheck.py B --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
