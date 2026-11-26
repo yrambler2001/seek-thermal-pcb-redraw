@@ -22,6 +22,11 @@ layers:
   F.Mask@3Top2: {file: "../../aligned_canon-v3-repaired c/C/top/C_3Top2_top.jpg", copper: mask + silk photo (U3 on)}
   B.Mask:  {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
   B.Mask@4Bottom2: {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_4Bottom2_bottom_flipped.jpg", copper: mask + silk photo}
+  # the user's own notes (2026-11-26): designators and pin-1 dots drawn in red on copies of 3Top2 and 4Bottom2 (the
+  # bottom one as seen from the bottom). Both sit exactly on their originals (phase correlation 0.00 px), so they
+  # borrow those photos' registration.
+  F.Notes: {file: "../../C_3Top2_top copy.jpg", registration: F.Mask@3Top2}
+  B.Notes: {file: "../../C_4Bottom2_bottom copy.jpg", mirror: true, registration: B.Mask@4Bottom2}
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
   F.Cu: F.Cu
