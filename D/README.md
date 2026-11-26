@@ -980,6 +980,32 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
     web meets the open via VL036's opening).
   - `variants.py` also got `graphics`, `zones` and `exclusions` (variant-only) fields.
 
+### The v3 photos and the reshape (2026-11-26)
+
+Method and both boards' numbers: top README "The v3 photos and the reshape". D's photos are now the v3 set
+(`aligned_canon-v3-repaired a d\D\`, 5632 x 8320 px); the drawing was moved to it (`decisions/reshape.yaml`):
+- Before: our drawing vs v3 after the best similarity F.Cu rms 0.55, max 1.11 mil (v3 0.38 % wider relative to its
+  height); inner / bottom layers up to 2.2. v3's BGA grid 320.35 px/mm (circle fits, 77 balls); P1's 0.5 mm fingers
+  agree in x within 0.01 %. The v3 inner layers sit ~3 mil off F.Cu as a constant (aligned on the holes: the fab's
+  inner-layer offset of step 4a).
+- Move: copper 0.08 % smaller (BGA scale), content rms 0.81, max 1.5 mil; outline kept (v3's F.Mask edges in the new
+  frame: top +1.6, left +0.8, right 639.2: width 638.4); pull-back vertices within 22 mil of the outline kept; 1410
+  exact track segments squared again (corners <= 0.69 mil). frame.yaml: 320.3435 px/mm, rotation 0.1226, cubic
+  per-layer fields (v2 fields in git before the reshape commit).
+- Faithful build: TBW015's SW run 0.11 further from C23.1 (3.88 -> 3.99); three pad zones the tie band had kept
+  (PZB_VL022, PZ3_VL022, PZ3_VU029, 0.8-1.0 off their vias; found by v10) centred on their vias again: DRC 0 / 0,
+  readback 0.
+- Check on v3: vias F.Cu rms 0.23 (max 0.61), B.Cu rms 0.39 (max 0.89); U2 balls rms 0.31 (max 0.67). Independent
+  review rv3d (`reviews/step10_v3_review_rv3d.md`): every layer within ~0.3 rms; vias right of / below U2 +0.45, -0.28
+  (with U2, rigid), P1's row 0.3-0.5 % wider on the photo (exact 0.5 mm kept), pour edges along the top 1-2 mil and
+  at the right up to 1.6 off (kept with the outline). Observations not changed: P1.S4's step on F.Cu (photo x ~167 vs
+  drawn ~163 below y ~910), U1's B.Mask openings 0.5-1 left / ~2 smaller on the photo.
+- Variants (drafter v10, `reviews/step10_variants_v10.md`): ~10 nudges of 0.07-0.30 (TBW015 also fixes TBW038's
+  dropped tip bulb), P1's end pads re-trimmed (P1 moved (-0.20, -0.38) against the kept tongue: edge 7.895 / 9.864),
+  `neck_hole_TDI_In3` 9.85 -> 9.4 (a 3,885 mil^2 piece's neck 3.66 -> 4.11), PCBWay: right-edge tracks back to 9.873
+  (VL022 0.739 left with its pad zones, In3 pad 14.9); loop necks as exceptions: In1 GND 2.87 (rule 3.35 -> 2.8),
+  In4 +2V8 3.11 (new 3.05), In4 VDD 3.31 PCBWay (3.7 -> 3.25): to the user. DRC 0 / 0 on both.
+
 ## Status
 
 | Step | State |
@@ -993,7 +1019,9 @@ Review r9 (independent, D/reviews/step8r_review_r9.md, with the orchestrator's d
 | 7. Silkscreen and mask | **done** (2026-11-25): mask photos registered; 2 surveys; the user's decisions on crops (vias tented, openings trimmed round tented vias, FB3, FB6 -> FB5, U7 dot); mask expansion per land type and side; 2 drafters, 2 independent reviews adopted; readback 0 differences, DRC 0 unconnected |
 | 8. DRC to zero, then the user's review in KiCad | method agreed (2026-11-25: 0.1 mm clearance, ring flats as the inner pads, edge rule at the original's smallest, silk text rule as A, exceptions documented, thin strips drawn, teardrops, 3D models); **8a done**: rules and exceptions, DRC 567 -> 32 (all at lands / rings); **8b** lands, ring flats on 70 via layers, thin strips, reviewed and adopted; **8c**: clearance by the photo, X1 renumbered like A, P1 edge exception (user); **8d** teardrops fitted to D, 3D models (53 / 54, P1 coloured copy); **DRC 0, 0 unconnected**; the user's review (2026-11-25): J1 gold, the heart removed, J3_10 at VL048 redrawn; outline at the board's end (o9) and pour edges as one shape (p9), reviewed (r9: dents, tip adopted), one tongue profile on all layers, the pours' upper-left corner sharp (the user); **step 8 done**, DRC 0 / 0 |
 | 9. Gerbers and drill files | **done** (2026-11-25): method as A (user); three sets (faithful, JLCPCB, PCBWay at 4 / 4 mil) x ENIG / leaded HASL / lead-free HASL / OSP, all outputs; ENIG, 0.8 mm nominal stack-up, blue / white; gerbcheck = design for every set; 3 independent reviews (J1.6 / J1.8, U3.1 / U3.8 openings fixed); variants: 42 nudges, end pads trimmed, necks widened (user), mask webs >= 4.05 / 4.55; DRC 0 / 0 on all three |
+| 10. Reshape to the v3 photos | **done** (2026-11-26): see "The v3 photos and the reshape"; DRC 0 / 0 on all three builds; fab files regenerated; open: the loop-neck exceptions and the top pour edges (the user) |
+
 
 ## Next steps
 
-**Resume here (board D step 9 done, 2026-11-25):** both boards are redrawn and their fab files written (A: top README; D: `out/D/fab/faithful|jlcpcb|pcbway/`). Next: a schematic for A and D together: discuss the method with the user first.
+**Resume here (board D reshaped to v3, 2026-11-26):** see the top README's resume line (open: the user's word on the variants' loop-neck exceptions and the top pour edges). Then: a schematic for A and D together: discuss the method with the user first.

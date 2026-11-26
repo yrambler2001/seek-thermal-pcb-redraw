@@ -80,7 +80,8 @@ class Board:
     # ---- per-layer photo registration (frame.yaml `layers:`) -----------------------------------------
     # A design point b is shown on layer L's photo at px = A0 @ (b + d_L(b)) + t0, where d_L is that layer's
     # registration field (board units): d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2 for x and y,
-    # u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y. No entry = no correction (F.Cu, the reference).
+    # u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y; with 10 coefficients the field is cubic:
+    # ... + c6 u^3 + c7 u^2 v + c8 u v^2 + c9 v^3 (the v3 photo set, 2026-11-26). No entry = no correction.
     def _field(self, layer):
         # a photo layer may borrow another layer's registration (inputs.yaml `registration:`, e.g. LAYER@preview)
         info = (self.inputs.get("layers") or {}).get(layer) or {}
@@ -100,8 +101,7 @@ class Board:
         c, s, cx, cy = f
         u = (xy[:, 0] - c[0]) / s[0]
         v = (xy[:, 1] - c[1]) / s[1]
-        B = np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], 1)
-        return np.stack([B @ cx, B @ cy], 1)
+        return np.stack([field_basis(u, v, len(cx)) @ cx, field_basis(u, v, len(cy)) @ cy], 1)
 
     def use_layer(self, layer, at=None):
         """Use the photo registration of `layer`. Points are mapped exactly (to_px / to_board); A, t, Ainv become
@@ -218,6 +218,16 @@ class Board:
             die(f"unknown channel {ch}")
         return np.ascontiguousarray(out).astype(np.float32)
 
+
+
+def field_basis(u: np.ndarray, v: np.ndarray, n: int) -> np.ndarray:
+    """Polynomial basis of a registration / reshape field: 6 terms (2nd order) or 10 (3rd order)."""
+    cols = [np.ones_like(u), u, v, u * u, u * v, v * v]
+    if n == 10:
+        cols += [u ** 3, u * u * v, u * v * v, v ** 3]
+    elif n != 6:
+        raise ValueError(f"a field needs 6 or 10 coefficients, not {n}")
+    return np.stack(cols, 1)
 
 
 def sample(img: np.ndarray, px: np.ndarray, py: np.ndarray) -> np.ndarray:

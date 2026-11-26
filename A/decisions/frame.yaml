@@ -1,17 +1,16 @@
-# Photo pixel <-> board coordinate mapping (one for all layer photos: they are pre-aligned to A_1Top).
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the v3 set, pre-aligned to A_1Top).
 # board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
 units: mil
-px_per_mm: 319.2377
-rotation_deg: 0.1160
-origin_px: [190.630, 190.604]
+px_per_mm: 320.9034
+rotation_deg: -0.0802
+origin_px: [203.432, 196.577]
 note: >-
-  Scale and rotation: similarity fit of 73 of the 100 U2 BGA pad centres on F.Cu (4TopNoMask) to a 0.8 mm grid;
-  rms residual 2.66 px (0.33 mil), max 5.0 px; an affine fit is no better (x/y scale ratio 0.9991, skew -0.03 deg).
-  27 pads skipped (fits disturbed by joined traces). J1's pad holes, 400 mil from the BGA, repeat at 50.0 mil.
-  Origin = top-left corner of the 645 x 725 mil outline (step 2, width chosen by the user from the evidence in
-  outline.yaml): the BGA centre (photo px 2846.56, 2020.43) is at exactly (328, 225) mil.
-  History: step 1 origin = BGA corner pad (px 1699.64, 868.85) = (145.268, 83.268) now; first step-2 draft had the
-  640-wide outline from x = 3.0 now (BGA at (325, 225)).
+  Frame of the v3 photo set (orchestrator, 2026-11-26, the user's reshape to v3): the reshaped drawing maps to
+  v3's F.Cu (4TopNoMask) by this similarity exactly. Scale = U2's 0.8 mm grid on v3 (pads mapped to v3 by the dense
+  pairs: 320.90 px/mm; circle fits of 72 balls: 320.94, rms 2.59 px; an affine fit gives x/y 1.0025); rotation =
+  that grid's composed with the outline's best rigid placement (decisions/reshape.yaml). Origin = the kept outline's
+  top-left corner. History: v2 frame (steps 1-9) 319.2377 px/mm, rotation 0.1160, origin (190.630, 190.604): 73 BGA
+  pads; the J1 holes 400 mil away repeated at 50.0 mil.
 # The fab's own registration of the printed mask / silk against the copper on each mask photo (step 7 surveys,
 # README "Step 7a results"; board units). Not part of the design (the user chose openings centred on the lands and
 # silk at the design positions): maskcheck.py / view.py move the drawn openings / silk by it before comparing them
@@ -20,26 +19,27 @@ note: >-
 fab_shift:
   F.Mask: {mask: [0.1, -1.4], silk: [2.1, -2.5], note: "step 7a surveys: mask openings vs their lands; the U2 body outline (9.0 x 9.0 mm) vs U2"}
   B.Mask: {mask: [1.0, -0.6], silk: [0.0, 0.0], note: "step 7a surveys: mask openings vs their lands; bottom silk not offset"}
-# Per-layer photo registration (step 4a, orchestrator, 2026-11-22). The layer photos are pre-aligned to 1Top, but
-# the same via drill holes / via artwork sit up to ~3 mil apart between layers (both via drafters found it). For
-# each layer, d(x, y) = where that photo shows a design point minus the design point (board units):
-#   d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2  (dx and dy),  u = (x - 322.5) / 322.5, v = (y - 362.5) / 362.5.
-# Fitted (least squares, 3.5-sigma outlier rejection) from via artwork against the design via positions (= F.Cu
-# ring centres, A/decisions/vias): ring outer edge on B.Cu, pads (r ~8.5) on In2 / In3, anti-pads (r ~13) on the
-# In1 / In4 planes; drill holes added with one constant hole-to-artwork offset where they help. Second order
-# because an affine fit leaves 0.86 mil rms on B.Cu (leave-one-out: affine 0.89, 2nd order 0.33, 3rd order 0.31).
-# F.Cu is the reference (no entry). F.Mask / B.Mask: step 7 (below); notes: not registered (read only). The field extrapolates
-# beyond the via area (x 29..614, y 43..681): the board corners are rounded and hold no copper there.
+# Per-layer photo registration on the v3 set (orchestrator, 2026-11-26): d(x, y) = where that photo shows a design point
+# minus the design point (board units), CUBIC (10 coefficients, fa.field_basis order 1, u, v, u^2, uv, v^2, u^3, u^2 v,
+# u v^2, v^3; u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y). Fitted on the dense pairs of s10/align_v3.py
+# (phase correlation of 160-px windows every 20 mil between the v2 photo, registered to the drawing by the v2 fields of
+# steps 4a / 7, and the v3 photo), carried through the reshape: rms 0.02-0.04, max <= 0.3 mil. F.Cu is the reference
+# (no entry; its pairs sit at the frame within rms 0.02). The v3 set aligns its layers on the drill holes, so the inner
+# fields keep the fab's inner-layer offset (step 4a: inner artwork ~3 mil off the holes on D). The notes photos and
+# A's preview photos are on the old (v2) canvas: their fields carry the old frame and field through the reshape (exact).
+# The v2 fields (steps 4a / 7) are in git before the reshape commit.
 layers:
-  In1.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.5419, 0.1674, -0.4790, -1.0417, -0.0370, 1.7894], dy: [-1.2891, -0.7627, 0.2816, 0.2032, -5.0669, -0.8964], note: "via anti-pads 35 (rms 0.60) + drill holes 61 (rms 0.73; hole-to-artwork offset (-0.73, +0.81)); leave-one-out 0.66 (affine 1.39)"}
-  In2.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [1.3774, -0.7222, -0.7881, -0.0095, -0.2678, -0.1536], dy: [-0.8001, 0.2495, 0.4258, 0.3543, -1.0909, 0.7066], note: "via pads 26 (rms 0.46) + drill holes 33 (rms 0.67; offset (-1.09, +0.09)); leave-one-out 0.54 (affine 0.61)"}
-  In3.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [1.1161, 0.7310, 0.5075, -1.2359, 0.3382, 0.8027], dy: [-2.5475, -1.2257, 1.1815, -0.0481, -3.1552, 2.0804], note: "via pads 29 (rms 0.43); holes too faint on In3; leave-one-out 0.57 (affine 1.43)"}
-  In4.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.5612, 0.1356, -0.3904, -0.2217, -1.2696, -0.4999], dy: [-1.0974, -0.3676, 0.3082, 1.1321, -0.6200, -0.2312], note: "via anti-pads 71 (rms 0.32) + drill holes 14 (rms 0.76; offset (-0.11, +0.85)); leave-one-out 0.35 (affine 0.63)"}
-  B.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.0896, -0.4692, -0.8850, 0.0081, 1.4534, -0.1425], dy: [-0.2965, 0.2799, 1.6333, -0.4838, -2.1465, 1.4136], note: "via rings 137 (rms 0.32) + drill holes 98 (rms 0.70; offset (+0.72, -0.42)); leave-one-out 0.33 (affine 0.89); bottom parts re-placed with it (parts.yaml notes)"}
-  # Step 7 (orchestrator, 2026-11-23): the mask / silk photos, fitted on the vias seen on them (combined fit):
-  # drill holes (dark->light, r 2.5-4.8; design = via at + the hole offset of that side's copper photo from step 4a:
-  # F (+0.80, -1.05), B (+0.72, -0.42)) and via rings seen through the mask (light->dark, r 7.0-9.6; design = via at).
-  # The two kinds agree (mean residual per kind <= 0.26). So the mask photos sit on their copper photos as the
-  # physical board does: what remains between a mask opening and its land is the fab's mask registration.
-  F.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.1281, 0.3907, -0.2074, -0.1678, 1.5377, -0.3182], dy: [0.0756, -0.1616, 1.3799, -0.3047, -1.2217, 1.4877], note: "70 vias (45 holes + 44 rings; many holes plugged / ragged on 1Top); rms 0.42, leave-one-out 0.45 (affine 0.73); largest at the bottom-left (-1.9, +3.2), where 3 rings agree"}
-  B.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.0934, -0.0976, -0.6523, 0.4334, 0.3477, -0.8115], dy: [-0.3229, 0.0511, 0.7517, -0.3301, -0.1844, 1.123], note: "139 vias (137 holes + 47 rings); rms 0.65, leave-one-out 0.67 (affine 0.77)"}
+  In1.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [1.1849, 0.0191, 0.0516, 0.2107, 0.9187, 0.4929, -0.0193, 0.0453, -0.0174, -0.0059], dy: [-1.4981, 0.0253, -0.2748, 0.0655, 0.4175, 0.3381, -0.0087, -0.0435, -0.0089, -0.0401], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  In2.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [1.4006, -0.4211, -0.1801, 1.1828, 0.2997, 0.1639, -0.0303, 0.0107, -0.0238, -0.0096], dy: [-1.0049, 0.1553, -0.5424, 0.2569, -0.6434, 0.014, 0.0011, -0.0139, 0.0193, -0.0186], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  In3.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.7436, 0.3103, -0.184, -1.0007, 0.1572, 0.2672, -0.0147, 0.0095, 0.0105, -0.0099], dy: [-2.2046, 0.1851, -0.0956, -0.3538, -0.365, -0.2702, -0.0003, 0.0139, 0.0431, -0.0378], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  In4.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.6831, -0.141, -0.431, -0.4551, -0.0013, 0.3095, 0.0017, 0.0324, -0.0072, 0.0039], dy: [-1.4411, 0.1298, 0.0383, -0.4374, -0.5014, -0.6212, -0.0067, 0.0298, 0.0265, -0.033], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  B.Cu: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-0.0326, 0.1718, -0.2575, -0.1494, 0.1294, 0.0572, -0.0198, 0.0045, -0.0262, 0.0223], dy: [-0.2521, 0.0487, 0.0712, -0.0765, -0.3748, -0.1485, -0.0077, -0.0029, 0.0041, -0.0038], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  F.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [0.1711, 0.1528, 0.1104, -0.2368, 0.6033, -0.1768, -0.0107, 0.0149, -0.0533, -0.0042], dy: [-0.2255, 0.0145, 0.0868, 0.2489, -0.2854, 0.2637, -0.003, 0.0399, -0.0294, -0.0573], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  B.Mask: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-0.0117, 0.1477, -0.2244, 0.0656, 0.1457, 0.0892, -0.0069, 0.0024, -0.0338, -0.0046], dy: [-0.3211, -0.0678, 0.0635, -0.1234, -0.3868, -0.0826, -0.0034, 0.011, 0.005, -0.0106], note: "v3 dense pairs (s10/align_v3.py) through the reshape"}
+  F.Notes: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-4.3499, -2.1701, -1.1672, 0.4438, -0.5969, -0.5886, 0.0035, 0.0151, -0.0211, 0.0098], dy: [-0.9724, 1.1911, -2.414, 0.3992, 2.0882, -1.0356, -0.0017, 0.0121, -0.0027, -0.0062], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  B.Notes: {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-4.3499, -2.1701, -1.1672, 0.4438, -0.5969, -0.5886, 0.0035, 0.0151, -0.0211, 0.0098], dy: [-0.9724, 1.1911, -2.414, 0.3992, 2.0882, -1.0356, -0.0017, 0.0121, -0.0027, -0.0062], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  "F.Cu@preview": {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-4.3499, -2.1701, -1.1672, 0.4438, -0.5969, -0.5886, 0.0035, 0.0151, -0.0211, 0.0098], dy: [-0.9724, 1.1911, -2.414, 0.3992, 2.0882, -1.0356, -0.0017, 0.0121, -0.0027, -0.0062], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  "In1.Cu@preview": {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-3.8071, -2.0022, -1.6385, -0.5902, -0.6191, 1.1904, 0.0006, 0.0227, 0.0034, -0.0003], dy: [-2.2528, 0.4267, -2.1408, 0.595, -2.9346, -1.9193, -0.0067, -0.0268, 0.01, 0.0081], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  "In3.Cu@preview": {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-3.2299, -1.4402, -0.6644, -0.78, -0.2495, 0.1978, 0.0005, 0.0239, -0.0091, 0.0047], dy: [-3.5015, -0.0283, -1.2339, 0.3461, -1.0299, 1.0287, -0.0053, -0.0057, 0.0363, -0.0123], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  "In4.Cu@preview": {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-3.7884, -2.0363, -1.5581, 0.2195, -1.8569, -1.0831, 0.0015, 0.0058, -0.0201, 0.015], dy: [-2.0618, 0.8265, -2.1102, 1.5208, 1.4718, -1.267, 0.0007, 0.0029, -0.0066, -0.0037], note: "old (v2) canvas: the v2 frame and field through the reshape"}
+  "B.Cu@preview": {centre: [322.5, 362.5], scale: [322.5, 362.5], dx: [-4.2613, -2.6351, -2.0518, 0.4522, 0.8475, -0.731, 0.0051, 0.0251, -0.0297, 0.008], dy: [-1.2644, 1.4643, -0.7911, -0.079, -0.0264, 0.3604, -0.0054, 0.0017, 0.0253, -0.0103], note: "old (v2) canvas: the v2 frame and field through the reshape"}

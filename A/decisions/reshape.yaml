@@ -1,0 +1,32 @@
+# Board A: the drawing moved to the v3 photo geometry (user 2026-11-26). Carried out by tools/reshape.py (reports
+# first, --apply once). Decided by the orchestrator from the measurements below; the user's choices: reshape to v3,
+# the BGA grid sets the scale, the designed outline is kept, checks = scripts + DRC + one independent reviewer.
+#
+# Evidence (scratch scripts s10/align_v3.py, partscale.py, bgacircle.py, edgecheck.py; README "v3 photos"):
+#  - The user's v3 set ("aligned_canon-v3-repaired a d") holds the same content as v2 (after a smooth 2nd / 3rd
+#    order map the two agree to 0.02-0.05 mil rms on every layer: dense phase correlation of 160-px windows every
+#    20 mil); only the geometry differs. Our drawing (= v2) vs v3 after the best similarity: F.Cu rms 0.72, max
+#    2.09 mil; a slight twist (the top-right and bottom-left corners move most).
+#  - Scale: U2's exact 0.8 mm grid on v3 = 320.90 px/mm; the whole drawing fits v3 at 321.38 px/mm-of-design:
+#    our copper 0.15 % too small by v3 (user: the BGA grid sets the scale, as step 1 did on v2).
+#  - v3 is better registered layer to layer (fields <= 3-5 mil, no 6-10 mil warps as v2) and keeps the routed edges
+#    more nearly parallel; its BGA grid is 0.22-0.25 % wider than tall (v2: 0.08-0.14 %).
+#  - Outline kept (user): A's routed top / bottom edges on v3 in this frame: top -0.75 / bottom 724.12 (mean of F.Mask / B.Mask mid points), height 724.9 (drawn 725).
+#
+# The move of a design point b (board units): b + d_W(b), d_W = the field below (cubic, fa.field_basis order
+# 1, u, v, u^2, uv, v^2, u^3, u^2 v, u v^2, v^3; u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y):
+# b -> v3 F.Cu px (cubic fit of the dense pairs, rms 0.02 mil) -> v3 frame (similarity fitted on U2's pads mapped
+# to v3: 320.9034 px/mm) -> minus the outline's best rigid placement under it (rotation -0.1022 deg removed),
+# so the outline stays and the copper moves inside it. frame.yaml (2026-11-26) maps the moved design to v3 exactly.
+field:
+  centre: [322.5, 362.5]
+  scale: [322.5, 362.5]
+  dx: [-0.132835, 0.496671, -0.068151, -0.449713, 0.596052, 0.597448, -0.002919, -0.022604, 0.015607, -0.005382]
+  dy: [-0.551311, -0.091713, 0.531695, -0.40081, -2.111164, 1.044002, 0.005216, -0.000705, -0.02093, 0.008402]
+# Parts are rigid (exact land patterns): each moves by the mean of d_W over its pads; points within `core` of a part's
+# lands move with it, fading to d_W over `band` (so vias / tracks keep their gaps to the lands). Largest land mismatch
+# this leaves against v3 (d_W across one part): J3 0.89, U2 0.85, U5 0.65, J2 0.54, U4 0.53 mil.
+blend: {core: 5, band: 40}
+# Zone vertices within tie_band of the outline stay with it (pour / plane pull-backs: A 17.08 / 20.40, D 8-21).
+tie_band: 22
+applied: "2026-11-26 (tools/reshape.py --apply; 26 files)"

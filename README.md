@@ -77,10 +77,14 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 ### Decision file fields (units: mil unless suffixed)
 
 - **frame.yaml**: `units`, `px_per_mm`, `rotation_deg`, `origin_px` (photo px of board (0, 0)), `note`; `layers`
-  (per-layer photo registration, step 4a / 7); `fab_shift` (`{F.Mask|B.Mask: {mask: [dx, dy], silk: [dx, dy],
+  (per-layer photo registration, step 4a / 7; `dx` / `dy` with 6 coefficients = 2nd order, 10 = cubic as on the v3
+  set); `fab_shift` (`{F.Mask|B.Mask: {mask: [dx, dy], silk: [dx, dy],
   note}}`: the fab's own registration of the printed mask / silk against the copper on that mask photo, step 7;
   not part of the design; maskcheck / view / kicad_photos move the drawn openings / silk by it); `maskcheck`
   (`{F.Mask|B.Mask: {smax, slam, hlam}}`: maskcheck.py's colour classes for that mask photo, default 55 / 130 / 75).
+- **reshape.yaml** (2026-11-26): `field` (`centre`, `scale`, `dx`, `dy`: the cubic content move d_W), `blend`
+  (`core`, `band`: how points near parts follow the parts' rigid moves), `tie_band` (zone vertices this close to the
+  outline stay), `applied` (set by `reshape.py --apply`); comments hold the evidence.
 - **board.yaml**: `kicad_origin`, `copper_layers`, `thickness`, `outline_width`, `teardrops`, `rules`
   {clearance, min_track, min_via_dia, min_hole, min_annular, edge_clearance, hole_to_hole, hole_clearance,
   mask_to_copper, silk_clearance, min_text_height, min_text_thick (silk texts), blind_buried, microvias},
@@ -231,6 +235,12 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   the fab file in place of the drawn layer; pictures and blob lists in `work/A/views/gerbcheck/<set>/`).
   `tools/gerber.py` is the shared reader / rasteriser.
 - `zonecheck.py` / `maskcheck.py` also take `--variant NAME` (a variant's build) and `--gerber DIR` (above).
+- `reshape.py A [--apply]` (2026-11-26): carries out `decisions/reshape.yaml` (the measured move to another photo
+  geometry) on every decision file's coordinates (`at`, `c`, `path`, `pts`, `holes`, outside quoted strings; byte for
+  byte elsewhere; not the outline, footprints, variant `pads`, rules). Parts rigid, nearby points blended to them,
+  zone vertices near the outline kept. Reports first; `--apply` once (it sets `applied:` and refuses a second run).
+  `reshape.py A --square EXACT.json [--apply]`: restores the exact 0/45/90 track segments afterwards (EXACT.json:
+  per path which segments were exact before, from the pre-reshape commit).
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
@@ -247,6 +257,8 @@ decided openings are drawn as mask shapes in its footprint.
 
 ## Inputs
 
+**Since 2026-11-26: the v3 set `..\aligned_canon-v3-repaired a d\A\` (5696 x 6272 px) and the drawing reshaped to it
+(section "The v3 photos and the reshape").** Steps 1-9 used:
 Photos: `..\aligned_canon-v2-repaired\A\` = the user's **final** repaired set (2026-11-22). Steps 1-4a were measured
 on the preview set `..\aligned_canon-v2-repaired-preview\A\`: identical geometry (zero shift on every layer); the
 content differs only in small repaired spots on F.Cu, B.Cu, In1, In3, In4 (audit: `A/reviews/step4_final_photos_audit.md`);
@@ -969,6 +981,58 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   `out/A/fab/jlcpcb/`, `out/A/fab/pcbway/` (each ENIG, HASL_SnPb, HASL_leadfree, OSP), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
   assembly files and STEP per set.
 
+## The v3 photos and the reshape (boards A and D, 2026-11-26)
+
+The user found the v2 photos "badly curved" and delivered re-aligned images for A and D:
+`..\aligned_canon-v3-repaired a d\` (same repaired content; layers aligned on the drill holes; canvas A 5696 x 6272,
+D 5632 x 8320). Both boards' inputs now point there.
+- **Check** (scratch scripts `s10/align_v3.py`, `partscale.py`, `bgacircle.py`, `edgecheck.py`): dense phase correlation
+  (160-px windows every 20 mil) of every v2 layer photo, placed by our registration, against its v3 photo. The content
+  is the same: after a smooth 2nd / 3rd-order map the two agree to 0.02-0.05 mil rms on every layer. Our drawing (= v2)
+  vs v3 after the best similarity: A F.Cu rms 0.72, max 2.09 mil (a slight twist: the top-right / bottom-left
+  corners); D F.Cu rms 0.55, max 1.11 (v3 0.38 % wider relative to its height); other layers up to 2.7 (A) / 2.2 (D).
+  v3 is far better registered layer to layer (v2 needed fields of up to 6-10 mil); its routed edges are more nearly
+  parallel (D's sides 0.02 deg vs 0.09); its BGA grid is 0.22-0.25 % wider than tall (v2 0.08-0.14 %). Exact pitches:
+  D's 0.5 mm USB-C fingers give the same x scale as the BGA on both sets.
+- **User's choices** (question dialogs): reshape the drawing to v3; the BGA's 0.8 mm grid sets the scale (step 1's
+  principle: A's copper grows 0.15 %, D's shrinks 0.08 %); the designed outlines stay (v3's routed edges agree: A height
+  724.9 vs 725, D width 638.4 vs 638.5); checks = scripts + DRC + one independent reviewer per board.
+- **Method** (`<B>/decisions/reshape.yaml`, carried out by `tools/reshape.py`): the content move d_W = v2 -> v3 (cubic
+  fit of the dense pairs, rms 0.02 mil) -> the v3 BGA frame -> minus the outline's best rigid placement. Parts move as
+  rigid bodies (mean of d_W over their pads; exact land patterns); points inside a part's land area move with it,
+  others blend from nearby parts to d_W by inverse-square distance (40 mil); zone vertices within 22 mil of the
+  outline stay with it (pull-back shapes). Coordinates in notes keep the old readings. Then every track segment that
+  was exactly 0/45/90 before (taken from the pre-reshape commit) got its direction back (`reshape.py --square`:
+  least-squares, named ends fixed; corners moved <= 0.88 mil, along their legs); TFN001 (A) by hand.
+  Content moved rms 0.8, max 2.2 (A) / 1.5 (D) mil.
+- **Photo registration** (`frame.yaml`): the reshaped drawing maps to v3's F.Cu by a similarity exactly (A 320.9034,
+  D 320.3435 px/mm); per-layer fields are now cubic (10 coefficients, `fa.field_basis`) from the dense pairs (fit
+  rms <= 0.05, max <= 0.3 mil); the notes / preview photos (old canvas) carry the old frame through the reshape.
+  fab_shift and maskcheck unchanged.
+- **Faithful builds**: 4 small clearance spots fixed after the move (A: VL052, VL033, VL042 moved 0.11-0.32;
+  D: TBW015's SW run 0.11): DRC 0 violations, 0 unconnected on both; readback 0.
+- **The previous version** (for comparison, the user 2026-11-26): git tag `pre-v3-reshape` (= 73d4fe7, step 9 done,
+  v2 photos). Built into `out/prev_73d4fe7/` (git-ignored): `git archive pre-v3-reshape | tar -x -C out/prev_73d4fe7`,
+  photo paths in its `A|D/inputs.yaml` made absolute (the copy sits deeper), `A|D/models` copied, then from that folder
+  `../../.venv/Scripts/python.exe tools/draw.py A --drc` (D likewise) -> `out/prev_73d4fe7/out/A/A.kicad_pro`.
+- **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): A vias F.Cu rms 0.49
+  (140 rings; 3 vias-in-J1-pads read the oval land, not the ring), B.Cu rms 0.43 (max 0.93), U2 balls rms 0.40
+  (max 0.87); D vias F.Cu rms 0.23 (max 0.61), B.Cu rms 0.39 (max 0.89), U2 balls rms 0.31 (max 0.67).
+- **Independent reviews** (`A/reviews/step10_v3_review_rv3a.md`, `D/reviews/step10_v3_review_rv3d.md`, photos +
+  drawing only): both boards sit on v3 within ~0.3 mil rms on every layer. Groups of vias near U2 / J1 / J3 at
+  0.45-0.95 (the rigid parts: v3's BGA grid is 0.22 % wider than tall; D's P1 row reads 0.3-0.5 % wider than its exact
+  0.5 mm pitch); A's inner via features in the left part 0.5-1.8 (In2 / In3 off in opposite x: the inner photos'
+  registration, as in v2). The pour edges kept with the outline read 1-2.7 mil off the photo along the TOP edge on both
+  boards (the copper moved up ~1.5-2 there), up to 1.6 at D's right edge: the consequence of keeping the outline.
+- **Fab variants** (drafter v10, `D/reviews/step10_variants_v10.md`): the step-9 tuning (to ~0.03 mil) re-done: D ~10
+  nudges of 0.07-0.30, P1's end pads re-trimmed (P1 moved (-0.20, -0.38) against the kept tongue), one In3 hole
+  clearance eased 9.85 -> 9.4, PCBWay's right-edge tracks back to 9.873 from the edge (VL022 0.739 left, its pad zones
+  with it); four loop necks kept as exceptions (D In1 GND 2.87, D In4 +2V8 3.11, D In4 VDD 3.31 PCBWay, A F.Cu GND
+  3.78): to the user. A reshape bug found by v10 and fixed: three pad zones near D's right edge (full circles) had been
+  kept by the tie band (0.8-1.0 off their vias); `reshape.py` no longer ties full circles.
+- **State**: all six builds (A, D x faithful / jlcpcb / pcbway) DRC 0 violations, 0 unconnected, readback 0.
+  The previous version stays buildable (tag `pre-v3-reshape`, below).
+
 ## Status
 
 Board A below; board D: `D/README.md`.
@@ -984,6 +1048,7 @@ Board A below; board D: `D/README.md`.
 | 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
 | 8. DRC to zero, then the user's review in KiCad | **done**: lands re-measured and reviewed (8a), silk text rule, silk / via / tight-spot exceptions as decided by the user, 9 clearance spots moved <= 0.72 mil (8c); 0 violations, 0 unconnected; the user's first KiCad findings done (8d) |
 | 9. Gerbers and drill files | **done (C7)**: two sets (faithful in 3 finishes, JLCPCB-adapted in ENIG), all outputs; stack-up; independent Gerber check (gerbonara) = design; 3 reviews vs photos; fixes: H1 / U1 mask openings, teardrops (fitted to the original's flares) |
+| 10. Reshape to the v3 photos (A and D, 2026-11-26) | **done**: v2 -> v3 measured (smooth: A twist max 2.1, D stretch max 1.1), the user's choices (BGA scale, outline kept, scripts + 1 reviewer per board); drawing moved, tracks squared, photo frame / cubic fields on v3; 2 independent reviews (~0.3 mil rms); variants re-tuned (v10); DRC 0 / 0 on all 6 builds; fab files regenerated; open: the user's word on 4 loop-neck exceptions and the top pour edges |
 
 ## Compaction checkpoints (user, 2026-11-22)
 
@@ -1038,4 +1103,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (2026-11-25): boards A and D are complete** (redrawn, DRC 0, fab outputs written and checked: `out/A/fab/`, `out/D/fab/`, each faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP; D's details in `D/README.md`). Rebuild a board: `draw.py B --drc`, `draw.py B --variant jlcpcb|pcbway --drc`, `fab.py B`, `gerbcheck.py B --set faithful|jlcpcb|pcbway` (KiCad closed). Next: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
+**Resume here (2026-11-26): boards A and D reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `out/A/fab/`, `out/D/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). Open with the user: the 4 loop-neck exceptions of the variants and the top pour edges (kept with the outline, 1-2.7 mil off v3). Rebuild a board: `draw.py B --drc`, `draw.py B --variant jlcpcb|pcbway --drc`, `fab.py B`, `gerbcheck.py B --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
