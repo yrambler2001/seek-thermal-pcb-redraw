@@ -1,0 +1,13 @@
+name: USON8_2.5x2.5_P0.5_BE
+type: smd
+description: "PG-USON-8-1 2.5 x 2.5 mm, 0.5 mm pitch (U6 Apple MFi 2.0C coprocessor): 8 lands 9.1 x 25.9, rows 90.97 apart, pitch 19.74; no centre land"
+note: "Drafter p3e (step 3, 2026-11-27). Numbering source: the user's MFI337S3959 documentation images (uploads/MFI337S3959 1.png: Table 2-1 1 GND, 2 SDA, 3-5 NC, 6 SCL, 7 RST, 8 VCC; Figure 2-1 'CP chip pinouts, top view': index dot bottom-left, bottom row 1 2 3 4 left to right, top row 8 7 6 5 left to right; MFI337S3959 2.png package drawing). Defined in that top view (component view): pins 1-4 along the bottom row, 5-8 back along the top row. B.Cu lands.py (board top view: two columns of 4 horizontal lands): left column L 1001.3-1001.6, R (free) 1027.37 / 1027.06 -> 25.75 wide, centre 1014.33; right column L 1092.23 / 1092.45, R 1118.48 / 1118.38 / 1118.10 -> 26.0, centre 1105.3 -> column distance 90.97; heights 9.26 9.00 9.25 9.14 8.81 8.77 9.31 -> 9.1; rows 45.2 / 65.37 / 85.42 / 104.3 (same on B.Mask and B.Mask@4Bottom2 within 0.4) -> least-squares pitch 19.74 (residuals -0.26 +0.17 +0.48 -0.38), 0.5 mm = 19.69 within noise. Lands drawn on the uniform pitch. The package's centre slot (1.2 x 0.2 mm, 'may be left unconnected') has NO land on the board (a trace and vias run between the rows). Corners drawn square (ends slightly rounded on the photo)."
+pads:
+  - {num: 1, shape: rect, at: [-29.61, 45.49], size: [9.1, 25.9]}
+  - {num: 2, shape: rect, at: [-9.87, 45.49], size: [9.1, 25.9]}
+  - {num: 3, shape: rect, at: [9.87, 45.49], size: [9.1, 25.9]}
+  - {num: 4, shape: rect, at: [29.61, 45.49], size: [9.1, 25.9]}
+  - {num: 5, shape: rect, at: [29.61, -45.49], size: [9.1, 25.9]}
+  - {num: 6, shape: rect, at: [9.87, -45.49], size: [9.1, 25.9]}
+  - {num: 7, shape: rect, at: [-9.87, -45.49], size: [9.1, 25.9]}
+  - {num: 8, shape: rect, at: [-29.61, -45.49], size: [9.1, 25.9]}

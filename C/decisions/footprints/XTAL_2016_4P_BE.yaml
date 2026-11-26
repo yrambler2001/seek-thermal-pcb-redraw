@@ -1,0 +1,9 @@
+name: XTAL_2016_4P_BE
+type: smd
+description: "4-pad crystal land (Murata XRCGB 2.0 x 1.6 mm), pitch 39.2 x 55.0, lands 26.5 x 28.75 rounded r 5"
+note: "Drafter p3e (step 3, 2026-11-27). Defined in component view with the long axis vertical (as on the board): pad 1 top-left, 2 top-right, 3 bottom-right, 4 bottom-left; crystal on the 1-3 diagonal, 2 / 4 = Murata's two '(2)' no-connect electrodes (SPEC_XRCGB24M000F0L00R0.pdf p.3: terminals (1) / (3) crystal, (2) NC, 'No polarity in the terminal'; named 2 and 4). B.Cu lands.py (7 profiles per side across the middle 50 %): top-left (930.06, 75.39) 26.14 x 28.74; bottom-right (969.58, 130.37) 27.19 x 28.76 (both free); top-right L 955.80 / R 982.12 / B 89.82 (top spoiled by its trace); bottom-left T 116.04 / R 943.30 (left and bottom: trace / neck). Width 26.1-27.2 -> 26.5; height 28.75. Columns 930.08 / 969.27 (pitch 39.19), rows 75.42 / 130.39 (pitch 54.97). Whole mils / round mm: pitch 1.0 x 1.4 mm (39.37 x 55.12) within noise (Murata's land 1.35 x 1.0 mm pitch; the original's is longer); lands ~26.5 x 29. Corners clearly rounder than the other lands: r ~5 (estimate from a 20x crop, the corner arcs span 4-6 mil; measure.py rect area deficit 7.3 on two lands, inflated by scratches)."
+pads:
+  - {num: 1, shape: roundrect, at: [-19.6, -27.49], size: [26.5, 28.75], r: 5}
+  - {num: 2, shape: roundrect, at: [19.6, -27.49], size: [26.5, 28.75], r: 5}
+  - {num: 3, shape: roundrect, at: [19.6, 27.49], size: [26.5, 28.75], r: 5}
+  - {num: 4, shape: roundrect, at: [-19.6, 27.49], size: [26.5, 28.75], r: 5}

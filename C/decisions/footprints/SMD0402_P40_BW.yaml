@@ -1,0 +1,16 @@
+name: SMD0402_P40_BW
+type: smd
+note: >-
+  Board C bottom west, drafter p3w (step 3, 2026-11-27). 0402 two-land pattern, square lands at 39.9 mil pitch:
+  R5 C2 C5 C17 C16 C4. Axis along x, pad 1 at -x. Measured on B.Cu (7BottomNoMask, unregistered), Otsu edges, 7
+  profiles per land side on free sides (work/C/views/p3w/sides.py), measure.py cut / edges. Pitch: R5 L-L 40.18 /
+  R-R 39.42 (centres 39.80); C2 T-T 39.92 / B-B 39.99; C5 39.87, C17 39.85 (their GND lands inside a relief pour:
+  edges from vertical cuts between the spokes, 200.45-201.1 / 218.4-218.9); C16 T-T 40.05 (centres 39.9), C4 T-T
+  40.24 (centres 40.1) -> 39.92 (spread 39.80-40.10) = 40 mil within 0.1. Land size: along 18.3-19.4 (mean 18.72),
+  across 18.5-19.5 (mean 19.04): the same square land as SMD0402_P39_BW within the noise (x reads ~0.35 more than y
+  in both orientations: photo / etch) -> 18.95 square (19 mil within the noise). Gap ~21.0. Rect corners: see
+  SMD0402_P39_BW (photo rounding r ~2.9 = etch, as on D). C2's left land sides are spoked into a pour (only the
+  right edges, 128.50-128.57, and the corners are free); C2 reads 18.3 along the axis. Measured fresh on C.
+pads:
+  - {num: 1, shape: rect, at: [-19.96, 0], size: [18.95, 18.95]}
+  - {num: 2, shape: rect, at: [19.96, 0], size: [18.95, 18.95]}

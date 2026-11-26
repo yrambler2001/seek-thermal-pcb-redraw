@@ -1,0 +1,25 @@
+name: WSON8_6x5_P1.27
+type: smd
+note: >-
+  Board C top, drafter p3t (step 3, 2026-11-27). U5 W25Q32JVZPIQ (Winbond WSON-8 6 x 5 mm, package code ZP).
+  Defined in the datasheet's top view (Fig 1b p.6: pins 1-4 down the left side, 5-8 up the right, pin 1 top-left);
+  on the board at rot 90 (pin 1 bottom-left). Measured fresh on F.Cu. Board-frame numbers: two rows of 4 lands,
+  top row y 201.6-234.2, bottom row 418.15-450.85 (vertical cuts at 5 x-offsets per land, threshold 125: the lands are
+  full of dark scratches and Otsu (~150) cuts break inside them; ends where traces / necks join were skipped) ->
+  row centres 217.9 / 434.5, i.e. columns +-108.3 here (216.6 = 5.50 mm; 216.5 mil, whole mil within 0.1); land
+  length 32.65 at thr 125, ~32.35 at the 50 % point (the width reads 0.3 less at Otsu than at 125) -> 32.4. Land
+  centres along the rows (horizontal cuts at 6 y per row, both rows agree within 0.4): 646.5 / 696.73 / 746.59 /
+  796.73 -> -75.14 / -24.91 / +24.95 / +75.09 from the centre 721.64 (pitch 50.07 = 1.27 mm = 50.0 mil, whole mil
+  within the noise); width Otsu 15.85-16.51, mean 16.15 (thr 125: ~16.45). NO exposed-pad land: between the rows the
+  board has traces, vias and a pour under the body (F.Cu / F.Mask: the area is covered by mask; Winbond: the EP is
+  not connected internally, 'avoid exposed vias under the pad'), so this footprint has 8 lands only. Pin numbers:
+  Winbond Fig 1b / section 3.3: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC.
+pads:
+  - {num: 1, shape: rect, at: [-108.3, -75.14], size: [32.4, 16.15]}
+  - {num: 2, shape: rect, at: [-108.3, -24.91], size: [32.4, 16.15]}
+  - {num: 3, shape: rect, at: [-108.3, 24.95], size: [32.4, 16.15]}
+  - {num: 4, shape: rect, at: [-108.3, 75.09], size: [32.4, 16.15]}
+  - {num: 5, shape: rect, at: [108.3, 75.09], size: [32.4, 16.15]}
+  - {num: 6, shape: rect, at: [108.3, 24.95], size: [32.4, 16.15]}
+  - {num: 7, shape: rect, at: [108.3, -24.91], size: [32.4, 16.15]}
+  - {num: 8, shape: rect, at: [108.3, -75.14], size: [32.4, 16.15]}

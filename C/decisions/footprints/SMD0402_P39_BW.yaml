@@ -1,0 +1,21 @@
+name: SMD0402_P39_BW
+type: smd
+note: >-
+  Board C bottom west, drafter p3w (step 3, 2026-11-27). 0402 two-land pattern, square lands at 38.7 mil pitch:
+  C11 R9 R4 R1 R8 C3 C15. Axis along x, pad 1 at -x. Measured on B.Cu (7BottomNoMask, unregistered) with Otsu edges,
+  7 profiles per land side (helper work/C/views/p3w/sides.py, measure.py-style), free sides only (traces, spokes and
+  pour joins excluded), plus measure.py cut / edges. Pitch from same-sign edge pairs (immune to the threshold): C11
+  T-T 38.51 / B-B ~38.9, R9 38.43 / 38.80, R4 L-L 38.71 / R-R ~38.8, R8 39.11 / 39.05, C3 B-B 38.68 (centres 38.45),
+  C15 B-B 38.61 (38.53) -> 38.69 (spread 38.43-39.11; R1 only half free, fits within 0.3). Land size: along the axis
+  18.36-19.26 (mean 18.80), across 18.5-19.6 (mean 19.08); every land of this board reads ~0.35 wider in board x than
+  in board y in BOTH orientations (R4 horizontal, the others vertical; the same on the P40 type) = a photo / etch
+  effect in the board frame, so the land is square: 18.95 (= the mean of all 22 readings; 19 mil within the noise,
+  0.48 mm). Pitch 38.69 = 39 mil within 0.3 (1.0 mm = 39.37 does not fit). Gap ~19.7. Corners: the photo lands are
+  rounded (diagonal deficit 1.2 -> r ~2.9 if drawn round), but board D's rect 0402 lands show the same on the same
+  photo pipeline (deficit 1.6) and C's tiny R2 lands the same absolute radius (~2.6): etch / photo, not design -> rect.
+  Kept apart from SMD0402_P40_BW: the pitches of the 13 two-land parts in this area split cleanly into 38.45-39.08
+  and 39.80-40.10 (nothing between; R4 and R5 side by side at the same x differ by 1.1), so the original used two
+  footprints; the land sizes agree. Measured fresh on C (A's / D's values not used).
+pads:
+  - {num: 1, shape: rect, at: [-19.345, 0], size: [18.95, 18.95]}
+  - {num: 2, shape: rect, at: [19.345, 0], size: [18.95, 18.95]}

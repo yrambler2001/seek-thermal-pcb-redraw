@@ -1,0 +1,7 @@
+name: SMD0805_P63_BE
+type: smd
+description: "0805 inductor land (L8), pitch 63.45, lands 46.35 x 54.3"
+note: "Drafter p3e (step 3, 2026-11-27). TDK MLZ2012M2R2HT000 (2.0 x 1.25 mm; datasheets/inductors-beads p.11 for the shape only). B.Cu, measure.py edges every 10 mil along both lands (Otsu): left land x 1232.5-1278.8 (y 290-325: 1232.2-1232.7 / 1278.6-1278.9), y 278.6-332.75 (x 1255-1275: 278.5-278.7 / 332.6-332.8); right land x 1295.9-1342.3 (1295.8-1296.2 / 1342.1-1343.1), y 278.4-332.9 (278.3-278.6 / 332.3-333.1). Size 46.3 / 46.4 x 54.15 / 54.5 -> 46.35 x 54.3; gap 17.1; pitch 63.45. Whole mils: not on whole mils (pitch 63.5 / 1.61 mm; lands ~46 x 54). Corners drawn square. One instance only."
+pads:
+  - {num: 1, shape: rect, at: [-31.725, 0], size: [46.35, 54.3]}
+  - {num: 2, shape: rect, at: [31.725, 0], size: [46.35, 54.3]}

@@ -1,0 +1,10 @@
+name: FID_D28.4
+type: smd
+note: >-
+  Board C, drafter p3t (step 3, 2026-11-27). Fiducial: one round copper land without a hole, in a round clearance
+  of d ~43.5 (F.Cu) / ~43.0 (B.Cu) in the pour (zones step). Three places, each with a land on BOTH faces
+  (FID1-3 top, FID4-6 bottom). measure.py circle (Otsu; stained F.Cu lands at thr 120 / 135): F.Cu d 28.37 (FID1),
+  28.38 / 28.26 (FID2), 28.46 (FID3); B.Cu 28.29 / 28.63 / 28.23 -> 28.4 (0.72 mm; 28 mil within 0.4: not clearly
+  whole-mil). Fit rms 0.9-1.4 px. Paste / mask: steps 7 / 8.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 28.4}

@@ -1,0 +1,26 @@
+name: RARRAY4_P0.4_BW
+type: smd
+note: >-
+  Board C bottom west, drafter p3w (step 3, 2026-11-27). R2, 4 x 0 Ohm resistor array with 8 lands at 0.4 mm pitch
+  (a 4 x 0201-size array, ~1.4-1.6 x 0.6-0.8 mm body; parts C.txt gives no MPN). Defined in component view: pins 1-4
+  down the left column, 5-8 up the right (isolated array 1-8, 2-7, 3-6, 4-5: the convention of datasheets/
+  resistor-array, Bourns CAY10 "Isolated Circuit"; that datasheet is a 0.5-mm-pitch 0804 array, NOT this package:
+  numbering only). Measured on B.Cu (7BottomNoMask, unregistered), Otsu edges (work/C/views/p3w/sides.py, measure.py
+  edgeline / edges): right column (4 lands, free on 3 sides): inner ends x 164.29-164.41, the one free outer end
+  176.46 -> width 12.05; heights 6.94 / 6.86 / 6.87 / 6.86 -> 6.88; rows 256.30 / 272.40 / 288.27 / 303.07 (steps
+  16.10 / 15.87 / 14.80; least-squares pitch 15.62). Left column: the 4 lands are joined by 7.5-7.7-wide necks into
+  one bus; outer edge 142.17-142.32, inner 154.40-154.56 at the lands -> width 12.25; the land bulges (plateaus of
+  both bus edges) centre at 256.8 / 272.2 / 287.7 / 302.7 (pitch 15.32). Land size 12.15 x 6.88 (mean width of both
+  columns); columns 22.0 apart (centres 148.38 / 170.37; gap 9.8); pitch 15.6 (0.4 mm = 15.75; the rows at 0 / 16.1
+  / 32.0 / 46.8 also fit 0.4 mm rounded to the 1-mil grid, 0 / 16 / 31-32 / 47, as U2's BGA). Corners: rect (photo
+  rounding r ~2.6, the same absolute value as on the 0402 lands: etch). No pin-1 mark on the silk / notes. Measured
+  fresh on C.
+pads:
+  - {num: 1, shape: rect, at: [-11.0, -23.4], size: [12.15, 6.88]}
+  - {num: 2, shape: rect, at: [-11.0, -7.8], size: [12.15, 6.88]}
+  - {num: 3, shape: rect, at: [-11.0, 7.8], size: [12.15, 6.88]}
+  - {num: 4, shape: rect, at: [-11.0, 23.4], size: [12.15, 6.88]}
+  - {num: 5, shape: rect, at: [11.0, 23.4], size: [12.15, 6.88]}
+  - {num: 6, shape: rect, at: [11.0, 7.8], size: [12.15, 6.88]}
+  - {num: 7, shape: rect, at: [11.0, -7.8], size: [12.15, 6.88]}
+  - {num: 8, shape: rect, at: [11.0, -23.4], size: [12.15, 6.88]}

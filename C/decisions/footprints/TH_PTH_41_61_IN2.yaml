@@ -1,0 +1,10 @@
+name: TH_PTH_41_61_IN2
+type: tht
+note: >-
+  Board C, drafter p3t (step 3, 2026-11-27). Plated through-hole with nets: TH2 at ~(468, 369). As TH_PTH_41_61
+  (pad d 61.3, finished hole 41.3; numbers there) plus a pad on In2: In2 circle fit d 61.91 (rms 2.9 px, centre
+  (468.42, 368.29) on the unregistered In2 photo), hole edge 39.35, anti-pad d 75.06; a trace leaves it to the
+  lower left (its clearance band runs on). In1 / In4: barrel in a dark anti-pad d ~57-58; In3: barrel (light ring
+  d ~40-43) in an anti-pad d ~75: no pad. F.Cu pad in a closed clearance (no copper joins it), B.Cu pad joined.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 61.3, drill: 41.3, layers: [F.Cu, In2.Cu, B.Cu, F.Mask, B.Mask], note: "pads F.Cu + In2.Cu + B.Cu"}

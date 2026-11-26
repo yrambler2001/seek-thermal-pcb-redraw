@@ -1,0 +1,13 @@
+name: QFN8_2.5x1.2_P0.5_BE
+type: smd
+description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8): 8 bars 24.6 x 7.4, columns 42.2 apart, pitch 19.74; corner lands L-shaped"
+note: "Drafter p3e (step 3, 2026-11-27). Component view = ST's p.1 drawing (pin-1 dot top-left, long axis vertical): ST names but does not number the pins; numbered counter-clockwise from the dot (QFN convention): 1 VBUS, 2 D-, 3 D+, 4 ID (left column, top to bottom), 5 GND, 6 D+, 7 D-, 8 GND (right column, bottom to top). B.Cu lands.py + measure.py edges: inner ends 1035.53 / 1034.63 / 1034.47 / 1035.57 (left column) and 1052.51 / 1052.96 / 1052.85 / 1052.24 (right) -> 1035.05 / 1052.64 (gap 17.6); free outer ends 1076.82 / 1077.07 (right top / bottom), 1010.24 (left bottom) -> length 24.3-25.3 -> 24.6; bar heights 7.12-7.68 (7 bars) -> 7.4; column centres 1022.75 / 1064.94 (42.2 apart); rows 192.19 / 211.32 / 231.09 / 251.39 -> least-squares pitch 19.74 (residuals +-0.3), 0.5 mm = 19.69 within noise. Corner lands (pins 1 4 5 8): a foot at the inner end (next to the column gap) sticking out beyond the bar's outer long side, as in ST's Fig 21 (ST: 0.2 x 0.2 mm feet): foot width along the bar 5.4 / 5.9 / 6.5 (TR / BR / BL in top view, edges at 0.5-mil steps across the foot; TL merged with its trace) -> 5.9; sticking out 2.2-2.4 / 3.25 / 4.1 beyond the bar (tips rounded) -> 3.2; also seen as L-shaped openings on B.Notes / B.Mask. Custom pads (anchor d 6 inside the bar). Corners drawn square."
+pads:
+  - {num: 1, shape: custom, at: [-21.1, -29.61], size: 6, pts: [[-12.3, -3.7], [6.4, -3.7], [6.4, -6.9], [12.3, -6.9], [12.3, 3.7], [-12.3, 3.7]]}
+  - {num: 2, shape: rect, at: [-21.1, -9.87], size: [24.6, 7.4]}
+  - {num: 3, shape: rect, at: [-21.1, 9.87], size: [24.6, 7.4]}
+  - {num: 4, shape: custom, at: [-21.1, 29.61], size: 6, pts: [[-12.3, -3.7], [12.3, -3.7], [12.3, 6.9], [6.4, 6.9], [6.4, 3.7], [-12.3, 3.7]]}
+  - {num: 5, shape: custom, at: [21.1, 29.61], size: 6, pts: [[-12.3, -3.7], [12.3, -3.7], [12.3, 3.7], [-6.4, 3.7], [-6.4, 6.9], [-12.3, 6.9]]}
+  - {num: 6, shape: rect, at: [21.1, 9.87], size: [24.6, 7.4]}
+  - {num: 7, shape: rect, at: [21.1, -9.87], size: [24.6, 7.4]}
+  - {num: 8, shape: custom, at: [21.1, -29.61], size: 6, pts: [[-12.3, -6.9], [-6.4, -6.9], [-6.4, -3.7], [12.3, -3.7], [12.3, 3.7], [-12.3, 3.7]]}

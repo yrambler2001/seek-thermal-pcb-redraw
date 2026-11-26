@@ -1,0 +1,13 @@
+name: RARRAY4_P0.4_BE
+type: smd
+description: "4-resistor array, 0.4 mm pitch, 8 lands 12.15 x 7.7, columns 21.8 apart (R3 10k x 4)"
+note: "Drafter p3e (step 3, 2026-11-27). Isolated 4-resistor array (no datasheet for this size here; Bourns CAY10 is the 0804 example: resistors 1-8, 2-7, 3-6, 4-5). Numbered by that convention in component view: pins 1-4 down the left column, 5-8 up the right, so each resistor spans the two columns at one row; no polarity. B.Cu lands.py: left column inner ends 947.69 / 947.70 / 947.23 / 947.33, outer end 935.20 (bottom land; the others carry traces) -> 12.3 wide; right column 957.26 / 956.97 / 957.21 / 957.19 - 969.22 / 969.28 / 969.02 (12.0) -> 12.15; column centres 941.35 / 963.17 (21.82 apart, gap 9.7); heights 7.57 8.20 7.67 7.6 (+ partly spoiled 7.0-8.2) -> 7.7; rows 304.3 / 319.95 / 336.15 / 352.3 (both columns) -> least-squares pitch 16.02 (0.4 mm = 15.75: 0.27 above; 16 whole mils within noise). The right-column lands are joined by necks (a bus) on the board: not part of the lands. Corners drawn square. Body would be ~1.4 x 0.6 mm (0201-size x 4)."
+pads:
+  - {num: 1, shape: rect, at: [-10.91, -24.03], size: [12.15, 7.7]}
+  - {num: 2, shape: rect, at: [-10.91, -8.01], size: [12.15, 7.7]}
+  - {num: 3, shape: rect, at: [-10.91, 8.01], size: [12.15, 7.7]}
+  - {num: 4, shape: rect, at: [-10.91, 24.03], size: [12.15, 7.7]}
+  - {num: 5, shape: rect, at: [10.91, 24.03], size: [12.15, 7.7]}
+  - {num: 6, shape: rect, at: [10.91, 8.01], size: [12.15, 7.7]}
+  - {num: 7, shape: rect, at: [10.91, -8.01], size: [12.15, 7.7]}
+  - {num: 8, shape: rect, at: [10.91, -24.03], size: [12.15, 7.7]}

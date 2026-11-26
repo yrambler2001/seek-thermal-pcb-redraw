@@ -1,0 +1,28 @@
+name: X2SON4_1x1_P0.65
+type: smd
+note: >-
+  Board C top, drafter p3t (step 3, 2026-11-27). U1 LP5907SNX-2.8 (TI DQN0004A X2SON-4, 1 x 1 mm, 0.65 mm pitch,
+  thermal pad 5). Defined in TI's land-pattern view (datasheet p.50: pin 1 top-left, 2 bottom-left, 3 bottom-right,
+  4 top-right, lands long in x, chamfered at the corner facing the diamond); on the board it sits at rot 90 (pin 1
+  bottom-left). Measured fresh on F.Cu, fixed threshold 135 (the lands are stained: copper 165-205 / laminate ~70,
+  Otsu cuts break inside them; 118 reads each edge ~0.1 further out). Board-frame numbers (y = this footprint's x):
+  columns x 1184.6-1197.2 (pins 1 / 4, 12.0-13.0 wide) and 1211.2-1222.7 (pins 2 / 3, 11.1-11.7) -> centres 1190.95
+  / 1217.0 = rows +-13.03 here (26.05 = 0.66 mm; whole mil 26 within 0.05), land width 12.0 (mean of 4). Inner ends
+  (towards the diamond): top lands y 340.56-340.76, bottom lands 359.86-360.12 -> +-9.67 from the centre (350.32).
+  Chamfer at the inner corner: at 2.6 / 4.6 mil from the inner end the inner side is cut by ~3.2 / ~1.4 -> 45-deg
+  chamfer, legs ~6.0. OUTER ENDS NOT VISIBLE (doubtful): every land runs on at full width into copper (top lands into
+  a bar y 317.4-327.5 that ties pins 3 + 4, i.e. EN to IN, and on as two traces; bottom lands into the rings of
+  two vias at y 384.4, ring top 376.2). Length 16.2 = from the inner end to the via rings' edge, the only physical
+  bound (the F.Mask opening, one rectangle y ~316-380 x ~1183-1227 round the whole part, is not land evidence).
+  Diamond (pad 5): cuts at 135 deg give the NE-SW width 22.42 / 22.36 -> square side 22.4, centre on the lands'
+  x-y line within 0.12; its SE corner runs into pin 2 (GND: TI's thermal pad to GND) so the NW-SE size is not
+  free: the NW edge alone puts its centre 0.5 SE of the lands' centre (or it is 21.3 that way): drawn centred, 22.4
+  (noise-level choice). TI's example land (sense check only): 0.36 x 0.21, inner ends 0.25 from the centre (=9.8:
+  matches), diamond 0.48: the original's lands are wider and its diamond larger. Pin numbers: TI DQN pinout (p.3
+  Fig 4-2 / Table 4-2): 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad.
+pads:
+  - {num: 1, shape: chamfrect, at: [-17.77, -13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [br]}
+  - {num: 2, shape: chamfrect, at: [-17.77, 13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [tr]}
+  - {num: 3, shape: chamfrect, at: [17.77, 13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [tl]}
+  - {num: 4, shape: chamfrect, at: [17.77, -13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [bl]}
+  - {num: 5, shape: rect, at: [0, 0], size: [22.4, 22.4], rot: 45, note: "thermal pad (diamond)"}

@@ -1,0 +1,7 @@
+name: SMD0603_P63_BE
+type: smd
+description: "0603 two-terminal land (ferrite beads L1, L4), pitch 62.9, lands 34.8 x 30.9"
+note: "Drafter p3e (step 3, 2026-11-27). TDK MPZ1608Y101BTA00 (1.6 x 0.8 mm bead; no datasheet in datasheets/, no polarity). B.Cu, measure.py edges at chosen rows / columns (Otsu): L1 lands x 1129.2-1164.0 / 1192.0-1227.0, y 131.5-162.2 / 131.2-162.2; L4 x 1121.6-1156.1 / 1184.3-1219.3, y 327.4-358.2 / 327.3-358.35 (L1's left land, L4's left land: pour / trace on part of one side, edges read where free). Land length 34.6 / 35.0 / 34.5 / 35.0 -> 34.8; width 30.7 / 31.0 / 30.8 / 31.05 -> 30.9; gap 28.0 / 28.2; pitch 62.9 / 62.95 -> 62.9. Whole mils / round mm: pitch 63 = 1.6 mm within noise; lands 35 x 31 within noise. Corners drawn square. A vertical pour strip (x 1171-1186 at L1, 1177-1184 at L4) runs between the lands under the body (not part of the land)."
+pads:
+  - {num: 1, shape: rect, at: [-31.45, 0], size: [34.8, 30.9]}
+  - {num: 2, shape: rect, at: [31.45, 0], size: [34.8, 30.9]}

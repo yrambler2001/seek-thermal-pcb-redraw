@@ -1,0 +1,24 @@
+name: FPC_59453_5P_P0.5
+type: smd
+note: >-
+  Board C top, drafter p3t (step 3, 2026-11-27). J2 Amphenol FCI 59453-051110ECHLF, 0.5 mm FPC connector, 5
+  contacts + 2 fixing tabs. Defined as the drawing's component-side view (sheet 5: contacts in a row above, tabs
+  below and outside; No.1 contact at the left), which is the board's top view: rot 0. Origin = the centre of the
+  lands' bounding box (board 944.63, 226.39). Measured fresh on F.Cu, Otsu (~150). Contacts: centres from 6
+  horizontal cuts each (y 190-215): x 904.97 / 925.03 / 944.93 / 963.90 / 983.81 (spacings 20.06 / 19.90 / 18.97 /
+  19.91) -> relative 0 / 20.06 / 39.96 / 58.93 / 78.84 = the 1-mil-rounded 0.5 mm grid 0 / 20 / 40 / 59 / 79 within
+  0.16 (WHOLE MILS, as step 1 found); width 10.93-12.20, mean 11.53 (0.3 mm = 11.8). Top ends y 184.19-184.51 on 15
+  cuts -> 184.33; bottom ends: where contacts 2-4 meet their trace flares, y 220.6-221.0 (contacts 1 / 5 run on at full
+  width as necks to vias) -> 220.8; length 36.47 (0.93 mm; the drawing's 1.4 mm land is longer: this one ends ~20
+  mil short at the far end, its near end sits where the drawing's does within 1.5). Fixing tabs (MP): left x
+  866.19-885.83, y 229.18-268.42; right x 1003.36-1023.06, y 229.09-268.49 (lm.py, 18-21 of 21 profiles per side)
+  -> 19.7 x 39.3, centres 876.01 / 1013.21 (137.2 apart; drawing C 4.0 - 0.52 = 3.48 mm = 137.0), y 248.80. Pad
+  names: contacts 1-5 (drawing: No.1 left); the tabs have no number in the drawing: MP (KiCad's / board A's name).
+pads:
+  - {num: 1, shape: rect, at: [-39.66, -23.83], size: [11.53, 36.47]}
+  - {num: 2, shape: rect, at: [-19.60, -23.83], size: [11.53, 36.47]}
+  - {num: 3, shape: rect, at: [0.31, -23.83], size: [11.53, 36.47]}
+  - {num: 4, shape: rect, at: [19.28, -23.83], size: [11.53, 36.47]}
+  - {num: 5, shape: rect, at: [39.19, -23.83], size: [11.53, 36.47]}
+  - {num: MP, shape: rect, at: [-68.62, 22.41], size: [19.7, 39.3], note: "fixing tab, left"}
+  - {num: MP, shape: rect, at: [68.58, 22.41], size: [19.7, 39.3], note: "fixing tab, right"}

@@ -195,6 +195,7 @@ def main():
                 pad_nets[n] = net
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
+                                   "dnp": bool(pt.get("dnp", False)),  # not fitted: KiCad's DNP flag, out of BOM / pos files
                                    "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
                                    # a part that differs from its land type gets its own library variant: its own
                                    # mask values (<fp>__<ref>) or its own 3D model (<fp>__<model>)

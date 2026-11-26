@@ -1,0 +1,12 @@
+name: TP_D19_BW
+type: smd
+note: >-
+  Board C bottom west, drafter p3w (step 3, 2026-11-27). Round test-point land d 19.0, pad 1: TP1-TP6 (TP6 = the
+  unlabeled land at (488.6, 316.6), doubtful: see parts/bottom_west.yaml). Measured on B.Cu (7BottomNoMask,
+  unregistered): measure.py circle on the free arcs (traces excluded with --a0/--a1) and radial edges: TP5 d 19.07
+  (trace to the right excluded), TP4 ~19.4 (traces right and below; arc fit 19.76 rms 2.2 px, radial edges r
+  9.53-10.05), TP3 18.48 (free: x 18.50 / y 18.46), TP2 19.10 (free), TP1 19.06 / 18.67 (a trace runs through it:
+  upper / lower arcs), TP6 18.79 (radial y 18.86) -> mean 19.0 (spread 18.5-19.4) = 19 mil within the noise
+  (0.48 mm, the same as the 0402 lands). Round on every land (no square test points here). Measured fresh on C.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 19.0}
