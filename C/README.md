@@ -92,13 +92,39 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
   corner (A / D convention).
 - Tools work unchanged for C (`view.py C ...`, `measure.py C ...`); U2's ball lands measure d 14.7 mil on B.Cu.
 
+### Step 2 results: outline and holes (2026-11-26)
+
+Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draft_r2c.md`), independent reviewer rv2c
+(`..._outline_review_rv2c.md`, with the orchestrator's decisions); `C/decisions/outline.yaml` (8 segments),
+`footprints/MH_PTH_61_97.yaml`, `footprints/MH_PTH_41_57.yaml`, `parts/holes.yaml`, `frame.yaml` (origin).
+
+- **Outline: 1371.84 x 472.01 mil (34.85 x 11.99 mm)**, measured values (user): straight top / right / bottom / left
+  edges parallel to the axes; top-left a tangent arc **R 117.1** (In2; the mean of the drafter's and the reviewer's
+  independent tangent fits 118.25 / 115.9); **bottom-left a tangent arc R 150.25 = the photos' cut** (user's choice;
+  no photo shows a clean board end there: chipped; it lies ~13 inside a mirrored top-left arc); **both right corners
+  R 5.9** (user's choice after the review's crop: one radius = the mean of the estimates 6.05 / 5.5 / 6.25, each +-3).
+- **Edge reference**: every photo ends in the pipeline's convex-hull cut-out; the real end shows only where background
+  shows: top / bottom on the mask photos + In2, left / right / corners on In2 (the only photo with background all
+  round). Right / top / bottom confirmed by the review within 0.1-0.4 mil. Left edge = In2's face (board end = the
+  start of the dark band, D's convention); the outer photos' wider dark rim at the left end only = shadow.
+- **Origin = the bounding-box top-left** (frame.yaml origin_px (365.787, 628.176); U2's top-left ball land at
+  ~(584.0, 57.2)).
+- **Holes**: H1-H3 plated 61.4 / pads 97.0, H4-H5 plated 41.0 / pads 56.8, pads on F.Cu / B.Cu only, no net
+  (inner layers: clearance rings / keyholes only), position = the F.Cu ring centre (the drills sit ~0.8 off: fab
+  drill registration). Not step 2: the two netted through-holes (~(508, 55), ~(467, 369), d ~41) and three round
+  lands without holes (fiducials?): step 3.
+- **For step 4a**: B.Cu rings sit ~(+0.3, -1.5) from the F.Cu rings while the drills agree; the bottom-side photos
+  read the bottom edge 0.5-3.5 lower; re-check the left / bottom edges with the per-layer fields.
+- **For step 8**: H5's pad is 2.4 mil from the bottom-left cut (DRC copper_edge_clearance, the only DRC item); copper
+  pours 4.6-7.0 from it (pull-back 18-20 elsewhere).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
-| 2. Outline and holes | method chosen (2026-11-26); research r2c done (`C/reviews/step2_research_r2c.md`); r2c drafting, then an independent reviewer |
-| 3. Parts | needs `parts C.txt` from the user |
+| 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
+| 3. Parts | `parts C.txt` received (2026-11-26); next: discuss the method with the user |
 | 4. Netlist | |
 | 5. Routing | |
 | 6. Zones | |
@@ -108,7 +134,8 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
 
 ## Next steps
 
-**Resume here (2026-11-26): board C step 1 done** (frame from U2 on B.Cu, 1-mil grid found). Next: step 2 (outline
-and holes): discuss the method with the user first (D's step-2 choices as the starting proposal: measure first,
-round grid only where the evidence supports it, origin = bounding-box top-left, drafter + independent reviewer).
-Step 3 waits for `parts C.txt`.
+**Resume here (2026-11-26): board C steps 1-2 done** (frame; outline + mounting holes reviewed). Next: step 3
+(parts): discuss the method with the user first (D's step 3 as the starting proposal: orchestrator inventory from
+`parts C.txt` + silk, drafters by side measuring every land type fresh, one independent reviewer per side).
+`parts C.txt` (uploads\, 2026-11-26): 27 C, U1-U6 (U3 = an unknown image sensor, 6.00 x 5.00 x 1.6 mm), X1, L1-L8 +
+L27, R1 / R3 (listed TWICE: 0k and 10k 4-resistor arrays; the silk also shows an R2), R4-R26, J2; C18 "N/A".

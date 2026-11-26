@@ -1,6 +1,10 @@
 # ORIGIN MOVED (orchestrator, 2026-11-26): the structured coordinates (pts / c / at) are in the FINAL frame (origin =
 # the bounding-box top-left); numbers inside the notes and comments are in the step-1 provisional frame: final =
 # provisional + (584.04, 57.23).
+# REVIEW rv2c (2026-11-26, C/reviews/step2_outline_review_rv2c.md): centres = the F.Cu ring centres within 0.2; pads 96.89 /
+# 56.73 (drawn 96.93 / 56.73); plated holes 60.2-62.2 (mean ~61.2) / 39.5-41.8 (mean ~40.6); no inner pads (In1 / In4
+# clearance rings d ~76.9, keyholes to the left edge at H4 / H5; In2 / In3 cleared); closed gaps on F.Cu / B.Cu = no net;
+# every B.Cu ring sits ~(+0.3, -1.5) from its F.Cu ring while the drills agree (front-to-back registration: step 4a).
 # Board C, step 2: the plated mounting holes H1-H5 (drafter r2c, 2026-11-26). Coordinates in the PROVISIONAL frame
 # (U2's top-left ball = (0, 0)); the orchestrator shifts them with the origin. Not here: H6 / H7 (plated holes with
 # copper on the inner layers and nets: parts, step 3) and the three round lands without holes at (-310, -15),

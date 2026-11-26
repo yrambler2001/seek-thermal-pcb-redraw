@@ -65,7 +65,7 @@ than F.Cu pads on all five holes (step 4a). Mask photos read H4 / H5 larger, 41.
 ## Orchestrator (2026-11-26)
 
 - Origin moved to the bounding-box top-left (frame.yaml origin_px (365.787, 628.176)); final outline 0 .. 1371.84 x
-  0 .. 472.01. Shared build `draw.py C --drc`: readback 0; DRC 1 = H5's pad 1.56 mm.. 0.061 mm (2.4 mil) from the
+  0 .. 472.01. Shared build `draw.py C --drc`: readback 0; DRC 1 = H5's pad 0.061 mm (2.4 mil) from the
   bottom-left arc (copper_edge_clearance: the photos' cut, user's choice; step 8).
 - Point 1 (width): the In2 photo's own x scale vs F.Cu is not known before step 4a (inner-layer holes are ground
   and do not fit cleanly; F.Cu vs B.Cu hole spans agree within -0.04 %). Kept on In2 for now; re-check with the
