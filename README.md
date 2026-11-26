@@ -246,6 +246,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   both grey; or photos in the board frame), hold left = the previous drawing on its own (v2) photo, hold right = the
   current drawing on the v3 photo; drag / wheel / double-click = fit, keys P / C / D. Both trees rendered at 4 px/mil
   into the same board frame, each by its own tools (frame / fields). Open the file from disk (~140 MB of images).
+  Comments: MIDDLE click (or "comment mode" + left click) = a pin with text; "Copy all comments (JSON)" gives
+  `[{board, layer, x, y, units: mil, view, text}]` to paste to Claude (kept in the browser). The page template is
+  `tools/compare_page.html`; `--page-only` rewrites index.html from `out/compare/data.json` without rendering.
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the

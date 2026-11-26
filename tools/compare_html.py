@@ -9,7 +9,10 @@ folder, and this project) are rendered into the same board frame (mil, the outli
   diff drawings: the drawings filled, prev red, curr cyan, both grey, over the dimmed current photo
   diff photos  : prev photo in red, curr photo in cyan (grey where they agree): how the photo content moved in the frame
 `out/compare/index.html` shows them like the photo-repair transfer page: the diff by default, hold LEFT = prev, hold
-RIGHT = curr (keys P / C), drag, wheel, double-click = fit. Open it from disk. Images are not for git (out/ is ignored).
+RIGHT = curr (keys P / C), drag, wheel, double-click = fit; MIDDLE click = a comment at that point (pins, a list,
+"Copy all comments (JSON)": board, layer, x / y in mil, view, text; kept in the browser's localStorage; "comment mode"
+for a touchpad: a left click adds one). The page is tools/compare_page.html. Open it from disk. Images are not for git.
+`--page-only` rewrites only index.html from out/compare/data.json (after a change to the page).
 Each tree is rendered by a subprocess that imports that tree's own tools (its fa.py reads its own frame / inputs)."""
 from __future__ import annotations
 
@@ -133,113 +136,7 @@ def compose(outdir: Path, tmp: Path, board: str, L: str):
     return {"w": int(pp.shape[1]), "h": int(pp.shape[0]), "differ_pct": round(100.0 * nb / max(1, nP, nC), 2)}
 
 
-PAGE = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drawing compare</title>
-<style>
-:root { --bg:#0e0f11; --panel:#17191c; --panel2:#1f2226; --line:#2b2f35; --fg:#e9e9e6; --muted:#9b9d98;
-  --prev:#ff5a5a; --curr:#3fe0ff; --acc:#ffd166; }
-* { box-sizing: border-box; } html, body { height: 100%; }
-body { margin:0; background:var(--bg); color:var(--fg); overflow:hidden; font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
-  display:grid; grid-template-rows:auto 1fr; }
-header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
-header h1 { font-size:14px; font-weight:650; margin:0 6px 0 0; }
-select { background:var(--panel2); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font:inherit; }
-.help { color:var(--muted); margin-left:auto; } .help b { color:var(--fg); font-weight:600; }
-.lg { color:var(--muted); } .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 3px 0 8px; vertical-align:-1px; }
-#view { position:relative; overflow:hidden; background:#000; cursor:crosshair; touch-action:none; }
-#stage { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
-#stage img { position:absolute; left:0; top:0; user-select:none; -webkit-user-drag:none; pointer-events:none; }
-#stage.px img { image-rendering:pixelated; }
-#badge { position:absolute; left:10px; top:10px; padding:4px 10px; border-radius:6px; font-weight:650; background:rgba(14,15,17,.85);
-  border:1px solid var(--line); pointer-events:none; color:var(--acc); }
-#badge.prev { color:var(--prev); } #badge.curr { color:var(--curr); }
-#status { position:absolute; left:10px; bottom:10px; padding:3px 8px; border-radius:6px; color:var(--muted); background:rgba(14,15,17,.8);
-  font-variant-numeric:tabular-nums; pointer-events:none; }
-#loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); background:rgba(0,0,0,.55); font-size:15px; pointer-events:none; }
-#loading[hidden] { display:none; }
-</style></head>
-<body>
-<header>
-  <h1>Drawing: before vs after the v3 reshape</h1>
-  <select id="layer" aria-label="Board and layer"></select>
-  <select id="diff" aria-label="Diff"><option value="d">diff: drawings</option><option value="p">diff: photos</option></select>
-  <span class="lg" id="legend"></span>
-  <span class="help"><b>hold left</b> = before (old drawing on old photo) · <b>hold right</b> = after (new drawing on v3 photo) · drag · wheel · dbl-click = fit · keys <b>P</b> / <b>C</b>, <b>D</b> = diff type, <b>0</b></span>
-</header>
-<main id="view">
-  <div id="stage">
-    <img id="img-d" alt="" decoding="async"><img id="img-p" alt="" decoding="async">
-    <img id="img-prev" alt="" decoding="async"><img id="img-curr" alt="" decoding="async">
-  </div>
-  <div id="badge">DIFF</div><div id="status"></div><div id="loading">loading layer…</div>
-</main>
-<script>
-const DATA = __DATA__;
-const $ = id => document.getElementById(id);
-const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('status'), loading = $('loading');
-const img = { d: $('img-d'), p: $('img-p'), prev: $('img-prev'), curr: $('img-curr') };
-let L = null, s = 1, tx = 0, ty = 0, mode = 'diff', drag = null, keyMode = null;
-const LEG = { d: '<span class="sw" style="background:#ff2828"></span>before only<span class="sw" style="background:#00e6ff"></span>after only<span class="sw" style="background:#cdcdcd"></span>both',
-              p: '<span class="sw" style="background:#ff4040"></span>before photo<span class="sw" style="background:#00ffff"></span>v3 photo<span class="sw" style="background:#bbb"></span>agree' };
-function apply() {
-  stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; stage.classList.toggle('px', s >= 2);
-  statusEl.textContent = `${L ? L.name : ''} · zoom ${(s * 100).toFixed(s < 0.1 ? 1 : 0)}%` + (statusEl.dataset.xy || '');
-}
-function fitScale() { const r = view.getBoundingClientRect(); return Math.min(r.width / L.w, r.height / L.h) * 0.98; }
-function fit() { const r = view.getBoundingClientRect(); s = fitScale(); tx = (r.width - L.w * s) / 2; ty = (r.height - L.h * s) / 2; apply(); }
-function zoomAt(mx, my, ns) { ns = Math.max(fitScale() * 0.5, Math.min(12, ns)); tx = mx - (mx - tx) * ns / s; ty = my - (my - ty) * ns / s; s = ns; apply(); }
-function setMode(m) {
-  mode = m; const dt = $('diff').value;
-  img.d.style.opacity = m === 'diff' && dt === 'd' ? 1 : 0.004;
-  img.p.style.opacity = m === 'diff' && dt === 'p' ? 1 : 0.004;
-  img.prev.style.opacity = m === 'prev' ? 1 : 0.004;
-  img.curr.style.opacity = m === 'curr' ? 1 : 0.004;
-  badge.className = m === 'diff' ? '' : m;
-  badge.textContent = m === 'prev' ? 'BEFORE: old drawing on the old (v2) photo' : m === 'curr' ? 'AFTER: reshaped drawing on the v3 photo'
-    : (dt === 'd' ? 'DIFF: drawings (red before, cyan after)' : 'DIFF: photos in the board frame (red before, cyan v3)');
-  $('legend').innerHTML = LEG[dt];
-}
-function modeFromButtons(b) { return keyMode || ((b & 1) ? 'prev' : (b & 2) ? 'curr' : 'diff'); }
-async function loadLayer(i) {
-  const keep = L && L.w === DATA[i].w && L.h === DATA[i].h; L = DATA[i]; loading.hidden = false;
-  img.d.src = L.diffd; img.p.src = L.diffp; img.prev.src = L.prev; img.curr.src = L.curr;
-  for (const k in img) { img[k].width = L.w; img[k].height = L.h; }
-  if (!keep) fit(); else apply(); setMode('diff');
-  try { await Promise.all(Object.values(img).map(x => x.decode())); }
-  catch (e) { loading.textContent = 'could not load the layer images (open this page from disk, next to its images)'; return; }
-  loading.hidden = true; try { localStorage.setItem('cmp-layer', L.name); } catch (e) {}
-}
-view.addEventListener('contextmenu', e => e.preventDefault());
-view.addEventListener('pointerdown', e => { view.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, tx, ty }; setMode(modeFromButtons(e.buttons)); e.preventDefault(); });
-view.addEventListener('pointermove', e => {
-  const r = view.getBoundingClientRect(); const lx = (e.clientX - r.left - tx) / s, ly = (e.clientY - r.top - ty) / s;
-  statusEl.dataset.xy = (L && lx >= 0 && ly >= 0 && lx < L.w && ly < L.h) ? ` · x ${(lx / L.res + L.x0).toFixed(1)}, y ${(ly / L.res + L.y0).toFixed(1)} mil` : '';
-  if (drag && e.buttons) { tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y; }
-  if (drag) { const m = modeFromButtons(e.buttons); if (m !== mode) setMode(m); } apply();
-});
-const release = e => { if (!e.buttons) { drag = null; setMode(modeFromButtons(0)); } else setMode(modeFromButtons(e.buttons)); };
-view.addEventListener('pointerup', release); view.addEventListener('pointercancel', release);
-view.addEventListener('lostpointercapture', () => { drag = null; setMode(modeFromButtons(0)); });
-view.addEventListener('wheel', e => { e.preventDefault(); const r = view.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, s * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
-view.addEventListener('dblclick', fit);
-window.addEventListener('keydown', e => {
-  if (e.target.tagName === 'SELECT') return; const k = e.key.toLowerCase();
-  if (k === 'p' || k === 'c') { keyMode = k === 'p' ? 'prev' : 'curr'; setMode(keyMode); }
-  else if (k === 'd') { $('diff').value = $('diff').value === 'd' ? 'p' : 'd'; setMode(mode); }
-  else if (k === '0') fit();
-  else if (k === '+' || k === '=' || k === '-') { const r = view.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, s * (k === '-' ? 0.8 : 1.25)); }
-});
-window.addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'p' || k === 'c') { keyMode = null; setMode('diff'); } });
-window.addEventListener('blur', () => { keyMode = null; drag = null; setMode('diff'); });
-window.addEventListener('resize', () => L && fit());
-$('diff').onchange = () => setMode(mode);
-$('layer').onchange = e => loadLayer(+e.target.value);
-DATA.forEach((l, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${l.name} (drawings differ on ${l.differ_pct}% of the drawn area)`; $('layer').appendChild(o); });
-let start = 0; try { const k = localStorage.getItem('cmp-layer'); const i = DATA.findIndex(l => l.name === k); if (i >= 0) start = i; } catch (e) {}
-$('layer').value = start; loadLayer(start);
-</script></body></html>
-"""
+PAGE = (HERE.parent / "compare_page.html").read_text(encoding="utf-8")  # the page template (__DATA__)
 
 
 def main():
@@ -248,6 +145,7 @@ def main():
     ap.add_argument("--out", default=str(HERE.parents[1] / "out" / "compare"))
     ap.add_argument("--res", type=float, default=4.0)
     ap.add_argument("--boards", nargs="+", default=["A", "D"])
+    ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json (no rendering)")
     ap.add_argument("--render", nargs=8, metavar=("ROOT", "BOARD", "X0", "Y0", "X1", "Y1", "OUTDIR", "TAG"),
                     help=argparse.SUPPRESS)
     a = ap.parse_args()
@@ -256,8 +154,13 @@ def main():
         render_tree(Path(root), board, (float(x0), float(y0), float(x1), float(y1)), a.res, Path(outdir), tag)
         return
     proj = HERE.parents[1]
-    prev = Path(a.prev).resolve()
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
+    if a.page_only:
+        data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+        (out / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+        print(f"written {out / 'index.html'} (page only)")
+        return
+    prev = Path(a.prev).resolve()
     tmp = out / "_tmp"; tmp.mkdir(exist_ok=True)
     data = []
     for B in a.boards:
@@ -276,6 +179,7 @@ def main():
                          **{k: f"{B}_{L}_{k}.jpg" for k in ("diffd", "diffp", "prev", "curr")}})
             print(f"{n}: composed (drawings differ on {info['differ_pct']} % of the drawn area)", flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
+    (out / "data.json").write_text(json.dumps(data, indent=0), encoding="utf-8")
     (out / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(data)), encoding="utf-8")
     print(f"written {out / 'index.html'}")
 

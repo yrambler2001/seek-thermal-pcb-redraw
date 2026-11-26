@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing compare</title>
+<style>
+:root { --bg:#0e0f11; --panel:#17191c; --panel2:#1f2226; --line:#2b2f35; --fg:#e9e9e6; --muted:#9b9d98;
+  --prev:#ff5a5a; --curr:#3fe0ff; --acc:#ffd166; --pin:#e8458b; }
+* { box-sizing: border-box; } html, body { height: 100%; }
+body { margin:0; background:var(--bg); color:var(--fg); overflow:hidden; font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:grid; grid-template-rows:auto 1fr; grid-template-columns:1fr 300px; }
+header { grid-column:1 / 3; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+header h1 { font-size:14px; font-weight:650; margin:0 6px 0 0; }
+select, button { background:var(--panel2); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; font:inherit; }
+button { cursor:pointer; } button:hover { border-color:#4a515a; }
+button.on { background:var(--acc); color:#111; border-color:var(--acc); } button.primary { border-color:var(--pin); }
+label { display:inline-flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; }
+.help { color:var(--muted); } .help b { color:var(--fg); font-weight:600; }
+.lg { color:var(--muted); } .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 3px 0 8px; vertical-align:-1px; }
+#view { position:relative; overflow:hidden; background:#000; cursor:crosshair; touch-action:none; }
+#stage { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+#stage img { position:absolute; left:0; top:0; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+#stage.px img { image-rendering:pixelated; }
+#badge { position:absolute; left:10px; top:10px; padding:4px 10px; border-radius:6px; font-weight:650; background:rgba(14,15,17,.85);
+  border:1px solid var(--line); pointer-events:none; color:var(--acc); }
+#badge.prev { color:var(--prev); } #badge.curr { color:var(--curr); }
+#status { position:absolute; left:10px; bottom:10px; padding:3px 8px; border-radius:6px; color:var(--muted); background:rgba(14,15,17,.8);
+  font-variant-numeric:tabular-nums; pointer-events:none; }
+#loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); background:rgba(0,0,0,.55); font-size:15px; pointer-events:none; }
+#loading[hidden] { display:none; }
+#pins { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.pin { position:absolute; transform:translate(-50%, -50%); min-width:22px; height:22px; padding:0 5px; border-radius:11px; background:var(--pin);
+  color:#fff; font:700 11px/22px system-ui; text-align:center; box-shadow:0 0 0 2px #fff, 0 1px 4px #000; pointer-events:auto; cursor:pointer; }
+.pin.empty { background:#888; } .pin.on { box-shadow:0 0 0 3px var(--acc), 0 1px 4px #000; }
+#editor { position:absolute; width:300px; background:var(--panel); border:1px solid #4a515a; border-radius:8px; padding:8px; display:grid; gap:6px;
+  box-shadow:0 6px 24px rgba(0,0,0,.6); z-index:3; }
+#editor[hidden] { display:none; }
+#editor .hd { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px; }
+#editor textarea { width:100%; min-height:70px; resize:vertical; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px; font:inherit; }
+#editor .row2 { display:flex; gap:6px; justify-content:flex-end; }
+aside { background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+aside .sec { padding:10px 12px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
+aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin:0; font-weight:650; }
+#clist { overflow:auto; min-height:0; flex:1; }
+.crow { display:grid; grid-template-columns:auto 1fr; gap:2px 8px; padding:6px 12px; cursor:pointer; border-bottom:1px solid var(--line); }
+.crow:hover { background:var(--panel2); }
+.crow .n { grid-row:1 / 3; background:var(--pin); color:#fff; border-radius:11px; min-width:22px; height:22px; font:700 11px/22px system-ui; text-align:center; padding:0 5px; }
+.crow .tx { white-space:pre-wrap; } .crow .tx.empty { color:var(--muted); font-style:italic; }
+.crow .meta { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+#toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#222; color:#fff; padding:8px 14px; border-radius:8px;
+  border:1px solid #444; opacity:0; transition:opacity .2s; pointer-events:none; z-index:9; }
+@media (max-width: 800px) { body { grid-template-columns:1fr; grid-template-rows:auto 1fr 34vh; } aside { border-left:0; border-top:1px solid var(--line); } }
+</style></head>
+<body>
+<header>
+  <h1>Drawing: before vs after the v3 reshape</h1>
+  <select id="layer" aria-label="Board and layer"></select>
+  <select id="diff" aria-label="Diff"><option value="d">diff: drawings</option><option value="p">diff: photos</option></select>
+  <span class="lg" id="legend"></span>
+  <button id="cmode" title="for a touchpad: a left click (without dragging) adds a comment">comment mode</button>
+  <button id="copy" class="primary">Copy all comments (JSON)</button>
+  <button id="clear">Clear comments</button>
+  <label><input type="checkbox" id="chk-pins" checked> pins</label>
+  <span class="help"><b>middle click</b> = comment here · <b>hold left</b> = before (old drawing, old photo) · <b>hold right</b> = after (new drawing, v3 photo) · drag · wheel · dbl-click / <b>0</b> = fit · keys <b>P</b> / <b>C</b>, <b>D</b> = diff type</span>
+</header>
+<main id="view">
+  <div id="stage">
+    <img id="img-d" alt="" decoding="async"><img id="img-p" alt="" decoding="async">
+    <img id="img-prev" alt="" decoding="async"><img id="img-curr" alt="" decoding="async">
+  </div>
+  <div id="pins"></div>
+  <div id="editor" hidden>
+    <div class="hd"><span id="ed-title"></span><span id="ed-xy"></span></div>
+    <textarea id="ed-text" placeholder="your comment (Enter = done, Shift+Enter = new line, Esc = close)"></textarea>
+    <div class="row2"><button id="ed-del">delete</button><button id="ed-ok" class="on">done</button></div>
+  </div>
+  <div id="badge">DIFF</div><div id="status"></div><div id="loading">loading layer…</div>
+</main>
+<aside>
+  <div class="sec"><h3 id="chead">Your comments</h3><div class="help" id="ccount"></div></div>
+  <div id="clist"></div>
+</aside>
+<div id="toast"></div>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('status'), loading = $('loading');
+const pinsEl = $('pins'), editor = $('editor');
+const img = { d: $('img-d'), p: $('img-p'), prev: $('img-prev'), curr: $('img-curr') };
+let L = null, s = 1, tx = 0, ty = 0, mode = 'diff', drag = null, keyMode = null, cmode = false, editing = null;
+const KEY = 'cmp-comments';
+let comments = []; try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { comments = []; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(comments)); } catch (e) {} }
+const LEG = { d: '<span class="sw" style="background:#ff2828"></span>before only<span class="sw" style="background:#00e6ff"></span>after only<span class="sw" style="background:#cdcdcd"></span>both',
+              p: '<span class="sw" style="background:#ff4040"></span>before photo<span class="sw" style="background:#00ffff"></span>v3 photo<span class="sw" style="background:#bbb"></span>agree' };
+function apply() {
+  stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; stage.classList.toggle('px', s >= 2);
+  statusEl.textContent = `${L ? L.name : ''} · zoom ${(s * 100).toFixed(s < 0.1 ? 1 : 0)}%` + (statusEl.dataset.xy || '');
+  drawPins();
+}
+function fitScale() { const r = view.getBoundingClientRect(); return Math.min(r.width / L.w, r.height / L.h) * 0.98; }
+function fit() { const r = view.getBoundingClientRect(); s = fitScale(); tx = (r.width - L.w * s) / 2; ty = (r.height - L.h * s) / 2; apply(); }
+function zoomAt(mx, my, ns) { ns = Math.max(fitScale() * 0.5, Math.min(12, ns)); tx = mx - (mx - tx) * ns / s; ty = my - (my - ty) * ns / s; s = ns; apply(); }
+function viewName() { return mode === 'prev' ? 'before' : mode === 'curr' ? 'after' : ($('diff').value === 'd' ? 'diff drawings' : 'diff photos'); }
+function setMode(m) {
+  mode = m; const dt = $('diff').value;
+  img.d.style.opacity = m === 'diff' && dt === 'd' ? 1 : 0.004;
+  img.p.style.opacity = m === 'diff' && dt === 'p' ? 1 : 0.004;
+  img.prev.style.opacity = m === 'prev' ? 1 : 0.004;
+  img.curr.style.opacity = m === 'curr' ? 1 : 0.004;
+  badge.className = m === 'diff' ? '' : m;
+  badge.textContent = m === 'prev' ? 'BEFORE: old drawing on the old (v2) photo' : m === 'curr' ? 'AFTER: reshaped drawing on the v3 photo'
+    : (dt === 'd' ? 'DIFF: drawings (red before, cyan after)' : 'DIFF: photos in the board frame (red before, cyan v3)');
+  $('legend').innerHTML = LEG[dt];
+}
+function modeFromButtons(b) { return keyMode || ((b & 1) ? 'prev' : (b & 2) ? 'curr' : 'diff'); }
+async function loadLayer(i, then) {
+  const keep = L && L.w === DATA[i].w && L.h === DATA[i].h; L = DATA[i]; loading.hidden = false; loading.textContent = 'loading layer…';
+  img.d.src = L.diffd; img.p.src = L.diffp; img.prev.src = L.prev; img.curr.src = L.curr;
+  for (const k in img) { img[k].width = L.w; img[k].height = L.h; }
+  if (!keep) fit(); else apply(); setMode('diff'); renderComments();
+  if (then) then();
+  try { await Promise.all(Object.values(img).map(x => x.decode())); }
+  catch (e) { loading.textContent = 'could not load the layer images (open this page from disk, next to its images)'; return; }
+  loading.hidden = true; try { localStorage.setItem('cmp-layer', L.name); } catch (e) {}
+}
+// ---- comments ----
+function layerXY(e) { const r = view.getBoundingClientRect(); return [(e.clientX - r.left - tx) / s, (e.clientY - r.top - ty) / s]; }
+const nameOf = c => `${c.board} ${c.layer}`;
+const cpx = c => [(c.x - L.x0) * L.res, (c.y - L.y0) * L.res];
+function addComment(e) {
+  const [lx, ly] = layerXY(e);
+  if (!L || lx < 0 || ly < 0 || lx >= L.w || ly >= L.h) return;
+  const [board, layer] = L.name.split(' ');
+  const c = { board, layer, x: +(lx / L.res + L.x0).toFixed(1), y: +(ly / L.res + L.y0).toFixed(1), view: viewName(), text: '' };
+  comments.push(c); save(); renderComments(); openEditor(c);
+}
+function drawPins() {
+  pinsEl.textContent = '';
+  if (!L || !$('chk-pins').checked) return;
+  const r = view.getBoundingClientRect();
+  comments.forEach((c, k) => {
+    if (nameOf(c) !== L.name) return;
+    const [ix, iy] = cpx(c), px = tx + ix * s, py = ty + iy * s;
+    if (px < -30 || py < -30 || px > r.width + 30 || py > r.height + 30) return;
+    const p = document.createElement('div'); p.className = 'pin' + (c.text ? '' : ' empty') + (editing === c ? ' on' : '');
+    p.textContent = k + 1; p.title = c.text || '(no text yet)';
+    p.style.left = px + 'px'; p.style.top = py + 'px';
+    p.addEventListener('pointerdown', e => e.stopPropagation());
+    p.addEventListener('click', e => { e.stopPropagation(); openEditor(c); });
+    pinsEl.appendChild(p);
+  });
+  if (editing) placeEditor();
+}
+function openEditor(c) {
+  editing = c; editor.hidden = false;
+  $('ed-title').textContent = `comment ${comments.indexOf(c) + 1}`;
+  $('ed-xy').textContent = `${nameOf(c)} · x ${c.x}, y ${c.y} mil · ${c.view}`;
+  $('ed-text').value = c.text; drawPins(); placeEditor(); renderComments();
+  setTimeout(() => $('ed-text').focus(), 0);
+}
+function placeEditor() {
+  if (!editing || !L || nameOf(editing) !== L.name) { editor.hidden = true; return; }
+  editor.hidden = false;
+  const r = view.getBoundingClientRect(), [ix, iy] = cpx(editing), px = tx + ix * s, py = ty + iy * s;
+  const w = 300, h = editor.offsetHeight || 150;
+  let left = px + 18, top = py + 18;
+  if (left + w > r.width - 8) left = px - w - 18;
+  if (top + h > r.height - 8) top = py - h - 18;
+  editor.style.left = Math.max(8, left) + 'px'; editor.style.top = Math.max(8, top) + 'px';
+}
+function closeEditor() {
+  if (!editing) return;
+  const c = editing; editing = null; editor.hidden = true;
+  if (!c.text.trim()) { const i = comments.indexOf(c); if (i >= 0) comments.splice(i, 1); save(); }
+  drawPins(); renderComments();
+}
+$('ed-text').addEventListener('input', e => { if (editing) { editing.text = e.target.value; save(); drawPins(); renderComments(); } });
+$('ed-text').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); closeEditor(); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeEditor(); }
+  e.stopPropagation();
+});
+$('ed-ok').onclick = closeEditor;
+$('ed-del').onclick = () => { const c = editing; if (!c) return; c.text = ''; closeEditor(); };
+for (const ev of ['pointerdown', 'wheel', 'dblclick', 'contextmenu']) editor.addEventListener(ev, e => e.stopPropagation());
+function renderComments() {
+  const el = $('clist'); el.textContent = '';
+  const n = comments.filter(c => c.text.trim()).length;
+  $('ccount').textContent = `${n} comment(s) · kept in this browser`;
+  $('chead').textContent = `Your comments (${n}, all layers)`;
+  comments.forEach((c, k) => {
+    const d = document.createElement('div'); d.className = 'crow';
+    d.innerHTML = `<span class="n">${k + 1}</span><span class="tx${c.text ? '' : ' empty'}"></span><span class="meta"></span>`;
+    d.querySelector('.tx').textContent = c.text || '(no text yet)';
+    d.querySelector('.meta').textContent = `${nameOf(c)} · ${c.x}, ${c.y} mil · ${c.view}`;
+    d.onclick = () => goComment(c);
+    el.appendChild(d);
+  });
+  if (!comments.length) el.innerHTML = '<div class="help" style="padding:10px 12px">none yet: middle click on the image (or comment mode + left click)</div>';
+}
+function goComment(c) {
+  const i = DATA.findIndex(l => l.name === nameOf(c));
+  const go = () => { const r = view.getBoundingClientRect(), [ix, iy] = cpx(c); s = Math.max(s, 3);
+    tx = r.width / 2 - ix * s; ty = r.height / 2 - iy * s; apply(); openEditor(c); };
+  if (L && L.name === nameOf(c)) go(); else if (i >= 0) { $('layer').value = i; loadLayer(i, go); }
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, 1800); }
+function legacyCopy(t) {
+  const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); return ok; }
+function showBox(t) {
+  let d = $('jsonbox');
+  if (!d) { d = document.createElement('div'); d.id = 'jsonbox';
+    d.style.cssText = 'position:fixed;inset:10% 15%;background:#17191c;border:1px solid #555;border-radius:8px;padding:10px;z-index:9;display:flex;flex-direction:column;gap:6px';
+    d.innerHTML = '<b>Copy this (Ctrl+C), then paste it to Claude</b><textarea style="flex:1;font:12px monospace;background:#0e0f11;color:#e9e9e6"></textarea><button>close</button>';
+    d.querySelector('button').onclick = () => d.remove(); document.body.appendChild(d); }
+  const ta = d.querySelector('textarea'); ta.value = t; ta.focus(); ta.select(); }
+$('copy').onclick = () => {
+  closeEditor();
+  const out = comments.filter(c => c.text.trim()).map(c => ({ board: c.board, layer: c.layer, x: c.x, y: c.y, units: 'mil', view: c.view, text: c.text }));
+  const t = JSON.stringify(out, null, 1);
+  const done = () => toast('Copied ' + out.length + ' comment(s)');
+  const fallback = () => { if (legacyCopy(t)) done(); else showBox(t); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+};
+$('clear').onclick = () => { if (confirm('Delete all comments on this page (all layers)?')) { editing = null; editor.hidden = true; comments = []; save(); drawPins(); renderComments(); } };
+$('cmode').onclick = () => { cmode = !cmode; $('cmode').classList.toggle('on', cmode); };
+$('chk-pins').onchange = drawPins;
+// ---- mouse / keys ----
+view.addEventListener('contextmenu', e => e.preventDefault());
+view.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+view.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault(); });
+view.addEventListener('pointerdown', e => {
+  if (e.button === 1) { e.preventDefault(); addComment(e); return; }
+  view.setPointerCapture(e.pointerId);
+  drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false, button: e.button };
+  setMode(cmode && e.button === 0 ? 'diff' : modeFromButtons(e.buttons & 3)); e.preventDefault();
+});
+view.addEventListener('pointermove', e => {
+  const r = view.getBoundingClientRect(); const lx = (e.clientX - r.left - tx) / s, ly = (e.clientY - r.top - ty) / s;
+  statusEl.dataset.xy = (L && lx >= 0 && ly >= 0 && lx < L.w && ly < L.h) ? ` · x ${(lx / L.res + L.x0).toFixed(1)}, y ${(ly / L.res + L.y0).toFixed(1)} mil` : '';
+  if (drag && (e.buttons & 3)) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.moved = true;
+    tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y;
+  }
+  if (drag && !(cmode && drag.button === 0)) { const m = modeFromButtons(e.buttons & 3); if (m !== mode) setMode(m); }
+  apply();
+});
+const release = e => {
+  if (drag && cmode && drag.button === 0 && !drag.moved && e.type === 'pointerup') { drag = null; setMode(modeFromButtons(0)); addComment(e); return; }
+  if (!(e.buttons & 3)) { drag = null; setMode(modeFromButtons(0)); } else setMode(modeFromButtons(e.buttons & 3));
+};
+view.addEventListener('pointerup', release); view.addEventListener('pointercancel', release);
+view.addEventListener('lostpointercapture', () => { drag = null; setMode(modeFromButtons(0)); });
+view.addEventListener('wheel', e => { e.preventDefault(); const r = view.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, s * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+view.addEventListener('dblclick', () => { if (!cmode) fit(); });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return; const k = e.key.toLowerCase();
+  if (k === 'p' || k === 'c') { keyMode = k === 'p' ? 'prev' : 'curr'; setMode(keyMode); }
+  else if (k === 'd') { $('diff').value = $('diff').value === 'd' ? 'p' : 'd'; setMode(mode); }
+  else if (k === '0') fit();
+  else if (k === '+' || k === '=' || k === '-') { const r = view.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, s * (k === '-' ? 0.8 : 1.25)); }
+});
+window.addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'p' || k === 'c') { keyMode = null; setMode('diff'); } });
+window.addEventListener('blur', () => { keyMode = null; drag = null; setMode('diff'); });
+window.addEventListener('resize', () => L && fit());
+$('diff').onchange = () => setMode(mode);
+$('layer').onchange = e => loadLayer(+e.target.value);
+DATA.forEach((l, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${l.name} (drawings differ on ${l.differ_pct}% of the drawn area)`; $('layer').appendChild(o); });
+let start = 0; try { const k = localStorage.getItem('cmp-layer'); const i = DATA.findIndex(l => l.name === k); if (i >= 0) start = i; } catch (e) {}
+$('layer').value = start; loadLayer(start); renderComments();
+</script></body></html>
