@@ -49,8 +49,17 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
     axes (photo tilts differ in sign = distortion); bottom edge from the top-side photos, re-checked after step 4a;
     H1-H5 = plated mounting holes (outer rings only, no net) as parts; H6 / H7 (netted THT holes) and the three
     fiducial-like lands in step 3.
-- Open question for the user: **board C's thickness** (not readable from the layer photos; `board.yaml` has a
-  provisional 1.0 mm for the build only).
+- **Board C is 1.6 mm thick** (user, 2026-11-26).
+- The user's red-note photos (2026-11-26): `uploads\C_3Top2_top copy.jpg` (F.Notes) and `uploads\C_4Bottom2_bottom
+  copy.jpg` (B.Notes, as seen from the bottom -> mirrored): designators + pin-1 dots (U1, U4, U5, U6, X1, J1, J2);
+  both sit exactly on their originals (0.00 px), so they borrow 3Top2's / 4Bottom2's registration.
+- Step 3 (parts), user's choices 2026-11-26/27: **R2 = the 0 Ohm 4-resistor array, R3 = the 10 kOhm one** (the user
+  corrected `parts C.txt`); **3 drafters** (top p3t; bottom west p3w = left of U2 in top view; bottom east p3e = U2
+  and right of it), then one independent reviewer per area; **U3's lands numbered 1..23 from the top of the row in top
+  view** by the user's pin list in `parts C.txt` (1 GND, 2 VCC, 3-4 UNK, 5-12 DATA7..0, 13 ARESET_N, 14 FRAME_P,
+  15 RW_P, 16 PCLK_P, 17 MCLK_P, 18 GND, 19 VCC, 20 GND, 21 VCC, 22-23 UNK; the user is not sure which end is pin 1);
+  **C18 "N/A" = lands drawn, marked DNP**. Orchestrator: the two netted through-holes TH1 / TH2 and the fiducial-like
+  lands FID1.. go to the top drafter; J1 (bottom, in the notes, not in the list) to the east drafter.
 - Same method as A and D otherwise: the agent works as orchestrator (drafters and independent reviewers for the
   image-heavy work), net names = A's / D's where the signal is the same (same chip pin / function), new names
   otherwise.
@@ -124,7 +133,7 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
-| 3. Parts | `parts C.txt` received (2026-11-26); next: discuss the method with the user |
+| 3. Parts | method chosen (2026-11-27); drafters p3t / p3w / p3e running (brief: scratchpad `briefs/C_p3_common.md` + area lists), then one reviewer per area |
 | 4. Netlist | |
 | 5. Routing | |
 | 6. Zones | |
