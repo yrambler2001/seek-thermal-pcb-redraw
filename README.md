@@ -5,7 +5,8 @@ silkscreen, footprints; KiCad project + Gerber and drill files), redrawn from th
 **Board A is complete** (steps 1-9). **Board D** follows with the same method and tools (started 2026-11-23): its
 inputs, user decisions, measurements, status and next steps are in **`D/README.md`**; this file keeps the
 principle, conventions, decision-file fields and tools (shared by both boards) and board A's own record. Every
-tool takes the board as its first argument (`draw.py D`, `view.py D ...`).
+tool takes the board as its first argument (`draw.py D`, `view.py D ...`). **Board C** (started 2026-11-26, same
+method; the user's order: C, then B, then the schematic): **`C/README.md`**.
 
 ## The principle (the user's, non-negotiable)
 
@@ -1062,7 +1063,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`.
+Board A below; board D: `D/README.md`; board C: `C/README.md` (step 1 done 2026-11-26).
 
 | Step | State |
 |---|---|

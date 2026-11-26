@@ -1,0 +1,16 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the v3 set for board C, pre-aligned to C_1Top).
+# board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 320.645
+rotation_deg: -0.0095
+origin_px: [5122.51, 1093.49]
+note: >-
+  Step 1 (orchestrator, 2026-11-26): U2's 10 x 10 ball lands (0.8 mm BGA, on the BOTTOM of board C) measured on B.Cu
+  (bottom_flipped photo, top view): 95 of 100 circle fits (C/frame_points.yaml). The original footprint's lands sit on
+  a 1-MIL grid: 0, 31, 63, 94, 126, 157, 189, 220, 252, 283 mil from the corner ball in x and in y (0.8 mm rounded to
+  1 mil, spacing alternating 31 / 32 mil; rms 2.70 px against it vs 3.78 px for an exact 0.8 mm grid, the same on
+  B.Mask 2.85 vs 3.87 px). Similarity on that pattern: 8.14437 px/mil = 320.645 px/mm, rotation -0.0095 deg; affine
+  x/y ratio 0.9970 (the photo's own anisotropy, as on A / D). B.Mask alone gives 320.567 (-0.02 %). Cross-check on
+  F.Cu: the five 0.5 mm-pitch top lands near L6 also sit on 1-mil positions (spacings 20 / 20 / 19 / 20 mil); their
+  79-mil span gives 8.135 px/mil (-0.11 %). ORIGIN PROVISIONAL: U2's top-left ball land (top view) on the photo;
+  step 2 moves it to the outline's top-left corner. F.Cu stays the reference photo for the per-layer fields (step 4a).
