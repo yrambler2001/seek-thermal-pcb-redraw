@@ -1038,6 +1038,12 @@ D 5632 x 8320). Both boards' inputs now point there.
   variants), A F.Cu 4.13 (J3_8 via clearance 7.15); D's In4 loops stay exceptions (3.05 / 3.25). A reshape bug found by
   v10 and fixed: three pad zones near D's right edge (full circles) had been
   kept by the tie band (0.8-1.0 off their vias); `reshape.py` no longer ties full circles.
+- **Pour pieces** (the user found A F.Cu (520, 350) without its GND fill): the reshape had squared TFW006's 300-mil
+  vertical to x 507.314; with VU076 the ZF01 band between them narrowed 2.75 -> 2.39 (< min width 2.5) and the band
+  left of the via dropped. TFW006's vertical -> x 507.0 (the v3 photo: 507.03 mean): 2.71, filled again. A check of
+  every copper layer, fills before vs after beyond 2.6 mil: nothing else lost or added in copper (D F.Cu (379, 279):
+  a fill fragment inside a BGA land; A B.Cu (19, 554): v2's thin bar where the photo has no copper, now as the photo;
+  D In3 (498, 560): the pour now runs along the GND track TGI3001, inside the track's own copper).
 - **State**: all six builds (A, D x faithful / jlcpcb / pcbway) DRC 0 violations, 0 unconnected, readback 0.
   The previous version stays buildable (tag `pre-v3-reshape`, below).
 
