@@ -1047,6 +1047,16 @@ D 5632 x 8320). Both boards' inputs now point there.
   every copper layer, fills before vs after beyond 2.6 mil: nothing else lost or added in copper (D F.Cu (379, 279):
   a fill fragment inside a BGA land; A B.Cu (19, 554): v2's thin bar where the photo has no copper, now as the photo;
   D In3 (498, 560): the pour now runs along the GND track TGI3001, inside the track's own copper).
+- **The user's comments on the compare page** (2026-11-26): D In1 "humps" at x ~51, y 143 / 181 / 219 (and five
+  more on D In4): where two vias' plane reliefs merge, the fill between the two spokes ended in a rounded tip inside
+  the hole, where the photo shows the gap -> fill keep-outs over the tips, traced from the photo's dark part
+  (`D/decisions/zones/relief_humps.yaml`; the copper wedges between the spokes stay). A B.Cu (18.8, 555.3): the pour's
+  gap round TP7.1 is 6.6 on the photo (six rays) against pour_pad's 6.9 -> rule `pour_TP7` 6.7; the GND tip there
+  fills from y ~560.5 as the photo's copper.
+- **Edge pours** (drafter es, measured on v3 per layer and side; the user chose its recommendation): A's top edge
+  out 2.0 on every layer (photo +1.9..+2.6 on all six; pull-backs 17.08 -> 15.08 / 20.40 -> 18.40, top arcs slide);
+  D's top in 1.2 and both body sides out 0.5 on every layer (arcs slide, blends refitted, tongue / notches / tip /
+  chamfer kept). One change for all layers keeps one shape per board (per-layer fits would copy photo quirks).
 - **State**: all six builds (A, D x faithful / jlcpcb / pcbway) DRC 0 violations, 0 unconnected, readback 0.
   The previous version stays buildable (tag `pre-v3-reshape`, below).
 
