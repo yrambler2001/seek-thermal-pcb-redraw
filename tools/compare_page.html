@@ -80,7 +80,7 @@ aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:
 </aside>
 <div id="toast"></div>
 <script>
-const DATA = __DATA__;
+const DATA = /*__DATA__*/[];
 const $ = id => document.getElementById(id);
 const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('status'), loading = $('loading');
 const pinsEl = $('pins'), editor = $('editor');
@@ -267,5 +267,6 @@ $('diff').onchange = () => setMode(mode);
 $('layer').onchange = e => loadLayer(+e.target.value);
 DATA.forEach((l, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${l.name} (drawings differ on ${l.differ_pct}% of the drawn area)`; $('layer').appendChild(o); });
 let start = 0; try { const k = localStorage.getItem('cmp-layer'); const i = DATA.findIndex(l => l.name === k); if (i >= 0) start = i; } catch (e) {}
-$('layer').value = start; loadLayer(start); renderComments();
+if (!DATA.length) { loading.textContent = 'This is the page template (tools/compare_page.html). Open out/compare/index.html instead: tools/compare_html.py writes it with the layers.'; }
+else { $('layer').value = start; loadLayer(start); renderComments(); }
 </script></body></html>

@@ -157,7 +157,7 @@ def main():
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     if a.page_only:
         data = json.loads((out / "data.json").read_text(encoding="utf-8"))
-        (out / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+        (out / "index.html").write_text(PAGE.replace("/*__DATA__*/[]", json.dumps(data)), encoding="utf-8")
         print(f"written {out / 'index.html'} (page only)")
         return
     prev = Path(a.prev).resolve()
@@ -180,7 +180,7 @@ def main():
             print(f"{n}: composed (drawings differ on {info['differ_pct']} % of the drawn area)", flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
     (out / "data.json").write_text(json.dumps(data, indent=0), encoding="utf-8")
-    (out / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+    (out / "index.html").write_text(PAGE.replace("/*__DATA__*/[]", json.dumps(data)), encoding="utf-8")
     print(f"written {out / 'index.html'}")
 
 
