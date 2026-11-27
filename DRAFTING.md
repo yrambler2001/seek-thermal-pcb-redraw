@@ -290,6 +290,41 @@ scatters +-0.2 along a run. **Design width = raw reading + layer offset** (gaps:
   via's hole: within drill / 2 + w / 2 = 4.6 mil (thin) of the via centre (the "Ends" rule). On the inner photos the
   drilled holes sit ~3 mil right (+x) of the artwork; the drawing follows the artwork (pad / anti-pad centres).
 
+**Width classes, board C** (orchestrator, 2026-11-27, from C's own surveys `C/reviews/step5a_width_survey_outer.md`
+(`wso`) and `_inner.md` (`wsi`); for board C they **replace** board A's and board D's tables above; the rules on local
+spots, necks, flares / teardrops and very short links apply with C's numbers). Offsets from the via artwork: the
+decided ring 16.25 is the mean of the two faces (F.Cu reads 16.05, B.Cu 16.33); the inner pads are the same artwork
+(they read 16.75 In2 / 16.97 In3), so the inner offsets also make the inner thin traces agree (2.93 / 2.93). One reading
+scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (gaps: raw - offset):
+
+| layer | offset | raw thin | raw wide |
+|---|---|---|---|
+| F.Cu | +0.2 | 2.2 - 3.05 (mean 2.65) | none plain: F.Cu's wide copper is pour |
+| B.Cu | -0.1 | 2.4 - 3.55 (mean 2.7-2.8) | 8.5 - 9.3 (+2V8, VIN, BUCK_SW, BUCK_FB) |
+| In2.Cu | -0.5 | 3.43 +- 0.38 | ~9.3 - 9.7 (i2g12, i2g13) |
+| In3.Cu | -0.7 | 3.63 +- 0.40 | ~8.8 - 10 (g06; scratched spots read less) |
+
+- **thin: `w: 3`** -- every signal trace (design <= ~4.5; corrected means F 2.83, B 2.74, In2 2.93, In3 2.93), incl.
+  B.Cu's USB0_DM / DP pair (raw 3.07-3.34: design 3.1, thin) and the B.Cu VW025-R1.1 GND trace (raw 2.3-2.8).
+- **wide: `w: 9`** -- design ~8 - 10 (corrected means: B.Cu runs 8.78, In2 8.92, In3 8.46; wide minus thin on the
+  same layer 5.5-6.2, so 3 / 9 rather than 3 / 8.5).
+- **own width** -- clearly outside both and the same along its run: `w` = the mean design width of >= 3 spots, to 0.1
+  mil, raw values in the note (survey: B.Cu VBUS L3.1-VE008, raw 4.63-4.97 -> ~4.8).
+- **Dogbone necks and very short links** (the rules above): the class from the narrowest design reading: <= ~5.5 thin,
+  >= ~8 wide; between: thin when neighbours of the same kind are thin, else say so in the report. Survey: 33 B.Cu
+  dogbones thin (raw 4.1-5.6); 8 wide (raw 8.0-9.9: U2.F10-VCW018, E5-VCW017, K5-VCE028 (VDD), G8-VCW020, C8-VCW006,
+  J6-VCW028, J3-VCE026 (GND), C2-VCE004 (VSSA)); wide links F.Cu U5.1-VCW036, U5.2-VCW037, U5.3-VCE032, J2.1-VCE014,
+  J2.5-VCE015, B.Cu C1.2-VE010; thin L2.7-VW016, VCE023-R3.3, VE011-L3.8.
+- **Vias on C:** one pad artwork on every layer: d 16.25 (S, L) / 18.5 (R) on F.Cu / B.Cu and, where joined, on In2 /
+  In3 (no `dia_inner`). A via has a pad on In2 / In3 only where a track or zone joins it (the bare barrel elsewhere).
+  Board C has **no trimmed inner pads and no cut-back rings** (both surveys: round within +-0.3). A track end joins an
+  inner-layer via only within drill / 2 + w / 2 of its centre (thin): **L / R 5.5, S 4.6** (the "Ends" rule). The
+  drilled hole sits ~(-0.8, -0.2) from the artwork: aim at the pad / ring centre.
+- **Not tracks on C (step 6):** In3's wide dead-end run "H2" ((773, 133) - (836, 73.5) - (1046, 73), joins no pad or
+  via, no net); the F.Cu / B.Cu pour necks (F.Cu 1.5-2.3 at x ~1158 / (932, 288) / above VE023-VE025, the B.Cu
+  bottom-edge strip 2.6 at x 353-390) and the F.Cu bands / strips (g44 band, the N3 band, the g24 strip, the VE029
+  strip).
+
 ## Drafting zones (step 6; the user's choices 2026-11-23)
 
 The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill

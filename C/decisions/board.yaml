@@ -7,3 +7,7 @@ thickness: 1.6mm             # user (2026-11-26): board C is 1.6 mm thick (was a
 rules:
   min_hole: 5.5              # step 4a (orchestrator, 2026-11-27): the small-drill vias' finished hole reads ~6.2 (F 6.4 / B 5.9;
                              #   provisional type value 6.15, final pooled sizes after the via review); the build's default 8
+  min_track: 3               # step 5a (orchestrator, 2026-11-27): the thin class 3 (wide 9), C/reviews/step5a_width_survey_outer.md /
+                             #   _inner.md; DRAFTING.md "Width classes, board C"
+netclass_default: {track: 3, via_dia: 16.25, via_drill: 8.05}   # track = the thin class (step 5a); via = the L type (step 4a); clearance: step 8
+via_unconnected_layers: remove_except_start_end   # step 5a (orchestrator): on In2 / In3 a via has a pad only where a trace or the pour joins it (the bare barrel elsewhere: both readings, the inner survey); the inner pads are the same artwork as the outer rings (16.25 / R 18.5; read 0.5-0.7 larger = the inner layers' offset), so no inner pad size; F.Cu / B.Cu rings on every via
