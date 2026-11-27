@@ -394,6 +394,56 @@ Drafters fw / fc / fe (west / centre / east), reviewers rw / rc / re, fixer ff1,
   U1.5-U1.2 neck; g24's strip x 801-808 with its fingers (incl. two 1.5-mil tapering ones); the reviews list each
   pour's joins.
 
+### Step 5 batch 3 results: B.Cu (2026-11-27, checkpoint C3)
+
+Drafters ba / bb / bc / bd / be / bf (far west, mid west, BGA west, BGA east, mid east, far east; two waves: ba / bc /
+be, then bb / bd / bf with wave 1 in the build), reviewers rba-rbf by x box (0-470, 470-600, 600-735, 735-900,
+900-1100, 1100-1372), fixer fb1, re-reviewer rrb; all Opus (`C/reviews/step5_B.Cu_*`; drafters ~230-380k tokens,
+reviewers ~230-320k, fixer ~140k, re-reviewer ~110k).
+
+- **`C/decisions/tracks/B.Cu/`**: `far_west.yaml` 41 entries TBA001-TBA041 (the R2 / C2 / C3-C5 / C15-C17 / TP1-TP5
+  stack, L5 / L2's left links, R4 / R5 / R1 / TP9; +2V8 VW019-C2.2 wide, C2.2-R2.1 and the R2.4-R2.1 strip at an own
+  width 7.4; the west pour's plain traces: the 9-mil GND bands C5.1-C17.1, C16.1-C4.1, C3.2-C15.2, C17.1 / C4.1 ->
+  VW009, C15.2 -> VW025, VW014 -> C2.1, the links VCW033-C26.1, VCW035-C24.1 wide, N5 and C19.2-VCE034 thin).
+  `mid_west.yaml` 23 TBB001-TBB023 (L5 / L2's right links, the traces into U2's columns 10-8, SHUTTER_A / B by TH1,
+  CLK0 R4.2 -> U2.K3; F10-VCW018 wide; three diagonals at the photo's 42.7-43.7 degrees). `bga_west.yaml` 30
+  TBC001-TBC030 (U2 columns 9-6: dogbones ball centre -> via centre, 0.2-3.1 degrees off 45 by the whole-mil ball
+  grid; wide C8, E5, G8, J6; the X-shaped VDD band E5-E4-F4 wide; C26.2-VCW034 wide). `bga_east.yaml` 30 TBD001-TBD030
+  (columns 5-1; wide C2, D5 / D4, J3, K5, C24.2-VCE030; the top-edge pour's thin A-row links, A3-B3, A1 -> VCE001 ->
+  C20.1). `mid_east.yaml` 27 TBE001-TBE027 (XTAL1 / 2, the USB0_DM / DP pair and USB0_ID, the JTAG / reset runs to J1
+  / R3, U6's runs, L3's links; VE031-J1.7 wide). `far_east.yaml` 38 TBF001-TBF038 (VBUS at an own width 4.5, U4's wide
+  BUCK_SW / BUCK_FB / VIN, eastg45 L1.2-VE009-C1.1 -> U4.4-U4.5 wide, the R3 / C6-C10 row links, eastg52's VE026 ->
+  TP7.1 -> L8.1 and the C23.1 strip wide, VE034-J1.9 / VE038-J1.10 thin).
+- Reviews (~330-850 cuts per box): far west 0 wrong, **mid west 1** (W1: TBB002 ran on at 45 along TH1's ring instead
+  of turning flat into it; the far-west reviewer saw it too), BGA west 0, BGA east 0, **mid east 2** (W1 / W2: TBE016
+  / TBE025 ran along the top of their via rings over bare laminate), far east 0; 0 doubtful. Fixer fb1 applied the
+  three; re-review rrb: all ok (TBB002's diagonal x-y 411.30 vs 411.3, its horizontal 55.02 vs 55.0; the stubs 0.13 /
+  0.25 off the photo's flares). Confirmed as drawn: the own widths (+2V8 strip 7.3-7.6 design over 47 mil; VBUS mean
+  4.57 over 22 cuts: the survey's ~4.8 read high), the 9-mil GND bands in the west pour as tracks (the pour's own
+  spokes read 6.7-7.5 raw, the bands 8.45-9.6), the far-east copper the reading called "area" / "spread" as tracks
+  (constant 8.5-9.3, parallel edges), C19.1-VCE033 / C19.2-VCE034 thin (6.6-6.9 design, all flare), the bars at x
+  ~467.6 / ~392 and the strip x 733-740 as pour, the off-45 diagonals (CLK0 needs its 43.5: an exact 45 would be 0.57
+  off at the ends).
+- The original's tight spots, kept faithful (for step 8): the USB0 pair (photo 4.3-5.1 design, drawn 4.32-4.78: 11 DRC
+  items; each trace on its own centreline); BUCK_SW vs U4.7 (drawn 3.40: the photo's U4.7 has a 45-degree chamfer at
+  its bottom-left corner, x - y ~1030.3, which the drawn square land lacks; the real gap ~6.0 design: a footprint
+  question); via VIN vs C23.2 (photo 5.1-5.3 design, drawn 4.79: the drawn square land corner against the photo's
+  rounded one); C20.1's land ~19.9 x 20.0 on the photo against the drawn 18.95 (the XTAL1 trunk's photo gap to it
+  3.7-4.6 design, drawn 5.03).
+- Shared build: 278 tracks, readback 0; trackcheck B.Cu 112 groups joined, 0 extra joins, 0 loose, open or not drawn
+  only pours / areas (below); F.Cu 43, In2 11, In3 13 joined as before; DRC 55 clearance (37 F.Cu USB pair, 3
+  CAM_DATA3 / 4, 11 USB0 pair, 2 BUCK_SW vs U4.7, via P2_2 vs U5.6, via VIN vs C23.2), H5's edge, 3 dangling tracks
+  (the U3 bridges, In3's T3017), 49 dangling vias (they join through the planes / pours).
+- For step 6 (zones), B.Cu: the big west GND pour (westg01 + eastg29) with its bottom-edge strip, N4, the bars at x
+  ~467.6 and ~392, the C3.2 / C15.2 / VW025 piece, the spokes and necks of VW014, C2.1, C5.1, C17.1, C16.1, C4.1,
+  VW009, R1.1, VCW033, C26.1, C24.1, VCE031, VCE034, C19.2; the top-edge GND pour (eastg01) with its four spokes into
+  U2.A5-A2 (~6.5-6.8 raw); the pour under U6 (eastg34: U6.1, VE005, C18.1's spokes); eastg43's pour (VCE016's E spoke,
+  VCE021's W spoke, VCE014's bay); eastg61's area (VE037, J1.6, J1.8); eastg44's region VE014-VE018 and the strip x
+  ~1163-1169; eastg47's U4 area (the VE012-VE013 bar, U4.6 / U4.7, VE019, VE020); eastg46's piece by VE010; eastg53's
+  piece below C10.2 with its stem, L4.1's neck, the band y ~312-322; eastg55, the bottom-right pour (VE033, VE036).
+  Photo facts: the far-east top GND pour is two pieces (VE006 / VE010; no copper under H2); VE032 / VE035 are bare
+  rings on B.Cu. The reviews list each pour's joins.
+
 ## Status
 
 | Step | State |
@@ -402,7 +452,7 @@ Drafters fw / fc / fe (west / centre / east), reviewers rw / rc / re, fixer ff1,
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
-| 5. Routing | in progress: method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); **batch 1 In2 + In3 done** (2026-11-27, checkpoint C3: "Step 5 batch 1 results"); **batch 2 F.Cu done** (2026-11-27, checkpoint C3: "Step 5 batch 2 results"); batch 3 B.Cu next |
+| 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
@@ -419,7 +469,7 @@ compaction (or continue without). Never with results held only in context (revie
 |---|---|
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
-| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3) reached 2026-11-27; batch 2 (F.Cu) reached 2026-11-27** |
+| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3), batch 2 (F.Cu) and batch 3 (B.Cu) reached 2026-11-27** |
 | C4 | Step 6 done: zones |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
@@ -429,16 +479,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C3 reached for step 5 batch 2 (F.Cu routed, reviewed, fixed)** (sections "Step
-5 method", "Step 5a results", "Step 5 batch 1 / 2 results"; DRAFTING.md "Width classes, board C"). Next: **batch 3,
-B.Cu in 6 areas, two waves of 3** (briefs ready from the scratchpad's `C_t_make3.py` + `C_t_template.md`: wave 1 = ba
-far west 19 groups incl. the big west pour, bc BGA west 24 (U2 columns 9-6), be mid east 22 (X1, U6, L3, J1, R3, the
-USB0 pair); a shared rebuild + commit; wave 2 = bb mid west 17 (L5 / L2 right side, the traces into U2's columns 10-8,
-CLK0), bd BGA east 20 (U2 columns 5-1, the top-edge pour's traces), bf far east 17 (the U4 buck, VBUS own width, the
-R3 / C6-C10 pour rows); files `C/decisions/tracks/B.Cu/<area>.yaml`, ids TBA-TBF). Then six reviewers by box (x 0-470,
-470-600, 600-735, 735-900, 900-1100, 1100-1372; two waves of 3; a `C_rt_make3.py` like `C_rt_make2.py`, DRC items per
-box from the shared build), fixers (~5) + re-review, commit = C3 (batch 3). Notes for later: TP6 silk text and U3's
-body outline (step 7); the pours and the necks N1-N4 at the photo width, the F.Cu bar by N1 as pour (zones, step 6);
-H5's edge clearance, the tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, via P2_2 vs U5.6, via VIN vs
-C23.2), VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a review page for C (compare_html,
-comments) at a checkpoint.
+**Resume here (2026-11-27): checkpoint C3 reached for step 5 batch 3 (B.Cu routed, reviewed, fixed): step 5 is done**
+(sections "Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board C").
+Next: **step 6, zones**: discuss the method with the user first (board D's step 6 as the model: the planes In1 / In4
+with their reliefs / anti-pads, the pours per layer from the photos, spokes and necks at the photo width (N1-N4, the
+user's choice), fill and compare with the photo; the pours per layer are listed in the batch 1-3 results). Notes for
+later: TP6 silk text and U3's body outline (step 7); H5's edge clearance, the tight clearances (F.Cu USB pair 4.4-5.2,
+CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner
+(BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a review page for C
+(compare_html, comments) at a checkpoint.
