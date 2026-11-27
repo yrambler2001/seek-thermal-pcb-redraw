@@ -1128,7 +1128,8 @@ missed the compaction plan and the agent-size rule below; this list is the fix.
    a status table and a "Resume here" line.
 3. **Every step's method is discussed with the user first** (D, C); research and surveys go to AGENTS, not to my own
    measuring loops (user 2026-11-26: "you should run agent to research").
-4. **Agents in small batches**: ~5 items per agent (2-3 when large), in waves; fixer agents on Sonnet; checking by
+4. **Agents in small batches**: ~5 items per agent (2-3 when large), in waves; all agents on **Opus** (the user,
+   2026-11-27: "use opus, not sonnet"; replaces the earlier Sonnet suggestion for fixers); checking by
    separate REVIEWER agents (photos + drawing only, never the drafter's notes), also in small groups; I do not
    re-render or re-verify single fixes myself, I route the reviewer's verdict to a fixer and its result to a
    re-review (the user, 2026-11-26). Board C's step-3 drafters (22-28 parts each, ~350-430k tokens, 140-200 tool

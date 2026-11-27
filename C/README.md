@@ -177,6 +177,6 @@ L8). Kept (decided): U1.5-U1.2 copper join = netlist / zones (both GND); the cop
 opening (steps 6 / 7; its etched corner marks give U3's body outline in step 7); U4's EP top 185.35-186.8 = zones;
 land corners square (etch rounding, as A / D). Then build + DRC, commit = C1.
 HOW (process checklist, top README, 2026-11-27): not by resuming the big drafters but by small fixer agents on
-Sonnet, each with its own files and <= 5 items: F1 U1 diamond + U3 rows; F2 J2 + U5; F3 R2 rows, L2 rows, L5 rows,
+Opus (the user: "use opus, not sonnet"), each with its own files and <= 5 items: F1 U1 diamond + U3 rows; F2 J2 + U5; F3 R2 rows, L2 rows, L5 rows,
 TP6 -> TP9; F4 X1 (pads 2 / 4 + steps), U4, U6; F5 L3, R3, J1, L1 / L4, L8 (whole-mil steps; "no change" where the
 measured steps already sit within ~0.1). Then one or two small re-review agents on the changed footprints only.
