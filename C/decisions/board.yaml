@@ -4,3 +4,6 @@ kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6
 copper_layers: 6             # photos: F.Cu, In1 / In2 ground from the top, In3 / In4 ground from the bottom, B.Cu
 thickness: 1.6mm             # user (2026-11-26): board C is 1.6 mm thick (was a provisional 1.0 mm placeholder; not readable
                              #   from the layer photos)
+rules:
+  min_hole: 5.5              # step 4a (orchestrator, 2026-11-27): the small-drill vias' finished hole reads ~6.2 (F 6.4 / B 5.9;
+                             #   provisional type value 6.15, final pooled sizes after the via review); the build's default 8
