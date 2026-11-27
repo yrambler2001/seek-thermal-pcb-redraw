@@ -193,3 +193,17 @@ class, not the teardrop.
   (also `u4_*`, `h6_*`, `k4_*`, `x1_*`, `r3_*`, `c19_*`, `l38_*`, `th2_in2_*`, `th2_b_*`, `th1_b_*`, `l82_*`, `j2_*`,
   `ve016_*`, `vcw012_*`, `u55_*`)
 - `tools\zonecheck.py C <layer> --work tdc --png work\C\views\rtdc\zc_<layer>.png`; `tools\trackcheck.py C <layer> --work tdc`
+
+## Orchestrator's routing (2026-11-28)
+
+- Tool change first (commit 730b3ef): per-pad / per-via teardrop classes (`teardrops/*.yaml`), so a land with a
+  9-mil track can get its own flare while its land type keeps the thin-track class.
+- Fixer `ftd1`: **W1** (per-pad classes for every 0402 / U5 land joined by a 9-mil track), **D2** (round pads with
+  9-mil tracks: TP7.1, J1.7, U2.J6 / G8 / E4), **W2** (U4.4 / U4.5 per-pad), **W3** (U4's footprint class curved,
+  ~0.6 of the land side).
+- Fixer `ftd2`: **W4** (TH2.1 a small teardrop fitted to B.Cu + the In2 SW flare as a small SHUTTER_A zone on In2),
+  **W5** (the four short links at their own measured width), **W6** (R3's land type its own class), **D8** (VE028's
+  teardrop off if no layer shows a flare).
+- Accepted: D1 (U2 dogbone waists ~1 narrower), D3 (U5 thin lands, 2 samples), D4 (L8.2's one-sided flare: KiCad
+  limit; looked at again when B.Cu's pours are drawn), D5 (J1 / J2 ~1-2 wider at 0.5-1), D6 (~0.8), D7 (VE016: not a
+  teardrop matter, registration), the listed KiCad limits.
