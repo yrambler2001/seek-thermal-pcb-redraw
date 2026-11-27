@@ -1,5 +1,6 @@
 name: TH_PTH_41_61
 type: tht
+teardrops: {length_ratio: 0.4, width_ratio: 0.9, curved: true, prefer_zone: false, note: "step 8 teardrops (drafter tdc): the netted through-holes TH1 / TH2 (pad 61.3), the same class on TH_PTH_41_61_IN2. TH1.1's two B.Cu tracks flare widely on the photo: 15.3 / 13.5 / 12.3 / 10.3 / 8.9 / 7.3 at s 0 / 0.5 / 1 / 2 / 3 / 4. KiCad stops each teardrop at the track's first bend (17 mil out), so the ratio barely matters there: drawn 13.6 / 12.1 / 10.8 / 8.8 / 7.2 / 6.0, rms 1.45 (-1.4); the round class's 11.5 x 5 and no teardrops 7.1"}
 note: >-
   Board C, drafter p3t (step 3, 2026-11-27). Plated through-hole with nets (not a mounting hole): TH1 at ~(508, 55).
   Pads on F.Cu and B.Cu only. Measured fresh (measure.py circle, Otsu and thr 135): F.Cu pad (ring outer edge) d
