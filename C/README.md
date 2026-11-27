@@ -193,6 +193,36 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
   PCLK, MCLK, FRAME, RW, ARESET_N); **the shutter coil's nets SHUTTER_A / SHUTTER_B** (TH1 / TH2; which is A fixed by
   the reading).
 
+### Step 4a results: vias and photo registration (2026-11-27)
+
+Research r4s / r4v (above), via drafters vw / vcw / vce / ve (`C/reviews/step4a_vias_*_draft_*.md`), reviewers rvw /
+rvcw / rvce / rve (`..._review_*.md`), registration rg4 (`step4a_registration_rg4.md`), its review rr4a
+(`step4a_registration_review_rr4a.md`, with the orchestrator's decisions); all Opus.
+
+- **137 vias, all through** (`C/decisions/vias/west.yaml` VW001-027, `centre_west.yaml` VCW001-037, `centre_east.yaml`
+  VCE001-035, `east.yaml` VE001-038), position = the F.Cu ring centre (a few from B.Cu with a local offset). **Three
+  types, one ring artwork**: S (32; small drill, finished hole 6.2, inner barrel ~9.0; mostly the U3 side), L (101;
+  hole 8.05, barrel ~10.9), ring d 16.25 for both (F 16.14-16.18 / B 16.33-16.42); **R** (4: VW027, VE015-017; ring
+  18.5, the L drill). The reviews: none missing, none extra, all positions within 0.41 of the F.Cu rings (median
+  0.04-0.06), every type right. Drill vs F ring (-0.79, -0.20) (the fab's drill registration); `board.yaml` min_hole
+  5.5.
+- **Registration** (`frame.yaml: layers`): fields fitted on the via artwork against the F.Cu ring centres (B.Cu rings,
+  In1 / In4 anti-pads, In2 / In3 pads + pour clearances, H / TH rings); degree 2 (padded to 10) for B.Cu, In1, In2,
+  In3 (the cubic overfits or runs wild at the ends), cubic for In4. Fit rms 0.27-0.55; the review re-measured
+  residuals 0.31-0.46 rms with means <= 0.1 and no trend. Field sizes up to 1.7 (B.Cu: dy -1.70 at the top to -1.14 at
+  the bottom, B's artwork ~0.1 % longer in y), 2.7 (In1), 1.4-1.8 (In2-In4).
+- **Bottom parts re-placed** by the B.Cu field (53 incl. FID4-6; notes give the old value): a near-uniform move of
+  (-0.5..+0.07, +1.31..+1.69). Review: U2's 97 clean balls mean (0.00, -0.03), rms 0.36; rectangular lands mean 0.00 /
+  +0.02, sd 0.27 / 0.40; TPs / FIDs within 0.23; U4 x +0.42 (below the noise, kept).
+- **Outline kept** (orchestrator): the left end re-read with In2's field could sit ~1.1 further left, but In2's field
+  is extrapolated there (no vias at x < 40) and In2's arc / the bottom-left cut still start on the drawn outline; the
+  bottom edge reads 0..+1.9 outside on the layers (F.Cu 0..+0.4), within the reading uncertainty. The photos' black
+  surround is the pipeline's convex-hull cut-out, not background (edge reading by brightness profiles, not `--thr 50`).
+- Build: readback 0; DRC (no nets): 15 hole clearances (lands 0.6-4.9 mil from via holes: the original's tight spots,
+  step 8; U4.7 vs VE019 = one copper area on the photo, joined in 4b), U1.5-U1.2 4.83, H5's edge, mask bridges (no
+  tenting yet), dangling vias.
+- For 4b: VE019 joins U4's thermal pad U4.7 on B.Cu (rve: no gap on the photo); TH2 has a large In2 pad.
+
 ## Status
 
 | Step | State |
@@ -200,7 +230,7 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); registration rg4 running |
+| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); **4a done** (registration rg4 + review rr4a, bottom parts re-placed, final via sizes); 4b readers (2 teams x 6) running |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
