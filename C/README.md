@@ -326,8 +326,7 @@ orchestrator, the agent could not write it --, `_inner.md`; ~300k / ~316k tokens
   Shared build: readback 0, DRC unchanged (2 tight spots + H5's edge).
 - **Smallest gaps** (design): ~4.6 on F.Cu / B.Cu (the USB pairs, U3.8 / U3.9's lands, B.Cu g21 to VCW018), In2 4.96,
   In3 5.11 (VCW031's In3 pad bulges toward g12: 2.95 raw, to check). For step 8.
-- **The thin necks (the user's choice 2026-11-27, after the crops `work\Ciews\orch
-ecks_N1-N4.png`): faithful,
+- **The thin necks (the user's choice 2026-11-27, after the crops `work\C\views\orch\necks_N1-N4.png`): faithful,
   widening in step 8.** N1 F.Cu sliver x ~1158 (1.47), N2 F.Cu arc at VCE022 (1.58), N3 F.Cu necks above VE023-025
   (1.97-2.27), N4 B.Cu bottom-edge strip (2.64): all GND pour necks; step 6 draws them at the photo width (those pours'
   minimum width below the narrowest neck); whether to widen them for the fab (3 mil) is decided in step 8, as A / D.
