@@ -169,6 +169,18 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
     afterwards** (with the numbers and crops): keep one scale (A / D) or correct x / y.
   - **r4v, the via survey**: candidate counts by area, every via checked on all 6 layers (blind / buried possible),
     via types and sizes, vias in lands, TH1 / TH2; it sizes the drafting batches.
+  - **Results** (2026-11-27): r4s (`step4a_research_r4s.md`): y reads short against x near U2 / U3 (s_y / s_x ~0.9967
+    on B.Cu at U2, ~0.9955 on F.Cu; U3's row 207.13 for 208), but not shown board-wide: the long x baselines land on
+    round mm in the current frame (H1-H2 28.51 mm, FID1-FID3 24.00 mm), nothing measurable at x < 300 / > 1000, the
+    top photos disagree 0.13 % on U3; B.Cu's artwork is 0.10 % longer in y than F.Cu's (the drills agree; the
+    registration absorbs it). **The user chose: keep one scale** (the frame stays a similarity, as A / D).
+    r4v (`step4a_research_r4v.md`): **137 vias, all through** (F / B blobs pair one to one; every inner-only or
+    F/B-only spot checked on six layers), no via in a land, misses ~0; **two drill sizes with one ring** (finished
+    hole F 6.4 / B 5.9 vs F 8.4 / B 7.8; inner barrels 8.9 / 10.6; ring F 16.2 / B 16.4) and **3 large-ring vias**
+    (18.4) at (1093.1, 210.8), (1093.5, 234.8), (1211.9, 214.0); 9 vias of unclear drill; drill sits (-0.9, -0.06)
+    from the F ring; B ring - F ring (+0.27, -1.49). TH2 has a large In2 pad (~62), TH1 small In2 / In3 pads.
+- **4a drafting split** (r4v's areas, full-height strips): W x 0-545 (27 vias), CW 545-740 (37), CE 740-997 (35), E
+  997-1372 (38); drafters vw / vcw / vce / ve (ids VW / VCW / VCE / VE + 3 digits), then one reviewer per area.
 - **4a via inventory** (as D, sized by the survey): drafters by area, **~30-40 vias each**, ring centre on F.Cu (B.Cu
   with a local correction where hidden), no nets; one independent reviewer per area. Then the per-layer registration
   (cubic fields as on A / D's v3, fitted on the via artwork against F.Cu), the bottom parts re-placed by it, the left
@@ -188,7 +200,7 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | method agreed (2026-11-27); 4a research r4s (x / y scale) and r4v (via survey) running |
+| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via drafters vw / vcw / vce / ve running |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
