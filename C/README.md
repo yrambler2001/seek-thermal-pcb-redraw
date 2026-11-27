@@ -129,13 +129,40 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
 - **For step 8**: H5's pad is 2.4 mil from the bottom-left cut (DRC copper_edge_clearance, the only DRC item); copper
   pours 4.6-7.0 from it (pull-back 18-20 elsewhere).
 
+### Step 3 results: parts (2026-11-27, checkpoint C1)
+
+Drafters p3t / p3w / p3e (`C/reviews/step3_*_draft_*.md`), reviewers r3t / r3w / r3e (`..._review_*.md`), fixers
+f1-f5 (`step3_fix_f1..f5.md`), re-reviewers rr1-rr3, refixers f6 / f7, final checks rr4 / rr5
+(`step3_rereview_rr1..rr5.md`, `step3_fix_f6.md`, `step3_fix_f7.md`); all agents Opus, <= 5 items each after the
+drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/bottom_east.yaml`, `parts/holes.yaml`,
+26 footprints.
+
+- **80 parts** (incl. H1-H5, TH1 / TH2, FID1-FID6, TP1-TP5 / TP7-TP9); U2 A1 top-right in top view (wiring,
+  confirmed independently); U3 23 lands numbered 1..23 from the top (confirmed by the GND pins' wiring); C18 lands
+  with KiCad's DNP flag.
+- **Land positions on the whole-mil pattern** (the user's choice): each footprint's land steps are the metric pitch
+  rounded to whole mils in the phase the photos show (U2 0 / 31 / 63 ...; U3 0 / 10 / 19 / 29 ... 208; J2 20 / 20 /
+  19 / 20, tabs -29 / +108; U6 20 / 20 / 19; L3 19 / 20 / 20; R2 16 / 16 / 15; R3 16 / 16 / 16; L2 20 / 20 / 19 and
+  L5 20 / 19 / 20 (each its own footprint); U5 / J1 50; X1 39 x 55; U4 26 / 26, columns 83; L1 / L4 63; 0402s
+  SMD0402_P39 / _P40 / _P41). Kept as measured where no whole-mil reading fits: U5's rows 216.6 (maybe 217: the
+  photos read ~0.3 % short in y, step 4a), L8's pitch 63.45, land sizes everywhere.
+- Shapes from the photo: U1's corner lands custom polygons (measured 45-deg chamfers, columns 12.95 / 11.6 wide),
+  its diamond 22.2 at its measured centre; L3's corner bars and middle bars with their own inner ends, L3.8 its own
+  outer end, its four feet from B.Cu; X1 pads 2 / 4 by Murata's electrode-side view.
+- **TP6** = only its printed label (step 7 silk text, no land; the user); the unlabelled test land at (488.6, 316.6)
+  = **TP9** (no printed designator).
+- Kept (decided): land corners square (etch rounding ~1.5-3.5; incl. L3.1's foot corner r ~3-4, rr5); the U1.5-U1.2
+  copper join = both GND (netlist / zones); the copper under U3 = a GND pour + one mask opening (steps 6 / 7; its
+  etched corner marks give U3's body outline in step 7); U4's EP top strip 185.35-186.8 = zones step.
+- Build: readback 0, **DRC 2** (U1.5-U1.2 4.83: the GND join above; H5's board edge: step 8).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
-| 3. Parts | drafted (2026-11-27, commit c81262d): 80 parts (p3t 26 incl. TH1 / TH2 / FID1-6, p3w 22, p3e 28 + H1-H5), reports `C/reviews/step3_*_draft_*.md`; U2 A1 top-right (wiring), U3 23 lands = the user's list, C18 DNP (build: KiCad DNP flag); readback 0, DRC 11 (U1 / U3 gaps 4.76-4.98, H5 edge); reviewed (r3t / r3w / r3e, `C/reviews/step3_*_review_*.md`); 0402s merged (P39 / P40 / P41); fixers F1-F5 (Opus, <= 5 items each) running 2026-11-27, then a re-review of the changed footprints, then C1 |
+| 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | |
 | 5. Routing | |
 | 6. Zones | |
@@ -152,7 +179,7 @@ compaction (or continue without). Never with results held only in context (revie
 
 | # | Checkpoint |
 |---|---|
-| C1 | Step 3 done: the review fixes applied by the drafters, the build checked, committed (before step 4) |
+| C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
 | C4 | Step 6 done: zones |
@@ -164,21 +191,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): board C step 3 reviewed, fixes pending (before checkpoint C1).** Drafts c81262d; reviews
-`C/reviews/step3_{top_review_r3t,bottom_west_review_r3w,bottom_east_review_r3e}.md`. The user's choices after the
-reviews (2026-11-27): **land positions inside footprints on the WHOLE-MIL pattern the photos show** (as U2's BGA);
-**TP6 = its printed label only (step 7 silk text), connected to no land**; the unlabelled 19-mil test land at
-(488.6, 316.6) stays as copper under another, unprinted name (TP9). Done by the orchestrator: the 0402s merged
-board-wide into SMD0402_P39 / _P40 / _P41 (pitch 39.0 / 40.0 / 41.0, square 18.95; C26 the only P41), R1 x 391.95,
-C26 x 625.83, C24 x 737.28. Pending, by the drafters (their own files): **p3t** U1's centre diamond side 22.2 centred
-(1204.44, 350.54) (r3t #2; the U1 DRC items go), U3's lands on 0 / 10 / 19 / 29 / ... / 208 (r3t #4), J2 and U5 on
-their whole-mil steps; **p3w** R2's rows 16 / 16 / 15 (r3w #1), L2 / L5 each its own whole-mil row pattern (20 / 20 /
-19 and 20 / 19 / 20), TP6 -> TP9 (no printed designator); **p3e** X1 pads 2 / 4 swapped to Murata's numbering (r3e
-#6), whole-mil steps on its other footprints where the measured steps show them (X1, U4, U6, L3, R3, J1, L1 / L4,
-L8). Kept (decided): U1.5-U1.2 copper join = netlist / zones (both GND); the copper under U3 = a GND pour + one mask
-opening (steps 6 / 7; its etched corner marks give U3's body outline in step 7); U4's EP top 185.35-186.8 = zones;
-land corners square (etch rounding, as A / D). Then build + DRC, commit = C1.
-HOW (process checklist, top README, 2026-11-27): not by resuming the big drafters but by small fixer agents on
-Opus (the user: "use opus, not sonnet"), each with its own files and <= 5 items: F1 U1 diamond + U3 rows; F2 J2 + U5; F3 R2 rows, L2 rows, L5 rows,
-TP6 -> TP9; F4 X1 (pads 2 / 4 + steps), U4, U6; F5 L3, R3, J1, L1 / L4, L8 (whole-mil steps; "no change" where the
-measured steps already sit within ~0.1). Then one or two small re-review agents on the changed footprints only.
+**Resume here (2026-11-27): checkpoint C1 reached -- board C step 3 (parts) done** (section "Step 3 results";
+reports `C/reviews/step3_*`). Next: **step 4, the netlist, method discussed with the user first** (process checklist,
+top README): 4a vias + the per-layer photo registration (frame.yaml `layers:`, cubic fields as on A / D's v3; check
+F.Cu's / B.Cu's local x / y scale: the step-3 agents found y reading ~0.15-0.4 % short, e.g. U3's row 207.33 for
+208, U5's rows 216.47; re-place the bottom parts by the measured field; re-check the left / bottom outline edges),
+then 4b the visual netlist readers in two independent teams (as D), small batches, all agents on Opus. Open for
+later steps: TP6 silk text and U3's body outline (step 7); the U1.5-U1.2 join, U3's GND pour, U4's EP top strip
+(zones, step 6); H5's edge clearance (step 8). Also offered: a review page for C (compare_html, comments) at a
+checkpoint.
