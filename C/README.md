@@ -60,6 +60,10 @@ Intact-board photos of pcb2 (components already removed, solder on the lands): `
   15 RW_P, 16 PCLK_P, 17 MCLK_P, 18 GND, 19 VCC, 20 GND, 21 VCC, 22-23 UNK; the user is not sure which end is pin 1);
   **C18 "N/A" = lands drawn, marked DNP**. Orchestrator: the two netted through-holes TH1 / TH2 and the fiducial-like
   lands FID1.. go to the top drafter; J1 (bottom, in the notes, not in the list) to the east drafter.
+- **TH1 / TH2 = the shutter coil's terminals** (the user, 2026-11-27, after C1): "near R9 and R8 huge vias are vias
+  for external electromagnetic (coil) plastic shutter over a sensor". TH1 (508.6, 55.4) sits by R9, TH2 (468.5,
+  369.1) by R8 (both 100 Ohm); the coil itself is off the board. For step 4: name the two nets after the coil
+  (the drive path through R8 / R9 to U2 from the reading); for the schematic: an off-board coil on two terminals.
 - Same method as A and D otherwise: the agent works as orchestrator (drafters and independent reviewers for the
   image-heavy work), net names = A's / D's where the signal is the same (same chip pin / function), new names
   otherwise.
