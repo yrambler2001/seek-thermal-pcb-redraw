@@ -200,7 +200,7 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via drafters vw / vcw / vce / ve running |
+| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); registration rg4 running |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
