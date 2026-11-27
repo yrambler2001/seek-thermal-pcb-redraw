@@ -469,6 +469,61 @@ reviewers ~230-320k, fixer ~140k, re-reviewer ~110k).
 - **Step-5 tracks inside pours stay tracks**; one becomes pour fill only where the fill makes the same copper (the
   reviewer checks).
 
+### Step 6a results: C's pour rules (2026-11-27)
+
+Surveyors `zso` (F.Cu / B.Cu) and `zsi` (In1-In4), Opus (`C/reviews/step6a_pour_survey_outer.md`, `_inner.md`; ~400k
+tokens, 84 / 68 tool calls each; every via measured on every layer).
+
+- **Decided (orchestrator), `C/decisions/rules.yaml`** (custom rules, zones only; design values): F.Cu pour to lands
+  **7.2**, to tracks **7.0**, B.Cu **7.3** / **7.1**, both to via rings **7.5** (track < land < via by ~0.2 each,
+  every type within +-0.3 of its rule); H4 / H5 rings 9.0 (H1-H3 take the land rule); zone to zone (other net) = the
+  lands value as a floor (the drafters trace those gaps: 8.4-12). In2 / In3: to via pads **7.6 / 8.0**, to tracks
+  **7.2 / 7.3**; **one knockout for every via, pad or not** (d 31.5 S / L, 33.7 R): hole clearances by via type, In2 S
+  12.65 / L 11.7 / R 12.8, In3 12.7 / 11.8 / 12.9 (KiCad: S = `B.Hole < 0.18mm`, L = `B.Hole > 0.18mm && B.Diameter <
+  0.45mm`, R = `B.Diameter > 0.45mm`, tested); TH1 / TH2 d 75.3 (TH2's In2 pad 7.0), H1-H3 d ~112, H4 / H5 d ~59.5.
+  In1 / In4: via anti-pads = hole + 19.2 (hole clearance **9.6**; VW027 on In1 8.6: its anti-pad 25.3 there), big
+  holes hole + ~16 (**7.9**). Test fill (a temporary full-board zone, removed): knockouts In1 L 27.29 / S 25.44 /
+  VW027 25.29, In2 L 31.49 / S 31.54 / R 33.69, as surveyed.
+- **Drawn per element (not rules):** pad reliefs F.Cu gap 8.75 / spoke 6.9, B.Cu 8.95 / 6.8; via reliefs F.Cu 9.4 /
+  7.1, B.Cu 9.6 / 6.9, In2 9.5 / 6.8, In3 9.35 / 6.7, spokes at 0 / 90 deg only; the joins per pad / via as listed in
+  the surveys (one- / two- / three-spoke joins, bands, broad necks, solid). **Plane reliefs In1 / In4**: copper disc d
+  = hole + 12.2 (L 20.25 / S 18.4) centred on the via artwork, relief gap 7.45, four spokes **5.4** at exactly 45 /
+  135 / 225 / 315 deg (In1 131 of 132, In4 79 of 80 spokes found; the missing / narrowed ones listed). **In4's slot**
+  (g01 VDD north / g02 +2V8): 11.3 +- 0.4 (n 46), its first part (x 421.5 from the top, then x - y 290.6 to VW013)
+  21.3; 0 / 45 / 90 pieces, corner points in the survey, the U's top-left corner rounded, T-junctions into the top /
+  right pull-back, H2's anti-pad merged into it.
+- **Edge pull-back per segment** (the user's choice; design, all layers alike within ~1): top **24.7-26.1** (~7 more
+  than the other sides on every layer), bottom 17.6-18.7 (F.Cu / B.Cu bow from 19.95 at x 120 to 18.67 at x > 800),
+  left 16.5-17.8, right 16.1-18.0; B.Cu eastg47 right of U4.7 **30.0**. The **top-left corner** of every layer is the
+  copper's own arc (R ~132-144 about ~(150-160, 158-167), not concentric: pull-back 24 -> 37-39 -> 31); the
+  **bottom-left** follows the chipped cut (an arc R ~87-95 on F.Cu / B.Cu, ragged inside; 3.9-14 from the drawn arc);
+  no pour in the right corners (F / B, In2 / In3: H2 / H3's clearances), the planes' right corners sharp.
+- **Board edge clearance 3.5 (provisional, `board.yaml`)**: KiCad clips the fills there; the pours come within 3.9-4.6
+  of the bottom-left cut. The final value is a step-8 question (D: 4); H5's pad (2.4) stays a DRC item.
+- **min_width per zone** just below its narrowest copper that carries a join: F.Cu pours with the necks N1-N3 / N2 1.4
+  (N1 1.47, N2 1.58, N3 1.97; g24's two dead-end fingers 1.42-1.64 partly vanish), B.Cu 2.5 (N4 2.70, formed by R1.1's
+  relief gap + the bottom pull-back), In2 / In3 / planes 2.5 (In2's narrowest join 4.5; the planes' slivers 0.66-1.8
+  between anti-pads and reliefs join nothing and vanish, as on D).
+- **Islands / no net / text:** no floating island on F.Cu / B.Cu; In3 P_E1 (x 766-795, y 175-250 + a ~10-wide NE
+  finger to (832, 134)) floating -> a no-net zone; In3's netless run (axis y 73.4, 8.35 wide; the 45-deg leg x + y
+  ~909.5, 5.8 wide; W end rounded, tip (772.7, 133.3); E end square at x ~1046 with its SE corner chamfered) -> a
+  no-net zone (the user's choice; its own rule where its traced outline sits closer than the track rule). Pieces
+  joined by one via only: F.Cu VCW028, VE029; B.Cu VCW001's strip, VE006's piece; In2 VW025's island, i2g10; In3 P_S,
+  P_33. In2's pale patch (780-790, 350-370) is see-through, not copper. **N27WP** (F.Cu): pocket x 318.84-449.04, y
+  39.53-77.58 (design), corners r ~3.5 (= the text's ink box + 7.3-8.0); letters ink x 326.0-441.4, y 47.3-69.7 (cap
+  ~21-22, baseline ~69.7), strokes ~2.4 design; the original font is proportional with tapered strokes (KiCad's stroke
+  font will differ slightly, the user's choice). No other copper text.
+- **Known differences kept by the user's choice (2026-11-27, crops `work/C/views/orch6/q6_*.png`): one rule per layer
+  and type**, a local rule only where the rule would cut off copper that carries a join. The photo's gap is 1-2 mil
+  narrower than the rule at: In2 C320 / C311 (off-centre channels of SHUTTER_A / i2g03: one side 5.7-6.8), VIN (i2g13,
+  5.8), TE (T_e's gap 6.4; the strip under it 4.5 -> ~3.7); In3 P_S (5.4-6.2), g07 NE (5.7), g06 S (6.2-7.2), g11
+  (asymmetric), VCE014's pad - VCE016's pour (6.4); B.Cu L5BAR (the bar between the L5 / L2 rows 5.6-6.8 from the W
+  row); F.Cu LOWLAND (six land sides 6.3-6.85), VE023 (8.1), TH1 (6.4-8.4). **LCORN**: KiCad rounds the knockout at a
+  land corner with r = the clearance (~7.3), the original with r ~3.5: ~1.5 more copper on each land corner's diagonal
+  (KiCad cannot do otherwise; accepted). U3's row on F.Cu: the pour edge is a straight free edge x 298.4-299.1 (with
+  notches at U3.2 / U3.17 / U3.21 / U3.23, a bump at U3.19): traced in the outline.
+- Tool: `zonecheck.py` has board C's reading offsets (F +0.2, B -0.1, In2 -0.5, In3 -0.7, In1 / In4 0).
+
 ## Status
 
 | Step | State |
@@ -478,7 +533,7 @@ reviewers ~230-320k, fixer ~140k, re-reviewer ~110k).
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
-| 6. Zones | in progress: method ("Step 6 method"); 6a survey (zso / zsi) running |
+| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); 6b the planes In1 / In4 next |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
 | 9. Gerbers and drill files | |
@@ -504,11 +559,11 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): step 6 (zones) started: method agreed with the user ("Step 6 method"); 6a, the pour-rule
-surveyors zso (F.Cu / B.Cu) and zsi (In1-In4), running** -> reports `C/reviews/step6a_pour_survey_{outer,inner}.md`;
-then the orchestrator decides `C/decisions/rules.yaml`, then 6b (the planes), checkpoint C4. Step 5 is done (sections
-"Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board C"). Notes for
-later: TP6 silk text and U3's body outline (step 7); H5's edge clearance, the tight clearances (F.Cu USB pair 4.4-5.2,
+**Resume here (2026-11-27): step 6 (zones): 6a done** (C's pour rules decided in `C/decisions/rules.yaml`, section
+"Step 6a results"; the user chose one rule per layer and type, local rules only where a join would break). Next: **6b,
+the In1 / In4 planes** (one drafter, then an independent reviewer, fixers, a re-review), then checkpoint C4; then 6c,
+the pours in three batches (In2 + In3, F.Cu, B.Cu). Notes for later: TP6 silk text and U3's body outline (step 7);
+H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2,
 CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner
 (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a review page for C
 (compare_html, comments) at a checkpoint.
