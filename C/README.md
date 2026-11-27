@@ -160,6 +160,27 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
   etched corner marks give U3's body outline in step 7); U4's EP top strip 185.35-186.8 = zones step.
 - Build: readback 0, **DRC 2** (U1.5-U1.2 4.83: the GND join above; H5's board edge: step 8).
 
+### Step 4 method (netlist; the user's choices 2026-11-27, all as recommended)
+
+- **4a research first** (Opus agents, report only, `C/reviews/step4a_research_*.md`):
+  - **r4s, the x / y scale**: the step-3 agents found y reading ~0.3 % short against x (the frame's affine x/y ratio
+    0.9970). Measure x and y scale separately on the whole-mil land patterns of both faces, the drill holes and the
+    outline, and say whether the difference is one board-wide photo anisotropy or local. **The user chooses
+    afterwards** (with the numbers and crops): keep one scale (A / D) or correct x / y.
+  - **r4v, the via survey**: candidate counts by area, every via checked on all 6 layers (blind / buried possible),
+    via types and sizes, vias in lands, TH1 / TH2; it sizes the drafting batches.
+- **4a via inventory** (as D, sized by the survey): drafters by area, **~30-40 vias each**, ring centre on F.Cu (B.Cu
+  with a local correction where hidden), no nets; one independent reviewer per area. Then the per-layer registration
+  (cubic fields as on A / D's v3, fitted on the via artwork against F.Cu), the bottom parts re-placed by it, the left
+  / bottom outline edges re-checked; a reviewer checks residuals and sample lands.
+- **4b readings**: two independent teams, strictly visual (DRAFTING.md), **6 readers per team**: F.Cu, In2, In3,
+  B.Cu west, B.Cu east (U2's fan-out), the planes In1 + In4; `netcheck.py` compares; a third reader re-reads every
+  difference and every doubtful spot; then a datasheet sense check (all datasheets on hand; U2 = LPC4330 as on A /
+  D).
+- **Net names**: A's / D's names where the signal is the same; the sensor's nets after the user's U3 pin list (DATA0-7,
+  PCLK, MCLK, FRAME, RW, ARESET_N); **the shutter coil's nets SHUTTER_A / SHUTTER_B** (TH1 / TH2; which is A fixed by
+  the reading).
+
 ## Status
 
 | Step | State |
@@ -167,7 +188,7 @@ drafts. Decision files: `parts/top.yaml`, `parts/bottom_west.yaml`, `parts/botto
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | |
+| 4. Netlist | method agreed (2026-11-27); 4a research r4s (x / y scale) and r4v (via survey) running |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
