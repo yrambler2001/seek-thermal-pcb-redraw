@@ -1069,7 +1069,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-5 done by 2026-11-27; step 6, zones, next).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-5 done by 2026-11-27; step 6, zones: rules and planes done, the pours next).
 
 | Step | State |
 |---|---|

@@ -524,6 +524,52 @@ tokens, 84 / 68 tool calls each; every via measured on every layer).
   notches at U3.2 / U3.17 / U3.21 / U3.23, a bump at U3.19): traced in the outline.
 - Tool: `zonecheck.py` has board C's reading offsets (F +0.2, B -0.1, In2 -0.5, In3 -0.7, In1 / In4 0).
 
+### Step 6b results: the planes In1 / In4 (2026-11-27, checkpoint C4)
+
+Drafter `zp`, reviewer `rzp`, fixers `fp1` / `fp2`, re-reviewers `rrp` / `rrp2`; all Opus (`C/reviews/step6_planes_*`;
+drafter ~460k tokens, reviewer ~290k, fixers ~260k / ~230k, re-reviewers ~240k / ~110k).
+
+- **Files**: `C/decisions/zones/planes.yaml` ZP01 In1 GND, ZP02 In4 VDD, ZP03 In4 +2V8 (`min_width` 2.5);
+  `joins/planes.yaml` 51 entries (In1 31, In4 20): the standard relief (disc 20.25 L / 18.4 S, gap 7.45, spokes 5.4 on
+  the diagonals), exceptions as on the photo (missing: In1 VE005 NE, In4 VE007 SE; narrower: In1 VCE001 NE 4.4 / NW
+  4.5, VCE021 NE / NW 4.5, VE018 SW 4.3; In4 VCW002 NE 4.4, VW020 SW 4.35, VCE030 SW 5.3 (rrp: narrower in effect),
+  VE032 NW 4.8; wider: In1 VE010 NE 6.9, VE029 SE 7.3, In4 VE023 SE 7.25; scratches kept at 5.4); `rules/planes.yaml`
+  RP01 / RP02 (VCW036's knockout of ZP02 stops at the slot's VDD edge, `B.intersectsArea('ZP03')`; VCW013, the other
+  SPIFI_CS via, keeps its anti-pad); `vias/east.yaml` VE012 / VE013 In1 pads 11.8 / 10.95 (`dia_layers`).
+- **Edges per segment** (drafter; the reviewer: every edge within ~0.5): In1 top 24.60, bottom 17.66, left 16.63,
+  right 16.46; In4 25.15 / 17.42 / 16.67 / 16.87; the bottom rises toward the bottom-left on both layers (In1 2.2, In4
+  1.4: one tilted piece from x 473 / 545); top-left own arcs (In1 R 135.36 about (151.99, 159.96), In4 R 135.65 about
+  (152.32, 160.80)), tangent to the side lines; the bottom-left traced through measured points along the cut (through
+  H5's merged anti-pad); right corners sharp. Traced extra pockets: In1 the VCW024 -> VCW028 tab; In4 the
+  VCW008-VCW009 bar, the VE009-VE012 bar, the VW021 / 022 / 025 cluster, the lobe below VW013 / VW016, VW001's neck
+  into the slot, VCW035's tab into the slot.
+- **In4 slot**: 11.3 (first part 21.3; the step lies just before VW013), 0 / 45 / 90 pieces; the drafter corrected the
+  survey: the U's two top corners are 45-degree chamfers (not an arc), and the east end leaves y 423.55 diagonally to
+  (1159.4, 396.5) through VE038's / VE034's anti-pads; the reviewer (27 cuts) found route, widths and corners right.
+- **VE012 / VE013 on In1** (23.4 apart, one shared gap bar on the photo): their per-via relief keep-outs would cut
+  each other's spokes, so both vias join solid and the photo's seven gap bars are traced as holes of ZP01 (the
+  orchestrator's decision, no tool change); their In1 pads 11.8 / 10.95 so the shared bar stays bare -> DRC 2
+  annular_width + 2 via_diameter (step 8).
+- **Tool: `board.yaml relief_disc_overlap`** (found by the re-review rrp): the relief keep-outs overlapped a join's
+  copper disc by 0.5 (meant for pads), so every disc came out 1 mil smaller in diameter; board C sets 0 (drawn r 10.12
+  L / 9.19 S, photo means 9.98-10.10 / 9.26-9.31). Boards A / D keep the default (their plane discs are 1 mil smaller
+  than written; not rebuilt).
+- **Reviews**: connectivity right on both layers (every via joined to / isolated from the right region as on the
+  photo; trackcheck In1 1 / In4 2 groups joined, 0 open / EXTRA JOIN / loose). rzp: W1-W6 (VE012 / VE013 pads, four
+  spoke widths, VCW034-VCW036 above the slot, VE033 / VE036's bar) and D1-D3 -> fp1 -> rrp (3 more: VW025, VCE030,
+  VE032, and the disc) -> fp2 -> rrp2 ok.
+- **Known differences, accepted** (zoom-level or KiCad limits; for step 8 where marked): VCE030's SW spoke joins
+  through a 2.0 neck (photo ~4; below min_width, kept by KiCad; VCE030 joins through its other spokes too: step 8);
+  VE033 / VE036's shared bar 0.85 too tall per side; TH2's In1 anti-pad 1.8 SE of the drawn one (In4 matches:
+  registration); VCW035's anti-pad centred ~2.2 below the via (62.6 mil^2 at its top); VCW034's S gap end (7.8 mil^2);
+  VE029's SE spoke 0.85 off-centre (KiCad spokes are centred); VE012 SE / VE013 NW ~0.6 wide; VW021's / VCE032's
+  anti-pads 0.3-0.55 larger than the photo's; KiCad's sharp relief-sector corners against the photo's rounded gap ends
+  (small corner slivers at every relief); VCW016's sliver below min_width.
+- **Build** (`--work fp2`, all decision files): readback 0; DRC 55 clearances (the routed copper's tight spots, step
+  8), H5's edge, 2 annular + 2 via_diameter (VE012 / VE013); zonecheck In1 MISSING 3116 / EXTRA 425 mil^2, In4 1053 /
+  255 (mostly the light via barrels, slivers below min_width, the relief corners). The shared build `out/C` was not
+  rebuilt (KiCad has the board open).
+
 ## Status
 
 | Step | State |
@@ -533,7 +579,7 @@ tokens, 84 / 68 tool calls each; every via measured on every layer).
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
-| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); 6b the planes In1 / In4 next |
+| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); 6c the pours next (batch 1 In2 + In3) |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
 | 9. Gerbers and drill files | |
@@ -550,7 +596,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3), batch 2 (F.Cu) and batch 3 (B.Cu) reached 2026-11-27** |
-| C4 | Step 6 done: zones |
+| C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27** |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
 | C7 | Step 9 done: fab files (before board B) |
@@ -559,11 +605,14 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): step 6 (zones): 6a done** (C's pour rules decided in `C/decisions/rules.yaml`, section
-"Step 6a results"; the user chose one rule per layer and type, local rules only where a join would break). Next: **6b,
-the In1 / In4 planes** (one drafter, then an independent reviewer, fixers, a re-review), then checkpoint C4; then 6c,
-the pours in three batches (In2 + In3, F.Cu, B.Cu). Notes for later: TP6 silk text and U3's body outline (step 7);
-H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2,
-CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner
-(BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a review page for C
-(compare_html, comments) at a checkpoint.
+**Resume here (2026-11-27): checkpoint C4 reached for step 6a + 6b (the rules and the In1 / In4 planes drafted,
+reviewed, fixed, re-reviewed)** (sections "Step 6 method", "Step 6a results", "Step 6b results"). Next: **6c batch 1,
+the In2 + In3 pours** (one drafter each, then one independent reviewer each, fixers, re-reviews; briefs as for the
+planes: DRAFTING.md "Drafting zones", rules.yaml, the surveys' sections, the pours / islands / no-net run listed in
+"Step 5 batch 1 results" and "Step 6a results"), then checkpoint C4 again; then F.Cu (two areas), then B.Cu (two or
+three areas). KiCad has board C open: agents build with `--work` only; the shared build `out/C` waits until KiCad is
+closed. Notes for later: TP6 silk text and U3's body outline (step 7); H5's edge clearance and the final board edge
+clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1,
+via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the
+necks' widening, VCE030's In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8). Also
+offered: a review page for C (compare_html, comments) at a checkpoint.
