@@ -141,7 +141,9 @@ def main():
     want = {g.strip() for g in a.groups.split(",")} if a.groups else None
 
     def wanted(gid):
-        return want is None or gid.split(":", 1)[-1] in want
+        # a layer read in parts names its groups <part><id> (B.Cu.west.yaml g01 -> westg01); groups joined
+        # across the parts' line are '+'-joined: any part's id selects the whole group
+        return want is None or any(p.split(":", 1)[-1] in want for p in gid.split("+"))
 
     for gid, mem, _ in groups:
         if not any(inbox(m) for m in mem) or not wanted(gid):
