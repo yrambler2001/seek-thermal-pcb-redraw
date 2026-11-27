@@ -38,9 +38,23 @@ note: >-
   340.4-340.5 / 360.0-360.2): within 0.3 of the drawing, inner gap 19.3-19.8 reads as no whole number within the
   noise -> no change; outer ends not visible: length 16.2 kept. The column widths read 12.65 (left) / 11.45 (right)
   on F.Cu (r3t #3: 12.85 / 11.6); drawn 12.0 both (not changed here: doubtful, not in this fix list).
+  FIXER f6 (2026-11-27; r3t #3, f1, re-review rr1: land column widths). F.Cu, horizontal profiles every 0.5-1 mil
+  on the free stretches of each side edge (work/C/views/f6/endprof.py, Otsu 138-146 and fixed 135 / 118; batched
+  measure.py-style profiles), board frame: U1.4 x 1184.79 (y 325-337) .. 1197.66 (y 330-333, between the notch's
+  rounded top and the chamfer) = 12.87; U1.1 1184.55 (y 362-376) .. 1197.51 (y 367-376) = 12.96; U1.3 1211.09
+  (y 329-333) .. 1222.65 (y 324-337) = 11.56; U1.2 1211.07 (y 367-376) .. 1222.62 (y 362-376) = 11.55 (thr 135:
+  12.94 / 13.05 / 11.62 / 11.59; thr 118 ~0.25 wider each). The left column (pins 1, 4) is 1.37 wider than the
+  right (pins 2, 3) on both lands of each column and at every threshold; r3t 12.85 / 11.6, f1 12.65 / 11.45, rr1
+  13.05 / 11.75 agree -> each column its own width: left 12.95, right 11.6 (means 12.955 / 11.58). Measured
+  column centres 1191.13 / 1216.86 = +0.19 / -0.14 from the drawn 1190.94 / 1217.0 (below the noise): centres
+  and the 26.06 column spacing kept (whole-mil check above). The 45-deg chamfer lines stay where f1 put them on
+  the measured photo lines (x-y 830.45, x+y 1531.09, x-y 876.85, U1.2's x+y 1577.49): the chamfer legs grow to
+  6.975 on the wider lands and shrink to 6.3 on the narrower ones; gaps to the diamond unchanged (5.78 / 5.13 /
+  5.48). Largest side-edge move 0.475 (left column's sides); every side edge now within 0.33 of the photo (were up
+  to 0.72).
 pads:
-  - {num: 1, shape: custom, at: [-17.77, -13.03], size: 6, pts: [[-8.1, -6.0], [8.1, -6.0], [8.1, -0.5], [1.6, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, 45-deg chamfer legs 6.5 at the corner facing the diamond (FIXER f1; anchor d 6 inside); chamfer line board x-y 830.45 (measured 830.54)"}
-  - {num: 2, shape: custom, at: [-17.77, 13.03], size: 6, pts: [[-8.1, -6.0], [1.6, -6.0], [8.1, 0.5], [8.1, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, chamfer legs 6.5 (as the other three; its chamfer is merged with the diamond on F.Cu, both GND)"}
-  - {num: 3, shape: custom, at: [17.77, 13.03], size: 6, pts: [[-8.1, 0.5], [-1.6, -6.0], [8.1, -6.0], [8.1, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, chamfer legs 6.5; chamfer line board x-y 876.85 (measured 877.12)"}
-  - {num: 4, shape: custom, at: [17.77, -13.03], size: 6, pts: [[-8.1, -6.0], [8.1, -6.0], [8.1, 6.0], [-1.6, 6.0], [-8.1, -0.5]], note: "16.2 x 12.0, chamfer legs 6.5; chamfer line board x+y 1531.09 (measured 1531.35)"}
+  - {num: 1, shape: custom, at: [-17.77, -13.03], size: 6, pts: [[-8.1, -6.475], [8.1, -6.475], [8.1, -0.5], [1.125, 6.475], [-8.1, 6.475]], note: "16.2 x 12.95 (left column, FIXER f6), 45-deg chamfer at the corner facing the diamond on board x-y 830.45 (measured 830.54; FIXER f1), legs 6.975; anchor d 6 inside"}
+  - {num: 2, shape: custom, at: [-17.77, 13.03], size: 6, pts: [[-8.1, -5.8], [1.8, -5.8], [8.1, 0.5], [8.1, 5.8], [-8.1, 5.8]], note: "16.2 x 11.6 (right column, FIXER f6), chamfer on board x+y 1577.49 as before (merged with the diamond on F.Cu, both GND)"}
+  - {num: 3, shape: custom, at: [17.77, 13.03], size: 6, pts: [[-8.1, 0.5], [-1.8, -5.8], [8.1, -5.8], [8.1, 5.8], [-8.1, 5.8]], note: "16.2 x 11.6 (right column, FIXER f6); chamfer line board x-y 876.85 (measured 877.12), legs 6.3"}
+  - {num: 4, shape: custom, at: [17.77, -13.03], size: 6, pts: [[-8.1, -6.475], [8.1, -6.475], [8.1, 6.475], [-1.125, 6.475], [-8.1, -0.5]], note: "16.2 x 12.95 (left column, FIXER f6); chamfer line board x+y 1531.09 (measured 1531.35), legs 6.975"}
   - {num: 5, shape: rect, at: [-0.21, 0.46], size: [22.2, 22.2], rot: 45, note: "thermal pad (diamond); FIXER f1: side 22.2 at its measured centre, board (1204.43, 350.53), offset (0.46, 0.21) from the corner lands' centre (footprint note)"}
