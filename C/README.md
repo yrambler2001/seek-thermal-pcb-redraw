@@ -567,8 +567,8 @@ drafter ~460k tokens, reviewer ~290k, fixers ~260k / ~230k, re-reviewers ~240k /
   (small corner slivers at every relief); VCW016's sliver below min_width.
 - **Build** (`--work fp2`, all decision files): readback 0; DRC 55 clearances (the routed copper's tight spots, step
   8), H5's edge, 2 annular + 2 via_diameter (VE012 / VE013); zonecheck In1 MISSING 3116 / EXTRA 425 mil^2, In4 1053 /
-  255 (mostly the light via barrels, slivers below min_width, the relief corners). The shared build `out/C` was not
-  rebuilt (KiCad has the board open).
+  255 (mostly the light via barrels, slivers below min_width, the relief corners). Shared build `out/C` rebuilt after
+  the user closed KiCad (2026-11-27): readback 0, the same DRC, trackcheck In1 1 / In4 2 joined.
 
 ## Status
 
@@ -610,9 +610,9 @@ reviewed, fixed, re-reviewed)** (sections "Step 6 method", "Step 6a results", "S
 the In2 + In3 pours** (one drafter each, then one independent reviewer each, fixers, re-reviews; briefs as for the
 planes: DRAFTING.md "Drafting zones", rules.yaml, the surveys' sections, the pours / islands / no-net run listed in
 "Step 5 batch 1 results" and "Step 6a results"), then checkpoint C4 again; then F.Cu (two areas), then B.Cu (two or
-three areas). KiCad has board C open: agents build with `--work` only; the shared build `out/C` waits until KiCad is
-closed. Notes for later: TP6 silk text and U3's body outline (step 7); H5's edge clearance and the final board edge
-clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1,
-via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the
-necks' widening, VCE030's In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8). Also
-offered: a review page for C (compare_html, comments) at a checkpoint.
+three areas). The shared build `out/C` is current (rebuilt 2026-11-27 with the planes; KiCad closed). Notes for later:
+TP6 silk text and U3's body outline (step 7); H5's edge clearance and the final board edge clearance (now 3.5), the
+tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN
+vs C23.2), U4.7's chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening, VCE030's
+In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8). Also offered: a review page for
+C (compare_html, comments) at a checkpoint.
