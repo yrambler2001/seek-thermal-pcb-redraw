@@ -315,6 +315,10 @@ scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (
   dogbones thin (raw 4.1-5.6); 8 wide (raw 8.0-9.9: U2.F10-VCW018, E5-VCW017, K5-VCE028 (VDD), G8-VCW020, C8-VCW006,
   J6-VCW028, J3-VCE026 (GND), C2-VCE004 (VSSA)); wide links F.Cu U5.1-VCW036, U5.2-VCW037, U5.3-VCE032, J2.1-VCE014,
   J2.5-VCE015, B.Cu C1.2-VE010; thin L2.7-VW016, VCE023-R3.3, VE011-L3.8.
+  Between, decided in step 5 (F.Cu review, 2026-11-27): a link whose whole length is flare (land to ring ~4-8 mil)
+  and whose narrowest reading is <= ~6.5 design is thin (teardrops widen it later): C22.2-VCW016 (5.8 design),
+  C27.1-VCE001 (5.8); the wide links read >= ~8.7 design all along. A bar of pour clearance-width (centred between
+  lands, stopping at a via's pour clearance, e.g. F.Cu (1158-1180, 279.5)) is pour, not a track.
 - **Vias on C:** one pad artwork on every layer: d 16.25 (S, L) / 18.5 (R) on F.Cu / B.Cu and, where joined, on In2 /
   In3 (no `dia_inner`). A via has a pad on In2 / In3 only where a track or zone joins it (the bare barrel elsewhere).
   Board C has **no trimmed inner pads and no cut-back rings** (both surveys: round within +-0.3). A track end joins an
