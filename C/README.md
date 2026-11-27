@@ -624,6 +624,70 @@ Drafters `z2` (In2) / `z3` (In3), reviewers `rz2` / `rz3`, fixers `fz3a` / `fz3b
   joined / 3 open, B.Cu 112 / 5 (their pours); zonecheck In2 MISSING 1231 / EXTRA 4392 mil^2, In3 1767 / 5338
   (grinding scratches, stains, the known differences).
 
+### Step 6c batch 2 results: the F.Cu pours (2026-11-27, checkpoint C4)
+
+Drafters `zfw` (west: g01, VCW028's piece, g24, the N27WP text) / `zfe` (east: g02, g44, VE029's piece, VIN_LDO, g47),
+reviewers `rzfw` / `rzfe` on the combined build `rfx`, fixer `fzf1`, re-reviewer `rrzf`; all Opus
+(`C/reviews/step6_F.Cu_*`; drafters ~480k / ~550k tokens, reviewers ~335k / ~310k, fixer ~175k, re-reviewer ~120k).
+Tool change first: `zonecheck.py` counts copper-layer graphics (the text) as drawn copper, `view.py --fill` fills
+them.
+
+- **West files**: `C/decisions/zones/fcu_west.yaml` ZFW01 g01 (priority 0; 10 holes: the N27WP pocket x 318.86-449.05,
+  y 39.52-77.58, corners r 3.3; U3's TL / BL body-mark pockets (outer edges x 91.7 / 91.1); the U3 column's straight
+  free edge x 298.68 with the notches at U3.17 / U3.21 (296.3), the bump between the bridges (300.1-301.0) and the TR
+  / BR marks (the survey's U3.2 / U3.23 'notches' are those marks' arms); VW009's west pocket; five small squares at
+  C22.1's / C25.1's relief corners (KiCad rounds a pad relief's outer corners with r = the gap, the photo ~3); the
+  arrow tip beside C22.1), ZFW02 VCW028's piece (priority 2), ZFW03 the g24 strip (priority 4, its west edge traced);
+  `min_width` 1.4; pad reliefs thermal 8.75 / 6.9; `joins/fcu_west.yaml` JFW001-JFW016 (VW014 4 spokes; VW009 N; VW025
+  E; VCW001 S / W + the bar to C25.1; VCW006 N / W only (its E side dark, S the 3-mil track); VCW020 N / W; VCW033 E /
+  S (no N spoke on the photo, unlike the reading); VCW028 E / S; C25.1 E / S; C22.1 W / S; R26.1 / L7.1 / C13.1 E
+  only; U3.1 / U3.18 / U3.20 solid by their neck / bridges); no local rule. `graphics/copper.yaml` GF01-GF05: **N27WP
+  as five single-letter KiCad texts** (fixer fzf1: one string drew the 7 twice as wide as the photo's), each fitted to
+  its photo letter's ink box (N 325.9-344.7, 2 350.6-364.6, 7 373.2-384.1, W 389.6-417.7, P 424.0-441.8; y 47.2-69.8),
+  h 20.7, stroke 1.9 (63 cuts; the survey's 2.4 read the tapered strokes' wide parts); the font's own 7 / W shapes
+  differ (accepted). Edges: top y 25.61 (raw 25.71), left x 17.71, the bottom bow traced (19.9 at x 137 -> 18.9 at x
+  510, then 18.84), top-left own arc R 137.28 about (155.33, 161.76), bottom-left own arc R 98.5 about (115.47,
+  353.32) ending on H5's 9.0 ring.
+- **East files**: `C/decisions/zones/fcu_east.yaml` ZFE01 g02 (priority 1, `min_width` 1.4; one fill piece through N1
+  (~2.0 drawn, photo 1.85-2.0 design) and the ~6.8 bar east of it; holes: ZFE02 / ZFE03's outlines and VCE021's closed
+  dark pocket (GND, unjoined on F.Cu)), ZFE02 g44 P_J (priority 5; N2 the arc round VCE022, the band to VE027, the
+  finger to x 1002.6), ZFE03 VE029's piece (priority 6; N3), ZFE04 VIN_LDO (priority 9, solid; traced, the GND edges
+  facing it traced: 12 + 12 points), ZFE05 g47's U1.5-U1.2 neck (GND, solid; the track TFE011 does not touch U1.5);
+  `joins/fcu_east.yaml` JFE001-JFE024 (three spokes VCW035, VCE034, VE037, VE019 (W 9.3 wide), VE013, VE005, VCE001 (N
+  none); two VCW022, VCE026, VCE031, VE020 (E none: the right strip is cut there), VE018, VE012, VE029; one VCE016 S,
+  VE027 W (gap 10.9); four VE006, VE010, VE011, VE014; lands R22.1 / C27.1 E / S / W (R22.1 no N join), C14.1 N / S +
+  a 10.6 E link, U5.4 E only (gap 10.0)); no local rule. Edges: top y 25.59, right x 1353.94, bottom y 453.41; H2's
+  corner a 45-deg chord (1290, 25.59) -> (1353.94, 89.53), H3's tip cut (1353.94, 389) -> (1349, 378); free edges
+  traced (the NE strip's rounded top and west edge x 840.2, the centre piece's 45-deg edge x + y 918.70, its lobe
+  round VCW028 r 17.6). g01 and g02 meet only at a point at VCW034's centre (VDD): no overlap, no extra join.
+- **Reviews**: west (rzfw) **0 wrong**: connectivity, every join, edges (top / left / arcs within 0.1-0.4), the U3 row
+  (76 cuts), pockets right; D1 the letters (the 7 / W 5-7 off inside the right ink box) -> fixer fzf1 (five letters);
+  D2 four places where the photo's gap is 1.1-1.9 wider than the rule (BUCK_MODE y 377.4 / VCW028's piece, ZFW02's
+  east strip top, the CAM_RW piece (480-505, 333), FID1's eccentric clearance): accepted. East (rzfe) **1 wrong**: W1
+  the step-5 track TFC013's end at L6.2 (the photo turns horizontal at (842.3, 177.6)) -> fzf1: path `[L6.2, [842.1,
+  178.1], VCE008]`; D1 five one-sided track gaps 7.9-8.3 vs the rule 7.0 (P_M E / TDI, P_M W / BUCK_MODE, P_J /
+  TMS_SWDIO, the strip x ~1175 / USB_DM, the south pour's top / RESET_N; ~1-1.3 more copper over 25-100 mil): accepted
+  (one rule per layer and type, as on In2 / In3). Re-review rrzf (build fzf1): the letters N / 7 / W / P ok (box edges
+  within ~0.3; the 7's foot and the W's middle peak are the font), the 2 ~0.6-0.8 short at top / bottom (marginal);
+  TFC013 ok (corner at the measured lines' crossing within 0.25); the pour tip beside it (849.6, 184.6) ~2 too far
+  west (6.3 mil^2, KiCad's fill corner): both leftovers zoom-level, accepted (no over-polishing). Connectivity right
+  on both halves (both reviews, trackcheck).
+- **Known differences, accepted** (in addition to the step-6a list): the wider one-sided gaps above (east D1, west
+  D2); LOWLAND-type land sides not on the 6a list (R22.2 E 5.5-5.8, L27.1 N 5.6, J2.MP N 5.6-5.8); TH2 W gap, R25.2 W,
+  C12.2 W; via / H1 / FID3 / VE008 / H2 clearances ~0.6-1.5 off-centre or larger on the photo; the original's
+  lens-shaped relief petals vs KiCad's square-ended ones (small corner slivers); KiCad's rounded relief and land
+  cut-out corners (LCORN); KiCad's sharp fill corners where two clearances meet (~2-2.5); H2's / H3's tips +-1-2 at
+  their very ends; g24's y 125.6 finger stops at x ~816 (1.3 between the land rules, below min_width 1.4); g24's stubs
+  ~1-1.4 wide near the strip; trace flares (teardrops, step 8); the font's 7 / W shapes and the 2 ~0.6-0.8 short at
+  top / bottom; ZFE01's west tip beside TFC013 ~2 too far west (6.3 mil^2); TFC013's sharp corner where the photo's
+  bend is rounded (<= 0.7).
+- **Build** (shared `out/C`, 2026-11-27, KiCad closed; 19 zones, 5 graphics): readback 0; DRC 63 (55 routed-copper
+  clearances, H5's edge, 2 annular + 2 via_diameter at VE012 / VE013, 2 isolated copper (In3's no-net zones), VCW023
+  dangling); the U3 bridges no longer dangle; 4 unconnected (all B.Cu, next); trackcheck F.Cu 48 groups joined, 0 open
+  / extra / loose, B.Cu 112 joined / 5 open (its pours); zonecheck F.Cu west box MISSING 387 / EXTRA 937 mil^2 before
+  the letters fix (letters box 137 / 330 -> 146 / 178), east box 437 / 1294 (the known differences, teardrop flares,
+  stains).
+
 ## Status
 
 | Step | State |
@@ -633,7 +697,7 @@ Drafters `z2` (In2) / `z3` (In3), reviewers `rz2` / `rz3`, fixers `fz3a` / `fz3b
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
-| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); 6c batch 2 F.Cu next, then B.Cu |
+| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); 6c batch 3 B.Cu next |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
 | 9. Gerbers and drill files | |
@@ -650,7 +714,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3), batch 2 (F.Cu) and batch 3 (B.Cu) reached 2026-11-27** |
-| C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27**, **In2 + In3 reached 2026-11-27** |
+| C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27**, **In2 + In3 reached 2026-11-27**, **F.Cu reached 2026-11-27** |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
 | C7 | Step 9 done: fab files (before board B) |
@@ -659,17 +723,19 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C4 reached for step 6c batch 1 (the In2 / In3 pours drafted, reviewed, fixed,
-re-reviewed; 6a + 6b before)** (sections "Step 6 method", "Step 6a results", "Step 6b results", "Step 6c batch 1
-results"). Next: **6c batch 2, the F.Cu pours** in two areas (one drafter each, then one independent reviewer each,
-fixers, re-reviews; briefs as for the inner pours: DRAFTING.md "Drafting zones", rules.yaml (F.Cu 7.2 lands / 7.0
-tracks / 7.5 vias, pad reliefs 8.75 / 6.9, via reliefs 9.4 / 7.1, min_width 1.4 for the necks N1-N3), the outer
-survey's sections, the pours / joins / necks listed in "Step 5 batch 2 results" and "Step 6a results", the N27WP
-copper text + its pocket, the U3 row's free edge, the two U3 bridges), then checkpoint C4 again; then B.Cu (two or
-three areas). The shared build `out/C` is current (rebuilt 2026-11-27 with In1-In4; KiCad closed). Notes for later:
-TP6 silk text and U3's body outline (step 7); H5's edge clearance and the final board edge clearance (now 3.5), the
-tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN
-vs C23.2), U4.7's chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening, VCE030's
-In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter), teardrops fitted to C's own flares
-(TH2.1's In2 flare into trace A, the BUCK_MODE copper round VE016 on In3) (step 8). Also offered: a review page for C
-(compare_html, comments) at a checkpoint.
+**Resume here (2026-11-27): checkpoint C4 reached for step 6c batch 2 (the F.Cu pours drafted in two halves, reviewed,
+fixed, re-reviewed; In2 / In3, 6a + 6b before)** (sections "Step 6 method", "Step 6a results", "Step 6b results",
+"Step 6c batch 1 results", "Step 6c batch 2 results"). Next: **6c batch 3, the B.Cu pours** in two or three areas (one
+drafter each, split by pour ownership as on F.Cu; then one independent reviewer each on a combined build, fixers,
+re-reviews; briefs as for F.Cu (scratchpad `C_zf_common.md`): DRAFTING.md "Drafting zones", rules.yaml (B.Cu 7.3 lands
+/ 7.1 tracks / 7.5 vias, H4 / H5 9.0, pad reliefs 8.95 / 6.8, via reliefs 9.6 / 6.9, `min_width` 2.5 with N4 2.70),
+the outer survey's B.Cu parts (pull-back top 26.07 raw, bottom bow 19.9 -> 18.7, left 17.6, right 18.1 and eastg47's
+30.0; own corner arcs; eastg01's 45-degree east end; VINB; L5BAR; the bars x ~467.6 / ~392), the pours / joins / necks
+listed in "Step 5 batch 3 results" "For step 6"), then checkpoint C4 again. The shared build `out/C` is current up to
+In1-In4 (rebuild it with the F.Cu pours when KiCad is closed). Notes for later: TP6 silk text and U3's body outline
+(step 7); H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair
+4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered
+corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (F.Cu N1-N3 ~2), VCE030's In4 spoke
+neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter), teardrops fitted to C's own flares (TH2.1's In2
+flare into trace A, the BUCK_MODE copper round VE016 on In3, the F.Cu trace flares) (step 8). Also offered: a review
+page for C (compare_html, comments) at a checkpoint.
