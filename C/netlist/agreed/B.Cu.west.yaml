@@ -1,0 +1,74 @@
+# ORCHESTRATOR (2026-11-27): AGREED READING (step 4b) = team 1's file. Every difference between the
+#   two teams was settled by a third, independent visual reader (C/netlist/team3/spots_*.yaml,
+#   C/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
+# team 1, B.Cu west (objects with centre x < 733), reader n1_BW, 2026-11-27.
+# Read by eye on view.py crops (80-120 mil tiles at zoom 8-10, BGA and every junction at zoom 12-30, bare photo and
+# overlay); measure.py cut only at chosen spots to confirm narrow links / gaps. Copper light, laminate dark green.
+# Overall: one large pour (g01) covers most of the west half and runs along the bottom board edge to the east-bottom
+# pour around C26.1 / C24.1; its west and east parts are joined only by narrow copper along the bottom board edge
+# (doubt in g01). Most other groups are single traces or BGA dog-bones.
+- {group: g01, members: [VW014, C2.1, C5.1, C17.1, C16.1, C4.1, VW009, R1.1, VW025, C3.2, C15.2, VCW033, C26.1, C24.1, VCW035], ext: [VCE031], note: "big pour: west part x 25..400 (VW014 by thermal spokes N/S/W + its trace E to C2.1; C2.1 neck S into the pour; C5.1 neck N at (215,197) and W; C17.1 joined to C5.1 by light y 205-215 and by necks into the band y 228-236; C17.1 top-right corner into the strip (265-330, 165-180) to VW009's area; VW009 area joined E through a 6-mil gap (350,171) to the pour right of the S-shaped slot and N to the strip (300-345, 150-165); C4.1 right side SE to (290,290), E, NE along the diagonal (300,290)-(355,245) and N along x 345-360 to VW009's area; C16.1-C4.1 joined by light y 274-285); the pour right of the slot (370-460, 160-330) carries the band y 196-209 E across the L5/L2 gap and the strip x 463-472 S to the area y 290-340 (P2 around VW018's clearance, no object). Bottom: the west pour's bottom part (200-350, 415-450) continues E as a 2.8-6 mil copper strip along the bottom board edge, y 448-453, x 353-455 (measured cuts every 3 mil); R1.1 joins that strip (bottom neck 7 mil at x 372, and its right side via the strip x 390-395); VW025 -> thin trace (2.5-3.8) down x 349-355 -> R1.1; C15.2 -> band y 380-397 E -> VW025; C15.2 top neck (248-256, 371-379) -> band y 364-372 -> C3.2 top; C3.2-C15.2 also bridged below y 384-397. The edge strip widens E of VW027's clearance (455-530, 412-450) -> passes under FID5's dark ring (y 446-453) -> VCW033 ring and C26.1 (bottom neck at x 606 and tongue x 624-629) -> along y 415-450 -> strip x 733-740 -> C24.1 right neck; C24.1-VCW035 neck (700-707, 398-408). East of the line this pour holds VCE031 (thermal spokes).", doubt: "(353-367, 450-453): the only link between the west pour and the R1.1 / east-bottom part is a 2.7-3.1 mil copper neck along the board edge under the end of a dark slot (cut B.Cu 360,445 at 90 deg: plateau 450.0-452.7, full copper level 228); the edge strip x 367-455 is 2.8-6 mil wide. If either is not counted, g01 splits into west {VW014, C2.1, C5.1, C17.1, C16.1, C4.1, VW009} and {R1.1, VW025, C3.2, C15.2, VCW033, C26.1, C24.1, VCW035}"}
+- {group: g02, members: [VW019, C2.2, R2.1, R2.2, R2.3, R2.4], note: "VW019 in a C-shaped clearance open E -> trace y 296-306 E to C2.2; C2.2 right side link 8 mil (cut x 135: y 299-307) to R2.1; R2.1..R2.4 joined by one light strip x 143-151 y 254-310; R2.4 top separated from the pour by 7 mil dark (y 247.4-254.3)"}
+- {group: g03, members: [R2.6, C5.2, C17.2, TP4.1, TP3.1, VW010], note: "R2.6 trace E y 271-278 -> N along x 193-199 -> NE into C5.2; C5.2-C17.2 thin link y 249.8-252.5 (cut x 230/234/238: 2.5-2.7 mil); C17.2 right side strip y 248-253 E to (280,250) on the trace TP4.1 (down x 290-293, SW diag) -> S x 277-283 into TP3.1 top-left; TP4.1 also trace E/SE to VW010", doubt: "(234,251): C5.2-C17.2 link only 2.5-2.7 mil wide (looks like a thin trace on the pads' centre line)"}
+- {group: g04, members: [R2.7, C16.2, C4.2, TP2.1, VW021], note: "R2.7 trace E y 287-293 -> diag SE (186,293)-(199,318) into C16.2 W side; C16.2-C4.2 light y 315-320; C4.2 right side trace SE (265,315)-(284,328) into TP2.1 top-left; TP2.1 trace SE to VW021"}
+- {group: g05, members: [R2.8, C3.1, C15.1, TP1.1, VW026], note: "R2.8 trace E y 302-307 -> down x 192.5-195.5 to y 395 (branch E y 347-350 into C3.1) -> SE -> E y 403-408 under C3.2 / C15.2 -> TP1.1 -> E y 404-408 -> SE into VW026 W side; C3.1-C15.1 bridge y 347-351"}
+- {group: g06, members: [TP5.1, VW005], note: "TP5.1 trace E between two slots -> SE into VW005; VW005 ring otherwise in a closed dark ring"}
+- {group: g07, members: [VW002, L5.4], note: "VW002 ring opens NE -> E along y 122-130 to L5.4"}
+- {group: g08, members: [VW003, L5.3], note: "VW003 -> E y 140-150 to L5.3"}
+- {group: g09, members: [VW006, L5.2], note: "VW006 -> E y 156-163 to L5.2"}
+- {group: g10, members: [VW008, L5.1], note: "VW008 -> E y 183-190 to L5.1"}
+- {group: g11, members: [VW011, L2.4], note: "VW011 -> E to L2.4; via column x 408-421 enclosed by dark on its W side"}
+- {group: g12, members: [VW012, L2.3], note: "VW012 -> E to L2.3"}
+- {group: g13, members: [VW015, L2.2], note: "VW015 -> E to L2.2"}
+- {group: g14, members: [VW017, L2.1], note: "VW017 -> E to L2.1"}
+- {group: g15, members: [C11.1, R9.1, TH1.1, U2.D9], note: "C11.1-R9.1 light across y 37-41 (cut y 40: continuous 402-430); R9.1 top-right -> diagonal band SE to TH1's ring W side (separated from the pour tongue below by ~4 mil dark); TH1 ring E side -> band SE (540,56)-(590,77) -> down x 597-601 between the B / C balls -> SE into D9 top-left"}
+- {group: g16, members: [C11.2, VW001, U2.D8], note: "C11.2 bottom neck to VW001 (cut x 398: light 82-102); VW001 -> E y 104-108 to x 515 -> SE -> down x 557 -> SE -> E y 167-171 -> NE into D8 bottom"}
+- {group: g17, members: [R9.2, U2.D10], note: "R9.2 -> E y 74-80 -> SE (472,78)-(490,95) -> E y 93-97 -> SE into D10 top-left; kept apart from the pour finger (455-477, 87-98) by ~4 mil dark"}
+- {group: g18, members: [L5.5, U2.G9], note: "L5.5 right -> E y 124-128 -> SE, down x 540, SE ... -> down x 597-601 -> into G9 W side"}
+- {group: g19, members: [L5.6, VW004], note: "short neck L5.6 right to VW004"}
+- {group: g20, members: [L5.7, VW007], note: "short neck L5.7 right to VW007"}
+- {group: g21, members: [L5.8, U2.G10], note: "L5.8 -> E y 183-188 -> down x 551-554 -> SE into G10"}
+- {group: g22, members: [L2.5, U2.H9], note: "L2.5 -> E y 218-223 -> SE -> E y 258-266 -> SE into H9"}
+- {group: g23, members: [L2.6, VW013], note: "short neck L2.6 right to VW013"}
+- {group: g24, members: [L2.7, VW016], note: "short neck L2.7 right to VW016"}
+- {group: g25, members: [L2.8, VW018], note: "short neck L2.8 right to VW018; VW018 otherwise in a dark clearance inside the pour area P2"}
+- {group: g26, members: [R5.1, VW023], note: "R5.1 bottom-right stem SE to VW023"}
+- {group: g27, members: [R5.2, VW024], note: "R5.2 bottom stem down to VW024"}
+- {group: g28, members: [R4.1, VW022], note: "VW022 ring bottom -> SE stem into R4.1 top-left"}
+- {group: g29, members: [R4.2], ext: [U2.K3], note: "R4.2 right -> SE -> thin trace E y 408-410 (x 450-535) -> NE diagonal x+y ~943 -> E y 375-379 (x 570-770, cuts at 600/650/700/750) -> NE into K3 bottom-left (east part)"}
+- {group: g30, members: [R1.2, VW027], note: "R1.2 right -> short trace y 428-434 to VW027; VW027 otherwise in a dark clearance (edge strip of g01 passes S of it)"}
+- {group: g31, members: [VW020, TP9.1], note: "VW020 ring opens N -> NE -> E y 312-320 to TP9.1 W side; TP9.1 otherwise in a dark ring"}
+- {group: g32, members: [TH2.1, R8.2], note: "TH2 ring E side -> light link (497-512, 384-390) to R8.2 W side; rest of TH2 in a dark clearance"}
+- {group: g33, members: [R8.1, U2.H10], note: "R8.1 top-right -> thin trace up x 545-550 -> NE into H10"}
+- {group: g34, members: [VCW005, U2.C10], note: "dog-bone"}
+- {group: g35, members: [VCW018, U2.F10], note: "dog-bone NE"}
+- {group: g36, members: [U2.H8, VCW023, U2.J9, U2.K10, VCW029], note: "VCW023 joined NE to H8 and SW to J9; K10 thin trace NE into J9 bottom-left; VCW029 dog-bone to K10"}
+- {group: g37, members: [U2.C9, VCW006, U2.C8], note: "VCW006 joined SW to C9 and SE to C8"}
+- {group: g38, members: [U2.B8, VCW007], note: "dog-bone"}
+- {group: g39, members: [U2.B7, VCW008], note: "dog-bone"}
+- {group: g40, members: [U2.A7, VCW003], note: "dog-bone"}
+- {group: g41, members: [U2.A6, VCW004], note: "dog-bone; >10 mil dark to the top strip (cut x 716-728)"}
+- {group: g42, members: [U2.B6, VCW009], note: "dog-bone; not joined to B5 (east)"}
+- {group: g43, members: [U2.C7, VCW010], note: "dog-bone"}
+- {group: g44, members: [U2.C6, VCW011], note: "dog-bone"}
+- {group: g45, members: [U2.D6, VCW012], note: "dog-bone; not joined to C5 / D5"}
+- {group: g46, members: [U2.E7, VCW013], note: "dog-bone"}
+- {group: g47, members: [U2.D7, VCW014], note: "dog-bone"}
+- {group: g48, members: [U2.E6, VCW015], note: "dog-bone; VCW015 not joined to E5"}
+- {group: g49, members: [VCW017], ext: [U2.E5], note: "VCW017 dog-bone NE to E5 (east part)"}
+- {group: g50, members: [VCW019], ext: [U2.F5], note: "VCW019 dog-bone NE to F5 (east part)"}
+- {group: g51, members: [U2.F6, VCW022], ext: [U2.G5], note: "F6 SW tail -> down x 692-698 (W of G6, separated by dark) -> E y 258-266 into VCW022; VCW022 dog-bone NE to G5 (east part)"}
+- {group: g52, members: [U2.F9, U2.G8, VCW020], note: "F9 SE trace into G8; VCW020 dog-bone to G8"}
+- {group: g53, members: [U2.G7, VCW021], note: "dog-bone"}
+- {group: g54, members: [U2.H6, VCW024], note: "dog-bone"}
+- {group: g55, members: [U2.J6, U2.K6, VCW028], note: "VCW028 joined to J6 (NE) and K6 (SE); not to J7"}
+- {group: g56, members: [U2.J8, VCW026], note: "dog-bone NE only"}
+- {group: g57, members: [U2.J7, VCW027], note: "dog-bone NE"}
+- {group: g58, members: [U2.K8, VCW030], note: "dog-bone NE"}
+- {group: g59, members: [U2.K7, VCW031], note: "dog-bone NE"}
+- {group: g60, members: [C26.2, VCW034], note: "C26.2 right neck to VCW034; both in a closed dark gap (7 mil to the C26.1 tongue at x 629-636, dark below y 411)"}
+- {isolated: [H1.1, H4.1, H5.1, FID4.1, FID5.1], note: "mounting holes and fiducials each in a closed dark ring inside the pour"}
+- {isolated: [R2.5], note: "R2.5 land in a closed dark gap (5 mil to the pour above, 7 mil to R2.6)"}
+- {isolated: [VCW001], note: "VCW001 sits in a copper strip (538-672, 27-48, incl. the triangle E of TH1) that reaches no other pad / via: the fingers between the A-row balls end ~5 mil short, VCW002's clearance ends it at x 672"}
+- {isolated: [VCW002, VCW016, VCW025, VCW032, VCW036, VCW037], note: "vias in closed dark clearances (VCW002 cut y 38.5: dark 672.4-679.6 and 696.1-703.3; VCW036 / VCW037 in pockets of the bottom pour)"}
+- {isolated: [U2.A10, U2.B10, U2.E10, U2.J10, U2.A9, U2.B9, U2.E9, U2.K9, U2.A8, U2.E8, U2.F8, U2.F7, U2.H7, U2.G6], note: "BGA balls with dark all round (no trace, no dog-bone on B.Cu)"}
