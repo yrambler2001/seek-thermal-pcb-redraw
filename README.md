@@ -47,6 +47,7 @@ measurements, outputs); everything here comes from the photos and the user's own
 
 ```
 D/                       board D, same layout as A/ (D/README.md: its inputs, decisions, results, status)
+C/                       board C, same layout (C/README.md; started 2026-11-26)
 A/inputs.yaml            photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
 A/decisions/frame.yaml   photo pixel <-> board mapping (units, scale, rotation, origin)
 A/decisions/board.yaml   stackup, thickness, rules, net class, KiCad origin
@@ -1113,6 +1114,34 @@ The PDFs are not in git; the index is.
 
 There is also a checkpoint whenever a session gets long in the middle of a step: only right after a committed
 sub-step (one area, one layer), never with uncommitted findings or reviewer results held only in context.
+
+## Process checklist for every board (orchestrator; written 2026-11-27 after board C started without it)
+
+Read this at a board's start and again before each step. Board C began from memory notes and D's README only, and
+missed the compaction plan and the agent-size rule below; this list is the fix.
+
+1. **At the board's start**, re-read: this README's "The principle", "Conventions", "Layout", "Decision file fields",
+   "Compaction checkpoints", this checklist; `DRAFTING.md`; the previous board's README ("User decisions", the step
+   methods and lessons); the user's feedback notes (agent decides / scripts draw, small agent batches, review pages
+   with comments and crops, marks are hints, no over-polishing, compaction checkpoints, always commit).
+2. **The board's README** gets, from the start: inputs, the user's decisions, a **C1-C7 compaction checkpoint table**,
+   a status table and a "Resume here" line.
+3. **Every step's method is discussed with the user first** (D, C); research and surveys go to AGENTS, not to my own
+   measuring loops (user 2026-11-26: "you should run agent to research").
+4. **Agents in small batches**: ~5 items per agent (2-3 when large), in waves; fixer agents on Sonnet; checking by
+   separate REVIEWER agents (photos + drawing only, never the drafter's notes), also in small groups; I do not
+   re-render or re-verify single fixes myself, I route the reviewer's verdict to a fixer and its result to a
+   re-review (the user, 2026-11-26). Board C's step-3 drafters (22-28 parts each, ~350-430k tokens, 140-200 tool
+   calls) were too big: split such work by area AND by part count.
+5. **Questions to the user always come with crops**; at checkpoints, a review page with the drawing over the photos
+   and located comments (`tools/compare_html.py`, middle-click comments -> JSON).
+6. **Builds**: agents only `draw.py B --work <id>`; a plain `draw.py B` only when no agent drafts or reviews on the
+   shared build, and with KiCad closed.
+7. **Commit at every working state**; at each checkpoint: commit, README current (status, open questions, "Resume
+   here"), memory note, then ask the user to compact. Agent reports are saved in `<B>/reviews/` before anything
+   else.
+8. **No downloads, terms or accounts** without the user's OK; datasheets the user supplies go into `datasheets/`
+   with an `INDEX.md` line.
 
 ## Open questions (user)
 
