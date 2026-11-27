@@ -2,7 +2,7 @@
 -- report-only: where the drawn copper of one layer and the photo's copper differ.
 
 Drawn copper = the board read back (draw.py, or --work NAME): zone fills, tracks, lands, via rings where the via
-is flashed on the layer. Photo copper = the layer photo (registration applied, as view.py / measure.py) above a
+is flashed on the layer, graphics on the layer (copper text). Photo copper = the layer photo (registration applied, as view.py / measure.py) above a
 brightness threshold (Otsu over the box, or --thr), corrected by the layer's reading offset (step 5a: copper reads
 0.5 mil narrower on F.Cu, 0.4 wider on B.Cu, 0.5 wider on the inner layers; --offset to change). Around every
 drill hole (vias, H1) a disc of d 10 mil is not compared (barrels and holes look different on every layer).
@@ -118,6 +118,13 @@ def main():
                 n_items += 1
         elif k == "track" and it.get("layer") == L:
             fillp(drawn, it["poly"])
+            n_items += 1
+        elif k == "graphic" and it.get("layer") == L and len(it.get("poly") or []) >= 2:  # copper text / shapes
+            if it.get("filled") and it.get("closed"):
+                fillp(drawn, it["poly"])  # texts: the glyphs, holes joined to the outline (Fracture)
+            elif it.get("w"):
+                cv2.polylines(drawn, [px(it["poly"])], bool(it.get("closed")), 255,
+                              max(1, int(round(it["w"] / r))), cv2.LINE_8, shift=4)
             n_items += 1
         elif k == "pad":
             for pl in (it.get("polys_by_layer") or {}).get(L, []):

@@ -258,7 +258,8 @@ def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
                               max(1, int(round(it["w"] * zoom))), cv2.LINE_AA, shift=4)
             else:
                 cv2.polylines(img, [PP(it["poly"])], bool(it.get("closed")), col, 1, cv2.LINE_AA, shift=4)
-            if a.fill and it.get("filled") and ("SilkS" in it["layer"] or "Mask" in it["layer"]):
+            if a.fill and it.get("filled") and ("SilkS" in it["layer"] or "Mask" in it["layer"]
+                                                or it["layer"].endswith(".Cu")):  # copper text filled too
                 cv2.fillPoly(fill, [PP(it["poly"])], col, cv2.LINE_AA, shift=4)
         elif k == "label" and it.get("visible") and on(it["layer"]):  # a designator (reference text)
             col = COL["silk"] if "SilkS" in it["layer"] else COL["graphic"]
