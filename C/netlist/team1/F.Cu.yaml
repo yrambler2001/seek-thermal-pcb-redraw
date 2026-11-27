@@ -1,0 +1,59 @@
+# team 1, F.Cu (reader n1_F): read by eye on view.py crops (zoom 5-25, overlay on and off) over the whole board, every
+# trace followed end to end; gaps / necks checked with measure.py cut / width (raw F.Cu widths; thin traces read 2.2-3.0).
+# Light = copper, dark green = laminate. One large pour (g01, most likely GND) covers the west end, the top edge to
+# x ~640, the U5 area, the bottom edge and the whole north-east; its parts are joined by a few narrow necks (doubts).
+# Two pour pieces carry only one object each (VE029, VCW028): listed as isolated, see the notes there.
+- {group: g01, members: [U3.1, VW009, VW014, U3.18, U3.20, VW025, C25.1, VCW001, VCW006, C22.1, VCW020, VCW022, VCE026, VCW033, VCW035, VCE031, U5.4, VCE034, VE037, C27.1, VCE001, R22.1, VE005, VE006, VE010, VE011, VE012, VE013, VE014, VE018, VE019, VE020, C14.1], note: "one pour: west plane (x 20-300, the silver area under U3 included) with VW014 (4 spokes), U3.1 (neck up into pour at x 312-316, y 193-199; VW009 joined by spokes), U3.18 and U3.20 (short necks west into pour; U3.20 also into VW025 ring, which joins the bottom pour by a broad neck at (348-358, 388-397)); top band y 25-90 to x ~640 (VCW001, C25.1, VCW006 spokes, C22.1 left spoke + neck, VCW020); bottom pour x 300-640 (TH2/FID2 in dark rings) -> region x 600-725, y 385-453 (VCW033 spokes E/S, VCW035) -> U5 centre pour x 640-830, y 260-410 (VCW022 W/S spokes, VCE026 N/S/W, VCE031 N/E spokes, U5.4 S-link of VCE031 + own E spokes) -> region x 815-900, y 400-453 (VCE034 N spoke) -> bottom strip y 441-453 x 860-1120 -> SE pour x 1117-1178, y 425-453 and wedge x 935-1045, y 335-405 (VE037 4 spokes) -> trace-like column x ~1175 (w 3.2-6.2) up to x 1157-1178, y 316-345 -> 1.4-1.9 mil sliver x 1156.8-1158.6, y 244-316 -> north-east pour x 840-1350 (C27.1 links, VCE001, R22.1 4 spokes, VE005 W/E/S, VE006, VE010, VE011 4 spokes, VE012/VE013 spokes, VE014 spokes, VE018 open on W/N, VE019 W/N/S, VE020 N/E/S, C14.1 N/E/S links)", doubt: "narrow necks carry the joins: (a) sliver at x 1157.7, y 247-313, raw width 1.4-1.95 (measure width every 3 mil, continuous, merges into the finger y 275-282 and the column at y 316): without it the north-east part (C27.1 .. C14.1, VE005 .. VE020) is a separate group; (b) strip y 447-453 under FID2 (x 548-568, ~5 wide) joins the west pour to the U5 region (a second path north of FID2 around VCW033's relief is likely); (c) U3.1 neck (312-316, 193-199)"}
+- {group: g02, members: [U3.2, VW010], note: "trace from U3.2 east to VW010"}
+- {group: g03, members: [U3.4, VW005], note: "U3.4 trace NE then north on x 356 to VW005 (innermost of the five nested L-traces U3.4-U3.8)"}
+- {group: g04, members: [U3.5, VW002], note: "U3.5 trace, north on x 363.5, NE from y ~172 to x 384, up into VW002"}
+- {group: g05, members: [U3.6, VW003], note: "U3.6 trace, north on x 372.6, NE from y ~180 (403,150), into VW003"}
+- {group: g06, members: [U3.7, VW006], note: "U3.7 trace, north on x 381.5, NE at y ~190 to VW006"}
+- {group: g07, members: [U3.8, VW008], note: "U3.8 trace, north on x 389.5, NE at y ~195 to VW008"}
+- {group: g08, members: [U3.9, VW011], note: "U3.9 trace east then NE to VW011 (innermost of the U3.9-U3.12 fan)"}
+- {group: g09, members: [U3.10, VW012], note: "U3.10 trace east to x ~360, NE to VW012"}
+- {group: g10, members: [U3.11, VW015], note: "U3.11 trace east to x ~372, NE to VW015"}
+- {group: g11, members: [U3.12, VW017], note: "U3.12 trace east on y 306 to x ~395, NE to VW017"}
+- {group: g12, members: [U3.13, VCW025], note: "U3.13 east on y 316, NE jog at x ~405 to y 302, east to x ~490, SE to y 325.5, east into VCW025"}
+- {group: g13, members: [U3.14, VCW027], note: "U3.14 east on y 325, jog to y 313, east, SE to y 341, east below VCW025 to x ~580, NE to y 312, east to x ~650, SE into VCW027"}
+- {group: g14, members: [U3.15, VCW029], note: "U3.15 east on y 335, jog to y 323, east, SE to y 357, east into VCW029"}
+- {group: g15, members: [U3.16, VW023], note: "U3.16 east to x ~355, SE to VW023"}
+- {group: g16, members: [U3.17, VW022], note: "U3.17 short trace SE to VW022"}
+- {group: g17, members: [U3.19, VW021], note: "U3.19 neck at y ~370 east into VW021"}
+- {group: g18, members: [U3.21, VW026], note: "U3.21 band down along x 326-334 to VW026"}
+- {group: g19, members: [VW027, VCW024, VCW032], note: "VW027 trace east on y 431, NE (480-535), east on y 377.4 to x ~690, NE (693,370)-(708,355) into VCW032 left; VCW024 trace east on y ~297, south on x 724.6 into VCW032 top"}
+- {group: g20, members: [C25.2, VCW002, R25.1], note: "touching chain C25.2 - VCW002 ring - R25.1 on y 38; R25.1 otherwise in a dark frame"}
+- {group: g21, members: [R25.2, C12.1, VCE003], note: "R25.2 trace east on y 38.3 into C12.1; R25.2 trace south on x 741.8 to y ~92, curving into VCE003 (separate from VCE002)"}
+- {group: g22, members: [VCE002, R26.1, L7.1, C13.1], note: "VCE002 trace east on y 75 into R26.1; vertical bar x 800-808 (y 27-195, dead end at U5.5 with ~6 dark) joined to R26.1, L7.1 (link y 103-113) and C13.1 (bottom link); also 2.2-mil necks on x 785 R26.1-L7.1-C13.1; a dead stub from the bar at y 125 to x 826 touches nothing. Bar separate from C12.1 (7 dark) and C12.2 (6 dark); L6.1 not joined"}
+- {group: g23, members: [C12.2, R26.2, VCE004], note: "C12.2 - R26.2 neck on x ~824 (y 48-64); R26.2 corner diagonal SE into VCE004 (4 mil dark to the dead end of the pour bar x 840-850 at y 84)"}
+- {group: g24, members: [L7.2, VCE007], note: "L7.2 diagonal SE into VCE007; dark between L7.2 and C13.2"}
+- {group: g25, members: [C13.2, L6.2, VCE010, VCE008], note: "C13.2 - L6.2 neck x ~825 (y 153-168); L6.2 bottom into VCE010 top; VCE008 trace diagonal SW into L6.2 right side"}
+- {group: g26, members: [C22.2, VCW016, U5.8, L6.1], note: "C22.2 neck down into VCW016 ring, ring merges with U5.8 top-left; U5.8 bottom neck, trace east on y ~247 to x ~773, north into L6.1 bottom. VCW016 ~7 dark from the pour at x 615-622"}
+- {group: g27, members: [VCW003, U5.6], note: "VCW003 trace SE, south on x ~707, SE (to ~737,125), south on x ~740, into U5.6 top"}
+- {group: g28, members: [VCW007, U5.7], note: "VCW007 trace SE, south on x ~678, SE into U5.7 top"}
+- {group: g29, members: [U5.5, VCE018], note: "U5.5 bottom, trace SW into VCE018; U5.5 top ~6 dark to the end of the g22 bar"}
+- {group: g30, members: [U5.2, VCW037], note: "VCW037 ring merges with U5.2 right side (light 695-712 at y 426)"}
+- {group: g31, members: [U5.1, VCW036], note: "VCW036 ring merges with U5.1 top-right"}
+- {group: g32, members: [C27.2, VCE005], note: "C27.2 bottom, short curved trace SE into VCE005 top; both otherwise in dark frames"}
+- {group: g33, members: [R22.2, VCE012], note: "R22.2 trace diagonal SW, south on x ~883, SW, west on y ~216 above VCE013 (~5 dark), SW into VCE012"}
+- {group: g34, members: [J2.1, VCE014], note: "J2.1 bottom neck into VCE014"}
+- {group: g35, members: [J2.2, VE034, VE017], note: "J2.2 south on x 931, SE (x-y 657), east on y 323.6, SE, south on x 1064.2, east on y 412.4 tangent into VE034 ring bottom (merged), on east, curve north on x 1155.5, jog to x 1140.5, north to y ~240, NW, west on y ~229 into VE017", doubt: "VE034 (1135.4,405.3) joined only by its ring bottom merging with the passing trace"}
+- {group: g36, members: [J2.3, VE038, VE015], note: "J2.3 south on x 939, SE (x-y 668.7), east on y 331.3, SE, south on x 1056.4, east on y 420.0 tangent into VE038 ring top (merged), on east, curve north on x 1163.3, jog to x 1148.4, north, NW, west on y ~219 into VE015", doubt: "VE038 (1135.4,427.4) joined only by its ring top merging with the passing trace"}
+- {group: g37, members: [J2.4, VE021], note: "J2.4 south on x 964, curve east on y 281.4 into VE021 (VE021 otherwise dark)"}
+- {group: g38, members: [J2.5, VCE015], note: "J2.5 bottom neck into VCE015; VCE021 below is separate"}
+- {group: g39, members: [VCE016, VE027], note: "pour x 845-925, y 272-383 (bounded by the VCE019 and VCE022 traces); VCE016 joined by a neck at its bottom; a ~3-wide arc band around VCE022's clearance (930-937, 283-293) leads into a band SE (x-y ~638, w 11-16) ending in VE027's ring (plus a dead stub to (1003,364))", doubt: "arc neck (930-937, 283-293), ~3 mil: without it VCE016 and VE027 are each alone"}
+- {group: g40, members: [VCE019, VCE029], note: "VCE019 trace SE, south on x 836, east on y 391.4 into VCE029"}
+- {group: g41, members: [VCE022, VCE035], note: "VCE022 ring bottom-left, trace south on x ~904.5, east on y ~370, SE, south on x ~941, SW into VCE035 right side"}
+- {group: g42, members: [VCE023, VE030], note: "VCE023 trace NE then SE (x-y 618.5), east on y 373.5 into VE030"}
+- {group: g43, members: [L27.1, VE022], note: "broad link from L27.1 right side (x 1185-1195, y 255-277) into VE022 ring; ~9 dark to the pour above (y 244-253) and to C14.1"}
+- {group: g44, members: [L27.2, U1.4, U1.3, C14.2], note: "band y 318-327 joins L27.2 bottom-right, U1.4 and U1.3 tops; C14.2 bottom neck into it; dark (x 1222-1230) to the pour on the right; U1.5 separate"}
+- {group: g45, members: [U1.1, VE032, VE035, C7.1], note: "column x ~1191: U1.1 - VE032 - VE035 - C7.1, rings and lands merged by necks; C7.1 dark (x 1176-1182) to the SE pour"}
+- {group: g46, members: [U1.2, VE033, VE036, C7.2], note: "column x ~1217: U1.2 - VE033 - VE036 - C7.2 by necks"}
+- {isolated: [FID1.1, FID2.1, FID3.1, TH1.1, TH2.1, H1.1, H2.1, H3.1, H4.1, H5.1, J2.MP], note: "lands / plated-hole pads each in a closed dark ring (H3 pad ~6 dark to the pour at its top); both J2.MP tabs in dark frames (left ~7 dark to the pour below)"}
+- {isolated: [U3.3, U3.22, U3.23, U5.3, U1.5], note: "no trace or link: U3.3 between the U3.2 and U3.4 traces; U3.22 / U3.23 bars standalone; U5.3 dark all round (cuts); U1.5 diamond dark all round (cuts y 345-355, dark V to U1.1/U1.2 and to U1.3)"}
+- {isolated: [VW001, VW004, VW007, VW013, VW016, VW018, VW019, VW020, VW024], note: "anti-pads in the west pour (VW004+VW007 and VW013+VW016+VW018 share one dark blob each, rings separate)"}
+- {isolated: [VE001, VE002, VE003, VE004, VE007, VE008, VE009, VE016, VE023, VE024, VE025, VE026, VE028, VE031], note: "anti-pads in the north-east / east pours (VE001-VE003 one blob, VE007+VE008 one blob, rings separate)"}
+- {isolated: [VE029], note: "joined (W/N/S spokes) only to a pour piece x 990-1135, y 290-405 (finger from (951,228) between the J2.3 and J2.4 traces) that holds VE023-VE026 / VE031 in anti-pads and touches no other object"}
+- {isolated: [VCW028], note: "joined only to a pour island x 674-716, y 303-368 inside the VCW024-VCW032 / VW027 traces; dark (x 676-702, y 314-335) to the U5 pour above"}
+- {isolated: [VCW004, VCW005, VCW008, VCW009, VCW010, VCW011, VCW012, VCW013, VCW014, VCW015, VCW017, VCW018, VCW019, VCW021, VCW023, VCW026, VCW030, VCW031, VCW034], note: "rings in dark clearances / anti-pads, no trace (VCW008 ~5 dark to the VCW007 trace; VCW031 5-7 dark to the island)"}
+- {isolated: [VCE006, VCE009, VCE011, VCE013, VCE017, VCE020, VCE021, VCE024, VCE025, VCE027, VCE028, VCE030, VCE032, VCE033], note: "rings in dark clearances / anti-pads, no trace"}

@@ -1,0 +1,74 @@
+# team 2, B.Cu west part (objects with centre x < 733), reader n2_BW, 2026-11-27.
+# How: read by eye on view.py crops (overlapping 130-mil tiles at zoom 6, 50-70 mil crops at zoom 10-30 in the
+# U2 ball field, L2/L5, R2, the C3/C15/C16/C4 block and every junction), connections checked with measure.py
+# cut / edges at chosen points (numbers in the notes). Copper is light; signals are thin light traces (raw w 2.4-4)
+# inside dark clearance channels; most of the west half is one large light pour.
+# Overall doubts: the big pour's link to the bottom pour along the board edge is a thin strip (see g01).
+- {group: g01, members: [VW014, C2.1, C5.1, C17.1, C4.1, C16.1, VW009, R1.1, VCW033, C26.1, VCW035, C24.1], ext: [VCE031], note: "the big pour of the west half: west end around H4/H5 (rings in anti-pads), top-left x 0-380 y 25-135 around H1/FID4, finger W1 y 53-62 x 380-470 (+ stub (416,50), strip x 413-421 down to finger T97 y ~96 x 420-476, ends 5 mil short of the R9.2 trace), region right of the octagon x 365-410 y 140-330 (finger to (403,137)), band y 193-212 x 400-548 and strip x 462-472 between the L5/L2 columns, region y 290-335 x 300-560 around TP9 (TP9 not joined), bottom region y 405-452 x 70-330. VW014 by 4 spokes (N/S/W + E band y 257-266 to C2.1, cut w 8.9 at x 60/80/100); C5.1, C17.1 by spokes, their area joined by band y ~170 x 265-335 to VW009's area; VW009's area joined to the region right of the octagon at (345-365,168-175) (cut y 171: light x 336-375) and by the octagon band (w 8.5, x+y 595, vertical x 357-366) to C4.1 / C16.1 (band y 277-284 between them); R1.1 solid (strip x 388-398 and neck x 367-376 to the edge strip); edge strip y 449-453 runs east to the bottom pour x 460-780: VCW033 solid, C26.1 by spokes, C24.1 by spoke east to strip x 734-741 into the pour, VCW035 joined to C24.1 (ring touches pad); pour continues east of x 733 (VCE031 in it with 4 spokes)", doubt: "edge strip under R1.1 / R1.2 only ~3 mil (cut y 451: w 3.1-3.3 at x 356/366/378, 5.0 at x 410): light and continuous on the crops, but it is the only link between the west pour and the bottom pour x 460+ (TH2 and the R4.2 trace channel separate them elsewhere)"}
+- {group: g02, members: [VW019, C2.2, R2.1, R2.2, R2.3, R2.4], note: "VW019 ring -> finger east into C2.2; C2.2 -> link y 302 (cut w 7.4-8.2 at x 131-140) -> R2.1; R2.1..R2.4 joined by a vertical bar x 143.7-151.2 (cut x 147: light y 254.6-308.4); separated from the y-282 pour band (gap x 131-143.7)"}
+- {group: g03, members: [R2.7, C16.2], note: "trace from R2.7 east, down x ~191 (cut y 292 w 3.7), down-right to C16.2 left side (cuts y 300/305/310: x 195.3-196.1)"}
+- {group: g04, members: [R2.8, C3.1, C15.1, TP1.1, VW026], note: "trace from R2.8 east, down x 186 then x 193.7 (cuts y 320-395: w 2.4-3.0) to y ~400, east along y 405 (w 2.8-4.0) through TP1.1, then down-right to VW026; side link y 347-352 from the x-193.7 trace to C3.1 (cut y 350: light x 192.4-212); C3.1-C15.1 link y 350 (w 2.6-2.9 at x 230/238)"}
+- {group: g05, members: [TP4.1, VW010, C17.2, C5.2, R2.6, TP3.1], note: "TP4.1 -> trace east to VW010 (VW010 ring 8 mil clear of the octagon band); TP4.1 -> neck down (x 290-293) -> trace down-left (x 277-291, y 220-246) to a junction at C17.2's right side (264-272, 246-254) -> diagonal to TP3.1; C17.2-C5.2 thin link y 251 (w 2.5-2.7 at x 230/234/238); C5.2 -> trace NW then down x ~194 -> R2.6"}
+- {group: g06, members: [C4.2, TP2.1, VW021], note: "C4.2 right side -> trace to TP2.1; TP2.1 -> thin trace down-right along x-y -45.8 (cuts w 2.9-3.0) into VW021's ring"}
+- {group: g07, members: [C3.2, C15.2, VW025], note: "C3.2-C15.2 link y 384-394 (w 10); C15.2 -> band y 377-387 east, down-right (w 8.6-9.7) to VW025's ring; also a pour-like fragment of this group: band y 366-371 x 203-250 joined to C15.2's top at x 248-262 (cut x 255: light 366-397.6), finger x 269-275 (top end y 331, 5 mil short of C4.2's area), upper band y 357-370 ending in a tip at (317,380); band clear of C3.1/C15.1 (gaps y 358.5-366) and of the x-193.7 trace (gap x 195.1-202.8)"}
+- {group: g08, members: [TP5.1, VW005], note: "trace from TP5.1 east (y 141, w 3.0) then down-right (y 153.5 at x 340) into VW005's ring; ring otherwise in a dark annulus"}
+- {group: g09, members: [VW002, L5.4], note: "thin trace from L5.4 west along y ~125.7 (w 2.7-3.2 at x 410/425), down-left into VW002's ring; ring ~7 mil clear of the pour on N/NW/W (edges)"}
+- {group: g10, members: [R5.1, VW023], note: "S-shaped trace from R5.1's bottom-right corner down-right to VW023 (cut (370,355) w 2.6, continuous at zoom 36)"}
+- {group: g11, members: [VW022, R4.1], note: "neck from VW022's ring down-right to R4.1's top-left (cut (360,384) w 3.2-4.0)"}
+- {group: g12, members: [R5.2, VW024], note: "neck from R5.2's bottom down to VW024 (cut x 401: w 6.6 at y 362-368)"}
+- {group: g13, members: [R4.2], ext: [U2.K3], note: "trace from R4.2's right side east at y ~395, down to y ~404-409 under TH2 (cuts x 440-530: w 2.8-3.4), up-right along x+y ~943 to y 377.3, east along y 377.3 (cuts x 580-765: w 2.4-2.9) past the line, up-right at x ~770 to U2.K3"}
+- {group: g14, members: [R1.2, VW027], note: "neck from R1.2's right side (y 430-436) to VW027's ring; both in a closed clearance in the pour"}
+- {group: g15, members: [TP9.1, VW020], note: "trace from TP9.1 west along y ~318 (w 2.7 at x 455), down-left to x 423, down into VW020's ring (cut x 423: light to the ring)"}
+- {group: g16, members: [TH2.1, R8.2], note: "TH2's ring joined to R8.2's left side by a link at y ~386; ring otherwise in a dark clearance (not joined to the pour finger at (505,355))"}
+- {group: g17, members: [R8.1, U2.H10], note: "trace from U2.H10 down-left along x+y ~862 to (556,305), down x ~548, down-left into R8.1's right side"}
+- {group: g18, members: [C11.1, R9.1, TH1.1, U2.D9], note: "C11.1-R9.1 link y 36-40; R9.1 -> diagonal trace into TH1's ring (5 mil clear of finger W1); TH1's ring -> trace down-right (550,57)-(575,72), east along y ~75 (cuts x 580/590 w 2.8-3.4), down x 598.6 (cuts y 95-140 w 2.6-3.7) to U2.D9; TH1's ring not joined to the small top pour east of it"}
+- {group: g19, members: [C11.2, VW001, U2.D8], note: "C11.2 -> link down to VW001; VW001 -> trace east along y 107 (w 2.8-3.5 at x 410-515), down-right, down x ~553, down-right, east along y ~169 (w 2.7-2.9 at x 590-625) to U2.D8"}
+- {group: g20, members: [R9.2, U2.D10], note: "trace from R9.2 east along y 78 (w 3.0), down-right to y 95 (w 2.9 at x 495), down-right along x-y 431 to U2.D10; 5 mil clear of finger T97"}
+- {group: g21, members: [L5.3, VW003], note: "neck y ~145 from VW003's ring to L5.3; ring in a dark annulus"}
+- {group: g22, members: [L5.2, VW006], note: "neck from VW006's ring to L5.2; ring in a dark annulus"}
+- {group: g23, members: [L5.1, VW008], note: "neck from VW008's ring to L5.1"}
+- {group: g24, members: [L2.4, VW011], note: "neck from VW011's ring to L2.4 (cut y 220: ring + neck x 410-428); ring clear of the pour (gaps on the other sides)"}
+- {group: g25, members: [L2.3, VW012], note: "neck from VW012's ring to L2.3"}
+- {group: g26, members: [L2.2, VW015], note: "neck from VW015's ring to L2.2"}
+- {group: g27, members: [L2.1, VW017], note: "neck from VW017's ring to L2.1"}
+- {group: g28, members: [L5.5, U2.G9], note: "trace from L5.5 east along y 126, down-right along x-y 395, down x 545.5, down-right along x-y 377, east y ~200, down x 598.6 (cut y 215/230 w 2.7-2.8) to U2.G9"}
+- {group: g29, members: [L5.6, VW004], note: "neck from L5.6 to VW004's ring"}
+- {group: g30, members: [L5.7, VW007], note: "neck from L5.7 to VW007's ring"}
+- {group: g31, members: [L5.8, U2.G10], note: "trace from L5.8 east along y 184, down x ~550, down-right, east y ~250 to U2.G10"}
+- {group: g32, members: [L2.5, U2.H9], note: "trace from L2.5 east along y 220, down x ~543, down-right along x-y 303, y ~262, down-right along x-y 336 to U2.H9"}
+- {group: g33, members: [L2.6, VW013], note: "neck from L2.6 to VW013's ring"}
+- {group: g34, members: [L2.7, VW016], note: "neck from L2.7 to VW016's ring"}
+- {group: g35, members: [L2.8, VW018], note: "short trace y ~280 from L2.8 to VW018's ring; ring otherwise in a clearance in the pour"}
+- {group: g36, members: [VCW005, U2.C10], note: "dog-bone neck"}
+- {group: g37, members: [VCW018, U2.F10], note: "dog-bone neck"}
+- {group: g38, members: [U2.H8, VCW023, U2.J9, U2.K10, VCW029], note: "H8-VCW023 neck, VCW023-J9 neck, J9 -> diagonal trace down-left along x+y ~925 to K10, K10-VCW029 neck"}
+- {group: g39, members: [U2.A7, VCW003], note: "dog-bone neck"}
+- {group: g40, members: [U2.A6, VCW004], ext: [U2.A5, VCE002], note: "top-edge pour from x ~700 east (separated from the small top pour west of it by the dark notch around VCW002): A6 joined at its east side, VCW004 joined below A6; east of the line it holds U2.A5 (neck up) and VCE002"}
+- {group: g41, members: [U2.B8, VCW007], note: "dog-bone neck; VCW007 clear of C8 / VCW006"}
+- {group: g42, members: [U2.B7, VCW008], note: "dog-bone neck"}
+- {group: g43, members: [U2.B6, VCW009], note: "dog-bone neck"}
+- {group: g44, members: [VCW006, U2.C9, U2.C8], note: "VCW006 between C9 and C8, joined to both by wide links"}
+- {group: g45, members: [U2.C7, VCW010], note: "dog-bone neck"}
+- {group: g46, members: [U2.C6, VCW011], note: "dog-bone neck; VCW011 not joined to D6"}
+- {group: g47, members: [VCW012, U2.D6], note: "dog-bone neck; VCW012 not joined to VCW015 / D5"}
+- {group: g48, members: [U2.D7, VCW014], note: "dog-bone neck; VCW014 not joined to E7"}
+- {group: g49, members: [VCW013, U2.E7], note: "dog-bone neck; VCW013 not joined to D8"}
+- {group: g50, members: [U2.E6, VCW015], note: "dog-bone neck; VCW015 not joined to D6 / VCW012"}
+- {group: g51, members: [VCW017], ext: [U2.E5], note: "neck from VCW017 up-right to U2.E5 (east of the line)"}
+- {group: g52, members: [U2.F9, U2.G8, VCW020], note: "thin diagonal trace from F9 down-right to G8; G8-VCW020 neck; VCW021 not joined to G8"}
+- {group: g53, members: [U2.F6, VCW022], ext: [U2.G5], note: "trace from F6 down x ~694, east along y ~264 to VCW022; VCW022 -> neck up-right to U2.G5 (east of the line)"}
+- {group: g54, members: [VCW019], ext: [U2.F5], note: "neck from VCW019 to U2.F5 (east of the line); not joined to F6"}
+- {group: g55, members: [U2.G7, VCW021], note: "dog-bone neck"}
+- {group: g56, members: [U2.H6, VCW024], note: "dog-bone neck; VCW024 not joined to J6 / J7"}
+- {group: g57, members: [U2.J8, VCW026], note: "dog-bone neck; VCW026 not joined to K8"}
+- {group: g58, members: [U2.J7, VCW027], note: "dog-bone neck"}
+- {group: g59, members: [U2.J6, VCW028, U2.K6], note: "VCW028 between J6 and K6, joined to both; J7 and VCW032 not joined"}
+- {group: g60, members: [U2.K8, VCW030], note: "dog-bone neck"}
+- {group: g61, members: [U2.K7, VCW031], note: "dog-bone neck"}
+- {group: g62, members: [C26.2, VCW034], note: "VCW034's ring touches C26.2's right side; both in a closed clearance in the bottom pour"}
+- {isolated: [H1.1, H4.1, H5.1, FID4.1, FID5.1], note: "mounting-hole rings and fiducial lands each inside a closed dark ring in the pour"}
+- {isolated: [R2.5], note: "dark all round (cuts at (170,258) 0 / 90 deg)"}
+- {isolated: [VCW001], note: "sits in a small top pour piece x ~548-680, y 26-50 (copper reaches its barrel) that joins nothing else: dark band to TH1's trace on the west, dark notch around VCW002 on the east, dark rings around A10..A7 below"}
+- {isolated: [VCW002], note: "ring inside the dark notch between the two top pour pieces"}
+- {isolated: [U2.A10, U2.A9, U2.A8, U2.B10, U2.B9, U2.E10, U2.E9, U2.E8, U2.F8, U2.F7, U2.G6, U2.H7, U2.J10, U2.K9], note: "balls with a dark ring all round, no neck or trace"}
+- {isolated: [VCW016, VCW025, VCW032, VCW036, VCW037], note: "via rings in a dark annulus, no neck (VCW036 / VCW037 in closed clearances in the bottom pour)"}
