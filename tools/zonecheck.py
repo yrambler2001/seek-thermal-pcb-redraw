@@ -28,8 +28,10 @@ from shapely.ops import polygonize, unary_union
 import fa
 
 OFFSET = {"F.Cu": 0.5, "B.Cu": -0.4, "In1.Cu": -0.5, "In2.Cu": -0.5, "In3.Cu": -0.5, "In4.Cu": -0.5}
-# per board where it differs from A's (board D, step 5a: F / B 0, In2 -0.4, In3 -0.7; In1 / In4 -0.5 (step 6a))
-OFFSET_BOARD = {"D": {"F.Cu": 0.0, "B.Cu": 0.0, "In1.Cu": -0.5, "In2.Cu": -0.4, "In3.Cu": -0.7, "In4.Cu": -0.5}}
+# per board where it differs from A's (board D, step 5a: F / B 0, In2 -0.4, In3 -0.7; In1 / In4 -0.5 (step 6a));
+# board C, step 5a: F +0.2, B -0.1, In2 -0.5, In3 -0.7, In1 / In4 0 (+-0.3)
+OFFSET_BOARD = {"D": {"F.Cu": 0.0, "B.Cu": 0.0, "In1.Cu": -0.5, "In2.Cu": -0.4, "In3.Cu": -0.7, "In4.Cu": -0.5},
+                "C": {"F.Cu": 0.2, "B.Cu": -0.1, "In1.Cu": 0.0, "In2.Cu": -0.5, "In3.Cu": -0.7, "In4.Cu": 0.0}}
 
 
 def main():
