@@ -307,6 +307,37 @@ fan-out at x 300-450), B.Cu 124 (U2's fan-out; 83 two-member links).
   clearly shows one (noted); only plain constant-width traces are tracks; pours, wide areas and odd-shaped necks are
   listed for step 6 (zones). Rules: DRAFTING.md "Drafting tracks" (C's width table after 5a). All agents Opus.
 
+### Step 5a results: width survey, width classes, via pads, the thin necks (2026-11-27)
+
+Surveyors `wso` (outer) and `wsi` (inner), Opus (`C/reviews/step5a_width_survey_outer.md` -- saved by the
+orchestrator, the agent could not write it --, `_inner.md`; ~300k / ~316k tokens, 65-67 tool calls each).
+
+- **Offsets** (to add to a raw reading): F.Cu +0.2, B.Cu -0.1 (the rings: F 16.05 / B 16.33 for the decided 16.25),
+  In2 -0.5, In3 -0.7 (the inner pads read 16.75 / 16.97: the same 16.25 artwork; with these offsets the inner thin
+  traces agree, 2.93 / 2.93, and In2's anti-pad 31.4 / relief gap 9.6 / pad clearance 7.5 equal board A's decided pour
+  rules), In1 / In4 0 +- 0.3. One reading scatters +-0.1-0.35 along a run.
+- **Decided (orchestrator): thin 3, wide 9 mil** (corrected thin means F 2.83 / B 2.74 / In2 2.93 / In3 2.93; wide B.Cu
+  runs 8.78, In2 8.92, In3 8.46; wide minus thin on one layer 5.5-6.2, so 3 / 9 rather than A's 3 / 8.5; D's 3.5 / 7.4 /
+  9.4 do not fit). Own width: B.Cu VBUS L3.1-VE008 (~4.8). F.Cu has no plain wide trace (its wide copper is pour). B.Cu
+  dogbones: 33 thin, 8 wide (VDD / GND / VSSA). Table and rules: DRAFTING.md "Width classes, board C". `board.yaml`:
+  min_track 3, net class track 3 / via 16.25 / 8.05, `via_unconnected_layers: remove_except_start_end`.
+- **Via pads: one artwork on every layer** (16.25 S / L, 18.5 R; no `dia_inner`), on In2 / In3 only where joined (bare
+  barrel elsewhere). **No trimmed inner pads and no cut-back rings** (both surveys: round within +-0.3; unlike D).
+  Shared build: readback 0, DRC unchanged (2 tight spots + H5's edge).
+- **Smallest gaps** (design): ~4.6 on F.Cu / B.Cu (the USB pairs, U3.8 / U3.9's lands, B.Cu g21 to VCW018), In2 4.96,
+  In3 5.11 (VCW031's In3 pad bulges toward g12: 2.95 raw, to check). For step 8.
+- **The thin necks (the user's choice 2026-11-27, after the crops `work\Ciews\orch
+ecks_N1-N4.png`): faithful,
+  widening in step 8.** N1 F.Cu sliver x ~1158 (1.47), N2 F.Cu arc at VCE022 (1.58), N3 F.Cu necks above VE023-025
+  (1.97-2.27), N4 B.Cu bottom-edge strip (2.64): all GND pour necks; step 6 draws them at the photo width (those pours'
+  minimum width below the narrowest neck); whether to widen them for the fab (3 mil) is decided in step 8, as A / D.
+  N5 (B.Cu VW025-R1.1, 2.3-2.8) is a plain thin GND trace: a 3-mil track.
+- For step 6: In3's netless wide dead-end run "H2" ((773, 133) - (836, 73.5) - (1046, 73)) as copper without a net;
+  plane reliefs on In1 / In4 with diagonal spokes 5.5 wide and an inner copper ring d 20.3 (L) / 18.6 (S), larger than
+  the 16.25 via pad (a per-layer via size or a ~9.4 relief gap); plane anti-pads = finished hole + 19.2; VW027 reads
+  like an S via on In1 (anti-pad 25.2) but like L on In4 (check its drill); TH1 / TH2 anti-pads ~57 (planes) / ~75 (In2 /
+  In3), TH2's In2 pad 61.8 raw, TH1's In2 / In3 ring = the barrel.
+
 ## Status
 
 | Step | State |
@@ -315,7 +346,7 @@ fan-out at x 300-450), B.Cu 124 (U2's fan-out; 83 two-member links).
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
-| 5. Routing | in progress (2026-11-27): method decided (section "Step 5 method"); 5a width survey (wso outer, wsi inner) running |
+| 5. Routing | in progress (2026-11-27): method decided (section "Step 5 method"); 5a done (classes 3 / 9, via pads 16.25 on every layer, necks faithful: section "Step 5a results"); batch 1 (In2 t2, In3 t3) drafting |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
@@ -342,10 +373,11 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): board C step 5 (routing) started** -- method decided with the user (section "Step 5
-method"); 5a width survey running (`wso` outer, `wsi` inner -> `C/reviews/step5a_width_survey_outer.md`, `_inner.md`).
-Next: decide C's width classes and inner via pads (DRAFTING.md "Width classes, board C", `board.yaml`), ask the user
-about the thin necks with the survey's crops, then batch 1 (In2 + In3). Checkpoint C2 (step 4 done) is the last one
-reached. Notes for later: TP6 silk text and U3's body outline (step 7); U3's GND pour, U4's EP top strip (zones, step
-6); H5's edge clearance and the two 4.6-4.8 clearances (step 8). Also offered: a review page for C (compare_html,
-comments) at a checkpoint.
+**Resume here (2026-11-27): board C step 5 (routing), 5a done** (sections "Step 5 method", "Step 5a results";
+DRAFTING.md "Width classes, board C"); batch 1 drafting (`t2` In2, `t3` In3 -> `C/decisions/tracks/In2.Cu/all.yaml`,
+`In3.Cu/all.yaml`; briefs from the scratchpad's `C_t_make.py`). Next: save the drafters' reports in `C/reviews/`,
+rebuild, one reviewer per layer, fixers (~5 findings each) + re-review, commit = checkpoint C3 (batch 1); then batch 2
+(F.Cu, 3 areas). Checkpoint C2 is the last one reached. Notes for later: TP6 silk text and U3's body outline (step 7);
+U3's GND pour, U4's EP top strip, the necks N1-N4 at the photo width (zones, step 6); H5's edge clearance, the two
+4.6-4.8 clearances, the necks' widening (step 8). Also offered: a review page for C (compare_html, comments) at a
+checkpoint.
