@@ -1,13 +1,13 @@
 name: RARRAY4_P0.4_BE
 type: smd
-description: "4-resistor array, 0.4 mm pitch, 8 lands 12.15 x 7.7, columns 21.8 apart (R3 10k x 4)"
-note: "Drafter p3e (step 3, 2026-11-27). Isolated 4-resistor array (no datasheet for this size here; Bourns CAY10 is the 0804 example: resistors 1-8, 2-7, 3-6, 4-5). Numbered by that convention in component view: pins 1-4 down the left column, 5-8 up the right, so each resistor spans the two columns at one row; no polarity. B.Cu lands.py: left column inner ends 947.69 / 947.70 / 947.23 / 947.33, outer end 935.20 (bottom land; the others carry traces) -> 12.3 wide; right column 957.26 / 956.97 / 957.21 / 957.19 - 969.22 / 969.28 / 969.02 (12.0) -> 12.15; column centres 941.35 / 963.17 (21.82 apart, gap 9.7); heights 7.57 8.20 7.67 7.6 (+ partly spoiled 7.0-8.2) -> 7.7; rows 304.3 / 319.95 / 336.15 / 352.3 (both columns) -> least-squares pitch 16.02 (0.4 mm = 15.75: 0.27 above; 16 whole mils within noise). The right-column lands are joined by necks (a bus) on the board: not part of the lands. Corners drawn square. Body would be ~1.4 x 0.6 mm (0201-size x 4)."
+description: "4-resistor array, ~0.4 mm pitch drawn as 16 mil (whole mils), 8 lands 12.15 x 7.7, columns 22 apart (R3 10k x 4)"
+note: "Drafter p3e (step 3, 2026-11-27). Isolated 4-resistor array (no datasheet for this size here; Bourns CAY10 is the 0804 example: resistors 1-8, 2-7, 3-6, 4-5). Numbered by that convention in component view: pins 1-4 down the left column, 5-8 up the right, so each resistor spans the two columns at one row; no polarity. B.Cu lands.py: left column inner ends 947.69 / 947.70 / 947.23 / 947.33, outer end 935.20 (bottom land; the others carry traces) -> 12.3 wide; right column 957.26 / 956.97 / 957.21 / 957.19 - 969.22 / 969.28 / 969.02 (12.0) -> 12.15; column centres 941.35 / 963.17 (21.82 apart, gap 9.7); heights 7.57 8.20 7.67 7.6 (+ partly spoiled 7.0-8.2) -> 7.7; rows 304.3 / 319.95 / 336.15 / 352.3 (both columns) -> least-squares pitch 16.02 (0.4 mm = 15.75: 0.27 above; 16 whole mils within noise). The right-column lands are joined by necks (a bus) on the board: not part of the lands. Corners drawn square. Body would be ~1.4 x 0.6 mm (0201-size x 4). FIXER f5 (2026-11-27), whole-mil land positions (the user's choice): rows re-measured on B.Cu (measure.py rect + f5 eprof.py vertical profiles over the free middle of the left-column lands; the right column's top / bottom edges are cut by the bus necks): 304.26 / 319.90 / 336.09 / 352.25 -> steps 15.64 / 16.19 / 16.16, span 47.99 (p3e 48.0, r3e pitch 16.0): pattern 16 / 16 / 16 (residuals -0.22 .. +0.14); 0.4 mm rounded (16 / 16 / 15 or 15 / 16 / 16, span 47) misses the end row by ~1: the array is laid out at 16 mil. Columns (measure.py rect): R3.1 935.17-947.32 (centre 941.25, the one left land with both ends free), left inner ends 947.32 / 947.08 / 947.65 / 947.27; right lands centres 963.21 / 963.21 / 963.12 (R3.8 / R3.7 / R3.6, both ends free), 957.27 + 6.08 (R3.5) -> column centres 941.26 / 963.22, 21.96 apart = 22 whole mils (p3e's 21.82 within noise of it). Lands at +-11.0 x +-8 / +-24 (was +-10.91 x +-8.01 / +-24.03); sizes and numbering unchanged; the part's centre fits within 0.02 (at unchanged)."
 pads:
-  - {num: 1, shape: rect, at: [-10.91, -24.03], size: [12.15, 7.7]}
-  - {num: 2, shape: rect, at: [-10.91, -8.01], size: [12.15, 7.7]}
-  - {num: 3, shape: rect, at: [-10.91, 8.01], size: [12.15, 7.7]}
-  - {num: 4, shape: rect, at: [-10.91, 24.03], size: [12.15, 7.7]}
-  - {num: 5, shape: rect, at: [10.91, 24.03], size: [12.15, 7.7]}
-  - {num: 6, shape: rect, at: [10.91, 8.01], size: [12.15, 7.7]}
-  - {num: 7, shape: rect, at: [10.91, -8.01], size: [12.15, 7.7]}
-  - {num: 8, shape: rect, at: [10.91, -24.03], size: [12.15, 7.7]}
+  - {num: 1, shape: rect, at: [-11.0, -24.0], size: [12.15, 7.7]}
+  - {num: 2, shape: rect, at: [-11.0, -8.0], size: [12.15, 7.7]}
+  - {num: 3, shape: rect, at: [-11.0, 8.0], size: [12.15, 7.7]}
+  - {num: 4, shape: rect, at: [-11.0, 24.0], size: [12.15, 7.7]}
+  - {num: 5, shape: rect, at: [11.0, 24.0], size: [12.15, 7.7]}
+  - {num: 6, shape: rect, at: [11.0, 8.0], size: [12.15, 7.7]}
+  - {num: 7, shape: rect, at: [11.0, -8.0], size: [12.15, 7.7]}
+  - {num: 8, shape: rect, at: [11.0, -24.0], size: [12.15, 7.7]}

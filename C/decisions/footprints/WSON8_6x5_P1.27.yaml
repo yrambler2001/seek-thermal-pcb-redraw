@@ -14,12 +14,27 @@ note: >-
   board has traces, vias and a pour under the body (F.Cu / F.Mask: the area is covered by mask; Winbond: the EP is
   not connected internally, 'avoid exposed vias under the pad'), so this footprint has 8 lands only. Pin numbers:
   Winbond Fig 1b / section 3.3: 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC.
+  FIXER f2 (2026-11-27, the user's whole-mil choice): columns put on exact 50.0 steps, sizes unchanged. Measured
+  again on F.Cu: both side edges of every land by measure.py edgeline (fixed thr 146 = mid of laminate ~77 / copper
+  ~215; 0.5-mil steps on the free stretches: y 206-230 top row, 422-447 bottom row left sides, 436-447 right sides
+  below the via necks of U5.1-3, U5.4's right side at 420-427 / 444-448; work/C/views/f2/edges.py, u5_spec.txt):
+  centres top row (U5.8..5) 646.67 / 696.81 / 746.63 / 796.71, bottom row (U5.1..4) 646.34 / 696.58 / 746.60 /
+  796.75 (Otsu edges within 0.08 of these); free pitch fit 50.06 (the photo's x reads ~+0.15 % long, frame affine
+  y/x 0.997), on 50.0 steps residuals <= 0.30 (U5.1; the top row reads on average 0.13-0.23 right of the bottom
+  row on all three photos); second readings F.Mask / F.Mask@1Top offsets 646.69 / 646.64, reviewer r3t 646.71, drafter 646.64.
+  Least-squares offset on F.Cu (8 lands) 646.635 -> columns 646.64 / 696.64 / 746.64 / 796.64 = -75 / -25 / +25 / +75
+  from the unchanged centre 721.64. Rows NOT changed: ends top row 201.54-201.97 (4 lands) / 234.16-234.17 (U5.7, 6;
+  U5.8 / 5 have traces there), bottom row 418.11-418.37 (U5.1-3) / 450.51-450.74 (4 lands) -> row centres 217.97 /
+  434.44, spacing 216.47 (drafter 216.6, reviewer 216.5): 0.47 from 216 and 0.53 from 217, i.e. no whole-mil reading
+  within the noise; it equals 5.5 mm (216.54). The drawn +-108.3 (216.6) stays (0.07 from these readings). Doubt:
+  with the frame's y/x anisotropy (y reads ~0.15-0.3 % short, cf. U3's row 207.33 for 208) the spacing would be
+  216.8-217.2, i.e. possibly 217.
 pads:
-  - {num: 1, shape: rect, at: [-108.3, -75.14], size: [32.4, 16.15]}
-  - {num: 2, shape: rect, at: [-108.3, -24.91], size: [32.4, 16.15]}
-  - {num: 3, shape: rect, at: [-108.3, 24.95], size: [32.4, 16.15]}
-  - {num: 4, shape: rect, at: [-108.3, 75.09], size: [32.4, 16.15]}
-  - {num: 5, shape: rect, at: [108.3, 75.09], size: [32.4, 16.15]}
-  - {num: 6, shape: rect, at: [108.3, 24.95], size: [32.4, 16.15]}
-  - {num: 7, shape: rect, at: [108.3, -24.91], size: [32.4, 16.15]}
-  - {num: 8, shape: rect, at: [108.3, -75.14], size: [32.4, 16.15]}
+  - {num: 1, shape: rect, at: [-108.3, -75], size: [32.4, 16.15]}
+  - {num: 2, shape: rect, at: [-108.3, -25], size: [32.4, 16.15]}
+  - {num: 3, shape: rect, at: [-108.3, 25], size: [32.4, 16.15]}
+  - {num: 4, shape: rect, at: [-108.3, 75], size: [32.4, 16.15]}
+  - {num: 5, shape: rect, at: [108.3, 75], size: [32.4, 16.15]}
+  - {num: 6, shape: rect, at: [108.3, 25], size: [32.4, 16.15]}
+  - {num: 7, shape: rect, at: [108.3, -25], size: [32.4, 16.15]}
+  - {num: 8, shape: rect, at: [108.3, -75], size: [32.4, 16.15]}

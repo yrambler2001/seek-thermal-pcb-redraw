@@ -20,9 +20,27 @@ note: >-
   (noise-level choice). TI's example land (sense check only): 0.36 x 0.21, inner ends 0.25 from the centre (=9.8:
   matches), diamond 0.48: the original's lands are wider and its diamond larger. Pin numbers: TI DQN pinout (p.3
   Fig 4-2 / Table 4-2): 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad.
+  FIXER f1 (2026-11-27; review r3t #2 + the user's whole-mil choice). F.Cu, measure.py edgeline (27 profiles per
+  diamond edge, 10 per chamfer, Otsu 136-154; work/C/views/f1/u1sides.sh), board frame: DIAMOND edges UL x+y 1539.23,
+  UR x-y 869.60, LL x-y 838.19 (thr 135: 1539.18 / 869.65 / 838.09; r3t 1539.29 / 869.56 / 838.24) -> side 22.21,
+  centre (1204.42, 350.53) (r3t: 22.15 at (1204.44, 350.54)); the SE edge stays merged into pin 2 (not free). Drawn:
+  side 22.2 centred at board (1204.43, 350.53) = local (-0.21, 0.46) (rot 90: local x = -(board dy), local y =
+  board dx; fplocal.py round trip). CHAMFERS: U1.4 x+y 1531.35, U1.3 x-y 877.12, U1.1 x-y 830.54 (r3t 1531.2 /
+  877.0 / 830.45) = legs 6.24 / 6.77 / 6.41 from the drawn land corners (U1.2's is merged with the diamond), mean
+  6.47. The drawn 6.0 was KiCad's largest chamfer (ratio 0.5 of the 12.0 side), which left the U1.3 gap 4.77 with
+  the measured diamond -> the four corner lands are now custom polygons (same 16.2 x 12.0 rectangle and place) with
+  45-deg chamfer legs 6.5: chamfer lines within 0.18 / 0.19 / 0.06 mil (perpendicular) of the measured ones. GAPS
+  diamond - U1.4 / U1.3 / U1.1: photo 5.87 / 5.08 / 5.30 (measure.py cut --dark across the gap at 5 points each:
+  5.47-6.10 / 4.85-5.27 / 5.14-5.69; from the edge fits 5.58 / 5.32 / 5.41), drawn now 5.78 / 5.13 / 5.48 (were 4.85
+  each). WHOLE MILS: columns 26.06 apart as drawn (horizontal cuts at y 329-334 / 367-373: left column 1184.6-1197.3,
+  right 1211.1-1222.6, spacing 25.8-26.05) = 26 within the noise (0.03 per column) -> no change; inner ends
+  y 340.44 / 340.32 (U1.4 / U1.3) and 360.16 (U1.1; U1.2 not free) by edgeline (drawn 340.65 / 359.99; r3t
+  340.4-340.5 / 360.0-360.2): within 0.3 of the drawing, inner gap 19.3-19.8 reads as no whole number within the
+  noise -> no change; outer ends not visible: length 16.2 kept. The column widths read 12.65 (left) / 11.45 (right)
+  on F.Cu (r3t #3: 12.85 / 11.6); drawn 12.0 both (not changed here: doubtful, not in this fix list).
 pads:
-  - {num: 1, shape: chamfrect, at: [-17.77, -13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [br]}
-  - {num: 2, shape: chamfrect, at: [-17.77, 13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [tr]}
-  - {num: 3, shape: chamfrect, at: [17.77, 13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [tl]}
-  - {num: 4, shape: chamfrect, at: [17.77, -13.03], size: [16.2, 12.0], chamfer: 6.0, corners: [bl]}
-  - {num: 5, shape: rect, at: [0, 0], size: [22.4, 22.4], rot: 45, note: "thermal pad (diamond)"}
+  - {num: 1, shape: custom, at: [-17.77, -13.03], size: 6, pts: [[-8.1, -6.0], [8.1, -6.0], [8.1, -0.5], [1.6, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, 45-deg chamfer legs 6.5 at the corner facing the diamond (FIXER f1; anchor d 6 inside); chamfer line board x-y 830.45 (measured 830.54)"}
+  - {num: 2, shape: custom, at: [-17.77, 13.03], size: 6, pts: [[-8.1, -6.0], [1.6, -6.0], [8.1, 0.5], [8.1, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, chamfer legs 6.5 (as the other three; its chamfer is merged with the diamond on F.Cu, both GND)"}
+  - {num: 3, shape: custom, at: [17.77, 13.03], size: 6, pts: [[-8.1, 0.5], [-1.6, -6.0], [8.1, -6.0], [8.1, 6.0], [-8.1, 6.0]], note: "16.2 x 12.0, chamfer legs 6.5; chamfer line board x-y 876.85 (measured 877.12)"}
+  - {num: 4, shape: custom, at: [17.77, -13.03], size: 6, pts: [[-8.1, -6.0], [8.1, -6.0], [8.1, 6.0], [-1.6, 6.0], [-8.1, -0.5]], note: "16.2 x 12.0, chamfer legs 6.5; chamfer line board x+y 1531.09 (measured 1531.35)"}
+  - {num: 5, shape: rect, at: [-0.21, 0.46], size: [22.2, 22.2], rot: 45, note: "thermal pad (diamond); FIXER f1: side 22.2 at its measured centre, board (1204.43, 350.53), offset (0.46, 0.21) from the corner lands' centre (footprint note)"}

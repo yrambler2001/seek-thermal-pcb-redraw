@@ -7,20 +7,28 @@ note: >-
   resistor-array, Bourns CAY10 "Isolated Circuit"; that datasheet is a 0.5-mm-pitch 0804 array, NOT this package:
   numbering only). Measured on B.Cu (7BottomNoMask, unregistered), Otsu edges (work/C/views/p3w/sides.py, measure.py
   edgeline / edges): right column (4 lands, free on 3 sides): inner ends x 164.29-164.41, the one free outer end
-  176.46 -> width 12.05; heights 6.94 / 6.86 / 6.87 / 6.86 -> 6.88; rows 256.30 / 272.40 / 288.27 / 303.07 (steps
-  16.10 / 15.87 / 14.80; least-squares pitch 15.62). Left column: the 4 lands are joined by 7.5-7.7-wide necks into
-  one bus; outer edge 142.17-142.32, inner 154.40-154.56 at the lands -> width 12.25; the land bulges (plateaus of
-  both bus edges) centre at 256.8 / 272.2 / 287.7 / 302.7 (pitch 15.32). Land size 12.15 x 6.88 (mean width of both
-  columns); columns 22.0 apart (centres 148.38 / 170.37; gap 9.8); pitch 15.6 (0.4 mm = 15.75; the rows at 0 / 16.1
-  / 32.0 / 46.8 also fit 0.4 mm rounded to the 1-mil grid, 0 / 16 / 31-32 / 47, as U2's BGA). Corners: rect (photo
-  rounding r ~2.6, the same absolute value as on the 0402 lands: etch). No pin-1 mark on the silk / notes. Measured
-  fresh on C.
+  176.46 -> width 12.05; heights 6.94 / 6.86 / 6.87 / 6.86 -> 6.88. Left column: the 4 lands are joined by 7.5-7.7-wide
+  necks into one bus; outer edge 142.17-142.32, inner 154.40-154.56 at the lands -> width 12.25. Land size 12.15 x
+  6.88 (mean width of both columns). Corners: rect (photo rounding r ~2.6, the same absolute value as on the 0402
+  lands: etch; r3w #6, decided square). No pin-1 mark on the silk / notes. Measured fresh on C.
+  FIXER f3 (2026-11-27; the user's whole-mil choice, review r3w #1): ROWS on the whole-mil steps the photos show
+  (were an even 15.6 pitch, which left R2.6 / R2.7 0.5 / 0.75 off). Right-column land centres from the free top /
+  bottom edges (x 166.5-174.5, 33 profiles each; work/C/views/f3/r2meas.py = measure.py's profile / Otsu code), top
+  view, top to bottom: B.Cu 256.30 / 272.40 / 288.25 / 303.09 (steps 16.10 / 15.85 / 14.84; r3w the same within
+  0.01); B.Mask 256.10 / 272.31 / 288.00 / 303.01 (16.21 / 15.69 / 15.01); B.Mask@4Bottom2 256.44 / 272.49 / 288.23 /
+  303.18 (16.05 / 15.74 / 14.95). The left column (bus) agrees: its free top / bottom edges 252.87 / 306.84 -> rows 1 /
+  4 at 256.31 / 303.40 (the middle lands' bulges are too short to read). Pattern 16 / 16 / 15 mil (top view, from the
+  top row; 0.4 mm = 15.75 rounded to the 1-mil grid, as U2's balls); B.Cu residuals +0.04 / +0.14 / -0.01 / -0.17,
+  rms <= 0.13 on all three photos. In this component-view file (bottom part: local y = - board y) the steps run 15 /
+  16 / 16 from pad 1's row: rows -23.5 / -8.5 / 7.5 / 23.5 (bounding-box centre 0). COLUMNS: inner ends 164.35 (right,
+  mean of 4) / 154.44 (left), outer 176.44 (right land 1) / 142.24 (left) -> centres 148.34 / 170.40, 22.06 apart
+  (r3w 22.04, p3w 21.99) = 22 whole mils within 0.1: no change (+-11.0).
 pads:
-  - {num: 1, shape: rect, at: [-11.0, -23.4], size: [12.15, 6.88]}
-  - {num: 2, shape: rect, at: [-11.0, -7.8], size: [12.15, 6.88]}
-  - {num: 3, shape: rect, at: [-11.0, 7.8], size: [12.15, 6.88]}
-  - {num: 4, shape: rect, at: [-11.0, 23.4], size: [12.15, 6.88]}
-  - {num: 5, shape: rect, at: [11.0, 23.4], size: [12.15, 6.88]}
-  - {num: 6, shape: rect, at: [11.0, 7.8], size: [12.15, 6.88]}
-  - {num: 7, shape: rect, at: [11.0, -7.8], size: [12.15, 6.88]}
-  - {num: 8, shape: rect, at: [11.0, -23.4], size: [12.15, 6.88]}
+  - {num: 1, shape: rect, at: [-11.0, -23.5], size: [12.15, 6.88]}
+  - {num: 2, shape: rect, at: [-11.0, -8.5], size: [12.15, 6.88]}
+  - {num: 3, shape: rect, at: [-11.0, 7.5], size: [12.15, 6.88]}
+  - {num: 4, shape: rect, at: [-11.0, 23.5], size: [12.15, 6.88]}
+  - {num: 5, shape: rect, at: [11.0, 23.5], size: [12.15, 6.88]}
+  - {num: 6, shape: rect, at: [11.0, 7.5], size: [12.15, 6.88]}
+  - {num: 7, shape: rect, at: [11.0, -8.5], size: [12.15, 6.88]}
+  - {num: 8, shape: rect, at: [11.0, -23.5], size: [12.15, 6.88]}

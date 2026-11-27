@@ -4,7 +4,7 @@ note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). J2 Amphenol FCI 59453-051110ECHLF, 0.5 mm FPC connector, 5
   contacts + 2 fixing tabs. Defined as the drawing's component-side view (sheet 5: contacts in a row above, tabs
   below and outside; No.1 contact at the left), which is the board's top view: rot 0. Origin = the centre of the
-  lands' bounding box (board 944.63, 226.39). Measured fresh on F.Cu, Otsu (~150). Contacts: centres from 6
+  lands' bounding box (board 944.63, 226.39 at drafting; 944.47 after FIXER f2 below). Measured fresh on F.Cu, Otsu (~150). Contacts: centres from 6
   horizontal cuts each (y 190-215): x 904.97 / 925.03 / 944.93 / 963.90 / 983.81 (spacings 20.06 / 19.90 / 18.97 /
   19.91) -> relative 0 / 20.06 / 39.96 / 58.93 / 78.84 = the 1-mil-rounded 0.5 mm grid 0 / 20 / 40 / 59 / 79 within
   0.16 (WHOLE MILS, as step 1 found); width 10.93-12.20, mean 11.53 (0.3 mm = 11.8). Top ends y 184.19-184.51 on 15
@@ -14,11 +14,26 @@ note: >-
   866.19-885.83, y 229.18-268.42; right x 1003.36-1023.06, y 229.09-268.49 (lm.py, 18-21 of 21 profiles per side)
   -> 19.7 x 39.3, centres 876.01 / 1013.21 (137.2 apart; drawing C 4.0 - 0.52 = 3.48 mm = 137.0), y 248.80. Pad
   names: contacts 1-5 (drawing: No.1 left); the tabs have no number in the drawing: MP (KiCad's / board A's name).
+  FIXER f2 (2026-11-27, the user's whole-mil choice): positions put on the whole-mil pattern, sizes unchanged.
+  Measured again (measure.py cut, angle 0, batched in work/C/views/f2/cuts.py): F.Cu contacts, 10 profiles each at y
+  190-217: 904.94 / 925.06 / 944.91 / 963.90 / 983.77 (sd 0.1-0.2), steps 20.12 / 19.85 / 18.99 / 19.87; second
+  readings F.Mask 905.01 / 925.07 / 944.94 / 964.05 / 983.92 and F.Mask@1Top 904.98 / 925.03 / 944.94 / 964.02 /
+  983.94 (12 profiles each); reviewer r3t 905.02 / 925.03 / 945.01 / 963.93 / 983.88. Every set fits steps 20 / 20 /
+  19 / 20 (0 / 20 / 40 / 59 / 79 from contact 1) with residuals <= 0.15 (F.Cu), <= 0.08 (masks); 20 / 19 / 20 / 20
+  or the exact 19.685 pitch leave 0.6-1.0. Tabs: F.Cu centres 875.98 / 1013.25 (16-17 profiles each, sd 0.14;
+  y 248.8 both, 9 vertical profiles each), F.Mask 875.98 / 1013.19, F.Mask@1Top 875.99 / 1013.23 -> from contact 1:
+  -28.94..-29.02 and +108.19..+108.34 on the three photos. Whole mils -29 / +108 chosen: the left tab sits on it within
+  0.06, the right one 0.19-0.34 off (at or below the 0.3-0.5 edge noise); -29 / +108 is also exactly the datasheet's
+  tabs (+-1.74 mm = +-68.50 mil) about the contacts' centre (contact 1 + 39.5), i.e. the same metric pattern rounded to
+  the 1-mil grid as the contacts (the measured tab span 137.2-137.27 vs 137 is the doubt). Offset: least squares of
+  the 7 lands on F.Cu -> contact 1 at board x 904.97 (masks 905.02). Local x: contacts -39.5 / -19.5 / +0.5 / +19.5 /
+  +39.5, tabs -68.5 / +68.5 (bounding box symmetric, origin at board x 944.47). y kept as measured (no whole-mil
+  reference in y: the contacts' lower ends are trace flares, the land sizes are not whole mils).
 pads:
-  - {num: 1, shape: rect, at: [-39.66, -23.83], size: [11.53, 36.47]}
-  - {num: 2, shape: rect, at: [-19.60, -23.83], size: [11.53, 36.47]}
-  - {num: 3, shape: rect, at: [0.31, -23.83], size: [11.53, 36.47]}
-  - {num: 4, shape: rect, at: [19.28, -23.83], size: [11.53, 36.47]}
-  - {num: 5, shape: rect, at: [39.19, -23.83], size: [11.53, 36.47]}
-  - {num: MP, shape: rect, at: [-68.62, 22.41], size: [19.7, 39.3], note: "fixing tab, left"}
-  - {num: MP, shape: rect, at: [68.58, 22.41], size: [19.7, 39.3], note: "fixing tab, right"}
+  - {num: 1, shape: rect, at: [-39.5, -23.83], size: [11.53, 36.47]}
+  - {num: 2, shape: rect, at: [-19.5, -23.83], size: [11.53, 36.47]}
+  - {num: 3, shape: rect, at: [0.5, -23.83], size: [11.53, 36.47]}
+  - {num: 4, shape: rect, at: [19.5, -23.83], size: [11.53, 36.47]}
+  - {num: 5, shape: rect, at: [39.5, -23.83], size: [11.53, 36.47]}
+  - {num: MP, shape: rect, at: [-68.5, 22.41], size: [19.7, 39.3], note: "fixing tab, left"}
+  - {num: MP, shape: rect, at: [68.5, 22.41], size: [19.7, 39.3], note: "fixing tab, right"}

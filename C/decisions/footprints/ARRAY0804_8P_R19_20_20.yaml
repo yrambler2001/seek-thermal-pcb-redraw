@@ -1,0 +1,32 @@
+name: ARRAY0804_8P_R19_20_20
+type: smd
+note: >-
+  Board C bottom, L2 ONLY (FIXER f3, 2026-11-27): split from drafter p3w's ARRAY0804_8P_BW (shared by L2 / L5, even
+  0.5 mm rows), because the two parts' lands sit on different whole-mil patterns (the user's whole-mil choice;
+  review r3w #2 / #3); L5 = ARRAY0804_8P_R20_19_20. The name gives the row steps in this file's own (component) view.
+  Part: Taiyo Yuden BK20104M121-T, 4-line chip bead array 0804 (datasheets/BK20104 spec sheet: L 2.0, W 1.0, P 0.5 mm;
+  no terminal numbering there). Pins 1-4 down the left column, 5-8 up the right (component view; lines 1-8, 2-7, 3-6,
+  4-5: the 4-element array convention, as datasheets/resistor-array CAY10 "Isolated Circuit"). Land size 22.0 x 9.3
+  as p3w measured on B.Cu (heights 8.81-9.79, mean 9.3, 16 lands; length: the outer ends are hidden by trace flares,
+  p3w's estimate +-1). Rect lands (photo corner rounding = etch, r3w #6). No pin-1 mark on the silk / notes.
+  ROWS: L2's row centres from the free top / bottom edges (both columns, 3..15 mil from the inner ends;
+  work/C/views/f3/lmeas.py = measure.py's profile / Otsu code), top view, top to bottom: B.Cu 217.75 / 237.90 /
+  258.07 / 277.04 (steps 20.14 / 20.17 / 18.97; r3w 217.74 / 237.93 / 258.04 / 277.00; columns within 0.15);
+  B.Mask steps 19.95 / 20.11 / 18.86, B.Mask@4Bottom2 19.95 / 20.11 / 18.93 -> pattern 20 / 20 / 19 mil top view
+  (0.5 mm = 19.69 rounded to the 1-mil grid), B.Cu residuals -0.19 / -0.04 / +0.13 / +0.10. In this component-view
+  file (bottom part: local y = - board y) the steps run 19 / 20 / 20 from pad 1's row: rows -29.5 / -10.5 / 9.5 /
+  29.5 (bounding-box centre 0). COLUMNS: free inner ends on B.Cu 456.85 / 479.48 (means of 4; gap 22.63; r3w 22.59,
+  p3w 22.62); L5 reads 21.73 on the same photo (0.90 less; B.Mask@4Bottom2 1.01 less), so the two parts' column
+  spacings differ by one mil. With the land length 22.0: spacing 22.63 + 22.0 = 44.63 -> 45 whole mils, columns
+  +-22.5 (drawn inner gap 23.0: each inner end 0.16-0.21 outside the measured one; 44 would leave 0.3). The absolute
+  value rests on the land-length estimate (outer ends: p3w ~435.1 / ~502.1 -> 45 + 22.0 fits within 0.45; f3's
+  edge-departure estimates scatter 435-439 / 497-502).
+pads:
+  - {num: 1, shape: rect, at: [-22.5, -29.5], size: [22.0, 9.3]}
+  - {num: 2, shape: rect, at: [-22.5, -10.5], size: [22.0, 9.3]}
+  - {num: 3, shape: rect, at: [-22.5, 9.5], size: [22.0, 9.3]}
+  - {num: 4, shape: rect, at: [-22.5, 29.5], size: [22.0, 9.3]}
+  - {num: 5, shape: rect, at: [22.5, 29.5], size: [22.0, 9.3]}
+  - {num: 6, shape: rect, at: [22.5, 9.5], size: [22.0, 9.3]}
+  - {num: 7, shape: rect, at: [22.5, -10.5], size: [22.0, 9.3]}
+  - {num: 8, shape: rect, at: [22.5, -29.5], size: [22.0, 9.3]}

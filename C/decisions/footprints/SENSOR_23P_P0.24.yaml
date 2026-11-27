@@ -8,9 +8,9 @@ note: >-
   linear fit 9.405 mil (0.2389 mm, rms 0.34); the steps alternate 9 / 10 mil exactly as round(k x 0.24 mm) to whole
   mils (pattern 10 9 10 9 10 9 10 9 9 10 9 10 9 10 9 10 9 9 10 9 10 9, every measured step within 0.3 of it): the
   1-mil-rounded 0.24 mm grid (as U2 and J2) fits with rms 0.245 vs 0.34-0.46 for an exact pitch -> the lands sit on
-  WHOLE MILS: 0 10 19 29 38 48 57 67 76 85 95 104 114 123 133 142 152 161 170 180 189 199 208 from land 1 (the
-  measured y below are written as measured; their residuals to that list drift +0.4 .. -0.6 top to bottom = the
-  photo's y scale, 0.3 %). Land width (y) 3.4-4.3, mean 3.9 (0.1 mm = 3.94: whole 4 mil within the noise). Length:
+  WHOLE MILS: 0 10 19 29 38 48 57 67 76 85 95 104 114 123 133 142 152 161 170 180 189 199 208 from land 1 (p3t
+  wrote the measured y; the residuals to that list drift +0.4 .. -0.6 top to bottom = the photo's y scale, 0.3 %;
+  FIXER f1 moved the lands onto the list: below). Land width (y) 3.4-4.3, mean 3.9 (0.1 mm = 3.94: whole 4 mil within the noise). Length:
   left ends x 306.9-307.6, mean 307.2 on 20 lands; right ends only on the free lands 3 / 22 / 23 (no trace: UNK pins):
   319.73 / 319.40 / 319.50 -> x 307.2-319.55, length 12.4 (lands 3 / 22 / 23 alone: 12.25 / 12.48 / 12.54), centre
   x 313.35. The other 20 lands run on at the same width as traces to the right (where the land ends there is not
@@ -22,27 +22,40 @@ note: >-
   y ~180-420) -> the sensor was glued, the copper is pour + a mask opening (zones / mask steps), not a land. Four
   L-shaped copper voids at the body corners (~(93-105, 195-210), (93-105, 390-405), (282-297, 193-200),
   (282-297, 400-407)) mark the body outline (about 5.0 x 5.25 mm, by eye) in the pour (zones step).
+  FIXER f1 (2026-11-27; review r3t #4 + the user's whole-mil choice): land centres re-measured on F.Cu, vertical
+  profiles at x 309..317 (measure.py profile, band +-2 px, Otsu 150-155 per profile; plateaus matched to the 23 lands,
+  7-9 profiles per land, sd 0.04-0.27; land 1's top merges into copper: centre = its free bottom edge 204.14 - half
+  the mean land width = 202.25; work/C/views/f1/u3rows.py). Steps: short 8.67-8.92 (one 9.12), long 9.92-10.25 =
+  0.24 mm rounded to whole mils. Phase scan of round(phi + k x 9.4488) - round(phi): best phi ~0.36 = the list
+  above (rms 0.255; the next pattern 0.361; an exact 0.24 mm pitch 0.444; a free linear pitch 9.4105 = 0.2390 mm,
+  rms 0.363); the same at a fixed thr 142 / 130 and with 21 profiles x 308..318 (Y0 202.00-202.02). Least-squares
+  offset: land 1 at y 202.01 -> the lands at 202.01 + n, the row centre (land 12, n 104) at y 306.01 = the
+  footprint origin (local y = n - 104, symmetric -104 .. +104). Residuals (measured - drawn) run +0.44 (land 2) ..
+  -0.59 (land 23): with a free scale the list fits at 0.9963 (-0.37 %, rms 0.10): a local photo scale in y (the
+  measured row is 207.2 long, not 208) or a true pitch ~0.2390 mm; the whole-mil list is kept (the user's choice).
+  Largest land move vs p3t's measured positions: +0.59 (land 23), then -0.41 (4), -0.38 (2), +0.35 (20). Gaps now
+  5.1 (9-mil steps) / 6.1 (10-mil steps) with the 3.9 land width (photo at the 9-mil pairs 4.4-5.0, r3t #5).
 pads:
-  - {num: 1, shape: rect, at: [0, -103.61], size: [12.4, 3.9], note: "GND; centre from its free bottom edge 204.17 - 1.95 (its top merges into copper running up-right)"}
-  - {num: 2, shape: rect, at: [0, -93.42], size: [12.4, 3.9], note: "VCC"}
-  - {num: 3, shape: rect, at: [0, -84.47], size: [12.4, 3.9], note: "UNK; free land (no trace): its right end gives the land length"}
-  - {num: 4, shape: rect, at: [0, -74.39], size: [12.4, 3.9], note: "UNK"}
-  - {num: 5, shape: rect, at: [0, -65.65], size: [12.4, 3.9], note: "DATA7"}
-  - {num: 6, shape: rect, at: [0, -55.61], size: [12.4, 3.9], note: "DATA6"}
-  - {num: 7, shape: rect, at: [0, -46.73], size: [12.4, 3.9], note: "DATA5"}
-  - {num: 8, shape: rect, at: [0, -36.48], size: [12.4, 3.9], note: "DATA4"}
-  - {num: 9, shape: rect, at: [0, -27.7], size: [12.4, 3.9], note: "DATA3"}
-  - {num: 10, shape: rect, at: [0, -18.8], size: [12.4, 3.9], note: "DATA2"}
-  - {num: 11, shape: rect, at: [0, -8.7], size: [12.4, 3.9], note: "DATA1"}
-  - {num: 12, shape: rect, at: [0, 0.11], size: [12.4, 3.9], note: "DATA0"}
-  - {num: 13, shape: rect, at: [0, 10.19], size: [12.4, 3.9], note: "ARESET_N"}
-  - {num: 14, shape: rect, at: [0, 19.08], size: [12.4, 3.9], note: "FRAME_P"}
-  - {num: 15, shape: rect, at: [0, 29.26], size: [12.4, 3.9], note: "RW_P"}
-  - {num: 16, shape: rect, at: [0, 37.97], size: [12.4, 3.9], note: "PCLK_P"}
-  - {num: 17, shape: rect, at: [0, 48.16], size: [12.4, 3.9], note: "MCLK_P"}
-  - {num: 18, shape: rect, at: [0, 57.08], size: [12.4, 3.9], note: "GND; joined on its left end to the large copper under U3 (GND)"}
-  - {num: 19, shape: rect, at: [0, 66.06], size: [12.4, 3.9], note: "VCC"}
-  - {num: 20, shape: rect, at: [0, 75.85], size: [12.4, 3.9], note: "GND"}
-  - {num: 21, shape: rect, at: [0, 84.96], size: [12.4, 3.9], note: "VCC"}
-  - {num: 22, shape: rect, at: [0, 94.95], size: [12.4, 3.9], note: "UNK; free land"}
-  - {num: 23, shape: rect, at: [0, 103.61], size: [12.4, 3.9], note: "UNK; free land"}
+  - {num: 1, shape: rect, at: [0, -104], size: [12.4, 3.9], note: "GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
+  - {num: 2, shape: rect, at: [0, -94], size: [12.4, 3.9], note: "VCC; n 10"}
+  - {num: 3, shape: rect, at: [0, -85], size: [12.4, 3.9], note: "UNK; n 19; free land (no trace): its right end gives the land length"}
+  - {num: 4, shape: rect, at: [0, -75], size: [12.4, 3.9], note: "UNK; n 29"}
+  - {num: 5, shape: rect, at: [0, -66], size: [12.4, 3.9], note: "DATA7; n 38"}
+  - {num: 6, shape: rect, at: [0, -56], size: [12.4, 3.9], note: "DATA6; n 48"}
+  - {num: 7, shape: rect, at: [0, -47], size: [12.4, 3.9], note: "DATA5; n 57"}
+  - {num: 8, shape: rect, at: [0, -37], size: [12.4, 3.9], note: "DATA4; n 67"}
+  - {num: 9, shape: rect, at: [0, -28], size: [12.4, 3.9], note: "DATA3; n 76"}
+  - {num: 10, shape: rect, at: [0, -19], size: [12.4, 3.9], note: "DATA2; n 85"}
+  - {num: 11, shape: rect, at: [0, -9], size: [12.4, 3.9], note: "DATA1; n 95"}
+  - {num: 12, shape: rect, at: [0, 0], size: [12.4, 3.9], note: "DATA0; n 104 (the row centre = the footprint origin)"}
+  - {num: 13, shape: rect, at: [0, 10], size: [12.4, 3.9], note: "ARESET_N; n 114"}
+  - {num: 14, shape: rect, at: [0, 19], size: [12.4, 3.9], note: "FRAME_P; n 123"}
+  - {num: 15, shape: rect, at: [0, 29], size: [12.4, 3.9], note: "RW_P; n 133"}
+  - {num: 16, shape: rect, at: [0, 38], size: [12.4, 3.9], note: "PCLK_P; n 142"}
+  - {num: 17, shape: rect, at: [0, 48], size: [12.4, 3.9], note: "MCLK_P; n 152"}
+  - {num: 18, shape: rect, at: [0, 57], size: [12.4, 3.9], note: "GND; n 161; joined on its left end to the large copper under U3 (GND)"}
+  - {num: 19, shape: rect, at: [0, 66], size: [12.4, 3.9], note: "VCC; n 170"}
+  - {num: 20, shape: rect, at: [0, 76], size: [12.4, 3.9], note: "GND; n 180"}
+  - {num: 21, shape: rect, at: [0, 85], size: [12.4, 3.9], note: "VCC; n 189"}
+  - {num: 22, shape: rect, at: [0, 95], size: [12.4, 3.9], note: "UNK; n 199; free land"}
+  - {num: 23, shape: rect, at: [0, 104], size: [12.4, 3.9], note: "UNK; n 208; free land"}

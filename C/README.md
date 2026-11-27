@@ -123,7 +123,9 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
   drill registration). Not step 2: the two netted through-holes (~(508, 55), ~(467, 369), d ~41) and three round
   lands without holes (fiducials?): step 3.
 - **For step 4a**: B.Cu rings sit ~(+0.3, -1.5) from the F.Cu rings while the drills agree; the bottom-side photos
-  read the bottom edge 0.5-3.5 lower; re-check the left / bottom edges with the per-layer fields.
+  read the bottom edge 0.5-3.5 lower; re-check the left / bottom edges with the per-layer fields. Step-3 fixers f1 /
+  f2 (2026-11-27): top-side spans read ~0.3 % short against their whole-mil values (U3's row 207.33 for 208, a free
+  scale fit -0.37 %; U5's rows 216.47, maybe 217; J2's tab span 137.2 for 137): check F.Cu's local scale in 4a.
 - **For step 8**: H5's pad is 2.4 mil from the bottom-left cut (DRC copper_edge_clearance, the only DRC item); copper
   pours 4.6-7.0 from it (pull-back 18-20 elsewhere).
 
@@ -133,7 +135,7 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
-| 3. Parts | drafted (2026-11-27, commit c81262d): 80 parts (p3t 26 incl. TH1 / TH2 / FID1-6, p3w 22, p3e 28 + H1-H5), reports `C/reviews/step3_*_draft_*.md`; U2 A1 top-right (wiring), U3 23 lands = the user's list, C18 DNP (build: KiCad DNP flag); readback 0, DRC 11 (U1 / U3 gaps 4.76-4.98, H5 edge); open: TP6's label has no land (p3w placed it on an unlabelled land). Reviewers r3t / r3w / r3e running (brief `briefs/C_r3_common.md`) |
+| 3. Parts | drafted (2026-11-27, commit c81262d): 80 parts (p3t 26 incl. TH1 / TH2 / FID1-6, p3w 22, p3e 28 + H1-H5), reports `C/reviews/step3_*_draft_*.md`; U2 A1 top-right (wiring), U3 23 lands = the user's list, C18 DNP (build: KiCad DNP flag); readback 0, DRC 11 (U1 / U3 gaps 4.76-4.98, H5 edge); reviewed (r3t / r3w / r3e, `C/reviews/step3_*_review_*.md`); 0402s merged (P39 / P40 / P41); fixers F1-F5 (Opus, <= 5 items each) running 2026-11-27, then a re-review of the changed footprints, then C1 |
 | 4. Netlist | |
 | 5. Routing | |
 | 6. Zones | |
