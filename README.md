@@ -98,6 +98,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   does (board D); a via whose centre lies on the land is skipped; the build draws each trimmed opening as a mask
   polygon `mask trim REF.NUM`, takes the land's own opening away and gives the part its own library variant
   `<land type>__<ref>`; it prints the list). Not written = KiCad's default stays.
+  Zones (step 6): `relief_disc_overlap` (mil): how far a plane relief's keep-out overlaps the copper disc of a
+  join with `disc`; default 0.5 (boards A / D were built so: their discs come out 1 mil smaller in diameter than
+  written); board C sets 0 (the disc is drawn at its decided diameter; found by C's step-6b re-review).
   Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
   prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`), `silk_color`, `finish`
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up

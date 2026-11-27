@@ -507,6 +507,8 @@ for j in plan.get("joins", []):
             ov = nm(0.0127)
             if j.get("disc"):
                 d = j["disc"]
+                if B.get("relief_disc_overlap") is not None:  # board.yaml relief_disc_overlap (board C: 0)
+                    ov = nm(B["relief_disc_overlap"])
             elif ln in (j.get("dia_layers") or {}):
                 d, ov = round_ring(j, ln), 0
             else:

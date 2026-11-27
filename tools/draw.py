@@ -112,7 +112,11 @@ def main():
                       "via_tent": BD.get("via_tent"), "teardrops": teardrop_plan(BD.get("teardrops"), mm),
                       # land openings trimmed round tented vias: {F: r, B: r} (board D step 7)
                       "mask_via_trim": ({k: mm(v) for k, v in BD["mask_via_trim"].items() if k in ("F", "B")}
-                                        if BD.get("mask_via_trim") else None)},
+                                        if BD.get("mask_via_trim") else None),
+                      # plane reliefs with `disc`: how far the relief keep-out overlaps the disc (default 0.5 mil, as
+                      # boards A / D were built; board C: 0, so the copper disc is drawn at its decided diameter)
+                      "relief_disc_overlap": (mm(BD["relief_disc_overlap"]) if BD.get("relief_disc_overlap") is not None
+                                              else None)},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]

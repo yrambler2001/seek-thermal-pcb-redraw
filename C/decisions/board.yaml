@@ -12,5 +12,7 @@ rules:
   edge_clearance: 3.5        # step 6 (orchestrator, 2026-11-27; PROVISIONAL, the final value is a step-8 question for the user,
                              #   as on D (4)): KiCad clips zone fills at this distance from the outline; the pours come within
                              #   3.9-4.6 of the chipped bottom-left cut (step 6a), 16-26 elsewhere. H5's pad (2.4) stays a DRC item.
+relief_disc_overlap: 0       # step 6b (orchestrator, 2026-11-27; the re-review rrp): the plane reliefs' copper disc drawn at its
+                             #   decided diameter (L 20.25 / S 18.4); the tools' default 0.5 drew it 1 mil smaller (r 9.62 / 8.69)
 netclass_default: {track: 3, via_dia: 16.25, via_drill: 8.05}   # track = the thin class (step 5a); via = the L type (step 4a); clearance: step 8
 via_unconnected_layers: remove_except_start_end   # step 5a (orchestrator): on In2 / In3 a via has a pad only where a trace or the pour joins it (the bare barrel elsewhere: both readings, the inner survey); the inner pads are the same artwork as the outer rings (16.25 / R 18.5; read 0.5-0.7 larger = the inner layers' offset), so no inner pad size; F.Cu / B.Cu rings on every via
