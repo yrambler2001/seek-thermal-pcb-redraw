@@ -281,6 +281,32 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   original's tight spots** (via P2_2 vs U5.6 SPIFI_SCK 4.64; via VIN vs C23.2 BUCK_FB 4.79; step 8), H5's edge (step 8);
   the earlier hole-clearance / mask-bridge / U1.5-U1.2 items are gone (same nets).
 
+### Step 5 method (routing; the user's choices 2026-11-27, all as recommended)
+
+Sizes from the agreed reading: In2 13 groups (one pour + 12 traces), In3 14 (one pour + 13), F.Cu 48 (17 of them U3's
+fan-out at x 300-450), B.Cu 124 (U2's fan-out; 83 two-member links).
+
+- **5a width survey by two surveyors** (Opus, report only): `wso` F.Cu / B.Cu (widths, noise, gaps, ring diameters per
+  via type and the face offsets, cut-back rings as found on D, the thin necks with crops), `wsi` In2 / In3 widths and
+  gaps, via pads / anti-pads / reliefs / barrels on In1-In4 per via type (S / L / R), trimmed pads as on D, TH1 / TH2's
+  inner pads -> `C/reviews/step5a_width_survey_outer.md`, `_inner.md`. The orchestrator then decides C's width classes
+  (design = raw + layer offset, A's / D's classes only as hypotheses), the inner via pads (D's padstack treatment if
+  they read larger than the rings) and writes them into DRAFTING.md ("Width classes, board C") and `board.yaml`.
+- **The thin necks** (F.Cu sliver 1.4-2.0 at x ~1158, the arc neck 1.6 at (932, 288), VE023-025's necks ~2, B.Cu
+  edge strip 2.6, VW025-R1.1 2.3): decided by the user **after the survey, with its crops** (drawn at the measured
+  width as a track, or as a pour neck in step 6); widening for the fab stays a step-8 question (A / D: "widen 2,
+  keep 2").
+- **Three batches, small areas:** batch 1 In2 + In3 (one drafter each); batch 2 F.Cu in 3 areas (west with U3,
+  centre, east), ~16 groups each; batch 3 B.Cu in 6 areas (~20 groups each), two waves of 3. Every drafter owns an
+  explicit list of reading groups, builds privately (`draw.py C --work <id>`), checks itself with `trackcheck.py`.
+  A commit and a check-in with the user after each batch (checkpoint C3).
+- **Review and fixes (the user's rule 2026-11-26, as step 3):** one independent reviewer per area (photos and drawing
+  only, never the drafter's notes); its findings go to **fixer agents (~5 findings each)**, then a re-reviewer checks
+  only the changed spots. The orchestrator routes findings and does not re-measure single fixes.
+- **Geometry as on A / D:** exact 0 / 45 / 90 corners on the measured centreline, another angle only where the photo
+  clearly shows one (noted); only plain constant-width traces are tracks; pours, wide areas and odd-shaped necks are
+  listed for step 6 (zones). Rules: DRAFTING.md "Drafting tracks" (C's width table after 5a). All agents Opus.
+
 ## Status
 
 | Step | State |
@@ -289,7 +315,7 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
-| 5. Routing | |
+| 5. Routing | in progress (2026-11-27): method decided (section "Step 5 method"); 5a width survey (wso outer, wsi inner) running |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
@@ -316,12 +342,10 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C2 reached -- board C step 4 (netlist) done** (sections "Step 4 method",
-"Step 4a results", "Step 4b results", "Step 4 results"; reports `C/reviews/step4*`; the agreed reading
-`C/netlist/agreed`, `nets.yaml` 68 nets). Next: **step 5, routing, method discussed with the user first** (process
-checklist, top README; as A / D: a width survey first (5a), then drafters by layer and area in small batches, all
-Opus, reviewers per batch, `trackcheck.py` against the agreed reading; checkpoints C3 after each routing batch). Notes
-for later: copper necks of 1.4-2 mil on F.Cu (sliver (1158, 245-313), arc (932, 288), VE023-025's band) and B.Cu edge
-strip 2.6 -- they vanish with a 3-mil minimum width (steps 5 / 6 / 8); TP6 silk text and U3's body outline (step 7);
-U3's GND pour, U4's EP top strip (zones, step 6); H5's edge clearance and the two 4.6-4.8 clearances (step 8). Also
-offered: a review page for C (compare_html, comments) at a checkpoint.
+**Resume here (2026-11-27): board C step 5 (routing) started** -- method decided with the user (section "Step 5
+method"); 5a width survey running (`wso` outer, `wsi` inner -> `C/reviews/step5a_width_survey_outer.md`, `_inner.md`).
+Next: decide C's width classes and inner via pads (DRAFTING.md "Width classes, board C", `board.yaml`), ask the user
+about the thin necks with the survey's crops, then batch 1 (In2 + In3). Checkpoint C2 (step 4 done) is the last one
+reached. Notes for later: TP6 silk text and U3's body outline (step 7); U3's GND pour, U4's EP top strip (zones, step
+6); H5's edge clearance and the two 4.6-4.8 clearances (step 8). Also offered: a review page for C (compare_html,
+comments) at a checkpoint.
