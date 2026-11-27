@@ -248,6 +248,39 @@ Readers (`C/reviews/step4b_read_n{1,2}_{F,BW,BE,2,3,P}.md`), comparison (`step4b
 - For step 6 (zones): copper necks of 1.4-2 mil on F.Cu (the sliver, the arc, VE023-025's band) would vanish with a 3-mil
   minimum width.
 
+### Step 4 results: sense checks and the named netlist (2026-11-27, checkpoint C2)
+
+Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datasheets only
+(`C/reviews/step4_netlist_sense_check_P.md`, `_S.md`), a follow-up spot reader n3_Y (`step4b_spots_n3_Y.md`); Opus.
+
+- **No reading error, no part mirrored or rotated.** U3's pin 1 at the top (the user's numbering) confirmed: DATA0..7
+  (pins 12..5) reach U2's SGPIO0..7 in exact bit order through the bead arrays L2 / L5; PCLK through R5 to SGPIO10
+  (P1_14), FRAME / RW to SGPIO8 / 9 (each also tied to two more balls, as A's J3 groups), MCLK from CLK0 through R4,
+  ARESET_N to two GPIOs; reversed, GND / VCC would land on data lines. U3's VCC pins 2 / 19 / 21 each from +2V8 through
+  one 0 R line of R2, with 2.2 uF + 1 nF each (R2's 4th line spare: R2.5 open).
+- Rails as A / D: GND, VBUS, VIN (after L1), VIN_LDO (after L27), VDD = the buck output 2.28 V (R19 665k / R24 237k), +2V8
+  (U1 LP5907 output), USB0_VDDA3V3, VDDA, VSSA, USB0_VSSA, USB_GND_CONN; boot straps as A / D (P2_8 / P2_7 on VDD; OTP
+  boot). U5 flash on the same SPIFI balls as A / D; U6 (MFi chip) on I2C0 (E6 / D6, R10 / R11 2k2 to VDD), RST from P1_7;
+  J2 = micro-USB order (VBUS, D-, D+, ID, cable GND through L4), L3 pins 1-4 to J2, 5-8 to U2, D+ / D- not swapped; J1 =
+  TCK, TMS, TDI, TDO, RESET, GND, VBUS, GND, D+, D- (as A / D); R3 = 10k pull-ups (TCK, DBGEN, RESET, TMS).
+- **The shutter coil** (TH1 / TH2): an H-bridge of four high-drive pins, D8 (P2_3) direct + H10 (P1_17) through R8 on
+  TH2, D9 (P2_4) direct + D10 (P2_5) through R9 on TH1, C11 0.1 uF across the coil, no flyback diode (board A has the
+  same circuit on J3.6 / J3.8). **SHUTTER_A = TH2, SHUTTER_B = TH1** (A on the lower U2 ball D8; sS's rule, the user's
+  names).
+- Odd but the original's design (A / D the same unless said): C7 22 uF on +2V8 (~31 uF on the LP5907's output, its
+  datasheet allows 10; C only; n3_Y confirmed C7.1 on U1.1's band, C7.2 on GND); CLK2 (K6) on GND; a port-6 board-ID
+  strap code (F6 / F8 / F9 / H7: A 0011, C 0101, D 1100); USB0 analogue supply at 2.8 V; VDD 2.28 V; 18 pF load caps on
+  the 6 pF crystal; L27 (30 mA) feeds all of +2V8 incl. the sensor; VBAT open (RTC unused); unlike A / D no P2_9-P1_0
+  link. U3.3 / U3.22 / U3.23 open, U3.4 only to TP5; TP3 + TP4 both on U3.2's supply branch (n3_Y: TP4 -> VW010 = U3.2's
+  fan-out via; U3.3 has no fan-out, R2.5 isolated).
+- **`C/decisions/nets.yaml`: 68 nets** (pads of the agreed reading's sets with 2+ pads), names from the two checks
+  (board A's / D's where the signal is the same; new: CAM_DATA0..7, CAM_ARESET_N / FRAME / RW / PCLK / MCLK, CAM_VCC2 /
+  19 / 21 -- the orchestrator chose the CAM_ prefix for sP's SENS_ proposals --, SHUTTER_A / B, CP_RST, P1_14, U3_4);
+  46 pads join nothing (no net). Every via has its net in `vias/*.yaml` (all 137 join a net).
+- Build with nets: readback 0; DRC 137 dangling vias + 335 unconnected (no tracks / zones yet), **2 clearances of the
+  original's tight spots** (via P2_2 vs U5.6 SPIFI_SCK 4.64; via VIN vs C23.2 BUCK_FB 4.79; step 8), H5's edge (step 8);
+  the earlier hole-clearance / mask-bridge / U1.5-U1.2 items are gone (same nets).
+
 ## Status
 
 | Step | State |
@@ -255,7 +288,7 @@ Readers (`C/reviews/step4b_read_n{1,2}_{F,BW,BE,2,3,P}.md`), comparison (`step4b
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); **4a done** (registration rg4 + review rr4a, bottom parts re-placed, final via sizes); 4b: two readings done (teams 1 / 2: In1 / In2 / In4 the same, 17 layer differences: F.Cu 8, In3 2, B.Cu 7; `C/reviews/step4b_*`), third readers n3_F / n3_B / n3_I / n3_X settled all (section "Step 4b results"); the agreed reading `C/netlist/agreed`; datasheet sense checks sP / sS running, then nets.yaml |
+| 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
@@ -272,7 +305,7 @@ compaction (or continue without). Never with results held only in context (revie
 | # | Checkpoint |
 |---|---|
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
-| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
+| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
 | C4 | Step 6 done: zones |
 | C5 | Step 7 done: silkscreen and mask |
@@ -283,12 +316,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C1 reached -- board C step 3 (parts) done** (section "Step 3 results";
-reports `C/reviews/step3_*`). Next: **step 4, the netlist, method discussed with the user first** (process checklist,
-top README): 4a vias + the per-layer photo registration (frame.yaml `layers:`, cubic fields as on A / D's v3; check
-F.Cu's / B.Cu's local x / y scale: the step-3 agents found y reading ~0.15-0.4 % short, e.g. U3's row 207.33 for
-208, U5's rows 216.47; re-place the bottom parts by the measured field; re-check the left / bottom outline edges),
-then 4b the visual netlist readers in two independent teams (as D), small batches, all agents on Opus. Open for
-later steps: TP6 silk text and U3's body outline (step 7); the U1.5-U1.2 join, U3's GND pour, U4's EP top strip
-(zones, step 6); H5's edge clearance (step 8). Also offered: a review page for C (compare_html, comments) at a
-checkpoint.
+**Resume here (2026-11-27): checkpoint C2 reached -- board C step 4 (netlist) done** (sections "Step 4 method",
+"Step 4a results", "Step 4b results", "Step 4 results"; reports `C/reviews/step4*`; the agreed reading
+`C/netlist/agreed`, `nets.yaml` 68 nets). Next: **step 5, routing, method discussed with the user first** (process
+checklist, top README; as A / D: a width survey first (5a), then drafters by layer and area in small batches, all
+Opus, reviewers per batch, `trackcheck.py` against the agreed reading; checkpoints C3 after each routing batch). Notes
+for later: copper necks of 1.4-2 mil on F.Cu (sliver (1158, 245-313), arc (932, 288), VE023-025's band) and B.Cu edge
+strip 2.6 -- they vanish with a 3-mil minimum width (steps 5 / 6 / 8); TP6 silk text and U3's body outline (step 7);
+U3's GND pour, U4's EP top strip (zones, step 6); H5's edge clearance and the two 4.6-4.8 clearances (step 8). Also
+offered: a review page for C (compare_html, comments) at a checkpoint.
