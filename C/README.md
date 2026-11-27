@@ -444,6 +444,31 @@ reviewers ~230-320k, fixer ~140k, re-reviewer ~110k).
   Photo facts: the far-east top GND pour is two pieces (VE006 / VE010; no copper under H2); VE032 / VE035 are bare
   rings on B.Cu. The reviews list each pour's joins.
 
+### Step 6 method (zones; the user's choices 2026-11-27, all as recommended)
+
+- **Order (user): survey, plane pilot, pours in three batches.** 6a: two surveyors measure C's own pour rules (`zso`
+  outer F.Cu / B.Cu, `zsi` inner In1-In4: clearance per object type, anti-pads, the plane reliefs, the joins of pads
+  and vias, edge pull-back per outline segment, narrowest necks, free edges, islands, copper without a net, copper
+  text, the places one rule cannot reproduce; A's / D's values only as hypotheses) ->
+  `C/reviews/step6a_pour_survey_{outer,inner}.md`; the orchestrator decides `C/decisions/rules.yaml`. 6b: the In1 /
+  In4 planes (one drafter). 6c: the pours in three batches: In2 + In3 (one drafter each), F.Cu (two areas), B.Cu (two
+  or three areas). Each area: an independent reviewer (photos and drawing only), fixers (~5 findings each), a
+  re-reviewer. All agents Opus. A commit and checkpoint C4 after 6a + 6b and after each pour batch.
+- **Method as on D** (DRAFTING.md "Drafting zones"): outline + measured rules, joins as on the photo (spokes, solid,
+  closed rings), report-only `zonecheck.py`; edge pull-back traced per segment as measured (D's final choice); plane
+  reliefs by D's `disc` mechanism (C, step 5a: copper disc d ~20.3 L / 18.6 S, four diagonal spokes ~5.5).
+- **Where the photo's gaps differ from a layer's rule** (e.g. In2's pour ~5.0-5.7 from the DBGEN trace but ~7.5 from
+  pads): the survey lists the places; they go to the user with crops.
+- **The thin necks N1-N4** at the photo width (the user's step-5 choice; widening in step 8).
+- **Copper without a net** (In3's wide run between the I2C0_SCL / SDA traces, (773, 133) - (836, 73.5) - (1046, 73),
+  crop `work/C/views/orch6/q_h2run_In3.png`; any floating island the survey finds): no-net zones outlined to the photo
+  and kept (island removal off), as on D.
+- **The copper text "N27WP" on F.Cu (user, after the crop `work/C/views/orch6/q_n27wp_F.png`): copper text + pocket**:
+  a KiCad stroke-font text on F.Cu (height, stroke and position fitted to the photo; the letter shapes differ slightly
+  from the original's font) and the pocket (x ~323-449, y ~43-80, rounded corners) traced as a hole in the GND pour.
+- **Step-5 tracks inside pours stay tracks**; one becomes pour fill only where the fill makes the same copper (the
+  reviewer checks).
+
 ## Status
 
 | Step | State |
@@ -453,7 +478,7 @@ reviewers ~230-320k, fixer ~140k, re-reviewer ~110k).
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
-| 6. Zones | |
+| 6. Zones | in progress: method ("Step 6 method"); 6a survey (zso / zsi) running |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
 | 9. Gerbers and drill files | |
@@ -479,11 +504,10 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C3 reached for step 5 batch 3 (B.Cu routed, reviewed, fixed): step 5 is done**
-(sections "Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board C").
-Next: **step 6, zones**: discuss the method with the user first (board D's step 6 as the model: the planes In1 / In4
-with their reliefs / anti-pads, the pours per layer from the photos, spokes and necks at the photo width (N1-N4, the
-user's choice), fill and compare with the photo; the pours per layer are listed in the batch 1-3 results). Notes for
+**Resume here (2026-11-27): step 6 (zones) started: method agreed with the user ("Step 6 method"); 6a, the pour-rule
+surveyors zso (F.Cu / B.Cu) and zsi (In1-In4), running** -> reports `C/reviews/step6a_pour_survey_{outer,inner}.md`;
+then the orchestrator decides `C/decisions/rules.yaml`, then 6b (the planes), checkpoint C4. Step 5 is done (sections
+"Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board C"). Notes for
 later: TP6 silk text and U3's body outline (step 7); H5's edge clearance, the tight clearances (F.Cu USB pair 4.4-5.2,
 CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner
 (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a review page for C
