@@ -125,6 +125,8 @@ def main():
         plan["outline"] += graphic_plan(e, P, e["_where"])
     for e in D.graphics:
         plan["graphics"] += graphic_plan(e, P, e["_where"])
+    # per-pad / per-via teardrop classes (teardrops/*.yaml): 'REF.NUM' or via id -> class mapping or False
+    td_own = {str(e["at"]): e["teardrop"] for e in D.tdrops}
 
     # footprints
     for pt in D.parts:
@@ -188,6 +190,9 @@ def main():
                     q["mask"] = mm(mp[str(pd["num"])])
             if pd.get("zone"):
                 q["zone"] = pd["zone"]
+            tdo = td_own.get(f'{pt["ref"]}.{pd["num"]}', "-")  # the pad's own teardrop class (teardrops/*.yaml)
+            if tdo != "-":
+                q["teardrops"] = False if tdo is False else teardrop_class(tdo, mm)
             pads.append(q)
         gr = []
         for g in fp.get("graphics", []) or []:
@@ -221,7 +226,11 @@ def main():
     for v in D.vias:
         span = v.get("span", ["F.Cu", "B.Cu"])
         typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
+        tdo = td_own.get(str(v["id"]), "-")  # the via's own teardrop class (teardrops/*.yaml)
+        if tdo != "-":
+            tdo = False if tdo is False else teardrop_class(tdo, mm)
         plan["vias"].append({"id": v["id"], "at": P(D.pt(v["at"], v["_where"])), "drill": mm(v["drill"]),
+                             "teardrops": tdo,
                              "dia": mm(v["dia"]), "span": span, "type": typ, "net": v.get("net"),
                              "tent": v.get("tent"),
                              "dia_inner": mm(v["dia_inner"]) if v.get("dia_inner") is not None else None,

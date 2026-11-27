@@ -249,6 +249,8 @@ for f in plan["footprints"]:
         tdc = f.get("teardrops")
         if tdc is None and B.get("teardrops"):
             tdc = B["teardrops"]["round" if pd["shape"] in ("circle", "oval") else "rect"]
+        if "teardrops" in pd:  # the pad's own class (teardrops/*.yaml): a mapping, or False = none
+            tdc = pd["teardrops"]
         set_teardrops(pad, tdc)
         if pd.get("zone"):
             pad.SetLocalZoneConnection(ZC[pd["zone"]])
@@ -316,7 +318,7 @@ VIA_UNCONN = {"keep_all": p.UNCONNECTED_LAYER_MODE_KEEP_ALL, "remove_all": p.UNC
 VT = {"through": p.VIATYPE_THROUGH, "blind": p.VIATYPE_BLIND, "buried": p.VIATYPE_BURIED, "micro": p.VIATYPE_MICROVIA}
 for v in plan["vias"]:
     via = p.PCB_VIA(b)
-    set_teardrops(via, (B.get("teardrops") or {}).get("via"))
+    set_teardrops(via, v["teardrops"] if v.get("teardrops", "-") != "-" else (B.get("teardrops") or {}).get("via"))
     via.SetViaType(VT[v["type"]])
     via.SetPosition(V(v["at"]))
     via.SetLayerPair(layer_id(v["span"][0]), layer_id(v["span"][1]))

@@ -110,6 +110,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   `{length_ratio, width_ratio, max_length, max_width, curved, filter_ratio, two_segments, prefer_zone, note}` or
   `false`: set on every via / pad by the build; kicad-cli's zone fill then makes KiCad's teardrop zones (read back
   as zone `teardrop`). A footprint's own `teardrops` (`false` or one class) overrides the class for its pads.
+  **teardrops.yaml** (and `teardrops/<area>.yaml`): `{id, at (REF.NUM or via id), teardrop (a class mapping, as
+  above, or false), note}`: one pad's / via's own class, overriding board.yaml's and its footprint's (KiCad keeps
+  teardrop settings per pad / via; a class given here is complete: KiCad's defaults fill the fields it leaves out).
 - **outline.yaml**: `{id, kind: line, pts: [[x,y],...]}` (polyline), `{id, kind: arc, c: [x,y], r, a0, a1}`,
   `{id, kind: circle, c, r}`; optional `w`, `note`.
 - **footprints/NAME.yaml**: `name`, `type` (smd | tht | other), `pads`: `{num, shape (rect | roundrect | circle |

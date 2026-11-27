@@ -30,6 +30,8 @@ FIELDS = {
                                        "smoothing", "smooth_r"}),
     # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
     "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "note"}),
+    # one pad's / via's own teardrop class (overrides board.yaml's / its footprint's class for that item only)
+    "tdrop": ({"id", "at", "teardrop"}, {"note"}),
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
     "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "severity", "note"}),
     # a DRC finding accepted as the original has it (step 8): KiCad's exclusion of that one item's marker
@@ -79,6 +81,7 @@ class Design:
         self.rules = self._multi("rules", "rule")
         self.labels = self._multi("labels", "label")
         self.exclusions = self._multi("exclusions", "exclusion")
+        self.tdrops = self._multi("teardrops", "tdrop")  # per-pad / per-via teardrop classes
         # tracks: tracks/<layer>.yaml and/or tracks/<layer>/<area>.yaml; the layer comes from the file / folder name
         self.tracks = []
         tdir = self.dir / "tracks"
@@ -233,7 +236,7 @@ class Design:
                                  ("track", self.tracks, "id"), ("via", self.vias, "id"),
                                  ("zone", self.zones, "id"), ("graphic", self.graphics, "id"),
                                  ("join", self.joins, "id"), ("rule", self.rules, "id"),
-                                 ("exclusion", self.exclusions, "id"),
+                                 ("exclusion", self.exclusions, "id"), ("tdrop", self.tdrops, "id"),
                                  ("net", self.nets, "net"), ("label", self.labels, "ref")):
             for e in items:
                 k = (kind if kind in ("net", "label") else "id", str(e.get(key)))
@@ -547,6 +550,17 @@ class Design:
             v = fp.get("teardrops")
             if v is not None and v is not False and (not isinstance(v, dict) or set(v) - TD_FIELDS):
                 self.problems.append(f"footprints/{name}.yaml teardrops: false or a mapping of {', '.join(sorted(TD_FIELDS))}")
+        seen = {}
+        for e in self.tdrops:
+            at = str(e.get("at"))
+            if at not in self.via_index and at not in self.pad_index:
+                self.problems.append(f"{e['_where']}: at {at!r} is neither a via id nor a pad (REF.NUM)")
+            if at in seen:
+                self.problems.append(f"{e['_where']}: {at} has a teardrop entry already ({seen[at]})")
+            seen[at] = e["_where"]
+            v = e.get("teardrop")
+            if v is not False and (not isinstance(v, dict) or set(v) - TD_FIELDS):
+                self.problems.append(f"{e['_where']}: teardrop must be false or a mapping of {', '.join(sorted(TD_FIELDS))}")
 
     def _check_stackup(self):
         """board.yaml `stackup` (top to bottom) and `finish`: every copper layer in order, thicknesses add up."""
