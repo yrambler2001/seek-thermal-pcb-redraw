@@ -223,6 +223,31 @@ rvcw / rvce / rve (`..._review_*.md`), registration rg4 (`step4a_registration_rg
   tenting yet), dangling vias.
 - For 4b: VE019 joins U4's thermal pad U4.7 on B.Cu (rve: no gap on the photo); TH2 has a large In2 pad.
 
+### Step 4b results: the netlist readings (2026-11-27)
+
+Readers (`C/reviews/step4b_read_n{1,2}_{F,BW,BE,2,3,P}.md`), comparison (`step4b_compare_t1t2.md`), third readers
+(`step4b_spots_n3_{F,B,I,X}.md`); all Opus, strictly visual.
+
+- **Two teams, 6 readers each** (F.Cu, B.Cu west / east of x 733 -- `netcheck.py` now merges a layer read in parts,
+  `B.Cu.west.yaml` + `B.Cu.east.yaml` with `ext:` names across the line --, In2, In3, the planes In1 + In4), each
+  0 bookkeeping problems. **In1, In2, In4 the same; 17 layer differences** (F.Cu 8, In3 2, B.Cu 7).
+- **Third readers** (seeing neither team's files) settled every difference and every doubtful spot (30 + 1, all high
+  certainty):
+  - F.Cu, as team 2: J2.2 -> VE038 -> VE015 and J2.3 -> VE034 -> VE017 (team 1 had them swapped); U1.5 joined to U1.2
+    (~10 mil neck, as step 3 saw); the west pour cut from the U5 pour at (661-666, 385); VCE010 isolated; U5.3 - VCE032
+    joined.
+  - In3, as team 1: VCW014's trace ends at VCE018's pad, not in VCW022's island.
+  - B.Cu as team 1 (C3.2 / C15.2 / VW025 in the big pour through a 2.6-mil edge strip; C4.2 / TP2 / VW021 / C16.2 / R2.7
+    one group; U2.A6 + VCW004 their own island; VE038 joins J1.10 only), except L3.4 / VE021 -> U2.F1 (as team 2).
+  - Confirmed as both teams read: the thin links (F.Cu sliver 1.4-2.0 at (1158, 245-313), arc neck 1.6 at (932, 288);
+    B.Cu edge strip 2.6, C5.2-C17.2 2.5, U2.A1-A2 2.6, R10.2-R11.2, R3.5-8); In3's pour passes through VCE001 only; the
+    VCW032-VE016 In3 trace continuous (scratches only); the In2 islands closed; the plane vias' spokes.
+- **The agreed reading `C/netlist/agreed/`** = team 1 with those settlements (F.Cu = team 2's file; B.Cu east g43
+  split); `trackcheck.py` uses it by default. Merged: **68 nets with 2+ pads, 46 pads alone** (`work/C/nets_final_all.txt`).
+  In1 = one plane (33 vias), In4 = two regions (15 / 5 vias); no via on both planes.
+- For step 6 (zones): copper necks of 1.4-2 mil on F.Cu (the sliver, the arc, VE023-025's band) would vanish with a 3-mil
+  minimum width.
+
 ## Status
 
 | Step | State |
@@ -230,7 +255,7 @@ rvcw / rvce / rve (`..._review_*.md`), registration rg4 (`step4a_registration_rg
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
-| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); **4a done** (registration rg4 + review rr4a, bottom parts re-placed, final via sizes); 4b: two readings done (teams 1 / 2: In1 / In2 / In4 the same, 17 layer differences: F.Cu 8, In3 2, B.Cu 7; `C/reviews/step4b_*`), third readers n3_F / n3_B / n3_I running on the differences and doubtful spots |
+| 4. Netlist | method agreed (2026-11-27); 4a research done (r4s: one scale kept, the user; r4v: 137 through vias, two drill sizes); via inventory drafted (vw / vcw / vce / ve: 137 vias, 32 S / 101 L / 4 R, provisional sizes) and reviewed (rvw / rvcw / rvce / rve: no changes, all within 0.41 mil on F.Cu); **4a done** (registration rg4 + review rr4a, bottom parts re-placed, final via sizes); 4b: two readings done (teams 1 / 2: In1 / In2 / In4 the same, 17 layer differences: F.Cu 8, In3 2, B.Cu 7; `C/reviews/step4b_*`), third readers n3_F / n3_B / n3_I / n3_X settled all (section "Step 4b results"); the agreed reading `C/netlist/agreed`; datasheet sense checks sP / sS running, then nets.yaml |
 | 5. Routing | |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
