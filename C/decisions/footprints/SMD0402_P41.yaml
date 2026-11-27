@@ -1,0 +1,15 @@
+name: SMD0402_P41
+type: smd
+note: >-
+  Board C, 0402 two-land type with pitch 41.0 mil (orchestrator, 2026-11-27, after the step-3 reviews
+  r3t / r3w / r3e; the user's choice 2026-11-27: land positions inside footprints on the whole-mil pattern the
+  photos show). The original's 0402 parts fall into three pitch groups that read whole mils: 39 / 40 / 41
+  (reviews' tables: top P39 38.8-39.2, bottom 38.5-39.5; P40 39.7-40.35; C26 ~41.3). Merges the drafters'
+  per-area types (p3t SMD0402_P39 / _P40, p3w SMD0402_P39_BW / _P40_BW, p3e SMD0402_P39_BE). Land size the same
+  in every group: square 18.95 = the pooled measured mean (top ~18.9, bottom-west 18.95, bottom-east ~19.0; each
+  photo reads one axis ~0.35-0.8 larger whatever the part's orientation: photo / etch). Corners square (photo
+  rounding r ~2-3.5 = etch, as on A / D). Axis along x, pad 1 at -x. Used by: C26. One part: C26 (r3e: C26.1 inner edge 614.9-615.2, C26.2 636.55-656.3,
+  gap 21.65 -> ~41.3).
+pads:
+  - {num: 1, shape: rect, at: [-20.5, 0], size: [18.95, 18.95]}
+  - {num: 2, shape: rect, at: [20.5, 0], size: [18.95, 18.95]}

@@ -1,16 +1,14 @@
 name: SMD0402_P40
 type: smd
 note: >-
-  Board C top, drafter p3t (step 3, 2026-11-27). 0402 two-land pattern at 39.95 mil pitch: L6 L7 L27 C14 (top; the
-  three inductors / ferrites and the 1 uF cap beside L27). Axis along x, pad 1 at -x. Measured fresh on F.Cu, Otsu
-  edges, as SMD0402_P39 (lm.py side clusters, pair.py profiles along the axis). Pitch per part: L6 40.11 (outer
-  775.45 / 834.87, inner 794.52 / 815.32), L27 39.93-40.06 (249.84 / 269.25 / 289.84 / 309.13), L7 ~39.85 (775.72 /
-  ~794.7 / 815.59 / ~834.5), C14 ~39.9 (250.3-268.5 / 289.8-308.8) -> 39.95 = 40 mil within 0.1 (the C/R type
-  SMD0402_P39 reads 39.15: separate). Gap L6 20.81, L27 20.59, C14 ~20.7, L7 ~20.9. Land along the axis L6 19.07 /
-  19.55, L7 ~19.0 / 18.9, L27 19.44 / 19.25, C14 18.2 / 18.87 -> 19.0; across L6 20.14 / 20.07 (y), L7 ~19.5 (y),
-  L27 18.40 / 18.47 (x), C14 ~18.2 / 18.13 (x) -> 19.1 (the same y > x photo bias as on SMD0402_P39). Whole mils:
-  pitch 40, land 19 (0.48 mm) within the noise. Corners drawn square (rect; photo rounding = etch). Measured fresh on
-  C. (The bottom-west drafter's SMD0402_P40_BW found the same 40-mil pitch on B.Cu independently.)
+  Board C, 0402 two-land type with pitch 40.0 mil (orchestrator, 2026-11-27, after the step-3 reviews
+  r3t / r3w / r3e; the user's choice 2026-11-27: land positions inside footprints on the whole-mil pattern the
+  photos show). The original's 0402 parts fall into three pitch groups that read whole mils: 39 / 40 / 41
+  (reviews' tables: top P39 38.8-39.2, bottom 38.5-39.5; P40 39.7-40.35; C26 ~41.3). Merges the drafters'
+  per-area types (p3t SMD0402_P39 / _P40, p3w SMD0402_P39_BW / _P40_BW, p3e SMD0402_P39_BE). Land size the same
+  in every group: square 18.95 = the pooled measured mean (top ~18.9, bottom-west 18.95, bottom-east ~19.0; each
+  photo reads one axis ~0.35-0.8 larger whatever the part's orientation: photo / etch). Corners square (photo
+  rounding r ~2-3.5 = etch, as on A / D). Axis along x, pad 1 at -x. Used by: L6 L7 L27 C14 R5 C2 C5 C17 C16 C4 C18 R10 R11 R24 C24. R11 (39.5-39.8) and C24 (40.35) nearest 40.
 pads:
-  - {num: 1, shape: rect, at: [-19.98, 0], size: [19.0, 19.1]}
-  - {num: 2, shape: rect, at: [19.98, 0], size: [19.0, 19.1]}
+  - {num: 1, shape: rect, at: [-20, 0], size: [18.95, 18.95]}
+  - {num: 2, shape: rect, at: [20, 0], size: [18.95, 18.95]}

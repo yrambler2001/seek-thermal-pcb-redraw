@@ -1,22 +1,15 @@
 name: SMD0402_P39
 type: smd
 note: >-
-  Board C top, drafter p3t (step 3, 2026-11-27). 0402 two-land pattern at 39.15 mil pitch: C7 C12 C13 C22 C25 C27
-  R22 R25 R26 (top). Axis along x, pad 1 at -x. Measured fresh on F.Cu (6TopNoMask), Otsu edges (thr ~144-156; stained
-  lands also at a fixed 135 for comparison), 15-21 profiles per land side (work/C/views/p3t/lm.py: largest cluster of
-  readings within +-0.5, so necks / spokes / scratches drop out) and 13 profiles along each part's axis (pair.py).
-  Pitch (centres) per part: C12 39.11, C7 39.14, C13 39.0-39.25, R26 38.8-39.0, C22 39.0, C25 ~39.4, R25 ~39.3,
-  C27 ~39.2, R22 ~39.1-39.3 -> 39.15 (spread 38.8-39.4; NOT whole-mil 40: the L-type SMD0402_P40 reads 39.9-40.1 on
-  every one of its 4 parts, 0.8 more, ~3x the scatter: kept apart). Gap (inner edges, always the cleanest): C25
-  20.11, R25 20.27, C12 20.10, C22 19.99, C13 19.94, C7 20.93 (C7's lands read thin: 18.54 / 17.87, same pitch).
-  Land size, Otsu, only sides with clean clusters: along the axis C12 19.41 / 18.62, C7 18.54 / 17.87, R25.2 18.5,
-  C25.2 19.1, C13.2 18.79, R26.2 18.44, C27.2 19.30, C22.2 ~18.9 -> 18.75; across C25.2 18.69, R25.1 19.34, R25.2
-  18.74, C12.1 19.35, R26.2 18.85, C27.2 18.06, C22.2 18.10, R22.2 ~18.9 -> 18.7. On F.Cu every land reads
-  ~0.8 mil taller in y than wide in x in BOTH orientations (horizontal parts: along 18.5 / across 19.2; vertical:
-  across 18.1 / along 19.3; the fiducials read y +0.2-0.3): photo / etch, so the land is taken square-ish at the
-  means. Whole mils: land 18.7 ~ 19 mil (0.48 mm) within 0.3; pitch 39.15 ~ 39 mil (or 1.0 mm = 39.37) within the
-  scatter. Corners: slight photo rounding (etch), drawn square (rect) as on A / D. Measured fresh on C (no A / D
-  values used).
+  Board C, 0402 two-land type with pitch 39.0 mil (orchestrator, 2026-11-27, after the step-3 reviews
+  r3t / r3w / r3e; the user's choice 2026-11-27: land positions inside footprints on the whole-mil pattern the
+  photos show). The original's 0402 parts fall into three pitch groups that read whole mils: 39 / 40 / 41
+  (reviews' tables: top P39 38.8-39.2, bottom 38.5-39.5; P40 39.7-40.35; C26 ~41.3). Merges the drafters'
+  per-area types (p3t SMD0402_P39 / _P40, p3w SMD0402_P39_BW / _P40_BW, p3e SMD0402_P39_BE). Land size the same
+  in every group: square 18.95 = the pooled measured mean (top ~18.9, bottom-west 18.95, bottom-east ~19.0; each
+  photo reads one axis ~0.35-0.8 larger whatever the part's orientation: photo / etch). Corners square (photo
+  rounding r ~2-3.5 = etch, as on A / D). Axis along x, pad 1 at -x. Used by: C7 C12 C13 C22 C25 C27 R22 R25 R26 C11 R9 R4 R1 R8 C3 C15 C20 C21 C1 R19 C23 C10 C9 C8 C6 C19. R8 (39.15), C19 (39.45) and C1 (39.5) read between the groups:
+  nearest 39.
 pads:
-  - {num: 1, shape: rect, at: [-19.58, 0], size: [18.75, 18.7]}
-  - {num: 2, shape: rect, at: [19.58, 0], size: [18.75, 18.7]}
+  - {num: 1, shape: rect, at: [-19.5, 0], size: [18.95, 18.95]}
+  - {num: 2, shape: rect, at: [19.5, 0], size: [18.95, 18.95]}

@@ -133,7 +133,7 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-26): inputs.yaml, photo checks, frame from U2's ball lands (1-mil-rounded 0.8 mm grid), cross-check on F.Cu |
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
-| 3. Parts | method chosen (2026-11-27); drafters p3t / p3w / p3e running (brief: scratchpad `briefs/C_p3_common.md` + area lists), then one reviewer per area |
+| 3. Parts | drafted (2026-11-27, commit c81262d): 80 parts (p3t 26 incl. TH1 / TH2 / FID1-6, p3w 22, p3e 28 + H1-H5), reports `C/reviews/step3_*_draft_*.md`; U2 A1 top-right (wiring), U3 23 lands = the user's list, C18 DNP (build: KiCad DNP flag); readback 0, DRC 11 (U1 / U3 gaps 4.76-4.98, H5 edge); open: TP6's label has no land (p3w placed it on an unlabelled land). Reviewers r3t / r3w / r3e running (brief `briefs/C_r3_common.md`) |
 | 4. Netlist | |
 | 5. Routing | |
 | 6. Zones | |
@@ -141,10 +141,38 @@ Research r2c (`C/reviews/step2_research_r2c.md`), drafter r2c (`..._outline_draf
 | 8. DRC to zero, the user's KiCad review | |
 | 9. Gerbers and drill files | |
 
+## Compaction checkpoints (board C; the user's rule from the top README, asked again 2026-11-27)
+
+At each checkpoint the orchestrator commits everything, makes this README current (decisions, status, open
+questions, a one-line "Resume here"), updates the memory note, then stops and asks the user to run a manual
+compaction (or continue without). Never with results held only in context (reviews and agent reports are saved in
+`C/reviews/` first).
+
+| # | Checkpoint |
+|---|---|
+| C1 | Step 3 done: the review fixes applied by the drafters, the build checked, committed (before step 4) |
+| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
+| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
+| C4 | Step 6 done: zones |
+| C5 | Step 7 done: silkscreen and mask |
+| C6 | Step 8: DRC at zero, before the user's KiCad review |
+| C7 | Step 9 done: fab files (before board B) |
+
+Also on demand when a session gets long, only right after a committed sub-step.
+
 ## Next steps
 
-**Resume here (2026-11-26): board C steps 1-2 done** (frame; outline + mounting holes reviewed). Next: step 3
-(parts): discuss the method with the user first (D's step 3 as the starting proposal: orchestrator inventory from
-`parts C.txt` + silk, drafters by side measuring every land type fresh, one independent reviewer per side).
-`parts C.txt` (uploads\, 2026-11-26): 27 C, U1-U6 (U3 = an unknown image sensor, 6.00 x 5.00 x 1.6 mm), X1, L1-L8 +
-L27, R1 / R3 (listed TWICE: 0k and 10k 4-resistor arrays; the silk also shows an R2), R4-R26, J2; C18 "N/A".
+**Resume here (2026-11-27): board C step 3 reviewed, fixes pending (before checkpoint C1).** Drafts c81262d; reviews
+`C/reviews/step3_{top_review_r3t,bottom_west_review_r3w,bottom_east_review_r3e}.md`. The user's choices after the
+reviews (2026-11-27): **land positions inside footprints on the WHOLE-MIL pattern the photos show** (as U2's BGA);
+**TP6 = its printed label only (step 7 silk text), connected to no land**; the unlabelled 19-mil test land at
+(488.6, 316.6) stays as copper under another, unprinted name (TP9). Done by the orchestrator: the 0402s merged
+board-wide into SMD0402_P39 / _P40 / _P41 (pitch 39.0 / 40.0 / 41.0, square 18.95; C26 the only P41), R1 x 391.95,
+C26 x 625.83, C24 x 737.28. Pending, by the drafters (their own files): **p3t** U1's centre diamond side 22.2 centred
+(1204.44, 350.54) (r3t #2; the U1 DRC items go), U3's lands on 0 / 10 / 19 / 29 / ... / 208 (r3t #4), J2 and U5 on
+their whole-mil steps; **p3w** R2's rows 16 / 16 / 15 (r3w #1), L2 / L5 each its own whole-mil row pattern (20 / 20 /
+19 and 20 / 19 / 20), TP6 -> TP9 (no printed designator); **p3e** X1 pads 2 / 4 swapped to Murata's numbering (r3e
+#6), whole-mil steps on its other footprints where the measured steps show them (X1, U4, U6, L3, R3, J1, L1 / L4,
+L8). Kept (decided): U1.5-U1.2 copper join = netlist / zones (both GND); the copper under U3 = a GND pour + one mask
+opening (steps 6 / 7; its etched corner marks give U3's body outline in step 7); U4's EP top 185.35-186.8 = zones;
+land corners square (etch rounding, as A / D). Then build + DRC, commit = C1.
