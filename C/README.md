@@ -337,6 +337,30 @@ orchestrator, the agent could not write it --, `_inner.md`; ~300k / ~316k tokens
   like an S via on In1 (anti-pad 25.2) but like L on In4 (check its drill); TH1 / TH2 anti-pads ~57 (planes) / ~75 (In2 /
   In3), TH2's In2 pad 61.8 raw, TH1's In2 / In3 ring = the barrel.
 
+### Step 5 batch 1 results: In2.Cu and In3.Cu (2026-11-27, checkpoint C3)
+
+Drafters t2 / t3, reviewers r2 / r3, fixer f3a, re-reviewer rr3; all Opus (`C/reviews/step5_In2.Cu_all_draft_t2.md`,
+`step5_In3.Cu_all_draft_t3.md`, `..._review1.md`, `step5_In3.Cu_fix_f3a.md`, `step5_In3.Cu_rereview_rr3.md`; drafters
+~300-315k tokens, reviewers ~260-285k, fixer / re-reviewer ~100k).
+
+- **`C/decisions/tracks/In2.Cu/all.yaml`** 12 entries T2001-T2012 (11 trace groups; thin, the wide USB_GND_CONN
+  VCE015-VE028 and VIN VE009-VE022 at w 9: their diagonals run ~1 deg off 45 on the photo -- 3 intended off-45 segments,
+  the reviewer measured 0.8-1.15 deg on the copper edges); TH2's In2 pad joined by the SHUTTER_A trace's end inside the
+  hole radius (an end 25.5 from the centre did not connect). **`In3.Cu/all.yaml`** 17 entries T3001-T3017 (13 groups;
+  VBUS g06 wide; chamfered bends where the photo rounds them; T3017 = a GND dead-end finger of the pour, `loose` until
+  the zones step).
+- Reviews (photos and drawing only; ~470 / ~550 cuts): **In2 0 findings**; **In3 1 wrong** (F1: the GND stub at x
+  536.6, missing) -> fixer f3a added T3017 -> re-review rr3: ok on all six points (centre ~0.0, dead end 0.04, 3 mil
+  into the pour). Paths within 0.5 of the photo (most 0.3), every class right, every end in its via.
+- VCW031's In3 pad bulges toward the CAM_ARESET_N trace (photo 4.5-5.6 design, drawn 5.61): a pad shape a round pad
+  cannot show, for step 8.
+- Shared build: readback 0; trackcheck In2 11 / In3 13 groups joined, 0 extra joins, loose only T3017; DRC the 3 known
+  items (via P2_2 vs U5.6, via VIN vs C23.2, H5's edge) + T3017 dangling.
+- For step 6 (zones): In2 pour i2g01 + the island in the DBGEN loop (i2g10: VCE002 solid, VCE016 spokes; the DBGEN trace
+  ~5.0 design from VCE002's pad, parts of the pour edge ~5.7 from traces, closer than a 7.3 rule); In3 pour g01 (W / E
+  halves joined only through VCE001's spokes; VCW020 by one W neck), islands P_E1 / P_S / P_33, the netless "H2" run; the
+  reviews list every GND via's join (spokes, C-reliefs, single necks).
+
 ## Status
 
 | Step | State |
@@ -345,7 +369,7 @@ orchestrator, the agent could not write it --, `_inner.md`; ~300k / ~316k tokens
 | 2. Outline and holes | **done** (2026-11-26): 1371.84 x 472.01, 8 segments, H1-H5; research + draft r2c, review rv2c, user's choices (bottom-left = photos' cut, measured values, right corners one R 5.9); readback 0, DRC 1 (H5 edge: step 8) |
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
-| 5. Routing | in progress (2026-11-27): method decided (section "Step 5 method"); 5a done (classes 3 / 9, via pads 16.25 on every layer, necks faithful: section "Step 5a results"); batch 1 (In2 t2, In3 t3) drafting |
+| 5. Routing | in progress: method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); **batch 1 In2 + In3 done** (2026-11-27, checkpoint C3: "Step 5 batch 1 results"); batch 2 F.Cu next |
 | 6. Zones | |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | |
@@ -362,7 +386,7 @@ compaction (or continue without). Never with results held only in context (revie
 |---|---|
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
-| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
+| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3) reached 2026-11-27** |
 | C4 | Step 6 done: zones |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
@@ -372,11 +396,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): board C step 5 (routing), 5a done** (sections "Step 5 method", "Step 5a results";
-DRAFTING.md "Width classes, board C"); batch 1 drafting (`t2` In2, `t3` In3 -> `C/decisions/tracks/In2.Cu/all.yaml`,
-`In3.Cu/all.yaml`; briefs from the scratchpad's `C_t_make.py`). Next: save the drafters' reports in `C/reviews/`,
-rebuild, one reviewer per layer, fixers (~5 findings each) + re-review, commit = checkpoint C3 (batch 1); then batch 2
-(F.Cu, 3 areas). Checkpoint C2 is the last one reached. Notes for later: TP6 silk text and U3's body outline (step 7);
-U3's GND pour, U4's EP top strip, the necks N1-N4 at the photo width (zones, step 6); H5's edge clearance, the two
-4.6-4.8 clearances, the necks' widening (step 8). Also offered: a review page for C (compare_html, comments) at a
-checkpoint.
+**Resume here (2026-11-27): checkpoint C3 reached for step 5 batch 1 (In2 + In3 routed, reviewed, fixed)** (sections
+"Step 5 method", "Step 5a results", "Step 5 batch 1 results"; DRAFTING.md "Width classes, board C"). Next: **batch 2,
+F.Cu in 3 areas** (drafters fw west 18 groups incl. the west pour g01, fc centre 16, fe east 14 incl. the large pour
+g02; briefs ready from the scratchpad's `C_t_make2.py` + `C_t_template.md`; reviewer template `C_rt_template.md`,
+fixer `C_ft_template.md`): drafters, reviewers per area, fixers (~5) + re-review, commit = C3 (batch 2); then batch 3
+(B.Cu, 6 areas, two waves of 3; `trackcheck --groups` takes westgNN / eastgNN). Notes for later: TP6 silk text and
+U3's body outline (step 7); U3's GND pour, U4's EP top strip, the necks N1-N4 at the photo width (zones, step 6); H5's
+edge clearance, the two 4.6-4.8 clearances, VCW031's In3 pad bulge, the necks' widening (step 8). Also offered: a
+review page for C (compare_html, comments) at a checkpoint.
