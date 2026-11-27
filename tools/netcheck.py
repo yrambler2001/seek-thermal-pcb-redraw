@@ -3,6 +3,9 @@
   netcheck.py A DIR              check one team's per-layer readings and merge them into nets
   netcheck.py A DIR1 DIR2        ... and compare two teams, layer by layer and net by net
   netcheck.py A DIR --layer L    check one layer's file only (completeness, names, duplicates)
+  netcheck.py A DIR --layer L --part NAME --x X0 X1
+                                 check one part of a layer read in parts (L.NAME.yaml; completeness for the
+                                 objects whose centre x lies in [X0, X1))
 
 A reading folder holds one file per copper layer (F.Cu.yaml, In1.Cu.yaml, ... B.Cu.yaml). Each file lists what
 the copper of that layer joins, as read on the photo by an agent:
@@ -14,6 +17,12 @@ Members are pad names (REF.NUM) and via ids, as drawn (work/<B>/readback.json). 
 that has copper on that layer (pads by their KiCad layers, vias by their span) must appear exactly once.
 Merging: one object (a via, a plated hole) is the same on every layer, so groups that share a member are joined.
 That is the only rule applied; the readings themselves are the agents' decisions.
+
+A layer may be read in parts by several readers (board C's B.Cu: B.Cu.west.yaml + B.Cu.east.yaml, used when
+B.Cu.yaml does not exist). Each part lists the objects of its own area exactly once; a group whose copper crosses
+into another part's area names the first objects it reaches there under `ext: [...]` (not counted as listed).
+The parts' groups that share a member or an ext name are joined into one group of the layer; an ext name that the
+other part lists as isolated is reported.
 """
 from __future__ import annotations
 
@@ -37,35 +46,51 @@ def objects(board):
             name = f"{it['ref']}.{it['pad']}" if it.get("pad") not in (None, "") else None
             if name:
                 obj[name] |= {l for l in it["layers"] if l in COPPER}
+            if name and it.get("at"):
+                POS[name] = tuple(it["at"])
         elif it["kind"] == "via":
             obj[str(it["id"])] |= {l for l in it.get("layers", COPPER) if l in COPPER}
             VIAS.add(str(it["id"]))
+            if it.get("at"):
+                POS[str(it["id"])] = tuple(it["at"])
     return obj
 
 
-def load_team(board, d, obj, out, layers=COPPER):
+def load_team(board, d, obj, out, layers=COPPER, part=None, xr=None):
     """-> {layer: [(group id, set(members), entry)]}, problems printed to out."""
     d = Path(d)
     team = {}
     nprob = 0
     for layer in layers:
         f = d / f"{layer}.yaml"
-        if not f.exists():
-            print(f"  {layer}: file missing ({f.name})", file=out)
+        if part:
+            files = [d / f"{layer}.{part}.yaml"]
+        elif f.exists():
+            files = [f]
+        else:
+            files = sorted(d.glob(f"{layer}.*.yaml"))
+        if not files or not all(x.exists() for x in files):
+            print(f"  {layer}: file missing ({files[0].name if files else f.name})", file=out)
             nprob += 1
             continue
-        data = fa.load_yaml(f) or []
+        data = []
+        for ff in files:
+            data += [(ff.name, k + 1, e) for k, e in enumerate(fa.load_yaml(ff) or [])]
         groups = []
         seen = {}
+        exts = {}
         iso_k = 0
-        for i, e in enumerate(data):
-            where = f"{layer} entry {i + 1}"
+        seen_i = {}
+        for i, (fname, k, e) in enumerate(data):
+            where = f"{fname} entry {k}"
             if not isinstance(e, dict):
                 print(f"  {where}: not a mapping", file=out); nprob += 1
                 continue
+            ext = []
             if "group" in e:
                 gid, mem = str(e["group"]), e.get("members") or []
-                extra = set(e) - {"group", "members", "note", "doubt"}
+                ext = e.get("ext") or []
+                extra = set(e) - {"group", "members", "ext", "note", "doubt"}
             elif "isolated" in e:
                 mem = e.get("isolated") or []
                 extra = set(e) - {"isolated", "note", "doubt"}
@@ -75,17 +100,27 @@ def load_team(board, d, obj, out, layers=COPPER):
                 continue
             if extra:
                 print(f"  {where}: unknown field(s) {', '.join(sorted(extra))}", file=out); nprob += 1
-            for m in mem:
+            for m in list(mem) + list(ext):
                 m = str(m)
                 if m not in obj:
                     print(f"  {where}: unknown pad / via {m!r}", file=out); nprob += 1
                     continue
                 if layer not in obj[m]:
                     print(f"  {where}: {m} has no copper on {layer}", file=out); nprob += 1
+            for m in mem:
+                m = str(m)
+                if m not in obj:
+                    continue
                 if m in seen:
                     print(f"  {where}: {m} listed twice on {layer} (also {seen[m]})", file=out); nprob += 1
                 seen[m] = where
-            mem = {str(m) for m in mem if str(m) in obj}
+                seen_i[m] = i
+                if xr and m in POS and not (xr[0] <= POS[m][0] < xr[1]):
+                    print(f"  {where}: {m} at x {POS[m][0]:.1f} lies outside this part's area "
+                          f"[{xr[0]:g}, {xr[1]:g}): name it under ext instead", file=out); nprob += 1
+            for m in ext:
+                exts.setdefault(str(m), []).append(where)
+            mem = {str(m) for m in list(mem) + list(ext) if str(m) in obj}
             if gid is None:
                 for m in sorted(mem):
                     iso_k += 1
@@ -94,8 +129,38 @@ def load_team(board, d, obj, out, layers=COPPER):
                 if len(mem) < 2:
                     print(f"  {where}: group {gid} has {len(mem)} member(s); single ones go under 'isolated'",
                           file=out)
-                groups.append((f"{layer}:{gid}", mem, e))
-        missing = sorted(m for m, ls in obj.items() if layer in ls and m not in seen)
+                groups.append((f"{layer}:{fname.rsplit('.', 2)[-2] if len(files) > 1 else ''}{gid}", mem, e))
+        if len(files) > 1:
+            for m, wh in sorted(exts.items()):
+                if m in seen and "isolated" in data[seen_i[m]][2]:
+                    print(f"  {layer}: {m} is named under ext ({'; '.join(wh)}) but listed as isolated in "
+                          f"{seen[m]}", file=out); nprob += 1
+                elif m not in seen:
+                    print(f"  {layer}: ext name {m} ({'; '.join(wh)}) is listed by no part", file=out); nprob += 1
+            # join the parts' groups that share a member or an ext name
+            parent = list(range(len(groups)))
+
+            def find(a):
+                while parent[a] != a:
+                    parent[a] = parent[parent[a]]
+                    a = parent[a]
+                return a
+            owner = {}
+            for k, (_, mem, _) in enumerate(groups):
+                for m in mem:
+                    if m in owner:
+                        ra, rb = find(owner[m]), find(k)
+                        if ra != rb:
+                            parent[rb] = ra
+                    else:
+                        owner[m] = k
+            joined = defaultdict(list)
+            for k in range(len(groups)):
+                joined[find(k)].append(k)
+            groups = [("+".join(groups[k][0] for k in ks), set().union(*(groups[k][1] for k in ks)), groups[ks[0]][2])
+                      for ks in joined.values()]
+        missing = sorted(m for m, ls in obj.items() if layer in ls and m not in seen
+                         and (not xr or (m in POS and xr[0] <= POS[m][0] < xr[1])))
         if missing:
             print(f"  {layer}: {len(missing)} pads / vias with copper here are not listed: "
                   f"{', '.join(missing[:40])}{' ...' if len(missing) > 40 else ''}", file=out)
@@ -127,6 +192,7 @@ def merge(team, obj):
 
 
 VIAS: set[str] = set()
+POS: dict = {}
 
 
 def key(m):
@@ -160,13 +226,16 @@ def main():
     ap.add_argument("dirs", nargs="+")
     ap.add_argument("--all", action="store_true", help="print every net (default: nets with 2+ pads)")
     ap.add_argument("--layer", help="check only this layer's file (bookkeeping only, no merging)")
+    ap.add_argument("--part", help="with --layer: check only the part file LAYER.PART.yaml")
+    ap.add_argument("--x", nargs=2, type=float, metavar=("X0", "X1"),
+                    help="with --part: that part's area (object centres X0 <= x < X1)")
     a = ap.parse_args()
     obj = objects(a.board)
     out = sys.stdout
     teams = []
     for d in a.dirs:
         print(f"== reading {d}", file=out)
-        team, nprob = load_team(a.board, d, obj, out, [a.layer] if a.layer else COPPER)
+        team, nprob = load_team(a.board, d, obj, out, [a.layer] if a.layer else COPPER, a.part, a.x)
         if a.layer:
             g = team.get(a.layer, [])
             print(f"  bookkeeping problems: {nprob}; {a.layer}: {sum(1 for x in g if len(x[1]) > 1)} groups, "

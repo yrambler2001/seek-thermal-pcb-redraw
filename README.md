@@ -207,6 +207,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - `items.py A X0 Y0 X1 Y1 [--kind ...]`: what the board contains in a box (geometry and nets, no notes).
 - `netcheck.py A DIR [DIR2]`: bookkeeping of the netlist readings (step 4b): completeness per layer, merge into
   nets through shared vias / plated holes, comparison of two teams. Report-only.
+  A layer may be read in parts (board C's B.Cu: `B.Cu.west.yaml` + `B.Cu.east.yaml`, groups crossing the part
+  line name the other part's objects under `ext:`); `--layer L --part NAME --x X0 X1` checks one part.
 - `trackcheck.py A LAYER [--work NAME] [--box X0 Y0 X1 Y1]`: what the drawn copper of a layer joins, compared with
   the agreed reading (`A/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
 - `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_dru` + `A.kicad_pcb`
