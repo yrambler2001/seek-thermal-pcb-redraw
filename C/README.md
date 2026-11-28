@@ -738,6 +738,69 @@ D's 8d (teardrops fitted to C's own flares). Drafter `tdc`, reviewer `rtdc`, fix
   no EXTRA JOIN; zonecheck MISSING per layer down by ~250-300 mil^2 (F.Cu 437 -> ~400, In2 1231 -> 940, In3 1762 ->
   1516; B.Cu 75 -> 37 blobs).
 
+### Step 6c batch 3 results: the B.Cu pours (2026-11-28, checkpoint C4)
+
+Drafters `zbw` (west: the west pour with the bottom pour it runs into, VCW001's strip) / `zbc` (centre: five pieces) /
+`zbe` (east: seven pieces), split by pour ownership (own files, priorities 0-4 / 5-9 / 10-14: every B.Cu pour is GND,
+so overlapping outlines would join pieces the photo keeps apart); reviewers `rzbw` / `rzbc` / `rzbe` on the combined
+build `rbx`, fixer `fzb1`, re-reviewer `rrzb`; all Opus (`C/reviews/step6_B.Cu_*`; drafters ~510-520k tokens each,
+reviewers ~300-320k, fixer ~320k, re-reviewer ~150k).
+
+- **West files**: `C/decisions/zones/bcu_west.yaml` ZBW01 (priority 0: the west pour, its bottom strip and the bottom
+  pour x 733-930 as one zone, one copper piece joined only through **N4** (fill 2.98 design, photo 2.6-3.2)), ZBW02
+  VCW001's strip (priority 1, x 538-676, joined only by VCW001 E / W), ZBW03 the dead-end finger between C11.2 and
+  R9.2 (priority 2, own `min_width` 2.2: fixer, below); `min_width` 2.5; `joins/bcu_west.yaml` JBW001-JBW014 (VW014 N
+  / S / W; VCE031 N / E / S; VCE034 S / W; VCW001 E / W; C2.1 N / S; C16.1 / C4.1 S; C26.1 S / E; C24.1 E; C19.2 W;
+  C3.2 / C15.2 N only, gap 7.65 (the photo's strip 5.1-5.6 wide); R1.1 S / E, gap 8.6 (N4); VCW035 a closed ring, gap
+  10.0 (it joins through its land link only); C5.1 / C17.1 KiCad's own relief; VW009 / VCW033 solid). Edges: top y
+  26.00 (raw 25.95), left x 17.72, the bottom bow in tilted pieces (19.95 at x 114 -> 18.66 at x 800); top-left own
+  arc R 136.23 about (154.45, 161.33); bottom-left own arc R 88.74 about (109.17, 362.31), ending in H5's 9.0 ring.
+  Traced: the slots beside the GND bands TBA031 / TBA033 / TBA035 / TBA037 (11.5 from the band axes), the gaps between
+  the paired lands C5 / C17, C16 / C4, C3 / C15, 15 relief corners squared to the photo's (r ~2.4), the free edges
+  (N5's corner, the bar x ~392, the finger tips, the K-row teeth, the east end x 928).
+- **Centre files**: `zones/bcu_centre.yaml` ZBC01-ZBC05 (priorities 5-9): ZBC01 the top-edge strip (U2.A5-A2 one N
+  spoke each; the cusps between the balls cut at the photo's tip depths; the free 45-degree east end x + y ~899.5; top
+  y 26.15 (raw 26.05-26.21); A1 not joined), ZBC02 eastg43 (VCE016 E, VCE021 W, VCE014's bay), ZBC03 eastg34 under U6
+  (U6.1 S + a 9.4 link into VE005; VE005 S / E / W; C18.1 N / E (no S spoke on the photo); VE011 a closed ring; three
+  holes square C18.1's relief corners; the blob), ZBC04 eastg61 (J1.6 / J1.8 solid; VE037 solid with its broad SE link
+  traced; the closed slot a hole), ZBC05 the piece below C10.2 (C10.2 S; the cross-bar's top a free edge y 365.1);
+  `joins/bcu_centre.yaml` JBC001-JBC013.
+- **East files**: `zones/bcu_east.yaml` ZBE01-ZBE07 (priorities 10-14): ZBE01 VE006's piece (N / E; the strip between
+  the R10 / R11 columns traced straight; top y 25.92; free top edges between VE004 / FID6 / H2; the tip under H2 cut
+  at x 1276.6), ZBE02 VE010's piece (N / E; right x 1353.75 (raw 18.04); the edge facing the VIN track traced at 7.5),
+  ZBE03 the U4 area (VE012 / VE013 / U4.7 / U4.6 / VE019 / VE020 solid; **the survey's "pull-back 30.0 right of U4.7"
+  was L8.2's (BUCK_SW) land edge: the GND copper ends in a free edge at x 1349.96 (21.9 from the board edge)**; the
+  GND edge facing the VIN band traced where flat (8.55); U4.7's 45-degree free edge x - y 1030.14 (fixer)), ZBE04 /
+  ZBE05 eastg44 (two zones joined through track TBF007 and R24.1: the region VE014 S / VE018 N; R24.1's strip (E) and
+  the blob), ZBE06 eastg53's east part (L4.1 E; VE029 joined by its track only), ZBE07 eastg55 (VE033 E, VE036 S / E;
+  bottom y 453.23 (raw 18.73); the tip under H3 x 1279.4; the closed piece between VE032 / VE033 / VE035 / VE036
+  removed as an island, dark as on the photo); `joins/bcu_east.yaml` JBE001-JBE010; `teardrops/bcu_east.yaml` TDB01
+  **L8.2's teardrop off** (the photo: 8.8 wide at 0.5-8 from the land, no flare; the drawn flare sat over the gap and
+  pushed the pour back). No local rules on B.Cu.
+- **Reviews**: connectivity right in all three areas (trackcheck 119 joined, 0 extra). rzbw: W1 the bar x ~392 by R4.1
+  / R4.2 (4.35 vs 7.0: the outline cut it), D1 the C11.2 / R9.2 finger missing (532 mil^2: its feed bar 2.37 under the
+  7.3 rule, below `min_width`); rzbc: W1 the C18.1 - VE011 neck (~5 on the photo, the 3-mil track); rzbe: W1 U4.7's
+  chamfer (57 mil^2 under U4.7's square land) -> fixer fzb1: ZBW01's edge to the photo's (bar 5.42; the R4.2 side the
+  rule); ZBW03 the finger with its own `min_width` 2.2 (no clearance rule; KiCad joins its fill to ZBW01's at the
+  root); TBE014 the diagonal at its own width 5.0, TBE028 the stub 3; ZBE03's outline on the chamfer (57 -> 0 mil^2)
+  -> rrzb: 4 ok, 1 doubtful (C18.1's one-sided flare, 8.4 mil^2: zoom-level, accepted).
+- **Known differences, accepted** (in addition to the step-6a list): the GND band under C1.1 (photo gap 4.0-4.9 vs
+  7.3, 23 mil^2: **for the user's step-8 look at the tight spots, with a crop**); the L5BAR family: the band y 196-209
+  across the L5 / L2 gap (13.1 vs 10.8), the band above C11.2 / R9.2 (7.15 vs 5.5), the finger's feed bar 2.33 (4.0);
+  land gaps narrower on the photo: L1.2 beside VE006's strip 6.1 (44 mil^2), L8.2 below the U4 area 6.1-6.3, U6.7 /
+  U6.8 6.2, the bar x ~392's R4.2 side 6.0; tracks: the BUCK_SW / VIN diagonals 5.95-6.3 (7.1), the USB0 pair ->
+  eastg43 0.3-0.4; VE004 6.6 (7.5); wider on the photo: J1.1 / J1.3 top corners 1.0-1.6; the bar x ~392 at y 412-420
+  ~1 wider drawn; C2.1's relief pocket ~1.2 high; C10.2's spoke 0.8 off-centre (KiCad centres spokes); KiCad's sharp
+  corners where two clearances meet (8-25 mil^2 each); TP7.1's teardrop ~1 into ZBE06's top; C18.1's one-sided flare
+  (8.4 mil^2); the VDD X-band's filled inner corners at U2.E5-E4-F4 (27 mil^2, step-5 tracks); U4.7's square land
+  corner over the photo's chamfer (107 mil^2) and H5's land past the chipped cut (83 mil^2) (step 8).
+- **Build** (shared `out/C`, 2026-11-28, KiCad closed; 35 zones, 551 teardrop pieces): readback 0; DRC 63 (55
+  routed-copper clearances, H5's edge, 2 annular + 2 via_diameter at VE012 / VE013 on In1, 2 isolated copper (In3's
+  no-net zones), VCW023 dangling), **0 unconnected**; trackcheck F.Cu 48, In1 1, In2 13, In3 14 (2 loose: the no-net
+  zones), In4 2, **B.Cu 119 groups joined**, 0 open, 0 extra joins on every layer; zonecheck B.Cu (whole board)
+  MISSING 633 mil^2 in 52 blobs (the rule-narrowed bands and land gaps above, the largest 43), EXTRA 1297 mil^2 in 146 blobs (land
+  shapes, KiCad's corners, H5 / U4.7's lands, photo effects).
+
 ## Status
 
 | Step | State |
@@ -747,7 +810,7 @@ D's 8d (teardrops fitted to C's own flares). Drafter `tdc`, reviewer `rtdc`, fix
 | 3. Parts | **done** (2026-11-27, checkpoint C1): 80 parts, 26 footprints on the whole-mil land pattern; drafts, reviews, fixers f1-f7, re-reviews rr1-rr5 (section "Step 3 results"); readback 0, DRC 2 (U1.5-U1.2 GND join, H5 edge) |
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
-| 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); 6c batch 3 B.Cu next |
+| 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
 | 7. Silkscreen and mask | |
 | 8. DRC to zero, the user's KiCad review | teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares") |
 | 9. Gerbers and drill files | |
@@ -764,7 +827,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: the review fixes applied (fixer agents), the build checked, committed (before step 4) -- **reached 2026-11-27** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3), batch 2 (F.Cu) and batch 3 (B.Cu) reached 2026-11-27** |
-| C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27**, **In2 + In3 reached 2026-11-27**, **F.Cu reached 2026-11-27** |
+| C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27**, **In2 + In3 reached 2026-11-27**, **F.Cu reached 2026-11-27**, **B.Cu reached 2026-11-28** |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
 | C7 | Step 9 done: fab files (before board B) |
@@ -773,19 +836,15 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-28): checkpoint C4 reached for step 6c batch 2; teardrops done since (the F.Cu pours drafted in
-two halves, reviewed, fixed, re-reviewed; In2 / In3, 6a + 6b before)** (sections "Step 6 method", "Step 6a results",
-"Step 6b results", "Step 6c batch 1 results", "Step 6c batch 2 results"). Next: **6c batch 3, the B.Cu pours** in two
-or three areas (one drafter each, split by pour ownership as on F.Cu; then one independent reviewer each on a combined
-build, fixers, re-reviews; briefs as for F.Cu (scratchpad `C_zf_common.md`): DRAFTING.md "Drafting zones", rules.yaml
-(B.Cu 7.3 lands / 7.1 tracks / 7.5 vias, H4 / H5 9.0, pad reliefs 8.95 / 6.8, via reliefs 9.6 / 6.9, `min_width` 2.5
-with N4 2.70), the outer survey's B.Cu parts (pull-back top 26.07 raw, bottom bow 19.9 -> 18.7, left 17.6, right 18.1
-and eastg47's 30.0; own corner arcs; eastg01's 45-degree east end; VINB; L5BAR; the bars x ~467.6 / ~392), the pours /
-joins / necks listed in "Step 5 batch 3 results" "For step 6"), then checkpoint C4 again. The shared build `out/C` is
-current (rebuilt 2026-11-28 with the F.Cu pours and the teardrops; KiCad closed). Notes for later: TP6 silk text and
-U3's body outline (step 7); H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances
+**Resume here (2026-11-28): checkpoint C4 reached for step 6c batch 3: step 6 done** (rules, planes, the In2 / In3,
+F.Cu and B.Cu pours, each drafted, reviewed, fixed, re-reviewed: sections "Step 6 method" to "Step 6c batch 3
+results"; teardrops done too). Next: **step 7, silkscreen and mask** -- the method first, discussed with the user (A's
+/ D's step 7 as the hypothesis; research by agents), then drafters / reviewers as before; then checkpoint C5. The
+shared build `out/C` is current (rebuilt 2026-11-28 with the B.Cu pours; KiCad closed). Notes for later: TP6 silk text
+and U3's body outline (step 7); H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances
 (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's
-chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (F.Cu N1-N3 ~2), VCE030's
-In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8). Teardrops are done (2026-11-28:
-section "Teardrops fitted to C's own flares"; the B.Cu pours keep their clearance round ZFL01, TH2's B.Cu fillet zone,
-and look again at L8.2's one-sided flare). Also offered: a review page for C (compare_html, comments) at a checkpoint.
+chamfered corner (BUCK_SW; ZBE03 already follows the chamfer), the B.Cu band under C1.1 (photo gap 4.0-4.9), C20.1's
+land size, VCW031's In3 pad bulge, the necks' widening (F.Cu N1-N3 ~2), VCE030's In4 spoke neck 2.0, VE012 / VE013's
+small In1 pads (annular / via diameter) (step 8). Teardrops are done (2026-11-28: section "Teardrops fitted to C's own
+flares"; L8.2's turned off with the B.Cu pours). Also offered: a review page for C (compare_html, comments) at a
+checkpoint.
