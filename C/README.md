@@ -688,6 +688,56 @@ them.
   the letters fix (letters box 137 / 330 -> 146 / 178), east box 437 / 1294 (the known differences, teardrop flares,
   stains).
 
+### Teardrops fitted to C's own flares (2026-11-28; a step-8 item done early)
+
+The user (2026-11-28): "configure teardrops (we have them for other pcbs)": a step-8 item done early, as A's step 9 /
+D's 8d (teardrops fitted to C's own flares). Drafter `tdc`, reviewer `rtdc`, fixers `ftd1` / `ftd2`, re-reviewer
+`rrtd`; all Opus (`C/reviews/teardrops_*`; drafter ~420k tokens, reviewer ~330k, fixers ~290k / ~330k, re-reviewer
+~190k).
+
+- **Tool change** (commit 730b3ef): per-pad / per-via teardrop classes, `C/decisions/teardrops/*.yaml` `{id, at
+  (REF.NUM or via id), teardrop: <class> | false, note}` (top README "Decision file fields"): KiCad keeps teardrop
+  settings per pad / via, so a land with a 9-mil track gets its own flare while its land type keeps the thin-track
+  class. Tested on C and the self-test (readback 0).
+- **Classes** (`board.yaml teardrops:`, all curved, `prefer_zone: false`): via length ratio 0.5 / width ratio 0.8
+  (13.0 wide at the ring, 8.1 long; R vias 14.8 x 9.25); round (U2's balls, TP pads, J1) caps 5 long x 11.5 wide; rect
+  (U1, U3, U6, X1, J2, L2 / L5, L3, R2) caps 4.5 x 8.5. Footprint classes: the 0402 types and U5 (WSON8) width 0.85,
+  length 4; L1 / L4 / L8 (0603 / 0805) 7 x 22; U4 (WSON6) curved width 0.8, length 4; R3 (RARRAY4_P0.4_BE) width 1.5,
+  cap 11.5, length 4.5; TH1 / TH2 0.4 / 0.9 (TH2's type `prefer_zone: true`). Per-pad / per-via
+  (`teardrops/lands.yaml` TDL001-TDL049, `th.yaml` TDT01, `vias.yaml` TDV01): every 0402 land joined by a 9-mil track
+  length 10, width ratio 1.0 (the whole land); U5.1-U5.4 1.6 x 10; U2.J6 / G8 / E4 / F10 / F4 / E5 15 x 7; TP7.1 19 x
+  12; J1.7 19 x 8; U4.4 / U4.5 width ratio 2.0, length 9; U4.1 1.7 x 6; U4.3 the old straight class; C2.2 length 5;
+  R3.1 the rect class; VE028 off (no flare on the photo).
+- **Measured**: 528 junctions on F.Cu / B.Cu / In2 / In3 (236 at vias, 85 at U2's balls, 207 at lands), width cuts
+  every 0.5 mil from the land / ring edge, design = raw + offset. C's flares: thin tracks into vias 7.7 / 7.0 / 6.5 /
+  5.4 / 4.5 / 3.8 at 0 / 0.5 / 1 / 2 / 3 / 4 mil (the same on all four layers); balls 6.3 / 5.6 / 4.9 / 4.0 / 3.5 /
+  3.0; 0402 lands with 9-mil tracks 14.8 / 13.7 / 11.8 / 10.9 / 10.4 at 0.5-4 (the flare ~6-7 long). Fit rms 2.07
+  (none) / 3.43 (KiCad's defaults: vias 2-2.5 too wide, 0402 lands +8) -> 0.92 (the drafter's classes), then the
+  fixers' per-pad classes at the wide links (0402 mean within ~0.3; U4.4 rms 3.8 -> 0.6; R3 1.2 -> 0.4).
+- **TH2.1 (SHUTTER_A)**: one teardrop setting per pad serves In2 and B.Cu: the TH class makes the photo's large SW
+  flare on In2 (rms 0.61); on B.Cu the photo has only a fillet on the upper side, drawn as zone **`zones/flares.yaml`
+  ZFL01** (B.Cu, SHUTTER_A, priority 20, 18 measured points) and the B.Cu teardrop suppressed by `prefer_zone: true`
+  on TH2's land type (KiCad decides it per track layer). An In2 flare zone instead was cut back by the rule
+  `pour_TH_In2` (hole clearance 17 applies to same-net zones too). **The B.Cu pours must keep their clearance round
+  ZFL01.**
+- **Own track widths** (review W5: teardrops of the thin class cannot make the photo's waist on a link this short):
+  VE011-L3.8 (TBE013) 5.6, VCE023-R3.3 (TBE024) 5.8, C19.1-VCE033 (TBD030) 5.5, C22.2-VCW016 (TFC014) 4.0 (chosen by
+  the fit over the link: both ends' teardrops overlap on it).
+- **Reviews**: rtdc 6 wrong (W1 9-mil tracks into 0402 / U5 lands, W2 U4.4 / U4.5, W3 U4.2, W4 TH2's B.Cu flare over
+  laminate (130 mil^2), W5 four short links, W6 R3's chain) + 8 minor -> ftd1 (W1, W2, W3, D2 the round pads with
+  9-mil tracks) / ftd2 (W4, W5, W6, D8 VE028) -> rrtd: 0 wrong, 3 doubtful (zoom-level, accepted).
+- **Known differences, accepted**: U2's thin dogbone waists ~1 narrower (a notch where the two teardrops meet); U5's
+  thin lands slightly short (2 samples); L8.2's 45-degree 9-mil junction: KiCad's symmetric flare lies over the gap to
+  VE019's pour on one side (look again with the B.Cu pours); J1 / J2 thin flares ~1-2 wider at 0.5-1; C19.2-VCE034 /
+  C27.1-VCE001 waists ~0.8 wider; TP7.1's lower flank ~1.5 over laminate (10 mil^2, the photo's flare leans up); no
+  flare at L3.8's end of its link (8 mil^2); R19.2 / U5.1 0.6-1.4 narrow; KiCad limits (no one-sided fillet at an
+  off-centre track end: X1.3, VE034 / VE038 on F.Cu; U3's 3.9-wide lands get none; a land's square corner under a
+  flank). VE016 on In3: the photo's copper round sits ~1.3 west of the via (registration, not a teardrop).
+- **Build** (shared `out/C`, 2026-11-28, KiCad closed): 552 teardrop fill pieces; readback 0; DRC 63 + 4 unconnected
+  (unchanged: no item involves a teardrop); trackcheck F.Cu 48, In2 13, In3 14, B.Cu 112 joined / 5 open (its pours),
+  no EXTRA JOIN; zonecheck MISSING per layer down by ~250-300 mil^2 (F.Cu 437 -> ~400, In2 1231 -> 940, In3 1762 ->
+  1516; B.Cu 75 -> 37 blobs).
+
 ## Status
 
 | Step | State |
@@ -699,7 +749,7 @@ them.
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | in progress: method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); 6c batch 3 B.Cu next |
 | 7. Silkscreen and mask | |
-| 8. DRC to zero, the user's KiCad review | |
+| 8. DRC to zero, the user's KiCad review | teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares") |
 | 9. Gerbers and drill files | |
 
 ## Compaction checkpoints (board C; the user's rule from the top README, asked again 2026-11-27)
@@ -723,19 +773,19 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-27): checkpoint C4 reached for step 6c batch 2 (the F.Cu pours drafted in two halves, reviewed,
-fixed, re-reviewed; In2 / In3, 6a + 6b before)** (sections "Step 6 method", "Step 6a results", "Step 6b results",
-"Step 6c batch 1 results", "Step 6c batch 2 results"). Next: **6c batch 3, the B.Cu pours** in two or three areas (one
-drafter each, split by pour ownership as on F.Cu; then one independent reviewer each on a combined build, fixers,
-re-reviews; briefs as for F.Cu (scratchpad `C_zf_common.md`): DRAFTING.md "Drafting zones", rules.yaml (B.Cu 7.3 lands
-/ 7.1 tracks / 7.5 vias, H4 / H5 9.0, pad reliefs 8.95 / 6.8, via reliefs 9.6 / 6.9, `min_width` 2.5 with N4 2.70),
-the outer survey's B.Cu parts (pull-back top 26.07 raw, bottom bow 19.9 -> 18.7, left 17.6, right 18.1 and eastg47's
-30.0; own corner arcs; eastg01's 45-degree east end; VINB; L5BAR; the bars x ~467.6 / ~392), the pours / joins / necks
-listed in "Step 5 batch 3 results" "For step 6"), then checkpoint C4 again. The shared build `out/C` is current up to
-In1-In4 (rebuild it with the F.Cu pours when KiCad is closed). Notes for later: TP6 silk text and U3's body outline
-(step 7); H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair
-4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered
-corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (F.Cu N1-N3 ~2), VCE030's In4 spoke
-neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter), teardrops fitted to C's own flares (TH2.1's In2
-flare into trace A, the BUCK_MODE copper round VE016 on In3, the F.Cu trace flares) (step 8). Also offered: a review
-page for C (compare_html, comments) at a checkpoint.
+**Resume here (2026-11-28): checkpoint C4 reached for step 6c batch 2; teardrops done since (the F.Cu pours drafted in
+two halves, reviewed, fixed, re-reviewed; In2 / In3, 6a + 6b before)** (sections "Step 6 method", "Step 6a results",
+"Step 6b results", "Step 6c batch 1 results", "Step 6c batch 2 results"). Next: **6c batch 3, the B.Cu pours** in two
+or three areas (one drafter each, split by pour ownership as on F.Cu; then one independent reviewer each on a combined
+build, fixers, re-reviews; briefs as for F.Cu (scratchpad `C_zf_common.md`): DRAFTING.md "Drafting zones", rules.yaml
+(B.Cu 7.3 lands / 7.1 tracks / 7.5 vias, H4 / H5 9.0, pad reliefs 8.95 / 6.8, via reliefs 9.6 / 6.9, `min_width` 2.5
+with N4 2.70), the outer survey's B.Cu parts (pull-back top 26.07 raw, bottom bow 19.9 -> 18.7, left 17.6, right 18.1
+and eastg47's 30.0; own corner arcs; eastg01's 45-degree east end; VINB; L5BAR; the bars x ~467.6 / ~392), the pours /
+joins / necks listed in "Step 5 batch 3 results" "For step 6"), then checkpoint C4 again. The shared build `out/C` is
+current (rebuilt 2026-11-28 with the F.Cu pours and the teardrops; KiCad closed). Notes for later: TP6 silk text and
+U3's body outline (step 7); H5's edge clearance and the final board edge clearance (now 3.5), the tight clearances
+(F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's
+chamfered corner (BUCK_SW), C20.1's land size, VCW031's In3 pad bulge, the necks' widening (F.Cu N1-N3 ~2), VCE030's
+In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8). Teardrops are done (2026-11-28:
+section "Teardrops fitted to C's own flares"; the B.Cu pours keep their clearance round ZFL01, TH2's B.Cu fillet zone,
+and look again at L8.2's one-sided flare). Also offered: a review page for C (compare_html, comments) at a checkpoint.
