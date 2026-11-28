@@ -1,0 +1,4 @@
+# Board C step 8, per-pad teardrop classes of the fixer ftd2 (2026-11-28; review C/reviews/teardrops_review1.md W6):
+# {id, at, teardrop, note} (README "Decision file fields" teardrops.yaml). A class here is complete (KiCad's defaults
+# fill what it leaves out).
+- {id: TDT01, at: R3.1, teardrop: {length_ratio: 1.0, width_ratio: 1.0, max_length: 4.5, max_width: 8.5, curved: true, prefer_zone: false}, note: "R3.1 keeps the board's rect class (its values here) while R3's land type gets its own wider class (footprints/RARRAY4_P0.4_BE.yaml, W6): TBE008 enters R3.1's bottom long side, and its photo flare is smaller than the chain R3.5-R3.8's (photo edge -0.14, design 5.6 / 4.6 / 4.3 / 3.9 / 3.0 at 0.5 / 1 / 2 / 3 / 4 from the photo land edge; rtdc's tdw.py). Rect class drawn 5.5 / 4.7 / 3.8 / 3.3 / 3.05 (fits); the R3 class would draw 7.4 / 6.1 / 4.6 / 3.6 / 3.1 (+1.8 / +1.5 at 0.5 / 1)"}
