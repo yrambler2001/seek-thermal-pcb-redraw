@@ -893,6 +893,52 @@ decided the classes below (2026-11-29).
 - **Four drafters next, in parallel** (own files, private builds): `d7tm` top mask, `d7ts` top silk + F.Fab, `d7bm`
   bottom mask, `d7bs` bottom silk.
 
+### Step 7b / 7c results: drafting, reviews, fixes (2026-11-29, checkpoint C5)
+
+Four drafters in parallel (`d7tm` top mask, `d7ts` top silk + F.Fab, `d7bm` bottom mask, `d7bs` bottom silk; own
+files, private builds; `C/reviews/step7b_*`), the combined build `r7x`, four reviewers (`r7tm` / `r7ts` / `r7bm` /
+`r7bs`, `step7c_*_review_*`), five fixers in parallel (`f7ts`; `f7b1` / `f7b2` / `f7b3` on one labels file, one entry
+per Edit; `f7bm`), the combined build `rr7x`, three re-reviewers (`rr7a` / `rr7b` / `rr7m`: all spots ok); all Opus
+(drafters ~300-400k tokens, reviewers ~265-400k, fixers ~200-245k, re-reviewers ~150-170k).
+
+- **Top mask** (`graphics/mask_top.yaml`): GMT01 **U3's window** (one 25-point opening over the pour, the 23-land row
+  and H4 / H5's round openings; measured diagonals 41 / 105 degrees, the lower-left lobe an arc r 97.10, the bottom
+  right ~30 degrees then a step), GMT02 **U1's window** (a rectangle over its five lands); J2's tabs `mask_pads` 2.3
+  (`parts/top.yaml`). Review r7tm: no error; U1's left side (1-2.5 in over ~14 mil under a bending trace) and J2's
+  tabs (~0.5-1 wider in x) accepted.
+- **The board ends** (the user, 2026-11-29, after crops): the mask stops ~5 / 6 mil short of the left / right ends on
+  both sides (bare laminate; the long edges have mask to the edge): **not drawn**, read as the original fab's routing
+  clearance; **step 9's fab notes mention it**.
+- **Top silk** (`labels/top.yaml` 27 entries: 17 printed, TH1 / TH2 / FID1-3 / H1-H5 hidden; class gray 200 on F.Mask:
+  printed cap ink 16.03 -> h + thick 15.53, thick at KiCad's cap ~2.9-3.0, w per text; `graphics/silk_top.yaml` the
+  board text "PN 714" / "Rev D" / "17 Apr 2017" (left-aligned, h + thick 17.87) and the circle round VCW009 (r 19.675,
+  w 3.95); pin-1 marks: U5 / J2 dots, U1 an L of two w 4.4 lines (its printed blob runs into the U)). **F.Fab**
+  (`graphics/fab_top.yaml`): the UL logo (traced), "JK1", the triangle, "94V-0", "3321". Review r7ts: 5 wrong (U1's
+  label 2.4 left, U1's mark missing, U5 3.2 right, J2 condensed / short, C14 short / low: several drafter edges were
+  copper-edge reflections) -> f7ts -> rr7a ok.
+- **Bottom mask** (`graphics/mask_bottom.yaml` GMB01-GMB16): windows X1 (+ two necks along the traces to C20.2 /
+  C21.1), L3 (tabs, uneven top), U4, U6 x 2 (with a mask tongue between U6.7 / U6.8), L5 x 2, L2 x 2, R2 (web stubs
+  cut out, the left ones across the +2V8 bar), R3 (webs cut out); the webs C5.2 | C16.1 and C17.2 | C4.1 (4.5-4.9
+  wide) as four shaped openings GMB12-GMB15; J1.1's octagon GMB16; U2.A1 `mask_pads` 3.78 (d 22.3); classes changed by
+  the review: **L2 / L5 0** (their windows give the openings), **J1 3.0** (was 1.9: re-measured against the 0402
+  calibration). Review r7bm: 7 wrong (U4's window top ~2 high: the drafter took the pour edge, R2's webs short, U6's
+  tongue, L2 / L5 openings outside the windows, the thin webs, J1.1, J1's class) -> f7bm -> rr7m ok.
+- **Bottom silk** (`labels/bottom.yaml` 53 entries: 49 printed, TP9 / FID4-6 hidden; class blue channel 160 on B.Mask:
+  printed cap ink 16.6 -> h + thick 16.1; all rot 0, mirrored; `graphics/silk_bottom.yaml` TP6's label); marks: U2's
+  body outline (354.65 x 353.99, w 5) with the heavier A1 corner (two w 9.8 lines), dots X1 / U6 / U4 / J1. Review
+  r7bs: 15 wrong (**L5 / L2 read horizontally**: the intact pcb2 back photo; ~17 texts 1.3-4.3 off or ~3 long: worn
+  ink, via cut-backs, trace shine) -> f7b1 / f7b2 / f7b3 in parallel -> rr7a / rr7b ok.
+- **Known differences, accepted** (zoom-level): KiCad's stroke font (the original's bolder strokes beyond KiCad's 25 %
+  cap, its 1 without a base serif, a wider U / C), sub-mil offsets (R4's row ~0.6, TP1 ~0.6, L27 0.7 short, C5.2 /
+  C17.2's untouched sides 0.5-1), window corners drawn square (r 1-2 on the photo), the U3 window's slightly rounded
+  top-right, X1's window top 0.6-1.0, the VCW009 circle's line 3.95 (ink ~4.4-5.2), the original's silk clipped round
+  openings and tented vias (step 9: KiCad's "subtract mask from silk" plot option).
+- **Build** (shared `out/C`, rebuilt 2026-11-29, KiCad closed): readback 0; DRC 406, 0 unconnected = the known 63 +
+  199 `solder_mask_bridge` (the original's shared windows join lands / traces of different nets: 11 windows; KiCad
+  caps the count) + 70 `text_height` / 68 `text_thickness` (KiCad's default minimums: step 8 sets C's) + 5
+  `silk_overlap` (merged on the print: U2's outline / label, U6 / U4 / U1 marks) + 1 `silk_over_copper` (U3's label
+  into U3's window, clipped by the fab).
+
 ## Status
 
 | Step | State |
@@ -903,7 +949,7 @@ decided the classes below (2026-11-29).
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
-| 7. Silkscreen and mask | in progress: method (2026-11-29, "Step 7 method"); **7a done** (registration, surveys, classes: "Step 7a results"); **7b drafted** (2026-11-29: d7tm / d7ts / d7bm / d7bs, `C/reviews/step7b_*`; combined build `r7x`: readback 0, DRC 405 = the known 63 + 199 window mask bridges + 138 text size + 4 silk overlap + 1 silk over copper); 7c reviews r7tm / r7ts / r7bm / r7bs running |
+| 7. Silkscreen and mask | **done** (2026-11-29, checkpoint C5): method ("Step 7 method"), 7a registration + surveys + classes ("Step 7a results"), 7b four drafters, 7c reviews / fixers / re-reviews ("Step 7b / 7c results"); N27WP refitted as traced copper; readback 0, DRC 406 (63 known + window mask bridges + silk text minimums + merged-print overlaps: step 8) |
 | 8. DRC to zero, the user's KiCad review | teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares") |
 | 9. Gerbers and drill files | |
 
@@ -920,7 +966,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-11-27** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed -- **batch 1 (In2 + In3), batch 2 (F.Cu) and batch 3 (B.Cu) reached 2026-11-27** |
 | C4 | Step 6: after 6a + 6b (rules, planes) and after each pour batch (In2 + In3, F.Cu, B.Cu) -- **6a + 6b reached 2026-11-27**, **In2 + In3 reached 2026-11-27**, **F.Cu reached 2026-11-27**, **B.Cu reached 2026-11-28** |
-| C5 | Step 7 done: silkscreen and mask |
+| C5 | Step 7 done: silkscreen and mask -- **reached 2026-11-29** |
 | C6 | Step 8: DRC at zero, before the user's KiCad review |
 | C7 | Step 9 done: fab files (before board B) |
 
@@ -928,16 +974,17 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-29): step 7 (silkscreen and mask) in progress** -- 7a done ("Step 7a results"), N27WP refitted
-(traced polygons), 7b drafted by d7tm / d7ts / d7bm / d7bs (`C/reviews/step7b_*`, combined private build `--work
-r7x`); the reviewers r7tm / r7ts / r7bm / r7bs check `r7x` (reports `C/reviews/step7c_*`); next: route their findings
-to fixers (~5 each), re-review, ask the user (with crops) about the board ends' mask stop and L5 / L2's reading
-direction if still open, then rebuild the shared `out/C` (KiCad closed) and checkpoint C5. Step-8 research done
-(`C/reviews/step8_research_q8c.md` / `_q8l.md`). Notes for later: TP6 silk text and U3's body outline (step 7); H5's
-edge clearance and the final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 /
-4 4.2-4.6, the B.Cu USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner (BUCK_SW; ZBE03
-already follows the chamfer), the B.Cu band under C1.1 (photo gap 4.0-4.9), C20.1's land size, VCW031's In3 pad bulge,
-the necks' widening (F.Cu N1-N3 ~2), VCE030's In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via
-diameter) (step 8). Teardrops are done (2026-11-28: section "Teardrops fitted to C's own flares"; L8.2's turned off
-with the B.Cu pours). Also offered: a review page for C (compare_html, comments) at a checkpoint. Step 8 also: the 199
-window mask bridges (exclude / relax), the silk text minimums, the N27WP W's hairline.
+**Resume here (2026-11-29): checkpoint C5 reached: step 7 done** (silkscreen and mask: sections "Step 7 method" to
+"Step 7b / 7c results"; N27WP refitted). Next: **step 8, DRC to zero and the user's KiCad review** -- the method
+first, discussed with the user, with the step-8 research already done (`C/reviews/step8_research_q8c.md`: the
+original's tight gaps ~4.5 mil, 52 of the 55 clearances faithful, rule options 3.5-5.0, the edge options;
+`step8_research_q8l.md`: the necks, U4.7's chamfer, C20.1, H5, VE012 / VE013, Z304 / Z305, VCW023, C1.1's band) and
+crops; then drafters / reviewers as before; then checkpoint C6. The shared build `out/C` is current (rebuilt
+2026-11-29; KiCad closed). Notes for later: TP6 silk text and U3's body outline (step 7); H5's edge clearance and the
+final board edge clearance (now 3.5), the tight clearances (F.Cu USB pair 4.4-5.2, CAM_DATA3 / 4 4.2-4.6, the B.Cu
+USB0 pair 4.3-5.1, via P2_2 vs U5.6, via VIN vs C23.2), U4.7's chamfered corner (BUCK_SW; ZBE03 already follows the
+chamfer), the B.Cu band under C1.1 (photo gap 4.0-4.9), C20.1's land size, VCW031's In3 pad bulge, the necks' widening
+(F.Cu N1-N3 ~2), VCE030's In4 spoke neck 2.0, VE012 / VE013's small In1 pads (annular / via diameter) (step 8).
+Teardrops are done (2026-11-28: section "Teardrops fitted to C's own flares"; L8.2's turned off with the B.Cu pours).
+Also offered: a review page for C (compare_html, comments) at a checkpoint. Step 8 also: the 199 window mask bridges
+(exclude / relax), the silk text minimums, the N27WP W's hairline.

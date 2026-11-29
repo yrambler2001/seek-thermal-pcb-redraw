@@ -1072,7 +1072,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-6 done by 2026-11-28: zones (rules, planes, all pours) and teardrops; step 7, silkscreen and mask, next).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-7 done by 2026-11-29: zones, teardrops, silkscreen and mask; step 8, DRC to zero, next).
 
 | Step | State |
 |---|---|
