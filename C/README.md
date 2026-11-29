@@ -978,6 +978,28 @@ board edge) and `step8_research_q8l.md` (necks, lands, via pads, the other items
   own files with private builds: lands `la8c`, via reliefs `sr8c`, 3D models `m3c`; then independent reviewers, fixers
   and re-reviews as in step 7; DRC 0 / 0; the user's review in KiCad; checkpoint C6.
 
+### Step 8a results: rules and exceptions (orchestrator, 2026-11-29)
+
+- **Rules** (`board.yaml rules`, from the drawn minimums by DRC tests on copies of the shared build): clearance **0.1
+  mm** (net class too; the user); `edge_clearance` **3.75** (the user: B.Cu's pour at the chipped cut 3.76);
+  `hole_to_hole` **13.5** (closest drills 13.85); `hole_clearance` **7.5** (smallest 7.67: In2 VIN track vs the
+  BUCK_MODE via); silk text **12.5 / 2.4** (the smallest printed text 12.53 tall, the thinnest stroke 2.445: C21; fab
+  note for step 9: strokes 2.4-4.4 mil as drawn). Via sizes stay KiCad's 16 / annular 4 (every via 16.25 / R 18.5).
+- **Exceptions** (`rules/step8.yaml`, each tested to remove only its own items): `edge_H5` (min 2.35: H5's land 2.4
+  from the drawn cut), `via_VE012_VE013_dia` / `_ring` (In1 only, the two vias picked by their positions: pads 11.8 /
+  10.95, annulus 1.875 / 1.45), `silk_own_marks` (U1 / U2 / U4 / U6: designators printed into their own marks),
+  `silk_U3_window` (U3's designator clipped by its window); `exclusions.yaml` EXC01 / EXC02 (Z304 / Z305, the no-net
+  In3 copper), EXC03 (VCW023, joined on B.Cu only).
+- **The 199 mask bridges** (the original's shared windows join lands / traces of different nets): a `bridged_mask`
+  custom rule clears the tracks and lands but KiCad 10 does not apply it to zones and teardrops (tested). **Tool:**
+  `board.yaml mask_windows_allow_bridges` builds the mask graphics (GMT01-02, GMB01-16) into one board-only footprint
+  `MW1` (hidden reference, not in BOM / position files) with KiCad's "allow bridged solder mask" attribute: exactly
+  these windows are skipped, every land opening stays checked; the readback reports the shapes as board graphics
+  (readback 0). Also new: `relief_round` (the via reliefs' round ends, for drafter `sr8c`); relief keep-outs spare
+  another via's ring only where a pad zone restores it (board D unchanged: DRC 0 / 0).
+- **Result** (private build `o8a`, with the lands drafter's first change, U4.7's chamfer): readback 0; **DRC 0
+  violations, 0 unconnected**, 3 excluded as decided.
+
 ## Status
 
 | Step | State |
