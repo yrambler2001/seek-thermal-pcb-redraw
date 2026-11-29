@@ -1072,7 +1072,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-7 done by 2026-11-29: zones, teardrops, silkscreen and mask; step 8, DRC to zero, next).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-8 drawn by 2026-11-29: DRC 0 / 0 with smooth via reliefs and square pad pockets; the user's review in KiCad next, then step 9).
 
 | Step | State |
 |---|---|
