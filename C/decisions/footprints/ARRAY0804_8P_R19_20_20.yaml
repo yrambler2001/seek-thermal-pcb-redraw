@@ -1,6 +1,6 @@
 name: ARRAY0804_8P_R19_20_20
 type: smd
-mask: 3.3   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): L2 / L5 lands x 3.3 (one window per column: graphics/mask_bottom.yaml)
+mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): L2 / L5 lands x 3.3 (one window per column: graphics/mask_bottom.yaml). FIXER f7bm (2026-11-29, review r7bm W4): 3.3 -> 0 as for the other parts whose lands all lie in windows (U6 / L3 / U4 / X1): the 3.3 openings of L2.4 / L2.5 stuck 1.5-1.9 above the windows' tops into mask (B.Mask --ch s --thr 115 tops at x 440 / 450 / 480 / 490: 214.09 / 213.82 / 213.70 / 213.60 photo, drawn GMB08 / GMB09 213.95 / 213.67; the 3.3 openings reached 212.10); with 0 every land lies inside its window (GMB08 / GMB09 margins 1.5-4.0 round the lands), so the windows alone give the openings, as the photo shows (no webs between the lands).
 note: >-
   Board C bottom, L2 ONLY (FIXER f3, 2026-11-27): split from drafter p3w's ARRAY0804_8P_BW (shared by L2 / L5, even
   0.5 mm rows), because the two parts' lands sit on different whole-mil patterns (the user's whole-mil choice;
