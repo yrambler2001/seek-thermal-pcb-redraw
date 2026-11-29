@@ -1,4 +1,4 @@
-"""items.py BOARD X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L] [--work NAME]
+"""items.py BOARD X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint,label] [--layer L] [--work NAME]
 List what the generated KiCad board contains inside a box (board units), from work/<B>/readback.json.
 Shows geometry and nets only -- never the decision notes -- so reviewers can use it without seeing the
 drafter's reasoning.
@@ -59,6 +59,15 @@ def main():
             if inside(it["outline"]):
                 print(f"zone  {it['id']} {it['layer']} net {it['net'] or '-'} outline "
                       + " ".join(f"({x:.2f},{y:.2f})" for x, y in it["outline"]))
+        elif k == "label":
+            # a part's designator (its reference text): the drawn ink box from the glyph polygons
+            if inside([it["at"]]):
+                xs = [q[0] for poly in it.get("polys") or [] for q in poly]
+                ys = [q[1] for poly in it.get("polys") or [] for q in poly]
+                box = (f" ink x {min(xs):.2f}..{max(xs):.2f} y {min(ys):.2f}..{max(ys):.2f}" if xs else " (no ink)")
+                print(f"label {it['ref']:6s} {it['layer']} at ({it['at'][0]:.3f}, {it['at'][1]:.3f}) rot {it['rot']:g} "
+                      f"size [{it['size'][0]:.2f}, {it['size'][1]:.2f}] thick {it['thick']:.2f}"
+                      f"{' mirrored' if it.get('mirror') else ''}{'' if it.get('visible', True) else ' HIDDEN'}{box}")
         elif k in ("edge", "graphic", "court"):
             if inside(it["poly"]):
                 pts = it["poly"]
