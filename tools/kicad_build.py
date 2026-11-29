@@ -461,15 +461,17 @@ PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z
              for ln in z["layers"]}
 
 
-def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0):
+def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0, square=False):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
     - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers) and restored by
     a pad zone (PZ.._<via id>, board D): a keep-out (which stops every zone's fill) must not cut that ring, as it never
     cut a via's pad. rnd > 0 (board C step 8, `relief_round` / a join's `round`): every corner of each gap piece rounded
     with that radius (a morphological opening: the gap pieces get round ends instead of KiCad's sharp sector corners;
-    at most 0.48 x the gap, so a piece never vanishes)."""
+    at most 0.48 x the gap, so a piece never vanishes). square (board C step 8, pads: board.yaml relief_pads.corners
+    square): the shape is grown with square corners (KiCad's own pad relief, and the default here, grow it with round
+    corners r = gap; the original's pad pockets are nearly square, their corners then rounded by `rnd`)."""
     ring = shape.CloneDropTriangulation()
-    ring.Inflate(gap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+    ring.Inflate(gap, p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS if square else p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
     inner = shape.CloneDropTriangulation()
     if overlap:
         inner.Deflate(overlap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land
@@ -531,8 +533,12 @@ for j in plan.get("joins", []):
                     shp = p.SHAPE_POLY_SET()
                     pd.TransformShapeToPolygon(shp, layer_id(ln), 0, MAXERR, p.ERROR_INSIDE)
                     c = pd.GetPosition()
+                    rp = B.get("relief_pads") or {}  # board.yaml relief_pads: {corners: square, round: {LAYER: r}}
+                    rnd = j.get("round")
+                    if rnd is None:
+                        rnd = (rp.get("round") or {}).get(ln)
                     relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")),
-                           rnd=nm(j["round"]) if j.get("round") else 0)
+                           rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square")
     else:
         if j["join"] == "solid":
             continue

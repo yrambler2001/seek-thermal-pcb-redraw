@@ -120,6 +120,11 @@ def main():
                       # via reliefs (joins): every corner of each gap piece rounded with this radius, per copper layer
                       # (board C step 8: the original's round-ended gaps); a join's own `round` overrides it
                       "relief_round": {ln: mm(r) for ln, r in (BD.get("relief_round") or {}).items() if r},
+                      # pad reliefs drawn by the tool (joins `spokes` on pads): {corners: square|round, round: {LAYER:
+                      # r}} (board C step 8: the original's pad pockets are nearly square with round ends)
+                      "relief_pads": {"corners": (BD.get("relief_pads") or {}).get("corners", "round"),
+                                      "round": {ln: mm(r) for ln, r in
+                                                ((BD.get("relief_pads") or {}).get("round") or {}).items() if r}},
                       # the board's mask graphics in one footprint allowing bridged mask (board C step 8: the
                       # original's shared windows join lands / traces of different nets)
                       "mask_windows_allow_bridges": bool(BD.get("mask_windows_allow_bridges"))},
