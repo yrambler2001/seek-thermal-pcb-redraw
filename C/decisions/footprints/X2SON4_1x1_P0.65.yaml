@@ -1,5 +1,6 @@
 name: X2SON4_1x1_P0.65
 type: smd
+mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): U1: all lands inside one rectangular window (graphics/mask_top.yaml)
 note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). U1 LP5907SNX-2.8 (TI DQN0004A X2SON-4, 1 x 1 mm, 0.65 mm pitch,
   thermal pad 5). Defined in TI's land-pattern view (datasheet p.50: pin 1 top-left, 2 bottom-left, 3 bottom-right,

@@ -1,5 +1,6 @@
 name: ARRAY0804_8P_R20_19_20
 type: smd
+mask: 3.3   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): L2 / L5 lands x 3.3 (one window per column: graphics/mask_bottom.yaml)
 note: >-
   Board C bottom, L5 ONLY (FIXER f3, 2026-11-27): split from drafter p3w's ARRAY0804_8P_BW (shared by L2 / L5, even
   0.5 mm rows), because the two parts' lands sit on different whole-mil patterns (the user's whole-mil choice;

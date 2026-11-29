@@ -1,5 +1,6 @@
 name: SENSOR_23P_P0.24
 type: smd
+mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): U3: every land inside U3's large window (graphics/mask_top.yaml)
 note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). U3, the image sensor (no datasheet; the user's pin list in parts
   C.txt, numbered 1..23 from the top to the bottom of the land row in top view). Measured fresh on F.Cu: the photo

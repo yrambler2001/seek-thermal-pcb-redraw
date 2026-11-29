@@ -1,5 +1,6 @@
 name: WSON8_6x5_P1.27
 type: smd
+mask: 3.6   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): U5 x 3.76 / y 3.40 (corners strongly rounded: top mask drafter)
 teardrops: {length_ratio: 1.0, width_ratio: 0.85, max_length: 4, curved: true, prefer_zone: false, note: "step 8 teardrops (drafter tdc): U5 as the 0402 class (0.85 x the 16.1 land = 13.7 wide, 4 long, curved). Photo, U5.5-U5.8 (3) 8.2 / 6.6 / 5.1 / 4.2 at s 0.5 / 1 / 2 / 3 (larger than the rect class's 6.1 / 5.1 / 4.0, rms 1.01); drawn 9.1 / 7.1 / 4.7 / 3.6, rms 0.63. The wide links U5.1 / U5.2 to their vias (photo 15.1 / 14.1 / 12.9 at s 0.5 / 1 / 2, all flare) drawn 10.2 / 9.4 / 9.4, rms 3.1-3.4 (known: wider than any teardrop sized for the thin ones)"}
 note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). U5 W25Q32JVZPIQ (Winbond WSON-8 6 x 5 mm, package code ZP).

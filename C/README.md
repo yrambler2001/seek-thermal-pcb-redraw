@@ -829,6 +829,61 @@ window; the bottom's shared windows at X1 and the 8-land part) and chose (dialog
   notes photos help read worn text. The main top mask photo (5Top3, U3 removed, or 1Top / 3Top2) is picked by the top
   survey.
 
+### Step 7a results: mask registration, surveys, classes (2026-11-29)
+
+Registration `rgm` (`C/reviews/step7a_mask_registration_rgm.md`) and the surveys `smt` / `smb` (`step7a_survey_top.md`
+/ `_bottom.md`) ran in parallel (Opus; ~310k / ~395k / ~350k tokens); the orchestrator applied the registration and
+decided the classes below (2026-11-29).
+
+- **Mask-photo registration** (`frame.yaml layers:` F.Mask, F.Mask@1Top, F.Mask@3Top2, B.Mask, B.Mask@4Bottom2; the
+  notes photos borrow 3Top2 / 4Bottom2): degree 2, fitted jointly on the via rings seen through the mask (one free
+  constant), the via holes (at F.Cu's drill offset per type) and the lands seen in their openings (the silver finish
+  is the copper itself); the bottom needs the lands (rings / holes alone leave them 0.15-0.2 off: B.Cu's artwork sits
+  ~1.5 off the drills in y). Top rms rings 0.23-0.26, holes 0.43-0.44, lands 0.16-0.23 (field <= 0.47); bottom rings
+  0.41-0.49, holes 0.65, lands 0.21-0.26; leave-one-out alike; land medians within +-0.06 on every photo; a cubic
+  never better.
+- **The fab's registration** (`frame.yaml fab_shift`, measured, NOT drawn): mask top (-0.56, -1.18) (35 openings, sd
+  0.23 / 0.32, no trend), bottom (-1.54, +0.48) (158 openings; U2's ball openings sit 0.6 higher in y than the others
+  on both bottom photos: in the printed mask, inside the tolerance); silk bottom (-0.51, -0.33) (U2's body outline,
+  +-0.2), **top silk taken as printed** (no outline centred on a part on the top). Drafters: mask graphics design =
+  photo - mask shift (top photo + (0.56, 1.18), bottom photo + (1.54, -0.48)); silk top = photo, bottom = photo +
+  (0.51, 0.33).
+- **Main photos**: `F.Mask` (5Top3; 3Top2 reads the same within 0.05, 1Top blurrier) and `B.Mask` (2Bottom).
+- **Land openings** (footprints' `mask:`, centred on the lands): 0402 P39 / P40 / P41 **3.0** (top 2.9, bottom 3.0);
+  FID 3.35; U2's balls 2.45 (opening d 19.6); TP 2.95; L2 / L5 3.3; R2 / R3 2.8; L1 / L4, L8 3.0; J1 1.9; U5 3.6; J2
+  1.6 (contacts; tabs ~2.7 x / 2.1 y: part level); H1-H5 3.1; TH1 / TH2 2.7; **0** for the parts whose lands all lie
+  in a window (U3, U1, U6, L3, U4, X1). Corners: KiCad rounds a margin by its own radius (r = expansion), the photo's
+  r ~2-3 (U5's ~5-8, doubtful). Outliers for the drafters (part level, only where they show at 1x): U2.A1 d 22.3, J2's
+  tabs, R9.1 / R8.1 x 3.7-3.9, C5.2 / C17.2's bottom sides 0.35.
+- **Vias all tented** (`board.yaml via_tent: both`, the user); **no land opening is trimmed round a tented via**
+  (unlike D: J2.1 / VCE014, C10.1 / its via); `mask_min_web: 0` (the narrowest webs: J2's 4.7-4.9, R2's stubs ~2).
+- **Windows** (mask graphics `graphics/mask_<side>.yaml`, outlines in the surveys): top **U3's large window** (the
+  copper under U3 + the 23-land row + the H4 / H5 openings, one opening; its sides not quite 45 degrees) and **U1's
+  rectangle** (all five lands); bottom **X1** (4 lands + two necks along the traces to C20.2 / C21.1), **L3** (the
+  8-land part is L3, not U6; tabs and an uneven top edge opening onto L3.8's trace), **U4** (all 7 lands, the EP's
+  height in y, +4.5 in x), **U6 / L5 / L2** (one window per land column), **R2** (one window, only web stubs), **R3**
+  (one outline; its inner webs to be looked at). N27WP lies under the mask (no opening). The mask stops ~4.5 / 5.8
+  short of the board's left / right ends and reaches the top / bottom edges (top survey: the fab's edge pull-back or
+  routing; the top mask drafter looks at it).
+- **Silk text classes** (KiCad stroke font; drawn = printed ink - 0.5 spread; KiCad caps a stroke at 0.25 x min(h, w),
+  so the original's bolder strokes (4.5-5.4) are drawn at the cap, as on A): designators (both sides, one class each,
+  all rot 0 except L5 / L2 (vertical) on the bottom): printed cap ink ~16.0-16.6 (top) / ~15.8 (bottom, 50 % edge) ->
+  h + thick = ink - 0.5 (~h 12.4, thick 3.1), w per text to the printed length; each silk drafter confirms the side's
+  class on its first 5 texts. Top board text "PN 714" / "Rev D" / "17 Apr 2017": ink ~18.0-18.5, stroke ~4.6, advance
+  ~12.15, left-aligned at x ~1006, pitch ~21. Lines: the circle round VCW009 (RESET_N; the designer's mark) ink 4.57
+  -> w 4.07; U2's body outline (9.0 mm square) ink ~5.5 -> w 5.0 (its top side ~9: measured). Pin-1 dots d = ink - 0.5
+  (U5, J2 ~11.4; X1 7.5; maybe U1, U6, U4, J1, U2: the drafters decide with the notes photos).
+- **Printed or not**: top: every part's designator except TH1 / TH2, FID1-3, H1-H5 (hidden); bottom: all except TP9,
+  FID4-6 (hidden); **TP6's label is printed** (text only: `graphics/silk_bottom.yaml`); no part outlines on the top
+  (U3 has none); the silk keeps off the openings (step 9: KiCad's "subtract mask from silk" plot option).
+- **The top's fab marks on F.Fab** (the user): the UL logo, "JK1" (~26.5 tall), the filled triangle, "94V-0" (~21.5),
+  "3321" (~29, a larger font); geometry in the top survey.
+- **Compare tool** (`frame.yaml maskcheck:`): WHITE = S <= 54 (silver + silk); bare laminate inside an opening cannot
+  be told from mask over copper on C (both olive / brown), so the laminate rule is off: OPEN+ inside the windows over
+  laminate is expected.
+- **Four drafters next, in parallel** (own files, private builds): `d7tm` top mask, `d7ts` top silk + F.Fab, `d7bm`
+  bottom mask, `d7bs` bottom silk.
+
 ## Status
 
 | Step | State |
@@ -839,7 +894,7 @@ window; the bottom's shared windows at X1 and the 8-land part) and chose (dialog
 | 4. Netlist | **done** (2026-11-27, checkpoint C2): 4a 137 through vias (S 32 / L 101 / R 4, reviewed), registration (B.Cu / In1-In3 degree 2, In4 cubic; reviewed), bottom parts re-placed; 4b two teams x 6 readers, 17 differences + 31 doubtful spots settled by third readers, the agreed reading `C/netlist/agreed`; sense checks: no error; nets.yaml 68 nets (sections "Step 4a results", "Step 4b results", "Step 4 results"); readback 0, DRC 2 clearances + H5 edge (step 8) |
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
-| 7. Silkscreen and mask | in progress: method (2026-11-29, "Step 7 method"); registration + surveys running |
+| 7. Silkscreen and mask | in progress: method (2026-11-29, "Step 7 method"); **7a done** (registration, surveys, classes: "Step 7a results"); 7b drafters running |
 | 8. DRC to zero, the user's KiCad review | teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares") |
 | 9. Gerbers and drill files | |
 

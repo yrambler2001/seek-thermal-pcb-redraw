@@ -1,5 +1,6 @@
 name: FPC_59453_5P_P0.5
 type: smd
+mask: 1.6   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): J2 contacts x 1.5-1.9 (tabs ~2.7 x / 2.1 y: part-level, top mask drafter)
 note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). J2 Amphenol FCI 59453-051110ECHLF, 0.5 mm FPC connector, 5
   contacts + 2 fixing tabs. Defined as the drawing's component-side view (sheet 5: contacts in a row above, tabs

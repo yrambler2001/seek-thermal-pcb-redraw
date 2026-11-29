@@ -1,5 +1,6 @@
 name: RARRAY4_P0.4_BW
 type: smd
+mask: 2.8   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): R2 lands y 2.6-2.8 (one window round the array: graphics/mask_bottom.yaml)
 note: >-
   Board C bottom west, drafter p3w (step 3, 2026-11-27). R2, 4 x 0 Ohm resistor array with 8 lands at 0.4 mm pitch
   (a 4 x 0201-size array, ~1.4-1.6 x 0.6-0.8 mm body; parts C.txt gives no MPN). Defined in component view: pins 1-4

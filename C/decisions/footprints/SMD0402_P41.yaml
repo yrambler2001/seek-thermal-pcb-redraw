@@ -1,5 +1,6 @@
 name: SMD0402_P41
 type: smd
+mask: 3.0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): 0402 class (as P39)
 teardrops: {length_ratio: 1.0, width_ratio: 0.85, max_length: 4, curved: true, prefer_zone: false, note: "step 8 teardrops (drafter tdc): the 0402 class (the same on SMD0402_P39 / P40 / P41): 16.1 wide (0.85 x the 18.9 land), 4 long, curved. Photo, 54 thin (3) junctions 8.7 / 6.4 / 4.4 / 3.6 / 3.1 at s 0.5 / 1 / 2 / 3 / 4 from the land edge, larger than at the other lands (rect class 6.3 / 5.5 / 4.4); 35 wide (9) 14.5 / 13.3 / 11.8 / 10.8 / 10.2. Drawn: thin 9.7 / 7.4 / 4.9 / 3.6 / 3.1, rms 0.90 (+0.4; links 1.04); wide 11.6 / 10.3 / 9.3 / 9.1, rms 2.17 (-1.6; short links to vias 2.69). Rect class: thin 1.29 / wide 2.80; none 2.10 / 2.80; KiCad's default 8.42 / 4.17 (+8.1: the whole land wide, 17.0 / 16.1 / 14.4 at s 0.5 / 1 / 2). Tried width 0.6-1.0 x length 3-6: thin best ~0.7 x 4, wide best 1.0 x 6 (thin then +1.7); the thin majority (54 of 89) decides, 0.85 x 4 the balance; the wide flares stay ~3 narrower at s 0.5-1 (known)"}
 note: >-
   Board C, 0402 two-land type with pitch 41.0 mil (orchestrator, 2026-11-27, after the step-3 reviews

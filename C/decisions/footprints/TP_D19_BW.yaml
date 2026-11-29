@@ -1,5 +1,6 @@
 name: TP_D19_BW
 type: smd
+mask: 2.95   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): test lands 2.6-3.2
 note: >-
   Board C bottom west, drafter p3w (step 3, 2026-11-27). Round test-point land d 19.0, pad 1: TP1-TP5, TP9 (TP9 = the
   unlabeled land at (488.6, 316.6), an unprinted test land; the printed "TP6" label has no land and becomes silk
