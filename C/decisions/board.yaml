@@ -27,6 +27,22 @@ rules:
                              #   (step 9): silk strokes 2.4-4.4 mil (0.06-0.11 mm) as drawn, the original's ink ~0.5 wider
 relief_disc_overlap: 0       # step 6b (orchestrator, 2026-11-27; the re-review rrp): the plane reliefs' copper disc drawn at its
                              #   decided diameter (L 20.25 / S 18.4); the tools' default 0.5 drew it 1 mil smaller (r 9.62 / 8.69)
+relief_round: {F.Cu: 2.5, In1.Cu: 3.6, In2.Cu: 2.5, In3.Cu: 2.5, In4.Cu: 3.6, B.Cu: 2.5}   # STEP 8 sr8c (2026-11-29; the user's
+                             #   request: smooth, symmetrical via reliefs as the original): every corner of each via relief gap piece
+                             #   rounded by r. Fit: measure.py `edges` rays from the via centre every 2 deg over each gap piece
+                             #   bounded by two drawn spokes (raw -> design with the layer offset; F.Cu 43 / B.Cu 9 / In2 49 / In3 46 /
+                             #   In1 98 / In4 56 pieces of L + S vias), compared with the tool's own shape (same disc / gap / spoke):
+                             #   mean mismatch per piece (mil^2), sharp -> rounded, against the photo's own scatter (each piece vs the
+                             #   median piece): planes In1 21.8 -> 13.3 (scatter 13.1), In4 19.2 -> 10.2 (10.0) at r 3.6 = the tool's
+                             #   cap 0.48 x 7.45 = 3.58 (half-round bar ends; disc / gap / spokes as decided fit best); pours with the
+                             #   decided gap / spoke F.Cu 15.5 -> 10.5 (r 2.5; 2.75 10.2, 3.0 10.5), B.Cu 18.7 -> 14.5 (3.0 12.1), In2
+                             #   23.1 -> 19.9 (3.0 18.6), In3 32.8 -> 29.7 (3.0 28.0); with gap / spoke free every pour layer fits
+                             #   best at 2.5, and zonecheck in +-20 boxes round every joined via (MISSING + EXTRA mil^2, sharp -> 3.0
+                             #   -> 2.5): F.Cu 520 -> 415 -> 413, B.Cu 280 -> 195 -> 185, In2 890 -> 930 -> 823, In3 1602 -> 1505
+                             #   -> 1449: 2.5 on all four pours (the same leaf on every pour layer: middle on the ring, r 8.23-8.26
+                             #   design, no disc; outer edge r 17.3-17.5). Left over (zoom level, sr8c report): the pours' leaves round
+                             #   their INNER ends (spoke into the via ring) with r ~5-6 but their outer ends with ~2.5; one r per
+                             #   layer cannot do both (~0.5-0.7 mil short at each inner end)
 netclass_default: {clearance: 0.1mm, track: 3, via_dia: 16.25, via_drill: 8.05}   # track = the thin class (step 5a); via = the L type (step 4a); clearance: step 8 (the user: 0.1 mm, the original's)
 via_unconnected_layers: remove_except_start_end   # step 5a (orchestrator): on In2 / In3 a via has a pad only where a trace or the pour joins it (the bare barrel elsewhere: both readings, the inner survey); the inner pads are the same artwork as the outer rings (16.25 / R 18.5; read 0.5-0.7 larger = the inner layers' offset), so no inner pad size; F.Cu / B.Cu rings on every via
 teardrops:                   # step 8 (drafter tdc, 2026-11-28): the user's choice (teardrops on, fitted to C's own flares as on A / D); sizes fitted to the photos' flares at 528 junctions by private builds, C/reviews/teardrops_draft_tdc.md

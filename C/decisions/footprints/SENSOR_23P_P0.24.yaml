@@ -1,5 +1,6 @@
 name: SENSOR_23P_P0.24
 type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Package_LGA.3dshapes/LGA-28_5.2x3.8mm_P0.5mm.step", offset: [-122.38, -5.09, 0], rotate: [0, 0, 90], scale: [1.153846, 1.315789, 1.560976], source: "KiCad 10 library (Package_LGA), closest model (a plain leadless block), scaled to the user's size", note: "STEP 8 m3c (2026-11-29): U3, the image sensor (unknown part, no datasheet). The user's size (parts C.txt): overall 6.00 (X) x 5.00 (Z) x 1.6 (Y, height) mm, a lower part 0.75 high and an upper part 4.50 (Z). The photos with U3 on (F.Mask@1Top, F.Mask@3Top2) show a bare die glued on the pour, its 23 bond pads along its right edge wire-bonded to the land row: no package leads. Its outline there (measure.py edges): left x 89.2-90.05 (y 230 / 306 / 380), right 292.1-292.5 (y 230 / 306), top y 194.0-194.4 (x 120 / 240), bottom 426.9-428.9 (x 120 / 180 / 240), both photos alike -> 202.7 x 233.8 mil (5.15 x 5.94 mm), centre (190.97, 311.1): so X 6.00 runs along board y (the land row), Z 5.00 along x. The dark lid / upper part covers x ~90-275; the strip x ~275-292 with the bond pads is the lower part only (the upper 4.50). KiCad has no image-sensor / bare-die model: KiCad's closest by package, a plain leadless block, LGA-28_5.2x3.8mm_P0.5mm (5.2 x 3.8 x 1.025 mm, pads under the body), scaled to 6.00 x 5.00 x 1.60 mm (x 6.00 / 5.2, y 5.00 / 3.8, z 1.6 / 1.025) and turned z 90 (its 6.00 along y; its pin-1 dimple at the top-right, near land 1). One block at the full height: the lower 0.75 step at the bond-pad strip is not shown (one model per footprint). Centred on the photo outline: footprint origin (313.35, 306.01) -> offset x -122.38, y -5.09 mil (5.09 below the origin; KiCad's offset y points up the screen). Checked in private build m3c (step 8): kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / angled (work/C/views/m3c): block 5.000 x 6.000 x 1.600 mm, centre local (-122.38, +5.09) mil = board (190.97, 311.10), seated on the top surface, board x 92.5-289.4 / y 192.9-429.2 (clear of the land row, which starts at x 307.2), its dimple at local (-47.5, -93.1) = the top-right corner, by land 1. DOUBTFUL: the part itself (unknown; one block for its two parts)."}
 mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): U3: every land inside U3's large window (graphics/mask_top.yaml)
 note: >-
   Board C top, drafter p3t (step 3, 2026-11-27). U3, the image sensor (no datasheet; the user's pin list in parts
@@ -36,27 +37,36 @@ note: >-
   measured row is 207.2 long, not 208) or a true pitch ~0.2390 mm; the whole-mil list is kept (the user's choice).
   Largest land move vs p3t's measured positions: +0.59 (land 23), then -0.41 (4), -0.38 (2), +0.35 (20). Gaps now
   5.1 (9-mil steps) / 6.1 (10-mil steps) with the 3.9 land width (photo at the 9-mil pairs 4.4-5.0, r3t #5).
+  STEP 8 la8c (2026-11-29): LAND WIDTH 3.9 -> 4.18 (all 23 lands; length 12.4, positions kept). F.Cu, every land's
+  top and bottom edge by vertical profiles (measure.py's profile / crossings, band 2 px) every 0.5 mil over its
+  straight body x 311-318 (15 per edge; the rounded left end and the right-end flare left out), local Otsu 150-154
+  (levels ~80 / ~215): widths of lands 2-23 3.49-4.26 raw, mean 3.98 (median 4.03, n 22; land 1 merges at its top);
+  fixed thr 140 / 160: mean 4.06 / 3.93. Along the land: x 312.5-314.5 3.95, x 315-317 4.15 (medians 3.98 / 4.11). Gaps
+  between the lands: 9-mil steps 4.87 raw (4.56-5.27, n 12), 10-mil steps 6.08 (5.95-6.26, n 10). Design = raw + 0.2
+  (F.Cu copper reads 0.1 short per edge): width 4.18 (4.13-4.26 over the thresholds; the mean of 22 lands, se ~0.05),
+  gaps 4.67 / 5.88 -> drawn now 4.82 / 5.82 (were 5.1 / 6.1); q8c / q8l read 4.1-4.3 wide, gaps 4.5-4.9. The right
+  ends of the free lands 3 / 22 / 23: 319.57 / 319.26 / 319.22 raw (+0.1 design: drawn 319.55, kept).
 pads:
-  - {num: 1, shape: rect, at: [0, -104], size: [12.4, 3.9], note: "GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
-  - {num: 2, shape: rect, at: [0, -94], size: [12.4, 3.9], note: "VCC; n 10"}
-  - {num: 3, shape: rect, at: [0, -85], size: [12.4, 3.9], note: "UNK; n 19; free land (no trace): its right end gives the land length"}
-  - {num: 4, shape: rect, at: [0, -75], size: [12.4, 3.9], note: "UNK; n 29"}
-  - {num: 5, shape: rect, at: [0, -66], size: [12.4, 3.9], note: "DATA7; n 38"}
-  - {num: 6, shape: rect, at: [0, -56], size: [12.4, 3.9], note: "DATA6; n 48"}
-  - {num: 7, shape: rect, at: [0, -47], size: [12.4, 3.9], note: "DATA5; n 57"}
-  - {num: 8, shape: rect, at: [0, -37], size: [12.4, 3.9], note: "DATA4; n 67"}
-  - {num: 9, shape: rect, at: [0, -28], size: [12.4, 3.9], note: "DATA3; n 76"}
-  - {num: 10, shape: rect, at: [0, -19], size: [12.4, 3.9], note: "DATA2; n 85"}
-  - {num: 11, shape: rect, at: [0, -9], size: [12.4, 3.9], note: "DATA1; n 95"}
-  - {num: 12, shape: rect, at: [0, 0], size: [12.4, 3.9], note: "DATA0; n 104 (the row centre = the footprint origin)"}
-  - {num: 13, shape: rect, at: [0, 10], size: [12.4, 3.9], note: "ARESET_N; n 114"}
-  - {num: 14, shape: rect, at: [0, 19], size: [12.4, 3.9], note: "FRAME_P; n 123"}
-  - {num: 15, shape: rect, at: [0, 29], size: [12.4, 3.9], note: "RW_P; n 133"}
-  - {num: 16, shape: rect, at: [0, 38], size: [12.4, 3.9], note: "PCLK_P; n 142"}
-  - {num: 17, shape: rect, at: [0, 48], size: [12.4, 3.9], note: "MCLK_P; n 152"}
-  - {num: 18, shape: rect, at: [0, 57], size: [12.4, 3.9], note: "GND; n 161; joined on its left end to the large copper under U3 (GND)"}
-  - {num: 19, shape: rect, at: [0, 66], size: [12.4, 3.9], note: "VCC; n 170"}
-  - {num: 20, shape: rect, at: [0, 76], size: [12.4, 3.9], note: "GND; n 180"}
-  - {num: 21, shape: rect, at: [0, 85], size: [12.4, 3.9], note: "VCC; n 189"}
-  - {num: 22, shape: rect, at: [0, 95], size: [12.4, 3.9], note: "UNK; n 199; free land"}
-  - {num: 23, shape: rect, at: [0, 104], size: [12.4, 3.9], note: "UNK; n 208; free land"}
+  - {num: 1, shape: rect, at: [0, -104], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
+  - {num: 2, shape: rect, at: [0, -94], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 10"}
+  - {num: 3, shape: rect, at: [0, -85], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 19; free land (no trace): its right end gives the land length"}
+  - {num: 4, shape: rect, at: [0, -75], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 29"}
+  - {num: 5, shape: rect, at: [0, -66], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA7; n 38"}
+  - {num: 6, shape: rect, at: [0, -56], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA6; n 48"}
+  - {num: 7, shape: rect, at: [0, -47], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA5; n 57"}
+  - {num: 8, shape: rect, at: [0, -37], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA4; n 67"}
+  - {num: 9, shape: rect, at: [0, -28], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA3; n 76"}
+  - {num: 10, shape: rect, at: [0, -19], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA2; n 85"}
+  - {num: 11, shape: rect, at: [0, -9], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA1; n 95"}
+  - {num: 12, shape: rect, at: [0, 0], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA0; n 104 (the row centre = the footprint origin)"}
+  - {num: 13, shape: rect, at: [0, 10], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).ARESET_N; n 114"}
+  - {num: 14, shape: rect, at: [0, 19], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).FRAME_P; n 123"}
+  - {num: 15, shape: rect, at: [0, 29], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).RW_P; n 133"}
+  - {num: 16, shape: rect, at: [0, 38], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).PCLK_P; n 142"}
+  - {num: 17, shape: rect, at: [0, 48], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).MCLK_P; n 152"}
+  - {num: 18, shape: rect, at: [0, 57], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 161; joined on its left end to the large copper under U3 (GND)"}
+  - {num: 19, shape: rect, at: [0, 66], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 170"}
+  - {num: 20, shape: rect, at: [0, 76], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 180"}
+  - {num: 21, shape: rect, at: [0, 85], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 189"}
+  - {num: 22, shape: rect, at: [0, 95], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 199; free land"}
+  - {num: 23, shape: rect, at: [0, 104], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 208; free land"}

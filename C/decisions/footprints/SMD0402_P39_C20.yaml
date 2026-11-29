@@ -1,0 +1,26 @@
+name: SMD0402_P39_C20
+type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 m3c (2026-11-29): C20 (CAP CER 18PF 50V 5% NPO, no MPN; its own land type since la8c's step-8 land check, which carried this model over from SMD0402_P39): 0402 / 1005-metric MLCC 1.0 x 0.5 x 0.5 mm, the standard 0402 MLCC (as A / D). KiCad's C_0402_1005Metric is 1.0 x 0.5 x 0.5 mm: exact. Pad 1 at -x, centred: no offset / rotation. Checked in private build m3c (step 8; kicad-cli GLB export in footprint coordinates, renders in work/C/views/m3c): body 1.000 x 0.500 x 0.500 mm centred, seated on the bottom surface, both terminals on their lands."}
+mask: 3.0   # = SMD0402_P39's (step 7a, orchestrator 2026-11-29: the 0402 class, bottom 3.0); carried over unchanged by la8c (C20's own land type)
+teardrops: {length_ratio: 1.0, width_ratio: 0.85, max_length: 4, curved: true, prefer_zone: false, note: "= SMD0402_P39's teardrop class (drafter tdc, the 0402 class: 0.85 x the land, 4 long, curved; fit numbers in SMD0402_P39.yaml), carried over unchanged by la8c (C20's own land type)"}
+note: >-
+  STEP 8 la8c (2026-11-29): C20's own land type (as board D's SMD0402_P39_C25), otherwise SMD0402_P39 (pitch 39, land
+  18.95 along the axis, axis along x, pad 1 at -x; C20 is a bottom part: on the board the footprint is mirrored in y,
+  so local y = -(board y - the part's y 38.14)). Both C20 lands read about 1 mil taller (across the axis, board y) than
+  the type, on the registered B.Cu, while every other P39 land reads the type: sides.py (measure.py profiles, 23 per
+  side at +-5.5 along the side, Otsu ~148-153): C20.1 top 28.39 / bottom 48.44 raw (thr 130: 28.17 / 48.55; 165: 28.47 /
+  48.30) -> height 20.05 raw, centre y 38.415; C20.2 top 27.58 raw (thr 130 / 165: 27.51 / 27.63), bottom 47.68 (the free
+  profiles beside the XTAL1 stub, x +-4.5..7.5 from its centre: 47.58-47.88) -> height 20.10 raw, centre y 37.63. The
+  other bottom P39 lands with both sides clean: heights 18.39-19.29 raw, mean 18.94 (n 18, sd 0.25); widths 18.92-19.71,
+  mean 19.34 (n 9); every clean side of the 52 P39 lands: F.Cu -0.02 per side raw (n 43), B.Cu +0.09 (n 82), sd 0.26-0.28,
+  so C20.1's bottom (+0.82) and C20.2's top (+1.09) lie 3-4 sd out, and C21 (the same 18 pF crystal load, 130 mil below)
+  reads the type (C21.2 height 19.15). Step 3 had read the same on the unregistered photo (left land T / B 26.79 / 46.90 =
+  20.1 tall, the right land's top 0.8 higher). Width (along the axis, board x) as the type: C20.1 right 934.68 raw (drawn
+  934.735), C20.2 left / right 954.77 / 973.96 (drawn 954.785 / 973.735). Design height = raw - 0.1 (B.Cu copper reads
+  0.05 wide per edge): C20.1 19.95, C20.2 20.00 -> 19.97; centres as measured: C20.1 board y 38.415 (local -0.275),
+  C20.2 board y 37.63 (local +0.51). B.Mask (the tinned land in its opening) reads both C20 lands' tops at 29.0 and is
+  ~0.5 per side smaller than the copper everywhere (C21: 18.04-18.08): not used for sizes (copper photos give sizes).
+  Effect: the XTAL1 trunk's gap to C20.1 5.03 -> 4.25 (photo 3.9-4.5 design, q8c / q8l).
+pads:
+  - {num: 1, shape: rect, at: [-19.5, -0.275], size: [18.95, 19.97], note: "STEP 8 la8c (2026-11-29): C20.1 (GND) its own land: height 18.95 -> 19.97, centre board y 38.14 -> 38.415 (B.Cu top 28.39 / bottom 48.44 raw, see the footprint note)"}
+  - {num: 2, shape: rect, at: [19.5, 0.51], size: [18.95, 19.97], note: "STEP 8 la8c (2026-11-29): C20.2 (XTAL1) its own land: height 18.95 -> 19.97, centre board y 38.14 -> 37.63 (B.Cu top 27.58 / bottom 47.68 raw, see the footprint note)"}
