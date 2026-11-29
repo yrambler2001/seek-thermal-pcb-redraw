@@ -132,7 +132,30 @@ def text_style(t, g):
 
 
 # ---- outline and board graphics --------------------------------------------------
+# board.yaml mask_windows_allow_bridges (board C step 8): the board's mask graphics (the original's shared windows) go
+# into one board-only footprint MW1 that allows bridged solder mask, so KiCad's mask-bridge check skips exactly those
+# apertures (a custom rule cannot: KiCad does not apply bridged_mask rules to zones / teardrops); the land openings stay
+# checked. The shapes keep their decided ids (the readback reports them as board graphics).
+MW = None
 for g in plan["outline"] + plan["graphics"]:
+    if B.get("mask_windows_allow_bridges") and g["kind"] != "text" and g["layer"] in ("F.Mask", "B.Mask"):
+        if MW is None:
+            MW = p.FOOTPRINT(b)
+            MW.SetReference("MW1")
+            MW.SetValue("mask windows")
+            for f in (MW.Reference(), MW.Value()):
+                f.SetVisible(False)
+                f.SetLayer(layer_id("F.Fab"))
+            MW.SetPosition(p.VECTOR2I(0, 0))
+            MW.SetAllowSolderMaskBridges(True)
+            MW.SetBoardOnly(True)
+            MW.SetExcludedFromPosFiles(True)
+            MW.SetExcludedFromBOM(True)
+            b.Add(MW)
+        s = shape(MW, g, g["layer"])
+        MW.Add(s)
+        idmap[s.m_Uuid.AsString()] = g["id"]
+        continue
     if g["kind"] == "text":
         t = p.PCB_TEXT(b)
         t.SetText(g["text"])

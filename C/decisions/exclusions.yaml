@@ -1,0 +1,10 @@
+# DRC findings accepted as the original has them (board C step 8a, orchestrator, 2026-11-29; the user's method:
+# documented exceptions, as on A / D). Each is a KiCad DRC exclusion of that one item's marker, written into the project
+# by draw.py (with this id and note as its comment; tools/kicad_markers.py names the marker from the filled board).
+#
+# Floating copper: no-net In3 zones kept although unconnected (step 6; q8l section 4: no via hole or land in or touching
+# them on the photo); KiCad reports each fill as isolated copper.
+- {id: EXC01, check: isolated_copper, item: Z304, note: "In3 no-net copper patch x 766-795 / y 197-253 with its NE finger to (832, 134): no via or land in or touching it on the photo; a no-net zone, kept (as D's islands)"}
+- {id: EXC02, check: isolated_copper, item: Z305, note: "In3 no-net dead-end run (773, 133) - (836, 73.6) - (1046, 73.6) between the I2C0_SCL / SDA traces: no via; a no-net zone, kept"}
+# A via joined on one layer only (as A's VL010 / VL011).
+- {id: EXC03, check: via_dangling, item: VCW023, note: "VCW023 (CAM_RW, (630.6, 294.8)) sits in the middle of the B.Cu link U2.H8 - U2.J9; on F.Cu a ring in a closed dark annulus, on In1 / In4 in an anti-pad, on In2 / In3 a bare barrel: joined on B.Cu only, as the photos show (q8l section 4); kept"}

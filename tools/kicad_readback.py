@@ -113,6 +113,11 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             if isinstance(g, p.PCB_SHAPE):
                 pts, closed = shape_line(g)
                 ln = p.LSET.Name(g.GetLayer())
+                gid = idmap.get(g.m_Uuid.AsString(), "")
+                if gid:  # a decided board graphic held by a footprint (MW1: the mask windows, board C step 8)
+                    items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": pts, "closed": closed,
+                                  "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
+                    continue
                 items.append({"kind": "court" if "CrtYd" in ln else "graphic", "layer": ln, "ref": ref,
                               "poly": pts, "closed": closed, "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
         items.append({"kind": "footprint", "ref": ref, "at": U(fp.GetPosition()), "rot": fp.GetOrientationDegrees(),
