@@ -116,7 +116,10 @@ def main():
                       # plane reliefs with `disc`: how far the relief keep-out overlaps the disc (default 0.5 mil, as
                       # boards A / D were built; board C: 0, so the copper disc is drawn at its decided diameter)
                       "relief_disc_overlap": (mm(BD["relief_disc_overlap"]) if BD.get("relief_disc_overlap") is not None
-                                              else None)},
+                                              else None),
+                      # via reliefs (joins): every corner of each gap piece rounded with this radius, per copper layer
+                      # (board C step 8: the original's round-ended gaps); a join's own `round` overrides it
+                      "relief_round": {ln: mm(r) for ln, r in (BD.get("relief_round") or {}).items() if r}},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill}
     plan["nets"] = [n["net"] for n in D.nets]
@@ -279,6 +282,8 @@ def main():
             q["disc"] = mm(j["disc"]) if j.get("disc") is not None else None
         if j.get("gap") is not None:
             q["gap"] = mm(j["gap"])
+        if j.get("round") is not None:  # the gap pieces' corner radius (0 = KiCad's sharp sector corners)
+            q["round"] = mm(j["round"])
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke
             sw = j["spoke_w"]
             q["spoke_w"] = [mm(v) for v in sw] if isinstance(sw, list) else mm(sw)

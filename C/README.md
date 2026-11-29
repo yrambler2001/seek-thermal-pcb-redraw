@@ -939,6 +939,45 @@ per Edit; `f7bm`), the combined build `rr7x`, three re-reviewers (`rr7a` / `rr7b
   `silk_overlap` (merged on the print: U2's outline / label, U6 / U4 / U1 marks) + 1 `silk_over_copper` (U3's label
   into U3's window, clipped by the fab).
 
+### Step 8 method (DRC to zero; the user's choices 2026-11-29)
+
+Start (shared build, 2026-11-29): DRC 406, 0 unconnected = 55 clearance (the original's tight runs and three land
+shapes), 1 copper_edge (H5), 2 annular_width + 2 via_diameter (VE012 / VE013 on In1), 2 isolated_copper (Z304 / Z305),
+1 via_dangling (VCW023), 199 solder_mask_bridge (the shared windows), 70 text_height / 68 text_thickness, 5
+silk_overlap, 1 silk_over_copper. Research before the discussion: `C/reviews/step8_research_q8c.md` (clearances, the
+board edge) and `step8_research_q8l.md` (necks, lands, via pads, the other items); the question crops
+`work/C/views/q8ask/`.
+
+- **Clearance 0.1 mm (3.94 mil), the original's** (the user, as D): the original runs its USB pairs and CAM_DATA3 / 4
+  at 4.45-4.65 mil (run means; single readings down to 4.1); every track pair is drawn on its photo centrelines, so
+  nothing moves. The only spot below 0.1 mm, BUCK_SW vs U4.7 (3.40), is U4.7's missing 45-degree chamfer (legs 14.3):
+  drawn, the gap is 5.69.
+- **Board edge: the original's smallest away from H5, 3.75** (B.Cu's pour at the chipped bottom-left cut, 3.76), **H5
+  kept round** (the intact board's B.Mask shows it round; the flat on the ground B.Cu photo is read as damage at the
+  chipped corner) **with one documented edge exception** (its land 2.4 from the drawn cut) (the user).
+- **Thin necks kept at the photo width** (N1 1.8, N2 1.4, N3 1.9-2.0, the VCE008 band 2.5, N4 2.9, VCE030's In4 spoke
+  2.0; KiCad's DRC has no item for them; every piece keeps GND vias into In1): listed in the fab notes, widened in
+  step 9's fab sets (the user, as D).
+- **VE012 / VE013's small In1 pads kept** (11.8 / 10.95, as the photo) with a narrow documented rule covering only
+  these two vias on In1, tested so it relaxes nothing else (the user).
+- **Via thermal gaps smooth and symmetrical, like the original** (the user's request, 2026-11-29, after the Q4 crop):
+  the original's via relief gaps are round-ended bars (In1 / In4) and leaves (the pours), the same round every via;
+  the drawn ones are ring sectors with sharp corners, and VE012 / VE013's seven gap bars were traced by hand (holes of
+  ZP01), though on the photo they are two standard reliefs overlapping (each via's bar ends at the other's copper: r
+  5.98 / 5.02). Tool (orchestrator): `board.yaml relief_round` (per copper layer) or a join's `round`: every corner of
+  each gap piece rounded by that radius (tested: In1 3.5 lies on the photo's bars). A drafter fits the shape per layer
+  and via type (with `disc` / gap / spoke where the leaves need it), redraws VE012 / VE013 as two standard reliefs,
+  and re-checks the per-via spoke-width exceptions against the original's standard relief.
+- **Defaults, as A / D** (proposed with the method, no objection): lands first (U4.7's chamfer; C20.1 and the P39 type
+  on B.Cu; U5's and C23.2's corners; U3's lands; C1.1's bottom edge); documented exceptions for what the original has:
+  Z304 / Z305 (no-net In3 copper), VCW023 (joined on B.Cu only), the 199 mask bridges of the 11 shared windows (those
+  only), the 6 silk overlaps as printed; silk text minimums at the original's smallest; 3D models as A / D (KiCad's
+  exact, else the manufacturer's: downloads only with the user's OK, else KiCad's closest); kept: C1.1's GND band (one
+  rule per type), VCW031's ragged In3 bulge, N27WP's thin W stroke (fab note, step 9).
+- **Order, in parallel** (the user's wish): 8a rules and exceptions (orchestrator) while three drafters work on their
+  own files with private builds: lands `la8c`, via reliefs `sr8c`, 3D models `m3c`; then independent reviewers, fixers
+  and re-reviews as in step 7; DRC 0 / 0; the user's review in KiCad; checkpoint C6.
+
 ## Status
 
 | Step | State |
@@ -950,7 +989,7 @@ per Edit; `f7bm`), the combined build `rr7x`, three re-reviewers (`rr7a` / `rr7b
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
 | 7. Silkscreen and mask | **done** (2026-11-29, checkpoint C5): method ("Step 7 method"), 7a registration + surveys + classes ("Step 7a results"), 7b four drafters, 7c reviews / fixers / re-reviews ("Step 7b / 7c results"); N27WP refitted as traced copper; readback 0, DRC 406 (63 known + window mask bridges + silk text minimums + merged-print overlaps: step 8) |
-| 8. DRC to zero, the user's KiCad review | teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares") |
+| 8. DRC to zero, the user's KiCad review | method agreed (2026-11-29: clearance 0.1 mm, edge 3.75 + H5 exception, necks kept (fab sets widen), VE012 / VE013 exception, smooth via reliefs (the user's request), defaults as A / D: section "Step 8 method"); teardrops done early (2026-11-28, the user's request: section "Teardrops fitted to C's own flares"); 8a / 8b in progress |
 | 9. Gerbers and drill files | |
 
 ## Compaction checkpoints (board C; the user's rule from the top README, asked again 2026-11-27)

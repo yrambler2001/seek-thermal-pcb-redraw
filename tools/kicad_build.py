@@ -434,10 +434,17 @@ def round_ring(v, ln):
     return v["dia_inner"]
 
 
-def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None):
+PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z["id"]).startswith("PZ") and "_" in str(z["id"])
+             for ln in z["layers"]}
+
+
+def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
-    - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers): their ring is
-    a pad zone there, and a keep-out (which stops every zone's fill) must not cut it, as it never cut a via's pad."""
+    - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers) and restored by
+    a pad zone (PZ.._<via id>, board D): a keep-out (which stops every zone's fill) must not cut that ring, as it never
+    cut a via's pad. rnd > 0 (board C step 8, `relief_round` / a join's `round`): every corner of each gap piece rounded
+    with that radius (a morphological opening: the gap pieces get round ends instead of KiCad's sharp sector corners;
+    at most 0.48 x the gap, so a piece never vanishes)."""
     ring = shape.CloneDropTriangulation()
     ring.Inflate(gap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
     inner = shape.CloneDropTriangulation()
@@ -445,13 +452,17 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
         inner.Deflate(overlap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land
     ring.BooleanSubtract(inner)
     for v in plan["vias"]:
-        if v["id"] != own and layer in (v.get("dia_layers") or {}):
+        if v["id"] != own and layer in (v.get("dia_layers") or {}) and (layer, v["id"]) in PAD_ZONES:
             ring.BooleanSubtract(circle_poly((nm(v["at"][0]), nm(v["at"][1])), nm(round_ring(v, layer)) / 2))
     bb = ring.BBox()
     reach = int(math.hypot(bb.GetWidth(), bb.GetHeight()))
     widths = spoke_w if isinstance(spoke_w, list) else [spoke_w] * len(spokes)
     for a, w in zip(spokes, widths):
         ring.BooleanSubtract(rect_poly(centre, a, reach, w))
+    if rnd:
+        r = min(int(rnd), int(gap * 0.48))
+        ring.Deflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+        ring.Inflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
     ring.Simplify()
     for i in range(ring.OutlineCount()):
         zn = p.ZONE(b)
@@ -497,7 +508,8 @@ for j in plan.get("joins", []):
                     shp = p.SHAPE_POLY_SET()
                     pd.TransformShapeToPolygon(shp, layer_id(ln), 0, MAXERR, p.ERROR_INSIDE)
                     c = pd.GetPosition()
-                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")))
+                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")),
+                           rnd=nm(j["round"]) if j.get("round") else 0)
     else:
         if j["join"] == "solid":
             continue
@@ -515,8 +527,12 @@ for j in plan.get("joins", []):
                 d, ov = round_ring(j, ln), 0
             else:
                 d = round_ring(j, ln)
+            rnd = j.get("round")  # a join's own corner radius, else the board's per layer (relief_round), else none
+            if rnd is None:
+                rnd = (B.get("relief_round") or {}).get(ln)
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
-                   j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")), overlap=ov, own=j["at"])
+                   j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")), overlap=ov, own=j["at"],
+                   rnd=nm(rnd) if rnd else 0)
 
 # ---- land openings trimmed round tented vias (board.yaml mask_via_trim: {F: r, B: r}) ---------------------------
 # The original's fab keeps every tented via covered: a land's opening that would reach onto a tented via is cut back

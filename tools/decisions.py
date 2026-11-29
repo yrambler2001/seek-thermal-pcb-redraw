@@ -29,7 +29,7 @@ FIELDS = {
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",
                                        "smoothing", "smooth_r"}),
     # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
-    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "note"}),
+    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "round", "note"}),
     # one pad's / via's own teardrop class (overrides board.yaml's / its footprint's class for that item only)
     "tdrop": ({"id", "at", "teardrop"}, {"note"}),
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
@@ -463,6 +463,12 @@ class Design:
                     self.problems.append(f"{where}: disc only goes with a via joined by spokes or none")
                 elif not isinstance(j["disc"], (int, float)) or j["disc"] <= 0:
                     self.problems.append(f"{where}: disc must be a positive diameter")
+            # round (board C step 8): the relief gap pieces' corner radius (0 = KiCad's sharp sector corners)
+            if j.get("round") is not None:
+                if kind not in ("spokes", "none") or j["_kind"] != "via" and kind != "spokes":
+                    self.problems.append(f"{where}: round only goes with a relief drawn by the tool (join spokes, or none on a via)")
+                elif not isinstance(j["round"], (int, float)) or j["round"] < 0:
+                    self.problems.append(f"{where}: round must be a radius >= 0")
 
     def _check_labels(self):
         parts = {p["ref"]: p for p in self.parts}
