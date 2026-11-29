@@ -801,6 +801,15 @@ reviewers ~300-320k, fixer ~320k, re-reviewer ~150k).
   MISSING 633 mil^2 in 52 blobs (the rule-narrowed bands and land gaps above, the largest 43), EXTRA 1297 mil^2 in 146 blobs (land
   shapes, KiCad's corners, H5 / U4.7's lands, photo effects).
 
+### N27WP refit (2026-11-29, the user's request)
+
+The user: N27WP "is not matching right now" (the KiCad stroke font's 7, W and P differ from the original's letters).
+Drafter `n27` (Opus, `C/reviews/step6_N27WP_refit_n27.md`) tried all 158 installed font faces: none fits within ~1 mil
+(the original's W has a hairline left stroke, tapered tips, a flat-topped middle peak), so the five letters are now
+**traced filled copper polygons** on F.Cu (no net; `graphics/copper.yaml` GF01-GF06, every point a measured photo edge
++ 0.1): zonecheck round the word 0 MISSING / 0 EXTRA (before 148 / 178 mil^2), DRC unchanged, the pocket unchanged.
+Step 8 / 9: the W's left hairline is ~0.8-1.2 wide (below any fab's minimum).
+
 ### Step 7 method (silkscreen and mask; the user's choices 2026-11-29)
 
 The user looked at crops of the two mask photos first (overviews; the top's fab marks; vias on both sides; U3's large
