@@ -446,6 +446,9 @@ class Design:
             if kind == "spokes":
                 if j.get("gap") is None:
                     self.problems.append(f"{where}: join spokes needs gap")
+            if isinstance(j.get("gap"), list) and (j["_kind"] != "pad" or kind != "spokes" or len(j["gap"]) != 4
+                                                   or not all(isinstance(v, (int, float)) and v > 0 for v in j["gap"])):
+                self.problems.append(f"{where}: a gap list is one gap per side [N, E, S, W] of a pad joined by spokes")
                 if angs and j.get("spoke_w") is None:
                     self.problems.append(f"{where}: join spokes needs spoke_w")
                 if isinstance(j.get("spoke_w"), list) and len(j["spoke_w"]) != len(angs):

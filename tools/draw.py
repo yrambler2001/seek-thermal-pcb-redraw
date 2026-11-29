@@ -288,8 +288,8 @@ def main():
             q["dia_inner"] = mm(v["dia_inner"]) if v.get("dia_inner") is not None else None
             q["dia_layers"] = {ln: mm(d) for ln, d in (v.get("dia_layers") or {}).items()} or None
             q["disc"] = mm(j["disc"]) if j.get("disc") is not None else None
-        if j.get("gap") is not None:
-            q["gap"] = mm(j["gap"])
+        if j.get("gap") is not None:  # a list on a pad join: one gap per side [N, E, S, W] (square pockets)
+            q["gap"] = [mm(v) for v in j["gap"]] if isinstance(j["gap"], list) else mm(j["gap"])
         if j.get("round") is not None:  # the gap pieces' corner radius (0 = KiCad's sharp sector corners)
             q["round"] = mm(j["round"])
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke

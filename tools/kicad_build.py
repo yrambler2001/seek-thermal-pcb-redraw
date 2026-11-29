@@ -471,8 +471,19 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
     at most 0.48 x the gap, so a piece never vanishes). square (board C step 8, pads: board.yaml relief_pads.corners
     square): the shape is grown with square corners (KiCad's own pad relief, and the default here, grow it with round
     corners r = gap; the original's pad pockets are nearly square, their corners then rounded by `rnd`)."""
-    ring = (grow if grow is not None else shape).CloneDropTriangulation()  # grow: an outline grown instead (pads)
-    ring.Inflate(gap, p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS if square else p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+    if isinstance(gap, (list, tuple)):  # per side [N, E, S, W] (board C step 8, square pad pockets): the land's
+        bb = (grow if grow is not None else shape).BBox()  # (or grow's) bounding rectangle grown side by side
+        gn, ge, gs, gw = gap
+        ring = p.SHAPE_POLY_SET()
+        ring.NewOutline()
+        for x, y in ((bb.GetLeft() - gw, bb.GetTop() - gn), (bb.GetRight() + ge, bb.GetTop() - gn),
+                     (bb.GetRight() + ge, bb.GetBottom() + gs), (bb.GetLeft() - gw, bb.GetBottom() + gs)):
+            ring.Append(int(x), int(y))
+        gap = min(gap)  # for the rounding cap below
+    else:
+        ring = (grow if grow is not None else shape).CloneDropTriangulation()  # grow: an outline grown instead (pads)
+        ring.Inflate(gap, p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS if square else p.CORNER_STRATEGY_ROUND_ALL_CORNERS,
+                     MAXERR)
     inner = shape.CloneDropTriangulation()
     if overlap:
         inner.Deflate(overlap, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)  # overlap the land
@@ -549,7 +560,8 @@ for j in plan.get("joins", []):
                     rnd = j.get("round")
                     if rnd is None:
                         rnd = (rp.get("round") or {}).get(ln)
-                    relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")),
+                    g = [nm(v) for v in j["gap"]] if isinstance(j["gap"], list) else nm(j["gap"])  # list: N, E, S, W
+                    relief(j["id"], ln, shp, (c.x, c.y), g, j["spokes"], nmw(j.get("spoke_w")),
                            rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square", grow=grow)
     else:
         if j["join"] == "solid":
