@@ -461,7 +461,8 @@ PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z
              for ln in z["layers"]}
 
 
-def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0, square=False):
+def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0, square=False,
+           grow=None):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
     - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers) and restored by
     a pad zone (PZ.._<via id>, board D): a keep-out (which stops every zone's fill) must not cut that ring, as it never
@@ -470,7 +471,7 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
     at most 0.48 x the gap, so a piece never vanishes). square (board C step 8, pads: board.yaml relief_pads.corners
     square): the shape is grown with square corners (KiCad's own pad relief, and the default here, grow it with round
     corners r = gap; the original's pad pockets are nearly square, their corners then rounded by `rnd`)."""
-    ring = shape.CloneDropTriangulation()
+    ring = (grow if grow is not None else shape).CloneDropTriangulation()  # grow: an outline grown instead (pads)
     ring.Inflate(gap, p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS if square else p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
     inner = shape.CloneDropTriangulation()
     if overlap:
@@ -534,11 +535,22 @@ for j in plan.get("joins", []):
                     pd.TransformShapeToPolygon(shp, layer_id(ln), 0, MAXERR, p.ERROR_INSIDE)
                     c = pd.GetPosition()
                     rp = B.get("relief_pads") or {}  # board.yaml relief_pads: {corners: square, round: {LAYER: r}}
+                    grow = None
+                    if (rp.get("corners") == "square" and abs(pd.GetOrientationDegrees()) % 90 < 1e-6
+                            and pd.GetShape(layer_id(ln)) in (p.PAD_SHAPE_ROUNDRECT, p.PAD_SHAPE_CHAMFERED_RECT)):
+                        # square pockets round a rounded / chamfered land grow from its bounding rectangle (board C
+                        # step 8, U5.4: the original's pocket corners are square there too; drafter pr8c's suggestion)
+                        bb = shp.BBox()  # the pocket grows from it; its inner edge still follows the land
+                        grow = p.SHAPE_POLY_SET()
+                        grow.NewOutline()
+                        for x, y in ((bb.GetLeft(), bb.GetTop()), (bb.GetRight(), bb.GetTop()),
+                                     (bb.GetRight(), bb.GetBottom()), (bb.GetLeft(), bb.GetBottom())):
+                            grow.Append(int(x), int(y))
                     rnd = j.get("round")
                     if rnd is None:
                         rnd = (rp.get("round") or {}).get(ln)
                     relief(j["id"], ln, shp, (c.x, c.y), nm(j["gap"]), j["spokes"], nmw(j.get("spoke_w")),
-                           rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square")
+                           rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square", grow=grow)
     else:
         if j["join"] == "solid":
             continue
