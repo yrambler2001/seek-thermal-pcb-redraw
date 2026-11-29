@@ -968,6 +968,12 @@ board edge) and `step8_research_q8l.md` (necks, lands, via pads, the other items
   each gap piece rounded by that radius (tested: In1 3.5 lies on the photo's bars). A drafter fits the shape per layer
   and via type (with `disc` / gap / spoke where the leaves need it), redraws VE012 / VE013 as two standard reliefs,
   and re-checks the per-via spoke-width exceptions against the original's standard relief.
+- **After the via-relief draft (the user, 2026-11-29, crops `work/C/views/q8ask/rel2/reliefs_cmp.png`,
+  `extras.png`):** the pads' thermal pockets **like the original** too (nearly square outer corners, round ends at the
+  spokes; KiCad's own pad relief rounds the corners with r = the gap: ~3 mil more copper per corner, visible at 1x):
+  tool `board.yaml relief_pads: {corners: square, round: {LAYER: r}}` for tool-drawn pad reliefs (`join: spokes` on
+  pads), drafter `pr8c` converts every relief-joined pad; the pour via leaves' inner ends (~0.5-0.7 mil short with one
+  radius per layer) **left as they are** (no over-polishing).
 - **Defaults, as A / D** (proposed with the method, no objection): lands first (U4.7's chamfer; C20.1 and the P39 type
   on B.Cu; U5's and C23.2's corners; U3's lands; C1.1's bottom edge); documented exceptions for what the original has:
   Z304 / Z305 (no-net In3 copper), VCW023 (joined on B.Cu only), the 199 mask bridges of the 11 shared windows (those
