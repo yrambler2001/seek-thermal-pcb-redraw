@@ -40,3 +40,6 @@ pads:
   - {num: 6, shape: rect, at: [108.3, 25], size: [32.4, 16.15]}
   - {num: 7, shape: rect, at: [108.3, -25], size: [32.4, 16.15]}
   - {num: 8, shape: rect, at: [108.3, -75], size: [32.4, 16.15]}
+graphics:
+  # step 7b (d7ts, 2026-11-29): the printed pin-1 dot left of U5.1 (top silk; the user's red dot on F.Notes).
+  - {layer: F.SilkS, kind: circle, c: [-106.581, -98.655], r: 5.52, fill: true, w: 0, note: "U5 pin-1 dot (printed), board (622.985, 432.781): measure.py circle F.Mask 620.5 436 --thr 200 --rmax 12: centre (622.985, 432.781), ink d 11.537 (72/72 rays, rms 1.20 px = 0.15 mil; thr 170 gives d 11.99, same centre) -> top silk as printed (design = photo), r = (11.54 - 0.5) / 2; fplocal.py C U5"}

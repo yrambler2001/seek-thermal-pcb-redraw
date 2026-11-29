@@ -1,0 +1,3 @@
+# Board C bottom silkscreen that belongs to no part (step 7b, drafter d7bs, 2026-11-29): TP6's printed label (TP6 has
+# no land, the user's step-3 choice), B.SilkS, mirrored, in the designators' class (labels/bottom.yaml header).
+- {id: GSB01, layer: B.SilkS, kind: text, text: "TP6", at: [146.611, 198.722], rot: 0, size: [13.0, 12.686], thick: 3.1, mirror: true, note: "TP6 printed label (no land: the user step-3 choice); the designator class. ink box x 129.50 .. 163.88 / y 189.62 .. 205.87 (photo, B.Mask, b channel thr 160 = the 50 % ink edge; length 34.38, height 16.25); clean (on the pour): all four sides; drawn ink target (design = photo + (0.51, 0.33), minus 0.25 spread per side): length 33.88, height 16.1, centre (147.20, 198.08)"}

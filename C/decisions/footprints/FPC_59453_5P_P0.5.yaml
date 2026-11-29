@@ -38,3 +38,6 @@ pads:
   - {num: 5, shape: rect, at: [39.5, -23.83], size: [11.53, 36.47]}
   - {num: MP, shape: rect, at: [-68.5, 22.41], size: [19.7, 39.3], note: "fixing tab, left"}
   - {num: MP, shape: rect, at: [68.5, 22.41], size: [19.7, 39.3], note: "fixing tab, right"}
+graphics:
+  # step 7b (d7ts, 2026-11-29): the printed pin-1 dot left of J2.1, below the J2 label (top silk).
+  - {layer: F.SilkS, kind: circle, c: [-64.358, -33.737], r: 5.815, fill: true, w: 0, note: "J2 pin-1 dot (printed), board (880.112, 192.653): measure.py circle F.Mask 880 194.5 --thr 200 --rmax 12: centre (880.112, 192.653), ink d 12.127 (53/72 rays: the upward rays run into the J2 label's ink; rms 0.77 px = 0.1 mil; thr 170 gives d 12.39) -> design = photo, r = (12.13 - 0.5) / 2; partly on mask over copper (may read ~0.3 larger, as L27); fplocal.py C J2"}

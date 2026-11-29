@@ -8,3 +8,6 @@ pads:
   - {num: 2, shape: roundrect, at: [-19.5, 27.5], size: [26.5, 28.75], r: 5}
   - {num: 3, shape: roundrect, at: [19.5, 27.5], size: [26.5, 28.75], r: 5}
   - {num: 4, shape: roundrect, at: [19.5, -27.5], size: [26.5, 28.75], r: 5}
+graphics:
+  # step 7b (d7bs, 2026-11-29): bottom silk (layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-37.5, -54.72], r: 3.48, fill: true, w: 0, note: "X1 pin-1 dot (printed), right of X1's window by X1.1 / C20.2 (B.Notes red dot). measure.py circle B.Mask 987.3 48.5 --ch b --thr 160 --rmax 9: centre (986.641, 49.531) photo, ink d 7.458 (72/72 rays, rms 0.94 px: round) -> design (987.15, 49.86) (bottom silk registration + (0.51, 0.33)), d = 7.46 - 0.5 = 6.96"}

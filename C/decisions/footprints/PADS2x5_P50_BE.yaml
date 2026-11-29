@@ -14,3 +14,6 @@ pads:
   - {num: 8, shape: oval, at: [50.0, -25.0], size: [26.25, 18.7]}
   - {num: 9, shape: oval, at: [100.0, 25.0], size: [26.25, 18.7]}
   - {num: 10, shape: oval, at: [100.0, -25.0], size: [26.25, 18.7]}
+graphics:
+  # step 7b (d7bs, 2026-11-29): bottom silk (layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-125.34, 24.38], r: 3.75, fill: true, w: 0, note: "J1 pin-1 dot (printed), right of the 'J1' designator between it and J1.1 (960.05, 391.31); the user's B.Notes red dot sits on it. The J of the designator is cut back round the via at (925, 391.5), so the round blob right of the via (x 927.7-938.3 / y 387.5-395.5) is not part of the text. B.Mask --ch b --thr 160 edges: rows y 391 / 393 927.71 .. 938.26 / 927.95 .. 938.00 (its left merges with the J's remains over the via ring), columns x 934 387.51 .. (merges with a trace shine), x 935.5 387.79 .. 395.49 -> ink d ~8.0, centre (934.2, 391.6) photo = (934.71, 391.93) design; drawn d 7.5. measure.py circle (932.72, 391.64) d 10.29 (rms 4.6 px, takes in the via ring's halo): not used. DOUBTFUL +-1"}

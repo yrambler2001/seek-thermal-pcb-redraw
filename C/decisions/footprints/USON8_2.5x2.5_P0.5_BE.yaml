@@ -12,3 +12,6 @@ pads:
   - {num: 6, shape: rect, at: [9.5, -45.5], size: [9.1, 25.9]}
   - {num: 7, shape: rect, at: [-10.5, -45.5], size: [9.1, 25.9]}
   - {num: 8, shape: rect, at: [-29.5, -45.5], size: [9.1, 25.9]}
+graphics:
+  # step 7b (d7bs, 2026-11-29): bottom silk (layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-46.07, 44.39], r: 4.9, fill: true, w: 0, note: "U6 pin-1 dot (printed), merged with the right end of the 'U6' designator (the U's right stem top), 18 below U6.1 (1014.3, 106.0); the user's B.Notes red dot sits on it. Ink outside the drawn 'U6' glyphs (overlay crop): x ~1010-1020 / y ~117-127.5. B.Mask --ch b --thr 160 edges: column x 1016 117.36 .. 127.59, x 1017.5 115.70 .. 126.94 (the window rim above reads light at 114-116), right side row y 124 1019.83, y 126 1018.45 -> ink d ~10.3, centre (1014.9, 122.2) photo = (1015.41, 122.53) design; drawn d 9.8 (ink - 0.5). measure.py circle (1013.47, 122.32) d 12.24 has rms 8 px (it takes in the U's stem): not used. DOUBTFUL +-1 (its left half is inside the U's ink)"}
