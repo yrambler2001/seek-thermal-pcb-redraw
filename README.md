@@ -190,7 +190,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   clearance / min_width / thermal_gap ...}, applied after `zone_min_width`), `exclusions` (DRC findings accepted in
   that variant only).
   `draw.py A --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
-  `out/A-NAME/`.
+  `out/A-NAME/`. **Part files** `variants/NAME.<part>.yaml` (board C, 2026-11-30) are joined with the main file
+  (list fields joined in file order, `rules` merged, other fields only in the main file), so that drafters working
+  in parallel each keep their own entries; a part's `mask` entry may name `pads` (that part's `mask_pads` only).
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
   F.SilkS / B.SilkS), mirror (default true on B.*), hide, note}`: the part's own KiCad reference text, placed where
   the photo prints the designator (absolute position and angle as seen from the top; it stays linked to the
@@ -230,7 +232,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   differ. The photo is split into white (opening finish or silk ink: HSV V >= 200 and S <= 80, from the step 7
   colour survey) and mask; lists `WHITE` (photo white that is neither a drawn opening nor drawn silk, with the
   share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk on photo mask).
-- `draw.py A --variant NAME [--drc]` (step 9): the fab variant `decisions/variants/NAME.yaml` applied to the
+- `draw.py A --variant NAME [--drc] [--work X]` (step 9; with `--work X` a drafter's private build of the variant in
+  `work/A/drafts/X`): the fab variant `decisions/variants/NAME.yaml` (+ its part files) applied to the
   decisions, built into `out/A-NAME/` (work files `work/A/variants/NAME/`), with the same photo layers and layer
   presets as `out/A` (`kicad_photos.py --variant NAME`; fab.py strips the photos from its copies).
 - `fab.py A [--set NAME] [--no-step]` (step 9): the fab outputs of `fab.yaml` from the built boards (refuses a board
@@ -259,8 +262,8 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   Comments: MIDDLE click (or "comment mode" + left click) = a pin with text; "Copy all comments (JSON)" gives
   `[{board, layer, x, y, units: mil, view, text}]` to paste to Claude (kept in the browser). The page template is
   `tools/compare_page.html`; `--page-only` rewrites index.html from `out/compare/data.json` without rendering.
-- `review_html.py C [--work NAME]` (report-only, the user 2026-11-30): `out/review_C/index.html` (or `<work>/review/`
-  for a private build), a local review page of one board's drawing, every layer: All layers (top), F.Cu .. B.Cu,
+- `review_html.py C [--work NAME | --variant NAME]` (report-only, the user 2026-11-30): `out/review_C/index.html` (or
+  `<work>/review/` for a private build, `out/review_C-NAME/` for a fab variant; comments are kept per build), a local review page of one board's drawing, every layer: All layers (top), F.Cu .. B.Cu,
   F.Mask + F.SilkS, B.Mask + B.SilkS, B side. Each layer as KiCad draws it (default colours), its photo in the board
   frame, the outline over the photo, or a blend (keys 1-4; hold left = photo, hold right = outline; PgUp / PgDn =
   layer; drag / wheel / double-click = fit). Comments as on the compare page: MIDDLE click = a pin with text; "Copy

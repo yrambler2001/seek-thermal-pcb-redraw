@@ -1176,6 +1176,59 @@ finish (gold) instead of grey paste, and the paste layers (the stencil) leave th
 (with H1-H5 / TH1-TH2). Private build `gold`: readback 0, DRC 0 / 0 / 3 excluded; 3D renders before / after in
 `work/C/views/gold/` (`gold_before_after.png`, `u3_before_after.png`).
 
+### Step 9 method (fab outputs; the user's choices 2026-11-30)
+
+- **As A / D** (the user's "continue"): three sets, the **faithful** design (with a spec sheet) and copies adapted to
+  **JLCPCB** / **PCBWay** at **4 / 4 mil** (`C/decisions/variants/jlcpcb.yaml`, `pcbway.yaml` + part files
+  `<fab>.tracks / zones / mask / outline.yaml`, one per drafter); Gerber X2 + job file, Excellon + drill map, IPC-D-356,
+  position file + BOM, drawing PDF, STEP (`C/decisions/fab.yaml`); check `gerbcheck.py` + the user on the review pages
+  (no reviewer agents). **Four finishes in every set** (the user, 14c: ENIG / leaded HASL / lead-free HASL / OSP,
+  "no matter the bonding").
+- **Orchestrator:** a nominal symmetric 6-layer **1.6 mm** stack-up (prepreg 0.2 / core 0.4 / prepreg 0.26 / core 0.4 /
+  prepreg 0.2; outer 1 oz finished, inner 0.5 oz; no impedance control), **green** mask, **white** silk (photos
+  `work/C/views/s9/`), finish **ENIG** (the user's golden lands); fab origin the outline's bounding-box bottom-left
+  (0, 472.01); not placed: H1-H5, TH1 / TH2 (the shutter by hand), J1 / TP* / FID* (bare lands), C18 (DNP), U3 (a
+  wire-bonded die).
+- **No paste on the bare lands** (the user's review: "make test points, programming pins, small circles like near c26,
+  sensor pads golden"): section "The user's review: gold contacts, no paste".
+- **Probe p9** (`C/reviews/step9_probe_p9.md`): both fabs' limits for a 6-layer 1.6 mm board read 2026-11-30; DRC 78 /
+  79 on the probe variants; 13 choices with crops on a choices page (`out/review_C/step9_choices.html`).
+- **The user's choices** (all as recommended, 2026-11-30): 1a nudge every gap (52); 2a widen pour necks to 4 by easing
+  the pinching neighbour (no piece lost); 3a widen the dead-end fingers; 4a / 5a accept the taper tips and the corner
+  pull-back; 6a trim H5's ring at the fab's edge distance, **with the note "pcb has to be a little bit wider so that
+  circle is ok"** -> the outline's bottom-left corner redrawn (below); 7a grow the inner cut-outs round the plated
+  holes; 8a PCBWay keeps the 0.157 mm via holes and 9a the 4.1-mil rings (its medium class); 10a grow VE012 / VE013's
+  In1 pads; **11b N27WP stays at 2 mil**; 12a R2 / R3 mask stubs to 4; 13a JLCPCB land openings >= 0.09 mm from
+  other-net copper; 14c four finishes.
+
+### Step 9 results (2026-11-30)
+
+- **The bottom-left corner** (fixer ol9, `C/reviews/step9_outline_corner_ol9.md`): the step-2 arc (R 150.25, fitted to
+  the photos' black cut) ran over the board material; the user chose (crop) the arc fitted to the **outermost
+  material of all photos, R 138.4** about (138.4, 333.61) (rms 3.2; the mirror of the top-left R 117.1 was the other
+  option). H5's land 6.48 from the edge (was 2.45): `edge_H5` dropped; H5 has its own land type
+  `MH_PTH_41_57_H5.yaml` (the fab sets trim its ring along the edge: JLCPCB depth 1.42, ring 6.48; PCBWay 3.39, ring
+  4.51; a straight cut would leave PCBWay 3.67).
+- **The user's updated sensor model** (0.24 mm pitch, every stitch on its land): section "The user's sensor and
+  shutter models".
+- **Variants** (drafters in parallel, own part files; private variant builds `draw.py --variant N --work X`):
+  - v9t tracks / vias (`step9_variants_tracks_v9t.md`): 52 gaps to 4.03 (USB pairs symmetric, XTAL1, CAM_DATA2-4);
+    T2012 8.05 from VE016's hole; VE012 / VE013 In1 pads d 12.0 (JLCPCB) / 16.25 (PCBWay).
+  - v9z pours (`step9_variants_zones_v9z.md`): 83 neck rules (pour-to-item >= 4.3): N1 / N3 / the pinch necks / Z303's
+    strip back; ZBW03 / ZFW03 at 4; plated holes 0.3 mm (JLCPCB, -12,784 mil^2 of plane) / 8 mil (PCBWay) from inner
+    copper; In4's VDD web fixed at 4.35 (it filled differently build to build); plane loops (3.65-3.84) as documented
+    rules; ~240 mil^2 of small pieces not restorable; pours grow along the eased nets (JLCPCB ~+7,300, PCBWay ~+6,900
+    mil^2; accepted as D).
+  - v9m mask (`step9_variants_mask_v9m.md`): R2 / R3's 12 stubs 4.00 (both); JLCPCB 42 openings -> 0 nearer than 0.09
+    mm to other-net copper (per pad; smallest 3.5433); webs >= 4.27.
+  - Tools: variant part files, `{ref, pads, mask}` entries, `draw.py --variant --work`, fab.py's age check on part
+    files, `review_html.py --variant` (comments kept per build).
+- **Builds** (2026-11-30): faithful / jlcpcb / pcbway each readback 0, **DRC 0 / 0** (3 excluded); `fab.py C`: 12
+  zips (3 sets x 4 finishes, 21 files each), assembly 56 placements / 42 BOM lines, STEP 6.6 MB per set
+  (`out/C/fab/<set>/`); **gerbcheck** (gerbonara) per set: every copper layer, both masks / silks and the outline
+  equal their design (0.0 mil^2 after edge slivers < 0.75), 144 / 144 drill hits (largest offset 0.028), no paste on
+  the 47 bare lands. Review pages: `out/review_C/`, `out/review_C-jlcpcb/`, `out/review_C-pcbway/`.
+
 ## Status
 
 | Step | State |
@@ -1188,7 +1241,7 @@ finish (gold) instead of grey paste, and the paste layers (the stencil) leave th
 | 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
 | 7. Silkscreen and mask | **done** (2026-11-29, checkpoint C5): method ("Step 7 method"), 7a registration + surveys + classes ("Step 7a results"), 7b four drafters, 7c reviews / fixers / re-reviews ("Step 7b / 7c results"); N27WP refitted as traced copper; readback 0, DRC 406 (63 known + window mask bridges + silk text minimums + merged-print overlaps: step 8) |
 | 8. DRC to zero, the user's KiCad review | **done** (2026-11-30): drawn, DRC 0 / 0 (checkpoint C6, 2026-11-29); the user's review in KiCad and on the review page (sections "The user's review, batch 1" .. "The user's answers", the N27WP stroke font); readback 0, DRC 0 violations, 0 unconnected, 3 excluded |
-| 9. Gerbers and drill files | |
+| 9. Gerbers and drill files | **done** (2026-11-30, checkpoint C7): method / results ("Step 9 method" / "Step 9 results"); stack-up 1.6 mm, green / white, ENIG; probe p9, the user's 14 choices; corner R 138.4; variants v9t / v9z / v9m; faithful / JLCPCB / PCBWay DRC 0 / 0, 12 zips, gerbcheck equal on every layer |
 
 ## Compaction checkpoints (board C; the user's rule from the top README, asked again 2026-11-27)
 
@@ -1211,12 +1264,8 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-30): step 8 drawn and the user's review done** (sections "Step 8 method" .. "Step 8b / 8c
-results", "The user's sensor and shutter models", "The user's review, batch 1", "hand-drawn copper -> tracks", "The
-user's answers to Q1 / Q6-Q13" (Q6 reverted), "N27WP refit" (now a 2-mil stroke font)); the review page
-`tools/review_html.py C` -> `out/review_C/index.html` (middle-click comments, question pins); `out/C` current (rebuilt
-2026-11-30, KiCad closed). Next: **step 9, fab outputs** (method first, with the user: as A / D -- faithful + JLCPCB /
-PCBWay sets, finishes, outputs, gerbcheck + checks; C's fab notes: the mask's ~5 / 6 mil short ends, the necks N1-N4 /
-VCE008 / VCE030, 3-mil tracks and the 4.25-mil gaps, silk strokes 2.4-4.4 mil, N27WP's 2-mil stroke, KiCad's "subtract
-mask from silk"); checkpoint C7; then board B (pours by the user's rules: no hand cuts, straight sides, tracks not
-hand-drawn copper), then the schematic.
+**Resume here (2026-11-30, checkpoint C7): board C done through step 9** (sections "Step 9 method" / "Step 9
+results"; fab files `out/C/fab/<set>/`, review pages `out/review_C/`, `out/review_C-jlcpcb/`, `out/review_C-pcbway/`;
+`out/C` / `out/C-jlcpcb` / `out/C-pcbway` current, KiCad closed). Next: **board B** (pours by the user's rules: no hand
+cuts, straight sides, tracks not hand-drawn copper; bare test / programming / bond lands without paste), then the
+schematic.

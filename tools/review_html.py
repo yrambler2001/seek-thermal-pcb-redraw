@@ -1,6 +1,6 @@
 """review_html.py -- a local HTML review page of one board's drawing, every layer, with comments (report-only).
 
-  review_html.py C [--work NAME] [--out DIR] [--res 5] [--page-only]
+  review_html.py C [--work NAME | --variant NAME] [--out DIR] [--res 5] [--page-only]
 
 Reads the build's readback (work/<B>/readback.json, or the private build of draw.py --work NAME) and the board's
 photos, and renders every layer into the board frame (mil, the outline box + 15 mil, `--res` px per mil):
@@ -44,6 +44,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
     ap.add_argument("--work", metavar="NAME", help="private build of draw.py --work NAME")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME): out/review_<B>-NAME")
     ap.add_argument("--out", help="output folder (default out/review_<B>, or <work>/review with --work)")
     ap.add_argument("--res", type=float, default=5.0, help="px per board unit (default 5)")
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json")
@@ -51,8 +52,11 @@ def main():
                     "label}]}] (default work/<B>/review_questions.json if it exists)")
     a = ap.parse_args()
     B = a.board
-    wd = fa.work_dir(B, a.work)
-    out = Path(a.out) if a.out else (wd / "review" if a.work else HERE.parents[1] / "out" / f"review_{B}")
+    if a.variant and a.work:
+        fa.die("--variant and --work cannot be combined")
+    wd = fa.work_dir(B) / "variants" / a.variant if a.variant else fa.work_dir(B, a.work)
+    out = Path(a.out) if a.out else (wd / "review" if a.work else
+                                     HERE.parents[1] / "out" / (f"review_{B}-{a.variant}" if a.variant else f"review_{B}"))
     out = out.resolve(); out.mkdir(parents=True, exist_ok=True)
     page = PAGE.read_text(encoding="utf-8")
     qf = Path(a.questions) if a.questions else fa.work_dir(B) / "review_questions.json"
@@ -235,7 +239,7 @@ def main():
     emit("B side", "B side (B.Cu on top + B.SilkS; seen from the top, not flipped)", finish(img), "B.Notes",
          outline([(cu["B.Cu"], LINE["cu"]), (silks["B"], LINE["silk"])]))
 
-    data = {"board": B, "build": a.work or "shared", "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
+    data = {"board": B, "build": a.work or (f"variant {a.variant}" if a.variant else "shared"), "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
             "mil_mm": 0.0254, "layers": entries, "questions": questions}
     (out / "data.json").write_text(json.dumps(data, indent=0), encoding="utf-8")
     (out / "index.html").write_text(page.replace("/*__DATA__*/{}", json.dumps(data)), encoding="utf-8")

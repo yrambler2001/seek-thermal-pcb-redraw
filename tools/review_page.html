@@ -103,7 +103,7 @@ const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('st
 const pinsEl = $('pins'), editor = $('editor');
 const img = { photo: $('img-photo'), draw: $('img-draw'), line: $('img-line') };
 let L = null, s = 1, tx = 0, ty = 0, base = 'draw', shown = 'draw', drag = null, keyMode = null, cmode = false, editing = null;
-const KEY = `review-${DATA.board}-comments`;
+const KEY = `review-${DATA.board}${DATA.build && DATA.build !== 'shared' ? '-' + DATA.build.replace(/\s+/g, '_') : ''}-comments`;  // per build: a variant's page keeps its own
 let comments = []; try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { comments = []; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(comments)); } catch (e) {} }
 const mm = v => +(DATA.mm0 + v * DATA.mil_mm).toFixed(3);
