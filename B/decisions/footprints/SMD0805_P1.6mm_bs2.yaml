@@ -1,0 +1,17 @@
+name: SMD0805_P1.6mm_bs2
+type: smd
+description: "0805 inductor land as on board B (L8 TDK MLZ2012M2R2HT000), pitch 1.6 mm, lands 44.75 x 52.97"
+note: >-
+  Board B, drafter p3bs2 (step 3, 2026-11-30). C's candidate SMD0805_P63_BE (lands 46.35 x 54.3, pitch 63.45) does
+  NOT fit B: B's lands read 1.6 shorter and 1.33 narrower, pitch 0.37 less -> B's own type (geometry only; C's mask /
+  teardrop / model fields are later steps). TDK MLZ2012 2.0 x 1.25 mm (datasheets/inductors-beads, the shape only;
+  no polarity). B.Cu (unregistered photo), measure.py edgeline --len 3 --step 1 at a fixed threshold 145 (Otsu
+  131-160 gives the same within 0.06), work/B/p3bs2/l8.txt: left land L 1240.54 (20 pts, y 296-324; its top-left
+  corner carries a trace) / R 1285.27 (44 pts), T 275.26 (33) / B 328.21 (36); right land L 1303.61 (39) / R
+  1348.37 (42), T 275.16 (34) / B 328.14 (38); all fits rms 0.08-0.13. Lands 44.73 / 44.76 x 52.95 / 52.98 -> 44.75 x
+  52.97; centres 1262.91 / 1325.99 -> pitch 63.08 (gap 18.34): 1.6 mm = 62.99 within 0.09 (well below the edge
+  noise) -> exact 1.6 mm (the user's rule 2). Whole-mil remark: 63 also within 0.08 (coincidence; metric kept).
+  Corners drawn square. One instance only.
+pads:
+  - {num: 1, shape: rect, at: [-31.496, 0], size: [44.75, 52.97]}
+  - {num: 2, shape: rect, at: [31.496, 0], size: [44.75, 52.97]}

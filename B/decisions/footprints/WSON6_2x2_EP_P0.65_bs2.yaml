@@ -1,0 +1,41 @@
+name: WSON6_2x2_EP_P0.65_bs2
+type: smd
+description: "TI DRV WSON-6 2 x 2 mm with exposed pad as on board B (U4 TPS62590DRV, bottom side): 6 lands 25.65 x 10.5, columns 82.48 apart, rows on an exact 0.65 mm pitch; EP 36.17 x 74.26 with one 45-degree chamfer"
+note: >-
+  Board B, drafter p3bs2 (step 3, 2026-11-30). Component view = TI's top view (datasheets/TPS62590/tps62590.pdf
+  p.3 pinout; p.25 DRV0006D land pattern: pin 1 top-left, 1-3 down the left column, 4-6 up the right column, 7 =
+  thermal pad): 1 SW, 2 MODE, 3 FB, 4 EN, 5 VIN, 6 GND, 7 EP (GND). C's candidate WSON6_2x2_EP_BE (lands 26.0 x
+  10.85, columns +-41.5, rows on a 26-mil pitch, EP 37.8 x 72.0, chamfer 14.28) NOT kept: B's rows sit 0.41 / 0.82
+  closer (pitch 25.64 measured = 0.65 mm), the lands are ~0.35 smaller each way and the EP 1.6 narrower. Geometry only
+  (no mask / teardrop / model fields: later steps on B). Measured on B.Cu (unregistered photo; measure.py edgeline
+  --len 3 --step 1 at Otsu 137-160 and cut, work/B/p3bs2/u4.txt / u4c.txt), board frame: the part sits at rot 0 on
+  the bottom, so board x = x0 + local x, board y = y0 - local y, origin (1302.31, 218.55).
+  COLUMNS: left column R edges 1273.53 / 1273.54 / 1273.97, L edges 1248.30 (pin 1, 7 pts) / 1248.5 (pin 2, short);
+  horizontal cuts pin 1 1261.28 (w 26.00) / 1261.18 (25.70), pin 2 1260.80 (25.07) -> centre 1261.08; right column L
+  1330.49 / 1330.88, R 1356.61 / 1356.24, cuts 1343.62 (w 26.34) / 1343.44 (25.47) -> centre 1343.55. Separation
+  82.47 -> +-41.24; x0 = 1302.31. ROWS: left column T/B 187.73/198.14, 213.45/223.63, 238.97/249.43 -> centres
+  192.93, 218.54, 244.20 (steps 25.61 / 25.66; vertical cuts 192.89-192.97, 218.45-218.57, 244.54); right column T/B
+  187.35/198.38 (pin 4), 213.35/223.91 (pin 5) -> 192.87, 218.63; pin 6 merges into the GND pour (as on C). Pitch
+  25.64 = 0.65 mm (25.591) within 0.05 -> exact 0.65 mm (the user's rule 2); y0 = 218.55 (the five rows' centres
+  with the 0.65-mm steps: 218.52 / 218.52 / 218.61 / 218.49 / 218.60). LAND SIZE: widths (edges) 25.67 / 25.0 /
+  26.12 / 25.36, (cuts) 26.00 / 25.70 / 25.07 / 26.34 / 25.47 -> 25.65 (mean of 9); heights (edges) 10.41 / 10.19 /
+  10.46 / 11.03 / 10.56, (cuts) 10.51 / 10.41 / 10.46 / 10.63 / 9.98 / 10.66 / 10.79 / 10.48 / 10.68 -> 10.5 (mean
+  of 14). Corners drawn square. Whole-mil remark: none (the rows are metric).
+  EXPOSED PAD (7): free copper edges L 1284.40 (36 pts, y 192-234) / R 1320.57 (37 pts, y 180-222) -> width 36.17,
+  centre 1302.48 = x0 + 0.17 (noise: drawn centred); top edge 181.42 (edgeline 18 pts x 1290-1316, free: a 8.8-wide
+  gap to the trace above) = 37.13 above y0. The bottom merges into the GND pour round pin 6 and the two vias (pour
+  bottom edge 256.6 at x 1302, ~263 at x 1310-1330): NOT readable -> drawn SYMMETRIC about the lands' centre as TI's
+  EP (bottom 255.68), height 74.26. DOUBTFUL (C took 72.0 from the tinned area; the mask photos are not used for
+  land sizes on B): the zones step decides the pour round it. CHAMFER: the EP's bottom-left corner in top view
+  (local top-left 'tl', the footprint is mirrored in y on the board) follows the SW trace from pin 1: edgeline B.Cu
+  (1289, 242)-(1300, 253) --angle -45, 16 pts, rms 0.17: x - y = 1044.95, direction 44.4 deg (45 within noise);
+  a square corner would overlap that trace -> 45-degree chamfer, legs 16.4 (from the drawn EP edge x 1284.23 /
+  bottom 255.68 to the line).
+pads:
+  - {num: 1, shape: rect, at: [-41.24, -25.591], size: [25.65, 10.5], note: "SW; board bottom-left land (1261.07, 244.14): the printed L-bracket (B.Mask / intact pcb1) and the user's red bracket at its lower left"}
+  - {num: 2, shape: rect, at: [-41.24, 0], size: [25.65, 10.5], note: "MODE"}
+  - {num: 3, shape: rect, at: [-41.24, 25.591], size: [25.65, 10.5], note: "FB; board top-left land"}
+  - {num: 4, shape: rect, at: [41.24, 25.591], size: [25.65, 10.5], note: "EN; board top-right land, joined to pin 5 by a neck"}
+  - {num: 5, shape: rect, at: [41.24, 0], size: [25.65, 10.5], note: "VIN"}
+  - {num: 6, shape: rect, at: [41.24, -25.591], size: [25.65, 10.5], note: "GND; board bottom-right land, merged into the GND pour (size from the other five)"}
+  - {num: 7, shape: chamfrect, at: [0, 0], size: [36.17, 74.26], chamfer: 16.4, corners: [tl], note: "exposed pad; width from the free copper edges, height symmetric about the lands (see the note); one 45-degree chamfer at the board's bottom-left corner"}
