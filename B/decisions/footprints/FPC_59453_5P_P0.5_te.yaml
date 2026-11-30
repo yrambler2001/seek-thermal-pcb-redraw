@@ -1,0 +1,36 @@
+name: FPC_59453_5P_P0.5_te
+type: smd
+description: "Amphenol FCI 59453 0.5 mm FPC connector, 5 contacts + 2 fixing tabs: J2 of board B"
+note: >-
+  Board B top, drafter p3te (step 3, 2026-11-30). J2 = the user's "59453-051110ECHLF" (Amphenol FCI 0.5 mm FPC / FFC
+  connector, 5 contacts + 2 fixing tabs; C's J2). Defined as the drawing's "Recommended PCB layout (component side)"
+  (datasheets/59453-051110ECHLF sheet 5: contacts in a row above, the tabs below and outside, "No.1 Contact Pos." =
+  the LEFT contact), which is the board's top view: rot 0 (B's contacts sit above its tabs, as C's). Origin = the
+  centre of the lands' bounding box. C's candidate FPC_59453_5P_P0.5 (contacts 11.53 x 36.47 on the whole-mil steps
+  20 / 20 / 19 / 20, tabs 19.7 x 39.3 at -29 / +108 from contact 1) NOT kept: B's tabs are 1.7 x 2.0 smaller and B's
+  contacts sit on the exact 0.5 mm grid (below) -> B's own type.
+  Measured on F.Cu (work/B/p3te/sides.py: Otsu edges, thr ~161-163, levels ~85 / ~234; perpendicular profiles every
+  0.5 mil along each side's middle, profiles within 2 mil of a trace / neck dropped). Contacts: sides 906.66-918.00 /
+  926.72-937.70 / 946.07-957.20 / 966.01-977.06 / 985.76-996.95 (61-66 profiles each, sd 0.13-0.23) -> centres
+  912.33 / 932.21 / 951.63 / 971.54 / 991.36, steps 19.88 / 19.42 / 19.91 / 19.82, span 79.03 (r12b's 79.03);
+  widths 11.34 / 10.98 / 11.13 / 11.06 / 11.19 -> 11.14 (C 11.53: -0.39). EXACT 0.5 mm fits (rms 0.11 after the
+  offset; the photo's x reads +0.15 % long) better than C's whole-mil pattern 0 / 20 / 40 / 59 / 79 (rms 0.31,
+  contact 3 off 0.58) -> contacts at -1.0 / -0.5 / 0 / +0.5 / +1.0 mm. Top ends 176.91 / 177.04 / 176.97 (contacts
+  1 / 4 / 5; 2 and 3 have traces leaving upward) -> 176.97. Bottom ends: every contact is joined there (contacts 1 / 5
+  neck into via links, 2-4 into traces); readings 212.3-213.9 beside the flares (corner profiles 212.34-213.05,
+  medians 213.42-213.86) -> 213.3 +-0.5 -> length 36.33 (C 36.47), centre y 195.13. Fixing tabs (MP): left x
+  874.18-892.24, y 222.95-260.51; right x 1011.62-1029.56, y 223.35-260.44 (23-64 profiles per side, sd <= 0.31) ->
+  18.06 x 37.55 / 17.94 x 37.10 -> 18.0 x 37.33, centres (883.21, 241.73) / (1020.59, 241.89): span 137.38 (x
+  corrected ~137.2); the drawing's tabs at +-1.74 mm about the contacts' centre (3.48 mm = 137.01) -> "1.74mm" used
+  (C read 137.2 too). Contacts' centre 951.81, tabs' centre 951.90: symmetric within 0.1. Least-squares origin x
+  951.84 (contacts and tabs); y = middle of contact top 176.97 and tab bottom 260.475 = 218.72: contacts at local
+  -23.59, tabs at +23.09. Residuals of the drawn lands against the measured centres <= 0.25 (right tab). Land
+  corners square (etch rounding). Pad names: contacts 1-5 (drawing: No.1 left), tabs MP (C's / A's name).
+pads:
+  - {num: 1, shape: rect, at: ["-1.0mm", -23.59], size: [11.14, 36.33]}
+  - {num: 2, shape: rect, at: ["-0.5mm", -23.59], size: [11.14, 36.33]}
+  - {num: 3, shape: rect, at: [0, -23.59], size: [11.14, 36.33]}
+  - {num: 4, shape: rect, at: ["0.5mm", -23.59], size: [11.14, 36.33]}
+  - {num: 5, shape: rect, at: ["1.0mm", -23.59], size: [11.14, 36.33]}
+  - {num: MP, shape: rect, at: ["-1.74mm", 23.09], size: [18.0, 37.33], note: "fixing tab, left"}
+  - {num: MP, shape: rect, at: ["1.74mm", 23.09], size: [18.0, 37.33], note: "fixing tab, right"}

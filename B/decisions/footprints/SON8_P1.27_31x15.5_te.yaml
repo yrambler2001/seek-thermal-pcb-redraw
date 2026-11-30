@@ -1,0 +1,39 @@
+name: SON8_P1.27_31x15.5_te
+type: smd
+description: "8-land SON (two rows of 4 at 1.27 mm), lands 31.05 x 15.45, rows 215.85 apart: U5 of board B"
+note: >-
+  Board B top, drafter p3te (step 3, 2026-11-30). U5 = the user's "Spansion FL032PIF" (S25FL032P SPI flash). C's
+  candidate WSON8_6x5_P1.27 (C's U5, a Winbond W25Q32JV in WSON-8 6 x 5: lands 32.4 x 16.15, rows 216.6 apart, pitch
+  50.0) NOT kept: B's lands are 1.0-1.4 shorter and ~0.7 narrower and the rows 0.6-0.75 closer (below) -> B's own type.
+  Not SOIC-8 208 mil (its rows would be ~275-310 apart): a SON / WSON-class land pattern like C's. The S25FL032P
+  datasheet is NOT in datasheets/ (not downloaded, by the rules): the package (WSON 6 x 5 / 6 x 8 class) is not
+  identified and the pins are numbered by the standard SOIC / WSON-8 convention (identical for both): seen from the
+  top, pin 1 top-left, 1-4 down the left side, 5-8 up the right side (counter-clockwise), as C's footprint. Defined in
+  that package top view; on the board at rot 90 (pin 1 = the bottom-left land, the user's red dot on F.Notes at
+  ~(622, 432) beside it, as C's).
+  Measured on F.Cu (work/B/p3te/sides.py: perpendicular Otsu-edge profiles every 0.5 mil along each side's middle,
+  corners +-4 left out, profiles within 2 mil of a trace / via neck dropped; thr ~154-161, levels ~80 / ~230).
+  Board frame (rows y, columns x): top row (pins 8..5) U5.8 x 646.11-661.62, y 195.07-226.62; U5.7 x 696.42-711.90,
+  y 195.59-(bottom has a trace flare); U5.6 x 746.09-761.89, y 195.63-227.02; U5.5 x 796.24-811.93, y 195.48-(flare).
+  Bottom row (pins 1..4) U5.1 x 646.17-661.65, y 411.52-442.16; U5.2 x 696.53-711.67, y 411.77-442.20; U5.3 x
+  746.19-761.54, y 411.62-442.41; U5.4 x 796.46-811.71, y (its GND stem on top)-442.37. Widths 15.51 / 15.48 / 15.80 /
+  15.69 / 15.48 / 15.14 / 15.35 / 15.25 -> 15.45 (mean). Lengths: top row 31.55 / 31.39, bottom row 30.64 / 30.43 /
+  30.79 (the rows read 0.85 apart; one size for all eight as the original's design is symmetric, the user's rule from
+  C) -> 31.05 (mean of the two rows); the drawn top-row lands are ~0.2 short and the bottom-row lands ~0.2 long at
+  their outer ends. Columns (both rows): 653.89 / 704.13 / 753.93 / 804.08 (top and bottom row within 0.04-0.13):
+  steps 50.24 / 49.80 / 50.15, free fit 50.06 = 1.27 mm (50.0; the photo's x reads +0.15 % long, i.e. 50.075):
+  EXACT 1.27 mm used (residuals <= 0.12). Rows: centres 211.07 (top: 210.85 / 211.32 clean, 211.11 / 211.00 from the
+  tops + half length) and 426.92 (426.84 / 426.98 / 427.02, U5.4 426.85) -> spacing 215.85 (5.48 mm; the photo's y
+  reads ~0.15 % short: ~216.2). 5.5 mm (216.54) lies 0.7 off (0.35 after the y correction): no round metric value fits
+  clearly better than the noise -> measured 215.85 kept (+-107.93). C measured 216.47 on its photos. Corners: the
+  photo's land corners are rounded r ~3-4 (etch; C made its U5 pins 2-8 roundrect r 4.7 in step 8): square here,
+  step 8 decides. No exposed-pad land: between the rows the board has traces, vias and pour (as C).
+pads:
+  - {num: 1, shape: rect, at: [-107.93, -75], size: [31.05, 15.45]}
+  - {num: 2, shape: rect, at: [-107.93, -25], size: [31.05, 15.45]}
+  - {num: 3, shape: rect, at: [-107.93, 25], size: [31.05, 15.45]}
+  - {num: 4, shape: rect, at: [-107.93, 75], size: [31.05, 15.45]}
+  - {num: 5, shape: rect, at: [107.93, 75], size: [31.05, 15.45]}
+  - {num: 6, shape: rect, at: [107.93, 25], size: [31.05, 15.45]}
+  - {num: 7, shape: rect, at: [107.93, -25], size: [31.05, 15.45]}
+  - {num: 8, shape: rect, at: [107.93, -75], size: [31.05, 15.45]}
