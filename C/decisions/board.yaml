@@ -38,7 +38,11 @@ rules:
   edge_clearance: 3.75       # step 8 (the user, 2026-11-29: the original's smallest away from H5): B.Cu's pour at the chipped
                              #   bottom-left cut 3.76 (q8c 3a; the photo ~3.9), every other copper >= 16.46 from the edge; KiCad clips
                              #   the fills at this distance. H5's land (2.4 from the drawn cut) has its own rule (rules/step8.yaml).
-                             #   Was 3.5 (step 6, provisional)
+                             #   Was 3.5 (step 6, provisional). Fixer ol9 (2026-11-30): the bottom-left corner is now the visible
+                             #   corner (the user's choice: outline.yaml E_bl R 138.4 about (138.4, 333.61)): H5's land 6.48 from
+                             #   the edge (edge_H5 dropped); smallest copper-to-edge now H5's land 6.48, then the corner's pours
+                             #   B.Cu ZBW01 9.10, F.Cu ZFW01 10.22, In1 ZP01 10.33 (build ol9 readback): nothing needs 3.75 any
+                             #   more (value kept; the orchestrator's call). Fab sets: H5's ring trimmed (variants/*.outline.yaml)
   hole_to_hole: 13.5         # step 8a (orchestrator, 2026-11-29): the drawing's closest drills are 13.85 apart edge to edge (TMS_SWDIO
                              #   / RESET_N vias; then 13.97, 14.15: a DRC test on a copy at 1 mm); was KiCad's 0.25 mm
   hole_clearance: 7.5        # step 8a: the smallest copper-to-other-net-hole distance is 7.67 (In2 VIN track vs the BUCK_MODE via;
