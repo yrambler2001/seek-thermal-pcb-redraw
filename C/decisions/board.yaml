@@ -4,6 +4,29 @@ kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6
 copper_layers: 6             # photos: F.Cu, In1 / In2 ground from the top, In3 / In4 ground from the bottom, B.Cu
 thickness: 1.6mm             # user (2026-11-26): board C is 1.6 mm thick (was a provisional 1.0 mm placeholder; not readable
                              #   from the layer photos)
+# Step 9 (orchestrator, 2026-11-30; method as A / D, the user's "continue"): the layer thicknesses cannot be read from
+# the photos (ground-down layers, no cross-section): a nominal symmetric 6-layer 1.6 mm stack (outer 0.5 oz base plated
+# to ~1 oz for the 3-mil lines, inner 0.5 oz, FR-4); copper + dielectric = 0.14 + 1.46 = 1.60 mm. The fab's own 1.6 mm
+# 6-layer stack is acceptable (fab notes); no impedance control (as A / D).
+stackup:
+  - {layer: F.Mask, thickness: 0.01mm, color: Green, note: "the original's mask: green on both sides (photos 5Top3 / B.Mask, work/C/views/s9/fmask_colour.png / bmask_colour.png)"}
+  - {layer: F.Cu, thickness: 0.035mm}
+  - {dielectric: prepreg, thickness: 0.2mm, material: FR4, er: 4.4}
+  - {layer: In1.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.4mm, material: FR4, er: 4.6}
+  - {layer: In2.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.26mm, material: FR4, er: 4.4}
+  - {layer: In3.Cu, thickness: 0.0175mm}
+  - {dielectric: core, thickness: 0.4mm, material: FR4, er: 4.6}
+  - {layer: In4.Cu, thickness: 0.0175mm}
+  - {dielectric: prepreg, thickness: 0.2mm, material: FR4, er: 4.4}
+  - {layer: B.Cu, thickness: 0.035mm}
+  - {layer: B.Mask, thickness: 0.01mm, color: Green}
+silk_color: White            # the original's ink (photos)
+finish: ENIG                 # step 9 (orchestrator, 2026-11-30): the user's review (2026-11-30): the test points, J1's programming
+                             #   lands, the fiducials and the sensor's bond lands are golden (none soldered; FID1 pale gold on
+                             #   5Top3, work/C/views/s9/fmask_colour.png); wire bonding needs a gold finish. The fab sets
+                             #   (decisions/fab.yaml) write one set per finish
 rules:
   min_hole: 5.5              # step 4a (orchestrator, 2026-11-27): the small-drill vias' finished hole reads ~6.2 (F 6.4 / B 5.9;
                              #   provisional type value 6.15, final pooled sizes after the via review); the build's default 8

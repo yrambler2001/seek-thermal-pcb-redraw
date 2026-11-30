@@ -1,0 +1,37 @@
+# Fab outputs of board C (step 9, 2026-11-30; method as A / D, the user's "continue"). tools/fab.py C writes them from
+# the built boards (out/C, out/C-<variant>) into out/C/fab/<set>/. Every value here is a decision; fab.py only exports as
+# written. Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe p9 and the user's choices.
+sets:
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "as A / D: the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the user's golden test / programming / bond lands)"}
+
+marking: {text: "PN 714 Rev D", rev: "D", note: "the original's own top print (step 7 board text 'PN 714' / 'Rev D' / '17 Apr 2017'); fab.py puts it in the drawing's title block (rev, comment 2)"}
+
+# Gerber layers (never the User.* photo layers: viewing aid only; F.Fab holds the original fab's UL logo / "JK1" /
+# "94V-0" / "3321" marks: documentation, not printed)
+layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
+origin: {at: [0, 472.01], note: "the outline's bounding-box bottom-left corner (left edge x 0, bottom edge y 472.01): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A / D; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A / D: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do (step 7: the original's ink never lies inside a land opening); 6 decimals"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A / D: Excellon in mm with decimal points; plated / unplated in separate files (board C has only plated holes: the 137 vias, H1-H5, TH1 / TH2); drill map in the drawing PDF"}
+assembly: {units: mm, not_placed: [H1, H2, H3, H4, H5, TH1, TH2, J1, TP1, TP2, TP3, TP4, TP5, TP7, TP8, TP9, FID1, FID2, FID3, FID4, FID5, FID6, C18, U3], note: "position file and BOM leave out the mounting holes H1-H5, the shutter coil's terminals TH1 / TH2 (the shutter is fitted by hand), the bare lands J1 / TP* / FID* (no component), C18 (the original's 'N/A': lands only, DNP) and U3 (the image sensor: a bare die glued and wire bonded on its 23 lands, chip on board: not a pick-and-place part); bottom parts in KiCad's convention (seen from the top)"}
+step: {note: "the board with its 3D models (KiCad library, the manufacturers' models and the user's sensor / shutter models: the local copies are not in git), drill origin as above"}
+
+finish_text:
+  ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
+  HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
+  HASL_leadfree: "HASL, lead-free (RoHS)"
+  OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
+notes:
+  faithful:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.6 mm +-10 %."
+    - "Stack-up: nominal, symmetric (job file / drawing); the fab's standard 6-layer 1.6 mm stack-up is acceptable. No impedance control."
+    - "Copper: outer layers 1 oz finished (0.5 oz base + plating, for the fine lines), inner layers 0.5 oz."
+    - "Finest features (as the original board): tracks 0.076 mm (3 mil); copper spacing 0.1 mm (the USB pairs and the sensor's lands at 0.11-0.12 mm); GND pour necks down to 0.037 mm where the pour has another path; the top copper text 'N27WP' drawn with 0.05 mm strokes."
+    - "Copper to the board edge: down to 0.095 mm at the bottom pour by the chipped bottom-left corner, H5's ring 0.06 mm from that corner's cut (as the original); all other copper 0.42 mm or more."
+    - "Vias: 137 through vias: 101 with hole 0.204 mm / pad 0.41 mm, 32 with hole 0.157 mm / pad 0.41 mm, 4 with hole 0.204 mm / pad 0.47 mm; tented both sides. No blind / buried / micro vias. Plated holes: H1-H3 1.56 mm, H4 / H5 1.04 mm, TH1 / TH2 1.05 mm."
+    - "Outline: routed all round (rounded right end, chipped bottom-left corner), tolerance +-0.1 mm."
+    - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are wire-bond lands of a chip-on-board image sensor: no solder paste; they need a bondable gold finish (ENIG or ENEPIG). The test points, J1's ten programming lands and the fiducials have no paste either."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included)."
+    - "Silkscreen: white, both sides; texts 0.32-0.46 mm high, strokes 0.06-0.11 mm (as the original); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (C.d356)."
+    - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
