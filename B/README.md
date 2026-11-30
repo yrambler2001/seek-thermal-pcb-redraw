@@ -162,6 +162,37 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
   X1 / L3 / R2 / R3 / U4, silk pin-1 marks at U5 / J6 / L3 / J1 / U4 (step 7).
 - Shared build (`out/B`): 92 footprints, readback 0, DRC 17 (U3's bond-finger gaps 4.94 vs the default 5: step 8).
 
+### Step 4a results: research, vias and photo registration (2026-11-30)
+
+Research r4p / r4s / r4v (`B/reviews/step4a_research_*.md`), via drafters vw / vcw / vce / ve
+(`step4a_vias_*_draft_*.md`), reviewers rvw / rvcw / rvce / rve (`..._review_*.md`), registration rg4
+(`step4a_registration_rg4.md`), its review rr4a (`step4a_registration_review_rr4a.md`); all Opus.
+- **Parts (r4p)**: U5 = S25FL032P in USON-8 5 x 6 mm (~95 %; C's W25Q32JV pinout); Q1 = MMBT3906T (SOT-523: 1 B, 2 E,
+  3 C); R2 / R3 = 0.4 mm-pitch 4-resistor arrays (Panasonic EXB-18V class); L1 / L4 TDK MPZ1608 (not Murata). Six
+  datasheets downloaded (the user's "download without asking"; `datasheets/INDEX.md`); pin tables
+  `work/B/views/r4p/pins.yaml`: no footprint numbering mismatch. Not on B: C's R1, R4 / R5, C2, L2 / L5, TP5.
+- **Scale (r4s)**: U2's x / y 0.3 % is local; **the user kept one scale** (choice 1a).
+- **138 vias, all through** (`B/decisions/vias/west.yaml` VW001-033, `centre_west.yaml` VCW001-033, `centre_east.yaml`
+  VCE001-036, `east.yaml` VE001-036), position = the F.Cu ring centre (VCW003 / 022 / 031 and VW009 / 029 from B.Cu with
+  a local offset, VW007 / 028 / 030 / 031 from the drill). **One drill, two rings**: N (127) drill 7.1 / ring 15.5, L
+  (11: five free near x 1100-1230 + one in each oval contact land J3-J5 / J7-J9) ring 17.6. Reviews: nothing wrong
+  except VCW031 (moved 0.5 to its F arcs); VW030 doubtful by ~0.5 (kept); every position within ~0.3 of the F rings.
+  `board.yaml rules`: min_hole 5.5, min_via_dia 14 (KiCad's defaults are above B's vias).
+- **Registration** (`frame.yaml: layers`, rg4): degree 2 (padded to 10) on B.Cu / In1 / In2 / In3 / In4 (the cubic
+  overfits at the ends); fit rms 0.32-0.54; In2 / In3 have no pours (pads + barrels + the left-end bores). Fields up to
+  (+0.98, +2.73) on B.Cu, (+1.93, +3.40) on In4. Review rr4a: means <= 0.12, rms 0.33-0.69, no trend.
+- **Bottom parts re-placed** by the B.Cu field (61, incl. FID4-6): (-0.6..+0.3, -0.8..-2.1); review: U2 90 balls mean
+  (-0.10, -0.14), no rotation; lands sd 0.10-0.12; FID4-6 now over FID1-3 within ~0.4.
+- **Outline**: right edge kept at 1383.89 and **one R 9.7 on both right corners confirmed** (the user's 2a; rg4 and
+  rr4a: no consistent F / B evidence to change it). **Open (later, with the user)**: rr4a reads the board's end 1.5-3.5
+  mil inside the top-left arc near its lower tangent and the bottom-left arc's middle (F and B, a 2-3 mil blur band at
+  the edge): re-read both left arcs with one edge rule before any change (the user chose TL R 158.9 / BL R 125.05).
+- For later steps: In4 VCW028's anti-pad eccentric (+1.57, +0.63) (planes, step 6); the board edge appears 1-2 mil off
+  on the inner layers with the fields applied (edge follows the drills): read outlines in the raw / drill frame (step
+  6); the L vias inside J3-J9 overlap their lands (vias in lands: joined in 4b; DRC hole clearance until nets).
+- Build: readback 0; DRC 39 (U3's finger gaps 17; vias in J3-J9 lands; vias 3.9-4.9 from same-copper lands U2.E4 /
+  C10 / U4.EP: joined in 4b).
+
 ## Status
 
 | Step | State |
