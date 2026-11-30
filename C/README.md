@@ -1065,7 +1065,34 @@ fixers `f8a`, `f8b`; all Opus (drafters ~390-470k tokens, reviewers ~270-330k, f
   VE012 / VE013 on In1, the teardrops); F.Mask / B.Mask (the windows: footprint `MW1`, hidden, "allow bridged solder
   mask"; the land openings); the silkscreen (designators, "PN 714 / Rev D / 17 Apr 2017", the circle round VCW009,
   U2's outline); F.Fab (the fab marks, not printed); U4.7's chamfer, C20's taller lands, U5's rounded lands; View ->
-  3D Viewer (models: J2, L3, L2 / L5, U3's block).
+  3D Viewer (models: J2, L3, L2 / L5, the user's sensor U3 and shutter on TH1 / TH2).
+
+### The user's sensor and shutter models (2026-11-30, the user's request)
+
+The user's request: use the larger sensor and the shutter from the user's own KiCad library (their footprints, 3D
+models and generators for the sensor dies and the coil shutter).
+
+- **U3, the sensor** (`footprints/SENSOR_23P_P0.24.yaml` `model`): the user's own model
+  `Sensor_COB_6.0x5.0mm_WireBond_23_P0.25mm` (die 6.00 x 5.00, cap, 23 Au wire bonds; 1.67 mm above the board) in
+  place of KiCad's scaled LGA block; rotate z 90 (the pad row towards C's land row, finger 1 by land 1), the same
+  centre as before (f8a's etched corner marks, (196.42, 304.25)). C's lands stay as drawn from the photo (0.24 mm
+  whole-mil grid): the user's library footprint (0.25 mm fingers, a paddle land) is for new designs. Known difference
+  (zoom-level): the model's wires are on 0.25 mm, so their stitches drift from C's land centres along the row (land 1
+  -6.0, land 12 +1.8, land 23 +2.5 mil; land 4.18 wide): on lands 1-9 the stitch lies beside the land (10, 11, 23
+  partly on it) in a close 3D view (`work/C/views/sh9/wires.png`). A C variant of the model (fingers at C's land
+  centres) needs the user's generator (cadquery).
+- **The shutter** (TH1's own `model` in `parts/top.yaml`): the user's own model
+  `Shutter_PaddleCoil_10.0x4.9x5.5mm_P8.00mm` (paddle at rest) with pin 1 in TH1 (SHUTTER_B) and pin 2 in TH2
+  (SHUTTER_A): the holes are 8.034 mm apart, the pins 8.06 (each pin 0.5 mil from its hole centre); the only way round
+  that puts the paddle over U3; rotate z 90.31, offset (0.064, 0.503) mil. KiCad's GLB export (`work/C/drafts/sh9`):
+  the paddle's circle at (181.5, 283.4), 0.65 mm from the die centre; the paddle 0.53 mm above U3's cap; no other
+  top-side part under the frame or the paddle (at rest or swung 37.7 deg, which also reaches ~1 mm past the top edge);
+  the frame x 392-586, y 15-410 mil. The hairpins (1.06 x 0.6 mm, a spring pin) are wider than C's 41.3-mil (1.05 mm)
+  holes; they are drawn uncompressed. The holes stay the original's; the energised model is in `models/`, not drawn
+  (one model per part).
+- Both files are unchanged copies in `C/models/` (not in git; `models/INDEX.md`). The build: readback 0, DRC 0 / 0 / 3
+  excluded (models add no DRC items). Renders: `work/C/views/sh9/` (`top.png`, `top_zoom.png`, `angle.png`,
+  `front.png`, `wires.png`).
 
 ## Status
 
@@ -1109,4 +1136,5 @@ outputs** (method first, with the user: as A / D; the fab notes: the mask's ~5 /
 VCE008 / VCE030 for the fab sets, silk strokes 2.4-4.4 mil, N27WP's thin W stroke, KiCad's "subtract mask from silk");
 checkpoint C7. The shared build `out/C` is current (rebuilt 2026-11-29). Every step-8 note of C5's list is settled
 (sections "Step 8 method" .. "Step 8b / 8c results"). Also offered: a review page for C (compare_html, comments) for
-the user's review.
+the user's review. Since C6 (2026-11-30): the user's own sensor and shutter models on U3 / TH1 (section "The user's
+sensor and shutter models"); `out/C` rebuilt.
