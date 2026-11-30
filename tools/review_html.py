@@ -13,7 +13,9 @@ photos, and renders every layer into the board frame (mil, the outline box + 15 
 photo, hold RIGHT = outline over the photo, keys 1-4 = drawing / outline / photo / blend; drag, wheel, double-click
 = fit; MIDDLE click = a comment at that point (board, layer, x / y in mil and in KiCad mm, view, text; kept in the
 browser's localStorage; "Copy all comments (JSON)"). Open it from disk. Images are not for git (out/ and work/ are
-ignored). `--page-only` rewrites index.html from <out>/data.json (after a change to the page)."""
+ignored). `--page-only` rewrites index.html from <out>/data.json (after a change to the page or the questions).
+Questions (`--questions`, default work/<B>/review_questions.json): blue pins Q1a.. on their layer and a list; a
+click opens a reply (a comment tied to that question)."""
 from __future__ import annotations
 
 import argparse
@@ -45,14 +47,19 @@ def main():
     ap.add_argument("--out", help="output folder (default out/review_<B>, or <work>/review with --work)")
     ap.add_argument("--res", type=float, default=5.0, help="px per board unit (default 5)")
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json")
+    ap.add_argument("--questions", help="JSON list of questions shown as pins: [{id, layer, text, pts: [{x, y, "
+                    "label}]}] (default work/<B>/review_questions.json if it exists)")
     a = ap.parse_args()
     B = a.board
     wd = fa.work_dir(B, a.work)
     out = Path(a.out) if a.out else (wd / "review" if a.work else HERE.parents[1] / "out" / f"review_{B}")
     out = out.resolve(); out.mkdir(parents=True, exist_ok=True)
     page = PAGE.read_text(encoding="utf-8")
+    qf = Path(a.questions) if a.questions else fa.work_dir(B) / "review_questions.json"
+    questions = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else []
     if a.page_only:
         data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+        data["questions"] = questions
         (out / "index.html").write_text(page.replace("/*__DATA__*/{}", json.dumps(data)), encoding="utf-8")
         print(f"written {out / 'index.html'} (page only)")
         return
@@ -229,7 +236,7 @@ def main():
          outline([(cu["B.Cu"], LINE["cu"]), (silks["B"], LINE["silk"])]))
 
     data = {"board": B, "build": a.work or "shared", "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
-            "mil_mm": 0.0254, "layers": entries}
+            "mil_mm": 0.0254, "layers": entries, "questions": questions}
     (out / "data.json").write_text(json.dumps(data, indent=0), encoding="utf-8")
     (out / "index.html").write_text(page.replace("/*__DATA__*/{}", json.dumps(data)), encoding="utf-8")
     print(f"written {out / 'index.html'}")

@@ -31,6 +31,11 @@ label { display:inline-flex; align-items:center; gap:6px; color:var(--muted); cu
   color:#fff; font:700 11px/22px system-ui; text-align:center; box-shadow:0 0 0 2px #fff, 0 1px 4px #000; pointer-events:auto; cursor:pointer; }
 .pin.other { background:#666; opacity:.75; box-shadow:0 0 0 1px #ccc; }
 .pin.empty { background:#888; } .pin.on { box-shadow:0 0 0 3px var(--acc), 0 1px 4px #000; }
+.pin.q { background:#2f7bff; } .pin.q.done { background:#2a9d5c; } .pin.q.other { background:#4a5a7a; }
+.qrow { padding:6px 12px; cursor:pointer; border-bottom:1px solid var(--line); display:grid; gap:2px; }
+.qrow:hover { background:var(--panel2); } .qrow .qid { font-weight:700; color:#6fa3ff; } .qrow.done .qid { color:#4cc38a; }
+.qrow .ans { color:var(--muted); font-size:12px; white-space:pre-wrap; }
+#qsec[hidden] { display:none; } #qlist { overflow:auto; max-height:38vh; }
 #editor { position:absolute; width:320px; background:var(--panel); border:1px solid #4a515a; border-radius:8px; padding:8px; display:grid; gap:6px;
   box-shadow:0 6px 24px rgba(0,0,0,.6); z-index:3; }
 #editor[hidden] { display:none; }
@@ -84,6 +89,7 @@ aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:
     <div><b>1-4</b> = drawing / outline / photo / blend · <b>PgUp / PgDn</b> or <b>[ / ]</b> = layer · hold <b>P</b> / <b>O</b> = photo / outline</div>
     <div class="lg" id="legend"></div>
   </div>
+  <div id="qsec"><div class="sec"><h3 id="qhead">Questions</h3><div class="help">click one (or its blue pin) to answer it</div></div><div id="qlist"></div></div>
   <div class="sec"><h3 id="chead">Your comments</h3><div class="help" id="ccount"></div></div>
   <div id="clist"></div>
 </aside>
@@ -91,6 +97,7 @@ aside h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:
 <script>
 const DATA = /*__DATA__*/{};
 const LAYERS = DATA.layers || [];
+const QS = DATA.questions || [];
 const $ = id => document.getElementById(id);
 const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('status'), loading = $('loading');
 const pinsEl = $('pins'), editor = $('editor');
@@ -165,11 +172,52 @@ function drawPins() {
     p.addEventListener('click', e => { e.stopPropagation(); goComment(c); });
     pinsEl.appendChild(p);
   });
+  QS.forEach(q => {
+    const mine = q.layer === L.key;
+    if (!mine && !all) return;
+    const done = comments.some(c => c.q === q.id && c.text.trim());
+    for (const pt of q.pts) {
+      const ix = (pt.x - DATA.x0) * DATA.res, iy = (pt.y - DATA.y0) * DATA.res, px = tx + ix * s, py = ty + iy * s;
+      if (px < -30 || py < -30 || px > r.width + 30 || py > r.height + 30) continue;
+      const p = document.createElement('div');
+      p.className = 'pin q' + (mine ? '' : ' other') + (done ? ' done' : '');
+      p.textContent = q.id + (pt.label || ''); p.title = (mine ? '' : `[${q.layer}] `) + q.text;
+      p.style.left = px + 'px'; p.style.top = py + 'px';
+      p.addEventListener('pointerdown', e => e.stopPropagation());
+      p.addEventListener('click', e => { e.stopPropagation(); answer(q, pt); });
+      pinsEl.appendChild(p);
+    }
+  });
   if (editing) placeEditor();
+}
+function answer(q, pt) {
+  let c = comments.find(c => c.q === q.id);
+  if (!c) {
+    pt = pt || q.pts[0];
+    c = { board: DATA.board, layer: q.layer, x: pt.x, y: pt.y, x_mm: mm(pt.x), y_mm: mm(pt.y), view: NAMES[shown], text: '', q: q.id };
+    comments.push(c); save();
+  }
+  goComment(c);
+}
+function renderQuestions() {
+  const el = $('qlist'); el.textContent = '';
+  $('qsec').hidden = !QS.length;
+  let n = 0;
+  QS.forEach(q => {
+    const c = comments.find(c => c.q === q.id && c.text.trim()); if (c) n++;
+    const d = document.createElement('div'); d.className = 'qrow' + (c ? ' done' : '');
+    d.innerHTML = '<span><span class="qid"></span> <span class="meta"></span></span><span class="qt"></span><span class="ans"></span>';
+    d.querySelector('.qid').textContent = q.id; d.querySelector('.meta').textContent = `${q.layer}` + (q.pts.length > 1 ? ` · ${q.pts.length} spots` : '');
+    d.querySelector('.qt').textContent = q.text;
+    d.querySelector('.ans').textContent = c ? `your answer: ${c.text}` : '';
+    d.onclick = () => answer(q);
+    el.appendChild(d);
+  });
+  $('qhead').textContent = `Questions (${n} of ${QS.length} answered)`;
 }
 function openEditor(c) {
   editing = c; editor.hidden = false;
-  $('ed-title').textContent = `comment ${comments.indexOf(c) + 1}`;
+  $('ed-title').textContent = c.q ? `answer to ${c.q}` : `comment ${comments.indexOf(c) + 1}`;
   $('ed-xy').textContent = `${c.layer} · ${c.x}, ${c.y} mil · KiCad ${c.x_mm}, ${c.y_mm} mm`;
   $('ed-text').value = c.text; drawPins(); placeEditor(); renderComments();
   setTimeout(() => $('ed-text').focus(), 0);
@@ -208,11 +256,12 @@ function renderComments() {
     const d = document.createElement('div'); d.className = 'crow';
     d.innerHTML = `<span class="n">${k + 1}</span><span class="tx${c.text ? '' : ' empty'}"></span><span class="meta"></span>`;
     d.querySelector('.tx').textContent = c.text || '(no text yet)';
-    d.querySelector('.meta').textContent = `${c.layer} · ${c.x}, ${c.y} mil (KiCad ${c.x_mm}, ${c.y_mm} mm) · ${c.view}`;
+    d.querySelector('.meta').textContent = (c.q ? `answer to ${c.q} · ` : '') + `${c.layer} · ${c.x}, ${c.y} mil (KiCad ${c.x_mm}, ${c.y_mm} mm) · ${c.view}`;
     d.onclick = () => goComment(c);
     el.appendChild(d);
   });
   if (!comments.length) el.innerHTML = '<div class="help" style="padding:10px 12px">none yet: middle click on the board (or comment mode + left click)</div>';
+  renderQuestions();
 }
 function goComment(c) {
   const i = LAYERS.findIndex(l => l.key === c.layer);
@@ -234,7 +283,7 @@ function showBox(t) {
 $('copy').onclick = () => {
   closeEditor();
   const out = comments.filter(c => c.text.trim()).map((c, k) => ({ n: k + 1, board: c.board, layer: c.layer, x: c.x, y: c.y, units: 'mil',
-    kicad_mm: [c.x_mm, c.y_mm], view: c.view, text: c.text }));
+    kicad_mm: [c.x_mm, c.y_mm], view: c.view, text: c.text, ...(c.q ? { answer_to: c.q } : {}) }));
   const t = JSON.stringify({ build: DATA.build, comments: out }, null, 1);
   const done = () => toast('Copied ' + out.length + ' comment(s)');
   const fallback = () => { if (legacyCopy(t)) done(); else showBox(t); };
