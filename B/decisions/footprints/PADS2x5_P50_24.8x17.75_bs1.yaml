@@ -1,0 +1,33 @@
+name: PADS2x5_P50_24.8x17.75_bs1
+type: smd
+description: "2 x 5 field of bare oval SMD lands 24.8 x 17.75 at 50 x 50 mil (1.27 mm), no paste (J1 of board B, bottom side: a programming / test pad field)"
+note: >-
+  Board B, drafter p3bs1 (step 3, 2026-11-30). The same field as C's J1 (PADS2x5_P50_BE: 10 stadium lands 26.25 x
+  18.7 at 50 x 50, rows 2 x 5, pin 1 top-left at the user's dot) but B's lands are SMALLER by more than ~0.5 mil
+  (-1.45 long, -0.95 tall) -> B's own type. Numbering as C's (no datasheet; 2-row header convention: odd pins 1 3 5 7
+  9 in pin 1's row, even pins below, pin 2 next to pin 1: an assumption); rot 0 on the bottom puts pin 1 at the
+  top-left in top view (board y = -local y).
+  Measured on B.Cu (unregistered photo; measure.py cut, Otsu 138-153; batches work/B/p3bs1/j1*.txt):
+  LENGTH (horizontal cuts on the row axes, free ends only): top row 954.77-979.47 (24.70), 1005.21-1029.67 (24.46),
+  1054.99-1079.93 (24.94), 1155.55-1180.33 (24.78); bottom row 1005.12-1029.98 (24.86), 1155.42-1180.58 (25.15) ->
+  24.8 (mean 24.82). HEIGHT (vertical cuts at each column +-4): top row 17.03-18.19 (mean ~17.5), bottom row
+  17.39-18.50 (mean ~18.0) -> 17.75. SHAPE: a stadium (cuts 2.5 mil inside a free end read 12.22 / 12.17; a
+  semicircular end of r 8.9 predicts 12.35): KiCad oval.
+  PITCH: column centres (top row, from the free ends) 967.12 / 1017.44 / 1067.46 / (1118.0, from its free right end
+  - 12.4) / 1167.94 -> least-squares 50.22 (residuals with 50.0: -0.47 .. +0.41); rows 385.85 / 435.99 (11 + 11 cuts)
+  -> 50.14. Both read ~0.3-0.4 % large here near the board's right end (rv12b: the photos read x ~0.32 % larger than
+  y, and misalign up to ~3.6 mil near the board ends; this part's own L3 / 0402 neighbours read +0.2 %): drawn at the
+  round 1.27 mm = 50 x 50 (C's J1 the same), each land within ~0.5 of its photo centre; step 4a re-places the part.
+  Bare programming / test contacts: no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with the bottom part),
+  the user's rule for B (as C's J1). Mask / silk (the printed pin-1 mark beside J1.1): later steps.
+pads:
+  - {num: 1, shape: oval, at: [-100.0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 2, shape: oval, at: [-100.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 3, shape: oval, at: [-50.0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 4, shape: oval, at: [-50.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 5, shape: oval, at: [0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 6, shape: oval, at: [0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 7, shape: oval, at: [50.0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 8, shape: oval, at: [50.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 9, shape: oval, at: [100.0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
+  - {num: 10, shape: oval, at: [100.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}

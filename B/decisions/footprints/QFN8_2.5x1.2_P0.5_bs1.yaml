@@ -1,0 +1,51 @@
+name: QFN8_2.5x1.2_P0.5_bs1
+type: smd
+description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board B bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends: pins 1 / 4 6.02 wide, 2.0 / 4.4 beyond the bar; pins 5 / 8 8.01 wide (outer side inside the joining traces), 3.8 / 4.3 beyond the bar"
+note: >-
+  Board B, drafter p3bs1 (step 3, 2026-11-30). B's OWN type: C's candidate QFN8_2.5x1.2_P0.5_BE differs by more than
+  ~0.5 mil (C: inner gap 16.54 on the corner bars / 18.1 on the middle bars, bars 25.03 / 24.25 long and 7.4 tall, rows
+  19 / 20 / 20 whole mils; B: one gap 17.27 for all bars, bars ~23.5 long and 7.65 tall, rows on 0.5 mm). Pin numbering
+  and component view as C's (ST's p.1 drawing: pin-1 dot top-left, long axis vertical; ST names but does not number
+  the pins: numbered counter-clockwise from the dot, 1 VBUS, 2 D-, 3 D+, 4 ID down the left, 5 GND, 6 D+, 7 D-, 8 GND
+  up the right). Placed with rot 180 on the bottom (as C's L3): board offset = (-x_local, +y_local), pin 1 at the
+  board's top-right bar (the user's red dot at ~(1072, 178) on B.Notes). ST's footprint (datasheet p.8 Fig 21): bars
+  0.2 x 0.6 mm, inner gap 0.4, feet 0.2 x 0.2 at the inner ends of the corner bars, pointing outward.
+  Measured on B.Cu (unregistered photo; tools/measure.py cut, Otsu 147-153 between levels ~70 / ~225; batches
+  work/B/p3bs1/l3_*.txt via cuts.py), board frame, origin (1050.045, 216.87):
+  ROWS (vertical cuts over the clean middle of each bar, left column x 1020-1036, right x 1061-1080, 35 cuts): bar
+  centres 187.29 / 207.05 / 226.65 / 246.48 -> least-squares pitch 19.72; the exact 0.5 mm (19.685) pattern about
+  216.87 leaves -0.05 / +0.02 / -0.06 / +0.08 (rms 0.06) vs C's whole-mil 19 / 20 / 20 rms 0.27 -> rows at
+  +-0.25 / +-0.75 mm (B's metric rule). Bar HEIGHT 7.46-8.61 per cut, means per row 7.78 / 7.75 / 7.38 / 7.84 ->
+  7.65 (ST 0.2 mm = 7.87).
+  INNER ENDS (horizontal cuts at each row centre +-1.6-1.9, 3 per bar): left column (board) 1041.47 / 1041.31 /
+  1041.33 / 1041.54 (rows 1-4), right 1058.75 / 1058.62 / 1058.71 / 1058.66 -> 1041.41 / 1058.68: gap 17.27 (corner
+  bars 17.21, middle 17.34: one gap), centre 1050.045 -> inner ends at +-8.63.
+  OUTER ENDS: every bar runs into a trace at its outer end (traces 4.0-6.3 wide leave from the end centre, rows 1 / 4,
+  or diagonally from one corner, rows 2 / 3); horizontal cuts along the free strip ~1 mil inside the bars' long edges:
+  right 1082.41 / 1081.72 / 1081.56 / 1082.12 / 1082.20 (mean 1081.9), left 1018.50 / 1018.50 / 1018.26 / 1018.26;
+  corner rounding (r ~2) adds ~0.3 -> ~1082.2 / ~1018.0 = +-32.15 from the centre (each side within ~0.2 of that) ->
+  bars 23.52 long (ST 0.6 mm = 23.62 within the noise). DOUBTFUL +-0.5 (no free outer end).
+  FEET (vertical cuts across the feet, horizontal cuts across their sides): pin 1 (board top-right): a rounded hump,
+  top 181.33-181.36 at x 1062.5-1064 (182.34 at 1061, 182.69 at 1065.5), base 1059.89-1065.93 at y 183.0 (0.3 above
+  the bar edge 183.30) -> end at local y -35.52 (2.0 beyond the bar), sides as pin 4 (flush with the inner end, 6.02
+  wide; the hump's centre reads ~1 mil outward, within the corner rounding). Pin 4 (bottom-right): end 254.40 / 255.02
+  at x 1061 / 1062.5 (253.69 at 1059.5, 252.86 at 1064) -> 254.7; free sides 1058.79-1064.75 / 1058.75-1064.19 /
+  1058.94-1063.60 at y 251.5 / 252.5 / 253.3 -> inner side flush with the bar's inner end, outer side 1064.7 (6.02
+  wide). Pin 5 (bottom-left): end 254.28 / 254.40 / 254.17 / 254.18 at x 1036-1040.5 -> 254.26; pin 8 (top-left):
+  end 178.56 / 179.28 / 179.60 at x 1036 / 1037.5 / 1039 (slanting into the corner fillets) -> 179.3. The outer sides
+  of the pin-5 / pin-8 feet are NOT free: the traces leaving those bars upward / downward (right edges 1033.0-1033.2 /
+  1033.4-1033.9, y 175-177 / 256-258) join the feet without a notch (copper continuous from x ~1027 to the inner end
+  at y 179-183 and 251-254) -> drawn from the inner end to x 1033.4 (8.01 wide; ST's foot 0.2 mm = 7.87). As on C,
+  pin 1's foot is the short one and the left (board) feet the wider ones.
+  No centre land: the dark band between the columns (x 1042-1058) is bare laminate (measure.py level 66 vs copper
+  ~225), seen through the part's single mask window (B.Mask: one window x ~1015-1090, y ~176-257). Corners drawn
+  square (photo rounding r ~2 = etch). Mask / paste / 3D model: later steps.
+pads:
+  - {num: 1, shape: custom, at: [-20.39, -29.528], size: 6, pts: [[-11.76, -3.825], [5.74, -3.825], [5.74, -5.99], [11.76, -5.99], [11.76, 3.825], [-11.76, 3.825]], note: "corner bar + foot: board top-right (rot 180 bottom); foot end board y 181.35"}
+  - {num: 2, shape: rect, at: [-20.39, -9.843], size: [23.52, 7.65]}
+  - {num: 3, shape: rect, at: [-20.39, 9.843], size: [23.52, 7.65]}
+  - {num: 4, shape: custom, at: [-20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 8.30], [5.74, 8.30], [5.74, 3.825], [-11.76, 3.825]], note: "foot end board y 254.7, outer side 1064.7"}
+  - {num: 5, shape: custom, at: [20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 3.825], [-3.75, 3.825], [-3.75, 7.86], [-11.76, 7.86]], note: "foot end board y 254.26; outer side x 1033.4 inside the joining trace (not free)"}
+  - {num: 6, shape: rect, at: [20.39, 9.843], size: [23.52, 7.65]}
+  - {num: 7, shape: rect, at: [20.39, -9.843], size: [23.52, 7.65]}
+  - {num: 8, shape: custom, at: [20.39, -29.528], size: 6, pts: [[-11.76, -8.04], [-3.75, -8.04], [-3.75, -3.825], [11.76, -3.825], [11.76, 3.825], [-11.76, 3.825]], note: "foot end board y 179.3; outer side x 1033.4 inside the joining trace (not free)"}
