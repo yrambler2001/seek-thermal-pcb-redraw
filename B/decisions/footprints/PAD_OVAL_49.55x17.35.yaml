@@ -1,0 +1,12 @@
+name: PAD_OVAL_49.55x17.35
+type: smd
+description: "bare oval contact land 49.55 x 17.35 (stadium), no paste: J4 / J5 / J7 of board B (bottom)"
+note: >-
+  Board B (orchestrator, 2026-11-30, from the step-3 drafters' measurements): one type for the four ~49.5-long oval
+  lands with a via inside (J4 / J5 by p3bm: length 49.8, heights J4 18.0 / J5 16.55; J7 by p3bn: 49.35 x 17.29; J8 by
+  p3bn: 49.2 x 17.47, the same land with paste: PAD_OVAL_49.55x17.35_PASTE): the means 49.55 x 17.35 (every reading
+  within ~0.5 except J4 / J5's heights, which p3bm itself averaged as one type: the reviewers look at them). J4 / J5 /
+  J7 are unsoldered on the intact pcb1 photo (gold): bare contact lands, no paste (the user's rule). Merges
+  PAD_OVAL_49.8x17.3_bm and PAD_OVAL_49.3x17.4_bn. J3 (76.2 long, at 45 deg) and J9 (57.5 long) are other types.
+pads:
+  - {num: 1, shape: oval, at: [0, 0], size: [49.55, 17.35], layers: [F.Cu, F.Mask]}

@@ -1,7 +1,8 @@
-name: TP_D17.3_BW
+name: TP_D17.3
 type: smd
 description: "round test land d 17.3, bare (no paste): TP1-TP4 of board B"
 note: >-
+  Renamed TP_D17.3_BW -> TP_D17.3 by the orchestrator (2026-11-30): the board's one test-land type (TP1-TP4 p3bw, TP9 p3bm, TP7 / TP8 p3bs2: d 17.1-17.7).
   Board B, drafter p3bw (step 3, 2026-11-30). B's OWN test-land type: C's candidate TP_D19_BW (d 19.0) does NOT fit
   (-1.7, like B's 0402 lands against C's). measure.py circle B.Cu (unregistered photo, Otsu): TP3 (298.70, 194.30)
   d 17.10 (61/66 rays, rms 1.6 px), TP4 (298.58, 262.38) d 17.46 (rms 1.2 px; x / y cuts 17.55 / 17.29), TP1

@@ -1,0 +1,18 @@
+name: SMD0402_P1.0mm
+type: smd
+note: >-
+  Board B, the 0402 two-land type (orchestrator, 2026-11-30, from the eight step-3 drafters' measurements, before the
+  reviews; reports B/reviews/step3_*_draft_*.md). C's candidates SMD0402_P39 / P40 / P41 (18.95 square, whole-mil
+  pitches) do NOT fit B (the user's rule: C's land types verified on B, B's own where they differ): (1) PITCH: every
+  drafter's pitches fit 1.0 mm = 39.37 mil (p3bm: 8 clean pitches mean 39.38, sd 0.33; p3te: 8 parts 39.06-39.60;
+  p3bs1: 4 parts mean 39.30; p3bw: mean 39.13; p3bn: 38.6-39.75; p3bs2: 39.37-39.69; p3tw 39.33; p3bu 38.8-39.97): B's
+  original used metric dimensions (U2 on an exact 0.8 mm grid, J2 0.5 mm, U5 1.27 mm, L3 0.5 mm). (2) LAND: square
+  17.7 = the pooled clean-edge readings (p3bw mean 17.24; p3bm mean ~17.85; p3te ~17.6 (gaps between a part's lands
+  21.6-22.0 -> 17.4-17.8 along the axis); p3bn 16.6-17.9 (~17.2); p3tw 17.7-18.1; p3bs2 ~17.2-18.2; p3bu / p3bs1 ~17.6
+  in y and ~18.1-18.9 in x: the photos read x ~0.3-0.9 larger than y even on round lands (TP4 17.55 / 17.29, FID4 27.86
+  / 26.97), so one square size); ~1.25 smaller than C's 18.95. Corners square (photo rounding = etch, as C). Axis
+  along x, pad 1 at -x. Merges SMD0402_P39 / P40 / P41 (C's candidates), SMD0402_L17.25_P39.1_BW (p3bw) and
+  SMD0402_P1.0mm_L18_tw (p3tw). Reviewers check it against their parts (pitch and both land sizes).
+pads:
+  - {num: 1, shape: rect, at: ["-0.5mm", 0], size: [17.7, 17.7]}
+  - {num: 2, shape: rect, at: ["0.5mm", 0], size: [17.7, 17.7]}
