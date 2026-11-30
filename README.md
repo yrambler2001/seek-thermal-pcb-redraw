@@ -259,6 +259,14 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   Comments: MIDDLE click (or "comment mode" + left click) = a pin with text; "Copy all comments (JSON)" gives
   `[{board, layer, x, y, units: mil, view, text}]` to paste to Claude (kept in the browser). The page template is
   `tools/compare_page.html`; `--page-only` rewrites index.html from `out/compare/data.json` without rendering.
+- `review_html.py C [--work NAME]` (report-only, the user 2026-11-30): `out/review_C/index.html` (or `<work>/review/`
+  for a private build), a local review page of one board's drawing, every layer: All layers (top), F.Cu .. B.Cu,
+  F.Mask + F.SilkS, B.Mask + B.SilkS, B side. Each layer as KiCad draws it (default colours), its photo in the board
+  frame, the outline over the photo, or a blend (keys 1-4; hold left = photo, hold right = outline; PgUp / PgDn =
+  layer; drag / wheel / double-click = fit). Comments as on the compare page: MIDDLE click = a pin with text; "Copy
+  all comments (JSON)" gives `{build, comments: [{n, board, layer, x, y, units: mil, kicad_mm, view, text}]}`. 5
+  px/mil (~50 MB of images). The page template is `tools/review_page.html`; `--page-only` rewrites index.html from
+  data.json.
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the
