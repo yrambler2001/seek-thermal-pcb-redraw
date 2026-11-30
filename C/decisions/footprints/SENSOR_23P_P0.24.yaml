@@ -46,27 +46,28 @@ note: >-
   (F.Cu copper reads 0.1 short per edge): width 4.18 (4.13-4.26 over the thresholds; the mean of 22 lands, se ~0.05),
   gaps 4.67 / 5.88 -> drawn now 4.82 / 5.82 (were 5.1 / 6.1); q8c / q8l read 4.1-4.3 wide, gaps 4.5-4.9. The right
   ends of the free lands 3 / 22 / 23: 319.57 / 319.26 / 319.22 raw (+0.1 design: drawn 319.55, kept).
+  STEP 8 (the user's review, 2026-11-30: 'make test points, programming pins, small circles like near c26, sensor pads golden'; as A's TP7 / J1 and D's J1): no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with a bottom part): the sensor's wire-bond lands (chip on board: the die is glued, its lands bonded, not soldered); KiCad's 3D view then shows them in the copper finish (gold) instead of grey paste, and the paste layers (stencil) leave them out.
 pads:
-  - {num: 1, shape: rect, at: [0, -104], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
-  - {num: 2, shape: rect, at: [0, -94], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 10"}
-  - {num: 3, shape: rect, at: [0, -85], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 19; free land (no trace): its right end gives the land length"}
-  - {num: 4, shape: rect, at: [0, -75], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 29"}
-  - {num: 5, shape: rect, at: [0, -66], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA7; n 38"}
-  - {num: 6, shape: rect, at: [0, -56], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA6; n 48"}
-  - {num: 7, shape: rect, at: [0, -47], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA5; n 57"}
-  - {num: 8, shape: rect, at: [0, -37], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA4; n 67"}
-  - {num: 9, shape: rect, at: [0, -28], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA3; n 76"}
-  - {num: 10, shape: rect, at: [0, -19], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA2; n 85"}
-  - {num: 11, shape: rect, at: [0, -9], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA1; n 95"}
-  - {num: 12, shape: rect, at: [0, 0], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA0; n 104 (the row centre = the footprint origin)"}
-  - {num: 13, shape: rect, at: [0, 10], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).ARESET_N; n 114"}
-  - {num: 14, shape: rect, at: [0, 19], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).FRAME_P; n 123"}
-  - {num: 15, shape: rect, at: [0, 29], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).RW_P; n 133"}
-  - {num: 16, shape: rect, at: [0, 38], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).PCLK_P; n 142"}
-  - {num: 17, shape: rect, at: [0, 48], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).MCLK_P; n 152"}
-  - {num: 18, shape: rect, at: [0, 57], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 161; joined on its left end to the large copper under U3 (GND)"}
-  - {num: 19, shape: rect, at: [0, 66], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 170"}
-  - {num: 20, shape: rect, at: [0, 76], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 180"}
-  - {num: 21, shape: rect, at: [0, 85], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 189"}
-  - {num: 22, shape: rect, at: [0, 95], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 199; free land"}
-  - {num: 23, shape: rect, at: [0, 104], size: [12.4, 4.18], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 208; free land"}
+  - {num: 1, shape: rect, at: [0, -104], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
+  - {num: 2, shape: rect, at: [0, -94], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 10"}
+  - {num: 3, shape: rect, at: [0, -85], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 19; free land (no trace): its right end gives the land length"}
+  - {num: 4, shape: rect, at: [0, -75], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 29"}
+  - {num: 5, shape: rect, at: [0, -66], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA7; n 38"}
+  - {num: 6, shape: rect, at: [0, -56], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA6; n 48"}
+  - {num: 7, shape: rect, at: [0, -47], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA5; n 57"}
+  - {num: 8, shape: rect, at: [0, -37], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA4; n 67"}
+  - {num: 9, shape: rect, at: [0, -28], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA3; n 76"}
+  - {num: 10, shape: rect, at: [0, -19], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA2; n 85"}
+  - {num: 11, shape: rect, at: [0, -9], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA1; n 95"}
+  - {num: 12, shape: rect, at: [0, 0], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).DATA0; n 104 (the row centre = the footprint origin)"}
+  - {num: 13, shape: rect, at: [0, 10], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).ARESET_N; n 114"}
+  - {num: 14, shape: rect, at: [0, 19], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).FRAME_P; n 123"}
+  - {num: 15, shape: rect, at: [0, 29], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).RW_P; n 133"}
+  - {num: 16, shape: rect, at: [0, 38], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).PCLK_P; n 142"}
+  - {num: 17, shape: rect, at: [0, 48], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).MCLK_P; n 152"}
+  - {num: 18, shape: rect, at: [0, 57], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 161; joined on its left end to the large copper under U3 (GND)"}
+  - {num: 19, shape: rect, at: [0, 66], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 170"}
+  - {num: 20, shape: rect, at: [0, 76], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 180"}
+  - {num: 21, shape: rect, at: [0, 85], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 189"}
+  - {num: 22, shape: rect, at: [0, 95], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 199; free land"}
+  - {num: 23, shape: rect, at: [0, 104], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).UNK; n 208; free land"}

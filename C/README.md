@@ -1160,6 +1160,16 @@ cluster hole stays removed; Q10 In3's bottom notch kept (removing it adds only a
 bare strip g10 / g09 kept; Q12 ZBC04 at J1.6 / J1.8 left (symmetric, as the photo); Q13 B.Cu's ZBE03 strip on the line
 kept. No open questions on the review page.
 
+### The user's review: gold contacts, no paste (2026-11-30)
+
+The user: "make test points, programming pins, small circles like near c26, sensor pads golden". As A's TP7 / J1 and
+D's J1: **no solder paste** (pad layers F.Cu + F.Mask) on TP1-TP5 / TP7-TP9 (`TP_D19_BW` / `_BE`), J1's ten
+programming / test lands (`PADS2x5_P50_BE`), the fiducials FID1-FID6 (`FID_D28.4`; FID5 is the small circle by C26)
+and U3's 23 wire-bond lands (`SENSOR_23P_P0.24`): none of them is soldered. KiCad's 3D view shows them in the copper
+finish (gold) instead of grey paste, and the paste layers (the stencil) leave them out. 54 pads without paste now
+(with H1-H5 / TH1-TH2). Private build `gold`: readback 0, DRC 0 / 0 / 3 excluded; 3D renders before / after in
+`work/C/views/gold/` (`gold_before_after.png`, `u3_before_after.png`).
+
 ## Status
 
 | Step | State |
