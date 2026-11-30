@@ -810,6 +810,12 @@ Drafter `n27` (Opus, `C/reviews/step6_N27WP_refit_n27.md`) tried all 158 install
 + 0.1): zonecheck round the word 0 MISSING / 0 EXTRA (before 148 / 178 mil^2), DRC unchanged, the pocket unchanged.
 Step 8 / 9: the W's left hairline is ~0.8-1.2 wide (below any fab's minimum).
 
+**Redrawn as a stroke font (2026-11-30, the user: "more like designer drew it", "single diameter and single
+height")**: drafter `n27b` (`C/reviews/step8_user_n27wp_strokes_n27b.md`): GF01-GF09 are now stroked lines / arcs on
+the photo's stroke centrelines, one width 2 mil (the full-width parts' median 1.95 design), one top line y 47.96 and
+baseline y 68.96 (21.0), round ends; the tapered tips, the W's hairline and the uneven weight are gone (zonecheck
+MISSING 4 / EXTRA 34 mil^2, all intended). Step 9: the 2 mil stroke is below most fabs' minimum.
+
 ### Step 7 method (silkscreen and mask; the user's choices 2026-11-29)
 
 The user looked at crops of the two mask photos first (overviews; the top's fab marks; vias on both sides; U3's large
