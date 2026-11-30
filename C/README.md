@@ -1144,6 +1144,16 @@ TFE017 the bar w 10; ZFE05 (GND neck U1.5 - U1.2) -> TFE018 w 10.4; ZFL01 (SHUTT
 into the pad + its own teardrop entry TDT02 (`two_segments: false`, a straight-through point at (501.0, 387.88)).
 Shared build: readback 0, DRC 0 / 0 / 3 excluded, trackcheck F.Cu 48 / B.Cu 119 joined, 0 open / extra.
 
+### The user's answers to Q1 / Q6-Q13 (2026-11-30)
+
+From crops (one picture per question, `work/C/views/q/`): Q1 In2's neck (688, 56) leave (rule-made, joined); Q6 F.Cu's
+three interior hand cuts and Q7 a-c B.Cu's three removed (fixer `u4`, `C/reviews/step8_user_fb_cuts_fix_u4.md`: VCE021
+keeps its F.Cu isolation by a join entry JFE025 `join: none` so its bay stays empty as on the photo); Q7 d ZBC04's
+"smile" slot kept (a drawn shape); Q8 the thin points at In2 / In3's right corners kept (the rules' result); Q9 In4's
+cluster hole stays removed; Q10 In3's bottom notch kept (removing it adds only a 3.3 sliver along the edge); Q11 In3's
+bare strip g10 / g09 kept; Q12 ZBC04 at J1.6 / J1.8 left (symmetric, as the photo); Q13 B.Cu's ZBE03 strip on the line
+kept. No open questions on the review page.
+
 ## Status
 
 | Step | State |
@@ -1190,4 +1200,5 @@ the user's review. Since C6 (2026-11-30): the user's own sensor and shutter mode
 sensor and shutter models"); the review page `tools/review_html.py` (`out/review_C/`) and the user's review batch 1
 (section "The user's review, batch 1": no hand cuts, straight sides, committed); next: the user checks it on the page
 (rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2. Batch 1 confirmed by the user; the three hand-drawn copper
-areas are tracks now (section "hand-drawn copper -> tracks"); `out/C` rebuilt.
+areas are tracks now (section "hand-drawn copper -> tracks"); Q1 / Q6-Q13 answered (section "The user's answers"),
+F.Cu / B.Cu interior cuts removed; `out/C` and the review page rebuilt; next: more comments from the user, or step 9.
