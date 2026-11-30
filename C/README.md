@@ -1094,6 +1094,47 @@ models and generators for the sensor dies and the coil shutter).
   excluded (models add no DRC items). Renders: `work/C/views/sh9/` (`top.png`, `top_zoom.png`, `angle.png`,
   `front.png`, `wires.png`).
 
+### The user's review, batch 1: no hand cuts, straight sides (2026-11-30)
+
+The user reviews the drawing on the new review page (`tools/review_html.py C` -> `out/review_C/index.html`: every
+layer as KiCad draws it, its photo, the outline over the photo; middle-click comments with board mil and KiCad mm;
+question pins). Batch 1: the user's first KiCad finding ("artificial cuts" in the In2 pour) and 43 page comments
+(`C/reviews/step8_user_review_comments_1.md`), then the rule "all 4 sides of In1/2/3/4/F/B should be straight line
+without extra small angles". The user's principle: **no hand cuts in the copper** ("make the copper to fill this area
+automatically by rules, do not stop it by extra cuts"): traced pockets, holes, notches and free edges go, the zone
+outlines run through via centres / other-net centrelines and the rule clearances make every edge, also where the
+copper then covers laminate the photo shows dark; ragged corners become one smooth arc tangent to the sides; each
+outer side one straight line. Fixers (Opus): `u1f` In2 (two rounds; review `ru1`: ok), `u2p` In1 / In4, `u2w` In3 west
++ In3's outer sides, `u2e` In3 east, `u2f` F.Cu sides, `u2b` B.Cu sides; no reviewers for the rest (the user checks on
+the page). Reports `C/reviews/step8_user_*`.
+
+- **In2** (`u1f`): the six traced pockets (P_C08 at CAM_DATA3 / 4, P_C20, P_LOBE, P_BAR, P_C28, P_1213) and hole 1's
+  traced cusp cuts removed (the knockouts' own cusps; the hole through VCW010 / VCW007 / VCW008 / VCW003 / VCW004);
+  Z202's notch S of VCE002; the edge under VCW035 (now VCW035's knockout); sides top y 26.01, right x 1354.33, bottom
+  y 453.35, left x 17.02; bottom-left one arc R 107.79 (H5's knockout ends the left copper); right corners one chord
+  each inside H2 / H3.
+- **In1 / In4** (`u2p`): In1's VCW024 -> VCW028 tab; In4's VW001 notch, VW013 / VW016 lobe (slot edge one 45-degree
+  line), VCW035's tab, VCW008-VCW009 bar, VE009-VE012 bar, the VW021 / VW022 / VW025 cluster hole (same kind, a
+  question), the slot corner (vertical + 45 degrees, no 67.5-degree chamfer); bottoms straight (In1 y 453.99, In4 y
+  454.37), bottom-left arcs R 104.35 / 113.55.
+- **In3** (`u2w`, `u2e`): comments 15-35: the bottom-left arc R 117.32, H5's knockout ends the left copper, the bottom
+  one line y 453.48 (the notch under P0_0 at x 570-801 kept: a question), rule R303 (VW002's hole clearance 12.1 on
+  In3: the necks VW001-VW002 / VW002-VW005 2.6 instead of ~2.0), the traced edges / holes at VCW023 / VCW026, Z302's
+  NW tip (VCW016's knockout), Z303's E edge, the VCW003 / VCW004 / VCE002 / VCE003 cusps, Z304's (P_E1) padding /
+  bottom / NE tip, the holes VCE022 / VCE023, VE023 / VE024, VE029 / VE034, VE033 / VE036, VE016's loop, plus R_w
+  (VCE011 / VCE013), the strip end at VE007 / VE008 and TH1's top notch (same kind); sides top y 26.11, right x
+  1354.30, bottom y 453.48, left x 17.05.
+- **F.Cu** (`u2f`): top y 25.61, bottom y 453.07, left x 17.71, right x 1353.94 (one line across the pours on each
+  side); left corners arcs R 135.82 / 100.59; the strip tops square on the top line. **B.Cu** (`u2b`): top y 26.12,
+  bottom y 452.94, left x 17.72, right x 1353.75 (ZBE03 beside U4 moved out 3.8 to the line: a question); left corners
+  arcs R 135.61 / 97.63; the right tips one straight cut to H2's / H3's centres. Their interior pockets unchanged (a
+  question).
+- **Build** (combined private build `u2all`): no PROBLEM lines, readback 0, DRC 0 violations / 0 unconnected / 3
+  excluded; trackcheck every layer as before (F.Cu 48, In1 1, In2 13, In3 14 + 2 loose by design, In4 2, B.Cu 119
+  joined; 0 open, 0 extra joins). Open questions (pins on the review page): Q1 In2's neck (688, 56); Q6 / Q7 F.Cu /
+  B.Cu interior pockets of the same kind; Q8 the thin tapers at In2 / In3's right corners; Q9 In4's cluster hole; Q10
+  In3's bottom notch; Q11 In3's strip between g10 / g09; Q12 B.Cu at J1.6 / J1.8; Q13 B.Cu's ZBE03 strip.
+
 ## Status
 
 | Step | State |
@@ -1137,4 +1178,6 @@ VCE008 / VCE030 for the fab sets, silk strokes 2.4-4.4 mil, N27WP's thin W strok
 checkpoint C7. The shared build `out/C` is current (rebuilt 2026-11-29). Every step-8 note of C5's list is settled
 (sections "Step 8 method" .. "Step 8b / 8c results"). Also offered: a review page for C (compare_html, comments) for
 the user's review. Since C6 (2026-11-30): the user's own sensor and shutter models on U3 / TH1 (section "The user's
-sensor and shutter models"); `out/C` rebuilt.
+sensor and shutter models"); the review page `tools/review_html.py` (`out/review_C/`) and the user's review batch 1
+(section "The user's review, batch 1": no hand cuts, straight sides, committed); next: the user checks it on the page
+(rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2.
