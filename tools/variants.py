@@ -19,7 +19,8 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   drop_rules: [{rule, note}]         rules.yaml entries left out
   add_rules: [rule entries]          extra custom rules (the fields of rules.yaml entries)
   mask: [{fp, mask, pads?, note}]    a land type's mask expansion (`pads`: those pads' own `mask` instead);
-        [{ref, mask, note}]          or one part's own mask expansion (parts.yaml `mask`), its land type unchanged
+        [{ref, mask, pads?, note}]   or one part's own mask expansion (parts.yaml `mask`; with `pads` only those pads
+                                     of that part: parts.yaml `mask_pads`), its land type unchanged
   pads: [{fp, pad, note, <fields>}]  a land type's pad: the given pad fields replaced (pts, size, at, shape, r, ...;
                                      e.g. a land's corner trimmed for the fab's copper-to-edge distance)
   track_paths: [{track, path, note}] a track's path replaced (a nudge for the fab's spacing; same fields as tracks)
@@ -284,12 +285,22 @@ def apply(D, name: str) -> dict:
     for i, e in enumerate(V.get("mask") or []):
         w = f"{where} mask entry {i + 1}"
         if isinstance(e, dict) and "ref" in e and "fp" not in e:
-            if "mask" not in e or "note" not in e or "pads" in e:
-                D.problems.append(f"{w}: a part's entry must be {{ref, mask, note}}")
+            if "mask" not in e or "note" not in e:
+                D.problems.append(f"{w}: a part's entry must be {{ref, mask, pads?, note}}")
             elif str(e["ref"]) not in parts:
                 D.problems.append(f"{w}: no part {e['ref']!r}")
-            else:
+            elif e.get("pads") is None:
                 parts[str(e["ref"])]["mask"] = e["mask"]
+            else:  # only those pads of this one part (parts.yaml `mask_pads`), its other pads and land type unchanged
+                pt = parts[str(e["ref"])]
+                nums = {str(q.get("num")) for q in (D.footprints.get(pt["fp"]) or {}).get("pads", [])}
+                bad = sorted({str(x) for x in e["pads"]} - nums)
+                if bad:
+                    D.problems.append(f"{w}: {pt['fp']} (part {e['ref']}) has no pad(s) {', '.join(bad)}")
+                else:
+                    mp = dict(pt.get("mask_pads") or {})
+                    mp.update({str(x): e["mask"] for x in e["pads"]})
+                    pt["mask_pads"] = mp
             continue
         if not isinstance(e, dict) or "fp" not in e or "mask" not in e or "note" not in e:
             D.problems.append(f"{w}: must be {{fp, mask, pads?, note}} or {{ref, mask, note}}")
