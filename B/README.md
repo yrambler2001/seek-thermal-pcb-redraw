@@ -55,6 +55,8 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
     notes' part numbers against `datasheets/` and **downloads the missing datasheets without asking** (the user's
     words: "download without asking"; manufacturer / distributor PDFs only, no sign-ins or terms accepted); **U3's
     nets named from the wiring** (U2's side: SGPIO bits, clocks, reset; C's CAM_ names), the user checks the list.
+  - **Step 4a choice (2026-11-30, `out/review_B/step4a_choices.html`)**: 1a **keep one scale** (as A, C, D; r4s: U2's
+    x / y 0.3 % is local, the photos disagree by as much; `B/reviews/step4a_research_r4s.md`).
   - **C's final rules apply from the start** (the user's rules from C's reviews): pour edges by clearance rules, no
     hand cuts; straight outer pour sides; plain traces as tracks (+ teardrops), not hand-drawn copper; bare test /
     programming / bond lands without paste; outline corners where the board's VISIBLE edge is (C's corner was redrawn
