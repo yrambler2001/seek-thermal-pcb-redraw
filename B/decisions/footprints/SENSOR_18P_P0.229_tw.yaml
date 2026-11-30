@@ -1,0 +1,53 @@
+name: SENSOR_18P_P0.229_tw
+type: smd
+note: >-
+  Board B top, drafter p3tw (step 3, 2026-11-30). U3, the image sensor (chip on board, no datasheet). C's candidate
+  SENSOR_23P_P0.24 (23 lands at 0.24 mm, 12.4 x 4.18) does NOT fit B: B's row has 18 bond fingers at 0.2292 mm. Counted
+  on F.Cu (vertical measure.py cut profiles x 299..306 every 0.5, Otsu ~143; work/B/p3tw/u3rows.py): exactly 18 copper
+  fingers y 220.6 .. 374.0, nothing else in the row (10.6 of bare laminate above finger 1, the GND pour below finger
+  18); F.Mask@3Top2 (sensor on) shows one gold wire stitch on each of the 18 fingers. Finger centres (median of 15
+  profiles each, sd 0.05-0.10; 0.42 / 0.48 on 18 / 9 by scratches): 220.81 229.55 238.61 247.66 256.57 265.72 274.70
+  283.88 292.80 301.86 310.91 319.86 329.01 337.92 347.04 355.95 364.99 373.99. Pitch: linear fit 9.0252 mil =
+  0.22924 mm, rms 0.077, largest residual 0.20 (finger 1) -> the lands are drawn on the MEASURED pitch 9.0252 (B's
+  rule: measured values; no round value fits within the noise: 0.229 mm rms 0.091, 9.0 mil rms 0.152 (max 0.27),
+  0.23 mm rms 0.173 (max 0.45), 0.225 mm 0.87). Remark: step 1's affine fit reads the photos 0.15 % short in y
+  (sy / s 0.99853); with that correction the pitch would be 9.038 mil = 0.2296 mm, between 0.229 and 0.23 mm. Row
+  centre (between fingers 9 / 10) y 297.32 = the footprint origin in y; land k at (k - 9.5) x 9.0252.
+  Land width (y): per finger the median of 15 profiles 3.90-4.31 for fingers 2-17, mean 4.08; the end fingers 1 / 18
+  read 3.63 / 3.65 (their outer sides face a wide gap: etch) -> 4.08 for all. Length (x): left ends (Otsu crossing at
+  the rounded tip; horizontal edges at the finger centre +-0.8, 5 profiles each, work/B/p3tw/u3ends.py) 296.58-297.19
+  on 16 fingers, mean 296.82 (sd 0.16); fingers 13 / 15 run on to the left into the die copper (GND). Right ends only
+  where free (no trace): fingers 4 / 5 / 6 / 13 / 15 / 18 at 308.46 / 308.16 / 308.23 / 308.39 / 308.29 / 308.03, mean
+  308.26 -> x 296.82-308.26, length 11.45, centre x 302.54 (the other 12 fingers run on to the right as traces).
+  Ends look rounded (r ~ half the width: etch at this size): drawn rect, as C. Numbered 1..18 from the TOP of the row
+  in top view (C's convention; the user's pin list for C has 23 pins and does not apply to B's 18-finger sensor:
+  roles from the step-4 netlist). Free lands (no copper joins them on F.Cu): 4, 5, 6, 18; joined to the die copper on
+  the left: 13, 15. NO DIE LAND (as C, decided against the brief's "large die land"): the copper under the die
+  (x ~60-287, y ~150-415 on F.Cu) is continuous with the surrounding pour on every side (no clearance gap; only the
+  dark slot x ~287-297 separates it from the fingers, and fingers 13 / 15 join it), with GND-type vias joined solid
+  in it ((169.8, 152.3), (267.1, 182.6), (141.0, 414.0), (180.5, 413.6), (219.9, 413.4), (259.4, 413.5)); F.Mask
+  (5Top3, sensor removed) shows one large mask opening over it (x ~70-315, y ~150-420) with the adhesive residue
+  (x ~130-265, y ~215-375) -> pour (step 6) + mask opening (step 7), not a land. The four etched L-shaped corner marks
+  in that copper (F.Cu edges, land2.py): outer edges x 121.15 / 121.42 (TL), 120.68 / 120.72 (BL), 285.39 / 285.83
+  (TR), 285.10 / 285.36 (BR); y 201.90 / 202.21 (TL), 202.52 / 202.80 (TR), 392.39 / 392.76 (BL), 393.13 / 393.27 (BR)
+  -> the body outline x 121.0-285.4, y 202.4-392.9 (4.18 x 4.84 mm), centre (203.2, 297.6) (steps 6 / 7, 3D model).
+  No paste: wire-bond lands (chip on board), pad layers F.Cu + F.Mask (as C). Mask: step 7.
+pads:
+  - {num: 1, shape: rect, at: [0, -76.71], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 220.81; its right part runs on up-right into copper"}
+  - {num: 2, shape: rect, at: [0, -67.69], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 229.55; trace to the right"}
+  - {num: 3, shape: rect, at: [0, -58.66], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 238.61; trace to the right"}
+  - {num: 4, shape: rect, at: [0, -49.64], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 247.66; free land (right end 308.46)"}
+  - {num: 5, shape: rect, at: [0, -40.61], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 256.57; free land (right end 308.16)"}
+  - {num: 6, shape: rect, at: [0, -31.59], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 265.72; free land (right end 308.23)"}
+  - {num: 7, shape: rect, at: [0, -22.56], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 274.70; trace to the right"}
+  - {num: 8, shape: rect, at: [0, -13.54], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 283.88; trace to the right"}
+  - {num: 9, shape: rect, at: [0, -4.51], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 292.80; trace to the right"}
+  - {num: 10, shape: rect, at: [0, 4.51], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 301.86; trace to the right"}
+  - {num: 11, shape: rect, at: [0, 13.54], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 310.91; trace to the right"}
+  - {num: 12, shape: rect, at: [0, 22.56], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 319.86; trace to the right"}
+  - {num: 13, shape: rect, at: [0, 31.59], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 329.01; joined on its left to the die copper (GND); right end free 308.39"}
+  - {num: 14, shape: rect, at: [0, 40.61], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 337.92; trace to the right"}
+  - {num: 15, shape: rect, at: [0, 49.64], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 347.04; joined on its left to the die copper (GND); right end free 308.29"}
+  - {num: 16, shape: rect, at: [0, 58.66], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 355.95; trace to the right"}
+  - {num: 17, shape: rect, at: [0, 67.69], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 364.99; trace to the right"}
+  - {num: 18, shape: rect, at: [0, 76.71], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 373.99; free land (right end 308.03)"}

@@ -1,0 +1,23 @@
+name: TH_PTH_41_OV62x54_tw
+type: tht
+note: >-
+  Board B, drafter p3tw (step 3, 2026-11-30). Plated through-hole with a net (not a mounting hole): TH1 at ~(515.5,
+  47.6), one of the two terminals of the external shutter coil (C's TH1 role). C's candidate TH_PTH_41_61 (round pad
+  61.3, hole 41.3) does NOT fit the pad: B's TH1 pad is a horizontal OVAL on both faces. measure.py edges through the
+  ring centre and rays from it (work/B/p3tw/rays.py, ringfit.py; Otsu ~150): F.Cu ring outer edge x 484.52-546.54
+  (62.0, at y 47.7; 61.6-62.3 at y 44 / 51 and thr 110 / 190), y 20.51-74.14 (53.6, at x 515.4; 53.0-55.7 at thr 110 /
+  190); radius from the centre 31.0-31.4 along x, 26.5-27.2 along y, smooth in between (ellipse fit 62.29 x 53.95,
+  rms 0.20; circle fit rms 1.49): not round. B.Cu (unregistered; a trace joins at 95-135 deg) x 485.99-544.80 (58.8),
+  y 22.48-75.21 (52.7) (ellipse fit 59.27 x 54.40, rms 0.34). The two faces differ by 3.1 in x but only 0.9 in y
+  (B.Cu reads ~0.5-1.0 smaller than F.Cu on round lands: TH2 60.38 / 59.89, the fiducials 27.73 / 27.25) -> drawn
+  per face: F.Cu oval 62.0 x 53.6, B.Cu oval 58.9 x 52.7 (KiCad custom padstack; a single size, e.g. 60.4 x 53.2,
+  would be off by 1.5 in x on each face). KiCad's oval = a stadium; the measured outline lies between a stadium and
+  an ellipse (at 60 deg from the axis: ellipse 27.9, stadium 28.8, photo 28.3). The pad keeps ~19-21 from the board's
+  top edge (a round 62 pad would reach y ~16.6). Hole: ring inner edge F.Cu d 42.39 (thr 130-170: 42.26-42.50, centre
+  (513.84, 47.87)), B.Cu 40.48 (40.42 / 40.32 at thr 130 / rays -110..110); TH2's 41.52 / 40.82 -> mean of the two
+  holes 41.30 = C's 41.3 (agrees: C's hole value kept). The drill sits (-1.7, +0.2) from the F.Cu ring centre (fab
+  drill registration, as on H1-H3 and TH2). Inner layers: In1 / In4 the plated barrel in a dark anti-pad (In4 d
+  ~59; In1 irregular / stained: doubtful), In2 / In3 barrel only -> pads F.Cu + B.Cu only. Whole mils: 62 x 54 /
+  59 x 53 within the noise. Mask: step 7.
+pads:
+  - {num: 1, shape: oval, at: [0, 0], size: [62.0, 53.6], sizes: {B.Cu: [58.9, 52.7]}, drill: 41.3, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pads F.Cu (62.0 x 53.6) + B.Cu (58.9 x 52.7) only"}

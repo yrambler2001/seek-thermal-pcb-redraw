@@ -1,0 +1,20 @@
+name: TH_PTH_41_60_IN3_tw
+type: tht
+note: >-
+  Board B, drafter p3tw (step 3, 2026-11-30). Plated through-hole with a net: TH2 at ~(475.9, 361.9), the other
+  terminal of the external shutter coil (C's TH2 role). C's candidate TH_PTH_41_61_IN2 (round pad 61.3 on F.Cu /
+  In2 / B.Cu, hole 41.3): the hole agrees, the pad does not, and B's inner pad is on In3, not In2. Pad (ring outer
+  edge; rays every 10 deg from the centre, measure.py edges, Otsu, circle fit on the free arcs, work/B/p3tw/
+  ringfit.py): F.Cu d 60.38 (rms 0.33, centre (475.88, 361.86); 165-200 deg left out: a brown stain on the clearance
+  at the left), B.Cu 59.89 (rms 0.25, centre (475.92, 362.88), unregistered; 20-40 deg left out: a trace), In3 62.65
+  (rms 0.50, centre (477.05, 362.29), unregistered; the trace up-right left out); round (ellipse fits 61.3 x 59.7 /
+  60.2 x 59.6). Outer faces 60.38 / 59.89 -> pad d 60.1 (0.9 / 1.4 below C's 61.3 on its own faces' scale: own size,
+  as B's fiducials and 0402 lands also read ~1 below C's; the three-face mean as C took it, 60.97, would be 0.3 off
+  C's 61.3: the orchestrator may prefer C's 61.3). The inner pad reads larger (as C's In2 61.91 did): one padstack
+  size kept. Hole: ring inner edge F.Cu 41.52 (rms 4.1: stained), B.Cu 40.82 (rms 1.3); with TH1's 42.39 / 40.48
+  the mean is 41.30 = C's 41.3 (kept). The drill sits (-1.4, +0.75) from the F.Cu ring (fab registration).
+  Inner layers: In3 a pad with a trace leaving up-right; In2 barrel only (no pad); In1 / In4 the barrel in a dark
+  anti-pad d ~60 -> pads F.Cu + In3.Cu + B.Cu. On F.Cu no copper joins the pad (bare laminate all round), the
+  B.Cu pad is joined by a trace. Whole mils: 60 within the noise. Mask: step 7.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 60.1, drill: 41.3, layers: [F.Cu, In3.Cu, B.Cu, F.Mask, B.Mask], note: "pads F.Cu + In3.Cu + B.Cu"}
