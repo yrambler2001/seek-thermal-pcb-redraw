@@ -1147,8 +1147,8 @@ Shared build: readback 0, DRC 0 / 0 / 3 excluded, trackcheck F.Cu 48 / B.Cu 119 
 ### The user's answers to Q1 / Q6-Q13 (2026-11-30)
 
 From crops (one picture per question, `work/C/views/q/`): Q1 In2's neck (688, 56) leave (rule-made, joined); Q6 F.Cu's
-three interior hand cuts and Q7 a-c B.Cu's three removed (fixer `u4`, `C/reviews/step8_user_fb_cuts_fix_u4.md`: VCE021
-keeps its F.Cu isolation by a join entry JFE025 `join: none` so its bay stays empty as on the photo); Q7 d ZBC04's
+three interior hand cuts removed by fixer `u4`, then **reverted at the user's word** ("revert q6": F.Cu's interior
+cuts stay as traced, no JFE025); Q7 a-c B.Cu's three removed (fixer `u4`, `C/reviews/step8_user_fb_cuts_fix_u4.md`); Q7 d ZBC04's
 "smile" slot kept (a drawn shape); Q8 the thin points at In2 / In3's right corners kept (the rules' result); Q9 In4's
 cluster hole stays removed; Q10 In3's bottom notch kept (removing it adds only a 3.3 sliver along the edge); Q11 In3's
 bare strip g10 / g09 kept; Q12 ZBC04 at J1.6 / J1.8 left (symmetric, as the photo); Q13 B.Cu's ZBE03 strip on the line
@@ -1201,4 +1201,4 @@ sensor and shutter models"); the review page `tools/review_html.py` (`out/review
 (section "The user's review, batch 1": no hand cuts, straight sides, committed); next: the user checks it on the page
 (rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2. Batch 1 confirmed by the user; the three hand-drawn copper
 areas are tracks now (section "hand-drawn copper -> tracks"); Q1 / Q6-Q13 answered (section "The user's answers"),
-F.Cu / B.Cu interior cuts removed; `out/C` and the review page rebuilt; next: more comments from the user, or step 9.
+B.Cu interior cuts removed (F.Cu's kept: Q6 reverted); `out/C` and the review page rebuilt; next: more comments from the user, or step 9.

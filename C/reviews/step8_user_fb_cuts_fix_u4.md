@@ -27,3 +27,6 @@ keep as is, Q12 leave (wider crop: symmetric, as the photo), Q13 keep. No review
 / B.Cu 119 joined, 0 open / extra / loose (as shared); ZFW01 one piece, ZBW01 the same three.
 
 **Crops** `work/C/views/u4/`: `before_*` / `after_*` / `cmp_*` for Fa, Fb, Fc, Ba, Bb, Bc.
+
+**Reverted (the user, 2026-11-30: "revert q6")**: the F.Cu part (a, b, c and JFE025) is undone; `zones/fcu_west.yaml`,
+`zones/fcu_east.yaml`, `joins/fcu_east.yaml` are back to their state before this fix. The B.Cu part (a, b, c) stays.
