@@ -115,7 +115,14 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
 - **Holes**: H1-H3 plated mounting holes (ring 95.8, hole 62.7, no net; C's pattern 28.5 x 8.0 mm); L2 / L5 smaller
   plated no-net holes at C's H4 / H5 places; 7 + 1 (M1) NPTH d ~29.5 at the left end, no net (mechanical); T1 / T2 =
   C's TH1 / TH2 (shutter-coil terminals, netted) and three fiducial-like lands on both faces (C's positions): step 3.
-- Open for the user (crops `work\B\views\r12b\`): the left corners, the right corners, the top edge, the left-end holes.
+- **Review rv12b** (`B/reviews/step12_frame_outline_review_rv12b.md`): frame, the four edges, both left corners, H1-H3
+  ok; right corners and the photos' misalignment near the board ends (up to ~3.6 mil, inner layers) doubtful; the
+  photos read x ~0.32 % larger than y (one uniform scale kept, as on C; step 4a measures again).
+- **The user's choices (2026-11-30, choices page `out/review_B/step2_choices.html`, all as recommended)**: 1a left
+  corners as measured (TL R 158.9, BL R 125.05); **2a one R 9.7 on both right corners, re-read after step 4a's
+  per-layer registration**; 3a the left-end holes drawn now as mechanical holes: H4 / H5 (plated, no net) + H6-H13
+  (NPTH d ~29.5, M1 = H13), positions on F.Cu (agent h2b); **4a TP3 / TP4 settled by the net in step 4** (the land
+  on C's TP3 signal is TP3).
 
 ## Status
 
