@@ -4,3 +4,7 @@ kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6
 copper_layers: 6             # photos: F.Cu, In1 / In2 ground from the top, In3 / In4 ground from the bottom, B.Cu (as C)
 thickness: 1.6mm             # as C (same product family and build; the user did not object at the start of B,
                              #   2026-11-30); confirmed or changed in step 9
+rules:
+  min_hole: 5.5              # step 4a (orchestrator, 2026-11-30): B's vias have one drill, finished hole ~7.1 (F 7.07 / B
+                             #   7.08 medians, single readings 5.5-8.8; r4v and the drafters); KiCad's default 8 mil is above it
+  min_via_dia: 14            # step 4a: the normal ring reads ~15.5 (single readings 14.5-16.5); KiCad's default 16 mil is above it
