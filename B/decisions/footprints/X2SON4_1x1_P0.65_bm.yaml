@@ -1,6 +1,6 @@
 name: X2SON4_1x1_P0.65_bm
 type: smd
-description: "TI X2SON-4 DQN0004A (1 x 1 mm, 0.65 mm pitch) lands as on board B (U1, bottom side): 4 chamfered corner lands 18.1 x 11.8 + 45-deg thermal pad 21.7 x 21.0"
+description: "TI X2SON-4 DQN0004A (1 x 1 mm, 0.65 mm pitch) lands as on board B (U1, bottom side): 4 chamfered corner lands 18.1 x 11.8 + 45-deg square thermal pad 21.03, centred on the pins"
 note: >-
   Board B, drafter p3bm (step 3, 2026-11-30). U1 LP5907SNX-2.8/NOPB, TI DQN0004A. Defined in TI's land-pattern view
   (datasheet p.50, checked: pin 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right, lands long in x, chamfered at
@@ -33,9 +33,21 @@ note: >-
   chamfers: photo 6.4-7.4, drawn 6.5 (TR) / 6.1 (BL) / 6.8 (BR). TI's example (sense check only): lands 0.36 x 0.21
   (14.2 x 8.3), diamond 0.48 (18.9): the original's lands and diamond are larger, as on C. Corners otherwise square
   (etch rounding r ~2). Mask (one window round the part on B.Mask, as C), paste, 3D: later steps.
+  FIXER f3a (2026-11-30, review r3bm #3; the user's preference for symmetric designed shapes): PAD 5 is now the
+  designed shape, a SQUARE at 45 deg CENTRED ON THE PINS (local (0, 0) = board (438.47, 254.70)), as TI's DQN0004A
+  land pattern centres it. f3a's cuts (measure.py cut B.Cu, --len 17, Otsu ~150): across the NW / SE edges (profile
+  45 deg) at x-y 175.29 / 192.25: 21.37 / 21.27, centres x+y 692.02 / 692.30 (the three middle cuts run into the
+  neighbouring copper); across the NE / SW edges (profile 135 deg) at x+y 684.7 / 688.9 / 693.2 / 697.4 / 701.7:
+  20.64 / 20.92 / 21.07 / 20.42 / 20.14 (the end ones near the rounded corners), centres x-y 183.16-183.85 (mean
+  183.51) -> photo centre (437.84, 254.33) = (-0.63, -0.37) from the pins' centre (r3bm ~(-0.6, -0.4)), within the
+  fab's etch / registration, not designed. SIZE: per-direction means NW-SE 21.32 (f3a) / 21.67 (p3bm) / 21.36 (r3bm),
+  NE-SW 20.64 / 20.66 / 20.53 -> one side 21.03 (the mean of the six; each direction within ~0.45 of it). TI's example
+  diamond 0.48 mm (18.9) is smaller: the original's is larger, as on C, so the size comes from the photo. Gap to the
+  four land chamfers (local x + y = +-23.775 etc.) (23.775 - 14.87) / 1.414 = 6.30 on all four (photo 6.4-7.4; was
+  6.5 / 6.1 / 6.8). Replaces the drafter's rectangle 21.7 x 21.0 at local (-0.72, +0.45).
 pads:
   - {num: 1, shape: custom, at: [-19.18, -12.795], size: 6, pts: [[-9.05, -5.9], [9.05, -5.9], [9.05, -0.85], [2.3, 5.9], [-9.05, 5.9]], note: "OUT; 18.1 x 11.8, 45-deg chamfer legs 6.75 at the corner facing pad 5; board bottom-left land (the printed corner bracket's corner)"}
   - {num: 2, shape: custom, at: [-19.18, 12.795], size: 6, pts: [[-9.05, -5.9], [2.3, -5.9], [9.05, 0.85], [9.05, 5.9], [-9.05, 5.9]], note: "GND; board top-left land, joined to pad 5 by a copper neck on B.Cu"}
   - {num: 3, shape: custom, at: [19.18, 12.795], size: 6, pts: [[-9.05, 0.85], [-2.3, -5.9], [9.05, -5.9], [9.05, 5.9], [-9.05, 5.9]], note: "EN; board top-right land"}
   - {num: 4, shape: custom, at: [19.18, -12.795], size: 6, pts: [[-9.05, -5.9], [9.05, -5.9], [9.05, 5.9], [-2.3, 5.9], [-9.05, -0.85]], note: "IN; board bottom-right land"}
-  - {num: 5, shape: custom, at: [-0.72, 0.45], size: 6, pts: [[15.10, -0.25], [0.25, -15.10], [-15.10, 0.25], [-0.25, 15.10]], note: "thermal pad: 45-deg rectangle, NW-SE 21.7 x NE-SW 21.0 on the board (local y mirrored), centre board (437.75, 254.25)"}
+  - {num: 5, shape: custom, at: [0, 0], size: 6, pts: [[14.87, 0], [0, -14.87], [-14.87, 0], [0, 14.87]], note: "thermal pad (f3a, review r3bm #3): a 21.03 square at 45 deg (vertices +-14.87 on the axes), centred on the pins (board (438.47, 254.70)), gap 6.30 to all four land chamfers (was a 21.7 x 21.0 rectangle at local (-0.72, 0.45))"}

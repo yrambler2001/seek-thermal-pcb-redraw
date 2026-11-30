@@ -1,6 +1,6 @@
 name: QFN8_2.5x1.2_P0.5_bs1
 type: smd
-description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board B bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends: pins 1 / 4 6.02 wide, 2.0 / 4.4 beyond the bar; pins 5 / 8 8.01 wide (outer side inside the joining traces), 3.8 / 4.3 beyond the bar"
+description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board B bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends, one width 5.47 for all four (mirrored): pin 1 2.17 beyond the bar (the short foot), pins 4 / 5 / 8 4.25 beyond the bar"
 note: >-
   Board B, drafter p3bs1 (step 3, 2026-11-30). B's OWN type: C's candidate QFN8_2.5x1.2_P0.5_BE differs by more than
   ~0.5 mil (C: inner gap 16.54 on the corner bars / 18.1 on the middle bars, bars 25.03 / 24.25 long and 7.4 tall, rows
@@ -40,12 +40,25 @@ note: >-
   No centre land: the dark band between the columns (x 1042-1058) is bare laminate (measure.py level 66 vs copper
   ~225), seen through the part's single mask window (B.Mask: one window x ~1015-1090, y ~176-257). Corners drawn
   square (photo rounding r ~2 = etch). Mask / paste / 3D model: later steps.
+  FIXER f3a (2026-11-30, review r3bu #8 / #9; the user's preference for symmetric designed shapes): ONE FOOT WIDTH for
+  all four feet, mirrored, each flush with its bar's inner end. Only the right (board) feet are free; the left feet's
+  outer sides merge into the GND / trace copper. Pin 4's foot (measure.py cut B.Cu, horizontal, --len 9, Otsu ~150):
+  widths 7.07 / 6.18 / 5.93 / 5.70 / 5.52 / 5.48 / 5.41 / 5.27 / 4.68 at y 250.8 / 251.3 / 251.55 / 251.8 / 252.05 /
+  252.3 / 252.55 / 252.8 / 253.3: wider at the root (the fillet into the bar) and narrower at the rounded tip, no flat
+  part; the middle readings (y 252.05-252.55, ~2 from both) 5.52 / 5.48 / 5.41 -> 5.47 (r3bu 5.1-5.5), inner side
+  1058.76 (bar inner end 1058.68: flush); pin 1's hump is too short for a width (3.42 / 4.38 / 5.51 / 7.52 at y 182.0 /
+  182.4 / 182.8 / 183.2, centre ~1063.0: its ~1 outward reading is the tip rounding) -> foot 5.47 wide (was 6.02 on
+  pins 1 / 4, 8.01 on pins 5 / 8). FOOT LENGTHS beyond the bar edge (+-3.825): pin 1 keeps its short foot (end board y
+  181.35; f3a cuts 181.0-181.3 at x 1062.5-1063.5; short on C too); pins 4 / 5 / 8 one common value: p3bs1 4.48 / 4.04
+  / 4.22, f3a vertical cuts pin 4 ~4.5 (ends 253.7-255.0 across the rounded tip), pin 5 4.03-4.08 (ends 254.25-254.3
+  at x 1036 / 1038), pin 8 ~4.25 (179.23 at x 1038) -> 4.25 (each within ~0.25 of it: noise) -> foot ends +-8.075
+  (board 254.47 / 179.27; were 8.30 / 7.86 / 8.04).
 pads:
-  - {num: 1, shape: custom, at: [-20.39, -29.528], size: 6, pts: [[-11.76, -3.825], [5.74, -3.825], [5.74, -5.99], [11.76, -5.99], [11.76, 3.825], [-11.76, 3.825]], note: "corner bar + foot: board top-right (rot 180 bottom); foot end board y 181.35"}
+  - {num: 1, shape: custom, at: [-20.39, -29.528], size: 6, pts: [[-11.76, -3.825], [6.29, -3.825], [6.29, -5.99], [11.76, -5.99], [11.76, 3.825], [-11.76, 3.825]], note: "corner bar + foot: board top-right (rot 180 bottom); foot end board y 181.35 (the short foot, kept); f3a: foot 5.47 wide (was 6.02), board x 1058.675-1064.145"}
   - {num: 2, shape: rect, at: [-20.39, -9.843], size: [23.52, 7.65]}
   - {num: 3, shape: rect, at: [-20.39, 9.843], size: [23.52, 7.65]}
-  - {num: 4, shape: custom, at: [-20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 8.30], [5.74, 8.30], [5.74, 3.825], [-11.76, 3.825]], note: "foot end board y 254.7, outer side 1064.7"}
-  - {num: 5, shape: custom, at: [20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 3.825], [-3.75, 3.825], [-3.75, 7.86], [-11.76, 7.86]], note: "foot end board y 254.26; outer side x 1033.4 inside the joining trace (not free)"}
+  - {num: 4, shape: custom, at: [-20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 8.075], [6.29, 8.075], [6.29, 3.825], [-11.76, 3.825]], note: "f3a: foot 5.47 wide x 4.25 beyond the bar (common value), end board y 254.47, outer side 1064.145 (was 6.02 x 4.475, end 254.7, side 1064.7)"}
+  - {num: 5, shape: custom, at: [20.39, 29.528], size: 6, pts: [[-11.76, -3.825], [11.76, -3.825], [11.76, 3.825], [-6.29, 3.825], [-6.29, 8.075], [-11.76, 8.075]], note: "f3a: mirror of pin 4's foot (5.47 x 4.25): end board y 254.47, outer side x 1035.945 inside the joining trace (not free; was 8.01 wide to 1033.4, end 254.26)"}
   - {num: 6, shape: rect, at: [20.39, 9.843], size: [23.52, 7.65]}
   - {num: 7, shape: rect, at: [20.39, -9.843], size: [23.52, 7.65]}
-  - {num: 8, shape: custom, at: [20.39, -29.528], size: 6, pts: [[-11.76, -8.04], [-3.75, -8.04], [-3.75, -3.825], [11.76, -3.825], [11.76, 3.825], [-11.76, 3.825]], note: "foot end board y 179.3; outer side x 1033.4 inside the joining trace (not free)"}
+  - {num: 8, shape: custom, at: [20.39, -29.528], size: 6, pts: [[-11.76, -8.075], [-6.29, -8.075], [-6.29, -3.825], [11.76, -3.825], [11.76, 3.825], [-11.76, 3.825]], note: "f3a: mirror of pin 4's foot (5.47 x 4.25): end board y 179.27, outer side x 1035.945 inside the joining trace (not free; was 8.01 wide to 1033.4, end 179.3)"}
