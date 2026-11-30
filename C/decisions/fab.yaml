@@ -3,6 +3,8 @@
 # written. Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe p9 and the user's choices.
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "as A / D: the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the user's golden test / programming / bond lands). The user (2026-11-30, choice 14c): all four finishes in every set, whatever U3's wire bonding needs"}
+  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-11-30): as D, adapted to PCBWay at 4 / 4 mil (decisions/variants/pcbway.yaml + its part files), copper to edge 0.25 mm (normal); via holes / rings and the outer 4 / 4 mil in PCBWay's medium class (choices 8a / 9a); four finishes (14c)"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "the user (2026-11-30): as D, adapted to JLCPCB at 4 / 4 mil (decisions/variants/jlcpcb.yaml + its part files); four finishes (14c: JLCPCB lists ENIG / OSP for 6+ layers, the HASL zips as the user asked)"}
 
 marking: {text: "PN 714 Rev D", rev: "D", note: "the original's own top print (step 7 board text 'PN 714' / 'Rev D' / '17 Apr 2017'); fab.py puts it in the drawing's title block (rev, comment 2)"}
 
@@ -26,12 +28,38 @@ notes:
     - "Stack-up: nominal, symmetric (job file / drawing); the fab's standard 6-layer 1.6 mm stack-up is acceptable. No impedance control."
     - "Copper: outer layers 1 oz finished (0.5 oz base + plating, for the fine lines), inner layers 0.5 oz."
     - "Finest features (as the original board): tracks 0.076 mm (3 mil); copper spacing 0.1 mm (the USB pairs and the sensor's lands at 0.11-0.12 mm); GND pour necks down to 0.037 mm where the pour has another path; the top copper text 'N27WP' drawn with 0.05 mm strokes."
-    - "Copper to the board edge: down to 0.095 mm at the bottom pour by the chipped bottom-left corner, H5's ring 0.06 mm from that corner's cut (as the original); all other copper 0.42 mm or more."
+    - "Copper to the board edge: H5's ring 0.16 mm and the pours 0.23 mm from the rounded bottom-left corner (as the original); all other copper 0.42 mm or more."
     - "Vias: 137 through vias: 101 with hole 0.204 mm / pad 0.41 mm, 32 with hole 0.157 mm / pad 0.41 mm, 4 with hole 0.204 mm / pad 0.47 mm; tented both sides. No blind / buried / micro vias. Plated holes: H1-H3 1.56 mm, H4 / H5 1.04 mm, TH1 / TH2 1.05 mm."
-    - "Outline: routed all round (rounded right end, chipped bottom-left corner), tolerance +-0.1 mm."
+    - "Outline: routed all round; corners rounded: top-left r 2.97 mm, bottom-left r 3.52 mm, right end r 0.15 mm."
     - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands and the fiducials have no paste either."
     - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included)."
     - "Silkscreen: white, both sides; texts 0.32-0.46 mm high, strokes 0.06-0.11 mm (as the original); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
     - "Electrical test: 100 % against the IPC-D-356 netlist (C.d356)."
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
+  pcbway:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.6 mm +-10 %; PCBWay's 6-layer 1.6 mm stack-up is acceptable; no impedance control."
+    - "PCBWay medium class where stated: outer layers 4 / 4 mil, via holes 0.157 mm at 1.6 mm, via rings 0.10 mm (4 mil)."
+    - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 3 mil widened); copper spacing 4 mil minimum (track gaps nudged by <= 0.36 mil for it); copper connections 4 mil minimum except plane necks of 3.65-3.84 mil (In1 GND, In4 VDD) that have another path; the top copper text 'N27WP' keeps the original's 0.05 mm strokes (below the copper minimum: may etch incomplete, accepted)."
+    - "Copper to the board edge >= 0.25 mm (H5's ring trimmed along the rounded bottom-left corner)."
+    - "Vias: 137 through vias: 101 hole 0.204 mm / pad 0.41 mm, 32 hole 0.157 mm / pad 0.41 mm, 4 hole 0.204 mm / pad 0.47 mm; tented both sides. No blind / buried / micro vias. Plated holes H1-H3 1.56 mm, H4 / H5 1.04 mm, TH1 / TH2 1.05 mm; inner-layer copper >= 8 mil from every plated hole."
+    - "Outline: routed all round; corners rounded: top-left r 2.97 mm, bottom-left r 3.52 mm, right end r 0.15 mm."
+    - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands and the fiducials have no paste either."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); every web between openings >= 4 mil."
+    - "Silkscreen: white, both sides; outlines 0.15 mm; texts 0.32-0.46 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (C.d356)."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."
+  jlcpcb:
+    - "Material FR-4, 6 copper layers, finished thickness 1.6 mm; JLCPCB's standard 6-layer 1.6 mm stack-up (no impedance requirement)."
+    - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.076 mm widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum (track gaps nudged by <= 0.36 mil for it); copper connections 4 mil minimum except plane necks of 3.65-3.84 mil (In1 GND, In4 VDD) that have another path; the top copper text 'N27WP' keeps the original's 0.05 mm strokes (below the copper minimum: may etch incomplete, accepted)."
+    - "Copper to the board edge >= 0.2 mm (H5's ring trimmed along the rounded bottom-left corner)."
+    - "Vias: 137 through vias: 101 hole 0.204 mm / pad 0.41 mm, 32 hole 0.157 mm / pad 0.41 mm, 4 hole 0.204 mm / pad 0.47 mm (JLCPCB's 0.15 mm via class); epoxy filled and capped (JLCPCB's 6-layer default). No blind / buried / micro vias. Plated holes H1-H3 1.56 mm, H4 / H5 1.04 mm, TH1 / TH2 1.05 mm; inner-layer copper >= 0.3 mm from every plated hole."
+    - "Outline: routed all round; corners rounded: top-left r 2.97 mm, bottom-left r 3.52 mm, right end r 0.15 mm."
+    - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands and the fiducials have no paste either."
+    - "Solder mask: green both sides; every web between openings >= 0.10 mm (4 mil); land openings >= 0.09 mm from traces of other nets (shrunk locally where the original's were closer)."
+    - "Silkscreen: white; outlines 0.15 mm; texts 0.32-0.46 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
+    - "Surface finish: {finish}."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."
