@@ -1,0 +1,28 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the v3 set for board B, pre-aligned to B_1Top).
+# board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 320.319
+rotation_deg: -0.0774
+origin_px: [403.986, 396.794]
+note: >-
+  Step 1 (agent r12b, 2026-11-30): U2's 10 x 10 ball lands (LPC4330, 0.8 mm BGA, on the BOTTOM of board B, as on C)
+  measured on B.Cu (bottom_flipped photo, top view): 88 of 100 circle fits (B/frame_points.yaml; measure.py circle
+  --px --rmax 75, kept rms <= 3 px and >= 70 % of the rays; the 12 rejected lands are joined to pours / dogbones).
+  UNLIKE C, B's lands sit on an EXACT 0.8 mm grid: rms 2.85 px against it vs 4.40 px for C's 1-mil pattern (0, 31,
+  63, ..., 283 mil from the corner ball) and 3.30 px for the best of all 100 1-mil rounding phases (x / y); the 1-mil
+  patterns leave a +-2-3 px alternation of the per-row / per-column mean residuals, the exact grid only a smooth bow
+  (photo distortion). Same on B.Mask (own ray fits of the lands in the openings, 85 lands: 2.80 / 4.42 / 3.37 px) and
+  B.Mask@4Bottom2 (86 lands: 2.45 / 3.97 / 3.11 px). Similarity on the exact grid (B.Cu): 8.13610 px/mil = 320.319
+  px/mm, rotation -0.0774 deg; affine x/y ratio 0.99704 (sx 8.14823, sy 8.12411 px/mil: the photo's own anisotropy,
+  as C's 0.9970), affine rms 2.41 px. B.Mask alone: 320.329 px/mm, rot -0.059; B.Mask@4Bottom2: 320.344, rot -0.076
+  (+0.003 / +0.008 %). Land d 15.4 mil on B.Cu (125.5 px), 14.6-14.7 inside the B.Mask openings.
+  Cross-checks on F.Cu (scale U2's): J2's 5 lands (the "59453-051110ECHLF" row) measure 0.5-mm class, not 0.65:
+  centres (median of 7 profiles) 7829.1 / 7990.9 / 8149.2 / 8311.0 / 8472.1 px -> spacings 19.89 / 19.46 / 19.89 /
+  19.80 mil, span 79.03 mil (79 whole mil: +0.04 %; 4 x 0.5 mm = 78.74: +0.37 %); U3's wire-bond fingers: 18 clear
+  fingers, pitch 73.44 px = 9.026 mil = 0.2293 mm (rms 0.8 px; 9.0 mil: +0.29 %; 0.23 mm: -0.32 %; not C's 0.24 mm).
+  Notes photos: F.Notes sits on F.Mask@3Top2 and B.Notes (mirrored) on B.Mask@4Bottom2 within 0.03 px (phase
+  correlation, 7 windows of 1024 px + the whole photo): they borrow those photos' registration.
+  Origin (step 2, drafter r12b 2026-11-30): the outline's bounding-box top-left (A / C / D convention) = (-590.37,
+  -52.50) in the step-1 frame (origin U2's top-left ball land, px (5207.87, 817.45)): every step-1 / step-2 draft
+  coordinate + (590.37, 52.50); U2's top-left ball land now at (590.37, 52.50). F.Cu stays the reference photo for the
+  per-layer fields (step 4a).

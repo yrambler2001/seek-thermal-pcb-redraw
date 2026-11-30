@@ -102,15 +102,28 @@ Then the schematic (PCB -> schematic, agents and checks), its method discussed f
 
 ## Measurements and decisions so far
 
-(none yet)
+### Steps 1-2 draft: frame, outline, holes (agent r12b, 2026-11-30; review rv12b pending)
+
+Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: readback 0, DRC 0 / 0.
+- **Frame: B's U2 lands sit on an EXACT 0.8 mm grid** (rms 2.85 px vs 4.40 for C's 1-mil pattern, on B.Cu and both
+  bottom mask photos) -> **the user's whole-mil rule (conditional on this) does not apply on B**: measured values,
+  round metric values where a pitch fits one. 320.319 px/mm, rotation -0.0774 deg; U2 ball lands d 15.4. J2 = a 0.5
+  mm-class row (span 79.03); U3's bond fingers 18 at 9.03 mil (0.229 mm, C: 0.24 mm). Notes photos on their originals
+  within 0.03 px.
+- **Outline 1383.89 x 472.39** (35.15 x 12.00 mm), edges parallel to the axes; TL R 158.9, BL R 125.05 (measured, the
+  corners differ), right corners one R 9.7; the mask pulled back ~5 from the left edge (step 7).
+- **Holes**: H1-H3 plated mounting holes (ring 95.8, hole 62.7, no net; C's pattern 28.5 x 8.0 mm); L2 / L5 smaller
+  plated no-net holes at C's H4 / H5 places; 7 + 1 (M1) NPTH d ~29.5 at the left end, no net (mechanical); T1 / T2 =
+  C's TH1 / TH2 (shutter-coil terminals, netted) and three fiducial-like lands on both faces (C's positions): step 3.
+- Open for the user (crops `work\B\views\r12b\`): the left corners, the right corners, the top edge, the left-end holes.
 
 ## Status
 
 | Step | State |
 |---|---|
-| 1. Inputs and frame | in progress (2026-11-30): inputs.yaml, board.yaml; research agent r12b |
-| 2. Outline and holes | in progress (2026-11-30): research agent r12b, then a reviewer |
-| 3. Parts | -- (method with the user first) |
+| 1. Inputs and frame | drafted (2026-11-30): r12b (exact 0.8 mm grid); review rv12b running |
+| 2. Outline and holes | drafted (2026-11-30): r12b, readback 0, DRC 0 / 0; review rv12b running, then the user's choices with crops |
+| 3. Parts | method chosen (2026-11-30); wave 1 drafters p3bu / p3tw / p3bw running |
 | 4. Netlist | -- |
 | 5. Routing | -- |
 | 6. Zones | -- |
