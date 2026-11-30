@@ -39,6 +39,16 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
   - **Thickness 1.6 mm as C** (the default offered; the user did not object): board.yaml, confirmed in step 9.
   - **Steps 1-2: one research agent drafts the frame, outline and holes, a separate reviewer re-measures**; open
     points go to the user on a page with crops (the default offered; the user did not object).
+  - **R25 / R2** (after the orchestrator showed both labels in a crop): the notes wrote "R25 10r" on two parts; the
+    user: "lets use r2 for array". **R25 = the top 0402 between C25 and C12** (10 Ohm, where C's R25 sits); **R2 =
+    the bottom 8-land 4-resistor array right of U1** (value as the note: 4 x 10 Ohm; C's R2 was a 0 Ohm array: the
+    step-4 sense check looks at it).
+  - **Step 3 method (the user's choices, all as recommended)**: footprints = **C's land types as candidates,
+    verified on B** (B's lands measured; C's values used where they agree within ~0.5 mil, else B's own footprint);
+    **unnamed parts named by role** (C's designator where the same part sits in the same role, new numbers
+    otherwise; one list to confirm after the step-4 netlist); **6 small area drafters** (<= ~15 parts each, 3 at a
+    time), then a reviewer per area, fixers of ~5 findings, a re-review; **whole-mil land positions** inside
+    footprints if step 1 confirms the 1-mil grid on B.
   - **C's final rules apply from the start** (the user's rules from C's reviews): pour edges by clearance rules, no
     hand cuts; straight outer pour sides; plain traces as tracks (+ teardrops), not hand-drawn copper; bare test /
     programming / bond lands without paste; outline corners where the board's VISIBLE edge is (C's corner was redrawn
@@ -51,7 +61,7 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
   of 0402s above the U5 lands), "59453-051110ECHLF" by the 0.65-mm 5-land row + 2 tabs (= C's J2, the micro-USB),
   U5 "Spansion FL032PIF" with a pin-1 dot (8 large lands in two rows of 4), "237k" (an 0402 near the bottom-left).
 - Bottom (B.Notes, as seen from the bottom): R9 100r, C11 100n, an unnamed 100n, R22 12k, U1 LP5907SNX-2.8/NOPB,
-  C14 1u, **R25 10r (a second R25: the top also has one)**, L27 MLF1005G2R2JT000, C7 2u2, R8 100r, C26 / C24 / C19
+  C14 1u, "R25 10r" on the 8-land resistor array right of U1 (= **R2**, the user's word), L27 MLF1005G2R2JT000, C7 2u2, R8 100r, C26 / C24 / C19
   100n, U2 LPC4330FET100,551, C20 / C21 18PF, X1 XRCGB24M000F0L00R0, U6 MFI337S3959, R10 / R11 2k2, L1 / L4
   MPZ1608Y101BTA00, C1 4u7, C18 100n, L3 ECMF02-4CMX8, R24 237K, R19 665K, U4 TPS62590DRV, C23 22PF, L8
   MLZ2012M2R2HT000, C10 1n, C8 100n, C6 4u7, R3 10k, C9 10n, TP1-TP4 "?", an unnamed MMBT3906 (PNP transistor), and
