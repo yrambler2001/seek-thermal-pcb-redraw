@@ -1171,7 +1171,7 @@ kept. No open questions on the review page.
 | 5. Routing | **done** (2026-11-27, checkpoint C3): method ("Step 5 method"), 5a classes 3 / 9 ("Step 5a results"); batch 1 In2 + In3, batch 2 F.Cu, batch 3 B.Cu ("Step 5 batch 1 / 2 / 3 results"), each drafted, reviewed, fixed and re-reviewed; 278 tracks, readback 0, DRC 55 clearances (the original's tight spots, step 8) + H5 edge |
 | 6. Zones | **done** (2026-11-28): method ("Step 6 method"); **6a done** (rules.yaml, "Step 6a results"); **6b the planes done** (2026-11-27, checkpoint C4: "Step 6b results"); **6c batch 1 In2 + In3 done** (2026-11-27, checkpoint C4: "Step 6c batch 1 results"); **6c batch 2 F.Cu done** (2026-11-27, checkpoint C4: "Step 6c batch 2 results"); **6c batch 3 B.Cu done** (2026-11-28, checkpoint C4: "Step 6c batch 3 results"): step 6 done |
 | 7. Silkscreen and mask | **done** (2026-11-29, checkpoint C5): method ("Step 7 method"), 7a registration + surveys + classes ("Step 7a results"), 7b four drafters, 7c reviews / fixers / re-reviews ("Step 7b / 7c results"); N27WP refitted as traced copper; readback 0, DRC 406 (63 known + window mask bridges + silk text minimums + merged-print overlaps: step 8) |
-| 8. DRC to zero, the user's KiCad review | **drawn, DRC 0 / 0** (2026-11-29, checkpoint C6): method ("Step 8 method"), 8a rules and exceptions, 8b / 8c lands, smooth via reliefs and pad pockets (the user's requests), 3D models, reviews / fixers ("Step 8b / 8c results"); teardrops done early; readback 0, DRC 0 violations, 0 unconnected, 3 excluded; **the user's review in KiCad next** ("Your review in KiCad (step 8, board C)") |
+| 8. DRC to zero, the user's KiCad review | **done** (2026-11-30): drawn, DRC 0 / 0 (checkpoint C6, 2026-11-29); the user's review in KiCad and on the review page (sections "The user's review, batch 1" .. "The user's answers", the N27WP stroke font); readback 0, DRC 0 violations, 0 unconnected, 3 excluded |
 | 9. Gerbers and drill files | |
 
 ## Compaction checkpoints (board C; the user's rule from the top README, asked again 2026-11-27)
@@ -1195,16 +1195,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-29): checkpoint C6 reached: step 8 drawn, DRC 0 / 0** (sections "Step 8 method" to "Step 8b /
-8c results"). Next: **the user's review in KiCad** (section "Your review in KiCad (step 8, board C)"): the user's
-findings go into the decision files (drafters / reviewers as before), then step 8 is done; then **step 9, fab
-outputs** (method first, with the user: as A / D; the fab notes: the mask's ~5 / 6 mil short ends, the necks N1-N4 /
-VCE008 / VCE030 for the fab sets, silk strokes 2.4-4.4 mil, N27WP's thin W stroke, KiCad's "subtract mask from silk");
-checkpoint C7. The shared build `out/C` is current (rebuilt 2026-11-29). Every step-8 note of C5's list is settled
-(sections "Step 8 method" .. "Step 8b / 8c results"). Also offered: a review page for C (compare_html, comments) for
-the user's review. Since C6 (2026-11-30): the user's own sensor and shutter models on U3 / TH1 (section "The user's
-sensor and shutter models"); the review page `tools/review_html.py` (`out/review_C/`) and the user's review batch 1
-(section "The user's review, batch 1": no hand cuts, straight sides, committed); next: the user checks it on the page
-(rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2. Batch 1 confirmed by the user; the three hand-drawn copper
-areas are tracks now (section "hand-drawn copper -> tracks"); Q1 / Q6-Q13 answered (section "The user's answers"),
-B.Cu interior cuts removed (F.Cu's kept: Q6 reverted); `out/C` and the review page rebuilt; next: more comments from the user, or step 9.
+**Resume here (2026-11-30): step 8 drawn and the user's review done** (sections "Step 8 method" .. "Step 8b / 8c
+results", "The user's sensor and shutter models", "The user's review, batch 1", "hand-drawn copper -> tracks", "The
+user's answers to Q1 / Q6-Q13" (Q6 reverted), "N27WP refit" (now a 2-mil stroke font)); the review page
+`tools/review_html.py C` -> `out/review_C/index.html` (middle-click comments, question pins); `out/C` current (rebuilt
+2026-11-30, KiCad closed). Next: **step 9, fab outputs** (method first, with the user: as A / D -- faithful + JLCPCB /
+PCBWay sets, finishes, outputs, gerbcheck + checks; C's fab notes: the mask's ~5 / 6 mil short ends, the necks N1-N4 /
+VCE008 / VCE030, 3-mil tracks and the 4.25-mil gaps, silk strokes 2.4-4.4 mil, N27WP's 2-mil stroke, KiCad's "subtract
+mask from silk"); checkpoint C7; then board B (pours by the user's rules: no hand cuts, straight sides, tracks not
+hand-drawn copper), then the schematic.
