@@ -49,6 +49,12 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
     otherwise; one list to confirm after the step-4 netlist); **6 small area drafters** (<= ~15 parts each, 3 at a
     time), then a reviewer per area, fixers of ~5 findings, a re-review; **whole-mil land positions** inside
     footprints if step 1 confirms the 1-mil grid on B.
+  - **Step 4 method (the user's choices 2026-11-30)**: C's method (section "Step 4 method" in `C/README.md`) with
+    **two reading teams x 6 readers** (as C); **the scale measured again** on B's metric parts, then the user chooses
+    (one scale as C, or x / y separately) with the numbers and crops; **a part-ID agent in parallel** that checks the
+    notes' part numbers against `datasheets/` and **downloads the missing datasheets without asking** (the user's
+    words: "download without asking"; manufacturer / distributor PDFs only, no sign-ins or terms accepted); **U3's
+    nets named from the wiring** (U2's side: SGPIO bits, clocks, reset; C's CAM_ names), the user checks the list.
   - **C's final rules apply from the start** (the user's rules from C's reviews): pour edges by clearance rules, no
     hand cuts; straight outer pour sides; plain traces as tracks (+ teardrops), not hand-drawn copper; bare test /
     programming / bond lands without paste; outline corners where the board's VISIBLE edge is (C's corner was redrawn
