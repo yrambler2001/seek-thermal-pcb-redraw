@@ -58,7 +58,7 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
 ### The user's notes (2026-11-30, transcribed by the orchestrator; positions in the notes photos)
 
 - Top (F.Notes): C25 100n, R25 10r, C12 100n, R26 0r, L7 CIM05U601NC, C13 100n, C22 100n, L6 CIM05U601NC (the column
-  of 0402s above the U5 lands), "59453-051110ECHLF" by the 0.65-mm 5-land row + 2 tabs (= C's J2, the micro-USB),
+  of 0402s above the U5 lands), "59453-051110ECHLF" by the 0.5 mm 5-contact row + 2 tabs (= C's J2: an Amphenol FCI 0.5 mm FPC connector),
   U5 "Spansion FL032PIF" with a pin-1 dot (8 large lands in two rows of 4), "237k" (an 0402 near the bottom-left).
 - Bottom (B.Notes, as seen from the bottom): R9 100r, C11 100n, an unnamed 100n, R22 12k, U1 LP5907SNX-2.8/NOPB,
   C14 1u, "R25 10r" on the 8-land resistor array right of U1 (= **R2**, the user's word), L27 MLF1005G2R2JT000, C7 2u2, R8 100r, C26 / C24 / C19
@@ -72,12 +72,12 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
 - **"PN 297, Rev 2", "30 Sept 2014"** (top silk; C is "PN 714 Rev D", 2017): an earlier design of the same camera
   module. Top silk also "MyRsky" logo, UL mark "E360046", "MRK 94V-0", a date code.
 - **6 copper layers** like C: In1 / In4 mostly planes, In2 / In3 signals + pours; about **35 x 12 mm**, the same
-  shape family (rounded top-left, squarer bottom-left on the top view, square right end), four large plated
-  mounting holes, two smaller plated holes.
-- **Left end: 9 round holes** (5 along the left edge, 4 along the bottom-left edge), plated, close to the edge
-  (wire / flex terminals?): step 2 research.
-- Top: the image sensor U3 (wire-bond lands along its right side, the large land under it), U5 (SPI flash, 8 large
-  lands), J2 (micro-USB, 5 lands at 0.65 mm + tabs), a 5-finger land array at the right end, 0402s, test lands.
+  shape family (rounded top-left, squarer bottom-left on the top view, square right end); (corrected by step 2: three large
+  plated mounting holes H1-H3, two smaller plated no-net holes H4 / H5, the netted TH1 / TH2).
+- **Left end: 9 round holes** (5 along the left edge, 4 along the bottom-left edge) (step 2: mechanical, 2 plated
+  H4 / H5 + 7 unplated, plus M1 by U3: H6-H13).
+- Top: the image sensor U3 (wire-bond lands along its right side, the large pour copper under it), U5 (SPI flash, 8
+  large lands), J2 (0.5 mm FPC connector, 5 contacts + tabs), a 5-land set J6 at the right end, 0402s, test lands.
 - Bottom: **U2 = LPC4330 10 x 10 BGA at 0.8 mm** (as C), U1, U4, U6, X1, L1 / L3 / L4 / L8, an MMBT3906, TP1-TP4,
   many 0402s.
 
@@ -123,6 +123,36 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
   per-layer registration**; 3a the left-end holes drawn now as mechanical holes: H4 / H5 (plated, no net) + H6-H13
   (NPTH d ~29.5, M1 = H13), positions on F.Cu (agent h2b); **4a TP3 / TP4 settled by the net in step 4** (the land
   on C's TP3 signal is TP3).
+- H4-H13 drawn by h2b (`B/reviews/step2_leftend_holes_h2b.md`): H4 / H5 `MH_PTH_40_53` (plated, no net), H6-H13
+  unplated on the F.Cu copper-clearance centres (d ~46: step 6).
+
+### Step 3 results: parts (2026-11-30, checkpoint C1)
+
+- **Drafting**: 8 area drafters (2 top, 6 bottom; 5-15 parts each, ~240-340k tokens; reports
+  `B/reviews/step3_*_draft_*.md`), 79 parts + the 13 holes = 92 footprints, 27 land types. **B's original used metric
+  dimensions** (not C's whole-mil grid): U2 0.8 mm, 0402s 1.0 mm, J2 / L3 / U6 0.5 mm, U5 1.27 mm, J6 1.25 mm, U4 0.65
+  mm, L8 1.6 mm, X1 1.0 x 1.4 mm.
+- **C's land types as candidates (the user's rule)**: almost none fit B as they are; B's own types measured (0402 lands
+  ~1.25 smaller than C's, test lands 17.3 vs 19, fiducials 27.5 vs 28.4, U3 18 bond fingers at 0.229 mm vs C's 23 at
+  0.24 mm, U5 a SON-8, J1 2 x 5 ovals 24.8 x 17.75).
+- **Merged by the orchestrator** from the drafters' tables (before the reviews): one 0402 type `SMD0402_P1.0mm` (17.7
+  square at 1.0 mm, 42 parts: 6 of 7 reviews fit it), ovals `PAD_OVAL_49.55x17.35` (+ `_PASTE` for J8), `FID_D27.5`,
+  `TP_D17.3`.
+- **Reviews** (7 areas, `B/reviews/step3_*_review_r3*.md`): nothing wrong in placement, pin 1 or labels (every land
+  within ~0.5); fixer f3a (`step3_fix_f3a.md`): one asymmetric array type `RARRAY4_P0.4` for R2 / R3 (R3 shows the right
+  lands ~1.1 longer), L3's feet one mirrored width, U4's exposed pad the datasheet's 1.6 mm (fits its mask window,
+  clears the via), U1's thermal pad centred; re-review rr3: all right.
+- **Names by role (provisional until step 4)**: R27 ("237k", top), R28 (22k), C27 (the unnamed 100n), C28 (1u), C3 / C4
+  / C15 / C16 / C5 / C17 (C's 2u2 / 1n roles), Q1 (MMBT3906, SOT-523 class), J1 (2 x 5 oval field = C's J1), J2 (FPC),
+  J3-J5 / J7 / J9 (bare oval contact lands with a via inside), J6 (5 soldered lands at 1.25 mm), J8 (soldered oval),
+  TP7-TP9, FID1-FID6, TH1 / TH2 (C's shutter-coil terminals; TH1's ring oval, TH2's inner pad on In3).
+- **The user's step-3 choices (2026-11-30, `out/review_B/step3_choices.html`, all as recommended)**: 1a TP8, TP9 and
+  FID3 (soldered on the original, siblings bare gold) stay bare, by the user's rule for test lands / small circles; 2a
+  the unplated holes H6-H13 drilled **0.75 mm** (the inner-layer bore; `NPTH_0.75mm`).
+- Found for later steps: C18 fitted on B (C's was N/A); Q1's base joined to its collector (a diode-connected PNP); vias
+  inside J3 / J4 / J5 / J7 / J8 / J9 (step 4a); U3's die copper = pour, its corner voids (step 6); mask windows for
+  X1 / L3 / R2 / R3 / U4, silk pin-1 marks at U5 / J6 / L3 / J1 / U4 (step 7).
+- Shared build (`out/B`): 92 footprints, readback 0, DRC 17 (U3's bond-finger gaps 4.94 vs the default 5: step 8).
 
 ## Status
 
@@ -130,7 +160,7 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
 |---|---|
 | 1. Inputs and frame | **done** (2026-11-30): r12b, review rv12b: U2 on an exact 0.8 mm grid, 320.319 px/mm |
 | 2. Outline and holes | **done** (2026-11-30): r12b, review rv12b, the user's choices 1a-3a; 1383.89 x 472.39, H1-H3 + H4-H13 (h2b); right corners re-read after 4a |
-| 3. Parts | drafted (2026-11-30): 8 area drafters (79 parts, `B/reviews/step3_*_draft_*.md`), land types merged by the orchestrator (one metric 0402 type `SMD0402_P1.0mm`, ovals, FID_D27.5, TP_D17.3); shared build 92 footprints, readback 0, DRC 17 (U3's finger gaps 4.94: step 8); 7 area reviewers r3* running, then fixers, re-review, checkpoint C1 |
+| 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | -- |
 | 5. Routing | -- |
 | 6. Zones | -- |
@@ -147,7 +177,7 @@ compaction (or continue without). Never with results held only in context (revie
 
 | # | Checkpoint |
 |---|---|
-| C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) |
+| C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
 | C4 | Step 6: after the rules + planes, and after each pour batch |
@@ -159,10 +189,10 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-30): board B step 3 in review.** Steps 1-2 done; step 3 drafted by 8 area drafters (reports
-`B/reviews/step3_*_draft_*.md`), types merged, shared build current (`out/B`, readback 0). Reviewers r3tw / r3te /
-r3bw / r3bm / r3bu / r3bn / r3bs2 (briefs in the scratchpad `briefs/B_r3_*.md`, made by `B_r3_make.py`; common part
-`B_r3_common.md`) -> save each review to `B/reviews/step3_*_review_r3*.md` -> fixers (~5 findings each) -> re-review
--> checkpoint C1. Open for step 4: TP3 / TP4 by net (the user's 4a), R2's value (4 x 10R vs C's 0R), C7 2u2 (C 22u),
-Q1's joined lands, the role names (R27, R28, C27, C28, C5, C17, C3 / C4 / C15 / C16, Q1, J1-J9, TP7-TP9, FID1-FID6,
-TH1 / TH2) for the user to confirm, the right corners after 4a's registration.
+**Resume here (2026-11-30, checkpoint C1): board B steps 1-3 done** (sections "Steps 1-2 draft", "Step 3 results";
+shared build `out/B` current, readback 0, DRC 17 = U3's finger gaps). Next: **step 4 (netlist), its method discussed
+with the user first** (C's: 4a scale research + via survey, via drafters by area + reviewers, per-layer registration,
+bottom parts re-placed; 4b two teams x 6 visual readers, third readers on differences, datasheet sense checks,
+nets.yaml with C's names; the via work can start in parallel). Open for step 4: TP3 / TP4 by net (the user's 4a), J1's
+pad numbering by net, R2's value (4 x 10R vs C's 0R), C7 2u2 (C 22u), Q1 wired as a diode, the vias inside J3-J9, the
+role names (list in "Step 3 results") for the user to confirm, the right corners after 4a's registration.

@@ -1,7 +1,11 @@
-name: NPTH_31
+name: NPTH_0.75mm
 type: tht
-description: "non-plated (mechanical) hole, drill 31.0 mil (0.79 mm); no copper on any layer, no net (H6-H13)"
+description: "non-plated (mechanical) hole, drill 0.75 mm (29.53 mil); no copper on any layer, no net (H6-H13)"
 note: >-
+  THE USER'S CHOICE (2026-11-30, step-3 choices page, 2a): drill 0.75 mm = the bore the review r3tw read on the inner
+  layers (no plating there: In3 28.6-29.5, mean 29.06; In2 mean 29.9), a round metric drill; the outer faces show the
+  hole's entrance (grinding / breakout) larger. The drafter h2b's reading below (31.0 from the outer faces) is kept as
+  the record. Renamed NPTH_31 -> NPTH_0.75mm (orchestrator).
   Step 2 (holes at the left end + M1 by U3), drafter h2b (2026-11-30; the user's choice 3a: mechanical, drawn now).
   No ring, no barrel on any layer (In2 / In3 show bare laminate up to the hole wall, the plated H4 / H5 a torn rim),
   no solder / wire on the intact pcb1 photo (r12b) -> unplated. Drill = the hole edge read as the STEEPEST rise of
@@ -19,4 +23,4 @@ note: >-
   (H6 45.84, H11 46.20, H12 46.04, H13 45.77), In1 / In4 d ~48 (H6 47.73 / 47.73, H9 47.13 / 48.78). Mask openings
   (d ~54, r12b): step 7 (the pad's mask layers give an opening; its size is step 7's).
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 31.0, drill: 31.0, plated: false, layers: [F.Mask, B.Mask], note: "non-plated drill 31.0 (F.Cu 31.58 / B.Cu 30.48 mean of H6-H13, steepest-rise edge); no copper layers"}
+  - {num: 1, shape: circle, at: [0, 0], size: "0.75mm", drill: "0.75mm", plated: false, layers: [F.Mask, B.Mask], note: "non-plated drill 0.75 mm (the user's choice 2a: the inner-layer bore); no copper layers"}
