@@ -1,0 +1,12 @@
+# Board B step 3: re-review rr3 of fixer f3a's four spots (2026-11-30)
+
+Opus; ~168k tokens, 54 tool calls. The re-reviewer's final report, saved by the orchestrator. Photos and the drawing
+only (`--work f3a`); crops `work\B\views\rr3\`. **All four right / ok.**
+
+| Spot | Verdict | Numbers (B.Cu unless stated) | Crop |
+|---|---|---|---|
+| 1. R3 asymmetry | **right** | the asymmetry is real (~1.0-1.2, above the 0.3-0.5 noise): right lands both ends free, edges 965.31-965.53 / 977.04-977.08 -> 11.65 (rect, 9 / 9 profiles; cuts at the centres 11.8-12.2), drawn 11.78 (965.45-977.23); left lands inner ends 952.29-952.50, only land 1's outer end free (941.45-941.95 at 5 rows -> 10.50-11.16, mean 10.77; rect 10.61), drawn 10.62 (941.70-952.32) | spot1_R2_R3.png (top row) |
+| 1. R2 fit | **right** | left lands 4 / 1: 356.98-367.58 (10.59) / 357.14-367.66 (10.53), drawn 357.00-367.63 (the shorter left land confirmed on a second part); right inner edges 380.63-380.78 (drawn 380.755); right ends hidden (bus on B.Cu; on B.Mask the copper shows to x 392.93-393.06 = the window's straight right edge, continuing under the mask); drawn ends 392.54 inside that edge: R3's type is the right call | spot1_R2_R3.png (bottom row) |
+| 2. L3 feet | **right** | only the right feet free (L3.8 / L3.5 in wider copper); right edge 1041.27-1041.44 (drawn 1041.42); L3.4 foot x 1058.8-1064.35 at y 252 (1058.68-1064.15), bottom 254.7-255.0 (254.48); L3.1's foot top 181.1-181.8 (181.35), ~2.1 above the land top 183.22 (drawn 2.16): really shorter (others 4.5-4.8); L3.1's top-left corner etch-rounded (~2), L3.8's foot corner pokes ~1.5 where a 45-deg trace edge crosses: zoom-only | spot2_L3.png |
+| 3. U4 exposed pad | **right** | left edge 1284.44 (edgeline 9 pts, rms 0.26; drawn 1284.21), right 1320.54 (rms 0.12; 1320.41): 36.10 wide (36.2); chamfer within 0.1-0.2 of x - y = 1044.94 (6 cuts); top / bottom hidden in copper; B.Mask copper 183.1-183.3 .. 253.1-253.2 = ~3.5-4 beyond each end of the pad (187.06 / 250.05), centred within ~0.4; via hole (1317.38, 259.14) d 8.0: 5.1 from the pad, ~0.8 clear of a 16.25-16.5 ring | spot3_U4.png |
+| 4. U1 diamond | **ok** (noise limit) | across sides 20.85 / 21.09 (drawn 21.03); sides vs drawing: lower-left 0.0, upper-right 0.19, lower-right drawn 0.35-0.50 outside, upper-left (near the neck to U1.2) 0.57 inside: the photo's centre ~(-0.44, -0.30) from the drawn centre between the pins (not 1x); gaps to the pins photo 6.46-6.70, drawn 6.30; the pins' chamfer edges within 0.2-0.4 | spot4_U1.png |
