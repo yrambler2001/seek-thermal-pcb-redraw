@@ -128,9 +128,9 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
 
 | Step | State |
 |---|---|
-| 1. Inputs and frame | drafted (2026-11-30): r12b (exact 0.8 mm grid); review rv12b running |
-| 2. Outline and holes | drafted (2026-11-30): r12b, readback 0, DRC 0 / 0; review rv12b running, then the user's choices with crops |
-| 3. Parts | method chosen (2026-11-30); wave 1 drafters p3bu / p3tw / p3bw running |
+| 1. Inputs and frame | **done** (2026-11-30): r12b, review rv12b: U2 on an exact 0.8 mm grid, 320.319 px/mm |
+| 2. Outline and holes | **done** (2026-11-30): r12b, review rv12b, the user's choices 1a-3a; 1383.89 x 472.39, H1-H3 + H4-H13 (h2b); right corners re-read after 4a |
+| 3. Parts | drafted (2026-11-30): 8 area drafters (79 parts, `B/reviews/step3_*_draft_*.md`), land types merged by the orchestrator (one metric 0402 type `SMD0402_P1.0mm`, ovals, FID_D27.5, TP_D17.3); shared build 92 footprints, readback 0, DRC 17 (U3's finger gaps 4.94: step 8); 7 area reviewers r3* running, then fixers, re-review, checkpoint C1 |
 | 4. Netlist | -- |
 | 5. Routing | -- |
 | 6. Zones | -- |
@@ -159,6 +159,10 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-30): board B started.** Inputs and the user's notes recorded; research agent r12b drafts the
-frame (U2's ball lands on B.Cu, the 1-mil grid check as on C), the outline and the holes (private build `--work
-r12b`); then an independent reviewer; then the user's choices with crops; then the step-3 method with the user.
+**Resume here (2026-11-30): board B step 3 in review.** Steps 1-2 done; step 3 drafted by 8 area drafters (reports
+`B/reviews/step3_*_draft_*.md`), types merged, shared build current (`out/B`, readback 0). Reviewers r3tw / r3te /
+r3bw / r3bm / r3bu / r3bn / r3bs2 (briefs in the scratchpad `briefs/B_r3_*.md`, made by `B_r3_make.py`; common part
+`B_r3_common.md`) -> save each review to `B/reviews/step3_*_review_r3*.md` -> fixers (~5 findings each) -> re-review
+-> checkpoint C1. Open for step 4: TP3 / TP4 by net (the user's 4a), R2's value (4 x 10R vs C's 0R), C7 2u2 (C 22u),
+Q1's joined lands, the role names (R27, R28, C27, C28, C5, C17, C3 / C4 / C15 / C16, Q1, J1-J9, TP7-TP9, FID1-FID6,
+TH1 / TH2) for the user to confirm, the right corners after 4a's registration.
