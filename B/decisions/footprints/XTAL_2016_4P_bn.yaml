@@ -1,0 +1,24 @@
+name: XTAL_2016_4P_bn
+type: smd
+description: "4-pad crystal land (Murata XRCGB 2.0 x 1.6 mm), pitch 1.0 x 1.4 mm, lands 24.9 x 26.85 rounded r 6: X1 of board B"
+note: >-
+  Board B, drafter p3bn (step 3, 2026-11-30). C's candidate XTAL_2016_4P_BE (lands 26.5 x 28.75 r 5, pitch 39 x 55)
+  does NOT fit B: B's lands read ~1.6 narrower and ~1.9 shorter -> B's own type. Geometry and pad numbering as C's
+  (component view, long axis vertical: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right; crystal on the 1-3
+  diagonal, 2 / 4 = Murata's two '(2)' no-connect electrodes, SPEC_XRCGB24M000F0L00R0.pdf p.3 Fig 1: 'No polarity in
+  the terminal'); C's mask / model / silk fields not copied (later steps). B.Cu (unregistered photo, Otsu 141-154),
+  measure.py edgeline at --step 1 on every free side (15-17 points, rms 0.11-0.23), board top view: TL x 924.10-948.73
+  y 56.72-83.69 (24.63 x 26.97); TR x 963.40-988.22, y 56.6 (beside its top neck)-83.63 (24.82 x 27.0); BL right
+  948.69, y 112.12-138.82 (bottom beside its neck; left side under a trace) (h 26.70); BR x 963.28-988.55, y
+  112.15-138.84 (25.27 x 26.69). Size = means 24.9 x 26.85. Columns 936.42 (TL; BL ~936.3) / 975.81-975.91 -> pitch
+  39.46; rows 70.21 / 70.12 and 125.47 / 125.50 -> pitch 55.32. Round metric values: 1.0 mm (39.37, 0.09 off) x
+  1.4 mm (55.12, 0.20 off), both within the noise -> pads at +-0.5 mm / +-0.7 mm (whole-mil remark: C's 39 x 55 are
+  0.46 / 0.32 off). Murata's recommended land (0.75 x 0.70, pitch 1.35 x 1.0, long axis turned) is not what the
+  original used (sense check only). Corners: measure.py edges along the 45-deg diagonal of 7 free corners (TL, BR):
+  first edge 2.2-2.9 in from the bounding-box corner -> r 5.2-7.1 (mean 6.4); square etched lands on the same photo
+  (R10, U6) read r 1.4-3.8 -> genuinely rounded, drawn r 6.
+pads:
+  - {num: 1, shape: roundrect, at: ["-0.5mm", "-0.7mm"], size: [24.9, 26.85], r: 6}
+  - {num: 2, shape: roundrect, at: ["-0.5mm", "0.7mm"], size: [24.9, 26.85], r: 6}
+  - {num: 3, shape: roundrect, at: ["0.5mm", "0.7mm"], size: [24.9, 26.85], r: 6}
+  - {num: 4, shape: roundrect, at: ["0.5mm", "-0.7mm"], size: [24.9, 26.85], r: 6}
