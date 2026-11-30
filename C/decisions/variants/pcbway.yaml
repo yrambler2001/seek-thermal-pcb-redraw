@@ -1,4 +1,4 @@
-# Variant "pcbway" (step 9 PROBE p9, 2026-11-30; method as boards A / D, 4 / 4 mil, PCBWay's normal class): board C
+# Variant "pcbway" (step 9 PROBE p9, 2026-11-30; method as boards A / D, 4 / 4 mil, PCBWay's normal class; via holes / rings medium: choices 8a / 9a): board C
 # adapted to PCBWay's published limits for a 6-layer 1.6 mm FR-4 board, changing only what falls below them; everything
 # else is the faithful design. Built with `tools/draw.py C --variant pcbway --drc` into out/C-pcbway/. Units mil unless
 # written "mm". PROBE ONLY: the global limit entries; no per-item fixes yet (they follow the user's choices).
@@ -7,7 +7,7 @@ source: "https://www.pcbway.com/capabilities.html (read 2026-11-30): standard th
 note: "Probe p9 (2026-11-30): the faithful design with 4 / 4 mil (the user's choice on A / D) and PCBWay's other limits for 1.6 mm (normal class: edge 0.25 mm as the user's choice on D, via hole 0.2 mm for the 1 : 8 aspect ratio) as DRC rules; the step-8 exceptions (edge_H5, VE012 / VE013 on In1, RP01 / RP02, the silk ones) and the pour rules stay as in the faithful set"
 
 min_track: {value: 4, note: "as A / D (the user: 4 / 4 mil; PCBWay's standard minimum): C's thin class 3 widened to it"}
-via_drill: {value: 0.2mm, note: "PROBE: PCBWay's normal class at 1.6 mm (thickness : hole <= 8, 'hole 0.2 mm: board <= 1.6 mm'): the S vias' 6.2 mil (0.157 mm, ratio 10.2 = medium class) holes to 0.2 mm (7.87 mil; ring 16.25 -> 4.19 annular); the L / R vias' 8.05 (0.204 mm) unchanged. The alternative is 0.15 mm (PCBWay's drill minimum, medium class: no change on C)"}
+via_drill: {value: 0.15mm, note: "the user (2026-11-30, choice 8a): the S vias keep their 0.157 mm (6.2 mil) hole = PCBWay's medium class at 1.6 mm (thickness : hole 10.2; normal needs 0.2 mm); 0.15 mm is PCBWay's drill minimum, so nothing changes (the probe's 0.2 mm cost ~3,000 mil^2 of In1 / In4 plane and a new In4 neck)"}
 zone_min_width: {value: 4, note: "PCBWay's minimum copper width for the pours / planes (as A / D)"}
 silk_min_line: {value: 0.15mm, note: "as A / D (the user's choice there): outlines and marks to PCBWay's 0.15 mm character width, texts kept as the original"}
 rules:
@@ -16,8 +16,8 @@ rules:
   min_connection: {value: 4, note: "PCBWay minimum copper width, checked on every connection"}
   hole_clearance: {value: 8, note: "PCBWay: inner-layer hole to copper 8 mil (normal; 6.5-8 medium); faithful 7.5"}
   hole_to_hole: {value: 11, note: "PCBWay: via hole to hole (<= 0.45 mm) 11 mil (faithful 13.5, the closest drills 13.85)"}
-  min_hole: {value: 0.2mm, note: "PROBE: PCBWay's normal-class hole at 1.6 mm (with via_drill)"}
-  min_annular: {value: 4, note: "PROBE: PCBWay via annular ring 4 mil = its medium class (normal 5: every L via has (16.25 - 8.05) / 2 = 4.1; A / D used 3 as the advanced value)"}
+  min_hole: {value: 0.15mm, note: "PCBWay's drill minimum (medium class at 1.6 mm, the user's choice 8a)"}
+  min_annular: {value: 4, note: "the user (2026-11-30, choice 9a): PCBWay's medium-class via ring 4 mil accepted (normal 5): every L via has (16.25 - 8.05) / 2 = 4.1"}
   edge_clearance: {value: 0.25mm, note: "PCBWay line to board edge (CNC) 0.25 mm normal (the user's choice on D; 0.20 is the medium class); the faithful design: 3.75, H5's land 2.35 by edge_H5"}
 add_rules:
   - {id: pw_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "PCBWay's 4-mil spacing (4 / 4, as A / D) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, plane_*, R3xx, RPxx)"}

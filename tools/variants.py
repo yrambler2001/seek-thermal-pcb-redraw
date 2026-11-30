@@ -1,4 +1,5 @@
-"""Fab variants: decisions/variants/<name>.yaml adapts a copy of the decisions to one fab's limits (step 9).
+"""Fab variants: decisions/variants/<name>.yaml (+ part files <name>.<part>.yaml) adapts a copy of the decisions to one
+fab's limits (step 9).
 
 The faithful design stays as decided; `draw.py BOARD --variant NAME` loads the decisions, applies the variant's
 entries to them in memory (nothing is written back) and builds the variant into out/<B>-<NAME>/. Each entry is a
@@ -45,12 +46,33 @@ SILK = {"F.SilkS", "B.SilkS"}
 
 
 def load(D, name: str) -> dict:
+    """variants/<name>.yaml, plus its part files variants/<name>.<part>.yaml (sorted; so that separate drafters can
+    each keep their own entries): list fields are joined in file order, `rules` mappings merged (a key given twice is
+    an error), the other fields only in the main file."""
     f = D.dir / "variants" / f"{name}.yaml"
     if not f.is_file():
         fa.die(f"no variant file {f}")
     V = fa.load_yaml(f) or {}
     if not isinstance(V, dict):
         fa.die(f"{f}: a variant file is a mapping")
+    for pf in sorted(f.parent.glob(f"{name}.*.yaml")):
+        P = fa.load_yaml(pf) or {}
+        if not isinstance(P, dict):
+            fa.die(f"{pf}: a variant part file is a mapping")
+        for k, v in P.items():
+            if isinstance(v, list):
+                if not isinstance(V.get(k, []), list):
+                    fa.die(f"{pf.name}: {k} is a list here but not in {f.name}")
+                V[k] = list(V.get(k) or []) + v
+            elif k == "rules" and isinstance(v, dict):
+                R = dict(V.get("rules") or {})
+                for rk, rv in v.items():
+                    if rk in R:
+                        fa.die(f"{pf.name}: rules.{rk} is already given in another variant file")
+                    R[rk] = rv
+                V["rules"] = R
+            else:
+                fa.die(f"{pf.name}: field {k!r} belongs in {f.name} (part files hold lists and rules only)")
     return V
 
 

@@ -2,7 +2,7 @@
 # the built boards (out/C, out/C-<variant>) into out/C/fab/<set>/. Every value here is a decision; fab.py only exports as
 # written. Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe p9 and the user's choices.
 sets:
-  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "as A / D: the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the user's golden test / programming / bond lands)"}
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "as A / D: the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the user's golden test / programming / bond lands). The user (2026-11-30, choice 14c): all four finishes in every set, whatever U3's wire bonding needs"}
 
 marking: {text: "PN 714 Rev D", rev: "D", note: "the original's own top print (step 7 board text 'PN 714' / 'Rev D' / '17 Apr 2017'); fab.py puts it in the drawing's title block (rev, comment 2)"}
 
@@ -29,7 +29,7 @@ notes:
     - "Copper to the board edge: down to 0.095 mm at the bottom pour by the chipped bottom-left corner, H5's ring 0.06 mm from that corner's cut (as the original); all other copper 0.42 mm or more."
     - "Vias: 137 through vias: 101 with hole 0.204 mm / pad 0.41 mm, 32 with hole 0.157 mm / pad 0.41 mm, 4 with hole 0.204 mm / pad 0.47 mm; tented both sides. No blind / buried / micro vias. Plated holes: H1-H3 1.56 mm, H4 / H5 1.04 mm, TH1 / TH2 1.05 mm."
     - "Outline: routed all round (rounded right end, chipped bottom-left corner), tolerance +-0.1 mm."
-    - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are wire-bond lands of a chip-on-board image sensor: no solder paste; they need a bondable gold finish (ENIG or ENEPIG). The test points, J1's ten programming lands and the fiducials have no paste either."
+    - "U3's 23 lands (0.106 mm wide at 0.24 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands and the fiducials have no paste either."
     - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included)."
     - "Silkscreen: white, both sides; texts 0.32-0.46 mm high, strokes 0.06-0.11 mm (as the original); clipped at the mask openings in the files."
     - "Surface finish: {finish}."

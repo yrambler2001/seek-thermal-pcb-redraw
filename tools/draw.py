@@ -45,10 +45,9 @@ def main():
                          "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
     ap.add_argument("--variant", metavar="NAME",
                     help="fab variant (step 9): decisions/variants/NAME.yaml applied to the decisions; the build goes "
-                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); photos / presets as out/<B>")
+                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); photos / presets as out/<B>; "
+                         "with --work NAME2 a private build of the variant in work/<B>/drafts/NAME2")
     a = ap.parse_args()
-    if a.variant and a.work:
-        fa.die("--variant and --work cannot be combined")
     D = decisions.Design(a.board)
     if a.variant:
         import variants
@@ -299,7 +298,7 @@ def main():
 
     work = fa.work_dir(a.board, a.work)
     out = work if a.work else fa.ROOT / "out" / a.board
-    if a.variant:
+    if a.variant and not a.work:  # with --work: a drafter's private build of the variant
         fa.work_dir(a.board, a.variant)  # name check
         work = fa.work_dir(a.board) / "variants" / a.variant
         out = fa.ROOT / "out" / f"{a.board}-{a.variant}"
