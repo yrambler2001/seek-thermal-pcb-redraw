@@ -162,7 +162,7 @@ def main():
         src = fa.ROOT / "out" / (f"{B}-{var}" if var else B)
         plan_p = fa.work_dir(B) / ("variants/" + var if var else "") / "plan.json"
         pcb = src / f"{B}.kicad_pcb"
-        newest = max(q.stat().st_mtime for q in base_files + ([ddir / "variants" / f"{var}.yaml"] if var else []))
+        newest = max(q.stat().st_mtime for q in base_files + ([ddir / "variants" / f"{var}.yaml"] + list((ddir / "variants").glob(f"{var}.*.yaml")) if var else []))
         if not pcb.exists() or pcb.stat().st_mtime < newest:
             fa.die(f"{pcb} is missing or older than the decision files: run draw.py {B}"
                    f"{' --variant ' + var if var else ''} --drc first")

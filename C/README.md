@@ -1099,6 +1099,12 @@ models and generators for the sensor dies and the coil shutter).
 - Both files are unchanged copies in `C/models/` (not in git; `models/INDEX.md`). The build: readback 0, DRC 0 / 0 / 3
   excluded (models add no DRC items). Renders: `work/C/views/sh9/` (`top.png`, `top_zoom.png`, `angle.png`,
   `front.png`, `wires.png`).
+- **Updated sensor model** (2026-11-30, the user: "also use larger sensor from this models it is updated now"): the
+  user regenerated sensor 1 at **0.24 mm pitch** for C (`Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm`, the user's folder
+  `kicad (1)/kicad`: die pads and lands measured at 0.240, finger row +0.043 mm = C's corner-mark placement, stitch
+  centred on the land). Same placement as before (the generator assumes it): every stitch on its land, -0.86 .. +0.07
+  mil from the land centres along the row (was up to 6 mil off). Private build `u3m`: readback 0, DRC 0 / 0 / 3;
+  render `work/C/views/u3m/u3_old_new.png`. The P0.25 copy stays in `C/models/` as superseded.
 
 ### The user's review, batch 1: no hand cuts, straight sides (2026-11-30)
 
