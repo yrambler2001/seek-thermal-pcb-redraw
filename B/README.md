@@ -81,6 +81,25 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
 - Bottom: **U2 = LPC4330 10 x 10 BGA at 0.8 mm** (as C), U1, U4, U6, X1, L1 / L3 / L4 / L8, an MMBT3906, TP1-TP4,
   many 0402s.
 
+## Plan (orchestrator, 2026-11-30; C's method with C's lessons applied from the start)
+
+Each step's method is still put to the user before it starts (choices with crops); all agents Opus, ~5 items or <= ~15
+parts each, reviewers (photos + drawing only) -> fixers (~5 findings) -> re-reviewers; I route, I do not re-check
+single fixes; no over-polishing (1x only).
+
+| Step | Method (as C) | C's lessons applied from the start | Checkpoint |
+|---|---|---|---|
+| 1-2 frame, outline, holes | r12b research + draft, rv12b independent review, the user's choices with crops | corners at the board's VISIBLE edge (C's corner redrawn in step 9); one radius for like corners | -- (on demand) |
+| 3 parts | 8 area drafters (2 top, 6 bottom, <= ~15 parts), 3 at a time; reviewer per area, fixers, re-review | C's land types as candidates verified on B; whole-mil positions; bare lands without paste; the notes' labels checked against the lands; names by role | **C1** |
+| 4 netlist | 4a: scale research + via survey, via drafters by area + reviewers, per-layer registration, bottom parts re-placed; 4b: 2 teams x 6 visual readers, third readers on differences, datasheet sense checks; nets.yaml with C's names | the via survey / drafting can start while step 3 is reviewed (needs only the frame); the name list of role-named parts to the user after 4b | **C2** |
+| 5 routing | 5a width survey (outer / inner) -> classes; In2 + In3, F.Cu (3 areas), B.Cu (6 areas); reviews / fixes per batch | only plain constant-width traces as tracks, exact 0 / 45 / 90; small copper joins as tracks + teardrops (fitted early, as C did) | **C3** per batch |
+| 6 zones | 6a pour-rule survey -> rules.yaml (one rule per layer / type); 6b planes; 6c pours in 3 batches | **copper by rules from the first draft**: outlines through via / other-net centrelines so clearances make every edge, no traced cuts / pockets; each outer side one straight line, tangent corner arcs; smooth symmetric via reliefs (`relief_round`) and square pad pockets; local rules only where a neck would break | **C4** after rules + planes and after each pour batch |
+| 7 silk / mask | mask registration + 2 surveys + step-8 research in parallel; 4 drafters (top / bottom x mask / silk); reviews / fixes | fab marks ("E360046", UL, "MRK 94V-0", date code) on F.Fab, not printed; designer text "PN 297, Rev 2", "30 Sept 2014", "MyRsky" = silk | **C5** |
+| 8 DRC to zero + the user's review | research first, the original's values as rules (C / D: 0.1 mm), documented exceptions; 3D models (the user's sensor / shutter models where they fit); review page `review_html.py B` | KiCad review items of C done upfront where they are rules | **C6** |
+| 9 fab outputs | faithful / JLCPCB / PCBWay x ENIG / HASL SnPb / HASL lead-free / OSP; variant part files drafted in parallel; gerbcheck; the user on the review pages | C's 14 choices as the starting proposal | **C7** |
+
+Then the schematic (PCB -> schematic, agents and checks), its method discussed first.
+
 ## Measurements and decisions so far
 
 (none yet)
