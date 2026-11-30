@@ -1,0 +1,14 @@
+name: PAD_OVAL_76.2x17.2_BW
+type: smd
+description: "bare oval contact land 76.2 x 17.2 (stadium), no paste: J3 of board B"
+note: >-
+  Board B, drafter p3bw (step 3, 2026-11-30). No candidate on C (C has no such land). One stadium land along the
+  footprint's x axis (the part is placed at rot 45: its axis runs from the lower left to the upper right in top
+  view). B.Cu (unregistered photo, Otsu): width across the axis (measure.py cut, angle 45) 17.36 / 17.27 / 16.99 /
+  17.20 / 17.09 at five points along it -> 17.2 (mean 17.18); length along the axis (measure.py edges from the via
+  centre both ways) ends (49.76, 98.01) / (103.66, 44.09) -> 76.24. Its mask opening is the whole oval (B.Mask, gold
+  on the intact pcb1 photo, NO solder there: an unsoldered contact land, e.g. for a housing / shield spring). A via
+  (hole d 7.9 at (75.78, 71.99), step 4a) sits inside the land, 1.3 off its centre. Bare contact: no solder paste
+  (pad layers F.Cu + F.Mask; KiCad flips them for a bottom part). Mask: step 7.
+pads:
+  - {num: 1, shape: oval, at: [0, 0], size: [76.2, 17.2], layers: [F.Cu, F.Mask]}

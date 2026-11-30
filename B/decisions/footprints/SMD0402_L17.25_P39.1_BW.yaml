@@ -1,0 +1,22 @@
+name: SMD0402_L17.25_P39.1_BW
+type: smd
+description: "0402 two-land type of board B bottom west: square lands 17.25, pitch 39.1 (R28, C28, C3, C4, C15, C16)"
+note: >-
+  Board B, drafter p3bw (step 3, 2026-11-30). B's OWN 0402 type: C's candidates SMD0402_P39 / P40 / P41 (square
+  18.95) do NOT fit: B's lands read ~1.7 smaller. Raw B.Cu readings (unregistered photo; Otsu edges, 9 profiles per
+  side at -0.4..0.4 of the side, work/B/p3bw/sides.py = C's p3w helper; relief-gap edges with measure.py cut --dark;
+  only sides free of necks / traces counted). Land size, free sides: R28.1 x 98.75-115.97 (17.21), y 147.15-164.44
+  (17.29); C28.2 y 186.73-203.83 (17.10), x ~134.1-151.40 (~17.3); C4.2 y 312.99-330.52 (17.53); C3.2 y 348.30-365.64
+  (17.34); C16.2 y 313.20-330.40 (17.20); C15.1 y 348.40-365.47 (17.07); C15.2 (relief gaps) y 387.7-404.85 (17.15)
+  -> 17.25 square (pooled mean 17.24, sd 0.15; 0.44 mm = 17.32 within the noise, not clearly). The x extents of the
+  HORIZONTAL parts' lands read larger (C4 / C3 lands ~18.0-18.35 between relief-gap edges or at corners beside the
+  necks), while the vertical parts' x extents read 17.2-17.3: B.Cu reads x ~0.3-0.9 wider than y on round lands too
+  (TP4 17.55 / 17.29, FID4 27.86 / 26.97), so drawn square; a reviewer may see a rectangle (p3bu reads 18.6-18.7 x
+  17.6 on horizontal 100n lands). Pitch per part (land centres): R28 38.63 (T-T 38.65), C28 38.98, C4 39.2, C3 39.3,
+  C16 39.3, C15 39.37 -> 39.1 (mean 39.13): every land within 0.25 of its measured centre. Remarks: 1.0 mm (39.37)
+  fits the four capacitors but leaves R28 0.74 off (not clearly better than the noise); whole mils 39 within 0.13
+  (C's P39 pitch). Corners drawn square (photo rounding r ~2-3 = etch, as C). Axis along x, pad 1 at -x. The layer's
+  reading offset (C: B.Cu -0.1) is not known on B yet (step 5a): raw values. Mask / teardrops / 3D model: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-19.55, 0], size: [17.25, 17.25]}
+  - {num: 2, shape: rect, at: [19.55, 0], size: [17.25, 17.25]}

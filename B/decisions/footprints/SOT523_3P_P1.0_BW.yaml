@@ -1,0 +1,21 @@
+name: SOT523_3P_P1.0_BW
+type: smd
+description: "SOT-523 / SC-89-class 3-land pattern (pins 1-2 at 1.0 mm, pin 3 opposite): Q1 MMBT3906 of board B"
+note: >-
+  Board B, drafter p3bw (step 3, 2026-11-30). No candidate on C (C has no transistor). Defined in COMPONENT view, the
+  package's standard numbering as KiCad's SOT-23 / SOT-523 footprints (no MMBT3906 datasheet in datasheets/): pin 1
+  (base) top-left, pin 2 (emitter) bottom-left, pin 3 (collector) right; a bottom part is flipped (pin 1 then at the
+  bottom-left in top view). NOT a SOT-23: pins 1-2 read 39.3 apart on B.Cu (SOT-23: 1.9 mm = 74.8) = 1.0 mm (39.37,
+  the SOT-523 / SC-89 lead pitch; within 0.07, used). Raw B.Cu (unregistered photo, Otsu, 8 profiles per side,
+  work/B/p3bw/sides.py): land 2 (free but a neck on its right side) x 62.66-~81.2, y 268.10-279.66 -> 18.5 x 11.56,
+  centre (71.9, 273.88); land 1 (on a copper band: only its left side and parts of top / bottom free) left 62.74,
+  bottom 319.3 (right half), top ~307.1 (left half) -> centre (71.9, ~313.2); land 3 (in a pour, relief gaps on 4
+  corners, spokes N / E / S / W) seen only between the relief gaps: x 114.2-130.2 and y ~287.5-299.4 at the corners
+  (corner rounding: under-read), spokes centred at x 121.9 / y 293.8 -> centre (122.05, 293.6). Lands drawn 18.4 x 11.6
+  (land 2's measured size; land 3 taken the same: its own edges are only seen at rounded corners). Column spacing
+  (left column centre to land 3 centre) 50.15 -> pads at x -/+25.075 (remark: 1.27 mm = 50.0 within the noise, not
+  clearly). Corners drawn square. Mask / 3D model: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-25.075, "-0.5mm"], size: [18.4, 11.6]}
+  - {num: 2, shape: rect, at: [-25.075, "0.5mm"], size: [18.4, 11.6]}
+  - {num: 3, shape: rect, at: [25.075, 0], size: [18.4, 11.6]}
