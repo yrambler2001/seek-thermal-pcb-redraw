@@ -1,0 +1,22 @@
+name: NPTH_31
+type: tht
+description: "non-plated (mechanical) hole, drill 31.0 mil (0.79 mm); no copper on any layer, no net (H6-H13)"
+note: >-
+  Step 2 (holes at the left end + M1 by U3), drafter h2b (2026-11-30; the user's choice 3a: mechanical, drawn now).
+  No ring, no barrel on any layer (In2 / In3 show bare laminate up to the hole wall, the plated H4 / H5 a torn rim),
+  no solder / wire on the intact pcb1 photo (r12b) -> unplated. Drill = the hole edge read as the STEEPEST rise of
+  brightness between r 10 and 16.8 on each ray (work/B/h2b/dfit.py: rays every 2 deg, median of 3 parallel samples, V
+  channel, smoothed 0.45 mil, robust circle fit, re-centred), every hole on 10 photos; mean d of H6..H13 per photo:
+  F.Cu 31.58 (32.45 / 32.04 / 30.71 / 32.16 / 31.45 / 31.96 / 31.15 / 30.73), B.Cu 30.48 (32.06 / 29.99 / 29.61 /
+  30.49 / 30.49 / 30.40 / 30.26 / 30.57), In1 30.52, In2 29.97, In3 29.43, In4 30.56, F.Mask 31.76 (31.75 / 31.45 /
+  31.37 / 31.97 / 31.23 / 32.20 / 32.48 / 31.60, fits rms 0.23-0.66), F.Mask@3Top2 31.87, B.Mask 32.28, B.Mask@4Bottom2
+  32.39 -> 31.0 (mean of the two copper faces F.Cu / B.Cu, the rule of MH_PTH_63_96 / MH_PTH_40_53: 31.03; mean of
+  all 10 photos 31.08). The earlier "d ~29.5" (r12b / rv12b, In2 / In3) is a mid-level threshold on the broad dark ->
+  light ramp of the see-through layers (the same mid-level on F.Cu reads 27.8-31.1): on the sharp F.Mask / F.Cu
+  edges a d 29.5 circle sits ~1 mil inside the visible hole edge (work/B/views/h2b/d_h13.png, cyan 29.5 / magenta
+  31.6). Round within the noise (fit rms 0.2-1.0; F.Cu edges carry a whitish drilling halo at r ~17-20 on H6 / H11 /
+  H12, outside the window). Copper keeps clear of the hole by the pour rules (step 6): F.Cu clearance circle d ~46.0
+  (H6 45.84, H11 46.20, H12 46.04, H13 45.77), In1 / In4 d ~48 (H6 47.73 / 47.73, H9 47.13 / 48.78). Mask openings
+  (d ~54, r12b): step 7 (the pad's mask layers give an opening; its size is step 7's).
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 31.0, drill: 31.0, plated: false, layers: [F.Mask, B.Mask], note: "non-plated drill 31.0 (F.Cu 31.58 / B.Cu 30.48 mean of H6-H13, steepest-rise edge); no copper layers"}
