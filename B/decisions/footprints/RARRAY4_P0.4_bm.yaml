@@ -1,0 +1,32 @@
+name: RARRAY4_P0.4_bm
+type: smd
+description: "4-resistor array, 8 lands 10.55 x 8.05 at 0.4 mm row pitch, columns 23.8 apart (board B R2, bottom side)"
+note: >-
+  Board B, drafter p3bm (step 3, 2026-11-30). R2 (the user: 'use r2 for array'; notes 'R25 10r'), an isolated
+  4-resistor array of the 4 x 0201 size class (rows at 0.4 mm). Numbering as C's RARRAY4_P0.4_BW (component view: pins
+  1-4 down the left column, 5-8 up the right; isolated array 1-8, 2-7, 3-6, 4-5: datasheets/resistor-array, Bourns
+  CAY10, numbering only). B's OWN type: C's candidates RARRAY4_P0.4_BW / _BE (lands 12.15 x 6.88 / 7.7, columns 22
+  apart, rows 16 / 16 / 15 or 16) differ by 1-2 mil in the land size and column spacing. Measured on B.Cu (unregistered
+  photo, fixed threshold 150, Otsu 147-152; measure.py edgeline, work/B/p3bm/segr2.txt), board frame (rot 0 on the
+  bottom: board x = local x, board y = -local y about the origin (374.19, 256.70)):
+  LEFT column (board): inner ends 367.52 / 367.51 / 367.51 / 367.68 (rows 1-4 from the top), outer ends 356.99 (row 1,
+  free all round) / 357.09 (row 4) -> length 10.55, centre x 362.32. RIGHT column: inner ends 380.69 / 380.81 / 380.79
+  / 380.99; its outer ends join a vertical copper bus (the notches between the lands end at x 396.2 / 396.3 / 395.9):
+  not free, drawn with the left column's length by symmetry about the inner gap's centre 374.19 (gap 13.26) ->
+  columns +-11.9 (23.8 apart; 0.6 mm = 23.62 lies 0.18 off but is not claimed: one column's outer ends are hidden).
+  ROWS (top / bottom edges, both columns): row 1 L 229.10-237.60, R 228.84-237.13; row 2 L 244.86-252.39, R
+  244.79-253.02; row 3 L 260.73-268.39, R 260.70-268.58; row 4 R 276.15-284.38 (L top 276.62, its bottom runs into a
+  trace) -> row centres 233.17 / 248.76 / 264.60 / 280.27: on a 0.4 mm (15.748) pitch with residuals +0.10 / -0.07 /
+  +0.03 / -0.06 (centre 256.70) -> rows +-0.2 / +-0.6 mm (B's metric rule; whole mils 16 / 16 / 16 miss the end rows
+  by ~0.4). Land height 8.50 / 8.29 / 7.53 / 8.23 / 7.67 / 7.88 / 8.22 -> 8.05 (mean). Corners square (etch rounding
+  r ~2). No pin-1 mark for R2 (the printed corner bracket beside it encloses U1's corner, not R2's). Mask (one
+  window round the array on B.Mask), paste, 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-11.9, -23.622], size: [10.55, 8.05]}
+  - {num: 2, shape: rect, at: [-11.9, -7.874], size: [10.55, 8.05]}
+  - {num: 3, shape: rect, at: [-11.9, 7.874], size: [10.55, 8.05]}
+  - {num: 4, shape: rect, at: [-11.9, 23.622], size: [10.55, 8.05]}
+  - {num: 5, shape: rect, at: [11.9, 23.622], size: [10.55, 8.05]}
+  - {num: 6, shape: rect, at: [11.9, 7.874], size: [10.55, 8.05]}
+  - {num: 7, shape: rect, at: [11.9, -7.874], size: [10.55, 8.05]}
+  - {num: 8, shape: rect, at: [11.9, -23.622], size: [10.55, 8.05]}

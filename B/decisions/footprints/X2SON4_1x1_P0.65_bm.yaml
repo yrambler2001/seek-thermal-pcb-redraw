@@ -1,0 +1,41 @@
+name: X2SON4_1x1_P0.65_bm
+type: smd
+description: "TI X2SON-4 DQN0004A (1 x 1 mm, 0.65 mm pitch) lands as on board B (U1, bottom side): 4 chamfered corner lands 18.1 x 11.8 + 45-deg thermal pad 21.7 x 21.0"
+note: >-
+  Board B, drafter p3bm (step 3, 2026-11-30). U1 LP5907SNX-2.8/NOPB, TI DQN0004A. Defined in TI's land-pattern view
+  (datasheet p.50, checked: pin 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right, lands long in x, chamfered at
+  the corner facing the 45-deg thermal pad 5; pinout p.3 / C's note: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad). B's OWN
+  type: C's candidate X2SON4_1x1_P0.65 (rows 26.06 apart, inner ends +-9.67, lands 16.2 x 12.95 / 11.6, chamfer legs
+  ~6.3-7.0, diamond 22.2 square) differs by more than 0.5 in the row pitch, the inner ends, the length and the diamond.
+  Measured on B.Cu (unregistered photo, fixed threshold 150 = Otsu's 147-152 between laminate ~70 and copper ~230;
+  measure.py edgeline / cut; work/B/p3bm/segu1*.txt), board frame (the part sits at rot 0 on the bottom, so board x =
+  local x, board y = -local y about the origin (438.47, 254.70)):
+  ROWS (local y): the right lands' free top / bottom edges: board TR 236.10 (edgeline 13 pts) .. 248.03 (vertical
+  cuts at x 458 / 461: 241.88 w 12.29, 241.98 w 12.12) -> centre 242.07; BR 261.63 (cuts 267.56 w 11.98, 267.47 w
+  11.58) .. 273.21 (edgeline 14 pts) -> 267.42; TL 235.86 .. 247.68 (edgeline 9 pts) -> 241.77; BL top 261.91 (its
+  bottom runs into a trace). Row pitch 25.50-25.65 = 0.65 mm (25.591) within the noise (whole mil 26: 0.4 off) ->
+  rows +-12.795 ("0.65mm" grid, B's metric rule). Land width (local y) TL 11.82, TR 11.93, BR 11.58 -> 11.8.
+  COLUMNS (local x): inner ends at their straight part (horizontal cuts): TL 429.03 (y 239), BL 427.66 (edgeline peak
+  y 269.5-270.5), TR 448.70 (y 239), BR 448.50 (y 270) -> centre 438.47, inner ends +-10.13 (inner gap 20.26). Outer
+  ends: TL's left end is free: 411.06 (edgeline 10 pts, y 237-247) / 410.76 (cut y 239) -> length 18.1 (17.97-18.27);
+  BL's left end and both right lands' outer ends run into traces (not free; drawn by symmetry). Land centres
+  +-(10.13 + 9.05) = +-19.18. CHAMFERS: 45-deg, at the inner corner facing pad 5; photo chamfer lines (cuts at 45 /
+  135 deg across the gaps, x+y 685-701): TR x-y 207.6-208.4, BL x-y 159.0-159.6, BR x+y 716.7-717.0 -> legs 7.1 /
+  6.5 / 6.7 from each land's own measured corner -> 6.75 (drawn lines within 0.25 / 0.7 / 0.15 of the photo). TL (pin
+  2, GND) runs into pad 5 by a copper neck (both GND, TI's thermal pad to GND): drawn with the same chamfer, the neck
+  is a later step (as C's pad 2).
+  PAD 5 (diamond): cuts at 135 deg (across the NE / SW edges) through x+y 685.5-701.5: widths 20.61 / 21.07 / 20.98 /
+  20.46 / 20.18, centres x-y 183.2-183.6 (mean 183.5); cuts at 45 deg (NW / SE) along x-y 175.5 / 191.5: 21.54 / 21.80,
+  centres x+y 691.89 / 692.10 (NW edge x+y 676.7, SE 707.3; the cuts nearer the centre run through the TL neck) ->
+  board centre (437.75, 254.25) = local offset (-0.72, +0.45); NW-SE extent 21.7, NE-SW 21.0 (one mil apart, both
+  well inside the free edges: drawn as measured, a 45-deg rectangle). Board vertices about its centre: right (15.10,
+  0.25), bottom (0.25, 15.10), left (-15.10, -0.25), top (-0.25, -15.10); local = y mirrored. Gaps pad 5 to the
+  chamfers: photo 6.4-7.4, drawn 6.5 (TR) / 6.1 (BL) / 6.8 (BR). TI's example (sense check only): lands 0.36 x 0.21
+  (14.2 x 8.3), diamond 0.48 (18.9): the original's lands and diamond are larger, as on C. Corners otherwise square
+  (etch rounding r ~2). Mask (one window round the part on B.Mask, as C), paste, 3D: later steps.
+pads:
+  - {num: 1, shape: custom, at: [-19.18, -12.795], size: 6, pts: [[-9.05, -5.9], [9.05, -5.9], [9.05, -0.85], [2.3, 5.9], [-9.05, 5.9]], note: "OUT; 18.1 x 11.8, 45-deg chamfer legs 6.75 at the corner facing pad 5; board bottom-left land (the printed corner bracket's corner)"}
+  - {num: 2, shape: custom, at: [-19.18, 12.795], size: 6, pts: [[-9.05, -5.9], [2.3, -5.9], [9.05, 0.85], [9.05, 5.9], [-9.05, 5.9]], note: "GND; board top-left land, joined to pad 5 by a copper neck on B.Cu"}
+  - {num: 3, shape: custom, at: [19.18, 12.795], size: 6, pts: [[-9.05, 0.85], [-2.3, -5.9], [9.05, -5.9], [9.05, 5.9], [-9.05, 5.9]], note: "EN; board top-right land"}
+  - {num: 4, shape: custom, at: [19.18, -12.795], size: 6, pts: [[-9.05, -5.9], [9.05, -5.9], [9.05, 5.9], [-2.3, 5.9], [-9.05, -0.85]], note: "IN; board bottom-right land"}
+  - {num: 5, shape: custom, at: [-0.72, 0.45], size: 6, pts: [[15.10, -0.25], [0.25, -15.10], [-15.10, 0.25], [-0.25, 15.10]], note: "thermal pad: 45-deg rectangle, NW-SE 21.7 x NE-SW 21.0 on the board (local y mirrored), centre board (437.75, 254.25)"}
