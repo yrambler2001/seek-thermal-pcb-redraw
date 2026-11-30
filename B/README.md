@@ -1,0 +1,115 @@
+# Board B -- redrawn from its layer photos, every element decided by the agent
+
+Same principle, conventions, tools and agent rules as boards A, D and C: the top-level `README.md` (principle,
+conventions, decision-file fields, tools, "Process checklist for every board") and `DRAFTING.md` (rules for drafter /
+reader / reviewer agents; for board B every `A` in its commands and paths reads `B`). Board C (`C/README.md`) is the
+closest model: same product family, same 6-layer build, same photo set layout. This file holds board B's inputs,
+user decisions, measurements, results, status and next steps.
+
+## Inputs
+
+Photos: `..\aligned_canon-v3-repaired b\B\` (the user's v3 set, 2026-11-30: board B = pcb1 of the photo pipeline,
+layers aligned on the drill holes, the trace-repair project's fixes applied). All 11968 x 4608 px, aligned to B_1Top;
+the bottom-side files are used from `bottom_flipped\` (top view). `B/inputs.yaml` lists them.
+
+| KiCad layer | Photo |
+|---|---|
+| F.Cu | 6TopNoMask |
+| In1.Cu | 8TopMinus1Internal (first internal layer from the top) |
+| In2.Cu | 10TopMinus2Internal (second from the top) |
+| In3.Cu | 11BottomMinus2Internal (second from the bottom) |
+| In4.Cu | 9BottomMinus1Internal (first from the bottom) |
+| B.Cu | 7BottomNoMask |
+| F mask / silk | 5Top3NoSensorExtend3; also 1Top and 3Top2 (U3 on) as `F.Mask@1Top` / `F.Mask@3Top2` |
+| B mask / silk | 2Bottom; also 4Bottom2 as `B.Mask@4Bottom2` |
+| F.Notes / B.Notes | the user's red-note copies of 3Top2 / 4Bottom2 (2026-11-30; in the user's Downloads folder, one level above `uploads\`) |
+
+Also: intact-board photos of pcb1 (components removed, solder on the lands; unregistered, ~4560 x 1712 px):
+`uploads\aligned\pcb1\front|back_flipped` (a reading aid only, as pcb2 / pcb4 were for C / D); the trace-repair
+records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
+
+## User facts and decisions (board B)
+
+- 2026-11-30, at the start (after board C's checkpoint C7):
+  - **Order: board B now, then the schematic.** Each step's method is discussed with the user first.
+  - **Parts**: no designators or values are printed on B, "but parts are very similar to the prev board" (C). **The
+    user numbered most parts on the notes photos; the agents name the rest** (by C's designators where the same part
+    sits in the same role, else new numbers). Values / part numbers from the notes; C's `parts C.txt` for the same
+    designators where the notes give only a short value.
+  - **Thickness 1.6 mm as C** (the default offered; the user did not object): board.yaml, confirmed in step 9.
+  - **Steps 1-2: one research agent drafts the frame, outline and holes, a separate reviewer re-measures**; open
+    points go to the user on a page with crops (the default offered; the user did not object).
+  - **C's final rules apply from the start** (the user's rules from C's reviews): pour edges by clearance rules, no
+    hand cuts; straight outer pour sides; plain traces as tracks (+ teardrops), not hand-drawn copper; bare test /
+    programming / bond lands without paste; outline corners where the board's VISIBLE edge is (C's corner was redrawn
+    at the visible corner, R 138.4, in step 9); symmetric shapes over per-layer photo quirks; questions always with
+    crops (photo | drawing | cross on the spot); review pages (`tools/review_html.py B`) at checkpoints.
+
+### The user's notes (2026-11-30, transcribed by the orchestrator; positions in the notes photos)
+
+- Top (F.Notes): C25 100n, R25 10r, C12 100n, R26 0r, L7 CIM05U601NC, C13 100n, C22 100n, L6 CIM05U601NC (the column
+  of 0402s above the U5 lands), "59453-051110ECHLF" by the 0.65-mm 5-land row + 2 tabs (= C's J2, the micro-USB),
+  U5 "Spansion FL032PIF" with a pin-1 dot (8 large lands in two rows of 4), "237k" (an 0402 near the bottom-left).
+- Bottom (B.Notes, as seen from the bottom): R9 100r, C11 100n, an unnamed 100n, R22 12k, U1 LP5907SNX-2.8/NOPB,
+  C14 1u, **R25 10r (a second R25: the top also has one)**, L27 MLF1005G2R2JT000, C7 2u2, R8 100r, C26 / C24 / C19
+  100n, U2 LPC4330FET100,551, C20 / C21 18PF, X1 XRCGB24M000F0L00R0, U6 MFI337S3959, R10 / R11 2k2, L1 / L4
+  MPZ1608Y101BTA00, C1 4u7, C18 100n, L3 ECMF02-4CMX8, R24 237K, R19 665K, U4 TPS62590DRV, C23 22PF, L8
+  MLZ2012M2R2HT000, C10 1n, C8 100n, C6 4u7, R3 10k, C9 10n, TP1-TP4 "?", an unnamed MMBT3906 (PNP transistor), and
+  unnamed 22k, 1u, 2u2 (x 4), 1n (x 2), 2u2; red corner brackets / dots = pin-1 marks.
+
+## The board (first look, 2026-11-30)
+
+- **"PN 297, Rev 2", "30 Sept 2014"** (top silk; C is "PN 714 Rev D", 2017): an earlier design of the same camera
+  module. Top silk also "MyRsky" logo, UL mark "E360046", "MRK 94V-0", a date code.
+- **6 copper layers** like C: In1 / In4 mostly planes, In2 / In3 signals + pours; about **35 x 12 mm**, the same
+  shape family (rounded top-left, squarer bottom-left on the top view, square right end), four large plated
+  mounting holes, two smaller plated holes.
+- **Left end: 9 round holes** (5 along the left edge, 4 along the bottom-left edge), plated, close to the edge
+  (wire / flex terminals?): step 2 research.
+- Top: the image sensor U3 (wire-bond lands along its right side, the large land under it), U5 (SPI flash, 8 large
+  lands), J2 (micro-USB, 5 lands at 0.65 mm + tabs), a 5-finger land array at the right end, 0402s, test lands.
+- Bottom: **U2 = LPC4330 10 x 10 BGA at 0.8 mm** (as C), U1, U4, U6, X1, L1 / L3 / L4 / L8, an MMBT3906, TP1-TP4,
+  many 0402s.
+
+## Measurements and decisions so far
+
+(none yet)
+
+## Status
+
+| Step | State |
+|---|---|
+| 1. Inputs and frame | in progress (2026-11-30): inputs.yaml, board.yaml; research agent r12b |
+| 2. Outline and holes | in progress (2026-11-30): research agent r12b, then a reviewer |
+| 3. Parts | -- (method with the user first) |
+| 4. Netlist | -- |
+| 5. Routing | -- |
+| 6. Zones | -- |
+| 7. Silkscreen and mask | -- |
+| 8. DRC to zero, the user's review | -- |
+| 9. Gerbers and drill files | -- |
+
+## Compaction checkpoints (board B; the user's rule from the top README)
+
+At each checkpoint the orchestrator commits everything, makes this README current (decisions, status, open
+questions, a one-line "Resume here"), updates the memory note, then stops and asks the user to run a manual
+compaction (or continue without). Never with results held only in context (reviews and agent reports are saved in
+`B/reviews/` first).
+
+| # | Checkpoint |
+|---|---|
+| C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) |
+| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
+| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
+| C4 | Step 6: after the rules + planes, and after each pour batch |
+| C5 | Step 7 done: silkscreen and mask |
+| C6 | Step 8: DRC at zero, before the user's review |
+| C7 | Step 9 done: fab files (before the schematic) |
+
+Also on demand when a session gets long, only right after a committed sub-step.
+
+## Next steps
+
+**Resume here (2026-11-30): board B started.** Inputs and the user's notes recorded; research agent r12b drafts the
+frame (U2's ball lands on B.Cu, the 1-mil grid check as on C), the outline and the holes (private build `--work
+r12b`); then an independent reviewer; then the user's choices with crops; then the step-3 method with the user.
