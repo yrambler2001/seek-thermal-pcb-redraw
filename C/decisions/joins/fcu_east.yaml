@@ -7,6 +7,8 @@
 # thermal settings), spokes at 0 / 90 deg; an entry for every joined via (KiCad joins vias solid) and every land whose
 # join is not KiCad's four spokes. No entry: VCE021 (GND, isolated on F.Cu: a hole of ZFE01), VCE002 / VCE006 (GND,
 # isolated, outside my zones), VE033 / VE036 / U1.2 / U1.5 / C7.2 (g47, the band tracks + ZFE05 solid), VCW028 (zfw).
+# FIXER u3w (2026-11-30, the user's review: hand-drawn copper -> tracks): ZFE05 is now the track TFE018 (U1.5 -> U1.2) and
+# ZFE04 (VIN_LDO) the tracks TFE015-TFE017; no join entry served them (none removed).
 # Standard spokes read 6.4-7.4 raw at r 11.5-14.0 (6.6-7.2 at r 12.8 = 6.8-7.4 design): drawn 7.1.
 - {id: JFE001, at: VCW022, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [S, W], note: "g02: the centre piece joins through VCW022 (W spoke) into P_M (S spoke). S 6.63 / 7.04 / 7.36, W 6.79 / 6.94 / 7.07 raw (a standard W spoke, centred; the reading's 'W solid': the NW gap merges with TFC016's track rule, so the W copper reaches the via between it and the SW petal). N / E: gap merged with TFC016's / VCE017's rules (survey N 6.7/14.9)"}
 - {id: JFE002, at: VCW035, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, W], note: "g02 (P_M's lower-west part): N 6.88 / 7.12 / 7.34, E 6.78 / 6.97 / 7.29, W 6.59 / 6.92 / 7.12 raw; S dark (survey S 7.7/16.1: the gap merges with the U5.2 / VCW037 rules)"}

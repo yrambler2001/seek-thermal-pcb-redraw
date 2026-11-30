@@ -1135,6 +1135,15 @@ the page). Reports `C/reviews/step8_user_*`.
   B.Cu interior pockets of the same kind; Q8 the thin tapers at In2 / In3's right corners; Q9 In4's cluster hole; Q10
   In3's bottom notch; Q11 In3's strip between g10 / g09; Q12 B.Cu at J1.6 / J1.8; Q13 B.Cu's ZBE03 strip.
 
+### The user's review: hand-drawn copper -> tracks (2026-11-30)
+
+The user (review page, F.Cu (1202.5, 320.9)): "is it possible to draw this using the wire instead of hand drawn
+plane"; the user's choice: all three small hand-drawn copper areas become tracks (fixer `u3w`, no reviewer; report
+`C/reviews/step8_user_wires_fix_u3w.md`): ZFE04 (VIN_LDO, F.Cu) -> TFE015 L27.2 -> U1.4 w 9, TFE016 C14.2 -> U1.3 w 10,
+TFE017 the bar w 10; ZFE05 (GND neck U1.5 - U1.2) -> TFE018 w 10.4; ZFL01 (SHUTTER_A's flare into TH2, B.Cu) -> TBB016
+into the pad + its own teardrop entry TDT02 (`two_segments: false`, a straight-through point at (501.0, 387.88)).
+Shared build: readback 0, DRC 0 / 0 / 3 excluded, trackcheck F.Cu 48 / B.Cu 119 joined, 0 open / extra.
+
 ## Status
 
 | Step | State |
@@ -1180,4 +1189,5 @@ checkpoint C7. The shared build `out/C` is current (rebuilt 2026-11-29). Every s
 the user's review. Since C6 (2026-11-30): the user's own sensor and shutter models on U3 / TH1 (section "The user's
 sensor and shutter models"); the review page `tools/review_html.py` (`out/review_C/`) and the user's review batch 1
 (section "The user's review, batch 1": no hand cuts, straight sides, committed); next: the user checks it on the page
-(rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2.
+(rebuild `out/C` and the page with KiCad closed), answers Q1 / Q6-Q13, more comments as batch 2. Batch 1 confirmed by the user; the three hand-drawn copper
+areas are tracks now (section "hand-drawn copper -> tracks"); `out/C` rebuilt.
