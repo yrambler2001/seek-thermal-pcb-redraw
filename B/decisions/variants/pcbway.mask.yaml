@@ -1,0 +1,11 @@
+# Board B, step 9, variant "pcbway": the solder-mask part (drafter v9mb, 2026-12-01). Joined with pcbway.yaml by
+# variants.py (lists joined). Units mil. Measured on the private builds' readback (opening polygons and copper, shapely;
+# script v9mb/mask.py in the session scratchpad; build v9mbj = JLCPCB, v9mbp = PCBWay, with the probe's global entries).
+# 12a (both fabs; the user's choice for C, reused on B): every mask web between two separate openings >= 4.0, the openings
+# shrunk just enough: B.Mask J7.1 | H2.1 3.74 -> J7.1's own opening; F.Mask H12's hole | U3's window scallop GMT05 3.80 ->
+# the scallop's radius. The 31 corner wedges inside the windows (0.10-0.68 thick, <= 0.86 mil^2: U3's window 24, L3's
+# window GMB08 7) are zoom-level: listed in the report, not drawn. The 199 window bridges stay the original's windows.
+mask:
+  - {ref: J7, pads: [1], mask: 2.44, note: "step 9 v9mb (the user's choice 12a, both fabs: every mask web >= 4.0, the openings shrunk just enough): B.Mask web J7.1 | H2.1 3.744 wide at (1263.6, 40.5) (J7.1's right-hand round end against H2's ring opening; readback of the probe-entry build) -> J7.1's own opening 2.7 -> 2.44 (-0.26, whole oval), web 4.003 measured (pcbway build). Only J7.1 shrinks: H2.1 is a plated hole whose one expansion opens both sides (its top opening has no thin web), J7.1 is a bottom land with nothing else near it; the web's centre moves 0.13 toward J7 (zoom-level); H2.1 | J8.1 4.22 unchanged"}
+graphics:
+  - {id: GMT05, r: 13.13, note: "step 9 v9mb (the user's choice 12a, both fabs: every mask web >= 4.0, the openings shrunk just enough): F.Mask web between H12's opening (the NPTH hole itself, NPTH_0.75mm mask 0: cannot shrink) and U3's window's round scallop GMT05 round VW031: 3.805 wide at (259.9, 427.5) -> the scallop's radius 13.33 -> 13.13 (-0.2; centre (260.6, 412.3) kept), web 4.005 measured (pcbway build). Only the scallop's arc below the window's bottom edge (y 414.2) is open, so the change is 0.2 along that arc; VW031's ring (r 7.75) stays 5.4 inside it"}
