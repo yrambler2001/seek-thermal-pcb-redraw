@@ -131,8 +131,17 @@ recommendations stand (1a, 3a).
   pitch (along its rows); the other axis from designed pitches (0.5 mm arrays, the die's bond fingers) as a linear
   registration field `canvas` (frame.yaml `layers:`, centred on the origin), borrowed by every photo layer
   (`registration: canvas`). The existing per-layer field mechanism (B's step 4a), no tool change.
-- **P3 has 2 x 14 = 28 lands** on the first two boards, not the 24 of the user's DF40C-24 reference (and of A / D's
-  J3): step 3 identifies the part (the DF40 catalog) and the user gets the question with crops.
+- **P3 has 2 x 14 = 28 lands** on all five boards, rows ~2.40-2.46 mm apart (centres). **The user (2026-12-01): "4
+  corner pins might be mechanical tabs that are connected to gnd"**: 24 contacts (the DF40C-24 reference) + 4 corner
+  mechanical tabs on GND (S206_full's drafter: the end lands touch the pour). Step 3 identifies the part (the DF40
+  catalog: which variant has corner tabs, its land pattern vs the measured row spacing) with this as the working
+  reading.
+- **The faces' artwork offset** (review rv12s27): on S304_full_27 the component-side rings / lands sit (-1.1, +0.9) mil
+  from the sensor-side ones while the drills agree F to B within 0.5: the original fab's misregistration between the
+  faces. Rule for all five (B's lesson: its step 4a registration came after step 3 and 61 bottom parts had to be
+  re-placed): the design is the sensor-side (F) artwork frame; the component-side ARTWORK photos (B.Cu, B.Mask,
+  B.Mask@*, B.Numbers) borrow a field `canvas_B` = `canvas` + that constant offset (measured from hole rings and via
+  pads on both faces); edge-only layers (`*@Unmasked`) and the X-rays stay on `canvas` (physical / drill frame).
 - **Edges on the unmasked stacks**: the aligned photos end in the pipeline's convex cut, inside the board at rounded
   corners; `tools/sensor_inputs.py unmasked` maps the pipeline's unmasked stacks (`out_sensors/work/*_straight.jpg`)
   onto the canvas (agent r12s206f's method).
