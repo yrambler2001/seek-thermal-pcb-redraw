@@ -1,0 +1,11 @@
+# DRC findings accepted as the original has them (board B step 8a, orchestrator, 2026-12-01; the user's choice 8a:
+# documented exclusions, as on A / C / D). Each is a KiCad DRC exclusion of that one item's marker, written into the
+# project by draw.py (with this id and note as its comment; tools/kicad_markers.py names the marker from the filled board).
+#
+# Dead-end tracks on the photo (step-8 research q8lb section 4: the tips match the photo within 0.1, bare laminate beyond).
+- {id: EXB01, check: track_dangling, item: TFF002/1, note: "F.Cu GND, the N8 strip's E stub at y 83.4 (2.76 wide, the photo 2.57-2.90): ends at x 848.3 on the photo (drawn round end 848.28), then 7.6 of bare laminate to the USB0_VSSA trace: a real dead end; kept (step 6c, the user's step-5a choice: N8 at the photo width)"}
+- {id: EXB02, check: track_dangling, item: TFF003/1, note: "F.Cu GND, the N8 strip's E stub at y 118.05 (2.76 wide): ends at x 832.0 on the photo (drawn 831.88), bare laminate beyond: a real dead end; kept"}
+# Floating copper (both islands of the zone; KiCad reports each island).
+- {id: EXB03, check: isolated_copper, item: ZP401, note: "In4 +2V8 plane ZP401's two islands at the left end, x 23.0-50.1 / y 206.3-232.9 (325 mil^2) and x 23.0-39.1 / y 276.1-294.7 (243 mil^2): copper on the photo (level 228 / 220 vs the plane's 233), enclosed by the H-hole, VW014 / VW017 anti-pads and the left pull-back, no via or land in or touching them; kept as +2V8 fill (island: never; the user's C4a choice 4a)"}
+# A via joined on one layer only (as A's VL010 / VL011, C's VCW023).
+- {id: EXB04, check: via_dangling, item: VCW025, note: "VCW025 (CAM_FRAME, (566.0, 272.4)): the agreed In2 run VCW001 -> VCW025 -> VCE020 passes through its pad (T2004 / T2005 end on it); on F.Cu a ring in a closed dark annulus, on In1 / In4 a barrel in an anti-pad, on In3 a bare barrel, on B.Cu a ring with dark beyond (all agreed readings): joined on In2 only, as the photos show (q8lb section 4); kept"}

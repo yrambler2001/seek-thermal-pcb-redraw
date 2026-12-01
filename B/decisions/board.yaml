@@ -15,6 +15,26 @@ rules:
                              #   thin 4.33 = 0.11 mm, inner thin 5 = 0.127 mm), B/reviews/step5a_width_survey_outer.md / _inner.md;
                              #   DRAFTING.md "Width classes, board B"; lowered 3.9 -> 3.1 (step 5, drafter fc): the original's
                              #   narrowest track, F.Cu g11b's x 654 leg, an own width 3.15 (raw 3.0-3.8, mean 3.37)
+  clearance: 0.1mm           # step 8 (the user's choice 2a, 2026-12-01: the original's clearance, 0.1 mm = 3.94 mil, as C / D): the
+                             #   original runs its USB pairs at 4.25-4.97 (F.Cu run means; single 3.95) and 4.40-4.77 (B.Cu), U3's
+                             #   finger gaps 5.1; every pair drawn on its photo centrelines (B/reviews/step8_research_q8cb.md); the
+                             #   inner pads VCE017 / VCE020 / VCW007 drawn as the photo (drafter la8b), VCW005's own 3.51 a
+                             #   documented exception (rules/step8.yaml). Was KiCad's 5 mil (DRC test on a copy at 0.1 mm: only
+                             #   those 4 inner items, 3.20-3.85)
+  edge_clearance: 16.3       # step 8 (the user's choice 3a): the original's smallest copper-to-edge, the In1 / In4 planes' top
+                             #   pull-back 16.35 (photo 16.35-16.57); F.Cu / B.Cu 20.8 (TH1's land), H5's ring 21.8 (q8cb 3); no
+                             #   exception. The NPTH holes H6-H13 (no copper) 13.5-16.1 from the edge: step 9's fab notes
+  hole_to_hole: 13.5         # step 8a (orchestrator, 2026-12-01): the drawing's closest drills are 13.58 apart edge to edge (a GND
+                             #   via vs the NPTH H12; then H8 13.69, H7 13.82: DRC test on a copy at 1 mm); was KiCad's 0.25 mm
+  hole_clearance: 7.5        # step 8a: the smallest copper-to-other-hole distance is 7.53 (a GND via's ring vs the NPTH H12; then
+                             #   H8 7.64, H7 7.76; tracks vs via holes from 8.40: In2 CAM_DATA1 vs a GND via; the build o8a's DRC at
+                             #   9.0 listed these 13); was KiCad's 0.127 mm
+  min_text_height: 12.5      # step 8a (settled as C): the smallest drawn silk text, the added designators (the user's 4b: top
+                             #   size [12.5, 12.0] / bottom [13.0, 12.5], i.e. height 12.5 / 13.0; the board text 26.6); KiCad's
+                             #   default 0.8 mm. Fab note (step 9): silk text 12.5 tall, stroke 3.0 (below most fabs' legible size)
+  min_text_thick: 3.0        # step 8a: the thinnest drawn stroke 3.0 (top designators; bottom 3.1, board text 4.9); KiCad's
+                             #   default 0.08 mm
+netclass_default: {clearance: 0.1mm, track: 4.33, via_dia: 15.5, via_drill: 7.1}   # step 8 (orchestrator, 2026-12-01): clearance as the board's (the user's 2a); track = the outer thin class 4.33 (step 5a); via = the N type 15.5 / 7.1 (step 4a)
 via_unconnected_layers: remove_except_start_end   # step 5a (orchestrator): on In2 / In3 a via has a pad only where a trace or zone joins it (the bare barrel d ~9 elsewhere: the inner survey, 24 unjoined vias); inner pads dia_inner 19.2 N / 20.6 L (vias/*.yaml), larger than the outer rings 15.5 / 17.6
 relief_disc_overlap: 0       # step 6a (orchestrator, 2026-12-01; C's lesson): the plane reliefs' copper disc drawn at its decided diameter 22.5
 relief_round: {F.Cu: 3.3, B.Cu: 3.0, In1.Cu: 2.4, In4.Cu: 2.4}   # step 6a (orchestrator, 2026-12-01; the user's rule from C: smooth,
@@ -43,3 +63,8 @@ via_tent: both                 # step 7 (the user, 2026-12-01, choice 3a: all vi
 mask_min_web: 0                # step 7a (orchestrator, 2026-12-01): KiCad keeps every web as drawn (the original's narrowest:
                                #   ~12-13 between the top 0402 rows; R2's window has no webs); no land opening is trimmed round a
                                #   tented via (surveys smtb / smbb)
+mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-01; settled as C): the 199 mask bridges of the
+                               #   original's shared windows (top: U3 38, J2 65; bottom: X1, R2, U1, R3, U4, U6, L3): the mask
+                               #   graphics (graphics/mask_*.yaml GMT01-07, GMB01-10) are built into one board-only footprint
+                               #   MW1 that allows bridged mask, so KiCad skips exactly these windows; every land opening
+                               #   stays checked

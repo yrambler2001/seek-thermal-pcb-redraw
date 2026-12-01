@@ -33,22 +33,26 @@ note: >-
   (TR), 285.10 / 285.36 (BR); y 201.90 / 202.21 (TL), 202.52 / 202.80 (TR), 392.39 / 392.76 (BL), 393.13 / 393.27 (BR)
   -> the body outline x 121.0-285.4, y 202.4-392.9 (4.18 x 4.84 mm), centre (203.2, 297.6) (steps 6 / 7, 3D model).
   No paste: wire-bond lands (chip on board), pad layers F.Cu + F.Mask (as C). Mask: step 7.
+  STEP 8 (orchestrator, 2026-12-01; the user's choice 6a): land width 4.08 -> 3.94 (0.1 mm) for all 18. The 4.08 above
+  is the raw F.Cu reading (step 3, before F.Cu's reading offset -0.2 was known: 3.88 design); step-8 research q8lb:
+  18 fingers x 3 cuts at x 302.5 / 306 read 4.09 / 4.06 raw -> 3.89 / 3.86 design; finger gaps 4.94 -> 5.08 (photo
+  5.12 design); the fan-out's 3.94 neck-downs meet the lands at the same width.
 pads:
-  - {num: 1, shape: rect, at: [0, -76.71], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 220.81; its right part runs on up-right into copper"}
-  - {num: 2, shape: rect, at: [0, -67.69], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 229.55; trace to the right"}
-  - {num: 3, shape: rect, at: [0, -58.66], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 238.61; trace to the right"}
-  - {num: 4, shape: rect, at: [0, -49.64], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 247.66; free land (right end 308.46)"}
-  - {num: 5, shape: rect, at: [0, -40.61], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 256.57; free land (right end 308.16)"}
-  - {num: 6, shape: rect, at: [0, -31.59], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 265.72; free land (right end 308.23)"}
-  - {num: 7, shape: rect, at: [0, -22.56], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 274.70; trace to the right"}
-  - {num: 8, shape: rect, at: [0, -13.54], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 283.88; trace to the right"}
-  - {num: 9, shape: rect, at: [0, -4.51], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 292.80; trace to the right"}
-  - {num: 10, shape: rect, at: [0, 4.51], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 301.86; trace to the right"}
-  - {num: 11, shape: rect, at: [0, 13.54], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 310.91; trace to the right"}
-  - {num: 12, shape: rect, at: [0, 22.56], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 319.86; trace to the right"}
-  - {num: 13, shape: rect, at: [0, 31.59], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 329.01; joined on its left to the die copper (GND); right end free 308.39"}
-  - {num: 14, shape: rect, at: [0, 40.61], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 337.92; trace to the right"}
-  - {num: 15, shape: rect, at: [0, 49.64], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 347.04; joined on its left to the die copper (GND); right end free 308.29"}
-  - {num: 16, shape: rect, at: [0, 58.66], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 355.95; trace to the right"}
-  - {num: 17, shape: rect, at: [0, 67.69], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 364.99; trace to the right"}
-  - {num: 18, shape: rect, at: [0, 76.71], size: [11.45, 4.08], layers: [F.Cu, F.Mask], note: "measured y 373.99; free land (right end 308.03)"}
+  - {num: 1, shape: rect, at: [0, -76.71], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 220.81; its right part runs on up-right into copper"}
+  - {num: 2, shape: rect, at: [0, -67.69], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 229.55; trace to the right"}
+  - {num: 3, shape: rect, at: [0, -58.66], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 238.61; trace to the right"}
+  - {num: 4, shape: rect, at: [0, -49.64], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 247.66; free land (right end 308.46)"}
+  - {num: 5, shape: rect, at: [0, -40.61], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 256.57; free land (right end 308.16)"}
+  - {num: 6, shape: rect, at: [0, -31.59], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 265.72; free land (right end 308.23)"}
+  - {num: 7, shape: rect, at: [0, -22.56], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 274.70; trace to the right"}
+  - {num: 8, shape: rect, at: [0, -13.54], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 283.88; trace to the right"}
+  - {num: 9, shape: rect, at: [0, -4.51], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 292.80; trace to the right"}
+  - {num: 10, shape: rect, at: [0, 4.51], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 301.86; trace to the right"}
+  - {num: 11, shape: rect, at: [0, 13.54], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 310.91; trace to the right"}
+  - {num: 12, shape: rect, at: [0, 22.56], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 319.86; trace to the right"}
+  - {num: 13, shape: rect, at: [0, 31.59], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 329.01; joined on its left to the die copper (GND); right end free 308.39"}
+  - {num: 14, shape: rect, at: [0, 40.61], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 337.92; trace to the right"}
+  - {num: 15, shape: rect, at: [0, 49.64], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 347.04; joined on its left to the die copper (GND); right end free 308.29"}
+  - {num: 16, shape: rect, at: [0, 58.66], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 355.95; trace to the right"}
+  - {num: 17, shape: rect, at: [0, 67.69], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 364.99; trace to the right"}
+  - {num: 18, shape: rect, at: [0, 76.71], size: [11.45, 3.94], layers: [F.Cu, F.Mask], note: "measured y 373.99; free land (right end 308.03)"}

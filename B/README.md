@@ -758,6 +758,23 @@ one correction to 5:
   TH2's In3 pad 60, H4 / H5's top openings, the H6-H13 chipped rims, J3's opening; the user's review as C ("Your review
   in KiCad").
 
+### Step 8a results: rules and exceptions (orchestrator, 2026-12-01)
+
+- **Rules** (`board.yaml rules`, from the drawn minimums by DRC tests on copies of the build): clearance **0.1 mm** (net
+  class too, `netclass_default`; the user's 2a); `edge_clearance` **16.3** (the user's 3a); `hole_to_hole` **13.5**
+  (closest drills 13.58: a GND via vs the NPTH H12); `hole_clearance` **7.5** (smallest 7.53: a GND via's ring vs H12;
+  tracks vs via holes from 8.40; a first try at 9.0 listed 13 items); silk text **12.5 / 3.0** (the added designators'
+  class: top h 12.5 / thick 3.0, bottom 13.0 / 3.1; the board text 26.6 / 4.9). `min_track` stays 2.7 (the N8 stubs).
+- **The 199 mask bridges**: `mask_windows_allow_bridges: true` (as C): the mask graphics GMT01-07 / GMB01-10 go into
+  the board-only footprint MW1 that allows bridged mask; every land opening stays checked.
+- **Exception** (`rules/step8.yaml`, tested to remove only its own item): `clear_VCW005_In2` (min 3.5, In2 only, VCW005
+  by its position against CAM_FRAME: the original's own 3.51, drawn 3.55).
+- **Exclusions** (`exclusions.yaml`, the user's 8a): EXB01 / EXB02 the N8 stubs TFF002 / TFF003 (dead ends on the
+  photo), EXB03 ZP401's two In4 islands (no via), EXB04 VCW025 (joined on In2 only).
+- **U3's bond fingers 3.94** wide (the user's 6a; `footprints/SENSOR_18P_P0.229_tw.yaml`, all 18): U3's 17 items gone.
+- **Result** (private build `o8a` + a DRC test on its copy at hole clearance 7.5): readback 0; **DRC 3 violations (the
+  three inner pads VCE017 / VCE020 / VCW007: drafter `la8b`), 0 unconnected, 5 excluded as decided**.
+
 ## Status
 
 | Step | State |
@@ -769,7 +786,7 @@ one correction to 5:
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
 | 7. Silkscreen and mask | **done** (2026-12-01, **checkpoint C5**): method ("Step 7 method", the user's 1a-3a, **4b designators added**, 5a-7a), 7a registration / surveys / classes / step-8 research ("Step 7a results"), 7b three drafters, 7c reviews (mask 21 + 25 ok, silk 87 ok / 5 doubtful), fixer f7s, re-review rr7u ("Step 7b / 7c results"); the user's review comments 1-19 on the copper fixed (fu1-fu4, re-reviews rru / rr7u ok)
-| 8. DRC to zero, the user's review | **in progress**: method chosen ("Step 8 method", the user's 1a-10a; 5: nothing to do) |
+| 8. DRC to zero, the user's review | **in progress**: method chosen ("Step 8 method", the user's 1a-10a; 5: nothing to do); 8a rules / exceptions done ("Step 8a results": DRC 3 left for la8b); drafters la8b (inner via pads), m3b (3D models) working |
 | 9. Gerbers and drill files | -- |
 
 ## Compaction checkpoints (board B; the user's rule from the top README)
