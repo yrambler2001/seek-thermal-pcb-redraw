@@ -437,6 +437,11 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   (`zones_intersect`) unless their `priority` differs; give them different priorities or keep ~1 mil apart where
   the gap lies inside a clearance anyway. H1 has copper on an inner layer only where a zone outline contains
   its centre (its pad's unconnected copper is removed): run the outline over the pad's centre.
+  **A split band between two zones of different nets** (board B's In4, step 6b, drafter zp4): do not run both
+  outlines on the band's centreline: KiCad fills the higher-priority zone up to its own outline and cuts back only
+  the other one (by the zone-to-zone clearance), so the band comes out off-centre by half its width. Run each zone's
+  outline on its own band edge (centreline +- half the band width): where the band is the zone-to-zone rule's width,
+  the two outlines are exactly that rule apart and the result does not depend on priority.
 - **Necks and bridges** that are not plain traces (a land joined to a via by a broad neck, U1.4-U1.3 on B.Cu):
   small zones of their net outlined to their photo shape.
 - **Visual drafting only:** outlines are traced by you from measurements at points you chose; no scripts that
