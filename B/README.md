@@ -605,6 +605,72 @@ ends) and chose (1a 2a 3a **4b** 5a 6a 7a):
   bottom, the pin-1 marks (footprint graphics); raster logos traced as filled polygons; the silk keeps off the openings
   (step 9's "subtract mask from silk"); bare test / programming / bond lands keep no paste.
 
+### Step 7a results: mask registration, surveys, classes; step-8 research (2026-12-01)
+
+Registration `rgmb` (`B/reviews/step7a_mask_registration_rgmb.md`), surveys `smtb` / `smbb` (`step7a_survey_top.md` /
+`_bottom.md`) and the step-8 research `q8cb` / `q8lb` (`step8_research_q8cb.md` / `_q8lb.md`) ran in parallel (Opus;
+~340k / ~385k / ~415k / ~380k / ~400k tokens); the orchestrator applied the registration and decided the classes below.
+
+- **Mask-photo registration** (`frame.yaml layers:` F.Mask, F.Mask@1Top, F.Mask@3Top2, B.Mask, B.Mask@4Bottom2; the notes
+  photos borrow 3Top2 / 4Bottom2): degree 2, fitted on the via holes (each hole as seen on the same side's copper photo,
+  one free constant) and rings, the constant set by the lands seen in their openings; holes rms 0.15-0.20, rings 0.22-0.36,
+  leave-one-out alike, land medians within 0.07; a cubic never clearly better. 2Bottom is curved against B.Cu / 4Bottom2 by
+  up to ~1.4 at the bottom-right corner (beyond the last via: check against 4Bottom2 there).
+- **The fab's registration** (`frame.yaml fab_shift`, measured, NOT drawn): mask top (-0.20, +0.63) (28 openings, a thin
+  sample), bottom (-1.29, +0.22) (187 openings, no U2 split unlike C); silk top (0, 0) (nothing centred on a part: the
+  circle near VCW012 is 9.3 off the via), **bottom (-2.22, +3.44)** from U2's body outline (9.02 x 8.97 mm) alone (smbb's
+  silk-to-mask reading agrees). Drafters: design = photo - shift (top mask photo + (0.20, -0.63), bottom mask photo +
+  (1.29, -0.22), top silk = photo, bottom silk photo + (2.22, -3.44)).
+- **Main photos**: `F.Mask` (5Top3; 3Top2 the same within 0.03, 1Top blurrier) and `B.Mask` (2Bottom; 4Bottom2 checked).
+- **Land openings** (footprints' `mask:`, centred on the lands): 0402 **2.6** (top 2.63 / bottom 2.6); U2's balls 2.2
+  (opening d 19.8; A1 not enlarged); TP 2.9; FID 2.5 (top 2.35 / bottom 2.7); J1 2.6; the J ovals 2.7, J3 3.2; L1 / L4 2.7;
+  L8 2.85; Q1 2.5; H1-H3 2.95; H4 / H5 2.65; TH1 2.5 / TH2 2.6; U5 3.3; J6 3.1; H6-H13 0 (the hole); **0 for the parts
+  whose lands lie in windows** (U3, J2's contacts, X1, L3, R2, R3, U1, U4, U6). Part level / graphics for the drafters:
+  J2's tabs (~2.45 x / 2.1 y), U5.1 (2.2), TH1 (top y 1.75; its bottom opening follows the top pad's size), J1.1's
+  octagonal opening (~32.5 x 24.2, chamfers ~7), H4 / H5's top side.
+- **Windows** (mask graphics; outlines in the surveys): top **U3's window** (40.6 / 45.6-deg top diagonals, a straight
+  bottom at y ~414 with round openings d ~25-26 round VW028-VW031, its left side into H4 / H5 and the bare rings round H6 /
+  H9 / H10 / H13; VW009 / VW015 inside), **VW007's own opening** (d 21.6), **J2's window** (all five contacts, unlike C);
+  bottom **X1** (no necks, unlike C), **R2** (no webs), **U1**, **R3** (the VDD track along R3.5-R3.8 exposed), **U4**
+  (margins 4.55 x / 4.0 y), **U6** (one window per column), **L3** (a base rectangle + four ~4-deep tabs). Vias tented
+  except those inside windows and the six inside J3-J9's oval lands (inside their openings); no opening trimmed round a
+  via; `mask_min_web: 0`.
+- **Board ends** (not drawn, the user's 7a; step 9's fab notes): the mask stops ~5.5 (top) / ~4.8 (bottom) short of the
+  left end, ~0-2 short of the right end; it reaches the long edges.
+- **Silk printed on the original** (designer's, drawn as silk): top **"PN 297, Rev 2" / "30 Sept 2014"** (cap ink ~32.4,
+  stroke ~5.4, left-aligned x ~952, pitch ~41.5, digit advance ~23.5), **the circle** (centre (724.96, 103.55), centre-line
+  d ~58.0, ink 3.4-4.3), **U5's pin-1 dot** (d ~10), a bar right of J6.1 (probably J6's pin-1 mark); bottom **U2's body
+  outline** (closed 9.0 mm square, ink ~5.3-5.6, no pin-1 mark), **Q1's two corner brackets** (bars 6.7-8.8), **L marks at
+  U1 / U4** (bars ~5-6), **dots at X1 / L3 / U6 / J1** (d ~6); silk not cut back at tented vias (U2's outline crosses 7
+  rings). No designator, value or board text on the bottom; no designator on the top.
+- **Designators ADDED (the user's 4b)**: KiCad's stroke font, one class per side as C's: **top `size: [12.5, 12.0], thick:
+  3.0`**, **bottom `size: [13.0, 12.5], thick: 3.1`** (mirrored), rot 0 (90 where a part's room is vertical), next to the
+  part on mask, clear of openings, the printed silk and the fab marks' places; hidden: H1-H13, FID1-FID6, TH1 / TH2.
+  Crowded areas (smbb): the C27 / C11 / R9 column, the C10-C6 rows, R24 / R19 / C23, R10 / R11, X1 / U6, between R2 and
+  U1, round U2's outline.
+- **Fab marks on F.Fab** (the user's 5a / 6a; geometry in the top survey): the "MyRsky" logo and its band (ellipse fit
+  centre (491.5, 184.4), semi-axes 106.75 / 35.1, 25.3 deg: trace its 16 measured points, not a true ellipse), the UL mark
+  with its "4", "E360046", "MRK 94V-0" (~32-35 tall), the seven-segment date code "2915" (bars ~5.2-5.7 x 16.5-20, digit
+  pitch ~47.3).
+- **Compare tool** (`frame.yaml maskcheck:`): B's mask is told from everything open by saturation alone (mask S >= 165,
+  open / silk / laminate in openings <= ~90): WHITE = S <= 92, the laminate rule off.
+- **Step-8 research (evidence for the step-8 discussion; nothing changed)**: q8cb: the 82 USB-pair items are the original's
+  own (centrelines on the photo); U3's 17 finger gaps come from a raw land width (4.08 vs 3.88 design); 9 of 12 inner items
+  are the original's, 3 are drawing errors (VCE017 / VCE020 on In2, VCW007 on In3: the photo's pads are flattened 0.6-1.15
+  toward the track); **3.94 (0.1 mm) as on C / D** clears every outer item without a move, 4 inner pads stay (3 fixable by
+  smaller pads, VCW005 the original's 3.5); the edge: nothing within 16 mil. q8lb: the thin necks (one only path: TFC016
+  3.15), 46 one-spoke joins (no DRC item: tool-drawn; all as the photo), U3's fingers 3.86-3.89 on the photo (3.94 clears
+  all 17), U4.7's pour 2.4-6 past the pad (~430 mil^2 extra), the dangling / isolated items are real (exclusions, as A / C).
+
+### The user's review comments on C4b (2026-12-01; `B/reviews/step6_user_comments_c4b.json`)
+
+The user commented 12 spots on the review page (`out/review_B/index.html`, the shared build at C4b); fixers `fu1` (F.Cu 1-2:
+GND tracks TFC024 / TFC026 / TFC025 as pour copper, "a field instead of a wire"; B.Cu 9: U4's pour at 90 / 45 degrees),
+`fu2` (B.Cu 3-8: the pocket by Q1.1 bare, VW007's gaps and VW030 as on the photo, ZBW05's stub into U1.1 as a track, the
+corner by VW012), `fu3` (In4 10-12: band 1's step at 45 degrees, the hook leg's side straight; done,
+`step6_user_fix_fu3.md`: zonecheck EXTRA 20 removed, 31 kept at the straightened side as asked). The user's words win at
+these spots over the general rules (tracks / rule-made pours).
+
 ## Status
 
 | Step | State |
@@ -615,7 +681,7 @@ ends) and chose (1a 2a 3a **4b** 5a 6a 7a):
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
-| 7. Silkscreen and mask | **in progress** (2026-12-01): method agreed ("Step 7 method"); 7a registration rgmb, surveys smtb / smbb, step-8 research q8cb / q8lb |
+| 7. Silkscreen and mask | **in progress** (2026-12-01): method agreed ("Step 7 method"); 7a done ("Step 7a results": registration, classes, step-8 research); 7b drafters d7tmb (top mask), d7bmb (bottom mask), d7sb (silk both sides + F.Fab); the user's 12 review comments on C4b with fixers fu1 / fu2 / fu3 |
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
 
@@ -640,9 +706,8 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, step 7 started after checkpoint C4b): board B steps 1-6 done; step 7's method agreed** (section
-"Step 7 method": the user's 1a-3a, **4b designators added**, 5a-7a). Running / next: 7a in parallel (registration rgmb,
-surveys smtb / smbb, step-8 research q8cb / q8lb; reports `B/reviews/step7a_*`, `step8_research_*`); then the orchestrator
-applies rgmb's frame proposal and decides the classes ("Step 7a results"); then three drafters (top mask, bottom mask, silk
-both sides + F.Fab), reviews, fixes, re-reviews, then C5. For step 8: the original's tight spots, the starved one-spoke
-reliefs, the dangling N8 stubs / TFC026 / isolated tongues (exclusions); step 9: the two left arcs re-read (the user's 4a).
+**Resume here (2026-12-01, step 7b): board B steps 1-6 done; step 7a done** ("Step 7 method", "Step 7a results"; frame,
+land-type mask values, maskcheck classes applied). Running: drafters d7tmb / d7bmb / d7sb (private builds) and the user's
+review fixers fu1 / fu2 (fu3 done) ("The user's review comments on C4b"). Next: merge the fixes into the shared build (KiCad
+closed), re-review the 12 spots, rebuild the review page; the combined step-7 build, reviewers per draft, fixers,
+re-reviews, then C5. Step 8: discuss its method with the user using q8cb / q8lb; step 9: the two left arcs re-read.
