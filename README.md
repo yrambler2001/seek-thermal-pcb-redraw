@@ -56,6 +56,8 @@ A/decisions/frame.yaml   photo pixel <-> board mapping (units, scale, rotation, 
 A/decisions/board.yaml   stackup, thickness, rules, net class, KiCad origin
 A/decisions/outline.yaml Edge.Cuts: lines / arcs / circles
 A/decisions/footprints/<name>.yaml   land patterns (pads, courtyard, fab, silk)
+                         (board.yaml `footprint_dirs: [<folder>]` adds shared folders, paths from the project root:
+                         the sensor boards' `sensors_common/footprints/`; a board's own file of the same name wins)
 A/decisions/parts.yaml   placed parts (also parts/<area>.yaml, one file per drafter)
 A/decisions/nets.yaml    netlist (net -> pads)
 A/decisions/tracks/<layer>.yaml      tracks per copper layer (F.Cu, In1.Cu .. In4.Cu, B.Cu);

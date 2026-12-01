@@ -190,13 +190,28 @@ class Design:
             self.problems.append(f"{where}: unknown field(s) {', '.join(sorted(extra))}")
 
     def _footprints(self):
+        """The board's footprints/*.yaml, plus shared folders named in board.yaml `footprint_dirs` (paths relative to
+        the project root, e.g. the sensor boards' `sensors_common/footprints`). A board's own file wins over a shared
+        one of the same name."""
         out = {}
+        sources = []
+        for rel in self.board.get("footprint_dirs") or []:
+            sd = fa.ROOT / str(rel)
+            if not sd.is_dir():
+                self.problems.append(f"board.yaml footprint_dirs: no folder {rel}")
+                continue
+            sources += [(f, f"{rel}/{f.name}") for f in sorted(sd.glob("*.yaml"))]
         d = self.dir / "footprints"
-        if not d.is_dir():
-            return out
-        for f in sorted(d.glob("*.yaml")):
+        if d.is_dir():
+            own = sorted(d.glob("*.yaml"))
+            shared = {f.stem for f, _ in sources}
+            for f in own:
+                if f.stem in shared:
+                    self.info.append(f"footprints/{f.name}: the board's own file replaces the shared one")
+            sources = [(f, w) for f, w in sources if f.stem not in {g.stem for g in own}]
+            sources += [(f, f"footprints/{f.name}") for f in own]
+        for f, where in sources:
             fp = fa.load_yaml(f)
-            where = f"footprints/{f.name}"
             self._fields(fp, "footprint", where)
             if fp.get("name") != f.stem:
                 self.problems.append(f"{where}: name {fp.get('name')!r} differs from the file name")
