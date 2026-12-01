@@ -494,6 +494,48 @@ Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`;
   TDT02), six short thin links ~1 narrow at the waist, R3.4-VCE021 / R3.2-VCE026 read like mid links (7.5-8.6), U1.1 /
   U1.2 / U1.5 get no flare (KiCad's filter).
 
+### Step 6 results so far: teardrops, planes, F.Cu pours; B.Cu pours drafted (2026-12-01, checkpoint C4a)
+
+All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, reviewers ~140-310k, fixers ~140-250k).
+- **Teardrops** (tdb, review rtdb, fixer ftdb in three passes, re-review rrtd): W1 TH2's B.Cu track re-routed into the pad
+  as on the photo (`TBB011`: the flare over laminate 114 -> 0 mil^2; In3 unchanged); short links set to B's widths by
+  DRAFTING's narrowest-reading rule (C11.2-VCW013 / C19.2-VCE035 / R9.1-TH1.1: 7.48 / 7.48 / 6.69; VW033-R1.1 (F.Cu),
+  C28.1-VW007 6.69; C19.1-VCE034 6.5; the R3 links R3.4-VCE021 / R3.2-VCE026 7.48 on the photo's axes, gaps to VCE023 =
+  the photo's). Accepted as KiCad limits (as C): U2's dogbone waists ~1 narrow where two teardrops meet, one-sided fillets at
+  off-centre ends, U2.E1 / H3's inner bend corners, TH1's E fillet.
+- **In1 / In4 planes** (zp1 / zp4, reviews rp1 / rp4, fixer fp1, re-review rrp: all ok): In1 one GND zone, 44 standard
+  reliefs, six solid joins (VW007, VW009, VW028-VW031), VW032 without its SW spoke, VE012-VE013 / VE021-VE022 and VW011's
+  E gap piece bridged by GND tracks on In1 (`tracks/In1.Cu/zp1.yaml` T1001-T1003: the relief keep-outs stop only the fill),
+  the left end's outline through the H8 / H5 / H9 centres (the hole clearances make the edge), the slots K1 / K2 as ready
+  commented keep-outs (filled now). In4 three zones +2V8 / VDD / VIN, 21 standard reliefs, **outlines on the bands' edges**
+  (both on the centreline gave off-centre bands: KiCad fills the higher-priority zone to its outline; DRAFTING.md now says
+  so), the hook's foot traced to the photo's slant, the two netless left-end tongues kept as +2V8 islands (`island: never`).
+- **F.Cu pours** (zfw / zfc / zfe, reviews rfw / rfc / rfe, fixers ffa / ffb, re-review rrf: all ok): g01 with U3's four L
+  marks as holes (one symmetric shape), the CH1 channel's free edges, g02, g03, N4; g10, g11, the one-via islands, g17 (one
+  horseshoe zone, incl. N7's island and the piece E of VCE011), g38, VE020's island, **the J6 field a copper keep-out**
+  (its SW corner r 11.5); J2's rule hits only its signal lands. Fixes: **the outer layers' bottom-left corner is a tangent
+  arc R 97.4** (between H9 / H10); **the N8 strip and its two stubs as GND tracks** at the photo width (3.54 / 2.76;
+  `board.yaml min_track` 2.7); **g17's neck at x ~1246.6 a GND track 4.33** (the rule had thinned it to 1.77); VE031's NW
+  quadrant by three extra spokes; the VBUS link TFE011 7.87. Known places added: the VCW024 strip's S edge (98 mil^2), the
+  VBUS link's pour gap (8.4 vs 6.89) and taper (43 mil^2), the top side's tilt (east end 0.4 high).
+- **B.Cu pours drafted** (zbw / zbc / zbe; reviews next): every group joined. Joins differing from the survey (VCE032,
+  VCE035, VCE016, VCW031 reliefs, not solid; C24.1 an E spoke; VW007 / VW012 half-solid; VW009 / VW029 / VW017 / VW011
+  closed rings 7.2); the BL arc R 97.4; the U4 pour's E edge x 1356.6 (B.Cu's right side?); U4.7's sides (rule fills ~2
+  closer than the photo's land gaps).
+- **Tool fix** (`board.yaml relief_spokes_cross`, kicad_build.py; zbe found it): a join's spokes, clipped to its own relief,
+  are kept free of the neighbours' relief keep-outs too (VE029's spokes ran through C10.2 / C9.2's pockets and were cut).
+  Off by default: board C rebuilt unchanged (DRC 0 / 0 / 3 excluded).
+- **Found (zbw), tested by the orchestrator:** the original keeps its pour ~7 mil from some of its own GND tracks (B.Cu
+  channels round TBA024, TBE017, VE011, TBA025 / TBA027 / Q1, ~4-5 thousand mil^2). KiCad's fill honours a same-net
+  `physical_clearance` rule (TBA024's channels 1237 -> 39 mil^2 in a test build), but one rule for all GND tracks breaks 8
+  joins: it needs a per-track rule (a question for the user, C4a choice 2).
+- **Shared build after C4a** (`out/B`, KiCad closed): readback 0; 467 teardrop pieces; **every group joined on every layer,
+  0 extra joins, 0 unconnected** (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106); DRC 116 = the 111
+  routed-copper clearances of the original (step 8), 2 isolated copper (In4's tongues), 2 dangling tracks (the N8 stubs: real
+  dead ends), 1 dangling via. Review page `out/compare_B_c4a/index.html` (C3b -> C4a); **the user's choices page
+  `out/review_B/step6_c4a_choices.html`** (6 questions with crops: F.Cu pockets, B.Cu same-net channels, In1's slots,
+  In4's tongues, TH1's In1 bulge, In4's torn edges).
+
 ## Status
 
 | Step | State |
@@ -503,7 +545,7 @@ Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`;
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
-| 6. Zones | **in progress**: method agreed 2026-12-01 ("Step 6 method"); rules decided ("Step 6a results"); teardrops fitted, reviewed, fixed (3 passes), re-reviewed; In1 / In4 planes drafted, reviewed, fixed, re-reviewed (all ok); F.Cu pours drafted (zfw / zfc / zfe), under review (rfw / rfc / rfe); B.Cu pours drafting (zbw / zbc / zbe) |
+| 6. Zones | **in progress, checkpoint C4a reached 2026-12-01**: method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes and F.Cu pours drafted, reviewed, fixed, re-reviewed ("Step 6 results so far"); B.Cu pours drafted (zbw / zbc / zbe), reviews next after the user's C4a choices; every group joined, 0 unconnected |
 | 7. Silkscreen and mask | -- |
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
@@ -520,7 +562,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
 | C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**, **C3b reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
-| C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
+| C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a reached 2026-12-01**; **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's review |
 | C7 | Step 9 done: fab files (before the schematic) |
@@ -529,13 +571,15 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C3b): board B step 5 done** (sections "Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board B" with B's own widths). Shared build `out/B`
-current (257 tracks, readback 0, 0 extra joins); review pages for the user `out/compare_B_c3b/index.html` (C3a -> C3b) and
-`out/compare_B/index.html` (C2 -> C3a), served at http://localhost:8765/pcb_faithful/out/... (prev trees `out/prev_5fae0e2`
-= C2, `out/prev_a5bc115` = C3a; photos through the junction `out/aligned_canon-v3-repaired b`). Next: **step 6 (zones)**:
-discuss its method with the user first (board C's step 6 as the model: zone rules and the In1 / In4 planes, then pour
-batches by layer and area with reviews; checkpoint C4 after the rules + planes and after each pour batch). Inputs for
-it: the pours listed in every step-5 drafter and reviewer report (`B/reviews/step5_*`), the user's step-5a choices (N1
-and N8 pour strips, the F.Cu hairlines / slivers at the photo width), In4 VCW028's eccentric anti-pad, outlines read
-in the raw / drill frame on the inner layers, the dead ends TFC024 / TFC026 / TFC025 inside pour areas. For step 8:
-the original's tight spots ("Step 5 batch 1 / 2 / 3 results"); step 9: the two left arcs re-read (the user's 4a).
+**Resume here (2026-12-01, checkpoint C4a): board B step 6, teardrops + In1 / In4 planes + F.Cu pours done, B.Cu pours
+drafted** (sections "Step 6 method", "Step 6a results", "Step 6 results so far"; drafter / reviewer reports
+`B/reviews/step6*`; briefs as before in the orchestrator's scratch folder). Shared build `out/B` current (readback 0, every
+group joined on every layer, 0 unconnected; DRC 111 original clearances + 5 known warnings). Review page
+`out/compare_B_c4a/index.html` (C3b -> C4a; prev tree `out/prev_f5972dd`), **the user's choices
+`out/review_B/step6_c4a_choices.html`** (6 questions: F.Cu pockets, B.Cu same-net channels, In1's slots, In4's tongues,
+TH1's In1 bulge, In4's torn edges), served at http://localhost:8765/pcb_faithful/out/... Next: **apply the user's C4a
+answers** (choice 2a needs a tool change: a per-track same-net gap `pour_gap` -> one physical_clearance rule per marked
+track; choice 1a: trace the F.Cu pockets; 3a: uncomment In1's ZP1K1 / ZP1K2), then **the B.Cu reviews** (three x boxes on
+a frozen build: the B.Cu drafters' "look first" lists, which GND tracks carry a channel), fixers, re-review, **C4b** (step 6
+done). For step 8: the original's tight spots, the starved one-spoke reliefs, the dangling N8 stubs / isolated tongues
+(exclusions); step 9: the two left arcs re-read (the user's 4a).

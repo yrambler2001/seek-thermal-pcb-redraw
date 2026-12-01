@@ -1083,7 +1083,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-5 done, checkpoint C3b 2026-12-01: all four signal layers routed, reviewed and fixed; step 6 zones next, its method to discuss first).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-5 done; step 6 zones in progress, checkpoint C4a 2026-12-01: teardrops, In1 / In4 planes and F.Cu pours reviewed and fixed, B.Cu pours drafted; the user's C4a choices pending, then the B.Cu reviews and C4b).
 
 | Step | State |
 |---|---|
