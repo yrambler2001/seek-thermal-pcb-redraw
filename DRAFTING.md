@@ -329,6 +329,53 @@ scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (
   bottom-edge strip 2.6 at x 353-390) and the F.Cu bands / strips (g44 band, the N3 band, the g24 strip, the VE029
   strip).
 
+**Width classes, board B** (orchestrator, 2026-12-01, from B's own surveys `B/reviews/step5a_width_survey_outer.md`
+(`wso`) and `_inner.md` (`wsi`); for board B they **replace** the tables of boards A, D and C above; the rules on local
+spots, necks, flares / teardrops and very short links apply with B's numbers). B's original is metric: round metric
+widths where they fit the readings (the user's choice). Offsets: the outer rings (decided 15.5 N / 17.6 L = the mean of
+the faces) read F.Cu 15.65 / 18.05, B.Cu 15.25 / 17.49 -> F.Cu -0.2, B.Cu +0.2; the four inner layers read one physical
+size alike (barrels 8.9-9.4, In2 / In3 pads 19.2, plane anti-pads 24.3 / 24.4) -> 0. **Unlike board C, B's inner traces
+are wider than its outer ones** (thin 5.0 vs ~4.2, wide ~10.9 vs ~9.7) and its inner via pads larger than the outer
+rings (19.2 vs 15.5: the barrels rule out a reading offset): one class set per layer type. One reading scatters
++-0.1-0.35 along a run (inner layers: grinding streaks across almost every trace: take the median of ~5 cuts 1 mil apart
+and join plateaus split by a dark gap < 2 mil; real gaps there are >= 3.5). **Design width = raw reading + layer
+offset** (gaps: raw - offset):
+
+| layer | offset | raw thin | raw mid | raw wide |
+|---|---|---|---|---|
+| F.Cu | -0.2 | 4.30 +- 0.33 (U3's fan-out near U3 4.02) | links 7.9-8.4 (U5.1-3, J2.1 / J2.5, VCE032-U5.4, VE008-J6.1, VE028-J6.5) | none plain (F.Cu's wide copper is pour) |
+| B.Cu | +0.2 | 4.11 +- 0.28 | 7.32 +- 0.15 (the CAM_VCC2 / 14 / 16 legs into R2) | 9.48 +- 0.31 (VDD, VIN, BUCK_FB, BUCK_SW, the sensor supply feeds) |
+| In2.Cu | 0 | 5.01 +- 0.34 | none | 11.08 +- 0.40 (g10) |
+| In3.Cu | 0 | 5.04 +- 0.4 (g01 reads 4.2: streaks / glass) | none | 10.60 +- 0.35 (g12) |
+
+- **Outer (F.Cu, B.Cu): thin `w: 4.33` (0.11 mm)** -- every signal trace (corrected means F 4.10-4.16, B 4.31; USB
+  pairs F 4.35 / B 4.13 raw, thin). **mid `w: 7.48` (0.19 mm)** -- B.Cu corrected 7.52 (the R2 legs) and the F.Cu short
+  links (corrected 7.7-8.2: all flare, so not wide). **wide `w: 9.84` (0.25 mm)** -- B.Cu corrected 9.68 (wide minus
+  thin, offset-free, 5.37 -> 0.11 / 0.25 fits).
+- **Inner (In2, In3): thin `w: 5` (0.127 mm)**, **wide `w: 10.83` (0.275 mm)** (In2 g10 11.08 and its S branch to
+  VCE013; In3 g12 VCE014-VE028 10.60; g10's W branch to VCE010 is thin).
+- **own width** -- clearly outside the classes and the same along its run: `w` = the mean design width of >= 3 spots,
+  to 0.1 mil, raw values in the note (survey: B.Cu VBUS L3.1-VE008 ~5.2-5.6 design from 2 spots: measure more). **U3's
+  F.Cu fan-out** reads ~0.35 narrower within ~45 mil of U3 (4.02 raw = 3.82 design, the same traces 4.4-5.0 farther on):
+  where the photo shows that step on a trace, the part near U3 is `w: 3.94` (0.1 mm, a neck-down at the fine-pitch
+  lands) and the rest thin; where no step is visible, thin all along (say which in the note).
+- **Dogbone necks and very short links (outer)**: the class from the narrowest design reading (the whole neck / link is
+  flare): <= ~7.2 thin (B.Cu's 29 thin dogbones 5.3-7.1 design), ~7.3-8.5 mid (the F.Cu links above), >= ~8.6 wide
+  (B.Cu's wide dogbones 8.4-9.9 and E5-VCE009 / F10-VCW021 10-11.5: wide); at a band edge decide by the neighbours of
+  the same kind and say so. Whole-length flare links C22.2-VCW022 (6.37 raw) and VW033-R1.1 (6.83) are thin. A link
+  that tapers from ~6 at one land to ~9 at the other (B.Cu U1.3-C14.1, U1.4-L27.1, C14.1-L27.1) is thin by its narrowest
+  reading if its edges are straight flares, else an area for the zones step: say which.
+- **Vias on B:** outer rings d 15.5 (N) / 17.6 (L), round (no cut-back rings). **Inner pads `dia_inner` 19.2 (N) / 20.6
+  (L)** (In2 / In3; L read on VE016 only), round, no trimmed pads; a via has a pad on In2 / In3 only where a track or
+  zone joins it (the bare barrel d ~9 elsewhere; `via_unconnected_layers: remove_except_start_end`). A track end joins
+  an inner-layer via only within drill / 2 + w / 2 of its centre: **6.05 (thin 5) / 9.0 (wide)**. The registered photo
+  puts the pads on the drawn via centres; aim at the pad / ring centre.
+- **Not tracks on B (step 6; the user's step-5a choices: all faithful pour copper at the photo width, widening in step
+  8):** the pour necks and slivers of the surveys
+  (F.Cu N2 hairline 1.33 at (1114.4, 239.8), N4-N7 slivers 0.75-2.5, the N3 necks of the big pour; the trace-like
+  strips N1 B.Cu x ~186, y 302-372 (~3.6, with side spokes) and N8 F.Cu x ~813, y 60-145 (~3.7)): leave them and list
+  them in the report.
+
 ## Drafting zones (step 6; the user's choices 2026-11-23)
 
 The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill

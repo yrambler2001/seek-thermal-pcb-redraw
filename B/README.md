@@ -246,6 +246,60 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   J7 / J9, J8, J6, TP3 / TP4 / TP7-TP9, FID1-FID6, TH1 / TH2; no longer provisional); 4a **the two left arcs re-read
   in step 9's outline review** with one edge rule (change only if F.Cu and B.Cu agree; rr4a's 1.5-3.5 mil inside).
 
+### Step 5 method (routing; the user's choices 2026-12-01, all as recommended)
+
+Sizes from the agreed reading: In2 11 groups, In3 13 (plain via-to-via traces, no pours), F.Cu 42 (30 two-member),
+B.Cu 110 (west 44 / east 66; 72 two-member).
+- **5a width survey by two surveyors** (Opus, report only, as C): `wso` F.Cu / B.Cu, `wsi` In2 / In3 widths + the via
+  artwork on In1-In4 per ring type (N / L) and TH1 / TH2. **The orchestrator decides the width classes (the user's
+  choice 1)**: a round metric width where one fits (B's original is metric), C's 3 / 9 mil only as a hypothesis; the
+  table to the user, into DRAFTING.md and `board.yaml`. The thin necks go to the user with crops (as C).
+- **Overlapping batches (the user's choice 2)**: batch 1 In2 + In3 (one drafter each); batch 2 F.Cu drafts while batch 1
+  is reviewed and fixed; batch 3 B.Cu wave 1 while F.Cu is reviewed. A commit after each batch; compaction stops (C3)
+  only when no agent runs (after In2 + In3 + F.Cu, and after B.Cu).
+- **Areas as C (the user's choice 3)**: F.Cu west (U3's fan-out) / centre (U5) / east (J2, J6), ~14 groups each; B.Cu 6
+  x-boxes (~18 groups each, U2's BGA in two), two waves of 3. Every drafter owns an explicit list of reading groups,
+  builds privately (`draw.py B --work <id>`), checks itself with `trackcheck.py` (reads `B/netlist/agreed`).
+- Review and fixes as C: one independent reviewer per area (photos and drawing only), fixers ~5 findings each, a
+  re-reviewer on the changed spots; the orchestrator routes, does not re-measure single fixes. Geometry as C: only plain
+  constant-width traces are tracks, exact 0 / 45 / 90 unless the photo clearly shows another angle (noted); pours,
+  areas and odd necks are listed for step 6. All agents Opus.
+
+### Step 5a results: width survey, width classes, via pads (2026-12-01)
+
+Surveyors `wso` (outer) and `wsi` (inner), Opus (`B/reviews/step5a_width_survey_outer.md`, `_inner.md` -- the inner one
+saved by the orchestrator, the agent could not write it --; ~286k / ~329k tokens, 47 / 66 tool calls).
+- **Offsets** (to add to a raw reading): F.Cu -0.2, B.Cu +0.2 (the rings read F 15.65 / 18.05, B 15.25 / 17.49 for the
+  decided 15.5 / 17.6), In1-In4 0 (one size reads alike on every inner layer: barrels 8.9-9.4, pads 19.2, anti-pads
+  24.3-24.4). Inner traces are grinding-streaked: medians of 5 cuts.
+- **Decided (orchestrator; the user's choice 1: round metric widths where they fit), one class set per layer type:**
+  outer thin **4.33 (0.11 mm)** (corrected F 4.10-4.16 / B 4.31), mid **7.48 (0.19 mm)** (B.Cu's R2 legs 7.52; the F.Cu
+  short links 7.7-8.2, all flare), wide **9.84 (0.25 mm)** (B.Cu 9.68); inner thin **5 (0.127 mm)** (In2 5.01, In3
+  5.04), wide **10.83 (0.275 mm)** (In2 g10 11.08, In3 g12 10.60). U3's F.Cu fan-out reads ~0.35 narrower within ~45 mil
+  of U3: a 3.94 (0.1 mm) neck-down where the photo shows the step. Own width: B.Cu VBUS L3.1-VE008 (~5.2-5.6). C's 3 / 9
+  mil do not fit B (1.2 / 0.5-0.7 too narrow). Dogbones: 29 thin (5.3-7.1 design, flare), 7 wide (8.4-9.9) + E5-VCE009 /
+  F10-VCW021 (10-11.5). Table and rules: DRAFTING.md "Width classes, board B". `board.yaml`: min_track 3.9,
+  `via_unconnected_layers: remove_except_start_end`.
+- **Via pads: inner pads really larger than the outer rings**: `dia_inner` **19.2 (N) / 20.6 (L)** on all 138 vias
+  (In2 / In3 only where joined; the bare barrel elsewhere); outer rings 15.5 / 17.6 round; no cut-back rings, no trimmed
+  inner pads. A track end joins an inner via within 6.05 (thin) / 9.0 (wide) of its centre. Private build `o5a`:
+  readback 0, DRC unchanged.
+- **Smallest gaps** (design): F.Cu 4.31 (the USB pair below J2), U3's lands 4.7-4.9, its fan-out 4.8-5.1; B.Cu 4.17
+  (the USB0 pair), trace to ball 4.45; In2 3.54 (g06 - VCW020's pad), In3 3.86 (g03 - VCW011's pad): below 0.1 mm, for
+  step 8.
+- **Thin necks (to the user with crops, `work\B\views\wso\neck_N*.png`)**: N1 B.Cu strip x ~186 (y 302-372, ~3.6
+  constant, side spokes to C4.1 / C3.1: C15.2 / VW030 / VW031's join to the west pour), N2 F.Cu hairline 1.33 at (1114.4,
+  239.8) (VE017 / VE018), N4 F.Cu dead-end sliver from R1.1 (2.28), N5 F.Cu sliver in VCW024's island (2.52), N6 F.Cu
+  sliver 1.95 over 100+ mil (VCW027's island), N7 F.Cu hairline 0.75 (the big pour to an empty island), N8 F.Cu strip
+  ~3.7 at x ~813 (R26.1 / L7.1 / C13.1). The big F.Cu pour's necks N3 read >= 4.55. None is a track in step 5.
+  **The user's step-5a choices (2026-12-01, `out/review_B/step5a_choices.html`, all as recommended)**: 1a the F.Cu
+  hairlines / slivers N2, N4-N7 faithful (step 6 draws them at the photo width, the pours' minimum width below the
+  narrowest; widening or removal for the fab decided in step 8, as C); 2a N1 a pour strip of the west pour at the photo
+  width (step 6); 3a N8 a pour strip of g06's copper at the photo width (step 6).
+- For step 6: plane anti-pads 24.3-24.4 (N = L); reliefs inner d ~22.8, gap ~8.6, 4 diagonal spokes ~7.6; In4's slot
+  band 3 10.35 constant (bands 1 / 2 4.7-20.8); VCW028's In4 anti-pad off-centre (+1.53, +0.60) (the original's
+  artwork); TH1 / TH2 anti-pads ~59.5 on In1 / In4, TH2's In3 pad 62.4.
+
 ## Status
 
 | Step | State |
@@ -254,7 +308,7 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
 | 2. Outline and holes | **done** (2026-11-30): r12b, review rv12b, the user's choices 1a-3a; 1383.89 x 472.39, H1-H3 + H4-H13 (h2b); right corners re-read after 4a |
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
-| 5. Routing | -- |
+| 5. Routing | in progress (2026-12-01): method agreed ("Step 5 method"); 5a width survey running |
 | 6. Zones | -- |
 | 7. Silkscreen and mask | -- |
 | 8. DRC to zero, the user's review | -- |
