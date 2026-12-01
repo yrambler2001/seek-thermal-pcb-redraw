@@ -802,7 +802,9 @@ models `m3b`; independent reviews on the frozen builds `r8x` / `r8y`: `r8l` (pad
   row) but 5.7 mil east of the real stitches (at the fingers' outer tips); the wire loops 3.6 mil past the six free
   fingers' tips (zoom-level). The alternative (stitches centred) moves the die 4.5 mil west, over the west marks. A
   model variant for B (18 wires at 0.2292 mm, stitches 0.556 mm out, die ~3.85 x 4.50 mm) would fit both: the user's
-  generator, as for C.
+  generator, as for C. **The user (2026-12-01, `out/review_B/step8_u3_choices.html`): "1: b (later)"**: the user makes
+  that B variant later; until then the current model stays as placed (step 9's STEP files use it; when the variant
+  arrives it is placed as on C and only the STEP files are exported again).
 - **Shared build at C6**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 excluded islands, B.Cu 106), 0 extra joins; **DRC 0 violations, 0 unconnected, 5 excluded as decided** (EXB01-EXB04). Review page `out/review_B/index.html` (comments kept per page).
 
 ### Your review in KiCad (step 8, board B)
@@ -867,7 +869,8 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 **Resume here (2026-12-01, checkpoint C6): board B steps 1-7 done, step 8 at DRC 0 / 0** ("Step 8 method", "Step 8a
 results", "Step 8b / 8c results"). Open: **the user's review** ("Your review in KiCad (step 8, board B)", the review page
-`out/review_B/index.html`) and **the U3 model question** (keep the user's P0.233 model, or a B variant from the user's
-generator: 18 wires at 0.2292 mm, stitches 0.556 mm out). Then step 9 (fab outputs: the two left arcs re-read (the user's
+`out/review_B/index.html`; the user said "continue": no comments) and **the U3 model** (the user: b, later: a B
+variant from the user's generator, 18 wires at 0.2292 mm, stitches 0.556 mm out; the current model until then).
+**Step 9 method page** `out/review_B/step9_choices.html` (crops `work/B/views/s9/`): waiting for the user's answers. Then step 9 (fab outputs: the two left arcs re-read (the user's
 4a), the fab notes: board-end strip, fab marks, necks, TFC016, one-spoke lands, NPTH near the edge, U4's label at the
 edge, U3's fingers wire-bondable / no paste), C7, the schematic.
