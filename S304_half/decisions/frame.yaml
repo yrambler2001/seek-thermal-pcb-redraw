@@ -1,0 +1,42 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the aligned sensor set, every photo registered to
+# 3_Top_No_Shutter = the F.Cu canvas, 6400 x 5888 px). Board (x right, y down, in `units`) -> photo px:
+#   px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 321.21
+rotation_deg: -0.05
+origin_px: [248.167, 426.722]
+note: >-
+  Step 1 (agent r12s304h, 2026-12-01). SCALE from P3's 0.4 mm pitch (the board-to-board connector on the component side;
+  it has 2 rows of 14 lands, not 2 x 12: 28 lands, S304_half/frame_points.yaml). Land centres on B.Cu (sanded, 28 lands:
+  50 % edges of the two long sides, median of 18 profiles each) and on B.Mask (the 28 openings, same method): a joint
+  fit (one pitch, own offset per row) gives 128.495 +- 0.038 px per land (B.Cu, rms 0.77 px) and 128.476 +- 0.036
+  (B.Mask, rms 0.73) -> 321.24 +- 0.10 / 321.19 +- 0.09 px/mm; both photos together 321.21 +- 0.07 px/mm (the pitch runs
+  along the canvas y). The ruler scan (`aligned_sensors/scale_from_scan.json`) gives 321.06 (canvas x 321.22, y 320.91):
+  the pitch reads +0.15 px/mm (+0.047 %) more than the scan's mean and +0.30 (+0.09 %) more than its y -- more than the
+  fit's uncertainty, so the pitch wins (SENSORS.md). No known pitch along x was found to check the scan's x / y anisotropy
+  (+0.10 %): one uniform scale, as on B and C. P3's row spacing 770.6 / 769.5 px (B.Cu / B.Mask) = 2.399 / 2.396 mm.
+  For information: the sensor die's 23 wire-bond fingers on F.Cu (the sensor side) sit at 76.979 +- 0.039 px (20 clean
+  fingers, rms 1.05) = 0.2397 mm = 9.435 mil at this scale (C's 0.24 mm would mean 320.74 px/mm, -0.15 %); they run
+  along y, as P3 does. The 0.5 mm 4-land columns (x 437 / 481 and 309 / 354, measure.py pads on B.Cu: 6 columns, 19.52 -
+  19.71 mil per land -> 318.6 - 321.6 px/mm, mean 320.4) also run along y. X / Y (the orchestrator's rule, 2026-12-01):
+  NO designed pitch along x was found on this board. Candidates: the 8-lead flash (gull-wing SOP, 4 leads per side along
+  x; lands 258.85 / 259.57 px on B.Cu, 259.88 on B.Mask, xpitch.py): at 0.8 mm that would be 323.6 - 324.8 px/mm
+  (+0.8 .. +1.1 % against y), far from the scan's +0.10 %: the package is not identified (step 3), so 0.8 mm is not taken
+  as designed; P3's row spacing 770.6 / 769.5 px matches neither Hirose pattern (DF40C(2.0) DS 3.08 mm, DF40C DP 2.71 mm
+  between the land rows: the designer's own); if it were 2.4 mm: 321.08 / 320.63 px/mm (-0.04 / -0.18 %). The scan's
+  canvas x / y 321.22 / 320.91 (+0.10 %, its two pages differ 0.09 %). The x scale is therefore not shown to differ from
+  y beyond its uncertainty: one uniform scale; the `canvas` field below is in place with a zero x term, so that a later
+  x reading needs one number (every photo layer borrows it, inputs.yaml `registration: canvas`).
+  ROTATION -0.05 deg = the mean of P3 (rows: right row vs left row y offset -0.13 / -0.41 px over 770 px = -0.01 / -0.03
+  deg; columns: the trace-free land ends drift -0.08 / -0.05 deg (left row) and +0.02 / 0.00 deg (right row)) and the four
+  long edges in the canvas (left -0.13, right 0.00, top -0.06 / -0.10, bottom -0.02 deg; read on the photos' intact
+  stretches, see outline.yaml). The edges' residual tilts against this frame (left +0.08..+0.12, right -0.01..-0.07, top
+  -0.05..+0.04, bottom +0.02..+0.07 deg) have opposite senses on opposite sides: photo distortion, not a rotation.
+  ORIGIN (step 2, r12s304h): the outline's bounding-box top-left (A / B / C / D convention). The step-1 provisional origin
+  was P3's land L1 (the top land of the left row, B.Cu, px (5094.10, 2167.81)); the outline's bounding box runs x -593.77
+  .. 133.58, y -213.92 .. 429.76 in that frame, so every provisional coordinate + (593.77, 213.92) = final; L1 now at
+  (593.77, 213.92). F.Cu (the canvas, 3_Top_No_Shutter) is the reference photo for any later per-layer fields.
+# The canvas's x / y anisotropy (the orchestrator's rule, 2026-12-01): a linear field every photo layer borrows (inputs.yaml
+# `registration: canvas`); d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2, u = x / 1000, v = y / 1000 (centre = the origin).
+layers:
+  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 0, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x term 0 (r12s304h, 2026-12-01): no designed pitch along x on S304_half; the x evidence (the scan +0.10 % +- 0.09 %, P3's row spacing if 2.4 mm -0.04 / -0.18 %; the flash's lead lands +0.8 .. +1.1 % if 0.8 mm, package unknown) does not show an x / y difference beyond its uncertainty. A later x reading sets dx[1] = (s_x / 321.21 - 1) x 1000."}

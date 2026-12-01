@@ -1,0 +1,13 @@
+name: MH_NPTH_66.9
+type: tht
+description: "non-plated mounting hole, drill 66.9 mil (1.70 mm); no copper on any layer, no net (H2, a post of the shutter)"
+note: >-
+  Step 2, drafter r12s304h (2026-12-01). H2 (bottom-right): no copper ring on either face: on F.Cu the hole wall is bare
+  laminate and the pour stops at an irregular clearance d ~83 (holefit.py, rms 4.1); on B.Cu the laminate round the hole
+  is bare (torn copper lobes beyond); no plated rim on the X-ray (H1 has one) -> NPTH. Drill: hole-edge fits F.Cu d 64.82
+  (rms 1.05, 135 rays), B.Mask d 68.89 (rms 1.36, 129 rays; B.Cu d 60.6, rms 4.9: torn rim, not used) -> 66.9 (the mean of
+  the two clean faces; they differ by 4 mil: the sensor-side rim carries laminate / mask burrs and the polar unwrap shows
+  the edge wavy by +-2): doubtful within +-2. Damaged round the hole on the component side (burnt / chipped corner); on
+  the parts photo a heat-staked post head (dark, d ~96, white bore d ~42) sits in it. Mask: step 7.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 66.9, drill: 66.9, plated: false, layers: [F.Mask, B.Mask], note: "non-plated drill 66.9 (mean of the F.Cu 64.82 / B.Mask 68.89 hole edges); no copper layers"}

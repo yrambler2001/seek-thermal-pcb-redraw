@@ -1,0 +1,15 @@
+name: MH_PTH_42.6_60.9
+type: tht
+description: "plated through-hole, finished hole 42.6 mil (1.08 mm); round pad d 60.9 on F.Cu and B.Cu; the shutter coil's terminal pins (TH1, TH2)"
+note: >-
+  Step 2, drafter r12s304h (2026-12-01). Measured on TH1 / TH2 with work/S304_half/r12s304h/ringfit.py (rays every 3 deg
+  from the centre, 0.05-mil steps, 3 parallel samples, V channel; hole edge = first rise above the hole / ring mid-level,
+  ring outer edge = first fall below the ring / gap mid-level; robust circle fits, 2 rejection passes). Pad = the ring's
+  outer edge: F.Cu d 61.07 / 61.10 (rms 0.27 / 0.28; the copper seen through the thin sensor-side mask), B.Cu 60.66 /
+  60.90 (rms 0.30 / 0.31), B.Mask (ring in the opening) 60.93 / 61.23 -> 60.9 (mean of the copper faces 60.93). Hole =
+  the ring's INNER edge (the plated wall): F.Cu 42.71 / 43.04, B.Cu 42.12 / 42.40, B.Mask 42.16 / 42.28 -> 42.6 (mean
+  of the copper faces 42.57). Plated: the copper ring on both faces and a bright plated rim on the X-ray. A square pin
+  sits in each hole on the parts photo (B.Mask@Parts): the shutter's coil terminals (the shutter sits over both on
+  F.Mask@Shutter). Inner layers: no photos (G2 decides). Mask openings: step 7.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 60.9, drill: 42.6, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 60.9 (ring outer edge, F 61.09 / B 60.78 mean of TH1 / TH2), finished hole 42.6 (ring inner edge, F 42.88 / B 42.26 mean)"}

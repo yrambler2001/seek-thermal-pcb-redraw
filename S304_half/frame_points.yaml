@@ -1,0 +1,37 @@
+# Step 1 (board S304_half, agent r12s304h, 2026-12-01): P3's land centres (the board-to-board connector on the component
+# side: TWO ROWS OF 14 lands at 0.4 mm, not 2 x 12) on B.Cu (the sanded photo, bottom_flipped = top view), canvas px.
+# y = the midpoint of the land's two long edges (50 % between land and laminate, median of 18 profiles over the land's
+# trace-free middle part, x 5150-5235 (left row) / 5730-5800 (right row)); x = the land's trace-free end (left row: the
+# inner end; right row: the outer end) minus half the length of the trace-free lands (left 312.1, right 307.4 px); L9 / L10
+# (a trace leaves the inner end) take the left row's median x. Scripts work/S304_half/r12s304h/p3fit.py, p3pitch.py.
+# Nominal (mil, top view): left row x 0 (L1 = the top land), right row x 94.488 (2.4 mm: the measured row spacing is
+# 2.395 / 2.397 mm on B.Cu / B.Mask, i.e. 2.4 mm is an assumption for this fit only), y = k x 0.4 mm (k = 0 .. 13).
+# Re-fit: tools/measure.py S304_half fit S304_half/frame_points.yaml (nominal unit = mil)
+- {name: L1, px: [5091.84, 2167.81], nom: [0.0000, 0.0000]}
+- {name: L2, px: [5092.04, 2295.64], nom: [0.0000, 15.7480]}
+- {name: L3, px: [5092.74, 2424.90], nom: [0.0000, 31.4961]}
+- {name: L4, px: [5094.94, 2553.64], nom: [0.0000, 47.2441]}
+- {name: L5, px: [5093.84, 2681.65], nom: [0.0000, 62.9921]}
+- {name: L6, px: [5091.94, 2811.44], nom: [0.0000, 78.7402]}
+- {name: L7, px: [5096.74, 2939.35], nom: [0.0000, 94.4882]}
+- {name: L8, px: [5096.94, 3067.42], nom: [0.0000, 110.2362]}
+- {name: L9, px: [5094.14, 3195.82], nom: [0.0000, 125.9843]}
+- {name: L10, px: [5094.14, 3324.04], nom: [0.0000, 141.7323]}
+- {name: L11, px: [5092.74, 3452.91], nom: [0.0000, 157.4803]}
+- {name: L12, px: [5094.44, 3582.17], nom: [0.0000, 173.2283]}
+- {name: L13, px: [5094.64, 3710.08], nom: [0.0000, 188.9764]}
+- {name: L14, px: [5094.94, 3838.29], nom: [0.0000, 204.7244]}
+- {name: R1, px: [5862.20, 2169.42], nom: [94.4882, 0.0000]}
+- {name: R2, px: [5865.80, 2296.99], nom: [94.4882, 15.7480]}
+- {name: R3, px: [5863.10, 2423.93], nom: [94.4882, 31.4961]}
+- {name: R4, px: [5858.80, 2553.29], nom: [94.4882, 47.2441]}
+- {name: R5, px: [5865.70, 2682.60], nom: [94.4882, 62.9921]}
+- {name: R6, px: [5865.80, 2811.47], nom: [94.4882, 78.7402]}
+- {name: R7, px: [5866.60, 2936.92], nom: [94.4882, 94.4882]}
+- {name: R8, px: [5866.00, 3065.89], nom: [94.4882, 110.2362]}
+- {name: R9, px: [5867.60, 3195.38], nom: [94.4882, 125.9843]}
+- {name: R10, px: [5865.40, 3323.74], nom: [94.4882, 141.7323]}
+- {name: R11, px: [5858.20, 3452.85], nom: [94.4882, 157.4803]}
+- {name: R12, px: [5864.10, 3581.56], nom: [94.4882, 173.2283]}
+- {name: R13, px: [5862.90, 3711.15], nom: [94.4882, 188.9764]}
+- {name: R14, px: [5862.70, 3838.17], nom: [94.4882, 204.7244]}

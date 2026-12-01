@@ -1,0 +1,115 @@
+# Sensor board S304_half: the extra photos mapped onto the aligned canvas (tools/sensor_inputs.py warp / unmasked). Step 1,
+# agent r12s304h (2026-12-01). Units px: points [sx, sy, cx, cy] = source photo px -> canvas px (the canvas = F.Cu's photo
+# 3_Top_No_Shutter, 6400 x 5888, top view; every aligned photo shares it). Matching scripts: work/S304_half/r12s304h/.
+canvas: F.Cu
+photos:
+  B.Numbers:
+    src: IMG_9526.jpg
+    note: "the user's numbers photo (the sanded component side, phone photo seen from BELOW: the homography mirrors, det < 0). The vias carry the user's green dots, so via centres cannot be matched; the 36 points are patch matches: a 141 x 141 px canvas patch of B.Cu (the sanded photo, Gaussian 1.5 px) centred on a grid point (every 150 canvas px; traces, land corners, pour edges inside it), found in the source warped by a provisional homography (SIFT, then refined) by normalised cross-correlation (peak >= 0.93, 2-D curvature >= 0.03, no green dot in the patch), sub-px peak, mapped back to source px; outliers by a smooth cubic field of the offsets (0 of 120 rejected); the best match per 800 x 800 canvas-px cell (gridmatch.py, selectpts.py). The point is the patch centre: canvas px = the grid point."
+    points:
+      - [2682.33, 2349.39, 2750.00, 750.00]   # patch ncc 0.933, residual 6.0 px
+      - [2531.28, 2206.54, 3050.00, 1050.00]   # patch ncc 0.961, residual 1.2 px
+      - [2524.48, 1988.45, 3500.00, 1050.00]   # patch ncc 0.976, residual 2.5 px
+      - [2442.77, 1335.06, 4850.00, 1200.00]   # patch ncc 0.932, residual 13.1 px
+      - [2405.30, 2941.59, 1550.00, 1350.00]   # patch ncc 0.949, residual 3.8 px
+      - [2322.88, 2647.44, 2150.00, 1500.00]   # patch ncc 0.976, residual 4.2 px
+      - [2110.21, 2870.45, 1700.00, 1950.00]   # patch ncc 0.979, residual 7.8 px
+      - [2089.85, 2142.00, 3200.00, 1950.00]   # patch ncc 0.964, residual 10.1 px
+      - [2076.70, 1347.40, 4850.00, 1950.00]   # patch ncc 0.974, residual 5.5 px
+      - [2019.94, 2214.48, 3050.00, 2100.00]   # patch ncc 0.951, residual 8.6 px
+      - [1935.11, 1569.02, 4400.00, 2250.00]   # patch ncc 0.983, residual 12.0 px
+      - [1854.36, 986.97, 5600.00, 2400.00]   # patch ncc 0.974, residual 5.5 px
+      - [1821.87, 3022.57, 1400.00, 2550.00]   # patch ncc 0.942, residual 10.7 px
+      - [1791.81, 1572.06, 4400.00, 2550.00]   # patch ncc 0.983, residual 11.8 px
+      - [1782.46, 1061.05, 5450.00, 2550.00]   # patch ncc 0.974, residual 4.0 px
+      - [1653.71, 1862.49, 3800.00, 2850.00]   # patch ncc 0.982, residual 7.1 px
+      - [1612.29, 3482.48, 500.00, 3000.00]   # patch ncc 0.964, residual 11.3 px
+      - [1589.14, 2295.77, 2900.00, 3000.00]   # patch ncc 0.954, residual 4.0 px
+      - [1446.36, 2299.06, 2900.00, 3300.00]   # patch ncc 0.957, residual 4.8 px
+      - [1278.46, 1071.50, 5450.00, 3600.00]   # patch ncc 0.960, residual 2.7 px
+      - [1276.80, 998.37, 5600.00, 3600.00]   # patch ncc 0.950, residual 4.9 px
+      - [1241.48, 3413.66, 650.00, 3750.00]   # patch ncc 0.950, residual 7.2 px
+      - [1224.75, 1942.45, 3650.00, 3750.00]   # patch ncc 0.981, residual 9.3 px
+      - [1217.64, 1581.96, 4400.00, 3750.00]   # patch ncc 0.985, residual 10.5 px
+      - [1166.81, 3186.36, 1100.00, 3900.00]   # patch ncc 0.948, residual 6.4 px
+      - [1085.21, 2306.15, 2900.00, 4050.00]   # patch ncc 0.965, residual 9.2 px
+      - [1079.28, 1872.74, 3800.00, 4050.00]   # patch ncc 0.981, residual 10.6 px
+      - [1070.18, 1438.60, 4700.00, 4050.00]   # patch ncc 0.989, residual 7.1 px
+      - [1063.84, 1146.84, 5300.00, 4050.00]   # patch ncc 0.958, residual 1.8 px
+      - [987.31, 999.39, 5600.00, 4200.00]   # patch ncc 0.952, residual 13.4 px
+      - [797.68, 3123.48, 1250.00, 4650.00]   # patch ncc 0.967, residual 4.1 px
+      - [797.38, 2603.51, 2300.00, 4650.00]   # patch ncc 0.965, residual 10.4 px
+      - [722.06, 3202.04, 1100.00, 4800.00]   # patch ncc 0.941, residual 12.4 px
+      - [574.13, 2609.83, 2300.00, 5100.00]   # patch ncc 0.974, residual 2.8 px
+      - [574.40, 2535.46, 2450.00, 5100.00]   # patch ncc 0.973, residual 4.7 px
+      - [566.79, 1806.73, 3950.00, 5100.00]   # patch ncc 0.966, residual 1.7 px
+  XRay:
+    src: x_b6b336b39d9242e0b9a7a89cc92b926c.png
+    note: "the sharpest of the three X-rays (Laplacian variance 10177 vs 7365 / 7866 for c263db42 / ded846a6 on the board), the whole board, square to its axes (the other two are turned ~15 / ~20 deg and add nothing it does not show). Seen from the SENSOR side (no mirror: det > 0), turned 90 deg. Points: the via barrels (the saturated bright blob of each via, ~10 X-ray px, mean shift on pixels > 200 within r 8 px, start = the via predicted by a similarity from the four large holes) paired with the via-hole centres on B.Cu (measure.py holes, d 3.5-6.5; final frame -> canvas px); 58 of 59 vias kept (one rejected: shift > 6 px). The barrels are single ovals with no measurable face-to-face offset (dark-halo centroid 1.4 X-ray px from the barrel centre, no common direction): the two faces sit at one scale within ~1 mil. Scale ~1.28 X-ray px per mil (20 um per px)."
+    points:
+      - [900.98, 906.31, 3391.16, 708.15]   # via (385.23, 34.91), residual 5.2 px
+      - [892.81, 1040.23, 4245.67, 758.97]   # via (489.96, 41.23), residual 4.8 px
+      - [800.69, 1214.30, 5370.79, 1354.88]   # via (627.80, 114.39), residual 11.7 px
+      - [776.01, 1284.92, 5812.23, 1513.10]   # via (681.89, 133.83), residual 2.8 px
+      - [729.93, 773.50, 2537.15, 1788.62]   # via (280.44, 167.25), residual 3.4 px
+      - [691.64, 1173.49, 5093.42, 2043.96]   # via (593.73, 198.82), residual 4.4 px
+      - [693.28, 1294.12, 5863.77, 2042.64]   # via (688.15, 198.74), residual 2.7 px
+      - [674.48, 727.24, 2243.09, 2141.17]   # via (244.36, 210.43), residual 1.8 px
+      - [624.07, 659.91, 1803.61, 2458.44]   # via (190.46, 249.27), residual 7.4 px
+      - [600.43, 695.96, 2033.16, 2605.26]   # via (218.58, 267.29), residual 8.4 px
+      - [599.46, 1113.34, 4703.95, 2631.81]   # via (545.93, 270.83), residual 3.7 px
+      - [592.96, 1259.45, 5638.00, 2679.46]   # via (660.41, 276.77), residual 4.0 px
+      - [580.47, 671.52, 1879.16, 2736.26]   # via (199.69, 283.33), residual 4.1 px
+      - [573.97, 470.63, 601.53, 2768.95]   # via (43.09, 287.20), residual 0.8 px
+      - [572.05, 1101.20, 4627.16, 2806.64]   # via (536.50, 292.25), residual 1.9 px
+      - [573.03, 1237.80, 5500.55, 2804.82]   # via (643.55, 292.12), residual 3.2 px
+      - [548.06, 672.21, 1882.11, 2943.33]   # via (200.03, 308.71), residual 4.3 px
+      - [553.45, 1258.29, 5628.51, 2934.26]   # via (659.22, 308.00), residual 4.9 px
+      - [543.02, 1093.16, 4575.35, 2990.34]   # via (530.13, 314.76), residual 2.4 px
+      - [515.03, 528.47, 965.73, 3144.18]   # via (87.69, 333.23), residual 3.4 px
+      - [516.26, 626.11, 1606.11, 3143.37]   # via (166.18, 333.20), residual 15.5 px
+      - [514.87, 716.80, 2164.51, 3155.53]   # via (234.62, 334.75), residual 5.3 px
+      - [504.66, 1092.26, 4566.92, 3239.10]   # via (529.07, 345.25), residual 3.1 px
+      - [492.56, 1207.24, 5313.84, 3320.37]   # via (620.61, 355.29), residual 9.2 px
+      - [473.30, 471.82, 605.43, 3410.55]   # via (43.50, 365.84), residual 1.8 px
+      - [423.42, 627.17, 1608.75, 3732.03]   # via (166.44, 405.35), residual 15.8 px
+      - [414.50, 680.92, 1932.46, 3797.26]   # via (206.11, 413.38), residual 4.6 px
+      - [401.66, 709.69, 2116.10, 3876.32]   # via (228.61, 423.09), residual 3.9 px
+      - [402.20, 739.33, 2309.87, 3876.80]   # via (252.36, 423.17), residual 1.2 px
+      - [392.88, 1174.29, 5092.89, 3955.72]   # via (593.46, 433.14), residual 2.5 px
+      - [393.83, 1295.56, 5864.80, 3968.91]   # via (688.07, 434.84), residual 15.4 px
+      - [352.12, 473.42, 615.09, 4190.11]   # via (44.60, 461.39), residual 9.3 px
+      - [332.46, 530.04, 968.38, 4310.22]   # via (87.89, 476.15), residual 1.6 px
+      - [333.20, 627.78, 1610.39, 4311.13]   # via (166.58, 476.33), residual 17.0 px
+      - [313.54, 1048.43, 4285.60, 4452.39]   # via (494.46, 493.93), residual 4.5 px
+      - [310.15, 765.84, 2471.85, 4464.25]   # via (272.15, 495.19), residual 3.0 px
+      - [310.35, 805.95, 2727.54, 4464.76]   # via (303.49, 495.28), residual 3.8 px
+      - [310.90, 845.43, 2986.25, 4464.29]   # via (335.20, 495.25), residual 2.6 px
+      - [265.64, 685.37, 1962.01, 4742.99]   # via (209.63, 529.30), residual 4.2 px
+      - [260.83, 945.45, 3611.98, 4780.47]   # via (411.86, 534.07), residual 12.2 px
+      - [254.08, 805.61, 2729.16, 4822.93]   # via (303.65, 539.18), residual 2.8 px
+      - [254.56, 845.55, 2986.49, 4822.54]   # via (335.19, 539.16), residual 4.2 px
+      - [192.51, 647.04, 1698.48, 5214.47]   # via (177.28, 587.06), residual 12.5 px
+      - [181.42, 1034.45, 4195.61, 5294.53]   # via (483.34, 597.14), residual 8.6 px
+      - [885.84, 1283.30, 5804.28, 813.57]   # via (680.99, 48.09), residual 2.2 px
+      - [902.35, 1234.10, 5492.12, 713.49]   # via (642.74, 35.79), residual 6.3 px
+      - [875.95, 1143.79, 4913.89, 874.40]   # via (571.85, 55.45), residual 3.5 px
+      - [662.75, 1131.14, 4822.71, 2229.97]   # via (560.53, 221.59), residual 0.7 px
+      - [643.80, 1110.12, 4690.16, 2350.10]   # via (544.27, 236.30), residual 2.1 px
+      - [552.15, 1135.58, 4848.70, 2935.76]   # via (563.64, 308.10), residual 0.7 px
+      - [523.73, 1119.33, 4742.47, 3117.88]   # via (550.60, 330.41), residual 1.3 px
+      - [479.00, 1107.40, 4662.11, 3400.73]   # via (540.72, 365.07), residual 3.4 px
+      - [471.93, 1136.70, 4849.15, 3448.86]   # via (563.64, 370.99), residual 3.6 px
+      - [431.39, 1132.19, 4819.84, 3708.17]   # via (560.02, 402.77), residual 3.0 px
+      - [357.47, 1018.24, 4100.24, 4170.02]   # via (471.77, 459.30), residual 10.1 px
+      - [313.59, 916.74, 3432.68, 4444.73]   # via (389.92, 492.90), residual 8.7 px
+      - [193.75, 580.88, 1281.40, 5211.82]   # via (126.16, 586.69), residual 13.6 px
+      - [365.42, 900.71, 3341.92, 4120.99]   # via (378.83, 453.21), residual 4.1 px
+# The pipeline's unmasked stacks (the board with the background around it; the aligned photos end in the pipeline's
+# convex cut, which runs inside the board at the rounded corners): the board edge evidence for step 2.
+unmasked:
+  Fns: 3_Top_No_Shutter
+  Fs: 2_Top
+  Bm: 4_Bottom_No_Components
+  Bp: 1_Bottom
+  Bs: 5_Bottom_No_Components_Sanded

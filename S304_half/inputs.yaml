@@ -1,0 +1,39 @@
+# Board S304_half inputs (read-only photos). Not design decisions.
+# Sensor board PCB1887 REV3 ("QVGA"; SENSORS.md). The photo pipeline's aligned set `..\aligned_sensors\S304_half\`
+# (2026-12-01): every layer registered to the sensor side's no-shutter photo (3_Top_No_Shutter, the canvas, 6400 x 5888
+# px); the component-side photos are used from `bottom_flipped\` (top view). Layers per board: `boards.json` there.
+# Paths are relative to this folder. Two copper layers are photographed (the outer ones); there are no inner-layer
+# photos (SENSORS.md: inner layers are drawn as supposed copper in G2 / G3).
+layers:
+  # sensor side: no sanded photo; the mask is thin and the copper shows through it (and silver in the openings)
+  F.Cu:    {file: "../../aligned_sensors/S304_half/top/S304_half_3_Top_No_Shutter_top.jpg", copper: light (seen through the thin mask; no sanded sensor-side photo), registration: canvas}
+  F.Mask:  {file: "../../aligned_sensors/S304_half/top/S304_half_3_Top_No_Shutter_top.jpg", copper: mask + silk photo (sensor die on, shutter removed), registration: canvas}
+  F.Mask@Shutter: {file: "../../aligned_sensors/S304_half/top/S304_half_2_Top_top.jpg", copper: mask + silk photo (the coil shutter on), registration: canvas}
+  # component side
+  B.Cu:    {file: "../../aligned_sensors/S304_half/bottom_flipped/S304_half_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light (mask ground off), registration: canvas}
+  B.Mask:  {file: "../../aligned_sensors/S304_half/bottom_flipped/S304_half_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas}
+  B.Mask@Parts: {file: "../../aligned_sensors/S304_half/bottom_flipped/S304_half_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas}
+  # the user's photos and the X-ray, warped onto the canvas by tools/sensor_inputs.py from S304_half/registration.yaml
+  # (step 1; 36 / 58 matched points): the numbers photo (IMG_9526, the component side sanded, green numbered dots; a phone photo seen from below,
+  # the map mirrors) and the X-ray x_b6b336b39d9242e0b9a7a89cc92b926c (the sharpest of the three, square to the axes).
+  # The values photo (IMG_9519, red labels) stays unmapped: read by eye from work/S304_half/inputs/src/IMG_9519.jpg.
+  B.Numbers: {file: "../work/S304_half/inputs/B.Numbers.jpg", copper: light (the user's numbers photo, warped), registration: canvas}
+  XRay:    {file: "../work/S304_half/inputs/XRay.jpg", copper: dark (X-ray, every layer at once, warped), registration: canvas}
+  # the pipeline's UNMASKED stacks (the board with the background around it; the aligned photos above end in the
+  # pipeline's convex cut, which runs inside the board at the rounded corners) mapped onto the same layer's aligned photo
+  # by tools/sensor_inputs.py unmasked (registration.yaml `unmasked:`; grid residual rms 0.03-0.17 px): the board-edge
+  # evidence (step 2).
+  F.Mask@Unmasked: {file: "../work/S304_half/inputs/unmasked_Fns.jpg", copper: "mask + silk photo, 3_Top_No_Shutter unmasked", registration: canvas}
+  F.Mask@ShutterUnmasked: {file: "../work/S304_half/inputs/unmasked_Fs.jpg", copper: "mask + silk photo, 2_Top (shutter on) unmasked", registration: canvas}
+  B.Cu@Unmasked: {file: "../work/S304_half/inputs/unmasked_Bs.jpg", copper: "light, 5_Bottom_No_Components_Sanded unmasked", registration: canvas}
+  B.Mask@Unmasked: {file: "../work/S304_half/inputs/unmasked_Bm.jpg", copper: "mask + silk photo, 4_Bottom_No_Components unmasked", registration: canvas}
+  B.Mask@PartsUnmasked: {file: "../work/S304_half/inputs/unmasked_Bp.jpg", copper: "mask + silk photo, 1_Bottom (parts on) unmasked", registration: canvas}
+# Photo layer used for each KiCad layer when nothing else is said.
+kicad_layer_photo:
+  F.Cu: F.Cu
+  B.Cu: B.Cu
+  F.Mask: F.Mask
+  F.SilkS: F.Mask
+  B.Mask: B.Mask
+  B.SilkS: B.Mask
+  Edge.Cuts: B.Mask@PartsUnmasked
