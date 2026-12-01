@@ -149,6 +149,16 @@ recommendations stand (1a, 3a).
   radius per board, holes as measured; the numbers photo's lens distortion (25-40 um mean) is fine for reading
   numbers (no tool change).
 
+### Stop S1a: the user's answers (2026-12-02, `out/review_sensors/s1a_choices.html`)
+
+1. **a** -- the outline rule for all five: **one clean rounded rectangle, each side at its outermost intact (routed)
+   level**; inward steps count as filing / breakout, tab remnants are left out; **one corner radius** (~78 mil on
+   S304_full) fitted to the visible corners (a corner may sit up to ~2 mil outside a filed corner). Only S304_full
+   changes (its stepped edges); the other four drafts already follow it.
+2. **a** -- the burnt top-left plated holes on the two half boards (S304_half H1 59.1 / 64.0, S206_half H1 63.4 /
+   64.1): **as measured** (the copper at the hole edge is the pad; the ~106 mil gold ring is the shutter post's eyelet
+   flange). The faithful set keeps them as a documented DRC exception (step 8); the fab sets widen the ring.
+
 ### Settled at the start (method page, no objection)
 
 - Folder names as the user's folders. Inputs and the user's folders read-only.
