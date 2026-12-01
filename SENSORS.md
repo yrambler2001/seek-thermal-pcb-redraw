@@ -124,6 +124,22 @@ J3 (and the user's "(51)" vs A / D's "(2.0)") goes to the user if the photos con
 Answered by the pairs above; questions 1 (the nine stops) and 3 (how G1 runs) not changed by the user: the
 recommendations stand (1a, 3a).
 
+### G1 wave 1: the orchestrator's rules from the first drafts (2026-12-01)
+
+- **Scale per axis.** The aligned photos are stretched differently in x and y (S304_full_27 -0.36 %, S206_full
+  +0.33 %; the scan's canvas_x / canvas_y show the same per board). Rule for all five: `px_per_mm` = P3's 0.4 mm
+  pitch (along its rows); the other axis from designed pitches (0.5 mm arrays, the die's bond fingers) as a linear
+  registration field `canvas` (frame.yaml `layers:`, centred on the origin), borrowed by every photo layer
+  (`registration: canvas`). The existing per-layer field mechanism (B's step 4a), no tool change.
+- **P3 has 2 x 14 = 28 lands** on the first two boards, not the 24 of the user's DF40C-24 reference (and of A / D's
+  J3): step 3 identifies the part (the DF40 catalog) and the user gets the question with crops.
+- **Edges on the unmasked stacks**: the aligned photos end in the pipeline's convex cut, inside the board at rounded
+  corners; `tools/sensor_inputs.py unmasked` maps the pipeline's unmasked stacks (`out_sensors/work/*_straight.jpg`)
+  onto the canvas (agent r12s206f's method).
+- Settled from the drafts (the user's outline rules): straight edges through tab remnants / filing steps, one corner
+  radius per board, holes as measured; the numbers photo's lens distortion (25-40 um mean) is fine for reading
+  numbers (no tool change).
+
 ### Settled at the start (method page, no objection)
 
 - Folder names as the user's folders. Inputs and the user's folders read-only.
