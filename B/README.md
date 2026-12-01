@@ -870,6 +870,49 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
   variant arrives); fab origin at the outline's bounding-box bottom-left (0, 472.39); "PN 297, Rev 2" in the drawing's
   title block; never the photo layers; silk clipped at the mask openings; drill files in mm, plated / unplated separate.
 
+### Step 9 results (2026-12-01, checkpoint C7)
+
+- **Outline** (`ol9b`, `B/reviews/step9_outline_arcs_ol9b.md`): both left arcs kept (TL R 158.9, BL R 125.05). One edge
+  rule on all 11 photos (the first fall of green-minus-blue below 17 with background beyond, against each photo's own
+  straight edges): the top-left reads ~2 inside only next to its lower tangent on F.Cu, and B.Cu cannot see that arc
+  (its black cut lies on the board); a larger radius would cut 1.0-1.8 into material B.Cu shows in the upper half. The
+  bottom-left leans 0.5-0.8 inward on F.Cu and B.Cu, within the straight edges' reading spread. No change, so no
+  question (the user's 1a).
+- **Probe** (`p9b`, `step9_probe_p9b.md`): the probe variant files (C's limits read 2026-11-30, C's answers applied);
+  JLCPCB = PCBWay: 19 DRC items (1 clearance VCW005, 3 hole clearance, 14 connection width, 1 silk clipped by mask),
+  pour lost at the 4-mil minimum -8,298 mil^2; every kind mapped to C's answers; 5 new kinds to the user
+  (`out/review_B/step9_fab_choices.html`, all as recommended: "Step 9 method"); the faithful spec sheet's numbers.
+- **Variants** (drafters in parallel on their own part files, private variant builds):
+  - `v9tb` tracks / vias (`step9_variants_tracks_v9tb.md`): VCW005's In2 pad 18.24 (gap 4.03; `clear_VCW005_In2` left
+    out of the fab sets); VW031 / VW021 / VW014's In1 pads JLCPCB d 18.45 / 18.67 / 18.92 (7.905-7.908 from the NPTH),
+    PCBWay 18.19 / 18.42 / 18.66 (8.033-8.035); no track nudged (none needed).
+  - `v9zb` pours / planes (`step9_variants_zones_v9zb.md`): necks restored at 4 mil by easing the pinching neighbour
+    (F.Cu 9 pieces + 2 fingers + the vanished necks, B.Cu 5, In1 VW011's piece, PCBWay also In1's left end and In4's
+    third island); JLCPCB's In1 / In4 cut-outs 0.3 mm from the 7 plated holes (~6,780 mil^2 of plane); connection width
+    14 -> 0 (In1's VE012 / VE013 loops a documented rule, ZFW01 / ZFE01 / ZFE03 widened, ZBE04's spoke / teardrop
+    corners a zone-wide documented rule: each piece also joined by its via / land / track; KiCad scopes the width rule
+    by zone only); fill vs faithful JLCPCB -5,536 / PCBWay +1,647 mil^2; not restorable: ZBW01's 81 mil^2 at H13, JLCPCB's
+    In1 left end 295 / In4 island 164 (EXB03), the two horns (the user's q4a), tapers / crumbs.
+  - `v9mb` mask / silk (`step9_variants_mask_v9mb.md`): webs >= 4.0 (J7.1 | H2.1, H12 | GMT05); JLCPCB 24 land
+    openings >= 0.09 mm from other-net copper (19 U2 balls, 5 0402 lands); re-measured with the final part files: no
+    change; the user's q3a: `tools/variants.py` `silk_min_line` strokes a filled silk shape only where it is thinner than
+    0.15 mm, and variant `graphics` entries may name a footprint graphic (J6's pin-1 bar grown away from its opening,
+    U1 / U4's L marks +0.4 per side; board C unchanged).
+- **TH1's top mask opening** (orchestrator, found by gerbcheck): KiCad 10 plots a custom-padstack pad's mask opening at
+  the bare pad size (the top README's note from A's H1): the F.Mask Gerber flashed TH1's oval at 62.0 x 53.6 (no
+  margin; 481 mil^2 less than the design). The decided opening (the footprint's mask 2.5: 67.0 x 58.6) is now drawn
+  as `GMT08` (`graphics/mask_top.yaml`); the bottom already had `GMB10` (step 7).
+- **Builds** (2026-12-01): faithful readback 0, **DRC 0 / 0** (5 excluded); JLCPCB readback 0, **DRC 0 / 0** (6 excluded:
+  + In4's third island, not rejoinable at the 0.3 mm plated-hole distance); PCBWay readback 0, **DRC 0 / 0** (5
+  excluded). `fab.py B`: **12 zips** (3 sets x 4 finishes, 21 files each), assembly 55 placements / 32 BOM lines (JLCPCB's
+  CPL / BOM in its set), STEP 5.8 MB per set (`out/B/fab/<set>/`). **gerbcheck** (gerbonara) per set: every copper
+  layer, both masks / silks and the outline equal their design (0.0 mil^2 after edge slivers < 0.75), 153 / 153 drill
+  hits (largest offset 0.026), no paste on the 46 bare lands (U3's 18 fingers, FID1-FID6, J1, J3-J5 / J7 / J9, TP*).
+  Review pages `out/review_B/`, `out/review_B-jlcpcb/`, `out/review_B-pcbway/` (comments kept per page).
+- **U3's 3D model**: the STEP files use the user's P0.233 model as placed in step 8 (the user's "b (later)"); when the
+  user's B variant arrives it is placed as on C and only the STEP files are exported again (`fab.py B` without
+  `--no-step`).
+
 ## Status
 
 | Step | State |
@@ -882,7 +925,7 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
 | 7. Silkscreen and mask | **done** (2026-12-01, **checkpoint C5**): method ("Step 7 method", the user's 1a-3a, **4b designators added**, 5a-7a), 7a registration / surveys / classes / step-8 research ("Step 7a results"), 7b three drafters, 7c reviews (mask 21 + 25 ok, silk 87 ok / 5 doubtful), fixer f7s, re-review rr7u ("Step 7b / 7c results"); the user's review comments 1-19 on the copper fixed (fu1-fu4, re-reviews rru / rr7u ok)
 | 8. DRC to zero, the user's review | **DRC at zero (2026-12-01, checkpoint C6)**: method ("Step 8 method", the user's 1a-10a), 8a rules / exceptions / exclusions ("Step 8a results"), 8b drafters la8b (inner via pads) / m3b (3D models), 8c reviews r8l (18 ok) / r8m (18 ok, 1 doubtful: U3's model, a question for the user) ("Step 8b / 8c results"); **the user's review open** ("Your review in KiCad")
-| 9. Gerbers and drill files | **started** (2026-12-01): method ("Step 9 method", the user's 1a-5a); stack-up / colours / finish in board.yaml; outline reader ol9b: both left arcs kept (`B/reviews/step9_outline_arcs_ol9b.md`); probe p9b (`step9_probe_p9b.md`): JLCPCB = PCBWay, 19 DRC items, C's kinds applied by the drafters v9zb (pours) / v9mb (mask), 5 new kinds to the user (`out/review_B/step9_fab_choices.html`); `fab.yaml` written |
+| 9. Gerbers and drill files | **done** (2026-12-01, checkpoint C7): method / results ("Step 9 method" / "Step 9 results"); stack-up 1.6 mm, green / white, ENIG; left arcs kept (ol9b); probe p9b, the user's 1a-5a and q1a-q5a; variants v9tb / v9zb / v9mb; TH1's top opening GMT08; faithful / JLCPCB / PCBWay DRC 0 / 0, 12 zips, gerbcheck equal on every layer |
 
 ## Compaction checkpoints (board B; the user's rule from the top README)
 
@@ -899,16 +942,14 @@ compaction (or continue without). Never with results held only in context (revie
 | C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a reached 2026-12-01**, **C4b reached 2026-12-01**; **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
 | C5 | Step 7 done: silkscreen and mask -- **reached 2026-12-01** |
 | C6 | Step 8: DRC at zero, before the user's review -- **reached 2026-12-01** |
-| C7 | Step 9 done: fab files (before the schematic) |
+| C7 | Step 9 done: fab files (before the schematic) -- **reached 2026-12-01** |
 
 Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C6): board B steps 1-7 done, step 8 at DRC 0 / 0** ("Step 8 method", "Step 8a
-results", "Step 8b / 8c results"). Open: **the user's review** ("Your review in KiCad (step 8, board B)", the review page
-`out/review_B/index.html`; the user said "continue": no comments) and **the U3 model** (the user: b, later: a B
-variant from the user's generator, 18 wires at 0.2292 mm, stitches 0.556 mm out; the current model until then).
-**Step 9 method page** `out/review_B/step9_choices.html` (crops `work/B/views/s9/`): waiting for the user's answers. Then step 9 (fab outputs: the two left arcs re-read (the user's
-4a), the fab notes: board-end strip, fab marks, necks, TFC016, one-spoke lands, NPTH near the edge, U4's label at the
-edge, U3's fingers wire-bondable / no paste), C7, the schematic.
+**Resume here (2026-12-01, checkpoint C7): board B done through step 9** (sections "Step 9 method" / "Step 9
+results"; fab files `out/B/fab/<set>/`, review pages `out/review_B/`, `out/review_B-jlcpcb/`, `out/review_B-pcbway/`;
+`out/B` / `out/B-jlcpcb` / `out/B-pcbway` current, KiCad closed). Open: the user's look at the fab sets' review pages;
+**U3's model**: the user makes a B variant later (then place it as on C and re-export the STEP files only). Next: **the
+schematic** (PCB -> schematic for the boards, its method discussed with the user first).

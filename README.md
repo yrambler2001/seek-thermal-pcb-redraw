@@ -282,7 +282,8 @@ step 7 every text was square). A footprint field's `SetTextAngleDegrees` is the 
 The readback's mask opening of a land is KiCad's own shape grown by the expansion (rounded corners on a
 rectangle); step 9 checked it against the plotted Gerbers: equal, except that **KiCad 10 plots a custom-padstack
 pad's mask opening at the bare pad size** (no footprint, board or pad margin; tested on a one-pad board), so H1's
-decided openings are drawn as mask shapes in its footprint.
+decided openings are drawn as mask shapes in its footprint (board B: TH1's top opening, a per-face oval padstack, as
+the board graphic GMT08; step 9's gerbcheck found it).
 
 ## Inputs
 
@@ -1083,7 +1084,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-7 done; step 8 at DRC 0 / 0, checkpoint C6 2026-12-01: rules 0.1 mm / edge 16.3, the original's quirks as documented exclusions, 3D models incl. the user's sensor and shutter; next: the user's review, then step 9).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal; next: the schematic).
 
 | Step | State |
 |---|---|
