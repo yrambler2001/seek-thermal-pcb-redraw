@@ -18,15 +18,16 @@ note: >-
   For information: the sensor die's 23 wire-bond fingers on F.Cu (the sensor side) sit at 76.979 +- 0.039 px (20 clean
   fingers, rms 1.05) = 0.2397 mm = 9.435 mil at this scale (C's 0.24 mm would mean 320.74 px/mm, -0.15 %); they run
   along y, as P3 does. The 0.5 mm 4-land columns (x 437 / 481 and 309 / 354, measure.py pads on B.Cu: 6 columns, 19.52 -
-  19.71 mil per land -> 318.6 - 321.6 px/mm, mean 320.4) also run along y. X / Y (the orchestrator's rule, 2026-12-01):
-  NO designed pitch along x was found on this board. Candidates: the 8-lead flash (gull-wing SOP, 4 leads per side along
-  x; lands 258.85 / 259.57 px on B.Cu, 259.88 on B.Mask, xpitch.py): at 0.8 mm that would be 323.6 - 324.8 px/mm
-  (+0.8 .. +1.1 % against y), far from the scan's +0.10 %: the package is not identified (step 3), so 0.8 mm is not taken
-  as designed; P3's row spacing 770.6 / 769.5 px matches neither Hirose pattern (DF40C(2.0) DS 3.08 mm, DF40C DP 2.71 mm
-  between the land rows: the designer's own); if it were 2.4 mm: 321.08 / 320.63 px/mm (-0.04 / -0.18 %). The scan's
-  canvas x / y 321.22 / 320.91 (+0.10 %, its two pages differ 0.09 %). The x scale is therefore not shown to differ from
-  y beyond its uncertainty: one uniform scale; the `canvas` field below is in place with a zero x term, so that a later
-  x reading needs one number (every photo layer borrows it, inputs.yaml `registration: canvas`).
+  19.71 mil per land -> 318.6 - 321.6 px/mm, mean 320.4) also run along y. X / Y (the orchestrator's rule, 2026-12-01; fixed after review rv12s304h,
+  2026-12-02): the designed pitch along x is the SPI flash's land row (MX25, 8-USON 4 x 3 mm, 4 lands at 0.8 mm, y 452-482;
+  a second row at y 584-600): xpitch2.py (profiles every 1 mil of y, 3 parallel samples, per-land mid-level edges)
+  on B.Mask: centres 322.78, left edges 322.38 (sd 0.06 mil per row), centres of the 3 clean lands 321.52 px/mm; B.Cu:
+  322.17 (3 clean lands), left edges 323.67, centres 323.43; B.Cu second row 322.13 / 322.36 (land 4 carries a trace on
+  its right side: its right edge not used) -> s_x = 322.37 px/mm (median of the 8 readings, spread 321.52-323.67; the
+  reviewer's B.Mask fit 257.80 px = 322.25), +0.36 % over y (the scan's x / y says +0.10 %, the same sense). This rests on
+  the flash being a 0.8 mm-pitch 8-USON (step 3 confirms; if not, the scan's +0.10 %, dx[1] = 0.97). It goes in as the
+  `canvas` field below (dx u-coefficient 3.611). Earlier candidates, for the record: P3's row spacing 770.6 / 769.5 px
+  (no Hirose pattern fits; 2.4 mm would give 321.08 / 320.63 px/mm).
   ROTATION -0.05 deg = the mean of P3 (rows: right row vs left row y offset -0.13 / -0.41 px over 770 px = -0.01 / -0.03
   deg; columns: the trace-free land ends drift -0.08 / -0.05 deg (left row) and +0.02 / 0.00 deg (right row)) and the four
   long edges in the canvas (left -0.13, right 0.00, top -0.06 / -0.10, bottom -0.02 deg; read on the photos' intact
@@ -35,8 +36,14 @@ note: >-
   ORIGIN (step 2, r12s304h): the outline's bounding-box top-left (A / B / C / D convention). The step-1 provisional origin
   was P3's land L1 (the top land of the left row, B.Cu, px (5094.10, 2167.81)); the outline's bounding box runs x -593.77
   .. 133.58, y -213.92 .. 429.76 in that frame, so every provisional coordinate + (593.77, 213.92) = final; L1 now at
-  (593.77, 213.92). F.Cu (the canvas, 3_Top_No_Shutter) is the reference photo for any later per-layer fields.
+  (593.77, 213.92). With the x field (2026-12-02) a final x read before it becomes x / 1.003611 (y unchanged); the origin
+  px does not move (the field is 0 at the origin). F.Cu (the canvas, 3_Top_No_Shutter) is the reference photo for any later per-layer fields.
 # The canvas's x / y anisotropy (the orchestrator's rule, 2026-12-01): a linear field every photo layer borrows (inputs.yaml
 # `registration: canvas`); d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2, u = x / 1000, v = y / 1000 (centre = the origin).
 layers:
-  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 0, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x term 0 (r12s304h, 2026-12-01): no designed pitch along x on S304_half; the x evidence (the scan +0.10 % +- 0.09 %, P3's row spacing if 2.4 mm -0.04 / -0.18 %; the flash's lead lands +0.8 .. +1.1 % if 0.8 mm, package unknown) does not show an x / y difference beyond its uncertainty. A later x reading sets dx[1] = (s_x / 321.21 - 1) x 1000."}
+  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 3.6113, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x scale of the aligned photos (r12s304h after review rv12s304h, 2026-12-02): s_x 322.37 px/mm from the SPI flash's 8-USON land row at 0.8 mm (8 readings on B.Mask / B.Cu, two rows, spread 321.52-323.67; reviewer 322.25) vs px_per_mm 321.21 (P3's 0.4 mm along y): c1 = (322.37 / 321.21 - 1) x 1000 = 3.611; rests on the flash being a 0.8 mm 8-USON (step 3), else the scan's +0.10 % (c1 0.97). Every photo layer borrows it (canvas_B for the component-side artwork photos)."}
+  # the faces' artwork offset (the orchestrator's rule for the five boards, 2026-12-02): the component-side copper / mask
+  # artwork sits (+0.68, +0.63) mil from the sensor-side artwork; the design = the sensor-side (F) artwork frame. canvas_B
+  # = canvas + that constant; borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers (the *@Unmasked edge layers and the X-ray
+  # stay on canvas: the board edge and the drills are one physical object for both faces).
+  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.68, 3.6113, 0, 0, 0, 0], dy: [0.63, 0, 0, 0, 0, 0], note: "B ring / pad centre minus F ring / pad centre, measured in the canvas frame: TH1 (+0.94, +0.62), TH2 (+0.56, +0.28) (ringfit.py, rms 0.27-0.31), 6 free via rings (faceoff.py, both faces rms <= 0.45): (+0.97, +1.28), (-0.20, +0.51), (+0.90, +1.47), (+0.50, +0.58), (+0.59, +0.63), (+0.76, +0.88) -> median of the 8 (+0.68, +0.63), sd 0.37 / 0.37 (the F via rings read through the tented mask, d 11-14.6 vs B 15.5-15.9: noisier); a linear term is not clearly needed (8 points, the linear fit leaves sd 0.36). The drilled holes agree between the faces within 0.2 (TH1 (+0.16, -0.22), TH2 (-0.01, -0.07), vias median (-0.19, +0.03)): the offset is the fab's layer registration. Reviewer rv12s304h: (+0.5..0.8, +0.25..0.8) at TH1 / TH2."}

@@ -1,0 +1,15 @@
+name: MH_PTH_59.1_64.0
+type: tht
+description: "plated mounting hole, finished hole 59.1 mil (1.50 mm); round pad d 64.0 (a narrow ring) on F.Cu and B.Cu; no net (H1, a post of the shutter)"
+note: >-
+  Step 2, drafter r12s304h (2026-12-01), fixed after review rv12s304h (2026-12-02; replaces MH_PTH_57.6_66.6). H1 is
+  DAMAGED on both faces (burnt / chipped: the shutter post's removal): on the sensor side the rim is torn (F.Cu hole fit
+  d 50.1, rms 4.3: not usable); on the component side the copper round the ring is torn off in lobes and the mask is gone.
+  Read from the clean B.Cu ring (ringfit.py started at the hole centre): hole (the ring's inner edge = the plated wall)
+  d 58.97 (rms 0.57, 83 rays); reviewer B.Cu 59.06 / 59.19, B.Mask 59.11 / 59.17 (rms ~0.5) -> 59.1 (1.50 mm); ring
+  outer edge d 64.51 (rms 0.34, 78 rays), reviewer 63.6 (rms 0.30) -> pad 64.0 (B.Mask 65.2-66.0: the damaged copper in
+  the opening, not used); F.Cu's ring not readable (taken the same). Plated: the copper ring at the wall and a bright
+  plated rim round the hole on the X-ray (H2 has none). The d ~106 gold ring round the post head on the parts photo is
+  the shutter post's eyelet flange (orchestrator, after the review): not design.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 64.0, drill: 59.1, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 64.0 (B.Cu ring outer edge 64.51 / 63.6; F.Cu torn), finished hole 59.1 (B.Cu / B.Mask hole fits 58.97-59.19)"}

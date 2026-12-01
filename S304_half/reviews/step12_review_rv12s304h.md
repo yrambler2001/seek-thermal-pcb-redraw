@@ -87,3 +87,20 @@ Frame: `F_USON_BMask.png`, `p3_BMask.png`, `p3_BCu_wide.png`, `fingers_FCu.png`.
 1: the designed pitch wins (the rule): the USON row's +0.32 %, pending step 3's identification of the flash (a
 0.8 mm-pitch 8-USON 4 x 3; if not, the scan's +0.10 %). 2-5, 8 and 9 (the `canvas_B` rule) to the drafter. 6, 7 accepted.
 10: a tool follow-up (view.py's drill circle for an NPTH, items.py's bbox), not now.
+
+## Fix (drafter r12s304h, 2026-12-02; 15 tool calls)
+- **x field**: the flash row (MX25 8-USON, 4 lands at 0.8 mm along x) re-measured: 8 readings 321.52-323.67 px/mm
+  (B.Mask y 452-482: centres 1-3 321.52, left edges 322.38, all 4 centres 322.78; B.Cu: 322.17 / 323.67 / 323.43; B.Cu
+  y 584-600: 322.36 / 322.13; land 4's right edge carries a trace, unused). s_x = **322.37** (median; the reviewer
+  322.25): +0.36 % over y. `canvas` dx u-coefficient **3.6113** (rests on the flash being a 0.8 mm-pitch 8-USON; else
+  the scan's +0.10 %: 0.97). Outline **724.73 x 643.68 mil** (18.408 x 16.349 mm; was 727.35), R 78.74 unchanged.
+  TH1 (117.67, 237.13), TH2 (78.72, 551.49).
+- **H1**: footprint `MH_PTH_59.1_64.0` (replaces `MH_PTH_57.6_66.6`): drill 59.1 (B.Cu fit 58.97), pad 64.0 (ring fit
+  64.51; reviewer 63.6); at the hole centre (127.81, 80.37) (the B ring through canvas_B would land 0.8 away inside the
+  damaged area). **DRC 1**: H1's annular ring 2.45 mil < KiCad's default 4 (the original's measured ring): step 8.
+- **H2**: at its hole centre (650.10, 564.55); drill 66.9 kept (fits 65.82-69.41, mean 67.6, rough wall).
+- **X-ray label**: copper bright, copper-free areas and air black.
+- **`canvas_B`** = `canvas` + (+0.68, +0.63) mil (median of TH1 (+0.94, +0.62), TH2 (+0.56, +0.28) and 6 free via
+  rings; scatter 0.37; a linear term leaves 0.36): B.Cu, B.Mask, B.Mask@Parts, B.Numbers on it; the X-ray, the sensor
+  side and *@Unmasked on `canvas`. Check: F rings within 0.05 of the drawn pads, B rings within 0.35 (`fx_check.png`).
+- Build: readback 0; DRC 1 (H1's ring, step 8), 0 unconnected.
