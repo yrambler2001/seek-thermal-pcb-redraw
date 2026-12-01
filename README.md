@@ -1083,7 +1083,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-7 done, checkpoint C5 2026-12-01: silkscreen and mask, designators added by the user's choice; the user's review comments on the copper fixed; next step 8, its method discussed with the user first).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-7 done; step 8 at DRC 0 / 0, checkpoint C6 2026-12-01: rules 0.1 mm / edge 16.3, the original's quirks as documented exclusions, 3D models incl. the user's sensor and shutter; next: the user's review, then step 9).
 
 | Step | State |
 |---|---|
