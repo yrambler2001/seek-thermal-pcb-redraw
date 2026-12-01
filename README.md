@@ -1083,7 +1083,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-3 done 2026-11-30, checkpoint C1; step 4 next).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-4 done 2026-12-01, checkpoint C2; step 5 next).
 
 | Step | State |
 |---|---|

@@ -17,8 +17,8 @@
 - {group: g11, members: [U3.14, VW022], note: "U3.14 trace y 337.9 -> VW022"}
 - {group: g12, members: [U3.16, VW024], note: "U3.16 trace -> VW024"}
 - {group: g13, members: [U3.17, VW025], note: "U3.17 trace -> VW025 (VW025 ring otherwise in dark)"}
-- {group: g14, members: [R27.1, VW033], note: "VW033 E link (trace y ~433, w ~8 at x 440) -> R27.1 left side; R27.1 also carries a dead-end strip y ~412-416 / wider area (512-545, 411-432) that joins nothing else"}
-- {group: g15, members: [R27.2, VCW028], note: "R27.2 right side -> trace y ~431.5 -> y ~441.5 under FID2 (x 545-585) -> diagonal up-right x+y ~1029 ((590,438), (614,414), (655,374), (676,353)) -> y ~350 -> VCW028 W side"}
+- {group: g14, members: [R1.1, VW033], note: "VW033 E link (trace y ~433, w ~8 at x 440) -> R1.1 left side; R1.1 also carries a dead-end strip y ~412-416 / wider area (512-545, 411-432) that joins nothing else"}
+- {group: g15, members: [R1.2, VCW028], note: "R1.2 right side -> trace y ~431.5 -> y ~441.5 under FID2 (x 545-585) -> diagonal up-right x+y ~1029 ((590,438), (614,414), (655,374), (676,353)) -> y ~350 -> VCW028 W side"}
 - {group: g16, members: [C25.1, VCW002], note: "VCW002 W/E/S spokes in a small pour (x 583-640, y 22-62; dark gap 11-14 to the g02 strip at y 50-54) -> C25.1, plus the band y 48-58 east to x ~742 with a finger x 731-735 up to y 25 (no pad); band clear of R25.2's strip (gap 6.9) and of VCW006/VCW007"}
 - {group: g17, members: [C25.2, R25.1, VCW003], note: "one light area x 664-722 y 22-40 holding C25.2, VCW003 and R25.1; dark all round"}
 - {group: g18, members: [R25.2, C12.1, VCE003], note: "R25.2 -> band y 28-33 right -> C12.1; R25.2 -> strip x 745-751 down (y 40-85) -> diagonal -> VCE003"}

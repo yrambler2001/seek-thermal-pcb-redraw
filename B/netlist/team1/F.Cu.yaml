@@ -31,8 +31,8 @@
 - {group: g26, members: [U3.14, VW022], note: "U3.14 -> short trace y338 -> VW022 (teardrop)"}
 - {group: g27, members: [U3.16, VW024], note: "U3.16 -> y356 east -> curves down -> VW024"}
 - {group: g28, members: [U3.17, VW025], note: "U3.17 -> y365 east -> curves down x325-327 -> VW025 top (ring otherwise in anti-pad)"}
-- {group: g29, members: [R27.1, VW033], note: "VW033 -> link y427-437 -> R27.1; R27.1 top -> 2.3-mil pour sliver y413.5 (x449-519) with stub x477 and blob (512-546,411-433), all dead ends (blob 7-9 from R27.2 trace, 8 from FID2, 5 from T12 y404)"}
-- {group: g30, members: [R27.2, VCW028], note: "R27.2 -> y441.4 east -> diag x+y=1028.7 up-right -> y350.3 -> VCW028 (W only)"}
+- {group: g29, members: [R1.1, VW033], note: "VW033 -> link y427-437 -> R1.1; R1.1 top -> 2.3-mil pour sliver y413.5 (x449-519) with stub x477 and blob (512-546,411-433), all dead ends (blob 7-9 from R1.2 trace, 8 from FID2, 5 from T12 y404)"}
+- {group: g30, members: [R1.2, VCW028], note: "R1.2 -> y441.4 east -> diag x+y=1028.7 up-right -> y350.3 -> VCW028 (W only)"}
 - {group: g31, members: [J2.1, VCE013], note: "J2.1 bottom -> short link -> VCE013; other sides dark"}
 - {group: g32, members: [J2.2, VE015, VE034, J6.2], note: "J2.2 top -> x937 up -> diag -> y134.3 east -> x1078.3 south -> y212 -> VE015; J2.2 bottom -> x938.2 down -> diag -> y324.8 -> diag -> x1067.5 south -> y414.8 east -> up x1221 -> VE034 (SW); VE034 top (NNW) -> diag up-right -> x1278 north -> (1272,203.4) -> y203.4 west -> diag -> J6.2 right end"}
 - {group: g33, members: [J2.3, VE017, VE033, J6.3], note: "J2.3 top -> x947 up -> diag -> y143.1 east -> x1069.2 south -> diag -> y222 -> VE017; J2.3 bottom -> x946.8 down -> diag -> y316 -> diag -> x1076.5 south -> y406 east -> rises into VE033 (SE); VE033 NE -> diag -> x1269 north -> y212.4 west -> diag -> J6.3 right end", doubt: "(1213-1219,402-408): the y406 end at VE033 passes 5-6 mil from the g32 trace rising to VE034; measured dark gap"}

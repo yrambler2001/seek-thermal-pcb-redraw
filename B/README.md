@@ -152,7 +152,7 @@ Report `B/reviews/step12_frame_outline_r12b.md`. Private build `--work r12b`: re
   within ~0.5); fixer f3a (`step3_fix_f3a.md`): one asymmetric array type `RARRAY4_P0.4` for R2 / R3 (R3 shows the right
   lands ~1.1 longer), L3's feet one mirrored width, U4's exposed pad the datasheet's 1.6 mm (fits its mask window,
   clears the via), U1's thermal pad centred; re-review rr3: all right.
-- **Names by role (provisional until step 4)**: R27 ("237k", top), R28 (22k), C27 (the unnamed 100n), C28 (1u), C3 / C4
+- **Names by role (confirmed by the user after step 4, 2026-12-01; R27 renamed R1 there)**: R27 ("237k", top), R28 (22k), C27 (the unnamed 100n), C28 (1u), C3 / C4
   / C15 / C16 / C5 / C17 (C's 2u2 / 1n roles), Q1 (MMBT3906, SOT-523 class), J1 (2 x 5 oval field = C's J1), J2 (FPC),
   J3-J5 / J7 / J9 (bare oval contact lands with a via inside), J6 (5 soldered lands at 1.25 mm), J8 (soldered oval),
   TP7-TP9, FID1-FID6, TH1 / TH2 (C's shutter-coil terminals; TH1's ring oval, TH2's inner pad on In3).
@@ -240,8 +240,11 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   `vias/*.yaml` (all 138 join a net).
 - Build with nets: readback 0; DRC 17 clearances (U3's finger gaps: step 8), 138 dangling vias + 335 unconnected (no
   tracks / zones yet); the hole-clearance / mask-bridge items of 4a are gone (same nets).
-- **Open for the user** (`out/review_B/step4_choices.html`): R27 -> R1 (C's designator); CAM_CTRL vs CAM_ARESET_N; the
-  names given by role (list on the page); when to re-read the two left arcs.
+- **The user's step-4 choices (2026-12-01, `out/review_B/step4_choices.html`, all as recommended)**: 1a **R27 renamed
+  R1** (the BUCK_MODE pull-down = C's R1 role; parts, nets.yaml and the readings' pad names R27.x -> R1.x); 2a U3.7's
+  net stays **CAM_CTRL**; 3a **the names given by role confirmed** (R28, C28, Q1, C27, C3-C5 / C15-C17, J1, J2, J3-J5 /
+  J7 / J9, J8, J6, TP3 / TP4 / TP7-TP9, FID1-FID6, TH1 / TH2; no longer provisional); 4a **the two left arcs re-read
+  in step 9's outline review** with one edge rule (change only if F.Cu and B.Cu agree; rr4a's 1.5-3.5 mil inside).
 
 ## Status
 
@@ -250,7 +253,7 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
 | 1. Inputs and frame | **done** (2026-11-30): r12b, review rv12b: U2 on an exact 0.8 mm grid, 320.319 px/mm |
 | 2. Outline and holes | **done** (2026-11-30): r12b, review rv12b, the user's choices 1a-3a; 1383.89 x 472.39, H1-H3 + H4-H13 (h2b); right corners re-read after 4a |
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
-| 4. Netlist | -- |
+| 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | -- |
 | 6. Zones | -- |
 | 7. Silkscreen and mask | -- |
@@ -267,7 +270,7 @@ compaction (or continue without). Never with results held only in context (revie
 | # | Checkpoint |
 |---|---|
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
-| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed |
+| C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
 | C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
 | C4 | Step 6: after the rules + planes, and after each pour batch |
 | C5 | Step 7 done: silkscreen and mask |
@@ -278,10 +281,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-11-30, checkpoint C1): board B steps 1-3 done** (sections "Steps 1-2 draft", "Step 3 results";
-shared build `out/B` current, readback 0, DRC 17 = U3's finger gaps). Next: **step 4 (netlist), its method discussed
-with the user first** (C's: 4a scale research + via survey, via drafters by area + reviewers, per-layer registration,
-bottom parts re-placed; 4b two teams x 6 visual readers, third readers on differences, datasheet sense checks,
-nets.yaml with C's names; the via work can start in parallel). Open for step 4: TP3 / TP4 by net (the user's 4a), J1's
-pad numbering by net, R2's value (4 x 10R vs C's 0R), C7 2u2 (C 22u), Q1 wired as a diode, the vias inside J3-J9, the
-role names (list in "Step 3 results") for the user to confirm, the right corners after 4a's registration.
+**Resume here (2026-12-01, checkpoint C2): board B steps 1-4 done** (sections "Step 4a results", "Step 4b results",
+"Step 4 results"; shared build `out/B` current with 53 nets and 138 vias, readback 0, DRC 17 = U3's finger gaps +
+dangling vias / unconnected items until tracks and zones). Next: **step 5 (routing), its method discussed with the user
+first** (C's "Step 5 method": 5a width survey by two surveyors (outer / inner) -> width classes; then In2 + In3 (no
+pours on B: 11 / 13 plain via-to-via traces), F.Cu in areas, B.Cu in areas; reviews / fixes per batch; C's lessons: only
+plain constant-width traces as tracks, exact 0 / 45 / 90, small copper joins as tracks + teardrops; `trackcheck.py`
+uses `B/netlist/agreed`). For later steps: the 3.3-mil B.Cu strip and the F.Cu necks that hold pours together (step
+6), In4 VCW028's eccentric anti-pad (step 6), outlines read in the raw / drill frame on the inner layers (step 6), the
+two left arcs re-read in step 9 (the user's 4a).
