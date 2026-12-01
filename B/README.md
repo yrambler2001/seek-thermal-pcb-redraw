@@ -669,7 +669,50 @@ GND tracks TFC024 / TFC026 / TFC025 as pour copper, "a field instead of a wire";
 `fu2` (B.Cu 3-8: the pocket by Q1.1 bare, VW007's gaps and VW030 as on the photo, ZBW05's stub into U1.1 as a track, the
 corner by VW012), `fu3` (In4 10-12: band 1's step at 45 degrees, the hook leg's side straight; done,
 `step6_user_fix_fu3.md`: zonecheck EXTRA 20 removed, 31 kept at the straightened side as asked). The user's words win at
-these spots over the general rules (tracks / rule-made pours).
+these spots over the general rules (tracks / rule-made pours). Fixers fu1 / fu2 / fu3 done (`step6_user_fix_fu*.md`), re-review rru: **12 ok**.
+Second round (comments 13-19 on the page of build ru1, B.Cu "omit filling as on the image"): fixer fu4, see "Step 7b / 7c
+results".
+
+### Step 7b / 7c results: drafting, reviews, fixes; the user's comments 13-19 (2026-12-01, checkpoint C5)
+
+Three drafters in parallel (`d7tmb` top mask, `d7bmb` bottom mask, `d7sb` silk of both sides + F.Fab; own files, private
+builds; `B/reviews/step7b_*`), frozen builds `r7xm` (masks) / `r7xs` (all), three reviewers (`r7tmb` / `r7bmb` / `r7sb`,
+`step7c_*_review_*`), the silk fixer `f7s`, the combined build `rr7x`, the re-reviewer `rr7u`; all Opus (drafters ~320-460k
+tokens, reviewers ~230-300k, fixers ~120-240k, re-reviewers ~170-190k).
+
+- **Top mask** (`graphics/mask_top.yaml` GMT01-07): **U3's window** (57 points: 40.6 / -45.7-deg diagonals, right x 313.1,
+  bottom 414.2, through H4 / H5's centres and H6 / H9 / H10 / H13's drills), four scallops r 13.33 round VW028-VW031,
+  **VW007's opening** (d 21.7), **J2's window** (904.09-998.89 x 175.27-214.32); `mask_pads` J2's tabs 2.25, U5.1 2.25.
+  Edges at saturation 130 pulled in 0.3 (the class edge). Review r7tmb: **21 ok, 0 wrong** (zoom-only: H1 / FID1's local
+  mask shift ~1.3, J6.1's bottom ~0.7 smaller, U5's round printed corners).
+- **Bottom mask** (`graphics/mask_bottom.yaml` GMB01-10): windows **X1, R2, U1, R3, U4, U6 x 2, L3** (+ four tabs), **J1.1's
+  octagon** (32.2 x 24.6), **TH1's bottom opening** (the top pad's size + ~2.2); J1 `mask_pads {1: 0}`. Every rectangular
+  window side within 0.17 of 2Bottom, 4Bottom2 within ~0.8. Review r7bmb: **25 ok, 0 wrong** (zoom-only: J3 0.3-1.1 wider
+  than the photos, the bottom FIDs read 2.7 vs the shared 2.5).
+- **Silk** (`labels/top.yaml` 31: 13 printed; `labels/bottom.yaml` 61: 58 printed; `graphics/silk_top.yaml` GST01-03;
+  `graphics/fab_top.yaml` GFT01-24 on F.Fab; 11 part marks in 10 footprints): the board text (h 26.6, thick 4.9, w 23.27 /
+  23.34, left-aligned; ends on the printed ends within 0.3, KiCad's letter spacing), the ring (r 29.05, w 2.9, not centred on
+  VCW012), U2's 9.0 mm outline (w 5.0), Q1's brackets, U1 / U4's L marks, dots X1 / L3 / U6 / J1 / U5, J6's bar; the fab marks
+  (the MyRsky band through 16 points, letters in KiCad's font at the printed box: the italic shapes not traced; the UL mark;
+  "4", "E360046", "MRK 94V-0" as text; "2915" as 18 bars). **Added designators** (the user's 4b) at the two classes; review
+  r7sb: **87 ok, 5 doubtful, 0 wrong**; fixer f7s: **U4 rot 90 right of its window**, **C1 below C1**, the C26 / C24 / C19 row
+  11 lower and L7 16.5 right (clear of the via holes); C14, R10, X1 kept (no better place: smaller text or hidden are the
+  options). Re-review rr7u: ok, **U4's label doubtful: 3.06 from the right board edge** (kept; step 8 / 9: the fab's
+  silk-to-edge rule).
+- **The user's comments 13-19** (`step6_user_comments_ru1.json`, all B.Cu "can we omit filling to be as on image here"),
+  fixer `fu4` (`step6_user_fix_fu4.md`): the band W of Q1.1 / VW021 down to H5 bare (a traced hole: a 45-deg edge x + y 371.9,
+  then x 62.7 into VW021's ring; VW017 alone in it), the lobe E of Q1.1 bare, three notches in the +2V8 band between R2.5-R2.8's
+  E lands (TBA036's W end to x 400.5), the sliver below TBA034's elbow gone; zonecheck EXTRA 702 -> 44 / 113 -> 10 / 18 -> 4.
+  Re-review rr7u: 4 copper spots ok.
+- **DRC now** (all known): 111 copper clearances (the original's; step 8), 199 solder-mask bridges (the shared windows: U3 38
+  + J2 65 on the top, X1 / R2 / U1 / R3 / U4 / U6 / L3 on the bottom: the original's; step 8 as C's
+  `mask_windows_allow_bridges`), 73 text_height + 71 text_thickness (KiCad's default minimums; step 8: `min_text_height` /
+  `min_text_thick` as C), 2 isolated copper (In4's tongues), 2 dangling tracks (the N8 stubs), 1 dangling via (VCW025).
+- **Shared build at C5**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106), 0 extra joins, 0 unconnected; DRC 459 = 111 clearances + 199 mask bridges + 73 text_height + 71 text_thickness + 2 isolated copper + 2 dangling tracks + 1 dangling via (all known); zonecheck (mil^2) F.Cu MISSING 515 / EXTRA 804, B.Cu 727 / 3361 (C4b 759 / 5585: the user's comments), In4 1603 / 959. Review pages: `out/review_B/index.html` (every layer; the user's comments now kept per
+  page) and `out/compare_B_c5/index.html` (C4b -> C5; prev tree `out/prev_f7e9597`).
+- **For step 8** (besides q8cb / q8lb's lists): the mask-bridge exclusions, the text minimums, U4's label at the edge, C14 /
+  R10 / X1's cramped labels, H4 / H5's top openings (1.7-2.55 vs 2.65), the H6-H13 chipped mask rims (not drawn), J3's
+  opening; **step 9's fab notes**: the bare strip at the board's ends (not drawn), the fab marks (F.Fab, not printed).
 
 ## Status
 
@@ -681,7 +724,7 @@ these spots over the general rules (tracks / rule-made pours).
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
-| 7. Silkscreen and mask | **in progress** (2026-12-01): method agreed ("Step 7 method"); 7a done ("Step 7a results": registration, classes, step-8 research); 7b drafters d7tmb (top mask), d7bmb (bottom mask), d7sb (silk both sides + F.Fab); the user's 12 review comments on C4b with fixers fu1 / fu2 / fu3 |
+| 7. Silkscreen and mask | **done** (2026-12-01, **checkpoint C5**): method ("Step 7 method", the user's 1a-3a, **4b designators added**, 5a-7a), 7a registration / surveys / classes / step-8 research ("Step 7a results"), 7b three drafters, 7c reviews (mask 21 + 25 ok, silk 87 ok / 5 doubtful), fixer f7s, re-review rr7u ("Step 7b / 7c results"); the user's review comments 1-19 on the copper fixed (fu1-fu4, re-reviews rru / rr7u ok)
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
 
@@ -698,7 +741,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
 | C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**, **C3b reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
 | C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a reached 2026-12-01**, **C4b reached 2026-12-01**; **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
-| C5 | Step 7 done: silkscreen and mask |
+| C5 | Step 7 done: silkscreen and mask -- **reached 2026-12-01** |
 | C6 | Step 8: DRC at zero, before the user's review |
 | C7 | Step 9 done: fab files (before the schematic) |
 
@@ -706,8 +749,9 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, step 7b): board B steps 1-6 done; step 7a done** ("Step 7 method", "Step 7a results"; frame,
-land-type mask values, maskcheck classes applied). Running: drafters d7tmb / d7bmb / d7sb (private builds) and the user's
-review fixers fu1 / fu2 (fu3 done) ("The user's review comments on C4b"). Next: merge the fixes into the shared build (KiCad
-closed), re-review the 12 spots, rebuild the review page; the combined step-7 build, reviewers per draft, fixers,
-re-reviews, then C5. Step 8: discuss its method with the user using q8cb / q8lb; step 9: the two left arcs re-read.
+**Resume here (2026-12-01, checkpoint C5): board B steps 1-7 done** (step 7: "Step 7 method", "Step 7a results", "Step 7b /
+7c results"; the user's review comments 1-19 fixed). Shared build `out/B` current; review pages `out/review_B/index.html`
+(comments kept per page) and `out/compare_B_c5/index.html` (C4b -> C5). Next: **step 8 (DRC to zero, the user's review):
+discuss its method with the user first**, with the research `B/reviews/step8_research_q8cb.md` / `_q8lb.md` (3.94 = 0.1 mm
+clears every outer item; 4 inner pads; necks; U3's fingers; U4.7's pour) and the step-7 items ("Step 7b / 7c results", "For
+step 8"); then C6. Step 9: the two left arcs re-read (the user's 4a), the fab notes (board-end strip, fab marks).

@@ -1083,7 +1083,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-6 done, checkpoint C4b 2026-12-01: zones incl. a per-track same-net pour gap `pour_gap`; every group joined, DRC = the original's 111 clearances + 6 known warnings; next step 7, its method discussed with the user first).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-7 done, checkpoint C5 2026-12-01: silkscreen and mask, designators added by the user's choice; the user's review comments on the copper fixed; next step 8, its method discussed with the user first).
 
 | Step | State |
 |---|---|
