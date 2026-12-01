@@ -12,9 +12,10 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   via_drill: {value, note}           every via hole smaller than `value` is drilled at `value` (pads unchanged)
   zone_min_width: {value, note}      every zone whose minimum width is below `value` gets `value`
   silk_min_line: {value, note}       silkscreen lines / arcs / rectangles / unfilled circles narrower than `value`
-                                     are drawn at `value`; filled polygons get an outline stroke of `value` (the
-                                     mark grows by value / 2 all round); filled circles smaller than `value` across
-                                     grow to `value`; texts are not changed
+                                     are drawn at `value`; filled polygons narrower than `value` somewhere get an
+                                     outline stroke of `value` (the mark grows by value / 2 all round; one already
+                                     >= `value` wide everywhere stays as drawn: board B, 2026-12-01); filled circles
+                                     smaller than `value` across grow to `value`; texts are not changed
   rules: {key: {value, note}}        board.yaml `rules` values replaced (min_track, clearance, hole_clearance, ...)
   drop_rules: [{rule, note}]         rules.yaml entries left out
   add_rules: [rule entries]          extra custom rules (the fields of rules.yaml entries)
@@ -28,7 +29,10 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
                                      thermal_spoke, priority, smoothing, smooth_r), applied after zone_min_width
   exclusions: [exclusion entries]    DRC findings accepted in this variant only (the fields of exclusions.yaml)
   graphics: [{id, note, <fields>}]   a board graphic's geometry replaced (pts, c, r, w, a0, a1; e.g. a mask opening
-                                     drawn as a graphic, narrowed for the fab's mask bridge)
+                                     drawn as a graphic, narrowed for the fab's mask bridge); applied after
+                                     silk_min_line, so an entry is the shape's final geometry
+            [{fp, n, note, <fields>}] the same for a footprint's graphic: the n-th (from 1) of its graphics list
+                                     (e.g. a silk mark widened in one direction; board B, 2026-12-01)
   vias: [{via, note, <fields>}]      a via's fields replaced (at, dia, dia_inner, dia_layers: a nudge or a smaller pad
                                      for the fab's hole clearance); tracks that end on a moved via by name follow it
 """
@@ -159,6 +163,20 @@ def apply(D, name: str) -> dict:
     if v is not None:
         n = 0
 
+        def narrower(g, w):
+            """True if the filled polygon (with its stroke w) is narrower than v somewhere: an opening by v (shrunk by
+            v / 2, grown back by v / 2, mitred joins, so square and other polygon corners come back) does not give it
+            back whole (board B step 9, the user's q3a: filled marks already >= v wide stay as drawn)."""
+            from shapely.geometry import Polygon
+            pts = [D.pt(q, "silk_min_line") for q in g.get("pts") or []]
+            if len(pts) < 3:
+                return True
+            P = Polygon(pts).buffer(0)
+            if w > 0:
+                P = P.buffer(w / 2, join_style=2)
+            r = v / 2 - 1e-6
+            return P.difference(P.buffer(-r, join_style=2).buffer(r, join_style=2)).area > 1e-3
+
         def widen(g):
             if g.get("layer") not in SILK:
                 return 0
@@ -169,7 +187,7 @@ def apply(D, name: str) -> dict:
                     g["w"] = v
                     return 1
             elif k == "poly" and g.get("fill", True):
-                if w < v - 1e-9:
+                if w < v - 1e-9 and narrower(g, w):  # a filled mark already >= v wide everywhere stays as drawn
                     g["w"] = v
                     return 1
             elif k == "circle" and g.get("fill"):
@@ -252,19 +270,24 @@ def apply(D, name: str) -> dict:
     gby = {str(g.get("id")): g for g in D.graphics}
     for i, e in enumerate(V.get("graphics") or []):
         w = f"{where} graphics entry {i + 1}"
-        if not isinstance(e, dict) or "id" not in e or "note" not in e:
-            D.problems.append(f"{w}: must be {{id, note, <graphic fields>}}")
+        if not isinstance(e, dict) or "note" not in e or ("id" in e) == ("fp" in e and "n" in e):
+            D.problems.append(f"{w}: must be {{id, note, <graphic fields>}} or {{fp, n, note, <graphic fields>}}")
             continue
-        bad = set(e) - GRAPHIC_FIELDS - {"id", "note"}
+        bad = set(e) - GRAPHIC_FIELDS - {"id", "fp", "n", "note"}
         if bad:
             D.problems.append(f"{w}: fields {', '.join(sorted(bad))} cannot be replaced (allowed: {', '.join(sorted(GRAPHIC_FIELDS))})")
-        g = gby.get(str(e["id"]))
+        if "id" in e:
+            g, gname = gby.get(str(e["id"])), str(e["id"])
+        else:  # a footprint's graphic: its n-th entry (from 1) in the footprint file's graphics list
+            gl = (D.footprints.get(e["fp"]) or {}).get("graphics") or []
+            gname = f"{e['fp']} graphic {e['n']}"
+            g = gl[e["n"] - 1] if isinstance(e["n"], int) and 1 <= e["n"] <= len(gl) else None
         if g is None:
-            D.problems.append(f"{w}: no graphic {e['id']!r}")
+            D.problems.append(f"{w}: no graphic {gname!r}")
             continue
         for k in GRAPHIC_FIELDS & set(e):
             g[k] = e[k]
-        D.info.append(f"variant {name}: graphic {e['id']}: {', '.join(sorted(GRAPHIC_FIELDS & set(e)))} replaced")
+        D.info.append(f"variant {name}: graphic {gname}: {', '.join(sorted(GRAPHIC_FIELDS & set(e)))} replaced")
     for i, e in enumerate(V.get("pads") or []):
         w = f"{where} pads entry {i + 1}"
         if not isinstance(e, dict) or "fp" not in e or "pad" not in e or "note" not in e:

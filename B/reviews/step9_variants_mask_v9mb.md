@@ -49,3 +49,29 @@ pieces are the window wedges).
 
 Crops `work/B/views/v9mb/`: `web_j7_h2_faithful.png` / `_variant.png`, `web_h12_gmt05_faithful.png` / `_variant.png`,
 `c20_1_faithful.png` / `c20_1_jlcpcb.png`. q3 (the silk change) not touched (pending the user).
+
+## Follow-up: q3a, silk widened only where too thin (the user 2026-12-01; ~259k tokens in all, 25 more tool calls)
+
+- **`tools/variants.py`**: (1) `silk_min_line` strokes a filled silk polygon only if it is narrower than 0.15 mm
+  somewhere (helper `narrower()`: shapely erosion by half of 0.15 mm, square-cornered dilation back, any area lost =
+  too thin); a mark >= 0.15 mm everywhere stays as drawn; lines, arcs, outlines and filled circles as before. (2) A
+  variant `graphics` entry may name a footprint graphic, `{fp, n, note, <fields>}` (the n-th graphic, from 1, in that
+  footprint file); the old `{id}` form for board graphics unchanged; these entries run after `silk_min_line`, so they
+  set a shape's final geometry. (3) The docstring.
+- **Board C unchanged**: C has no filled silk polygons; a C JLCPCB build (`v9mbc`) gave 99 silk items, identical to C's
+  shared variant build (4 shapes widened, as before; GMB10 / GMB11 still apply). A's two blobs and D's triangle still
+  count as too thin (stroked as before).
+- **Entries** (both fabs, `graphics`): J6's pin-1 bar (`PADS5_P1.25_76.8x17.65_te`, n 1): 5.91 x 7.65, grown toward +x
+  only (board x 1226.95-1232.86, y 134.4-142.05; its left edge stays on J6.1's opening, which ends at x 1227.35);
+  U1's L (`X2SON4_1x1_P0.65_bm`, n 1) `w: 0.81` (bars 5.10 / 5.50 -> 5.91 / 6.31); U4's L (`WSON6_2x2_EP_P0.65_bs2`, n 1)
+  `w: 0.86` (bar 5.05, leg 4.7-5.1 -> >= 5.91; the leg's printed tip tapers 1.6 -> 2.46). No entry needed: Q1's two
+  brackets (bars 5.95-8.25) now unstroked by the rule; L3's dot d 4.15 -> 5.906 (circle rule); U2's outline (5.0) and
+  the ring by VCW012 (2.9) are lines (-> 5.906).
+- **U1 / U4** (the orchestrator: as the user's rule 3a says): the probe's "19.3 / 22.0" were the marks' extents, not
+  their bars' widths (5.05-5.5 < 5.906), so they are widened ~0.4 per side (not the old 2.95).
+- **Builds** (with the tracks drafter's files): JLCPCB / PCBWay readback 0, no PROBLEM, DRC 14 (connection width only),
+  6 excluded; `silk_min_line` widens 6 shapes (was 8); the masks unchanged (webs 4.003 / 4.005, no land opening < 3.5433,
+  only the 31 window wedges thin).
+- Crops `work/B/views/v9mb/`: `j6_bar_photo.png` | `j6_bar_variant.png`, `u4_mark_photo.png` | `u4_mark_variant.png`. The
+  part files come from the helper `v9mb/gen.py` (scratchpad), which writes the silk entries too (kept on the 13a
+  re-measure).
