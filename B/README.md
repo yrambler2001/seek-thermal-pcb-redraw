@@ -366,6 +366,38 @@ a thin trace). Frozen review build `rv5b`: 255 tracks, 730 segments, readback 0;
 Six reviewers rba-rbf by x box (0-470 / 470-600 / 600-740 / 740-900 / 900-1100 / 1100-1384), each with the drafters'
 doubts in its box as points to check (briefs from `B_rt_make3.py`).
 
+### Step 5 batch 3 results: B.Cu reviewed and fixed; step 5 done (2026-12-01, checkpoint C3b)
+
+Reviewers rba-rbf (frozen build `rv5b`, ~201-337k tokens, ~4,500 cuts in all; `B/reviews/step5_B.Cu_x*_review1.md`),
+fixers fB1 / fB2 (~160k / ~183k), re-reviewer rrb (~129k): all Opus.
+- **Findings:** x0-470 2 wrong (W1 the three VIN_LDO links U1.3-C14.1 / U1.4-L27.1 / C14.1-L27.1: straight middles of
+  parallel edges at a constant ~6.45 design, not tapers; W2 CAM_VCC16's corner at (376.81, 353.02) is a straight ~16-deg
+  segment on the photo) + 1 doubtful (C28.1-VW007's 7.7-deg spoke: kept); x470-600 the same VIN_LDO links + 1 doubtful
+  (C11.2-VCW013: thin either way, kept); x600-740 0; x740-900 3 wrong (W1 / W2 H3 -> J1.4 and H2 -> J1.1 read 3.5-3.9 raw
+  up to their first bend: the 3.94 neck-down; W3 C2-VCE004 narrowest 8.14-8.34 design: mid, not wide); x900-1100 0
+  (confirms the GND band y ~316-322 as a pour with thermal spokes, I2C0_SDA's edge-ground top edge, the R3 axis);
+  x1100-1384 1 wrong (VE012-VE013 is a ring-height bar of U4's GND pour, not a link) + 1 doubtful (the J1.9 / J1.10 USB
+  pieces read 4.02 design).
+- **Orchestrator decisions** (DRAFTING.md "Width classes, board B"): VIN_LDO links own width **6.5** (0.165 mm); VBUS
+  L3.1-VE008 **5.51** (0.14 mm, two means 5.57 / 5.50); the J1 USB pieces **3.94** (a short trace reading nearer 3.94 all
+  along; the photo gap 4.7-4.9 design only fits that); a ring-height bar running into a pour is pour; TFC024's F.Cu end
+  strip a dead-end track of its own width (**TFC026, 6.69** = 0.17 mm: the fixer measured 6.89 raw = 6.69 design).
+- **Fixes:** fB1 TBA021-TBA023 `w 6.5`, TBA019's 16-deg segment (371.23, 358.6) -> (376.81, 339.21), new TFC026; fB2
+  TBE009 / TBE010 split at their bends (3.94 / new TBE029 / TBE030 at 4.33), TBD010 `w 7.48`, TBF011 deleted, TBF020 /
+  TBF021 `w 3.94`, TBF001 `w 5.51`. **rrb: all 8 spots ok** (VIN_LDO means 6.44-6.48; the 16-deg line within +-0.12;
+  TFC026 6.74, its end within 0.1; the steps at the bends; C2-VCE004 8.15-8.18; VE012-VE013 pour; USB pair 3.95 / 3.97,
+  drawn gap 4.77 = photo 4.79; VBUS 5.53).
+- **Shared build after C3b:** 257 tracks (731 segments), readback 0; trackcheck In2 11 / In3 13 joined; F.Cu 36 joined, 3
+  open + 3 not drawn (pour groups), 2 loose (the dead ends TFC024 + TFC026 and TFC025 in pour areas, step 6); **B.Cu 96
+  joined**, 8 open + 2 not drawn (pour groups), **0 extra joins and 0 loose on every layer**. DRC 111 clearance: the
+  original's tight spots for step 8 (F.Cu USB pair 68; B.Cu USB0 pair 9 and the J1 USB pair 5 at 4.42-4.77; U3's 17
+  bond-land gaps; 11 via-to-inner-track gaps; DBGEN / RESET_N vias 4.60), 7 dangling dead ends, 70 dangling vias (pours).
+- For step 6 (pours): every B.Cu review lists the undrawn pours of its box with places and members (incl. C7.2's square
+  finger x 389-400, y 291-328 (pour), J5's piece apart from C15.2 / VW030 / VW031's, the GND band with spokes y ~316-322,
+  U4's pour with the VE012-VE013 bar, the sliver x ~1173 from R24.1, L4.1's bridge pour round L4.2 / VE028, the
+  top-edge and bottom GND pours by U2). For step 8: also the G9 ball's photo gap 4.53 design to USB0_RREF at (622.2,
+  224.6) (the ball reads ~0.6 high on the photo).
+
 ## Status
 
 | Step | State |
@@ -374,7 +406,7 @@ doubts in its box as points to check (briefs from `B_rt_make3.py`).
 | 2. Outline and holes | **done** (2026-11-30): r12b, review rv12b, the user's choices 1a-3a; 1383.89 x 472.39, H1-H3 + H4-H13 (h2b); right corners re-read after 4a |
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
-| 5. Routing | in progress (2026-12-01, **checkpoint C3a**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3 and F.Cu drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 results"); B.Cu wave 1 (far west, BGA west, mid east) drafted ("Step 5 batch 3 wave 1"); shared build: 172 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 joined, B.Cu 43 so far, 0 extra joins; review page `out/compare_B/index.html` |
+| 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | -- |
 | 7. Silkscreen and mask | -- |
 | 8. DRC to zero, the user's review | -- |
@@ -391,7 +423,7 @@ compaction (or continue without). Never with results held only in context (revie
 |---|---|
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
-| C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
+| C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**, **C3b reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
 | C4 | Step 6: after the rules + planes, and after each pour batch |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's review |
@@ -401,17 +433,13 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C3a): board B step 5 half done**: 5a widths decided ("Step 5a results"); In2 +
-In3 and F.Cu drafted, reviewed, fixed, re-reviewed and committed; B.Cu wave 1 (far west `ba`, BGA west `bc`, mid east
-`be`) drafted and committed, not yet reviewed (sections "Step 5 batch 1 / 2 results", "Step 5 batch 3 wave 1"). Shared
-build `out/B` current (172 tracks, readback 0); review page for the user `out/compare_B/index.html` (served at
-http://localhost:8765/pcb_faithful/out/compare_B/index.html; prev tree `out/prev_5fae0e2` = C2, photos through the junction
-`out/aligned_canon-v3-repaired b`). Next: **B.Cu wave 2** (drafters `bb` mid west, `bd` BGA east, `bf` far east; briefs
-in the scratchpad `briefs/B_t_{bb,bd,bf}.md`, made by `B_t_make3.py` + the neck-down-at-U2 note; group ownership
-`B_t_areas.py`), then six B.Cu reviewers by x box (0-470 / 470-600 / 600-740 / 740-900 / 900-1100 / 1100-1384, frozen
-build), fixers (~5 findings), re-review, then **C3b** (step 5 done). Points for the B.Cu reviews: listed in "Step 5 batch
-3 wave 1" (VIN_LDO links own width ~6.4?, the U2 neck-down on wave 1's escapes, VW018's two links) and TFC024's end
-strip (~6.8, F.Cu). Open with the user: whether to split B.Cu into smaller areas (asked 2026-12-01, no answer; wave 1 ran
-as chosen). For later steps: the 3.3-mil B.Cu strip N1 and the F.Cu necks / slivers (step 6, faithful), In4 VCW028's
-eccentric anti-pad (step 6), outlines read in the raw / drill frame on the inner layers (step 6), the step-8 gaps listed
-in the batch sections, the two left arcs re-read in step 9 (the user's 4a).
+**Resume here (2026-12-01, checkpoint C3b): board B step 5 done** (sections "Step 5 method", "Step 5a results", "Step 5 batch 1 / 2 / 3 results"; DRAFTING.md "Width classes, board B" with B's own widths). Shared build `out/B`
+current (257 tracks, readback 0, 0 extra joins); review pages for the user `out/compare_B_c3b/index.html` (C3a -> C3b) and
+`out/compare_B/index.html` (C2 -> C3a), served at http://localhost:8765/pcb_faithful/out/... (prev trees `out/prev_5fae0e2`
+= C2, `out/prev_a5bc115` = C3a; photos through the junction `out/aligned_canon-v3-repaired b`). Next: **step 6 (zones)**:
+discuss its method with the user first (board C's step 6 as the model: zone rules and the In1 / In4 planes, then pour
+batches by layer and area with reviews; checkpoint C4 after the rules + planes and after each pour batch). Inputs for
+it: the pours listed in every step-5 drafter and reviewer report (`B/reviews/step5_*`), the user's step-5a choices (N1
+and N8 pour strips, the F.Cu hairlines / slivers at the photo width), In4 VCW028's eccentric anti-pad, outlines read
+in the raw / drill frame on the inner layers, the dead ends TFC024 / TFC026 / TFC025 inside pour areas. For step 8:
+the original's tight spots ("Step 5 batch 1 / 2 / 3 results"); step 9: the two left arcs re-read (the user's 4a).
