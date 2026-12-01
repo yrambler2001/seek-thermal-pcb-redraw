@@ -61,3 +61,16 @@ corner). R3.4 / R3.2 lose their land teardrops (a 7.48 track is wider than KiCad
 photo has no flare there (7.2-8.0 within 1 of the land vs 7.5 drawn; MISSING at both land ends ~10 -> 0 at `--tol 0.5`).
 Checks: no PROBLEM line, readback 0, 467 teardrop pieces; the 111 clearance items identical to the frozen build;
 trackcheck B.Cu 96 joined, no EXTRA JOIN, 0 loose. Crop `r3_pass2.png`.
+
+## Pass 3 (the re-review rrtd's three widths; DRAFTING's narrowest-reading rule)
+
+- **TBB005 C11.2-VCW013** w 6.69 -> 7.48, path `[C11.2, VCW013]` -> `[C11.2, [535.845, 131.55], [557.65, 131.55], VCW013]`
+  (photo centres y 131.50-131.63 at x 545-549; 45-deg stubs inside the land and ring to the centres): link rms 0.51, drawn
+  waist 7.75 vs the photo's narrowest 7.36; no blob at the link; nearest other-net copper 10.9.
+- **TBC020 C19.2-VCE035** w 6.5 -> 7.48: rms 0.76 (+0.7 wide on average from the end teardrops), waist 7.89; no blob at
+  the link (the two blobs at x ~882 are undrawn pour); VCE036 12.8 away.
+- **TBB001 R9.1-TH1.1** w 7.48 -> 6.69 (axis kept): rms 0.51 over the R9.1 half, 2.33 over the whole link; MISSING at the
+  TH1 end (502.2, 75.4) 21.5 -> 25.1 mil^2 (the photo's one-sided flare into TH1); no EXTRA.
+- Checks: no PROBLEM line, readback 0, the same 111 clearance items; trackcheck B.Cu 96 joined, no EXTRA JOIN, 0 loose;
+  DRC unconnected still 13 (one GND item now named as a B.Cu teardrop vs In1's ZP101: the same missing pour join). Crop
+  `c11_vcw013_pass3.png`.
