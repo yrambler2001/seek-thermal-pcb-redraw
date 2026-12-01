@@ -73,7 +73,9 @@ records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
   100n, U2 LPC4330FET100,551, C20 / C21 18PF, X1 XRCGB24M000F0L00R0, U6 MFI337S3959, R10 / R11 2k2, L1 / L4
   MPZ1608Y101BTA00, C1 4u7, C18 100n, L3 ECMF02-4CMX8, R24 237K, R19 665K, U4 TPS62590DRV, C23 22PF, L8
   MLZ2012M2R2HT000, C10 1n, C8 100n, C6 4u7, R3 10k, C9 10n, TP1-TP4 "?", an unnamed MMBT3906 (PNP transistor), and
-  unnamed 22k, 1u, 2u2 (x 4), 1n (x 2), 2u2; red corner brackets / dots = pin-1 marks.
+  unnamed 22k, 1u, 2u2 (x 3: on C3 / C4 / C5), 1n (x 3: on C15 / C16 / C17) (corrected 2026-12-01 from crops of the
+  notes, `work/B/views/c2/notes_caps_*.png`; the first transcript read 2u2 x 4 + 1n x 2 + 2u2); red corner brackets /
+  dots = pin-1 marks.
 
 ## The board (first look, 2026-11-30)
 
@@ -192,6 +194,54 @@ Research r4p / r4s / r4v (`B/reviews/step4a_research_*.md`), via drafters vw / v
   6); the L vias inside J3-J9 overlap their lands (vias in lands: joined in 4b; DRC hole clearance until nets).
 - Build: readback 0; DRC 39 (U3's finger gaps 17; vias in J3-J9 lands; vias 3.9-4.9 from same-copper lands U2.E4 /
   C10 / U4.EP: joined in 4b).
+
+### Step 4b results: the netlist readings (2026-12-01)
+
+Readers (`B/reviews/step4b_read_n{1,2}_{F,BW,BE,2,3,P}.md`), comparison (`step4b_compare_t1t2.md`), third readers
+(`step4b_spots_n3_{F,B}.md`); all Opus, strictly visual. Readers on private builds (`--work n4f` for F.Cu, started
+before the registration; `--work n4r` for the rest).
+- **Two teams, 6 readers each** (F.Cu, B.Cu west / east of x 740, In2, In3, the planes In1 + In4), each 0 bookkeeping
+  problems. **In1-In4 the same; 4 layer differences** (F.Cu 3, B.Cu 1).
+- **In2 / In3 have no pours** (11 / 13 plain via-to-via traces; TH2's In3 pad -> VCW013); In1 one plane (50 vias); In4
+  a plane split into three regions by slots (15 + 3 + 3 vias); no via on both planes.
+- **Third readers** (high certainty): F1 C22.1 / VCW009 not joined to the VCW010 - U5.7 trace (as team 2; gap >= 5.0);
+  F2 VE011 / VE014 / VE018 in the big F.Cu pour (necks 9.6 at x ~1053 and 14.6 at (1078-1088, 131-141)), J2.4 -> VE023
+  -> J6.4 alone (as team 1); B1 the pour piece of C15.2 / VW030 / VW031 joined to the big west pour through a 3.3-mil
+  strip at x 184-188 (as team 1).
+- **The agreed reading `B/netlist/agreed/`** = team 1 with F1 split. Merged: **53 nets with 2+ pads, 56 pads alone**
+  (`work/B/nets_final_all.txt`, written in full).
+- For step 6 (zones): the 3.3-mil B.Cu strip (184-188, 302-379) carries C15.2's join; F.Cu necks 6-10 mil hold the big
+  pour together (below VE004, between H2 and VE009, the diagonal strip (1241-1298, 316-372), east of VCE032).
+
+### Step 4 results: sense checks and the named netlist (2026-12-01)
+
+Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datasheets only
+(`B/reviews/step4_netlist_sense_check_P.md`, `_S.md`); Opus.
+- **No reading error, no part mirrored or rotated.** U5 / U6 / J2 / L3 / J1 / R3 / the shutter coil as C pin for pin
+  (U6's RST from G1 instead of G4); J6 carries J2's five signals in the same order; J1 needs no renumbering (its
+  conventional numbering gives C's order); D+ / D- not swapped.
+- **Rails** as C: GND, VBUS, VIN, VIN_LDO, VDD = 2.28 V (R19 665k / R24 237k), +2V8 (U1), VDDA, VSSA, USB0_VDDA3V3,
+  USB0_VSSA, USB_GND_CONN. **R27 (237k) = the BUCK_MODE pull-down** (C's R1 role; D's value). U3's supplies: lands 2 /
+  14 / 16 from +2V8 each through one 10 Ohm line of R2 with 2u2 + 1n and a test land (TP3 / TP2 / TP1) = C's pattern;
+  grounds 1 / 13 / 15. **Q1** = a diode-connected PNP from +2V8 through R28 22k, C28 1u: ~0.6 V into sensor land 17
+  only (CAM_VBIAS). C7 2u2 at the LDO output (within the LP5907's range). J3-J5 / J7-J9 all GND. TP7 VDD, TP8 VIN, TP9
+  +2V8, TP3 CAM_VCC2 (C's TP3: TP3 stays TP3, the user's 4a), TP4 on U3.3 alone.
+- **B's sensor** (not C's): six signal lands, a small serial camera port: U3.12 CAM_MCLK (CLK0, no series resistor),
+  U3.11 CAM_PCLK (A8 + J1), U3.9 / U3.10 CAM_DATA0 / 1 (P1_1 / P1_2 = SGPIO8 / 9, also the boot pins BOOT0 / 1), U3.8
+  CAM_FRAME (A10 + J2 + J4), U3.7 CAM_CTRL (F5 + K4; C's CAM_ARESET_N the alternative: open for the user); U3.3 to TP4
+  only (U3_3); 4 / 5 / 6 / 18 open.
+- Odd but the original's design: the buck's MODE pin driven by K7 (P1_12; A / C / D use H6, which is on GND on B); boot
+  pins on sensor lands (B boots from OTP, as A / C / D); no port-6 board-ID straps (code 1111); P2_9 joined to P1_0 only
+  (as A / D); L27 (30 mA) feeds all of +2V8; USB0 analogue supply 2.8 V; 18 pF load caps on the 6 pF crystal; CLK2 on
+  GND; VBAT open.
+- Values: the notes show 2u2 on C3 / C4 / C5 and 1n on C15 / C16 / C17 (crops), as drafted.
+- **`B/decisions/nets.yaml`: 53 nets** (names: C's where the signal is the same; P2_9_P1_0 from A / D; new CAM_VCC14 /
+  CAM_VCC16 / CAM_VBIAS / CAM_DATA0 / CAM_DATA1 / CAM_CTRL / U3_3); 56 pads join nothing. Every via has its net in
+  `vias/*.yaml` (all 138 join a net).
+- Build with nets: readback 0; DRC 17 clearances (U3's finger gaps: step 8), 138 dangling vias + 335 unconnected (no
+  tracks / zones yet); the hole-clearance / mask-bridge items of 4a are gone (same nets).
+- **Open for the user** (`out/review_B/step4_choices.html`): R27 -> R1 (C's designator); CAM_CTRL vs CAM_ARESET_N; the
+  names given by role (list on the page); when to re-read the two left arcs.
 
 ## Status
 
