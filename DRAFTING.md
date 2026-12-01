@@ -362,13 +362,23 @@ offset** (gaps: raw - offset):
   near U3 all its length and reads like the neck-down (raw ~3.2-4.1) is `w: 3.94` all along (orchestrator, after fw).
   **The same on B.Cu at U2's balls** (orchestrator, after be: H3 -> J1.4 and H2 -> J1.1 read 3.2-3.7 raw from the ball
   to the first bend, ~4.1-4.3 beyond): an escape trace whose part next to U2 reads like that is `w: 3.94` there, thin
-  beyond the step; check each escape near and far.
+  beyond the step; check each escape near and far. **A short trace whose whole length reads nearer 3.94 than 4.33**
+  (design <= ~4.1 as the mean of many cuts) is `w: 3.94` all along: B.Cu VCE020 -> U2.J2 (3.4-3.8 raw), the USB pieces
+  J1.9 -> VE033 / J1.10 -> VE034 (mean 3.82 raw = 4.02 design; the photo gap 4.7-4.9 design only fits with 3.94)
+  (orchestrator, after the B.Cu reviews).
+- **B's own widths so far** (orchestrator, after the B.Cu reviews; round metric where it fits): F.Cu SIO3 leg 3.15; F.Cu
+  TFC025 island stub 5.5; B.Cu VBUS L3.1-VE008 **5.51** (0.14 mm; 25 + 30 cuts, means 5.57 / 5.50 design); B.Cu VIN_LDO
+  links U1.3-C14.1 / U1.4-L27.1 / C14.1-L27.1 **6.5** (0.165 mm; straight middles of parallel edges, 23 + 12 cuts, mean
+  6.45 design: not a taper, so not thin by the narrowest-reading rule).
+- **A ring-height bar between vias that runs on into a pour without an edge is pour, not a link** (B.Cu VE012-VE013 into
+  U4's GND pour; orchestrator after rbf).
 - **Dogbone necks and very short links (outer)**: the class from the narrowest design reading (the whole neck / link is
   flare): <= ~7.2 thin (B.Cu's 29 thin dogbones 5.3-7.1 design), ~7.3-8.5 mid (the F.Cu links above), >= ~8.6 wide
   (B.Cu's wide dogbones 8.4-9.9 and E5-VCE009 / F10-VCW021 10-11.5: wide); at a band edge decide by the neighbours of
   the same kind and say so. Whole-length flare links C22.2-VCW022 (6.37 raw) and VW033-R1.1 (6.83) are thin. A link
   that tapers from ~6 at one land to ~9 at the other (B.Cu U1.3-C14.1, U1.4-L27.1, C14.1-L27.1) is thin by its narrowest
-  reading if its edges are straight flares, else an area for the zones step: say which.
+  reading if its edges are straight flares, else an area for the zones step: say which (B.Cu reviews: those three have
+  straight middles of a constant ~6.45 design: own width 6.5, above).
 - **Vias on B:** outer rings d 15.5 (N) / 17.6 (L), round (no cut-back rings). **Inner pads `dia_inner` 19.2 (N) / 20.6
   (L)** (In2 / In3; L read on VE016 only), round, no trimmed pads; a via has a pad on In2 / In3 only where a track or
   zone joins it (the bare barrel d ~9 elsewhere; `via_unconnected_layers: remove_except_start_end`). A track end joins
