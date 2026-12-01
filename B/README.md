@@ -859,6 +859,13 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
   the fab marks (F.Fab, not printed); the thin features (faithful set; widened in the fab sets); the 46 one-spoke
   reliefs and 6 closed pockets; H6-H13 0.34-0.41 mm from the edge; U4's silk label at the edge; U3's fingers
   wire-bond lands, no paste (test / programming lands and fiducials no paste either).
+- **The probe's new kinds** (`B/reviews/step9_probe_p9b.md`; page `out/review_B/step9_fab_choices.html`; the user
+  2026-12-01, all as recommended, fab sets only): **q1a** VCW005's In2 pad 19.2 -> ~18.3 (the 4-mil spacing; the
+  step-8 exception left out of the fab sets); **q2a** VW031 / VW021 / VW014's In1 pads shrunk to each fab's hole-to-copper
+  minimum (7.53-7.77 from the NPTH H12 / H8 / H7); **q3a** silk widened only where too thin (J6's pin-1 bar away from
+  its opening, L3's dot; the filled marks of Q1 / U1 / U4 as drawn: a `silk_min_line` tool change); **q4a** the two
+  B.Cu horns (step 8's 5) dropped in the fab sets (the faithful set keeps them); **q5a** PCBWay's medium class for H4 /
+  H5 / TH1's plated-hole rings (6.15-6.3 mil).
 - **Settled**: U3's model (the user's b, later: the STEP files use the current model; re-exported when the user's B
   variant arrives); fab origin at the outline's bounding-box bottom-left (0, 472.39); "PN 297, Rev 2" in the drawing's
   title block; never the photo layers; silk clipped at the mask openings; drill files in mm, plated / unplated separate.
