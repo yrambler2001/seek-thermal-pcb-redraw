@@ -78,3 +78,24 @@ Everything else **ok**.
 F1_bottom_edge.png, F2_TR_corner.png, F3_hole_faces.png, F4_P3_BCu_vs_BMask.png, F5_numbers_H3.png; dots_P3.png,
 dots_top.png; context u_tabs.png, uc_all_Bm.png, uc_all_Fns.png, holesN_H345.png, holesN_H12.png, xrays_sheet.png,
 ov_shutter.png. Scratch scripts and the unmasked images in `work\S304_full_27\rv12s27\`.
+
+## Orchestrator's routing (2026-12-02)
+1 (bottom edge) and 3 (the faces' offset, the `canvas_B` rule, SENSORS.md) to the drafter; 2 kept (one radius, the
+user's rule; TR ~0.8 at 45 deg accepted); 4 noted for step 3 (P3 placed from B.Mask); 5 accepted.
+
+## Fix (drafter r12s27, 2026-12-02; 35 tool calls)
+- **Edges on the unmasked stacks** (`registration.yaml` `unmasked:` Fns, Fsh, Bm, Bp, Bn, Bd, Bs; grid residuals
+  0.02-0.24 px; inputs.yaml *@Unmasked on `canvas`; Edge.Cuts -> B.Mask@Unmasked). Edge read at the steepest rise into
+  the board's blue surface (not a fixed threshold), median of the six stacks over the regular sections (the regular
+  sections corrected: the top tab region had partly counted as straight). **Outline 641.40 x 725.55 mil** (16.292 x
+  18.429 mm; was 641.07 x 724.66; the bottom 0.9 out, as the reviewer read); every edge within 0.6 of the single
+  stacks (the shutter stack 0.9). Origin px (216.224, 306.479) (was (219.378, 306.824)): every coordinate moved
+  (+0.39, +0.04). **One R 77.97** (clean fits only, rms < 0.45: TL 80.15, TR 76.07, BL 77.85, BR 77.79). Not drawn: top
+  tab remnant x 238-411 up to 12.7 out (the aligned cut had hidden most of it) + a notch 3.9 in at x 411-454; bottom
+  2.5 out at x 238-294, 5.2 in at x 294-398; left filed 3.2 in at y 232-478; right chip 1.1 in at y 459-496.
+- **`canvas_B`**: B minus F ring / land centres at the 5 holes on B.Cu, B.Mask, B.Mask@Dirty (15 readings) **(-1.18,
+  +0.75) mil**, sd (0.44, 0.37), top and bottom holes alike (a constant); vias as a cross-check only (-0.85, +1.67, their
+  B pads pulled +y by teardrops / traces). frame.yaml `canvas_B` dx [-1.18, -3.8969, 0, 0, 0, 0], dy [0.75, 0, ...]; on
+  it: B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers; on `canvas`: the sensor-side photos, the X-rays, all
+  @Unmasked. Holes at the F ring centres: H1 (88.11, 78.23), H2 (403.09, 117.41), H3 (572.39, 76.43), H4 (76.67,
+  651.15), H5 (572.05, 651.69). Checks `chk_holes_B.png`, `chk_outline_unmasked.png`. Build: readback 0, DRC 0 / 0.

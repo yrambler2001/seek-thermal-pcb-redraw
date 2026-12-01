@@ -2,6 +2,17 @@
 # agent r12s27 (2026-12-01). Units px: points [sx, sy, cx, cy] = source photo px -> canvas px (the canvas = F.Cu's
 # photo, 5632 x 6464, top view; every aligned photo shares it). Matching scripts: work/S304_full_27/r12s27/.
 canvas: F.Cu
+# The photo pipeline's UNMASKED stacks (the board with the mat / tape round it; the aligned photos end in the pipeline's
+# cut, which runs inside the board at the bottom and the rounded corners), mapped onto the canvas by
+# tools/sensor_inputs.py unmasked (step 2 fix after review rv12s27, 2026-12-02): the edge layers *@Unmasked.
+unmasked:
+  Fns: 4_Top_No_Shutter
+  Fsh: 3_Top
+  Bm: 6_Bottom_No_Components
+  Bp: 1_Bottom
+  Bn: 2_Bottom_No_Plastic
+  Bd: 5_Bottom_No_Components_Dirty
+  Bs: 7_Bottom_No_Components_Sanded
 photos:
   B.Numbers:
     src: IMG_9529.jpg
