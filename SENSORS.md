@@ -8,18 +8,18 @@ results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 s
 
 ## The boards
 
-| Folder | Board mark | Pairs with (the user) | Notes (first look, 2026-12-01) |
-|---|---|---|---|
-| `S206_full` | PCB2435 REV3 | A (see below) | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
-| `S206_half` | PCB1830 REV2 | A | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
-| `S304_full` | PCB2436 REV3 | A | blue; three 8-pin filters (L1, L2, L4) |
-| `S304_half` | PCB1887 REV3 | A | blue, "QVGA"; SPI flash (MX25...) on the component side |
-| `S304_full_27` | PCB5103 REV1 | **D** (the user: "D is PCB for sensor 27") | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
+| Folder | Board mark | Main board (the user) | Split of (the user) | Notes (first look, 2026-12-01) |
+|---|---|---|---|---|
+| `S206_full` | PCB2435 REV3 | A | B | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
+| `S206_half` | PCB1830 REV2 | A | B | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
+| `S304_full` | PCB2436 REV3 | A | C | blue; three 8-pin filters (L1, L2, L4) |
+| `S304_half` | PCB1887 REV3 | A | C | blue, "QVGA"; SPI flash (MX25...) on the component side |
+| `S304_full_27` | PCB5103 REV1 | **D** | C | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
 
 Each board is ~17-21 mm a side with ~15-25 parts: on the sensor side a bare die, glued and wire bonded, and a coil
 shutter over it; on the component side the board-to-board connector (P3), 0402 parts, a 4-resistor array, 8-pin
-filters, 6-pin ICs (and the SPI flash on the two "half" boards). Which main board pairs with S206_full, S206_half,
-S304_full and S304_half is asked in group 1's method (the user wrote "A PCB connected to Sensor PCB").
+filters, 6-pin ICs (and the SPI flash on the two "half" boards). The pairs and splits are the user's (2026-12-01,
+G1 page): "S304_full_27 pairs with D and the other four with A; 304 is C; 206 is B".
 
 ## Inputs (read-only)
 
@@ -87,6 +87,42 @@ of B or C PCBs."
   shutter / filter nets (CAM_DATA0-7, PCLK, MCLK, FRAME, RW, ARESET_N, SHUTTER_A / B, the supplies) up to small
   deviations; A's or D's connector pins carry the other end. Differences go to the user.
 - Use in **the schematic** (after G5): sensor + A and sensor + D are drawn as split variants of B's or C's schematic.
+
+### The board-to-board connector (the user, 2026-12-01, G1 page)
+
+The user: "connectors are DF40C-24DS-0.4V(51) DF40C-24DP-0.4V(51)"; "connector schematic is supposedly this" (three
+screenshots, copied to `datasheets/DF40-sensor-connector/`, `datasheets/INDEX.md`): a camera core's table and its two
+symbols, **processor side P1 = DF40C-24DP-0.4V(51)** (header), **sensor side J1 = DF40C-24DS-0.4V(51)**
+(receptacle). Transcribed:
+
+| Signal | P1 (processor) | J1 (sensor) | Type / level (the table, processor side) | Description |
+|---|---|---|---|---|
+| PCLK | 1 | 23 | in, 2.8 | pixel clock |
+| RW | 3 | 21 | in, 2.8 | bus direction |
+| FRAME | 5 | 19 | in, 2.8 | frame sync |
+| DATA0-7 | 9, 11, 13, 15, 17, 19, 21, 23 | 15, 13, 11, 9, 7, 5, 3, 1 | I/O, 2.8 | data bus |
+| MOSI | 4 | 22 | in, 2.8 | sensor SPI MOSI |
+| SCLK | 6 | 20 | in, 2.8 | sensor SPI clock (in from the sensor) |
+| MCLK | 8 | 18 | out, 2.8 | "Not Used" |
+| nSS (SCT_NSS) | 10 | 16 | out, 2.8 | sensor SPI chip select |
+| FPA_EN | 12 | 14 | out, 2.8 | sensor power enable to the LDO |
+| MISO | 14 | 12 | out, 2.8 | sensor SPI MISO |
+| ARESET_N | 16 | 10 | out, 2.8 | sensor reset |
+| FLAG- | 18 | 8 | out, VIN | shutter drive - |
+| FLAG+ | 20 | 6 | out, VIN | shutter drive + |
+| VIN (VIN_A) | 22 | 4 | power, 3.3-5.0 V | supply |
+| GND | 2, 7, 24, 0 (shell) | 2, 17, 24 | power | return |
+
+Notes for G2 / G1's step 3 (not decided here): the signal names match C's sensor nets (DATA0-7, PCLK, MCLK, FRAME,
+RW, ARESET_N; FLAG+/- = SHUTTER_A / B). A's and D's J3 were identified in their step 3 as a receptacle (DS,
+`DF40C(2.0)-24DS-0.4V`, from the measured stack height); in this reference the processor side carries the header
+(DP). Which one the sensor boards' P3 is (DP or DS) is read from the photos in G1's step 3; the mismatch with A / D's
+J3 (and the user's "(51)" vs A / D's "(2.0)") goes to the user if the photos confirm it.
+
+### G1 method (the user, 2026-12-01)
+
+Answered by the pairs above; questions 1 (the nine stops) and 3 (how G1 runs) not changed by the user: the
+recommendations stand (1a, 3a).
 
 ### Settled at the start (method page, no objection)
 
