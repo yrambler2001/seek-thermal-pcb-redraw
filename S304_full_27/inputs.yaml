@@ -1,0 +1,36 @@
+# Sensor board S304_full_27 (PCB5103 REV1) inputs (read-only photos). Not design decisions.
+# The photo pipeline's aligned set "..\..\aligned_sensors\S304_full_27\" (2026-12-01): every layer registered to the
+# sensor side's no-shutter photo (4_Top_No_Shutter, the reference); the component side also flipped to the same view
+# (`bottom_flipped\` = the horizontal mirror of `bottom\`, boards.json "flip: horizontal"), so every photo here is in
+# TOP view (the sensor side up). All 5632 x 6464 px. Paths are relative to this folder.
+# There is no inner-layer photo and no sanded sensor-side photo (SENSORS.md): F.Cu is read through the thin mask.
+# Stack: F = the sensor side (the bare die, wire bonded, and the coil shutter), B = the component side (P3, the
+# board-to-board connector, the 0402s, R2, U1 / U2, L3).
+layers:
+  F.Cu:   {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: "light (seen through the mask)", registration: canvas}
+  F.Mask: {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: mask + silk photo, registration: canvas}
+  F.Mask@Shutter: {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_3_Top_top.jpg", copper: "mask + silk photo, the coil shutter on", registration: canvas}
+  B.Cu:   {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_7_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas}
+  B.Mask: {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_6_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo, registration: canvas}
+  B.Mask@Parts:    {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_1_Bottom_bottom_flipped.jpg", copper: "mask + silk photo, the parts on (glue at three corners)", registration: canvas}
+  B.Mask@NoPlastic: {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_2_Bottom_No_Plastic_bottom_flipped.jpg", copper: "mask + silk photo, the parts on, P3's plastic and the glue blobs off", registration: canvas}
+  B.Mask@Dirty:    {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_5_Bottom_No_Components_Dirty_bottom_flipped.jpg", copper: "mask + silk photo, parts off, solder / flux residue", registration: canvas}
+  # The user's numbers photo (IMG_9529, a phone photo of the sanded component side seen from below, green numbered
+  # dots) and the chosen X-ray, each warped onto this canvas by tools/sensor_inputs.py (registration.yaml).
+  B.Numbers: {file: "../work/S304_full_27/inputs/B.Numbers.jpg", copper: "light (the user's numbers photo, warped)", registration: canvas}
+  # XRay = X-ray b9307b17 (pose C: the least oblique of the 18; registration.yaml says why), XRay@A = 67d59d47 (pose A:
+  # oblique along y instead of x: the two views' parallax gives a path's depth). Copper reads BRIGHT on these X-rays
+  # (attenuation; holes black). Both mapped on the board's mid-plane (holes + via barrels).
+  XRay:      {file: "../work/S304_full_27/inputs/XRay.jpg", copper: "bright (X-ray, both faces projected; warped)", registration: canvas}
+  XRay@A:    {file: "../work/S304_full_27/inputs/XRay@A.jpg", copper: "bright (X-ray, second view; warped)", registration: canvas}
+# Every photo layer borrows the `canvas` registration (frame.yaml layers: the aligned photos' x / y anisotropy, a
+# linear field; the orchestrator's decision 1, 2026-12-01). B.Numbers / XRay sit on the canvas too.
+# Photo layer used for each KiCad layer when nothing else is said.
+kicad_layer_photo:
+  F.Cu: F.Cu
+  B.Cu: B.Cu
+  F.Mask: F.Mask
+  F.SilkS: F.Mask
+  B.Mask: B.Mask
+  B.SilkS: B.Mask
+  Edge.Cuts: B.Mask    # the board end with background beyond on the most sides (outline.yaml); B.Cu's cut lies on the board

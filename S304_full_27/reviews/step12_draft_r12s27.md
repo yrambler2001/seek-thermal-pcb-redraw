@@ -111,3 +111,25 @@ and in `decisions\`: `frame.yaml`, `board.yaml`, `outline.yaml`, `parts\holes.ya
    is d 68 like H5.
 6. **The three corner holes differ in size** (`q6_npth_sizes.png`): recommended: keep them as measured, each with its
    own footprint. The alternative is one shared footprint.
+
+## Follow-up: the orchestrator's decisions applied (27 more tool calls, ~573k tokens in all)
+
+The orchestrator decided: the scale per axis (P3's pitch + a linear x field), one corner radius, straight edges,
+P3's 28 lands to step 3 / the user, H4 round d 64, the corner holes as measured, no k1 lens term, H1 / H2 keep their
+names. Private build: readback 0, DRC 0 / 0.
+
+- **Scale**: `px_per_mm` **320.77** (P3 along y, 128.307 px per 0.4 mm); rotation -0.073 deg and origin px (219.378,
+  306.824) unchanged. x: **s_x 319.52** = mean of 8 readings of R2 / L3's 0.5 mm land pitch on B.Cu / B.Mask (spread
+  318.96-320.04, sd 0.37); the bond fingers give 319.45 if 0.24 mm, the scan's x 319.63. Field `layers: canvas`,
+  centre [0, 0], scale [1000, 1000], dx [0, -3.8969, 0, 0, 0, 0], dy 0; every photo layer `registration: canvas`
+  (B.Numbers, XRay, XRay@A too). With the field: R2 / L3 0.5000 mm, P3 0.4000 mm, bond fingers 0.2399 mm (9.45 mil).
+  Warp residuals unchanged (B.Numbers 42 / 96 um, XRay 9 / 25, XRay@A 18 / 47).
+- **Outline 641.07 x 724.66 mil** (16.283 x 18.406 mm; was 639.81 x 726.06); one radius **78.04** (TL 81.04, TR 77.30,
+  BL 77.31, BR 76.50); the irregular sections not drawn: top x 293-435, bottom x 151-336, left y 263-533.
+- **Holes** re-expressed: H1 (87.72, 78.18), H2 (402.71, 117.36), H3 (572.00, 76.39), H4 (76.28, 651.11), H5 (571.66,
+  651.65); diameters unchanged; edge distances 57.1 / 96.3 / 38.6 / 41.2 / 34.1.
+- **Checks** (view.py): `chk_holes.png` (all five holes on F.Cu / B.Cu / B.Mask), `chk_outline.png` (the four corners
+  and edge middles on F.Cu, @NoPlastic, @Dirty); TL: the single radius runs 1.2 mil outside the visible corner at
+  45 deg (its own radius is larger).
+- `frame_points.yaml`: note only (row spacing 2.406 mm at the x scale; nominal values in design mm). README section
+  rewritten (CRLF).

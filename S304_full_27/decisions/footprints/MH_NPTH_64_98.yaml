@@ -1,0 +1,14 @@
+name: MH_NPTH_64_98
+type: tht
+description: "non-plated mounting hole, drill ~64 mil (1.62 mm), with a round copper land d 97.9 on F.Cu and B.Cu (H4)"
+note: >-
+  Step 2, drafter r12s27 (2026-12-01), measured on H4 (bottom-left corner) with work/S304_full_27/r12s27/holes.py.
+  Unplated (bare laminate wall, seen as a pale crescent on F.Cu / B.Mask; no number on the numbers photo). The HOLE IS
+  NOT ROUND: the outlines of its two faces are offset diagonally (a slanted or re-worked bore: crescent of wall on F.Cu
+  at the lower right, on B.Mask at the bottom; work/S304_full_27/views/r12s27/bl_hole.jpg), the circle fits have rms
+  12.8-14.0 px: B.Cu 64.09, B.Mask 63.42, F.Mask@Shutter 64.28 -> 64 (doubtful +-2; F.Cu's fit fails on the bright
+  cloth seen through it). LAND: the white finished annulus, F.Cu 98.33 (rms 0.9 px), F.Mask@Shutter 98.71, B.Mask
+  97.39, 5_Dirty 97.55, B.Cu finish edge 97.39 -> 97.9 (F 98.33 / B 97.39 mean); round and concentric (the land, not
+  the bore, is the design). Joined solid to the pour on both faces (as H3). Own footprint: larger than H3's.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 97.9, drill: 64.0, plated: false, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "non-plated drill ~64 (not round, faces offset); copper land d 97.9 on both faces (joined to the pour)"}

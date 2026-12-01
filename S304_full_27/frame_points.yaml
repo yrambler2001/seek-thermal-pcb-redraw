@@ -1,0 +1,40 @@
+# Step 1 (sensor board S304_full_27, agent r12s27, 2026-12-01): P3's 28 land centres (2 rows of 14 at 0.4 mm; the
+# board-to-board connector on the component side) on B.Cu (the sanded photo, bottom_flipped = top view), canvas px.
+# y = the mean of the top / bottom edge midpoints on up to 37 vertical profiles across the land's middle 220 px
+# (work/S304_full_27/r12s27/p3fit2.py, threshold = mid of the 85th / 8th percentiles round the land, profiles with a
+# land height 55-85 px kept, 2.5 px outliers dropped); x = the land's free OUTER end (left row: left end, right row: right
+# end; median of 11 rows) -/+ half the median land length of that row (lands with both ends free: L 322.6 px / R 325.2
+# px); where the outer end is joined to copper (L01, L02, R01, R05, R14) x = the row's fitted outer-end line.
+# Nominal (mil, top view): y = k x 0.4 mm (15.7480 mil) from the top land (the DF40 pitch, exact); x = 0 for the left
+# row and 2.4 mm (94.4882 mil) for the right row = an ASSUMED row spacing (measured 768.8 px = 2.406 mm at s_x 319.52
+# px/mm, the canvas field): the x of the right row is not an independent scale check. Pitch fits: B.Cu L 128.297 +- 0.033 px / R 128.355
+# +- 0.053 px (rms 0.50 / 0.80), B.Mask 128.281 / 128.294 (rms 0.58 / 0.47) -> 128.307 px = 320.77 px/mm along y.
+# Re-fit: tools/measure.py S304_full_27 fit S304_full_27/frame_points.yaml (nominal unit = mil)
+- {name: L01, px: [4249.48, 2755.96], nom: [0.0000, 0.0000], note: "x from the row line (outer end joined)"}
+- {name: L02, px: [4249.83, 2884.28], nom: [0.0000, 15.7480], note: "x from the row line (outer end joined)"}
+- {name: L03, px: [4251.55, 3011.31], nom: [0.0000, 31.4961]}
+- {name: L04, px: [4251.55, 3140.34], nom: [0.0000, 47.2441]}
+- {name: L05, px: [4250.79, 3268.73], nom: [0.0000, 62.9921]}
+- {name: L06, px: [4251.60, 3396.66], nom: [0.0000, 78.7402]}
+- {name: L07, px: [4250.34, 3524.99], nom: [0.0000, 94.4882]}
+- {name: L08, px: [4252.23, 3653.57], nom: [0.0000, 110.2362]}
+- {name: L09, px: [4249.55, 3780.96], nom: [0.0000, 125.9842]}
+- {name: L10, px: [4252.22, 3910.28], nom: [0.0000, 141.7323]}
+- {name: L11, px: [4252.09, 4038.42], nom: [0.0000, 157.4803]}
+- {name: L12, px: [4251.45, 4166.30], nom: [0.0000, 173.2283]}
+- {name: L13, px: [4254.27, 4294.92], nom: [0.0000, 188.9764]}
+- {name: L14, px: [4257.46, 4424.22], nom: [0.0000, 204.7244]}
+- {name: R01, px: [5019.27, 2759.19], nom: [94.4882, 0.0000], note: "x from the row line (outer end joined)"}
+- {name: R02, px: [5020.36, 2886.39], nom: [94.4882, 15.7480]}
+- {name: R03, px: [5020.51, 3015.52], nom: [94.4882, 31.4961]}
+- {name: R04, px: [5020.00, 3143.64], nom: [94.4882, 47.2441]}
+- {name: R05, px: [5019.62, 3271.49], nom: [94.4882, 62.9921], note: "x from the row line (outer end joined)"}
+- {name: R06, px: [5020.02, 3399.46], nom: [94.4882, 78.7402]}
+- {name: R07, px: [5016.07, 3527.94], nom: [94.4882, 94.4882]}
+- {name: R08, px: [5017.19, 3655.11], nom: [94.4882, 110.2362]}
+- {name: R09, px: [5019.94, 3785.98], nom: [94.4882, 125.9842]}
+- {name: R10, px: [5020.89, 3913.03], nom: [94.4882, 141.7323]}
+- {name: R11, px: [5022.88, 4042.72], nom: [94.4882, 157.4803]}
+- {name: R12, px: [5020.11, 4170.83], nom: [94.4882, 173.2283]}
+- {name: R13, px: [5020.45, 4299.34], nom: [94.4882, 188.9764]}
+- {name: R14, px: [5020.40, 4426.38], nom: [94.4882, 204.7244], note: "x from the row line (outer end joined)"}

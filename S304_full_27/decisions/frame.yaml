@@ -1,0 +1,39 @@
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the aligned set "aligned_sensors\S304_full_27",
+# 5632 x 6464 px, every layer registered to 4_Top_No_Shutter = F.Cu, the bottom photos used from bottom_flipped).
+# board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
+units: mil
+px_per_mm: 320.77
+rotation_deg: -0.073
+origin_px: [219.378, 306.824]
+note: >-
+  Step 1 (agent r12s27, 2026-12-01; scale scheme per the orchestrator's decision 1, the same for all five sensor
+  boards). SCALE = P3's pitch axis (y here), the other axis as the linear registration field `canvas` (below), which
+  every photo layer borrows (inputs.yaml `registration: canvas`). Y: P3's 0.4 mm pitch (DF40, exact; 2 rows of 14
+  lands) measured on B.Cu (the sanded photo) and B.Mask (silver in the openings): work/S304_full_27/r12s27/p3fit2.py,
+  land y-centre = mean of the top / bottom edge midpoints on up to 37 profiles per land, per-row linear fit: B.Cu L
+  128.297 +- 0.033 / R 128.355 +- 0.053 px (rms 0.50 / 0.80), B.Mask 128.281 +- 0.038 / 128.294 +- 0.031 (rms 0.58 /
+  0.47) (5_Dirty 128.394 / 128.355, not used) -> 128.307 px per 0.4 mm = 320.77 px/mm (+- 0.09 from the photo spread;
+  the scan's y 320.59: +0.06 %; the scan's mean 320.11: +0.21 %). Row spacing (land centres) 768.8 px = 2.406 mm. X: no
+  DF40 pitch runs along x; the 0.5 mm 4-land arrays read R2 160.02 / 159.76 (B.Cu top / bottom row), 159.76 / 159.72
+  (B.Mask), L3 159.78 / 159.56 (B.Cu), 160.00 / 159.48 (B.Mask) px -> s_x = 319.52 px/mm (mean of the 8, spread 318.96
+  .. 320.04, sd 0.37, se 0.13); checks: the sensor die's 23 bond fingers on F.Cu 76.667 px = 319.45 at C's 0.24 mm, the
+  scan's x 319.63. x / y = 0.99610 (-0.39 %; the scan -0.30 %). Field: dx = c1 * x / 1000 with c1 = (319.52 / 320.77 - 1)
+  x 1000 = -3.8969 (centre [0, 0] = the origin, which does not move), dy = 0. With it the R2 / L3 pitch reads 0.5000 mm,
+  P3 0.4000 mm, the bond fingers 0.2399 mm (9.45 mil). The 3 x 7 small-via field left of the die is NOT an exact grid
+  (1.0 mm class, rms 5.9 / 6.6 px per via on B.Cu / F.Cu, the same per-via offsets on both faces): not used.
+  ROTATION -0.073 deg = the mean of nine readings of long straight features (scatter -0.24 .. +0.04 deg; the photos
+  have a small shear): F.Cu's copper-pour edge lines along the board edges (the light line under the mask:
+  work/S304_full_27/r12s27/pourline.py, ~400 profiles each, rms 0.9-3.3 px) left -0.036 / right -0.030 / top -0.136;
+  B.Cu's copper pull-back edges left -0.052 / right -0.081 / top -0.237; P3 on B.Mask: rows (left vs right land
+  y-centres, 14 pairs) +0.036, columns (free outer ends) -0.021 (mean of -0.093 / +0.051); P3 columns on B.Cu -0.097.
+  Not used: P3's rows on B.Cu (+0.244: the right row sits 3.3 px lower than the left on this photo only, B.Mask 0.5 px)
+  and the bottom lines (rms 6.7-16 px: interrupted). 0.05 deg = 0.6 mil over the board: below the edges' own wobble.
+  ORIGIN (step 2): the outline's bounding-box top-left (A-D convention): px (219.378, 306.824) = the left edge
+  (x 0) and the top edge (y 0) of outline.yaml. Step 1's provisional origin was P3's land L01 (px (4251.51, 2755.96)),
+  now at (496.44, 301.23). F.Cu (4_Top_No_Shutter) stays the reference photo (the canvas); no per-photo registration
+  fields beyond `canvas` yet (the other photos are the pipeline's alignment to F.Cu: B.Cu vs F.Cu at the plated holes'
+  rings ~1-2 mil).
+# The canvas's x / y anisotropy (orchestrator's decision 1, 2026-12-01): a linear field every photo layer borrows
+# (inputs.yaml `registration: canvas`); basis d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2, u = x / 1000, v = y / 1000.
+layers:
+  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, -3.8969, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x scale of the aligned photos: s_x 319.52 px/mm (R2 / L3 0.5 mm land pitch, 8 readings on B.Cu / B.Mask, spread 318.96-320.04; bond fingers at 0.24 mm 319.45; the scan's x 319.63) vs px_per_mm 320.77 (P3's 0.4 mm pitch along y): c1 = (319.52 / 320.77 - 1) x 1000; board x lengths read 0.39 % longer than with one scale"}
