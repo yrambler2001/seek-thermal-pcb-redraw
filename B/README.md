@@ -572,6 +572,39 @@ All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, revi
   In4 EXTRA 1157 -> 950; B.Cu EXTRA 9781 -> 5585, MISSING 883 -> 759 (the rest: known places, listed pockets, land-corner
   slivers). Review page `out/compare_B_c4b/index.html` (C4a -> C4b; prev tree `out/prev_471f76f`).
 
+### Step 7 method (silkscreen and mask; the user's choices 2026-12-01)
+
+The user looked at crops of the mask photos first (choices page `out/review_B/step7_choices.html`, crops
+`work/B/views/m7/`: overviews, U3's window, the bottom windows, vias, the board text, the logos, the date code, the board
+ends) and chose (1a 2a 3a **4b** 5a 6a 7a):
+
+- **1a, as C with 3 drafters**: first, in parallel, the mask-photo registration (`rgmb`: per-photo fields; the fab's mask /
+  silk shift measured, not drawn; a proposal the orchestrator applies), the surveys `smtb` (top) / `smbb` (bottom), and
+  beside them the **step-8 research** (`q8cb` copper clearances / edge / via items, `q8lb` lands / necks / pads / the other
+  DRC items; evidence only, no file changed); then **three drafters at once** (top mask; bottom mask; silk of both sides +
+  F.Fab), one reviewer per draft, fixers (~5 findings each), re-reviews; all Opus; then C5.
+- **2a, mask openings per land type plus traced windows** (as A / C / D): each land type its own measured expansion,
+  centred on the lands; the windows traced as the photo shows (mask graphics): the top's **U3 window** (the die copper,
+  the 18 bond fingers, H4 / H5, the GND vias VW009 / VW028-VW031 inside it), the bottom's **X1, L3, R2, R3, U1 (X2SON-4),
+  U4 (WSON-6 + its pad)**, and any others the surveys find; expansion 0 for a land type whose lands all lie in a window.
+- **3a, vias tented on both sides** (`board.yaml via_tent: both`); vias inside a window open with it; the few with an
+  opening of their own (**VW007** on the top; others the surveys find) get it as a mask graphic.
+- **4b, designators ADDED** (B prints none; the user's choice, not faithful to the original): every part's reference
+  printed on its side's silk at one class per side (C's: top ~h 12.5 / thick 3.0, bottom ~h 13.0 / thick 3.1, w per
+  text), next to its part, on mask, clear of the openings, the other silk and the fab marks; C's placement relative to
+  the part is the model where the same part sits in the same place; hidden as on C: H1-H13, FID1-FID6, TH1 / TH2.
+- **5a, the "MyRsky" logo and its ellipse = a fab mark** (the fab line reads "MRK 94V-0": MRK = M-y-R-s-K-y): traced on
+  F.Fab, not printed.
+- **6a, the fab's marks on F.Fab, not printed** (as C): the UL mark (backwards R + U, with a "4"), "E360046", "MRK
+  94V-0", the seven-segment date code "2915" (x ~880-1050, y ~300-375); step 9's fab notes say where.
+- **7a, the bare strip at the board's ends** (mask ~5 short of the left end, ~2-3 of the right, both sides) **not drawn**
+  (the original fab's routing clearance, as C); step 9's fab notes mention it.
+- **As C (no choice)**: the mask photos registered per layer (degree 2); KiCad's stroke font at measured sizes (drawn =
+  printed ink - ~0.5 spread; KiCad's 25 % stroke cap); the designer's silk: the board text "PN 297, Rev 2" / "30 Sept 2014"
+  (left-aligned as printed), the circle round the RESET_N via VCW012 (as C's round VCW009), U2's body outline on the
+  bottom, the pin-1 marks (footprint graphics); raster logos traced as filled polygons; the silk keeps off the openings
+  (step 9's "subtract mask from silk"); bare test / programming / bond lands keep no paste.
+
 ## Status
 
 | Step | State |
@@ -582,7 +615,7 @@ All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, revi
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
-| 7. Silkscreen and mask | -- |
+| 7. Silkscreen and mask | **in progress** (2026-12-01): method agreed ("Step 7 method"); 7a registration rgmb, surveys smtb / smbb, step-8 research q8cb / q8lb |
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
 
@@ -607,11 +640,9 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C4b): board B steps 1-6 done** (step 6: sections "Step 6 method", "Step 6a
-results", "Step 6 results"; reports `B/reviews/step6*`; briefs in the orchestrator's scratch folder). Shared build `out/B`
-current (readback 0, every group joined on every layer, 0 unconnected; DRC 111 original clearances + 6 known warnings).
-Review page `out/compare_B_c4b/index.html` (C4a -> C4b; prev tree `out/prev_471f76f`), served at
-http://localhost:8765/pcb_faithful/out/... Next: **step 7 (silkscreen and mask): discuss its method with the user first**
-(board C's step 7 is the model: DRAFTING.md "Drafting mask and silkscreen"), then C5. For step 8: the original's tight spots,
-the starved one-spoke reliefs, the dangling N8 stubs / TFC026 / isolated tongues (exclusions); step 9: the two left arcs
-re-read (the user's 4a).
+**Resume here (2026-12-01, step 7 started after checkpoint C4b): board B steps 1-6 done; step 7's method agreed** (section
+"Step 7 method": the user's 1a-3a, **4b designators added**, 5a-7a). Running / next: 7a in parallel (registration rgmb,
+surveys smtb / smbb, step-8 research q8cb / q8lb; reports `B/reviews/step7a_*`, `step8_research_*`); then the orchestrator
+applies rgmb's frame proposal and decides the classes ("Step 7a results"); then three drafters (top mask, bottom mask, silk
+both sides + F.Fab), reviews, fixes, re-reviews, then C5. For step 8: the original's tight spots, the starved one-spoke
+reliefs, the dangling N8 stubs / TFC026 / isolated tongues (exclusions); step 9: the two left arcs re-read (the user's 4a).
