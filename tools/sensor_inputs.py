@@ -9,13 +9,22 @@ values photo, a numbers photo) and the X-rays (16-bit PNG, folder X). This tool 
   warp     for every entry of BOARD/registration.yaml: fit a homography from its matched points (source px ->
            canvas px of the aligned photos), report the residuals, and warp the source onto the canvas:
            work/BOARD/inputs/<layer>.jpg. inputs.yaml then lists that file as a photo layer, like any other.
-  all      both (the default).
+  unmasked for every entry of registration.yaml `unmasked:`: the photo pipeline's UNMASKED stack of that layer
+           (uploads/out_sensors/work/BOARD_<stem>_straight.jpg: the board with the mat / tape around it; the
+           aligned photos end in the pipeline's convex cut, which runs inside the board at rounded corners) mapped
+           onto the aligned photo of the same layer: a SIFT homography, refined by a quadratic field fitted to
+           template matches on a grid (method of agent r12s206f, 2026-12-01); bottom-side layers are mirrored to
+           top view as bottom_flipped. Writes work/BOARD/inputs/unmasked_<name>.jpg; reports the residuals.
+  all      convert, warp and unmasked (the default).
 
 BOARD/registration.yaml (written by the step-1 drafter; units px):
   canvas: F.Cu                      # an inputs.yaml layer: its photo's size is the canvas (all aligned photos share it)
   photos:
     B.Numbers: {src: IMG_9529.jpg, points: [[sx, sy, cx, cy], ...], note: "..."}   # >= 8 points, spread over the board
     XRay:      {src: x_86550e330bc347c2bb8866776ecbd561.png, points: [...], note: "..."}
+  unmasked:                         # optional: name -> the pipeline's layer stem (boards.json)
+    Fns: 3_Top_No_Shutter
+    Bm: 4_Bottom_No_Components
 A homography may mirror (a photo taken from the other side): the matched points decide it. Points are source px ->
 canvas px (canvas = the top-view frame of the aligned photos: bottom-side layers come from bottom_flipped).
 
@@ -112,6 +121,105 @@ def warp(board: str) -> None:
         print("   worst points (row: residual px): " + ", ".join(f"{i}: {res[i]:.1f}" for i in worst))
 
 
+ALIGNED = fa.ROOT.parent / "aligned_sensors"
+STACKS = fa.ROOT.parent / "out_sensors" / "work"
+
+
+def _basis(x, y, c):
+    u = (x - c[0]) / 3000.0
+    v = (y - c[1]) / 3000.0
+    return np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], -1)
+
+
+def unmasked_one(board: str, name: str, stem: str, side: str, out_dir: Path) -> None:
+    """One unmasked stack -> the aligned photo's frame (top view). The method of agent r12s206f's scratch script."""
+    S = cv2.imread(str(STACKS / f"{board}_{stem}_straight.jpg"))
+    C = cv2.imread(str(ALIGNED / board / side / f"{board}_{stem}_{side}.jpg"))  # unflipped: bottom mirrored below
+    if S is None or C is None:
+        fa.die(f"unmasked {name}: cannot read the stack or the aligned photo of {stem}")
+    sg = cv2.cvtColor(S, cv2.COLOR_BGR2GRAY)
+    cg = cv2.cvtColor(C, cv2.COLOR_BGR2GRAY)
+    k = 0.25
+    s4 = cv2.resize(sg, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    c4 = cv2.resize(cg, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    sift = cv2.SIFT_create(8000)
+    ks, ds = sift.detectAndCompute(s4, None)
+    kc, dc = sift.detectAndCompute(c4, (c4 > 8).astype(np.uint8))
+    good = [a for a, b in cv2.BFMatcher().knnMatch(dc, ds, k=2) if a.distance < 0.75 * b.distance]
+    pc = np.float32([kc[a.queryIdx].pt for a in good]) / k
+    ps = np.float32([ks[a.trainIdx].pt for a in good]) / k
+    H, inl = cv2.findHomography(pc, ps, cv2.RANSAC, 6.0)
+    Wp = cv2.warpPerspective(sg, H, (cg.shape[1], cg.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    P, D = [], []
+    half, srch = 48, 16
+    for y in range(300, cg.shape[0] - 300, 160):
+        for x in range(300, cg.shape[1] - 300, 160):
+            patch = cg[y - half:y + half, x - half:x + half]
+            if patch.min() < 10 or patch.std() < 12:
+                continue
+            win = Wp[y - half - srch:y + half + srch, x - half - srch:x + half + srch]
+            if win.min() < 5:
+                continue
+            r = cv2.matchTemplate(win, patch, cv2.TM_CCOEFF_NORMED)
+            _, mx, _, loc = cv2.minMaxLoc(r)
+            if mx < 0.7 or not (1 <= loc[0] < r.shape[1] - 1 and 1 <= loc[1] < r.shape[0] - 1):
+                continue
+            l, rr = r[loc[1], loc[0] - 1], r[loc[1], loc[0] + 1]
+            t, bb = r[loc[1] - 1, loc[0]], r[loc[1] + 1, loc[0]]
+            dx = 0.5 * (l - rr) / (l - 2 * mx + rr)
+            dy = 0.5 * (t - bb) / (t - 2 * mx + bb)
+            P.append((x, y))
+            D.append((loc[0] + dx - srch, loc[1] + dy - srch))
+    P = np.array(P, float)
+    D = np.array(D, float)
+    c = (cg.shape[1] / 2.0, cg.shape[0] / 2.0)
+    ok = np.ones(len(P), bool)
+    for _ in range(5):
+        B = _basis(P[ok, 0], P[ok, 1], c)
+        cx, *_ = np.linalg.lstsq(B, D[ok, 0], rcond=None)
+        cy, *_ = np.linalg.lstsq(B, D[ok, 1], rcond=None)
+        Ba = _basis(P[:, 0], P[:, 1], c)
+        res = np.hypot(Ba @ cx - D[:, 0], Ba @ cy - D[:, 1])
+        ok = res < max(3 * np.median(res[ok]) * 1.4826, 1.0)
+    yy, xx = np.mgrid[0:cg.shape[0], 0:cg.shape[1]].astype(np.float32)
+    mapx = np.zeros_like(xx)
+    mapy = np.zeros_like(yy)
+    for r0 in range(0, cg.shape[0], 512):
+        xs, ys = xx[r0:r0 + 512], yy[r0:r0 + 512]
+        Bb = _basis(xs.ravel(), ys.ravel(), c)
+        q = np.stack([xs.ravel() + Bb @ cx, ys.ravel() + Bb @ cy], 1)[None].astype(np.float64)
+        q = cv2.perspectiveTransform(q, H)[0]
+        mapx[r0:r0 + 512] = q[:, 0].reshape(xs.shape)
+        mapy[r0:r0 + 512] = q[:, 1].reshape(xs.shape)
+    out = cv2.remap(S, mapx, mapy, cv2.INTER_CUBIC, borderValue=(255, 0, 255))
+    if side == "bottom":
+        out = np.ascontiguousarray(out[:, ::-1])
+    dst = out_dir / f"unmasked_{name}.jpg"
+    cv2.imwrite(str(dst), out, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    print(f"unmasked {name} ({stem}): SIFT {len(good)} matches / {int(inl.sum())} inliers; grid {len(P)} matches, "
+          f"kept {int(ok.sum())}, residual median {np.median(res[ok]):.2f} / rms {np.sqrt((res[ok] ** 2).mean()):.2f} px"
+          f" -> {dst}")
+
+
+def unmasked(board: str) -> None:
+    reg_path = fa.ROOT / board / "registration.yaml"
+    if not reg_path.exists():
+        fa.die(f"no {reg_path}")
+    ent = (fa.load_yaml(reg_path) or {}).get("unmasked") or {}
+    if not ent:
+        print("unmasked: no entries in registration.yaml")
+        return
+    import json
+    sides = json.load(open(ALIGNED / "boards.json", encoding="utf-8"))["boards"][board]
+    out_dir = fa.work_dir(board) / "inputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, stem in ent.items():
+        side = "top" if stem in sides["top"] else "bottom" if stem in sides["bottom"] else None
+        if side is None:
+            fa.die(f"unmasked {name}: {stem} is not a layer of {board} in boards.json")
+        unmasked_one(board, name, stem, side, out_dir)
+
+
 def Image_size(p: Path):
     """(width, height) of an image without decoding all of it."""
     from PIL import Image
@@ -123,7 +231,7 @@ def Image_size(p: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("board")
-    ap.add_argument("what", nargs="?", default="all", choices=["convert", "warp", "all"])
+    ap.add_argument("what", nargs="?", default="all", choices=["convert", "warp", "unmasked", "all"])
     ap.add_argument("--src", help="the board's source folder (default: Desktop/uploads/sensors/sensors/BOARD)")
     a = ap.parse_args()
     src = Path(a.src) if a.src else SRC_ROOT / a.board
@@ -133,6 +241,8 @@ def main():
         convert(a.board, src)
     if a.what in ("warp", "all"):
         warp(a.board)
+    if a.what in ("unmasked", "all"):
+        unmasked(a.board)
 
 
 if __name__ == "__main__":
