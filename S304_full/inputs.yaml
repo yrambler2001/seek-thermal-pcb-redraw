@@ -12,15 +12,15 @@ layers:
   F.Mask:  {file: "../../aligned_sensors/S304_full/top/S304_full_3_Top_No_Shutter_top.jpg", copper: mask + silk photo (shutter removed), registration: canvas}
   F.Mask@Shutter: {file: "../../aligned_sensors/S304_full/top/S304_full_2_Top_top.jpg", copper: mask + silk photo (the coil shutter on), registration: canvas}
   # component side: sanded (mask ground off: the outer copper), without parts, with parts
-  B.Cu:    {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_7_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas}
-  B.Mask:  {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_6_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas}
-  B.Mask@Parts: {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on; grey epoxy over the P3 end, the right side in top view), registration: canvas}
+  B.Cu:    {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_7_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas_B}
+  B.Mask:  {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_6_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas_B}
+  B.Mask@Parts: {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on; grey epoxy over the P3 end, the right side in top view), registration: canvas_B}
   # the two "No Epoxy" photos: parts still on, the grey epoxy cleaned off the P3 end (more of the edge shows)
-  B.Mask@NoEpoxy:  {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_4_Bottom_No_Epoxy_bottom_flipped.jpg", copper: mask + silk photo (parts on, epoxy removed), registration: canvas}
-  B.Mask@NoEpoxy2: {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_5_Bottom_No_Epoxy_2_bottom_flipped.jpg", copper: mask + silk photo (parts on, epoxy removed, second take), registration: canvas}
+  B.Mask@NoEpoxy:  {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_4_Bottom_No_Epoxy_bottom_flipped.jpg", copper: mask + silk photo (parts on, epoxy removed), registration: canvas_B}
+  B.Mask@NoEpoxy2: {file: "../../aligned_sensors/S304_full/bottom_flipped/S304_full_5_Bottom_No_Epoxy_2_bottom_flipped.jpg", copper: mask + silk photo (parts on, epoxy removed, second take), registration: canvas_B}
   # the user's numbers photo (IMG_9528: a phone photo of the sanded component side, seen from below, green numbered
   # dots = vias joined on the inner layers) warped onto the canvas by tools/sensor_inputs.py (registration.yaml)
-  B.Numbers: {file: "../work/S304_full/inputs/B.Numbers.jpg", copper: "light (phone photo, numbers in green dots)", registration: canvas}
+  B.Numbers: {file: "../work/S304_full/inputs/B.Numbers.jpg", copper: "light (phone photo, numbers in green dots)", registration: canvas_B}
   # the X-ray chosen in step 1 (x_ff103f11d4794ad69037a8d44900defe, the user's S304_full/X/), warped onto the canvas
   # (registration.yaml): every layer at once, copper dark
   XRay:    {file: "../work/S304_full/inputs/XRay.jpg", copper: "dark (X-ray, all layers; air, holes and bare laminate saturate to black)", registration: canvas}
@@ -34,7 +34,10 @@ layers:
   B.Mask@UnmaskedNoEpoxy:  {file: "../work/S304_full/inputs/unmasked_Bne.jpg", copper: mask + silk photo (4_Bottom_No_Epoxy, unmasked), registration: canvas}
   B.Mask@UnmaskedNoEpoxy2: {file: "../work/S304_full/inputs/unmasked_Bne2.jpg", copper: mask + silk photo (5_Bottom_No_Epoxy_2, unmasked), registration: canvas}
 # The user's values photo (IMG_9516, red labels) stays unmapped: read by eye from work/S304_full/inputs/src/IMG_9516.jpg.
-# Every layer borrows the frame's `canvas` field (frame.yaml `layers: canvas`): the canvas's x / y stretch (linear).
+# Every layer borrows the frame's `canvas` field (frame.yaml `layers: canvas`): the canvas's x / y stretch (linear); the
+# component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts / @NoEpoxy / @NoEpoxy2, B.Numbers) borrow `canvas_B` = canvas
+# + the faces' artwork offset (+0.01, +0.19) mil (the orchestrator's rule, 2026-12-02); the *@Unmasked edge layers and
+# the X-ray stay on `canvas` (the physical / drill frame).
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
   F.Cu: F.Cu

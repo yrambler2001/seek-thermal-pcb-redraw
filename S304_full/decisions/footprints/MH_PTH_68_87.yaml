@@ -1,0 +1,14 @@
+name: MH_PTH_68_87
+type: tht
+description: "plated mounting hole, finished hole 68.32 mil (1.735 mm); land d 86.62 (the gold-finished ring in the component-side mask opening, joined to the B pour); no net decided (G2) (H3)"
+note: >-
+  Step 2, drafter r12s304f (2026-12-01; hole re-measured 2026-12-02 after review rv12s304f). Hole: the mean of the two
+  faces (360-ray gradient circle fits): sensor face F.Cu 554.5 px (rms 2.46) / F.Mask@Shutter 554.2 (2.54) -> 67.79 mil;
+  component face B.Cu 562.0 (5.48: the hole shows a bright and a dark half) / B.Mask 564.0 (5.32) -> 68.85 mil; the two
+  faces' centres differ by (1.03, 0.71) mil (the other holes' faces agree within 0.4): 558.7 px = 68.32 mil. Land: as H1 no
+  copper ring of its own: the hole sits in the B pour inside a gold-finished mask opening d 707.6 / 709.0 px (B.Mask,
+  hue / gray edge, rms 7.5 / 8.7) = the cyan ring on B.Cu d 712.1 (rms 11) -> 708.3 px = 86.62 mil, its centre 1.3 mil
+  above the hole (mask registration); on the sensor side the hole lies in the cream field. Drawn: one round land d 86.62
+  on both faces, centred on the hole. Plating assumed as H1.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 86.62, drill: 68.32, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "land d 86.62 = the B mask opening / B.Cu finish ring (707.6-712.1 px), hole 68.32 (the faces 67.79 / 68.85)"}

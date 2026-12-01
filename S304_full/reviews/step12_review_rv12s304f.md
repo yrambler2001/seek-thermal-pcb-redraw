@@ -60,3 +60,14 @@ Frame: `p3_bcu.png`, `fingers_fcu.png`, `die_fcu_all.png`. Left edge: `f1_left_e
   the visible corners), with these crops; the outline is redrawn on the answer.
 - 16 (H3 at the two-face mean) and the faces' artwork-offset rule (`canvas_B`) to the drafter now. 3, 4, 5, 14, 15, 17:
   ok / accepted.
+
+## Fix (drafter r12s304f, 2026-12-02; 19 tool calls)
+- **H3** re-measured: sensor side (F.Cu, F.Mask@Shutter) (562.79, 544.36) d 67.79; component side (B.Cu, B.Mask)
+  (563.82, 545.07) d 68.85 (the faces differ by (1.03, 0.71); other holes / vias 0.1-0.4: H3's own wall). **H3 at
+  (563.30, 544.72), drill 68.32**; footprint `MH_PTH_69_87` -> `MH_PTH_68_87` (land 86.62 unchanged).
+- **`canvas_B`** = `canvas` + **(+0.01, +0.19) mil** (16 clean via rings on both faces, one outlier dropped, + H2 / TH1 /
+  TH2 rings; drills agree (+0.03, -0.07) over 7 via pairs; a constant: linear terms would move things <= ~0.3). On it:
+  B.Cu, B.Mask, B.Mask@Parts, @NoEpoxy, @NoEpoxy2, B.Numbers; on `canvas`: F.Cu, F.Mask, F.Mask@Shutter, XRay, the six
+  *@Unmasked. H2 / TH1 / TH2 at the F ring centres; H1 at the hole centre, H3 at the two-face mean. H2's component-side
+  ring now (+0.20, +0.22) from the F ring. Check `chk2_holes_canvasB.png`. Outline unchanged (to the user at S1a).
+  Build: readback 0, DRC 0 / 0.
