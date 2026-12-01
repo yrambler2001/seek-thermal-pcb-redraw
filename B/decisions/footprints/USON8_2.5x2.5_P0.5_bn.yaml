@@ -1,5 +1,6 @@
 name: USON8_2.5x2.5_P0.5_bn
 type: smd
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): U6: one window per land column (mask graphics)
 description: "PG-USON-8-1 2.5 x 2.5 mm, 0.5 mm pitch (U6 Apple MFi 2.0C coprocessor): 8 lands 9.94 x 26.8, rows 2.3 mm apart, no centre land"
 note: >-
   Board B, drafter p3bn (step 3, 2026-11-30). C's candidate USON8_2.5x2.5_P0.5_BE (lands 9.1 x 25.9, rows 91, steps

@@ -1,5 +1,6 @@
 name: PADS2x5_P50_24.8x17.75_bs1
 type: smd
+mask: 2.6   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): J1 2.6 (J1.2-J1.10 ovals follow the lands); J1.1's own octagonal opening ~32.5 x 24.2 with ~7 chamfers: the bottom mask drafter (part level / mask graphic)
 teardrops: {length_ratio: 1.0, width_ratio: 1.0, max_length: 8.5, max_width: 15.5, curved: true, prefer_zone: false, note: "step 6 teardrops (drafter tdb, 2026-12-01): J1's oval lands (17.75 x 24.8): their thin (4.33 / 3.94) tracks flare more than the balls': photo (J1.2-J1.5, J1.9, J1.10) ~9.5 / 8.7 / 8.0 / 6.9 / 6.3 / 5.9 at s 0 / 0.5 / 1 / 2 / 3 / 4, back to the track at ~8. Drawn (15.5 wide, 8.5 long, curved) 9.3 / 8.5 / 7.9 / 6.9 / 6.1 / 5.5, rms 0.69 (with 2 TP ends); the round class 1.65, none 2.82, KiCad's default 3.40; tried 6-10 x 13-17 (0.87-1.36 before the per-pad J1.1). J1.1 (TBE030, flare ~3 long) has its own entry (teardrops/tdb.yaml). The USB pieces J1.9 / J1.10 (3.94): photo 9.6 / 9.0 / 8.6 / 7.5 and 10.2 / 9.5 / 8.9 / 7.7 at s 0 / 0.5 / 1 / 2, drawn 9.7 / 9.0 / 8.5 / 7.4 and 9.6 / 9.1 / 8.4 / 7.2: the pair's gap no narrower than the photo's; DRC unchanged"}
 description: "2 x 5 field of bare oval SMD lands 24.8 x 17.75 at 50 x 50 mil (1.27 mm), no paste (J1 of board B, bottom side: a programming / test pad field)"
 note: >-

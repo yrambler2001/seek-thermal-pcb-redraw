@@ -40,3 +40,6 @@ teardrops:                   # step 6 (drafter tdb, 2026-12-01): the user's choi
 via_tent: both                 # step 7 (the user, 2026-12-01, choice 3a: all vias tented on both sides, no via survey; vias inside a
                                #   window open with it (the window's mask graphic); VW007's own top opening and any other a survey
                                #   finds are mask graphics)
+mask_min_web: 0                # step 7a (orchestrator, 2026-12-01): KiCad keeps every web as drawn (the original's narrowest:
+                               #   ~12-13 between the top 0402 rows; R2's window has no webs); no land opening is trimmed round a
+                               #   tented via (surveys smtb / smbb)

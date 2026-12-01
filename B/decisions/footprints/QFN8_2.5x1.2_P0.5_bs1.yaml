@@ -1,5 +1,6 @@
 name: QFN8_2.5x1.2_P0.5_bs1
 type: smd
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): L3: all lands inside one window (a base rectangle + four tabs; mask graphic)
 description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board B bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends, one width 5.47 for all four (mirrored): pin 1 2.17 beyond the bar (the short foot), pins 4 / 5 / 8 4.25 beyond the bar"
 note: >-
   Board B, drafter p3bs1 (step 3, 2026-11-30). B's OWN type: C's candidate QFN8_2.5x1.2_P0.5_BE differs by more than

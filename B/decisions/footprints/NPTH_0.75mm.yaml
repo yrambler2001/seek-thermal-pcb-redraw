@@ -1,5 +1,6 @@
 name: NPTH_0.75mm
 type: tht
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): H6-H13 no designed opening (the mask runs to the drilled hole's chipped rim, d ~36-40): opening = the hole
 description: "non-plated (mechanical) hole, drill 0.75 mm (29.53 mil); no copper on any layer, no net (H6-H13)"
 note: >-
   THE USER'S CHOICE (2026-11-30, step-3 choices page, 2a): drill 0.75 mm = the bore the review r3tw read on the inner
