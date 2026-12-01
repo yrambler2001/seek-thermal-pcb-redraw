@@ -12,7 +12,8 @@ photos, and renders every layer into the board frame (mil, the outline box + 15 
 `<out>/index.html` (the page is tools/review_page.html): pick a layer (PgUp / PgDn), drawing by default, hold LEFT =
 photo, hold RIGHT = outline over the photo, keys 1-4 = drawing / outline / photo / blend; drag, wheel, double-click
 = fit; MIDDLE click = a comment at that point (board, layer, x / y in mil and in KiCad mm, view, text; kept in the
-browser's localStorage; "Copy all comments (JSON)"). Open it from disk. Images are not for git (out/ and work/ are
+browser's localStorage, per page: the user's page out/review_<B> keeps them when it is rebuilt from any build, e.g.
+`--work NAME --out out/review_<B>`; "Copy all comments (JSON)"). Open it from disk. Images are not for git (out/ and work/ are
 ignored). `--page-only` rewrites index.html from <out>/data.json (after a change to the page or the questions).
 Questions (`--questions`, default work/<B>/review_questions.json): blue pins Q1a.. on their layer and a list; a
 click opens a reply (a comment tied to that question)."""
@@ -58,12 +59,20 @@ def main():
     out = Path(a.out) if a.out else (wd / "review" if a.work else
                                      HERE.parents[1] / "out" / (f"review_{B}-{a.variant}" if a.variant else f"review_{B}"))
     out = out.resolve(); out.mkdir(parents=True, exist_ok=True)
+    # the comments' storage key follows the page (its folder), not the build: the user's page out/review_<B> keeps its
+    # comments when it is rebuilt from a private build (the user, 2026-12-01: "can you keep them this time"); the
+    # page also merges comments stored under the build's key (an earlier page of this folder built with --work)
+    std = (HERE.parents[1] / "out" / f"review_{B}").resolve()
+    build = a.work or (f"variant {a.variant}" if a.variant else "shared")
+    store = "shared" if out == std else build
     page = PAGE.read_text(encoding="utf-8")
     qf = Path(a.questions) if a.questions else fa.work_dir(B) / "review_questions.json"
     questions = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else []
     if a.page_only:
         data = json.loads((out / "data.json").read_text(encoding="utf-8"))
         data["questions"] = questions
+        if out == std:
+            data["store"] = "shared"
         (out / "index.html").write_text(page.replace("/*__DATA__*/{}", json.dumps(data)), encoding="utf-8")
         print(f"written {out / 'index.html'} (page only)")
         return
@@ -239,7 +248,7 @@ def main():
     emit("B side", "B side (B.Cu on top + B.SilkS; seen from the top, not flipped)", finish(img), "B.Notes",
          outline([(cu["B.Cu"], LINE["cu"]), (silks["B"], LINE["silk"])]))
 
-    data = {"board": B, "build": a.work or (f"variant {a.variant}" if a.variant else "shared"), "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
+    data = {"board": B, "build": build, "store": store, "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
             "mil_mm": 0.0254, "layers": entries, "questions": questions}
     (out / "data.json").write_text(json.dumps(data, indent=0), encoding="utf-8")
     (out / "index.html").write_text(page.replace("/*__DATA__*/{}", json.dumps(data)), encoding="utf-8")

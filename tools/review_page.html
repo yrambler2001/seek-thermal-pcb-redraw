@@ -103,10 +103,28 @@ const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('st
 const pinsEl = $('pins'), editor = $('editor');
 const img = { photo: $('img-photo'), draw: $('img-draw'), line: $('img-line') };
 let L = null, s = 1, tx = 0, ty = 0, base = 'draw', shown = 'draw', drag = null, keyMode = null, cmode = false, editing = null;
-const KEY = `review-${DATA.board}${DATA.build && DATA.build !== 'shared' ? '-' + DATA.build.replace(/\s+/g, '_') : ''}-comments`;  // per build: a variant's page keeps its own
-let comments = []; try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { comments = []; }
+// comments are kept per PAGE (DATA.store, from the output folder), not per build: the user's page out/review_<B> keeps
+// its comments when it is rebuilt from a private build (the user, 2026-12-01); a variant's page keeps its own
+const keyOf = n => `review-${DATA.board}${n && n !== 'shared' ? '-' + n.replace(/\s+/g, '_') : ''}-comments`;
+const KEY = keyOf(DATA.store || DATA.build);
+let comments = [], readOk = false;
+try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); readOk = true; } catch (e) { comments = []; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(comments)); } catch (e) {} }
-const mm = v => +(DATA.mm0 + v * DATA.mil_mm).toFixed(3);
+// comments typed on an earlier build of this page that stored them per build: merged in (duplicates skipped) and saved
+// under this page's key (only when this page's own list was read fine, so nothing stored is ever overwritten)
+let merged = 0;
+for (const old of new Set([keyOf(DATA.build), ...(DATA.store_merge || []).map(keyOf)])) {
+  if (old === KEY) continue;
+  try {
+    const seen = new Set(comments.map(c => JSON.stringify([c.layer, c.x, c.y, c.text])));
+    for (const c of JSON.parse(localStorage.getItem(old) || '[]')) {
+      const k = JSON.stringify([c.layer, c.x, c.y, c.text]);
+      if (!seen.has(k)) { seen.add(k); comments.push(c); merged++; }
+    }
+  } catch (e) {}
+}
+if (merged && readOk) save();
+const mm = v =>+(DATA.mm0 + v * DATA.mil_mm).toFixed(3);
 const NAMES = { draw: 'drawing', line: 'outline on photo', photo: 'photo', blend: 'blend (drawing 50% over photo)' };
 function apply() {
   stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`; stage.classList.toggle('px', s >= 2);
