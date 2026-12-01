@@ -21,9 +21,9 @@
 - {ref: C7, at: [391.66, 332.08], size: [13.0, 12.5], thick: 3.1, note: "left of C7 (vertical 0402)"}
 - {ref: TP9, at: [463.69, 311.58], size: [13.0, 12.5], thick: 3.1, note: "left of TP9"}
 - {ref: R8, at: [529.71, 405.41], size: [13.0, 12.5], thick: 3.1, note: "below R8 (vertical 0402)"}
-- {ref: C26, at: [632.87, 419.63], size: [13.0, 12.5], thick: 3.1, note: "below C26 (the row C26 / C24 / C19 under U2's outline: 8.3 above them)"}
-- {ref: C24, at: [743.99, 419.65], size: [13.0, 12.5], thick: 3.1, note: "below C24"}
-- {ref: C19, at: [873.11, 419.67], size: [13.0, 12.5], thick: 3.1, note: "below C19"}
+- {ref: C26, at: [632.87, 430.63], size: [13.0, 12.5], thick: 3.1, note: "below C26 (the row C26 / C24 / C19 under U2's outline: 8.3 above them); FIXER f7s (step 7c): the row 11 lower (was y 419.63) so C24 / C19 clear the tented via holes VCW033 / VCE034 / VCE035 under the row (glyphs >= 2.9 from the drills); ~34 to the bottom edge"}
+- {ref: C24, at: [743.99, 430.65], size: [13.0, 12.5], thick: 3.1, note: "below C24; FIXER f7s (step 7c): 11 lower (was y 419.65), clear of the tented via hole VCW033 (review r7sb)"}
+- {ref: C19, at: [873.11, 430.67], size: [13.0, 12.5], thick: 3.1, note: "below C19; FIXER f7s (step 7c): 11 lower (was y 419.67), clear of the tented via holes VCE034 / VCE035 (review r7sb)"}
 - {ref: X1, at: [1005.85, 119.45], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: right of X1's window's lower half (X1.2), below U6's left window and left of U6's dot: X1's window has no free side (U2's outline 9 left, U6's window 14 right with X1's dot in it, C20 / C21 5-12 above / below)"}
 - {ref: C20, at: [1003.0, 21.6], size: [13.0, 12.5], thick: 3.1, note: "up-right of C20 (right of C20.2, by the top edge, above U6's left window's left end): left of C20 U2's outline (8), above it the board edge, below it X1's window (12)"}
 - {ref: C21, at: [1003.56, 164.08], size: [13.0, 12.5], thick: 3.1, note: "right of C21"}
@@ -39,13 +39,13 @@
 - {ref: R10, at: [1117.3, 22.0], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: up-left of R10 (left of R10.1, by the top edge, above U6's right window's right end): R10 / R11 have U6's window 9.6 left, J7 / FID6 10 right, 11.7 between them"}
 - {ref: R11, at: [1165.56, 89.28], size: [13.0, 12.5], thick: 3.1, note: "below R11"}
 - {ref: L1, at: [1185.82, 114.24], size: [13.0, 12.5], thick: 3.1, note: "above L1"}
-- {ref: C1, at: [1251.45, 147.87], size: [13.0, 12.5], thick: 3.1, note: "left of C1"}
+- {ref: C1, at: [1297.25, 170.13], size: [13.0, 12.5], thick: 3.1, note: "FIXER f7s (step 7c): below C1, centred on it (U4's former place, between C1 and U4's window, ink top 3.3 under C1's openings, nearer to C1's lands than to U4's); was left of C1 (at 1251.45, 147.87), between L1.2 and C1.1 as near to L1 as to C1 and over the tented via VE009 (review r7sb)"}
 - {ref: R24, at: [1122.13, 183.26], size: [13.0, 12.5], thick: 3.1, note: "left of R24 (the column R24 / R19 / C23 has its labels on the left: TP8 and U4's L on the right)"}
 - {ref: R19, at: [1122.13, 218.12], size: [13.0, 12.5], thick: 3.1, note: "left of R19 (the column's labels on the left)"}
 - {ref: C23, at: [1121.9, 252.64], size: [13.0, 12.5], thick: 3.1, note: "left of C23 (the column's labels on the left)"}
 - {ref: TP8, at: [1225.34, 200.8], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "above TP8, rotated (the room between R19's openings and U4's window is vertical)"}
 - {ref: TP7, at: [1209.95, 292.04], size: [13.0, 12.5], thick: 3.1, note: "right of TP7"}
-- {ref: U4, at: [1302.55, 170.73], size: [13.0, 12.5], thick: 3.1, note: "above U4's window, centred"}
+- {ref: U4, at: [1373.43, 217.15], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "FIXER f7s (step 7c): right of U4's window, rotated, centred on U4's height, centred in the free strip between the window (right edge 1361.07) and the right board edge (x ~1383.9): ink x ~1364.1 .. 1380.9 (\"U4\" is 16.8 deep, not 16.1), y ~206 .. 229.4: ~3.0 from the window and ~3.0 from the edge (the strip allows no more); was above U4's window (at 1302.55, 170.73), nearer to C1's lands than to U4's (review r7sb)"}
 - {ref: L8, at: [1365.59, 301.12], size: [13.0, 12.5], thick: 3.1, note: "right of L8 (6.9 to the board edge)"}
 - {ref: L4, at: [1242.6, 344.35], size: [13.0, 12.5], thick: 3.1, note: "right of L4"}
 - {ref: J8, at: [1368.66, 97.9], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "above J8, rotated, by the right edge (left of it C1, above it H2's opening, below it U4's window)"}

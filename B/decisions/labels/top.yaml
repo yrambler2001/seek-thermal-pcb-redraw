@@ -10,7 +10,7 @@
 - {ref: R25, at: [732.49, 54.01], size: [12.5, 12.0], thick: 3.0, note: "below R25, centred, 3 below its openings (above the designer's ring)"}
 - {ref: C12, at: [864.6, 31.14], size: [12.5, 12.0], thick: 3.0, note: "right of C12, like the column below it (C12 / R26 / L7 / C13 / L6: every label right of its part at one x, ~3.5 from the openings)"}
 - {ref: R26, at: [864.6, 66.35], size: [12.5, 12.0], thick: 3.0, note: "right of R26 (the column's labels on the right: the 12-13 webs between the rows take no text)"}
-- {ref: L7, at: [857.2, 101.1], size: [12.5, 12.0], thick: 3.0, note: "right of L7, over the tented via VCE004 (as the original prints over vias)"}
+- {ref: L7, at: [873.7, 101.1], size: [12.5, 12.0], thick: 3.0, note: "right of L7; FIXER f7s (step 7c): 16.5 further right (was x 857.2, over the tented via VCE004) so the L's stem clears VCE004's hole (~2.7); ink x ~864.5 .. 884.0, 2.8 past the column's right end, nothing else right of it before J2's window (review r7sb)"}
 - {ref: C13, at: [864.6, 135.95], size: [12.5, 12.0], thick: 3.0, note: "right of C13, over the tented via VCE006"}
 - {ref: L6, at: [857.2, 171.15], size: [12.5, 12.0], thick: 3.0, note: "right of L6 (J2's window from x ~904 / y ~175 stays clear)"}
 - {ref: C22, at: [606.57, 151.73], size: [12.5, 12.0], thick: 3.0, note: "left of C22 (vertical 0402), between it and the logo's band end (F.Fab, ~3.5 clear)"}
