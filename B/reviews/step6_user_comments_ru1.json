@@ -1,0 +1,104 @@
+{
+ "note": "The user's second set of comments on the review page (build ru1: comments 1-12 fixed), 2026-12-01; 13-19 new, routed to fixer fu4.",
+ "build": "ru1",
+ "comments": [
+  {
+   "n": 13,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 58.4,
+   "y": 306.3,
+   "units": "mil",
+   "kicad_mm": [
+    103.083,
+    109.38
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 14,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 52,
+   "y": 331.6,
+   "units": "mil",
+   "kicad_mm": [
+    102.921,
+    110.023
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 15,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 85.3,
+   "y": 305.4,
+   "units": "mil",
+   "kicad_mm": [
+    103.767,
+    109.357
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 16,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 393.8,
+   "y": 256.3,
+   "units": "mil",
+   "kicad_mm": [
+    111.603,
+    108.11
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 17,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 393,
+   "y": 240.1,
+   "units": "mil",
+   "kicad_mm": [
+    111.582,
+    107.699
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 18,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 393.4,
+   "y": 271.2,
+   "units": "mil",
+   "kicad_mm": [
+    111.592,
+    108.488
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  },
+  {
+   "n": 19,
+   "board": "B",
+   "layer": "B.Cu",
+   "x": 514.5,
+   "y": 239.5,
+   "units": "mil",
+   "kicad_mm": [
+    114.668,
+    107.683
+   ],
+   "view": "drawing",
+   "text": "can we omit filling to be as on image here"
+  }
+ ]
+}
