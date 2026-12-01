@@ -38,3 +38,26 @@ KiCad drops it). Only a comment at the end of `tdb.yaml`.
 **Checks** (vs the frozen `rtd`): the 111 clearance items identical, 7 dangling tracks; other counts differ only by the
 other drafters' zones (+ an isolated_copper warning on ZP401); 468 teardrop pieces (TH2's B.Cu piece reshaped);
 trackcheck B.Cu 96 joined, no EXTRA JOIN, 0 loose; F.Cu no EXTRA JOIN, the same 2 loose.
+
+## Pass 2 (the orchestrator's request: the R3 links on the photo's axis, then 7.48) -- ~54k more tokens
+
+Both passed at `w 7.48` (6.69 / 6.5 not needed); only TBE012 / TBE014 changed (notes `FIXER ftdb (step 6, pass 2)`).
+- **TBE014 (R3.4-VCE021)** `[VCE021, [934.19, 299.088], R3.4]` 4.33 -> `[[926.88, 294.49], [942.3, 299.088], R3.4]` 7.48:
+  the photo's free S edge falls 1.2 over x 937-941, neither 0 nor 45 fits: the photo's own angle 16.6 deg (fitted from
+  vertical and across cuts; in the note); the via end in VCE021's ring 2.18 from its centre; the run stops where its axis
+  meets R3.4's centre line 0.5 inside the land, a stub inside to the centre.
+- **TBE012 (R3.2-VCE026)** `[VCE026, [935.82, 330.584], R3.2]` 4.33 -> `[[929.33, 339.72], [937.5, 331.55], [947.105,
+  331.55]]` 7.48: the photo's top edge flat at x 938-940: horizontal y 331.55 (0.97 lower, away from VCE023), 45 deg into
+  VCE026's ring at x 937.5 (where the top edge starts to fall), end 1.87 from the via's centre.
+
+| | gap to VCE023's ring photo / drawn | smallest gap round VCE023 photo / drawn | link rms |
+|---|---|---|---|
+| R3.4 | 6.80 / 6.91 | 6.48 / 6.45 | 0.42 (4.08 before) |
+| R3.2 | 8.06 / 7.93 | 8.21 / 7.87 | 0.63 (2.96 before) |
+
+Rays every 10 deg round VCE023: three single rays beyond 0.5 (-0.65 at -80 deg, -0.76 / -0.54 at 50 / 60 deg where the gap
+is 8-10). zonecheck box (915-955, 285-345) MISSING 32 -> 0, EXTRA 0 (`--tol 0.5`: one 7.9 mil^2 sliver under R3.2's SW
+corner). R3.4 / R3.2 lose their land teardrops (a 7.48 track is wider than KiCad allows on a 7.93 land): no cost, the
+photo has no flare there (7.2-8.0 within 1 of the land vs 7.5 drawn; MISSING at both land ends ~10 -> 0 at `--tol 0.5`).
+Checks: no PROBLEM line, readback 0, 467 teardrop pieces; the 111 clearance items identical to the frozen build;
+trackcheck B.Cu 96 joined, no EXTRA JOIN, 0 loose. Crop `r3_pass2.png`.
