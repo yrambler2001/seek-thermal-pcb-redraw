@@ -17,4 +17,4 @@ Opus; ~90k tokens, 17 tool calls. The re-reviewer's final message, saved by the 
   right.
 - Nearby: trackcheck `--box 700 120 800 190`: 3 groups joined, 0 open, 0 extra joins, 0 loose; T2007 / T2008 intact and
   clear (closest ~12, the bend to VCW016's pad).
-Check PNG `work\Biewsr2\check_T2009_start.png` (also `spot_photo.png`, `spot_overlay.png`).
+Check PNG work/B/views/rr2/check_T2009_start.png (also `spot_photo.png`, `spot_overlay.png`).
