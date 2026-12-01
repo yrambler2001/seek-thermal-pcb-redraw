@@ -1,0 +1,138 @@
+# The five sensor boards -- redrawn from their photos, every element decided by the agent
+
+Same principle, conventions, tools and agent rules as boards A-D: the top-level `README.md` (principle, conventions,
+decision-file fields, tools, the process checklist) and `DRAFTING.md`. This file holds what the five boards share:
+their inputs, the user's facts and decisions, the method, the status and the checkpoints. Each board's own folder
+(`S206_full/` ... `S304_full_27/`, the same layout as `B/`) gets its own README from step 1 for its measurements and
+results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 sensor boards").
+
+## The boards
+
+| Folder | Board mark | Pairs with (the user) | Notes (first look, 2026-12-01) |
+|---|---|---|---|
+| `S206_full` | PCB2435 REV3 | A (see below) | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
+| `S206_half` | PCB1830 REV2 | A | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
+| `S304_full` | PCB2436 REV3 | A | blue; three 8-pin filters (L1, L2, L4) |
+| `S304_half` | PCB1887 REV3 | A | blue, "QVGA"; SPI flash (MX25...) on the component side |
+| `S304_full_27` | PCB5103 REV1 | **D** (the user: "D is PCB for sensor 27") | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
+
+Each board is ~17-21 mm a side with ~15-25 parts: on the sensor side a bare die, glued and wire bonded, and a coil
+shutter over it; on the component side the board-to-board connector (P3), 0402 parts, a 4-resistor array, 8-pin
+filters, 6-pin ICs (and the SPI flash on the two "half" boards). Which main board pairs with S206_full, S206_half,
+S304_full and S304_half is asked in group 1's method (the user wrote "A PCB connected to Sensor PCB").
+
+## Inputs (read-only)
+
+- **Microscope layers, aligned**: `..\aligned_sensors\<board>\{top,bottom,top_flipped,bottom_flipped}\` (made by the
+  photo pipeline, 2026-12-01): every layer registered to the sensor side's no-shutter photo; the component side also
+  flipped to the same view. Layers per board in `boards.json`: sensor side "Top No Shutter" / "Top" (shutter on);
+  component side "Bottom" (parts on), "Bottom No Components", "... Sanded" (mask ground off: the outer copper);
+  S304_full also "No Epoxy" 1 / 2, S304_full_27 "No Plastic" and "Dirty". Alignment report: `report.json`,
+  overlays `check\`.
+- **Scale**: `..\aligned_sensors\scale_from_scan.json`, from the flatbed scan with a ruler (the sensor PDF's pages
+  5-6): 320.11-321.66 px/mm per board (the boards differ by up to 0.5 %, the microscope's focus height);
+  S206_half is not on the scan (the mean, 320.85). Step 1 checks it against a known pitch.
+- **The user's photos** (`Desktop\uploads\sensors\sensors\<board>\IMG_*.HEIC`, phone photos, not aligned): per board
+  one **values photo** (component side, the part values written in red: 51R, 10r, 1n, 2u2, 22k, 100n, 100r) and one
+  **numbers photo** (the component side sanded, green numbered dots): S206_full 9518 / 9523, S206_half 9517 / 9527,
+  S304_full 9516 / 9528, S304_half 9519 / 9526, S304_full_27 9510 / 9529. Windows' HEIF decoder reads them.
+- **X-rays** (`<board>\X\*.png`, 16-bit 1300 x 1800, with a `_origin.raw` each): S206_full 2, S206_half 4,
+  S304_full 5, S304_half 3, S304_full_27 18. They see both sides and every inner layer at once; the copper under
+  the die shows. Not registered.
+- **The scan** (`scanner (use ruler to calibrate) sensors, last 2 pages ... .pdf`, 6 pages; pages 5-6: four of the
+  boards beside a steel ruler, turned 90 deg between the pages).
+
+## The user's facts and decisions
+
+### Method choices (2026-12-01, `out/review_sensors/method_choices.html`)
+
+1. **a**: the sensor boards first, all five through step 9; then the schematic for all nine boards with one method.
+2. **a**: all five together, the steps in five groups: **G1** = steps 1-3 (inputs, outline, holes, parts), **G2** =
+   step 4 (netlist), **G3** = steps 5-6 (routing, pours), **G4** = steps 7-8 (silk, mask, DRC), **G5** = step 9 (fab
+   files). One method page per group for all five boards; a checkpoint after each group (S1-S5 below). One agent per
+   board per step (Opus), each draft checked by a reviewer against the photos.
+3. **b**, multilayer, with the user's note: "either 4 or 6, we should also try to draw the inner wires
+   "In.Supposed" based on connections, e.g. some amount of supposed copper layers (3-4-5-6 so that all connections
+   would connect), inner layers would be not faithful but would be tried to connect, maybe xray would help but i
+   think that would be hard so try and at least make connections as wires in inner layer, if possible try to match
+   the xray".
+4. **a**, with the user's note: "my numbers are connections on the inner layers between vias; there are multiple
+   inner layers but we do not have them, xray might help, might not. we need to try to make connections on inner
+   layers based on numbered connections."
+
+### What follows from them
+
+- **Outer layers faithful, inner layers supposed.** F.Cu (the sensor side) and B.Cu (the component side) are read
+  from the photos as on A-D. The inner layers have no photos: they are drawn as **supposed** copper whose job is to
+  join every group of vias the user numbered alike, following the X-ray where it shows a path. They are marked as
+  not faithful (layer names like `In1.Supposed`; the README and the fab notes say so). The number of inner layers
+  (2 or 4, i.e. 4 or 6 copper layers) is the fewest that join every numbered group cleanly; decided in G2 / G3 from
+  the netlist, with crops to the user.
+- **The numbers**: same number = one connection on the inner layers between vias (measured by the user). **The
+  numbering is per photo** (the user: "my numbers might differ across images so "1 is gnd on all PCBs" might be not
+  true, but might be true"): a net is identified per board from its copper and parts, never from the number alone.
+- **Paths that no photo shows**: from the X-ray where it shows one, else the shortest clean inner path, listed as
+  inferred. A reading that contradicts the user's numbers goes to the user with crops.
+
+### Sensor + main board = a split B or C (the user, 2026-12-01)
+
+The user: "A PCB connected to Sensor PCB ("D" is PCB for sensor "27") schema should be similar to complete "B"
+schema or complete "C" schema (with very small deviations) e.g. these sensors +A or +D pcb is a splitted variants
+of B or C PCBs."
+
+- Boards B and C carry their sensor (U3, a wire-bonded die: B 18 fingers at 0.229 mm, C 23 lands at 0.24 mm) and
+  the shutter (TH1 / TH2) on the main board. A sensor board + A (or + D) splits the same circuit over two boards
+  joined by the board-to-board connector.
+- Use in **G2 (netlist)**: a sense check and a naming source. The sensor board's nets should match B's or C's U3 /
+  shutter / filter nets (CAM_DATA0-7, PCLK, MCLK, FRAME, RW, ARESET_N, SHUTTER_A / B, the supplies) up to small
+  deviations; A's or D's connector pins carry the other end. Differences go to the user.
+- Use in **the schematic** (after G5): sensor + A and sensor + D are drawn as split variants of B's or C's schematic.
+
+### Settled at the start (method page, no objection)
+
+- Folder names as the user's folders. Inputs and the user's folders read-only.
+- Scale from the ruler scan, checked in step 1 against a known pitch (the pitch wins if they differ, as B's U2 grid).
+- Values from the red labels; IC types from markings; footprints reused from A-D where the part is the same; the
+  sensor die as on B / C (bond fingers are lands, no paste), the shutter as on B / C (its coil terminals); 3D
+  models in step 8 (the user's own sensor / shutter library where it fits).
+- The design is drawn, not the damage (scorched or scraped corners, glue, epoxy, the blob on S206_half).
+- Board thickness: needed in G5; the user may measure one board with calipers before then.
+- Fab sets: decided in G5 (B's: faithful, JLCPCB, PCBWay x 4 finishes).
+
+## Status
+
+| Group | Steps | State |
+|---|---|---|
+| G1 | 1-3: inputs and frame, outline and holes, parts | method next |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
+| G5 | 9: Gerbers, drill, assembly files | - |
+
+## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
+
+Five boards run together, so one stop per group would carry five boards' agent reports in one context. Planned
+instead: a stop at every step, and the big steps split (B needed 9 stops for one board; here 9 for five smaller
+ones). A stop is taken only when no agent is running.
+
+| Stop | Group | When | For the user |
+|---|---|---|---|
+| S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the values photos onto the component side, the X-rays onto both sides), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations |
+| S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) |
+| S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops |
+| S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
+| S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay |
+| S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page |
+| S4a | G4 | Step 7: silkscreen and mask | review page |
+| S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad |
+| S5 | G5 | Step 9: fab files per board, gerbcheck | the fab sets' review pages |
+
+At each stop: agent reports saved in `<board>/reviews/`, commit, this file current ("Resume here"; the status
+table), each board's README current, memory note, then stop and ask the user to compact. Method pages come before
+G1, G2, G3, G4 and G5 (the user's 2a); a stop inside a group needs no new method page unless something new turns
+up.
+
+## Next steps
+
+**Resume here (2026-12-01): the sensor boards started.** The user's method choices recorded (above). Next: **G1's
+method page** (steps 1-3 for all five boards), then G1's agents.

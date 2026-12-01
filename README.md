@@ -48,6 +48,9 @@ measurements, outputs); everything here comes from the photos and the user's own
 ```
 D/                       board D, same layout as A/ (D/README.md: its inputs, decisions, results, status)
 C/                       board C, same layout (C/README.md; started 2026-11-26)
+B/                       board B, same layout (B/README.md; started 2026-11-30)
+SENSORS.md               the five sensor boards (started 2026-12-01): shared inputs, the user's decisions, method, status,
+                         checkpoints S1a-S5; one folder each, same layout: S206_full/ S206_half/ S304_full/ S304_half/ S304_full_27/
 A/inputs.yaml            photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
 A/decisions/frame.yaml   photo pixel <-> board mapping (units, scale, rotation, origin)
 A/decisions/board.yaml   stackup, thickness, rules, net class, KiCad origin
@@ -1084,7 +1087,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal; next: the schematic).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards).
 
 | Step | State |
 |---|---|
