@@ -370,7 +370,7 @@ offset** (gaps: raw - offset):
   J1.9 -> VE033 / J1.10 -> VE034 (mean 3.82 raw = 4.02 design; the photo gap 4.7-4.9 design only fits with 3.94)
   (orchestrator, after the B.Cu reviews).
 - **B's own widths so far** (orchestrator, after the B.Cu reviews; round metric where it fits): F.Cu SIO3 leg 3.15; F.Cu
-  TFC025 island stub 5.5; B.Cu VBUS L3.1-VE008 **5.51** (0.14 mm; 25 + 30 cuts, means 5.57 / 5.50 design); B.Cu VIN_LDO
+  TFC025 island stub 5.5 (pour copper since the user's review 2026-12-01: "a field instead of a wire"); B.Cu VBUS L3.1-VE008 **5.51** (0.14 mm; 25 + 30 cuts, means 5.57 / 5.50 design); B.Cu VIN_LDO
   links U1.3-C14.1 / U1.4-L27.1 / C14.1-L27.1 **6.5** (0.165 mm; straight middles of parallel edges, 23 + 12 cuts, mean
   6.45 design: not a taper, so not thin by the narrowest-reading rule).
 - **A ring-height bar between vias that runs on into a pour without an edge is pour, not a link** (B.Cu VE012-VE013 into
