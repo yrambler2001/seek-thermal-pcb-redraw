@@ -1,0 +1,30 @@
+# Step 1 (board S304_full, agent r12s304f, 2026-12-01): P3's land centres on B.Cu (7_Bottom_No_Components_Sanded,
+# bottom_flipped = top view), the DF40-class board-to-board connector on the component side: 2 rows x 14 lands at 0.4 mm
+# (the brief expected 2 x 12: the photo shows 14 per row, step 3 names the part). Measured with work/S304_full/r12s304f/
+# p3lands.py: y = median of 25 vertical profiles across the land body (50 % level of the local 5 / 95 % percentiles);
+# x = the land's FREE end (left row: its inner end, right row: its outer end; median of 6 profiles along the axis)
+# minus half the land length 349.2 px (median of 8 lands free at both ends). End lands 1 / 14 not used (their via necks
+# pull the y centres); left lands 4 / 6 / 8 / 9 not used (a trace leaves their inner end).
+# Nominal (mil, provisional origin = land L2 of the left row): x 0 (left row) / 94.37 (right row: the measured row
+# spacing 771.0 px at the scan scale; NOT a design value, it carries no scale information), y = (row - 2) x 15.7480
+# (0.4 mm, Hirose DF40 pitch). Re-fit: tools/measure.py S304_full fit S304_full/frame_points.yaml (nominal unit = mil)
+- {name: L02, px: [5077.9, 2170.84], nom: [0.0000, 0.0000]}
+- {name: L03, px: [5079.0, 2299.20], nom: [0.0000, 15.7480]}
+- {name: L05, px: [5083.1, 2556.88], nom: [0.0000, 47.2441]}
+- {name: L07, px: [5082.8, 2813.68], nom: [0.0000, 78.7402]}
+- {name: L10, px: [5075.5, 3199.78], nom: [0.0000, 125.9842]}
+- {name: L11, px: [5080.3, 3329.67], nom: [0.0000, 141.7323]}
+- {name: L12, px: [5078.3, 3455.77], nom: [0.0000, 157.4803]}
+- {name: L13, px: [5079.8, 3587.21], nom: [0.0000, 173.2283]}
+- {name: R02, px: [5850.8, 2169.24], nom: [94.3700, 0.0000]}
+- {name: R03, px: [5851.4, 2298.71], nom: [94.3700, 15.7480]}
+- {name: R04, px: [5850.3, 2426.29], nom: [94.3700, 31.4961]}
+- {name: R05, px: [5852.7, 2556.06], nom: [94.3700, 47.2441]}
+- {name: R06, px: [5849.6, 2683.80], nom: [94.3700, 62.9921]}
+- {name: R07, px: [5852.5, 2813.28], nom: [94.3700, 78.7402]}
+- {name: R08, px: [5850.6, 2941.89], nom: [94.3700, 94.4882]}
+- {name: R09, px: [5849.2, 3071.71], nom: [94.3700, 110.2362]}
+- {name: R10, px: [5846.9, 3199.81], nom: [94.3700, 125.9842]}
+- {name: R11, px: [5851.4, 3329.80], nom: [94.3700, 141.7323]}
+- {name: R12, px: [5849.0, 3457.33], nom: [94.3700, 157.4803]}
+- {name: R13, px: [5850.4, 3584.95], nom: [94.3700, 173.2283]}

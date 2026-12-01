@@ -1,0 +1,11 @@
+name: MH_PTH_66_80
+type: tht
+description: "plated mounting hole, finished hole 65.81 mil (1.672 mm); round pad d 80.33 on F.Cu and B.Cu, in a closed copper gap on both faces (H2)"
+note: >-
+  Step 2, drafter r12s304f (2026-12-01). Gradient circle fits (240 rays, work/S304_full/r12s304f/holes_meas.py): hole
+  (ring inner edge) F.Cu 541.09 px (rms 1.11), B.Cu 535.31 (2.00) -> 538.2 px = 65.81 mil; ring outer edge F.Cu 656.71
+  (rms 0.52; gold ring), B.Cu 657.03 (1.87) -> 656.87 px = 80.33 mil; the copper gap round it closes on both faces
+  (outer edge d F 779.86 / B 782.91 px = 95.4 / 95.7 mil: no spoke, no trace: no net on the outer layers; the X-ray
+  shows a light anti-pad ring round it). B.Mask gold opening d 651.7 px (rms 3.2) = 79.7 mil.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 80.33, drill: 65.81, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 80.33 (ring outer edge F 80.31 / B 80.35), finished hole 65.81 (F 66.17 / B 65.46)"}
