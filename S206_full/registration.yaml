@@ -1,0 +1,124 @@
+# Board S206_full: registrations of the photos the pipeline did not align (tools/sensor_inputs.py; step 1, agent
+# r12s206f, 2026-12-01). Points: [source x, source y, canvas x, canvas y] px; canvas = F.Cu (the aligned sensor set's
+# 6848 x 5760 px frame, top view; the B.Cu photo (bottom_flipped, sanded) shares it). Scratch scripts and checks in
+# work/S206_full/r12s206f/ (reg_numbers_pts.py, reg_xray.py, holefit.py, dense_check.py).
+canvas: F.Cu
+# The pipeline's UNMASKED stacks (the board with the mat / tape round it) mapped onto the canvas by
+# tools/sensor_inputs.py unmasked -> work/S206_full/inputs/unmasked_<name>.jpg (inputs.yaml *@Unmasked layers).
+unmasked:
+  Fns: 3_Top_No_Shutter
+  Fsh: 2_Top
+  Bcu: 5_Bottom_No_Components_Sanded
+  Bm: 4_Bottom_No_Components
+  Bp: 1_Bottom
+photos:
+  B.Numbers:
+    src: IMG_9523.jpg
+    note: >-
+      The user's numbers photo (phone photo of the sanded component side seen from below, green numbered dots): the
+      map mirrors. 22 points over canvas x 833-5876 / y 1003-4727 px (the board: x 254-6218, y 203-5480): 4 holes
+      (circle fits on both: the drilled edge of H1 / H3; the copper-clearance outer edge of TH1 / TH2, whose holes the
+      user's dots "11" / "10" cover), 6 via holes and 12 lands (NCC of a canvas patch holding the whole feature, warped
+      into the phone photo by a dense homography). Most vias carry the user's dots, so lands fill in. The phone lens
+      distorts: a homography leaves 8.3 px mean / 17.4 px max on these points (26 / 54 um); on 874 dense 2-D matches
+      over the whole board a homography leaves 9.6 px mean (30 um), a homography + cubic 2.0 px (6 um), the cubic part
+      reaching +-25 px at the board's ends (work/S206_full/r12s206f/dense_check.py). Good enough to read which via a
+      number sits on (vias are >= ~60 mil apart); a polynomial warp in tools/sensor_inputs.py would remove it.
+    points:
+      - [658.25, 2674.90, 4212.30, 1002.89]   # H_big_top: hole edge circle fits: canvas d 747 rms 1.6 px, phone d 368 rms 1.9 px
+      - [2411.99, 2950.19, 4837.59, 4649.03]   # H_big_bottom: hole edge circle fits: canvas d 496 rms 2.1 px, phone d 242 rms 1.4 px
+      - [1200.70, 1220.97, 1224.82, 2159.26]   # H_ring_top: clearance outer edge circle fits: canvas d 636 rms 1.0 px, phone d 310 rms 1.5 px
+      - [2446.47, 1047.82, 904.45, 4724.70]   # H_ring_bottom: clearance outer edge circle fits: canvas d 636 rms 1.0 px, phone d 315 rms 2.2 px
+      - [1247.99, 1767.28, 2345.70, 2238.40]   # via(2346,2238): NCC 0.88, patch 100 canvas px
+      - [1712.47, 2601.55, 4102.80, 3193.10]   # via(4103,3193): NCC 0.92, patch 100 canvas px
+      - [1820.15, 1780.57, 2384.60, 3439.60]   # via(2385,3440): NCC 0.85, patch 100 canvas px
+      - [1840.23, 2326.92, 3529.30, 3468.60]   # via(3529,3469): NCC 0.90, patch 100 canvas px
+      - [2141.39, 3451.07, 5867.20, 4064.90]   # via(5867,4065): NCC 0.91, patch 100 canvas px
+      - [2369.45, 3448.23, 5864.70, 4542.00]   # via(5865,4542): NCC 0.91, patch 100 canvas px
+      - [1198.24, 3474.01, 5875.10, 2098.40]   # P3.R02: NCC 0.96, patch 420 canvas px
+      - [1569.47, 3462.86, 5873.60, 2870.80]   # P3.R08: NCC 0.96, patch 420 canvas px
+      - [1876.31, 3457.61, 5873.50, 3511.60]   # P3.R13: NCC 0.94, patch 420 canvas px
+      - [986.77, 3023.84, 4947.00, 1667.00]   # land(4947,1667): NCC 0.93, patch 340 canvas px
+      - [2077.55, 3004.75, 4947.00, 3947.00]   # land(4947,3947): NCC 0.93, patch 340 canvas px
+      - [1695.50, 1024.58, 833.00, 3187.00]   # land(833,3187): NCC 0.94, patch 220 canvas px
+      - [1859.87, 1941.00, 2720.00, 3520.00]   # land(2720,3520): NCC 0.89, patch 280 canvas px
+      - [1194.35, 3084.57, 5081.00, 2097.00]   # P3.L02: NCC 0.84, patch 420 canvas px
+      - [1870.18, 3072.31, 5081.00, 3511.00]   # P3.L13: NCC 0.81, patch 420 canvas px
+      - [1177.95, 2769.12, 4433.00, 2067.00]   # wide(4433,2067): NCC 0.95, patch 420 canvas px
+      - [1862.08, 2757.73, 4433.00, 3504.00]   # wide(4433,3504): NCC 0.89, patch 420 canvas px
+      - [1944.19, 1029.36, 850.00, 3700.00]   # land(850,3700): NCC 0.90, patch 220 canvas px
+  XRay:
+    src: x_8dbe161e2606422ebcbdfad25d111a0a.png
+    note: >-
+      X-ray 8dbe (the user's S206_full/X/8dbe161e....png, 18:41): the whole board, seen from the component side (the
+      map mirrors). 28 points: the 5 drilled holes (black-disk circle fits; canvas = the drilled holes on B.Cu) + 23 via
+      barrels (the barrel seen end-on is a light spot ~10 x 13 px: its centroid; canvas = the via-hole circle fit on
+      B.Cu). Homography residual 2.3 px mean / 5.4 max (7 / 17 um). The via spots are elongated along the X-ray's y
+      (an oblique beam: the two faces' holes project ~3 X-ray px = ~60 um apart), so the centroid is the barrel's
+      middle; an affine fit gives the canvas x 0.49 % larger than y (incl. the oblique foreshortening).
+    points:
+      - [926.25, 447.57, 5016.36, 679.82]   # via(5016,680): X-ray light spot (the barrel end-on) centroid, d 15.4 px / canvas B.Cu via-hole circle fit
+      - [824.13, 429.25, 5231.89, 1301.68]   # via(5232,1302): X-ray light spot (the barrel end-on) centroid, d 14.0 px / canvas B.Cu via-hole circle fit
+      - [813.80, 382.82, 5536.34, 1319.19]   # via(5536,1319): X-ray light spot (the barrel end-on) centroid, d 14.8 px / canvas B.Cu via-hole circle fit
+      - [825.86, 911.25, 2186.49, 1780.19]   # via(2186,1780): X-ray light spot (the barrel end-on) centroid, d 12.7 px / canvas B.Cu via-hole circle fit
+      - [767.56, 930.60, 2125.94, 2163.41]   # via(2126,2163): X-ray light spot (the barrel end-on) centroid, d 13.8 px / canvas B.Cu via-hole circle fit
+      - [750.46, 955.36, 1987.58, 2293.08]   # via(1988,2293): X-ray light spot (the barrel end-on) centroid, d 18.1 px / canvas B.Cu via-hole circle fit
+      - [719.53, 953.49, 2025.05, 2488.63]   # via(2025,2489): X-ray light spot (the barrel end-on) centroid, d 15.2 px / canvas B.Cu via-hole circle fit
+      - [689.86, 915.71, 2297.01, 2636.99]   # via(2297,2637): X-ray light spot (the barrel end-on) centroid, d 12.8 px / canvas B.Cu via-hole circle fit
+      - [683.04, 964.77, 1987.35, 2728.18]   # via(1987,2728): X-ray light spot (the barrel end-on) centroid, d 14.1 px / canvas B.Cu via-hole circle fit
+      - [651.90, 939.54, 2180.16, 2898.80]   # via(2180,2899): X-ray light spot (the barrel end-on) centroid, d 13.4 px / canvas B.Cu via-hole circle fit
+      - [652.86, 968.89, 1993.90, 2921.20]   # via(1994,2921): X-ray light spot (the barrel end-on) centroid, d 14.0 px / canvas B.Cu via-hole circle fit
+      - [621.10, 974.89, 1987.94, 3124.55]   # via(1988,3125): X-ray light spot (the barrel end-on) centroid, d 16.2 px / canvas B.Cu via-hole circle fit
+      - [549.01, 527.73, 4882.42, 3128.97]   # via(4882,3129): X-ray light spot (the barrel end-on) centroid, d 15.3 px / canvas B.Cu via-hole circle fit
+      - [596.78, 949.31, 2171.49, 3254.29]   # via(2171,3254): X-ray light spot (the barrel end-on) centroid, d 14.4 px / canvas B.Cu via-hole circle fit
+      - [508.96, 532.96, 4885.44, 3387.21]   # via(4885,3387): X-ray light spot (the barrel end-on) centroid, d 14.8 px / canvas B.Cu via-hole circle fit
+      - [501.92, 877.40, 2714.12, 3775.22]   # via(2714,3775): X-ray light spot (the barrel end-on) centroid, d 12.2 px / canvas B.Cu via-hole circle fit
+      - [480.95, 751.78, 3529.56, 3779.17]   # via(3530,3779): X-ray light spot (the barrel end-on) centroid, d 11.2 px / canvas B.Cu via-hole circle fit
+      - [493.02, 1156.72, 971.04, 4108.73]   # via(971,4109): X-ray light spot (the barrel end-on) centroid, d 15.2 px / canvas B.Cu via-hole circle fit
+      - [394.42, 893.88, 2715.28, 4464.52]   # via(2715,4465): X-ray light spot (the barrel end-on) centroid, d 17.4 px / canvas B.Cu via-hole circle fit
+      - [399.77, 1069.67, 1607.41, 4606.07]   # via(1607,4606): X-ray light spot (the barrel end-on) centroid, d 14.3 px / canvas B.Cu via-hole circle fit
+      - [336.61, 838.48, 3123.48, 4770.21]   # via(3123,4770): X-ray light spot (the barrel end-on) centroid, d 15.0 px / canvas B.Cu via-hole circle fit
+      - [325.90, 775.53, 3530.79, 4773.39]   # via(3531,4773): X-ray light spot (the barrel end-on) centroid, d 15.5 px / canvas B.Cu via-hole circle fit
+      - [282.97, 781.09, 3533.03, 5049.54]   # via(3533,5050): X-ray light spot (the barrel end-on) centroid, d 17.0 px / canvas B.Cu via-hole circle fit
+      - [896.12, 580.20, 4212.30, 1002.87]   # hole1: X-ray black-disk circle fit d 111.3 px / canvas B.Cu drilled-hole fit
+      - [868.23, 817.39, 2740.69, 1416.20]   # hole2: X-ray black-disk circle fit d 77.8 px / canvas B.Cu drilled-hole fit
+      - [789.39, 1070.96, 1217.99, 2167.84]   # hole3: X-ray black-disk circle fit d 46.5 px / canvas B.Cu drilled-hole fit
+      - [398.31, 1182.13, 899.61, 4726.75]   # hole4: X-ray black-disk circle fit d 46.7 px / canvas B.Cu drilled-hole fit
+      - [313.18, 569.65, 4837.69, 4649.00]   # hole5: X-ray black-disk circle fit d 71.7 px / canvas B.Cu drilled-hole fit
+  XRay@2:
+    src: x_499deeb4b06a406d9c651b8d0160712f.png
+    note: >-
+      X-ray 499d (18:42): the whole board seen from the sensor side (no mirror), board turned ~77 deg against 8dbe. 30
+      points (5 holes + 25 via barrels, as XRay). Residual 2.2 px mean / 5.9 max (7 / 18 um); affine: canvas x 0.32 %
+      larger than y.
+    points:
+      - [984.06, 1181.69, 5016.36, 679.82]   # via(5016,680): X-ray light spot (the barrel end-on) centroid, d 14.9 px / canvas B.Cu via-hole circle fit
+      - [884.19, 1208.70, 5231.89, 1301.68]   # via(5232,1302): X-ray light spot (the barrel end-on) centroid, d 13.4 px / canvas B.Cu via-hole circle fit
+      - [878.23, 1255.72, 5536.34, 1319.19]   # via(5536,1319): X-ray light spot (the barrel end-on) centroid, d 14.4 px / canvas B.Cu via-hole circle fit
+      - [842.71, 729.59, 2186.49, 1780.19]   # via(2186,1780): X-ray light spot (the barrel end-on) centroid, d 13.3 px / canvas B.Cu via-hole circle fit
+      - [783.10, 715.11, 2125.94, 2163.41]   # via(2126,2163): X-ray light spot (the barrel end-on) centroid, d 14.1 px / canvas B.Cu via-hole circle fit
+      - [764.25, 692.03, 1987.58, 2293.08]   # via(1988,2293): X-ray light spot (the barrel end-on) centroid, d 17.6 px / canvas B.Cu via-hole circle fit
+      - [733.47, 696.46, 2025.05, 2488.63]   # via(2025,2489): X-ray light spot (the barrel end-on) centroid, d 15.3 px / canvas B.Cu via-hole circle fit
+      - [707.54, 736.87, 2297.01, 2636.99]   # via(2297,2637): X-ray light spot (the barrel end-on) centroid, d 13.0 px / canvas B.Cu via-hole circle fit
+      - [696.43, 688.36, 1987.35, 2728.18]   # via(1987,2728): X-ray light spot (the barrel end-on) centroid, d 13.6 px / canvas B.Cu via-hole circle fit
+      - [642.99, 1136.65, 4879.05, 2873.05]   # via(4879,2873): X-ray light spot (the barrel end-on) centroid, d 13.3 px / canvas B.Cu via-hole circle fit
+      - [667.86, 715.86, 2180.16, 2898.80]   # via(2180,2899): X-ray light spot (the barrel end-on) centroid, d 13.6 px / canvas B.Cu via-hole circle fit
+      - [666.13, 686.93, 1993.90, 2921.20]   # via(1994,2921): X-ray light spot (the barrel end-on) centroid, d 13.7 px / canvas B.Cu via-hole circle fit
+      - [634.25, 683.46, 1987.94, 3124.55]   # via(1988,3125): X-ray light spot (the barrel end-on) centroid, d 16.0 px / canvas B.Cu via-hole circle fit
+      - [602.82, 1134.72, 4882.42, 3128.97]   # via(4882,3129): X-ray light spot (the barrel end-on) centroid, d 15.0 px / canvas B.Cu via-hole circle fit
+      - [612.22, 710.99, 2171.49, 3254.29]   # via(2171,3254): X-ray light spot (the barrel end-on) centroid, d 14.0 px / canvas B.Cu via-hole circle fit
+      - [562.42, 1132.30, 4885.44, 3387.21]   # via(4885,3387): X-ray light spot (the barrel end-on) centroid, d 14.6 px / canvas B.Cu via-hole circle fit
+      - [524.70, 790.94, 2714.12, 3775.22]   # via(2714,3775): X-ray light spot (the barrel end-on) centroid, d 12.3 px / canvas B.Cu via-hole circle fit
+      - [515.21, 917.33, 3529.56, 3779.17]   # via(3530,3779): X-ray light spot (the barrel end-on) centroid, d 12.5 px / canvas B.Cu via-hole circle fit
+      - [491.15, 513.70, 971.04, 4108.73]   # via(971,4109): X-ray light spot (the barrel end-on) centroid, d 15.0 px / canvas B.Cu via-hole circle fit
+      - [406.47, 608.05, 1607.41, 4606.07]   # via(1607,4606): X-ray light spot (the barrel end-on) centroid, d 14.5 px / canvas B.Cu via-hole circle fit
+      - [364.48, 843.19, 3123.48, 4770.21]   # via(3123,4770): X-ray light spot (the barrel end-on) centroid, d 15.1 px / canvas B.Cu via-hole circle fit
+      - [359.47, 906.84, 3530.79, 4773.39]   # via(3531,4773): X-ray light spot (the barrel end-on) centroid, d 15.5 px / canvas B.Cu via-hole circle fit
+      - [316.45, 904.61, 3533.03, 5049.54]   # via(3533,5050): X-ray light spot (the barrel end-on) centroid, d 16.5 px / canvas B.Cu via-hole circle fit
+      - [292.46, 1190.35, 5365.08, 5077.06]   # via(5365,5077): X-ray light spot (the barrel end-on) centroid, d 17.7 px / canvas B.Cu via-hole circle fit
+      - [301.57, 1027.84, 4332.15, 5091.25]   # via(4332,5091): X-ray light spot (the barrel end-on) centroid, d 18.3 px / canvas B.Cu via-hole circle fit
+      - [942.45, 1052.94, 4212.30, 1002.87]   # hole1: X-ray black-disk circle fit d 112.4 px / canvas B.Cu drilled-hole fit
+      - [893.32, 819.12, 2740.69, 1416.20]   # hole2: X-ray black-disk circle fit d 78.5 px / canvas B.Cu drilled-hole fit
+      - [792.38, 573.64, 1217.99, 2167.84]   # hole3: X-ray black-disk circle fit d 46.6 px / canvas B.Cu drilled-hole fit
+      - [395.02, 496.30, 899.61, 4726.75]   # hole4: X-ray black-disk circle fit d 46.3 px / canvas B.Cu drilled-hole fit
+      - [365.13, 1112.34, 4837.69, 4649.00]   # hole5: X-ray black-disk circle fit d 72.8 px / canvas B.Cu drilled-hole fit

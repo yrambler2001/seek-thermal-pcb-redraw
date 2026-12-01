@@ -129,3 +129,25 @@ Damage decisions:
    layer's registration in step 4a. The alternative is a mean scale of 321.75 px/mm; this is the orchestrator's call.
 6. **Shutter terminals** (`q_shutter_terminals.png`): TH1/TH2 named by role as on B and C. G2 or step 3 should confirm
    which is which.
+
+## Follow-up: the orchestrator's decisions applied (37 more tool calls, ~612k tokens in all)
+
+Rebuild `--work r12s206f --drc`: readback 0, DRC 0 / 0.
+- **Unmasked stacks**: `registration.yaml` `unmasked:` (Fns, Fsh, Bcu, Bm, Bp); `tools/sensor_inputs.py S206_full
+  unmasked` output pixel-identical to the scratch script's.
+- **Scale field**: `px_per_mm` 321.22 (P3 along y); `layers: canvas` centre [0, 0], scale [1000, 1000], dx [0, 3.3, 0,
+  0, 0, 0], dy 0; all 14 photo layers `registration: canvas`. **No designed pitch runs along x on this board** (the
+  bond fingers, P3's 0.4 mm lands, its 12 wider 0.5 mm lands and the 8-land arrays all run along y). **P3's row
+  spacing is no design value either**: 2.46 mm (land spans 3.47 / 1.45 mm); it matches neither Hirose land pattern in
+  the catalog (`datasheets/DF40C-24DS/DF40_series_catalog_EN.pdf`): receptacle DS 3.08 mm (spans 3.78 / 2.38), header
+  DP 2.71 mm (spans 3.37 / 2.05). x/y readings (s_x / s_y - 1): scan +0.33 %, X-ray 499d +0.30 / +0.32 %, X-ray 8dbe
+  +0.49 % (oblique beam along canvas x: the X-rays cannot separate their own foreshortening); **used the scan's
+  +0.33 %** (B / C's BGA grids from the same pipeline read +0.30-0.32 %).
+- **Outline 728.51 x 646.73 mil** (18.504 x 16.427 mm; was 730.91 wide); **one radius 80.03** (TL 78.68, TR 79.50, BL
+  81.78, BR 80.16).
+- **Holes** (sizes / 1.00165; H2 per axis, angle 64.75 -> 64.83 deg): H1 (483.52, 97.98) 91.1 / 147.0; H2 (303.82,
+  148.86) rot -64.83 oval 68.4 x 61.8 / 94.0 x 85.4; H3 (560.09, 544.91) 60.3 / 84.1; TH1 (117.92, 239.36) 40.7 / 60.5;
+  TH2 (78.73, 553.76) 40.7 / 60.5; TH1 -> TH2 8.047 mm. `frame_points.yaml`: the R row's nominal x 96.84 -> 96.52 mil.
+- **Checks**: `check_field_corners.jpg` (outline on the edge at all four corners on B.Mask@Unmasked and
+  F.Mask@ShutterUnmasked), `check_field_holes.jpg`; measure.py circles: H1 F.Cu (483.54, 97.96) d 91.0; H3 F.Cu
+  (560.23, 545.01) / B.Cu (559.97, 544.75) d 60.2 / 60.8; TH1 / TH2 B.Cu hole 40.9 / 40.8, ring 60.5 / 60.4.

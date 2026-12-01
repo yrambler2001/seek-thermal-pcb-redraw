@@ -1,0 +1,49 @@
+# Board S206_full (PCB2435 REV3) inputs (read-only photos). Not design decisions.
+# The sensor boards' microscope set (SENSORS.md "Inputs"): `..\aligned_sensors\S206_full\`, made by the photo pipeline
+# (2026-12-01), every layer registered to the sensor side's no-shutter photo (3_Top_No_Shutter = the canvas). Paths are
+# relative to this folder. All aligned photos are 6848 x 5760 px; the component-side photos are used from
+# `bottom_flipped\` (top view; checked: an exact mirror of `bottom\`, mean difference 0.02 grey levels), as on B / C.
+# Top = the SENSOR side (bare die, wire bonds, the coil shutter); bottom = the COMPONENT side (P3, 0402s, arrays).
+# Only the two outer copper layers have photos: no inner-layer photos (SENSORS.md: the inner layers are drawn later as
+# "supposed" copper from the user's numbers and the X-ray).
+# Every photo layer borrows the frame's linear registration field `canvas` (frame.yaml `layers: canvas`: the canvas
+# reads x 0.33 % larger than y; orchestrator's rule for the five sensor boards, 2026-12-01).
+layers:
+  # sensor side: no sanded photo exists; the copper shows through the thin green mask (and bare where gold)
+  F.Cu:    {file: "../../aligned_sensors/S206_full/top/S206_full_3_Top_No_Shutter_top.jpg", copper: "light (seen through the mask; the bare gold areas saturate)", registration: canvas}
+  F.Mask:  {file: "../../aligned_sensors/S206_full/top/S206_full_3_Top_No_Shutter_top.jpg", copper: mask + silk photo (shutter removed), registration: canvas}
+  F.Mask@Shutter: {file: "../../aligned_sensors/S206_full/top/S206_full_2_Top_top.jpg", copper: mask + silk photo (the coil shutter on), registration: canvas}
+  # component side: sanded (mask ground off: the outer copper), without parts, with parts
+  B.Cu:    {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas}
+  B.Mask:  {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas}
+  B.Mask@Parts: {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas}
+  # the user's numbers photo (IMG_9523: a phone photo of the sanded component side seen from below, green numbered
+  # dots on vias) warped onto the canvas by tools/sensor_inputs.py (registration.yaml; homography, lens distortion
+  # left: ~26 um mean, up to ~80 um at the board's ends -- for reading which via a number sits on, not for positions)
+  B.Numbers: {file: "../work/S206_full/inputs/B.Numbers.jpg", copper: "light (phone photo, numbers in green dots)", registration: canvas}
+  # the X-rays (the user's S206_full/X/, converted to 8-bit by sensor_inputs.py convert), warped onto the canvas
+  # (registration.yaml): every layer at once; drilled holes black, via barrels light spots, copper dark grey.
+  # XRay = 8dbe161e... (seen from the component side; the sharper of the two); XRay@2 = 499deeb4... (from the sensor
+  # side, the other oblique: features at different depths shift differently between the two -- a depth cue for G2)
+  XRay:    {file: "../work/S206_full/inputs/XRay.jpg", copper: dark (X-ray, all layers), registration: canvas}
+  XRay@2:  {file: "../work/S206_full/inputs/XRay@2.jpg", copper: dark (X-ray, all layers), registration: canvas}
+  # The pipeline's UNMASKED stacks (out_sensors/work/S206_full_<stem>_straight.jpg: the same stacks before the
+  # pipeline blacked out the background with its convex mask) mapped onto the canvas by tools/sensor_inputs.py
+  # unmasked (registration.yaml `unmasked:`; SIFT + quadratic, residual 0.04-0.17 px rms on 419-865 template matches):
+  # the board's TRUE edge with the mat / tape beyond it. The aligned photos above end in the pipeline's convex cut,
+  # which runs INSIDE the board at the rounded corners. Step 2 read the outline on these.
+  F.Mask@Unmasked:        {file: "../work/S206_full/inputs/unmasked_Fns.jpg", copper: "mask + silk photo; background = grey mat", registration: canvas}
+  F.Mask@ShutterUnmasked: {file: "../work/S206_full/inputs/unmasked_Fsh.jpg", copper: "mask + silk photo; background = grey mat", registration: canvas}
+  B.Cu@Unmasked:          {file: "../work/S206_full/inputs/unmasked_Bcu.jpg", copper: "light; background = yellow tape / debris", registration: canvas}
+  B.Mask@Unmasked:        {file: "../work/S206_full/inputs/unmasked_Bm.jpg", copper: "mask + silk photo; background = yellow tape", registration: canvas}
+  B.Mask@PartsUnmasked:   {file: "../work/S206_full/inputs/unmasked_Bp.jpg", copper: "mask + silk photo; background = grey mat", registration: canvas}
+# The user's values photo (IMG_9518, red labels) stays unmapped: read by eye from work/S206_full/inputs/src/IMG_9518.jpg.
+# Photo layer used for each KiCad layer when nothing else is said.
+kicad_layer_photo:
+  F.Cu: F.Cu
+  B.Cu: B.Cu
+  F.Mask: F.Mask
+  F.SilkS: F.Mask
+  B.Mask: B.Mask
+  B.SilkS: B.Mask
+  Edge.Cuts: B.Mask@Unmasked

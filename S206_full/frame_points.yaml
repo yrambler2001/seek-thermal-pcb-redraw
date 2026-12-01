@@ -1,0 +1,41 @@
+# Step 1 (board S206_full, agent r12s206f, 2026-12-01): P3's land centres (the board-to-board connector on the
+# component side, 2 rows x 14 lands at 0.4 mm; NOT 2 x 12 as the user's DF40C-24 reference: the photos show 14 lands
+# per row and 14 contacts per side on the fitted part, B.Mask@Parts) on B.Cu (the sanded bottom_flipped photo, top view),
+# measured with work/S206_full/r12s206f/landfit.py: per land the top / bottom edge on every column of its middle 55 %
+# (Otsu threshold of a window round the land, sub-pixel crossings) -> y centre = median; x: R row = the mean of both
+# ends (medians of the middle rows); L row = its right end - half the L land length (343.3 px, median of L03-L12:
+# the L lands' left ends carry the traces). L01 / L14 / R01 / R14 (the row ends) join the pour round them: their
+# x centres are less sure (L01 / L14 read ~15 px right).
+# Nominal (mil): rows along y at the exact 0.4 mm pitch (15.748 mil, Hirose DF40); the R row's x = the MEASURED row
+# spacing (790.1 px = 96.52 mil at the frame scale with the canvas field's x 1.0033: no design value known), so the
+# fit's scale comes from the pitch.
+# Re-fit: tools/measure.py S206_full fit S206_full/frame_points.yaml (nominal unit = mil). Origin of the nominal
+# grid = P3.L01 (the step-1 provisional origin).
+- {name: P3.L01, px: [5099.15, 1969.23], nom: [0.0000, 0.0000]}
+- {name: P3.L02, px: [5081.41, 2097.37], nom: [0.0000, 15.7480]}
+- {name: P3.L03, px: [5081.54, 2227.09], nom: [0.0000, 31.4961]}
+- {name: P3.L04, px: [5085.44, 2355.29], nom: [0.0000, 47.2441]}
+- {name: P3.L05, px: [5081.12, 2484.31], nom: [0.0000, 62.9921]}
+- {name: P3.L06, px: [5082.36, 2613.42], nom: [0.0000, 78.7402]}
+- {name: P3.L07, px: [5081.09, 2740.98], nom: [0.0000, 94.4882]}
+- {name: P3.L08, px: [5081.27, 2869.98], nom: [0.0000, 110.2362]}
+- {name: P3.L09, px: [5081.76, 2996.84], nom: [0.0000, 125.9843]}
+- {name: P3.L10, px: [5078.20, 3127.49], nom: [0.0000, 141.7323]}
+- {name: P3.L11, px: [5078.83, 3254.42], nom: [0.0000, 157.4803]}
+- {name: P3.L12, px: [5077.85, 3383.35], nom: [0.0000, 173.2283]}
+- {name: P3.L13, px: [5081.41, 3510.73], nom: [0.0000, 188.9764]}
+- {name: P3.L14, px: [5093.21, 3641.71], nom: [0.0000, 204.7244]}
+- {name: P3.R01, px: [5874.14, 1969.45], nom: [96.5195, 0.0000]}
+- {name: P3.R02, px: [5872.34, 2098.99], nom: [96.5195, 15.7480]}
+- {name: P3.R03, px: [5873.34, 2227.27], nom: [96.5195, 31.4961]}
+- {name: P3.R04, px: [5871.84, 2355.41], nom: [96.5195, 47.2441]}
+- {name: P3.R05, px: [5871.52, 2485.48], nom: [96.5195, 62.9921]}
+- {name: P3.R06, px: [5873.74, 2612.93], nom: [96.5195, 78.7402]}
+- {name: P3.R07, px: [5872.27, 2741.68], nom: [96.5195, 94.4882]}
+- {name: P3.R08, px: [5871.49, 2871.43], nom: [96.5195, 110.2362]}
+- {name: P3.R09, px: [5872.73, 2997.75], nom: [96.5195, 125.9843]}
+- {name: P3.R10, px: [5871.44, 3127.70], nom: [96.5195, 141.7323]}
+- {name: P3.R11, px: [5870.37, 3254.33], nom: [96.5195, 157.4803]}
+- {name: P3.R12, px: [5871.11, 3384.21], nom: [96.5195, 173.2283]}
+- {name: P3.R13, px: [5870.07, 3511.60], nom: [96.5195, 188.9764]}
+- {name: P3.R14, px: [5869.95, 3643.29], nom: [96.5195, 204.7244]}

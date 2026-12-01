@@ -1,0 +1,14 @@
+name: MH_PTH_OV62x68_90
+type: tht
+description: "plated oval mounting hole in the pour, finished hole 68.4 x 61.8 mil (1.74 x 1.57 mm, major axis along local x); oval pad 94.0 x 85.4 on F.Cu and B.Cu (H2)"
+note: >-
+  Step 2, drafter r12s206f (2026-12-01). H2 (top, left of H1). The hole is OVAL on every photo (circle fits leave rms
+  9-10 px; ellipse fits, work/S206_full/r12s206f): F.Cu 505.8 x 561.8 px at 155.7 deg (OpenCV, minor axis), B.Cu 505.0
+  x 555.7 at 153.8, B.Mask 514.8 x 568.5 at 156.1, B.Mask@Parts 514.8 x 570.4 at 157.0; diameters along 12 directions
+  on B.Cu 499 (150 deg) .. 558 (45-75 deg). Copper faces' mean 505.4 x 558.75 px -> 61.9 x 68.5 mil, the major axis at
+  64.75 deg below +x on screen (y down) -> the part's rot -64.75 (KiCad, counter-clockwise positive): it points at H3
+  (57 deg from H2): a locating slot of a two-pin holder (H3 round) -- or a worn round hole: a question to the user.
+  Plated, in the pour, as H1 (copper to the edge on both faces, no clearance). Pad: the component side's gold annulus /
+  mask opening, also oval: B.Mask 85.50 x 94.64 (697.6 x 772.2 px), B.Cu 85.71 x 93.39 -> 85.6 x 94.0. No user number. WITH THE CANVAS FIELD (frame.yaml: the photos read x 0.33 % large; an axis at angle t from x reads 1 + 0.0033 cos^2 t large): major (64.75 deg) 68.48 / 1.0006 = 68.4, minor 61.94 / 1.0027 = 61.8; pad 94.02 / 1.0006 = 94.0, 85.61 / 1.0027 = 85.4; the axis angle 64.75 -> 64.83 deg (tan x 1.0033): the part's rot -64.83.
+pads:
+  - {num: 1, shape: oval, at: [0, 0], size: [94.0, 85.4], drill: [68.4, 61.8], layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "oval finished hole 68.4 x 61.8 (copper faces' ellipse fits, canvas field applied), oval pad 94.0 x 85.4 = the B side's gold annulus / mask opening; major axis along local x (the part is turned -64.83)"}

@@ -1,0 +1,11 @@
+name: MH_PTH_60_84
+type: tht
+description: "plated mounting hole in the pour, finished hole 60.3 mil (1.53 mm); round pad d 84.1 on F.Cu and B.Cu (H3)"
+note: >-
+  Step 2, drafter r12s206f (2026-12-01). H3 (bottom right). Hole = the drilled edge (outside-in, robust circle fits):
+  F.Cu 60.04 (489.9 px, rms 1.5), B.Cu 60.73 (495.5 px, rms 2.2) -> 60.4 (mean 60.39); B.Mask 60.98. Round (ellipse
+  fits 488.6 x 491.2 / 493.2 x 498.6 px). Plated, in the pour, as H1 (copper to the edge on both faces, metallic barrel
+  wall on B.Mask@Parts). Pad = the component side's gold annulus / mask opening: B.Cu 84.53 (rms 2.4 px), B.Mask
+  83.96 (rms 1.4) -> 84.2; its centre sits (-0.3, -0.8) from the drill (mask registration). No user number. WITH THE CANVAS FIELD (frame.yaml: the photos read x 0.33 % large, a circle's fitted d by half that): hole 60.39 / 1.00165 = 60.3, pad 84.25 / 1.00165 = 84.1.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 84.1, drill: 60.3, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "finished hole 60.3 (drilled edge F 60.04 / B 60.73 on the photos, / 1.00165 for the canvas field); pad d 84.1 = the B side's gold annulus / mask opening (84.53 / 83.96), joined to the pour on both faces"}
