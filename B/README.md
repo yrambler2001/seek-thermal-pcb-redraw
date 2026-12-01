@@ -325,7 +325,7 @@ compaction (or continue without). Never with results held only in context (revie
 |---|---|
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
-| C3 | Step 5: after each routing batch (In2 + In3, F.Cu, B.Cu) is reviewed and committed |
+| C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
 | C4 | Step 6: after the rules + planes, and after each pour batch |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's review |
