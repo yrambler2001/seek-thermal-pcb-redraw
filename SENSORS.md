@@ -103,7 +103,7 @@ of B or C PCBs."
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method next |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method page out (`out/review_sensors/g1_choices.html`), waiting for the user |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
@@ -117,7 +117,7 @@ ones). A stop is taken only when no agent is running.
 
 | Stop | Group | When | For the user |
 |---|---|---|---|
-| S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the values photos onto the component side, the X-rays onto both sides), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations |
+| S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations |
 | S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) |
 | S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
@@ -134,5 +134,6 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-01): the sensor boards started.** The user's method choices recorded (above). Next: **G1's
-method page** (steps 1-3 for all five boards), then G1's agents.
+**Resume here (2026-12-01): the sensor boards started.** The user's method choices recorded (above). **G1's method page** is out
+(`out/review_sensors/g1_choices.html`: the stops, the pairs A / D and B / C, how G1 runs); next, on the user's
+answers: G1 wave 1 (steps 1-2, one drafter per board).
