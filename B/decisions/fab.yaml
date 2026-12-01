@@ -1,0 +1,69 @@
+# Fab outputs of board B (step 9, 2026-12-01; the user's choices 1a-5a: as C, reusing C's answers). tools/fab.py B writes
+# them from the built boards (out/B, out/B-<variant>) into out/B/fab/<set>/. Every value here is a decision; fab.py only
+# exports as written. Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe p9b
+# (B/reviews/step9_probe_p9b.md), C's answers and the user's answers to the probe's new questions.
+sets:
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-01, choice 2a, as C): the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the top's bare lands pale gold, choice 3a)"}
+  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-01, choice 2a, as C): adapted to PCBWay at 4 / 4 mil (decisions/variants/pcbway.yaml + its part files), copper to edge 0.25 mm (normal); via holes / rings in PCBWay's medium class (C's 8a / 9a); four finishes"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "the user (2026-12-01, choice 2a, as C): adapted to JLCPCB at 4 / 4 mil (decisions/variants/jlcpcb.yaml + its part files); four finishes (JLCPCB lists ENIG / OSP for 6+ layers; the HASL zips as on C)"}
+
+marking: {text: "PN 297, Rev 2", rev: "2", note: "the original's own top print (step 7 board text 'PN 297, Rev 2' / '30 Sept 2014'); fab.py puts it in the drawing's title block (rev, comment 2)"}
+
+# Gerber layers (never the User.* photo layers: viewing aid only; F.Fab holds the original fab's UL logo / "E360046" /
+# "MRK 94V-0" / date code "2915" and its "MyRsky" logo (step 7's 5a: MRK = M-y-R-s-K-y): documentation, not printed)
+layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
+origin: {at: [0, 472.39], note: "the outline's bounding-box bottom-left corner (left edge x 0, bottom edge y 472.39): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A / D / C; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A / D / C: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do; 6 decimals"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A / D / C: Excellon in mm with decimal points; plated / unplated in separate files (board B: 138 vias, H1-H5, TH1 / TH2 plated; H6-H13 unplated); drill map in the drawing PDF"}
+assembly: {units: mm, not_placed: [H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, TH1, TH2, J1, J3, J4, J5, J6, J7, J8, J9, TP1, TP2, TP3, TP4, TP7, TP8, TP9, FID1, FID2, FID3, FID4, FID5, FID6, U3], note: "the user (2026-12-01, choice 4a): position file and BOM leave out the holes H1-H13, the shutter coil's terminals TH1 / TH2 (the shutter is fitted by hand), the bare / wire lands J1 / J3-J9 (no component; J6 / J8 tinned for a cable / wire), the test points TP*, the fiducials FID* and U3 (the image sensor: a bare die glued and wire bonded on its 18 fingers, chip on board); the board-only mask-window footprint MW1 is never placed. 55 placements; C18 is placed on B (unlike C: B's notes give 100n, its lands soldered). Bottom parts in KiCad's convention (seen from the top)"}
+step: {note: "the board with its 3D models (KiCad library, the manufacturers' models (A's local copies) and the user's sensor / shutter models: the local copies are not in git), drill origin as above. U3: the user's Sensor_COB_4.5x3.8mm_WireBond_18_P0.233mm as placed in step 8; the user will make a B variant later (2026-12-01, '1: b (later)'): then only the STEP files are exported again"}
+
+finish_text:
+  ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
+  HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
+  HASL_leadfree: "HASL, lead-free (RoHS)"
+  OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
+notes:
+  faithful:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.6 mm +-10 %."
+    - "Stack-up: nominal, symmetric (job file / drawing); the fab's standard 6-layer 1.6 mm stack-up is acceptable. No impedance control."
+    - "Copper: outer layers 1 oz finished (0.5 oz base + plating, for the fine lines), inner layers 0.5 oz."
+    - "Finest features (as the original board): tracks 0.1 mm and wider, except three short pieces: 0.070 mm (two dead-end GND stubs on the top layer), 0.080 mm (TFC016, a top-layer signal's only path) and 0.090 mm; copper spacing 0.1 mm (the USB pairs 0.11 mm, the sensor's lands 0.129 mm), one spot 0.09 mm (an inner via pad, In2); top GND pour necks down to 0.024 mm (the original's: where one etches through, a small pour piece is left unjoined; no signal depends on it)."
+    - "Copper to the board edge 0.415 mm or more (the In1 / In4 planes; outer copper 0.53 mm)."
+    - "Vias: 138 through vias, hole 0.180 mm: 127 with pad 0.394 mm (inner 0.488 mm), 11 with pad 0.447 mm (inner 0.523 mm); three inner pads smaller (0.447-0.480 mm) as the original; tented both sides. No blind / buried / micro vias. Plated holes: H1-H3 1.593 mm, H4 / H5 1.019 mm, TH1 / TH2 1.049 mm."
+    - "Unplated holes H6-H13 0.75 mm, 0.34-0.41 mm from the board edge (as the original)."
+    - "Outline: routed all round; corners rounded: top-left r 4.04 mm, bottom-left r 3.18 mm, right end r 0.25 mm. The original's mask stops ~0.13 mm short of the board's left and right ends (its fab's routing clearance); the files carry the mask to the edge: the fab's own pull-back is acceptable."
+    - "U3's 18 lands (0.100 mm wide at 0.229 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands, the contact lands J3-J5 / J7 / J9 and the fiducials have no paste either."
+    - "Pours: 46 one-spoke thermal reliefs and 6 closed pad pockets, as the original."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); shared openings over close land rows as the original (no mask bridges there)."
+    - "Silkscreen: white, both sides; texts 0.32-0.68 mm high, strokes 0.076-0.124 mm (as the original and the added designators); clipped at the mask openings in the files; U4's designator 0.08 mm from the right edge."
+    - "Markings: the original fab's marks (its 'MyRsky' logo, UL / '94V-0', date code) are not in the files (the fab adds its own as ordered)."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (B.d356)."
+    - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
+  pcbway:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow of a BGA), 6 copper layers, finished thickness 1.6 mm +-10 %; PCBWay's 6-layer 1.6 mm stack-up is acceptable; no impedance control."
+    - "PCBWay medium class where stated: outer layers 4 / 4 mil, via holes 0.180 mm at 1.6 mm (thickness : hole 8.9), via rings 0.107 mm (4.2 mil)."
+    - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070-0.090 mm pieces widened); copper spacing 4 mil minimum; copper connections 4 mil minimum except plane necks that have another path."
+    - "Copper to the board edge >= 0.25 mm (the planes 0.415 mm)."
+    - "Vias: 138 through vias, hole 0.180 mm, pad 0.394 mm (127) / 0.447 mm (11); tented both sides. No blind / buried / micro vias. Plated holes H1-H3 1.593 mm, H4 / H5 1.019 mm, TH1 / TH2 1.049 mm; unplated H6-H13 0.75 mm, 0.34-0.41 mm from the edge; inner-layer copper >= 8 mil from every plated hole."
+    - "Outline: routed all round; corners rounded: top-left r 4.04 mm, bottom-left r 3.18 mm, right end r 0.25 mm."
+    - "U3's 18 lands (0.100 mm wide at 0.229 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands, the contact lands J3-J5 / J7 / J9 and the fiducials have no paste either."
+    - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); every web between openings >= 4 mil."
+    - "Silkscreen: white, both sides; lines 0.15 mm; texts 0.32-0.68 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (B.d356)."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."
+  jlcpcb:
+    - "Material FR-4, 6 copper layers, finished thickness 1.6 mm; JLCPCB's standard 6-layer 1.6 mm stack-up (no impedance requirement)."
+    - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070-0.090 mm pieces widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum; copper connections 4 mil minimum except plane necks that have another path."
+    - "Copper to the board edge >= 0.2 mm (the planes 0.415 mm)."
+    - "Vias: 138 through vias, hole 0.180 mm, pad 0.394 mm (127) / 0.447 mm (11); epoxy filled and capped (JLCPCB's 6-layer default). No blind / buried / micro vias. Plated holes H1-H3 1.593 mm, H4 / H5 1.019 mm, TH1 / TH2 1.049 mm; unplated H6-H13 0.75 mm, 0.34-0.41 mm from the edge; inner-layer copper >= 0.3 mm from every plated hole."
+    - "Outline: routed all round; corners rounded: top-left r 4.04 mm, bottom-left r 3.18 mm, right end r 0.25 mm."
+    - "U3's 18 lands (0.100 mm wide at 0.229 mm pitch) are the wire-bond lands of a chip-on-board image sensor: no solder paste. The test points, J1's ten programming lands, the contact lands J3-J5 / J7 / J9 and the fiducials have no paste either."
+    - "Solder mask: green both sides; every web between openings >= 0.10 mm (4 mil); land openings >= 0.09 mm from traces of other nets (shrunk locally where the original's were closer)."
+    - "Silkscreen: white; lines 0.15 mm; texts 0.32-0.68 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
+    - "Surface finish: {finish}."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."
