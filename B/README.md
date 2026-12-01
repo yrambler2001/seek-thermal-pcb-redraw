@@ -433,6 +433,67 @@ eastg41, eastg42, eastg54, eastg56, eastg63); **In2 / In3 none** (plain traces o
   artwork shift, the routed edge follows the drills; step 4a).
 - Where the photo's gaps differ from a layer's rule: listed by the surveys, to the user with crops (as C).
 
+### Step 6a results: B's pour and plane rules, teardrops (2026-12-01)
+
+Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`; all Opus (`B/reviews/step6a_pour_survey_fcu.md`,
+`_bcu.md`, `step6a_plane_survey.md`, `step6_teardrops_draft_tdb.md`; ~300-340k tokens each, tdb ~384k).
+- **Decided (orchestrator), `B/decisions/rules.yaml`** (zones only; design values; round metric where it fits):
+  **F.Cu** pour to tracks **6.89** (0.175 mm), to lands / plated rings / fiducials / via rings / other-net zones **8.4**
+  (one value: 0402 8.09, U3 8.62, U5 8.68, vias 8.43, H rings 8.41), **J2's signal lands 7.18** (cut like tracks: a
+  box), NPTH H6-H13 hole clearance **8.3**. **B.Cu** tracks **7.0**, lands / zones **7.87** (0.2 mm), via rings / plated
+  rings / fiducials **8.27** (0.21 mm), **U2's balls 7.48** (0.19 mm), NPTH **8.3**. **In1 / In4** hole clearances: vias
+  **8.63** (anti-pad d 24.35, N = L, centred), TH1 / TH2 **9.0** (d 59.3), H1-H3 **9.45** (d 81.6), H4 / H5 **9.85** (d
+  59.8), NPTH **9.35** (d 48.2); In4 zone to zone **10.3** (the narrow split bands). Test build: the rules parse,
+  readback 0, DRC unchanged.
+- **Standards drawn per element** (joins; `board.yaml relief_*`): via reliefs **F.Cu gap 10.4 / spoke 5.91**, **B.Cu
+  11.0 / 5.91** (0.28 / 0.15 mm), spokes at 0 / 90 deg where copper lies beyond (the spoke set varies per via on both
+  layers: as the photo); pad pockets **F.Cu gap 10.4, B.Cu 9.84** (0.25 mm), spoke 5.91, square with corners rounded
+  (`relief_pads` F 3.3 / B 3.0: B's 0402-row strips N1 etc. come out 3.88 only with square pockets); via relief gap
+  pieces rounded (`relief_round` F 3.3 / B 3.0: F's outer corners ~4.7, inner sharp: one radius between); **plane
+  reliefs: disc d 22.5, gap 8.75 (outer d 40.0), four spokes 7.5 at exactly 45 / 135 / 225 / 315 deg, corners rounded
+  2.4** (ring sectors cut by straight spokes, not lenses; N = L, both planes). Solid joins: F.Cu VW007, VW009,
+  VW028-VW031; In1 the same six (the U3 area); B.Cu VW003, VW007, VW011, VW012, VW028, VCE016, VCE035, VCW031 (S),
+  VCE032. In4: no solid join.
+- **Sides and corners** (one straight line per side; the corner the pour's own tangent arc, not concentric with the
+  outline's): **F.Cu** top 23.3, right 28.5, bottom 32.1, left 30.3, TL arc R 132.0; **B.Cu** top 23.1, bottom 31.9,
+  left 30.7 (no pour reaches the right side), TL arc R 131.0; **In1 / In4** (one shape) top 16.35, right 21.3, bottom
+  24.4, left 23.0, TL arc R 137, BL arc R ~101 (fragments between the hole anti-pads), right corners sharp. No pour arc
+  at the outer layers' BL / right corners (hole clearances). On every layer the copper sits ~4.4 high of the board's
+  middle (top + bottom vs left + right): the original's own placement, kept.
+- **Known places where one rule does not reproduce the photo** (to the user with crops at C4; the rule stays unless it
+  breaks a join): F.Cu **J6 field** (a bare rectangle x 1136.5-1236.7, y 111.15-355.7 with straight sides round J6's
+  lands, 11-16 from them: drawn as a **copper keep-out rule area**, the original's own construct, not a clearance), the
+  VDD band - g03 (10.4-11.0 vs the track rule 6.89), TH1 / TH2 (6.85-10.0), the VE020 island - g33 (5.9), N4 / N6 (the
+  rules give 1.0-1.3 / 1.5 vs the photo's 2.2 / 1.8), C12.2 E; B.Cu R2's W side (free edge 11.9-15.2), below CAM_DATA0
+  (11.35), band A - USB0_DM (6.6), the sliver x ~1173 (7.35 / 8.23), the X1 stub (10.9), above A9 (10.1), U1.2 (7.34),
+  J4's top (pull-back 21.5 vs 23.1), the K row (U2's eccentric arcs), H4 (7.0), H5 / TH2 / H3 / FID5 (no pour round
+  them), U4.5 (8.84); land cut-out corners on both layers r ~2.7-3.3 vs KiCad's r = the clearance (~2 mil more copper
+  per corner: KiCad cannot do otherwise; as C's LCORN); In4 the split bands' two widths (10.3 / 20.0: the wide parts on
+  the outlines), **In1 VE012-VE013 and VE021-VE022** (no gap between the pairs: copper where the two reliefs would
+  cut), **In4 VCW028's anti-pad 1.6 off-centre** (no cause found: the standard centred one, the user's symmetric rule).
+- **Pockets without a cause** (the user's choice 3: filled by the rules, each to the user with a crop at C4): F.Cu
+  U3's four L-shaped die marks (etched placement marks, 164.3 x 190.7 apart; **kept as on C**, where the user kept U3's
+  marks: drawn), the void SE of VCW022, the N8 slots (rule-made by one-spoke pad pockets); **F.Cu CH1 channel x
+  374.6-406.7** between g01 and g02 (both GND, apart on the photo: **kept**, filling would join them); B.Cu K1 (round
+  the CAM_VCC14 diagonal / VW020), K3 (the left band x 30-58), the strip above CAM_DATA0, the strip W of R2; **In1 two
+  dead-end slots ~21 wide** (x 290-312 from the top to y 259.6 through H13; x 274-295 from the bottom to y 345.5, round
+  end): filling joins the copper either side (same GND plane), they look deliberate (U3's ground return).
+- **Islands / no-net copper**: F.Cu the N7 island (x ~600-638, y ~410-443; joined to g17 only by the 0.54 hairline N7),
+  a floating piece x ~866-900, y ~178-212 (E of VCE011; joins nothing: to be confirmed); In4 two netless tongues at the
+  left end (enclosed by the H4 / H7 / H8 / VW014 / VW017 anti-pads; In1 has none there): kept as on C (no-net copper,
+  the user's choice there), to the user at C4. B.Cu none.
+- **Narrowest joins** (photo design): F.Cu N7 0.54, N2 1.18 (rules 0.96), N6 1.8, N4 2.2, N5 2.33, N8 3.3-3.7, g17 necks
+  4.5-6; B.Cu the 0402-row strips 3.6-4.2 (N1, the GND band y 319, the sliver x 1173, strips x 950.8 / 744.5); In1
+  VW011's 2.5 / 4.1 necks beside the slot, In4 VCW021's 1.5-4 strips, In4 g03's strip under band 3 16.8. Each zone's
+  `min_width` below its narrowest kept join.
+- **Teardrops (tdb)**: board classes via (caps 7 long x 12 wide), round (U2's balls, TPs, TH1: 5 x 12), rect (5 x 12);
+  land-type classes (0402 width ratio 0.9 / length 4.5, J1 8.5 x 15.5, L1 / L4 8 x 22, J6 7 x 16, TH2 ratios 0.4 /
+  0.95); per pad `teardrops/tdb.yaml` TDB001-022 (17 U2 dogbone balls 9 x 13, U4.4 / U4.5, J6.4, J2.4, J1.1). Fit over
+  465 junctions rms 1.77 (none) / 3.33 (KiCad's default) / 1.21 (C's set) -> **0.89**; 468 teardrop pieces, DRC and
+  trackcheck unchanged. Open (reviewer `rtdb`): TH2's B.Cu flare over laminate (114 mil^2; a path point in TBB011 as C's
+  TDT02), six short thin links ~1 narrow at the waist, R3.4-VCE021 / R3.2-VCE026 read like mid links (7.5-8.6), U1.1 /
+  U1.2 / U1.5 get no flare (KiCad's filter).
+
 ## Status
 
 | Step | State |
