@@ -1,0 +1,18 @@
+{
+ "note": "The user's comments on the review page out/review_B/index.html (shared build at checkpoint C4b), 2026-12-01; routed to the fixers fu1 (1, 2, 9), fu2 (3-8), fu3 (10-12).",
+ "build": "shared",
+ "comments": [
+  {"n": 1, "board": "B", "layer": "F.Cu", "x": 607.1, "y": 225.7, "units": "mil", "kicad_mm": [117.02, 107.333], "view": "drawing", "text": "can we make this as a field instead of a wire"},
+  {"n": 2, "board": "B", "layer": "F.Cu", "x": 733.5, "y": 34.7, "units": "mil", "kicad_mm": [120.231, 102.481], "view": "drawing", "text": "can we make this as a field instead of a wire"},
+  {"n": 3, "board": "B", "layer": "B.Cu", "x": 75.4, "y": 323.5, "units": "mil", "kicad_mm": [103.515, 109.817], "view": "drawing", "text": "can we omit filling to be as on image here"},
+  {"n": 4, "board": "B", "layer": "B.Cu", "x": 167.9, "y": 136.9, "units": "mil", "kicad_mm": [105.865, 105.077], "view": "drawing", "text": "can we make here more like on the photo"},
+  {"n": 5, "board": "B", "layer": "B.Cu", "x": 171.2, "y": 162.9, "units": "mil", "kicad_mm": [105.948, 105.738], "view": "drawing", "text": "can we make here more like on the photo"},
+  {"n": 6, "board": "B", "layer": "B.Cu", "x": 216.2, "y": 399.5, "units": "mil", "kicad_mm": [107.091, 111.747], "view": "drawing", "text": "can we make here more like on the photo"},
+  {"n": 7, "board": "B", "layer": "B.Cu", "x": 402.8, "y": 268, "units": "mil", "kicad_mm": [111.831, 108.407], "view": "drawing", "text": "can we make it as a trace instead of a field"},
+  {"n": 8, "board": "B", "layer": "B.Cu", "x": 405, "y": 213.7, "units": "mil", "kicad_mm": [111.887, 107.028], "view": "drawing", "text": "can we make it more as on the photo"},
+  {"n": 9, "board": "B", "layer": "B.Cu", "x": 1300.4, "y": 188.3, "units": "mil", "kicad_mm": [134.63, 106.383], "view": "drawing", "text": "maybe we can draw this poly more like on the photo (90/45 degree angles)"},
+  {"n": 10, "board": "B", "layer": "In4.Cu", "x": 516.7, "y": 202.2, "units": "mil", "kicad_mm": [114.724, 106.736], "view": "drawing", "text": "can we make it 45 degree"},
+  {"n": 11, "board": "B", "layer": "In4.Cu", "x": 507.6, "y": 210.9, "units": "mil", "kicad_mm": [114.493, 106.957], "view": "drawing", "text": "can we make it 45 degree"},
+  {"n": 12, "board": "B", "layer": "In4.Cu", "x": 596, "y": 198.7, "units": "mil", "kicad_mm": [116.738, 106.647], "view": "drawing", "text": "thats probably a random cut, pls make straight continuation of the right side and then 45 degree,  instead of shifting the side to the left"}
+ ]
+}
