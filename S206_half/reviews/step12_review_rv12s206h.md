@@ -51,3 +51,28 @@ Finding 14: `F6_TH1_BCu.png`, `th_shutter_xray.png`. Edges: `strip_top.png`, `st
 label), 6 / 7 (re-read the corners after the shear; one common radius if BR then looks alike), 12 (H2 unplated), 13 (H1
 plated, drill ~63.4, pad from the ring seen at the hole edge), 14 (the `canvas_B` rule) to the drafter. 4: accepted (the
 dots are readable and sit on what they mark). 8-11, 15: ok.
+
+## Fix (drafter r12s206h, 2026-12-02; 29 tool calls)
+- **Shear / rotation**: rotation **-0.0264 deg** (14 long horizontal B.Cu trace edges); the shear in `canvas`: dx =
+  -0.85 v - 5.47 u v (fitted from 11 vertical edges at x 14-714 on several photos: -0.85 per 1000 at the left edge,
+  -1.75 at x 164, -4.68 at P3; a constant shear fits much worse, chi2/dof 14.2 vs 2.75). Unmasked left edge now -0.6..+0.6
+  per 1000, right -0.6..-1.6. Origin re-fitted to px (336.942, 226.572). The outer pour edges at the left / top deviate
+  ~1.8e-3 from the inner lines (left out: distortion near the edge).
+- **x term 0.**
+- **Outline 729.70 x 644.07 mil** (18.534 x 16.359 mm; was 730.83 x 644.73); **one R 78.3** on all four (16 tangent fits:
+  TL 80.25, TR 78.09, BL 76.14, BR 78.63; BR's earlier R 89.3 came from the shear). Each edge the mean of the four
+  unmasked photos; the faces disagree (sensor side outside, component side inside by ~0.3-1.4 per side); every mean
+  within 0.03 of the drawn line. The left "tab stub" is background.
+- **H2** unplated, hole 65.7 (`MH_NPTH_65.7`), at the F.Cu keep-out centre (652.26, 565.11) (d 90.5; the drill ~(+0.5,
+  +0.1) from it); keep-out ~d 91 on all layers noted for step 6.
+- **H1** plated, hole 63.4 / pad 64.1 (`MH_PTH_63_64`; `MH_PTH_65_84` deleted) at the B.Cu ring centre (125.79, 82.52)
+  (outer edge d 64.06, rms 0.46; the X-ray's clear opening d 61.38). The pad is unreadable (burnt): 64.1 is the smallest
+  the photo allows. **DRC 1**: H1's annular width 0.35 mil < 4: keep as measured or a normal annulus (S304_half's twin
+  hole 59.1 / 64): **to the user at S1a**.
+- **X-ray label** fixed.
+- **`canvas_B`** = `canvas` + **(+0.48, +0.61)** (32 clean vias (+0.43, +0.55), sd (0.30, 0.64); TH1 (+0.70, +0.82), TH2
+  (+0.63, +0.87) weighted as four vias each; a linear fit does not predict the TH rings, so a constant). B.Cu, B.Mask,
+  B.Mask@Parts, B.Numbers on it. TH1 (116.39, 239.56), TH2 (76.75, 553.65) at the new F.Cu ring centres; the B rings
+  within 0.2-0.25.
+- Not done: the optional numbers-photo points. Crops `chk2_holes.png`, `chk2_corners.png`. Build: readback 0; DRC 1
+  (H1's ring).

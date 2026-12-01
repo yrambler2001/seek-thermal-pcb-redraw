@@ -3,8 +3,8 @@
 # board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
 units: mil
 px_per_mm: 320.705
-rotation_deg: 0.025
-origin_px: [336.046, 226.003]
+rotation_deg: -0.0264
+origin_px: [336.942, 226.572]
 note: >-
   Step 1 (agent r12s206h, 2026-12-01). SCALE from P3's 0.4 mm pitch (the board-to-board connector on the component
   side; the photo shows 2 x 14 lands, not 2 x 12: step 3): 28 land centres measured on B.Mask (the tin bars in the
@@ -24,28 +24,39 @@ note: >-
   information: the sensor die's 18 bond fingers on F.Cu (x ~2680 px) at 74.615 +- 0.035 px = 0.2327 mm (9.16 mil; B's
   were 0.229 mm). Row spacing of P3 (land centres, right column clean, left column's land ends spoiled by traces):
   778.0 px (B.Mask) / 784.7 (B.Cu) = 2.43 mm.
-  ROTATION +0.025 deg = the mean over the four long straight copper-pour edges that run parallel to the board edges
-  (sharper than the board's own edges): lfit.py lines (x 700-5800 / y 700-5000, robust fits, rms 0.5-1.4 px on F.Cu):
-  F.Cu top -2.265e-3, bottom +0.091e-3, left (dx/dy) +0.491e-3, right -3.973e-3 -> horizontals -0.062 deg, verticals
-  +0.100 deg, mean +0.019; B.Mask +0.040, B.Cu +0.028, B.Mask@Parts +0.012; mean of the four photos +0.025 deg. P3 alone
-  reads rows +0.080 +- 0.021 (B.Mask) / +0.138 (B.Cu) and its columns +0.234 / +0.293 deg: the same ~0.15 deg shear,
-  local to the right side, so not used for the whole board. The board's own edges are too rough for a rotation
-  (tab remnants, side-wall bands: outline.yaml).
-  ORIGIN: provisional (step 1) at P3's land R2 (right column, 2nd from the top; B.Mask px (5934.4, 2112.6)); moved in
-  step 2 to the outline's bounding-box top-left = px (336.046, 226.003): the left edge (px x 334.9) and the top edge (px
-  y 227.3) read in outline.yaml, taken at their mid-points (y 2853 / x 3309 px). P3's land R2 is now at (688.01, 231.30) (with the x field below).
+  ROTATION -0.0264 deg = the mean slope of the 14 long horizontal trace edges on B.Cu (y px 2285-3276, x px 2700-4200,
+  lfit.py robust line fits, rms 0.7-1.3 px): dy/dx -0.46e-3 (+-0.3e-3 per edge; the reviewer rv12s206h: -0.03 deg). Step 1
+  first took +0.025 from the four outer copper-pour edges, averaging horizontal (-0.06 deg) and vertical (+0.10 deg)
+  lines: the photos are SHEARED (reviewer finding 1), so the vertical lines go into the `canvas` field (below), not into
+  the rotation. Not used: the outer pour edges along the board edges (top -2.27e-3, left dx/dy +0.49e-3 raw): they
+  deviate from the inner lines by ~1.8e-3 (photo distortion near the board edges, or the pull-back itself).
+  ORIGIN: provisional (step 1) at P3's land R2; step 2: the outline's bounding-box top-left; re-fitted after the shear
+  (2026-12-02, two passes): the left / top board ends = the mean of the two faces' unmasked readings (outline.yaml) ->
+  origin px (336.942, 226.572); P3's land R2 (B.Mask, canvas_B) is at (687.63, 231.24) in this frame.
   F.Cu is the reference photo (the pipeline aligned every layer to it); no per-layer registration fields yet (step 4a).
   X / Y SCALES SEPARATELY (the orchestrator's rule, 2026-12-01): px_per_mm = P3's axis = y (P3's 0.4 mm pitch runs along
-  y). Designed pitches along y: P3 320.69 +- 0.09 (B.Mask) / 320.80 +- 0.22 (B.Cu) -> 320.705 +- 0.08; the 8-land part at
-  the left (2 x 4, 0.5 mm along y, 3 inner pitches) 160.0 px = 320.0 +- ~1 (coarse). Along x: the only designed row along
-  x is the 8-pin part's two land rows (2 x 4 at 0.8 mm: the USON-class SPI flash; flashx2.py, land ends on 22 profiles
-  per land): bottom row B.Mask 256.49 px (res <= 0.3), B.Cu 256.22; top row (lands 1-3; land 4 spoiled by a solder
-  blob) B.Mask 256.0, B.Cu 256.55 -> 256.32 +- 0.12 px = 320.40 +- 0.15 px/mm. x - y = -0.30 +- 0.17 px/mm = -0.095 %
-  (1.8 sigma; it rests on the 0.8 mm design pitch). The die's bond fingers run along y and are not a known pitch here
-  (0.2327 mm at 320.705: not B's 0.229 nor C's 0.24). The ruler scan has no reading for this board (S206_full: canvas x
-  321.09 / y 320.03, +0.33 %, a different board). Round features (the plated holes' rings / clearances, ellipse fits)
-  read x 0.9-1.6 % larger than y: the illumination shifts edges, not used. -> the x axis goes in as the linear field
-  `canvas` below: dx = -0.95 x / 1000 (s_x / s_y - 1 = -0.00095), every photo layer borrows it (inputs.yaml
-  `registration: canvas`); the origin px does not move.
+  y): P3 320.69 +- 0.09 (B.Mask) / 320.80 +- 0.22 (B.Cu) -> 320.705 +- 0.08 (the reviewer: 320.55-320.97); the 8-land part
+  at the left (0.5 mm along y) 320.0 +- ~1. Along x only the 8-pin part's 0.8 mm land rows: 320.40 +- 0.15 (bottom row
+  B.Mask 256.49 / B.Cu 256.22 px, top row lands 1-3 256.0 / 256.55), -0.095 % from y; the reviewer's two methods on the
+  same row differ by 0.25 % (B.Cu 320.52 / 320.75, B.Mask 320.92 / 320.79) -> inside the row's method spread: NO x / y
+  scale difference (orchestrator, 2026-12-02: dx's u-term 0). Round features read x 0.9-3 % wider (lighting): not used.
+  SHEAR (reviewer rv12s206h finding 1; measured here, 2026-12-02): vertical lines lean against the horizontal ones, more
+  on the right. Raw photo slopes dx/dy (1e-3) of long vertical edges: x ~14 mil (the outer pour edges, 4 photos) -0.16;
+  B.Cu edges at x px 951 / 1276 / 1321 / 1812 (75 / 115 / 121 / 181 mil) -0.53 / -1.75 / -0.17 / -2.04; B.Cu via column
+  x 164 (6 vias) -2.63; F.Cu boundary x 192 -1.66 (+-0.14); F.Cu edge x 278 -1.66; P3's right column (688) -4.09 (B.Mask)
+  / -5.12 (B.Cu); the outer pour edges at x ~714 (4 photos) -4.14. Shear = slope + rotation (-0.46): weighted fit
+  c2 + c4 x / 1000 with c2 -0.85, c4 -5.47 per 1000 mil (chi2 / dof 2.75; a constant shear -2.25 fits far worse, 14.2):
+  -0.85 at the left edge, -1.75 at x 164, -4.68 at P3 (the reviewer: ~-2 on the left, -4.5 at P3). Checked on the
+  unmasked photos: the left board end now reads dx/dy -0.67 / +0.63 / -0.28 / -0.22, the right -0.59 / -0.59 / -0.98 /
+  -1.41 per 1000 (uedges2.py). -> field `canvas`: dx = -0.85 v - 5.47 u v (u = x / 1000, v = y / 1000, zero at the
+  origin), dy = 0; the c4 term also makes the x scale vary with y (-0.55 % per 1000 mil of y).
+  FACES' ARTWORK OFFSET (the orchestrator's rule, SENSORS.md; reviewer finding 14): the component-side rings sit off the
+  sensor-side ones while the drills agree: fbring.py, ring outer edges (circle fits, this frame incl. `canvas`): 32 clean
+  vias B - F mean (+0.43, +0.55), sd (0.30, 0.64); TH1 (+0.70, +0.82), TH2 (+0.63, +0.87) (the large clean rings, weight 4
+  vias each) -> (+0.48, +0.61); the reviewer (+1.05, +0.87) at TH1 / TH2, vias (+0.6, +0.9). A linear fit over the vias
+  (y: +2.5 per 1000 in x and y, rms 0.45 vs 0.64) does not predict the TH rings (TH1 y -0.30 vs +0.82 measured): taken
+  as a constant. -> field `canvas_B` = `canvas` + c0 (+0.48, +0.61), borrowed by the component-side ARTWORK photos
+  (B.Cu, B.Mask, B.Mask@Parts, B.Numbers); the unmasked edge photos and the X-ray stay on `canvas`.
 layers:
-  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, -0.95, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "step 1 (agent r12s206h, 2026-12-01): the photos' x scale relative to y: s_x / s_y - 1 = 320.40 / 320.705 - 1 = -0.00095 (the 8-pin part's 0.8 mm land rows along x vs P3's 0.4 mm along y; frame note); linear in x only, zero at the origin"}
+  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 0, -0.85, 0, -5.47, 0], dy: [0, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02 (review rv12s206h finding 1): the photos' shear, dx = -0.85 v - 5.47 u v (u = x / 1000, v = y / 1000): vertical lines lean -0.85 per 1000 at the left edge, -4.7 at P3 (frame note); no x / y scale difference (u-term 0, the orchestrator); every photo layer borrows it"}
+  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.48, 0, -0.85, 0, -5.47, 0], dy: [0.61, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02: `canvas` + the faces' artwork offset (+0.48, +0.61) (component-side rings - sensor-side rings: 32 vias + TH1 / TH2, frame note); borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers"}

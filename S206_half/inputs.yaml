@@ -11,15 +11,15 @@ layers:
   # the sensor side with the coil shutter on (its body and coil cover the left half; for the shutter's leads)
   F.Mask@Shutter: {file: "../../aligned_sensors/S206_half/top/S206_half_2_Top_top.jpg", copper: mask + silk photo (shutter on), registration: canvas}
   # component side: sanded (mask ground off: the outer copper, light), without parts (mask + silk), with the parts on
-  B.Cu:    {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas}
-  B.Mask:  {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo, registration: canvas}
-  B.Mask@Parts: {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas}
+  B.Cu:    {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas_B}
+  B.Mask:  {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo, registration: canvas_B}
+  B.Mask@Parts: {file: "../../aligned_sensors/S206_half/bottom_flipped/S206_half_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas_B}
   # the user's photos, warped onto this canvas by tools/sensor_inputs.py (S206_half/registration.yaml):
   # B.Numbers = IMG_9527 (the sanded component side with the user's green numbered dots; a phone photo from below,
   # mirrored by the map); XRay = x_8055582098... (the sharpest whole-board X-ray: step-1 report). The values photo
   # IMG_9517 (red labels) stays unmapped: read by eye from work/S206_half/inputs/src/ in step 3.
-  B.Numbers: {file: "../work/S206_half/inputs/B.Numbers.jpg", copper: phone photo of the sanded side (light copper), numbers in green dots, registration: canvas}
-  XRay:    {file: "../work/S206_half/inputs/XRay.jpg", copper: "X-ray projection of the whole board (copper dark, laminate light)", registration: canvas}
+  B.Numbers: {file: "../work/S206_half/inputs/B.Numbers.jpg", copper: phone photo of the sanded side (light copper), numbers in green dots, registration: canvas_B}
+  XRay:    {file: "../work/S206_half/inputs/XRay.jpg", copper: "X-ray projection of the whole board: copper light, clearances and holes dark", registration: canvas}
   # the pipeline's UNMASKED stacks (the board with the mat around it; the aligned photos end in the pipeline's convex cut,
   # which runs inside the board at the rounded corners), mapped onto this canvas by tools/sensor_inputs.py unmasked
   # (registration.yaml `unmasked:`): for the true board edge and corners
@@ -28,7 +28,9 @@ layers:
   B.Cu@Unmasked: {file: "../work/S206_half/inputs/unmasked_Bs.jpg", copper: "as B.Cu, unmasked", registration: canvas}
   B.Mask@Unmasked: {file: "../work/S206_half/inputs/unmasked_Bm.jpg", copper: "as B.Mask, unmasked", registration: canvas}
   B.Mask@PartsUnmasked: {file: "../work/S206_half/inputs/unmasked_Bp.jpg", copper: "as B.Mask@Parts, unmasked", registration: canvas}
-# every layer borrows the linear x-scale field `canvas` (frame.yaml layers: the photos' x / y scale difference)
+# registration: the sensor-side photos, the X-ray and the unmasked edge photos borrow `canvas` (the photos' shear, frame.yaml);
+# the component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts, B.Numbers) borrow `canvas_B` = `canvas` + the faces'
+# artwork offset (the orchestrator's rule, SENSORS.md)
 # Photo layer used for each KiCad layer when nothing else is said. No inner layers (no inner photos).
 kicad_layer_photo:
   F.Cu: F.Cu

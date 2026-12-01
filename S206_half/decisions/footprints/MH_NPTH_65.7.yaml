@@ -1,0 +1,12 @@
+name: MH_NPTH_65.7
+type: tht
+description: "non-plated hole d 65.7 mil (1.67 mm), no copper on any layer (H2); copper keep-out d ~91 round it (step 6)"
+note: >-
+  Step 2, drafter r12s206h (2026-12-02, after the review rv12s206h finding 12). UNPLATED: no copper ring at the hole on
+  B.Cu, a copper-free ring round the hole on F.Cu out to d 90.5 (ring.py, the sanded-through pour's edge, rms 1.51; the
+  reviewer 91.3-91.4), and the X-ray shows no copper on any layer inside d 88.9 (round, rms 0.99). Hole: B.Mask 64.25
+  (rms 1.16), F.Cu 66.72 (rms 0.72); the reviewer 65.0 / 66.7-67.1 -> 65.7 (the mean of the four). The KEEP-OUT (copper
+  cleared to d ~91 on all layers, F and the X-ray) is a step-6 matter (pours / rules), not drawn here. The grey blob and
+  the black ring d 95-97 with a white bore d 47-48 on the parts photo (a mechanical part) are not design.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 65.7, drill: 65.7, plated: false, layers: [F.Mask, B.Mask], note: "non-plated drill 65.7; no copper layers"}

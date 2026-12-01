@@ -1,0 +1,14 @@
+name: MH_PTH_63_64
+type: tht
+description: "plated hole in the burnt top-left corner, hole 63.4 mil (1.61 mm), pad 64.1 = the copper seen at the hole edge (H1)"
+note: >-
+  Step 2, drafter r12s206h (2026-12-02, after the review rv12s206h finding 13 and the orchestrator). PLATED: B.Cu shows a
+  bright copper ring at the hole edge (outer edge d 64.06, rms 0.46, 122 rays; the reviewer 57.9-63.7) and the X-ray
+  shows copper right at the wall. Hole 63.4 (the orchestrator, from the reviewer's hole d 63.1-63.7 and this ring's
+  outer edge 64.06); the X-ray's clear opening d 61.38 (its left half crisp, rms 0.52; the right half torn) = the finished
+  bore inside the plating. Pad 64.1 = the outer edge of the copper seen at the hole edge on B.Cu: the pad's true extent
+  is not readable (the component side burnt to d ~100, the sensor-side pour runs up to the burnt rim), so this is the
+  smallest pad the photo allows (S304_half's twin hole came out drill 59.1 / pad 64). The black ring d 95-97 with a white
+  bore d 47-48 on the parts photo is a mechanical part (a lug / rivet), not board copper; the burnt area is not design.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 64.1, drill: 63.4, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "hole 63.4 (plated), pad 64.1 (the B.Cu copper ring's outer edge at the hole; the pad beyond it burnt away)"}
