@@ -1,0 +1,12 @@
+# Board B step 6b, In1.Cu: two short GND tracks of the In1 plane (drafter zp1, 2026-12-01). The photo shows NO relief gap
+# between the vias of each pair VE012 / VE013 (22.7 apart) and VE021 / VE022 (26.4 apart): solid copper from the N gap
+# pieces to the S gap pieces, while each via's outer pieces are the standard ones (Step 6a results, known place; survey
+# crop work\B\views\zsp\rule_In1_VE012_VE022_pairs.png). Construction (the simplest the tool has; the user prefers tracks
+# to hand-drawn zones): both vias keep the standard plane relief (joins/planes_in1.yaml), and a GND track as wide as the
+# relief disc (22.5) runs from via centre to via centre: a track is copper over the relief keep-outs (they only stop zone
+# fills), so it restores exactly the band between the two discs' tangents (the facing E / W gap pieces lie within +-11.24
+# of the axis, inside the track), and the N / S pieces stay as drawn. No teardrops (22.5 is wider than the 19.2 inner pad).
+# Tested in build zp1: zonecheck x 1220-1370, y 130-300: MISSING 2 blobs 12 mil^2 (VE012's W piece inner edge 1.4 thick),
+# EXTRA 4 mil^2 (from 162 + 113 mil^2 MISSING before); trackcheck In1 1 group joined, 0 extra joins.
+- {id: T1001, net: GND, w: 22.5, path: [VE012, VE013], note: "VE012 - VE013 (In1 g01, both GND): photo copper between the pair, vertical cuts measure.py cut In1.Cu --angle 90 --len 20 --thr 168 at x 1257 / 1260 / 1263.2 / 1266 / 1269: copper 22.63 / 27.65 / 39.98+ (no gap at all at the midpoint) / 27.69 / 22.98 centred y 170.1-170.5 = the disc d 22.5 band (gap pieces' inner r 11.25) widening between the N / S pieces; no E piece on VE012, no W piece on VE013 (spokes.py: radial cut --dark at r 15.6 finds none; the spoke cuts there read 11.8-12.2 'runs past'). Width = the relief disc 22.5: covers both facing gap pieces; the 0.5-deg tilt is the vias' own centres (170.4 / 170.6)"}
+- {id: T1002, net: GND, w: 22.5, path: [VE021, VE022], note: "VE021 - VE022 (In1 g01, both GND): as T1001; cuts measure.py cut In1.Cu --angle 90 --len 20 --thr 168 at x 1323 / 1327 / 1330.2 / 1333 / 1337: copper 23.57 / 35.58+ / 39.98+ / 39.98+ / 24.21 centred y 256.3-258.7 (no gap between the pair; VE021's E piece reads only a 1.1-wide speck at r 13.8-14.9, VE022 no W piece). Width = the relief disc 22.5"}
