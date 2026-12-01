@@ -1,0 +1,63 @@
+# team 1 (reader n1_BW), LAYER B.Cu, WEST part (object centres x < 740), build n4r.
+# How: read by eye on view.py crops (130-mil tiles at zoom 6, 80-mil at zoom 9, U2 field 66-mil at zoom 11, joints at zoom 14-28,
+# labels on and --overlay none); doubtful joints confirmed with measure.py level (single points and small point grids,
+# light > 150 / dark < 100 on this photo) and measure.py width --dark for gaps. Copper is light, laminate dark green.
+# Big west pour (g01) and the U2 dogbones are clear; the doubts are listed per entry. Overall: no gap below ~4.5 mil was found
+# between groups listed separately.
+#
+# --- pours / large pieces ---
+- {group: g01, members: [J3.1, VW003, VW007, C28.1, VW014, Q1.1, Q1.3, VW021, C4.1, C3.1, VW029, VW028, VW030, VW031, C15.2, C16.1, VW009, C5.1, C17.1, VW011], note: "west pour over x 0..355 (around H1/H4/H5/FID4, which sit in dark annuli). J3 oval+VW003 joins it by a wide SE spoke at (86,79); VW007 solid; C28.1 joined E to VW007 ring and by necks N and S; VW014 necks E and S; Q1.3 spokes N/S/E plus a trace W/SW to Q1.1; Q1.1 open to the pour on its E side; VW021 joined to Q1.1 bottom; C4.1 and C3.1 thermal pads joined to each other by a column x 163-170 and by side spokes to the pour and to the strip x 183-190 (y 295-375); VW029 only via the trace from C3.1 bottom spoke (its ring otherwise in an anti-pad); VW028 solid; the strip x 183-190 -> region y 373-380 -> column x 197-210 -> bottom band y 415-422 carrying VW030, VW031 and C15.2 (4 spokes); C16.1 thermal pad with spokes W/E/S (5.7 mil) whose N spoke is the trace up x 263-270 to VW009; C5.1 neck N (5.96 mil at (352,140)), C17.1 linked to C5.1 at x 348-354 (y 173) and to the pour on its W, VW011 joined NE to that region", doubt: "VW009-C16.1 trace runs in its own clearance channels (226-262, 235-277) but merges into C16.1's top spoke: copper continuous"}
+- {group: g02, members: [J4.1, VW001, VW002, VW004, VW008, VW010, VW012, U1.2, U1.5, C27.1, R22.1, C14.2], note: "pour x 388..490, y 25..227 (left edge x 388, separated from g01 by dark x 356-386; from TH1/R9/C11 column by dark x 478-488). J4 oval (with VW001) joined at its W end and by a neck at x 420-425; VW002 neck S; VW004 joined from N and W; VW008 and VW010 joined by pour lobes from the W (level 238/239 at (458,167)/(459,203)) and by necks E to C27.1 and R22.1; R22.1 -> trace down x 508-518 -> C14.2 left side; VW012 solid, neck S to U1.2, U1.2 merged with U1.5 diamond (425-432, 238-250); VW006 in its own dark island (not joined)"}
+- {group: g03, members: [VW023, C7.2, VW033], note: "pour piece: strip x 389-401 from y 292 down (8.7 mil gap below R2.8 at (395,287)), VW023 in it, C7.2 thermal pad (spokes N/W/E), band y 322-332 E to ~490 (dead end), arc W of TH2's annulus, lower region x 375-450 y 370-440 and band y 413-440 E to x ~550 (stops at FID5's clearance, which reaches the board-edge pull-back at (565,440)); VW033 solid in the band; VW026 and VW027 NOT in it (dark rings)"}
+- {group: g04, members: [VCW029, C26.1, VCW031, C24.1], ext: [VCE032], note: "lower pour E of FID5: VCW029 lobe E -> C26.1 W spoke; C26.1 spokes S (x 610-614) and E (y 393-399) to strip x 632 and pour x 588-650 y 414-440; bottom band y 434-441 runs E past x 740; strip x 692-708 from VCW031 ring bottom down to the band; VCW031 ring -> C24.1 left side; C24.1 right side -> vertical x 744-748 (east of the line) -> band; east of 740 the band and the pour x 795-830 reach VCE032 (joined S and E)"}
+#
+# --- traces ---
+- {group: g05, members: [Q1.2, VW015, R28.2, C28.2], note: "Q1.2 E side -> E at y 272-274 to x 98 -> NE -> up x 104-110 -> VW015 -> up x 104-110 -> R28.2 bottom; R28.2 linked to C28.2 at y 192-196; all in clearance from g01"}
+- {group: g06, members: [R28.1, VW005], note: "VW005 in a dark clearance, neck S x 106-108 (y 136-144) to R28.1 top; R28.1 otherwise in a dark frame"}
+- {group: g07, members: [TP3.1, VW013, R2.3, C17.2, C5.2], note: "TP3 bottom -> S -> SE to VW013; VW013 -> SE to R2.3; VW013 -> NE -> horizontal y 210-216 E -> up x 382-396 into C17.2 bottom; C17.2 linked N to C5.2 (x 390-398, y 164-182); both in dark frames otherwise", doubt: "R2.5 is NOT on this trace: 14.2 mil dark at (390,221) between the C17.2 trace and R2.5"}
+- {group: g08, members: [R2.5, R2.6, R2.7, R2.8, U1.1, VW018, C7.1, TP9.1], note: "band x 394-404 along the right ends of R2.5..R2.8 (y 228-284); band -> E to U1.1 at y 262-270; U1.1 bottom -> VW018 -> C7.1 top neck; C7.1 right side -> trace E y 309-316 -> TP9.1 (TP9 otherwise in a dark annulus); band 7.3 mil from U1.2 at (407,240); band ends y 284 (strip of g03 starts y 292)"}
+- {group: g09, members: [C4.2, C16.2, TP2.1, VW022, R2.2], note: "C4.2 linked to C16.2 (y 312-330), trace E y 317-325 curving SE into TP2.1; TP2 bottom-right joined to VW022 ring; TP2 top -> up x 296-302 -> NE (308-318,290), (318-326,280), (328-338,270) -> R2.2 at y 260-266; separate from g01 by dark rows y 318-324 and channels"}
+- {group: g10, members: [C3.2, C15.1, VW024, TP1.1, R2.1], note: "C3.2 linked to C15.1, trace E y ~350-357 then SE and E y 362-372 to VW024; TP1 top neck (13.3 mil at (304,377)) up to that trace at (300-308, 362-381), TP1 otherwise in a dark annulus; VW024 -> NE -> up x 372-380 (y 345-300) -> NW -> R2.1 bottom"}
+- {group: g11, members: [TP4.1, VW016], note: "TP4 top-right -> NE (306-320, 250-254) -> VW016; both otherwise in dark (TP4 annulus, VW016 clearance)"}
+- {group: g12, members: [J5.1, VW032], note: "J5 oval with VW032; its E end joins region x 315-355 y 383-445, which touches nothing else (VW025 in an anti-pad, TP1 annulus, dark x 356-386 to g03)"}
+- {group: g13, members: [VW026], ext: [U2.K2], note: "VW026 ring bottom-right -> SE -> thin trace E at y 401-405 (x 440-540) -> NE (544-570) -> E at y 366-371 past x 740 -> at x ~805 NE -> U2.K2 bottom-left; clear of g03 (dark rows 406-412) and of the K-row band / g04 (dark y 360-366 and 372-380)"}
+- {group: g14, members: [TH2.1, R8.2], note: "TH2 ring in a dark annulus except a neck SE (y 377-385) to R8.2 left side (circle check r 33.5: one light spot at 30 deg)"}
+- {group: g15, members: [R8.1, U2.H10], note: "R8.1 right side -> NE (540-554, 336-342) -> up x 558-560 (y 336-300) -> NE diagonal -> U2.H10 bottom-left; passes VCW027 at 6.7 mil (555,343) and VCW025 at ~7 mil"}
+- {group: g16, members: [U1.3, C14.1, L27.1, U1.4], note: "U1.3 -> E (y 237-245) -> C14.1 left; C14.1 bottom -> neck x 494-498 -> L27.1 top; U1.4 -> E (y 264-270) -> L27.1 left; separated from g02 by dark y 228-234 and from U1.5 by dark x 442-450"}
+- {group: g17, members: [L27.2, VW019], note: "L27.2 bottom -> VW019"}
+- {group: g18, members: [TH1.1, R9.1, C11.1, U2.D9], note: "TH1 ring bottom-left neck x 490-500 (y 70-90) -> R9.1 -> neck -> C11.1 -> from its bottom SE -> down x 514-518 (y 158-182) -> E y 184-186 -> up x 574-578 -> E y 160-162 -> NE -> U2.D9 (circle check around TH1: only this neck)"}
+- {group: g19, members: [R9.2, U2.D10], note: "R9.2 left/bottom -> curve -> down x 514-516 (y 100-146) -> E y 148-150 -> U2.D10; 5.5 mil from the g18 trace at (514,149)"}
+- {group: g20, members: [C11.2, VCW013, U2.D8], note: "C11.2 right side -> VCW013 -> E y 128-134 -> SE at x ~640 -> U2.D8"}
+- {group: g21, members: [C27.2, VCW017], note: "C27.2 right side linked to VCW017 ring; 6 mil from the g18 trace at (567,168)"}
+- {group: g22, members: [VCW021, U2.F10], note: "wide neck VCW021 -> U2.F10 (y 198-215)"}
+- {group: g23, members: [R22.2], ext: [U2.F3], note: "R22.2 bottom-left neck down x 530-536 -> E at y 218-224 between U2 rows F and G (touching no ball) past x 740 -> at x ~795 NE -> U2.F3; 9.2 mil from the VCW021-F10 neck at (575,215); dark band y 224-228 above C14.2"}
+- {group: g24, members: [C26.2, VCW030], note: "short link C26.2 right side -> VCW030 ring; both otherwise in dark (VCW030 separate from g04's finger at x 686)"}
+#
+# --- U2 dogbones (ball -> via) ---
+- {group: g25, members: [U2.A10, VCW001], note: "dogbone"}
+- {group: g26, members: [U2.B10, VCW004], note: "dogbone"}
+- {group: g27, members: [U2.A8, VCW005], note: "VCW005 -> E y 66-68 -> NE -> U2.A8 bottom-left"}
+- {group: g28, members: [U2.C10, VCW008], note: "dogbone"}
+- {group: g29, members: [U2.C8, VCW009], note: "dogbone"}
+- {group: g30, members: [U2.B8, VCW010], note: "dogbone"}
+- {group: g31, members: [U2.A7, VCW006], note: "dogbone"}
+- {group: g32, members: [U2.A6, VCW007], note: "dogbone; A6 separate from the bar y 23-45 (x 712-795) above it"}
+- {group: g33, members: [U2.B7, VCW011], note: "dogbone"}
+- {group: g34, members: [U2.B6, VCW012], note: "dogbone"}
+- {group: g35, members: [U2.C7, VCW014], note: "dogbone; VCW014 not joined to D7"}
+- {group: g36, members: [U2.C6, VCW015], note: "dogbone"}
+- {group: g37, members: [U2.D6, VCW016], note: "dogbone (VCW016 -> SW -> D6); not joined to C6 or C5"}
+- {group: g38, members: [U2.D7, VCW019], note: "dogbone"}
+- {group: g39, members: [U2.E7, VCW018], note: "dogbone"}
+- {group: g40, members: [U2.E6, VCW020], note: "dogbone; E6 5.6 mil from VCW023 at (724,185.4)"}
+- {group: g41, members: [U2.G8, VCW024], note: "dogbone"}
+- {group: g42, members: [U2.K7, VCW028], note: "dogbone; VCW028 ~7 mil from the K-row band end (x 685)"}
+- {group: g43, members: [U2.H6, VCW026, U2.J6, U2.K6], note: "H6 dogbone to VCW026; VCW026 ring bottom-right linked to J6 (y 293-300); VCW026 -> down x 700-702 (y 300-318) -> SE -> K6"}
+- {group: g44, members: [VCW023], ext: [U2.F5], note: "VCW023 ring -> SE -> U2.F5 (level 225-242 along (737-743, 198-205)); not joined to F6 (dark at (723-725, 200-202))"}
+#
+# --- isolated ---
+- {isolated: [H1.1, H4.1, H5.1, FID4.1, FID5.1], note: "plated holes in closed dark annuli (circle checks all dark); fiducials in clearance (FID5's clearance reaches the board-edge pull-back)"}
+- {isolated: [VW006, VW017, VW020, VW025, VW027, R2.4], note: "vias in anti-pads (VW006 dark island inside g02's edge; VW017 by Q1; VW020 by TP2; VW025 below VW024; VW027 beside VW026); R2.4 dark all round"}
+- {isolated: [VCW002, VCW027], note: "each joins only a pour fragment that touches no other pad/via: VCW002 -> block x 612-680 y 23-47 around U2.A8 (A8 in its clearance, tips at x 638/670 stop at y 47); VCW027 neck (y 349-353) -> scalloped band x 566-686 y 340-358 under the K row (K10, K9, K8 in clearance)"}
+- {isolated: [VCW003, VCW022, VCW025, VCW032, VCW033], note: "vias in anti-pads / dark, no trace"}
+- {isolated: [U2.A9, U2.B9, U2.C9, U2.E10, U2.E9, U2.E8, U2.F9, U2.F8, U2.F7, U2.F6, U2.G10, U2.G9, U2.G7, U2.G6, U2.H9, U2.H8, U2.H7, U2.J10, U2.J9, U2.J8, U2.J7, U2.K10, U2.K9, U2.K8], note: "BGA balls with a dark ring all round and no trace on B.Cu"}

@@ -1,0 +1,73 @@
+# team 1, B.Cu east (objects x >= 740): read by eye on view.py crops (build n4r; 24 overview tiles 125 mil @ zoom 6, ball field 75 mil @ zoom 10, every junction 25-60 mil @ zoom 11-24, bare photo where the overlay hid copper);
+# every join / gap confirmed with measure.py edges (centre-to-centre or along the trace axis: 0 edges = continuous; a single edge = only the drill hole) or vertical / horizontal cut grids, circle (ring rays) and level.
+# Dips < 1 mil inside lands / along traces are grinding scratches; all gaps called "separate" measured >= ~4.5 mil.
+# Overall doubts: few. Tightest calls: VCE009 ring touching E4 and F4 (photo continuous), L8.1 joined only at its top-left corner, VE011-C18.1 link around a dark tip. Several dead-end copper stubs carry no pad (listed in notes).
+- {group: g01, members: [U2.A5, U2.A4, U2.A3, U2.A2, U2.A1, U2.B3, VCE002, VCE001, C20.1], note: "top-edge pour y ~23-40 from x ~710 to ~872 with thermal spokes N to A5 (x 744-752), A4, A3, A2; band y 47-55 joins A4-A3-A2-A1 (A5 not on it, gap 755.6-771.7); VCE002 dogbone to A4 (and A5, n=1); A3 trace south x 809-814 into B3; A1 top trace up/right (y 28-37) to VCE001 ring, VCE001 trace east y 27-33 to C20.1", doubt: "pour crosses x=740 westwards but its west end (x ~710.5 at y 28) touches no west object (A6 gap 36.5-44.1 at x 716.7, VCW007 gap 43.3-59.2, VCW003 ~8 mil): no ext"}
+- {group: g02, members: [U2.B1, C20.2, X1.1], note: "B1 trace east y ~83 to x 892, NE, north along x 898-903 to y ~52, east along y 45-49 to x 970 into the neck x 968-978 that joins C20.2 (above) and X1.1 (below); trace passes 5-6 mil below C20.1 / VCE001 without touching"}
+- {group: g03, members: [U2.B2, VCE003], note: "B2 trace SW then west along y ~98 into VCE003 (0 edges along y 98)"}
+- {group: g04, members: [U2.C2, VCE004], note: "dogbone VCE004-C2"}
+- {group: g05, members: [U2.C4, VCE008], note: "C4 trace SE to x ~795, south along x 793-797 (y 127-159), west along y ~160 into VCE008; VCE008 not dogboned to any ball"}
+- {group: g06, members: [U2.D5, U2.D4, VCE005], note: "VCE005 dogbones to both D4 and D5 (neck at (754,138) and (770,138), 1 edge each = hole only)"}
+- {group: g07, members: [U2.D3, VCE006], note: "VCE006 trace west y 128-132 to x ~826, SW into D3"}
+- {group: g08, members: [U2.D2, U2.D1, VCE007], note: "band y ~143-150 D2 -> D1 -> VCE007 (y 148 copper continuous 835-892.7, then hole)"}
+- {group: g09, members: [U2.E5, U2.E4, U2.F4, VCE009], note: "E5 dogbone SE to VCE009; VCE009 ring sits between E4 and F4 and is continuous copper with both (x 780: copper 185-190.9, hole, 198.1-215)", doubt: "VCE009 ring nominally 0.3 mil from E4 and F4 balls; bare zoom at (780,193.6) shows one solid column E4-ring-F4, so read as joined"}
+- {group: g10, members: [U2.E3, VCE010], note: "dogbone E3-VCE010; VCE010 separate from F3 (gap 817.1-821.2)"}
+- {group: g11, members: [U2.E2, L3.7], note: "band 1: E2 east side NE to (865,161), east y 160-164, SE diagonal, east y 195-199 (x 916-998), SE into L3.7 left end (x 1010-1018, y 205-213)"}
+- {group: g12, members: [U2.E1, L3.6], note: "band 2: E1 SE (0 edges to (893,187)), east y 204-208 (x 912-996), SE into L3.6 (x 1012-1018, y 215-226)"}
+- {group: g13, members: [U2.F5], ext: [VCW023], note: "F5 NW link to VCW023 (1 edge = hole); F5 separate from F4 (gap 755.5-772.2) and from the E5-VCE009 link"}
+- {group: g14, members: [U2.F3], ext: [R22.2], note: "F3 trace SW to (797,222), then west along y 223-227 under the F row, through the west part to x ~560, curving NW into R22.2 (passes ~3-4 mil below VCW021 ring without touching)"}
+- {group: g15, members: [U2.F2, VCE011], note: "dogbone VCE011-F2 (VCE011 is at (858.2,193.5); not VE011)"}
+- {group: g16, members: [U2.F1, L3.4, VE023], note: "F1 SE trace (axis x-y ~665.5) to (890,225), south along x 889-893 to y 262, SE to (905,274), east along y 272.3-276.5 (0 edges x 903-1120) into VE023; at x 1096-1098 a vertical (y 248.7-276.5) joins it, coming from L3.4 east side via y 240-249"}
+- {group: g17, members: [U2.G3, VCE018], note: "dogbone G3-VCE018; VCE018 separate from H3 band (gap 264-276 at x 826.9)"}
+- {group: g18, members: [U2.G1, VCE012], note: "dogbone VCE012-G1 (n=1)"}
+- {group: g19, members: [U2.H3, J1.4], note: "band b: H3 east side SE (between H and J rows), south along x 856-862 past J2 (gap 6.4) and J1 (gap 6.8), east y ~318, south x 889-893 (y 326-368), SE (908,375), S (915,392), SE above VCE036 (gap 5.6-7.3), east y 412-417 (x 940-995), SE into J1.4 (0 edges along the axis)"}
+- {group: g20, members: [U2.H2, R3.1, J1.1], note: "band a: H2 SE, east along y ~285-289 (x 860-905), south along x 909-914 (y 290-355) past VCE021/023/026 (gaps ~6), east y ~360 to R3.1 bottom and on to x ~963, south into J1.1 (0 edges)"}
+- {group: g21, members: [U2.H1, VCE019], note: "dogbone VCE019-H1 (n=1)"}
+- {group: g22, members: [U2.J4, U2.J2, VCE020], note: "VCE020 dogbone SW to J4; VCE020 ring east trace y 285-290, SE (822,291)-(830,300) into J2 left side"}
+- {group: g23, members: [U2.J3, VCE025], note: "dogbone J3-VCE025"}
+- {group: g24, members: [U2.J1, VCE022], note: "J1 east link to VCE022 (1 edge = hole)"}
+- {group: g25, members: [U2.K5, VCE027], note: "dogbone VCE027-K5"}
+- {group: g26, members: [U2.K4, VCE024], note: "dogbone VCE024-K4 (n=1)"}
+- {group: g27, members: [U2.K3, VCE028], note: "dogbone VCE028-K3"}
+- {group: g28, members: [U2.K2], ext: [VW026], note: "thin trace (~3 mil) from K2 SW along x+y ~1177 to (808,369), west along y ~367-372 across x=740 (continuous 735-810.5) to x ~575, SW to (548,398), west along y ~398-405 below R8.2 / TH2 (gaps), curving up into VW026; separated from the wide pour to its SE by 6.7 mil"}
+- {group: g29, members: [U2.K1, VCE029], note: "dogbone VCE029-K1; VCE029 in a pour clearance (dark U below, pour starts y ~366)"}
+- {group: g30, members: [U2.C1, X1.3, C21.1], note: "C1 trace east y 112-118 to x ~905, SE (910: 119-124) into X1.3 left side; X1.3 bottom neck x 930-937 down to C21.1"}
+- {group: g31, members: [R3.2, VCE026], note: "R3.2 west trace into VCE026"}
+- {group: g32, members: [R3.3, VCE023], note: "R3.3 west trace into VCE023"}
+- {group: g33, members: [R3.4, VCE021], note: "R3.4 west trace into VCE021"}
+- {group: g34, members: [R3.5, R3.6, R3.7, R3.8, C10.1, VE024, C9.1, VE025, C8.1, VE026, C6.1, VE027, TP7.1, C23.1, R19.1, L8.1], note: "R3.5-R3.8 chained by necks x 968-974; R3.5 trace east y 296-303 into C10.1; top-row pour band y ~290-310 continuous x 990-1125 (y 296) through C10.1, VE024, C9.1, VE025, C8.1, VE026, C6.1 into VE027; from VE027 east (y 296-302) then north up neck x 1149-1158 into C23.1, C23.1 neck north (y 226-243) to R19.1; same neck widens at y 285-298 into a band through TP7.1 to (1198,284), east along y 277-288 into L8.1 top-left corner", doubt: "L8.1 joined only at its top-left corner (x 1236-1241, y 277-295; seam level 190-200 vs copper ~225), its other sides have 8-15 mil gaps; middle band y 316-322 is a separate group (gap >= 7.5 everywhere)"}
+- {group: g35, members: [C10.2, VE029, C9.2, C8.2, C6.2, L4.1, VE031], note: "middle band y 316-322 (x 985-1118) with necks down to C10.2, VE029, C9.2, C8.2, C6.2; bottom-row bridge y ~336-344 C10.2-VE029-C9.2 ... C6.2 into L4.1; L4.1 bottom into VE031; C10.2 / VE029 necks south to a band y 358-368 (x 973-1032) with a dead-end branch down to y 394 between J1.1 and J1.3; L4.1 east spoke (y 334-341) to strip x 1172-1184 (y 303-375) and floating pour y 360-378 / x 1232-1285 around L4.2 (no other pads)", doubt: "y 360 band ends 8.4 mil below R3.8 and 9 mil from the R3.1-J1.1 trace; S-branch tip (991,394) 7.5 mil above the VCE030 trace"}
+- {group: g36, members: [VCE032, VCE035, C19.2], ext: [C24.1], note: "bottom pour: wide band (x 820-850, y 350-410, 6.7 mil from the K2 trace) with VCE032 merged, area under VCE029 and strip x 868-882, vertical x 870-874 (y 372-438), C19.2 west spoke (y 391-399), VCE035 joined to C19.2 and pour, bottom-edge strip y ~433-445 continuous x 700-923.5; crosses x=740 west: stub x 742-748 (y 381-441) joins C24.1 right side; strip continues west along the edge", doubt: "VCE033 (anti-pad), C19.1+VCE034 and C24.2+VCE031 sit inside it in closed clearances"}
+- {group: g37, members: [C24.2, VCE031], note: "C24.2 right side joined to VCE031 ring (y 395 copper 754.3-777 then hole); both otherwise in a dark clearance"}
+- {group: g38, members: [C19.1, VCE034], note: "C19.1 bottom joined to VCE034 (x 853.4 continuous to the hole); pair in a closed clearance (VCE034 bottom gap 425.7-433.5 to the strip)"}
+- {group: g39, members: [VCE036, J1.2], note: "VCE036 trace SE (y 420-435) into J1.2; separate from band b above and from the bottom strip (gap y 425-433)"}
+- {group: g40, members: [VCE030, J1.3], note: "VCE030 trace SE then east along y ~401.6-406 (x 945-998), NE link (1001-1008, 393-399) into J1.3 bottom-left (0 edges along axis y 403.8)"}
+- {group: g41, members: [VCE015, VCE016, L3.5], note: "pour D (x ~920-1000, y 216-270): VCE015 east spoke y 247-252, VCE016 inside (y 249.4 continuous from VCE015 to VCE016), VCE016 east trace y 242-248 into L3.5; L3.5 bottom tab also feeds a band y 258-265 (x 979-1088, dead end 7 mil from the L3.4 vertical)"}
+- {group: g42, members: [U6.1, VE005, C18.1, VE011, C21.2, L3.8], note: "U6.1 east trace y ~99 into VE005; VE005 strip south x 1044-1051 into C18.1 top; U6.1 bottom neck x 1019-1025 into a pour x 997-1090 y 110-154 (also to C18.1); C18.1 bottom-left link SW into VE011 ring; VE011 trace west y 161-165.4 into C21.2; C21.2 neck south (x 968-975) into band A y 180-188 east into L3.8 (also the wedge x 893-913 y 155-190 with dead-end stub x 908-914 up to y 131.7, and dead-end strip x 948-956 up to y 150.8)", doubt: "VE011-C18.1 link passes around a dark tip at (1036-1040,153-157) (level 228-237 along (1038-1043,157-162)); stub tip (911,131.7) 7.8 mil below the C1-X1.3 trace; arm tip (1048,170) 5-7 mil from VE011 ring"}
+- {group: g43, members: [R10.1, VE003, U6.2], note: "R10.1 trace west y ~23-28 to x ~1063, SW, south along x ~1050 into VE003; U6.2 east trace y ~79.5 to x ~1042, NE into VE003"}
+- {group: g44, members: [VE002, U6.6, R11.1], note: "VE002 east trace y ~58 into U6.6; U6.6 east end diagonal (y 58-67) into R11.1"}
+- {group: g45, members: [R10.2, R11.2, VE004], note: "vertical necks x 1185-1190: R10.2-R11.2 and R11.2-VE004 (x 1188.2 continuous to the hole)"}
+- {group: g46, members: [U6.7, VE006], note: "U6.7 west trace y 77.5-81.8 to x ~1083, south (x 1080: 83-99) into VE006; VE006 separated from the pour below by a dark band y 104-110"}
+- {group: g47, members: [U6.8, VE007, C18.2], note: "U6.8 bottom neck (x 1105-1115, y 104-112) into VE007 ring; VE007 SW link (x 1086-1092 at y 130) into C18.2 top; separate from the U6.1 pour (gap 1080.8-1090.4 at y 125)"}
+- {group: g48, members: [L3.1, VE008, L1.1], note: "L3.1 right side NE diagonal to strip x 1104-1110 (y 150-180) north into VE008 ring; VE008 east y ~141 into L1.1; diagonal separate from the U-shaped pour arm (dark 174-183 at x 1092-1096)"}
+- {group: g49, members: [L3.2, VE015], note: "L3.2 east trace y 206-211 into VE015 ring"}
+- {group: g50, members: [L3.3, VE017], note: "L3.3 east trace y ~220-225 into VE017 ring"}
+- {group: g51, members: [L1.2, VE009, C1.1, U4.4, U4.5], note: "L1.2 east trace y ~141 into VE009; VE009 to C1.1 (y 145 continuous); C1.1 right side region (x 1288-1302, y 140-168) then east along y 162-172 to x ~1333, south x 1330-1342 into U4.4; U4.4-U4.5 neck x 1339-1348 (y 197-212); separate from the VE012/VE013 band (dark 155.9-163.4 at x 1280, 168.6-178.3 at x 1296)"}
+- {group: g52, members: [C1.2, J8.1, VE010], note: "C1.2 east link y ~143-150 into J8.1; VE010 inside J8.1"}
+- {group: g53, members: [J7.1, VE001], note: "VE001 inside J7.1; pad otherwise isolated"}
+- {group: g54, members: [VE012, VE013, U4.7, U4.6, VE021, VE022], note: "band y 163-182 VE012-VE013 (ring to ring continuous) curving SE into U4.7 top-left; U4.7 east to U4.6 (y 235 copper 1284.6-1355.6) and pour below with VE021, VE022 (y 258); pour separate from L8.2 (gap 266-274)"}
+- {group: g55, members: [U4.1, L8.2], note: "U4.1 bottom trace south, east along y 255-265, SE into L8.2 top-left (0 edges along axis); separate from VE021 pour (gap 1294-1304.8 at y 258)"}
+- {group: g56, members: [VE014, R24.1, VE018], note: "VE014 east trace y ~182 into R24.1 and on into a strip x 1170-1177 (dead end at y 168, bottom blob y 268-278 ending x 1196, gap to C23.2); VE014 south: wide body x 1117-1137 down to VE018 (x 1128.5 continuous 185.5-249.1); VE018 separate from VE023 (gap 260.2-266.8)"}
+- {group: g57, members: [R24.2, R19.2, C23.2, U4.3], note: "vertical necks x 1188-1197: R24.2-R19.2-C23.2; R24.2 east trace y 176-186, SE (1223-1229, 182-190) into U4.3 left side"}
+- {group: g58, members: [VE016, U4.2], note: "VE016 ring bottom-right trace y ~211-217 into U4.2 (y 215 copper 1214.4-1265)"}
+- {group: g59, members: [TP8.1, VE019], note: "TP8.1 link south (x 1220-1230, y 241-255) into VE019 right side"}
+- {group: g60, members: [L4.2, VE028], note: "VE028 ring bottom link (x 1203-1219, y 312-323) into L4.2 top-right; L4.2 otherwise in a closed dark ring"}
+- {group: g61, members: [VE030, J1.5], note: "VE030 SE link into J1.5 (1 edge = hole); VE030 separate from the y 360 band (gap 1031.7-1041.1)"}
+- {group: g62, members: [VE032, J1.7], note: "VE032 east into J1.7 (1 edge = hole); separate from J1.5 (gap 1079.8-1088.3)"}
+- {group: g63, members: [VE035, J1.6, J1.8], note: "pour x 1062-1178 y 398-445: VE035 SE into J1.6, band y 432-438 J1.6-J1.8, fingers up to y 381 at x 1138-1146 (gap 370.4-381.6 below VE031); separate from J1.9 (8.4), J1.10 (8.7) and J1.4 (25)"}
+- {group: g64, members: [VE033, J1.9], note: "trace from VE033 ring bottom west/SW (x 1185-1204, y 399-407) up into J1.9 right end; separate from the pour above (>= 4.5)"}
+- {group: g65, members: [VE034, J1.10], note: "trace from VE034 ring bottom-left SW (y 397-425, x 1180-1222) into J1.10 top-right"}
+- {group: g66, members: [J9.1, VE036], note: "VE036 inside J9.1; pad otherwise isolated (dark above and to the right)"}
+- {isolated: [U2.B5, U2.B4, U2.C5, U2.C3, U2.G5, U2.G4, U2.G2, U2.H5, U2.H4, U2.J5], note: "balls with a closed dark ring (circle fit 68-72/72 rays, no trace or dogbone on the crops)"}
+- {isolated: [VCE013, VCE014, VCE017, VCE033, VE020], note: "vias with a full ring in a closed clearance (71-72/72 rays; VE020 checked on a bare 18x zoom)"}
+- {isolated: [X1.2, X1.4, U6.3, U6.4, U6.5, FID6.1, H2.1, H3.1], note: "lands / plated rings surrounded by laminate on all sides (8-direction edge checks + crops)"}
