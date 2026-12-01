@@ -1,0 +1,5 @@
+# Board-level decisions for S206_half (units: see frame.yaml -> mil). Steps 1-2: only what the build needs; the rest (rules,
+# net class, stack-up, finish, teardrops) is decided in its step, as for boards A-D.
+kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
+copper_layers: 2             # provisional for G1 (parts only): G2 proposes 4 or 6 (SENSORS.md: inner layers "supposed")
+thickness: 1.6mm             # unknown: decided in G5 (the user may measure)

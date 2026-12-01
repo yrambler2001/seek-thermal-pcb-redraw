@@ -1,0 +1,17 @@
+name: MH_PTH_65_84
+type: tht
+description: "plated hole in the burnt corners, hole 65.0 mil (1.65 mm), pad d 84 (DOUBTFUL: the user's question 1); H1, H2"
+note: >-
+  Step 2, drafter r12s206h (2026-12-01). The two corner holes H1 (top-left) / H2 (bottom-right) sit in the burnt / blobbed
+  areas the first look noted: on the parts photo (B.Mask@Parts) each has a black solder ring (H1 d ~83-94, H2 ~85-100)
+  around a light aperture d 47.6 / 48.1 (light through the board), on B.Mask / B.Cu a grey blob with an orange (copper)
+  outline round each: read as plated holes that carried soldered lugs (a bracket or shield), burnt when the lugs came
+  off. Hole = the crisp round openings (ring.py, x field applied): H1 B.Cu d 64.10 (rms 0.48, 123 rays), H2 B.Mask 64.21
+  (rms 1.13) and F.Cu 66.75 (rms 0.56) -> 65.0 (mean). The X-ray (dark = air, see the step-1 report) shows H1's opening
+  d 61.5 (left half crisp, the right half torn) and H2's d 88.8 (round, rms 0.94: the opening plus the solder ring, which
+  the X-ray cannot tell apart). Pad: only H2's F.Cu ring is visible (a cream ring round the hole, outer edge rough: d 80.0
+  / 87.0 by two edge rules, rms 2.3 / 2.8) -> 84 (mean, rough); H1's F.Cu face is inside the copper pour (no ring or gap
+  seen) and both B faces are hidden by the blobs. Same pad on both faces (no other evidence). Uncertain +-3 on the hole,
+  +-4 on the pad.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 84, drill: 65.0, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 84 (H2's F.Cu ring, rough), hole 65.0 (H1 B.Cu 64.10, H2 B.Mask 64.21 / F.Cu 66.75); DOUBTFUL (question 1)"}

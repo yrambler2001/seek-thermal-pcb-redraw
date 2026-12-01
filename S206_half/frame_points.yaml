@@ -1,0 +1,25 @@
+# Step 1 (board S206_half, agent r12s206h, 2026-12-01): P3's land centres on B.Mask (the component side without parts,
+# bottom_flipped photo, i.e. top view; the tin bars inside the mask openings), measured with work/S206_half/r12s206h/p3fit2.py:
+# y = median of the top / bottom edge midpoints of 9 vertical profiles across the land (mid level of the 5 / 95 % levels),
+# x = midpoint of the median left / right land ends (5 horizontal profiles). P3 shows 2 columns x 14 lands on the photo
+# (28, not the 24 of the brief: step 3). Listed: the RIGHT column's 12 inner lands (k 2..13; the end lands 1 / 14 are
+# wider or merged with neighbouring copper), whose ends are clean on both sides. Nominal (mil): x 0, y = (k - 2) x 0.4 mm.
+# The LEFT column is used for the pitch (y only): its land ends are joined by traces (x centres scatter ~15 px), so it is
+# not listed as points; its y centres (px): L2 y 2112.1, L3 y 2239.7, L4 y 2368.1, L5 y 2495.7, L6 y 2623.8, L7 y 2751.9, L8 y 2880.5, L9 y 3007.6, L10 y 3138.2, L11 y 3264.8, L12 y 3393.7, L13 y 3524.4.
+# The frame's scale is the per-column line fit of the y centres of both columns (pitch 128.282 px = 320.705 px/mm, with
+# B.Cu), not this file's similarity; this column alone fits 8.14556 px/mil (320.69 px/mm) at 0.233 deg, rms 0.87 px (the photo's local shear near the
+# right edge: frame.yaml note). B.Cu (sanded) values: work/S206_half/r12s206h/p3_B.Cu.json (pitch 128.320 px).
+# Re-fit: tools/measure.py S206_half fit S206_half/frame_points.yaml (nominal unit = mil; its similarity line is the
+# result: the affine part then stops with a division by zero, the points being collinear)
+- {name: R2, px: [5934.4, 2112.6], nom: [0.0000, 0.0000]}
+- {name: R3, px: [5933.9, 2240.3], nom: [0.0000, 15.7480]}
+- {name: R4, px: [5932.8, 2369.1], nom: [0.0000, 31.4961]}
+- {name: R5, px: [5934.1, 2497.2], nom: [0.0000, 47.2441]}
+- {name: R6, px: [5933.5, 2625.0], nom: [0.0000, 62.9921]}
+- {name: R7, px: [5932.1, 2753.2], nom: [0.0000, 78.7402]}
+- {name: R8, px: [5931.8, 2881.8], nom: [0.0000, 94.4882]}
+- {name: R9, px: [5930.3, 3010.1], nom: [0.0000, 110.2362]}
+- {name: R10, px: [5930.5, 3139.4], nom: [0.0000, 125.9843]}
+- {name: R11, px: [5931.6, 3266.5], nom: [0.0000, 141.7323]}
+- {name: R12, px: [5929.4, 3395.5], nom: [0.0000, 157.4803]}
+- {name: R13, px: [5927.8, 3522.9], nom: [0.0000, 173.2283]}

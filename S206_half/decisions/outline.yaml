@@ -1,0 +1,43 @@
+# Board S206_half outline (Edge.Cuts), step 2: drafter r12s206h (2026-12-01). Coordinates in the FINAL frame (origin =
+# the outline's bounding-box top-left, frame.yaml). Shape: 730.83 x 644.73 mil (18.563 x 16.376 mm), a rectangle with
+# edges parallel to the axes, three corners one radius R 77.6 (TL, TR, BL: alike within the measurement) and the
+# bottom-right corner R 89.3 (larger on every photo). Measured values, no rounding (no designed value found: 18.56 x
+# 16.38 mm, 730.8 x 644.7 mil are not round numbers). All values with frame.yaml's x-scale field `canvas` in place
+# (dx = -0.95 x / 1000: x lengths 0.095 % longer than the plain frame; the radii change by < 0.1).
+# Edge reference: work/S206_half/r12s206h/edges2.py: profiles every 20 px across each side, from outside: the photo
+# pipeline's black cut, then the board's surface end = the first crossing of the mid level between the band / background
+# beyond the board and the board surface 45-75 px inside the cut; a reading at the cut itself (the surface runs to the
+# cut, nothing beyond) is "cut-limited" and is not evidence of the board end except where noted. Medians over the
+# straight parts of each side that are free of the tab remnants (listed below): top x px 950-1450 and 4500-5600, bottom
+# 1000-2050 and 4550-5600, left y px 900-1800 and 3450-4900, right 900-2050 and 3600-4800. Readings in mil below are in
+# this frame (8.1459 px / mil along y, 8.1381 along x). Photos: F.Cu = 3_Top_No_Shutter, F@Shut = 2_Top (shutter on), B.Cu = the sanded
+# component side, B.Mask = 4_Bottom_No_Components, B@Parts = 1_Bottom (parts on). B.Cu is not used for any edge: a dark
+# side band 3-30 mil wide beyond the laminate on every side (grinding burr / side wall), as on B / C.
+# The photos' own edge tilts (the long straight copper-pour edges, lfit.py: F.Cu top -0.13 deg, bottom +0.005, left
+# +0.03, right -0.23; the same keystone on B.Mask / B@Parts) are photo distortion: edges drawn parallel to the axes.
+#
+# NOT DRAWN (panel tab remnants: the board's edge shows breakaway-tab marks, the same shape on every photo of both
+# faces, so through the board; the design is the straight edge; QUESTION to the user with crops, see the step-1/2
+# report):
+#   - bottom: a shallow recess x ~223-511 mil, 5-6.5 deep (B@Parts 4.9, F.Cu 5.5-6.3), wavy floor (filed);
+#   - right: a recess y ~230-408 mil, 2-7 deep, straight middle with rounded ends (filed flat);
+#   - left: a shallow recess y ~187-261 (~1-3 deep); below it the aligned photos read 5-11 mil of "board" beyond the edge
+#     (y ~261-396), but the unmasked photos show that this is a light-grey patch of the background, not a tab stub
+#     (q2_left_tab.png): the board's green edge band runs straight at x 0 there;
+#   - top: a small dip x ~468-505 mil (~2-3 deep) and a scraped / whitish band on F.Cu over x ~137-235 (the surface of
+#     the edge band, not the edge line).
+# UNMASKED CHECK (orchestrator's rule 5; inputs.yaml *@Unmasked, background beyond the board everywhere): the drawn
+# straight edges sit on the board end of the unmasked F / B photos within ~1-2 mil (uedge.png; the bottom edge: the
+# component-side photos end ~1.5 mil higher, as above); the corner arcs: R 77.6 (TL / TR / BL) and R 89.3 (BR) follow the
+# unmasked corners (ucorner_*.png); a green-mask class fit on B.Mask@Unmasked (the only unmasked photo whose background
+# separates cleanly by colour; ucorners.py) gives TL 81.3, TR 71.8, BL 79.5 (mean 77.5), BR 87.5 (rms 0.5-3 px).
+# DAMAGE: none on the four corners (clean arcs on every photo). The two dark / grey blobs on the component side sit
+# around the corner holes H1 / H2 (holes.yaml), not on the board edge.
+- {id: E_top, kind: line, pts: [[77.6, 0.00], [653.23, 0.00]], note: "top edge = median of the four photos with a surface end and something beyond (px y 227.3): F.Cu +0.16 (44 of 81 profiles; 37 at the cut, -1.88), F@Shut -1.35 (74 / 81), B.Mask +0.09 (80 / 81), B@Parts -0.10 (81 / 81; a dark band beyond, then background); spread 1.5. Not used: B.Cu (+1.44 at its cut, +3.6 the band's end). F.Cu's pour edge 14.8 mil inside it (lfit, x 700-5800 px)."}
+- {id: E_tr, kind: arc, c: [653.23, 77.6], r: 77.6, a0: 270, a1: 360, note: "top-right corner R 77.6 = ONE radius with E_tl / E_bl (they look alike within the measurement; corners.py: rays every 1 deg, tangent arcs to the drawn edges fitted to the per-ray board ends, sector 15-75 deg): TR F.Cu 78.4 (cut-limited, rms 3.2 px), F@Shut 75.5 / 77.8 (cut / surface), B@Parts 80.2 (surface, background beyond, rms 9.3); TL F.Cu 78.6, F@Shut 74.1 / 76.8, B@Parts 81.9; BL F.Cu 73.3, F@Shut 73.8, B.Mask 74.0, B@Parts 80.9; the median of these 10 fits 77.6 (632 px), per-photo spread +-4 (same photo, TL - BL: F.Cu +5.3, F@Shut +0..+3, B@Parts +1.0). Clean on every photo (crop corner_TR.png)."}
+- {id: E_right, kind: line, pts: [[730.83, 77.6], [730.83, 555.43]], note: "right edge (px x 6282.5) = mean of F.Cu 730.65 (the surface runs to the pipeline's cut on the reference photo all along: 97 of 119 profiles, the cut follows the board end) and B@Parts 731.03 (surface end with background beyond, 77 of 119). Not used: B.Mask 728.85 = the MASK end (a yellow laminate band continues to its cut at 733.8), F@Shut 725.1 (a bright reflection band inside the edge; its cut 730.3), B.Cu (a 9-25 mil side band). F.Cu's pour edge 18.0 mil inside it. Width 730.83 mil = 18.563 mm."}
+- {id: E_br, kind: arc, c: [641.53, 555.43], r: 89.3, a0: 0, a1: 90, note: "bottom-right corner R 89.3: LARGER than the other three on every photo (corners.py, same method): F.Cu 85.9 (rms 4.8 px), F@Shut 93.4, B.Mask 88.9, B@Parts 89.7 (rms 6.8); median 89.3 (727.5 px); on the same photo +7.4 (F.Cu) / +7.9 (B@Parts) above the top-left: not alike, drawn as measured. Clean arc on every photo (no chip: crop corner_BR.png); the grey blob of H2 is inside the board."}
+- {id: E_bottom, kind: line, pts: [[641.53, 644.73], [77.6, 644.73]], note: "bottom edge (px y 5479.2) = median of the four photos' readings: F.Cu 645.0 (surface, 39 of 106) / 644.46 (its cut, 67), F@Shut 644.30 (surface, 36) / 645.69 (cut, 70), B.Mask 645.01 (cut, 102 of 106: its yellow background starts right there), B@Parts 642.99 (surface with background beyond, 82 of 106); the component-side photo reads ~1.5-2 mil higher than the sensor side here (the pipeline's face-to-face registration, report.json residual median 1.9 px, smooth correction up to 9.5 px). Not used: B.Cu (a side band to 654). F.Cu's pour edge 17.6 mil inside it. Height 644.73 mil = 16.376 mm."}
+- {id: E_bl, kind: arc, c: [77.6, 567.13], r: 77.6, a0: 90, a1: 180, note: "bottom-left corner R 77.6, one radius with E_tl / E_tr (see E_tr: BL alone F.Cu 73.3, F@Shut 73.8, B.Mask 74.0, B@Parts 80.9, median 74.0 = 3.6 below the common radius, within the per-photo spread). ALTERNATIVE: BL as measured 74.0 (question 2). Clean arc (crop corner_BL.png)."}
+- {id: E_left, kind: line, pts: [[0.00, 567.13], [0.00, 77.6]], note: "left edge (px x 334.9) = median of the four photos' surface ends with something beyond: F.Cu -0.34 (44 of 119; 75 at the cut, -4.5), F@Shut -1.46 (73), B.Mask +0.72 (15; the rest at its cut), B@Parts +0.34 (117 of 119, background beyond); spread 2.2. Not used: B.Cu (a side band; its cut -9). F.Cu's pour edge 14.0 mil inside it (the right side's 18.0: the copper sits ~2 mil left of the outline's centre, or the photo reads the board 2 mil wider on the right: within the edge readings' spread)."}
+- {id: E_tl, kind: arc, c: [77.6, 77.6], r: 77.6, a0: 180, a1: 270, note: "top-left corner R 77.6, one radius with E_tr / E_bl (see E_tr: TL alone F.Cu 78.6 (rms 2.1 px), F@Shut 74.1 / 76.8, B@Parts 81.9 (rms 3.5)). Clean arc on every photo; H1 (the burnt / blobbed hole) is 52 mil inside the top edge, not on the corner (crop corner_TL.png)."}
