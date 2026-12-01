@@ -398,6 +398,41 @@ fixers fB1 / fB2 (~160k / ~183k), re-reviewer rrb (~129k): all Opus.
   top-edge and bottom GND pours by U2). For step 8: also the G9 ball's photo gap 4.53 design to USB0_RREF at (622.2,
   224.6) (the ball reads ~0.6 high on the photo).
 
+### Step 6 method (zones; the user's choices 2026-12-01, all as recommended)
+
+What is drawn (the agreed reading; trackcheck on the C3b build): **In1** one GND plane (g01, 50 vias); **In4** one
+plane split by slots into three regions (g02 15 vias, g01 / g03 3 each); **F.Cu** 6 pour groups (g01 the west pour,
+g17 the big east pour, g02, g03, g10, g38); **B.Cu** 10 (westg01, westg02, westg03, westg08, westg04 + eastg36,
+eastg41, eastg42, eastg54, eastg56, eastg63); **In2 / In3 none** (plain traces only).
+- **Order (the user's choice 1: overlapping, as step 5).** Wave 1: three rule surveyors (`zsf` F.Cu, `zsb` B.Cu,
+  `zsp` In1 / In4; report only) and the teardrop drafter `tdb`, in parallel; the orchestrator decides
+  `B/decisions/rules.yaml` and the relief values. Then the In1 / In4 planes (one drafter each) and the teardrop
+  review; the F.Cu pours (2-3 areas, split by pour ownership) while the planes are reviewed; the B.Cu pours (3 areas)
+  while F.Cu is reviewed. Each area: an independent reviewer (photos and drawing only), fixers (~5 findings each), a
+  re-review. All agents Opus. **Checkpoint C4a** after the rules, teardrops, planes and F.Cu pours (reviewed and
+  fixed); **C4b** after the B.Cu pours (step 6 done); a review page at each; a stop only when no agent runs.
+- **Teardrops now, before the pours (the user's choice 2)**: one drafter fits KiCad's teardrop classes to B's own
+  flares (as C's `tdc`: vias, U2's balls, lands; private builds, rms per class), a reviewer checks them before the pour
+  reviews: the fill then clears the final copper, and the pour reviews do not count flares as missing copper.
+- **Pockets of bare laminate that no other-net item causes (the user's choice 3): filled by the rules**; every such
+  pocket larger than zoom-level is listed by the drafters with a crop and the user decides each at C4 (kept only where
+  filling would join copper the photo keeps apart). (On C the user removed such pockets on B.Cu, kept them on F.Cu.)
+- **C's final rules from the first draft** (the user's rules from C's review): copper by rules (outlines through via
+  centres / other-net centrelines, the clearance rules make every edge, no traced cuts); each outer side of a layer one
+  straight line at its measured pull-back, corners one tangent arc; one rule per layer and object type, a local rule
+  only where a neck that carries a join would break; via reliefs with round ends (`relief_round` per layer; plane
+  reliefs with their copper `disc`), pad pockets square with rounded corners (`relief_pads`), one standard per layer
+  and via / land type, exceptions only where the photo clearly lacks or narrows a spoke; small copper joins as tracks
+  + teardrops, not zones; symmetric shapes over photo quirks (In4 VCW028's eccentric anti-pad: the standard one unless
+  the survey finds a design reason).
+- **The step-5a choices**: N1 (B.Cu strip x ~186) and N8 (F.Cu strip x ~813) pour strips at the photo width; the
+  F.Cu hairlines / slivers N2, N4-N7 at the photo width (each zone's `min_width` below its narrowest join; widening for
+  the fab in step 8).
+- **Pull-back on the inner layers**: pour / plane edges are measured with the registration applied and the pull-back
+  taken from the drawn outline (the photo's own board edge appears 1.1-1.6 off on In1 / In3 / In4: the fields hold the
+  artwork shift, the routed edge follows the drills; step 4a).
+- Where the photo's gaps differ from a layer's rule: listed by the surveys, to the user with crops (as C).
+
 ## Status
 
 | Step | State |
@@ -407,7 +442,7 @@ fixers fB1 / fB2 (~160k / ~183k), re-reviewer rrb (~129k): all Opus.
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
-| 6. Zones | -- |
+| 6. Zones | **in progress**: method agreed 2026-12-01 ("Step 6 method"); wave 1 (surveys zsf / zsb / zsp, teardrops tdb) |
 | 7. Silkscreen and mask | -- |
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
@@ -424,7 +459,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
 | C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**, **C3b reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
-| C4 | Step 6: after the rules + planes, and after each pour batch |
+| C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's review |
 | C7 | Step 9 done: fab files (before the schematic) |
