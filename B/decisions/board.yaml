@@ -24,6 +24,9 @@ relief_round: {F.Cu: 3.3, B.Cu: 3.0, In1.Cu: 2.4, In4.Cu: 2.4}   # step 6a (orch
                              #   profiled): outer corners rho ~4.5-5, inner (at the ring) sharp (<~1): one radius r minimising the
                              #   corner area error over both, r^2 = 4.7^2 / 2 -> 3.3. B.Cu (zsb): ends rounded r ~2-4 (by eye) -> 3.0.
                              #   The pour drafters / reviewers may refine F / B with zonecheck round the joined vias (as C's sr8c)
+relief_spokes_cross: true    # step 6c (orchestrator, 2026-12-01; drafter zbe found it): every join's spokes, clipped to its own
+                             #   relief, are kept free of the NEIGHBOURS' relief keep-outs too (VE029's N / S spokes run through
+                             #   C10.2's / C9.2's square pad pockets on the photo; the tool used to spare a spoke only from its own)
 relief_pads: {corners: square, round: {F.Cu: 3.3, B.Cu: 3.0}}   # step 6a (orchestrator; the user's rule from C: pad pockets like the
                              #   original): tool-drawn pad reliefs (a pad's join: spokes) are the land grown by the gap with square
                              #   corners, every corner then rounded by r. B.Cu pocket outer corners r ~3 (zsb: C16.1 BL 2.8, C15.2 NE

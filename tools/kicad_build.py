@@ -459,6 +459,12 @@ def round_ring(v, ln):
 
 PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z["id"]).startswith("PZ") and "_" in str(z["id"])
              for ln in z["layers"]}
+# board.yaml relief_spokes_cross (board B step 6c, drafter zbe: VE029's N / S spokes run through C10.2's / C9.2's square
+# pad pockets): each join's spokes, clipped to its own relief's extent, are taken out of EVERY relief keep-out on that
+# layer, not only its own, so a neighbour's gap piece cannot cut a spoke the photo shows. Off by default (boards A / C /
+# D are built without it).
+SPOKE_MASKS = {}  # layer -> [(join id, spoke strip clipped to its relief)]
+PENDING_RELIEFS = []  # (join id, layer, keep-out polygon set) when relief_spokes_cross is on
 
 
 def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0, square=False,
@@ -494,12 +500,26 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
     bb = ring.BBox()
     reach = int(math.hypot(bb.GetWidth(), bb.GetHeight()))
     widths = spoke_w if isinstance(spoke_w, list) else [spoke_w] * len(spokes)
+    hull = ring.CloneDropTriangulation()  # the relief's outer extent (for the spoke masks below)
+    hull.BooleanAdd(inner)
     for a, w in zip(spokes, widths):
-        ring.BooleanSubtract(rect_poly(centre, a, reach, w))
+        st = rect_poly(centre, a, reach, w)
+        ring.BooleanSubtract(st)
+        if B.get("relief_spokes_cross"):
+            st.BooleanIntersection(hull)  # the spoke's own crossing of its gap, kept free of the neighbours' keep-outs
+            SPOKE_MASKS.setdefault(layer, []).append((jid, st))
     if rnd:
         r = min(int(rnd), int(gap * 0.48))
         ring.Deflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
         ring.Inflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+    if B.get("relief_spokes_cross"):  # zones made after every join's spokes are known (relief_zones below)
+        PENDING_RELIEFS.append((jid, layer, ring))
+        return
+    relief_zones(jid, layer, ring)
+
+
+def relief_zones(jid, layer, ring):
+    """The fill keep-out zones (rule areas) of one relief's gap pieces."""
     ring.Simplify()
     for i in range(ring.OutlineCount()):
         zn = p.ZONE(b)
@@ -586,6 +606,12 @@ for j in plan.get("joins", []):
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")), overlap=ov, own=j["at"],
                    rnd=nm(rnd) if rnd else 0)
+
+for jid, ln, ring in PENDING_RELIEFS:  # relief_spokes_cross: the other joins' spokes on this layer cut the keep-out too
+    for oid, st in SPOKE_MASKS.get(ln, []):
+        if oid != jid:
+            ring.BooleanSubtract(st)
+    relief_zones(jid, ln, ring)
 
 # ---- land openings trimmed round tented vias (board.yaml mask_via_trim: {F: r, B: r}) ---------------------------
 # The original's fab keeps every tented via covered: a land's opening that would reach onto a tented via is cut back

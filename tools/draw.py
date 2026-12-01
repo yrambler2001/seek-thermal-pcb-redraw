@@ -119,6 +119,9 @@ def main():
                       # via reliefs (joins): every corner of each gap piece rounded with this radius, per copper layer
                       # (board C step 8: the original's round-ended gaps); a join's own `round` overrides it
                       "relief_round": {ln: mm(r) for ln, r in (BD.get("relief_round") or {}).items() if r},
+                      # every join's spokes kept free of the neighbours' relief keep-outs too (board B step 6c: VE029's
+                      # spokes through C10.2's / C9.2's pad pockets); off by default
+                      "relief_spokes_cross": bool(BD.get("relief_spokes_cross")),
                       # pad reliefs drawn by the tool (joins `spokes` on pads): {corners: square|round, round: {LAYER:
                       # r}} (board C step 8: the original's pad pockets are nearly square with round ends)
                       "relief_pads": {"corners": (BD.get("relief_pads") or {}).get("corners", "round"),
