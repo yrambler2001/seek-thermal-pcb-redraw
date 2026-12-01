@@ -352,6 +352,20 @@ VW018-C7.1 (mid) on one line; the U1.2-U1.5 bridge and R22.1 -> C14.2 (tracks or
 read 3.2-3.7 raw up to their first bend (**DRAFTING.md now: a 3.94 neck-down at U2's balls where the photo shows it**:
 wave 1's escapes to be checked); I2C0_SDA at the board edge (x 1066-1105) reads 1.9-3.4 (edge-ground).
 
+### Step 5 batch 3 wave 2: B.Cu mid west, BGA east, far east drafted (2026-12-01, after C3a)
+
+Drafters bb / bd / bf (Opus, ~278-344k tokens; `B/reviews/step5_B.Cu_{mid_west,bga_east,far_east}_draft_*.md`):
+`mid_west.yaml` 20 entries TBB001-TBB020 (17 groups, all plain traces: the TH1 / TH2 runs into U2, USB0_RREF R22.2 ->
+U2.F3 and CAM_DATA0 VW026 -> U2.K2, columns 10 / 8 dogbones; VDD / VIN links wide), `bga_east.yaml` 32 TBD001-TBD032 (20
+groups: U2's columns 5-1, the A-row GND links thin, VCE020 -> J2 a neck-down 3.94 all along), `far_east.yaml` 31
+TBF001-TBF031 (VBUS L3.1-VE008 own width `w 5.6`, the buck U4 runs wide, the two capacitor rows each one straight wide
+track, VE032-J1.7 mid). Each: no PROBLEM line, readback 0, no clearance error of its own except the original's USB pairs
+(J1.9 / J1.10 -> VE033 / VE034 drawn 4.38, photo 4.65-4.94 design), 0 extra joins, 0 loose; open only pour groups (bf's
+g54 / g56). bf left the GND band y ~316-322 (x 985-1119) as a pour with thermal reliefs (the width survey had called it
+a thin trace). Frozen review build `rv5b`: 255 tracks, 730 segments, readback 0; B.Cu clearance items only the USB pairs.
+Six reviewers rba-rbf by x box (0-470 / 470-600 / 600-740 / 740-900 / 900-1100 / 1100-1384), each with the drafters'
+doubts in its box as points to check (briefs from `B_rt_make3.py`).
+
 ## Status
 
 | Step | State |
