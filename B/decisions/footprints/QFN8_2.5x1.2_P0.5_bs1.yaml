@@ -63,3 +63,6 @@ pads:
   - {num: 6, shape: rect, at: [20.39, 9.843], size: [23.52, 7.65]}
   - {num: 7, shape: rect, at: [20.39, -9.843], size: [23.52, 7.65]}
   - {num: 8, shape: custom, at: [20.39, -29.528], size: 6, pts: [[-11.76, -8.075], [-6.29, -8.075], [-6.29, -3.825], [11.76, -3.825], [11.76, 3.825], [-11.76, 3.825]], note: "f3a: mirror of pin 4's foot (5.47 x 4.25): end board y 179.27, outer side x 1035.945 inside the joining trace (not free; was 8.01 wide to 1033.4, end 179.3)"}
+graphics:
+  # step 7b (drafter d7sb, 2026-12-01): L3's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-23.17, -42.2], r: 2.075, fill: true, w: 0, note: "L3 pin-1 dot above L3.1, just above L3's window top edge (the user's B.Notes red dot). measure.py circle B.Mask 1070.8 178 --thr 150 --rmax 8: centre (1071.292, 177.309) photo, d 4.647 (72/72 rays, rms 3.9 px; flattened against the window edge: survey cuts 5.88 x 3.42, about the same area) -> design (1073.51, 173.87) (+ (2.22, -3.44)), drawn d 4.65 - 0.5 = 4.15 (a round dot of the printed area); tools/fplocal.py B L3 (round trip ok)"}

@@ -27,3 +27,6 @@ pads:
   - {num: 6, shape: rect, at: ["0.25mm", "-1.15mm"], size: [9.94, 26.8]}
   - {num: 7, shape: rect, at: ["-0.25mm", "-1.15mm"], size: [9.94, 26.8]}
   - {num: 8, shape: rect, at: ["-0.75mm", "-1.15mm"], size: [9.94, 26.8]}
+graphics:
+  # step 7b (drafter d7sb, 2026-12-01): U6's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-45.04, 43.41], r: 3.05, fill: true, w: 0, note: "U6 pin-1 dot below U6.1 (the left window's bottom), printed on mask over a trace (the user's B.Notes red dot). measure.py circle B.Mask 1021 118 --thr 168 (levels 133 mask over copper / 207 ink) --rmax 8: centre (1021.160, 118.153) photo, d 6.609 (72/72 rays, rms 7.6 px: an irregular blob; thr 150: d 7.73, rms 6 px; survey 6.3 / 6.6) -> design (1023.38, 114.71) (+ (2.22, -3.44)), drawn d 6.6 - 0.5 = 6.1; tools/fplocal.py B U6 (round trip ok)"}

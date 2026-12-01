@@ -28,3 +28,6 @@ pads:
   - {num: 3, shape: rect, at: [0, 0], size: [76.8, 17.65]}
   - {num: 4, shape: rect, at: [0, "1.25mm"], size: [76.8, 17.65]}
   - {num: 5, shape: rect, at: [0, "2.5mm"], size: [76.8, 17.65]}
+graphics:
+  # step 7b (drafter d7sb, 2026-12-01): the printed bar right of J6.1, taken as J6's pin-1 mark (top silk; design = photo).
+  - {layer: F.SilkS, kind: poly, pts: [[41.1, -97.94], [44.3, -97.94], [44.3, -90.29], [41.1, -90.29]], fill: true, w: 0, note: "the short upright bar right of J6.1 (J6.1 = VBUS = pin 1; the only silk near J6, so taken as J6's pin-1 mark; NOT marked on F.Notes: DOUBTFUL as a pin-1 mark, certain as printed silk). F.Mask (registered), gray thr 172, batched row / column profiles (scratchpad d7sb/inkbox.py): x 1226.7 .. 1230.4 (rows 135-141), y 134.15 .. 142.3 (cols 1227-1230); square corners; ~2.5 of mask between it and J6.1's opening (not clipped: the survey's possible clip is not seen on the registered photo). Shrunk 0.25 per side: board (1226.95, 134.4) - (1230.15, 142.05) (top silk = photo); tools/fplocal.py B J6 (round trip ok)"}

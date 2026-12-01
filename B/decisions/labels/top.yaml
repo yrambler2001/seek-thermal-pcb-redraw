@@ -1,0 +1,39 @@
+# Top-side designators (step 7b, drafter d7sb, 2026-12-01). One entry per top part (31): 13 printed, 18 hidden.
+# ADDED, not faithful: board B prints no designator (survey smtb; the user's choice 4b): KiCad's stroke font, one class
+# for the side, size [12.5, 12.0], thick 3.0 (C's top class), rot 0, not mirrored. Placed by me next to each part, on
+# mask: clear of every opening (land openings and the windows of graphics/mask_top.yaml, >= 3), of the printed silk
+# (board text, the ring, U5's dot, J6's bar), of the fab marks' places (F.Fab, graphics/fab_top.yaml) and of the other
+# designators; candidate places listed by a report-only helper from the build's readback (scratchpad d7sb/place.py:
+# ink box (n - 1) 0.952 w + 0.571 w + t long, h + t = 15.5 tall), chosen and checked on view.py crops and KiCad's DRC.
+# Silk may lie on tented vias (the original prints over them). at = the ink box centre + (0, 0.046 h) (KiCad's font).
+- {ref: C25, at: [657.14, 54.19], size: [12.5, 12.0], thick: 3.0, note: "below C25 (the top row C25 / R25 / C12 at y ~31: above it only ~19.5 to the board edge), centred, 3 below its openings"}
+- {ref: R25, at: [732.49, 54.01], size: [12.5, 12.0], thick: 3.0, note: "below R25, centred, 3 below its openings (above the designer's ring)"}
+- {ref: C12, at: [864.6, 31.14], size: [12.5, 12.0], thick: 3.0, note: "right of C12, like the column below it (C12 / R26 / L7 / C13 / L6: every label right of its part at one x, ~3.5 from the openings)"}
+- {ref: R26, at: [864.6, 66.35], size: [12.5, 12.0], thick: 3.0, note: "right of R26 (the column's labels on the right: the 12-13 webs between the rows take no text)"}
+- {ref: L7, at: [857.2, 101.1], size: [12.5, 12.0], thick: 3.0, note: "right of L7, over the tented via VCE004 (as the original prints over vias)"}
+- {ref: C13, at: [864.6, 135.95], size: [12.5, 12.0], thick: 3.0, note: "right of C13, over the tented via VCE006"}
+- {ref: L6, at: [857.2, 171.15], size: [12.5, 12.0], thick: 3.0, note: "right of L6 (J2's window from x ~904 / y ~175 stays clear)"}
+- {ref: C22, at: [606.57, 151.73], size: [12.5, 12.0], thick: 3.0, note: "left of C22 (vertical 0402), between it and the logo's band end (F.Fab, ~3.5 clear)"}
+- {ref: U5, at: [729.01, 457.08], size: [12.5, 12.0], thick: 3.0, note: "below U5's lower land row, centred on U5 (its body area holds the UL mark, E360046 and MRK 94V-0 on F.Fab)"}
+- {ref: J2, at: [951.84, 274.06], size: [12.5, 12.0], thick: 3.0, note: "below J2's tabs, centred (above the fab's date code)"}
+- {ref: J6, at: [1185.85, 111.82], size: [12.5, 12.0], thick: 3.0, note: "above J6.1 (J6's land column runs down to y ~330), centred on J6"}
+- {ref: U3, at: [327.2, 297.9], size: [12.5, 12.0], thick: 3.0, note: "right of U3's finger row (the window's right edge x ~313), at U3's centre height, on the fan-out traces under the mask (no via hole under it)"}
+- {ref: R1, at: [475.86, 409.53], size: [12.5, 12.0], thick: 3.0, note: "above R1, between it and TH2's opening"}
+- {ref: FID1, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: FID2, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: FID3, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: TH1, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as C; the user's 4b)"}
+- {ref: TH2, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as C; the user's 4b)"}
+- {ref: H1, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
+- {ref: H2, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
+- {ref: H3, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
+- {ref: H4, hide: true, note: "plated no-net hole: no designator (as C; the user's 4b)"}
+- {ref: H5, hide: true, note: "plated no-net hole: no designator (as C; the user's 4b)"}
+- {ref: H6, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H7, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H8, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H9, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H10, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H11, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H12, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
+- {ref: H13, hide: true, note: "unplated hole (U3's M1): no designator (as C; the user's 4b)"}

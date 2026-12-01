@@ -23,3 +23,6 @@ pads:
   - {num: 2, shape: roundrect, at: ["-0.5mm", "0.7mm"], size: [24.9, 26.85], r: 6}
   - {num: 3, shape: roundrect, at: ["0.5mm", "0.7mm"], size: [24.9, 26.85], r: 6}
   - {num: 4, shape: roundrect, at: ["0.5mm", "-0.7mm"], size: [24.9, 26.85], r: 6}
+graphics:
+  # step 7b (drafter d7sb, 2026-12-01): X1's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
+  - {layer: F.SilkS, kind: circle, c: [-37.1, -54.55], r: 2.985, fill: true, w: 0, note: "X1 pin-1 dot by X1.1, above-right of X1's window, right of C20.2 (the user's B.Notes red dot). measure.py circle B.Mask 991 45.5 --thr 150 --rmax 8: centre (991.233, 45.767) photo, d 6.473 (72/72 rays, rms 2.2 px: round) -> design (993.45, 42.33) (+ (2.22, -3.44)), drawn d 6.47 - 0.5 = 5.97; tools/fplocal.py B X1 (round trip ok)"}

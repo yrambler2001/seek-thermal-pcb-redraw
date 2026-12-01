@@ -1,0 +1,70 @@
+# Bottom-side designators (step 7b, drafter d7sb, 2026-12-01). One entry per bottom part (61): 58 printed, 3 hidden.
+# ADDED, not faithful: board B prints no designator (survey smbb; the user's choice 4b): KiCad's stroke font, one class
+# for the side, size [13.0, 12.5], thick 3.1 (C's bottom class), mirrored (B.SilkS default), rot 0 (90 only where the
+# part's free room is vertical). Placed by me next to each part, on mask: clear of every opening (land openings and the
+# windows of graphics/mask_bottom.yaml, >= 3), of the printed silk (U2's outline, Q1's brackets, the L marks and dots)
+# and of the other designators; candidate places listed by a report-only helper from the build's readback (scratchpad
+# d7sb/place.py: ink box (n - 1) 0.952 w + 0.571 w + t long, h + t = 16.1 tall), chosen and checked on view.py crops,
+# the readback and KiCad's DRC. Silk may lie on tented vias (the original's silk does). at = the drawn ink box's centre
+# + (0, 0.046 h) for rot 0 (KiCad's font), corrected from the build's readback.
+- {ref: U2, at: [732.43, 31.3], size: [13.0, 12.5], thick: 3.1, note: "inside U2's printed outline, centred under its top side (between the outline and the ball row A openings): outside the outline there is no room (left 4.5 to the 0402 column, right ~10-12 to X1 / R3, below 8.3 to C26 / C24 / C19, above ~14 to the board edge): the brief's option 'inside U2's outline'"}
+- {ref: R9, at: [470.2, 97.82], size: [13.0, 12.5], thick: 3.1, note: "left of R9, at its row: the column R9 / C11 / C27 / R22 (x ~515) has its labels on the left (U2's outline 4.5 to its right, 12-mil webs between the rows); over a tented via (allowed); the column's labels right-aligned ~3.4 from the openings"}
+- {ref: C11, at: [463.7, 132.88], size: [13.0, 12.5], thick: 3.1, note: "left of C11, at its row (the column's labels on the left); over a tented via; the column's labels right-aligned ~3.4 from the openings"}
+- {ref: C27, at: [463.7, 168.05], size: [13.0, 12.5], thick: 3.1, note: "left of C27, at its row (the column's labels on the left); over a tented via; the column's labels right-aligned ~3.4 from the openings"}
+- {ref: R22, at: [463.7, 202.56], size: [13.0, 12.5], thick: 3.1, note: "left of R22, at its row (the column's labels on the left); the column's labels right-aligned ~3.4 from the openings"}
+- {ref: C14, at: [463.7, 222.3], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: up-left of C14 (15 above its row, 20 below R22's; right-aligned with the column's labels), between R22's label and U1's window: left of C14 itself U1's window leaves no room (window x <= ~468, the column's openings from x ~484)"}
+- {ref: L27, at: [530.0, 295.2], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: below L27's right land (left of the column U1's window, right U2's outline: no room at its row); between L27 and R8, right of TP9's opening"}
+- {ref: C5, at: [371.39, 132.43], size: [13.0, 12.5], thick: 3.1, note: "above C5"}
+- {ref: C17, at: [423.7, 190.98], size: [13.0, 12.5], thick: 3.1, note: "right of C17 (below it R2's label)"}
+- {ref: R2, at: [375.08, 215.66], size: [13.0, 12.5], thick: 3.1, note: "above R2's window, centred"}
+- {ref: U1, at: [438.78, 288.35], size: [13.0, 12.5], thick: 3.1, note: "below U1's window, centred (above it C14's and R2's labels leave no clean room; U1's L mark is left of it)"}
+- {ref: C7, at: [391.66, 332.08], size: [13.0, 12.5], thick: 3.1, note: "left of C7 (vertical 0402)"}
+- {ref: TP9, at: [463.69, 311.58], size: [13.0, 12.5], thick: 3.1, note: "left of TP9"}
+- {ref: R8, at: [529.71, 405.41], size: [13.0, 12.5], thick: 3.1, note: "below R8 (vertical 0402)"}
+- {ref: C26, at: [632.87, 419.63], size: [13.0, 12.5], thick: 3.1, note: "below C26 (the row C26 / C24 / C19 under U2's outline: 8.3 above them)"}
+- {ref: C24, at: [743.99, 419.65], size: [13.0, 12.5], thick: 3.1, note: "below C24"}
+- {ref: C19, at: [873.11, 419.67], size: [13.0, 12.5], thick: 3.1, note: "below C19"}
+- {ref: X1, at: [1005.85, 119.45], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: right of X1's window's lower half (X1.2), below U6's left window and left of U6's dot: X1's window has no free side (U2's outline 9 left, U6's window 14 right with X1's dot in it, C20 / C21 5-12 above / below)"}
+- {ref: C20, at: [1003.0, 21.6], size: [13.0, 12.5], thick: 3.1, note: "up-right of C20 (right of C20.2, by the top edge, above U6's left window's left end): left of C20 U2's outline (8), above it the board edge, below it X1's window (12)"}
+- {ref: C21, at: [1003.56, 164.08], size: [13.0, 12.5], thick: 3.1, note: "right of C21"}
+- {ref: U6, at: [1066.79, 24.72], size: [13.0, 12.5], thick: 3.1, note: "above U6, centred between its two windows (by the top edge)"}
+- {ref: C18, at: [1067.49, 122.0], size: [13.0, 12.5], thick: 3.1, note: "above C18, between U6's windows' bottoms and C18"}
+- {ref: L3, at: [1001.5, 216.67], size: [13.0, 12.5], thick: 3.1, note: "left of L3's window (above it C18 and the dot leave ~21, below it the C10-C6 row's labels)"}
+- {ref: R3, at: [959.56, 282.67], size: [13.0, 12.5], thick: 3.1, note: "above R3's window, centred"}
+- {ref: C10, at: [999.99, 278.9], size: [13.0, 12.5], thick: 3.1, note: "above C10 (vertical 0402; the row C10 / C9 / C8 / C6 has its labels above: below it ~21 to J1's top row)"}
+- {ref: C9, at: [1034.75, 278.9], size: [13.0, 12.5], thick: 3.1, note: "above C9 (the row's labels above)"}
+- {ref: C8, at: [1070.26, 278.9], size: [13.0, 12.5], thick: 3.1, note: "above C8 (the row's labels above)"}
+- {ref: C6, at: [1105.85, 278.9], size: [13.0, 12.5], thick: 3.1, note: "above C6 (the row's labels above)"}
+- {ref: J1, at: [1067.24, 457.52], size: [13.0, 12.5], thick: 3.1, note: "below J1's bottom row, centred (7.6 to the board edge)"}
+- {ref: R10, at: [1117.3, 22.0], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: up-left of R10 (left of R10.1, by the top edge, above U6's right window's right end): R10 / R11 have U6's window 9.6 left, J7 / FID6 10 right, 11.7 between them"}
+- {ref: R11, at: [1165.56, 89.28], size: [13.0, 12.5], thick: 3.1, note: "below R11"}
+- {ref: L1, at: [1185.82, 114.24], size: [13.0, 12.5], thick: 3.1, note: "above L1"}
+- {ref: C1, at: [1251.45, 147.87], size: [13.0, 12.5], thick: 3.1, note: "left of C1"}
+- {ref: R24, at: [1122.13, 183.26], size: [13.0, 12.5], thick: 3.1, note: "left of R24 (the column R24 / R19 / C23 has its labels on the left: TP8 and U4's L on the right)"}
+- {ref: R19, at: [1122.13, 218.12], size: [13.0, 12.5], thick: 3.1, note: "left of R19 (the column's labels on the left)"}
+- {ref: C23, at: [1121.9, 252.64], size: [13.0, 12.5], thick: 3.1, note: "left of C23 (the column's labels on the left)"}
+- {ref: TP8, at: [1225.34, 200.8], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "above TP8, rotated (the room between R19's openings and U4's window is vertical)"}
+- {ref: TP7, at: [1209.95, 292.04], size: [13.0, 12.5], thick: 3.1, note: "right of TP7"}
+- {ref: U4, at: [1302.55, 170.73], size: [13.0, 12.5], thick: 3.1, note: "above U4's window, centred"}
+- {ref: L8, at: [1365.59, 301.12], size: [13.0, 12.5], thick: 3.1, note: "right of L8 (6.9 to the board edge)"}
+- {ref: L4, at: [1242.6, 344.35], size: [13.0, 12.5], thick: 3.1, note: "right of L4"}
+- {ref: J8, at: [1368.66, 97.9], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "above J8, rotated, by the right edge (left of it C1, above it H2's opening, below it U4's window)"}
+- {ref: J9, at: [1225.4, 411.7], size: [13.0, 12.5], thick: 3.1, note: "above J9"}
+- {ref: Q1, at: [148.78, 292.95], size: [13.0, 12.5], thick: 3.1, note: "right of Q1 (its printed corner brackets on that side)"}
+- {ref: R28, at: [107.37, 216.71], size: [13.0, 12.5], thick: 3.1, note: "below R28 (vertical 0402)"}
+- {ref: C28, at: [142.98, 132.85], size: [13.0, 12.5], thick: 3.1, note: "above C28 (vertical 0402)"}
+- {ref: C4, at: [185.11, 298.69], size: [13.0, 12.5], thick: 3.1, note: "above C4 (C4 / C3 a pair: labels outside)"}
+- {ref: C3, at: [185.13, 378.81], size: [13.0, 12.5], thick: 3.1, note: "below C3"}
+- {ref: C16, at: [241.05, 259.46], size: [13.0, 12.5], thick: 3.1, note: "above C16 (vertical 0402)"}
+- {ref: C15, at: [273.13, 375.91], size: [13.0, 12.5], thick: 3.1, note: "right of C15 (vertical 0402; above it C16 12 away, below it H11 / H12)"}
+- {ref: TP3, at: [267.16, 193.77], size: [13.0, 12.5], thick: 3.1, note: "left of TP3"}
+- {ref: TP4, at: [298.88, 238.38], size: [13.0, 12.5], thick: 3.1, note: "above TP4"}
+- {ref: TP2, at: [298.76, 306.86], size: [13.0, 12.5], thick: 3.1, note: "above TP2"}
+- {ref: TP1, at: [330.41, 402.21], size: [13.0, 12.5], thick: 3.1, note: "right of TP1"}
+- {ref: J3, at: [91.76, 113.45], size: [13.0, 12.5], thick: 3.1, note: "below J3's lower end"}
+- {ref: J4, at: [427.64, 54.15], size: [13.0, 12.5], thick: 3.1, note: "below J4"}
+- {ref: J5, at: [311.1, 455.8], size: [13.0, 12.5], thick: 3.1, note: "below J5 (9 to the board edge)"}
+- {ref: J7, at: [1276.4, 14.65], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: right of J7's right end, by the top edge (6 from it), left of H2's opening: J7 has R10 10 left, FID6 11 below, the board edge above; no other free side"}
+- {ref: FID4, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: FID5, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: FID6, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
