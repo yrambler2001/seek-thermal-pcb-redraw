@@ -29,3 +29,14 @@ Files: `joins/bcu_west.yaml` (JBW015, JBW019, JBW024, JBW027, header), `zones/bc
 the via relief gap (surveyor), J3.1's pocket, the westg03 strip, the tip N of U1.3, TBA009's lobe (the brief); TBA024's
 residues untouched. Crops `work\B\views\fbw\`: `w1_*`, `tba025_*`, `tba027_*`, `vw011_*`, `vw007_*` (`_photo` / `_rbx` /
 `_fbw` / `_trio`), `vw029_s_fbw.png`, `zc_box_fbw.png`; logs `zc_rbx.txt`, `zc_fbw1.txt`, `zc_box_*.txt`, `build3.txt`, `tc3.txt`.
+
+## Follow-up (after re-review rr4ba: the +2V8 channel W of U1.2)
+
+ZBW05's E side now a straight free edge x 404.0 down to the stub's top y 262.1, then into U1.1: points `U1.2, [404.0,
+240.945], [404.0, 262.1], [419.6, 262.1], U1.1` (was U1.2 straight down x 419.6 to U1.1); joins unchanged (U1.2 keeps its W
+spoke: above y ~251.2 its own 7.87 clearance, x 402.68, is the tighter edge). Photo: the band's E edge 403.96 / 403.96 / 403.96
+/ 403.87 / 403.81 / 403.91 raw at y 248-258 -> 404.0 design; the stub's top 261.85 / 262.15 / 262.2 raw at x 405 / 407 / 409
+-> 262.1; U1.1's land top (260.6) ~1.5 above the stub, as drawn. Build `fbw` (incl. the shared changes): no PROBLEM, readback
+0, DRC 117; trackcheck B.Cu 106 joined, 0 open / extra / loose. zonecheck box 385-440 x 215-270 rg10 -> fbw: the channel's
+EXTRA 97 gone (box EXTRA 279 -> 182); MISSING the one known 20 (U1.2 to the band); the GND fill W of VW012 above the band (91,
+rr4ba's pocket list) unchanged. Crop `w1b_duo.png`.

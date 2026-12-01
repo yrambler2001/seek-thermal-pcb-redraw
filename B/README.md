@@ -446,7 +446,7 @@ Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`;
   59.8), NPTH **9.35** (d 48.2); In4 zone to zone **10.3** (the narrow split bands). Test build: the rules parse,
   readback 0, DRC unchanged.
 - **Standards drawn per element** (joins; `board.yaml relief_*`): via reliefs **F.Cu gap 10.4 / spoke 5.91**, **B.Cu
-  11.0 / 5.91** (0.28 / 0.15 mm), spokes at 0 / 90 deg where copper lies beyond (the spoke set varies per via on both
+  10.24 / 5.91** (0.26 / 0.15 mm; 11.0 until step 6c's relief survey srg: the step-6a cuts were too short), spokes at 0 / 90 deg where copper lies beyond (the spoke set varies per via on both
   layers: as the photo); pad pockets **F.Cu gap 10.4, B.Cu 9.84** (0.25 mm), spoke 5.91, square with corners rounded
   (`relief_pads` F 3.3 / B 3.0: B's 0402-row strips N1 etc. come out 3.88 only with square pockets); via relief gap
   pieces rounded (`relief_round` F 3.3 / B 3.0: F's outer corners ~4.7, inner sharp: one radius between); **plane
@@ -494,7 +494,7 @@ Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`;
   TDT02), six short thin links ~1 narrow at the waist, R3.4-VCE021 / R3.2-VCE026 read like mid links (7.5-8.6), U1.1 /
   U1.2 / U1.5 get no flare (KiCad's filter).
 
-### Step 6 results so far: teardrops, planes, F.Cu pours; B.Cu pours drafted (2026-12-01, checkpoint C4a)
+### Step 6 results: teardrops, planes, F.Cu and B.Cu pours (2026-12-01, checkpoints C4a and C4b)
 
 All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, reviewers ~140-310k, fixers ~140-250k).
 - **Teardrops** (tdb, review rtdb, fixer ftdb in three passes, re-review rrtd): W1 TH2's B.Cu track re-routed into the pad
@@ -544,6 +544,33 @@ All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, revi
   C16.1's spokes; a segment into a pad with spokes cuts them, so that one is null; DRC unchanged; DRAFTING.md "pour_gap");
   3a In1's slots K1 / K2 kept (ZP1K1 / ZP1K2 active); 4a In4's tongues kept; 5a TH1's In1 round rule kept; 6a In4's torn
   edges filled, **except the bottom-left of H2's circle on In4: bare as on the photo** (the user's note).
+- **After C4a** (fixer fc4; reviews rbw / rbc / rbe1 / rbe2 in four x boxes on the frozen build rbx; fixers fbw / fbe1 /
+  fbe2; surveyor srg; re-reviews rr4ba / rr4bb: all 20 fixed spots ok, two small follow-ups by the fixers). **F.Cu:** g10
+  traced round the photo's g10 (the extension bare, the VCW022 void a hole), TFC026 `pour_gap 6.89` (now a real dead end:
+  DRC dangling track, step 8), the wedge W of VW018 cut out. **In4:** H2's bottom-left corner bare (edge x 1263.1); distinct
+  priorities VDD 2 > VIN 1 > +2V8 0 (equal ones let KiCad's uuid order change the fill per build). **In1:** the slots K1 / K2.
+  **B.Cu, same-net channels by `pour_gap`:** TBA024 / TBA025 / TBA027 (the TBA027 notch now by rule) / TBE017 / TBE019, and
+  new GND tracks where the photo's own-net "lobes" are traces: TBP001 VW011 -> C17.1 (7.48), TBP011 VCW029 -> C26.1 (11.4,
+  gap 7.87), TBP021 the J1.6-J1.8 band (9.84), TBP012 the neck into L3.8's tab; VW011 / VCW029 closed rings. A segment into a
+  pad / via with spokes gets null (it would cut them); split points chosen so the teardrops stay. **B.Cu joins:** L3.5 a
+  pocket with one S spoke at a local gap 7.87 (9.84 breaks the band under its tab), L3.8 one W spoke, VW007 no N / S spokes,
+  U1.2 a W spoke (its pocket no longer cuts the +2V8 band) and the band's E side a straight edge at the photo's x 404.0.
+  **The B.Cu via relief gap 11.0 -> 10.24** (srg: 17 vias by 72 rays, relief outer r 18.05 +- 0.22 raw; the step-6a cuts
+  stopped at r 19.0, 15 of 16 readings flagged "runs past the end"; DRAFTING.md evidence rule 9); F.Cu stays 10.4 (its own
+  survey, 0.16 off). **B.Cu zones:** the VE012-VE013 bar's W end, the sliver x ~1173's top; TBF010's 45-deg leg into J8.1,
+  TBP022 the branch into L4.2. **B.Cu has no right side** (the U4 pour's E edge is U4.4-U4.6's land ends).
+- **Known places added (rule stays):** pour D's top along USB0_DP (7.8 vs 7.0), J1.1's NE corner (9.47 vs 7.87), B.Cu's top
+  side x 655-860 (~0.5 low), the edge NE of VE018 along TBF025 (12.25 vs 7.0, 38 mil^2), J3.1's pocket (10.7-11.0 vs 9.84),
+  the westg03 strip's W edge (8.5 vs 7.0), the tip N of U1.3, U1.2 to the band (7.34), TBP011's flare round VCW029 (a
+  teardrop limit, 50 mil^2), L3.5 / L3.8's square pocket corners; pockets that stay filled (no track / via in them, the
+  user's 2a): K_U4BAR, K_XTAL, K3's rest, Q1W, P2ARC, VW012W, K1NW, G08, TBA009's lobe, the GND fill W of VW012 above the
+  band (91), the 13.3-wide part E of TBA025's diagonal.
+- **Shared build at C4b** (`out/B`, KiCad closed): readback 0; 472 teardrop pieces; **every group joined on every layer, 0
+  extra joins, 0 unconnected** (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106); DRC 117 = the original's
+  111 routed-copper clearances (step 8), 2 isolated copper (In4's tongues), 3 dangling tracks (the N8 stubs, TFC026: real
+  dead ends), 1 dangling via. zonecheck C4a -> C4b (mil^2): F.Cu EXTRA 3110 -> 804; In1 EXTRA 6852 -> 1066 (the slots);
+  In4 EXTRA 1157 -> 950; B.Cu EXTRA 9781 -> 5585, MISSING 883 -> 759 (the rest: known places, listed pockets, land-corner
+  slivers). Review page `out/compare_B_c4b/index.html` (C4a -> C4b; prev tree `out/prev_471f76f`).
 
 ## Status
 
@@ -554,7 +581,7 @@ All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, revi
 | 3. Parts | **done** (2026-11-30, checkpoint C1): 8 area drafters, types merged, 7 reviews, fixer f3a, re-review rr3, the user's choices 1a / 2a ("Step 3 results"); 92 footprints, readback 0, DRC 17 (U3's finger gaps: step 8) |
 | 4. Netlist | **done** (2026-12-01, checkpoint C2): 4a research r4p / r4s / r4v, 138 through vias (N / L, reviewed), registration (degree 2 on B.Cu / In1-In4; reviewed), 61 bottom parts re-placed; 4b two teams x 6 readers (In1-In4 the same), 4 differences settled by third readers, the agreed reading `B/netlist/agreed`; sense checks: no error; nets.yaml 53 nets; the user's choices 1a-4a (R27 -> R1); sections "Step 4a results", "Step 4b results", "Step 4 results"; readback 0, DRC 17 (U3's finger gaps) + dangling / unconnected (no tracks yet) |
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
-| 6. Zones | **in progress, checkpoint C4a reached 2026-12-01**: method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes and F.Cu pours drafted, reviewed, fixed, re-reviewed ("Step 6 results so far"); B.Cu pours drafted (zbw / zbc / zbe), reviews next after the user's C4a choices; every group joined, 0 unconnected |
+| 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
 | 7. Silkscreen and mask | -- |
 | 8. DRC to zero, the user's review | -- |
 | 9. Gerbers and drill files | -- |
@@ -571,7 +598,7 @@ compaction (or continue without). Never with results held only in context (revie
 | C1 | Step 3 done: parts placed, reviewed, fixed, committed (before step 4) -- **reached 2026-11-30** |
 | C2 | Step 4 done: vias + registration (4a) and the netlist (4b) committed -- **reached 2026-12-01** |
 | C3 | Step 5, two stops (the user's choice 2, overlapping batches; stop only when no agent runs): **C3a reached 2026-12-01**, **C3b reached 2026-12-01**; **C3a** when In2 + In3 and F.Cu are reviewed, fixed, re-reviewed and committed and B.Cu wave 1's drafts are in (reports saved, committed); **C3b** when B.Cu is reviewed, fixed and committed (step 5 done). At each: a review page for the user (`tools/compare_html.py`, the drawing over the photos, located comments) |
-| C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a reached 2026-12-01**; **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
+| C4 | Step 6, two stops (the user's choice 1, overlapping; a stop only when no agent runs): **C4a reached 2026-12-01**, **C4b reached 2026-12-01**; **C4a** when the rules, teardrops, In1 / In4 planes and the F.Cu pours are reviewed, fixed and committed; **C4b** when the B.Cu pours are (step 6 done). A review page at each |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's review |
 | C7 | Step 9 done: fab files (before the schematic) |
@@ -580,12 +607,11 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, after checkpoint C4a): board B step 6, the user's C4a answers applied in part, B.Cu reviews
-running** (sections "Step 6 method", "Step 6a results", "Step 6 results so far" incl. the C4a answers; reports
-`B/reviews/step6*`; briefs in the orchestrator's scratch folder: `B_fc4.md`, `B_rb_common.md`, `B_rb_boxes.md`). Done: the
-`pour_gap` tool (tested on TBA024), In1's slots (3a). Running: fixer fc4 (1a F.Cu pockets, 6a H2's In4 corner; build `--work
-fc4`), four B.Cu reviewers rbw / rbc / rbe1 / rbe2 (x 0-470 / 470-900 / 900-1080 / 1080-1384, frozen build `--work rbx`;
-they also mark the tracks for `pour_gap`). Next: B.Cu fixers (~5 findings each, incl. the pour_gap marks), one re-review of
-all fixes (fc4 too), shared build, **checkpoint C4b** (step 6 done, review page C4a -> C4b). For step 8: the original's
-tight spots, the starved one-spoke reliefs, the dangling N8 stubs / isolated tongues (exclusions); step 9: the two left arcs
+**Resume here (2026-12-01, checkpoint C4b): board B steps 1-6 done** (step 6: sections "Step 6 method", "Step 6a
+results", "Step 6 results"; reports `B/reviews/step6*`; briefs in the orchestrator's scratch folder). Shared build `out/B`
+current (readback 0, every group joined on every layer, 0 unconnected; DRC 111 original clearances + 6 known warnings).
+Review page `out/compare_B_c4b/index.html` (C4a -> C4b; prev tree `out/prev_471f76f`), served at
+http://localhost:8765/pcb_faithful/out/... Next: **step 7 (silkscreen and mask): discuss its method with the user first**
+(board C's step 7 is the model: DRAFTING.md "Drafting mask and silkscreen"), then C5. For step 8: the original's tight spots,
+the starved one-spoke reliefs, the dangling N8 stubs / TFC026 / isolated tongues (exclusions); step 9: the two left arcs
 re-read (the user's 4a).

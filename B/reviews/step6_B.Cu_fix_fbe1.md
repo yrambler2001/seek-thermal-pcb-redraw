@@ -34,3 +34,15 @@ Not done: the 13.1 MISSING at the blob over L3.1, L3.5's square pocket corners (
 effects, faint at 1x; the brief's "not to do" (pour D's top edge, J1.1's NE corner, the top side, the via relief gap).
 Crops `work\B\views\fbe1\`: `l35_*`, `l38_*`, `tbe019_*`, `k29_*` (`_photo` / `_rbx` / `_fbe1`), `l35s_fbe1`, `ve011w_*`,
 `vce016e_*`, `zc_{d,u,k}_{rbx,fbe1}.png`; logs `build1-4.txt`.
+
+## Follow-up (after re-review rr4bb W1: the slot at L3.8's tab)
+
+Not TBE020's width (a wider TBE020 on x 1030 would still leave the slot): the photo's neck flares into the tab (horizontal
+cuts copper 1027.85-1039.77 at y 179, 1027.5-1041.6 at y 180.5; top edge 176.99 at x 1034.5, 178.28-178.7 from x 1036 = the
+tab's top). New GND track TBP012 (`tracks/B.Cu/mid_east.yaml`) `[[1030.0, 181.24], [1037.0, 181.24]]`, w 7.48 (mid class; thin
+4.33 left a 0.9 bare strip above the bar's top 182.72; 6.0 is no class); axis y 181.24 puts its top edge at 177.5 (photo
+177.0-178.3), its bottom runs into the bar; W end on TBE020's centreline (a branch), E end inside the tab; clear of L3.8's W
+spoke and TBE019's channel; no teardrop. Build `fbe1`: no PROBLEM, readback 0, DRC 117; trackcheck B.Cu 106 joined, 0 extra /
+loose. zonecheck box x 1015-1060, y 165-200 rg10 -> fbe1: MISSING 30 -> 13 (the 13.2 = the square pocket's bite at (1049.9,
+171.2), accepted), EXTRA 9 -> 15 (one new 5.9, 1.4 thick, at (1027.6, 178.2): the track's W round end past the neck's W edge).
+Crops `w1_photo.png`, `w1_rg10.png`, `w1_fbe1.png`, `zc_w1_rg10.png`, `zc_w1_fbe1.png`.

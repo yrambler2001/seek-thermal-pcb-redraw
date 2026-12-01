@@ -147,6 +147,9 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
    with a known In2 copper spot nearby, and mark uncertain spots as such.
 8. Note doubtful places (scratch over a junction, possible bridge, broken-looking trace) with coordinates in your
    report, even if you made a decision. The orchestrator and the reviewer look at them again.
+9. **A cut must reach both edges.** A `measure.py` reading flagged "runs past the end of the cut" is not a width: it is
+   the cut's length minus where it started (board B's step-6a relief survey read 11.08 for a gap of 10.2 this way, 15 of
+   16 readings flagged). Lengthen the cut until both edges are inside it, or measure radially (`edges` along rays).
 
 ## Writing decision / reading files
 
