@@ -164,7 +164,7 @@ recommendations stand (1a, 3a).
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **wave 1 (steps 1-2): all five drafted** (r12s206f, r12s206h, r12s304f, r12s304h, r12s27; reports in `<board>/reviews/step12_draft_*.md`, each build readback 0, DRC 0 / 0); **five reviewers running** (rv12s206f, rv12s206h, rv12s304f, rv12s304h, rv12s27) |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **wave 1 (steps 1-2): drafted, reviewed, fixed on all five** (drafters r12s206f / r12s206h / r12s304f / r12s304h / r12s27, reviewers rv12s*, fixes by the drafters; reports and the routing in `<board>/reviews/step12_*.md`); **re-review of the fixes running** (rr12a: S304_full_27, S206_full, S304_full; rr12b: S304_half, S206_half); **S1a page out** (`out/review_sensors/s1a_choices.html`: 1 stepped edges / the outline rule, 2 the burnt plated corner holes on the half boards) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
@@ -195,4 +195,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-01): G1 wave 1, the five reviews running** (steps 1-2 drafted on every board, committed). Next: save each review to `<board>/reviews/step12_review_<id>.md`, route findings to fixers (~5 each), then stop S1a with the user's questions (crops) on one page for all five boards.
+**Resume here (2026-12-02): G1 wave 1 (steps 1-2) fixed on all five, re-reviews rr12a / rr12b running, the S1a page out** (`out/review_sensors/s1a_choices.html`). Next: save the re-reviews, apply the user's S1a answers (S304_full's outline; the two burnt H1 holes), commit, then stop S1a (README / memory, compact). Then wave 2 (step 3: types agents, placement drafters).
