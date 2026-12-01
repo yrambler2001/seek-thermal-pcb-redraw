@@ -714,6 +714,50 @@ tokens, reviewers ~230-300k, fixers ~120-240k, re-reviewers ~170-190k).
   R10 / X1's cramped labels, H4 / H5's top openings (1.7-2.55 vs 2.65), the H6-H13 chipped mask rims (not drawn), J3's
   opening; **step 9's fab notes**: the bare strip at the board's ends (not drawn), the fab marks (F.Fab, not printed).
 
+### Step 8 method (DRC to zero; the user's choices 2026-12-01)
+
+Start (shared build at C5): DRC 459, 0 unconnected = 111 clearance (against KiCad's default 5 mil), 199
+solder_mask_bridge (the shared windows), 73 text_height + 71 text_thickness (no minimum set), 2 isolated copper (In4's
++2V8 islands), 2 dangling tracks (the N8 stubs), 1 dangling via (VCW025). Research: `B/reviews/step8_research_q8cb.md`
+(clearances, edge) and `_q8lb.md` (necks, lands, pads, reliefs, the other items); choices page
+`out/review_B/step8_choices.html`, crops `work/B/views/q8ask/` (photo | drawing pairs). The user chose **1a-10a**, with
+one correction to 5:
+
+- **1a, as C**: 8a rules and exceptions (orchestrator, each tested on a copy to remove only its own items) beside two
+  drafters on their own files with private builds: **lands / pads** (the three inner via pads) and **3D models**; then
+  independent reviewers, fixers (~5 findings each), re-reviews (all Opus); DRC 0 / 0 with only the decided exclusions;
+  the user's review in KiCad and on the review page; checkpoint C6.
+- **2a, clearance 0.1 mm (3.94)** as C / D: no outer item moves (the 82 USB-pair items and U3's 17 gaps are the
+  original's own: centrelines on the photo within 0.08; the original's USB runs 4.25-4.97 F.Cu, 4.40-4.77 B.Cu); **VCE017
+  / VCE020 (In2) and VCW007 (In3) smaller inner pads as the photo** (their pads are short toward the track: r 8.5-9.0 vs
+  9.3-10.5 elsewhere; drawn full 19.2 discs; VCW007's track on its photo edge if needed); **VCW005 (In2) a narrow
+  documented exception** (the original's own 3.51; drawn 3.55), that via on In2 only.
+- **3a, edge clearance 16.3**: the original's smallest (the In1 / In4 planes' top pull-back 16.35; F.Cu / B.Cu 20.8 at
+  TH1, H5's ring 21.8); no exception; the NPTH holes H6-H13 13.5-16.1 from the edge are step 9's fab notes.
+- **4a, the thin necks kept at the photo / rule width** (F.Cu N7 0.94, N2 0.93, N4 1.13, N5 1.4-1.8, N6 1.7, E of VCE011
+  2.76, (702, 49) 2.7, VCE016's arm 3.4, the g17 strip 3.6; B.Cu 0402-row strips 3.94; In1 VW011 2.3; none a net's only
+  path) and **TFC016** (SPIFI_SIO3's only path, 3.15 = the photo): listed in step 9's fab notes, widened in its fab sets.
+- **5, nothing to do**: U4.7's sides were already redrawn by the user's comment 9 (ZBE01 at 90 / 45 deg; the research
+  crop was from C4b, before that fix: the orchestrator's mistake on the page); the two B.Cu horns (60 / 48 mil^2) **left
+  as they are** (the user).
+- **6a, U3's bond fingers 3.94 (0.1 mm)** wide, one footprint value for all 18 (the photo 3.86-3.89 design; gaps 5.08).
+- **7a, the 46 one-spoke reliefs and 6 closed pockets kept** as the original (each checked on the photo); step 9's fab
+  notes.
+- **8a, documented exclusions** for the original's quirks: the two N8 stubs (dead ends), In4's two +2V8 islands (no
+  via), VCW025 (joined on In2 only).
+- **9a, 3D models as C**: the user's `Sensor_COB_4.5x3.8mm_WireBond_18_P0.233mm` for U3 as is (18 bonds; B's pitch 0.229:
+  the stitches drift <= ~1.3 mil from the land centres at the row ends, on the lands; the die 3.8 x 4.5 turned inside
+  U3's etched marks 4.18 x 4.84 mm) and the user's `Shutter_PaddleCoil_10.0x4.9x5.5mm_P8.00mm` on TH1 / TH2 (holes 8.045
+  mm apart, pins 8.06); the rest KiCad's exact, else A / C's local manufacturer copies for the same MPN, else KiCad's
+  closest scaled; downloads only with the user's OK.
+- **10a, the added designators kept as drawn** (U4's label 3.06 from the right edge, C14 / R10 / X1 cramped); step 9's
+  fab notes mention U4's.
+- **Settled (as C)**: the 199 mask bridges by `mask_windows_allow_bridges` (the window graphics in one board-only
+  footprint that allows bridged mask); the other rules from the drawing's minimums by DRC tests (silk text at the added
+  designators' class, hole-to-hole, hole clearance; min track 2.7 for the N8 stubs); kept: VCE023's In3 bulge (smear),
+  TH2's In3 pad 60, H4 / H5's top openings, the H6-H13 chipped rims, J3's opening; the user's review as C ("Your review
+  in KiCad").
+
 ## Status
 
 | Step | State |
@@ -725,7 +769,7 @@ tokens, reviewers ~230-300k, fixers ~120-240k, re-reviewers ~170-190k).
 | 5. Routing | **done** (2026-12-01, **checkpoint C3b**): method ("Step 5 method"), 5a classes ("Step 5a results"); In2 + In3, F.Cu and B.Cu (two waves of three) drafted, reviewed, fixed, re-reviewed ("Step 5 batch 1 / 2 / 3 results"); shared build: 257 tracks, readback 0, trackcheck In2 11 / In3 13 / F.Cu 36 / B.Cu 96 joined, the rest pour groups, 0 extra joins, 0 loose besides 3 dead ends in pour areas; review pages `out/compare_B/index.html` (C3a) and `out/compare_B_c3b/index.html` (C3b) |
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
 | 7. Silkscreen and mask | **done** (2026-12-01, **checkpoint C5**): method ("Step 7 method", the user's 1a-3a, **4b designators added**, 5a-7a), 7a registration / surveys / classes / step-8 research ("Step 7a results"), 7b three drafters, 7c reviews (mask 21 + 25 ok, silk 87 ok / 5 doubtful), fixer f7s, re-review rr7u ("Step 7b / 7c results"); the user's review comments 1-19 on the copper fixed (fu1-fu4, re-reviews rru / rr7u ok)
-| 8. DRC to zero, the user's review | -- |
+| 8. DRC to zero, the user's review | **in progress**: method chosen ("Step 8 method", the user's 1a-10a; 5: nothing to do) |
 | 9. Gerbers and drill files | -- |
 
 ## Compaction checkpoints (board B; the user's rule from the top README)
@@ -749,9 +793,7 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C5): board B steps 1-7 done** (step 7: "Step 7 method", "Step 7a results", "Step 7b /
-7c results"; the user's review comments 1-19 fixed). Shared build `out/B` current; review pages `out/review_B/index.html`
-(comments kept per page) and `out/compare_B_c5/index.html` (C4b -> C5). Next: **step 8 (DRC to zero, the user's review):
-discuss its method with the user first**, with the research `B/reviews/step8_research_q8cb.md` / `_q8lb.md` (3.94 = 0.1 mm
-clears every outer item; 4 inner pads; necks; U3's fingers; U4.7's pour) and the step-7 items ("Step 7b / 7c results", "For
-step 8"); then C6. Step 9: the two left arcs re-read (the user's 4a), the fab notes (board-end strip, fab marks).
+**Resume here (2026-12-01, step 8 started): board B steps 1-7 done (C5); step 8's method chosen** ("Step 8 method",
+the user's 1a-10a). Next: 8a rules / exceptions (orchestrator) beside drafters `la8b` (inner via pads) and `m3b` (3D
+models); reviews, fixes, DRC 0 / 0; the user's review; C6. Step 9: the two left arcs re-read (the user's 4a), the fab
+notes (board-end strip, fab marks, necks, one-spoke lands, U4's label at the edge).
