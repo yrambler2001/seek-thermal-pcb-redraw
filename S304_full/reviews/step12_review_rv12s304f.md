@@ -71,3 +71,22 @@ Frame: `p3_bcu.png`, `fingers_fcu.png`, `die_fcu_all.png`. Left edge: `f1_left_e
   *@Unmasked. H2 / TH1 / TH2 at the F ring centres; H1 at the hole centre, H3 at the two-face mean. H2's component-side
   ring now (+0.20, +0.22) from the F ring. Check `chk2_holes_canvasB.png`. Outline unchanged (to the user at S1a).
   Build: readback 0, DRC 0 / 0.
+
+## The user's S1a answer 1a applied (drafter r12s304f, 2026-12-02; 23 + 38 tool calls)
+The user: one clean rounded rectangle, each side at its outermost intact (routed) level, tab remnants left out, one
+radius fitted to the visible corners. A first redraw counted the top's tab remnant as intact (the orchestrator's brief
+said "tabs shorter than ~60 mil": wrong, these boards' tabs are ~150-270 mil wide; corrected: a tab is judged by its
+breakaway signs). Final: **outline 733.56 x 649.18 mil** (18.632 x 16.489 mm), **one R 78.0**.
+- Top at the routed sections beside the tab (x 65-261, 491-651); the tab remnant x ~270-485 (mid-side, 3-4.3 out, a
+  notch at its end on both faces) left out. The component side reads both sections the same (mean 0.00); the sensor
+  side reads the whole top edge 3.1-4.2 further in (a bevel on that edge only; the other sides agree within ~1).
+- Right (y ~463-575, 733.56) and bottom (x ~505-663, 649.18): straight, smooth, no notch / torn texture: the outer
+  intact level. Left (y ~96-243) at 0; the bump at y ~255-300 is the tab remnant; the lower third (y 400-598) 4-7 in
+  (filing).
+- R 78.0 fitted to the two unfiled corners (TL component side, BR sensor side; alone ~74.4 / ~81.5). Deviation at the
+  diagonal (visible minus arc): TL -0.9 / -0.4 (F), +1.8 / +1.5 (B); TR (filed) -6.0 (F mask edge, an upper bound),
+  -0.7 / -0.9 (B, epoxy); **BL (filed) -3.0 / -7.2 (F), -4.5 / -4.6 (B): the arc 3-5 outside the filed corner**; BR -1.1
+  / -2.1 (F).
+- Origin px (214.397, 266.711); holes H1 (488.83, 97.43), H2 (309.70, 148.76), TH1 (123.24, 240.22), TH2 (83.97,
+  554.41), H3 (564.62, 544.48). Build: readback 0, DRC 0 / 0. Crops `corner_check_new.png`, `side_check_new.png`,
+  `side_right_strips.png`, `side_left_strips.png`, `right_edge_zoom.png` (`work\S304_full\views\r12s304f\`).

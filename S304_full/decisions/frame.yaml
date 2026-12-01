@@ -5,7 +5,7 @@
 units: mil
 px_per_mm: 321.69
 rotation_deg: 0.0
-origin_px: [225.20, 264.75]
+origin_px: [214.397, 266.711]
 note: >-
   Step 1 (agent r12s304f, 2026-12-01). SCALE ALONG Y (P3's axis; px_per_mm is the y scale) from designed pitches, all of
   which run along the canvas y axis on this board: P3 (Hirose DF40-class board-to-board connector on the component side,
@@ -30,8 +30,10 @@ note: >-
   right - left -0.045 (B.Cu) / +0.026 deg (B.Mask), its right row's free land ends +0.08 / +0.10 deg, the top edge's two
   straight parts +0.04 deg: all within +-0.1 deg and below the board edge's own irregularity (steps of 15-50 px, see
   outline.yaml), mean +0.04: drawn 0 (the canvas axes = the board axes). ORIGIN (step 2, same agent): the outline's
-  bounding-box top-left = px (225.20, 264.75) (left edge x 225.2, top edge y 264.75: outline.yaml); provisional step-1
-  origin was P3's land L2 of the left row, px (5079.55, 2169.99) (frame_points.yaml).
+  bounding-box top-left. Redrawn 2026-12-02 to the user's S1a answer (each side at its outermost intact level; the top
+  at its routed sections, the tab remnant left out): px (214.397, 266.711) = the first draft's origin px (225.20, 264.75)
+  + (-1.32, +0.24) mil (x 8.18417, y 8.17093 px/mil); every coordinate of the 2026-12-01 draft + (1.32, -0.24). Provisional step-1 origin: P3's land L2 of the left row, px
+  (5079.55, 2169.99) (frame_points.yaml).
 # The canvas's x / y stretch as a linear registration field (orchestrator's rule for the sensor boards, 2026-12-01):
 # centre [0, 0] = the origin (the origin px does not move), scale 1000; dx = 1.62 * x / 1000 (x stretched by +0.162 %),
 # dy = 0. Every photo layer of inputs.yaml borrows it (`registration: canvas`).
