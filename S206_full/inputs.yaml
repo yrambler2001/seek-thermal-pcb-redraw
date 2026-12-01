@@ -7,20 +7,22 @@
 # Only the two outer copper layers have photos: no inner-layer photos (SENSORS.md: the inner layers are drawn later as
 # "supposed" copper from the user's numbers and the X-ray).
 # Every photo layer borrows the frame's linear registration field `canvas` (frame.yaml `layers: canvas`: the canvas
-# reads x 0.33 % larger than y; orchestrator's rule for the five sensor boards, 2026-12-01).
+# reads x 0.33 % larger than y; orchestrator's rule for the five sensor boards, 2026-12-01); the component side's
+# ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts, B.Numbers) borrow `canvas_B` = canvas + the faces' artwork offset
+# (+0.805, +0.407) mil (2026-12-02); the edge layers (*@Unmasked) and the X-rays stay on `canvas`.
 layers:
   # sensor side: no sanded photo exists; the copper shows through the thin green mask (and bare where gold)
   F.Cu:    {file: "../../aligned_sensors/S206_full/top/S206_full_3_Top_No_Shutter_top.jpg", copper: "light (seen through the mask; the bare gold areas saturate)", registration: canvas}
   F.Mask:  {file: "../../aligned_sensors/S206_full/top/S206_full_3_Top_No_Shutter_top.jpg", copper: mask + silk photo (shutter removed), registration: canvas}
   F.Mask@Shutter: {file: "../../aligned_sensors/S206_full/top/S206_full_2_Top_top.jpg", copper: mask + silk photo (the coil shutter on), registration: canvas}
   # component side: sanded (mask ground off: the outer copper), without parts, with parts
-  B.Cu:    {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas}
-  B.Mask:  {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas}
-  B.Mask@Parts: {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas}
+  B.Cu:    {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_5_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas_B}
+  B.Mask:  {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_4_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo (parts removed), registration: canvas_B}
+  B.Mask@Parts: {file: "../../aligned_sensors/S206_full/bottom_flipped/S206_full_1_Bottom_bottom_flipped.jpg", copper: mask + silk photo (parts on), registration: canvas_B}
   # the user's numbers photo (IMG_9523: a phone photo of the sanded component side seen from below, green numbered
   # dots on vias) warped onto the canvas by tools/sensor_inputs.py (registration.yaml; homography, lens distortion
   # left: ~26 um mean, up to ~80 um at the board's ends -- for reading which via a number sits on, not for positions)
-  B.Numbers: {file: "../work/S206_full/inputs/B.Numbers.jpg", copper: "light (phone photo, numbers in green dots)", registration: canvas}
+  B.Numbers: {file: "../work/S206_full/inputs/B.Numbers.jpg", copper: "light (phone photo, numbers in green dots)", registration: canvas_B}
   # the X-rays (the user's S206_full/X/, converted to 8-bit by sensor_inputs.py convert), warped onto the canvas
   # (registration.yaml): every layer at once; drilled holes black, via barrels light spots, copper dark grey.
   # XRay = 8dbe161e... (seen from the component side; the sharper of the two); XRay@2 = 499deeb4... (from the sensor

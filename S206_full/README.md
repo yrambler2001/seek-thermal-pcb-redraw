@@ -52,6 +52,14 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\
   the pour, no ring of their own (pad = the component side's gold annulus = its mask opening), no user number. TH1
   (117.92, 239.36) / TH2 (78.73, 553.76) hole 40.7 / pad 60.5 in closed clearances (d ~78 on B.Cu): the shutter coil's terminal pins (its leads end on the frame's posts over
   them); the user's numbers 11 / 10.
+- **The faces' artwork offset** (2026-12-02, the orchestrator's rule after review rv12s206f): the component side's
+  rings sit (+0.805, +0.407) mil from the sensor side's while the drills coincide: the mean B - F ring centre over 13
+  vias + TH1 / TH2 (15 pairs, sd 0.22 / 0.18; rv12s206f (+0.75, +0.46); a linear term not needed). frame.yaml
+  `canvas_B` = canvas + that constant, borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers; the edge layers and the
+  X-rays stay on `canvas`. The design stays in the F artwork frame (holes at the F ring centres). Check: B - F ring
+  centres in board units now (+0.002, -0.000); the drawn TH1 / TH2 pads sit on the rings on F.Cu, B.Cu and B.Mask
+  (check_canvas_B_rings.jpg). Rebuild: readback 0, DRC 0 / 0. The review's other verdicts: frame, outline, holes and
+  both X-rays ok; 321.22 stays (the user: P3's 4 corner lands may be GND tabs, the inner 24 the contacts).
 - Check with the field (view.py, both faces): the outline on the board's edge at all four corners
   (check_field_corners.jpg: B.Mask@Unmasked / F.Mask@ShutterUnmasked), drills on the hole edges and pads on the rings /
   annuli (check_field_holes.jpg: B.Cu / F.Cu); measure.py circle: H1 F.Cu (483.54, 97.96) d 91.0, H3 F / B (560.23,

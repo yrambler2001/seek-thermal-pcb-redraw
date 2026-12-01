@@ -88,3 +88,12 @@ Finding 1: `f_numbers_TL_B.Numbers.png`, `f_numbers_TL_B.Cu.png`, `numTL_tiles.p
 - 2: the drafter's 321.22 stays: it fits the inner 24 lands, the reviewer all 28; the user's note (the 4 corner lands
   may be GND mechanical tabs) makes the inner 24 the contacts.
 - 3, 5, 6, 7: kept as drawn. 4: the faces' artwork-offset rule (`canvas_B`, SENSORS.md), to the drafter.
+
+## Fix (drafter r12s206f, 2026-12-02; 7 tool calls)
+Finding 4: `canvas_B` = `canvas` + (+0.805, +0.407) mil (15 pairs: 13 vias with clean ring fits on both faces + TH1
+(+0.84, +0.51) / TH2 (+0.97, +0.41); sd 0.22 / 0.18, median (+0.82, +0.37); a linear term only lowers the scatter to
+0.16 / 0.17, so a constant). frame.yaml `canvas_B`: centre [0, 0], scale [1000, 1000], dx [0.805, 3.3, 0, 0, 0, 0],
+dy [0.407, 0, 0, 0, 0, 0]. B.Cu, B.Mask, B.Mask@Parts, B.Numbers borrow it; the *@Unmasked layers, both X-rays and
+the sensor-side photos stay on `canvas`. Drawing unchanged. Check: B minus F ring centres now (+0.002, -0.000), largest
+pair 0.47; `check_canvas_B_rings.jpg`; the drilled holes on the component-side photos read ~(-0.8, -0.4) from the
+drawn drills, as expected. Build: readback 0, DRC 0 / 0.
