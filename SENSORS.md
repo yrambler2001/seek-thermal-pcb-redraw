@@ -139,7 +139,7 @@ recommendations stand (1a, 3a).
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method page out (`out/review_sensors/g1_choices.html`), waiting for the user |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **wave 1 (steps 1-2) drafting**: r12s206f, r12s206h, r12s304f, r12s304h, r12s27 (one per board); `tools/sensor_inputs.py` and `footprint_dirs` ready |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
@@ -170,6 +170,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-01): the sensor boards started.** The user's method choices recorded (above). **G1's method page** is out
-(`out/review_sensors/g1_choices.html`: the stops, the pairs A / D and B / C, how G1 runs); next, on the user's
-answers: G1 wave 1 (steps 1-2, one drafter per board).
+**Resume here (2026-12-01): G1 wave 1 running** (steps 1-2, five drafters, private builds `--work r12s...`). Next: save each report to `<board>/reviews/step12_draft_<id>.md`, then one reviewer per board (brief `S_rv12_common.md` in the session scratchpad), fixers, stop S1a.
