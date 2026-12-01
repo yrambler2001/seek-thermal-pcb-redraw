@@ -360,6 +360,9 @@ offset** (gaps: raw - offset):
   where the photo shows that step on a trace, the part near U3 is `w: 3.94` (0.1 mm, a neck-down at the fine-pitch
   lands) and the rest thin; where no step is visible, thin all along (say which in the note). A short trace that stays
   near U3 all its length and reads like the neck-down (raw ~3.2-4.1) is `w: 3.94` all along (orchestrator, after fw).
+  **The same on B.Cu at U2's balls** (orchestrator, after be: H3 -> J1.4 and H2 -> J1.1 read 3.2-3.7 raw from the ball
+  to the first bend, ~4.1-4.3 beyond): an escape trace whose part next to U2 reads like that is `w: 3.94` there, thin
+  beyond the step; check each escape near and far.
 - **Dogbone necks and very short links (outer)**: the class from the narrowest design reading (the whole neck / link is
   flare): <= ~7.2 thin (B.Cu's 29 thin dogbones 5.3-7.1 design), ~7.3-8.5 mid (the F.Cu links above), >= ~8.6 wide
   (B.Cu's wide dogbones 8.4-9.9 and E5-VCE009 / F10-VCW021 10-11.5: wide); at a band edge decide by the neighbours of
