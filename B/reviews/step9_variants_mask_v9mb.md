@@ -75,3 +75,13 @@ Crops `work/B/views/v9mb/`: `web_j7_h2_faithful.png` / `_variant.png`, `web_h12_
 - Crops `work/B/views/v9mb/`: `j6_bar_photo.png` | `j6_bar_variant.png`, `u4_mark_photo.png` | `u4_mark_variant.png`. The
   part files come from the helper `v9mb/gen.py` (scratchpad), which writes the silk entries too (kept on the 13a
   re-measure).
+
+## Follow-up 2: 13a re-measured with the final part files (2 tool calls)
+
+No change, no new entry, part files not regenerated. Builds with every part file (main, mask, zones, tracks; `--drc`):
+JLCPCB `v9mbj` readback 0, no PROBLEM, **DRC 0 / 0**, 6 excluded; PCBWay `v9mbp` the same, 5 excluded. 13a: the 24 shrunk
+openings unchanged (0.0005-0.0091 above 3.5433); 21 other openings moved closer with the eased pours / nudges, all above
+the limit (largest moves U5.7 13.49 -> 3.62, R1.2 5.82 -> 4.22, R25.1 7.77 -> 4.97, C6.1 / C8.1 / C9.1 / C10.1 / C21.1 /
+R24.2 / R28.2 5.29 -> 4.92, J2.1 7.20 -> 6.42); closest unshrunk U2.J7 3.5546, U2.C5 3.5561. 12a: webs 4.0035 / 4.0049 as
+before (next H2.1 | J8.1 4.218); only the 31 window wedges thin. (`maskcheck.py` not run: the drafter's own measurement
+on the readback.)
