@@ -832,6 +832,37 @@ models `m3b`; independent reviews on the frozen builds `r8x` / `r8y`: `r8l` (pad
   and In3 VCW007 (smaller pads); U3's fingers; View -> 3D Viewer (the models: your sensor U3 and the shutter on TH1 /
   TH2, J2, L3).
 
+### Step 9 method (fab outputs; the user's choices 2026-12-01, all as recommended)
+
+Choices page `out/review_B/step9_choices.html` (crops `work/B/views/s9/`); the user said "continue" on the step-8
+review (no comments) and answered the U3 model question "b (later)" (section "Step 8b / 8c results").
+
+- **1a, as C, reusing C's answers**: in parallel the probe `p9b` (B's build against JLCPCB / PCBWay's limits as read for C
+  2026-11-30; the probe variant files `B/decisions/variants/jlcpcb.yaml` / `pcbway.yaml`; DRC items by kind) and the
+  outline reader `ol9b` (the two left arcs re-read with one edge rule: the user's 4a; changed only if F.Cu and B.Cu
+  agree; a change goes to the user with crops). Kinds C decided get C's answer without asking again (C's 14: nudge
+  gaps to 4; widen pour necks to 4 by easing the pinching neighbour; widen dead-end fingers; accept tapers / edge
+  pull-backs; trim rings at the fab's edge distance; grow inner cut-outs round plated holes; PCBWay's medium via class;
+  grow too-small inner pads; mask stubs to 4; JLCPCB land openings >= 0.09 mm from other-net copper; four finishes);
+  only new kinds go to the user with crops. Then three variant drafters in parallel (tracks / pours / mask, own part
+  files `<fab>.<kind>.yaml`, private builds), `fab.py`, `gerbcheck.py`, the user on the three review pages; checkpoint
+  C7. No reviewer agents (as C).
+- **2a, three sets x four finishes** (as C): faithful (with its spec sheet) + JLCPCB + PCBWay at 4 / 4 mil, each in ENIG /
+  leaded HASL / lead-free HASL / OSP: 12 zips (Gerber X2 + job file, Excellon PTH / NPTH + drill map, IPC-D-356,
+  position file + BOM (JLCPCB's CPL / BOM columns in its set), drawing PDF, STEP).
+- **3a, as C**: FR-4, 6 layers, **1.6 mm** (confirmed), C's nominal symmetric stack-up (prepreg 0.2 / core 0.4 / prepreg
+  0.26 / core 0.4 / prepreg 0.2 mm; outer 1 oz finished, inner 0.5 oz; no impedance control), **green** mask, **white**
+  silk, **ENIG** (`board.yaml` stackup / silk_color / finish).
+- **4a, position file / BOM**: 55 placements; left out H1-H13, TH1 / TH2 (the shutter by hand), J1, J3-J9 (bare / wire
+  lands), TP1-TP4 / TP7-TP9, FID1-FID6, U3 (the bare die, wire bonded) and the board-only MW1; **C18 placed** (unlike C).
+- **5a, all seven step-7 / step-8 notes** in the spec sheets plus C's general notes: the bare strip at the board ends;
+  the fab marks (F.Fab, not printed); the thin features (faithful set; widened in the fab sets); the 46 one-spoke
+  reliefs and 6 closed pockets; H6-H13 0.34-0.41 mm from the edge; U4's silk label at the edge; U3's fingers
+  wire-bond lands, no paste (test / programming lands and fiducials no paste either).
+- **Settled**: U3's model (the user's b, later: the STEP files use the current model; re-exported when the user's B
+  variant arrives); fab origin at the outline's bounding-box bottom-left (0, 472.39); "PN 297, Rev 2" in the drawing's
+  title block; never the photo layers; silk clipped at the mask openings; drill files in mm, plated / unplated separate.
+
 ## Status
 
 | Step | State |
@@ -844,7 +875,7 @@ models `m3b`; independent reviews on the frozen builds `r8x` / `r8y`: `r8l` (pad
 | 6. Zones | **done** (2026-12-01, **checkpoint C4b**): method ("Step 6 method"), rules ("Step 6a results"); teardrops, In1 / In4 planes, F.Cu and B.Cu pours drafted, reviewed, fixed, re-reviewed; the user's C4a answers (incl. the per-track same-net gap `pour_gap`); B.Cu via relief gap 10.24 ("Step 6 results"); every group joined on every layer, 0 unconnected, DRC 117 (111 original clearances + 6 known warnings); review pages `out/compare_B_c4a/index.html`, `out/compare_B_c4b/index.html` |
 | 7. Silkscreen and mask | **done** (2026-12-01, **checkpoint C5**): method ("Step 7 method", the user's 1a-3a, **4b designators added**, 5a-7a), 7a registration / surveys / classes / step-8 research ("Step 7a results"), 7b three drafters, 7c reviews (mask 21 + 25 ok, silk 87 ok / 5 doubtful), fixer f7s, re-review rr7u ("Step 7b / 7c results"); the user's review comments 1-19 on the copper fixed (fu1-fu4, re-reviews rru / rr7u ok)
 | 8. DRC to zero, the user's review | **DRC at zero (2026-12-01, checkpoint C6)**: method ("Step 8 method", the user's 1a-10a), 8a rules / exceptions / exclusions ("Step 8a results"), 8b drafters la8b (inner via pads) / m3b (3D models), 8c reviews r8l (18 ok) / r8m (18 ok, 1 doubtful: U3's model, a question for the user) ("Step 8b / 8c results"); **the user's review open** ("Your review in KiCad")
-| 9. Gerbers and drill files | -- |
+| 9. Gerbers and drill files | **started** (2026-12-01): method ("Step 9 method", the user's 1a-5a); stack-up / colours / finish in board.yaml; probe p9b + outline reader ol9b |
 
 ## Compaction checkpoints (board B; the user's rule from the top README)
 
