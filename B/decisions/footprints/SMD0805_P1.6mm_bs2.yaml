@@ -1,5 +1,6 @@
 name: SMD0805_P1.6mm_bs2
 type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_TDK_MLZ2012_h1.25mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Inductor_SMD), TDK's MLZ2012 outline", note: "STEP 8 m3b (2026-12-01): L8 TDK MLZ2012M2R2HT000 (2.2 uH): 2.00 x 1.25 x 1.25 mm +-0.20 (datasheets/inductors-beads MLZ2012 catalog p.1: the 2.2 uH part is 1.25 thick; p.11 shape and dimensions). KiCad 10 ships the part's own outline L_TDK_MLZ2012_h1.25mm (2.02 x 1.25 x 1.25 mm): exact (C's choice for the same MPN). Terminals at both ends along x as the lands (63.0 apart = 1.6 mm), centred: no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 2.020 x 1.250 x 1.250 mm centred (0.00 mil), seated on the bottom face, terminals on both lands."}
 mask: 2.85   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): L8 2.85
 description: "0805 inductor land as on board B (L8 TDK MLZ2012M2R2HT000), pitch 1.6 mm, lands 44.75 x 52.97"
 note: >-
