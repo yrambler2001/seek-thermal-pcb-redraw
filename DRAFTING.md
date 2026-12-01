@@ -442,6 +442,13 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   the other one (by the zone-to-zone clearance), so the band comes out off-centre by half its width. Run each zone's
   outline on its own band edge (centreline +- half the band width): where the band is the zone-to-zone rule's width,
   the two outlines are exactly that rule apart and the result does not depend on priority.
+- **Channels along a pour's own-net tracks** (board B's B.Cu, the user's choice C4a-2a): where the photo's pour
+  keeps a gap from a track of its own net (bare channels on both sides), give the track `pour_gap: G` (all segments)
+  or `pour_gap: [G1, G2, null, ...]` (one value or null per segment): draw.py writes one same-net zone-to-track
+  `physical_clearance` rule per segment, which KiCad's fill keeps. Measure G across the channel (design = raw -
+  the layer's offset). A segment that runs into a pad with spokes cuts them within G + w/2 of the segment: leave
+  that segment `null` (its neighbour's round end still closes the channel). Check `trackcheck` afterwards: a track
+  that joined the pour only by touching it needs a join elsewhere (spokes, its via) or no gap.
 - **Necks and bridges** that are not plain traces (a land joined to a via by a broad neck, U1.4-U1.3 on B.Cu):
   small zones of their net outlined to their photo shape.
 - **Visual drafting only:** outlines are traced by you from measurements at points you chose; no scripts that

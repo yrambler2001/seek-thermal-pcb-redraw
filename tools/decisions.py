@@ -23,7 +23,10 @@ FIELDS = {
     "fpgraphic": ({"layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
                                       "rot", "note"}),
     "net": ({"net", "pads"}, {"note"}),
-    "track": ({"id", "net", "w", "path"}, {"note"}),
+    # pour_gap: the pours of its own net keep this gap from the track (one same-net physical_clearance rule per
+    # segment, written by draw.py; the original's bare channels along some of its own-net tracks); one value, or a
+    # list with one value (or null) per segment: a segment into a pad with spokes cuts them within gap + w/2
+    "track": ({"id", "net", "w", "path"}, {"note", "pour_gap"}),
     "via": ({"id", "at", "drill", "dia"}, {"net", "span", "note", "tent", "dia_inner", "dia_layers"}),
     "zone": ({"id", "layer", "pts"}, {"net", "priority", "clearance", "min_width", "connect", "thermal_gap",
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",

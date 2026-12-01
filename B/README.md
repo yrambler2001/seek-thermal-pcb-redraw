@@ -536,6 +536,15 @@ All agents Opus; reports in `B/reviews/step6_*` (drafters ~300-480k tokens, revi
   `out/review_B/step6_c4a_choices.html`** (6 questions with crops: F.Cu pockets, B.Cu same-net channels, In1's slots,
   In4's tongues, TH1's In1 bulge, In4's torn edges).
 
+- **The user's C4a answers (2026-12-01, all as recommended):** 1a F.Cu pockets traced as on the photo (the g10 extension,
+  the VCW022 void, TFC026's channel, the wedge W of VW018), the blotch at (515, 207) filled; **2a the B.Cu channels along
+  own-net tracks made by rule**: a track field `pour_gap` (one value or one per segment) -> draw.py writes one same-net
+  zone-to-track `physical_clearance` rule per segment (KiCad's rules cannot name a track: the condition picks the segment by
+  its two ends); tested on TBA024 (`pour_gap: [7.0, 7.0, 7.0, null]`: EXTRA 1237 -> 39 mil^2, the group still joined by
+  C16.1's spokes; a segment into a pad with spokes cuts them, so that one is null; DRC unchanged; DRAFTING.md "pour_gap");
+  3a In1's slots K1 / K2 kept (ZP1K1 / ZP1K2 active); 4a In4's tongues kept; 5a TH1's In1 round rule kept; 6a In4's torn
+  edges filled, **except the bottom-left of H2's circle on In4: bare as on the photo** (the user's note).
+
 ## Status
 
 | Step | State |
@@ -571,15 +580,12 @@ Also on demand when a session gets long, only right after a committed sub-step.
 
 ## Next steps
 
-**Resume here (2026-12-01, checkpoint C4a): board B step 6, teardrops + In1 / In4 planes + F.Cu pours done, B.Cu pours
-drafted** (sections "Step 6 method", "Step 6a results", "Step 6 results so far"; drafter / reviewer reports
-`B/reviews/step6*`; briefs as before in the orchestrator's scratch folder). Shared build `out/B` current (readback 0, every
-group joined on every layer, 0 unconnected; DRC 111 original clearances + 5 known warnings). Review page
-`out/compare_B_c4a/index.html` (C3b -> C4a; prev tree `out/prev_f5972dd`), **the user's choices
-`out/review_B/step6_c4a_choices.html`** (6 questions: F.Cu pockets, B.Cu same-net channels, In1's slots, In4's tongues,
-TH1's In1 bulge, In4's torn edges), served at http://localhost:8765/pcb_faithful/out/... Next: **apply the user's C4a
-answers** (choice 2a needs a tool change: a per-track same-net gap `pour_gap` -> one physical_clearance rule per marked
-track; choice 1a: trace the F.Cu pockets; 3a: uncomment In1's ZP1K1 / ZP1K2), then **the B.Cu reviews** (three x boxes on
-a frozen build: the B.Cu drafters' "look first" lists, which GND tracks carry a channel), fixers, re-review, **C4b** (step 6
-done). For step 8: the original's tight spots, the starved one-spoke reliefs, the dangling N8 stubs / isolated tongues
-(exclusions); step 9: the two left arcs re-read (the user's 4a).
+**Resume here (2026-12-01, after checkpoint C4a): board B step 6, the user's C4a answers applied in part, B.Cu reviews
+running** (sections "Step 6 method", "Step 6a results", "Step 6 results so far" incl. the C4a answers; reports
+`B/reviews/step6*`; briefs in the orchestrator's scratch folder: `B_fc4.md`, `B_rb_common.md`, `B_rb_boxes.md`). Done: the
+`pour_gap` tool (tested on TBA024), In1's slots (3a). Running: fixer fc4 (1a F.Cu pockets, 6a H2's In4 corner; build `--work
+fc4`), four B.Cu reviewers rbw / rbc / rbe1 / rbe2 (x 0-470 / 470-900 / 900-1080 / 1080-1384, frozen build `--work rbx`;
+they also mark the tracks for `pour_gap`). Next: B.Cu fixers (~5 findings each, incl. the pour_gap marks), one re-review of
+all fixes (fc4 too), shared build, **checkpoint C4b** (step 6 done, review page C4a -> C4b). For step 8: the original's
+tight spots, the starved one-spoke reliefs, the dangling N8 stubs / isolated tongues (exclusions); step 9: the two left arcs
+re-read (the user's 4a).

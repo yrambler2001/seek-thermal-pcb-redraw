@@ -236,6 +236,13 @@ def main():
         for i in range(len(pts) - 1):
             plan["tracks"].append({"id": f"{t['id']}/{i + 1}", "layer": t["layer"], "net": t["net"],
                                    "w": mm(t["w"]), "a": P(pts[i]), "b": P(pts[i + 1])})
+            pg = t.get("pour_gap")  # the pours of its own net keep this gap (gap_rules): one value, or one per segment
+            if isinstance(pg, list):
+                if len(pg) != len(pts) - 1:
+                    print(f"PROBLEM: track {t['id']}: pour_gap has {len(pg)} values for {len(pts) - 1} segments")
+                pg = pg[i] if i < len(pg) else None
+            if pg is not None:
+                plan["tracks"][-1]["pour_gap"] = mm(pg)
     for v in D.vias:
         span = v.get("span", ["F.Cu", "B.Cu"])
         typ = "through" if span == ["F.Cu", "B.Cu"] else ("blind" if "F.Cu" in span or "B.Cu" in span else "buried")
@@ -316,7 +323,7 @@ def main():
             shutil.copyfile(md["src"], out / "3dmodels" / Path(md["src"]).name)
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
-    write_rules(out / f"{a.board}.kicad_dru", D.rules, mm)
+    write_rules(out / f"{a.board}.kicad_dru", D.rules + gap_rules(plan), mm)
     excl = [{"id": e["id"], "check": e["check"], "item": str(e["item"]), "zone": e.get("zone"),
              "comment": f'{e["id"]}: {e.get("note", "")}'} for e in D.exclusions]
 
@@ -769,6 +776,30 @@ def write_exclusions(pro_path, pcb, excl, work):
     proj = json.loads(pro_path.read_text(encoding="utf-8"))
     proj["board"]["design_settings"]["drc_exclusions"] = keys
     pro_path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
+
+
+def gap_rules(plan):
+    """Tracks with `pour_gap`: one same-net zone-to-track physical_clearance rule per segment (KiCad's fill keeps a
+    same-net physical_clearance; the original keeps its pours off some of its own-net tracks). KiCad's rules cannot
+    name a track, so the condition picks the segment by its two ends (either order, 0.001 mm). Values in mm: the
+    rule's min is passed through write_rules' mm() as board units, so it is converted back here (via 'mm' strings)."""
+    out = []
+    for t in plan["tracks"]:
+        g = t.get("pour_gap")
+        if g is None:
+            continue
+        e = 0.001
+
+        def at(p, q):
+            return (f"B.Start_X > {p[0] - e:.4f}mm && B.Start_X < {p[0] + e:.4f}mm && "
+                    f"B.Start_Y > {p[1] - e:.4f}mm && B.Start_Y < {p[1] + e:.4f}mm && "
+                    f"B.End_X > {q[0] - e:.4f}mm && B.End_X < {q[0] + e:.4f}mm && "
+                    f"B.End_Y > {q[1] - e:.4f}mm && B.End_Y < {q[1] + e:.4f}mm")
+        out.append({"id": f"pour_gap {t['id']}", "constraint": "physical_clearance", "min": f"{g:.6f}mm",
+                    "layer": t["layer"],
+                    "condition": (f"A.Type == 'Zone' && B.Type == 'Track' && A.NetName == B.NetName && "
+                                  f"(({at(t['a'], t['b'])}) || ({at(t['b'], t['a'])}))")})
+    return out
 
 
 def write_rules(path, rules, mm):
