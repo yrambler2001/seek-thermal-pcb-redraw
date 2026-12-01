@@ -1,5 +1,6 @@
 name: SMD0603_P63.4_bn
 type: smd
+teardrops: {length_ratio: 1.0, width_ratio: 1.0, max_length: 8, max_width: 22, curved: true, prefer_zone: false, note: "step 6 teardrops (drafter tdb, 2026-12-01): L1 / L4's lands (29 x 33) with their 9.84 tracks flare widely: photo (L1.1, L1.2, L4.1 x 2) ~19 / 15.9 / 14.4 / 13.2 / 12.5 at s 0.5 / 1 / 2 / 3 / 4 (L1.2 17.2 / 14.3 / 12.9 / 12.3); the rect class cannot draw them (track wider than its 12 cap x 0.9: none, rms 2.2-4.9). Drawn (22 wide, 8 long, curved) 17.1 / 15.4 / 13.2 / 12.0 / 11.3, rms 0.69 / 0.82 / 1.07 (L1.1 2.53: a scratch at s 0.5 reads 8.7). Tried 5-9 x 20-26: (8, 22) best on 4 ends"}
 description: "0603 two-terminal land (ferrite bead L1 of board B), pitch 63.4, lands 33.05 x 29.0"
 note: >-
   Board B, drafter p3bn (step 3, 2026-11-30). C's candidate SMD0603_P63_BE (lands 34.8 x 30.9, pitch 63) does NOT fit
