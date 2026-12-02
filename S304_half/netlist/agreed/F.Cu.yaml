@@ -1,0 +1,37 @@
+# AGREED reading of S304_half (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_half/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/F.Cu.yaml.
+# S304_half F.Cu (sensor side) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# How: visual reading of view.py crops of the F.Cu photo (3_Top_No_Shutter, mask on, --work v4), plain and with a
+#   green-minus-blue copy of the same crop (work/S304_half/views/n1s304h/enh.py: copper under the blue mask shows light,
+#   bare laminate under the mask dark; an image for the eye, no thresholding); measure.py level / single-line profiles
+#   (prof.py, ivl.py, ring.py: point samples along lines and on a ring just outside each via, batched) at chosen points;
+#   XRay only where the die hides the copper.
+# Colour key used: cream / white = bare copper in a mask opening; teal = copper under mask; dark blue = laminate under
+#   mask; olive / brown = bare laminate in a mask opening (the big round opening under the lens holder, the die cavity).
+#   Via pours: 3-4 dark slots round a via = thermal spokes (joined); a full dark ring = clearance (not joined).
+# Overall doubts: the copper under the glued die (the die-attach pad) is read from the X-ray and from the stubs that
+#   enter the cavity; H1's F side is burnt/torn.
+- {group: F1, members: [V001, V002, V003, V005, V012, V052, V068, V067, V023, V033, V046, V057, H1.1], note: "the outer pour, one piece round the board: top-left cream (H1) -> left teal pour (A: straight mask edge at y~160 on continuous copper) -> bottom-left teal -> cream bottom strip (straight mask edge at x=130) -> right cream strip (x 692-707 continuous y 157-583) -> top-right teal block (cream/teal mask edge at y~157) -> top cream strip (y=25 copper 100-550; mask edge at x~553). Thermal spokes: V001 / V002 (3 spokes, cream), V003 / V005 (4, teal), V012 / V052 / V068 / V067 (cream), V023 / V033 / V046 / V057 (teal, left pour). Plainly the ground pour.", doubt: "H1.1: the F ring is burnt/torn out to r~36; no clean clearance ring or spokes can be seen (ring.py teal values copper-like all round at r 32-42), read as joined like on B.Cu"}
+- {group: F2, members: [V010, U5.21], note: "trace from V010 down along x~257 to the land"}
+- {group: F3, members: [V015, U5.19], note: "trace from V015 down-right to the land"}
+- {group: F4, members: [V008, U5.17], note: "long trace: V008 (360,151) left along y~151 to x~247, diagonal down to x~230 (an exposed cream stretch at (238,155) beside bare laminate, joins nothing), down x 228-231 to y~220, then diagonal in the bundle to the land; bundle order across (215,262)->(255,222): V018, V013, V014, V008-trace, V015"}
+- {group: F5, members: [V014, U5.16], note: "bundle trace (planar order, see F4)"}
+- {group: F6, members: [V013, U5.15], note: "bundle trace"}
+- {group: F7, members: [V018, U5.14], note: "bundle trace; the left pour's fingers between V013/V018 and V018/V021 end round, not joined"}
+- {group: F8, members: [V019, U5.13], note: "trace to the land"}
+- {group: F9, members: [V021, U5.12], note: "trace to the land"}
+- {group: F10, members: [V026, U5.11], note: "trace to the land"}
+- {group: F11, members: [V034, U5.10], note: "trace leaves V034 up-right to the land"}
+- {group: F12, members: [V035, U5.9], note: "trace to the land"}
+- {group: F13, members: [V037, U5.8], note: "trace to the land (fine profiles at x 226-238 across y 340-365)"}
+- {group: F14, members: [V041, U5.7], note: "lower bundle trace"}
+- {group: F15, members: [V045, U5.6], note: "trace leaves V045 downward then right into the lower bundle"}
+- {group: F16, members: [V048, U5.5], note: "trace up-right from V048"}
+- {group: F17, members: [V049, U5.4], note: "trace up from V049"}
+- {group: F18, members: [V050, U5.2], note: "trace up from V050"}
+- {group: F19, members: [V009, V054, U5.1, U5.18, U5.20], note: "the die-attach pad under the die (from the X-ray): V009's trace runs right and down into the cavity as an exposed stub at (316-325,180-183); V054's trace runs up at x~463 to a stub at (463,422); X-ray profiles from both stubs (x=320 y 155-215, x=463 y 390-450) stay bright into the bright rectangle under the die (~285-480 x 185-420). U5.1, U5.18, U5.20: the only lands whose copper runs on past the land end without a break (gray profiles along each land row: continuous to x~291-294; the other lands end at x~278 with a 1.5-2 mil gap before the thin gold wire) up to the die-attach edge line at x~290.", doubt: "under the die, X-ray only: the bright rectangle could be silver-filled glue or an inner plane rather than F copper; the three land extensions could also be flat-lying double bond wires (they are 2.5-3 mil wide against 1.5-2 for single wires). If they are wires, U5.1 / U5.18 / U5.20 are isolated on F."}
+- {isolated: [U5.3, U5.22, U5.23], note: "no trace leaves these lands to the left (gray profiles at x 261.8 / 263 / 265 along the land column) and their copper ends at x~278 (only a bond wire goes on)"}
+- {isolated: [V004, V007], note: "in the top-right teal pour with a full dark clearance ring each (enhanced crop FTR2e)"}
+- {isolated: [V032, V040, V044, V055, V056], note: "in the left teal pour with a full dark clearance ring each (ring.py teal all dark at r=10; overview)"}
+- {isolated: [TH1.1, TH2.1], note: "coil pins: a dark clearance annulus all round at r~34 (ring.py teal negative in all 16 directions) in the left / bottom-left pour"}
+- {isolated: [V006, V011, V016, V017, V020, V022, V024, V025, V027, V028, V029, V030, V031, V036, V038, V039, V042, V043, V047, V051], note: "the right island: mask-covered bare laminate inside the round mask opening (teal values -22..-30 like laminate under mask in the fan-out area, against -5..+8 on the pours); only the via rings, no traces. V006 sits at the top of the same laminate strip, outside the top-right pour's edge."}
+- {isolated: [V053, V058, V059, V060, V061, V062, V064, V065, V066, V063], note: "the bottom island (laminate under mask, teal -32) and V063 at the bottom of the fan-out laminate area: via rings only, no traces (V054's trace is the only one, see F19)"}

@@ -1,0 +1,41 @@
+# AGREED reading of S304_half (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_half/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/Numbers.yaml.
+# S304_half -- the user's numbers (IMG_9526), read by n1s304h (team 1), step 4b, 2026-12-02.
+# How: B.Numbers (registered, mirrored) tiled with the drawn vias (--overlay B.Cu --labels) to see which dot sits on which
+#   via (every dot sits on a via or on TH1 / TH2; no dot on a land; the "16" dot sits ~12 mil left of V042); digits read
+#   on the ORIGINAL photo: work/S304_half/views/n1s304h/numcrops.py crops IMG_9526 round each object (drawn position ->
+#   B.Numbers canvas -> source px by the inverse of a homography fitted on registration.yaml's 36 point pairs) into
+#   contact sheets NC1-NC4.png in the same folder. Digits are clean print (6 vs 9, 1 vs 7 unambiguous on the crops).
+# 70 dots: all 68 vias carry a number, plus TH1 (14) and TH2 (15). H1 and TP1 carry none.
+- {number: 1, members: [V001, V002, V003, V005, V009, V011, V012, V022, V023, V033, V046, V051, V052, V054, V057, V060, V062, V067, V068], note: "19 vias"}
+- {number: 2, members: [V004, V040, V055], note: ""}
+- {number: 3, members: [V008], note: "one via only"}
+- {number: 4, members: [V015, V044], note: ""}
+- {number: 5, members: [V010, V032], note: ""}
+- {number: 6, members: [V050, V056], note: "6 (loop at the bottom) on both"}
+- {number: 7, members: [V059, V063, V064], note: ""}
+- {number: 8, members: [V017, V065], note: ""}
+- {number: 9, members: [V016, V066], note: "9 (loop at the top) on both; V016's dot sits a little right of the via"}
+- {number: 10, members: [V030, V058], note: ""}
+- {number: 11, members: [V019, V061], note: ""}
+- {number: 12, members: [V024, V053], note: ""}
+- {number: 13, members: [V007, V047], note: ""}
+- {number: 14, members: [V043, TH1.1], note: "TH1's dot on the hole"}
+- {number: 15, members: [V039, TH2.1], note: "TH2's dot on the hole"}
+- {number: 16, members: [V036, V042], note: "V042's dot sits ~12 mil left of the via (as the brief says), no other via under it"}
+- {number: 17, members: [V031, V038], note: ""}
+- {number: 18, members: [V027, V029], note: ""}
+- {number: 19, members: [V020, V025], note: ""}
+- {number: 20, members: [V006, V028], note: ""}
+- {number: 21, members: [V049], note: "one via only (neighbours V048 = 22, V050 = 6)"}
+- {number: 22, members: [V048], note: "one via only"}
+- {number: 23, members: [V045], note: "one via only"}
+- {number: 24, members: [V041], note: "one via only"}
+- {number: 25, members: [V037], note: "one via only"}
+- {number: 26, members: [V035], note: "one via only"}
+- {number: 27, members: [V034], note: "one via only"}
+- {number: 28, members: [V026], note: "one via only"}
+- {number: 29, members: [V021], note: "one via only"}
+- {number: 30, members: [V018], note: "one via only"}
+- {number: 31, members: [V013], note: "one via only; the 32 dot overlaps it from V014's side"}
+- {number: 32, members: [V014], note: "one via only"}
+- {unnumbered: [], note: "every via carries a dot"}
