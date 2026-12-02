@@ -49,9 +49,9 @@ import fa
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
 
 
-def objects(board):
-    """name -> set of copper layers, from the drawn board."""
-    rb = json.loads((fa.ROOT / "work" / board / "readback.json").read_text(encoding="utf-8"))
+def objects(board, work=None):
+    """name -> set of copper layers, from the drawn board (work/<B>/readback.json, or draw.py --work NAME's)."""
+    rb = json.loads((fa.work_dir(board, work) / "readback.json").read_text(encoding="utf-8"))
     obj = defaultdict(set)
     for it in rb["items"]:
         if it["kind"] == "pad":
@@ -281,13 +281,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
     ap.add_argument("dirs", nargs="+")
+    ap.add_argument("--work", help="the drawn objects from the private build of draw.py --work NAME")
     ap.add_argument("--all", action="store_true", help="print every net (default: nets with 2+ pads)")
     ap.add_argument("--layer", help="check only this layer's file (bookkeeping only, no merging)")
     ap.add_argument("--part", help="with --layer: check only the part file LAYER.PART.yaml")
     ap.add_argument("--x", nargs=2, type=float, metavar=("X0", "X1"),
                     help="with --part: that part's area (object centres X0 <= x < X1)")
     a = ap.parse_args()
-    obj = objects(a.board)
+    obj = objects(a.board, a.work)
     out = sys.stdout
     teams = []
     for d in a.dirs:
