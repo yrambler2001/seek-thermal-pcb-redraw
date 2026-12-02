@@ -14,3 +14,4 @@ rules:
   min_track: 2.7             # the thin class 2.76 (0.07 mm)
   clearance: 5.0             # the drafters' DRC: the original's smallest track gap 6.2 (trace - ring), the fan's ends 5.7 from the next bond land; step 8 decides
 netclass_default: {clearance: 5.0, track: 2.76, via_dia: 15.1, via_drill: 6.0}   # G3 widths: thin class, the small via
+via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)

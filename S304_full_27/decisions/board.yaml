@@ -14,3 +14,4 @@ rules:
   min_track: 3.5             # the thin class 3.54 (0.09 mm)
   clearance: 3.8             # the drafters' DRC: trace-trace 3.94 (0.1 mm), the bond lands 3.82 apart (g3_width_survey_ws3.md); step 8 decides
 netclass_default: {clearance: 3.8, track: 3.54, via_dia: 15.8, via_drill: 6.0}   # G3 widths: thin class, the via
+via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
