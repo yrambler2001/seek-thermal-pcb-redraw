@@ -310,12 +310,39 @@ ids V001 ...), S206_half after fx3c; then one via reviewer per board. 4b per boa
 (15 agents, waves of five), the third readers on the differences. 4c: the sense checks for the 206 boards (B + A) and
 the 304 boards (C + A / D), the layer-count trial, the names. Stop S2.
 
+## G2 step 4a results: the vias (2026-12-02)
+
+Drafters vs206f / vs206h / vs304f / vs304h / vs27, reviewers rvv*, fixer fx4a (S304_full_27); reports in each board's
+`reviews/step4a_*.md`; all Opus. `<board>/decisions/vias.yaml`, ids V001 ..., no nets, all **through** (every via a
+hole or ring on both faces and an X-ray barrel; no blind / buried candidate; no via under any die).
+
+| Board | Vias | Types (drill / ring, mil) | Numbered by the user | Review |
+|---|---|---|---|---|
+| S206_full | 60 | S 49 (6.0 / 15.1), L 11 (7.9 / 18.6) | 51 + TH1 / TH2 (the 9 vias solid in the component-side pour unnumbered) | nothing wrong |
+| S206_half | 49 | one (7.9 / 17.4) | 43 + TH1 / TH2 (3 under the potting hidden) | nothing wrong |
+| S304_full | 67 | S 56 (6.9 / 15.5), L 11 (8.6 / 18.5) | 47 + TH1 / TH2 | V067 moved 0.75 |
+| S304_half | 68 | one (6.1 / 15.7) | 68 + TH1 / TH2 | nothing wrong |
+| S304_full_27 | 62 | one (6.0 / 15.8) | 21 + TH1 / TH2 | ring convention fixed (fx4a) |
+
+- **Position = the copper ring's centre** on the sensor side, else the sanded component side's ring (through
+  `canvas_B`), else the drill + the board's ring offset. S304_full_27's sensor side shows only the mask's dimples: every
+  via there = its drill (F dimple and B hole) + the measured ring - drill offset (+0.32, +0.81) (fx4a).
+- **Ring sizes** = the sanded component side's copper ring (the sensor side is read through the mask, whose rim reads
+  1-2 mil larger); S206_half (bare gold pads on the sensor side) the mean of the faces. Drills = the mean of the faces'
+  holes (the sanded holes smear, the masked ones blur). The original's vias are below KiCad's default minimums (8 / 16):
+  step 8's rules.
+- Vias touching or merged with lands on the component side (P3's ends and tabs, J1's contacts, cap pads, C8 / R5):
+  listed in the reports, for the readers.
+- **Open for G3**: the constant `canvas_B` leaves a small tilt on S206_half (~+-0.5 mil in y at the corners, -0.7 near
+  x 165; the reviewer's linear fit) and ~0.8 at S206_full's left edge: a linear `canvas_B` fitted on the via rings is
+  proposed on G3's method page, before B.Cu is routed.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
-| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | **method decided (2026-12-02: 1a, 2a, 3a with notes; "G2 method: the user's answers")**; 4a vias running |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | **method decided (2026-12-02: 1a, 2a, 3a with notes; "G2 method: the user's answers")**; **4a done** (vias, "G2 step 4a results"); 4b readings running |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
@@ -345,4 +372,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02, stop S1b, answered): steps 1-3 done on all five sensor boards** ("G1 wave 1 results", "G1 wave 2 results"; builds `--work s1b` readback 0, DRC 0 but the known). The user answered S1b 1a (P3 = the DF40C-24DP plug, plug-column numbering, as drawn) and 2a (S206_half C11 = 100n, R1 unfitted) and gave a screenshot of a 206 half board without the potting ("Stop S1b: the user's answers"). **Next: (1) fixer fx3c on S206_half** (C11 value; the screenshot compared with the drawing; is X1's can fitted on our unit, from the X-rays), reviewed by the orchestrator's routing, committed; **(2) the G2 method page (step 4, netlist)**: vias and outer readings per board, the user's numbered groups (per photo), nets named from B (206) / C (304) and the connector table (plug column), the layer count (4 or 6) proposed with crops; stop S2.
+**Resume here (2026-12-02, G2 running): steps 1-3 done on all five; G2 method answered ("G2 method: the user's answers"); step 4a done ("G2 step 4a results": 306 vias, reviewed, fixed). Step 4b running: readers n1 / n2 per board (`<board>/netlist/team1|2/` F.Cu, B.Cu, Numbers.yaml) and an X-ray reader x per board (`<board>/netlist/xray/Inner.yaml`, blind to the numbers); briefs in the scratchpad (`S_n_common.md`, `S_x_common.md`, `S_n_make.py`); the drawing for the readers is `--work v4`. Then: `netcheck.py <board> team1 team2 --work v4`, third readers on the differences, 4c (sense checks against B / C joined with A / D at P3 / J3, the X-ray paths vs the numbers, the layer-count trial, the names with each P3 pin's table name beside its B / C name), stop S2.
