@@ -6,7 +6,8 @@ Boards without inner photos (the sensor boards) get their inner layers from the 
 (A/netlist/agreed/Numbers.yaml: vias / plated pads with the same number are joined inside the board). This tool takes
 the drawn copper of every inner layer (In1.Cu ... from the KiCad board as read back: work/<B>/readback.json, or the
 private build of draw.py --work NAME): tracks, filled zones, the vias (one object through all layers: a via joins its
-copper on every inner layer) and the plated pads with copper on the inner layers. Two pieces on the same layer are
+copper on every inner layer) and the plated pads (their inner pads, or their plated barrel where a pad has no inner
+copper, as KiCad joins them). Two pieces on the same layer are
 joined when their shapes touch. Then, per number:
 
   joined        every member of the number is in one piece of drawn inner copper
@@ -73,10 +74,14 @@ def main():
                     r = dia / 2 if L in it.get("flashed", it["layers"]) else it["drill"] / 2
                     names.append(str(it["id"])); geoms.append(Point(it["at"]).buffer(r, 32)); lay.append(L)
         elif k == "pad" and it.get("pad") not in (None, ""):
-            for L, pls in (it.get("polys_by_layer") or {}).items():
-                if L in layers:
-                    for pl in pls:
+            pbl = it.get("polys_by_layer") or {}
+            for L in layers:
+                if L in pbl:
+                    for pl in pbl[L]:
                         names.append(f"{it['ref']}.{it['pad']}"); geoms.append(poly(pl)); lay.append(L)
+                elif it.get("attrib") == "pth" and it.get("drill"):  # a plated hole without an inner pad: its barrel
+                    names.append(f"{it['ref']}.{it['pad']}"); lay.append(L)
+                    geoms.append(Point(it["at"]).buffer(min(it["drill"]) / 2, 32))
         elif k == "track" and it.get("layer") in layers:
             names.append(f"track {it['id']}"); geoms.append(poly(it["poly"])); lay.append(it["layer"])
         elif k == "zone" and it.get("layer") in layers and not it.get("rule_area"):
