@@ -61,3 +61,31 @@ would remain.
    64.19; drill 65.7; keep-out d 90.4 (step 6).
 TH1 (116.84, 240.96), TH2 (77.30, 555.05) (B rings +0.27 / +0.21 and +0.17 / +0.22 from F). Crops `chk3_holes.png`,
 `chk3_corners.png`, `chk3_lefttab.png` (`work\S206_half\views\r12s206h\`). Build: readback 0, DRC 1 (H1's ring).
+
+## Re-check of the fix (rr12b, 2026-12-02; 11 more tool calls): all four ok
+1. **Field: ok.** Flash 0.8 mm rows (6 row / photo readings) 31.41-31.59, median 31.51 (0.8004 mm, +0.04 %; before
+   +0.24 %): B.Mask 31.59 / 31.54 / 31.41, B.Cu 31.51 / 31.52 / 31.51. P3 right column 15.748 (B.Mask), 15.743 (B.Cu)
+   (0.000 / -0.03 %; the left column 15.72, traces spoil those lands). Verticals (1e-3): F.Cu boundary x ~193 -1.70 +-
+   0.22; via column x 164 B -1.30 / F -0.91; pour edge x 662 -0.46; P3 land ends -1.35 (B.Cu) / -0.84 (B.Mask); land
+   centres -0.45 / -1.14. Horizontals +0.70, -0.34, -1.35. All within +-0.1 deg; the worst drift along one line 0.30.
+2. **Outline: ok, a note on top / bottom.** Left upper (y 90-180) F -0.17..+0.11, B@Parts -0.35..-1.2; lower B
+   -0.3..-0.6; the tab remnant (y ~255-390, out to -5.8..-7.8) rightly left out. Right upper F 730.47-730.78, shutter
+   730.27-730.57, B 730.18-730.38; lower (y 465-570) 729.2-730.4 (the drawn edge at the outermost intact level: right).
+   Width F 730.66, B 730.94 (drawn 730.31). Top / bottom, F: top -0.03..-0.29 (x 565-640; +1.8 at x 90-140 = the burnt
+   corner), bottom 646.5-647.0 (x 90-215) / 645.5-646.7 (x 515-640): height ~646.6-646.9; the bottom filing step (x
+   230-500) rightly left out. B: top -1.0..-2.5, bottom 644.4-645.1: height ~646.4, both ends ~1.4 higher than F, while
+   the TH1 / TH2 hole walls agree between the faces within 0.3 (not registration): on B a grey band beyond the mask out
+   to a dark line at ~-5 looks like the side wall. The drawn top / bottom follow F; the outermost level of both faces
+   on every side would give ~648.3 (counting the wall twice): recommended keep F.
+   Corners (median radius from the drawn centres, R 78.5): TR F 78.2, shutter 77.9, B 79.7 (~78.6); BR F 77.8 (free fit
+   r 77.8 on the drawn centre), shutter 78.2, B 76.4 (burnt); BL F 79.1, shutter 80.1, B 77.5 (~78.9); TL 74.8-76.6 / B
+   77.0 (burnt, not design).
+3. **H1: ok.** B.Cu ring (sectors 130-350) outer centre (126.20, 84.27) d 63.97, inner (the wall) d 58.54; B.Mask
+   outer (126.17, 84.14) d 64.4, inner 58.42; X-ray clear opening 59.7.
+4. **H2: ok.** B.Mask via canvas_B (652.56, 566.45) d 64.4; B.Mask@Unmasked (652.41, 566.25) d 64.2; F.Cu (653.34,
+   567.55) d 67.0 (the faces ~1.3 apart here); the drawn position follows B, 0.6 from the faces' mean; drill = the faces'
+   mean.
+Crops `crop2_top_edge_F.png`, `crop2_top_edge_Bp.png` (`work\S206_half\views\rr12b\`).
+
+**Orchestrator:** accepted: the top / bottom keep the sensor side's board edge (the component side's ~1.4 is the side
+wall; the hole walls agree between the faces). S206_half's steps 1-2 are done.
