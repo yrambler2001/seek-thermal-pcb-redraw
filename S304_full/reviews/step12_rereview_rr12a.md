@@ -36,3 +36,24 @@ empty heredoc through bare `python` (did nothing; stopped). No project files, ph
 ## Orchestrator's routing (2026-12-02)
 S304_full_27's `canvas_B`: accepted as is (the constant is right on average; the 0.3-0.95 local misses at H1 / H2 go
 opposite ways, so no constant or simple field fixes them; zoom-level). Everything else ok.
+
+## Part 2 (2026-12-02; ~349k tokens, 148 tool calls in all): the added check of S304_full's new outline (733.56 x 649.18, R 78)
+The re-reviewer read the board edge as the start of the mask (on the right and bottom the mask edge is the board edge
+on both faces). Section medians across the unmasked layers:
+
+| Section | Verdict | Drawn | F faces | B faces | Notes |
+|---|---|---|---|---|---|
+| Top, x 65-261 / 491-651 | **wrong** | y 0 | 4.6 / 4.1 (F.Mask@Unmasked), 4.3 / 4.1 (shutter) | 3.2 (NoEpoxy), 2.0 / 3.2 (B.Mask@Unmasked) | On F the background runs up to a sharp mask edge at ~4; only B.Mask@Unmasked shows a dark band reaching ~0.5 (the same kind of band is 11 mil wide on the left of the NoEpoxy photo: shadow or side wall, not board). y = 0 matches the tab remnant's level. |
+| Left, y 96-243 | **doubtful** | x 0 | 2.41 / 2.51 | 1.69-1.90 | F.Mask@Unmasked shows a uniform dark band from ~-1 to 2.5 outside the mask (blurred on the shutter photo): the edge at ~+2.2 unless that band is bare board. |
+| Right, y 463-575 | ok | 733.56 | 733.21 / 732.79 | 733.11-733.46 | a lumpy B-only strip out to ~740 (still on the no-epoxy photos), not drawn: right. |
+| Bottom, x 505-663 | ok | 649.18 | 649.47 / 649.31 | 648.31-648.47 | |
+
+Corners (edge distance from each drawn arc centre, r 78): TL 74.8-76.0 (follows top / left), TR 71.8-73.5 (4.5-6.2
+inside), BR F 75.8 / B 79.6-81.4 (the lumpy strip), BL 72.8-73.2 (~5 inside: the filed corner). Nothing drawn on a tab
+remnant. If the mask reaches the edge on every side, the board is ~731.0 x 645.2 (x 2.2-733.2, y 3.8-649.0).
+
+## Orchestrator (2026-12-02)
+The drafter (B.Cu laminate edge on the sanded photo, mean 0.00 at the top; the sensor side "bevelled") and the
+re-reviewer (the mask start, ~4 at the top) disagree on whether the strip outside the mask is board. A third reader
+(rr12c) settles S304_full's top and left edges on the X-ray (the physical board edge, registered on the drills,
+independent of mask and lighting) and the sanded photo.
