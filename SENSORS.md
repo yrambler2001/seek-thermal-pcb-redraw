@@ -12,7 +12,7 @@ results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 s
 |---|---|---|---|---|
 | `S206_full` | PCB2435 REV3 | A | B | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
 | `S206_half` | PCB1830 REV2 | A | B | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
-| `S304_full` | PCB2436 REV3 | A | C | blue; three 8-pin filters (L1, L2, L4) |
+| `S304_full` | PCB2436 REV3 | A | C | blue; three 8-pin filters (L1, L2, L3: the silk; "L4" was a phone-photo misreading) |
 | `S304_half` | PCB1887 REV3 | A | C | blue, "QVGA"; SPI flash (MX25...) on the component side |
 | `S304_full_27` | PCB5103 REV1 | **D** | C | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
 
@@ -223,6 +223,13 @@ Lessons (for the next waves and boards):
 - Bond fingers: 18 on the 206 boards (S206_full 0.2292 mm = B's; S206_half 0.2327 mm, real), 23 on the 304 boards at
   0.24 mm (C's); bare lands, one type per board.
 - Names: the half boards print U3 on the flash, so there the die takes the next free U number (provisional).
+- **Names across the five boards** (the orchestrator's rule after the step-3 drafts, 2026-12-02): the boards come in
+  sister pairs with the same layout family and numbering: **S206_full (PCB2435) / S304_full (PCB2436)** and **S206_half
+  (PCB1830) / S304_half (PCB1887)**; S304_full_27 (PCB5103) stands alone. (1) A printed designator wins. (2) An
+  unprinted or unreadable one takes the sister's printed designator of the same part in the same place and role (e.g.
+  S206_full prints nothing: its left cap column is C1, C2, C5, C4, C7, C6 as S304_full's and S206_half's). (3) Else
+  B's (206) / C's (304) designator of the same part in the same role, (4) else the next free number. Every name not
+  printed on the board itself is provisional until step 4. The shutter terminals' value is "TH" on all five (B / C).
 
 ## Status
 
