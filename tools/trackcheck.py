@@ -120,7 +120,7 @@ def main():
         x, y = where.get(n, (1e9, 1e9))
         return a.box[0] <= x <= a.box[2] and a.box[1] <= y <= a.box[3]
 
-    obj = netcheck.objects(a.board)
+    obj = netcheck.objects(a.board, a.work)  # the private build's objects (a board may have no shared readback yet)
     rdir = a.reading or (f"{a.board}/netlist/agreed" if (fa.ROOT / a.board / "netlist" / "agreed").is_dir()
                          else f"{a.board}/netlist/team1")
     buf = io.StringIO()
