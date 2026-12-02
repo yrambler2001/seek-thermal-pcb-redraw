@@ -260,11 +260,26 @@ Lessons:
 - **Unsanded areas** (potting) show lands ~0.5 mil per side smaller: compare like for like (mask photo with mask photo).
 - `tools/review_html.py` now falls back to the nearest photo layer where a board has no notes / inner-layer photos.
 
+### Stop S1b: the user's answers (2026-12-02, `out/review_sensors/s1b_choices.html`)
+
+1. **a** -- P3 is the Hirose **DF40C-24DP-0.4V(51) plug** on all five boards, numbered as the reference table's plug
+   column (P1), the 4 corner retention tabs on GND (as drawn; the table's sides are the other way round).
+2. **a** -- S206_half under the potting: **C11 = 100n, R1 not fitted** (both provisional), as on S304_half.
+
+The user then gave a screenshot of a 206 half board's component side without the potting ("on "206 half" this img
+"under epoxy" might help"; copied to `work/S206_half/inputs/src/user_screenshot_under_epoxy_20261202.png`, not in git;
+256 x 258 px, not mirrored, a flex cable over the middle band; probably another unit): a fitted 0402 at C11's place,
+the oscillator's four lands **bare** (no can), traces from the 0402's ends to the two upper lands; R1's place under the
+flex. Open (fixer fx3c, stopped for the compaction before it changed anything): set C11 = 100n; register the screenshot
+roughly and compare the potting area with the drawing (lands, traces / vias for step 4); decide from our X-rays
+(compared with S304_half's fitted can) whether X1's can is fitted on our unit (fitted / not fitted / undecidable; `dnp`
+only if clearly not fitted); a README line for the screenshot.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers pending (`out/review_sensors/s1b_choices.html`) |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c open |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | next: the method page (after the user's S1b answers) |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
@@ -295,4 +310,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02, stop S1b): steps 1-3 done on all five sensor boards** ("G1 wave 1 results", "G1 wave 2 results": frames, outlines, holes; 23 shared land types in `sensors_common/footprints/` + one board-own; every part placed, reviewed, fixed; names by the cross-board rule; builds `--work s1b` readback 0, DRC 0 but the known). The user's S1b page `out/review_sensors/s1b_choices.html` (review pages `out/review_<board>/`): **1** P3 = the DF40C-24DP plug numbered as the reference's plug column (rec. a); **2** S206_half's C11 value / R1 fitted under the potting (rec. a: 100n, unfitted, as S304_half). **Next: apply the answers (and any review-page comments), then the G2 method page (step 4, netlist)**: vias and outer readings per board, the user's numbered groups (per photo), nets named from B (206) / C (304) and the connector table, the layer count (4 or 6) proposed with crops; stop S2.
+**Resume here (2026-12-02, stop S1b, answered): steps 1-3 done on all five sensor boards** ("G1 wave 1 results", "G1 wave 2 results"; builds `--work s1b` readback 0, DRC 0 but the known). The user answered S1b 1a (P3 = the DF40C-24DP plug, plug-column numbering, as drawn) and 2a (S206_half C11 = 100n, R1 unfitted) and gave a screenshot of a 206 half board without the potting ("Stop S1b: the user's answers"). **Next: (1) fixer fx3c on S206_half** (C11 value; the screenshot compared with the drawing; is X1's can fitted on our unit, from the X-rays), reviewed by the orchestrator's routing, committed; **(2) the G2 method page (step 4, netlist)**: vias and outer readings per board, the user's numbered groups (per photo), nets named from B (206) / C (304) and the connector table (plug column), the layer count (4 or 6) proposed with crops; stop S2.
