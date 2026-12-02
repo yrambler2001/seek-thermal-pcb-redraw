@@ -41,3 +41,4 @@
 - {net: CAM_DATA5, pads: [L3.3, U3.7], note: 'ref: CAM_DATA5; die land 7 -> L3 line 3-6'}
 - {net: CAM_DATA4, pads: [L3.4, U3.8], note: 'ref: CAM_DATA4; die land 8 -> L3 line 4-5'}
 - {net: CAM_MCLK, pads: [R1.1, U3.17], note: 'ref: CAM_MCLK; die land 17 <- R1 51R (C: <- R4 100R)'}
+- {net: U3_4, pads: [U3.4], note: 'ref: U3_4; die land 4 -> V057 (number 3, no partner on this board); C: U3_4 -> TP5 (C''s name, the user''s 2a); named at S3a so that its F.Cu trace can be drawn'}

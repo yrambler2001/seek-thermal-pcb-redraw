@@ -5,8 +5,10 @@
 # S304_full/reviews/step4c_sense_sc304.md. Scheme for a filtered line (as sc27): the die side keeps C's CAM_* name (the set
 # holds the die land, as C's CAM_* net does); the P3 side of the sensor's own filter has no separate net on C, so it takes
 # the table's name. provisional: true = the name rests on the open S2 choice (table name vs C name on one net) or is new.
-# Not named (single pads, not P3 pins): U3.4 (+ V057, number 3 alone; C: U3_4 -> TP5), U3.3, U3.22, U3.23 (open bond
+# Not named (single pads, not P3 pins): U3.3, U3.22, U3.23 (open bond
 # lands), R2.5 (the array's spare line 4-5), H2.1 (no net). V067 (number 9) is a lone via.
+# S3a (orchestrator, 2026-12-02): U3.4 + V057 named U3_4 (C's name, rule 2a) -- its F.Cu trace F17 is drawn, so
+# the set needs a net; V057's inner join (number 3) has no partner on this board.
 # Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
 # table's names on every net that reaches P3 (kept: S304_full_27's P3.22 = +2V8, S304_full's grounded SPI pins =
 # GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
@@ -49,3 +51,4 @@
 - {net: CAM_DATA5, pads: [L3.3, U3.7], table: '-', ref: CAM_DATA5, provisional: false, note: die land 7 -> L3 line 3-6}
 - {net: CAM_DATA4, pads: [L3.4, U3.8], table: '-', ref: CAM_DATA4, provisional: false, note: die land 8 -> L3 line 4-5}
 - {net: CAM_MCLK, pads: [R1.1, U3.17], table: '-', ref: CAM_MCLK, provisional: false, note: 'die land 17 <- R1 51R (C: <- R4 100R)'}
+- {net: U3_4, pads: [U3.4], table: '-', ref: U3_4, provisional: false, note: "die land 4 -> V057 (number 3, no partner on this board); C: U3_4 -> TP5 (C's name, the user's 2a); named at S3a so that its F.Cu trace can be drawn"}
