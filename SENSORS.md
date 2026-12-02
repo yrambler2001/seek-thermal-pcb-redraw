@@ -395,13 +395,50 @@ All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sens
   (`names_sc*.yaml` field `joins`). With 4 layers, `netcheck.py` now prints "In1.Cu / In2.Cu: file missing" for
   every reading: expected, because the inner layers have no photo readings (the numbers stand in for them).
 
+### G3 method: the user's answers (2026-12-02, `out/review_sensors/g3_choices.html`)
+
+"1: b -- skip internal layers, do less review; 2: a -- measure on all then discuss; 3: a; 4: a; 5: a; 6: a; 7: a; 8: a"
+(surveys `sensors_common/reviews/g3_method_survey_g3m206.md`, `_g3m304.md`):
+
+1. **b, leaner** -- one drafter per board per stop (all its layers), one reviewer per board, fixers as needed (~45
+   agents, not ~90). The user's note: "skip internal layers, do less review". Read with 4a (left as recommended) it
+   is open whether G3 draws In1 / In2 at all (4a, drafted without a review of their own) or leaves the inner joins
+   out of G3; the question goes on the width discussion page, before S3b.
+2. **a, with the user's note "measure on all then discuss"** -- width surveys on all five boards (sister pairs S206_full
+   + S304_full, S206_half + S304_half, S304_full_27 alone), both outer faces, per-photo offsets calibrated on like
+   features; with them the pour rules (pull-back, gaps, reliefs) and the necks. The classes and rules per board (shared
+   where two boards agree) go to the user on a discussion page **before** the S3a drafters start.
+3. **a** -- the constant `canvas_B` on all five; the B.Cu reviewers are told that offsets up to ~0.9 mil on S206_half
+   are registration.
+4. **a** -- In1 = the X-ray's GND plane (anti-pads at the cleared vias), joins on In1 only as islands in the X-ray's
+   channels or where In2 has no room (S206_half's X1 route V006 -> V039), the rest on In2 as plain traces, no pour;
+   S304_full's join 4 off x03 to In2; In1's unexplained splits filled by the rules; S304_half In1 whole, its second
+   pour not drawn (listed). Subject to the open point under 1.
+5. **a** -- the minimal hidden copper the sister / C shows, marked supposed (S304_full_27's F pour under the die +
+   tracks from lands 18 / 20; S304_half's die-pad zone with lands 1 / 18 / 20 and the V009 / V054 stubs, X1's
+   C11.1 -> X1.1 mirror of C11.2 -> X1.2 and X1.1 -> X1.4 straight; S206_half the screenshot's traces in the potting
+   window).
+6. **a** -- S206_half land 15: no copper; the join is through the die; one DRC exclusion ("unconnected U5.15").
+7. **a** -- the copper-free windows as keep-out rule areas (as B's J6).
+8. **a** -- straight 0 / 45 / 90 segments, as C and B.
+
+Settled with the page (no objection): teardrops per board in S3c before the pours; copper by rules from the first
+draft; only plain constant-width traces are tracks; S304_full's comb as thin tracks; S304_full_27's no-net islands as
+they are; S304_full_27's masked side read on its highlights; S206_half lands 13 / 15 as stubs; the S2 names and the
+trial sketches as S3b's start; a review page per stop.
+
+**G3 plan (orchestrator, after the answers):** 5a width surveyors `ws1` (S206_full + S304_full), `ws2` (S206_half +
+S304_half), `ws3` (S304_full_27), report only, into `sensors_common/reviews/g3_width_survey_ws*.md`; the orchestrator
+proposes classes and rules per board on a discussion page (with the inner-layer question); then S3a: one outer drafter
+per board, one reviewer per board, fixers ~5 findings each.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **the G3 method page waiting for the user** (`out/review_sensors/g3_choices.html`, 8 questions) |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 running |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
@@ -430,4 +467,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): steps 1-4 done on all five sensor boards and the user's S2 answers applied** ("Stop S2: the user's answers": names at P3, TH1 / TH2 as B / C, the inferred joins, 4 copper layers). **The G3 method page `out/review_sensors/g3_choices.html` (8 questions, scratchpad `sensors/choices_g3.py`) waits for the user**; it rests on the two method surveys `sensors_common/reviews/g3_method_survey_g3m206.md` / `_g3m304.md` (crops `work/sensors/views/g3m/`): 1 how G3 runs (a: as B / C, ~90 agents), 2 width classes / rules (a: surveys per sister pair, rules per board), 3 `canvas_B` (a: constant on all five), 4 the inner layers (a: In1 the X-ray's GND plane, islands only in its channels or where In2 has no room, the rest on In2 unpoured; S304_full's join 4 off x03; S304_half In1 whole), 5 hidden copper for the S2 joins (a: the sister's / C's minimal copper, supposed), 6 S206_half land 15 (a: no copper, one DRC exclusion), 7 copper-free windows (a: keep-out rule areas), 8 rounded bends (a: 0 / 45 / 90 segments). **Next: apply the answers, then S3a** (width surveys, outer-layer drafters per board and area).
+**Resume here (2026-12-02): G3 method decided** ("G3 method: the user's answers"). **Now: the 5a width surveys** `ws1` (S206_full + S304_full), `ws2` (S206_half + S304_half), `ws3` (S304_full_27), report only (`sensors_common/reviews/g3_width_survey_ws*.md`). **Next: the width / rules discussion page** (`out/review_sensors/g3_widths.html`: classes, pour rules and reliefs per board, the necks, and the open inner-layer question from the user's note on 1), then S3a (one outer drafter per board, one reviewer per board, fixers ~5 findings each).
