@@ -1,0 +1,4 @@
+# S206_half DRC exclusions (step 6, S3c drafter d3c206h, 2026-12-02). The only one allowed (brief): the user's 6a.
+# draw.py names KiCad's 'unconnected_items' marker from the fill run's report (the orchestrator added the check,
+# 2026-12-02): the pair is U5.15's stub TF015/1 and U5.13's stub TF014/1; the build lists it as excluded.
+- {id: EX01, check: unconnected_items, item: U5.15, note: "the user's 6a (SENSORS.md 'G3 method: the user's answers' 6; method survey g3m206 sec. 5 (a)): die land 15 (GND by the S2 answer 3a, inferred) has no copper join on any layer: its bare-gold extension (TF015, to x ~310) ends 6-8 mil short of the die edge (bare laminate on F.Cu; the X-ray cannot tell), no via, no inner path; it is grounded through the die (its two bond wires to the die's ground pads). Faithful to the photo: no supposed copper drawn; KiCad's 'unconnected' between U5.15 (TF015) and the GND net (paired with TF014, U5.13's stub) is accepted"}

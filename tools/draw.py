@@ -570,11 +570,12 @@ def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
         return
     d = json.loads(rep.read_text(encoding="utf-8"))
     c = Counter()
-    ex = [v for v in d.get("violations", []) if v.get("excluded")]
+    ex = [v for v in d.get("violations", []) + d.get("unconnected_items", []) if v.get("excluded")]
     for v in d.get("violations", []):
         if not v.get("excluded"):
             c[(v["severity"], v["type"])] += 1
-    print(f"DRC: {sum(c.values())} violations, {len(d.get('unconnected_items', []))} unconnected"
+    print(f"DRC: {sum(c.values())} violations, "
+          f"{sum(1 for v in d.get('unconnected_items', []) if not v.get('excluded'))} unconnected"
           f"{f' ({len(ex)} more excluded as decided, exclusions/*.yaml)' if ex else ''}")
     for (sev, typ), n in sorted(c.items()):
         print(f"  {sev:8s} {typ:30s} {n}")
@@ -753,6 +754,9 @@ def write_exclusions(pro_path, pcb, excl, work):
         return us[0] if len(us) == 1 else None
 
     nil = "00000000-0000-0000-0000-000000000000"
+    padpos = {pu: (px, py) for pu, px, py in m["pads"].values()}
+    rep = work / "drc.json"  # the fill run's report (unconnected_items exclusions)
+    unc = json.loads(rep.read_text(encoding="utf-8")).get("unconnected_items", []) if rep.exists() else []
     keys = []
     for e in excl:
         c, it, ks = e["check"], e["item"], []
@@ -769,6 +773,27 @@ def write_exclusions(pro_path, pcb, excl, work):
             pu, px, py = m["pads"][it]
             zu = one(e["zone"], "zones")
             ks = [(px, py, zu, f"{pu}|{ln}") for ln in m["zones"][zu]["first"]]
+        elif c == "unconnected_items":
+            # KiCad pairs the two nearest items of two unjoined pieces and puts the marker on one item's anchor: the
+            # pair comes from the fill run's report (drc.json); every anchor (pad centre, via, track ends, the
+            # report's item positions) is written in both orders: the other keys match nothing
+            mine = set(byname.get(it, [])) | {u for n, us in byname.items() if n.startswith(it + "/") for u in us}
+            if it in m["pads"]:  # a pad: also the track segments ending on its centre (KiCad pairs those)
+                pu, px, py = m["pads"][it]
+                mine.add(pu)
+                mine |= {u for u, ends in m["tracks"].items()
+                         if any(abs(x - px) <= 1000 and abs(y - py) <= 1000 for x, y in ends)}
+            for v in unc:
+                its = v.get("items", [])
+                us = [i.get("uuid") for i in its]
+                if len(us) != 2 or not mine & set(us):
+                    continue
+                for a_, b_ in (us, us[::-1]):
+                    at = [tuple(m["vias"][a_])] if a_ in m["vias"] else []
+                    at += [tuple(p) for p in m["tracks"].get(a_, [])]
+                    at += [padpos[a_]] if a_ in padpos else []
+                    at += [(round(i["pos"]["x"] * 1e6), round(i["pos"]["y"] * 1e6)) for i in its if "pos" in i]
+                    ks += [(x, y, a_, b_) for x, y in dict.fromkeys(at)]
         if not ks:
             print(f"PROBLEM: exclusion {e['id']}: {it} not found in the built board")
         for x, y, u1, u2 in ks:

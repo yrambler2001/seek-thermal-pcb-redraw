@@ -53,7 +53,7 @@ RULE_LAYERS = COPPER + ["outer", "inner", "F.SilkS", "B.SilkS", "F.Mask", "B.Mas
 SEVERITY = {"error", "warning", "ignore"}
 # checks whose marker the build can name, and what `item` names: via_dangling a via id, track_dangling a track
 # segment "ID/N", isolated_copper a zone id, starved_thermal a pad "REF.NUM" with its `zone` id
-EXCLUDABLE = {"via_dangling", "track_dangling", "isolated_copper", "starved_thermal"}
+EXCLUDABLE = {"via_dangling", "track_dangling", "isolated_copper", "starved_thermal", "unconnected_items"}
 # surface finishes (board.yaml `finish`, fab.yaml sets) -> KiCad's stack-up names (they go into the Gerber job file)
 FINISHES = {"ENIG": "ENIG", "HASL_SnPb": "HAL SnPb", "HASL_leadfree": "HAL lead-free", "OSP": "OSP",
             "ImAg": "Immersion silver", "ImSn": "Immersion tin", "hard_gold": "Hard gold", "none": "None"}
@@ -536,6 +536,12 @@ class Design:
             elif c == "starved_thermal" and (it.count(".") != 1 or it.split(".")[0] not in
                                              {str(q.get("ref")) for q in self.parts} or str(e.get("zone")) not in zids):
                 self.problems.append(f"{where}: starved_thermal needs item 'REF.NUM' (a pad) and zone (a zone id)")
+            elif c == "unconnected_items" and not (
+                    (it.count(".") == 1 and it.split(".")[0] in {str(q.get("ref")) for q in self.parts})
+                    or it.split("/")[0] in {str(t.get("id")) for t in self.tracks}
+                    or it in {str(v.get("id")) for v in self.vias}):
+                self.problems.append(f"{where}: unconnected_items needs item 'REF.NUM' (a pad), a track id or a via id "
+                                     f"(one of the two items KiCad pairs)")
 
     def _check_stroke(self, e):
         """KiCad draws a text's stroke at most 25 % of its smaller size: a thicker decided stroke would not be drawn

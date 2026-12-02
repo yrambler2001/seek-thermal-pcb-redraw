@@ -18,6 +18,8 @@ joined when their shapes touch. Then, per number:
                 allowed with --extra (an inferred join the user decided, e.g. S206_half's V006 to CAM_VCC2: --extra
                 V006+V031)
   loose         inner tracks that touch no via and no pad (copper on its own)
+  same-net      unnumbered vias / pads of the same net as the piece's numbered members (e.g. the GND plane on the
+                grid vias the user did not number): listed, not an extra join
 
 It decides nothing.
 """
@@ -65,8 +67,13 @@ def main():
     layers = sorted({L for it in rb["items"] for L in (it.get("layers") or []) if L.startswith("In")}
                     | {it.get("layer") for it in rb["items"] if str(it.get("layer", "")).startswith("In")})
     names, geoms, lay = [], [], []
+    net_of = {}
     for it in rb["items"]:
         k = it["kind"]
+        if k == "via":
+            net_of[str(it["id"])] = it.get("net") or ""
+        elif k == "pad" and it.get("pad") not in (None, ""):
+            net_of[f"{it['ref']}.{it['pad']}"] = it.get("net") or ""
         if k == "via":
             for L in layers:
                 if L in it.get("layers", []):
@@ -161,20 +168,29 @@ def main():
         if len(keys) > 1:
             # a pair of objects from different numbers is allowed when --extra names it, or names any two objects
             # of the same two numbers
-            bad = []
+            bad, same = [], set()
             for x in objs:
                 for y in objs:
                     if x < y and num_of.get(x, f"u{x}") != num_of.get(y, f"u{y}"):
                         ok = frozenset((x, y)) in allowed or any(
                             frozenset((u, v)) in allowed for u in objs for v in objs
                             if num_of.get(u, f"u{u}") == num_of.get(x, f"u{x}") and num_of.get(v, f"u{v}") == num_of.get(y, f"u{y}"))
+                        if not ok and (x not in num_of or y not in num_of) and net_of.get(x) and \
+                                net_of.get(x) == net_of.get(y):
+                            same.add(x if x not in num_of else y)  # an unnumbered via / pad of the same net
+                            ok = True
                         if not ok:
                             bad.append((x, y))
+            if same:
+                counts["same-net"] += len(same)
+                print(f"same-net: unnumbered {', '.join(sorted(same))} in one piece with number "
+                      f"{', '.join(str(k) for k in keys if not str(k).startswith('unnumbered'))} (net {net_of.get(next(iter(same)))})")
             if bad:
                 counts["EXTRA JOIN"] += 1
                 desc = "; ".join(f"{k}: {', '.join(v)}" for k, v in keys.items())
                 print(f"EXTRA JOIN: one piece holds {desc}")
-    print("summary: " + ", ".join(f"{counts[k]} {k}" for k in ("joined", "open", "single", "skipped", "EXTRA JOIN", "loose")))
+    print("summary: " + ", ".join(f"{counts[k]} {k}" for k in ("joined", "open", "single", "skipped", "EXTRA JOIN", "loose",
+                                                             "same-net")))
 
 
 if __name__ == "__main__":

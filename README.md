@@ -167,7 +167,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   drawing).
 - **exclusions.yaml** (step 8): `{id, check, item, zone, note}`: a DRC finding accepted as the original has it.
   `check` / `item`: `via_dangling` / a via id, `track_dangling` / a track segment `ID/N`, `isolated_copper` / a zone
-  id, `starved_thermal` / a pad `REF.NUM` with `zone` (the zone id). `draw.py` writes it into the project as KiCad's
+  id, `starved_thermal` / a pad `REF.NUM` with `zone` (the zone id), `unconnected_items` / a pad `REF.NUM` (or a
+  track / via id) that KiCad pairs in its "missing connection" (the track segments ending on the pad's centre
+  count; S206_half's land 15). `draw.py` writes it into the project as KiCad's
   exclusion of that one marker (the id and note as its comment). The key holds the item's KiCad id and the marker's
   position, so it is made from the saved, filled board each build (`tools/kicad_markers.py`); `draw.py --drc`
   lists excluded findings apart.

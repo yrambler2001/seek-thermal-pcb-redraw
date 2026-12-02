@@ -1,0 +1,20 @@
+# S206_half F.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02): how the GND vias join the ring pour ZF01. Every GND via
+# in the pour has spokes at 0 / 90 deg (agreed F.Cu F1; my contact sheet work\S206_half\views\d3c206h\sh_f_vias.png, bare
+# crops): spokes where the photo has copper between the gap petals. Values: spoke 7.0 (width survey ws2 sec. 4: F bare
+# 6.97 raw, n 14; the x 165 column 6.07-6.95 under the mask; the proposal's relief spoke 7 = the mid class); gap (ring
+# edge -> pour edge): my rays.py at the petals (30-60 / 120-150 deg, 7 rays each): bare band V010 18.82 / 18.45, V038
+# 18.60 / 18.53, V001 18.35 raw outer r -> design (- 0.25) 18.1-18.6 -> gap 9.4 from the drawn ring r 8.95 (survey 9.63
+# raw); under the mask (r - b) V048 18.16 / 18.37, V040 17.89 / 18.38 -> ~17.9 design -> gap 9.0. H1 (GND, plated) joins
+# solid (reading: no clearance ring; the pad's default). Vias in other places of the pour that are not GND: rules.
+- {id: JF01, at: V001, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.0, spokes: [N, E, S], note: "bare top band: petals NE / SE; the W side opens into V004's moat (one dark area, crop sh_f_vias V001): no W spoke"}
+- {id: JF02, at: V002, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.0, spokes: [N, E, S, W], note: "bare top band: petals NW / NE; the S petals merge with the die window's edge (y ~64-68 at x 395-428), the S spoke's stub reaches the window (y ~68.5 at x 412): the window keep-out ZF03 cuts it there"}
+- {id: JF03, at: V004, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.0, spokes: [N], note: "the reading's one spoke from the top band (vscan x 617 light y 16.0-55.4); escan F.Cu gray across it at y 41 / 43 / 45: x 612.83-620.91 / 613.49-620.38 / 613.80-620.33 (6.5-8.1 raw incl. the flare, 6.9 at y 43) -> the class 7.0; the moat outer r 18.2-19.3 on the W / E (rays.py, 17 rays) = the bare-band gap; the S side opens into the die window (ZF03 runs inside the moat at r 14)"}
+- {id: JF04, at: V010, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.0, spokes: [N, E, S, W], note: "bare right band: 4 petals on the diagonals"}
+- {id: JF05, at: V038, layer: F.Cu, join: spokes, gap: 9.4, spoke_w: 7.0, spokes: [N, E, S, W], note: "bare right band: 4 petals on the diagonals"}
+- {id: JF06, at: V015, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [N, E, W], note: "the x 165 column under the mask: E / W spokes, petals NW / NE apart (a N spoke between, x 163-167); the S side is the column's slot (hourglass to V020)"}
+- {id: JF07, at: V020, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [E, W], note: "the x 165 column: E / W spokes only, the slot N and S (hourglass waists ~16 wide between the vias: the drawn relief circles merge narrower, see the report)"}
+- {id: JF08, at: V025, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [E, W], note: "the x 165 column: E / W spokes only"}
+- {id: JF09, at: V030, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [E, W], note: "the x 165 column: E / W spokes only"}
+- {id: JF10, at: V033, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [E, W], note: "the x 165 column: E / W spokes only"}
+- {id: JF11, at: V040, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [E, S, W], note: "the column's last via: the slot above, petals SW / SE apart below (a S spoke between, x 162-167)"}
+- {id: JF12, at: V048, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 7.0, spokes: [N, E, S, W], note: "left pour, bottom: 4 petals on the diagonals"}

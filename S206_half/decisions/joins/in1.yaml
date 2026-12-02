@@ -1,0 +1,17 @@
+# S206_half In1.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02). SUPPOSED (no inner photo). The X-ray reader xs206h
+# (netlist/xray/Inner.yaml p01 / p02) reads every via only at r 12 N and S (the oblique beam smears each via +-6 mil in x):
+# nine GND vias read CLEARED there (a black ring of outer r 15-17, all layers bare at N / S). A plane relief with thin
+# diagonal spokes reads exactly so (the reader: 'one copper layer of thermal spoke ... reads the same' ~20-38k, and spokes
+# at 45 deg are never on the N / S lines read), and the brief's 'GND number through the plane' / the user's numbers join
+# them (number 1): so a relief ring of the anti-pad's size (d 34 = rules.yaml plane_via_hole_In1: gap 8.05 from the 17.9
+# ring) with 4 spokes at 45 / 135 / 225 / 315 deg, spoke 7.0 (the board's relief spoke class; the X-ray shows none: thin
+# enough to stay unseen at its ~3 mil blur). The other GND vias join solid (no entry).
+- {id: JJ01, at: V013, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p01 / p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ02, at: V015, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ03, at: V020, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ04, at: V025, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ05, at: V030, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ06, at: V032, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p01 / p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ07, at: V033, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}
+- {id: JJ08, at: V035, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p01 / p02 cleared at r 12 N and S; a diagonal-spoke relief (V035 joins no other layer otherwise: F has no copper at it, a via joined on B.Cu only)"}
+- {id: JJ09, at: V040, layer: In1.Cu, join: spokes, gap: 8.05, spoke_w: 7.0, spokes: [NE, SE, SW, NW], note: "supposed (inner plane): X-ray p02 cleared at r 12 N and S; a diagonal-spoke relief"}

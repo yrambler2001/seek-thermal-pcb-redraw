@@ -1,0 +1,5 @@
+# S304_full_27 F.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the F pour where it is not
+# KiCad's default (vias: no entry = solid; lands: the zones' connect, solid). Survey ws3 sec. 4: vias solid on both faces
+# (the 3 x 7 grid, V054-V058, V002 / V003: plain dimples in the pour), H3-H5's lands solid; small SMD pads one spoke toward
+# the pour, spoke 0.16 mm (6.30), relief gap 0.22 mm (8.66), both faces.
+- {id: JF01, at: U3.1, layer: F.Cu, join: spokes, gap: 8.66, spoke_w: 6.3, spokes: [W], note: "bond land 1 (GND): one W spoke into the pour (survey ws3: 'U3.1 one W spoke, lines 6.6 (inner) / 8.3 (outer) apart -> ~7 +- 0.6: the same 0.16 mm rule fits'; my crop f_u3left.png: the spoke at y ~269-276 from x ~224 to the land's W end 233.5, relief pockets above (y ~258-268) and below (y ~276-288) with rounded corners, as the B.Cu one-spoke pads); the B.Cu reliefs' values (survey: spoke 6.28 / gap 8.80 on B, the F lines agree within their reading)"}

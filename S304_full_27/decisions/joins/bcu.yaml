@@ -1,0 +1,27 @@
+# S304_full_27 B.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the B pour where it is not
+# KiCad's default (vias: no entry = solid; lands: the zones' connect, solid). Survey ws3 sec. 4: every via solid (the grid,
+# V054-V058, V002 / V003), H3-H5's lands solid; the 0402 GND pads by spokes, spoke 0.16 mm (6.30: survey 6.40 / 6.18 /
+# 6.28 / 6.27 across the middle of the gap; my N / S spokes 6.46-6.55 at mid gap, within the class), relief gap 0.22 mm
+# (8.66: survey 8.80 sd 0.42, n 9), the pockets' corners rounded (KiCad's: the relief grows the land with round corners).
+# Spokes found on the photo besides the survey's (zonecheck's MISSING blobs at the pockets, 57-60 mil^2, 6.5-6.9 thick;
+# crops b_c67.png / b_c12.png): C6.1 also N, C7.1 also S, C2.2 also N (each centred on its land: cut B.Cu --angle 0 --len 8
+# at three heights in the gap: centres 225.97 / 225.91 / 225.98 (C6.1 225.67), 225.81 / 225.64 / 225.73 (C7.1 225.59),
+# 481.40 / 481.39 / 481.33 (C2.2 481.39), w 6.46-7.18).
+# P3's GND lands P3.2, P3.7 and the MP tabs top-left / top-right / bottom-right: the survey's "solid" is the land END
+# merging with the pour at full width (agreed reading: "through their east ends"); along their long sides the photo keeps a
+# relief gap (zonecheck: EXTRA bars
+# 9-10 thick above / below the MP lands and between P3.MP / P3.2 and P3.24 / P3.MP in the first draft): cut B.Cu --angle 90
+# --len 9 --dark above P3.MP top-left (x 485 / 505 / 512) 10.32 / 8.57 / 8.99, above P3.MP top-right (x 580 / 600 / 608)
+# 8.28 / 8.98 / 8.60, below P3.MP bottom-right (x 580 / 600 / 608) 8.97 / 9.00 / 8.82: mean 8.95 (n 9; the top-left 10.32
+# where the land's photo end is rounded) -> the 0.22 mm relief (8.66) with one E spoke of the land's width (8.5); the MP
+# tabs' reliefs are ZB01's traced holes (below).
+- {id: JB01, at: C6.1, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 6.3, spokes: [N, W], note: "C6.1 (GND): a W spoke into the left pour (agreed reading B1 'by spokes to the west'; survey spoke 6.40) and an N spoke into the pour above (x 222.7-229.2 at y 157, w 6.54 / 6.53 / 7.04 at y 157 / 159 / 155); dark E / S"}
+- {id: JB02, at: C7.1, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 6.3, spokes: [W, S], note: "C7.1 (GND): a W spoke (survey 6.18) and an S spoke into the pour below (w 6.52 / 6.46 / 7.18 at y 223 / 225 / 227); dark N / E"}
+- {id: JB03, at: C2.2, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 6.3, spokes: [N, E], note: "C2.2 (GND): an E spoke into the copper column x 500-516 (agreed reading; survey spoke 6.28) and an N spoke into the pour above (w 6.92 / 6.51 / 6.55 at y 202 / 204 / 206); dark W / S"}
+- {id: JB04, at: C1.2, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 6.3, spokes: [E], note: "C1.2 (GND): one E spoke into the pour under V014 (agreed reading; survey spoke 6.27); dark N / W / S (crop b_c12.png)"}
+- {id: JB05, at: P3.2, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 8.5, spokes: [E], note: "P3.2 (GND): its east end into the pour x 510-541 at the land's width (agreed reading B1; survey 'solid'); the relief gap along its sides (header)"}
+- {id: JB06, at: P3.7, layer: B.Cu, join: spokes, gap: 8.66, spoke_w: 8.5, spokes: [E], note: "P3.7 (GND): its east end into the edge pour (agreed reading: level x 612-630 bright at y 363.4); its sides face P3.5 / P3.9 (land gaps)"}
+# P3.24 and the four P3.MP tabs: no entry (solid). P3.24 and the bottom-left tab join the island ZB05 along their inner
+# sides (a band between them, not their east ends); the other three tabs' reliefs (E end at the tab's width, one 6.8 spoke
+# on the outer side) are traced as holes of ZB01 (zones/bcu.yaml), because a join entry's relief keep-out would apply to
+# all four tabs (one pad number) and block the island band too.
