@@ -275,12 +275,45 @@ roughly and compare the potting area with the drawing (lands, traces / vias for 
 (compared with S304_half's fitted can) whether X1's can is fitted on our unit (fitted / not fitted / undecidable; `dnp`
 only if clearly not fitted); a README line for the screenshot.
 
+### G2 method: the user's answers (2026-12-02, `out/review_sensors/g2_choices.html`)
+
+1. **a** -- two independent readings per board and a third reader on the differences, as on A-D: **4a** the vias (one
+   drafter and one reviewer per board, no nets), **4b** the readings (each reader: the sensor-side copper, the sanded
+   component side, the user's numbers on the vias), `netcheck.py` compares, a third reader settles, **4c** names and
+   checks. The user's notes: "connector net names are priority. agents also need to compare wiring "sensor pcb with
+   pcb a" with "b pcb" and "c pcb" since my via connections might be wrong a bit (i believe they are right, but there
+   might be a human error)". So 4c joins each sensor board to A (or D) at P3 / J3 and compares the result with B (206)
+   or C (304) net by net. A numbered group that disagrees with B / C and with the copper goes to the user with crops;
+   otherwise the numbers stand.
+2. **a** -- names: B's / C's where the signal is the same, the connector table's (plug column) for the rest, else
+   part-pin names. The user's note: "it says 8 mclk not used but that might be not true - it might be used": the
+   table's "Not Used" for MCLK (plug pin 8) is not assumed; the copper decides. The note on 1, "connector net names are
+   priority", is kept open: at S2 the name list shows each P3 pin's table name beside its B / C name, so the user can
+   choose per pin.
+3. **a** -- the layer count per board, the fewest that work (4 or 6), from a trial in 4c; proposed at S2. The user's
+   note: "if possible agents need to try to match the xray inner wiring based on xray (it might require separate agents
+   and might be not true/not possible at all)". So 4b adds **one X-ray reader per board**, separate from the two readers
+   and not shown the user's numbers. It traces every inner path the X-ray shows (via to via, via to pad) and says where
+   the X-ray shows nothing usable. 4c compares its paths with the numbered groups; the trial and G3 follow the X-ray's
+   paths where they exist.
+
+Settled with the method page (no objection): the numbers are the inner joins, per photo; unnumbered vias join only
+through the outer copper; inferred joins and contradictions go to S2; a number on a hole / land counts as that pad's;
+vias are drawn without nets; blind / buried vias go to the user; A's and D's files stay as they are in G2 (the mating
+map P3 <-> J3 comes from the nets and is checked against the table's two columns); the bond wires are not drawn;
+`netcheck.py` learns a numbers file.
+
+**Step 4 plan (orchestrator):** 4a via drafters vs206f / vs206h / vs304f / vs304h / vs27 (`<board>/decisions/vias.yaml`,
+ids V001 ...), S206_half after fx3c; then one via reviewer per board. 4b per board readers n1 / n2 and an X-ray reader x
+(15 agents, waves of five), the third readers on the differences. 4c: the sense checks for the 206 boards (B + A) and
+the 304 boards (C + A / D), the layer-count trial, the names. Stop S2.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c open |
-| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | next: the method page (after the user's S1b answers) |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | **method decided (2026-12-02: 1a, 2a, 3a with notes; "G2 method: the user's answers")**; 4a vias running |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
