@@ -115,6 +115,7 @@ Main board A; a split of board B (SENSORS.md).
 - **Layer trial**: lt206: 4 layers; an X-ray band V006 -> V034 (the flash supply) closes X1's supply.
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N at P3; 2b: die lands 8-11 keep B's names; 3a: U5.15 on GND (inferred, under the die); 4b: X1 (X1.1 / X1.4 / C11.1, V006) on CAM_VCC2 by an inner join V006 -> V031 / V039 (inferred; not the X-ray band to V034); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.1 mm (F.Cu V011 - U5.16, V012 - U5.14; V031 - U5.2 is thin: the review's measurement, against the survey); outer F.Cu 15 / B.Cu 55 (t3a206h, incl. the supposed copper under the potting from the user's screenshot and the land 13 / 15 stubs; review r3a206h: 1 wrong, fixed by f3a206); inner In1 4 / In2 11 (t3b206h: FPA_EN on x02 measured through the F window, E1 V006 -> V039 for the S2 4b join); left for step 6: the pours, the die-attach pad, the keep-outs; review page `out/review_S206_half/index.html` (build s3b).
 ## Status
 
 | Step | State |
@@ -123,7 +124,7 @@ Main board A; a split of board B (SENSORS.md).
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02; fx3c: C11 100n, the user's screenshot |
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
-| 5 routing | - |
+| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours | - |
 | 7 silk and mask | - |
 | 8 DRC | - |

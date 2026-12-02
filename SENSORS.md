@@ -466,13 +466,61 @@ GND piece, the halves' land bars and P3 T-bars, the full pair's GND strips) as z
 S304_full_27 land 1's tail joins the supposed pour like lands 18 / 20; the track clearances; S3a with one outer drafter
 per board, one reviewer per board, fixers ~5 findings each.
 
+## G3 S3a / S3b results: routing on all five boards (2026-12-02, stop S3a / S3b)
+
+Lean method (the user's 1b): one outer drafter per board (both faces), one reviewer per board, fixers ~5 findings
+each; inner layers one drafter per board without a review (the user's widths 1a), checked with `tools/innercheck.py`
+(new: the drawn inner copper vs the user's numbers) and DRC. Reports: `<board>/reviews/step5_outer_review1_*.md`;
+builds `--work s3b`; review pages `out/review_<board>/index.html` (every layer; In1 / In2 over the X-ray).
+
+| Board | Outer tracks F / B | Review: wrong (fixed) | Inner In1 / In2 | innercheck |
+|---|---|---|---|---|
+| S206_full | 13 / 41 | 2 (f3a206) | 4 / 12 | 11 joined, 0 open / extra |
+| S206_half | 15 / 55 | 1 (f3a206) | 4 / 11 | 13 joined incl. the S2 4b join V006 -> V039 |
+| S304_full | 21 / 83 | 2 (f3a304f) | 4 / 10 | 12 joined |
+| S304_half | 22 / 75 | 10 (f3a304h1 / f3a304h2) | 3 / 17 | 18 joined |
+| S304_full_27 | 19 / 42 | 2 (f3a27) | 3 / 7 | 10 joined |
+
+- **Tools**: `trackcheck.py` read the shared readback instead of the `--work` build (fixed, dbdd841); `innercheck.py`
+  (new, c3d72da; plated holes count through their barrel, 20d2874). `board.yaml`: `via_unconnected_layers:
+  remove_except_start_end` (inner via pads only where joined, as B).
+- **Orchestrator decisions**: S304_full U3.4 + V057 named `U3_4` (C's name) so its F.Cu trace could be drawn;
+  S206_full R2's +2V8 comb (hourglass necks) an area for step 6, like S304_full_27's; S304_full_27's FLAG+ moved to In1
+  (the X-ray shows its strip in the plane: the user's 4a); **S304_full_27's via rings are 15.8 round but trimmed on the
+  side facing other-net copper (r 5-7) -- the fab's CAM clearance shaving, not the design: drawn round (draw the
+  design, not the damage); its ~40 DRC clearance spots go to step 8** (the photo shows no gap under 4.1 there).
+- **Against an earlier answer**: S206_half's F.Cu V031 - U5.2 (CAM_VCC2) is thin, not 0.1 mm: the survey's 3.44 was a
+  cut across a diagonal; straight across it reads like the signals (review r3a206h W1). V011 - U5.16 / V012 - U5.14 keep
+  0.1 mm. S206_full's V010 - U3.16 (CAM_VCC16) reads 0.7 wider than the fan: own 0.09 mm.
+- **Land shapes (step 8)**: the filter arrays' (L1-L3, U1 / U2) and P3's / C4's land corners are rounded on the photos
+  and the ends 1-2.6 shorter than the drawn land types: 5 DRC items on S304_half and part of S304_full_27's come from
+  that, not from the tracks. S304_half's DATA3 vs L3.4 / L3.5 is the original's own tight gap (3.7-4.5).
+- **TH1 / TH2** have no inner pad; the inner FLAG tracks join them through the plated barrel (KiCad joins them): an
+  inner-pad variant as C's `TH_PTH_41_61_IN2` in step 8.
+- **Inner, for the user to look at on the pages** (all supposed):
+  - S206_full: the bus at x+y 895 / 910 / 925 as the X-ray shows, its SW-end hookups forced by the numbers (differ from
+    the X-ray); the descents x 490 / 503 and +2V8 unseen; step 6 keeps H1 cleared on In1.
+  - S206_half: E1 passes V019 / V014 at 18.3 (the plane is lost in that gap); FPA_EN's stripe through the F window runs
+    on past both ends (a plane split line?); a second stripe below V006 toward V034 = the X-ray band the S2 4b answer set
+    aside: not drawn.
+  - S304_full: #7 (CAM_VCC2) an In1 island across a plane area the X-ray shows without a channel (the In2 alternative a
+    265-mil detour); #8 / #5 past the X-ray's lost points supposed; #14 unseen.
+  - S304_half: In1 3 islands (FLAG+, ARESET_N, FPA_EN), 263 mil outside the X-ray's blind areas (the trial 1194; 3 is the
+    minimum); the X-ray's second inner pour not drawn (4 layers cannot match it).
+  - S304_full_27: x01 / x02 followed further than the X-ray reader (x02 down x 586.8); FLAG+'s tail past the visible
+    strip is a guess (5.6-6.6 from the P3 right column's holes).
+- **For step 6 (S3c)**: every board's pours / planes, the areas named above (combs, GND pieces, strips, die pads / strips,
+  islands), the keep-outs, teardrops per board first; S206_full U3.1's F tail ends ~1.9 inside the masked pour edge
+  (the outline must cover x 270.5-272); S304_full's legs into V042 / V045 19.6 apart (a plane sliver); S304_full_27's
+  middle and right P3 via columns one cleared area on In1.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a: the outer drafters running** |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02** ("G3 S3a / S3b results": outer drafted, reviewed, fixed; inner drafted, checked by innercheck / DRC); next S3c (step 6) |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
@@ -487,8 +535,8 @@ ones). A stop is taken only when no agent is running.
 | S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations -- **reached 2026-12-02** |
 | S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) -- **reached 2026-12-02** |
 | S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops -- **reached 2026-12-02** |
-| S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
-| S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay |
+| S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
+| S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page |
 | S4a | G4 | Step 7: silkscreen and mask | review page |
 | S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad |
@@ -501,4 +549,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): G3 method and widths decided** ("G3 method: the user's answers", "G3 widths: the user's answers"; DRAFTING.md "Width classes, sensor boards"). **Now: S3a** -- one outer drafter per board (F.Cu and B.Cu: `<board>/decisions/tracks/F.Cu/main.yaml`, `B.Cu/main.yaml`), then one reviewer per board, fixers ~5 findings each; the S3a review page. **Then S3b** (inner layers: one drafter per board, no reviewer) and **S3c** (teardrops, pours, planes).
+**Resume here (2026-12-02): stop S3a / S3b reached** ("G3 S3a / S3b results"): all five boards' outer layers routed, reviewed and fixed, inner layers drafted (supposed); review pages `out/review_<board>/index.html` (build s3b) wait for the user's comments. **Next: S3c (step 6)**: the method for teardrops, pour / plane rules per board (from the width surveys' section 4), the areas and keep-outs; then drafters per board, a reviewer per board.
