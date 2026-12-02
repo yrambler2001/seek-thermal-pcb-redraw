@@ -1,0 +1,6 @@
+# Shared decisions of the five sensor boards
+
+`footprints/`: the land types (footprints) the five sensor boards share, drafted once in step 3 (G1 wave 2) and
+read by every board through its `decisions/board.yaml` `footprint_dirs: [sensors_common/footprints]`. A board's own
+`decisions/footprints/<NAME>.yaml` of the same name wins over the shared one (draw.py says so). Same file format as
+the boards' own footprints (top-level `README.md`, "Decision file fields"). The method and status: `SENSORS.md`.
