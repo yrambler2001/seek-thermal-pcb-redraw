@@ -1,0 +1,73 @@
+# S304_half B.Cu (component side, sanded) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# How: visual reading of view.py crops of the sanded photo (copper bright, laminate dark), cross-checked on B.Mask /
+#   B.Mask@Parts where potting or stains hide the copper; batched point samples only (ring.py: brightness on a ring
+#   just outside each via / pad; ivl.py / grid.py: brightness along chosen lines / at a grid of points, printed as text);
+#   XRay where the potting over the oscillator X1 hides the copper.
+# Overall doubts: the potting round X1 / C11 / R1 (x 300-480, y 20-230) is not sanded off -- copper there is read from
+#   the traces that show through it and from the X-ray; the hand-made wire (C11.1 -> over X1.1 -> loop round X1.4) is
+#   NOT copper and is not counted; stains round H1 and H2.
+- {group: B1, members: [H1.1, V002, V003, V005, C8.2, U2.2, U2.5, R5.1, C3.1, V012, P3.MP, V011, P3.2, P3.24, V051, V052, V023, C2.1, C1.2, V033, C4.2, V046, C5.2, V057, C10.2, V067, C13.2, V068, U4.3, V062, V054, R7.2], note: "the outer pour (plainly ground: every 2u2 / 100n cap's second land, U2's thermal pad). Thermal-relief lands / vias: V002, V003, V005, C8.2, R5.1, C3.1, C2.1, V023, C1.2, V033, C4.2, V046, C5.2, V057, C10.2 (V067 joins it to the bottom strip), C13.2, V068, U4.3, V062, V054. U2.5 (diamond) joins U2.2, U2.2 joins the pour on its right (x 608-630). V012 joins the right-edge copper (x 692-708, y 140-200) above and the top-right P3.MP land below; V052 joins the bottom-right P3.MP land above and the bottom-right pour below. The pour runs: top-left (H1) -> left edge strip x~18 (61-579) -> round TH2 -> bottom strip y~618 (52-584) -> round H2 above its stain (x 600-680, y 470-520) -> right edge (x 680-712, y 440-640) and V052; the middle-left region (C1.2 ... V057) joins it at the top-left and, past V063, the bottom-middle region (x 225-400, y 520-570) which reaches the bottom strip between U3.7/U3.6, U3.6/U3.5 and right of U3.5; the U4 / L3 area: the band under L3 (y 424-440) + the copper bar between the L3 land columns + R7.2 + V054 + U4.3 + V062 reach the bottom-right pour at x~515. The top-right U2 area joins the top strip (x 405-604) and the right-edge copper down to V012.", doubt: "(1) the west part and the U2 / top-strip / V012 part meet only under the X1 potting (top strip hidden at x 312-405) or through P3.MP (one pad name: the connector's four shell lands; the two left MP lands join only V011 / P3.2 and P3.24 / V051 by copper); (2) H1.1: a stain round H1 hides most of its ring, the right side shows copper running into the ring without a clearance; (3) the right board edge x>708 between y 200 and 432 is bare laminate, not copper."}
+- {group: B2, members: [C8.1, V004, U2.1], note: "C8.1 down past V004 to U2.1 (x=575 copper 25.8-70 continuous); V004 bright only towards C8.1 and U2.1"}
+- {group: B3, members: [U2.3, V006, R5.2], note: "V006 sits between U2.3 (left) and R5.2 (right), copper both sides"}
+- {group: B4, members: [U2.4, V007, C3.2], note: "U2.4 down at x~576-580 to y~141, right along y~135 to V007; V007 up to C3.2"}
+- {group: B5, members: [V001, C11.2, X1.2], note: "V001 down to C11.2; C11.2 down-right to X1.2 (sanded trace visible through the potting; bright band on the X-ray too)"}
+- {group: B6, members: [V008, X1.3, R1.1], note: "V008 right to X1.3 (trace under potting residue; X-ray bar y 151-156) and down to R1.1 (trace down x~360)", doubt: "the V008-X1.3 stretch is dim under the potting residue (ring at r=18 round X1.3 not bright); read from the X-ray bar and the parts photo"}
+- {group: B7, members: [R1.2, P3.8], note: "R1.2 right along y~200, through the diagonal fan, curving over V020 into P3.8's left end"}
+- {group: B8, members: [X1.1, V050], note: "X1.1 left along y~104 to x~250, diagonal down-left inside the dark band to x~168 at y~190, down x~168, jog to x~182 at y~290, down to y~457, right to x~222, up to y~441, right and up into V050's ring (fine grids 170-250 x 410-525)"}
+- {group: B9, members: [V013, L1.3], note: "trace right at y~238", doubt: "a residue blob over the trace at x 349-366 (y~235); profiles at x 345 / 352 / 357 / 362 / 370 all keep a bright peak at y~237-239, read as continuous"}
+- {group: B10, members: [V014, L1.4], note: "trace right at y~225 then up to L1.4 (planar order with V013's trace below it)"}
+- {group: B11, members: [V018, L1.2], note: "trace right"}
+- {group: B12, members: [V019, L1.1], note: "trace right"}
+- {group: B13, members: [V021, L2.4], note: "trace right"}
+- {group: B14, members: [V026, L2.3], note: "trace right"}
+- {group: B15, members: [V034, L2.2], note: "trace right"}
+- {group: B16, members: [V035, L2.1], note: "trace right"}
+- {group: B17, members: [V037, L3.4], note: "trace right at y~352-362, under L2, up to L3.4"}
+- {group: B18, members: [V041, L3.3], note: "trace right at y~374"}
+- {group: B19, members: [V045, L3.2], note: "trace right at y~387, up to L3.2"}
+- {group: B20, members: [V048, L3.1], note: "trace up then right at y~406, down to L3.1"}
+- {group: B21, members: [L2.5, V020], note: "from L2.5 right at y~287 under L1, diagonal up to V020"}
+- {group: B22, members: [L2.6, V027], note: "trace right at y~306-314"}
+- {group: B23, members: [L2.7, V038], note: "trace right at y~326 then diagonal down to V038"}
+- {group: B24, members: [L2.8, V042], note: "trace right at y~345 to V042"}
+- {group: B25, members: [L1.5, P3.1], note: "nested traces above P3 (outermost at y~150)"}
+- {group: B26, members: [L1.6, P3.3], note: "nested trace (y~161)"}
+- {group: B27, members: [L1.7, P3.5], note: "nested trace (y~173)"}
+- {group: B28, members: [L1.8, P3.16], note: "innermost nested trace (y~184), down between the P3 columns at x~622 (y 190-336), into P3.16's right end"}
+- {group: B29, members: [L3.5, P3.17], note: "nested traces below P3, round to the right column"}
+- {group: B30, members: [L3.6, P3.19], note: "nested trace"}
+- {group: B31, members: [L3.7, P3.21], note: "nested trace"}
+- {group: B32, members: [L3.8, P3.23], note: "outermost nested trace below P3"}
+- {group: B33, members: [V016, P3.4], note: "short trace"}
+- {group: B34, members: [V017, P3.6], note: "short trace"}
+- {group: B35, members: [V024, P3.10], note: "trace right at y~292"}
+- {group: B36, members: [V028, P3.12], note: "adjacent stub"}
+- {group: B37, members: [V030, P3.14], note: "copper up-right from V030 into P3.14's left end"}
+- {group: B38, members: [V039, P3.18], note: "copper between P3.18's right end and V039 (levels 217-234)"}
+- {group: B39, members: [V043, P3.20], note: "stub"}
+- {group: B40, members: [V047, P3.22], note: "stub"}
+- {group: B41, members: [V022, P3.7], note: "stub to the right-column land"}
+- {group: B42, members: [V025, P3.9], note: "stub"}
+- {group: B43, members: [V029, P3.11], note: "stub"}
+- {group: B44, members: [V031, P3.13], note: "stub"}
+- {group: B45, members: [V036, P3.15], note: "stub"}
+- {group: B46, members: [V032, C1.1, R2.5], note: "V032 joins C1.1 on its right (levels 193-233 at x=96) and runs down x~87 to R2.5 (x=87 copper 344-389)"}
+- {group: B47, members: [R2.6, C4.1, V044], note: "R2.6 right to C4.1 (y=404.5 copper 70-116); C4.1 up to V044 (x=111 copper 379-414)"}
+- {group: B48, members: [R2.7, C5.1, V056], note: "R2.7 right to x~110, down x 105-111 to C5.1; V056 joins C5.1's left side"}
+- {group: B49, members: [R2.8, C10.1, V063, U3.8, U3.7], note: "R2.8 down x~65 to y~500, right and diagonal (between two clearance gaps, a pour finger above) into C10.1's left side at y 526-532; C10.1 right to V063; V063 down x~209 to y~590, right along y~590 to U3.8 and U3.7 (y=590 copper 209-277)"}
+- {group: B50, members: [C2.2, V040, R2.4, R2.3, R2.2, R2.1, V055], note: "an island: C2.2 down to V040 (level 225 at the gap), V040 down to a strip at x~31 (y 373-453 continuous, laminate at x 24) that all four left R2 lands touch, down to V055"}
+- {group: B51, members: [TP1.1, V049], note: "short curved trace from TP1 up-right to V049; TP1 separate from the X1.1 trace at y~440 / 457"}
+- {group: B52, members: [U3.1, U4.4], note: "U3.1's tail down x~240, right along y~514-516 to x~437, down x~437 to y~563, right into U4.4"}
+- {group: B53, members: [U3.2, V058], note: "U3.2 down to V058 (x=270.7 copper 450-492)"}
+- {group: B54, members: [R6.1, U3.3, V059], note: "R6.1 down to U3.3, on to V059 (x=302.3 copper 418-502)"}
+- {group: B55, members: [U3.4, V060], note: "U3.4's right side and V060's right spoke open into a closed copper region (x 342-395, y 442-506; a finger at x 391-396 ends at y~448, another at x 356-364 ends at y~436): no other object"}
+- {group: B56, members: [R6.2, V053, U4.2], note: "R6.2 right at y~427 to x~365, diagonal down to (375,438), into a thin trace at y~438-441 that touches V053's top (V053 has a dark ring elsewhere) and runs right to x~427, down x~430 (y 442-478) into U4.2's top; separated by a 6-8 mil gap from the pour band above (y 412-432) and from R7.2", doubt: "thin trace between two gaps; fine grids 330-410 / 415-465 x 434-486"}
+- {group: B57, members: [R7.1, U4.1, V061], note: "R7.1 down to U4.1 (x=410 copper 470-504); V061 joins U4.1's left (levels 212-228 at x=397.6)"}
+- {group: B58, members: [V064, U4.5, C13.1], note: "V064 down to U4.5, U4.5 down to C13.1; C13.1 ends 4-5 mil above the bottom strip (gap y 607-611)"}
+- {group: B59, members: [V065, U3.6], note: "lollipop trace, dark all round"}
+- {group: B60, members: [V066, U3.5], note: "lollipop trace, dark all round"}
+- {isolated: [X1.4], note: "X1.4: the board's own copper joins nothing. The land is hidden under the hand-made wire loop (no sanded land rectangle shows); on the X-ray the only bright shape there is the wire's U loop, with black (no copper on any layer) left, right and below the land; above it the bright band towards X1.1 follows the wire's two arms.", doubt: "moderately sure (~70 %): the wire covers the path X1.4 -> X1.1 and could hide a short trace under it; the land itself may have been torn off in the rework"}
+- {isolated: [C11.1], note: "under the potting; the only thing leaving C11.1 is the hand-made wire (down-left to X1.1); no sanded copper beside the wire, unlike the C11.2 -> X1.2 trace on the other side", doubt: "potting residue; the X-ray band C11.1 -> X1.1 matches the wire's path"}
+- {isolated: [V009], note: "dark all round", doubt: "under the potting edge; the X-ray shows no copper leaving it to the left, up or right"}
+- {isolated: [V010, V015], note: "dark all round (laminate)"}
+- {isolated: [TH1.1, TH2.1], note: "clearance ring all round (dark at r 33.5, copper again at r 38-44)"}
