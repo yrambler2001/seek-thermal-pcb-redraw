@@ -36,3 +36,28 @@ would remain.
   pitches read true in the drawn frame (P3 0.4 mm along y, the flash's 0.8 mm along x); the outline on the BOARD edge
   (laminate) of both faces, never a mask edge (the user's 1a: outermost intact level); H1's hole at the plated wall
   (~59); H2 at the faces' mean.
+
+## Fix after rr12b (drafter r12s206h, 2026-12-02; 26 tool calls)
+1. **Field refit**: one weighted least-squares fit of all constraints (11 verticals vertical, 14 horizontal trace edges
+   horizontal, the flash rows at 31.496 mil along x, P3's 0.4 mm along y): rotation -0.0264 deg, **dx = +1.915 u - 0.859 v
+   - 5.435 u v**, dy 0 (every term needed; a constant shear chi2/dof 14.2 vs 2.75). `canvas_B` = the same + (+0.48,
+   +0.61). Residuals: verticals (1e-3) +0.31 +0.28 -0.73 +0.89 -1.34 -0.66 -0.22 +0.25 +0.05 -0.98 +0.14; horizontals
+   +0.26 +0.59 +0.27 -0.04 -0.08 -0.13 -0.32 -0.51 -0.64 +0.23 -0.04 -0.06 +0.36 +0.11; flash rows in the drawn frame
+   31.527 / 31.495 / 31.447 / 31.515 (+0.10 / -0.00 / -0.16 / +0.06 %); P3 15.747 / 15.753 (-0.005 / +0.03 %).
+2. **Outline 730.31 x 646.20 mil** (18.550 x 16.413 mm), **one R 78.5**, on the board (laminate) edge: board ends on the
+   unmasked photos by a board-vs-background test on G-R (mask 70-115, bare laminate 40-55, mat 15-35; the mid-level
+   crossing on the intact stretches). Per side vs the step-2 edge (Fns / Fs / Bp -> taken): left +0.70 / +1.63 / +0.30
+   -> +0.70; right +0.12 / -0.18 / -0.09 -> -0.09; top +1.66 / +1.08 / (unreliable) -> +1.4; bottom +0.73 / +1.09 / -0.75
+   -> +0.73 (the faces 1.7 apart at the bottom, no clean cause; the median of the board readings). Not usable:
+   B.Mask@Unmasked (its yellow backing matches the laminate: reads the mask edge 1-2.5 inside); **the X-ray (its board
+   ends 10-12 mil inside the photos' edges on every side**: `edgezoom.png`, `edgezoom2.png`). R 78.5 = mean of the
+   tangent fits at TR 80.30 / 81.10, BL 76.95 / 75.45, BR 80.10 / 77.35 (TL scraped and burnt, 82.8 / 83.05, unused;
+   free fits 74.7-82.4). The left side has a real tab remnant at y ~255-385 (out 10-11 on all four photos; earlier
+   called background): left out, as the filed recesses at the bottom and right. Origin px (331.233, 215.170).
+3. **H1** hole 58.9 (the plated wall: B.Cu 58.30, rr12b 58.6, B.Mask 58.7, X-ray 59.7-60.2), pad 64.1;
+   `MH_PTH_59_64` (replaces `MH_PTH_63_64`); centre (126.22, 84.18) (the ring's outer-edge fit). DRC 1: H1's ring 2.6
+   < 4 (the user's 2a; step 8).
+4. **H2** centre (652.55, 566.43) = mean of F.Cu (652.66, 566.57) d 67.17 and B.Mask@Unmasked (652.44, 566.28) d
+   64.19; drill 65.7; keep-out d 90.4 (step 6).
+TH1 (116.84, 240.96), TH2 (77.30, 555.05) (B rings +0.27 / +0.21 and +0.17 / +0.22 from F). Crops `chk3_holes.png`,
+`chk3_corners.png`, `chk3_lefttab.png` (`work\S206_half\views\r12s206h\`). Build: readback 0, DRC 1 (H1's ring).

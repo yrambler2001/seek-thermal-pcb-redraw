@@ -4,7 +4,7 @@
 units: mil
 px_per_mm: 320.705
 rotation_deg: -0.0264
-origin_px: [336.942, 226.572]
+origin_px: [331.233, 215.170]
 note: >-
   Step 1 (agent r12s206h, 2026-12-01). SCALE from P3's 0.4 mm pitch (the board-to-board connector on the component
   side; the photo shows 2 x 14 lands, not 2 x 12: step 3): 28 land centres measured on B.Mask (the tin bars in the
@@ -30,26 +30,26 @@ note: >-
   lines: the photos are SHEARED (reviewer finding 1), so the vertical lines go into the `canvas` field (below), not into
   the rotation. Not used: the outer pour edges along the board edges (top -2.27e-3, left dx/dy +0.49e-3 raw): they
   deviate from the inner lines by ~1.8e-3 (photo distortion near the board edges, or the pull-back itself).
-  ORIGIN: provisional (step 1) at P3's land R2; step 2: the outline's bounding-box top-left; re-fitted after the shear
-  (2026-12-02, two passes): the left / top board ends = the mean of the two faces' unmasked readings (outline.yaml) ->
-  origin px (336.942, 226.572); P3's land R2 (B.Mask, canvas_B) is at (687.63, 231.24) in this frame.
+  ORIGIN: provisional (step 1) at P3's land R2; step 2: the outline's bounding-box top-left; re-fitted after the joint
+  field fit and the board-edge re-read (2026-12-02, the re-review rr12b and the user's S1a answer 1a): left / top board
+  ends (outline.yaml) -> origin px (331.233, 215.170).
   F.Cu is the reference photo (the pipeline aligned every layer to it); no per-layer registration fields yet (step 4a).
-  X / Y SCALES SEPARATELY (the orchestrator's rule, 2026-12-01): px_per_mm = P3's axis = y (P3's 0.4 mm pitch runs along
-  y): P3 320.69 +- 0.09 (B.Mask) / 320.80 +- 0.22 (B.Cu) -> 320.705 +- 0.08 (the reviewer: 320.55-320.97); the 8-land part
-  at the left (0.5 mm along y) 320.0 +- ~1. Along x only the 8-pin part's 0.8 mm land rows: 320.40 +- 0.15 (bottom row
-  B.Mask 256.49 / B.Cu 256.22 px, top row lands 1-3 256.0 / 256.55), -0.095 % from y; the reviewer's two methods on the
-  same row differ by 0.25 % (B.Cu 320.52 / 320.75, B.Mask 320.92 / 320.79) -> inside the row's method spread: NO x / y
-  scale difference (orchestrator, 2026-12-02: dx's u-term 0). Round features read x 0.9-3 % wider (lighting): not used.
-  SHEAR (reviewer rv12s206h finding 1; measured here, 2026-12-02): vertical lines lean against the horizontal ones, more
-  on the right. Raw photo slopes dx/dy (1e-3) of long vertical edges: x ~14 mil (the outer pour edges, 4 photos) -0.16;
-  B.Cu edges at x px 951 / 1276 / 1321 / 1812 (75 / 115 / 121 / 181 mil) -0.53 / -1.75 / -0.17 / -2.04; B.Cu via column
-  x 164 (6 vias) -2.63; F.Cu boundary x 192 -1.66 (+-0.14); F.Cu edge x 278 -1.66; P3's right column (688) -4.09 (B.Mask)
-  / -5.12 (B.Cu); the outer pour edges at x ~714 (4 photos) -4.14. Shear = slope + rotation (-0.46): weighted fit
-  c2 + c4 x / 1000 with c2 -0.85, c4 -5.47 per 1000 mil (chi2 / dof 2.75; a constant shear -2.25 fits far worse, 14.2):
-  -0.85 at the left edge, -1.75 at x 164, -4.68 at P3 (the reviewer: ~-2 on the left, -4.5 at P3). Checked on the
-  unmasked photos: the left board end now reads dx/dy -0.67 / +0.63 / -0.28 / -0.22, the right -0.59 / -0.59 / -0.98 /
-  -1.41 per 1000 (uedges2.py). -> field `canvas`: dx = -0.85 v - 5.47 u v (u = x / 1000, v = y / 1000, zero at the
-  origin), dy = 0; the c4 term also makes the x scale vary with y (-0.55 % per 1000 mil of y).
+  THE FIELD `canvas` = ONE weighted least-squares fit of all the constraints together (re-review rr12b, 2026-12-02;
+  step-2 first had the shear alone, whose u v term shrank the x scale 0.26-0.33 % at the flash's rows, so the 0.8 mm
+  rows read +0.24 % in the drawn frame): (a) 11 long vertical edges vertical (raw photo dx/dy, 1e-3: x ~14 mil the outer
+  pour edges on 4 photos -0.16; B.Cu edges at x 75 / 115 / 121 / 181 mil -0.53 / -1.75 / -0.17 / -2.04; B.Cu via column
+  x 164 -2.63; F.Cu edges x 192 / 278 -1.66 / -1.66; P3's right column x 688 -4.09 (B.Mask) / -5.12 (B.Cu); outer pour
+  edges x ~714 -4.14); (b) 14 horizontal B.Cu trace edges horizontal (y px 2285-3327); (c) the 8-pin part's 0.8 mm land
+  rows along x = 31.496 mil (raw pitch px: bottom row B.Mask 256.49 / B.Cu 256.22 at y ~594, top row lands 1-3 B.Mask
+  256.0 / B.Cu 256.55 at y ~469); (d) P3's 0.4 mm pitch along y = px_per_mm (no dy terms). Unknowns: rotation, dx's u,
+  v and u v terms (a constant shear fits far worse: chi2 / dof 14.2 vs 2.75; no other term needed). Result: rotation
+  -0.0264 deg, dx = +1.915 u - 0.859 v - 5.435 u v (u = x / 1000, v = y / 1000 from the origin), dy = 0. Residuals:
+  verticals (1e-3) +0.31 +0.28 -0.73 +0.89 -1.34 -0.66 -0.22 +0.25 +0.05 -0.98 +0.14; horizontals +0.26 +0.59 +0.27
+  -0.04 -0.08 -0.13 -0.32 -0.51 -0.64 +0.23 -0.04 -0.06 +0.36 +0.11; flash rows in the drawn frame 31.528 / 31.495 /
+  31.447 / 31.514 mil (+0.10 / -0.00 / -0.16 / +0.06 %); P3 15.747 (B.Mask) / 15.753 (B.Cu) mil (-0.005 / +0.03 %). The
+  shear: -0.86 per 1000 at the left edge, -1.75 at x 164, -4.66 at P3; the u v term makes the design x lengths
+  0.19 % shorter than the raw photo's at the top edge and 0.16 % longer at the bottom. Not used: round features
+  (lighting), the die's bond fingers (pitch unknown).
   FACES' ARTWORK OFFSET (the orchestrator's rule, SENSORS.md; reviewer finding 14): the component-side rings sit off the
   sensor-side ones while the drills agree: fbring.py, ring outer edges (circle fits, this frame incl. `canvas`): 32 clean
   vias B - F mean (+0.43, +0.55), sd (0.30, 0.64); TH1 (+0.70, +0.82), TH2 (+0.63, +0.87) (the large clean rings, weight 4
@@ -58,5 +58,5 @@ note: >-
   as a constant. -> field `canvas_B` = `canvas` + c0 (+0.48, +0.61), borrowed by the component-side ARTWORK photos
   (B.Cu, B.Mask, B.Mask@Parts, B.Numbers); the unmasked edge photos and the X-ray stay on `canvas`.
 layers:
-  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 0, -0.85, 0, -5.47, 0], dy: [0, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02 (review rv12s206h finding 1): the photos' shear, dx = -0.85 v - 5.47 u v (u = x / 1000, v = y / 1000): vertical lines lean -0.85 per 1000 at the left edge, -4.7 at P3 (frame note); no x / y scale difference (u-term 0, the orchestrator); every photo layer borrows it"}
-  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.48, 0, -0.85, 0, -5.47, 0], dy: [0.61, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02: `canvas` + the faces' artwork offset (+0.48, +0.61) (component-side rings - sensor-side rings: 32 vias + TH1 / TH2, frame note); borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers"}
+  canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 1.915, -0.859, 0, -5.435, 0], dy: [0, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02 (reviews rv12s206h / rr12b): ONE least-squares fit of the vertical lines, the horizontal lines, the flash's 0.8 mm rows along x and P3's 0.4 mm along y (frame note): dx = +1.915 u - 0.859 v - 5.435 u v, dy = 0; every sensor-side photo, the X-ray and the unmasked photos borrow it"}
+  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.48, 1.915, -0.859, 0, -5.435, 0], dy: [0.61, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02: `canvas` + the faces' artwork offset (+0.48, +0.61) (component-side rings - sensor-side rings: 32 vias + TH1 / TH2, frame note); borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers"}

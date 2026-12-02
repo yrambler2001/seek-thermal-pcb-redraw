@@ -1,27 +1,29 @@
-# Board S206_half outline (Edge.Cuts), step 2: drafter r12s206h (2026-12-01; re-read 2026-12-02 after the review
-# rv12s206h: the photos' shear in frame.yaml `canvas`). Coordinates in the FINAL frame (origin = the outline's
-# bounding-box top-left, frame.yaml). Shape: 729.70 x 644.07 mil (18.534 x 16.359 mm), a rectangle with edges parallel to
-# the axes and ONE corner radius R 78.3 on all four corners (the user's rule: the corners look alike within the
-# measurement once the shear is in the frame). Measured values, no rounding (no designed value found).
-# Edge reference: the UNMASKED photos (inputs.yaml *@Unmasked: the board with the mat around it; the aligned photos end
-# in the pipeline's convex cut, which runs inside the board at the corners), all on `canvas` (the physical frame):
-# F.Mask@Unmasked (Fns), F.Mask@ShutterUnmasked (Fs), B.Mask@Unmasked (Bm), B.Mask@PartsUnmasked (Bp); B.Cu@Unmasked
-# not used (a dark side band beyond the laminate). work/S206_half/r12s206h/uedges2.py: the G-R channel (green mask
-# 65-115 vs the grey mat 15-35), outward normals every 2.5 mil, board end = the mid-level crossing nearest the drawn
-# edge; medians per photo over the tab-free parts (top x 30-135 / 395-700, bottom 30-210 / 525-700, left / right y
-# 30-180 / 430-615). Every edge = the MEAN of the four photos: the two faces disagree by ~1.5-2.5 mil per side (the
-# sensor-side photos read the board end 0.35-1.3 outside, the component-side ones 0.3-1.4 inside: the edge's side wall
-# / the faces' photo registration), so each edge sits between the faces.
-# NOT DRAWN (panel tab remnants and filing, the same on every photo of both faces): bottom, a filed recess x ~225-495,
-# 5-8 deep; right, filed recesses y ~230-408, 1.5-7 deep; top, a step at x ~500 (the part right of it sticks out ~1);
-# left, a shallow recess y ~187-261 (~1-3) (the light-grey patch beyond the left edge further down is the background on
-# the unmasked photos, not a tab stub: q2_left_tab.png). The straight design edge is drawn through them.
-# DAMAGE: none on the four corners or the edges; the two burnt areas surround the holes H1 / H2 (holes.yaml).
-- {id: E_top, kind: line, pts: [[78.3, 0.00], [651.40, 0.00]], note: "top edge y 0 = mean of the four unmasked photos' board ends (uedges2.py, x 30-135 / 395-700): Fns +0.41, Fs +0.35 (outside), Bm -0.57, Bp -0.28 (inside) -> mean -0.02 (+ = outward); per-photo sd 1.0-1.3 (the step at x ~500, reviewer finding 8). The origin's y."}
-- {id: E_tr, kind: arc, c: [651.40, 78.3], r: 78.3, a0: 270, a1: 360, note: "top-right corner, the common R 78.3 = the mean of 16 tangent-arc fits (4 corners x 4 unmasked photos, sector 15-75 deg, rays every 1 deg, uedges2.py): TR 75.75 / 76.05 / 80.55 / 80.00 (Fns / Fs / Bm / Bp), mean 78.09; TL mean 80.25, BL 76.14, BR 78.63; per corner the faces differ by 4-9 (the face offsets above), the corners by +-2.1: alike. Free circle fits (no tangency): TR 76.86 / 75.93 / 73.10 / 75.38, rms 0.14-0.22."}
-- {id: E_right, kind: line, pts: [[729.70, 78.3], [729.70, 565.77]], note: "right edge x 729.70 = mean of the four unmasked photos (y 30-210 / 430-615): Fns +1.27, Fs +1.19, Bm -1.39, Bp -1.11 (relative to x 729.70, + = outward) -> mean -0.01; slopes now -0.7 / -1.0 / -0.9 / -1.6 per 1000 (before the shear term -4 per 1000). Width 729.70 mil = 18.534 mm."}
-- {id: E_br, kind: arc, c: [651.40, 565.77], r: 78.3, a0: 0, a1: 90, note: "bottom-right corner, the common R 78.3 (see E_tr): BR tangent fits 76.90 / 73.25 / 82.25 / 82.10 (Fns / Fs / Bm / Bp), mean 78.63; free fits 81.86 / 83.42 / 77.48 / 77.07 (the reviewer: 80.56 / 80.55). Its step-2 radius 89.3 came from the shear (the right edge read inside near the bottom): now alike the others."}
-- {id: E_bottom, kind: line, pts: [[651.40, 644.07], [78.3, 644.07]], note: "bottom edge y 644.07 = mean of the four unmasked photos (x 30-210 / 525-700): Fns +0.67, Fs +1.06, Bm -0.90, Bp -0.85 -> mean -0.01. Height 644.07 mil = 16.359 mm."}
-- {id: E_bl, kind: arc, c: [78.3, 565.77], r: 78.3, a0: 90, a1: 180, note: "bottom-left corner, the common R 78.3 (see E_tr): BL tangent fits 74.00 / 72.90 / 79.45 / 78.20, mean 76.14; free fits 75.95 / 79.78 / 70.56 / 75.45."}
-- {id: E_left, kind: line, pts: [[0.00, 565.77], [0.00, 78.3]], note: "left edge x 0 = mean of the four unmasked photos (y 30-180 / 430-615): Fns +0.37, Fs +1.22, Bm -0.88, Bp -0.60 -> mean +0.03; slopes -0.6 / +0.6 / -0.3 / -0.3 per 1000. The origin's x."}
-- {id: E_tl, kind: arc, c: [78.3, 78.3], r: 78.3, a0: 180, a1: 270, note: "top-left corner, the common R 78.3 (see E_tr): TL tangent fits 77.70 / 79.85 / 82.10 / 81.35, mean 80.25; free fits Fs 77.22, Bp 80.01 (Fns rms 2.0 and Bm: the scraped mask band / the yellow backing confuse the colour rule). Clean arc; H1 (the burnt hole) is ~50 mil inside."}
+# Board S206_half outline (Edge.Cuts), step 2: drafter r12s206h (2026-12-01; re-read 2026-12-02 after the reviews
+# rv12s206h / rr12b and the user's S1a answer 1a: ONE CLEAN ROUNDED RECTANGLE, each side at its outermost intact (routed)
+# level = the BOARD (laminate) edge, never a mask edge; tab remnants left out; one radius fitted to the visible corners).
+# Coordinates in the FINAL frame (origin = the outline's bounding-box top-left; frame.yaml: the jointly fitted `canvas`
+# field). Shape: 730.31 x 646.20 mil (18.550 x 16.413 mm), edges parallel to the axes, one corner radius R 78.5.
+# Measured values, no rounding (no designed value found).
+# Edge reference: the UNMASKED photos (all on `canvas`): F.Mask@Unmasked (Fns), F.Mask@ShutterUnmasked (Fs),
+# B.Mask@PartsUnmasked (Bp), B.Mask@Unmasked (Bm). work/S206_half/r12s206h/uedges3.py: along outward normals every 2.5
+# mil the BOARD end = where the G-R profile (green mask 70-115, bare laminate 40-55, the grey mat 15-35) last stays above
+# the background (bg + max(10, 4 sd)); uedges4.py refines it to the mid-level crossing between the material just inside
+# (mask on F, the bare laminate band on B) and the background. Medians on the intact parts: top x 83-158 / 508-650,
+# bottom 83-230 / 508-650, left y 83-230 / 408-565, right y 83-180 / 458-565. Numbers below: + = outside the step-2
+# edges (the frame before this re-read); the final edge in brackets.
+# Bm's background is a yellow backing whose colour matches the bare laminate: it reads the MASK edge (~1-2.5 inside on
+# every side: the mask is pulled back from the board edge on the component side) and is not used. The X-ray is not
+# usable for the edge: its board ends 10-12 mil INSIDE the photos' board edges on every side (crops edgezoom.png /
+# edgezoom2.png: the X-ray image darkens / masks a band along the board's outline), so it cannot confirm a side.
+# NOT DRAWN (tab remnants and filing, the same on both faces): left, a TAB REMNANT y ~255-385 sticking out 10-11 mil on
+# Fns, Fs, Bp and Bm alike (mid-side, ~130 mil wide: breakaway; my step-2 note called it background: wrong); bottom, a
+# filed recess x ~230-500, 5-8 deep; right, filed recesses y ~230-455, 1.5-4 deep; top, a small dip x ~470-505.
+# DAMAGE: the top-left corner's edge band is scraped / burnt (H1's area); the other corners are clean.
+- {id: E_top, kind: line, pts: [[78.5, 0.00], [651.81, 0.00]], note: "top edge: Fns +1.66 (iqr 1.8), Fs +1.08 (iqr 2.7) -> +1.4 = the board end (the mask runs to the edge on the sensor side; a whitish bevel band at the very edge counted as board; the re-review rr12b: F +1.0..+1.7 at x 515-640, B +2.4..+3.1); Bm -0.51 (its mask edge); Bp unreliable here (dark objects in its background). [y 0] The origin's y."}
+- {id: E_tr, kind: arc, c: [651.81, 78.5], r: 78.5, a0: 270, a1: 360, note: "ONE radius R 78.5 = the mean of the tangent-arc fits to these edges on the two sensor-side unmasked photos (the mask runs to the board edge there; uedges2.py, G-R mid-level along rays every 1 deg, sector 15-75 deg) at the three clean corners: TR 80.30 / 81.10, BL 76.95 / 75.45, BR 80.10 / 77.35 (Fns / Fs); TL (scraped: 82.8 / 83.05) not used. Free circle fits: TR 76.64 / 75.48, BL 74.70 / 80.10, BR 82.37 / 82.11 (rms 0.12-0.36); Bp (laminate) TR 75.20, BL 75.26, BR 77.12. The corners look alike within the readings (+-2.5): one radius (the user's rule)."}
+- {id: E_right, kind: line, pts: [[730.31, 78.5], [730.31, 567.70]], note: "right edge: Fns +0.12, Fs -0.18, Bp -0.09 (the laminate edge; the re-review: B.Mask@PartsUnmasked agrees with F) -> -0.09 (the median) [x 730.31]; Bm -2.35 (its mask edge). The faces agree within 0.3. Width 730.31 mil = 18.550 mm."}
+- {id: E_br, kind: arc, c: [651.81, 567.70], r: 78.5, a0: 0, a1: 90, note: "bottom-right corner, the common R 78.5 (see E_tr; BR tangent fits 80.10 / 77.35, free fits 82.37 / 82.11, Bp 77.12)."}
+- {id: E_bottom, kind: line, pts: [[651.81, 646.20], [78.5, 646.20]], note: "bottom edge: Fns +0.73, Fs +1.09 (the board end) vs Bp -0.75 (the laminate edge), Bm -0.90 (mask): the faces disagree by ~1.7 here (on the left / right sides they agree within 0.5; at the top the re-review's B reading is outside F's), no clean explanation (a slanted edge wall, or the component-side photos' registration near the bottom); taken: the median of the three board readings, +0.73 (Fns) = the end the sensor side shows against a clean background [y 646.20]. Height 646.20 mil = 16.413 mm."}
+- {id: E_bl, kind: arc, c: [78.5, 567.70], r: 78.5, a0: 90, a1: 180, note: "bottom-left corner, the common R 78.5 (see E_tr; BL tangent fits 76.95 / 75.45, free fits 74.70 / 80.10, Bp 75.26)."}
+- {id: E_left, kind: line, pts: [[0.00, 567.70], [0.00, 78.5]], note: "left edge: Fns +0.70, Fs +1.63, Bp +0.30 (laminate) -> +0.70 (the median) [x 0]; Bm -0.81 (its mask edge). The tab remnant y ~255-385 (+10-11 on every photo) is left out. The origin's x."}
+- {id: E_tl, kind: arc, c: [78.5, 78.5], r: 78.5, a0: 180, a1: 270, note: "top-left corner, the common R 78.5 (see E_tr); its own readings (tangent 82.8 / 83.05, free fits Fs 80.74, Bp 80.44) come from a scraped / burnt edge band (H1's area): not used for the radius."}
