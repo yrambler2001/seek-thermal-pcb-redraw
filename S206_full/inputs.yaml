@@ -27,8 +27,8 @@ layers:
   # (registration.yaml): every layer at once; drilled holes black, via barrels light spots, copper dark grey.
   # XRay = 8dbe161e... (seen from the component side; the sharper of the two); XRay@2 = 499deeb4... (from the sensor
   # side, the other oblique: features at different depths shift differently between the two -- a depth cue for G2)
-  XRay:    {file: "../work/S206_full/inputs/XRay.jpg", copper: dark (X-ray, all layers), registration: canvas}
-  XRay@2:  {file: "../work/S206_full/inputs/XRay@2.jpg", copper: dark (X-ray, all layers), registration: canvas}
+  XRay:    {file: "../work/S206_full/inputs/XRay.jpg", copper: "light (X-ray, all layers; holes and air black; was 'dark', corrected 2026-12-02, X-ray reader xs206f)", registration: canvas}
+  XRay@2:  {file: "../work/S206_full/inputs/XRay@2.jpg", copper: "light (X-ray, all layers; holes and air black; was 'dark', corrected 2026-12-02, X-ray reader xs206f)", registration: canvas}
   # The pipeline's UNMASKED stacks (out_sensors/work/S206_full_<stem>_straight.jpg: the same stacks before the
   # pipeline blacked out the background with its convex mask) mapped onto the canvas by tools/sensor_inputs.py
   # unmasked (registration.yaml `unmasked:`; SIFT + quadratic, residual 0.04-0.17 px rms on 419-865 template matches):
