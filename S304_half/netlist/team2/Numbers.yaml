@@ -1,0 +1,39 @@
+# S304_half the user's numbers (IMG_9526) -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
+# How: each dot's position from B.Numbers (view.py tiles, mirrored) and from crops of the ORIGINAL photo
+# work/S304_half/inputs/src/IMG_9526.jpg with every drawn via marked at its predicted spot (the 36-point homography of
+# registration.yaml, residual 3.4 / 6.3 px mean / max ~1 mil; crops work/S304_half/views/n2s304h/num_*.jpg); digits
+# read on the original (upright there, so 6 / 9 are safe). 70 dots = 68 vias + TH1 + TH2; no dot on H1 / H2 or a land.
+# Every via has a dot: no unnumbered via. Doubtful: the dots that sit beside their via (V042 "16", V041 "24").
+- {number: 1, members: [V001, V002, V003, V005, V009, V011, V012, V022, V023, V033, V046, V051, V052, V054, V057, V060, V062, V067, V068], note: "19 dots reading 1"}
+- {number: 2, members: [V004, V040, V055], note: "V004 (569, 55) by U2 / C8; V040 and V055 by the R2 array"}
+- {number: 3, members: [V008], note: "V008 (360, 151) beside X1, alone"}
+- {number: 4, members: [V015, V044], note: "V015 (244, 210) in the fan; V044 (111, 377)"}
+- {number: 5, members: [V010, V032], note: "V010 (244, 175) in the fan; V032 (87, 334)"}
+- {number: 6, members: [V050, V056], note: "V050 (251, 423), V056 (88, 476); a 6 (loop at the bottom) on the upright original"}
+- {number: 7, members: [V059, V063, V064], note: "V059 (302, 495), V063 (209, 529), V064 (410, 534)"}
+- {number: 8, members: [V017, V065], note: "V017 (542, 236), V065 (302, 539)"}
+- {number: 9, members: [V016, V066], note: "V016 (558, 222), V066 (334, 539); a 9 (loop at the top) on the upright original"}
+- {number: 10, members: [V030, V058], note: "V030 (549, 331), V058 (271, 495)"}
+- {number: 11, members: [V019, V061], note: "V019 (218, 268), V061 (389, 493)"}
+- {number: 12, members: [V024, V053], note: "V024 (534, 292), V053 (377, 453)"}
+- {number: 13, members: [V007, V047], note: "V007 (679, 134), V047 (557, 402)"}
+- {number: 14, members: [V043, TH1.1], note: "V043 (562, 371); the dot on TH1's hole"}
+- {number: 15, members: [V039, TH2.1], note: "V039 (618, 355); the dot on TH2's hole"}
+- {number: 16, members: [V036, V042], note: "V036 (658, 339); V042 (539, 365)", doubt: "the V042 dot's centre sits ~13 mil left of the via (at ~(525, 368)); no other via is nearer"}
+- {number: 17, members: [V031, V038], note: "V031 (642, 324), V038 (527, 345)"}
+- {number: 18, members: [V027, V029], note: "V027 (528, 315), V029 (657, 308)"}
+- {number: 19, members: [V020, V025], note: "V020 (544, 271), V025 (641, 292)"}
+- {number: 20, members: [V006, V028], note: "V006 (625, 114), V028 (562, 308)"}
+- {number: 21, members: [V049], note: "alone"}
+- {number: 22, members: [V048], note: "alone"}
+- {number: 23, members: [V045], note: "alone"}
+- {number: 24, members: [V041], note: "alone", doubt: "the dot's centre sits ~11 mil right of V041 (at ~(238, 372)) in the crowded cluster 21-27; the via lies inside the dot's lower left, and no other via is nearer"}
+- {number: 25, members: [V037], note: "alone (crowded cluster, the via inside the dot)"}
+- {number: 26, members: [V035], note: "alone"}
+- {number: 27, members: [V034], note: "alone"}
+- {number: 28, members: [V026], note: "alone"}
+- {number: 29, members: [V021], note: "alone"}
+- {number: 30, members: [V018], note: "alone"}
+- {number: 31, members: [V013], note: "alone"}
+- {number: 32, members: [V014], note: "alone"}
+- {unnumbered: [], note: "every via carries a dot"}

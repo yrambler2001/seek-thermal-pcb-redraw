@@ -1,0 +1,73 @@
+# S304_half B.Cu reading -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
+# How: by eye on view.py crops of B.Cu (5_Bottom_No_Components_Sanded: copper cream, laminate dark blue / olive), the
+# whole board in 160-mil tiles at zoom 5, every trace followed at 40-120 mil, zoom 6-30; measure.py cut / level at
+# chosen points for the narrow gaps; B.Mask / B.Mask@Parts and the user's numbers photo only to look past dirt and at X1.
+# Build --work v4. Every pad / via with B copper appears once (177 objects).
+# Overall doubts: (1) X1.4 (hand-made wire, its land not visible); (2) P3.MP is ONE name for the connector's four tabs,
+# which sit in three different B.Cu groups -- listed once, in B_PL (see its note); (3) the pour is in two pieces.
+- {group: B_PL, members: [C2.1, V023, C1.2, V033, C4.2, V046, C5.2, V057, C10.2, V067, C13.2, V068, U4.3, V062, R7.2, V054, V052, P3.MP], note: "the main component-side pour, plainly the ground pour (its vias carry the user's 1): left edge strip and the pour round TH1 / TH2 / H1 (their clearance rings: not joined), the bottom band (y 612-640) with the tongues between U3's lands, the bottom-right area up to V052, and the area Q (x 431-510, y 413-480: band A, the strip between L3's columns, R7.2's neck, V054) joined to it through a channel at (490-518, 470-478). Thermals: C2.1, C1.2, C4.2, C5.2, C10.2, C13.2 (down to the band), V023 (spokes); solid: V033, V046, V057, V067, V068 (via C13.2's right side); U4.3 joins by a spoke at x ~469 (U4.3 bottom to the area right of it) and through V062 (thermal); V052 joins by a tongue down from its ring (x 682-689). P3.MP: the bottom-right tab (685, 418) joins V052 (copper 414-430 at x 685).", doubt: "P3.MP stands for four tabs: top-left (590.6, 213.3) joins V011 + P3.2 (group B_P3_2), top-right (685.1, 213.3) joins V012 in B_PT, bottom-left (590.6, 418.1) joins P3.24 + V051 (B_P3_24), bottom-right joins V052 here; netcheck allows one entry. This pour does NOT reach B_PT on this face (see there)."}
+- {group: B_PT, members: [V002, V003, V005, V012, C3.1, R5.1, C8.2, U2.2, U2.5], note: "the top / top-right pour piece (x 395-710, y 13-200 round the U2 / C3 / R5 / C8 lands), plainly ground too (its vias carry 1): V002 four spokes, V003 / V005 / C3.1 / R5.1 / C8.2 thermals, U2.2 solid with the U2.5 diamond (joined at U2.2's lower-left), V012 by a tongue from the pour above it (copper 169-195 at x 685); the top-right connector tab P3.MP joins V012 (listed in B_PL).", doubt: "not joined to B_PL on this face: the top edge is a dark band at y 0-13 over x 330-395 (the X1 dome), the dome and the via fan separate them inside, and the connector's right column blocks the right edge (no strip past P3's lands at x > 704). They meet only through P3.MP (one pin) and the inner layers."}
+- {group: B_RC, members: [C2.2, V040, R2.4, R2.3, R2.2, R2.1, V055], note: "the R2 array's left lands joined by a common strip x 28-36 (cuts y 394 / 414 / 434); C2.2 down into V040's ring (copper 340-374 at x 43), V040 down-left into R2.4 (y 376-378: 29-39); R2.1 down into V055's ring", doubt: "R2.1 to V055: a dirt spot at (41-48, 448-452) lies on the join; the copper runs on beside it at x 30-41 (B.Mask: masked copper there) -- joined"}
+- {group: B_RD, members: [V032, C1.1, R2.5], note: "V032's ring and C1.1 touch (copper 80-116 at y 330); a strip x 83-91 runs down to R2.5"}
+- {group: B_RE, members: [V044, C4.1, R2.6], note: "V044 neck down into C4.1 (copper 104-118 at y 380, 106-115 at y 394); R2.6 bridged to C4.1 (copper 70-116 at y 404.5)"}
+- {group: B_RF, members: [R2.7, C5.1, V056], note: "R2.7's land bridged right (y 418-428), then a band x 102-111 down to C5.1; V056's ring touches C5.1 (copper 81-116 at y 480)"}
+- {group: B_RG, members: [R2.8, C10.1, V063, U3.8, U3.7], note: "R2.8's lower left down a strip x 62-70 to y ~495, right along y 500-507, diagonal down to C10.1's left side; C10.1 right into V063 (copper 170-206 at y 530); V063 strip x 206-213 down, right at y 588-595 into U3.8; U3.8 and U3.7 bridged at y 584-595"}
+- {group: B_X11, members: [V050, X1.1, C11.1], note: "V050 down, left along y 440, down x 219-226, left along y 458, up x 179-185 (y 458-300), jog to x 166-171 (y 290-200), diagonal up-right to (255, 105), along y 102-106 into X1.1; C11.1 by a thin diagonal trace down into X1.1. The hand-made wire from X1.1 is not copper."}
+- {group: B_X12, members: [V001, C11.2, X1.2], note: "V001 neck into C11.2; thin trace from C11.2 down-right into X1.2"}
+- {group: B_X13, members: [V008, X1.3, R1.1], note: "V008 to X1.3 by a faint short trace (y 148-153), V008 down x 357-365 then diagonal into R1.1"}
+- {group: B_R12, members: [R1.2, P3.8], note: "R1.2 right along y ~201, down x 452-458 between L1's columns, right at y ~290 (465, 289.5), up-right past V020's right side (546, 254) into P3.8"}
+- {group: B_TP1, members: [TP1.1, V049], note: "an arm from TP1's top right to V049's lower left (copper 428-433 at x 215); the V050 trace passes below V049 (gap 431-438 at x 230)"}
+- {group: B_L31, members: [V048, L3.1], note: "along y ~406-409"}
+- {group: B_L32, members: [V045, L3.2], note: "along y ~387, into L3.2 (393)"}
+- {group: B_L33, members: [V041, L3.3], note: "along y ~374"}
+- {group: B_L34, members: [V037, L3.4], note: "right, diagonal down to y ~362, under L2, up into L3.4"}
+- {group: B_L21, members: [V035, L2.1], note: "right y ~335, diagonal down to y ~345"}
+- {group: B_L22, members: [V034, L2.2], note: "up to y ~322, right, down into L2.2"}
+- {group: B_L23, members: [V026, L2.3], note: "along y ~309"}
+- {group: B_L24, members: [V021, L2.4], note: "along y ~287"}
+- {group: B_L25, members: [L2.5, V020], note: "right along y ~287, down to 303 (x 450-500), up-right into V020's lower left"}
+- {group: B_L26, members: [L2.6, V027], note: "along y ~306-315"}
+- {group: B_L27, members: [L2.7, V038], note: "y ~326-330, down-right into V038"}
+- {group: B_L28, members: [L2.8, V042], note: "y ~345, down-right into V042"}
+- {group: B_L11, members: [V019, L1.1], note: "along y ~267, into L1.1 (274)"}
+- {group: B_L12, members: [V018, L1.2], note: "along y ~249-254"}
+- {group: B_L13, members: [V013, L1.3], note: "diagonal to y ~238, right"}
+- {group: B_L14, members: [V014, L1.4], note: "diagonal to y ~225, right, up into L1.4"}
+- {group: B_L15, members: [L1.5, P3.1], note: "nested diagonals up-right from L1's right lands, right along y 150 / 161 / 173 / 184, down at x 655.8 / 645.1 / 634.2 / 622.5 (outermost to innermost): L1.5 -> x 655.8 -> P3.1"}
+- {group: B_L16, members: [L1.6, P3.3], note: "nested trace 2, down x 645.1 -> P3.3"}
+- {group: B_L17, members: [L1.7, P3.5], note: "nested trace 3, down x 634.2 -> P3.5"}
+- {group: B_L18, members: [L1.8, P3.16], note: "nested trace 4 (innermost), down x 622.5 to y ~335, left into P3.16"}
+- {group: B_L35, members: [L3.5, P3.17], note: "nested diagonals down-right from L3's right lands, left legs y 448 / 459.6 / 469.4 / 480.3 (x 600), up at x 618.5 / 631.3 / 644 / 656.6 into P3.17 / 19 / 21 / 23"}
+- {group: B_L36, members: [L3.6, P3.19], note: "nested trace 2"}
+- {group: B_L37, members: [L3.7, P3.21], note: "nested trace 3"}
+- {group: B_L38, members: [L3.8, P3.23], note: "nested trace 4"}
+- {group: B_P3_2, members: [V011, P3.2], note: "V011 neck down into the top-left tab P3.MP (590.6, 213.3), the tab bridged to P3.2 (copper 201-233 at x 591)", doubt: "the tab P3.MP is listed in B_PL (one name for four tabs)"}
+- {group: B_P3_24, members: [P3.24, V051], note: "P3.24 bridged to the bottom-left tab P3.MP (590.6, 418.1), the tab down into V051 (copper 398-430 at x 591)", doubt: "the tab P3.MP is listed in B_PL (one name for four tabs)"}
+- {group: B_P3_4, members: [V016, P3.4], note: "down-right into P3.4"}
+- {group: B_P3_6, members: [V017, P3.6], note: "down-right into P3.6"}
+- {group: B_P3_10, members: [V024, P3.10], note: "along y ~292"}
+- {group: B_P3_12, members: [V028, P3.12], note: "ring touches the land's left end"}
+- {group: B_P3_14, members: [V030, P3.14], note: "right along y ~326"}
+- {group: B_P3_18, members: [V039, P3.18], note: "copper 575-615 at y 355 (the x 622.5 trace turns into P3.16 above V039)"}
+- {group: B_P3_20, members: [V043, P3.20], note: "copper 553-590 at y 370.8"}
+- {group: B_P3_22, members: [V047, P3.22], note: "up-right into P3.22"}
+- {group: B_P3_7, members: [V022, P3.7], note: "ring touches the land"}
+- {group: B_P3_9, members: [V025, P3.9], note: "copper 633-680 at y 292"}
+- {group: B_P3_11, members: [V029, P3.11], note: "ring touches the land"}
+- {group: B_P3_13, members: [V031, P3.13], note: "copper 634-680 at y 323.6"}
+- {group: B_P3_15, members: [V036, P3.15], note: "ring touches the land"}
+- {group: B_U21, members: [C8.1, V004, U2.1], note: "C8.1 framed by dark on three sides, open down to V004's ring (copper 26-70 at x 575), V004 into U2.1"}
+- {group: B_U23, members: [U2.3, V006, R5.2], note: "V006's ring bridges U2.3 and R5.2 inside one dark frame"}
+- {group: B_U24, members: [U2.4, V007, C3.2], note: "U2.4 down a strip x 575-580 (copper 103-140 at x 578) to a band y 133-142 running right to V007's ring; C3.2 joined down to V007 (copper 105-142 at x 674 / 684)"}
+- {group: B_U33, members: [R6.1, U3.3, V059], note: "R6.1 neck down into U3.3 (copper 418-465 at x 302.5), U3.3 neck down to V059"}
+- {group: B_U32, members: [U3.2, V058], note: "neck; nothing above U3.2 (laminate 410-450 at x 270.7)"}
+- {group: B_U31, members: [U3.1, U4.4], note: "U3.1's bottom down x 237-241, the strip y 513.5-516.5 right to x ~437, down x 436-439 (beside the pour finger x 424-433, gap 431-438), right into U4.4 at y 560-564"}
+- {group: B_U34, members: [U3.4, V060], note: "the island M (x 340-372, y 443-505) holds U3.4 (copper 334-362 at y 464) and V060 (335-362 at y 494); dark against R6.2 (gap 438-444 at x 348), the R6.2 trace, V053 and U4.1 (gap 377-399 at y 502)"}
+- {group: B_U36, members: [V065, U3.6], note: "keyhole frame"}
+- {group: B_U35, members: [V066, U3.5], note: "keyhole frame"}
+- {group: B_U42, members: [R6.2, V053, U4.2], note: "R6.2 right along y 428, down to y ~440 (x 380), V053's ring on it (copper 440-450 at x 375), right along y ~440 to x ~428, down into U4.2"}
+- {group: B_U41, members: [R7.1, U4.1, V061], note: "R7.1 down into U4.1 (copper 449-504 at x 410); V061's ring touches U4.1 (copper 381-420 at y 495)"}
+- {group: B_U45, members: [V064, U4.5, C13.1], note: "V064 keyhole down into U4.5 (copper 536-563 at x 410), U4.5 neck down into C13.1 (copper 409-419 at y 581); C13.1 framed off from the band below"}
+- {isolated: [X1.4], note: "the oscillator's fourth land, under the hand-made wire: on B.Cu, B.Mask, the numbers photo and the X-ray the land itself is not visible -- the wire loop (from X1.1, not copper) lies on bare laminate where the land is drawn (the X-ray shows the wire's bright U with a dark inside, where X1.1-X1.3 show solid lands); no trace leaves the area (dark laminate of the dome all round) and there is no via there. Read: X1.4's copper joins nothing on B.Cu (sure that no board trace leaves it; the land looks lifted or ground away).", doubt: "the land is hidden by the rework; what it joined before the rework cannot be read on this face"}
+- {isolated: [V009, V010, V015], note: "rings alone in laminate (V009 in the X1 dome, V010 / V015 among the via fan)"}
+- {isolated: [TH1.1, TH2.1, H1.1], note: "each in a clearance ring / clearance area of the pour, no spoke"}
