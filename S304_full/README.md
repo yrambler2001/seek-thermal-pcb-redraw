@@ -97,7 +97,7 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 |---|---|
 | 1. Inputs and frame | drafted (r12s304f), reviewed (rv12s304f: ok); the faces' offset `canvas_B` added |
 | 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer, sides after the third reader rr12c (2026-12-02) |
-| 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; review next |
+| 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; reviewed (rv3s304f: no wrong); fixed (fx3a: U2 on the shared LP5907 land; fx3b: TH value); stop S1b 2026-12-02 |
 | 4. Netlist | - |
 | 5. Routing | - |
 | 6. Zones | - |

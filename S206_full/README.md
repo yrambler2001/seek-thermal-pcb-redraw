@@ -118,7 +118,7 @@ scripts `work\S206_full\fx3a\`.
 |---|---|
 | 1 inputs, frame, registrations | drafted (r12s206f), review pending |
 | 2 outline, holes | drafted (r12s206f), review pending |
-| 3 parts | drafted (p3s206f), review pending |
+| 3 parts | drafted (p3s206f), reviewed (rv3s206f), fixed (fx3a: cap column, R3, J1, names from S304_full); stop S1b 2026-12-02 |
 | 4 netlist (G2) | - |
 | 5 routing (G3) | - |
 | 6 pours (G3) | - |

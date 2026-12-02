@@ -93,7 +93,7 @@ Main board A; a split of board B (SENSORS.md).
 |---|---|
 | 1 inputs and frame | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
-| 3 parts | drafted (p3s206h) |
+| 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02 |
 | 4 netlist | - |
 | 5 routing | - |
 | 6 pours | - |

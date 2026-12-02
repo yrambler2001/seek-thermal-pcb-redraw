@@ -231,12 +231,41 @@ Lessons (for the next waves and boards):
   B's (206) / C's (304) designator of the same part in the same role, (4) else the next free number. Every name not
   printed on the board itself is provisional until step 4. The shutter terminals' value is "TH" on all five (B / C).
 
+## G1 wave 2 results: step 3 on all five boards (2026-12-02, stop S1b)
+
+Per board: a placement drafter (p3s206f / p3s206h / p3s304f / p3s304h / p3s27), an independent reviewer (rv3s*), the
+findings routed by the orchestrator and fixed by two cross-board fixers (fx3a: the shared LP5907 land, S206_full; fx3b:
+the half boards, the shutter terminals' value). Reports: `<board>/reviews/step3_draft_*.md`, `step3_review_*.md`;
+`sensors_common/reviews/step3_types_*.md`, `step3_fix_*.md`. Orchestrator builds `--work s1b`: readback 0, no PROBLEM
+lines; DRC 0 / 0 except the known (the half boards' H1 ring, the user's 2a; S304_full_27's 22 bond-land clearances at
+0.24 mm, step 8). Review pages `out/review_<board>/index.html`; the user's page `out/review_sensors/s1b_choices.html`.
+
+| Board | Parts (+ holes) | Names | Board-own land types | Notes |
+|---|---|---|---|---|
+| S206_full | 15 (P3, U2 LP5907, R2 / R3 arrays, R5, 8 caps, J1 unfitted FPC, U3 die) | none printed: from the sister S304_full (cap column C1, C2, C5, C4, C7, C6; U2, C9, C3, R5), R3 from S206_half, J1 next free | - | the cap column's right lands were 4.4 mil off (fp3a's 34.6 pitch was a misreading: 1.0 mm); J1's contacts 38.4 |
+| S206_half | 29 (flash U3, U4 SC70-5, U2, X1 can, TP1, R1 dnp, C11, 0402s, R2 / R3, P3, U5 die) | printed; X1, C11, U5 by role | `RARRAY4_0804_END_L18.3` (R3) | X1 / C11 / R1 under the potting from the X-ray (question 2 to the user) |
+| S304_full | 35 (P3, U2, L1-L3 filters, R1 51R, R2, R5, 8 caps, TP1-TP18, U3 die) | printed (the third filter L3); TP1-TP18, U3 by role / position | - | no wrong findings |
+| S304_half | 24 (flash U3 MX25L3233F, U4, U2, X1 can (4th land drawn as designed), L1-L3, R1 dnp, C8, C11, 0402s, R2, TP1, P3, U5 die) | printed; C8, C11, R1 from the sister S206_half; X1, U5 by role | - | the potting lands read ~0.5 / side small (unsanded): the shared type |
+| S304_full_27 | 13 (P3 from B.Mask, R1 51R, R2 10R, C1, C2, C4-C7, U1 / U2 / L3 0804 arrays, U3 die); H1 / H2 -> TH1 / TH2 | printed (no C3: a gap in its numbering); U3 by role | - | U1 / U2 are 8-terminal arrays (filters), not ICs |
+
+Die orientation on every board: bond land 1 where B's / C's ground fingers join the copper (the 206 boards 13 / 15, the
+304 boards 1 / 18 / 20); the step-4 netlist confirms. The shutter terminals' value "TH" on all five.
+
+Lessons:
+- **A land measured where traces or pours meet it reads long or offset**: the type agent's FPC contacts and 100r arrays
+  read 2.5-3.6 mil long (trace tapers), S206_full's cap column 4.4 mil off (the pour's relief edge); reviewers measured
+  free ends only. Type agents' instance lists are a start; the drafters moved centres by up to 1.7 mil.
+- **Sister boards share their numbering** (PCB2435 / 2436, PCB1830 / 1887): the naming rule (above) took names from
+  the sister's silk, not from B / C.
+- **Unsanded areas** (potting) show lands ~0.5 mil per side smaller: compare like for like (mask photo with mask photo).
+- `tools/review_html.py` now falls back to the nearest photo layer where a board has no notes / inner-layer photos.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **steps 1-2 done on all five (stop S1a, 2026-12-02)**: drafted, reviewed, fixed, re-reviewed, S304_full's edges by a third reader; the user's S1a answers 1a / 2a applied ("G1 wave 1 results"); **next: wave 2 = step 3 (parts)** |
-| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers pending (`out/review_sensors/s1b_choices.html`) |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | next: the method page (after the user's S1b answers) |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
@@ -250,7 +279,7 @@ ones). A stop is taken only when no agent is running.
 | Stop | Group | When | For the user |
 |---|---|---|---|
 | S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations -- **reached 2026-12-02** |
-| S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) |
+| S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) -- **reached 2026-12-02** |
 | S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay |
@@ -266,4 +295,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02, stop S1a): steps 1-2 done on all five sensor boards** ("G1 wave 1 results": frames with per-axis / shear fields and `canvas_B`, registrations of the numbers photos and X-rays, outlines to the user's 1a, holes; every report in `<board>/reviews/step12_*.md`; private builds `--work r12s<board>` readback 0, DRC 0 / 0 but the half boards' H1 (2a, step 8)). The drafts live in each board's decision files (committed); there is no shared `draw.py <board>` build yet. **Next: G1 wave 2 = step 3 (parts)**, as the user's 3a: two type agents for the shared footprints (`sensors_common/footprints/`, board.yaml `footprint_dirs`; reused from A-D where the part is the same; P3 = 24 contacts + 4 GND corner tabs as the working reading, rows ~2.40-2.46 mm apart: identify the part; S304_half / S206_half's x field rests on the flash being a 0.8 mm 8-USON), then one placement drafter per board (values from the red labels; P3 placed from B.Mask on S304_full_27), reviewers, fixers, a review page per board, stop S1b.
+**Resume here (2026-12-02, stop S1b): steps 1-3 done on all five sensor boards** ("G1 wave 1 results", "G1 wave 2 results": frames, outlines, holes; 23 shared land types in `sensors_common/footprints/` + one board-own; every part placed, reviewed, fixed; names by the cross-board rule; builds `--work s1b` readback 0, DRC 0 but the known). The user's S1b page `out/review_sensors/s1b_choices.html` (review pages `out/review_<board>/`): **1** P3 = the DF40C-24DP plug numbered as the reference's plug column (rec. a); **2** S206_half's C11 value / R1 fitted under the potting (rec. a: 100n, unfitted, as S304_half). **Next: apply the answers (and any review-page comments), then the G2 method page (step 4, netlist)**: vias and outer readings per board, the user's numbered groups (per photo), nets named from B (206) / C (304) and the connector table, the layer count (4 or 6) proposed with crops; stop S2.

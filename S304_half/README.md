@@ -87,7 +87,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 |---|---|
 | 1. Inputs and frame | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 2. Outline and holes | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
-| 3. Parts | drafted (p3s304h, 2026-12-02); review pending |
+| 3. Parts | drafted (p3s304h, 2026-12-02), reviewed (rv3s304h), fixed (fx3b: R1, C8, C11 names, the potting lands, TH value); stop S1b 2026-12-02 |
 | 4. Netlist | - |
 | 5. Routing | - |
 | 6. Zones | - |

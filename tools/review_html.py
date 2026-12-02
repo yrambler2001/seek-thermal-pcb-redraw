@@ -225,15 +225,22 @@ def main():
     for f in out.glob("photo_*.jpg"):
         f.unlink()
 
+    # boards without the notes photos or inner-layer photos (the sensor boards): the nearest photo layer instead; an
+    # inner copper layer with neither a photo nor drawn copper (a 2-layer board) is left out
+    have = set(b.layer_names())
+    pick = lambda *ls: next((x for x in ls if x in have), None)
     img = bg()
     for L in reversed(COPPER):
         paint(img, cu[L], COL[L], 0.75 if L != "B.Cu" else 1.0)
     paint(img, silkd["F"], COL["F.SilkS"])
-    emit("All layers", "All layers (top view, F.Cu on top + F.SilkS)", finish(img), "F.Notes",
-         outline([(cu["F.Cu"], LINE["cu"]), (silks["F"], LINE["silk"])]))
+    emit("All layers", "All layers (top view, F.Cu on top + F.SilkS)", finish(img),
+         pick("F.Notes", "F.Mask", "F.Cu"), outline([(cu["F.Cu"], LINE["cu"]), (silks["F"], LINE["silk"])]))
     for L in COPPER:
+        pl = pick(L, "XRay")
+        if pl is None or (L not in have and not cu[L].any()):
+            continue
         img = bg(); paint(img, cu[L], COL[L])
-        emit(L, L, finish(img), L, outline([(cu[L], LINE["cu"])]))
+        emit(L, L, finish(img), pl, outline([(cu[L], LINE["cu"])]))
     for s in "FB":
         img = bg()
         paint(img, cu[f"{s}.Cu"], tuple(int(c * 0.35) for c in COL[f"{s}.Cu"]))
@@ -245,8 +252,8 @@ def main():
     for L in COPPER:
         paint(img, cu[L], COL[L], 0.75 if L != "F.Cu" else 1.0)
     paint(img, silkd["B"], COL["B.SilkS"])
-    emit("B side", "B side (B.Cu on top + B.SilkS; seen from the top, not flipped)", finish(img), "B.Notes",
-         outline([(cu["B.Cu"], LINE["cu"]), (silks["B"], LINE["silk"])]))
+    emit("B side", "B side (B.Cu on top + B.SilkS; seen from the top, not flipped)", finish(img),
+         pick("B.Notes", "B.Mask@Parts", "B.Mask", "B.Cu"), outline([(cu["B.Cu"], LINE["cu"]), (silks["B"], LINE["silk"])]))
 
     data = {"board": B, "build": build, "store": store, "w": W, "h": H, "res": res, "x0": x0, "y0": y0, "mm0": MM0,
             "mil_mm": 0.0254, "layers": entries, "questions": questions}

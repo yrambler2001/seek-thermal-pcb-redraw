@@ -109,7 +109,7 @@ F.Cu).
 |---|---|
 | 1 inputs, frame, registrations | drafted (r12s27), reviewed (rv12s27), fixed |
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
-| 3 parts | drafted (p3s27) |
+| 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
 | 4 netlist | - |
 | 5 routing | - |
 | 6 pours | - |
