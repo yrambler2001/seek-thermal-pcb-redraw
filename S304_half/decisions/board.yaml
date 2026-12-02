@@ -7,3 +7,10 @@ copper_layers: 4             # stop S2 (the user's 8a, 2026-12-02): one 4-layer 
                              #   channels, In2 the routes (both "supposed": the user's numbers, the X-ray where it shows
                              #   copper); the layer trials SENSORS.md "G2 results" (S304_half's X-ray hinted at 6)
 thickness: 1.6mm             # provisional; unknown: decided in G5 (the user may measure)
+# G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, DRAFTING.md "Width classes, sensor boards"):
+rules:
+  min_hole: 6.0              # the vias' drill 6.1; KiCad's default 8 mil is above it
+  min_via_dia: 15.6          # the vias' ring 15.7; KiCad's default 16 mil is above it
+  min_track: 2.9             # the thin class 3 (0.0762 mm)
+  clearance: 5.0             # the drafters' DRC: trace - ring 5.7, the bond lands 5.3 apart (g3_width_survey_ws2.md); step 8 decides
+netclass_default: {clearance: 5.0, track: 3, via_dia: 15.7, via_drill: 6.1}   # G3 widths: thin class, the via

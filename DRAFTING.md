@@ -393,6 +393,58 @@ offset** (gaps: raw - offset):
   strips N1 B.Cu x ~186, y 302-372 (~3.6, with side spokes) and N8 F.Cu x ~813, y 60-145 (~3.7)): leave them and list
   them in the report.
 
+**Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on `out/review_sensors/g3_widths.html`,
+all as recommended; surveys `sensors_common/reviews/g3_width_survey_ws1.md` (S206_full, S304_full), `_ws2.md`
+(S206_half, S304_half), `_ws3.md` (S304_full_27)). For each of the five sensor boards they **replace** the tables of
+boards A, D, C and B above; the rules on local spots, necks, flares / teardrops and very short links apply with the
+board's numbers; every `A` in a command reads the board's folder name. Three sets, none the main boards': the sisters
+S206_full / S304_full share one, S206_half / S304_half another, S304_full_27 has its own (closest to its main board D).
+
+**Reading the photos.** B.Cu is the sanded component side. F.Cu is the sensor side **seen through its mask** on every
+board; its bare gold / cream areas (mask openings, the bond lands' window) read like a sanded face. The mask's white rim
+(a highlight beside each copper edge) lies **outside** the copper and is not copper: "a trace reads ~1 mil wider through
+the mask" is the rim. Each masked photo has its own rule (the surveys' section 1; design = raw + offset, gaps raw -
+offset):
+
+| board | B.Cu (sanded) | F.Cu masked traces | F.Cu bare | masked pour edges |
+|---|---|---|---|---|
+| S206_full (green mask) | +0.09 | Otsu (`measure.py` default) -0.85 | 0 | read ~1.1 into the gap |
+| S304_full (blue mask) | 0 | `--thr 95` envelope -2.33 (Otsu finds one highlight only: unusable) | 0 | read ~1.4 into the gap |
+| S206_half (green) | +0.25 | the copper core (yellowness r - b at its mid level, the rim excluded) +0.5 | +0.5 | - |
+| S304_half (blue) | +0.1 | the midpoint of the two highlight lines at each edge ("pair-mid") -0.2 | 0 | - |
+| S304_full_27 (blue) | 0 | the highlight lines: vertical runs inner pair +0.4 (outer pair -1.3), horizontal runs the pair -0.6 | 0 | - |
+
+The colour-profile methods (S206_half core, S304_half pair-mid, S304_full_27 lines) are the surveyors' scripts
+`work/sensors/g3w/ws2/pw.py` (one profile with a chosen colour expression; see its docstring) and
+`work/sensors/g3w/ws3/fmeas.py`; on the masked faces the class of a trace is usually plain from its neighbours (most F
+traces are thin): measure where the class is in doubt. Centrelines: the middle of the copper (the two edges, or the
+middle of the highlight pairs), not of the rim.
+
+| board | thin | mid | wide / supply | own widths (the user's answers) |
+|---|---|---|---|---|
+| S206_full | **2.76 (0.07 mm)**, both faces: every signal (B 2.59 raw, F bare 2.85) | - | **8.66 (0.22 mm)** B.Cu: U2's U-trace (B3), the CAM_VCC21 / CAM_VCC2 rails (B5, B7) | the U2 strip C9.1 - V003 - U2.1 (B2) **9.84 (0.25 mm)** |
+| S304_full | **2.76 (0.07 mm)**, both faces (B 2.60 raw, F bare 2.96; the fan to L1-L3 reads 0.27 narrower: same class) | - | **8.66 (0.22 mm)** B.Cu: R2.8 -> V058 (B43), U2.4 -> TP6 (B5) | B41 V034 -> R2.6 **6.69 (0.17 mm)**; the U2 strip C9.1 - V005 - U2.1 (B3) **9.84 (0.25 mm)** |
+| S206_half | **3 (0.0762 mm)**, both faces (B 2.75 raw, F core 2.49) | **7** (B 6.84 raw: V046 -> R6.2's loop, C9.1 - C10.1 - V045, R2.8's run; F: V036's trace to the die-attach pad) | **9** (B 8.72 raw: U2.4 -> V007's loop, R2.6 - C4.1, R2.7 - C7.1, the B8 strip) | F.Cu supply traces V011 - U5.16 (F2), V012 - U5.14 (F3), V031 - U5.2 (F12) **3.94 (0.1 mm)** (core 3.29 raw) |
+| S304_half | **3**, both faces (B 2.95 raw, F pair-mid 3.37, incl. its F supplies) | **7** (R2.8's run x ~65.6) | **9** (V032 - R2.5, V044 - C4.1, U2.4's loop) | CAM_VCC2 X1.1 -> V050 (y 105, the diagonal, x 182.3) **4.72 (0.12 mm)** |
+| S304_full_27 | **3.54 (0.09 mm)**, both faces: every signal incl. FLAG+ / FLAG- (B 3.62 raw) | **4.33 (0.11 mm)**: F.Cu U3.2 - V015 (F2), U3.19 - V019 (F16), U3.21 - V017 (F17); B.Cu CAM_VCC2 C6.2 - C7.2 - V015 | **supply 5.51 (0.14 mm)** B.Cu: R2.5 - C2.1, R2.6 - C5.2 - C4.2 - V019, R2.7 - C6.2 | the +2V8 link V049 - P3.22 **7.48 (0.19 mm)** |
+
+- **No neck-down at any die**: the fans keep their width to the bond lands and widen only in the last few mil into the
+  lands (land / teardrop shape: step 6).
+- **Short links and dogbones** take the class of their narrowest design reading (as B); a ring-height bar or a link
+  that is a broad odd shape is an area for step 6.
+- **Areas, not tracks** (the user's answers; step 6): S304_full_27's +2V8 comb at R2 (bar y ~47-61 + land-width stubs
+  to R2.1-R2.4 + V001) and its GND piece C5.1 - V002 - V003 - C4.1; the halves' bars / links joining GND lands to the
+  pour and P3's corner-tab T-bars; the full pair's GND strips beside the cap columns (S206_full x ~134.5, 1.5-2.2;
+  S304_full x ~130, ~3.2); every pour neck / sliver of the surveys (kept at the photo width, the user's 6a).
+- **Track clearance** in each board's `board.yaml` (the drafters' DRC): S206_full 5.0 (the original's smallest track
+  gap 6.2; the fan ends 5.7 from the next bond land), S206_half 4.9 (F trace-trace 5.1), S304_full 4.5 (the P3 field
+  4.7 / 4.8), S304_half 5.0 (trace - ring 5.7; bond lands 5.3 apart), S304_full_27 3.8 (trace-trace 3.94, bond lands
+  3.82). A tighter gap is the original's only if the photo shows it: measure and give it (DRAFTING's 0.2-mil rule).
+- **Vias**: S206_half's ring is 17.9 since the widths answers (the sister calibration; was 17.4); the others as
+  `vias.yaml`. Aim at the ring centre; on F.Cu / B.Cu a track end only has to lie inside the ring or land.
+- **Inner layers (In1, In2; supposed)**: the board's thin class unless the X-ray shows another width (S304_full_27's
+  In1 strips 6 / 14: their X-ray widths); the step-S3b brief gives the rest.
+
 ## Drafting zones (step 6; the user's choices 2026-11-23)
 
 The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill
