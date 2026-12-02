@@ -1,0 +1,27 @@
+# S304_full Numbers (the user's numbers photo IMG_9528) -- netlist reader n1s304f, team 1 (step 4b).
+# How: WHERE: B.Numbers (the registered photo) tiled with the drawn vias over it (--overlay B.Cu --labels), each dot
+# against the drawn vias. DIGITS: read on the ORIGINAL photo work\S304_full\inputs\src\IMG_9528.jpg, from crops centred
+# on each via (a small crop-only script: the via's design position -> the canvas by the four hole centres -> the photo by
+# a homography of registration.yaml's 25 B.Numbers point pairs; a magenta circle marks the via in each crop; sheets
+# work\S304_full\views\n1s304f\O_left.png, O_s1.png, O_s2.png). Every one of the 67 vias was looked at that way.
+# 49 green dots on the photo: 47 on vias, 2 on the shutter terminals TH1 / TH2. No dot sits on a land, a test pad or
+# another hole. Where a dot is off-centre (V021, V025, V032, V045, V061: centre 8-12 mil from the via) it still covers its
+# via, and the neighbouring vias carry their own dots.
+# Overall doubts: none on the digits (all printed clearly, two-digit numbers read whole).
+
+- {number: 1, members: [V004, V006, V007, V011, V014, V015, V018, V021, V024, V025, V026, V035, V043, V049, V052, V053, V054, V055, V059, V061, V064], note: "21 dots '1': top-right (V004, V006, V007, V011, V014, V015), right clouds (V018, V024, V052, V053, V054), left (V021, V025, V061, V064) and the x166 column (V026, V035, V043, V049, V055, V059)"}
+- {number: 2, members: [V005, V033, V056], note: "'2' on V005 (top right, by U2) and on V033 / V056 (left, by R2)"}
+- {number: 3, members: [V057], note: "one dot '3' (V057, below the fan); no other 3 on the photo"}
+- {number: 4, members: [V010, V034], note: "'4' on V010 (top of the fan, by H2) and V034 (left, by C2)"}
+- {number: 5, members: [V045, V062, TH1.1], note: "'5' on V045 (right cloud), V062 (bottom of the x166 column) and on the shutter terminal TH1"}
+- {number: 6, members: [V013, V048], note: "'6' on V013 (fan) and V048 (by R2.7 / C4); the 6 is upright on the photo (closed loop at the bottom), not a 9"}
+- {number: 7, members: [V051, V058], note: "'7' on V051 (below the die) and V058 (by C6)"}
+- {number: 8, members: [V042, TH2.1], note: "'8' on V042 (right cloud) and on the shutter terminal TH2"}
+- {number: 9, members: [V067], note: "one dot '9' (V067, bottom edge); upright 9 (closed loop at the top), no other 9"}
+- {number: 10, members: [V038, V040], note: "'10' on V038 (left cloud) and V040 (right cloud)"}
+- {number: 11, members: [V032, V039], note: "'11' on V032 (dot centre ~10 mil below the via, V027 / V038 carry their own dots) and V039"}
+- {number: 12, members: [V027, V031], note: "'12' on V027 and V031"}
+- {number: 13, members: [V023, V028], note: "'13' on V023 and V028"}
+- {number: 14, members: [V008, V030], note: "'14' on V008 (by U2 / TP1) and V030 (left cloud)"}
+- {number: 15, members: [V009, V047], note: "'15' on V009 (by C3) and V047 (left cloud)"}
+- {unnumbered: [V001, V002, V003, V012, V016, V017, V019, V020, V022, V029, V036, V037, V041, V044, V046, V050, V060, V063, V065, V066], note: "no dot: the top-edge vias V001-V003, the bottom-right vias V060 / V063 / V065 / V066 (all in the pours), and the fan-out vias V012, V016, V017, V019, V020, V022, V029, V036, V037, V041, V044, V046, V050 (crops show the bare via ring; the dots nearby sit on other vias)"}

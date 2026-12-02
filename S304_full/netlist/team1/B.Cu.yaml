@@ -1,0 +1,55 @@
+# S304_full B.Cu (component side, sanded photo, top view) -- netlist reader n1s304f, team 1 (step 4b).
+# How: by eye on view.py crops (B.Cu, overlay + --labels, bare --overlay none at zoom 14-30), the mask photo B.Mask where
+# the sanded copper was unclear, measure.py cut / edges at chosen points (and a small batch of 8-ray `edges` scans
+# around vias: clearance ring vs solid / spokes). No region tools.
+# Speckled dark frames round lands are mask remnants at the opening edge; they were judged by cuts (laminate = dark
+# plateau) not by look. Group ids are labels only.
+# Overall doubts: P3.6's corner touch to the left-row band (B4), V052's thin neck to P3.24 (B1), TP14's joins (B12).
+
+- {group: B1, members: [P3.MP, V014, V015, V052, V053, V054, P3.24, H1.1, H3.1, TP18.1, V001, V002, V003, V004, V006, V007, V011, V021, V025, V026, V035, V043, V049, V055, V059, V060, V061, V063, V064, V065, V066, C1.2, C2.2, C5.2, C4.2, C7.2, C6.2, C9.2, C3.1, R5.1, U2.2, U2.5], note: "the one big pour (plainly GND: the four P3 retention tabs, P3.24 = plug GND pin, the LDO's GND land + thermal diamond). Links read: top-left / top-middle solid pour x27-570 y20-150 holds V001-V003 solid and reaches H1's hole (no own ring); it runs down the left side (V021, V025 with thermal spokes), joins the cap-column strip x128-131 at y278 (cut 60-140 continuous), the strip feeds every left cap's pad 2 by a centre-line spoke (cuts at the pad rows 128-164 continuous) and each pad 2 touches its via V026/V035/V043/V049/V055/V059 (V055, V059 also open to the pour on their right); strip -> bottom pour (x129.5 460-541 continuous); bottom pour solid round V064 (spokes), V061 (spokes), V065, V066, V060, V063, H3 (pour to the hole), TP18 (mask-defined contact in the pour); V060's pour runs up to V054 which overlaps the bottom-right tab. Top pour -> the band x556-571 left of U2 -> y93.6 trace -> U2.5 diamond -> U2.2 -> V006 -> C9.2 (x621 cut 38-51 continuous) -> V004 (y35.7 cut C9.2 to V004's drill) -> top-right pour with V007, C3.1, R5.1 (neck x645-652 y45-60 under a brown stain, mask photo shows copper) -> bar x628 and x648 -> y96 band -> right-edge strip x700-710 -> V011 (neck 693-700 y168-178). Tabs: V014 overlaps the top-left tab, V015 the top-right tab, V053 and V052 the bottom-left tab; P3.24's left end runs down-left into V052's ring (neck 571-577, 404-412)", doubt: "P3.24 -> V052 neck: x574 cut shows a 0.5 mil dip at y411 (judged continuous on the bare crop). The right strip ends at y~200 short of V015 (V015 joins only through its tab)."}
+- {group: B2, members: [V018, P3.2, P3.4, P3.6, P3.10, P3.14], note: "V018's ring merges into P3.2's left end; a band x566-577 runs down the left ends of P3.2 / P3.4 to P3.6 (mask photo B.Mask shows the band under the mask down to P3.6's opening); P3.6's right end bends into a trace x620-623 that runs down, takes a stub from P3.10's right end (y289-297) and bends left into P3.14's right end (y318-327). P3.8 and P3.12's right ends stop short of it (dark 617-619.5)", doubt: "P3.6 joins the left band only by a ~2-3 mil corner at (574, 258) (x575 cut: 1.5 mil plateau at y253.6); if that corner is open, P3.2 / P3.4 / V018 and P3.6 / P3.10 / P3.14 are two groups"}
+- {group: B3, members: [V042, P3.18], note: "y355.7 cut: copper continuous from V042's drill to P3.18"}
+- {group: B4, members: [V045, P3.20], note: "y370.9 cut: V045 -> P3.20 continuous"}
+- {group: B5, members: [V047, P3.22], note: "y387 cut: V047 -> P3.22 continuous"}
+- {group: B6, members: [V030, P3.12], note: "y308.4 cut: V030 -> P3.12 continuous"}
+- {group: B7, members: [V024, P3.7], note: "between the rows: y277.1 cut V024 -> P3.7 continuous"}
+- {group: B8, members: [V028, P3.9], note: "y292.9 cut: V028 -> short trace -> P3.9"}
+- {group: B9, members: [V031, P3.11], note: "y308.3 cut: V031 -> P3.11"}
+- {group: B10, members: [V039, P3.13], note: "y324.3 cut: V039 -> P3.13"}
+- {group: B11, members: [V040, P3.15], note: "y339.6 cut: V040 -> P3.15"}
+- {group: B12, members: [L1.5, TP4.1, P3.1], note: "L1.5's right end -> short trace up to TP4; TP4's top-right -> diagonal trace (531,168)-(545,154) -> along y151 -> 45 deg down-right -> x661 down between the rows -> curls right into P3.1 (cut table y140-210: 606.6/613.4/.../660.8)"}
+- {group: B13, members: [L1.6, TP7.1, P3.3], note: "L1.6 -> TP7; TP7's right -> up x546 -> along y160 -> diagonal -> x650 -> P3.3"}
+- {group: B14, members: [L1.7, TP5.1, P3.5], note: "L1.7's right end -> trace passing between TP7 and TP8 (bare crop: dark between it and TP8) -> up-right -> up x564 -> TP5; TP5's right -> along y175 -> diagonal -> x636-644 -> P3.5"}
+- {group: B15, members: [L1.8, TP8.1, P3.16], note: "L1.8's right end -> up-right into TP8's bottom-left; TP8's top-right -> diagonal up-right -> along y184 -> diagonal -> x626-629.5 down between the rows -> bends left into P3.16's right end (y333-341)"}
+- {group: B16, members: [R1.2, TP3.1, P3.8], note: "R1.2 -> TP3 (y168 cut 403-440 continuous); TP3 -> trace x469-473 down past L1's middle -> bends right along y266 -> down-right into P3.8's left end (577, 277)"}
+- {group: B17, members: [V012, R1.1], note: "V012 -> trace along y192 -> diagonal up-right (325,192)-(355,175) -> R1.1's left side; R1.1 is clear of the pour strip x390-397 and the band below (y168 / x373.7 cuts)"}
+- {group: B18, members: [L2.5, TP9.1, V023], note: "L2.5 -> TP9; TP9's right -> along y278 -> V023 (V023 is not joined to P3.8: dark 565.6-572.2 at y277.1)"}
+- {group: B19, members: [L2.6, TP10.1, V027], note: "L2.6 -> TP10 -> V027"}
+- {group: B20, members: [L2.7, TP11.1, V032], note: "L2.7 -> TP11 -> V032"}
+- {group: B21, members: [L2.8, TP12.1, V038], note: "L2.8 -> TP12 -> V038"}
+- {group: B22, members: [L3.5, TP13.1, P3.17], note: "L3.5 -> TP13 (short trace y355); TP13 -> down -> diagonal -> x548-551 -> along y443 -> x624.5 up -> P3.17 (innermost of the four loops; cut table at x560-615)"}
+- {group: B23, members: [L3.6, TP16.1, P3.19], note: "L3.6 -> diagonal -> x541-543 down -> along y452 -> diagonal -> y470 -> TP16; TP16's top -> x636.3 up -> P3.19"}
+- {group: B24, members: [L3.7, TP15.1, P3.21], note: "L3.7 -> diagonal -> x528 down -> curve -> along y469.5 -> TP15; TP15's right -> diagonal -> along y488.5 -> x649 up -> P3.21"}
+- {group: B25, members: [L3.8, TP14.1, P3.23], note: "L3.8 -> x514-517 down -> wraps TP14's left (merges at its top-left 517-521, 457-461) -> along its bottom; TP14's lower-right neck (edge scan: copper 14.9 mil from its centre toward (536,482)) -> along y489.5 -> along y503 -> x662 up -> P3.23", doubt: "TP14 is ringed by speckle on its left; its joins are a top-left touch and the lower-right neck"}
+- {group: B26, members: [V016, L1.4], note: "trace from V016 -> along y~200 -> L1.4's left end"}
+- {group: B27, members: [V017, L1.3], note: "parallel fan-out trace V017 -> L1.3"}
+- {group: B28, members: [V019, L1.2], note: "V019 -> L1.2"}
+- {group: B29, members: [V020, L1.1], note: "V020 ring has a clearance except a trace to the right (ray scan) -> L1.1"}
+- {group: B30, members: [V022, L2.4], note: "fan-out trace V022 -> L2.4"}
+- {group: B31, members: [V029, L2.3], note: "V029 -> L2.3"}
+- {group: B32, members: [V036, L2.2], note: "V036 -> L2.2"}
+- {group: B33, members: [V037, L2.1], note: "V037 -> L2.1"}
+- {group: B34, members: [V041, L3.4], note: "V041 -> L3.4"}
+- {group: B35, members: [V044, L3.3], note: "V044 -> L3.3"}
+- {group: B36, members: [V046, L3.2], note: "V046 -> L3.2"}
+- {group: B37, members: [V050, L3.1], note: "V050 -> L3.1"}
+- {group: B38, members: [C9.1, V005, U2.1], note: "x586 cut: C9.1 -> V005's ring -> U2.1 continuous (the LDO output and its 2u2)"}
+- {group: B39, members: [U2.3, V008, R5.2, TP1.1], note: "y114 cut: U2.3 -> V008 -> R5.2 continuous; V008's copper runs down into TP1 (neck 627-635, 128-135 on the bare crop)"}
+- {group: B40, members: [U2.4, TP6.1, V009, C3.2], note: "U2.4's extended land -> 12.7 mil trace down-right -> TP6; TP6's top -> band up-right -> V009, which sits at C3.2's bottom inside C3.2's clearance frame. Separate from the GND strip / V011 (gaps 10-16 mil at y140-152)"}
+- {group: B41, members: [R2.1, R2.2, R2.3, R2.4, V033, V056], note: "a bus x33-40 (y356-435) joins R2's four left lands; V033 -> trace x44-52 down into R2.4's top-right (y358 cut 36-47.8); R2.1's bottom-right -> trace x42-50 down into V056 (y440 cut). Not joined to the pour: dark at x36 y348-356 and 435-466, and the board margin x<22 is bare"}
+- {group: B42, members: [R2.6, V034, C2.1, C1.1], note: "V034 -> C2.1 (y333 cut, ring into the land); V034 -> trace x88-95 down into R2.6's right end (y385 cut); C1.1 - C2.1 by the band between them"}
+- {group: B43, members: [R2.7, V048, C4.1, C5.1], note: "y405 cut: R2.7 -> V048 -> C4.1; C5.1 - C4.1 (x111 cut 372-402 continuous)"}
+- {group: B44, members: [R2.8, V058, C6.1, C7.1], note: "R2.8's bottom-right -> (83-93, 438-442) -> x91 down -> V058; V058 -> C6.1 (y475.5 cut); C7.1 - C6.1 (x111 cut). C4.1 and C7.1 not joined (x111: dark 414-431)"}
+- {group: B45, members: [TH1.1, TP2.1], note: "TP2 in a clearance with a neck down to TH1's land; TH1 ringed by clearance from the pour"}
+- {group: B46, members: [TH2.1, TP17.1], note: "TP17 ringed by clearance except a trace to the left (ray scan; y556 cut 104-166 continuous) to TH2's land; TH2 ringed by clearance"}
+- {isolated: [H2.1, R2.5, V010, V013, V051, V057, V062, V067], note: "each sits in a dark clearance with no trace: H2's land ring (clearance from the pour), R2.5 (dark on all sides, the mask photo shows its opening alone), the vias by 8-ray scans (copper ring then laminate, pour beyond)"}

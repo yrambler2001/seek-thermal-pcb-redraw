@@ -1,0 +1,33 @@
+# S304_full F.Cu (sensor side, copper seen through the blue mask, top view) -- netlist reader n1s304f, team 1 (step 4b).
+# How: by eye on view.py crops of F.Cu (overlay + --labels, zoom 5-20), every via looked at for spokes vs a closed
+# clearance ring; the bond lands U3.* at zoom 13 (the gold bond wires crossing the bar are not copper and were not
+# read as joins). measure.py ray scans were tried on F but the mask's bright rims make them ambiguous, so F joins rest on
+# the crops. No region tools. Group ids are labels only.
+# The cream areas (top middle, round the die, bottom right) are bare gold-finished copper, not laminate: vias there show
+# no ring or clearance (V002, V003, V060, V063, V065, V066), and they meet the teal (masked) pours at a mask edge with no
+# laminate gap (x277, x431, x568, y~450); the die window's bare laminate is olive-dark (between the bond lands, round H2).
+# X-ray: the die hides copper at x300-520 y180-420; no pad or via of the drawing lies under it, and the X-ray there shows
+# the die's own structure and B-side traces only, so nothing hidden had to be read from it.
+# Overall doubts: none on joins; the only judgement is that the cream field is copper (see above).
+
+- {group: F1, members: [U3.1, U3.18, U3.20, H1.1, H3.1, V001, V002, V003, V004, V006, V007, V011, V014, V015, V018, V021, V024, V025, V026, V035, V043, V052, V053, V054, V055, V059, V060, V061, V063, V064, V065, V066], note: "one pour over the whole side (plainly GND): the left teal pour (V001 solid; V021, V025, V061, V064 with four spokes; V026, V035, V043 each by one spoke from the scalloped pour edge; V055, V059 bow-tie spokes) -> the top cream field at x277 -> round the die -> the right pours (V004, V006 up / down spokes, V007, V011, V014, V015, V018, V024, V052, V053, V054 with spokes) and the bottom cream (V060, V063, V065, V066 plain in the copper, H3 to its hole); H1 sits in the top cream with no ring of its own. The die's ground bar x293-300 (y189-420) joins U3.18 and U3.20 by wide necks from their right ends and U3.1 at its bottom, then the gold band y413-420 under the die's lower edge runs into the teal pour below (no gap)"}
+- {group: F2, members: [V010, U3.21], note: "V010 -> trace down x262 -> U3.21's left end"}
+- {group: F3, members: [V013, U3.19], note: "V013 -> trace bending down-right -> U3.19 (zoom-20 crop: the trace into U3.21 is V010's, the one into U3.19 is V013's)"}
+- {group: F4, members: [V012, U3.17], note: "V012 -> trace down x233 -> 45 deg -> U3.17"}
+- {group: F5, members: [V016, U3.16], note: "fan-out trace V016 -> U3.16"}
+- {group: F6, members: [V017, U3.15], note: "V017 -> U3.15"}
+- {group: F7, members: [V019, U3.14], note: "V019 -> U3.14"}
+- {group: F8, members: [V020, U3.13], note: "V020 (clear of the pour all round) -> along y263 -> diagonal -> y290 -> U3.13"}
+- {group: F9, members: [V022, U3.12], note: "V022 -> diagonal -> y297 -> U3.12"}
+- {group: F10, members: [V029, U3.11], note: "V029 -> straight along y307 -> U3.11"}
+- {group: F11, members: [V036, U3.10], note: "V036 -> U3.10"}
+- {group: F12, members: [V037, U3.9], note: "V037 -> U3.9"}
+- {group: F13, members: [V041, U3.8], note: "V041 -> U3.8"}
+- {group: F14, members: [V044, U3.7], note: "V044 -> U3.7"}
+- {group: F15, members: [V046, U3.6], note: "V046 -> U3.6"}
+- {group: F16, members: [V050, U3.5], note: "V050 -> U3.5"}
+- {group: F17, members: [V057, U3.4], note: "V057 -> trace up x218-222 -> along y~375 -> U3.4"}
+- {group: F18, members: [V051, U3.2], note: "V051 -> trace up-right -> U3.2"}
+- {isolated: [U3.3, U3.22, U3.23], note: "bond lands with no copper trace on either side: dark laminate between the land's left end and the pour / traces, and between its right end and the bar (only the gold wire stubs cross); they carry only their bond wires"}
+- {isolated: [TH1.1, TH2.1, H2.1], note: "TH1 / TH2 lands in closed clearance rings in the left pour; H2's gold ring in the die window's bare laminate, the bar's top end (y189) stops short of it"}
+- {isolated: [V005, V008, V009, V023, V027, V028, V030, V031, V032, V033, V034, V038, V039, V040, V042, V045, V047, V048, V049, V056, V058, V062, V067], note: "vias with a ring and a closed clearance, no spoke or trace: V005 (clearance merged with V006's left lobe), V008, V009, V033, V034, V048, V056, V058 (single round clearances), V049, V062 (in the x166 column, no spoke unlike V026 / V035 / V043 / V055 / V059), V067 (clearance opening into the board-edge band), and the two right-side clearance clouds (V023, V027, V030, V032, V038, V042, V045, V047 and V028, V031, V039, V040) whose rings stand apart inside the clouds"}
