@@ -1,0 +1,26 @@
+# S206_half F.Cu (sensor side) -- netlist reading by n2s206h (team 2), step 4b, 2026-12-02.
+# How: by eye on view.py crops of F.Cu (the no-shutter sensor-side photo, copper seen through the thin mask) over the
+# v4 drawing (--work v4), whole board at zoom 2 then ~200 mil tiles at zoom 4 and fine crops at zoom 8-16; measure.py
+# cut / edges / level at chosen points (batched by work\S206_half\views\n2s206h\vscan.py, which only re-prints
+# measure.py's own edge crossings). No connected-region script. Crops in work\S206_half\views\n2s206h\.
+# Colour key on this photo (read against known copper): under the mask light green = copper, teal = laminate; in the big
+# mask opening (top / right band, around H1, die area) white-saturated = bare copper, olive = bare laminate (the thermal
+# gaps around V001 / V010 are olive, so the olive polygon right of the die is NOT copper; X-ray at x 500 agrees).
+# Overall doubts: V036's trace ends under the die (die paddle, not a drawn object); six bond lands have no copper path.
+- {group: F1, members: [H1.1, V001, V002, V010, V038, V048, V015, V020, V025, V030, V033, V040], note: "The sensor side's big pour (plainly the ground pour): the white copper band along the top and right edge and around H1 (bare copper in the mask opening) continuous with the light-green pour under the mask on the left (mask edge only, at y ~193). V001 / V002 / V010 / V038 sit in it with 4 thermal spokes (olive gaps), V048 thermal (4 gaps), the x 165 column V015 / V020 / V025 / V030 / V033 / V040 joined by left / right spokes. H1's ring lies in the white copper."}
+- {group: F2, members: [U5.16, V011], note: "trace from V011's ring down along x ~263, bending at (265, 244) right along y ~244 to bond land 16 (F_V013.png, FL1.png)."}
+- {group: F3, members: [U5.14, V012], note: "trace from V012 (teardrop on its lower right) along y ~263 to bond land 14."}
+- {group: F4, members: [U5.13, V013], note: "trace from V013's ring bottom along y ~272 to bond land 13; V013 otherwise in teal (laminate), not in the pour (F_V013.png)."}
+- {group: F5, members: [U5.12, V008], note: "long trace from bond land 12 left, up along x ~207, diagonal up-right and along y ~146 to V008 (Fz_V008.png)."}
+- {group: F6, members: [U5.11, V017], note: "fan-out trace, planar order (Ffan.png, cut F.Cu x 244-275)."}
+- {group: F7, members: [U5.10, V016], note: "fan-out trace (Ffan.png)."}
+- {group: F8, members: [U5.9, V022], note: "fan-out trace (Ffan.png)."}
+- {group: F9, members: [U5.8, V021], note: "fan-out trace (Ffan.png)."}
+- {group: F10, members: [U5.7, V026], note: "fan-out trace (Ffan.png, Fz_fan4.png)."}
+- {group: F11, members: [U5.4, V028], note: "fan-out trace (Fz_fan4.png)."}
+- {group: F12, members: [U5.2, V031], note: "fan-out trace (Fz_fan4.png, Fz_fan5.png)."}
+- {group: F13, members: [U5.1, V032], note: "fan-out trace from the lowest bond land to V032 (Fz_fan5.png)."}
+- {isolated: [U5.18, U5.17, U5.15, U5.6, U5.5, U5.3], note: "bond lands with no trace leaving them on the photo (the gold wires go to the die and are not copper; Fz_lands.png, FL1/FL2.png). The X-ray shows short bright stubs left of every land (all layers at once; not usable to add a join)."}
+- {isolated: [V036], note: "a trace leaves V036 straight up (x 377-387) into the die's bottom edge at y ~397: it reaches only copper under the die (most likely the die-attach paddle, whose gold edge shows above the die at y 212-218); no drawn object there.", doubt: "under the die (382, 397): the X-ray shows bright copper there but cannot separate the paddle from the component side's middle pour (parallax); if the paddle also joins bond lands or the pour, V036 belongs to that group."}
+- {isolated: [TH1.1, TH2.1, V014, V019, V023, V039, V041], note: "each in a dark clearance ring inside the left light-green pour: not joined."}
+- {isolated: [V003, V004, V005, V006, V007, V009, V018, V024, V027, V029, V034, V035, V037, V042, V043, V044, V045, V046, V047, V049], note: "rings in teal (laminate under the mask) or olive (bare laminate in the opening) with no trace: V004 has an olive clearance C around it (unlike V001's spokes), V007 a clearance ring in its copper patch, V024 / V027 and V018 / V029 share a teal patch each without a trace between them."}

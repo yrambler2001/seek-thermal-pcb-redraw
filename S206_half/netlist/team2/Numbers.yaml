@@ -1,0 +1,23 @@
+# S206_half -- the user's numbers (inner-layer joins) transcribed by n2s206h (team 2), step 4b, 2026-12-02.
+# How: WHERE each green dot sits from B.Numbers (registered, mirrored) tiled with --labels --overlay B.Cu; the DIGITS
+# read on the original photo work\S206_half\inputs\src\IMG_9527.jpg (EXIF-upright; crops by
+# work\S206_half\views\n2s206h\crop_orig.py), each dot matched by the copper around it and by a rough
+# original -> board map (orig_grid.png). 45 dots on the photo: 43 vias + TH1 + TH2; no dot on a land.
+# The digits are upright in the original's orientation (two-digit 10 / 11 / 12 / 13 read left to right), so 6 / 9 are
+# read there: TH1 and V027 carry 9 (loop on top), V031 and V039 carry 6 (loop at the bottom).
+# Unnumbered: the three vias under the potting (the user could not see them) and three fan vias with no dot.
+- {number: 1, members: [V001, V004, V009, V010, V013, V015, V020, V025, V030, V033, V040, V032, V035, V036, V037, V038, V043, V048, V049], note: "19 dots reading 1 (the six in the x 165 column read as one row on the original; V001 / V004 the two 1s under the 4 at U2; V009 / V010 / V037 / V038 at P3's ends; V013 beside 3 and 2 at the fan's top)."}
+- {number: 2, members: [V011, V014], note: "V011 (beside the 3 at V012, top of the fan), V014 (left of C1)."}
+- {number: 3, members: [V012, V023], note: "V012 (fan top), V023 (left of C5)."}
+- {number: 4, members: [V003, V019, V041], note: "V003 (by C8 / U2), V019 and V041 (beside R2's left lands)."}
+- {number: 5, members: [V005, V018], note: "V005 (by R5 / U2), V018 (by P3.12)."}
+- {number: 6, members: [V031, V039], note: "V031 (fan, 4th of 12 / 11 / 13 / 6), V039 (left of C6). Loop at the bottom on the original."}
+- {number: 7, members: [V007, V029], note: "V007 (by C3), V029 (by P3.22)."}
+- {number: 8, members: [V024, TH2.1], note: "V024 (by P3.18; the 8 of the overlapping 8 / 9 pair, lower-left of the 9 on the original), TH2 (dot on the hole)."}
+- {number: 9, members: [V027, TH1.1], note: "V027 (by P3.20; the 9 of the 8 / 9 pair), TH1 (dot on the hole). Both read 9 on the original (loop on top, tail down), not 6: compare the 6s at V031 / V039 in the same photo.", doubt: "the 8 and 9 dots by V024 / V027 overlap; assigned by their order (the 9 lies toward larger y / smaller x, as V027 does)."}
+- {number: 10, members: [V034, V045, V046], note: "V034 (above U3.3), V045 (right of C10), V046 (above U4.5)."}
+- {number: 11, members: [V022, V044], note: "V022 (fan, after 12), V044 (below U3.2)."}
+- {number: 12, members: [V017, V047], note: "V017 (fan, first), V047 (above U3.6)."}
+- {number: 13, members: [V026, V042], note: "V026 (fan, third), V042 (left of U4.1)."}
+- {unnumbered: [V002, V006, V008], note: "under the grey potting (top middle): no dot there on the original (the potting is opaque on the numbers photo)."}
+- {unnumbered: [V016, V021, V028], note: "fan vias with bare rings, no dot (N_fan.png and the original)."}
