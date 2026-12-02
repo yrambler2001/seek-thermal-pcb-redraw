@@ -47,13 +47,36 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   X-ray ok; fixed 2026-12-02: the x field, H1 / H2, the X-ray label, canvas_B.
 - Private build `--work r12s304h`: readback 0, DRC 1 / 0 (H1's annular ring 2.45 mil < KiCad's default 4: the original's, step 8). Report `S304_half/reviews/step12_draft_r12s304h.md`.
 
+### Step 3 draft: parts (placement drafter p3s304h, 2026-12-02)
+
+- **28 parts** in `decisions/parts/bottom.yaml` (23, component side) and `top.yaml` (the die); H1 / H2 / TH1 / TH2 stay in
+  `holes.yaml` (step 2). Every centre measured on B.Cu (F.Cu for the die) with measure.py edges / cut / circle / pads; free
+  lands and inner edges where a land sits in relief pockets. Values from the user's IMG_9519 (12 labels on the 12 fitted
+  0402s + "10r" on the array), names from the printed silk (read on transposed B.Mask crops = the values photo's view).
+- P3 DF40C-24DP-0.4V(51) (637.83, 315.69) rot 270; U3 MX25L3233F (8-USON, pin 1 = the dot, top-left); U4 SC-70-5 "AG";
+  U2 LP5907SNX-2.8 (X2SON4), **rot 0 from the copper** (the thermal diamond joins the top-right land = GND; the bottom-right
+  land joins R5, a 22 k to GND = EN); L1-L3 filter arrays; R2 10r array; C1 / C4 / C5 / C10 / C14 / C3 2u2, C2 1n, C13 / C15
+  100n, R5 / R6 / R7 22k; X1 the oscillator can (4 lands, the fourth drawn under the hand-made wire loop); TP1; the die U5
+  (23 bond lands, rot 180).
+- **Provisional names (until step 4)**: U5 (the die; the board prints U3 on the flash), X1 (the can, no designator visible
+  under the potting), C14 (2u2 left of U2: its silk is an unreadable ink blob), C15 (the 100n under the potting), C16 (an
+  empty 0402 site under the potting, `dnp`), TP1. Doubtful readings: C5 (smudged: 5, maybe 6 / 8), R6 (smudged: 6 or 8;
+  S206_half prints R6 there).
+- **Labels**: the "100n" beside the can names the 0402 C15 (the label covers it), not the can; the 13th 0402 (C16) is not
+  fitted, hence 12 labels.
+- **Board-own land type** `SMD0402_19x19_P1.0mm_POT` (C15, C16): the four lands under the potting read 17.6 x 17.7 (B.Cu and
+  B.Mask) against ~19 elsewhere on this board; doubtful (stained area: could be the shared 19 x 19 with residue).
+- Moved from the type agents' starting lists by more than 0.5: R5 (+1.7 in x), U2 (-1.1 in x), C3 (-0.9 in y), C1 (+0.55 in x).
+- Private build `--work p3s304h`: readback 0, DRC 1 / 0 (H1's annular ring, step 8). Report
+  `S304_half/reviews/step3_draft_p3s304h.md`; check PNGs `work/S304_half/views/p3s304h/chk_*.png`, `labels_check.png`.
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Inputs and frame | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 2. Outline and holes | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
-| 3. Parts | - |
+| 3. Parts | drafted (p3s304h, 2026-12-02); review pending |
 | 4. Netlist | - |
 | 5. Routing | - |
 | 6. Zones | - |
