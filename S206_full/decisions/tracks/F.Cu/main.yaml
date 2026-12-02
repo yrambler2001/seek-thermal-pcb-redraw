@@ -1,0 +1,57 @@
+# F.Cu plain traces of sensor board S206_full (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
+# Groups owned: S206_full/netlist/agreed/F.Cu.yaml F1 (U3.1's trace only; the rest of F1 is the pour) and F2-F13 (the
+# die fan: via -> bond land).
+# Classes (DRAFTING.md "Width classes, sensor boards", S206_full): thin w 2.76 (0.07 mm) for every fan trace;
+# F2 (CAM_VCC16, V010 -> U3.16) reads clearly wider along its whole run (bare 3.52-3.60, masked corrected 3.4-4.1):
+# own width 3.54 (0.09 mm), see its note. No neck-down at the die.
+# Reading rule (F.Cu = the sensor side through the green mask): masked traces at Otsu (measure.py default) design =
+# raw - 0.85 (the mask's rim); the bare tails in the bond lands' window (x ~270.5-281) read true (raw = design).
+# Centrelines: measure.py S206_full cut F.Cu at points chosen by eye (vertical profiles every 1 mil at x 214-280
+# across the whole fan, --len 90, plus local --len 4-6 cuts and perpendicular cuts on the diagonals); constants: y for
+# horizontal runs, x for vertical, x+y for NE/SW diagonals, x-y for SE/NW diagonals. The masked runs read their
+# centres ~0.1-0.5 lower (larger y) than the same trace's bare tail (the rim is brighter on one side): where the two
+# differ the drawn axis lies between them. Horizontal tails are drawn on the bond land's y (the bare tails read within
+# 0.25 of every land centre). Widths: measure.py width --len 10 (raw values in the notes).
+# Ends: a via whose centre lies within ~0.5 of the run's axis is named directly; otherwise the run keeps its measured
+# axis and a 45 / 90-degree stub inside the ring (or, for a run tangent to the ring, from the centre to where the run
+# meets the ring's flare) joins the centre. The flares at the vias and at the bond lands are teardrops (step 6).
+# Not tracks (step 6): the F1 pour (masked and bare gold parts, the strip round the die, the via reliefs / spokes).
+
+# ---- F2 (CAM_VCC16): V010 -> U3.16
+- {id: TF001, net: CAM_VCC16, w: 3.54, path: [V010, [236.7, 216.6], [250.6, 230.5], [259.9, 230.5], [274.616, 245.216], U3.16], note: "F2. V010 straight down, SE, E, SE into the window, E into U3.16 (the photo's smooth curves as 45-degree steps). Vertical x 236.56/236.58/236.62/236.64/236.33/236.45 (horizontal cuts y 204-214) = 236.53, drawn on V010's 236.7 (0.17); SE x-y 20.27/19.86/20.15/19.87/20.18/20.32/20.22/19.79 (perpendicular cuts x 241-248) = 20.1; horizontal y 230.2-230.7 (x 251-259) = 230.5; SE x-y masked 29.29/29.30/29.04/29.04/28.97/28.88/29.05 (x 262-268), bare 29.84/29.92 (x 272-273) -> 29.4; tail on U3.16's 245.216 (bare 245.0-245.2 at x 277-279). OWN WIDTH: raw masked 4.30/4.68/4.71/4.79/4.92 (SE), 4.23/4.22/4.25/4.85/4.74/4.87 (E), 4.48/4.77/4.21/4.15/4.37/4.26 (SE 2): mean 4.52 = 3.67 design; bare diagonal 3.59/3.60 (Otsu), 3.52/3.59/3.55 (thr 175) = 3.57 -- every other fan trace reads bare 2.54-3.01 (same thr 175: F3 2.67-2.81, F4 2.85-2.90) and masked 3.0-4.2; so F2 is ~0.7 wider all along: w 3.54 (0.09 mm, between the bare 3.57 and the masked 3.67; the orchestrator may prefer thin). The stem below V010 reads 4.06-4.92 raw (y 208-214: tapering = teardrop)."}
+
+# ---- F3 (GND): V013 -> U3.15
+- {id: TF002, net: GND, w: 2.76, path: [V013, [261.041, 254.241], U3.15], note: "F3. Leaves V013's ring at its lower right and runs E on y 254.2 (vertical cuts x 264-269 253.2/253.7/254.0/254.2/254.0/254.2 (the ring's flare before 266), bare x 271-280 254.1-254.2), drawn on U3.15's 254.241. The axis passes 5.9 below V013's centre: 45-degree stub from the centre to where the run meets the ring's flare (261.04, 254.24). w meas masked 5.07 (x 265, flare) / 3.54 (x 268) raw = 2.7 design; bare 2.72/2.82 (Otsu), 2.67/2.74/2.81 (thr 175) -> thin."}
+
+# ---- F4 (CAM_VCC14): V012 -> U3.14
+- {id: TF003, net: CAM_VCC14, w: 2.76, path: [V012, [226.725, 240.575], [249.417, 263.267], U3.14], note: "F4. From V012's lower right SE, then E into U3.14. SE x-y -14.1/-13.9/-13.8/-14.0/-13.7/-14.0/-14.0/-14.0/-13.6/-13.6/-13.6/-13.7 (vertical cuts x 237-248) = -13.85: 1.24 off V012's centre (x-y -12.1), so the run stays on its axis and starts at the axis point nearest the centre (226.73, 240.58), joined to the centre by a 45-degree stub (inside the ring); horizontal y masked 262.9-263.2 (x 251-269) = 263.05, bare 263.1-263.2 (x 271-279), drawn on U3.14's 263.267 (0.2). w meas masked 3.64/4.06/3.92 raw = 2.8-3.2 design; bare 2.92/2.91 (Otsu), 2.85/2.86/2.90 (thr 175) -> thin."}
+
+# ---- F5 (GND): V014 -> U3.13
+- {id: TF004, net: GND, w: 2.76, path: [V014, [227.9, 254.9], [245.292, 272.292], U3.13], note: "F5. V014 E, SE, E into U3.13. Horizontal y 255.2/255.3/255.2/255.2/255.1/255.1/255.2/255.3 (vertical cuts x 220-227) = 255.2, drawn on V014's 254.9 (0.3, a 17-mil run); SE x-y -26.7/-26.8/-26.7/-26.6/-26.6/-27.1/-27.1/-27.1/-27.3/-27.2/-27.1/-27.2/-27.1/-27.0 (x 231-244) = -27.0; horizontal masked 272.2-272.5 (x 246-269), bare 272.2 -> U3.13's 272.292. w meas masked 3.93/3.14/3.92 raw = 2.3-3.1 design; bare 2.90/2.93 -> thin."}
+
+# ---- F6 (MCLK): V016 -> U3.12
+- {id: TF005, net: MCLK, w: 2.76, path: [V016, [216.4, 281.317], U3.12], note: "F6. V016 straight E to U3.12. Horizontal y masked 281.3-281.7 (vertical cuts x 228-269, mostly 281.6), bare 281.1 (x 271-279): drawn on U3.12's 281.317 (between the two). The axis passes 1.7 below V016's centre: the run starts at the axis point nearest the centre (216.4, 281.32), a 90-degree stub to the centre inside the ring. w meas masked 3.22/3.80/3.94 raw = 2.4-3.1 design; bare 2.93/2.90 -> thin."}
+
+# ---- F7 (CAM_PCLK): V018 -> U3.11
+- {id: TF006, net: CAM_PCLK, w: 2.76, path: [V018, [257.658, 290.342], U3.11], note: "F7. Leaves the top of V018's ring (the run's axis is tangent to the ring: 7.56 above its centre) with a teardrop at the upper right (crop F_v018), E to U3.11. Horizontal y masked 290.8/290.6/290.5/290.5/290.4/290.5/290.6/290.6/290.6/290.6/290.6/290.6 (x 258-269), bare 290.3-290.4 (x 271-280), drawn on U3.11's 290.342; 45-degree stub from V018's centre to where the run meets the flare (257.66, 290.34). w meas masked 3.83/3.34 raw = 2.5-3.0 design; bare 2.72/2.80 -> thin."}
+
+# ---- F8 (CAM_DATA1): V021 -> U3.10
+- {id: TF007, net: CAM_DATA1, w: 2.76, path: [V021, [224.35, 309.5], [228.7, 313.85], [256.3, 313.85], [270.783, 299.367], U3.10], note: "F8. V021 E, a short SE jog, E along y 313.85, NE into the window, E into U3.10. Horizontal y 309.56/309.77/309.51/309.54/309.64/309.78 (local cuts x 219-224) = 309.6, drawn on V021's 309.5; SE x-y -85.14/-85.08/-85.18 (x 226-228) = -85.15; horizontal y 313.7-314.3 (x 229-255, mean 313.85); NE x+y 569.8/569.7/570.1/570.2/570.0/570.2/570.1/570.2/570.2/570.4/570.4/570.1 (x 258-269) = 570.15; tail on U3.10's 299.367 (bare 299.3). w meas masked 4.21 (x 222, near the flare)/3.64/4.01 raw = 2.8-3.2 design; bare 2.89/2.95 -> thin."}
+
+# ---- F9 (CAM_DATA0): V025 -> U3.9
+- {id: TF008, net: CAM_DATA0, w: 2.76, path: [V025, [235.7, 329.65], [251.85, 329.65], [273.107, 308.393], U3.9], note: "F9. V025 E, NE, E into U3.9. Horizontal y 329.6/329.8/329.8/329.9/329.8/329.7/329.6/329.6 (x 243-250, long profiles), 329.79/329.67/329.59/329.57 (x 247-250, local) = 329.65, kept on its axis (V025's 329.9 would leave 4.8 to F10's step at y 337.5, where the photo gap reads 4.30/4.38 raw = 5.15-5.23 design at x 251-252): a 0.25 vertical stub to V025's centre; NE x+y 581.2/581.3/581.3/581.4/581.4/581.4/581.4/581.6/581.5/581.5/581.5/581.4/581.5/581.5 (x 254-267), 581.5-582.0 (bare x 271-273) -> 581.5; tail on U3.9's 308.393 (bare 308.3-308.5). w meas masked 3.75/4.01 raw = 2.9-3.2 design; bare 2.75/2.95 -> thin."}
+
+# ---- F10 (CAM_FRAME): V024 -> U3.8
+- {id: TF009, net: CAM_FRAME, w: 2.76, path: [V024, [226.2, 346.8], [241.1, 346.8], [250.4, 337.5], [255.5, 337.5], [275.582, 317.418], U3.8], note: "F10. V024 SE, E, NE, a short E step, NE into the window, E into U3.8. SE x-y -120.3/-120.7/-120.6/-120.5/-120.6 (x 221-225) = -120.6 = V024's own (through its centre); horizontal y 346.5-347.0 (x 227-240) = 346.8; NE x+y 587.6/587.8/587.8/587.8/587.9/587.9/588.0/588.2/588.1 (x 242-250) = 587.9; horizontal y 337.6/337.4/337.5/337.5/337.2 (x 251-255, long profiles), 337.66/337.42/337.49/337.51 (x 251-254, local) = 337.5; NE x+y 592.6-593.3 (x 257-269; 593.0 on the straight part), bare 592.8/593.0/592.9/593.0 (x 271-274) -> 593.0; tail on U3.8's 317.418 (bare 317.5-317.6). w meas masked 4.14 (flare)/3.59/3.41/4.02 raw = 2.6-3.2 design; bare 2.80 -> thin."}
+
+# ---- F11 (ARESET_N): V030 -> U3.7
+- {id: TF010, net: ARESET_N, w: 2.76, path: [V030, [242.35, 357.0], [253.8, 345.55], [258.65, 345.55], [277.757, 326.443], U3.7], note: "F11. V030 E, NE, a short E step, NE across the window, E into U3.7. Horizontal y 357.1-357.4 (x 220-240, mean 357.2), drawn on V030's 357.0; NE x+y 599.1/599.2/599.3/599.3/599.2/599.5/599.6/599.4/599.3/599.6 (x 244-253) = 599.35; horizontal y 345.7/345.4/345.7/345.6/345.4 (x 254-258) = 345.55; NE x+y 604.0-604.4 (x 260-276, masked and bare) = 604.2; the diagonal reaches U3.7's 326.443 at x 277.76 (bare 326.6/326.5 at x 279-280). w meas masked 3.86/3.89/3.58 raw = 2.7-3.0 design; bare 2.72 -> thin."}
+
+# ---- F12 (U3_4): V033 -> U3.4
+- {id: TF011, net: U3_4, w: 2.76, path: [V033, [236.45, 374.25], [257.181, 353.519], U3.4], note: "F12. From V033's upper right (a broad teardrop, crop F_v033) NE, then E into U3.4. NE x+y 610.4/610.9/610.7/610.7/610.6/610.6/610.9/610.8/610.9/610.6 (vertical cuts x 246-255) = 610.7: 2.6 off V033's centre (x+y 607.0), so the run stays on its axis, starting at the axis point nearest the centre (236.45, 374.25) inside the ring (its round end stays 3.5 inside the ring's edge), joined to the centre by a 45-degree stub; horizontal y masked 353.3-353.9 (x 258-269), bare 353.6, drawn on U3.4's 353.519. w meas masked 3.38/3.02 raw = 2.2-2.5 design; bare 2.54/2.63 -> thin."}
+
+# ---- F13 (CAM_VCC2): V034 -> U3.2
+- {id: TF012, net: CAM_VCC2, w: 2.76, path: [V034, [261.131, 371.569], U3.2], note: "F13. V034's ring straight E to U3.2 (the ring's right edge is at x 267.5: the trace is short). Horizontal y 372.1/372.2 (x 268-269, flare), bare 372.0/371.9/371.8 (x 271-280) = 371.85, drawn on U3.2's 371.569 (0.28); V034's centre 372.8 (1.0 off the axis): 45-degree stub inside the ring. w meas bare 3.01/2.65 (Otsu), 2.90/2.58/2.58 (thr 175) -> thin."}
+
+# ---- F1 (GND, the pour group): U3.1's trace
+- {id: TF013, net: GND, w: 2.76, path: [U3.1, [279.056, 380.594], [271.3, 388.35], [271.3, 391.5]], note: "F1, U3.1's tail: a plain bare-gold trace of constant width (crop F_u31), so a track: W out of U3.1, SW down the cavity's left edge, S into the pour. SW x+y 659.74/659.69/659.64/659.59 (horizontal cuts y 384-387), 659.69/659.74/659.91 (vertical cuts x 276-278) -> 659.65; U3.1's 380.594 (vertical cuts 381.3/380.97 at x 279-280, the curve into the land); vertical x 271.20 (y 389), 271.65 (y 388, merging with the pour's edge) -> 271.3. The pour's copper (masked) begins left of it at y ~388.5 and the bare gold area below the die at y ~392.5: the end (271.3, 391.5) lies ~3 mil inside the pour so the zone joins it. w meas (bare, true) horizontal cuts across the SW run 3.38/3.42/3.46 (thr 175) x 0.707 = 2.39-2.45 perpendicular; vertical part 2.98 (y 389) -> thin."}
