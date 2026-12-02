@@ -61,13 +61,36 @@ Private build `--work r12s304f`: readback 0, DRC 0 / 0. Scratch `work\S304_full\
   field on the sensor side); **TH1 / TH2** = the shutter coil's terminals, hole 42.68 / pad 60.72 at (122.34, 236.92) /
   (83.07, 551.11), the user's numbers **5 / 8**. Not drawn: a round B-side land d ~25 at (481, 554) (no hole).
 
+### Step 3 draft: parts (agent p3s304f, 2026-12-02)
+
+Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch `work\S304_full\p3s304f\`, crops `work\S304_full\views\p3s304f\` (`chk_*.png` = the drawing over B.Cu / F.Cu / B.Mask@NoEpoxy / @Parts).
+- **35 parts** in `decisions/parts/bottom.yaml` (component side, 34) and `top.yaml` (sensor side: the die U3); TH1 / TH2 and
+  H1-H3 stay step 2's (40 footprints in the build). P3 = DF40C-24DP-0.4V(51) at (643.11, 316.08) rot 270 (fp3a's plug; pin 1 = the right row's top
+  contact under the MP tab); U2 = LP5907 (X2SON4) at (599.10, 93.56) rot 0, pin 1 from the copper (GND = the top-right
+  land, merged with the thermal diamond's pour); L1 / L2 / L3 0804 8-pin filter arrays; R2 10R array (C's R2 role); R1
+  51R, R5 22k, C1-C7 + C9 (0402); U3 the die, 23 fingers, rot 180 (die right of the row: pin 1 at the bottom; GND
+  fingers 1 / 18 / 20 joined to the bar as on C); TP1-TP18 the round test lands (17 x `TP_D18.3`, TP18 = the
+  mask-defined contact `TP_PourMask_D25.2`).
+- **Names from the silk** (read in bottom view on B.Mask / @NoEpoxy*): C1 C2 C5 C4 C7 C6 down the left column, C9 (top,
+  no C8 on the board), C3, R1, R2, R5 (no R3 / R4), U2, P3, L1, L2, **L3** (not L4: the digit is the 3 of 'P3'; the
+  first look read L4 on the phone photo). **Provisional names**: U3 (by role, C's), TP1-TP18 (by position).
+- **Values** (IMG_9516, matched to the parts by an affine fit of the holes): C1 2u2, C2 1n, C5 1n, C4 2u2, C7 1n, C6
+  2u2 (three pairs joined at pad 1, each one 2u2 + one 1n = C's 2.2 uF + 1 nF per sensor VCC pin), C9 2u2 (U2's
+  output), C3 2u2, R5 22k (U2's EN), R1 51R, R2 10R (C's R2 is 0R x 4). No label problems; no value on L1-L3 / U2 / P3.
+- **Land types**: the shared ones; one board-own type `X2SON4_DQN_W10.3_S304F` (U2: the shared type's 5.5 chamfer on a
+  10.3 land gives draw.py PROBLEM lines; drawn as custom polygons, legs 5.41 measured). Known deviations kept: the
+  left-column caps' pad 1 reads 18.25 wide (type 19), their pad 2 sits in the GND pour with relief slots (copper /
+  opening to ~163.5); C9's left land 17.8 wide; U2's bottom-left land 1.2 / 0.8 longer than the type.
+- **Checked, not placed**: fp3b's candidate (163.8, 116.7) = silk of the UL logo over plain pour. fp3b's uncertain land
+  '(654, 169)' = TP6 at (657.31, 170.92) (free-arc circle fit, d 18.3).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Inputs and frame | drafted (r12s304f), reviewed (rv12s304f: ok); the faces' offset `canvas_B` added |
 | 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer, sides after the third reader rr12c (2026-12-02) |
-| 3. Parts | - |
+| 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; review next |
 | 4. Netlist | - |
 | 5. Routing | - |
 | 6. Zones | - |
