@@ -432,13 +432,23 @@ S304_half), `ws3` (S304_full_27), report only, into `sensors_common/reviews/g3_w
 proposes classes and rules per board on a discussion page (with the inner-layer question); then S3a: one outer drafter
 per board, one reviewer per board, fixers ~5 findings each.
 
+### G3 step 5a: the width surveys (2026-12-02; to the user on `out/review_sensors/g3_widths.html`)
+
+Surveyors ws1 (S206_full + S304_full), ws2 (S206_half + S304_half), ws3 (S304_full_27), Opus, report only
+(`sensors_common/reviews/g3_width_survey_ws1.md` / `_ws2.md` / `_ws3.md`, crops `work/sensors/views/g3w/`). Three
+sets, none the main boards': the full pair 0.07 / 0.22 mm (spokes 0.11 mm), the halves 3 / 7 / 9 mil (S206_half read
+with the sister's calibration), S304_full_27 0.09 / 0.11 / 0.14 mm (closest to D). The "~1 mil wider through the
+mask" is the mask's rim: each masked photo has its own reading rule (section 1 of each report). Pull-backs per side;
+the full pair clears by drill size (two via types). The page's proposal table and six questions (the inner layers
+from the user's note on 1, the three width sets, pour edges / clearances, necks) wait for the user.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 running |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); **the widths page waiting for the user** (`out/review_sensors/g3_widths.html`, 6 questions) |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
@@ -467,4 +477,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): G3 method decided** ("G3 method: the user's answers"). **Now: the 5a width surveys** `ws1` (S206_full + S304_full), `ws2` (S206_half + S304_half), `ws3` (S304_full_27), report only (`sensors_common/reviews/g3_width_survey_ws*.md`). **Next: the width / rules discussion page** (`out/review_sensors/g3_widths.html`: classes, pour rules and reliefs per board, the necks, and the open inner-layer question from the user's note on 1), then S3a (one outer drafter per board, one reviewer per board, fixers ~5 findings each).
+**Resume here (2026-12-02): G3 method decided; the 5a width surveys done** ("G3 step 5a: the width surveys"). **The widths page waits for the user** (`out/review_sensors/g3_widths.html`: the inner layers (the user's note on 1), the width sets per pair / board, pour edges and clearances, necks). **Next: apply the answers** (DRAFTING.md width tables per sensor board, `board.yaml` rules, S206_half's via ring if 3a), **then S3a** (one outer drafter per board, one reviewer per board, fixers ~5 findings each).
