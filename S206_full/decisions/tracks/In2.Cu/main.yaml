@@ -1,0 +1,50 @@
+# In2.Cu tracks of sensor board S206_full (PCB2435 REV3), step S3b (G3), drafter t3b206f, 2026-12-02. SUPPOSED copper:
+# no photo of the inner layers. In2 = the routes (the user's G3 answer 4a): every numbered join not on In1, as plain
+# traces, NO pour (the layer trial's In2 GND fill dropped). Numbers from netlist/agreed/Numbers.yaml; nets from
+# decisions/nets.yaml / vias.yaml.
+# Method: where the X-ray shows a path it is followed on its centreline (the mean of XRay + XRay@2, profiles across
+# the path at points chosen by eye: scratchpad t3b206f/prof.py, band.py, bus.py, dprof.py, vprof.py): x01 (FLAG+ from
+# V054), the bus x06 (three traces at x+y 895 / 910 / 925, measured as bright bands between four gap lines) and x08
+# (two traces: SE diagonals x-y -201 / -187.5, E-W y 474 / 462.5). Where it shows nothing (the U3 fan, the left
+# capacitor column, under the die, the J1 / P3 field, the top strip) the shortest clean route at 0 / 45 / 90 degrees.
+# The bus order (ARESET_N / FLAG+ / FLAG- from NW to SE) is forced by the numbers: x08 leaves the bus first to the
+# west, x01 next, V055 lies at its SW end; at the NE end V029 / V036 / V031 (as lt206).
+# Clearances on In2 (no plane): a via has an In2 pad only where an In2 track joins it (board.yaml
+# via_unconnected_layers): pads r 7.55 at the route ends, bare holes (r 3.0 / 3.95) elsewhere; track edge >= ~5.6 from
+# other-net pads / holes and >= 7.3 from other routes, except the fixed V036 / V037 gap (FLAG- TK010: 5.27 each side,
+# the largest the 28.5-mil gap allows). Track ends on the via centres.
+# Width: the thin class w 2.76 (0.07 mm; DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil.
+
+# ---- number 8 (+2V8): V003 -> V026 -> V046 (not seen on the X-ray)
+- {id: TK001, net: +2V8, w: 2.76, path: [V003, [554.6, 30.0], [446.0, 30.0], [414.0, 62.0], [118.0, 62.0], [58.0, 122.0], [58.0, 322.7], V026], note: "supposed (inner; number 8, +2V8): shortest clean route (the layer trial's path, squared to 45 degrees); not seen on the X-ray (the reader: the top strip is readable and shows no gap pair). Over H1 at y 30 (21 from its hole; 30 from the top edge), down to y 62 to pass under V001's hole (24.7), W along y 62, down x 58 between V017 / V019 (14.9 / 15.7 from their holes) into V026."}
+- {id: TK002, net: +2V8, w: 2.76, path: [V026, [38.0, 456.9], V046], note: "supposed (inner; number 8, +2V8): shortest clean route V026 -> V046 down x 38 (49 from V040 / V048). The user numbered V046 8 with V026 and V003: joined inside as well as by R2's left-column strip on B.Cu."}
+
+# ---- number 13 (VIN): V008 -> V037
+- {id: TK003, net: VIN, w: 2.76, path: [V008, [644.8, 310.1], V037], note: "supposed (inner; number 13, VIN): shortest clean route (X-ray blind: the P3 field): down V008's x 644.8, SW on V037's diagonal x+y 954.9 (22.3 from V031, 45 from V023's hole)."}
+
+# ---- number 7 (MCLK): V016 -> V015
+- {id: TK004, net: MCLK, w: 2.76, path: [V016, [226.8, 269.2], V015], note: "supposed (inner; number 7, MCLK): shortest clean route under the die (X-ray blind): NE out of V016 to V015's centre line y 269.2, E to V015 (20.9 from V013's hole, 29.5 from V012)."}
+
+# ---- number 6 (ARESET_N): V030 -> x08 -> the bus (NW trace) -> V029
+- {id: TK005, net: ARESET_N, w: 2.76, path: [V030, [211.1, 412.1], [273.0, 474.0], [421.0, 474.0], [537.3, 357.7], V029], note: "supposed (inner; number 6, ARESET_N): X-ray x08 (its lower trace) + the bus x06 (NW trace). Down from V030 (hidden in the fan's anti-pads), SE on x-y -201 (gaps x-y -208.5 / -194 averaged over x+y 640-750), E on y 474 (gaps 467.5 / 479 at x 330-412), NE on x+y 895 (the bus's NW bright band 894-895 between gaps 886-888 / 901-904, x-y -150 .. -65), into V029 by a 9.9-mil N stub on V029's x (the bus's NE end is hidden among J1's lands). 6.8 from TK006 (pitch 9.5 on the diagonals, 11.5 on the E-W runs, as the X-ray), 7.85 from TK009."}
+
+# ---- number 5 (U3_4): V033 -> x08 -> V044
+- {id: TK006, net: U3_4, w: 2.76, path: [V033, [234.6, 422.1], [275.0, 462.5], [375.8, 462.5], V044], note: "supposed (inner; number 5, U3_4): X-ray x08 (its upper trace). Down from V033 (hidden in the fan), SE on x-y -187.5 (the bright band between gaps -194 / -182, x+y 640-720), E on y 462.5 (between gaps ~459 / 467.5 at x 345-390), NE into V044 on its diagonal x+y 838.3 (the X-ray's line meets V044's anti-pad from below). 36 from V043, 26.5 from V038's hole."}
+
+# ---- number 4 (CAM_VCC2): V034 -> V048
+- {id: TK007, net: CAM_VCC2, w: 2.76, path: [V034, [259.9, 342.4], [191.4, 342.4], [87.2, 446.6], V048], note: "supposed (inner; number 4, CAM_VCC2): shortest clean route (X-ray blind: the U3 fan and the left capacitor column). N out of V034 (V033 / ARESET_N / U3_4 close the fan's west and south), W on y 342.4 between V024's hole and V030's pad (5.6 / 5.7 clearance: on In2 V024 / V025 / V021 are bare holes), SW on x+y 533.8 through the GND column between V028 and V035 (8.2 / 8.3 from their holes), down V048's x 87.2."}
+
+# ---- number 9 (FPA_EN): V022 -> V043 (V007 -> V022 on In1)
+- {id: TK008, net: FPA_EN, w: 2.76, path: [V022, [429.4, 308.7], V043], note: "supposed (inner; number 9, FPA_EN): shortest clean route under the die (X-ray blind): W on V022's centre line y 308.7, SW on V043's diagonal x+y 738.1 (43.7 from V039's hole, 39.5 from MCLK)."}
+
+# ---- number 11 (FLAG+): V054 -> x01 -> the bus (middle trace) -> V036 (TH2 / V036 / V056 joined on In1)
+- {id: TK009, net: FLAG+, w: 2.76, path: [V054, [166.7, 541.2], [368.8, 541.2], [522.7, 387.3], V036], note: "supposed (inner; number 11, FLAG+): X-ray x01 + the bus x06 (middle trace). x01 E on y 541.2 (gap pairs ~535.5 / 547 at 13 points x 185-345, centres 540.2-542.8, fit 541.4) from V054 (a 45-degree stub to its centre 539.2), passing V055 18.1 above its centre (9.2 from its pad); NE on x+y 910 (the bus's middle bright band 910-912), E into V036 on its centre line y 387.3 (the NE end hidden among J1's lands). 7.85 from TK005 / TK010 (the X-ray's pitch 10.6)."}
+
+# ---- number 10 (FLAG-): V055 -> the bus (SE trace) -> V031 (TH1 -> V055 on In1)
+- {id: TK010, net: FLAG-, w: 2.76, path: [V055, [365.7, 559.3], [522.7, 402.3], [551.5, 402.3], [551.5, 371.9], V031], note: "supposed (inner; number 10, FLAG-): the bus x06 (SE trace) and the layer trial's way round V036. E out of V055 on its centre line, NE on x+y 925 (the bus's SE bright band 924-926 between gaps 916-920 / 931-935; 24.5 from V056's hole), E on y 402.3 under V036 (6.1 from its pad), N on x 551.5 through the V036 / V037 gap (5.27 from both pads: the gap's middle, the most it allows), NE into V031 on its diagonal x+y 923.4. Hidden from y < 440 among J1's lands."}
+
+# ---- number 2 (CAM_VCC14): V012 -> V040
+- {id: TK011, net: CAM_VCC14, w: 2.76, path: [V012, [198.5, 239.7], [198.5, 299.7], [91.1, 407.1], V040], note: "supposed (inner; number 2, CAM_VCC14): shortest clean route (X-ray blind: the fan and the left capacitor column). W out of V012 on its centre line (V014's hole lies on V012's SW diagonal: 8.4 from it), down x 198.5 (9.0 from V016's pad), SW on x+y 498.2 through the GND column between V020 and V028 (8.3 / 8.2 from their holes), a 3.9-mil W stub into V040. 7.3 from TK012."}
+
+# ---- number 3 (CAM_VCC16): V010 -> V027
+- {id: TK012, net: CAM_VCC16, w: 2.76, path: [V010, [231.7, 192.3], [83.5, 340.5], V027], note: "supposed (inner; number 3, CAM_VCC16): shortest clean route (X-ray blind: the left side). V010 and V027 lie on one diagonal (x+y 429.0 / 429.4); the run is set 3.6 mil NW of it (x+y 424) to leave TK011 room past V014: a 5-mil W stub out of V010, SW on x+y 424 (25.5 from TH2's hole, 31.6 from V019's), a 5.4-mil E stub into V027."}
