@@ -1,0 +1,13 @@
+name: TP_PourMask_D25.2
+type: smd
+description: "round bare contact d 25.2 defined by its mask opening in a pour (no copper edge of its own): S304_full component side (483.4, 555.8)"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type. S304_full's component side at (483.36, 555.79): a
+  round gold disc on B.Mask (no part on B.Mask@Parts), measure.py circle B.Mask d 25.20 (72/72 rays, rms 1.4 px;
+  pads: 25.25 x 25.20, fill 0.79); on B.Cu the copper there is the continuous pour (no clearance, no land edge, only
+  a faint disc of other texture), no hole (step 2 noted it: "a round B-side land d ~25 at (481, 554) (no hole)").
+  So the contact = the pour copper exposed by a round mask opening (a mask-defined test / contact land on the pour's
+  net). Drawn as a d 25.2 land (the opening's size; in KiCad the pour joins it; its mask step 7: expansion 0, the
+  opening = the land). Bare: no paste (layers F.Cu + F.Mask). No such land found on the other four boards.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 25.2, layers: [F.Cu, F.Mask]}

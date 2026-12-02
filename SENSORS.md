@@ -200,6 +200,30 @@ Lessons (for the next waves and boards):
 - The X-rays are oblique: the two faces project ~1.5 % apart in scale on some boards; registration on the via
   mid-depth (barrels).
 
+## G1 wave 2: the land types (step 3; type agents fp3a / fp3b, 2026-12-02)
+
+25 shared land types in `sensors_common/footprints/` (reports `sensors_common/reviews/step3_types_fp3a.md` /
+`_fp3b.md`, each with a starting list of instances per board); all load on all five boards.
+- **P3 = Hirose DF40C-24DP-0.4V(51), the plug (header), on all five boards** (fp3a): body 1.74 x ~6.2 mm (the
+  catalog's 24-contact plug, 6.32 mm; the receptacles are 2.9 x 7.4), "HRS" moulded on one end; 2 x 14 lands = 24
+  contacts + the 4 corner contacts, which the catalog's plug note calls retention tabs ("will not be energized"; pad
+  `MP`, joined to GND copper on the boards: the user's reading confirmed). It mates with A's / D's J3, the
+  DF40C(2.0)-24DS receptacle. **The user's reference table puts the receptacle (DS) on the sensor side: the boards say
+  the plug** (a question at stop S1b). Rows 2.40 mm apart on the four A-family boards (the step-1 spread 2.41-2.46 came
+  from lands with traces on their ends); S304_full_27 its own type (rows 94.96 mil, lands 8.5 x 39.6). Numbered as the
+  reference's plug column (A's J3 convention: odd row on the right in top view, pin 1 at its top; GND at the tabs' end
+  contacts and pin 7, the shutter vias at pins 18 / 20 on S206_half fit).
+- **The half boards' flash** (fp3b): Macronix MX25L3233F (S304_half's marking; S206_half's top blank, the same body and
+  copper), 8-USON 4 x 3 mm at 0.8 mm: the half boards' x fields stand (the flash rows read 0.8005 / 0.7998 mm). Its
+  datasheet is not in `datasheets\` (a download needs the user's OK).
+- U2 = TI LP5907 (X2SON4, marked "CI") on the four A-family boards (two land variants); on the half boards also U4
+  (SC70-5, "-AG-", function unknown) and a 4-pad oscillator can (MCLK?). **No 6-pin ICs**: S304_full_27's U1 / U2 are
+  0804 8-terminal arrays like the filters. No 0603 / 0805 parts, no fiducials. S206_full: an unfitted 12-contact
+  0.5 mm FPC footprint beside P3 (`FPC12_P0.5_TABS`).
+- Bond fingers: 18 on the 206 boards (S206_full 0.2292 mm = B's; S206_half 0.2327 mm, real), 23 on the 304 boards at
+  0.24 mm (C's); bare lands, one type per board.
+- Names: the half boards print U3 on the flash, so there the die takes the next free U number (provisional).
+
 ## Status
 
 | Group | Steps | State |

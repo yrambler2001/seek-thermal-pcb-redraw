@@ -1,0 +1,29 @@
+name: X2SON4_DQN_EP
+type: smd
+description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_half and S304_half): board A's land type -- 4 lands 12.5 x 17.5 mil, 0.65 mm pitch along x, rows 38.5 mil apart, 45-deg chamfer 6.25 at the corner facing the 22 mil diamond (5); component view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). A's VALUES (A/decisions/footprints/X2SON4_DQN_EP.yaml:
+  geometry and pad numbering only; A's mask, model and silk are not copied), VERIFIED on the two HALF boards, where the
+  lands run into pours (one large mask window round the part) and only some edges are free.
+  PART: U2 (silk "U2"; the values photos IMG_9517 / IMG_9519: between two 2u2) marked "CI" = TI LP5907SNX-2.8/NOPB
+  (datasheets/LP5907 package option addendum: X2SON DQN marking "CI" for the -2.8 part; the column there is shifted
+  two rows, read by its groups of three), the same LDO as A / B / C / D's U1. Pinout (datasheet p.3): 1 OUT, 2 GND,
+  3 EN, 4 IN, 5 thermal pad.
+  MEASURED on B.Cu (work/sensors/fp3b rowscan.py / vends.py, horizontal profiles at y 66-126, vertical ones every 1
+  mil, Otsu 150-170): S206_half left column x 577.0-588.6 (top and bottom lands, 11.1-11.6 wide), right column
+  602.1-614.7 (bottom-right 602.8-614.0) -> columns centred 595.7, inner sides +-6.75, outer sides +-18.85, column
+  centres +-12.8 (A: +-12.8 = 0.65 mm), width ~11.6-12.0 (A 12.5); inner ends (towards the diamond) 86.5 / 107.2-107.3
+  -> +-10.35 about y 96.85 (A +-10.5); the chamfer cut 1.8 at 4.6 mil from the inner side (A's 6.25 leg gives 1.65).
+  S304_half: left column 574.9-587.3 (12.1-12.4 wide), right 601.1-615.2 (its right side merges into copper) -> inner
+  sides +-6.95 about x 595.1; inner ends 83.5 (top-left) / ~104 (bottom-right) -> +-10.25 about y ~93.8. Diamond
+  (45-deg profiles across its free edges) 20.4-21.7 (S206_half) / 21.5-22.4 (S304_half), A 22. Outer ends: not
+  visible on either board (every land runs on into a pour or trace): A's 17.5 length kept.
+  Verdict: A's values (columns, inner ends, chamfer within ~0.3; the width reads 0.5-0.9 narrower on S206_half,
+  0.1-0.4 on S304_half, within the noise of these pour-joined edges). The two FULL boards (S206_full, S304_full) have
+  their own narrower lands (X2SON4_DQN_W10.3).
+pads:
+  - {num: 1, shape: chamfrect, at: ["-0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tr], note: "OUT"}
+  - {num: 2, shape: chamfrect, at: ["0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tl], note: "GND"}
+  - {num: 3, shape: chamfrect, at: ["0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [bl], note: "EN"}
+  - {num: 4, shape: chamfrect, at: ["-0.325mm", -19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [br], note: "IN"}
+  - {num: 5, shape: roundrect, at: [0, 0], size: [22, 22], r: 3.5, rot: 45, note: "thermal pad (A's 22 square at 45 deg, tips r 3.5)"}

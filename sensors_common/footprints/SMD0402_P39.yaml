@@ -1,0 +1,12 @@
+name: SMD0402_P39
+type: smd
+description: "0402 two-terminal land with 39.5 mil pitch, lands 20.05 x 19.9 (board D's land type, NOT board C's SMD0402_P39): S304_full_27's R1; pad 1 at -x"
+note: >-
+  Board D's values (D/decisions/footprints/SMD0402_P39.yaml, geometry and numbering only; board C has a different type of
+  the same name), verified on S304_full_27 by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/passmeas.py, R1 (549.8,
+  216.2) 51R: lands 19.59 x 20.01 / 19.70 x 19.76 (free ends 520.16 / 539.75 / 559.79 / 579.49, spreads 0.3-1.0), pitch
+  39.68, gap 20.04; D: 20.05 x 19.9 at 39.5 (along the axis 0.4 shorter = 0.2 per end, across equal, pitch 0.18). One
+  instance. No polarity; axis along x, pad 1 at -x. Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-19.75, 0], size: [20.05, 19.9]}
+  - {num: 2, shape: rect, at: [19.75, 0], size: [20.05, 19.9]}

@@ -1,0 +1,25 @@
+name: XO_4P_2.5x2.0_S
+type: smd
+description: "4-pad metal-lid can, crystal / oscillator class ~2.5 x 2.0 mm (lid 2.24 x 1.78 mm), on S304_half and S206_half under the round potting: 4 lands 21.7 x 28.9 mil, columns 71.0 mil, rows 47.0 mil apart; component view 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left (the 4-pad can convention)"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (A-D's XTAL_2016_4P* are 2.0 x 1.6 crystals with
+  other land centres). PART: on S304_half a metal-lid can under the brown round potting on the component side (lid
+  x 322-410, y 92-162 on B.Mask@Parts = 88 x 70 mil, 2.24 x 1.78 mm), no marking readable, no designator found;
+  next to it a 0402 (1n, the values photo) and an empty 2-land site (lands (350, 205) / (388, 205)). On S206_half
+  the same place is under the grey potting blob (not removed); its X-ray (XRay layer) shows four lands at the same
+  positions (~(325, 105), (397, 105), (325, 152), (397, 152)). Probably the sensor's MCLK oscillator (the
+  connector reference marks MCLK "Not Used" on the processor side): an XO (1 OE / ST, 2 GND, 3 OUT, 4 VDD) or a
+  crystal -- step 4 decides from the wiring; pin 1 here is only the convention (no mark seen).
+  MEASURED on S304_half B.Cu (work/sensors/fp3b rowscan.py / vends.py / land.py; profiles every 1 mil, Otsu
+  150-160): top-left land x 316.5-338.6, y 91.0-120.3 (22.1 x 29.3); top-right 388.0-409.5, 90.3-119.8 (21.5 x
+  29.5; a neck from its top); bottom-right 387.7-409.2, 138.4-166.3 (21.5 x 27.9). The fourth land (bottom-left,
+  ~(327.5, 152.4)) is NOT on the photo: a hand-made bare-wire loop lies there (from the top-left land down to
+  ~(330, 165); copper-coloured on B.Cu, X-ray bright) -- damage / rework on this board; S206_half's X-ray shows all
+  four lands. Drawn from the three: columns 327.55 / 398.6 -> +-35.5 (71.05 = 1.80 mm), rows 105.35 / 152.35 ->
+  +-23.5 (47.0 = 1.19 mm), lands 21.7 x 28.9 (means; the top lands 29.3-29.5 tall, the bottom one 27.9),
+  centre (363.08, 128.85) on S304_half. DOUBTFUL: the missing land; S206_half's positions only from the X-ray.
+pads:
+  - {num: 1, shape: rect, at: [-35.5, 23.5], size: [21.7, 28.9]}
+  - {num: 2, shape: rect, at: [35.5, 23.5], size: [21.7, 28.9]}
+  - {num: 3, shape: rect, at: [35.5, -23.5], size: [21.7, 28.9]}
+  - {num: 4, shape: rect, at: [-35.5, -23.5], size: [21.7, 28.9]}

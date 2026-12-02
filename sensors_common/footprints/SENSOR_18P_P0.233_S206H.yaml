@@ -1,0 +1,43 @@
+name: SENSOR_18P_P0.233_S206H
+type: smd
+description: "18 wire-bond lands 12.47 x 3.46 mil at 0.233 mm (9.173 mil) pitch, rounded ends (S206_half's U3 die)"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). S206_half only. Neither B's SENSOR_18P_P0.229_tw nor
+  S206_full's type fits: the PITCH is 1.5 % larger. MEASURED on F.Cu (3_Top_No_Shutter, bare gold in one mask
+  window; fingers.py: vertical profiles at x 289-296.5, Otsu 142-172): 18 fingers, centres y 225.91 234.93 244.12
+  253.31 262.43 271.76 280.77 289.98 299.06 308.31 317.38 326.81 335.72 344.82 353.81 364.19 372.24 381.14;
+  linear fit 9.1597 mil = 0.23266 mm, rms 0.27 (finger 16 +0.94 on 2 profiles: a stitch), row centre y 303.71.
+  The y scale of S206_half (P3's 0.4 mm, 320.705 px/mm, the lands' pitch within 0.03 %) holds this to ~0.05 %, so
+  the 1.5 % to S206_full / B is real: the two S206 boards (PCB1830 REV2 / PCB2435 REV3) fan the same die out at
+  different finger pitches. Drawn at 0.233 mm (9.1732 mil; the user's own 18-wire model of this die is
+  P0.233mm): 0.15 % from the fit, within its slope noise (~0.13 %), end fingers +-0.11 mil. Width median 3.40
+  (clean fingers 3.0-3.9, mean of the n >= 4 ones 3.46; this photo's lands are stained). Ends: right 293.32-293.58
+  (mean 293.45), free left ends (fingers 1, 2, 4, 13, 14, 16) 280.74-281.24 (mean 280.98) -> length 12.47, centre
+  x 287.22. Rounded ends, drawn rect.
+  FRAME (as B's / C's SENSOR types): lands long along local x, the row along local y, land 1 at the TOP (-y),
+  numbered down the row; origin = the row centre (the middle of the lands' ends in x, the row's centre in y).
+  B / C place it at rot 0 with the die LEFT of the row; on the sensor boards the die lies RIGHT of the row
+  (S206 / S304 boards) or BELOW it (S304_full_27): with the same die, B / C's pin order relative to the die is
+  kept by rot 180 (die right; land 1 then at the bottom) or rot 90 (die below; land 1 then at the left end):
+  the placement drafter decides, step 4 checks it on the netlist (C: lands 1 / 18 / 20 GND, 2 / 19 / 21 VCC;
+  B: 13 / 15 joined to the die copper). Bare wire-bond lands: no paste (layers F.Cu + F.Mask), as B / C. No die
+  land: the copper under the die is pour + a mask window on B / C (zones / mask steps). No 3D model here (step 8).
+pads:
+  - {num: 1, shape: rect, at: [0, -77.972], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 2, shape: rect, at: [0, -68.799], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 3, shape: rect, at: [0, -59.626], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 4, shape: rect, at: [0, -50.453], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 5, shape: rect, at: [0, -41.280], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 6, shape: rect, at: [0, -32.106], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 7, shape: rect, at: [0, -22.933], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 8, shape: rect, at: [0, -13.760], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 9, shape: rect, at: [0, -4.587], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 10, shape: rect, at: [0, 4.587], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 11, shape: rect, at: [0, 13.760], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 12, shape: rect, at: [0, 22.933], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 13, shape: rect, at: [0, 32.106], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 14, shape: rect, at: [0, 41.280], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 15, shape: rect, at: [0, 50.453], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 16, shape: rect, at: [0, 59.626], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 17, shape: rect, at: [0, 68.799], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}
+  - {num: 18, shape: rect, at: [0, 77.972], size: [12.47, 3.46], layers: [F.Cu, F.Mask]}

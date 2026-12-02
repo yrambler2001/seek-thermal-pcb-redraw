@@ -1,0 +1,32 @@
+name: X2SON4_DQN_W10.3
+type: smd
+description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_full and S304_full): 4 lands 10.3 x 17.15 mil, columns 26.75 mil apart (centres +-13.375), rows +-19.075, 45-deg chamfer 5.5 at the corner facing the 21.9 mil diamond (5); A's convention: component view 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type for the two FULL boards: their LP5907 lands are
+  narrower and set further apart than every A-D candidate (A X2SON4_DQN_EP 12.5 wide at +-12.8; B 11.8 at +-12.795;
+  C 12.95 / 11.6 at +-13.03; D 12.1 at +-13.54, 18.65 long) and than the half boards (A's values there).
+  PART: U2 marked "CI" = TI LP5907SNX-2.8/NOPB (datasheets/LP5907 package option addendum; see X2SON4_DQN_EP's
+  note), the same on all four boards that have it. Pinout: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad.
+  MEASURED on B.Cu (work/sensors/fp3b rowscan.py / vends.py / diam.py; horizontal profiles at y 70-122, vertical
+  every 1 mil, 45 / 135-deg profiles across the diamond's edges; Otsu 146-164). Here the lands are separate (each
+  its own mask opening, the diamond joined to the pour by necks at its left / right tips).
+  S206_full: columns x 576.00-586.25 and 602.65-612.92 (widths 10.25 / 10.27, 6 rows each, sd ~0.15) -> centres
+  581.13 / 607.79 (26.66 apart), part centre x 594.46; inner ends (towards the diamond) 85.2 (top lands) / 106.2
+  (bottom) -> +-10.5 about y 95.7; outer ends (free only at the lands' outer side edges, the middles run on as
+  traces): 67.7-69.3 / 123.2-123.5 at the corners -> ~+-27.8 (the mask openings end at 69.5-70.8 / 121.5);
+  chamfer: the inner end cut back 2.1 / 1.0 at 3.3 / 4.3 mil from the inner side (top lands), 2.35 at 3.25
+  (bottom-left), 5.6 at 0.35 (bottom-right) -> 45-deg legs 5.35-5.95, mean ~5.5; diamond: 45-deg profiles (7
+  offsets) 21.3-21.6, 135-deg 21.4-22.0 -> side 21.55, centre (594.56, 95.82) = the lands' centre within 0.15.
+  S304_full: columns 580.6-590.7 (10.1) and 607.2-617.75 (10.5) -> 26.85 apart, centre x 599.07; inner ends ~83.4 /
+  ~103.6-104.4 -> ~+-10.4 about y ~93.9; outer ends ~121-124 (bottom lands) -> ~+-27.2; diamond 45-deg 21.9-22.4
+  (its 135-deg edges merge with the copper).
+  Drawn: width 10.3, column centres +-13.375 (26.75 = 0.679 mm: measured, not 0.65 mm: the lands sit off the pins),
+  inner ends +-10.5, outer ends +-27.65 (the free corners of both boards) -> length 17.15, row centres +-19.075;
+  chamfer 5.5; diamond 21.9 (mean of both boards), square at 45 deg, centred. Corners otherwise square (etch rounding
+  r ~2). DOUBTFUL: the outer ends (only the outer corners show them).
+pads:
+  - {num: 1, shape: chamfrect, at: [-13.375, 19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [tr], note: "OUT"}
+  - {num: 2, shape: chamfrect, at: [13.375, 19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [tl], note: "GND"}
+  - {num: 3, shape: chamfrect, at: [13.375, -19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [bl], note: "EN"}
+  - {num: 4, shape: chamfrect, at: [-13.375, -19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [br], note: "IN"}
+  - {num: 5, shape: rect, at: [0, 0], size: [21.9, 21.9], rot: 45, note: "thermal pad (diamond): side 21.9 (S206_full 21.55, S304_full ~22.1)"}

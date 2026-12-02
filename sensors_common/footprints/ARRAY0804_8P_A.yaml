@@ -1,0 +1,22 @@
+name: ARRAY0804_8P_A
+type: smd
+description: "0804 (2.0 x 1.0 mm) 4-element array, 0.5 mm row pitch (board A's ARRAY0804_8P): S304_half's 10r resistor array; 8 lands 20 x 9, columns 1.1 mm apart; 1-4 down the -x column, 5-8 up the +x column"
+note: >-
+  Board A's values (A/decisions/footprints/ARRAY0804_8P.yaml, the BK2010 ferrite arrays L5 / L2 of board A; geometry
+  and numbering only; renamed _A because board D has a different ARRAY0804_8P), verified on S304_half's 10r array (the
+  left one, ~(59.1, 414.3); the user's '10r' on IMG_9519) by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/
+  arrmeas.py: the +x (free) column 70.95 / 70.25 / 70.25 / 69.94 .. 90.17 (B1) / 90.12 (B4) -> 19.2 / 20.2 long (A 20);
+  the -x column's inner ends 47.28 / 48.26 / 48.14 / 48.01 (its outer ends join a bus bar) -> inner gap 22.45 (A 23.31:
+  0.43 per side); widths 9.74 / 8.08 / 8.58 / 9.26 (A 9); row pitch 19.88 / 19.99 (0.5 mm = 19.69; residuals <= 0.3).
+  Plain lands (no enlarged end lands), unlike the 10R arrays of S206_full / S206_half / S304_full
+  (RARRAY4_0804_END_L17.9). One instance. Isolated array, no polarity: element k between pad k and pad 9 - k (A's and
+  the 4-element convention). Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: ["-0.55mm", "-0.75mm"], size: [20, 9]}
+  - {num: 2, shape: rect, at: ["-0.55mm", "-0.25mm"], size: [20, 9]}
+  - {num: 3, shape: rect, at: ["-0.55mm", "0.25mm"], size: [20, 9]}
+  - {num: 4, shape: rect, at: ["-0.55mm", "0.75mm"], size: [20, 9]}
+  - {num: 5, shape: rect, at: ["0.55mm", "0.75mm"], size: [20, 9]}
+  - {num: 6, shape: rect, at: ["0.55mm", "0.25mm"], size: [20, 9]}
+  - {num: 7, shape: rect, at: ["0.55mm", "-0.25mm"], size: [20, 9]}
+  - {num: 8, shape: rect, at: ["0.55mm", "-0.75mm"], size: [20, 9]}

@@ -1,0 +1,40 @@
+name: USON8_4x3_P0.8
+type: smd
+description: "8-USON 4 x 3 mm, 0.8 mm pitch (Macronix MX25L3233F SPI NOR flash, U3 of S304_half and S206_half): 2 rows of 4 lands 12.5 x 32.5 mil, rows 125.68 mil (3.19 mm) apart; no exposed-pad land on the board; component view, pin 1 bottom-left, counter-clockwise"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (no A-D candidate of this package: B's U5 is a
+  SON-8 at 1.27 mm (SON8_P1.27_31x15.5_te), A / C / D's U5 WSON8_6x5_P1.27). PART: S304_half's U3 is marked (read on
+  B.Mask@Parts, flipped upright) "MX25 / L3233F" with a pin-1 dot + lot / date lines "300A3", "?-8E263" = Macronix
+  MX25L3233F (32 Mbit 3 V serial NOR flash); the body measures ~157 x 116 mil (4.0 x 2.95 mm) with 4 leads on each
+  long side = the 8-USON 4 x 3 mm package. S206_half's U3 (silk "U3") has the same body and leads, its top unmarked
+  (blank / ground): the same package and the same copper. The 0.8 mm pitch is the package's (4 x 3 mm 8-USON:
+  e = 0.80; datasheet not in datasheets/: Macronix MX25L3233F, macronix.com product page
+  https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25L3233F, its PDF datasheet
+  -- the orchestrator asks the user); drawn on the exact 0.8 mm grid ("1.2mm" .. "-1.2mm").
+  MEASURED on B.Cu (canvas_B frames as fitted at step 1-2; work/sensors/fp3b/flash1.py, land.py, vends.py: horizontal
+  profiles at 6-7 y per row, Otsu 150-166, vertical profiles every 1 mil across each land):
+  S304_half land centres x top row 239.10 / 270.79 / 302.04 / 333.82 (slope 31.54 mil), bottom 239.10 / 270.60 /
+  302.12 / 333.54 (31.48): mean pitch 31.51 mil = 0.8005 mm; rows y 450.1-482.8 (top; inner end where no neck) and
+  575.9-608.2 (bottom; square-cut ends, flat over the land width) -> centres 466.45 / 592.05 (125.6 apart), lengths
+  32.7 / 32.3, widths 12.3 / 13.0 (top / bottom row means). S206_half: x top 239.30 / 270.77 / 302.24 / 333.65 (31.45),
+  bottom 239.10 / 270.85 / 302.41 / 333.69 (31.53): mean 31.49 = 0.7998 mm; rows 453.0-486.0 / 579.2-611.3 ->
+  centres 469.5 / 595.25 (125.75 apart), lengths 33.0 / 32.1, widths 12.9 / 11.9. The two boards agree within 0.5
+  in every position and the row spacing (125.6 / 125.75) -> one type: width 12.5, length 32.5 (means), rows +-62.84
+  (125.68 = 3.192 mm; 3.2 mm would be 0.3 off: kept as measured). Ends look square-cut (rounded corners r ~2-4: etch);
+  drawn rect.
+  NO EXPOSED PAD: between the rows (y ~500-575) both boards have a trace and laminate, no land (if the part has an
+  EP it sits unsoldered on the mask).
+  PINS (standard 8-pin numbering, counter-clockwise in component view; MX25L3233F: 1 CS#, 2 SO/SIO1, 3 WP#/SIO2,
+  4 GND, 5 SI/SIO0, 6 SCLK, 7 HOLD#/SIO3, 8 VCC): pin 1 = the dot = board TOP-LEFT land on both boards (side bottom,
+  rot 0: local y mirrored). Sense check on the copper: pin 4 (top-right) is the land joined to the pour (S206_half:
+  in a pour cut-out with spokes; S304_half: a stub to the right), pins 7 / 8 (bottom row, the two left lands) are
+  bridged (HOLD# tied to VCC), pins 2 / 3 / 6 / 5 run to vias / traces. Mask, paste, 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: ["-1.2mm", 62.84], size: [12.5, 32.5], note: "CS#; board top-left on both half boards (the dot)"}
+  - {num: 2, shape: rect, at: ["-0.4mm", 62.84], size: [12.5, 32.5], note: "SO / SIO1"}
+  - {num: 3, shape: rect, at: ["0.4mm", 62.84], size: [12.5, 32.5], note: "WP# / SIO2"}
+  - {num: 4, shape: rect, at: ["1.2mm", 62.84], size: [12.5, 32.5], note: "GND (joined to the pour)"}
+  - {num: 5, shape: rect, at: ["1.2mm", -62.84], size: [12.5, 32.5], note: "SI / SIO0"}
+  - {num: 6, shape: rect, at: ["0.4mm", -62.84], size: [12.5, 32.5], note: "SCLK"}
+  - {num: 7, shape: rect, at: ["-0.4mm", -62.84], size: [12.5, 32.5], note: "HOLD# / SIO3 (bridged to pin 8 on both boards)"}
+  - {num: 8, shape: rect, at: ["-1.2mm", -62.84], size: [12.5, 32.5], note: "VCC"}

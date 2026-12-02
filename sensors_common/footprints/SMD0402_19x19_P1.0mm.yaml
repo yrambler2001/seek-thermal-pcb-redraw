@@ -1,0 +1,21 @@
+name: SMD0402_19x19_P1.0mm
+type: smd
+description: "0402 two-terminal land (C, R) of the four A-family sensor boards: 19 x 19 mil lands, 1.0 mm centre pitch; pad 1 at -x (board A's land type)"
+note: >-
+  Board A's values (A/decisions/footprints/SMD0402_19x19_P1.0mm.yaml, geometry and numbering only), verified on the sensor
+  boards S206_full, S206_half, S304_full, S304_half by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/passmeas.py
+  (measure.py's profile / Otsu code, 9 profiles per side, 7 per end), parts with free lands: S304_full R4 (393.5, 167.9)
+  lands 19.40 x 19.09 / 18.98 x 18.58, pitch 39.63, gap 20.44; S206_full the vertical 22k at (301.3, 381.7) 20.64 x 18.98 /
+  18.56 x 17.63, pitch 39.33; S206_half (441.0, 421.0) 19.30 x 19.25 / 20.09 x 18.19, pitch 40.35 and (441.2, 458.4) 18.98 x
+  19.38 / 20.37 x 19.83, pitch 40.35; S304_half (363.2, 57.2) 17.63 x 17.92 / 17.46 x (19.8, a neck), pitch 39.28 and (362.3,
+  201.2) 17.60 x 18.00 / 18.38 x 17.52, pitch 39.45. Means: along the axis 18.95, across 18.7 (each within 0.3 of A's 19),
+  pitch 39.73 (6 parts, 39.28-40.35; A's 1.0 mm = 39.37 within 0.36). Each board reads about +-0.8 apart (S304_half
+  smallest, S206_half largest): the photos' thresholds, not separate types. ALSO used (provisional, doubtful) for the
+  caps whose pad 2 lies in a GND pour with relief slots (the left column of six / three caps, values 2u2 / 1n): pad 1
+  free (S304_full 102.2-120.6 = 18.4, S206_half 96.7-116.3 = 19.6, S304_half 96.5-116.2 = 19.7) and pad 2's inner edge
+  (gaps 19.6 / 19.0 / 19.5 vs the type's 20.37, i.e. 0.4-0.7 per side); pad 2's outer end is the relief slot (~23 long
+  copper with the pour), drawn as the type. S206_full's left caps differ (gap 16.3): SMD0402_P34.6. No polarity; axis
+  along x, pad 1 at -x. Mask / paste / 3D model: later steps.
+pads:
+  - {num: 1, shape: rect, at: ["-0.5mm", 0], size: [19, 19]}
+  - {num: 2, shape: rect, at: ["0.5mm", 0], size: [19, 19]}

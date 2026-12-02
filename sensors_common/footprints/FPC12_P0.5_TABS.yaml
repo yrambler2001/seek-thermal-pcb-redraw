@@ -1,0 +1,36 @@
+name: FPC12_P0.5_TABS
+type: smd
+description: "unpopulated 12-contact 0.5 mm FPC / connector land pattern with two tab lands (S206_full component side): 12 lands 41.4 x 10.7 mil, 2 tabs 37.85 x 19.4 mil; origin = the centre of all lands"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (no A-D candidate: B / C's J2 FPC_59453 is 5 contacts).
+  S206_full only: left of P3, a column of 12 solder-tinned lands (silver on B.Mask@Parts, nothing fitted: an
+  unpopulated footprint) with a large tab land beyond each end, on the right of the column (x 554-593): an FPC
+  connector's contacts + its two fitting / hold-down lands (or hot-bar lands for an FPC tail). Part unknown (no
+  silk designator read); a contact land pattern, so here (bare contact lands).
+  MEASURED on B.Cu (work/sensors/fp3b fingers.py with lands 6-16 wide: vertical profiles at x 495-520, Otsu 156-158;
+  land.py): 11 free lands at y 229.96 249.46 268.90 289.11 308.71 328.39 347.89 367.60 387.02 407.09 426.59, linear
+  fit 19.674 mil = 0.4997 mm (rms 0.16) -> 0.5 mm (drawn on the exact grid); the 12th (top) land at ~210.2 runs into
+  the pour on its left (its free sides agree). Width median 10.71 (10.1-11.3). Ends (profiles along lands 3 / 5 / 7 /
+  9, free at both ends): 492.0-492.4 .. 533.0-533.7 -> 492.1 .. 533.45, length 41.4, column centre x 512.8, row
+  centre y 318.45 (12 lands). Tabs: top 554.6-592.8 x 169.1-188.75 (38.2 x 19.65), bottom 554.6-592.1 x 448.6-467.7
+  (37.5 x 19.1) -> 37.85 x 19.4 at x 573.6, y 178.9 / 458.1 (centres +-139.6 about 318.5). Land corners rounded
+  (r ~2-3): drawn rect.
+  ORIGIN: the centre of all lands = (542.3, 318.45) on S206_full (x 492.1 .. 592.5): contacts at local x -29.5, tabs at
+  +31.25. Side bottom, rot 0 (component view = this, y mirrored: numbering 1..12 runs from the board's BOTTOM land
+  (y 426.6) to the top; a convention only -- the drafter may turn it by the connector's pin 1 / the netlist). Tabs
+  13 / 14 (their own numbers: their nets are not known yet). Solder lands (tinned on the photo): paste as default.
+pads:
+  - {num: 1, shape: rect, at: [-29.5, "-2.75mm"], size: [41.4, 10.7]}
+  - {num: 2, shape: rect, at: [-29.5, "-2.25mm"], size: [41.4, 10.7]}
+  - {num: 3, shape: rect, at: [-29.5, "-1.75mm"], size: [41.4, 10.7]}
+  - {num: 4, shape: rect, at: [-29.5, "-1.25mm"], size: [41.4, 10.7]}
+  - {num: 5, shape: rect, at: [-29.5, "-0.75mm"], size: [41.4, 10.7]}
+  - {num: 6, shape: rect, at: [-29.5, "-0.25mm"], size: [41.4, 10.7]}
+  - {num: 7, shape: rect, at: [-29.5, "0.25mm"], size: [41.4, 10.7]}
+  - {num: 8, shape: rect, at: [-29.5, "0.75mm"], size: [41.4, 10.7]}
+  - {num: 9, shape: rect, at: [-29.5, "1.25mm"], size: [41.4, 10.7]}
+  - {num: 10, shape: rect, at: [-29.5, "1.75mm"], size: [41.4, 10.7]}
+  - {num: 11, shape: rect, at: [-29.5, "2.25mm"], size: [41.4, 10.7]}
+  - {num: 12, shape: rect, at: [-29.5, "2.75mm"], size: [41.4, 10.7]}
+  - {num: 13, shape: rect, at: [31.25, -139.6], size: [37.85, 19.4], note: "tab land beside pin 1's end (side bottom, rot 0: the board's bottom tab, y 458.1)"}
+  - {num: 14, shape: rect, at: [31.25, 139.6], size: [37.85, 19.4], note: "tab land beside pin 12's end (side bottom, rot 0: the board's top tab, y 178.9)"}

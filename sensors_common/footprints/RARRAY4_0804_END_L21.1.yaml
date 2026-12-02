@@ -1,0 +1,23 @@
+name: RARRAY4_0804_END_L21.1
+type: smd
+description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: the 100r arrays of S206_full and S206_half (between the caps and P3); lands 21.1 long, inner gap 21.5; end lands 12.85 tall, middle 8.2; 1-4 down the -x column, 5-8 up the +x column"
+note: >-
+  fp3a (step 3, 2026-12-02), own measured type: the same row pattern as RARRAY4_0804_END_L17.9 (within ~0.6) but ~3 mil
+  longer lands on the same photos (S206_half: 21.5 vs 17.75), so its own type. The user's '100r' (S206_full IMG_9518;
+  S206_half IMG_9517, designator R3) on the 8-land array at ~(385.5, 280) / (493, 293); black body, white terminals,
+  wider end terminals. B.Cu, work/sensors/fp3a/arrmeas.py: S206_full -x 353.0-353.9 .. 374.2-374.8 (traces on some outer
+  ends), +x 395.26-395.73 .. 415.91 (B1) / 416.54 (B4, free) -> lengths 21.0 / 20.35 (B4 20.82), inner gap 20.95, middle
+  lands 265.86-274.58 / 285.56-294.03 (+-9.79 about 280.08; 8.6 tall), end lands 241.5-254.6 / 305.4-318.65 (+-25.3 ..
+  +-38.57); S206_half (a blurrier photo; its widths move 2 mil with the threshold) +x 504.0-504.7 .. 525.8-526.0
+  (21.2-22.0), inner gap 22.1, middle 7.2-8.15 tall at +-9.75, end lands +-25.95 .. +-38.35. Pooled: length 21.1, gap
+  21.5, middle lands at +-0.25 mm 8.2 tall, end lands +-25.6 .. +-38.46 (12.85 tall). Two instances. Isolated array, no
+  polarity: element k between pad k and pad 9 - k. Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-21.3, -32.03], size: [21.1, 12.85]}
+  - {num: 2, shape: rect, at: [-21.3, "-0.25mm"], size: [21.1, 8.2]}
+  - {num: 3, shape: rect, at: [-21.3, "0.25mm"], size: [21.1, 8.2]}
+  - {num: 4, shape: rect, at: [-21.3, 32.03], size: [21.1, 12.85]}
+  - {num: 5, shape: rect, at: [21.3, 32.03], size: [21.1, 12.85]}
+  - {num: 6, shape: rect, at: [21.3, "0.25mm"], size: [21.1, 8.2]}
+  - {num: 7, shape: rect, at: [21.3, "-0.25mm"], size: [21.1, 8.2]}
+  - {num: 8, shape: rect, at: [21.3, -32.03], size: [21.1, 12.85]}

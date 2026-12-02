@@ -1,0 +1,28 @@
+name: ARRAY0804_8P_D
+type: smd
+description: "0804 (2.0 x 1.0 mm) 8-terminal chip array, 0.5 mm pitch (board D's ARRAY0804_8P): S304_full_27's R2 (10R x 4), U1, U2, L3; 8 lands 10.45 x 21.8, rows 43.64 apart; 1-4 along the +y row from -x, 5-8 back along the -y row"
+note: >-
+  Board D's values (D/decisions/footprints/ARRAY0804_8P.yaml, the BK20104M121-T bead arrays L2 / L5; geometry and
+  numbering only; renamed _D because board A has a different ARRAY0804_8P), verified on S304_full_27 by fp3a (step 3,
+  2026-12-02): B.Cu, work/sensors/fp3a/arrmeas.py (measure.py's profile / Otsu code), four parts, 32 lands. U1 (vertical):
+  left column 362.5-362.98 .. 384.12-384.25 (21.5 long, 4 lands), right column inner ends 405.75-406.16, B4 405.9-427.4
+  (21.3) -> column centres 373.4 / 416.65 = 43.25 apart, inner gap 21.7; row pitch 19.73 / 19.73 (residuals <= 0.21);
+  widths 9.5-10.7 (mean 10.0). U2: the same within 0.3 (gap 21.4, pitch 19.60 / 19.46). L3 (horizontal): lower row
+  508.8-509.2 .. 530.3-530.6 (21.5), upper row inner ends 487.2-487.6 (its outer ends run into traces) -> rows 43.1 apart,
+  gap 21.6, pitch 19.72 / 19.76, widths 9.6-10.8. R2 (horizontal, '100' printed = 10 Ohm x 4; the user's '10r'): lower
+  row 122.1-122.6 .. 143.9-144.4 (21.6), upper row's inner ends 100.7-101.1 (its outer ends join the pour as fingers) ->
+  gap 21.4, rows ~43.1 apart, pitch 19.69 / 19.60, widths 9.3-10.7. Pooled: 21.5 x 10.0 lands, rows 43.1-43.25 apart, 0.5
+  mm pitch; D: 21.8 x 10.45, 43.64, 0.5 mm (0.15 per end, 0.22 per side, 0.2-0.27 per row: within ~0.5). Bodies on
+  B.Mask@Parts: U1 / U2 2.0 x 1.0 mm (x 376-415, y ~299-378), grey with half-round terminations on the long sides (no
+  marking; designator U on the silk and the user's IMG_9510: an 8-terminal 0804 EMI / bead filter array on the sensor's
+  data lines, the role of C's L2 / L5 BK20104M121-T), L3 black (4-line array), R2 '100' (4 x 10 Ohm resistor array).
+  Numbering (no polarity; D's convention): terminal k joined inside the part to 9 - k. Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-29.52, 21.82], size: [10.45, 21.8]}
+  - {num: 2, shape: rect, at: [-9.84, 21.82], size: [10.45, 21.8]}
+  - {num: 3, shape: rect, at: [9.84, 21.82], size: [10.45, 21.8]}
+  - {num: 4, shape: rect, at: [29.52, 21.82], size: [10.45, 21.8]}
+  - {num: 5, shape: rect, at: [29.52, -21.82], size: [10.45, 21.8]}
+  - {num: 6, shape: rect, at: [9.84, -21.82], size: [10.45, 21.8]}
+  - {num: 7, shape: rect, at: [-9.84, -21.82], size: [10.45, 21.8]}
+  - {num: 8, shape: rect, at: [-29.52, -21.82], size: [10.45, 21.8]}

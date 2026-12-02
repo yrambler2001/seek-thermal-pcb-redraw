@@ -1,0 +1,50 @@
+name: SENSOR_23P_P0.24_S304H
+type: smd
+description: "23 wire-bond lands 12.4 x 4.18 mil (C's land) on a linear 0.24 mm pitch (S304_half's U3 die)"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). S304_half only. Candidate C's SENSOR_23P_P0.24 (23 lands
+  12.4 x 4.18 on the whole-mil steps 0 10 19 29 ... 208): the LAND SIZE fits (measured 12.5 x 4.11), the whole-mil
+  POSITIONS do not (after the best offset they deviate rms 0.33, max 0.73 from the measured centres, against 0.13
+  for a linear pitch) -> own type: C's land size, a linear pitch. MEASURED on F.Cu (3_Top_No_Shutter, bare gold in
+  one mask window; fingers.py: vertical profiles at x 268-278, Otsu 138-154): 23 fingers, centres y 195.80 204.99
+  214.48 224.04 233.43 242.61 252.00 261.58 271.07 280.50 290.00 299.39 308.76 318.51 327.84 337.15 346.54 356.08
+  365.55 374.81 384.17 393.96 402.92; linear fit 9.4339 mil = 0.23962 mm, rms 0.13, max 0.25; row centre y 299.40.
+  Ends: right (die side) 277.88-278.36 (mean ~278.35), free left ends (fingers 1, 2, 4, 6, 21, 23; the others run
+  on left as traces, the window edge at ~260.2) 265.48-266.20 (mean 265.85) -> length 12.5, centre x 272.1; width
+  median 4.11. PITCH: drawn 0.24 mm (9.4488 mil), C's, as on S304_full / S304_full_27: the three S304 boards read
+  0.23950 (S304_full, y from P3) / 0.23962 (here, y from P3) / 0.23995 (S304_full_27, x from its 0.5 mm arrays);
+  the boards' scale references differ by 0.1-0.2 % (S304_full: the filters' 0.5 mm read 0.11 % off P3; S304_half:
+  the scan's y 0.09 %), so 0.24 mm is within the scale noise; on this board the end fingers sit +-0.16 mil from
+  the fit (below the edge noise). FINDING for the orchestrator: if P3's scale is exact, the fingers are 0.2396 mm.
+  FRAME (as B's / C's SENSOR types): lands long along local x, the row along local y, land 1 at the TOP (-y),
+  numbered down the row; origin = the row centre (the middle of the lands' ends in x, the row's centre in y).
+  B / C place it at rot 0 with the die LEFT of the row; on the sensor boards the die lies RIGHT of the row
+  (S206 / S304 boards) or BELOW it (S304_full_27): with the same die, B / C's pin order relative to the die is
+  kept by rot 180 (die right; land 1 then at the bottom) or rot 90 (die below; land 1 then at the left end):
+  the placement drafter decides, step 4 checks it on the netlist (C: lands 1 / 18 / 20 GND, 2 / 19 / 21 VCC;
+  B: 13 / 15 joined to the die copper). Bare wire-bond lands: no paste (layers F.Cu + F.Mask), as B / C. No die
+  land: the copper under the die is pour + a mask window on B / C (zones / mask steps). No 3D model here (step 8).
+pads:
+  - {num: 1, shape: rect, at: [0, -103.937], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 2, shape: rect, at: [0, -94.488], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 3, shape: rect, at: [0, -85.039], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 4, shape: rect, at: [0, -75.591], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 5, shape: rect, at: [0, -66.142], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 6, shape: rect, at: [0, -56.693], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 7, shape: rect, at: [0, -47.244], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 8, shape: rect, at: [0, -37.795], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 9, shape: rect, at: [0, -28.346], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 10, shape: rect, at: [0, -18.898], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 11, shape: rect, at: [0, -9.449], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 12, shape: rect, at: [0, 0.000], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 13, shape: rect, at: [0, 9.449], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 14, shape: rect, at: [0, 18.898], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 15, shape: rect, at: [0, 28.346], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 16, shape: rect, at: [0, 37.795], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 17, shape: rect, at: [0, 47.244], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 18, shape: rect, at: [0, 56.693], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 19, shape: rect, at: [0, 66.142], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 20, shape: rect, at: [0, 75.591], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 21, shape: rect, at: [0, 85.039], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 22, shape: rect, at: [0, 94.488], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}
+  - {num: 23, shape: rect, at: [0, 103.937], size: [12.4, 4.18], layers: [F.Cu, F.Mask]}

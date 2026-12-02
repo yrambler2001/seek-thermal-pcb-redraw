@@ -1,0 +1,19 @@
+name: TP_D18.3
+type: smd
+description: "round test land d 18.3, bare (no paste): the round lands on the traces of S304_full's component side (17) and S304_half's test land (1)"
+note: >-
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type: B's TP_D17.3 (-1.0) and C's TP_D19_* (19.2, +0.9)
+  do not fit. Round bare-gold lands without a hole (no dark centre on B.Mask / B.Cu) sitting on traces, each in its
+  own mask opening; no part on them (B.Mask@Parts / @NoEpoxy): test lands. Width profiles through the centre every
+  15 deg on B.Cu and B.Mask (work/sensors/fp3b/tpd.py; the directions along the traces read wider: the lower
+  quartile taken): S304_full (440.60, 172.93) B.Cu 18.39 / B.Mask 18.20, (523.20, 181.10) 18.30 / 18.13, (524.48,
+  211.85) 18.42 / 18.22, (535.92, 244.20) 18.34 / 18.30, (456.45, 279.57) 18.30 / 18.04, (502.57, 293.23) 18.45 /
+  18.11, (456.32, 319.05) 18.34 / 18.09, (525.85, 355.62) 17.84 / 17.97, (526.83, 467.68) 18.39 / 18.24, (579.15,
+  468.60) 18.19 / 18.14, (574.55, 176.22) 18.60 / 18.34, (630.67, 468.77) 18.45 / 18.27, (639.25, 138.18) 18.20 /
+  18.07, (156.80, 554.25) 18.02 / 18.06 (the land by TH2, joined to it by a neck), (122.6, 155.4) 18.27 B.Cu (by
+  TH1; its B.Mask opening reads larger); S304_half (205.10, 438.88) (in a clearance on the left, near U3's silk):
+  measure.py circle B.Cu d 18.48, B.Mask 18.13. -> d 18.3 (B.Cu ~18.35, B.Mask ~18.15). Also (~654, ~169) on
+  S304_full reads 18.3-21 (a land merging with a trace stub; its centre is uncertain). Bare contact: no paste
+  (layers F.Cu + F.Mask), as B / C's test lands. Mask: step 7.
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 18.3, layers: [F.Cu, F.Mask]}

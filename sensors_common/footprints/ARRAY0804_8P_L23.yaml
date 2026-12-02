@@ -1,0 +1,25 @@
+name: ARRAY0804_8P_L23
+type: smd
+description: "0804 8-terminal bead / filter array, 0.5 mm row pitch: S304_full's L1 / L2 / L4 and S304_half's L1 / L2 / L3; 8 lands 23.0 x 9.25 mil, inner gap 22.65, columns 45.65 apart; 1-4 down the -x column, 5-8 up the +x column"
+note: >-
+  fp3a (step 3, 2026-12-02), own measured type: neither board A's ARRAY0804_8P (20 x 9, columns 43.31 apart: its outer
+  ends would sit ~1.5 inside) nor board D's (21.8 x 10.45, 43.64) fits within ~0.5. B.Cu, work/sensors/fp3a/arrmeas.py
+  (measure.py's profile / Otsu code), six parts, 48 lands. INNER GAP (all inner ends free, 4 per column): S304_full L1
+  459.22 / 482.09 (22.87), L2 379.90 / 403.13 (23.2), L4 459.15 / 481.60 (22.45); S304_half L1 445.77 / 468.44 (22.67),
+  L2 318.28 / 341.24 (22.94), L4 446.14 / 467.83 (21.69) -> 22.65 (spread 1.5: S304_half's lowest array the narrowest).
+  LENGTH (free outer ends; most outer ends run into traces): S304_half lowest array +x column 4 lands 21.93, L2 A1 22.81,
+  S304_full L2 B4 23.26, L4 A4 23.42 (S304_full L1 A4 24.15 and S304_half L1's +x column 21.0, traces at the corners,
+  left out) -> 23.0 (DOUBTFUL +-0.8). WIDTH 9.25 (S304_full 8.45-9.54, S304_half 8.47-10.24). ROW PITCH 19.49-19.74 (12
+  columns, mean 19.64; residuals <= 0.19) -> 0.5 mm. Parts: black bodies with 4 + 4 terminals on the long sides
+  (B.Mask@Parts; the user's IMG_9516 / IMG_9519 print L1 / L2 / L4 on S304_full and L1 / L2 / L3 on S304_half, no value):
+  4-line bead / EMI filter arrays on the sensor's data lines, the role of board C's L2 / L5 (BK20104M121-T). No
+  polarity: line k between pad k and pad 9 - k (A's ARRAY0804_8P convention). Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-22.825, "-0.75mm"], size: [23.0, 9.25]}
+  - {num: 2, shape: rect, at: [-22.825, "-0.25mm"], size: [23.0, 9.25]}
+  - {num: 3, shape: rect, at: [-22.825, "0.25mm"], size: [23.0, 9.25]}
+  - {num: 4, shape: rect, at: [-22.825, "0.75mm"], size: [23.0, 9.25]}
+  - {num: 5, shape: rect, at: [22.825, "0.75mm"], size: [23.0, 9.25]}
+  - {num: 6, shape: rect, at: [22.825, "0.25mm"], size: [23.0, 9.25]}
+  - {num: 7, shape: rect, at: [22.825, "-0.25mm"], size: [23.0, 9.25]}
+  - {num: 8, shape: rect, at: [22.825, "-0.75mm"], size: [23.0, 9.25]}

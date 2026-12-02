@@ -1,0 +1,19 @@
+name: SMD0402_P34.6
+type: smd
+description: "0402 two-terminal land of S206_full's left column of caps (2u2 / 1n): lands 18.35 x 19.8 mil, centre pitch 34.6; pad 1 at -x"
+note: >-
+  fp3a (step 3, 2026-12-02), S206_full only: the six 0402 caps in the left column (x ~133, y 306 / 341 / 377.5 / 412 / 449.5
+  / 483; values 2u2 / 1n / 1n / 1n / 2u2 / 2u2 on the user's IMG_9518, order to be read by the drafter). A's
+  SMD0402_19x19_P1.0mm does NOT fit: the gap between the lands is 16.3, the type's 20.37 (2 mil per side). B.Cu,
+  work/sensors/fp3a/capgap.py (measure.py's profile / Otsu code, 5 rows per cap, rows +-4 from the cap centre): pad 1 (the
+  free land, x -) 106.9-107.2 .. 125.2-125.9 in all six caps -> 18.35 long (rows 296.9-316.0, 367.6-388.2, 439.7-459.8,
+  473.5-492.8 -> 19.8 high); then a dark gap, a 2.5-wide trace at 133.2-135.7 (it joins pad 2 at mid-height: not a
+  land), a dark gap, pad 2 from 141.2-141.9 (rows +-4; the mid rows run into the trace). Pad 2 lies in the GND pour inside
+  relief slots (its copper reaches the slot at ~163.4-165): drawn the size of pad 1 at 141.6-159.95 -> centres 116.15 /
+  150.78, pitch 34.6 (gap 16.3). B.Mask (no parts) openings agree: 106-126 and 140-163 (pad 2's opening is the
+  relief-bounded copper's). DOUBTFUL: pad 2's own outer end (in the pour) and whether the original's pad 2 is larger
+  (~21.8, copper to the slot): a reviewer should look. The S304_full / S206_half / S304_half left caps read gaps 19.0-19.6
+  (A's type). No polarity; axis along x, pad 1 at -x. Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-17.3, 0], size: [18.35, 19.8]}
+  - {num: 2, shape: rect, at: [17.3, 0], size: [18.35, 19.8]}
