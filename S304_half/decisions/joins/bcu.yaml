@@ -1,0 +1,28 @@
+# S304_half B.Cu joins, step 6 (S3c drafter d3c304h, 2026-12-02): how the GND vias / lands join the B pour ZB01 and the
+# GND areas. Via reliefs (ws2 S304_half section 4): 4 orthogonal spokes (3 / 2 where a side is open or a spoke merges
+# with a land / link), spoke 7.02 +- 0.25 raw (n 30) -> 7.1, gap 9.48 +- 0.34 (n 22) -> 9.4. The pockets sit on the
+# diagonals, so the spokes run N / E / S / W; per via as the photo shows (crops work\S304_half\views\d3c304h\
+# jb_sheet1.png, jb_p3.png, fx_v54.png, fx_u34.png). Vias without an entry join solid (the T-bar vias V011 / V051 in
+# their own bar zones).
+# Lands follow ZB01's thermal (4 spokes 7.1, gap 9.0) unless listed. Corrected after the first zonecheck: V054 / V062 /
+# U4.3 share one laminate pocket between them (no S / N / N spokes there), V033 / V046 / V057 have their own NE / SE
+# pockets (their NW / SW ones are their lands' C1.2 / C4.2 / C5.2 E-side pockets), U4.3 has no W spoke.
+- {id: JB01, at: V002, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "4 pockets on the diagonals (the SE one with a ring of residue)"}
+- {id: JB02, at: V003, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "4 pockets; the W spoke runs into C8.2's land"}
+- {id: JB03, at: V005, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "4 pockets; the S spoke toward C3.1's land"}
+- {id: JB04, at: V023, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "4 pockets; the S spoke into C2.1's N spoke (one bar)"}
+- {id: JB05, at: V012, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, S], note: "pockets W and E; N joins the pour above, S is the T-bar to the right tab land (zone ZB06)"}
+- {id: JB06, at: V054, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, W], note: "pockets NW / NE; the S side is one laminate pocket shared with V062's N side and U4.3's top-right corner (fx_v54.png; zonecheck EXTRA 101 mil^2 with an S spoke); the W spoke runs into R7.2's land"}
+- {id: JB16, at: V057, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "NE / SE pockets of its own (zonecheck EXTRA 124 / 121 mil^2 when drawn solid); the NW / SW ones coincide with C5.2's E-side pockets; the W spoke is C5.2's E spoke"}
+- {id: JB17, at: U4.3, layer: B.Cu, join: spokes, gap: 9.0, spoke_w: 7.1, spokes: [E, S], note: "the GND land's relief as ZB01's thermal but without the N spoke (its top is the pocket shared with V054 / V062: fx_v54.png) and the W spoke (laminate between it and U4.2: zonecheck EXTRA 39 mil^2 at (455, 493) with one); the E spoke runs into V062's W spoke"}
+- {id: JB18, at: V033, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "NE / SE pockets of its own (zonecheck EXTRA 62 / 60 mil^2 at x 169-174 when drawn solid); the W spoke is C1.2's E spoke"}
+- {id: JB19, at: V046, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, E, S, W], note: "NE / SE pockets of its own (zonecheck EXTRA 62 / 61 mil^2 when drawn solid); the W spoke is C4.2's E spoke"}
+- {id: JB07, at: V052, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, S], note: "pockets W and E; S joins the pour below, N is the T-bar from the right tab land (zone ZB07)"}
+- {id: JB08, at: V062, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [E, S, W], note: "pockets NE / SW / SE; the N side is the pocket shared with V054 / U4.3 (fx_v54.png; zonecheck EXTRA 105 mil^2 with an N spoke); the W spoke into U4.3's land"}
+- {id: JB09, at: V067, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [N, S], note: "two long pockets W and E (a U round the via): N joins C10.2's land above, S the bottom strip"}
+- {id: JB10, at: V068, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [E, S, W], note: "a pocket across the top (NW-NE) and two below (SW / SE): spokes E, S and W (W into C13.2's land)"}
+- {id: JB11, at: H1.1, layer: B.Cu, join: solid, note: "the reading (B1's doubt 2): the copper runs into H1's ring on its right side without a clearance; the rest hidden by the stain"}
+- {id: JB12, at: U2.5, layer: B.Cu, join: none, gap: 6.0, note: "U2's thermal diamond sits in a laminate pocket all round except its upper-right side, where the link ZB08 joins it to U2.2 (b_u2.png); pocket ~5.5-7 wide"}
+- {id: JB13, at: V060, layer: B.Cu, join: spokes, gap: 9.4, spoke_w: 7.1, spokes: [E], note: "in the GND island ZB09: the reading's 'V060's right spoke opens into the closed copper region' (fx_u34.png: light at y ~490-498, pockets above and below); the N side is the U3.4 - V060 link TB075 (a track)"}
+- {id: JB14, at: U2.2, layer: B.Cu, join: none, gap: 9.0, note: "joined through the area ZB08 (its top / right joins and the link to U2.5, as the photo shows them); in the pour itself a 9.0 pocket (the photo's pocket on its left x ~590-600 and below its right half)"}
+- {id: JB15, at: U3.4, layer: B.Cu, join: solid, note: "in the GND island ZB09: U3.4's right side opens into it (agreed B55)"}

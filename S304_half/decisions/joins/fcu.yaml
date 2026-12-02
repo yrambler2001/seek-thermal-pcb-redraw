@@ -1,0 +1,18 @@
+# S304_half F.Cu joins, step 6 (S3c drafter d3c304h, 2026-12-02): how the GND vias join the F pour ZF01 (agreed F1).
+# The photo's reliefs: oval petals (relief pockets) on the 45-degree diagonals, so the spokes run N / E / S / W; a spoke
+# is missing where the relief meets the round keep-out (olive) or the pour's own edge (crops
+# work\S304_half\views\d3c304h\j_sheet_F.png, f_trc.png). Sizes: ws2 (S304_half section 4, the bare vias V001 V002 V012
+# V052 V067 V068): spoke 6.89 (n 18), gap 9.00 (n 15) -> spoke 6.9, gap 9.0 (bare: offset 0); the masked ones (V003
+# V005 V023 V033 V046 V057) look the same at 1x (pair-mid not measurable across the petals): the same values.
+- {id: JF01, at: V001, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, W], note: "cream top band: petals NW / NE, the S side open into the round area (olive up to the ring): 3 spokes (the method survey: 'V001: 3 spokes')"}
+- {id: JF02, at: V002, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, W], note: "cream top band: petals NW / NE, the S side open into the round area: 3 spokes"}
+- {id: JF03, at: V003, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "top-right teal pour: 4 petals (crop f_trc.png)"}
+- {id: JF04, at: V005, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "top-right teal pour: 4 petals"}
+- {id: JF05, at: V012, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S], note: "right cream band: petals NE / SE, the W side open into the round area (an olive notch at x ~665-672): 3 spokes"}
+- {id: JF06, at: V052, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "right cream band: 4 petals"}
+- {id: JF07, at: V067, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "bottom cream band: 4 petals"}
+- {id: JF08, at: V068, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [E, S], note: "on the circle's edge at the bottom: the N and W sides open into the round area (olive to the ring), one petal SE: spokes E and S"}
+- {id: JF09, at: V023, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "left teal pour: 4 petals"}
+- {id: JF10, at: V033, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, S, W], note: "left teal pour next to its edge: petals NW / SW / NE, the E side open to the laminate round V034 (no E spoke)"}
+- {id: JF11, at: V046, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "left teal pour: 4 petals (crop f_180_420.png)"}
+- {id: JF12, at: V057, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.9, spokes: [N, E, S, W], note: "left teal pour: 4 petals"}
