@@ -1,0 +1,37 @@
+# AGREED reading of S304_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
+# S304_full F.Cu (sensor side) -- netlist reader n2s304f, team 2, G2 step 4b.
+# How: read by eye on view.py crops of F.Cu (--work v4; overview 1.6x, tiles and fine crops at zoom 6-24, bare and with
+# labels); measure.py cuts only to locate trace edges across the fan (x 215 / 230 / 245 / 258) and along the lands' right
+# ends (y = each land, +-1.2). Crops in work\S304_full\views\n2s304f\ (Ff*.png, Fb*.png, F_*.png).
+# Reading the photo (mask on): teal = copper under the blue mask, dark blue = laminate under the mask, cream / gold =
+# copper in the mask opening (gold finish), olive = laminate in the mask opening (the edge strips). The cream field is
+# copper: it meets the olive edge strip at the same level as the teal pour meets the dark-blue one, and every teal-cream
+# boundary checked (x 277 y 60, x 432 y 520, x 568 y 110, x 514 y 380) is a mask edge with no gap (Fb1-Fb4).
+# The bond wires (gold, die -> lands) are not copper and were ignored. The die hides nothing that matters here: no via
+# under it, and the lands' joins are all visible left and right of it (the X-ray was not needed on this face).
+# Overall doubts: none strong. Weakest points: U3.18 / U3.20 joined to the strip beside the die (copper bar 4 mil wide
+# under the bond wire, cut at two offsets); the cream field read as copper (by the edge-strip argument above).
+
+- {group: F1, members: [V001, V002, V003, H1.1, H3.1, V060, V063, V065, V066, V021, V025, V061, V064, V026, V035, V043, V049, V055, V059, U3.1, U3.18, U3.20, V004, V006, V007, V011, V014, V015, V018, V024, V052, V053, V054], note: "the one F pour (plainly the ground plane / die-attach field): the teal pour left of the fan (x 25-280, top-left to the bottom edge), the bottom-middle teal (x 180-430, y 420-620), the cream field (top x 277-570, round the die, bottom right x 432-710) and the right teal (x 516-712); every teal-cream boundary a mask edge, no gap (Fb1-Fb4). Solid in the copper (no ring edge): V001 (teal), V002, V003, V060, V063, V065, V066, H1, H3 (cream). Thermal spokes: V021, V025, V061, V064 (left), V004, V006 (up+down, Ff18), V007, V011, V014, V015, V018, V024 (up+right, Ff16), V052 (down+left, Ff17), V053, V054. Necks from the x 166 via column into the left pour: V026, V035, V043, V049, V055, V059 (V059 also a neck right into the bottom-middle pour, Ff15). U3.1 / U3.18 / U3.20: their lands run on past x 284 to the strip x 292.6-298.5 along the die's left edge (measure cut at y +-1.2: light 28 mil wide, the other lands stop at 284 with an 8.6 mil olive gap); the strip (cut x 295.5: continuous y 191.5-419.8) runs into the band y 415-420 under the die's bottom edge, which is the bottom-middle teal pour with no gap (Ff7, Ff10); U3.1 also down x 275-280 to the band", doubt: "U3.18 and U3.20: the bar between the land end (x 284) and the strip is under the bond wire's track; read as copper because it is as wide as the land (4 mil) at both offsets; the strip itself sits right at the die's edge (x 298.5)"}
+- {group: F2, members: [U3.21, V010], note: "trace from V010's bottom down x ~262, bends right at y ~211 into the land (Ff1, Ff1z)"}
+- {group: F3, members: [U3.19, V013], note: "trace from V013's lower right, 45 deg down to the land at y ~231 (Ff1z; cut x 258 y 223.7)"}
+- {group: F4, members: [U3.17, V012], note: "trace from V012 down x ~233 to y ~219, then diagonal to the land at y ~252 (cuts x 245 y 233.2, x 258 y 246.3)"}
+- {group: F5, members: [U3.16, V016], note: "diagonal from V016's lower right (cuts x 230 y 239, x 245 y 253.8, x 258 y 261.8)"}
+- {group: F6, members: [U3.15, V017], note: "from V017 right then diagonal (cuts x 215 y 236.7, x 230 252.1, x 245 267.2, x 258 271.1; Ff2z)"}
+- {group: F7, members: [U3.14, V019], note: "from V019 right at y ~251 then diagonal (cuts x 215 251.7, x 230 266.8, x 245/258 280.4)"}
+- {group: F8, members: [U3.13, V020], note: "from V020 right at y ~263, then diagonal (cuts x 215 272.8, x 230 288.1, x 258 289.9; Ff12)"}
+- {group: F9, members: [U3.12, V022], note: "from V022's lower right, diagonal to y ~299.4 (Ff12; cut x 205 y 295.5)"}
+- {group: F10, members: [U3.11, V029], note: "straight right at y ~308.7 (Ff3, Ff12)"}
+- {group: F11, members: [U3.10, V036], note: "from V036's top, up-right to y ~318.2 then right (Ff3)"}
+- {group: F12, members: [U3.9, V037], note: "from V037's top right, up to y ~328 then right (Ff3)"}
+- {group: F13, members: [U3.8, V041], note: "from V041 right, then diagonal up to y ~337 (Ff3)"}
+- {group: F14, members: [U3.7, V044], note: "from V044's top, up-right to y ~346.5 (Ff3)"}
+- {group: F15, members: [U3.6, V046], note: "from V046 right at y ~387 to x ~220, then diagonal up-right to y ~356 (Ff4, Ff5)"}
+- {group: F16, members: [U3.5, V050], note: "from V050 up-right to y ~365 (Ff4, Ff5)"}
+- {group: F17, members: [U3.4, V057], note: "from V057 up x ~230 to y ~440, jogs to x ~222, up to y ~412, then diagonal up-right to y ~375 (Ff11, Ff4, Ff5)"}
+- {group: F18, members: [U3.2, V051], note: "from V051's upper right, up-right to y ~394 then right into the land (Ff6)"}
+- {isolated: [U3.23, U3.22, U3.3], note: "no trace on the left (olive at x 264-270), the land ends at x ~284 with an 8.6 mil olive gap to the strip, crossed only by the bond wire (cuts y 195.3 / 204.8 / 384.3 / 383.0 / 385.5; Ff8)"}
+- {isolated: [TH1.1, TH2.1, H2.1], note: "TH1 / TH2: gold pad in a complete dark-blue clearance ring in the pour (F_th1, F_L3); H2: gold land ring in a closed olive clearance ring inside the cream field (F_h2)"}
+- {isolated: [V005, V008, V009, V033, V034, V048, V056, V058, V062, V067], note: "each in a closed clearance (dark-blue disc or blob, no spoke or neck): V005 in the dumbbell blob (Ff18), V008 / V009 round discs (F_R1, F_v011), V033 / V034 (Ff13), V048 / V056 / V058 (F_L2, F_L5), V062 closed disc at the foot of the x 166 column (F_L4), V067 disc open only to the laminate edge strip below y 620 (F_v067)"}
+- {isolated: [V023, V027, V030, V032, V038, V042, V045, V047], note: "inside one long dark-blue clearance blob right of the die (x ~520-600, y 260-420): rings only, no copper between them (F_R3, F_R5); the teal tongue at (550-562, 312-325) is the pour's outline, touching no via"}
+- {isolated: [V028, V031, V039, V040], note: "inside the clearance blob at x ~630-685, y 260-350 (F_R4); V024 at its top has spokes (group F1), these four none"}

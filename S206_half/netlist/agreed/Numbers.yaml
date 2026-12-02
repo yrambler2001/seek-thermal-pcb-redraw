@@ -1,0 +1,21 @@
+# AGREED reading of S206_half (orchestrator, 2026-12-02): = team 1's reading; the differences (F.Cu: V004 joined by one spoke; B.Cu: V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1) settled by third reader n3a as team 1 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team1/Numbers.yaml.
+# S206_half Numbers reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
+# How: B.Numbers (the registered numbers photo) at whole-board zoom with --labels to place each dot on a drawn via;
+# the digits read on the original photo work\S206_half\inputs\src\IMG_9527.jpg (component side, turned 90 deg: photo
+# x ~ 73 + 1.391*y, photo y ~ 207.5 + 1.369*x on a 1050 px wide copy, fitted on H1 / TH1 / TH2 / H2) and checked in
+# 3x zoom crops of every multi-stroke digit (num_digits.png: 6 / 9, 2 / 5, 1 / 7 and the two-digit 10-13 all clear).
+# 45 dots: 43 vias + TH1 + TH2; every dot maps to one object and every object to one dot. No doubtful digit.
+- {number: 1, members: [V001, V004, V009, V010, V013, V015, V020, V025, V030, V032, V033, V035, V036, V037, V038, V040, V043, V048, V049], note: "19 dots reading 1"}
+- {number: 2, members: [V011, V014], note: "both read 2 (clear curved base)"}
+- {number: 3, members: [V012, V023]}
+- {number: 4, members: [V003, V019, V041]}
+- {number: 5, members: [V005, V018], note: "both read 5 (flat top, open lower bowl), not 2"}
+- {number: 6, members: [V031, V039], note: "both read 6 on the original photo (loop at the bottom), not 9"}
+- {number: 7, members: [V007, V029], note: "both read 7, not 1"}
+- {number: 8, members: [V024, TH2.1], note: "the 8 on TH2 sits on the hole (board corner bottom-left in top view)"}
+- {number: 9, members: [V027, TH1.1], note: "TH1's dot reads 9 on the original photo (loop at the top, tail down), as does V027's; not 6"}
+- {number: 10, members: [V034, V045, V046]}
+- {number: 11, members: [V022, V044]}
+- {number: 12, members: [V017, V047]}
+- {number: 13, members: [V026, V042]}
+- {unnumbered: [V002, V006, V008, V016, V021, V028], note: "V002 / V006 / V008 are under the potting (no dot on the potting); V016, V021, V028 are the three small vias of the via field with bare rings and no dot on the photo"}

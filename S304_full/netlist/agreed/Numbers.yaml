@@ -1,0 +1,27 @@
+# AGREED reading of S304_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
+# S304_full Numbers -- the user's numbers photo IMG_9528, transcribed by netlist reader n2s304f, team 2, G2 step 4b.
+# How: WHERE each dot sits from view.py tiles of B.Numbers with the drawn vias (--labels, --work v4; N_tl / N_tr / N_bl /
+# N_br.png, 300 x 300 mil at zoom 4); the DIGITS read on the original photo (not mirrored; crops o_all / o_c1-o_c5.png
+# made with a crop-only script). The original shows the component side transposed against the top view (top-view x runs
+# up the photo, y runs left), so each dot was matched by its neighbours: the rows and columns of dots keep their order
+# (e.g. the x 166 via column = the photo's row "5 1 1 1 1 1 1"), checked against an affine on four holes (residual
+# 1.9 mil at the holes, 10-20 mil at the dense P3 clusters: used only for the order, the registered tiles decide).
+# The digits are written upright and clear in the photo; no dot is unreadable. 49 dots: 47 vias + TH1 (5) + TH2 (8).
+# Doubts: none on the digits. 3 and 9 sit on one via each (V057, V067): groups of one.
+
+- {number: 1, members: [V004, V006, V007, V011, V014, V015, V018, V021, V024, V025, V026, V035, V043, V049, V052, V053, V054, V055, V059, V061, V064], note: "21 dots '1': top right V007 / V004 / V006 (o_c3), V011 / V015 along the right edge, V014 / V018 left of P3's top, V024 at P3.7, V052 / V053 / V054 at P3's bottom tabs (o_c2, o_all), V021 / V025 / V061 / V064 on the left, the x 166 column V026 / V035 / V043 / V049 / V055 / V059 (o_c4)"}
+- {number: 2, members: [V005, V033, V056], note: "V005 below C9.1 (o_c3 bottom right), V033 / V056 at R2's left column (o_c4 bottom: the two '2's)"}
+- {number: 3, members: [V057], note: "o_c4 '3' left of the '7'; the only 3 on the photo"}
+- {number: 4, members: [V010, V034], note: "V010 above the fan, right of H2 (o_c5 '4'); V034 at C2.1 (o_c4)"}
+- {number: 5, members: [TH1.1, V045, V062], note: "TH1's hole (o_all), V045 in the P3 left cluster (o_c2 '5'), V062 at the foot of the x 166 column (o_c4, first of the row '5 1 1 1 1 1 1')"}
+- {number: 6, members: [V013, V048], note: "V013 (o_c5 '6' beside the '4'), V048 at C4.1 / R2.7 (o_c4); both upright 6s, the same glyph as the 9 turned"}
+- {number: 7, members: [V051, V058], note: "V051 (o_c4 '7' right of the '3'), V058 at C6.1 (o_c4); clear 7s with the bar, not 1s"}
+- {number: 8, members: [TH2.1, V042], note: "TH2's hole (o_c4), V042 at P3.18 (o_c2)"}
+- {number: 9, members: [V067], note: "o_c4 '9' at the left edge (upright 9, tail down); the only 9"}
+- {number: 10, members: [V038, V040], note: "V040 right of P3 (o_c1), V038 left of P3 (o_c2)"}
+- {number: 11, members: [V032, V039], note: "V039 (o_c1), V032 (o_c2)"}
+- {number: 12, members: [V027, V031], note: "V031 (o_c1), V027 (o_c2); clear '12' (not 15) on both"}
+- {number: 13, members: [V023, V028], note: "V028 (o_c1), V023 (o_c2)"}
+- {number: 14, members: [V008, V030], note: "V008 between U2.3 and R5.2 (o_c3), V030 at P3.12 (o_c2)"}
+- {number: 15, members: [V009, V047], note: "V009 below C3.2 (o_c3), V047 at P3.22 (o_c2); clear '15'"}
+- {unnumbered: [V001, V002, V003, V012, V016, V017, V019, V020, V022, V029, V036, V037, V041, V044, V046, V050, V060, V063, V065, V066], note: "no dot on the photo: V001-V003 (top edge), V060 / V063 / V065 / V066 (bottom-right pour), and the 13 fan vias that carry the die's signals to L1-L3 (V012 ... V050); V010 / V013 / V051 / V057 of the fan are numbered"}

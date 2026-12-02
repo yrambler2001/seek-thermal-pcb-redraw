@@ -1,0 +1,63 @@
+# AGREED reading of S304_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
+# S304_full B.Cu (component side, sanded, mirrored into top view) -- netlist reader n2s304f, team 2, G2 step 4b.
+# How: read by eye on view.py crops of B.Cu (--work v4; overview 1.6x, labelled tiles at zoom 5-9, bare fine crops at
+# zoom 10-30); measure.py cuts only to locate trace edges / gaps at chosen points (vertical cuts across the trace band at
+# x 268 / 290 / 340 / 430 / 470 / 512 / 538, across the P3 column gap at every pin row, around TP14-TP16, U2, R1/TP3, R2).
+# Traces on one face cannot cross, so the order of the 13 fan traces (and of the 4 bottom U-traces) was checked at both
+# ends. Crops in work\S304_full\views\n2s304f\ (B*.png). Light = copper, dark blue = laminate.
+# Overall doubts: few. Narrow joins (read as joined): R1.2-TP3 neck 2.7 mil (cut x 425.5 y 166.4-169.1); U2.5 (diamond)
+# to the left pour at its left corner only (cut y 93 continuous, y 88 / 98 split); the ground comb's thin link P3.4 -> P3.6
+# (x 571-576, y 250-257, crop Bv5); U2.2 to the band below it through a 2-3 mil neck at (619, 84) (Bq3) -- U2.2 is joined
+# to U2.5 anyway (cut x 612 light y 68-95.6). The four P3.MP tabs share one pad name: on B the bottom-right tab joins
+# the pour through V054 (Bs14), the others each merge with their own via (V014 top-left, V015 top-right, V053 / V052
+# bottom-left).
+
+- {group: B1, members: [V001, V002, V003, H1.1, U2.5, U2.2, V004, V006, C9.2, R5.1, C3.1, V007, V011, V021, V025, C1.2, C2.2, C5.2, C4.2, C7.2, C6.2, V026, V035, V043, V049, V055, V059, V061, V064, TP18.1, H3.1, V060, V063, V065, V066, V054, P3.MP, V014, V015, V053, V052, P3.24], note: "the B pour, plainly ground: the cream top pour (V001-V003 solid in it, H1's land) and the top-left pour (V021 / V025 thermal spokes); below TH1's clearance a band (y 270-282) feeds the strip x 124-130 that runs down past the caps into the bottom pour; the caps' pad 2 C1.2 / C2.2, C5.2 / C4.2, C7.2 / C6.2 (pairs joined by necks) each merge with their via (V026, V035, V043, V049, V055, V059) and join the strip; bottom pour: V061 / V064 thermal, TP18 (no clearance), H3's land, V063 / V065 / V066 / V060 solid, V054 -> bottom-right P3.MP tab (Bs14); the finger x 467-474 between L3's columns is part of it (Bs5). Top right: the left pour (x < 575, round H1) touches U2.5's left corner (cut y 93 continuous); U2.5 + U2.2 (cut x 612 y 68-95.6); C9.2 + V004 (cuts y 30 / 40) + V006 (y 46) + U2.2 (y 64); V004 -> R5.1 (y 46-64 x 642-654); R5.1 and C3.1 each run down into the band y 95-97 (cut y 95.5 light x 623.5-709.7, cuts x 649 / 684 continuous) that also holds the right strip x 703-709 (cut x 704 y 60-140); V007's ring merges with C3.1's top (y 64); V011 joins the strip at (684-705, 145-157) (cuts x 688-705). V052's ring merges with P3.24 (up-right) and the bottom-left P3.MP tab (Bz15); V014 / V015 / V053 merge with their tabs", doubt: "U2.5's join to the left pour is a corner contact (~6 mil high); P3.MP's tabs are not all joined on B (one pad name), V052 -> P3.MP read on one crop (Bz15)"}
+- {group: B2, members: [V018, P3.2, P3.4, P3.6, P3.10, P3.14], note: "a ground comb on its own on B: V018's ring merges right into P3.2 (cut y 229 light 572-597) and down a band x 565-576 into P3.4's left end (cut y 245 light 568.8-597), thinning to P3.6's left end (Bv5); P3.6's right end turns down a trace x 620-623 (cuts y 276.7 / 308.2) that P3.10's right end touches (cut y 292.5 light 610-620.9) and that ends curving into P3.14's right end (cut y 324 light 610-619.5; Bv6, Bv7). Dark round it on B (no join to the pour or to P3.MP)", doubt: "the P3.4 -> P3.6 link is thin (~4 mil, Bv5)"}
+- {group: B3, members: [U2.1, C9.1, V005], note: "C9.1's bottom, V005's ring and U2.1's top in one vertical strip x 580-593 (cuts y 46-64), dark bands on both sides (cut y 50: dark 569.6-580.4)"}
+- {group: B4, members: [U2.3, V008, R5.2, TP1.1], note: "U2.3 merges with V008's ring (cut y 114 light 607.4-622), V008 with R5.2 (Bz30, dark cut y 114 only the hole) and down into TP1 (cut y 130 light 626-643.6, Bs18)"}
+- {group: B5, members: [U2.4, TP6.1, V009, C3.2], note: "U2.4's bottom-right -> 8.7 mil diagonal trace (cut -45 deg at (603.6, 136.4)) -> TP6 (cut y 168 light 629.4-666.1); V009's ring merges up into C3.2 (Bz33) and runs a diagonal down-left into TP6's top (cuts y 148-162); V009 is cut off from V011 / the strip by dark y 141-149 (cuts x 684-692)"}
+- {group: B6, members: [R1.1, V012], note: "trace from V012's right at y 193 (cuts x 268 / 290) rising at x ~335-357 into R1.1's left (cut x 360 y 166-169); a dark band separates it from the pour bar y 184-196 (Bz9)"}
+- {group: B7, members: [R1.2, TP3.1, P3.8], note: "R1.2 -> TP3 through a 2.7 mil neck at y 166.4-169.1 (cut x 425.5; cuts y 167.8 / 168.5 continuous 412-440; Bs17); TP3's right trace y 173 -> down x ~470 between L1's columns -> right at y ~265 (cuts x 508-530 y 262-268) -> curves down at x 565-575 into P3.8's left end (Bv4)", doubt: "the R1.2-TP3 neck is narrow (2.7 mil)"}
+- {group: B8, members: [L1.4, V016], note: "V016's trace y ~220, up-diagonal (x 268: 215.5, x 290: 204.5, x 340: 204.5), jog to y 198 at x 420-437 into L1.4"}
+- {group: B9, members: [L1.3, V017], note: "fan trace 3 (x 268: 235.8, x 290: 218.0, x 340: 217.2) into L1.3"}
+- {group: B10, members: [L1.2, V019], note: "fan trace 4 (248.8 / 244.0 / 237.1) into L1.2"}
+- {group: B11, members: [L1.1, V020], note: "fan trace 5 (264.2 / 264.4 / 256.8) into L1.1; V020's ring is clear of the pour (2 mil dark, Bs2)"}
+- {group: B12, members: [L2.4, V022], note: "fan trace 6 (281.5 / 281.6 / 276.7) into L2.4"}
+- {group: B13, members: [L2.3, V029], note: "from V029's top-right up to y 296 (Bv2), (296.0 / 296.3 / 296.3) into L2.3"}
+- {group: B14, members: [L2.2, V036], note: "from V036's top-right up to y 316 (Bv2), (316.1 / 316.0 / 315.9) into L2.2"}
+- {group: B15, members: [L2.1, V037], note: "from V037 right (Bv3), (335.5 / 335.6 / 335.6) into L2.1"}
+- {group: B16, members: [L3.4, V041], note: "(354.2 / 354.4 / 354.4; x 430 354.5) into L3.4"}
+- {group: B17, members: [L3.3, V044], note: "(372.8 / 372.9 / 372.7; x 430 373.0) into L3.3"}
+- {group: B18, members: [L3.2, V046], note: "(388.6 / 393.7 / 393.8; x 430 393.9) into L3.2"}
+- {group: B19, members: [L3.1, V050], note: "from V050's top-right (Bv3), (401.6 / 413.4 / 413.5; x 430 413.8) into L3.1"}
+- {group: B20, members: [L1.5, TP4.1, P3.1], note: "L1.5 right -> TP4 (cuts x 508 197.4, x 515 191.3); TP4's top-right up to y ~150, right (cut x 560 150.2, x 590 150.3), the top diagonal of the bundle down to P3.1 (cut -45 deg at (620,190): (631.2,178.8); Bv6)"}
+- {group: B21, members: [L1.6, TP7.1, P3.3], note: "L1.6 right -> TP7 (x 508 217.6); TP7's top-right -> up x ~545 (cuts y 180-200) -> right y ~160-163 (x 560 / 590) -> bundle diagonal 2 -> P3.3 (Bv6)"}
+- {group: B22, members: [L1.7, TP5.1, P3.5], note: "L1.7 right then up-right (x 522 235.8, x 530 228.4, x 540 220.6, x 560 200.8) -> up x ~562 into TP5's bottom; TP5's right -> y 174.4 (x 590) -> bundle diagonal 3 -> P3.5 (Bv6)"}
+- {group: B23, members: [L1.8, TP8.1, P3.16], note: "L1.8 right then up-right into TP8's lower left (x 522 250.1, x 530 inside TP8); TP8's upper right -> diagonal (x 560 215.3) -> up x ~574 (cut y 200) -> right y 184.7 (x 590) -> bundle diagonal 4 -> vertical x 628-631 -> curves into P3.16's right end (Bv6, Bv7, cut y 339.7)"}
+- {group: B24, members: [L2.5, TP9.1, V023], note: "L2.5 right y 277 through TP9 (x 470 279.5, x 512 276.5, x 538 276.5) into V023's ring from the left (Bz13)"}
+- {group: B25, members: [L2.6, TP10.1, V027], note: "L2.6 right y 296-299 into TP10, TP10's right -> V027 (x 512 293.4, x 538 V027's ring)"}
+- {group: B26, members: [L2.7, TP11.1, V032], note: "L2.7 right y 316-319 through TP11 (x 470 318.8) -> V032 (x 512 312.2)"}
+- {group: B27, members: [L2.8, TP12.1, V038], note: "L2.8 right y 335.6 into TP12 (x 470 335.7), TP12's right -> V038 (x 512 332.2, x 538 V038's ring)"}
+- {group: B28, members: [L3.5, TP13.1, P3.17], note: "L3.5 right -> TP13; TP13's bottom -> down x ~550 (cut y 430 550.4) -> innermost bottom U-trace y ~443 (x 560 / 579 / 600) -> up x 624.4 -> curves right into P3.17 (Bs5, Bs6, Bv7)"}
+- {group: B29, members: [L3.6, TP16.1, P3.19], note: "L3.6 right, down x ~539 (cut y 430), bend (y 445 545.8), right y ~452-457 (x 560 / 579 / 600), diagonal into TP16's left; TP16's top-right up x ~636 into P3.19 (Bs7)"}
+- {group: B30, members: [L3.7, TP15.1, P3.21], note: "L3.7 right, down x ~528, diagonal to y ~469 into TP15's left; TP15's bottom-right -> y ~489 -> up x ~645-649 into P3.21 (Bs7; cuts x 645 480.8, y 430-475 648.9)"}
+- {group: B31, members: [L3.8, TP14.1, P3.23], note: "L3.8 right, down x ~515 into TP14's top-left; TP14's bottom -> outermost U-trace (x 560 489.5, x 600 499.8, x 645 499.4) -> up x 661.8 into P3.23"}
+- {group: B32, members: [P3.7, V024], note: "V024's ring merges with P3.7's left end (Bz18)"}
+- {group: B33, members: [P3.9, V028], note: "short trace y 292 from V028's ring to P3.9 (cut y 292.5 light 650-670)"}
+- {group: B34, members: [P3.11, V031], note: "V031's ring merges with P3.11's left end (Bz18)"}
+- {group: B35, members: [P3.13, V039], note: "short trace y 324 V039 -> P3.13 (cut y 324 light 651-670)"}
+- {group: B36, members: [P3.15, V040], note: "V040's ring -> trace y 337-342 -> P3.15 (Bz21)"}
+- {group: B37, members: [P3.12, V030], note: "V030's ring merges with P3.12's left end (Bz14)"}
+- {group: B38, members: [P3.18, V042], note: "V042's ring -> band y 352-358 -> P3.18 (Bz20)"}
+- {group: B39, members: [P3.20, V045], note: "V045's ring -> trace y 371 -> P3.20 (cut x 556 363.8-377.4)"}
+- {group: B40, members: [P3.22, V047], note: "V047's ring merges right into P3.22 (Bz20)"}
+- {group: B41, members: [C1.1, C2.1, V034, R2.6], note: "C1.1 / C2.1 joined by a neck; V034's ring merges with C2.1 (cut y 330 light 94.6-117) and runs a band x 88-95 down and left into R2.6's right end (cut y 385 light 73-91)"}
+- {group: B42, members: [C5.1, C4.1, V048, R2.7], note: "C5.1 / C4.1 neck; V048's ring merges with C4.1 (cut y 403 96.2-117) and with R2.7's right end (cut y 403 73-89.2; Bz1)"}
+- {group: B43, members: [C7.1, C6.1, V058, R2.8], note: "C7.1 / C6.1 neck; V058's ring merges with C6.1 (cut y 474 95.7-117); a trace from R2.8's bottom-right runs down x ~88-95 into V058's ring (cuts y 440 / 455 / 470)"}
+- {group: B44, members: [R2.1, R2.2, R2.3, R2.4, V033, V056], note: "R2's left pads in one column (cut x 34 light 355.9-433.8); V033's keyhole opens down into R2.4's top-right (Bs9); R2.1's bottom-right runs down into V056's keyhole (Bs10)"}
+- {group: B45, members: [TH1.1, TP2.1], note: "TH1's land and TP2 joined by a keyhole neck, one dark clearance round both (Bt1)"}
+- {group: B46, members: [TH2.1, TP17.1], note: "TH2's land and TP17 joined by a keyhole neck, one dark clearance round both (Bs11)"}
+- {isolated: [R2.5], note: "dark on all four sides (cuts y 358 / 363 / 368: dark 48-65 and 83.4-88; x 70 / 78 dark above and below): the unused resistor of the array, it seems"}
+- {isolated: [H2.1], note: "H2's land ring inside a closed dark clearance ring (Bg_270_150)"}
+- {isolated: [V010, V013, V051, V057, V062, V067], note: "each in a closed dark disc / clearance: V010 / V013 in the dark field left of H2 (Bv1), V051 (Bv3), V057 (Bs15), V062 / V067 in the bottom pour (Bs11)"}

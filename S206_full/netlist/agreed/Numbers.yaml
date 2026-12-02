@@ -1,0 +1,29 @@
+# AGREED reading of S206_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
+# S206_full the user's numbers -- reader n2s206f (team 2), step 4b, 2026-12-02.
+# Where: B.Numbers (the numbers photo registered onto the sanded component side) with --labels: which via each green dot
+# covers. Digits: read on the ORIGINAL photo work\S206_full\inputs\src\IMG_9523.jpg (not mirrored; the digits stand
+# upright there: 2 / 3 / 4 / 5 / 7 / 15 / 18 read normally, so 6 and 9 are as they look). To find each dot in the original
+# I made crops of it with the drawn vias' ids printed beside their predicted places (registration.yaml's 22 B.Numbers
+# points, a homography canvas -> photo; crops only, nothing read by script): work\S206_full\views\n2s206f\Norig_*.png.
+# 53 dots: 51 vias + TH1 / TH2 (black digits on those two). The 9 vias without a dot are exactly the 9 that sit solid in
+# the component-side pour. Every dot read clearly; the only offset is at the top-right corner (V002's dot sits ~11 mil
+# off its via, the phone lens at the board's end; no other via near).
+- {number: 1, members: [V002, V004, V005, V006, V009, V011, V014, V017, V019, V020, V028, V035, V041, V042, V045, V049, V050, V051, V052, V058], note: "20 dots '1' (crops Norig_0_270, Norig_190_180, Norig_220_380, Norig_480_200, Norig_560_20). All 20 are in the component-side pour (B.Cu group B1)", doubt: "V002's dot is ~11 mil off the via (lens, board corner); V014's '1' is clear (crop Norig_190_180)"}
+- {number: 2, members: [V012, V040], note: "crops Norig_190_180 (V012), Norig_0_270 (V040)"}
+- {number: 3, members: [V010, V027], note: "crops Norig_190_180 (V010), Norig_0_270 (V027)"}
+- {number: 4, members: [V034, V048], note: "crops Norig_190_180 (V034), Norig_0_270 (V048)"}
+- {number: 5, members: [V033, V044], note: "crops Norig_190_180 (V033), Norig_220_380 (V044)"}
+- {number: 6, members: [V029, V030], note: "crops Norig_480_200 (V029), Norig_190_180 (V030); upright 6 (loop at the bottom)"}
+- {number: 7, members: [V015, V016], note: "crops Norig_480_200 (V015), Norig_190_180 (V016)"}
+- {number: 8, members: [V003, V026, V046], note: "crops Norig_560_20 (V003), Norig_0_270 (V026, V046)"}
+- {number: 9, members: [V007, V022, V043], note: "crops Norig_560_20 (V007), Norig_480_200 (V022), Norig_220_380 (V043); upright 9 (loop at the top)"}
+- {number: 10, members: [V031, V055, TH2.1], note: "crops Norig_480_200 (V031), Norig_220_380 (V055), Norig_th (TH2: black '10' on its hole)"}
+- {number: 11, members: [V036, V054, V056, TH1.1], note: "crops Norig_480_200 (V036), Norig_0_270 (V054), Norig_220_380 (V056), Norig_th (TH1: black '11' on its hole)"}
+- {number: 12, members: [V057], note: "crop Norig_220_380; the only '12'"}
+- {number: 13, members: [V008, V037], note: "crops Norig_560_20 (V008), Norig_480_200 (V037)"}
+- {number: 14, members: [V023], note: "crop Norig_480_200; the only '14'"}
+- {number: 15, members: [V018], note: "crop Norig_190_180; the only '15'"}
+- {number: 16, members: [V021], note: "crop Norig_195_285 (zoomed: '16', the 6 partly under the '17' dot's edge but its loop clear)"}
+- {number: 17, members: [V024], note: "crop Norig_195_285; the only '17'"}
+- {number: 18, members: [V025], note: "crop Norig_190_180; the only '18'"}
+- {unnumbered: [V001, V013, V032, V038, V039, V047, V053, V059, V060], note: "no dot on these 9 (the user left them: the vias solid in the component-side pour, B.Cu group B1; the holes show bare on the numbers photo). No dot on H1 / H2 / H3 or on any land"}

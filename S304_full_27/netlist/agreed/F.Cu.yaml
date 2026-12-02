@@ -1,0 +1,37 @@
+# AGREED reading of S304_full_27 (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
+# S304_full_27 F.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# How: visual reading of view.py crops of F.Cu (4_Top_No_Shutter: the sensor side WITH its mask; copper shows through the
+# mask as a teal, grainy area; bare laminate under the mask reads darker blue ("cloud"); every copper edge under the mask
+# carries a thin white highlight, so a trace reads as a "tube" of two white lines inside a blue clearance channel), at
+# 3x-24x, with --labels and --mark for the 23 bond lands and the vias; spot checks with measure.py `level` (g / b ratio:
+# pour copper ~0.77-0.89, laminate gaps 0.60-0.73, white edges ~1.0) batched along chosen lines (my scripts gb.py /
+# prof.py / ringgb.py in work\S304_full_27\views\n2s27\ only run measure.py level at points I chose; no thresholding,
+# no regions). XRay / XRay@A looked at for the die area and TH2.
+# What F.Cu is: one pour over the whole sensor side (likely the ground pour: the 21-via grid and the bottom vias sit in it
+# without a clearance ring, i.e. as a plain dimple); a fan of 16 traces from the bond lands U3.* to 16 vias above the die;
+# the other vias sit in their own lands inside clearance rings. The bare die (x ~240-450, y ~283-495) hides the copper
+# under it; no via is drawn under it. The gold bond wires are not copper and not read.
+# Overall doubts: (1) bond lands U3.3, U3.4, U3.18, U3.20, U3.22, U3.23 have no trace on the visible copper; U3.18 / U3.20
+# show land copper running on past y ~281 under the die edge, where nothing can be read (the X-ray under the die is
+# dominated by the bond wires and the component-side traces); (2) TH2.1: a small tab crosses its clearance at the west.
+- {group: F1, members: [V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V060, V061, V062, V054, V055, V056, V057, V058, V002, V003, U3.1], note: "the sensor-side pour (plainly the board's main pour, likely ground): the 21-via grid at x 127-206 y 284-521, V054-V057 just below the die edge (y ~497), V058 (522, 498) and V002 / V003 (above the fan, y ~195) show only the via dimple in the teal pour, no clearance ring (F_v20, F_v23, F_bb, F_rr). U3.1 (the leftmost bond land) is joined to the pour by a spoke at its west side, y ~268-277 (measure level g/b along y 271 from x 212 to 236: 0.82-0.93, no laminate dip; along x 229.5 laminate 0.65-0.73 at y 258-267 and 278-281 but copper 0.89-1.02 at y 268-277; crop F_l1)", doubt: "U3.1 spoke: short (x ~230-233) and partly in the bright land-edge glare, but the clearance outline clearly turns in towards the land at y 268 and 277"}
+- {group: F2, members: [U3.2, V015], note: "trace from V015 (241, 245) straight down at x ~247 to land 2 (crops F_c1, F_r1; y 262 profile: copper run x 243-250)"}
+- {group: F3, members: [U3.5, V018], note: "trace from V018 (259, 251) curving down-right to land 5 at x ~274 (F_r1; y 262 run 270-278)"}
+- {group: F4, members: [U3.6, V012], note: "trace from V012 (274, 239) down to land 6 at x ~284 (F_r1, F_c1; y 262 run 282-288)"}
+- {group: F5, members: [U3.7, V004], note: "trace from V004 (291, 214) down at x ~293 to land 7 (F_c2)"}
+- {group: F6, members: [U3.8, V011], note: "trace from V011 (299, 232) down at x ~302 to land 8 (F_c2)"}
+- {group: F7, members: [U3.9, V005], note: "trace from V005 (311, 218) down at x ~311 to land 9 (F_c2)"}
+- {group: F8, members: [U3.10, V009], note: "trace from V009 (326, 228) down-left to x ~321, land 10 (F_c2)"}
+- {group: F9, members: [U3.11, V016], note: "trace from V016 (334, 245) down to land 11 at x ~331 (F_c3)"}
+- {group: F10, members: [U3.12, V006], note: "trace from V006 (343, 219) down at x ~340 to land 12 (F_c3)"}
+- {group: F11, members: [U3.13, V007], note: "trace from V007 (363, 220) left and down at x ~350 to land 13 (F_c3)"}
+- {group: F12, members: [U3.14, V013], note: "trace from V013 (370, 239) down-left to land 14 at x ~359 (F_c3)"}
+- {group: F13, members: [U3.15, V008], note: "trace from V008 (384, 222) down-left to land 15 at x ~369 (F_c3, F_right_marks; y 262 run 366-374)"}
+- {group: F14, members: [U3.16, V010], note: "trace from V010 (403, 227) down-left to land 16 at x ~378 (F_c4, F_right_marks; y 262 run 376-382)"}
+- {group: F15, members: [U3.17, V014], note: "the long trace: from V014 (531, 239) west along y ~230.5 in its own clearance channel (x=480 level profile: laminate 224-227.5, trace copper 228-233.5, laminate 234-237.5) to x ~425, then diagonally down-left to land 17 at x ~387 (F_v14b, F_c4, F_v1917; y 262 run 385-393)"}
+- {group: F16, members: [U3.19, V019], note: "trace from V019 (415, 252) down-left to land 19 at x ~406 (F_c4, F_v1917; y 262 run 404-410)"}
+- {group: F17, members: [U3.21, V017], note: "trace from V017 (438, 244) down-left to land 21 at x ~425 (F_c4, F_v1917; y 262 run 423-432)"}
+- {isolated: [V001, V023, V024, V028, V029, V030, V031, V035, V036, V037, V041, V042, V043, V047, V048, V049, V050, V059], note: "each via has its own small land inside a clearance ring in the pour (two white rings: land edge and clearance edge; the blue laminate annulus between them is unbroken): V001 (F_v1), the P3-side vias V023 ... V050, V059 (F_rr, F_mid3: the clearances of V042 / V047 / V049 and of the right column merge, but every via keeps its own land with laminate all round, no trace between them)"}
+- {isolated: [TH1.1], note: "the coil-terminal hole TH1: bare plated ring in a mask opening, then a clearance ring all round, no spoke (F_th1b; ringgb at r 33.5 / 34.5: laminate all round outside the ring)"}
+- {isolated: [TH2.1], note: "the coil-terminal hole TH2: bare plated ring, clearance ring all round (F_th2l)", doubt: "at its west side (x 361-371, y 115-120) a small tab with white edges crosses the clearance channel like a one-spoke thermal (level g/b along y 117.5: 0.81-1.0 from x 360 to 372, no laminate dip; at y 110 / 114 / 121 / 125 a laminate dip at x 367-370). Read as NOT copper: it is brighter than the pour, ragged, and the X-ray (pose C) shows the anti-pad band x 364-377 dark and unbroken at that height (X_th2l). If it is copper, TH2.1 joins the pour F1"}
+- {isolated: [U3.3, U3.4, U3.18, U3.20, U3.22, U3.23], note: "bond lands with no trace on the visible copper: lands 3 and 4 face the laminate cloud round V018's trace; 18, 20, 22, 23 face laminate between the traces of 17 / 19 / 21 (y 262 level profile: no copper run at x 255, 265, 397, 416, 435, 444); U3.23 has laminate on its east side y 259-280 (x 450-453 g/b 0.60-0.66)", doubt: "hidden under the die: U3.18 and U3.20 show their land copper running past the die edge (to y ~283-285, a tapered tail) where the other lands end at y ~279-280 (crop F_l1820), so they may continue under the die (to a pad or pour under it); the X-ray under the die is dominated by the gold bond wires and the component-side traces and shows no clear F.Cu path. Lands 3, 4, 22, 23 may also continue under the die unseen"}

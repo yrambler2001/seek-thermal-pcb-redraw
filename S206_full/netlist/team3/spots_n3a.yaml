@@ -1,0 +1,4 @@
+# Third reader n3a (step 4b spot checks), S206_full. Visual reading on view.py crops (--work v4), overlay on and off,
+# plus measure.py at chosen points. Crops: work\S206_full\views\n3a\ (s1_z16_none.png, s1_z16_ov.png, s1_ctx_none.png,
+# s1_bmask_none.png).
+- {spot: S1, board: S206_full, answer: "JOINED. V014 (drawn at (211.3, 254.9)) has its ring joined by B copper to the large component-side pour on its WEST: a solid neck (no clearance line across it) runs from the pour edge at x ~199 into the ring's west side, between y ~252.9 and ~257.3. North, east and south of the ring is dark laminate (the clearance). The same neck shows under the mask on B.Mask.", measured: "width B.Cu 201 255 --angle 90: 4.38 mil (edges y 252.93 / 257.31); cut B.Cu angle 90 at x 199 / 203 / 205: 4.53 / 5.44 / 6.57 mil; edges B.Cu along y 254 and y 255 from x 188 to 207: no edge (continuous copper from the pour into the ring)", certainty: high}
