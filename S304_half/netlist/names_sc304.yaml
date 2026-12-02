@@ -7,45 +7,52 @@
 # Not named (single pads, not P3 pins): U5.3, U5.22, U5.23 (open bond lands, as C); X1.4 (VDD) and C11.1: alone on the
 # copper, the hand-made wire joins both to X1.1 (CAM_VCC2): if the user wants the wire's join drawn (question 1, option b),
 # both pads join CAM_VCC2.
-- {net: GND, pads: [C1.2, C10.2, C11.2, C13.2, C2.1, C3.1, C4.2, C5.2, C8.2, H1.1, P3.2, P3.24, P3.7, P3.MP, R5.1, R7.2, U2.2, U2.5, U3.4, U4.3, U5.1, U5.18, U5.20, X1.2], table: "GND (P1 2, 7, 24, 0 shell)", ref: "GND", provisional: false, note: "P3.2 / 7 / 24 <-> A's J3.24 / 17 / 2; P3.7 and the flash's pin 4 only through number 1 (V022, V060); die lands 1 / 18 / 20 through the die pad inferred under the die (n3b, low certainty; C and S304_full: GND; question 2)"}
-- {net: "+2V8", pads: [C2.2, C8.1, R2.1, R2.2, R2.3, R2.4, U2.1], table: "-", ref: "+2V8 (C: U1 OUT -> R2's bus)", provisional: true, note: "this board's own LP5907-2.8 OUT (U2.1, C8 2u2, C2 1n) -> number 2 (V004 / V040 / V055) -> R2's bus (10R x 4); not A's +2V8"}
-- {net: VIN_LDO, pads: [C3.2, P3.22, U2.4], table: "VIN (VIN_A)", ref: "VIN_LDO (C: U1 IN; A: J3.4 = VIN_LDO)", provisional: true, note: "the LDO's IN, C3 2u2; number 13 (V007 / V047); P3.22 <-> A's J3.4. Name: the user's S2 choice"}
-- {net: FPA_EN, pads: [P3.12, R5.2, U2.3], table: "FPA_EN", ref: "- (C: U1 EN tied to VIN_LDO; A: J3.14 -> E8 P2_10)", provisional: false, note: "the LDO's EN, R5 22k pull-down; number 20 (V006 / V028)"}
-- {net: CAM_VCC21, pads: [C1.1, R2.5, U5.21], table: "-", ref: "CAM_VCC21", provisional: false, note: "die VCC land 21 via R2 line 4-5, C1 2u2; number 5 (V010 / V032)"}
-- {net: CAM_VCC19, pads: [C4.1, R2.6, U5.19], table: "-", ref: "CAM_VCC19", provisional: false, note: "die VCC land 19 via R2 line 3-6, C4 2u2; number 4 (V015 / V044)"}
-- {net: CAM_VCC2, pads: [C5.1, R2.7, U5.2, X1.1], table: "-", ref: "CAM_VCC2", provisional: false, note: "die VCC land 2 via R2 line 2-7, C5 2u2; X1.1 (OE) on it; number 6 (V050 / V056). The rework wire adds X1.4 (VDD) and C11.1 (question 1)"}
-- {net: U3_VCC, pads: [C10.1, C13.1, R2.8, R6.1, U3.3, U3.7, U3.8, U4.5], table: "-", ref: "- (C has no sensor flash)", provisional: true, note: "part-pin name (as S206_half): the flash's VCC through R2 line 1-8 (10R); WP# and HOLD# tied high, U4 VCC, R6 pull-up, C10 2u2, C13 100n; number 7 (V059 / V063 / V064)"}
-- {net: U3_CS_N, pads: [U3.1, U4.4], table: "-", ref: "-", provisional: true, note: "part-pin name (as S206_half): the flash's CS# from U4's output = ARESET_N OR nSS"}
-- {net: nSS, pads: [P3.10, R6.2, U4.2], table: "nSS (SCT_NSS)", ref: "- (C: A10 / J2 open)", provisional: false, note: "number 12 (V024 / V053); U4 input B, R6 22k pull-up; P3.10 <-> A's J3.16 -> P2_13 (A10) + P1_4 (J2)"}
-- {net: MOSI, pads: [P3.4, U3.5], table: "MOSI", ref: "- (C: K1 open)", provisional: false, note: "number 9 (V016 / V066); the flash's SI; P3.4 <-> A's J3.22 -> P1_2 (K1) SSP0_MOSI"}
-- {net: SCLK, pads: [P3.6, U3.6], table: "SCLK", ref: "- (C: A8 / J1 open)", provisional: false, note: "number 8 (V017 / V065); the flash's SCLK; P3.6 <-> A's J3.20 -> P3_0 (A8) SSP0_SCK + P1_3 (J1)"}
-- {net: MISO, pads: [P3.14, U3.2], table: "MISO", ref: "- (C: K2 open)", provisional: false, note: "number 10 (V030 / V058); the flash's SO; P3.14 <-> A's J3.12 -> R2 100R -> P1_1 (K2) SSP0_MISO"}
-- {net: CAM_ARESET_N, pads: [L1.1, R7.1, U4.1, U5.13], table: "-", ref: "CAM_ARESET_N", provisional: false, note: "die land 13 -> L1 line 1-8; U4 input A with R7 22k pull-down (number 11: V019 / V061)"}
-- {net: CAM_MCLK, pads: [R1.1, U5.17, X1.3], table: "-", ref: "CAM_MCLK", provisional: false, note: "die land 17 clocked by X1 OUT (local); R1 (not fitted) would join P3.8 (C: <- R4 100R <- CLK0)"}
-- {net: MCLK, pads: [P3.8, R1.2], table: "MCLK (table: Not Used)", ref: "- (C: CAM_MCLK / CLK0 around R4)", provisional: false, note: "NOT USED on this board: A's CLK0 through R4 ends at the unfitted R1, as the table says"}
-- {net: PCLK, pads: [L1.5, P3.1], table: "PCLK", ref: "CAM_PCLK (beyond L1)", provisional: false, note: "P3.1 <-> A's J3.23 -> J8 P1_14 = SGPIO10, as C"}
-- {net: RW, pads: [L1.6, P3.3], table: "RW", ref: "CAM_RW (beyond L1)", provisional: false, note: "P3.3 <-> A's J3.21 -> H8 + J9 + K10, as C"}
-- {net: FRAME, pads: [L1.7, P3.5], table: "FRAME", ref: "CAM_FRAME (beyond L1)", provisional: false, note: "P3.5 <-> A's J3.19 -> J4 + J7 + K7, as C"}
-- {net: ARESET_N, pads: [L1.8, P3.16], table: "ARESET_N", ref: "CAM_ARESET_N (beyond L1)", provisional: false, note: "P3.16 <-> A's J3.10 -> J5 + K4, as C"}
-- {net: DATA0, pads: [L2.5, P3.9], table: "DATA0", ref: "CAM_DATA0 (beyond L2)", provisional: false, note: "number 19 (V020 / V025); P3.9 <-> A's J3.15 -> L2 -> P0_0 (G2) = SGPIO0, as C"}
-- {net: DATA1, pads: [L2.6, P3.11], table: "DATA1", ref: "CAM_DATA1 (beyond L2)", provisional: false, note: "number 18 (V027 / V029); P3.11 <-> A's J3.13 -> P0_1 (G1) = SGPIO1, as C"}
-- {net: DATA2, pads: [L2.7, P3.13], table: "DATA2", ref: "CAM_DATA2 (beyond L2)", provisional: false, note: "number 17 (V031 / V038); P3.13 <-> A's J3.11 -> P1_15 (K8) = SGPIO2, as C"}
-- {net: DATA3, pads: [L2.8, P3.15], table: "DATA3", ref: "CAM_DATA3 (beyond L2)", provisional: false, note: "number 16 (V036 / V042); P3.15 <-> A's J3.9 -> P1_16 (H9) = SGPIO3, as C"}
-- {net: DATA4, pads: [L3.5, P3.17], table: "DATA4", ref: "CAM_DATA4 (beyond L3)", provisional: false, note: "P3.17 <-> A's J3.7 -> L5 -> P2_0 (G10) = SGPIO4, as C"}
-- {net: DATA5, pads: [L3.6, P3.19], table: "DATA5", ref: "CAM_DATA5 (beyond L3)", provisional: false, note: "P3.19 <-> A's J3.5 -> L5 -> P2_1 (G7) = SGPIO5, as C"}
-- {net: DATA6, pads: [L3.7, P3.21], table: "DATA6", ref: "CAM_DATA6 (beyond L3)", provisional: false, note: "P3.21 <-> A's J3.3 -> L5 -> P2_2 (F5) = SGPIO6, as C"}
-- {net: DATA7, pads: [L3.8, P3.23], table: "DATA7", ref: "CAM_DATA7 (beyond L3)", provisional: false, note: "P3.23 <-> A's J3.1 -> L5 -> P2_6 (G9) = SGPIO7, as C"}
-- {net: SHUTTER_B, pads: [P3.18, TH2.1], table: "FLAG-", ref: "SHUTTER_B", provisional: true, note: "number 15 (TH2 / V039); TH2 here sits at C's TH1 place; P3.18 <-> A's J3.8 -> P2_4 (D9) + R9 -> P2_5, C3. Name and the TH designators: the user's S2 choice"}
-- {net: SHUTTER_A, pads: [P3.20, TH1.1], table: "FLAG+", ref: "SHUTTER_A", provisional: true, note: "number 14 (TH1 / V043); TH1 here sits at C's TH2 place; P3.20 <-> A's J3.6 -> P2_3 (D8) + R8 -> P1_17, C3. Name: the user's S2 choice"}
-- {net: U5_4, pads: [TP1.1, U5.4], table: "-", ref: "U3_4 (C's die land 4 -> TP5)", provisional: true, note: "die land 4 to the test land TP1; part-pin name of this board's die (U3 is the flash here)"}
-- {net: CAM_FRAME, pads: [L1.2, U5.14], table: "-", ref: "CAM_FRAME", provisional: false, note: "die land 14 -> L1 line 2-7"}
-- {net: CAM_RW, pads: [L1.3, U5.15], table: "-", ref: "CAM_RW", provisional: false, note: "die land 15 -> L1 line 3-6"}
-- {net: CAM_PCLK, pads: [L1.4, U5.16], table: "-", ref: "CAM_PCLK", provisional: false, note: "die land 16 -> L1 line 4-5"}
-- {net: CAM_DATA3, pads: [L2.1, U5.9], table: "-", ref: "CAM_DATA3", provisional: false, note: "die land 9 -> L2 line 1-8"}
-- {net: CAM_DATA2, pads: [L2.2, U5.10], table: "-", ref: "CAM_DATA2", provisional: false, note: "die land 10 -> L2 line 2-7"}
-- {net: CAM_DATA1, pads: [L2.3, U5.11], table: "-", ref: "CAM_DATA1", provisional: false, note: "die land 11 -> L2 line 3-6"}
-- {net: CAM_DATA0, pads: [L2.4, U5.12], table: "-", ref: "CAM_DATA0", provisional: false, note: "die land 12 -> L2 line 4-5"}
-- {net: CAM_DATA7, pads: [L3.1, U5.5], table: "-", ref: "CAM_DATA7", provisional: false, note: "die land 5 -> L3 line 1-8"}
-- {net: CAM_DATA6, pads: [L3.2, U5.6], table: "-", ref: "CAM_DATA6", provisional: false, note: "die land 6 -> L3 line 2-7"}
-- {net: CAM_DATA5, pads: [L3.3, U5.7], table: "-", ref: "CAM_DATA5", provisional: false, note: "die land 7 -> L3 line 3-6"}
-- {net: CAM_DATA4, pads: [L3.4, U5.8], table: "-", ref: "CAM_DATA4", provisional: false, note: "die land 8 -> L3 line 4-5"}
+# Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
+# table's names on every net that reaches P3 (kept: S304_full_27's P3.22 = +2V8, S304_full's grounded SPI pins =
+# GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
+# under the die (inferred); 4b S206_half's X1 on CAM_VCC2; 5a S304_half's X1.4 / C11.1 on CAM_VCC2 (the design);
+# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_full / S206_half / S304_full /
+# S304_half); 7a S304_full's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
+# pads of two or more connected sets in one net). Lines above about open questions are the step-4c record.
+- {net: GND, pads: [C1.2, C10.2, C11.2, C13.2, C2.1, C3.1, C4.2, C5.2, C8.2, H1.1, P3.2, P3.24, P3.7, P3.MP, R5.1, R7.2, U2.2, U2.5, U3.4, U4.3, U5.1, U5.18, U5.20, X1.2], table: 'GND (P1 2, 7, 24, 0 shell)', ref: GND, provisional: false, note: 'P3.2 / 7 / 24 <-> A''s J3.24 / 17 / 2; P3.7 and the flash''s pin 4 only through number 1 (V022, V060); die lands 1 / 18 / 20 through the die pad inferred under the die (n3b, low certainty; C and S304_full: GND; question 2)'}
+- {net: +2V8, pads: [C2.2, C8.1, R2.1, R2.2, R2.3, R2.4, U2.1], table: '-', ref: '+2V8 (C: U1 OUT -> R2''s bus)', provisional: false, note: 'this board''s own LP5907-2.8 OUT (U2.1, C8 2u2, C2 1n) -> number 2 (V004 / V040 / V055) -> R2''s bus (10R x 4); not A''s +2V8'}
+- {net: VIN, pads: [C3.2, P3.22, U2.4], table: VIN (VIN_A), ref: 'VIN_LDO (C: U1 IN; A: J3.4 = VIN_LDO)', provisional: false, note: 'S2 1a: the table''s name (was VIN_LDO); the LDO''s IN, C3 2u2; number 13 (V007 / V047); P3.22 <-> A''s J3.4. Name: the user''s S2 choice'}
+- {net: FPA_EN, pads: [P3.12, R5.2, U2.3], table: FPA_EN, ref: '- (C: U1 EN tied to VIN_LDO; A: J3.14 -> E8 P2_10)', provisional: false, note: 'the LDO''s EN, R5 22k pull-down; number 20 (V006 / V028)'}
+- {net: CAM_VCC21, pads: [C1.1, R2.5, U5.21], table: '-', ref: CAM_VCC21, provisional: false, note: 'die VCC land 21 via R2 line 4-5, C1 2u2; number 5 (V010 / V032)'}
+- {net: CAM_VCC19, pads: [C4.1, R2.6, U5.19], table: '-', ref: CAM_VCC19, provisional: false, note: 'die VCC land 19 via R2 line 3-6, C4 2u2; number 4 (V015 / V044)'}
+- {net: CAM_VCC2, pads: [C11.1, C5.1, R2.7, U5.2, X1.1, X1.4], table: '-', ref: CAM_VCC2, provisional: false, note: 'die VCC land 2 via R2 line 2-7, C5 2u2; X1.1 (OE) on it, X1.4 (VDD) and C11.1 too (S2 5a); number 6 (V050 / V056)', joins: 'S2 5a: C11.1, X1.4: X1.4 (VDD) and C11.1 joined to X1.1 by copper as designed (as S206_half); our unit has a hand-made wire for this join'}
+- {net: U3_VCC, pads: [C10.1, C13.1, R2.8, R6.1, U3.3, U3.7, U3.8, U4.5], table: '-', ref: '- (C has no sensor flash)', provisional: false, note: 'part-pin name (as S206_half): the flash''s VCC through R2 line 1-8 (10R); WP# and HOLD# tied high, U4 VCC, R6 pull-up, C10 2u2, C13 100n; number 7 (V059 / V063 / V064)'}
+- {net: U3_CS_N, pads: [U3.1, U4.4], table: '-', ref: '-', provisional: false, note: 'part-pin name (as S206_half): the flash''s CS# from U4''s output = ARESET_N OR nSS'}
+- {net: nSS, pads: [P3.10, R6.2, U4.2], table: nSS (SCT_NSS), ref: '- (C: A10 / J2 open)', provisional: false, note: 'number 12 (V024 / V053); U4 input B, R6 22k pull-up; P3.10 <-> A''s J3.16 -> P2_13 (A10) + P1_4 (J2)'}
+- {net: MOSI, pads: [P3.4, U3.5], table: MOSI, ref: '- (C: K1 open)', provisional: false, note: number 9 (V016 / V066); the flash's SI; P3.4 <-> A's J3.22 -> P1_2 (K1) SSP0_MOSI}
+- {net: SCLK, pads: [P3.6, U3.6], table: SCLK, ref: '- (C: A8 / J1 open)', provisional: false, note: number 8 (V017 / V065); the flash's SCLK; P3.6 <-> A's J3.20 -> P3_0 (A8) SSP0_SCK + P1_3 (J1)}
+- {net: MISO, pads: [P3.14, U3.2], table: MISO, ref: '- (C: K2 open)', provisional: false, note: number 10 (V030 / V058); the flash's SO; P3.14 <-> A's J3.12 -> R2 100R -> P1_1 (K2) SSP0_MISO}
+- {net: CAM_ARESET_N, pads: [L1.1, R7.1, U4.1, U5.13], table: '-', ref: CAM_ARESET_N, provisional: false, note: 'die land 13 -> L1 line 1-8; U4 input A with R7 22k pull-down (number 11: V019 / V061)'}
+- {net: CAM_MCLK, pads: [R1.1, U5.17, X1.3], table: '-', ref: CAM_MCLK, provisional: false, note: 'die land 17 clocked by X1 OUT (local); R1 (not fitted) would join P3.8 (C: <- R4 100R <- CLK0)'}
+- {net: MCLK, pads: [P3.8, R1.2], table: 'MCLK (table: Not Used)', ref: '- (C: CAM_MCLK / CLK0 around R4)', provisional: false, note: 'NOT USED on this board: A''s CLK0 through R4 ends at the unfitted R1, as the table says'}
+- {net: PCLK, pads: [L1.5, P3.1], table: PCLK, ref: CAM_PCLK (beyond L1), provisional: false, note: 'P3.1 <-> A''s J3.23 -> J8 P1_14 = SGPIO10, as C'}
+- {net: RW, pads: [L1.6, P3.3], table: RW, ref: CAM_RW (beyond L1), provisional: false, note: 'P3.3 <-> A''s J3.21 -> H8 + J9 + K10, as C'}
+- {net: FRAME, pads: [L1.7, P3.5], table: FRAME, ref: CAM_FRAME (beyond L1), provisional: false, note: 'P3.5 <-> A''s J3.19 -> J4 + J7 + K7, as C'}
+- {net: ARESET_N, pads: [L1.8, P3.16], table: ARESET_N, ref: CAM_ARESET_N (beyond L1), provisional: false, note: 'P3.16 <-> A''s J3.10 -> J5 + K4, as C'}
+- {net: DATA0, pads: [L2.5, P3.9], table: DATA0, ref: CAM_DATA0 (beyond L2), provisional: false, note: 'number 19 (V020 / V025); P3.9 <-> A''s J3.15 -> L2 -> P0_0 (G2) = SGPIO0, as C'}
+- {net: DATA1, pads: [L2.6, P3.11], table: DATA1, ref: CAM_DATA1 (beyond L2), provisional: false, note: 'number 18 (V027 / V029); P3.11 <-> A''s J3.13 -> P0_1 (G1) = SGPIO1, as C'}
+- {net: DATA2, pads: [L2.7, P3.13], table: DATA2, ref: CAM_DATA2 (beyond L2), provisional: false, note: 'number 17 (V031 / V038); P3.13 <-> A''s J3.11 -> P1_15 (K8) = SGPIO2, as C'}
+- {net: DATA3, pads: [L2.8, P3.15], table: DATA3, ref: CAM_DATA3 (beyond L2), provisional: false, note: 'number 16 (V036 / V042); P3.15 <-> A''s J3.9 -> P1_16 (H9) = SGPIO3, as C'}
+- {net: DATA4, pads: [L3.5, P3.17], table: DATA4, ref: CAM_DATA4 (beyond L3), provisional: false, note: 'P3.17 <-> A''s J3.7 -> L5 -> P2_0 (G10) = SGPIO4, as C'}
+- {net: DATA5, pads: [L3.6, P3.19], table: DATA5, ref: CAM_DATA5 (beyond L3), provisional: false, note: 'P3.19 <-> A''s J3.5 -> L5 -> P2_1 (G7) = SGPIO5, as C'}
+- {net: DATA6, pads: [L3.7, P3.21], table: DATA6, ref: CAM_DATA6 (beyond L3), provisional: false, note: 'P3.21 <-> A''s J3.3 -> L5 -> P2_2 (F5) = SGPIO6, as C'}
+- {net: DATA7, pads: [L3.8, P3.23], table: DATA7, ref: CAM_DATA7 (beyond L3), provisional: false, note: 'P3.23 <-> A''s J3.1 -> L5 -> P2_6 (G9) = SGPIO7, as C'}
+- {net: FLAG-, pads: [P3.18, TH1.1], table: FLAG-, ref: SHUTTER_B, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to B''s / C''s names; number 15 (TH1 / V039); TH1 here sits at C''s TH1 place; P3.18 <-> A''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3. Name and the TH designators: the user''s S2 choice'}
+- {net: FLAG+, pads: [P3.20, TH2.1], table: FLAG+, ref: SHUTTER_A, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to B''s / C''s names; number 14 (TH2 / V043); TH2 here sits at C''s TH2 place; P3.20 <-> A''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3. Name: the user''s S2 choice'}
+- {net: U5_4, pads: [TP1.1, U5.4], table: '-', ref: U3_4 (C's die land 4 -> TP5), provisional: false, note: die land 4 to the test land TP1; part-pin name of this board's die (U3 is the flash here)}
+- {net: CAM_FRAME, pads: [L1.2, U5.14], table: '-', ref: CAM_FRAME, provisional: false, note: die land 14 -> L1 line 2-7}
+- {net: CAM_RW, pads: [L1.3, U5.15], table: '-', ref: CAM_RW, provisional: false, note: die land 15 -> L1 line 3-6}
+- {net: CAM_PCLK, pads: [L1.4, U5.16], table: '-', ref: CAM_PCLK, provisional: false, note: die land 16 -> L1 line 4-5}
+- {net: CAM_DATA3, pads: [L2.1, U5.9], table: '-', ref: CAM_DATA3, provisional: false, note: die land 9 -> L2 line 1-8}
+- {net: CAM_DATA2, pads: [L2.2, U5.10], table: '-', ref: CAM_DATA2, provisional: false, note: die land 10 -> L2 line 2-7}
+- {net: CAM_DATA1, pads: [L2.3, U5.11], table: '-', ref: CAM_DATA1, provisional: false, note: die land 11 -> L2 line 3-6}
+- {net: CAM_DATA0, pads: [L2.4, U5.12], table: '-', ref: CAM_DATA0, provisional: false, note: die land 12 -> L2 line 4-5}
+- {net: CAM_DATA7, pads: [L3.1, U5.5], table: '-', ref: CAM_DATA7, provisional: false, note: die land 5 -> L3 line 1-8}
+- {net: CAM_DATA6, pads: [L3.2, U5.6], table: '-', ref: CAM_DATA6, provisional: false, note: die land 6 -> L3 line 2-7}
+- {net: CAM_DATA5, pads: [L3.3, U5.7], table: '-', ref: CAM_DATA5, provisional: false, note: die land 7 -> L3 line 3-6}
+- {net: CAM_DATA4, pads: [L3.4, U5.8], table: '-', ref: CAM_DATA4, provisional: false, note: die land 8 -> L3 line 4-5}

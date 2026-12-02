@@ -4,7 +4,7 @@
 # each dot's centre also picked by eye on the original photo and mapped with an affine fit on the 5 holes
 # (map_dots.py, residuals <= 1.8 mil; every dot's nearest via 0.5-5.3 mil away except the two noted below, next
 # via >= 21 mil away); the DIGITS read on the original photo, not mirrored (dc_A, dc_B, dc_D, dc_E, dc_F: crops
-# with my dot marks). 53 dots: 51 on vias, 2 on the shutter terminals TH1 / TH2; none on H1 H2 H3 or on lands.
+# with my dot marks). 53 dots: 51 on vias, 2 on the shutter terminals TH2 / TH1; none on H1 H2 H3 or on lands.
 # Digits are written upright in the photo frame (two-digit numbers read left to right), so 6 / 9 are read as written.
 # Crops in work\S206_full\views\n1s206f\.
 
@@ -17,8 +17,8 @@
 - {number: 7, members: [V016, V015], note: "dc_B (V016), dc_E (V015)"}
 - {number: 8, members: [V026, V046, V003], note: "dc_A (V026, V046), dc_F (V003)"}
 - {number: 9, members: [V043, V022, V007], note: "dc_D (V043), dc_E (V022), dc_F (V007); upright 9"}
-- {number: 10, members: [V055, V031, TH2.1], note: "dc_D (V055), dc_E (V031), dc_A (the dot on the TH2 hole, black digits)"}
-- {number: 11, members: [V054, V056, V036, TH1.1], note: "dc_B (V054), dc_D (V056), dc_E (V036), dc_A (the dot on the TH1 hole, black digits)"}
+- {number: 10, members: [V055, V031, TH1.1], note: "dc_D (V055), dc_E (V031), dc_A (the dot on the TH1 hole, black digits)"}
+- {number: 11, members: [V054, V056, V036, TH2.1], note: "dc_B (V054), dc_D (V056), dc_E (V036), dc_A (the dot on the TH2 hole, black digits)"}
 - {number: 12, members: [V057], note: "dc_D; the only 12"}
 - {number: 13, members: [V037, V008], note: "dc_E (V037), dc_F (V008)"}
 - {number: 14, members: [V023], note: "dc_E; the only 14"}

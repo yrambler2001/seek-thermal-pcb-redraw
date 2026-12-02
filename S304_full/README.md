@@ -34,9 +34,9 @@ Private build `--work r12s304f`: readback 0, DRC 0 / 0. Scratch `work\S304_full\
   0.11 / B.Mask 321.69 +- 0.09 px/mm and the filters' 0.5 mm pitch 320.69 +- 0.48 / 321.33 +- 0.18 -> **321.69 px/mm**;
   the scan 321.66 (y 321.40). No designed pitch along x: the scan's aspect **x / y = 1.00162** as the linear `canvas`
   field. Rotation 0 (P3 and the edges within +-0.1 deg). Bond fingers (22) 0.2396 mm. Origin = the outline's top-left.
-- **The faces' artwork offset** (the orchestrator's rule, 2026-12-02): B ring - F ring over 16 via rings + H2 / TH1 /
-  TH2 = **(+0.01, +0.19) mil** (se 0.04 / 0.03; drills agree F to B within 0.07): `canvas_B` = canvas + that constant
-  (smaller than on the other sensor boards, 0.8-1.4 mil); the B rings sit on the drawn H2 / TH1 / TH2 pads.
+- **The faces' artwork offset** (the orchestrator's rule, 2026-12-02): B ring - F ring over 16 via rings + H2 / TH2 /
+  TH1 = **(+0.01, +0.19) mil** (se 0.04 / 0.03; drills agree F to B within 0.07): `canvas_B` = canvas + that constant
+  (smaller than on the other sensor boards, 0.8-1.4 mil); the B rings sit on the drawn H2 / TH2 / TH1 pads.
 - **Registrations**: numbers photo mirrored (as expected); X-ray not mirrored (board turned 177.3 deg), its two faces
   ~1.5 % apart in scale (registered on the vias' mid-depth).
 - **Outline 732.66 x 646.42 mil (18.610 x 16.419 mm), four corners R 76.7** (redrawn 2026-12-02 to **the user's S1a
@@ -58,13 +58,13 @@ Private build `--work r12s304f`: readback 0, DRC 0 / 0. Scratch `work\S304_full\
 - **Holes** (all plated): H1 hole 93.67 / land 146.3 at (487.93, 94.13), H2 65.81 / 80.33 at (308.80, 145.46) (closed gap,
   no net), H3 68.32 / 86.62 at (563.72, 541.18) (re-measured after review rv12s304f: its
   two faces disagree by (1.03, 0.71) mil -> the mean); H1 / H3 have no ring of their own (B pour + gold mask opening; the cream
-  field on the sensor side); **TH1 / TH2** = the shutter coil's terminals, hole 42.68 / pad 60.72 at (122.34, 236.92) /
+  field on the sensor side); **TH2 / TH1** = the shutter coil's terminals, hole 42.68 / pad 60.72 at (122.34, 236.92) /
   (83.07, 551.11), the user's numbers **5 / 8**. Not drawn: a round B-side land d ~25 at (481, 554) (no hole).
 
 ### Step 3 draft: parts (agent p3s304f, 2026-12-02)
 
 Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch `work\S304_full\p3s304f\`, crops `work\S304_full\views\p3s304f\` (`chk_*.png` = the drawing over B.Cu / F.Cu / B.Mask@NoEpoxy / @Parts).
-- **35 parts** in `decisions/parts/bottom.yaml` (component side, 34) and `top.yaml` (sensor side: the die U3); TH1 / TH2 and
+- **35 parts** in `decisions/parts/bottom.yaml` (component side, 34) and `top.yaml` (sensor side: the die U3); TH2 / TH1 and
   H1-H3 stay step 2's (40 footprints in the build). P3 = DF40C-24DP-0.4V(51) at (643.11, 316.08) rot 270 (fp3a's plug; pin 1 = the right row's top
   contact under the MP tab); U2 = LP5907 (X2SON4) at (599.10, 93.56) rot 0, pin 1 from the copper (GND = the top-right
   land, merged with the thermal diamond's pour); L1 / L2 / L3 0804 8-pin filter arrays; R2 10R array (C's R2 role); R1
@@ -94,11 +94,11 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 ### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
 
 - **Vias (4a)**: 67 vias (S 56 6.9 / 15.5, L 11 8.6 / 18.5; vs304f, review rvv304f: V067 moved 0.75; ring sizes from the sanded face); `decisions/vias.yaml`, all through, each with its net.
-- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (V049 joined to the F pour by a solid neck, n3a) -> agreed = team 2; 15 numbers on 49 objects (TH1 5, TH2 8), 20 vias unnumbered.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (V049 joined to the F pour by a solid neck, n3a) -> agreed = team 2; 15 numbers on 49 objects (TH2 5, TH1 8), 20 vias unnumbered.
 - **Sense check (4c)**: sc304: + A = C; 12 numbered joins supported; MCLK used (R1 51R); the table's SPI pins P3.4 / 6 / 10 / 14 on GND (question 7); R2.5 open.
-- **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
-- **Layer trial**: lt304: 4 layers (In1 ground pour with the shutter joins as islands; the X-ray's TH2 / V062 traces fit).
-- Open for the user: S2 questions 1, 3, 6, 7, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+- **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
+- **Layer trial**: lt304: 4 layers (In1 ground pour with the shutter joins as islands; the X-ray's TH1 / V062 traces fit).
+- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 7a: the table's SPI pins on GND as read; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 ## Status
 
@@ -107,7 +107,7 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 | 1. Inputs and frame | drafted (r12s304f), reviewed (rv12s304f: ok); the faces' offset `canvas_B` added |
 | 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer, sides after the third reader rr12c (2026-12-02) |
 | 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; reviewed (rv3s304f: no wrong); fixed (fx3a: U2 on the shared LP5907 land; fx3b: TH value); stop S1b 2026-12-02 |
-| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
+| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | - |
 | 6. Zones | - |
 | 7. Silkscreen and mask | - |

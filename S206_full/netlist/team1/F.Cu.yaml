@@ -23,5 +23,5 @@
 - {group: F12, members: [V033, U3.4], note: "trace from V033 right, through the glue window at y~353.5, into land 4 (fz_240_375, fz_l356)"}
 - {group: F13, members: [V034, U3.2], note: "V034's pad runs right at y~374 into land 2 (fz_240_375, fz_land1)"}
 - {isolated: [V003, V007, V008, V015, V022, V023, V026, V027, V029, V031, V036, V037, V040, V043, V044, V046, V048, V054, V055, V056, V057], note: "each via pad sits in a closed clearance ring in the pour, no spoke, no trace (fz_tr, fz_v003, fz_rA, fz_rB, fz_lA, fz_lB, fz_bl, fz_bm, ovl_F). V056 / V057 share one figure-8 clearance but their pads are 17.6 mil apart (cut x400.8 --dark: dark 566.8-584.4)."}
-- {isolated: [TH1.1, TH2.1], note: "the shutter terminal pads sit in closed clearance rings, no spoke (fz_th1, fz_bl)"}
+- {isolated: [TH2.1, TH1.1], note: "the shutter terminal pads sit in closed clearance rings, no spoke (fz_th1, fz_bl)"}
 - {isolated: [U3.3, U3.5, U3.6, U3.17, U3.18], note: "bond lands with no copper beyond the land: at the glue window's edge (x~270) nothing crosses next to them, while the neighbouring traces of lands 4 and 7 show through the glue (fz_l356, flz_fanA, fz_240_215)", doubt: "lands 17 / 18 lie in the dark glue window at (270-282, 218-240); nothing seen there, read as bare"}

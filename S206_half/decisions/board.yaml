@@ -2,5 +2,8 @@
 # net class, stack-up, finish, teardrops) is decided in its step, as for boards A-D.
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 footprint_dirs: [sensors_common/footprints]   # the five sensor boards' shared land types (step 3); a board's own file of the same name wins
-copper_layers: 2             # provisional for G1 (parts only): G2 proposes 4 or 6 (SENSORS.md: inner layers "supposed")
+copper_layers: 4             # stop S2 (the user's 8a, 2026-12-02): one 4-layer stack for all five sensor boards: F.Cu
+                             #   and B.Cu faithful; In1 a ground plane / pour carrying a few joins as islands in cleared
+                             #   channels, In2 the routes (both "supposed": the user's numbers, the X-ray where it shows
+                             #   copper); the layer trials SENSORS.md "G2 results" (S304_half's X-ray hinted at 6)
 thickness: 1.6mm             # unknown: decided in G5 (the user may measure)

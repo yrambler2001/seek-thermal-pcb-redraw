@@ -52,11 +52,11 @@ note: >-
   (lighting), the die's bond fingers (pitch unknown).
   FACES' ARTWORK OFFSET (the orchestrator's rule, SENSORS.md; reviewer finding 14): the component-side rings sit off the
   sensor-side ones while the drills agree: fbring.py, ring outer edges (circle fits, this frame incl. `canvas`): 32 clean
-  vias B - F mean (+0.43, +0.55), sd (0.30, 0.64); TH1 (+0.70, +0.82), TH2 (+0.63, +0.87) (the large clean rings, weight 4
-  vias each) -> (+0.48, +0.61); the reviewer (+1.05, +0.87) at TH1 / TH2, vias (+0.6, +0.9). A linear fit over the vias
-  (y: +2.5 per 1000 in x and y, rms 0.45 vs 0.64) does not predict the TH rings (TH1 y -0.30 vs +0.82 measured): taken
+  vias B - F mean (+0.43, +0.55), sd (0.30, 0.64); TH2 (+0.70, +0.82), TH1 (+0.63, +0.87) (the large clean rings, weight 4
+  vias each) -> (+0.48, +0.61); the reviewer (+1.05, +0.87) at TH2 / TH1, vias (+0.6, +0.9). A linear fit over the vias
+  (y: +2.5 per 1000 in x and y, rms 0.45 vs 0.64) does not predict the TH rings (TH2 y -0.30 vs +0.82 measured): taken
   as a constant. -> field `canvas_B` = `canvas` + c0 (+0.48, +0.61), borrowed by the component-side ARTWORK photos
   (B.Cu, B.Mask, B.Mask@Parts, B.Numbers); the unmasked edge photos and the X-ray stay on `canvas`.
 layers:
   canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, 1.915, -0.859, 0, -5.435, 0], dy: [0, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02 (reviews rv12s206h / rr12b): ONE least-squares fit of the vertical lines, the horizontal lines, the flash's 0.8 mm rows along x and P3's 0.4 mm along y (frame note): dx = +1.915 u - 0.859 v - 5.435 u v, dy = 0; every sensor-side photo, the X-ray and the unmasked photos borrow it"}
-  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.48, 1.915, -0.859, 0, -5.435, 0], dy: [0.61, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02: `canvas` + the faces' artwork offset (+0.48, +0.61) (component-side rings - sensor-side rings: 32 vias + TH1 / TH2, frame note); borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers"}
+  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.48, 1.915, -0.859, 0, -5.435, 0], dy: [0.61, 0, 0, 0, 0, 0], note: "agent r12s206h, 2026-12-02: `canvas` + the faces' artwork offset (+0.48, +0.61) (component-side rings - sensor-side rings: 32 vias + TH2 / TH1, frame note); borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers"}

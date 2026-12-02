@@ -50,6 +50,6 @@
 - {group: B42, members: [R2.6, V034, C2.1, C1.1], note: "V034 -> C2.1 (y333 cut, ring into the land); V034 -> trace x88-95 down into R2.6's right end (y385 cut); C1.1 - C2.1 by the band between them"}
 - {group: B43, members: [R2.7, V048, C4.1, C5.1], note: "y405 cut: R2.7 -> V048 -> C4.1; C5.1 - C4.1 (x111 cut 372-402 continuous)"}
 - {group: B44, members: [R2.8, V058, C6.1, C7.1], note: "R2.8's bottom-right -> (83-93, 438-442) -> x91 down -> V058; V058 -> C6.1 (y475.5 cut); C7.1 - C6.1 (x111 cut). C4.1 and C7.1 not joined (x111: dark 414-431)"}
-- {group: B45, members: [TH1.1, TP2.1], note: "TP2 in a clearance with a neck down to TH1's land; TH1 ringed by clearance from the pour"}
-- {group: B46, members: [TH2.1, TP17.1], note: "TP17 ringed by clearance except a trace to the left (ray scan; y556 cut 104-166 continuous) to TH2's land; TH2 ringed by clearance"}
+- {group: B45, members: [TH2.1, TP2.1], note: "TP2 in a clearance with a neck down to TH2's land; TH2 ringed by clearance from the pour"}
+- {group: B46, members: [TH1.1, TP17.1], note: "TP17 ringed by clearance except a trace to the left (ray scan; y556 cut 104-166 continuous) to TH1's land; TH1 ringed by clearance"}
 - {isolated: [H2.1, R2.5, V010, V013, V051, V057, V062, V067], note: "each sits in a dark clearance with no trace: H2's land ring (clearance from the pour), R2.5 (dark on all sides, the mask photo shows its opening alone), the vias by 8-ray scans (copper ring then laminate, pour beyond)"}

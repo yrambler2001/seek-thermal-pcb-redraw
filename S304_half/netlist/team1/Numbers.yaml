@@ -1,10 +1,10 @@
 # S304_half -- the user's numbers (IMG_9526), read by n1s304h (team 1), step 4b, 2026-12-02.
 # How: B.Numbers (registered, mirrored) tiled with the drawn vias (--overlay B.Cu --labels) to see which dot sits on which
-#   via (every dot sits on a via or on TH1 / TH2; no dot on a land; the "16" dot sits ~12 mil left of V042); digits read
+#   via (every dot sits on a via or on TH2 / TH1; no dot on a land; the "16" dot sits ~12 mil left of V042); digits read
 #   on the ORIGINAL photo: work/S304_half/views/n1s304h/numcrops.py crops IMG_9526 round each object (drawn position ->
 #   B.Numbers canvas -> source px by the inverse of a homography fitted on registration.yaml's 36 point pairs) into
 #   contact sheets NC1-NC4.png in the same folder. Digits are clean print (6 vs 9, 1 vs 7 unambiguous on the crops).
-# 70 dots: all 68 vias carry a number, plus TH1 (14) and TH2 (15). H1 and TP1 carry none.
+# 70 dots: all 68 vias carry a number, plus TH2 (14) and TH1 (15). H1 and TP1 carry none.
 - {number: 1, members: [V001, V002, V003, V005, V009, V011, V012, V022, V023, V033, V046, V051, V052, V054, V057, V060, V062, V067, V068], note: "19 vias"}
 - {number: 2, members: [V004, V040, V055], note: ""}
 - {number: 3, members: [V008], note: "one via only"}
@@ -18,8 +18,8 @@
 - {number: 11, members: [V019, V061], note: ""}
 - {number: 12, members: [V024, V053], note: ""}
 - {number: 13, members: [V007, V047], note: ""}
-- {number: 14, members: [V043, TH1.1], note: "TH1's dot on the hole"}
-- {number: 15, members: [V039, TH2.1], note: "TH2's dot on the hole"}
+- {number: 14, members: [V043, TH2.1], note: "TH2's dot on the hole"}
+- {number: 15, members: [V039, TH1.1], note: "TH1's dot on the hole"}
 - {number: 16, members: [V036, V042], note: "V042's dot sits ~12 mil left of the via (as the brief says), no other via under it"}
 - {number: 17, members: [V031, V038], note: ""}
 - {number: 18, members: [V027, V029], note: ""}

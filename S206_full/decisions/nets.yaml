@@ -2,28 +2,29 @@
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
 # joins. Names: the sense checker's names file netlist/names_sc206.yaml (the user's 2a: B's / C's names where the signal is the
-# same, the connector table's for the rest; names on P3 pins whose table name differs are PROVISIONAL until stop S2).
+# same, the connector table's for the rest), settled at stop S2 (the user's answers, 2026-12-02).
 # Generated from that file and work/sensors/n4/S206_full_nets.txt by the orchestrator's script (scratchpad
-# sensors/write_nets.py); the vias' nets in vias.yaml likewise.
+# sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
+# sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
 - {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; die lands 1 / 13 / 15 as B; mates A''s J3.24 / J3.2 GND'}
-- {net: +2V8, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: B +2V8 (U1 OUT -> R2''s common side); PROVISIONAL name (stop S2); this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not A''s +2V8 (a separate rail on the other board)'}
+- {net: +2V8, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: B +2V8 (U1 OUT -> R2''s common side); this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not A''s +2V8 (a separate rail on the other board)'}
 - {net: FPA_EN, pads: [J1.7, P3.12, R5.2, U2.3], note: 'table: FPA_EN; ref: - (B: U1 EN tied to VIN_LDO, no enable line); LDO enable from A''s J3.14 = E8 P2_10; R5 22k pull-down'}
-- {net: VIN_LDO, pads: [C3.2, J1.2, P3.22, U2.4], note: 'table: VIN (VIN_A); ref: B VIN_LDO (U1 IN); A J3.4 = VIN_LDO; PROVISIONAL name (stop S2); the LDO''s input, C3 2u2; the user picks VIN or VIN_LDO'}
+- {net: VIN, pads: [C3.2, J1.2, P3.22, U2.4], note: 'table: VIN (VIN_A); ref: B VIN_LDO (U1 IN); A J3.4 = VIN_LDO; S2 1a: the table''s name (was VIN_LDO); the LDO''s input, C3 2u2; B calls it VIN_LDO'}
 - {net: CAM_VCC16, pads: [C1.1, C2.1, R2.6, U3.16], note: 'ref: B CAM_VCC16; die land 16 via R2 line 3-6 (10r), C1 2u2 + C2 1n'}
 - {net: CAM_VCC14, pads: [C4.1, C5.1, R2.7, U3.14], note: 'ref: B CAM_VCC14; die land 14 via R2 line 2-7, C4 2u2 + C5 1n'}
 - {net: CAM_VCC2, pads: [C6.1, C7.1, R2.8, U3.2], note: 'ref: B CAM_VCC2 (C CAM_VCC2); die land 2 via R2 line 1-8, C6 2u2 + C7 1n'}
-- {net: SHUTTER_A, pads: [J1.3, P3.20, TH1.1], note: 'table: FLAG+; ref: B SHUTTER_A (B''s TH2 = the same terminal position; A J3.6 = D8 + R8 -> H10); PROVISIONAL name (stop S2); TH1 here = B''s TH2 by position (die turned 180 deg); polarity as B'}
-- {net: SHUTTER_B, pads: [J1.4, P3.18, TH2.1], note: 'table: FLAG-; ref: B SHUTTER_B (B''s TH1; A J3.8 = D9 + R9 -> D10); PROVISIONAL name (stop S2); TH2 here = B''s TH1 by position'}
-- {net: CAM_ARESET_N, pads: [J1.5, P3.16, U3.7], note: 'table: ARESET_N; ref: B CAM_CTRL (open on B; C''s CAM_ARESET_N the alternative); C CAM_ARESET_N = J5 + K4 = A''s J3.10; PROVISIONAL name (stop S2); die land 7; the table and A''s balls name it the sensor reset'}
-- {net: CAM_MCLK, pads: [J1.9, P3.8, U3.12], note: 'table: MCLK ("Not Used"); ref: B CAM_MCLK (K3 CLK0); PROVISIONAL name (stop S2); used: die land 12 direct; A drives it from CLK0 through R4 100R'}
-- {net: MISO, pads: [J1.6, P3.14, R3.8], note: 'table: MISO; ref: B CAM_DATA0 (here the die side U3.9 - R3.1); PROVISIONAL name (stop S2); connector side of R3 line 1-8; A J3.12 -> R2 100R -> K2 P1_1 SSP0_MISO'}
-- {net: SCLK, pads: [J1.10, P3.6, R3.6], note: 'table: SCLK; ref: B CAM_PCLK (here the die side U3.11 - R3.3); PROVISIONAL name (stop S2); connector side of R3 line 3-6; A J3.20 -> A8 P3_0 SSP0_SCK + J1 P1_3'}
-- {net: MOSI, pads: [J1.11, P3.4, R3.5], note: 'table: MOSI; ref: B CAM_DATA1 (here the die side U3.10 - R3.4); PROVISIONAL name (stop S2); connector side of R3 line 4-5; A J3.22 -> K1 P1_2 SSP0_MOSI'}
-- {net: nSS, pads: [J1.8, P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: B CAM_FRAME (here the die side U3.8 - R3.2); PROVISIONAL name (stop S2); connector side of R3 line 2-7; A J3.16 -> A10 P2_13 (GPIO) + J2 P1_4'}
-- {net: CAM_DATA0, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; PROVISIONAL name (stop S2); die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
-- {net: CAM_FRAME, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; PROVISIONAL name (stop S2); die land 8 = the sensor''s SPI select'}
-- {net: CAM_PCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; PROVISIONAL name (stop S2); die land 11 = the SPI clock'}
-- {net: CAM_DATA1, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; PROVISIONAL name (stop S2); die land 10 = the sensor''s MOSI'}
+- {net: FLAG+, pads: [J1.3, P3.20, TH2.1], note: 'table: FLAG+; ref: B SHUTTER_A (B''s TH2 = the same terminal position; A J3.6 = D8 + R8 -> H10); S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH2 here = B''s TH2 by position (die turned 180 deg); polarity as B'}
+- {net: FLAG-, pads: [J1.4, P3.18, TH1.1], note: 'table: FLAG-; ref: B SHUTTER_B (B''s TH1; A J3.8 = D9 + R9 -> D10); S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH1 here = B''s TH1 by position'}
+- {net: ARESET_N, pads: [J1.5, P3.16, U3.7], note: 'table: ARESET_N; ref: B CAM_CTRL (open on B; C''s CAM_ARESET_N the alternative); C CAM_ARESET_N = J5 + K4 = A''s J3.10; S2 1a: the table''s name (was CAM_ARESET_N); die land 7; the table and A''s balls name it the sensor reset'}
+- {net: MCLK, pads: [J1.9, P3.8, U3.12], note: 'table: MCLK ("Not Used"); ref: B CAM_MCLK (K3 CLK0); S2 1a: the table''s name (was CAM_MCLK); used: die land 12 direct; A drives it from CLK0 through R4 100R'}
+- {net: MISO, pads: [J1.6, P3.14, R3.8], note: 'table: MISO; ref: B CAM_DATA0 (here the die side U3.9 - R3.1); connector side of R3 line 1-8; A J3.12 -> R2 100R -> K2 P1_1 SSP0_MISO'}
+- {net: SCLK, pads: [J1.10, P3.6, R3.6], note: 'table: SCLK; ref: B CAM_PCLK (here the die side U3.11 - R3.3); connector side of R3 line 3-6; A J3.20 -> A8 P3_0 SSP0_SCK + J1 P1_3'}
+- {net: MOSI, pads: [J1.11, P3.4, R3.5], note: 'table: MOSI; ref: B CAM_DATA1 (here the die side U3.10 - R3.4); connector side of R3 line 4-5; A J3.22 -> K1 P1_2 SSP0_MOSI'}
+- {net: nSS, pads: [J1.8, P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: B CAM_FRAME (here the die side U3.8 - R3.2); connector side of R3 line 2-7; A J3.16 -> A10 P2_13 (GPIO) + J2 P1_4'}
+- {net: CAM_DATA0, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
+- {net: CAM_FRAME, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select'}
+- {net: CAM_PCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock'}
+- {net: CAM_DATA1, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI'}
 - {net: U3_4, pads: [U3.4], note: 'ref: B: land 4 open (B''s test land TP4 on land 3); C U3_4 (TP5); one pad + V033, V044 (number 5): a probe via; part-pin name'}
 - {net: P3_1, pads: [P3.1], note: 'table: PCLK; ref: - (C CAM_PCLK; A J3.23 -> J8); open: the 304 bus, unused by the 206 die'}
 - {net: P3_3, pads: [P3.3], note: 'table: RW; ref: - (C CAM_RW; A J3.21); open'}

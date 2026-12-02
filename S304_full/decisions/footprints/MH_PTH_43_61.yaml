@@ -1,12 +1,12 @@
 name: MH_PTH_43_61
 type: tht
-description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu and B.Cu: the shutter coil's terminals TH1 / TH2 (netted: the user's numbers 5 / 8)"
+description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu and B.Cu: the shutter coil's terminals TH2 / TH1 (netted: the user's numbers 5 / 8)"
 note: >-
-  Step 2, drafter r12s304f (2026-12-01). Gradient circle fits (240 rays): hole (ring inner edge) TH1 F.Cu 351.73 px (rms
-  3.54), B.Cu 345.38 (1.74); TH2 F.Cu 351.93 (3.57), B.Cu 347.03 (2.03) -> 349.0 px = 42.68 mil; ring outer edge TH1
-  F.Cu 496.43 (rms 1.10), B.Cu 499.69 (4.34: the neck to its via), TH2 F.Cu 496.96 (1.34), B.Cu 492.99 (1.83) -> 496.5
+  Step 2, drafter r12s304f (2026-12-01). Gradient circle fits (240 rays): hole (ring inner edge) TH2 F.Cu 351.73 px (rms
+  3.54), B.Cu 345.38 (1.74); TH1 F.Cu 351.93 (3.57), B.Cu 347.03 (2.03) -> 349.0 px = 42.68 mil; ring outer edge TH2
+  F.Cu 496.43 (rms 1.10), B.Cu 499.69 (4.34: the neck to its via), TH1 F.Cu 496.96 (1.34), B.Cu 492.99 (1.83) -> 496.5
   px = 60.72 mil (one size: F 60.74 / B 60.70). Sensor side: each ring sits in a closed gap of the mask-covered copper
-  (outer d 619.2 / 610.7-614.2 px = 75.7 / 74.9 mil); component side: each ring has a neck to a via (TH1 up, TH2 right:
+  (outer d 619.2 / 610.7-614.2 px = 75.7 / 74.9 mil); component side: each ring has a neck to a via (TH2 up, TH1 right:
   routing, step 5). B / C's TH1 / TH2 (the shutter-coil terminals) have the same role.
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 60.72, drill: 42.68, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 60.72 (4 ring fits 60.29-61.11), finished hole 42.68 (4 fits 42.24-43.04)"}

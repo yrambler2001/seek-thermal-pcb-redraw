@@ -40,7 +40,7 @@ Main board A; a split of board B (SENSORS.md).
 - **Reviews**: rv12s206h (`reviews/step12_review_rv12s206h.md`: P3's scale, the X-ray choice ok; the shear, BR corner,
   H1 / H2, the faces' offset fixed) and the re-review rr12b (`reviews/step12_rereview_rr12b.md`: the shear and `canvas_B`
   ok; the joint field fit, the outline on the board edge, H1's hole, H2's centre fixed), 2026-12-02.
-- **Faces' artwork offset**: component-side rings - sensor-side rings (+0.48, +0.61) (32 vias, TH1 / TH2) -> field
+- **Faces' artwork offset**: component-side rings - sensor-side rings (+0.48, +0.61) (32 vias, TH2 / TH1) -> field
   `canvas_B` (= `canvas` + that constant) for B.Cu, B.Mask, B.Mask@Parts, B.Numbers; the unmasked edge photos and the
   X-ray stay on `canvas`.
 - **Outline 730.31 x 646.20 mil** (18.550 x 16.413 mm), the user's S1a 1a: one rounded rectangle on the BOARD (laminate)
@@ -48,7 +48,7 @@ Main board A; a split of board B (SENSORS.md).
   edge; component side: the bare laminate band beyond its mask edge): left / right agree within 0.5, the bottom 1.7
   apart (taken: the median of the board readings); B.Mask@Unmasked (yellow backing) and the X-ray (its board ends 10-12
   mil inside) not usable. Tab remnant on the left (y ~255-385, +10-11), filed recesses at the bottom / right: not drawn.
-- **Holes (4)**: TH1 (116.84, 240.96) / TH2 (77.30, 555.05) = the shutter coil's lead holes, plated, hole 41.9 / pad
+- **Holes (4)**: TH2 (116.84, 240.96) / TH1 (77.30, 555.05) = the shutter coil's lead holes, plated, hole 41.9 / pad
   61.0 (`MH_PTH_42_61`), closed gaps on both faces, the user's numbers 9 / 8; H1 (126.22, 84.18) plated, hole 58.9 (the
   wall) / pad 64.1 (`MH_PTH_59_64`); H2 (652.55, 566.43) unplated d 65.7 (`MH_NPTH_65.7`), copper keep-out d ~91 on all
   layers (step 6).
@@ -88,7 +88,7 @@ Main board A; a split of board B (SENSORS.md).
   ends 481.91 / 504.34, the free outer ends 463.2 / 522.7 / 522.6 and a 4th ~462.4 on a trace taper); the shared
   END_L17.9 misses the outer ends by 1.0-1.9, END_L21.1 by 1.9-2.5; rows as END_L21.1 (within 0.3); centre unchanged.
   Check PNG `work/S206_half/views/fx3b/chk_R3_BCu.png`.
-- **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "shutter coil lead").
+- **Step 3 fix (fx3b), TH2 / TH1** `value: TH` (B / C's value, on all five boards; was "shutter coil lead").
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
 - **Step 3 fix (fx3c), C11** `value: 100n` (the user's S1b answer 2a: as S304_half's C11, provisional); R1 stays
   `dnp` (2a; hidden under the flex in the user's screenshot).
@@ -109,11 +109,11 @@ Main board A; a split of board B (SENSORS.md).
 ### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
 
 - **Vias (4a)**: 49 vias (one type 7.9 / 17.4; vs206h, review rvv206h: nothing wrong; the three under the potting from F rings, matching the user's screenshot); `decisions/vias.yaml`, all through, each with its net.
-- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 4 differences (V004's spoke; V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1), n3a: team 1 -> agreed = team 1; 13 numbers on 45 objects (TH1 9, TH2 8), 6 vias unnumbered (3 under the potting).
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 4 differences (V004's spoke; V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1), n3a: team 1 -> agreed = team 1; 13 numbers on 45 objects (TH2 9, TH1 8), 6 vias unnumbered (3 under the potting).
 - **Sense check (4c)**: sc206: + A = B; all 12 numbered joins supported; X1's supply group (C11.1, X1.1, X1.4, V006) reaches nothing (question 4); land 15 open (question 3); the flash selected from reset (U4.2 on GND, odd); R1 unfitted leaves P3.8 (MCLK) at R1 only.
-- **Nets**: `decisions/nets.yaml` 36 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt206: 4 layers; an X-ray band V006 -> V034 (the flash supply) closes X1's supply.
-- Open for the user: S2 questions 1-4, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N at P3; 2b: die lands 8-11 keep B's names; 3a: U5.15 on GND (inferred, under the die); 4b: X1 (X1.1 / X1.4 / C11.1, V006) on CAM_VCC2 by an inner join V006 -> V031 / V039 (inferred; not the X-ray band to V034); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 ## Status
 
@@ -122,7 +122,7 @@ Main board A; a split of board B (SENSORS.md).
 | 1 inputs and frame | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02; fx3c: C11 100n, the user's screenshot |
-| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
+| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing | - |
 | 6 pours | - |
 | 7 silk and mask | - |

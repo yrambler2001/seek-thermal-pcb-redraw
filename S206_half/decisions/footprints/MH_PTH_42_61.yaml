@@ -1,8 +1,8 @@
 name: MH_PTH_42_61
 type: tht
-description: "plated through hole, finished hole 41.9 mil (1.06 mm); round pad d 61.0 on F.Cu and B.Cu; the shutter coil's lead holes (TH1, TH2; B's TH1 / TH2 type)"
+description: "plated through hole, finished hole 41.9 mil (1.06 mm); round pad d 61.0 on F.Cu and B.Cu; the shutter coil's lead holes (TH2, TH1; B's TH1 / TH2 type)"
 note: >-
-  Step 2, drafter r12s206h (2026-12-01). Measured on TH1 / TH2 with work/S206_half/r12s206h/ring.py (180 rays from the
+  Step 2, drafter r12s206h (2026-12-01). Measured on TH2 / TH1 with work/S206_half/r12s206h/ring.py (180 rays from the
   centre, grey, mid level of the 10 / 90 % levels in the window, robust circle fit; frame.yaml's x field applied). Pad =
   the ring's outer edge: F.Cu d 61.17 / 61.29 (rms 0.38 / 0.49; the thin sensor-side mask over it), B.Cu 60.70 / 60.74
   (rms 0.30 / 0.34) -> 61.0 (mean 60.98). Hole = the ring's INNER edge (the plated wall) on both copper faces: F.Cu
@@ -11,4 +11,4 @@ note: >-
   the same kind of hole but not the same size: measured fresh. Each ring sits in a closed copper clearance on both faces
   (F.Cu d 68.9 / 69.3 = gap 4.0, B.Cu 73.6 / 73.6 = gap 6.3): no outer-layer net (the user's numbers say inner). Mask: step 7.
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 61.0, drill: 41.9, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 61.0 (ring outer edge, F 61.23 / B 60.72 mean of TH1 / TH2), finished hole 41.9 (ring inner edge, F 42.65 / B 41.15 mean); inner-layer pads: none drawn (2 copper layers in G1; G2)"}
+  - {num: 1, shape: circle, at: [0, 0], size: 61.0, drill: 41.9, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 61.0 (ring outer edge, F 61.23 / B 60.72 mean of TH2 / TH1), finished hole 41.9 (ring inner edge, F 42.65 / B 41.15 mean); inner-layer pads: none drawn (2 copper layers in G1; G2)"}

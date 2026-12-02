@@ -32,7 +32,7 @@
 - {group: B22, members: [J1.3, V036, P3.20], note: "J1.3 -> V036 -> rising to P3.20 (bz_jp_400)"}
 - {group: B23, members: [J1.2, V037, P3.22], note: "J1.2 -> rising diagonally to V037 -> P3.22 (bz_jp_400)"}
 - {isolated: [V010, V012, V014, V016, V030, V033, V034, V044, V054, V055, V056, V057], note: "via rings in closed dark annuli, no trace (bz_fanA, bz_fanB, bl_fanC, bl_mid, bz_bot, ovl_B2); V056 / V057 in one figure-8 annulus, rings apart (cut x400.8: 554.5 / 564.4 and 586.9 / 599.1, dark between)"}
-- {isolated: [TH1.1, TH2.1], note: "shutter terminal pads in closed dark clearances (bt_2, ovl_B2)"}
+- {isolated: [TH2.1, TH1.1], note: "shutter terminal pads in closed dark clearances (bt_2, ovl_B2)"}
 - {isolated: [J1.13, J1.14], note: "the unfitted FPC's tab lands, each fully framed by dark (bz_j13, bz_j14; cuts x573)"}
 - {isolated: [R2.5], note: "R2.5 framed: dark 4.5-5 mil to V027's band on its right (cuts y362-370), dark above / below (bz_r2, bz_r2r)", doubt: "no copper at all on this face; its partner R2.4 is in B6"}
 - {isolated: [P3.1, P3.3, P3.5, P3.7, P3.9, P3.11, P3.13, P3.15, P3.17, P3.19, P3.21, P3.23], note: "P3's odd row: each land a bare island in one dark frame (x 659-712); no trace, no via, no spoke (bz_odd1; cuts x664 / x708 at y 231.8, 279.1, 405.1)", doubt: "a connector row with no visible join on its own face (pin 7 should be ground by the table); joins presumably by vias in the lands not seen on the sanded photo; the X-ray there is dominated by the plug's metal and shows no via (xz_odd, x2z_odd)"}

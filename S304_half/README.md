@@ -32,8 +32,8 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   pitch wins); bond fingers (23, along y) 0.2397 mm. **Scale x 322.37 px/mm (+0.36 %)** from the SPI flash's 8-USON land row
   at 0.8 mm (8 readings on B.Mask / B.Cu, 321.52-323.67; reviewer 322.25; the scan +0.10 %, same sense): the `canvas` field,
   dx u-coefficient 3.611; rests on the flash being a 0.8 mm 8-USON (step 3), else the scan's +0.10 %. Rotation -0.05 deg.
-- **The faces' artwork offset**: the component-side copper sits (+0.68, +0.63) from the sensor side (TH1 / TH2 rings and 6
-  via rings; drills agree within 0.2): `canvas_B`; the design = the sensor-side artwork. Checked: TH1 / TH2 B rings within
+- **The faces' artwork offset**: the component-side copper sits (+0.68, +0.63) from the sensor side (TH2 / TH1 rings and 6
+  via rings; drills agree within 0.2): `canvas_B`; the design = the sensor-side artwork. Checked: TH2 / TH1 B rings within
   0.35 of the drawn pads, F rings within 0.05.
 - **Outline 724.73 x 643.68 mil (18.408 x 16.349 mm)**, straight edges parallel to the axes, **one corner R 78.74 = 2.0 mm**
   (median of 9 clean fits 76.4-80.9). Not drawn (damage / depaneling): a 1-4 mm stretch in the middle of each side leaves
@@ -41,15 +41,15 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   sensor side (burnt round H1) and the BR corner on 4_Bottom (chipped next to H2).
 - **Holes**: H1 (TL) plated, hole 59.1, pad 64.0 (the clean B.Cu ring; F side torn), at its hole centre, no net (the d ~106
   gold ring on the parts photo = the post's eyelet flange, not design); H2 (BR) NPTH ~67 (66.9; rough wall), at its hole
-  centre, no net; TH1 / TH2 the shutter coil's terminal pins, plated 42.6 / pad 60.9, **the user's numbers 14 / 15**. The
+  centre, no net; TH2 / TH1 the shutter coil's terminal pins, plated 42.6 / pad 60.9, **the user's numbers 14 / 15**. The
   shutter's two posts sit in H1 / H2 (heat-staked heads on the parts photo).
-- Review rv12s304h (`S304_half/reviews/step12_review_rv12s304h.md`): outline, one radius, TH1 / TH2, y scale, rotation,
+- Review rv12s304h (`S304_half/reviews/step12_review_rv12s304h.md`): outline, one radius, TH2 / TH1, y scale, rotation,
   X-ray ok; fixed 2026-12-02: the x field, H1 / H2, the X-ray label, canvas_B.
 - Private build `--work r12s304h`: readback 0, DRC 1 / 0 (H1's annular ring 2.45 mil < KiCad's default 4: the original's, step 8). Report `S304_half/reviews/step12_draft_r12s304h.md`.
 
 ### Step 3 draft: parts (placement drafter p3s304h, 2026-12-02)
 
-- **28 parts** in `decisions/parts/bottom.yaml` (23, component side) and `top.yaml` (the die); H1 / H2 / TH1 / TH2 stay in
+- **28 parts** in `decisions/parts/bottom.yaml` (23, component side) and `top.yaml` (the die); H1 / H2 / TH2 / TH1 stay in
   `holes.yaml` (step 2). Every centre measured on B.Cu (F.Cu for the die) with measure.py edges / cut / circle / pads; free
   lands and inner edges where a land sits in relief pockets. Values from the user's IMG_9519 (12 labels on the 12 fitted
   0402s + "10r" on the array), names from the printed silk (read on transposed B.Mask crops = the values photo's view).
@@ -77,18 +77,18 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - **Step 3 fix (fx3b), the potting lands** (finding 3): C11 / R1 back on the shared `SMD0402_19x19_P1.0mm` at their
   centres; measure.py rect: 17.4-17.9 on B.Cu / B.Mask against 18.2-19.4 on the free 0402s, ~0.4 per side like for like
   on B.Mask (the potting film over the unsanded land edges, edge noise); `SMD0402_19x19_P1.0mm_POT` deleted.
-- **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "shutter coil terminal").
+- **Step 3 fix (fx3b), TH2 / TH1** `value: TH` (B / C's value, on all five boards; was "shutter coil terminal").
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring); check PNGs
   `work/S304_half/views/fx3b/chk_C11_R1_BCu.png`, `chk_C8_BCu.png`.
 
 ### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
 
 - **Vias (4a)**: 68 vias (one type 6.1 / 15.7; vs304h, review rvv304h: nothing wrong); `decisions/vias.yaml`, all through, each with its net.
-- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 3 differences (the die pad, C11.1, H1 on B), n3b: team 1 -> agreed = team 1 (the die pad joining U5.1 / 18 / 20, V009, V054 inferred); 32 numbers on 70 objects (TH1 14, TH2 15), every via numbered.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 3 differences (the die pad, C11.1, H1 on B), n3b: team 1 -> agreed = team 1 (the die pad joining U5.1 / 18 / 20, V009, V054 inferred); 32 numbers on 70 objects (TH2 14, TH1 15), every via numbered.
 - **Sense check (4c)**: sc304: + A = C; 19 numbered joins supported; X1.4 / C11.1 join no board copper, the rework wire joins them to X1.1 (question 5); R1 unfitted (MCLK from X1); the flash on A's SPI with U4 as an OR gate.
-- **Nets**: `decisions/nets.yaml` 42 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Nets**: `decisions/nets.yaml` 42 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt304: routes on 4 layers; the X-ray (two unbroken inner pours) favours 6 (question 8).
-- Open for the user: S2 questions 1, 3, 5, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 3a: the die pad on GND (as drawn); 5a: X1.4 / C11.1 on CAM_VCC2 by copper as designed (the hand-made wire in the notes); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 ## Status
 
@@ -97,7 +97,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 | 1. Inputs and frame | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 2. Outline and holes | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 3. Parts | drafted (p3s304h, 2026-12-02), reviewed (rv3s304h), fixed (fx3b: R1, C8, C11 names, the potting lands, TH value); stop S1b 2026-12-02 |
-| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
+| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | - |
 | 6. Zones | - |
 | 7. Silkscreen and mask | - |

@@ -3,7 +3,7 @@ type: tht
 description: "plated hole in the burnt top-left corner, hole 58.9 mil (1.50 mm) = the plated wall, pad 64.1 = the copper ring's outer edge (H1)"
 note: >-
   Step 2, drafter r12s206h (2026-12-02, after the re-review rr12b). PLATED: B.Cu shows a copper ring at the hole edge and
-  the X-ray copper at the wall. Hole = the ring's INNER edge (the plated wall, as TH1 / TH2 and S304_half's twin hole
+  the X-ray copper at the wall. Hole = the ring's INNER edge (the plated wall, as TH2 / TH1 and S304_half's twin hole
   59.1 / 64.0): B.Cu d 58.30 (rms 0.47, sector 130-350 deg, the burnt part left out), the re-review 58.6 (rms 0.46),
   B.Mask 58.7, the X-ray's clear opening 59.7-60.2 -> 58.9 (the mean of the four). Pad = the ring's OUTER edge: B.Cu d
   64.18 / 63.85 (rms 0.34 / 0.43), the re-review 64.1 -> 64.1 (the user's 2a: the pad as measured). The pad beyond it and

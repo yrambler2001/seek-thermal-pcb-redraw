@@ -5,7 +5,7 @@
 # upright there: 2 / 3 / 4 / 5 / 7 / 15 / 18 read normally, so 6 and 9 are as they look). To find each dot in the original
 # I made crops of it with the drawn vias' ids printed beside their predicted places (registration.yaml's 22 B.Numbers
 # points, a homography canvas -> photo; crops only, nothing read by script): work\S206_full\views\n2s206f\Norig_*.png.
-# 53 dots: 51 vias + TH1 / TH2 (black digits on those two). The 9 vias without a dot are exactly the 9 that sit solid in
+# 53 dots: 51 vias + TH2 / TH1 (black digits on those two). The 9 vias without a dot are exactly the 9 that sit solid in
 # the component-side pour. Every dot read clearly; the only offset is at the top-right corner (V002's dot sits ~11 mil
 # off its via, the phone lens at the board's end; no other via near).
 - {number: 1, members: [V002, V004, V005, V006, V009, V011, V014, V017, V019, V020, V028, V035, V041, V042, V045, V049, V050, V051, V052, V058], note: "20 dots '1' (crops Norig_0_270, Norig_190_180, Norig_220_380, Norig_480_200, Norig_560_20). All 20 are in the component-side pour (B.Cu group B1)", doubt: "V002's dot is ~11 mil off the via (lens, board corner); V014's '1' is clear (crop Norig_190_180)"}
@@ -17,8 +17,8 @@
 - {number: 7, members: [V015, V016], note: "crops Norig_480_200 (V015), Norig_190_180 (V016)"}
 - {number: 8, members: [V003, V026, V046], note: "crops Norig_560_20 (V003), Norig_0_270 (V026, V046)"}
 - {number: 9, members: [V007, V022, V043], note: "crops Norig_560_20 (V007), Norig_480_200 (V022), Norig_220_380 (V043); upright 9 (loop at the top)"}
-- {number: 10, members: [V031, V055, TH2.1], note: "crops Norig_480_200 (V031), Norig_220_380 (V055), Norig_th (TH2: black '10' on its hole)"}
-- {number: 11, members: [V036, V054, V056, TH1.1], note: "crops Norig_480_200 (V036), Norig_0_270 (V054), Norig_220_380 (V056), Norig_th (TH1: black '11' on its hole)"}
+- {number: 10, members: [V031, V055, TH1.1], note: "crops Norig_480_200 (V031), Norig_220_380 (V055), Norig_th (TH1: black '10' on its hole)"}
+- {number: 11, members: [V036, V054, V056, TH2.1], note: "crops Norig_480_200 (V036), Norig_0_270 (V054), Norig_220_380 (V056), Norig_th (TH2: black '11' on its hole)"}
 - {number: 12, members: [V057], note: "crop Norig_220_380; the only '12'"}
 - {number: 13, members: [V008, V037], note: "crops Norig_560_20 (V008), Norig_480_200 (V037)"}
 - {number: 14, members: [V023], note: "crop Norig_480_200; the only '14'"}

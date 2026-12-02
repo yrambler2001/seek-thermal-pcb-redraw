@@ -17,7 +17,7 @@ photos:
     note: >-
       The user's numbers photo (phone photo of the sanded component side seen from below, green numbered dots): the
       map mirrors. 22 points over canvas x 833-5876 / y 1003-4727 px (the board: x 254-6218, y 203-5480): 4 holes
-      (circle fits on both: the drilled edge of H1 / H3; the copper-clearance outer edge of TH1 / TH2, whose holes the
+      (circle fits on both: the drilled edge of H1 / H3; the copper-clearance outer edge of TH2 / TH1, whose holes the
       user's dots "11" / "10" cover), 6 via holes and 12 lands (NCC of a canvas patch holding the whole feature, warped
       into the phone photo by a dense homography). Most vias carry the user's dots, so lands fill in. The phone lens
       distorts: a homography leaves 8.3 px mean / 17.4 px max on these points (26 / 54 um); on 874 dense 2-D matches

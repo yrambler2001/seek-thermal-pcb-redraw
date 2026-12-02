@@ -31,7 +31,7 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\
   DF40C-24 reference: for step 3 / the user. Rows 790 px = 96.8 mil apart (centres).
 - **Scale 321.22 px/mm from P3's pitch** (inner 24 lands: B.Cu 321.16 +- 0.12, B.Mask 321.28 +- 0.10); the scan's
   320.56 is 0.21 % lower (0.37 % in y, the axis the pitch measures): the pitch wins. Bond fingers 18 at 0.2295 mm
-  (B's U3 0.2293). TH1 -> TH2 (the shutter pins) 8.047 mm (B: 8.0455).
+  (B's U3 0.2293). TH2 -> TH1 (the shutter pins) 8.047 mm (B: 8.0455).
 - **The canvas reads x 0.33 % larger than y**: the linear field `canvas` in frame.yaml `layers:` (centre [0, 0],
   scale [1000, 1000], dx c1 = 3.3, the rest 0), borrowed by every photo layer (the orchestrator's rule for the five
   boards, 2026-12-01). No designed pitch runs along x here (fingers, P3, its 0.5 mm wide lands and the arrays all run
@@ -49,23 +49,23 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\
   decision).
 - **Holes (all plated; with the field)**: H1 (483.52, 97.98) hole 91.1 / pad 147.0; H2 (303.82, 148.86) OVAL 68.4 x
   61.8 / pad 94.0 x 85.4, rot -64.83 (the oval as measured; a reviewer checks it); H3 (560.09, 544.91) 60.3 / 84.1 -- in
-  the pour, no ring of their own (pad = the component side's gold annulus = its mask opening), no user number. TH1
-  (117.92, 239.36) / TH2 (78.73, 553.76) hole 40.7 / pad 60.5 in closed clearances (d ~78 on B.Cu): the shutter coil's terminal pins (its leads end on the frame's posts over
+  the pour, no ring of their own (pad = the component side's gold annulus = its mask opening), no user number. TH2
+  (117.92, 239.36) / TH1 (78.73, 553.76) hole 40.7 / pad 60.5 in closed clearances (d ~78 on B.Cu): the shutter coil's terminal pins (its leads end on the frame's posts over
   them); the user's numbers 11 / 10.
 - **The faces' artwork offset** (2026-12-02, the orchestrator's rule after review rv12s206f): the component side's
   rings sit (+0.805, +0.407) mil from the sensor side's while the drills coincide: the mean B - F ring centre over 13
-  vias + TH1 / TH2 (15 pairs, sd 0.22 / 0.18; rv12s206f (+0.75, +0.46); a linear term not needed). frame.yaml
+  vias + TH2 / TH1 (15 pairs, sd 0.22 / 0.18; rv12s206f (+0.75, +0.46); a linear term not needed). frame.yaml
   `canvas_B` = canvas + that constant, borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers; the edge layers and the
   X-rays stay on `canvas`. The design stays in the F artwork frame (holes at the F ring centres). Check: B - F ring
-  centres in board units now (+0.002, -0.000); the drawn TH1 / TH2 pads sit on the rings on F.Cu, B.Cu and B.Mask
+  centres in board units now (+0.002, -0.000); the drawn TH2 / TH1 pads sit on the rings on F.Cu, B.Cu and B.Mask
   (check_canvas_B_rings.jpg). Rebuild: readback 0, DRC 0 / 0. The review's other verdicts: frame, outline, holes and
   both X-rays ok; 321.22 stays (the user: P3's 4 corner lands may be GND tabs, the inner 24 the contacts).
 - Check with the field (view.py, both faces): the outline on the board's edge at all four corners
   (check_field_corners.jpg: B.Mask@Unmasked / F.Mask@ShutterUnmasked), drills on the hole edges and pads on the rings /
   annuli (check_field_holes.jpg: B.Cu / F.Cu); measure.py circle: H1 F.Cu (483.54, 97.96) d 91.0, H3 F / B (560.23,
-  545.01) / (559.97, 544.75) d 60.2 / 60.8, TH1 / TH2 B.Cu hole d 40.9 / 40.8, ring d 60.5 / 60.4.
+  545.01) / (559.97, 544.75) d 60.2 / 60.8, TH2 / TH1 B.Cu hole d 40.9 / 40.8, ring d 60.5 / 60.4.
 - The orchestrator's decisions (2026-12-01): sides straight, one radius, H2 oval, P3's 28 lands -> step 3 and the
-  user, the scale field now, TH1 / TH2 kept. Open for the user (step 3): P3 = 28 lands, not the DF40C-24 reference.
+  user, the scale field now, TH2 / TH1 kept. Open for the user (step 3): P3 = 28 lands, not the DF40C-24 reference.
   Crops: `work\S206_full\views\r12s206f\` (q_*, ov_corners, check_field_*, reg_*).
 
 ### Step 3 draft: parts (agent p3s206f, 2026-12-02; review pending)
@@ -117,9 +117,9 @@ scripts `work\S206_full\fx3a\`.
 - **Vias (4a)**: 60 vias (S 49 drill 6.0 / ring 15.1, L 11 7.9 / 18.6; drafter vs206f, review rvv206f: nothing wrong); `decisions/vias.yaml`, all through, each with its net.
 - **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); teams agreed but for V014's 4.4-mil link to the B pour (n3a: joined) -> agreed = team 2; 18 numbers on 53 objects, the 9 unnumbered vias = the 9 solid in the B pour (the X-ray's inner ground area).
 - **Sense check (4c)**: sc206: + A = B net by net; numbering: 10 of 11 joins supported, none contradicted; MCLK used (P3.8 -> U3.12); the die's SPI on lands 8-11 via R3; P3's odd row, P3.7, R2.5 open.
-- **Nets**: `decisions/nets.yaml` 32 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Nets**: `decisions/nets.yaml` 32 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt206: 4 layers (In1 ground plane + 3 traces in channels: SHUTTER_A, FPA_EN, SHUTTER_B as the X-ray shows; In2 11 routes).
-- Open for the user: S2 questions 1, 2, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N, MCLK at P3 (were SHUTTER_B / SHUTTER_A, VIN_LDO, CAM_*); 2b: die lands 8-11 keep B's names; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 ## Status
 
@@ -128,7 +128,7 @@ scripts `work\S206_full\fx3a\`.
 | 1 inputs, frame, registrations | drafted (r12s206f), review pending |
 | 2 outline, holes | drafted (r12s206f), review pending |
 | 3 parts | drafted (p3s206f), reviewed (rv3s206f), fixed (fx3a: cap column, R3, J1, names from S304_full); stop S1b 2026-12-02 |
-| 4 netlist (G2) | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
+| 4 netlist (G2) | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing (G3) | - |
 | 6 pours (G3) | - |
 | 7 silk, mask (G4) | - |

@@ -369,12 +369,38 @@ All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sens
   5 S304_half X1.4 / C11.1 under the wire (a: draw the design, joined to X1.1), 6 TH1 / TH2 swapped on four boards to
   match B / C (a), 7 S304_full SPI pins on GND (a: as read), 8 the layer count (a: 4 on all five).
 
+### Stop S2: the user's answers (2026-12-02, `out/review_sensors/s2_choices.html`)
+
+"1: a, 2: b, 3: a, 4: b, 5: a, 6: a, 7: a, 8: a". Applied by the orchestrator (scratchpad `sensors/swap_th.py`,
+`sensors/apply_s2_names.py`, then `sensors/write_nets.py` per board; builds `--work s2`: readback 0 on all five):
+
+- **1a names at P3**: the table's names on every net that reaches P3: FLAG- / FLAG+ (were SHUTTER_B / SHUTTER_A, all
+  five), VIN (was VIN_LDO; the four boards with A), ARESET_N and MCLK on S206_full / ARESET_N on S206_half (were
+  CAM_*). Kept: S304_full_27's P3.22 = +2V8 (D's rail), S304_full's grounded SPI pins = GND (7a). B's / C's CAM_* names
+  behind the filters and resistors. No name is provisional now.
+- **2b**: the 206 dies' lands 8-11 keep B's names (CAM_FRAME / CAM_DATA0 / CAM_DATA1 / CAM_PCLK); the P3 side of R3 is
+  nSS / MISO / MOSI / SCLK.
+- **3a ground under the die (inferred)**: S304_full_27 U3.18 / U3.20 and S206_half U5.15 join GND; S304_half's die
+  pad (lands 1 / 18 / 20, V009, V054) was already GND. G3 draws the copper under the die.
+- **4b**: S206_half's X1 (X1.1 / X1.4 / C11.1, via V006) joins **CAM_VCC2** (die land 2's supply, as S304_half), not
+  the flash supply the X-ray band suggested: an inner join V006 -> V031 / V039 (CAM_VCC2's vias), drawn in G3.
+- **5a**: S304_half's X1.4 and C11.1 join CAM_VCC2 (X1.1) by copper as designed (as S206_half); the hand-made wire is
+  in the notes only.
+- **6a**: TH1 / TH2 swapped on S206_full, S206_half, S304_full, S304_half: TH1 = FLAG-'s terminal near die land 1, as
+  B, C and S304_full_27. Every mention of the board's TH1 / TH2 in its yaml files (decisions, netlist readings, names)
+  and README was swapped with it, so each note still describes the same hole; the reports keep the old names.
+- **8a**: `copper_layers: 4` on all five (one stack: F.Cu, In1 a ground plane / pour with a few joins as islands in
+  channels, In2 the routes, B.Cu).
+- In `nets.yaml` a join of two or more connected sets made by these answers is marked "INFERRED JOIN"
+  (`names_sc*.yaml` field `joins`). With 4 layers, `netcheck.py` now prints "In1.Cu / In2.Cu: file missing" for
+  every reading: expected, because the inner layers have no photo readings (the numbers stand in for them).
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
-| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); the S2 page waiting for the user |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
@@ -404,4 +430,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02, stop S2 reached): steps 1-4 done on all five sensor boards** ("G2 results"; nets.yaml and the vias' nets written, names on P3 pins provisional). The S2 page `out/review_sensors/s2_choices.html` (8 questions) waits for the user. **Next: apply the S2 answers** (renames in nets.yaml / names files and the vias' nets: re-run the scratchpad `sensors/write_nets.py` after editing the names files, or edit nets.yaml directly; TH1 / TH2 swaps in holes.yaml + nets; the inferred joins: S304_full_27 U3.18 / U3.20, S206_half U5.15 to GND, S206_half V006 to the flash supply, S304_half X1.4 / C11.1 as the answer says; board.yaml copper_layers per the layer answer), then **the G3 method page** (routing outer faithful, inner supposed after the layer trials' sketches `work/<board>/views/lt*/routes*.yaml`; a linear `canvas_B` on the via rings before B.Cu is routed (S206_half / S206_full tilt, "G2 step 4a results"); pours / planes; the sizes rules).
+**Resume here (2026-12-02): steps 1-4 done on all five sensor boards and the user's S2 answers applied** ("Stop S2: the user's answers": names at P3, TH1 / TH2 as B / C, the inferred joins, 4 copper layers). **Next: the G3 method page** (`out/review_sensors/g3_choices.html`): routing the outer layers faithfully, the inner layers supposed after the layer trials' sketches `work/<board>/views/lt*/routes*.yaml`, a linear `canvas_B` on the via rings before B.Cu is routed (S206_half / S206_full tilt, "G2 step 4a results"), the inferred joins' copper, pours / planes, the sizes rules; then G3 per the user's answers (stops S3a / S3b / S3c).

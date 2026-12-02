@@ -6,17 +6,17 @@
 # up the photo, y runs left), so each dot was matched by its neighbours: the rows and columns of dots keep their order
 # (e.g. the x 166 via column = the photo's row "5 1 1 1 1 1 1"), checked against an affine on four holes (residual
 # 1.9 mil at the holes, 10-20 mil at the dense P3 clusters: used only for the order, the registered tiles decide).
-# The digits are written upright and clear in the photo; no dot is unreadable. 49 dots: 47 vias + TH1 (5) + TH2 (8).
+# The digits are written upright and clear in the photo; no dot is unreadable. 49 dots: 47 vias + TH2 (5) + TH1 (8).
 # Doubts: none on the digits. 3 and 9 sit on one via each (V057, V067): groups of one.
 
 - {number: 1, members: [V004, V006, V007, V011, V014, V015, V018, V021, V024, V025, V026, V035, V043, V049, V052, V053, V054, V055, V059, V061, V064], note: "21 dots '1': top right V007 / V004 / V006 (o_c3), V011 / V015 along the right edge, V014 / V018 left of P3's top, V024 at P3.7, V052 / V053 / V054 at P3's bottom tabs (o_c2, o_all), V021 / V025 / V061 / V064 on the left, the x 166 column V026 / V035 / V043 / V049 / V055 / V059 (o_c4)"}
 - {number: 2, members: [V005, V033, V056], note: "V005 below C9.1 (o_c3 bottom right), V033 / V056 at R2's left column (o_c4 bottom: the two '2's)"}
 - {number: 3, members: [V057], note: "o_c4 '3' left of the '7'; the only 3 on the photo"}
 - {number: 4, members: [V010, V034], note: "V010 above the fan, right of H2 (o_c5 '4'); V034 at C2.1 (o_c4)"}
-- {number: 5, members: [TH1.1, V045, V062], note: "TH1's hole (o_all), V045 in the P3 left cluster (o_c2 '5'), V062 at the foot of the x 166 column (o_c4, first of the row '5 1 1 1 1 1 1')"}
+- {number: 5, members: [TH2.1, V045, V062], note: "TH2's hole (o_all), V045 in the P3 left cluster (o_c2 '5'), V062 at the foot of the x 166 column (o_c4, first of the row '5 1 1 1 1 1 1')"}
 - {number: 6, members: [V013, V048], note: "V013 (o_c5 '6' beside the '4'), V048 at C4.1 / R2.7 (o_c4); both upright 6s, the same glyph as the 9 turned"}
 - {number: 7, members: [V051, V058], note: "V051 (o_c4 '7' right of the '3'), V058 at C6.1 (o_c4); clear 7s with the bar, not 1s"}
-- {number: 8, members: [TH2.1, V042], note: "TH2's hole (o_c4), V042 at P3.18 (o_c2)"}
+- {number: 8, members: [TH1.1, V042], note: "TH1's hole (o_c4), V042 at P3.18 (o_c2)"}
 - {number: 9, members: [V067], note: "o_c4 '9' at the left edge (upright 9, tail down); the only 9"}
 - {number: 10, members: [V038, V040], note: "V040 right of P3 (o_c1), V038 left of P3 (o_c2)"}
 - {number: 11, members: [V032, V039], note: "V039 (o_c1), V032 (o_c2)"}

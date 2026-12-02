@@ -108,9 +108,9 @@ F.Cu).
 - **Vias (4a)**: 62 vias (one type 6.0 / 15.8; vs27, review rvv27; fixer fx4a: every via at its drill + the ring offset (+0.32, +0.81)); `decisions/vias.yaml`, all through, each with its net.
 - **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (C5.1 / V002 / V003 / C4.1 one piece, n3a) -> agreed = team 2; 11 numbers on 23 objects (TH1 4, TH2 3), 41 vias unnumbered.
 - **Sense check (4c)**: sc27: + D = C; all 11 numbers supported; mating map = the table's columns; lands 18 / 20 run on under the die (question 3); P3.22 = D's +2V8; MCLK used (R1 51R).
-- **Nets**: `decisions/nets.yaml` 38 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Nets**: `decisions/nets.yaml` 38 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt304: 4 layers (the X-ray's plane holding two strips from TH1 and V001 = In1 as drawn).
-- Open for the user: S2 questions 1, 3, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
 
 ## Status
 
@@ -119,7 +119,7 @@ F.Cu).
 | 1 inputs, frame, registrations | drafted (r12s27), reviewed (rv12s27), fixed |
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
 | 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
-| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
+| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing | - |
 | 6 pours | - |
 | 7 silk, mask | - |

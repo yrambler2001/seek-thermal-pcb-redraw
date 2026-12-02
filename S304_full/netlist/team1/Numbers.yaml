@@ -4,7 +4,7 @@
 # on each via (a small crop-only script: the via's design position -> the canvas by the four hole centres -> the photo by
 # a homography of registration.yaml's 25 B.Numbers point pairs; a magenta circle marks the via in each crop; sheets
 # work\S304_full\views\n1s304f\O_left.png, O_s1.png, O_s2.png). Every one of the 67 vias was looked at that way.
-# 49 green dots on the photo: 47 on vias, 2 on the shutter terminals TH1 / TH2. No dot sits on a land, a test pad or
+# 49 green dots on the photo: 47 on vias, 2 on the shutter terminals TH2 / TH1. No dot sits on a land, a test pad or
 # another hole. Where a dot is off-centre (V021, V025, V032, V045, V061: centre 8-12 mil from the via) it still covers its
 # via, and the neighbouring vias carry their own dots.
 # Overall doubts: none on the digits (all printed clearly, two-digit numbers read whole).
@@ -13,10 +13,10 @@
 - {number: 2, members: [V005, V033, V056], note: "'2' on V005 (top right, by U2) and on V033 / V056 (left, by R2)"}
 - {number: 3, members: [V057], note: "one dot '3' (V057, below the fan); no other 3 on the photo"}
 - {number: 4, members: [V010, V034], note: "'4' on V010 (top of the fan, by H2) and V034 (left, by C2)"}
-- {number: 5, members: [V045, V062, TH1.1], note: "'5' on V045 (right cloud), V062 (bottom of the x166 column) and on the shutter terminal TH1"}
+- {number: 5, members: [V045, V062, TH2.1], note: "'5' on V045 (right cloud), V062 (bottom of the x166 column) and on the shutter terminal TH2"}
 - {number: 6, members: [V013, V048], note: "'6' on V013 (fan) and V048 (by R2.7 / C4); the 6 is upright on the photo (closed loop at the bottom), not a 9"}
 - {number: 7, members: [V051, V058], note: "'7' on V051 (below the die) and V058 (by C6)"}
-- {number: 8, members: [V042, TH2.1], note: "'8' on V042 (right cloud) and on the shutter terminal TH2"}
+- {number: 8, members: [V042, TH1.1], note: "'8' on V042 (right cloud) and on the shutter terminal TH1"}
 - {number: 9, members: [V067], note: "one dot '9' (V067, bottom edge); upright 9 (closed loop at the top), no other 9"}
 - {number: 10, members: [V038, V040], note: "'10' on V038 (left cloud) and V040 (right cloud)"}
 - {number: 11, members: [V032, V039], note: "'11' on V032 (dot centre ~10 mil below the via, V027 / V038 carry their own dots) and V039"}

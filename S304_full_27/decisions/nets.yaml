@@ -2,11 +2,12 @@
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
 # joins. Names: the sense checker's names file netlist/names_sc27.yaml (the user's 2a: B's / C's names where the signal is the
-# same, the connector table's for the rest; names on P3 pins whose table name differs are PROVISIONAL until stop S2).
+# same, the connector table's for the rest), settled at stop S2 (the user's answers, 2026-12-02).
 # Generated from that file and work/sensors/n4/S304_full_27_nets.txt by the orchestrator's script (scratchpad
-# sensors/write_nets.py); the vias' nets in vias.yaml likewise.
-- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1], note: 'table: GND (P1 2, 7, 24, 0 shell); ref: GND; P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_full''s GND lands, alone in the reading: their land copper runs on under the die) belong here'}
-- {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], note: 'table: VIN (VIN_A); ref: +2V8; PROVISIONAL name (stop S2); R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> D''s J3.4 = +2V8 (D''s LP5907 OUT); C''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with D (it does with A: A''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
+# sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
+# sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
+- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], note: 'table: GND (P1 2, 7, 24, 0 shell); ref: GND; INFERRED JOIN (3 connected sets): S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_full (inferred); P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_full''s GND lands, alone in the reading: their land copper runs on under the die) belong here'}
+- {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], note: 'table: VIN (VIN_A); ref: +2V8; R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> D''s J3.4 = +2V8 (D''s LP5907 OUT); C''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with D (it does with A: A''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
 - {net: CAM_VCC21, pads: [C1.1, C2.1, R2.5, U3.21], note: 'ref: CAM_VCC21; die VCC land 21 via R2 line 4-5, 2u2 + 1n (C: R2 line 1-8, C3 + C15)'}
 - {net: CAM_VCC19, pads: [C4.2, C5.2, R2.6, U3.19], note: 'ref: CAM_VCC19; die VCC land 19 via R2 line 3-6, 2u2 + 1n (C: R2 line 2-7, C4 + C16)'}
 - {net: CAM_VCC2, pads: [C6.2, C7.2, R2.7, U3.2], note: 'ref: CAM_VCC2; die VCC land 2 via R2 line 2-7, 2u2 + 1n (C: R2 line 3-6, C5 + C17). R2.8 (line 1-8) is the spare'}
@@ -23,8 +24,8 @@
 - {net: DATA6, pads: [L3.7, P3.21], note: 'table: DATA6; ref: CAM_DATA6 (beyond L3); outer copper; P3.21 <-> D''s J3.3 -> L5 2-7 -> P2_2 (F5) = SGPIO6, as C'}
 - {net: DATA7, pads: [L3.8, P3.23], note: 'table: DATA7; ref: CAM_DATA7 (beyond L3); outer copper; P3.23 <-> D''s J3.1 -> L5 1-8 -> P2_6 (G9) = SGPIO7, as C'}
 - {net: MCLK, pads: [P3.8, R1.2], note: 'table: MCLK (table: Not Used); ref: - (C: CAM_MCLK / CLK0 around its one R4); USED: P3.8 <-> D''s J3.18 -> D''s R4 100R -> CLK0 (K3); here a second series R (R1 51R) before the die'}
-- {net: SHUTTER_B, pads: [P3.18, TH1.1], note: 'table: FLAG-; ref: SHUTTER_B; PROVISIONAL name (stop S2); number 4 (TH1 / V042); P3.18 <-> D''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3 = C''s SHUTTER_B (TH1, D9, R9, C11). Name: user''s S2 choice'}
-- {net: SHUTTER_A, pads: [P3.20, TH2.1], note: 'table: FLAG+; ref: SHUTTER_A; PROVISIONAL name (stop S2); number 3 (TH2 / V047); P3.20 <-> D''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3 = C''s SHUTTER_A (TH2, D8, R8, C11). Name: user''s S2 choice'}
+- {net: FLAG-, pads: [P3.18, TH1.1], note: 'table: FLAG-; ref: SHUTTER_B; S2 1a: the table''s name (was SHUTTER_B); number 4 (TH1 / V042); P3.18 <-> D''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3 = C''s SHUTTER_B (TH1, D9, R9, C11). Name: user''s S2 choice'}
+- {net: FLAG+, pads: [P3.20, TH2.1], note: 'table: FLAG+; ref: SHUTTER_A; S2 1a: the table''s name (was SHUTTER_A); number 3 (TH2 / V047); P3.20 <-> D''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3 = C''s SHUTTER_A (TH2, D8, R8, C11). Name: user''s S2 choice'}
 - {net: CAM_PCLK, pads: [U1.8, U3.16], note: 'ref: CAM_PCLK; die land 16 -> U1 line 8-1'}
 - {net: CAM_RW, pads: [U1.7, U3.15], note: 'ref: CAM_RW; die land 15 -> U1 line 7-2'}
 - {net: CAM_FRAME, pads: [U1.6, U3.14], note: 'ref: CAM_FRAME; die land 14 -> U1 line 6-3'}
@@ -38,8 +39,8 @@
 - {net: CAM_DATA6, pads: [L3.2, U3.6], note: 'ref: CAM_DATA6; die land 6 -> L3 line 2-7'}
 - {net: CAM_DATA7, pads: [L3.1, U3.5], note: 'ref: CAM_DATA7; die land 5 -> L3 line 1-8'}
 - {net: CAM_MCLK, pads: [R1.1, U3.17], note: 'ref: CAM_MCLK; die land 17 <- R1 51R (C: <- R4 100R)'}
-- {net: MOSI, pads: [P3.4], note: 'table: MOSI; PROVISIONAL name (stop S2); single pad: no copper on this board; P3.4 <-> D''s J3.22 -> P1_2 (K1, BOOT1 / SSP0_MOSI); C leaves K1 open'}
-- {net: SCLK, pads: [P3.6], note: 'table: SCLK; PROVISIONAL name (stop S2); single pad; P3.6 <-> D''s J3.20 -> P3_0 (A8, SSP0_SCK) + P1_3 (J1); C leaves A8 / J1 open'}
-- {net: nSS, pads: [P3.10], note: 'table: nSS (SCT_NSS); PROVISIONAL name (stop S2); single pad; P3.10 <-> D''s J3.16 -> P2_13 (A10) + P1_4 (J2); C leaves A10 / J2 open'}
-- {net: FPA_EN, pads: [P3.12], note: 'table: FPA_EN; PROVISIONAL name (stop S2); single pad; P3.12 <-> D''s J3.14, open on D too'}
-- {net: MISO, pads: [P3.14], note: 'table: MISO; PROVISIONAL name (stop S2); single pad; P3.14 <-> D''s J3.12 -> R2 100R -> P1_1 (K2, BOOT0 / SSP0_MISO); C leaves K2 open'}
+- {net: MOSI, pads: [P3.4], note: 'table: MOSI; single pad: no copper on this board; P3.4 <-> D''s J3.22 -> P1_2 (K1, BOOT1 / SSP0_MOSI); C leaves K1 open'}
+- {net: SCLK, pads: [P3.6], note: 'table: SCLK; single pad; P3.6 <-> D''s J3.20 -> P3_0 (A8, SSP0_SCK) + P1_3 (J1); C leaves A8 / J1 open'}
+- {net: nSS, pads: [P3.10], note: 'table: nSS (SCT_NSS); single pad; P3.10 <-> D''s J3.16 -> P2_13 (A10) + P1_4 (J2); C leaves A10 / J2 open'}
+- {net: FPA_EN, pads: [P3.12], note: 'table: FPA_EN; single pad; P3.12 <-> D''s J3.14, open on D too'}
+- {net: MISO, pads: [P3.14], note: 'table: MISO; single pad; P3.14 <-> D''s J3.12 -> R2 100R -> P1_1 (K2, BOOT0 / SSP0_MISO); C leaves K2 open'}

@@ -6,7 +6,7 @@
 #   the PNG), resampled into the design frame with registration.yaml's homography (58 via barrels) + the frame; the
 #   16-bit PNG (the machine's sharpened output, clipped at 0 / 65535) used beside it for shapes. Raw: bright = absorbing
 #   (holes ~51000-52400, the collimator corners 65535); noise sd ~60-150 counts on flat spots; edge blur sigma ~3 mil.
-# - c263db42 (the board turned over: mirrored, turned ~15 deg): registered here by me (affine on H1 / TH1 / TH2 / H2,
+# - c263db42 (the board turned over: mirrored, turned ~15 deg): registered here by me (affine on H1 / TH2 / TH1 / H2,
 #   then a homography on all 68 via barrels, residual mean 0.76 / max 2.4 X-ray px = ~0.6 / 1.9 mil). Used for the
 #   second-angle check (below). ded846a6 (turned ~20 deg) was not registered: not read.
 #
@@ -51,8 +51,8 @@
 - {nothing: n03, box: [512, 190, 575, 420], note: "right via field left of P3 (V016-V047): merged anti-pad rings plus B's dense traces; nothing inner separable. Crop n04_P3_viafield.png"}
 - {nothing: n04, box: [625, 260, 672, 355], note: "via column V022/V025/V029/V031/V036 between P3's rows: merged rings, B's land rows. Crop n04_P3_viafield.png"}
 - {nothing: n05, box: [92, 45, 164, 116], note: "H1 (plated, burnt, d 59): the hole and its torn pad; ring structure not readable"}
-- {nothing: n06, box: [84, 203, 152, 271], note: "TH1 (shutter pin, plated 42.6, pad 60.9): its F / B clearance rings (r ~31-42) fill the box; whether inner layers clear it more cannot be told"}
-- {nothing: n07, box: [45, 518, 112, 585], note: "TH2, as TH1"}
+- {nothing: n06, box: [84, 203, 152, 271], note: "TH2 (shutter pin, plated 42.6, pad 60.9): its F / B clearance rings (r ~31-42) fill the box; whether inner layers clear it more cannot be told"}
+- {nothing: n07, box: [45, 518, 112, 585], note: "TH1, as TH2"}
 - {nothing: n08, box: [612, 526, 689, 603], note: "H2 (NPTH 67): hole and its blurred rim"}
 - {nothing: n09, box: [315, 84, 346, 170], note: "the hand-made wire loop at X1 (on B, under the potting) absorbs: hides whatever lies under it"}
 - {nothing: n10, box: [0, 0, 725, 14], note: "top edge band ~14 mil: board-edge blur, depaneling damage, vignetting"}

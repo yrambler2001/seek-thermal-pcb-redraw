@@ -32,6 +32,6 @@
 - {isolated: [U5.3, U5.22, U5.23], note: "no trace leaves these lands to the left (gray profiles at x 261.8 / 263 / 265 along the land column) and their copper ends at x~278 (only a bond wire goes on)"}
 - {isolated: [V004, V007], note: "in the top-right teal pour with a full dark clearance ring each (enhanced crop FTR2e)"}
 - {isolated: [V032, V040, V044, V055, V056], note: "in the left teal pour with a full dark clearance ring each (ring.py teal all dark at r=10; overview)"}
-- {isolated: [TH1.1, TH2.1], note: "coil pins: a dark clearance annulus all round at r~34 (ring.py teal negative in all 16 directions) in the left / bottom-left pour"}
+- {isolated: [TH2.1, TH1.1], note: "coil pins: a dark clearance annulus all round at r~34 (ring.py teal negative in all 16 directions) in the left / bottom-left pour"}
 - {isolated: [V006, V011, V016, V017, V020, V022, V024, V025, V027, V028, V029, V030, V031, V036, V038, V039, V042, V043, V047, V051], note: "the right island: mask-covered bare laminate inside the round mask opening (teal values -22..-30 like laminate under mask in the fan-out area, against -5..+8 on the pours); only the via rings, no traces. V006 sits at the top of the same laminate strip, outside the top-right pour's edge."}
 - {isolated: [V053, V058, V059, V060, V061, V062, V064, V065, V066, V063], note: "the bottom island (laminate under mask, teal -32) and V063 at the bottom of the fan-out laminate area: via rings only, no traces (V054's trace is the only one, see F19)"}
