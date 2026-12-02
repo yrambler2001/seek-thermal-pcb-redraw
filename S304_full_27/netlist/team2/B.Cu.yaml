@@ -1,0 +1,57 @@
+# S304_full_27 B.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# How: visual reading of view.py crops of B.Cu (7_Bottom_No_Components_Sanded, mirrored into top view: copper bright,
+# laminate dark), 120-150 mil tiles at zoom 6-9 and every junction at 16-30 mil, zoom 12-30, with --labels; every trace
+# followed end to end. Checks with measure.py `edges` / `level` at points and along lines I chose (my line.py /
+# gb.py helpers in work\S304_full_27\views\n2s27\ only batch measure.py level at chosen points: gray >= 160 copper,
+# < 120 laminate). Rings: level at 24 points on a circle r 9.5 round each via.
+# What B.Cu is: one large pour round the board (left half with the 21-via grid, the top, the right edge round P3, the
+# band between the L3 rows); the component lands with traces; three floating copper islands that touch no pad or via
+# (not listed: x 382-460 y 266-297 under U1 plus a strip x 391-399 down to y ~369; x 405-461 y 355-390 between U1.4 /
+# U2.1 and V031 / V036; x 525-554 y 341-404 right of P3.8-P3.12).
+# Overall doubts: the four P3.MP lands are one object (one name) in the drawing; the bottom-left MP land sits on an
+# island with P3.24 and V058 that does not touch the pour on B.Cu (see group B1).
+- {group: B1, members: [V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V060, V061, V062, V054, V055, V056, V057, C6.1, C7.1, C1.2, C2.2, P3.MP, P3.2, P3.7, P3.24, V058], note: "the component-side pour (plainly the main pour, likely ground): continuous round the whole outline (level along a loop 25 mil inside the edge: copper everywhere except the corner holes). The 21 grid vias are solid in it (ring levels copper all round); V054 / V055 sit on the 8-mil band between the L3 rows (y 494-502, joined to the left pour at x < 270) and V056 / V057 in its wider right end (x 350-400, y 473-513); C6.1 and C7.1 by spokes to the west (y 172, y 209); C2.2 by a spoke east (y ~217-223) into the copper column x 500-516 that runs up to the top pour; C1.2 by a spoke east (y 255-263) into the pour x 503-561 under V014; P3.MP top-left and P3.2 through their east ends (x 520-522 bright) into the pour x 510-541 that runs up to y 270; P3.MP top-right, bottom-right and P3.7 through their east ends into the edge pour (level x 612-630 bright at y 300.4, 363.4, 505.2; every other odd P3 land dark at x 615-619). P3.24 and V058 are listed here only through P3.MP: they share an island (x 510-530, y 486-508) with the bottom-left P3.MP land (x=517: copper y 486-508; y=491: copper x 510-525.5; crops B_v058, B_s7)", doubt: "the island P3.24 + V058 + bottom-left P3.MP is bounded by laminate all round on B.Cu (T_U14 passes east of it at x ~535 with a dark gap); it joins the pour only because the four MP lands carry one name. If the MP lands are not one net, P3.24 / V058 / that MP land are their own group"}
+- {group: B2, members: [R2.1, R2.2, R2.3, R2.4, V001], note: "the R2 'arch': lands R2.1-R2.4 joined by a copper bar above them (y ~37-58) with V001 at its top (297, 50); dark slots between the lands below y ~62; the arch is cut off from the pour by a clearance all round (edges along x 290-304 y 25-65; crops B_r2full, B_v001, N_tl)"}
+- {group: B3, members: [R2.7, C6.2, C7.2, V015], note: "R2.7 down-left by a diagonal trace to C6.2 (line level all copper 287.7,145 -> 270,164); C6.2 to C7.2 by the neck x 256-260 (copper all along x 258 y 180-202); C7.2 bottom down-left to V015 (line all copper 261,218 -> 246,240.5)"}
+- {group: B4, members: [R2.6, C5.2, C4.2, V019], note: "R2.6 down at x ~308 then diagonally to C5.2's top-left (line all copper 307.4,140 -> 322,165); C5.2 east along y ~177.5 to C4.2 (line all copper 337 -> 385); C4.2's bottom-right corner down-right and down along x ~424 to V019 (line all copper 400,203 -> 419,247); V019's ring otherwise dark all round (ring levels copper only at 300-315 deg)"}
+- {group: B5, members: [R2.5, C2.1, V017, C1.1], note: "R2.5's bottom-right corner east along y ~164.5 then diagonally down-right to C2.1's top-left (line all copper 330,142 -> 440,212); C2.1's bottom joins V017's ring (copper x 437.5-440.5 all along y 226-239), V017's ring joins C1.1's top-left (copper x 440-444 y 246-252)"}
+- {group: B6, members: [C5.1, V002, V003, C4.1], note: "C5.1's bottom (x 290-298) runs into the copper round V002 and V003 (ring levels mostly copper) and on to C4.1's west side (y 194-198); a clearance separates it from C5.2 / C4.2 and from the fan below (crops B_v23, B_c5bot)"}
+- {group: B7, members: [R1.1, V014], note: "R1.1's bottom joins V014's ring by a neck at y ~228 (x 528.9-532.7); laminate on both sides of R1.1 (y 212 / 220) and round V014 (y 236 / 244: dark 516-523 and 538-545)"}
+- {group: B8, members: [R1.2, P3.8], note: "the long trace from R1.2 down x ~569.8 to y 264, diagonally down-left to x ~550, down x ~550 to y 328, then diagonally down-left to P3.8's east end (line level all copper 569.8,224 -> 518,360)"}
+- {group: B9, members: [V018, L3.1], note: "fan trace from V018 down the bundle to L3.1 (y scans at 262-460: the bundle's 12 traces keep their order; crops B_bund1, B_bund2, B_fan1-3, B_l3up)"}
+- {group: B10, members: [V012, L3.2], note: "fan trace, same bundle, to L3.2"}
+- {group: B11, members: [V004, L3.3], note: "fan trace, same bundle, to L3.3"}
+- {group: B12, members: [V011, L3.4], note: "fan trace, same bundle, to L3.4"}
+- {group: B13, members: [V005, U2.5], note: "fan trace, same bundle, bending east to U2.5"}
+- {group: B14, members: [V009, U2.6], note: "fan trace, same bundle, to U2.6"}
+- {group: B15, members: [V016, U2.7], note: "fan trace, same bundle, to U2.7"}
+- {group: B16, members: [V006, U2.8], note: "fan trace, same bundle, to U2.8"}
+- {group: B17, members: [V007, U1.5], note: "fan trace, same bundle, to U1.5"}
+- {group: B18, members: [V013, U1.6], note: "fan trace, same bundle, to U1.6"}
+- {group: B19, members: [V008, U1.7], note: "fan trace, same bundle, to U1.7"}
+- {group: B20, members: [V010, U1.8], note: "fan trace, same bundle, to U1.8 (each of V004-V013, V016, V018 has one copper direction on its ring: the trace)"}
+- {group: B21, members: [V023, U1.1], note: "V023 (470, 290) west along y ~305 to U1.1's east end (crop B_v023)"}
+- {group: B22, members: [V028, U1.2], note: "short trace U1.2 east to V028 (line all copper 428,326 -> 458,324.5)"}
+- {group: B23, members: [V031, U1.3], note: "short trace U1.3 east to V031 (line all copper)"}
+- {group: B24, members: [U1.4, P3.16], note: "T_U14, the long trace: from U1.4's bottom-left corner diagonally down-left to x ~395, down x 393-397 to y ~466, diagonally down-right to y ~514.5, east to x ~530, up x ~535 to y ~485, north-east and up x ~547-550 to y ~411, west along y ~407 and down-left to P3.16's east end (line level along the whole path: copper; edge scans x 528-544 at y 405-413); dark gaps all along both sides (the pour at x 401 / 410 / 460 is separated by laminate)"}
+- {group: B25, members: [U2.1, V036], note: "trace U2.1 east to V036 (line copper)"}
+- {group: B26, members: [U2.2, V043], note: "trace U2.2 east to V043 (line copper)"}
+- {group: B27, members: [U2.3, V050], note: "trace U2.3 diagonally down-right then east to V050 (line copper along 427,446 -> 458,465.6)"}
+- {group: B28, members: [U2.4, V059], note: "trace U2.4 diagonally down-right to V059 (line copper along 427,465.5 -> 455,498.5)"}
+- {group: B29, members: [L3.5, P3.17], note: "trace t2: L3.5 down, east along y ~522 to x ~543, up and north-east to P3.17's west end (line copper; crops B_s8, B_bG, B_bH)"}
+- {group: B30, members: [L3.6, P3.19], note: "trace t3: L3.6 down, east along y ~531, up x ~551 and north-east to P3.19"}
+- {group: B31, members: [L3.7, P3.21], note: "trace t4: L3.7 down, east along y ~540, up x ~559 to P3.21"}
+- {group: B32, members: [L3.8, P3.23], note: "trace t5: L3.8 down, east along y ~548.5, up x ~567 to P3.23"}
+- {group: B33, members: [V024, P3.1], note: "V024's ring east into P3.1's west end (line 563.2,310.4 -> 576,316: laminate then copper from the ring edge on: the ring and land touch; crop B_v2937 / B_s1)"}
+- {group: B34, members: [V029, P3.3], note: "V029's ring east into P3.3 (crop B_v2937)"}
+- {group: B35, members: [V030, P3.5], note: "V030's ring east into P3.5 (crop B_v2937)"}
+- {group: B36, members: [V035, P3.9], note: "V035's ring east into P3.9 (crop B_v2937)"}
+- {group: B37, members: [V037, P3.11], note: "V037's ring east into P3.11 (crop B_v2937)"}
+- {group: B38, members: [V041, P3.13], note: "V041's ring east into P3.13 (crop B_v4148b)"}
+- {group: B39, members: [V048, P3.15], note: "V048's ring north-east by a short trace to P3.15 (line copper 562.5,432 -> 574,425; crop B_v048b)"}
+- {group: B40, members: [V042, P3.18], note: "V042's ring down-left by a short trace to P3.18's east end (line copper 533,425 -> 518,439; crop B_s4)"}
+- {group: B41, members: [V047, P3.20], note: "V047's ring down-left to P3.20 (line copper 531,445 -> 518.5,454.5; crop B_s4)"}
+- {group: B42, members: [V049, P3.22], note: "V049's ring down-left to P3.22 (line copper 532,465 -> 518,472; crop B_s4, B_bL)"}
+- {isolated: [R2.8], note: "R2.8: laminate all round (crops B_r28low, B_r28z)"}
+- {isolated: [TH1.1, TH2.1], note: "the coil-terminal holes: bare plated ring with a dark clearance ring all round on the sanded side (level on a circle r 33 round each: laminate all round; crops B_th1b, B_th2c)"}
+- {isolated: [P3.4, P3.6, P3.10, P3.12, P3.14], note: "these even P3 lands have laminate at both ends and both sides (east ends: level x 520 / 522 dark at y 331.9, 347.7, 379.2, 394.9, 410.7; crops B_pL1, B_pL2, B_pM1, B_pent2)"}

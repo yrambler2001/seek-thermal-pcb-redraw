@@ -1,0 +1,20 @@
+# S304_full_27 Numbers -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# How: B.Numbers (the user's numbers photo IMG_9529, warped onto the sanded component side) tiled with view.py and the
+# drawn vias / holes (--labels, --overlay B.Cu) to see which object each green dot covers (crops N_all2, N_p3, N_tl);
+# every digit read on the original, unmirrored photo work\S304_full_27\inputs\src\IMG_9529.jpg (crops o_a, o_b, o_c,
+# o_d, orig_s2), matching each dot by the copper round it (the photo is the component side seen from below, so its
+# left / right are swapped against the top view). 25 dots, 11 numbers; 21 of the 62 vias carry a number.
+# The digits are clean and upright on the original: 6 and 9 are told apart by their place in the two columns of seven
+# (11 .. 5 from top to bottom in both); no dot sits on a pad other than the two holes.
+- {number: 1, members: [V002, V003, V058], note: "three dots '1': two side by side below C5 / C4 (on V002 (301, 195) and V003 (333, 196), N_tl, o_c) and one at the bottom end of the middle column 4-3-2-1 beside P3 (on V058 (522, 498), between the ends of P3.24 and the bottom P3.MP; N_p3, o_b)"}
+- {number: 2, members: [V001, V049], note: "a '2' on the top of the R2 arch (V001 (297, 50); N_tl, o_c) and a '2' in the middle column beside P3 (V049 (535, 460); N_p3, o_b)"}
+- {number: 3, members: [TH2.1, V047], note: "a '3' in the bore of the coil-terminal hole TH2 (403, 117) next to R2 (N_tl, o_c) and a '3' in the middle column (V047 (534, 440); N_p3, o_b)"}
+- {number: 4, members: [TH1.1, V042], note: "a '4' in the bore of the coil-terminal hole TH1 (88, 78) (the original's top-right corner hole; N_all2, o_d) and a '4' at the top of the middle column (V042 (536, 420); N_p3, o_b)"}
+- {number: 5, members: [V059, V048], note: "the bottom dot of each column of seven: V059 (459, 502) (west column) and V048 (561, 440) (east column) (N_p3, o_b)"}
+- {number: 6, members: [V050, V041], note: "sixth dot of each column: V050 (466, 466) and V041 (568, 412) (N_p3, o_b: '6' upright, the column's order 11, 10, 9, 8, 7, 6, 5)"}
+- {number: 7, members: [V043, V037], note: "V043 (466, 427) and V037 (567, 392) (N_p3, o_a / o_b)"}
+- {number: 8, members: [V036, V035], note: "V036 (468, 390) and V035 (564, 374) (N_p3, o_a)"}
+- {number: 9, members: [V031, V030], note: "V031 (466, 357) and V030 (563, 352) (N_p3, o_a: '9' upright in both columns)"}
+- {number: 10, members: [V028, V029], note: "V028 (466, 324) and V029 (564, 333) (N_p3, o_a)"}
+- {number: 11, members: [V023, V024], note: "the top dot of each column: V023 (470, 290) and V024 (563, 310) (N_p3, o_a)"}
+- {unnumbered: [V004, V005, V006, V007, V008, V009, V010, V011, V012, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V054, V055, V056, V057, V060, V061, V062], note: "no dot on these 41 vias: the 16 fan vias above the die (V004-V019 except none numbered), the 21-via grid in the left pour, and V054-V057 between the L3 rows (N_all2, N_tl)"}
