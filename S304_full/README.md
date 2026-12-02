@@ -91,6 +91,15 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
   `X2SON4_DQN_W10.3_S304F` (5.41) deleted. Private build `--work fx3a`: no PROBLEM lines, readback 0, DRC 0 / 0; crop
   `work\S304_full\views\fx3a\chk_U2_B_Cu.png`.
 
+### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
+
+- **Vias (4a)**: 67 vias (S 56 6.9 / 15.5, L 11 8.6 / 18.5; vs304f, review rvv304f: V067 moved 0.75; ring sizes from the sanded face); `decisions/vias.yaml`, all through, each with its net.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (V049 joined to the F pour by a solid neck, n3a) -> agreed = team 2; 15 numbers on 49 objects (TH1 5, TH2 8), 20 vias unnumbered.
+- **Sense check (4c)**: sc304: + A = C; 12 numbered joins supported; MCLK used (R1 51R); the table's SPI pins P3.4 / 6 / 10 / 14 on GND (question 7); R2.5 open.
+- **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Layer trial**: lt304: 4 layers (In1 ground pour with the shutter joins as islands; the X-ray's TH2 / V062 traces fit).
+- Open for the user: S2 questions 1, 3, 6, 7, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+
 ## Status
 
 | Step | State |
@@ -98,7 +107,7 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 | 1. Inputs and frame | drafted (r12s304f), reviewed (rv12s304f: ok); the faces' offset `canvas_B` added |
 | 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer, sides after the third reader rr12c (2026-12-02) |
 | 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; reviewed (rv3s304f: no wrong); fixed (fx3a: U2 on the shared LP5907 land; fx3b: TH value); stop S1b 2026-12-02 |
-| 4. Netlist | - |
+| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
 | 5. Routing | - |
 | 6. Zones | - |
 | 7. Silkscreen and mask | - |

@@ -337,12 +337,44 @@ hole or ring on both faces and an X-ray barrel; no blind / buried candidate; no 
   x 165; the reviewer's linear fit) and ~0.8 at S206_full's left edge: a linear `canvas_B` fitted on the via rings is
   proposed on G3's method page, before B.Cu is routed.
 
+## G2 results: step 4 on all five boards (2026-12-02, stop S2)
+
+All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sensors_common/reviews/step4b_spots_n3a.md`.
+
+- **4b readings** (`<board>/netlist/team1|2/`: F.Cu, B.Cu, Numbers.yaml; `netcheck.py` learned `Numbers.yaml` and
+  `--work`): on every board **both teams read the user's numbers identically**; copper differences 1 (S206_full,
+  S304_full, S304_full_27), 3 (S304_half), 4 (S206_half), settled by third readers n3a / n3b ->
+  `<board>/netlist/agreed/` (team 2 on S206_full / S304_full / S304_full_27, team 1 on S206_half / S304_half).
+  Comparisons `work/sensors/n4/<board>_compare.txt`; merged nets `_nets.txt` (with the numbers) / `_nets_outer.txt`.
+- **X-ray readers** (blind to the numbers; `<board>/netlist/xray/Inner.yaml`): the X-rays show inner **planes and
+  clearances** on every board, a few partial inner traces (the shutter leads toward P3 on the 304 boards, nine paths on
+  S206_full), none on S304_half; where comparable they agree with the numbers. Inputs' polarity wording fixed (copper
+  light) on S206_full / S304_full.
+- **4c sense checks** sc206 / sc304 / sc27: every board + A (S304_full_27 + D) **matches B / C net by net**; no reading
+  or numbering slip; every joining number supported. **Mating map = the table's two columns** (P3 even n <-> J3 26 - n,
+  odd n <-> 24 - n) on all five; A's / D's J3 numbering already = the table's J1 column. The dies numbered as B's / C's
+  U3. MCLK used on S206_full / S304_full / S304_full_27, not on the half boards (R1 not fitted, X1 clocks the die). The
+  206 boards use the die's SPI (lands 8-11 -> R3 -> P3.10 / 14 / 4 / 6 -> A's SSP0), P3's odd row and P3.7 open.
+  S304_full's table SPI pins on GND. P3.22 = VIN with A, +2V8 with D.
+- **Names / nets**: names files `<board>/netlist/names_sc*.yaml` -> `<board>/decisions/nets.yaml` (32-42 nets) and every
+  via's `net` (scratchpad `sensors/write_nets.py`); names on P3 pins provisional (S2 question 1). Builds `--work n4`:
+  readback 0, no PROBLEM lines (DRC unconnected = the inner joins, not drawn until G3).
+- **Layer trials** lt206 / lt304 (`step4c_layers_*.md`, sketches `work/<board>/views/lt*/`): every inner join routes on 2
+  inner layers on all five (F / In1 ground plane or pour with a few joins as islands in channels / In2 routes / B); one
+  stack fits all; S304_half's X-ray (two unbroken inner pours) favours 6. S206_half: an X-ray band V006 -> V034 closes
+  X1's supply.
+- **Stop S2 page** `out/review_sensors/s2_choices.html` (scratchpad `sensors/choices_s2.py`): 1 names at P3 (a: the
+  table's names on every P3 net), 2 the 206 dies' SPI lands 8-11 (a: CAM_nSS / MISO / MOSI / SCLK), 3 die lands under
+  the die (a: GND: S304_full_27 18 / 20, S304_half's pad, S206_half 15), 4 S206_half X1's supply (a: V006 -> V034 inner),
+  5 S304_half X1.4 / C11.1 under the wire (a: draw the design, joined to X1.1), 6 TH1 / TH2 swapped on four boards to
+  match B / C (a), 7 S304_full SPI pins on GND (a: as read), 8 the layer count (a: 4 on all five).
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
-| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | **method decided (2026-12-02: 1a, 2a, 3a with notes; "G2 method: the user's answers")**; **4a done** (vias, "G2 step 4a results"); 4b readings done (agreed on four boards, S304_half's third reader running); 4c sense checks running |
+| G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); the S2 page waiting for the user |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
@@ -357,7 +389,7 @@ ones). A stop is taken only when no agent is running.
 |---|---|---|---|
 | S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations -- **reached 2026-12-02** |
 | S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) -- **reached 2026-12-02** |
-| S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops |
+| S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops -- **reached 2026-12-02** |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay |
 | S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page |
@@ -372,4 +404,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02, G2 running): steps 1-3 done on all five; G2 method answered; step 4a done ("G2 step 4a results"). Step 4b: both readings on all five (`<board>/netlist/team1|2/`; the numbers read identically by both teams on every board), the X-ray readings (`<board>/netlist/xray/Inner.yaml`: planes and clearances, few partial inner traces), the comparisons `work/sensors/n4/<board>_compare.txt`; third reader n3a settled S206_full / S304_full / S304_full_27 / S206_half -> `<board>/netlist/agreed/` (the merged nets `work/sensors/n4/<board>_nets.txt`, without the numbers `_nets_outer.txt`); n3b on S304_half (the die pad U5.18 / U5.20, C11.1, H1 on B) running. Step 4c: sense checks sc206 (S206_full + S206_half vs B + A) and sc27 (S304_full_27 vs C + D) running (brief `S_sc_common.md`: the mating map, the composite vs B / C, the numbers check, names files `work/sensors/n4/<board>_names.yaml`); next sc304 (S304_full + S304_half vs C + A) after n3b, then the layer-count trial, nets.yaml + vias' nets from the names files, the S2 page (the P3 odd-row / SPI-pins-on-GND / MCLK findings, the name choice per P3 pin, the layer count), stop S2.
+**Resume here (2026-12-02, stop S2 reached): steps 1-4 done on all five sensor boards** ("G2 results"; nets.yaml and the vias' nets written, names on P3 pins provisional). The S2 page `out/review_sensors/s2_choices.html` (8 questions) waits for the user. **Next: apply the S2 answers** (renames in nets.yaml / names files and the vias' nets: re-run the scratchpad `sensors/write_nets.py` after editing the names files, or edit nets.yaml directly; TH1 / TH2 swaps in holes.yaml + nets; the inferred joins: S304_full_27 U3.18 / U3.20, S206_half U5.15 to GND, S206_half V006 to the flash supply, S304_half X1.4 / C11.1 as the answer says; board.yaml copper_layers per the layer answer), then **the G3 method page** (routing outer faithful, inner supposed after the layer trials' sketches `work/<board>/views/lt*/routes*.yaml`; a linear `canvas_B` on the via rings before B.Cu is routed (S206_half / S206_full tilt, "G2 step 4a results"); pours / planes; the sizes rules).

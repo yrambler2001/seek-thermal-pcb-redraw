@@ -112,6 +112,15 @@ scripts `work\S206_full\fx3a\`.
   R5 sits beside U2), R29 -> R3 (S206_half's printed 100r array), J10 -> J1 (next free: no such part on S304_full,
   S206_half or B); P3, R2, U3 kept.
 
+### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
+
+- **Vias (4a)**: 60 vias (S 49 drill 6.0 / ring 15.1, L 11 7.9 / 18.6; drafter vs206f, review rvv206f: nothing wrong); `decisions/vias.yaml`, all through, each with its net.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); teams agreed but for V014's 4.4-mil link to the B pour (n3a: joined) -> agreed = team 2; 18 numbers on 53 objects, the 9 unnumbered vias = the 9 solid in the B pour (the X-ray's inner ground area).
+- **Sense check (4c)**: sc206: + A = B net by net; numbering: 10 of 11 joins supported, none contradicted; MCLK used (P3.8 -> U3.12); the die's SPI on lands 8-11 via R3; P3's odd row, P3.7, R2.5 open.
+- **Nets**: `decisions/nets.yaml` 32 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Layer trial**: lt206: 4 layers (In1 ground plane + 3 traces in channels: SHUTTER_A, FPA_EN, SHUTTER_B as the X-ray shows; In2 11 routes).
+- Open for the user: S2 questions 1, 2, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+
 ## Status
 
 | Step | State |
@@ -119,7 +128,7 @@ scripts `work\S206_full\fx3a\`.
 | 1 inputs, frame, registrations | drafted (r12s206f), review pending |
 | 2 outline, holes | drafted (r12s206f), review pending |
 | 3 parts | drafted (p3s206f), reviewed (rv3s206f), fixed (fx3a: cap column, R3, J1, names from S304_full); stop S1b 2026-12-02 |
-| 4 netlist (G2) | - |
+| 4 netlist (G2) | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
 | 5 routing (G3) | - |
 | 6 pours (G3) | - |
 | 7 silk, mask (G4) | - |

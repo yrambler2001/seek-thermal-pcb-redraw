@@ -106,6 +106,15 @@ Main board A; a split of board B (SENSORS.md).
   screenshot there is no components"): both stay fitted; a note line on each.
 - Fix build `--work fx3c`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
 
+### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
+
+- **Vias (4a)**: 49 vias (one type 7.9 / 17.4; vs206h, review rvv206h: nothing wrong; the three under the potting from F rings, matching the user's screenshot); `decisions/vias.yaml`, all through, each with its net.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 4 differences (V004's spoke; V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1), n3a: team 1 -> agreed = team 1; 13 numbers on 45 objects (TH1 9, TH2 8), 6 vias unnumbered (3 under the potting).
+- **Sense check (4c)**: sc206: + A = B; all 12 numbered joins supported; X1's supply group (C11.1, X1.1, X1.4, V006) reaches nothing (question 4); land 15 open (question 3); the flash selected from reset (U4.2 on GND, odd); R1 unfitted leaves P3.8 (MCLK) at R1 only.
+- **Nets**: `decisions/nets.yaml` 36 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Layer trial**: lt206: 4 layers; an X-ray band V006 -> V034 (the flash supply) closes X1's supply.
+- Open for the user: S2 questions 1-4, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+
 ## Status
 
 | Step | State |
@@ -113,7 +122,7 @@ Main board A; a split of board B (SENSORS.md).
 | 1 inputs and frame | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02; fx3c: C11 100n, the user's screenshot |
-| 4 netlist | - |
+| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
 | 5 routing | - |
 | 6 pours | - |
 | 7 silk and mask | - |

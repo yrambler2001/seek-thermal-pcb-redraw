@@ -103,6 +103,15 @@ F.Cu).
 - **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "MountingHole"). Fix build
   `--work fx3b`: readback 0, no PROBLEM lines, DRC 22 / 0 (the known bond-land clearances).
 
+### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
+
+- **Vias (4a)**: 62 vias (one type 6.0 / 15.8; vs27, review rvv27; fixer fx4a: every via at its drill + the ring offset (+0.32, +0.81)); `decisions/vias.yaml`, all through, each with its net.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (C5.1 / V002 / V003 / C4.1 one piece, n3a) -> agreed = team 2; 11 numbers on 23 objects (TH1 4, TH2 3), 41 vias unnumbered.
+- **Sense check (4c)**: sc27: + D = C; all 11 numbers supported; mating map = the table's columns; lands 18 / 20 run on under the die (question 3); P3.22 = D's +2V8; MCLK used (R1 51R).
+- **Nets**: `decisions/nets.yaml` 38 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Layer trial**: lt304: 4 layers (the X-ray's plane holding two strips from TH1 and V001 = In1 as drawn).
+- Open for the user: S2 questions 1, 3, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+
 ## Status
 
 | Step | State |
@@ -110,7 +119,7 @@ F.Cu).
 | 1 inputs, frame, registrations | drafted (r12s27), reviewed (rv12s27), fixed |
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
 | 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
-| 4 netlist | - |
+| 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
 | 5 routing | - |
 | 6 pours | - |
 | 7 silk, mask | - |

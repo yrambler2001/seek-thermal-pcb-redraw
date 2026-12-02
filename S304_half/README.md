@@ -81,6 +81,15 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring); check PNGs
   `work/S304_half/views/fx3b/chk_C11_R1_BCu.png`, `chk_C8_BCu.png`.
 
+### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
+
+- **Vias (4a)**: 68 vias (one type 6.1 / 15.7; vs304h, review rvv304h: nothing wrong); `decisions/vias.yaml`, all through, each with its net.
+- **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 3 differences (the die pad, C11.1, H1 on B), n3b: team 1 -> agreed = team 1 (the die pad joining U5.1 / 18 / 20, V009, V054 inferred); 32 numbers on 70 objects (TH1 14, TH2 15), every via numbered.
+- **Sense check (4c)**: sc304: + A = C; 19 numbered joins supported; X1.4 / C11.1 join no board copper, the rework wire joins them to X1.1 (question 5); R1 unfitted (MCLK from X1); the flash on A's SPI with U4 as an OR gate.
+- **Nets**: `decisions/nets.yaml` 42 nets from `netlist/names_*.yaml` (names on P3 pins provisional).
+- **Layer trial**: lt304: routes on 4 layers; the X-ray (two unbroken inner pours) favours 6 (question 8).
+- Open for the user: S2 questions 1, 3, 5, 6, 8 (`out/review_sensors/s2_choices.html`; SENSORS.md "G2 results").
+
 ## Status
 
 | Step | State |
@@ -88,7 +97,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 | 1. Inputs and frame | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 2. Outline and holes | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 3. Parts | drafted (p3s304h, 2026-12-02), reviewed (rv3s304h), fixed (fx3b: R1, C8, C11 names, the potting lands, TH value); stop S1b 2026-12-02 |
-| 4. Netlist | - |
+| 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02 |
 | 5. Routing | - |
 | 6. Zones | - |
 | 7. Silkscreen and mask | - |
