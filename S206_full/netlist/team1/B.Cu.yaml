@@ -1,0 +1,38 @@
+# S206_full B.Cu (component side, sanded: copper bright / cream, laminate dark green; mirrored into top view) --
+# netlist reader n1s206f, team 1, step 4b, 2026-12-02.
+# How: by eye on view.py crops of B.Cu (--work v4; overview ovl_B2, tiles 60-110 mil at zoom 7-11, necks and
+# spokes at zoom 13-22), plus measure.py cut profiles across trace bundles (R3 -> J1 at x 420-485, the fan-out at
+# x 222-305, J1 -> P3 at x 532-568, the U2 corner) to check continuity and order. Crops in
+# work\S206_full\views\n1s206f\ (b*, bz*, bl*, bt*); working notes notes.txt there.
+# Overall doubts: (1) P3's odd row (P3.1 ... P3.23) shows no copper join at all on this face (see the isolated
+#   entry); they must connect by something not visible here (filled vias in the lands?). (2) R2.5 likewise.
+# Scratches (thin straight lines at random angles) ignored throughout.
+
+- {group: B1, members: [V001, V002, V004, V005, V006, V009, V011, V013, V017, V019, V020, V028, V032, V035, V038, V039, V041, V042, V045, V047, V049, V050, V051, V052, V053, V058, V059, V060, H1.1, H2.1, H3.1, C1.2, C2.2, C5.2, C4.2, C7.2, C6.2, C9.2, C3.1, U2.2, U2.5, R5.1, J1.1, J1.12, P3.2, P3.24, P3.MP], note: "the big pour covering most of the face (ovl_B2): plainly the ground pour. Solid in it, no ring: V001 V013 V032 V038 V039 V047 V053 V059 V060, H1 H2 H3 (ovl_B2, bl_mid, bz_fanA). Thermal spokes: V006 V009 V017 V019 V050 V051 V052 V058 (bt_2, bz_v46, ovl_B2). Cap column right side: C1.2 ... C6.2 on the pour with V020 V028 V035 V041 V045 V049 (bt_capA, bt_capB, bz_c1R); the thin bright sliver at x~134 (y 292-500) between the cap columns is pour, joined at both ends, touching no land. U2 corner: U2.5 necks left (y 93-100) into the pour round H1 (bz_u2f); U2.2 + U2.5 + V004 + C9.2 joined (bz_u2b); V002 joins C9.2 on its left and the right-hand pour at y 33-41 (bz_u2g); V005 joins that pour at y 53-62 and C3.1 below it (bz_u2g, cut x645). R5.1 4 thermal spokes (bz_r5). J1.1 necks down at x~508 and left into the pour (bz_j1_1); J1.12 right end on the pour (bz_j12); V042 between J1.1 and P3.24 (bz_jp_400, bz_j1_1); P3.2 -> V011, whose ring opens up-left into the pour (bz_jp_235). The 4 P3.MP tabs reach the pour beyond their outer ends (cuts x591 / x686 at y~205 and ~430: one plateau running into the pour).", doubt: "the right-hand pour (x 655-700, y 25-200) is joined to the rest through V002 / C9.2 / V004 / U2.2 / U2.5 (read at zoom 16) and probably also along the right edge; C3.1 also carries a dead-end pour finger down to (625, 142) (bz_u2e)"}
+- {group: B2, members: [U2.1, V003, C9.1], note: "C9.1 -> V003 ring -> U2.1, one bright column, dark all round (bz_u2f; cut x582: 29.3-55.4 and 60.7-84.1, the gap = V003's drill)"}
+- {group: B3, members: [U2.4, V008, C3.2], note: "U2.4 runs down (x 578-593), along y~155 (x 586-642) and up into V008's ring; C3.2's frame opens at its bottom into V008 (cut x645: 0.4 mil, noise) (bz_u2c, bz_u2d, bz_u2e)"}
+- {group: B4, members: [U2.3, V007], note: "U2.3 necks down into V007; dark all round otherwise (bz_u2c, bz_u2e)"}
+- {group: B5, members: [R5.2, V043], note: "R5.2 framed by dark, necks down into V043 (bz_r5)"}
+- {group: B6, members: [R2.1, R2.2, R2.3, R2.4, V026, V046], note: "R2's left column joined by one bright strip x 25-40; R2.4 necks up to V026 (V026 otherwise in a dark ring, bz_v26), R2.1 necks down to V046 (bz_r2, bz_v46)"}
+- {group: B7, members: [C1.1, C2.1, V027, R2.6], note: "C1.1 framed, necks down to C2.1; C2.1's left band to V027 (y 335-347), V027's band down x 84-94 to R2.6's right end (bz_c1L, bz_c2v27, bz_r2r)"}
+- {group: B8, members: [C5.1, C4.1, V040, R2.7], note: "C5.1 necks down to C4.1; C4.1 left to V040 (cut y413-417: 17-18 mil bright), V040 left to R2.7 (cut y405-411) (bt_capB, bz_r2r)"}
+- {group: B9, members: [C7.1, C6.1, V048, R2.8], note: "C7.1 necks down to C6.1; R2.8's right end runs diagonally down past V040 (not joined to it, dark at y 414-420) to V048, then right into C6.1 (bz_v40low, bz_c6v48)"}
+- {group: B10, members: [V025, R3.1], note: "fan-out trace from V025 up / right to R3.1 (bz_fanB; cuts x240-305 ordered: y 330 -> 321 -> 312)"}
+- {group: B11, members: [V024, R3.2], note: "trace from V024 up / right to R3.2 (bz_fanB; cuts x222-305: y 321 -> 314 -> 303 -> 290)"}
+- {group: B12, members: [V018, R3.3], note: "trace from V018 right to R3.3 (bz_fanB; cuts x262-305: y 297 -> 285 -> 270)"}
+- {group: B13, members: [V021, R3.4], note: "trace from V021 up / right to R3.4 (bz_fanA / B; cuts x222-305: y 300.6 -> 292.5 -> 282.6 -> 274.6 -> 261.5 -> 248)"}
+- {group: B14, members: [R3.5, J1.11, P3.4], note: "R3.5 -> J1.11 (cuts x420-485, the four R3 traces keep their order: y 248 -> 230), J1.11's right end -> diagonal down to P3.4 (bz_jp_235)"}
+- {group: B15, members: [R3.6, J1.10, P3.6], note: "R3.6 -> J1.10 (cuts y 270 -> 249.5), J1.10 -> P3.6 (bz_jp_235)"}
+- {group: B16, members: [R3.7, J1.8, P3.10], note: "R3.7 -> J1.8 (cuts y 290 -> 289), J1.8 -> P3.10 (bz_jp_290)"}
+- {group: B17, members: [R3.8, J1.6, V023, P3.14], note: "R3.8 -> J1.6 (cuts y 312 -> 328), J1.6 -> up to V023 -> P3.14 (bz_jp_345)"}
+- {group: B18, members: [J1.9, V015, P3.8], note: "J1.9 -> V015 -> P3.8 (bz_jp_290); no trace left of J1.9"}
+- {group: B19, members: [J1.7, V022, P3.12], note: "J1.7 -> V022 -> P3.12 (bz_jp_290)"}
+- {group: B20, members: [J1.5, V029, P3.16], note: "J1.5 -> V029 -> P3.16 (bz_jp_345)"}
+- {group: B21, members: [J1.4, V031, P3.18], note: "J1.4 -> rising to V031 -> P3.18 (bz_jp_345)"}
+- {group: B22, members: [J1.3, V036, P3.20], note: "J1.3 -> V036 -> rising to P3.20 (bz_jp_400)"}
+- {group: B23, members: [J1.2, V037, P3.22], note: "J1.2 -> rising diagonally to V037 -> P3.22 (bz_jp_400)"}
+- {isolated: [V010, V012, V014, V016, V030, V033, V034, V044, V054, V055, V056, V057], note: "via rings in closed dark annuli, no trace (bz_fanA, bz_fanB, bl_fanC, bl_mid, bz_bot, ovl_B2); V056 / V057 in one figure-8 annulus, rings apart (cut x400.8: 554.5 / 564.4 and 586.9 / 599.1, dark between)"}
+- {isolated: [TH1.1, TH2.1], note: "shutter terminal pads in closed dark clearances (bt_2, ovl_B2)"}
+- {isolated: [J1.13, J1.14], note: "the unfitted FPC's tab lands, each fully framed by dark (bz_j13, bz_j14; cuts x573)"}
+- {isolated: [R2.5], note: "R2.5 framed: dark 4.5-5 mil to V027's band on its right (cuts y362-370), dark above / below (bz_r2, bz_r2r)", doubt: "no copper at all on this face; its partner R2.4 is in B6"}
+- {isolated: [P3.1, P3.3, P3.5, P3.7, P3.9, P3.11, P3.13, P3.15, P3.17, P3.19, P3.21, P3.23], note: "P3's odd row: each land a bare island in one dark frame (x 659-712); no trace, no via, no spoke (bz_odd1; cuts x664 / x708 at y 231.8, 279.1, 405.1)", doubt: "a connector row with no visible join on its own face (pin 7 should be ground by the table); joins presumably by vias in the lands not seen on the sanded photo; the X-ray there is dominated by the plug's metal and shows no via (xz_odd, x2z_odd)"}

@@ -1,0 +1,27 @@
+# S206_full F.Cu (sensor side, photographed with its mask on) -- netlist reader n1s206f, team 1, step 4b, 2026-12-02.
+# How: by eye on view.py crops of F.Cu (--work v4; overview, ~100-150 mil tiles at zoom 5-9, fine places at zoom
+# 12-20), every via / land / hole checked for spokes vs clearance ring, every fan-out trace followed from the bond
+# land to its via, plus measure.py cut profiles across the fan-out (x 220-276) to order the traces. Crops in
+# work\S206_full\views\n1s206f\ (f*, fz*, fb*, fl*); working notes notes.txt there.
+# Colours: olive = copper under mask, dark teal = laminate under mask, cream = copper without mask (the window
+# around / under the die and the right / bottom part of the board), dark brown speckled = die-attach glue window.
+# Overall doubts: none decisive. The die hides nothing listed here (no via or land lies under it); copper under the
+# glue window shows through (the U3.4 / U3.7 traces cross it visibly), so the traceless bond lands are read as bare.
+# The X-ray was not needed for any F join.
+
+- {group: F1, members: [V001, V002, V004, V005, V006, V009, V011, V017, V019, V020, V028, V032, V035, V038, V039, V041, V042, V045, V047, V049, V050, V051, V052, V053, V058, V059, V060, H1.1, H2.1, H3.1, U3.1], note: "the one big pour of the sensor side: olive (masked) and cream (unmasked) copper are one sheet -- the boundaries are only the mask edge, no laminate gap (fb_545_220, fb_560_120, fb_600_455, fb_425_470, f_cream1). Thermal spokes: V002 (spoke right), V004 (up / down), V005 (down / right), V006, V009, V011, V017, V019, V042, V050, V051, V052, V058 (fz_tr, fz_v002, fz_lA, fz_lB, fz_rB, fz_bl, fz_bm, fb_545_220); the cap-column vias V020 V028 V035 V041 V045 V049 each with two horizontal spokes (f_col175); V001 V032 V039 V047 V053 V059 V060 sit bare in the cream copper with no ring of their own (f_v001z, f_v039z, fz_v047); V038 solid in the olive pour (fz_land1). H1 H2 H3 in the cream copper, no clearance (f_cream1, ovl_F). U3.1: its land runs left and turns down into the cream copper below the die, which meets the olive pour at V038 without a gap (fz_u31). Plainly the ground pour."}
+- {group: F2, members: [V010, U3.16], note: "trace from V010 (236.7,192.3) down / right into land 16 (fz_240_215, flz_fanA)"}
+- {group: F3, members: [V013, U3.15], note: "V013's pad has a trace to the right at y~248 into land 15; dark gap 7.3 mil (cut x255 --dark) separates it from the V010 trace above (fz_240_255, fz_v013top)"}
+- {group: F4, members: [V012, U3.14], note: "trace from V012 right / down to land 14 (fz_240_255; cut x268 y263)"}
+- {group: F5, members: [V014, U3.13], note: "trace from V014 right to land 13 (fz_240_255; cuts x244-272 y~272)"}
+- {group: F6, members: [V016, U3.12], note: "trace from V016 straight right at y~281 to land 12 (fz_240_295; cuts x232-276 y281.5)"}
+- {group: F7, members: [V018, U3.11], note: "V018's pad continues right into land 11 (y~290) (fz_240_295, fz_v018r)"}
+- {group: F8, members: [V021, U3.10], note: "trace from V021 right / up to land 10 (y~299) (fz_240_295, fz_v018r; cut x276 y299.3)"}
+- {group: F9, members: [V025, U3.9], note: "trace from V025 right / up to land 9 (fz_240_335; cuts x232-276, ordered)"}
+- {group: F10, members: [V024, U3.8], note: "trace from V024 right / up to land 8 (fz_240_335; cuts x220-276, ordered)"}
+- {group: F11, members: [V030, U3.7], note: "trace from V030 right and up, crossing the glue window visibly, into land 7 (fz_240_375, fz_l356)"}
+- {group: F12, members: [V033, U3.4], note: "trace from V033 right, through the glue window at y~353.5, into land 4 (fz_240_375, fz_l356)"}
+- {group: F13, members: [V034, U3.2], note: "V034's pad runs right at y~374 into land 2 (fz_240_375, fz_land1)"}
+- {isolated: [V003, V007, V008, V015, V022, V023, V026, V027, V029, V031, V036, V037, V040, V043, V044, V046, V048, V054, V055, V056, V057], note: "each via pad sits in a closed clearance ring in the pour, no spoke, no trace (fz_tr, fz_v003, fz_rA, fz_rB, fz_lA, fz_lB, fz_bl, fz_bm, ovl_F). V056 / V057 share one figure-8 clearance but their pads are 17.6 mil apart (cut x400.8 --dark: dark 566.8-584.4)."}
+- {isolated: [TH1.1, TH2.1], note: "the shutter terminal pads sit in closed clearance rings, no spoke (fz_th1, fz_bl)"}
+- {isolated: [U3.3, U3.5, U3.6, U3.17, U3.18], note: "bond lands with no copper beyond the land: at the glue window's edge (x~270) nothing crosses next to them, while the neighbouring traces of lands 4 and 7 show through the glue (fz_l356, flz_fanA, fz_240_215)", doubt: "lands 17 / 18 lie in the dark glue window at (270-282, 218-240); nothing seen there, read as bare"}
