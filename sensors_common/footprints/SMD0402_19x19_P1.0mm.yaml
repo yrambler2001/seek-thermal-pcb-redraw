@@ -16,6 +16,11 @@ note: >-
   (gaps 19.6 / 19.0 / 19.5 vs the type's 20.37, i.e. 0.4-0.7 per side); pad 2's outer end is the relief slot (~23 long
   copper with the pour), drawn as the type. S206_full's left caps differ (gap 16.3): SMD0402_P34.6. No polarity; axis
   along x, pad 1 at -x. Mask / paste / 3D model: later steps.
+  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 1): S206_full's six left-column caps are on this type now (x
+  135.47-135.88): their gap reads 19.8-21.7 between pad 1's right side and pad 2's inner side (B.Cu cuts /
+  edgelines, work/S206_full/fx3a/caps_*.py; pad 2's inner side at 145.0-146.3 on the rows off its neck), not 16.3
+  (fp3a's pad-2 side at 141.2-141.9 was the copper beside the land, the reviewer's "pour"); SMD0402_P34.6 deleted
+  (no board uses it).
 pads:
   - {num: 1, shape: rect, at: ["-0.5mm", 0], size: [19, 19]}
   - {num: 2, shape: rect, at: ["0.5mm", 0], size: [19, 19]}

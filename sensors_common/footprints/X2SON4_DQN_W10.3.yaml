@@ -1,6 +1,6 @@
 name: X2SON4_DQN_W10.3
 type: smd
-description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_full and S304_full): 4 lands 10.3 x 17.15 mil, columns 26.75 mil apart (centres +-13.375), rows +-19.075, 45-deg chamfer 5.5 at the corner facing the 21.9 mil diamond (5); A's convention: component view 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
+description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_full and S304_full): 4 lands 10.3 x 17.15 mil, columns 26.75 mil apart (centres +-13.375), rows +-19.075, 45-deg chamfer (legs 5.4, drawn as custom polygons) at the corner facing the 21.9 mil diamond (5); A's convention: component view 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type for the two FULL boards: their LP5907 lands are
   narrower and set further apart than every A-D candidate (A X2SON4_DQN_EP 12.5 wide at +-12.8; B 11.8 at +-12.795;
@@ -24,9 +24,24 @@ note: >-
   inner ends +-10.5, outer ends +-27.65 (the free corners of both boards) -> length 17.15, row centres +-19.075;
   chamfer 5.5; diamond 21.9 (mean of both boards), square at 45 deg, centred. Corners otherwise square (etch rounding
   r ~2). DOUBTFUL: the outer ends (only the outer corners show them).
+  step 3 fix (fx3a, 2026-12-02): the four corner lands drawn as custom polygons (KiCad's chamfered rectangle
+  allows at most half the 10.3 width, 5.15: draw.py printed 4 PROBLEM lines on both boards), chamfer legs 5.4 (was
+  5.5). Measured with measure.py edgeline on B.Cu (work/S206_full/fx3a/chamf.py: the chamfer line's middle 2.4-4
+  mil at 0.25-mil steps, the land's inner side on 6-8 mil of straight edge, its inner end between the outer corner and
+  the chamfer; three sampling windows each): S206_full U1 at (594.44, 95.86): chamfer lines x+y 666.02 (top-left),
+  x-y 522.89 (top-right), x-y 474.35 (bottom-left), x+y 714.65 (bottom-right); legs from the measured corners 5.81 /
+  5.92 / 5.89 / 6.05, from the drawn corners (+-8.225, +-10.5 about the part centre) 5.55 / 5.58 / 5.50 / 5.63.
+  S304_full U2 at (599.10, 93.56): x+y 668.80 (top-left), x-y 482.31 (bottom-left), x+y 716.44 (bottom-right; the
+  top-right land merges into the pour); from the measured corners 5.48 / 6.38 / 5.48, from the drawn corners 5.14 /
+  4.50 / 5.05 (the bottom-left land is the drafter's irregular one, its side tilted and both ends long: not used).
+  The measured lands' inner ends sit 0.2-0.5 nearer the centre than the type's +-10.5 on both boards, so the legs
+  are fitted against the drawn corners: S206_full 5.57, S304_full 5.10 -> 5.4 for both (the drawn chamfer lines lie
+  0.07-0.16 (S206_full) / 0.18-0.25 (S304_full) mil from the photo's, perpendicular). S304_full's board-own copy
+  X2SON4_DQN_W10.3_S304F (the same polygons with 5.41) folded back into this type and deleted. Anchor d 6 inside
+  each polygon (as C's X2SON4_1x1_P0.65).
 pads:
-  - {num: 1, shape: chamfrect, at: [-13.375, 19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [tr], note: "OUT"}
-  - {num: 2, shape: chamfrect, at: [13.375, 19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [tl], note: "GND"}
-  - {num: 3, shape: chamfrect, at: [13.375, -19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [bl], note: "EN"}
-  - {num: 4, shape: chamfrect, at: [-13.375, -19.075], size: [10.3, 17.15], chamfer: 5.5, corners: [br], note: "IN"}
+  - {num: 1, shape: custom, at: [-13.375, 19.075], size: 6, pts: [[-5.15, -8.575], [-0.25, -8.575], [5.15, -3.175], [5.15, 8.575], [-5.15, 8.575]], note: "OUT; 10.3 x 17.15, chamfer legs 5.4 at its top-right corner (towards the diamond)"}
+  - {num: 2, shape: custom, at: [13.375, 19.075], size: 6, pts: [[-5.15, -3.175], [0.25, -8.575], [5.15, -8.575], [5.15, 8.575], [-5.15, 8.575]], note: "GND; chamfer legs 5.4 at its top-left corner"}
+  - {num: 3, shape: custom, at: [13.375, -19.075], size: 6, pts: [[-5.15, -8.575], [5.15, -8.575], [5.15, 8.575], [0.25, 8.575], [-5.15, 3.175]], note: "EN; chamfer legs 5.4 at its bottom-left corner"}
+  - {num: 4, shape: custom, at: [-13.375, -19.075], size: 6, pts: [[-5.15, -8.575], [5.15, -8.575], [5.15, 3.175], [-0.25, 8.575], [-5.15, 8.575]], note: "IN; chamfer legs 5.4 at its bottom-right corner"}
   - {num: 5, shape: rect, at: [0, 0], size: [21.9, 21.9], rot: 45, note: "thermal pad (diamond): side 21.9 (S206_full 21.55, S304_full ~22.1)"}

@@ -1,6 +1,6 @@
 name: FPC12_P0.5_TABS
 type: smd
-description: "unpopulated 12-contact 0.5 mm FPC / connector land pattern with two tab lands (S206_full component side): 12 lands 41.4 x 10.7 mil, 2 tabs 37.85 x 19.4 mil; origin = the centre of all lands"
+description: "unpopulated 12-contact 0.5 mm FPC / connector land pattern with two tab lands (S206_full component side): 12 lands 38.4 x 10.7 mil, 2 tabs 37.85 x 19.4 mil; origin = the centre of all lands"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (no A-D candidate: B / C's J2 FPC_59453 is 5 contacts).
   S206_full only: left of P3, a column of 12 solder-tinned lands (silver on B.Mask@Parts, nothing fitted: an
@@ -19,18 +19,26 @@ note: >-
   +31.25. Side bottom, rot 0 (component view = this, y mirrored: numbering 1..12 runs from the board's BOTTOM land
   (y 426.6) to the top; a convention only -- the drafter may turn it by the connector's pin 1 / the netlist). Tabs
   13 / 14 (their own numbers: their nets are not known yet). Solder lands (tinned on the photo): paste as default.
+  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 3): the 12 contacts 38.4 long at local x -31.0 (were 41.4 at
+  -29.5): outer ends unchanged (-50.2 = 492.05 on S206_full), inner ends 530.45 on the board (were 533.45). Every
+  contact's inner end carries a trace or a via neck: 533.0-533.7 was the via holes / tapers. Measured on B.Cu
+  (work/S206_full/fx3a/j10cut.py: measure.py cut at 0 deg on rows +-2.5 / +-3.5 from each contact's centre line):
+  the 7 trace-ended contacts (pins 1, 2, 4, 6, 8, 10, 11) end at 529.7-531.4 on the +-2.5 rows (median 530.46) and
+  528.9-530.8 on the +-3.5 rows (median 529.65, ~0.4 short in the corner rounding, r ~3.5) -> 530.45; the long
+  edges leave their straight line from x ~527-529 (edgeline, j10prof.py); pins 3 / 5 / 7 / 9 run into their via
+  pads (535+), pin 12 into the pour. Tabs unchanged. Paste kept (the photo shows solder; the orchestrator).
 pads:
-  - {num: 1, shape: rect, at: [-29.5, "-2.75mm"], size: [41.4, 10.7]}
-  - {num: 2, shape: rect, at: [-29.5, "-2.25mm"], size: [41.4, 10.7]}
-  - {num: 3, shape: rect, at: [-29.5, "-1.75mm"], size: [41.4, 10.7]}
-  - {num: 4, shape: rect, at: [-29.5, "-1.25mm"], size: [41.4, 10.7]}
-  - {num: 5, shape: rect, at: [-29.5, "-0.75mm"], size: [41.4, 10.7]}
-  - {num: 6, shape: rect, at: [-29.5, "-0.25mm"], size: [41.4, 10.7]}
-  - {num: 7, shape: rect, at: [-29.5, "0.25mm"], size: [41.4, 10.7]}
-  - {num: 8, shape: rect, at: [-29.5, "0.75mm"], size: [41.4, 10.7]}
-  - {num: 9, shape: rect, at: [-29.5, "1.25mm"], size: [41.4, 10.7]}
-  - {num: 10, shape: rect, at: [-29.5, "1.75mm"], size: [41.4, 10.7]}
-  - {num: 11, shape: rect, at: [-29.5, "2.25mm"], size: [41.4, 10.7]}
-  - {num: 12, shape: rect, at: [-29.5, "2.75mm"], size: [41.4, 10.7]}
+  - {num: 1, shape: rect, at: [-31.0, "-2.75mm"], size: [38.4, 10.7]}
+  - {num: 2, shape: rect, at: [-31.0, "-2.25mm"], size: [38.4, 10.7]}
+  - {num: 3, shape: rect, at: [-31.0, "-1.75mm"], size: [38.4, 10.7]}
+  - {num: 4, shape: rect, at: [-31.0, "-1.25mm"], size: [38.4, 10.7]}
+  - {num: 5, shape: rect, at: [-31.0, "-0.75mm"], size: [38.4, 10.7]}
+  - {num: 6, shape: rect, at: [-31.0, "-0.25mm"], size: [38.4, 10.7]}
+  - {num: 7, shape: rect, at: [-31.0, "0.25mm"], size: [38.4, 10.7]}
+  - {num: 8, shape: rect, at: [-31.0, "0.75mm"], size: [38.4, 10.7]}
+  - {num: 9, shape: rect, at: [-31.0, "1.25mm"], size: [38.4, 10.7]}
+  - {num: 10, shape: rect, at: [-31.0, "1.75mm"], size: [38.4, 10.7]}
+  - {num: 11, shape: rect, at: [-31.0, "2.25mm"], size: [38.4, 10.7]}
+  - {num: 12, shape: rect, at: [-31.0, "2.75mm"], size: [38.4, 10.7]}
   - {num: 13, shape: rect, at: [31.25, -139.6], size: [37.85, 19.4], note: "tab land beside pin 1's end (side bottom, rot 0: the board's bottom tab, y 458.1)"}
   - {num: 14, shape: rect, at: [31.25, 139.6], size: [37.85, 19.4], note: "tab land beside pin 12's end (side bottom, rot 0: the board's top tab, y 178.9)"}

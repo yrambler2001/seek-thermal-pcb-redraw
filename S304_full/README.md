@@ -84,6 +84,13 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 - **Checked, not placed**: fp3b's candidate (163.8, 116.7) = silk of the UL logo over plain pour. fp3b's uncertain land
   '(654, 169)' = TP6 at (657.31, 170.92) (free-arc circle fit, d 18.3).
 
+### Step 3 fix (fixer fx3a, 2026-12-02)
+
+- **U2** back on the shared `X2SON4_DQN_W10.3`, which now draws its corner lands as custom polygons with 5.4 chamfer
+  legs (measured here 5.14 / 5.05 from the drawn corners, S206_full 5.50-5.63); the board-own
+  `X2SON4_DQN_W10.3_S304F` (5.41) deleted. Private build `--work fx3a`: no PROBLEM lines, readback 0, DRC 0 / 0; crop
+  `work\S304_full\views\fx3a\chk_U2_B_Cu.png`.
+
 ## Status
 
 | Step | State |

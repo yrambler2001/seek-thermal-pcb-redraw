@@ -92,6 +92,26 @@ Private build `--work p3s206f`: readback 0, DRC 0 / 0; 4 PROBLEM lines from the 
 - Doubtful: R2's lands read 18.5-18.9 long on B.Cu (18.0-18.5 on B.Mask) vs the shared type's 17.9 (edges within
   0.15-0.51): shared type kept; C14 half under the shutter frame's leg (its lands are clear on B.Cu).
 
+### Step 3 fixes (fixer fx3a, 2026-12-02; review rv3s206f)
+
+Private build `--work fx3a`: no PROBLEM lines, readback 0, DRC 0 / 0. Check crops `work\S206_full\views\fx3a\chk_*.png`;
+scripts `work\S206_full\fx3a\`.
+- **U2 (the LDO; the shared `X2SON4_DQN_W10.3`)**: the four corner lands are custom polygons with 5.4 chamfer legs (was
+  a 5.5 chamfered rectangle: KiCad allows 5.15, 4 PROBLEM lines). Measured on B.Cu (edgeline): legs 5.55 / 5.58 / 5.50
+  / 5.63 from the drawn corners here, 5.14 / 5.05 on S304_full -> one value 5.4; S304_full's board-own copy deleted.
+- **The left cap column** on `SMD0402_19x19_P1.0mm` (finding 1): x re-measured from every free land side (B.Cu cuts and
+  edgelines): C1 135.65, C2 135.47, C5 135.88, C4 135.74, C7 135.85, C6 135.64 (were 133.02-133.65 on
+  `SMD0402_P34.6`, now deleted); y kept.
+- **R3 (100r array)** on `RARRAY4_0804_END_L17.9` (finding 2) at (384.90, 280.0): lands 18.2 / 17.8 long, ends 356.08 /
+  374.29 / 395.73 / 413.50 (B.Cu cuts on 12 rows). `END_L21.1` kept (the brief; no board uses it any more).
+- **J1 (unfitted FPC)**: the shared `FPC12_P0.5_TABS` contacts 38.4 long, 492.05 -> 530.45 (were to 533.45: the via
+  holes / trace tapers; finding 3, reviewer ~530.7); tabs, outer ends and paste unchanged.
+- **Names by the cross-board rule** (SENSORS.md; all provisional until step 4): C5 -> C1, C17 -> C2, C16 -> C5, C4 -> C4,
+  C15 -> C7, C3 -> C6 (the sister S304_full's left column, same values and pairs), U1 -> U2, C7 -> C9 (output cap),
+  C14 -> C3 (input cap), R30 -> R5 (the 22k on EN: its via carries the user's number 9, as U2.3's EN via; S304_full's
+  R5 sits beside U2), R29 -> R3 (S206_half's printed 100r array), J10 -> J1 (next free: no such part on S304_full,
+  S206_half or B); P3, R2, U3 kept.
+
 ## Status
 
 | Step | State |
