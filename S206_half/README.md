@@ -51,13 +51,42 @@ Main board A; a split of board B (SENSORS.md).
 - Private build `--work r12s206h`: readback 0, DRC 1 (H1's annular width 2.6 mil vs KiCad's default 4: the pad as
   measured, the user's 2a; step 8). board.yaml: 2 copper layers (provisional for G1), 1.6 mm (unknown, G5).
 
+### Step 3 draft: parts (agent p3s206h, 2026-12-02; not yet reviewed)
+
+- **29 parts** in `decisions/parts/bottom.yaml` (28, component side) and `top.yaml` (the die), all on the shared land
+  types (`sensors_common/footprints/`; no board-own type: every land within ~0.5 mil per edge of its type, the local
+  threshold reading the lands 0.2-0.5 small per edge). Centres measured on B.Cu / F.Cu (`work/S206_half/p3s206h/sides2.py`:
+  free land sides only, point-symmetric pairs; `ed.py` = measure.py edges where traces / pours leave few free sides).
+- **Names**: the silk designators (B.Mask, read mirrored): P3, U2, U3 (the flash), U4, TP1, R1-R3, R5-R7, C1-C10, C13.
+  The left column reads C1, C2, C5, C4, C7, C6 from the top; the top-right group U2, R5, C3 and C8 (its label half under
+  a via). **By role (provisional until step 4)**: U5 = the sensor die (B's / C's U3; U3 is printed on the flash), X1 =
+  the oscillator can and C11 = the fitted 0402 above it (both under the potting, no designator visible).
+- **Values** (IMG_9517): C1 / C4 / C6 / C3 / C8 / C10 2u2, C2 / C5 / C7 / C9 1n, C13 100n, R5 / R6 / R7 22k, R3 100r
+  (4-array), R2 10r (4-array, = B's R2); U2 LP5907SNX-2.8 (= B's U1), U3 blank top (MX25L3233F by S304_half's marking),
+  U4 SC-70-5 'AG' (unidentified), P3 DF40C-24DP-0.4V(51). The six-cap column's labels alternate above / below the row and
+  two sit between parts: decided with the bodies (2u2 darker grey-brown, 1n light beige): pairs C1 / C2, C4 / C5, C6 / C7
+  = B's 2u2 + 1n filter pairs.
+- **Pin 1**: P3 right row top (fp3a); U3 top-left (the silk dot); U4 top-left (fp3b); U2 rot 0 from the copper (the land
+  joined to the thermal pad and the pour = GND pin 2, R5 + via = EN pin 3, C8 = OUT pin 1); the die rot 180 (die right of
+  its fingers, B's order turned: land 1 at the bottom); X1 by the type's convention only.
+- **Under the potting** (no photo shows the lands; X-ray x_8055 registered on the mid-plane, B-face parallax (-4.25, +0.8)
+  measured in it on the flash, R3, C3 and a B trace): **X1 (363.03, 131.83)** +-~0.8 from the lands' outer box (the lid
+  hides the inner edges); S304_half's can (363.08, 128.85) plus the boards' offset at U2 / U3 / U4 (+0.2..+0.9, +2.9..+3.1)
+  agrees within 1 mil. **C11 (366.15, 59.13)** a fitted 0402 (one bright bar), value unknown (S304_half's: the user's
+  100n). **R1 (365.39, 201.00)** an 0402 land pair under the printed 'R1' below the potting, marked DNP provisionally
+  (S304_half's pair is empty; the X-ray cannot tell). The second X-ray x_6b42 (other side, unregistered) confirms the y
+  spacings within 0.8; its x components (2.6-4.7 off) are not used.
+- Open points: R1 fitted or not, C11's value, X1's pin 1 / part, U4's function; S304_half's drafter places the same can.
+- Private build `--work p3s206h`: readback 0 differences, no PROBLEM lines; DRC 1 = H1's annular width (the user's 2a, step
+  8). Check PNGs `work/S206_half/views/p3s206h/m_*.png`.
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1 inputs and frame | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
-| 3 parts | - |
+| 3 parts | drafted (p3s206h) |
 | 4 netlist | - |
 | 5 routing | - |
 | 6 pours | - |
