@@ -23,6 +23,18 @@ B.Cu.yaml does not exist). Each part lists the objects of its own area exactly o
 into another part's area names the first objects it reaches there under `ext: [...]` (not counted as listed).
 The parts' groups that share a member or an ext name are joined into one group of the layer; an ext name that the
 other part lists as isolated is reported.
+
+Copper layers on which no drawn object has copper (the sensor boards' provisional 2-layer builds) are skipped.
+
+The sensor boards' inner layers have no photos; the user's numbers photo says which vias join there (the same number =
+one inner connection, per photo). A reading folder may then hold `Numbers.yaml`, the user's numbers as transcribed:
+
+  - {number: 7, members: [V003, V017, TH1.1], note: "...", doubt: "..."}   # the same number on these objects
+  - {unnumbered: [V001, V002], note: "..."}                               # vias with no number
+
+Every via appears exactly once (under a number or unnumbered); pads and holes appear only where a number sits on them.
+A number on one object only is a group of one. The numbered groups join like a layer's groups (they are the inner
+joins); two readings' numbers are compared like a layer, and by label (which number each object carries).
 """
 from __future__ import annotations
 
@@ -62,6 +74,8 @@ def load_team(board, d, obj, out, layers=COPPER, part=None, xr=None):
     team = {}
     nprob = 0
     for layer in layers:
+        if not any(layer in ls for ls in obj.values()):
+            continue
         f = d / f"{layer}.yaml"
         if part:
             files = [d / f"{layer}.{part}.yaml"]
@@ -169,6 +183,49 @@ def load_team(board, d, obj, out, layers=COPPER, part=None, xr=None):
     return team, nprob
 
 
+def load_numbers(d, obj, out):
+    """Numbers.yaml -> (groups [(id, set(members), entry)], labels {object: number}, problems); None if no file."""
+    f = Path(d) / "Numbers.yaml"
+    if not f.exists():
+        return None
+    groups, labels, seen, nprob = [], {}, {}, 0
+    for k, e in enumerate(fa.load_yaml(f) or []):
+        where = f"Numbers.yaml entry {k + 1}"
+        if not isinstance(e, dict) or ("number" in e) == ("unnumbered" in e):
+            print(f"  {where}: needs 'number' + 'members' or 'unnumbered'", file=out); nprob += 1
+            continue
+        num = str(e["number"]) if "number" in e else None
+        mem = (e.get("members") if num is not None else e.get("unnumbered")) or []
+        extra = set(e) - ({"number", "members", "note", "doubt"} if num is not None else {"unnumbered", "note", "doubt"})
+        if extra:
+            print(f"  {where}: unknown field(s) {', '.join(sorted(extra))}", file=out); nprob += 1
+        good = set()
+        for m in map(str, mem):
+            if m not in obj:
+                print(f"  {where}: unknown pad / via {m!r}", file=out); nprob += 1
+                continue
+            if num is None and m not in VIAS:
+                print(f"  {where}: {m} is not a via (only vias are listed as unnumbered)", file=out); nprob += 1
+            if m in seen:
+                print(f"  {where}: {m} listed twice (also {seen[m]})", file=out); nprob += 1
+            seen[m] = where
+            good.add(m)
+            if num is not None:
+                labels[m] = num
+        if num is not None:
+            if any(g[0] == f"N:{num}" for g in groups):
+                print(f"  {where}: number {num} listed twice", file=out); nprob += 1
+            groups.append((f"N:{num}", good, e))
+        else:
+            groups += [(f"N:none:{m}", {m}, e) for m in sorted(good)]
+    missing = sorted(v for v in VIAS if v in obj and v not in seen)
+    if missing:
+        print(f"  Numbers: {len(missing)} vias not listed: {', '.join(missing[:40])}{' ...' if len(missing) > 40 else ''}",
+              file=out)
+        nprob += 1
+    return groups, labels, nprob
+
+
 def merge(team, obj):
     parent = {m: m for m in obj}
 
@@ -241,6 +298,14 @@ def main():
             print(f"  bookkeeping problems: {nprob}; {a.layer}: {sum(1 for x in g if len(x[1]) > 1)} groups, "
                   f"{sum(1 for x in g if len(x[1]) == 1)} single", file=out)
             continue
+        labels = {}
+        nb = load_numbers(d, obj, out)
+        if nb is not None:
+            team["Numbers"], labels, np2 = nb
+            nprob += np2
+            print(f"  Numbers: {sum(1 for g in team['Numbers'] if g[0].startswith('N:') and not g[0].startswith('N:none'))}"
+                  f" numbers on {len(labels)} objects; "
+                  f"{sum(1 for g in team['Numbers'] if g[0].startswith('N:none'))} vias unnumbered", file=out)
         print(f"  bookkeeping problems: {nprob}", file=out)
         nets = merge(team, obj)
         pads_only = [n for n in nets if any(not key(m)[0] for m in n)]
@@ -251,12 +316,18 @@ def main():
             npads = sum(1 for m in n if not key(m)[0])
             if a.all or npads >= 2:
                 print(f"  [{npads} pads, {len(n) - npads} vias] {show(n)}", file=out)
-        teams.append((d, team, nets))
+        teams.append((d, team, nets, labels))
     if len(teams) == 2:
-        (da, ta, na), (db, tb, nb) = teams
+        (da, ta, na, la), (db, tb, nb, lb) = teams
         print(f"== comparison {da} vs {db}", file=out)
         total = 0
-        for layer in COPPER:
+        if la or lb:
+            diff = sorted((m for m in set(la) | set(lb) if la.get(m) != lb.get(m)), key=key)
+            print(f"  Numbers by label: {len(diff)} objects read differently"
+                  + "".join(f"\n    {m}: {Path(da).name} {la.get(m, '-')} / {Path(db).name} {lb.get(m, '-')}"
+                            for m in diff), file=out)
+            total += len(diff)
+        for layer in COPPER + ["Numbers"]:
             if layer not in ta or layer not in tb:
                 continue
             pa = [g[1] for g in ta[layer]]
