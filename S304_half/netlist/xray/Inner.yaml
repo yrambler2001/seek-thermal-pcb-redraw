@@ -1,0 +1,68 @@
+# S304_half -- inner copper read from the X-ray (G2 step 4b). Reader: xs304h (Opus), 2026-12-02.
+# Blind to the user's numbers: B.Numbers, IMG_9526, netlist/ (other than this folder), decisions/, reviews/ not opened.
+#
+# X-rays used
+# - b6b336b3 (the registered one, layer XRay): read from its 16-bit `_origin.raw` (1300 x 1800 uint16, same geometry as
+#   the PNG), resampled into the design frame with registration.yaml's homography (58 via barrels) + the frame; the
+#   16-bit PNG (the machine's sharpened output, clipped at 0 / 65535) used beside it for shapes. Raw: bright = absorbing
+#   (holes ~51000-52400, the collimator corners 65535); noise sd ~60-150 counts on flat spots; edge blur sigma ~3 mil.
+# - c263db42 (the board turned over: mirrored, turned ~15 deg): registered here by me (affine on H1 / TH1 / TH2 / H2,
+#   then a homography on all 68 via barrels, residual mean 0.76 / max 2.4 X-ray px = ~0.6 / 1.9 mil). Used for the
+#   second-angle check (below). ded846a6 (turned ~20 deg) was not registered: not read.
+#
+# How outer copper was separated from inner copper
+# - B.Cu (sanded) is clear on the X-ray: its pour edges, gaps and traces all show. One B layer = ~1250 raw counts
+#   (profile across B's pour edge at y 100, x 470-490, F bare both sides).
+# - F.Cu (through the mask): blue and cream are copper (cream = shutter-tape residue over the pour: cream -> blue edges at
+#   y 160 (x 60) and x 549 (y 40) give no X-ray step); olive (the shutter circle) is bare (olive -> cream edge at x 560,
+#   y 554: +880; at (210, 100): +600). So one F layer ~600-1100 counts.
+# - Reference levels (raw, interior): F bare + B bare 58800-59300 (potting area (300,75), (420,130); between P3's rows
+#   (628,230); below the die (285,460), (345,455), (425,560)); F bare + B cu 60150-60500; F cu + B cu 61000-61500.
+# - Inner copper was then looked for as (a) paths / edges on the X-ray that are on neither face (crops x | F | B, blends
+#   X-ray / B, and the X-ray minus 8.5 x blurred B grey), (b) via clearance rings deeper than the outer faces explain.
+#
+# Result in short
+# - No inner PATH (trace) is visible anywhere. The darkest background (F bare + B bare: the potting area, the gap
+#   between P3's land rows, below the die) shows only B lands / traces, the hand wire at X1 and the vias; long uniform
+#   double-pour areas (left x 15-180, top-right, bottom-right) show no inner edge, no split line, no channel.
+# - Inner COPPER AREAS exist: the annulus (r 8-15 mil, read on the up / down rays, across the beam smear) around most
+#   signal vias reads 1400-3300 counts BELOW the F-bare + B-bare level, i.e. copper that is present everywhere else on
+#   the inner layers is cut away round those vias (anti-pads). The thermal-relief vias (F and B petals) show no such ring.
+#   The depth (~2 layer-equivalents at isolated signal vias, e.g. V053 56422 vs V054 58297 side by side, V008 56638 in
+#   the potting area vs 59100 around it) suggests two inner copper layers with continuous areas over the board interior.
+#   No plane EDGE was found (every F-bare + B-bare spot sampled reads the same 58800-59300), so the planes' extents
+#   are "the whole interior" as far as the X-ray shows; their nets cannot be read from the X-ray.
+# - Overall doubts: ring depth also depends on neighbouring anti-pads (dense via groups read deeper), on F / B copper on
+#   the ray, and on vignetting (+-300); the three tiers below are a ranking, not a measurement of each layer. Tier 0 / 2
+#   are clear on both X-rays; tier 1 (weak / broken rings) is low certainty.
+# Ring numbers per via (both X-rays): my scratch measurements, summarised in the notes; crops in
+# work/S304_half/views/xs304h/ (p01_*, p02_*, n0*_*, x2_*, overview_xray_minus_B.png, va_*.png).
+
+# ---- paths ----
+# none: no via-to-via or via-to-pad inner path is visible on either X-ray (see header).
+
+# ---- planes ----
+- {plane: p01, box: [10, 10, 715, 634], joined: [V001, V002, V003, V005, V012, V023, V033, V046, V052, V057, V067, V068], cleared: [V007, V011, V032, V040, V044, V051, V054, V055, V062, V004, V006, V008, V009, V010, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V024, V025, V026, V027, V028, V029, V030, V031, V034, V035, V036, V037, V038, V039, V041, V042, V043, V045, V047, V048, V049, V050, V053, V056, V058, V059, V060, V061, V063, V064, V065, V066], certainty: medium, note: "inner copper over the whole interior (no edge found; same F-bare+B-bare level 58800-59300 at the potting area, between P3's rows and below the die). joined = the 12 vias with F and B thermal petals whose X-ray halo is only the petals (ring minima 58600-60400 raw, above the reference): the board's pour net, probably GND. cleared = every via with a full dark ring 1400-3300 below the F-bare+B-bare level (signal vias). Same split on c263 (ranked alike, rings ~500-1500 shallower). Crops p01_joined_tier0.png, p01_cleared_tier2_sample.png, p01_reference_potting.png"}
+- {plane: p02, box: [10, 10, 715, 634], joined: [V007, V011, V032, V040, V044, V051, V054, V055, V062], cleared: [V004, V006, V008, V009, V010, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V024, V025, V026, V027, V028, V029, V030, V031, V034, V035, V036, V037, V038, V039, V041, V042, V043, V045, V047, V048, V049, V050, V053, V056, V058, V059, V060, V061, V063, V064, V065, V066], certainty: low, note: "hypothesis for the second inner copper layer: these 9 vias have an F clearance ring (not F's pour net) but only a weak / broken X-ray ring (deficit ~700-1300, about one layer, vs ~2 layers at the cleared list), as if joined to one inner plane and cleared from the other: a supply plane? They sit by the 2u2 column C1/C4/C5 (V032, V040, V044, V055), the LDO U2/C3 (V007), P3 (V011, V051), U4 (V054, V062). Whether p01's joined vias are cleared from p02 cannot be read (their F/B spokes mask a one-layer ring). Crop p02_weakring_tier1.png"}
+
+# ---- nothing usable ----
+- {nothing: n01, box: [283, 176, 480, 422], note: "behind the die U5 and its die attach: the attach absorbs strongly (bright square with a bright fillet frame), shows its dispense streaks (diagonals) and voids (dark blobs at ~(370,285), (370,338), (350,315), (425,318)); only B's traces show through. An inner trace here could not be told from the streaks. Crop n01_die.png"}
+- {nothing: n02, box: [175, 150, 265, 445], note: "left fan-out via field (V009-V050 group): anti-pad rings of neighbouring vias merge (and F's fan-out traces with their gaps run between them); spokes or short inner traces between these vias cannot be separated. Crop n03_left_fanout_and_left.png"}
+- {nothing: n03, box: [512, 190, 575, 420], note: "right via field left of P3 (V016-V047): merged anti-pad rings plus B's dense traces; nothing inner separable. Crop n04_P3_viafield.png"}
+- {nothing: n04, box: [625, 260, 672, 355], note: "via column V022/V025/V029/V031/V036 between P3's rows: merged rings, B's land rows. Crop n04_P3_viafield.png"}
+- {nothing: n05, box: [92, 45, 164, 116], note: "H1 (plated, burnt, d 59): the hole and its torn pad; ring structure not readable"}
+- {nothing: n06, box: [84, 203, 152, 271], note: "TH1 (shutter pin, plated 42.6, pad 60.9): its F / B clearance rings (r ~31-42) fill the box; whether inner layers clear it more cannot be told"}
+- {nothing: n07, box: [45, 518, 112, 585], note: "TH2, as TH1"}
+- {nothing: n08, box: [612, 526, 689, 603], note: "H2 (NPTH 67): hole and its blurred rim"}
+- {nothing: n09, box: [315, 84, 346, 170], note: "the hand-made wire loop at X1 (on B, under the potting) absorbs: hides whatever lies under it"}
+- {nothing: n10, box: [0, 0, 725, 14], note: "top edge band ~14 mil: board-edge blur, depaneling damage, vignetting"}
+- {nothing: n11, box: [0, 630, 725, 644], note: "bottom edge band ~14 mil, as n10"}
+- {nothing: n12, box: [0, 0, 14, 644], note: "left edge band ~14 mil, as n10"}
+- {nothing: n13, box: [711, 0, 725, 644], note: "right edge band ~14 mil, as n10"}
+
+# ---- second angle (c263db42, the board turned over) ----
+# Registered on all 68 barrels (0.76 px mean). Its beam smears the barrels diagonally (b6b: along x), so each via's
+# halo changes shape between the two images, but nothing else moves relative to the outer copper: the same B traces,
+# F pours, die attach and via halos, no extra line. So the second angle adds no inner path; it confirms the ring
+# ranking (tier 0 / 1 / 2 above in the same order, c263 shallower). With F and B ~3 mil apart in projection and a blur of
+# ~3 mil, a depth split of the two inner copper layers is not possible from these two images. Crop x2_second_angle_P3.png.
