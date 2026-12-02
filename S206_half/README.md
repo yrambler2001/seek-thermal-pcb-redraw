@@ -18,6 +18,10 @@ Main board A; a split of board B (SENSORS.md).
 - X-ray: x_8055582098... -> `XRay` (of 4: the sharpest square-on whole-board view; 44 via barrels, mirrored map, mean
   17 um). The two faces are offset by ~0.28 mm in x in the X-ray (oblique beam): it is registered on the board's
   mid-plane (via barrels).
+- The user's screenshot `work/S206_half/inputs/src/user_screenshot_under_epoxy_20261202.png` (2026-12-02, 258 x 256
+  px, ~3.85 mil/px; not in git): a 206 half board's component side (not mirrored) without the potting -- X1's four
+  lands bare, the traces and vias under the potting -- a flex over the middle band (R1 hidden); probably another
+  unit. Not registered in inputs.yaml (step 3, fx3c: a rough affine fit on 9 vias, `work/S206_half/fx3c/fit.json`).
 - Registration fields (frame.yaml): `canvas` (the photos' shear) on the sensor-side photos, the X-ray and the unmasked
   photos; `canvas_B` (`canvas` + the faces' artwork offset) on B.Cu, B.Mask, B.Mask@Parts, B.Numbers.
 
@@ -86,6 +90,21 @@ Main board A; a split of board B (SENSORS.md).
   Check PNG `work/S206_half/views/fx3b/chk_R3_BCu.png`.
 - **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "shutter coil lead").
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
+- **Step 3 fix (fx3c), C11** `value: 100n` (the user's S1b answer 2a: as S304_half's C11, provisional); R1 stays
+  `dnp` (2a; hidden under the flex in the user's screenshot).
+- **Step 3 (fx3c), the user's screenshot** (Inputs above) mirrored and fitted affine on 9 vias outside the potting
+  (rms 0.65 mil; a similarity fit leaves 2.75: the photo is ~1 % anisotropic, 1.2 deg shear); its three vias under the potting sit
+  within 0.2-2.3 mil of the X-ray's (300.5, 124) / (371.4, 145.7) / (413.7, 59.4). X1's four lands bare, centres =
+  the drawing + (2.4..3.2, 0.1..1.5) mil (under one pixel), 71.0 x 47.2 apart (the type 71.0 x 47.0): not moved. At
+  C11's place a 42 x 16 mil light bar over the gap and C11.2 (centre (374.3, 58.9)), C11.1's spot dim: possibly a
+  part body on that unit (the user reads no parts; undecidable at ~3.85 mil/px); the traces leave C11 at the drawn
+  land centres. Traces / vias seen (step 4): C11.1 - X1.1 and C11.2 - X1.2 (diagonals), C11.2 - via (413.3, 59.6),
+  X1.1 - X1.4 (vertical), X1.4 - via (300.7, 124.7), X1.3 - via (372.8, 145.7) and on down-left under the flex
+  (toward R1.1); the X-ray shows the diagonals and the path toward R1.1 faintly too. Crops `work/S206_half/views/fx3c/pot_compare_shot_xray.png`,
+  `shot_whole_lands.png`.
+- **Step 3 (fx3c), X1 / C11 fitted on our unit** (the user, from the X-ray: "screenshot is same as xray, except on
+  screenshot there is no components"): both stay fitted; a note line on each.
+- Fix build `--work fx3c`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
 
 ## Status
 
@@ -93,7 +112,7 @@ Main board A; a split of board B (SENSORS.md).
 |---|---|
 | 1 inputs and frame | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
-| 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02 |
+| 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02; fx3c: C11 100n, the user's screenshot |
 | 4 netlist | - |
 | 5 routing | - |
 | 6 pours | - |

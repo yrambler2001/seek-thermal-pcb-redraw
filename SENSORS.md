@@ -270,10 +270,12 @@ The user then gave a screenshot of a 206 half board's component side without the
 "under epoxy" might help"; copied to `work/S206_half/inputs/src/user_screenshot_under_epoxy_20261202.png`, not in git;
 256 x 258 px, not mirrored, a flex cable over the middle band; probably another unit): a fitted 0402 at C11's place,
 the oscillator's four lands **bare** (no can), traces from the 0402's ends to the two upper lands; R1's place under the
-flex. Open (fixer fx3c, stopped for the compaction before it changed anything): set C11 = 100n; register the screenshot
-roughly and compare the potting area with the drawing (lands, traces / vias for step 4); decide from our X-rays
-(compared with S304_half's fitted can) whether X1's can is fitted on our unit (fitted / not fitted / undecidable; `dnp`
-only if clearly not fitted); a README line for the screenshot.
+flex. The user then: "screenshot is same as xray, except on screenshot there is no components, but on xray there is
+cap and crystal oscillator" (our unit: C11 and X1 fitted). **Fixer fx3c done** (`S206_half/reviews/step3_fix_fx3c.md`):
+C11 = 100n; the screenshot registered (affine on 9 vias, rms 0.65 mil): X1's four lands within ~1 px of the drawing,
+the three vias under the potting within 0.2-2.3 mil of our X-ray's barrels, and the traces there listed for step 4
+(C11 to X1.1 / X1.2, C11.2 to a via, X1.1 to X1.4 (OE to VDD), X1.4 and X1.3 to vias, X1.3's via on toward R1.1).
+X1 and C11 stay fitted; R1 not fitted (2a).
 
 ### G2 method: the user's answers (2026-12-02, `out/review_sensors/g2_choices.html`)
 
@@ -312,7 +314,7 @@ the 304 boards (C + A / D), the layer-count trial, the names. Stop S2.
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c open |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | **method decided (2026-12-02: 1a, 2a, 3a with notes; "G2 method: the user's answers")**; 4a vias running |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
