@@ -101,6 +101,7 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 7a: the table's SPI pins on GND as read; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as C; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `out/review_S304_full/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304f, review r3c304f (8 wrong, fixed by f3c304f1 / f3c304f2: U2 land rule 8.84 with the GND band between U2.1 / U2.4 kept as zone ZB04 with its own rule (the user's S3c question 1), H2 rule 7.58, the strip's straight edge, the die strip's relief pockets, the three via-cap links as zones, R2's column flares); teardrops via 6.5 x 10.5, lands 4 x 7.5, none at L1-L3 / bond lands / keyholes; F pour + bond-window keep-out + supposed copper under the die, B pour (min width 1.0), In1 plane; DRC 0 unconnected, V057 via_dangling (step 8); review page `out/review_S304_full/index.html` (build s3c).
 ## Status
 
 | Step | State |
@@ -110,7 +111,7 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 | 3. Parts | drafted (p3s304f, 2026-12-02): 35 parts, names from the silk (U3, TP1-TP18 provisional), values from IMG_9516; reviewed (rv3s304f: no wrong); fixed (fx3a: U2 on the shared LP5907 land; fx3b: TH value); stop S1b 2026-12-02 |
 | 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
-| 6. Zones | - |
+| 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | - |
 | 8. DRC to zero, the user's review | - |
 | 9. Gerbers and drill files | - |

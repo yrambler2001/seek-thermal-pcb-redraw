@@ -91,6 +91,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 3a: the die pad on GND (as drawn); 5a: X1.4 / C11.1 on CAM_VCC2 by copper as designed (the hand-made wire in the notes); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.12 mm (CAM_VCC2); outer F.Cu 22 / B.Cu 75 (t3a304h, incl. the supposed X1 copper (S2 5a) and the die-pad joins (S2 3a); review r3a304h: 10 wrong on B.Cu, fixed by f3a304h1 / f3a304h2); inner In1 3 / In2 17 (t3b304h: In1 only 263 mil outside the X-ray's blind areas; the X-ray's second inner pour not drawn); left for step 6: the pours, the die pad, the +2V8 area, the round keep-out; review page `out/review_S304_half/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304h, review r3c304h (5 wrong; fixed by f3c304h: H2 rule 11.55, C8.2's corner, the 12 GND land-via bars at the photo width; U2.5's bar not drawn (known difference); V009 stays joined on In1 (the user's number 1) against the X-ray's ring); teardrops via 8 x 12, lands 6 x 11, none at L1-L3 / U5; 17 pour rules; F pour + the round keep-out + supposed die pad, B pour + potting circle (cuts the top band, as the photo), +2V8 comb, T-bars, In1 whole; DRC 0 unconnected, H1 annular + 6 land clearances (step 8); review page `out/review_S304_half/index.html` (build s3c).
 ## Status
 
 | Step | State |
@@ -100,7 +101,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 | 3. Parts | drafted (p3s304h, 2026-12-02), reviewed (rv3s304h), fixed (fx3b: R1, C8, C11 names, the potting lands, TH value); stop S1b 2026-12-02 |
 | 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
-| 6. Zones | - |
+| 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | - |
 | 8. DRC, the user's review | - |
 | 9. Fab files | - |

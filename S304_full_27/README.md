@@ -113,6 +113,7 @@ F.Cu).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `out/review_S304_full_27/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `out/review_S304_full_27/index.html` (build s3c).
 ## Status
 
 | Step | State |
@@ -122,7 +123,7 @@ F.Cu).
 | 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
-| 6 pours | - |
+| 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask | - |
 | 8 DRC, 3D | - |
 | 9 fab files | - |

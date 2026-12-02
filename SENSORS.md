@@ -514,13 +514,51 @@ builds `--work s3b`; review pages `out/review_<board>/index.html` (every layer; 
   (the outline must cover x 270.5-272); S304_full's legs into V042 / V045 19.6 apart (a plane sliver); S304_full_27's
   middle and right P3 via columns one cleared area on In1.
 
+## G3 S3c results: pours, planes, teardrops on all five boards (2026-12-02, stop S3c)
+
+The user's S3b page comment (S304_full_27 B.Cu (554.6, 541) "should be 45 degree") was applied first: the L3 -> P3 bus
+TB030-TB033 turns chamfered 45 deg on all four (the photo shows all four). Lean method (1b): one drafter per board (all
+layers: teardrops first, then the pour rules, the outer pours and areas, the keep-outs, the supposed In1 plane), one
+reviewer per board, fixers ~5 findings each (split by file where two ran at once). Reports
+`<board>/reviews/step6_draft_*.md`, `step6_review1_*.md`; builds `--work s3c`; review pages
+`out/review_<board>/index.html`; the questions page `out/review_sensors/s3c_choices.html`.
+
+| Board | Teardrops via / lands | Pour rules | Review wrong (fixed) | DRC (step 8 items) |
+|---|---|---|---|---|
+| S206_full | 8 x 11 / 4 x 9 | 19 | 4 (3; 2 gap spots to the user) | 0 unconnected; 4 via_dangling |
+| S206_half | 8.5 x 13 / 4 x 11 | 10 | 14 (11; 3 known differences) | 0 unconnected (U5.15 excluded); H1 annular, 2 stubs |
+| S304_full | 6.5 x 10.5 / 4 x 7.5 | 11 + U2 / H2 | 8 (8) | 0 unconnected; V057 via_dangling |
+| S304_half | 8 x 12 / 6 x 11 | 17 + H2 | 5 (3; U2.5's bar known, V009 kept) | 0 unconnected; H1 annular, 6 land clearances |
+| S304_full_27 | 3 x 9 / 2.5 x 7 | 13 | 2 (2; the In1 band not: raw X-ray) | 0 unconnected; 71 clearance, 3 isolated islands |
+
+- **Files per board**: `rules.yaml` (zone-only pour rules, one per layer and object type, land-type rules U2 / H2 /
+  mounting holes), `zones/fcu.yaml` / `bcu.yaml` / `in1.yaml` (+ S304_full `bcu_links.yaml`), `joins/*.yaml`,
+  `teardrops/main.yaml`, `board.yaml teardrops:`; S206_half `exclusions.yaml` (EX01 U5.15, the user's 6a).
+- **Tools**: `draw.py` / `decisions.py` exclude KiCad's `unconnected_items` markers (the pair from the fill run's report;
+  a pad item takes the track segments ending on its centre); `innercheck.py` lists unnumbered same-net vias / pads in
+  a piece as `same-net` (the GND plane on the vias the user did not number), not EXTRA JOIN.
+- **Found on the way**: the X-ray images (`XRay.jpg`) are contrast-equalised per tile: in copper-dense areas a single
+  thin layer reads black, so dark is not "no copper" (S206_half's fixer; S304_full_27's fixer read the raw frames:
+  the P3-left via column is not one cleared band). Bars / links joining GND lands to the pour are drawn at the photo
+  width as spokes or small zones. Junctions without a flare (bond lands, L1-L3, P3 on S304_full_27) have per-pad
+  `teardrop: false`: step 8 moves them into the shared land types.
+- **Known differences** (one rule per layer and type, as C): S206_full C3.2 / V008 (photo 2.4-3.6 tighter) and J1.14
+  (~3.3 tighter), S304_half U2.5's bar (not drawn; U2.5 joined through U2.2), S304_full_27 under C5.2 (~2 tighter),
+  S206_half P3 (0.6-1.0 wider) and two thin necks without a join; S304_full's U2 band kept at the photo width by its own
+  rule (provisional) -- **the user's S3c question 1**. S304_half V009 joined on In1 (the user's number 1) against the
+  X-ray's full ring; S206_full P3.2 / P3.24 pocket bumps (2 mil, zoom only).
+- **Netlist doubt (the user's S3c question 2)**: S206_half U4.2 -- the agreed reading has GND; the photo at 50x shows a
+  thin strip from U4.2 into R6.1's corner (CAM_FRAME), as the sister S304_half's U4.2 (input B with R6 pull-up).
+- **For step 8**: the DRC items in the table (exclusions or fixes), the land types' teardrops, S304_full_27's trimmed
+  rings and land corners, S206_half's H1 annular ring.
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02** ("G3 S3a / S3b results": outer drafted, reviewed, fixed; inner drafted, checked by innercheck / DRC); next S3c (step 6) |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c questions open |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
@@ -537,7 +575,7 @@ ones). A stop is taken only when no agent is running.
 | S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops -- **reached 2026-12-02** |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
-| S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page |
+| S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page -- **reached 2026-12-02** |
 | S4a | G4 | Step 7: silkscreen and mask | review page |
 | S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad |
 | S5 | G5 | Step 9: fab files per board, gerbcheck | the fab sets' review pages |
@@ -549,4 +587,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): stop S3a / S3b reached** ("G3 S3a / S3b results"): all five boards' outer layers routed, reviewed and fixed, inner layers drafted (supposed); review pages `out/review_<board>/index.html` (build s3b) wait for the user's comments. **Next: S3c (step 6)**: the method for teardrops, pour / plane rules per board (from the width surveys' section 4), the areas and keep-outs; then drafters per board, a reviewer per board.
+**Resume here (2026-12-02): stop S3c reached** ("G3 S3c results"): all five boards' step 6 drafted, reviewed and fixed, DRC unconnected 0; review pages `out/review_<board>/index.html` (build s3c) and the questions page `out/review_sensors/s3c_choices.html` (1: local rules vs known differences; 2: S206_half U4.2 GND or CAM_FRAME) wait for the user. **Next**: apply the answers (question 2 a = a netlist change: nets.yaml, the agreed reading, the strip as a track, the B pour), then G4 (steps 7-8) with a method page first.
