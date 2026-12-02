@@ -170,11 +170,41 @@ recommendations stand (1a, 3a).
 - Board thickness: needed in G5; the user may measure one board with calipers before then.
 - Fab sets: decided in G5 (B's: faithful, JLCPCB, PCBWay x 4 finishes).
 
+## G1 wave 1 results: steps 1-2 on all five boards (2026-12-02, stop S1a)
+
+Each board: a drafter (r12s206f / r12s206h / r12s304f / r12s304h / r12s27), an independent reviewer (rv12s*), fixes by
+the drafter, re-reviews rr12a / rr12b, and on S304_full a third reader (rr12c); every report and the orchestrator's
+routing in `<board>/reviews/step12_*.md`; each board's README has its section. Private builds `--work r12s...`:
+readback 0; DRC 0 / 0, except the two half boards' H1 (the user's 2a: the burnt pad as measured, a step-8 exception).
+
+| Board | Scale (px/mm, P3 along y) | Other axis / field | `canvas_B` (mil) | Outline (mil), one R | Holes |
+|---|---|---|---|---|---|
+| S206_full | 321.22 (inner 24 lands) | x +0.33 % (the scan; nothing designed along x) | (+0.805, +0.407) | 728.51 x 646.73, R 80.03 | H1 plated 91 / 147, H2 oval slot, H3 plated 60 / 84, TH1 / TH2 |
+| S206_half | 320.705 (not on the scan) | a sheared photo: rotation -0.0264 deg, dx = +1.915 u - 0.859 v - 5.435 u v (one fit of lines + pitches) | (+0.48, +0.61) | 730.31 x 646.20, R 78.5 | H1 plated 58.9 / 64.1 (burnt, 2a), H2 NPTH 65.7, TH1 / TH2 |
+| S304_full | 321.69 | x +0.16 % (the scan) | (+0.01, +0.19) | 732.66 x 646.42, R 76.7 (the third reader's edges on the unclipped X-rays) | H1 / H3 plated without own ring (land = mask window), H2, TH1 / TH2 |
+| S304_half | 321.21 | x +0.36 % (the flash's 0.8 mm 8-USON row; step 3 confirms the part) | (+0.68, +0.63) | 724.73 x 643.68, R 78.74 | H1 plated 59.1 / 64.0 (burnt, 2a), H2 NPTH, TH1 / TH2 |
+| S304_full_27 | 320.77 | x -0.39 % (0.5 mm arrays, bond fingers) | (-1.18, +0.75) | 641.40 x 725.55, R 77.97 | H1 / H2 = the shutter terminals (renamed in step 3), H3-H5 NPTH |
+
+Lessons (for the next waves and boards):
+- **Breakaway-tab remnants are ~150-270 mil wide** on these boards (not ~60): judge them by their signs (mid-side,
+  sticking out, notches, torn texture), not their length. The orchestrator's ~60 mil threshold put S304_full's top on a
+  tab for one round.
+- **The board edge is the laminate, never the mask edge**: the mask can stop 1-3 mil short (S206_half's component side,
+  S304_full's left); a dark band outside the mask can be side wall or shadow (S304_full's top). The sanded photo's
+  scratched laminate and the **unclipped X-rays** decide (S304_full: raw shots 84a9 / d517 / e69a; the chosen `XRay`
+  ff103f11 clips bare laminate to black, so its edge is the inner planes, 17-25 mil in; S206_half's X-ray likewise).
+- **A field term changes more than it was fitted for**: S206_half's shear u v term shrank x by ~0.3 % at mid-height; fit
+  every constraint (lines straight AND designed pitches true) in one least-squares fit.
+- **The faces' artwork offset** (0.2-1.4 mil) is fixed before parts are placed (`canvas_B`); a constant per board, right
+  on average (S304_full_27: two holes miss by up to 0.95 in opposite directions: accepted).
+- The X-rays are oblique: the two faces project ~1.5 % apart in scale on some boards; registration on the via
+  mid-depth (barrels).
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
-| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **wave 1 (steps 1-2): drafted, reviewed, fixed on all five** (drafters r12s206f / r12s206h / r12s304f / r12s304h / r12s27, reviewers rv12s*, fixes by the drafters; reports and the routing in `<board>/reviews/step12_*.md`); **re-review of the fixes running** (rr12a: S304_full_27, S206_full, S304_full; rr12b: S304_half, S206_half); **S1a page out** (`out/review_sensors/s1a_choices.html`: 1 stepped edges / the outline rule, 2 the burnt plated corner holes on the half boards) |
+| G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); **steps 1-2 done on all five (stop S1a, 2026-12-02)**: drafted, reviewed, fixed, re-reviewed, S304_full's edges by a third reader; the user's S1a answers 1a / 2a applied ("G1 wave 1 results"); **next: wave 2 = step 3 (parts)** |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | - |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | - |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
@@ -188,7 +218,7 @@ ones). A stop is taken only when no agent is running.
 
 | Stop | Group | When | For the user |
 |---|---|---|---|
-| S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations |
+| S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations -- **reached 2026-12-02** |
 | S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) |
 | S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page |
@@ -205,4 +235,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): G1 wave 1 (steps 1-2) fixed on all five, re-reviews rr12a / rr12b running, the S1a page out** (`out/review_sensors/s1a_choices.html`). Next: save the re-reviews, apply the user's S1a answers (S304_full's outline; the two burnt H1 holes), commit, then stop S1a (README / memory, compact). Then wave 2 (step 3: types agents, placement drafters).
+**Resume here (2026-12-02, stop S1a): steps 1-2 done on all five sensor boards** ("G1 wave 1 results": frames with per-axis / shear fields and `canvas_B`, registrations of the numbers photos and X-rays, outlines to the user's 1a, holes; every report in `<board>/reviews/step12_*.md`; private builds `--work r12s<board>` readback 0, DRC 0 / 0 but the half boards' H1 (2a, step 8)). The drafts live in each board's decision files (committed); there is no shared `draw.py <board>` build yet. **Next: G1 wave 2 = step 3 (parts)**, as the user's 3a: two type agents for the shared footprints (`sensors_common/footprints/`, board.yaml `footprint_dirs`; reused from A-D where the part is the same; P3 = 24 contacts + 4 GND corner tabs as the working reading, rows ~2.40-2.46 mm apart: identify the part; S304_half / S206_half's x field rests on the flash being a 0.8 mm 8-USON), then one placement drafter per board (values from the red labels; P3 placed from B.Mask on S304_full_27), reviewers, fixers, a review page per board, stop S1b.

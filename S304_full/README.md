@@ -39,33 +39,34 @@ Private build `--work r12s304f`: readback 0, DRC 0 / 0. Scratch `work\S304_full\
   (smaller than on the other sensor boards, 0.8-1.4 mil); the B rings sit on the drawn H2 / TH1 / TH2 pads.
 - **Registrations**: numbers photo mirrored (as expected); X-ray not mirrored (board turned 177.3 deg), its two faces
   ~1.5 % apart in scale (registered on the vias' mid-depth).
-- **Outline 733.56 x 649.18 mil (18.632 x 16.489 mm), four corners R 78.0** (redrawn 2026-12-02 to **the user's S1a
-  answer "1: a"**: one clean rounded rectangle, each side at its outermost intact (routed) level; inward steps = filing /
-  breakout; panel-tab remnants left out, judged by their breakaway signs (mid-side, sticking out, notches, rough edge, both
-  faces), not by length (the orchestrator's correction: the tabs here are ~150-270 mil wide); one corner radius fitted
-  to the visible corners, arcs tangent to the sides). Sides (unmasked stacks; the mean of the two faces where they agree):
-  top = the routed sections x 65-261 / 491-651 on the component face (B.Cu +0.49 / +0.64, mask photos -0.15..-0.58: 0;
-  the sensor face is bevelled 3-4 mil in along this edge only); the **tab remnant x ~270-485** (sticking out 3-4.3, a
-  notch at its end, both faces) left out; left y ~96-243 (F -0.12 / B +0.12; a rough bump at y ~255-300 left out, the
-  lower third 4-7 in); right y ~463-575 (F 733.53 / B 733.59; no breakaway signs; the upper part 2.5-5 in); bottom
-  x ~505-663 (F 649.72 / B 648.65; no breakaway signs; the rest 1-7.5 in). R 78.0 = the radius where the unfiled corners
-  TL (component face) and BR (sensor face) deviate 0 on average. Diagonal deviation, visible corner minus arc: TL +1.8 /
-  +1.5 (B; the arc ~1.7 inside it), -0.9 / -0.4 (F); BR -1.1 / -2.1 (F); TR (filed) -0.7 / -0.9 (B), -6.0 (F mask-edge
-  reading); BL (filed) -3.0 / -7.2 (F), -4.5 / -4.6 (B). Crop `work\S304_full\views\r12s304f\corner_check_new.png`. Origin = the new outline's top-left (every
-  first-draft coordinate + (1.32, -0.24)). Earlier: the first draft 729.89 x 647.26, R 74.23; the first S1a redraw
-  733.56 x 649.30, R 79.5 (its top on the tab section).
-- **Holes** (all plated): H1 hole 93.67 / land 146.3 at (488.83, 97.43), H2 65.81 / 80.33 at (309.70, 148.76) (closed gap,
-  no net), H3 68.32 / 86.62 at (564.62, 544.48) (re-measured after review rv12s304f: its
+- **Outline 732.66 x 646.42 mil (18.610 x 16.419 mm), four corners R 76.7** (redrawn 2026-12-02 to **the user's S1a
+  answer "1: a"**: one clean rounded rectangle, each side at its outermost intact (routed) level = the board's physical
+  edge; inward steps = filing / breakout; panel-tab remnants left out by their breakaway signs; one corner radius fitted
+  to the visible corners, arcs tangent). **The sides decided by the orchestrator after the third reader rr12c**
+  (`S304_full/reviews/step12_third_reader_rr12c.md`): the drafter and re-reviewer rr12a disagreed at the top / left; rr12c
+  read the physical edge (air -> laminate 50 % = mid-depth wall) on the UNCLIPPED X-ray shots 84a9 / d517 / e69a (+ 79b9;
+  the step-1 XRay ff103f11 clips bare laminate to black). Top at the routed sections x 64-260 / 490-650 (X-ray; the band
+  out to -3.3 on the component-side photos is side wall / shadow; the **tab remnant x ~269-484** left out); left at the
+  X-ray (+0.30 / -0.20; scratched laminate on the sanded photo from -0.3; the bump at y ~252-297 left out, the lower third
+  4-7 in); right 732.66 from the photos (F 732.63 / B 732.69; the X-ray sees epoxy past it); bottom 646.42 = the sensor
+  face (the X-ray 646.86 / 646.42). R 76.7 = the radius where the unfiled corners TL and BR deviate 0 on average on the
+  X-rays (84a9 / d517 / e69a, rr12c's registration, read along rays) and the sensor-side photos. Diagonal deviation,
+  visible corner minus arc (mil): TL +1.4 / +1.6 / +1.4 (X-ray), +1.5 / +2.0 (F); BR -0.6 / -1.2 / -1.1 (X-ray), -2.0 /
+  -3.0 (F); TR -1.7 / -1.3 / -1.2 (X-ray, epoxy), -4.1 (F mask edge); BL (filed) -3.5 / -3.5 / -3.3 (X-ray), -3.3 / -7.6
+  (F). Crop `work\S304_full\views\r12s304f\corner_check_new.png`. Origin = the new outline's top-left (every first-draft coordinate + (0.42, -3.54)). Earlier: the
+  first draft 729.89 x 647.26, R 74.23; the S1a redraws 733.56 x 649.30 R 79.5 and 733.56 x 649.18 R 78.0.
+- **Holes** (all plated): H1 hole 93.67 / land 146.3 at (487.93, 94.13), H2 65.81 / 80.33 at (308.80, 145.46) (closed gap,
+  no net), H3 68.32 / 86.62 at (563.72, 541.18) (re-measured after review rv12s304f: its
   two faces disagree by (1.03, 0.71) mil -> the mean); H1 / H3 have no ring of their own (B pour + gold mask opening; the cream
-  field on the sensor side); **TH1 / TH2** = the shutter coil's terminals, hole 42.68 / pad 60.72 at (123.24, 240.22) /
-  (83.97, 554.41), the user's numbers **5 / 8**. Not drawn: a round B-side land d ~25 at (482, 557) (no hole).
+  field on the sensor side); **TH1 / TH2** = the shutter coil's terminals, hole 42.68 / pad 60.72 at (122.34, 236.92) /
+  (83.07, 551.11), the user's numbers **5 / 8**. Not drawn: a round B-side land d ~25 at (481, 554) (no hole).
 
 ## Status
 
 | Step | State |
 |---|---|
 | 1. Inputs and frame | drafted (r12s304f), reviewed (rv12s304f: ok); the faces' offset `canvas_B` added |
-| 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer (2026-12-02) |
+| 2. Outline and holes | drafted (r12s304f), reviewed (rv12s304f): holes ok after the H3 fix; outline redrawn to the user's S1a answer, sides after the third reader rr12c (2026-12-02) |
 | 3. Parts | - |
 | 4. Netlist | - |
 | 5. Routing | - |

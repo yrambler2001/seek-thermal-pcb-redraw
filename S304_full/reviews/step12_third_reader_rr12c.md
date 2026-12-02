@@ -49,3 +49,15 @@ Decided: top +3.3 (the routed sections), left +0.9, right 733.5 (photos; the X-r
 (the X-ray and the sensor-side face agree): ~732.6 x 646.4; one radius re-fitted. To the drafter. Note for G2 / G3:
 the chosen XRay `ff103f11` clips bare laminate; the unclipped shots (84a9, d517, e69a; 79b9 mirrored) can be added as
 `XRay@*` layers if the inner-layer reading needs them.
+
+## Applied (drafter r12s304f, 2026-12-02; 15 tool calls)
+**Outline 732.66 x 646.42 mil** (18.610 x 16.419 mm), **one R 76.7** (was 733.56 x 649.18, R 78.0): top +3.3 (routed
+sections, the tab left out), left +0.9, right 733.56 (photo mean, F 733.53 / B 733.59), bottom 649.72 (the sensor
+face; X-ray 650.16 / 649.72). R 76.7 fitted to the two unfiled corners (TL, BR) on the unclipped X-rays (84a9 / d517 /
+e69a, rr12c's registration and edge model, rays every 2 deg; `work/S304_full/r12s304f/xray_corners.py`) and the
+sensor-side photos (TL alone 72.9-73.1 X-ray / 73.2, 71.8 photo; BR alone 78.5-79.9 / 81.7, 84.0). Deviation at the
+diagonal (visible minus arc): TL X-ray +1.4 / +1.6 / +1.4, F +1.5 / +2.0, B +4.2 / +3.9 (shadow band); TR X-ray -1.7 /
+-1.3 / -1.2 (epoxy), F -4.1 (mask edge, an upper bound), B +1.1 (epoxy); BL (filed) X-ray -3.5 / -3.5 / -3.3, F -3.3 /
+-7.6, B -4.8 / -4.9; BR X-ray -0.6 / -1.2 / -1.1, F -2.0 / -3.0. Origin px (221.763, 293.675); holes H1 (487.93, 94.13),
+H2 (308.80, 145.46), TH1 (122.34, 236.92), TH2 (83.07, 551.11), H3 (563.72, 541.18). Build: readback 0, DRC 0 / 0.
+Crops `corner_check_new.png`, `side_check_new.png`. S304_full's steps 1-2 done.
