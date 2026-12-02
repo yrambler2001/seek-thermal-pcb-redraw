@@ -1,0 +1,31 @@
+name: RARRAY4_0804_END_L18.3
+type: smd
+description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: S206_half's 100r array R3; lands 18.3 long at a 40.9 pitch across the columns (inner gap 22.6, span 59.2); end lands 12.85 tall, middle 8.2 (the rows of RARRAY4_0804_END_L21.1); 1-4 down the -x column, 5-8 up the +x column"
+note: >-
+  Board-own variant, step 3 fixer fx3b (2026-12-02), after review rv3s206h finding 1: R3's lands are ~18.3 long, not
+  END_L21.1's 21.1, and the shared RARRAY4_0804_END_L17.9 (lands 17.9 long, inner gap 21.35, 39.25 pitch) misses R3's
+  outer ends by 1.0-1.9, so neither shared type fits every end within ~0.7. MEASURED on B.Cu (measure.py edges along x,
+  0.5 mil row steps, work/S206_half/fx3b/r3ends.py, outputs r3ends.txt / r3outer2.txt; Otsu 152-160, levels 82-86 /
+  223-232), in the frame of the part centre (493.10, 293.45). INNER ends (free on all 8 lands, 9-19 rows each, medians):
+  -x column 482.31 / 481.71 / 481.83 / 481.78 (mean 481.91 = -11.19), +x column 504.29 / 504.31 / 504.62 / 504.14
+  (504.34 = +11.24) -> inner gap 22.43. OUTER ends: a trace joins the middle of every outer end (the middle lands' ends
+  are all trace taper); only the end lands' straight parts beside their trace are free: top-left 463.0-463.4 above and
+  462.9-463.3 below its trace (463.2 = -29.9), top-right 522.5-522.9 / 522.7-523.2 (522.7 = +29.6), bottom-right
+  522.3-522.7 above its trace (522.6 = +29.5), bottom-left 461.6-463.1 (its trace taper on both sides; doubtful). Fit
+  (symmetric, the three clean outer ends + both inner ends): half-gap 11.2, half-span 29.7 -> length 18.45, column
+  centres +-20.44 (pitch 40.9); review rv3s206h read 18.3 at 40.9 (gap 22.6, span 59.2): within 0.15, noise -> 18.3 at
+  40.9 kept; drawn ends 481.80 / 504.40 (inner; per land within 0.5, the column means within 0.11) and 463.50 / 522.70
+  (outer; the three clean ends within 0.3, the bottom-left within 0.4 of its cleanest row). ROWS (measure.py rect B.Cu): end lands 255.18-267.58 / 255.11-267.40 / 319.00-331.82 / 319.27-332.30 ->
+  +-25.8 .. +-38.5 (12.6 tall), middle lands 280.12-287.45 / 279.73-287.40 / 299.22-307.18 / 299.61-307.19 -> centres
+  +-9.8, 7.6 tall: END_L21.1's rows (end +-25.6 .. +-38.46, 12.85 tall; middle +-0.25 mm, 8.2 tall) within 0.3 per edge
+  (this photo's threshold, as fp3a found) -> its rows kept. Isolated array, no polarity: element k between pad k and
+  pad 9 - k. Mask / paste / 3D: later steps.
+pads:
+  - {num: 1, shape: rect, at: [-20.45, -32.03], size: [18.3, 12.85]}
+  - {num: 2, shape: rect, at: [-20.45, "-0.25mm"], size: [18.3, 8.2]}
+  - {num: 3, shape: rect, at: [-20.45, "0.25mm"], size: [18.3, 8.2]}
+  - {num: 4, shape: rect, at: [-20.45, 32.03], size: [18.3, 12.85]}
+  - {num: 5, shape: rect, at: [20.45, 32.03], size: [18.3, 12.85]}
+  - {num: 6, shape: rect, at: [20.45, "0.25mm"], size: [18.3, 8.2]}
+  - {num: 7, shape: rect, at: [20.45, "-0.25mm"], size: [18.3, 8.2]}
+  - {num: 8, shape: rect, at: [20.45, -32.03], size: [18.3, 12.85]}

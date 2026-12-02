@@ -69,6 +69,17 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - Moved from the type agents' starting lists by more than 0.5: R5 (+1.7 in x), U2 (-1.1 in x), C3 (-0.9 in y), C1 (+0.55 in x).
 - Private build `--work p3s304h`: readback 0, DRC 1 / 0 (H1's annular ring, step 8). Report
   `S304_half/reviews/step3_draft_p3s304h.md`; check PNGs `work/S304_half/views/p3s304h/chk_*.png`, `labels_check.png`.
+- **Step 3 fix (fx3b), names** (review rv3s304h findings 1 / 2 / 7, SENSORS.md's cross-board naming rule 2): C16 ->
+  **R1** (dnp: the sister S206_half prints R1 at the same land pair, a resistor site on the clock line), C14 -> **C8**
+  (S206_half's printed C8; the ink blob beside the via fits its 2-glyph label), C15 -> **C11** (S206_half's name for the
+  same fitted 0402 under the potting); C8 / C11 / R1 printed nowhere else here (B.Mask read whole,
+  `work/S304_half/views/fx3b/silk_all_r.png`); provisional until step 4.
+- **Step 3 fix (fx3b), the potting lands** (finding 3): C11 / R1 back on the shared `SMD0402_19x19_P1.0mm` at their
+  centres; measure.py rect: 17.4-17.9 on B.Cu / B.Mask against 18.2-19.4 on the free 0402s, ~0.4 per side like for like
+  on B.Mask (the potting film over the unsanded land edges, edge noise); `SMD0402_19x19_P1.0mm_POT` deleted.
+- **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "shutter coil terminal").
+- Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring); check PNGs
+  `work/S304_half/views/fx3b/chk_C11_R1_BCu.png`, `chk_C8_BCu.png`.
 
 ## Status
 

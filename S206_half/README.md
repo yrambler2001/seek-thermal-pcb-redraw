@@ -79,6 +79,13 @@ Main board A; a split of board B (SENSORS.md).
 - Open points: R1 fitted or not, C11's value, X1's pin 1 / part, U4's function; S304_half's drafter places the same can.
 - Private build `--work p3s206h`: readback 0 differences, no PROBLEM lines; DRC 1 = H1's annular width (the user's 2a, step
   8). Check PNGs `work/S206_half/views/p3s206h/m_*.png`.
+- **Step 3 fix (fx3b), R3** (the 100r array; review rv3s206h finding 1): on the board-own
+  `decisions/footprints/RARRAY4_0804_END_L18.3.yaml`: lands 18.3 long at a 40.9 pitch (measure.py edges on B.Cu: inner
+  ends 481.91 / 504.34, the free outer ends 463.2 / 522.7 / 522.6 and a 4th ~462.4 on a trace taper); the shared
+  END_L17.9 misses the outer ends by 1.0-1.9, END_L21.1 by 1.9-2.5; rows as END_L21.1 (within 0.3); centre unchanged.
+  Check PNG `work/S206_half/views/fx3b/chk_R3_BCu.png`.
+- **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "shutter coil lead").
+- Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
 
 ## Status
 

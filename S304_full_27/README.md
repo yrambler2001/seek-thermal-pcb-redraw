@@ -100,6 +100,8 @@ F.Cu).
   die are the 1st, 18th and 20th from the left = C's GND lands 1 / 18 / 20.
 - **holes.yaml**: H1 / H2 (the shutter coil's terminals, the user's numbers 4 / 3) renamed **TH1 / TH2** as on the other
   four boards (ref only); H3-H5 unchanged.
+- **Step 3 fix (fx3b), TH1 / TH2** `value: TH` (B / C's value, on all five boards; was "MountingHole"). Fix build
+  `--work fx3b`: readback 0, no PROBLEM lines, DRC 22 / 0 (the known bond-land clearances).
 
 ## Status
 
