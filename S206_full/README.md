@@ -68,13 +68,37 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\
   user, the scale field now, TH1 / TH2 kept. Open for the user (step 3): P3 = 28 lands, not the DF40C-24 reference.
   Crops: `work\S206_full\views\r12s206f\` (q_*, ov_corners, check_field_*, reg_*).
 
+### Step 3 draft: parts (agent p3s206f, 2026-12-02; review pending)
+
+Private build `--work p3s206f`: readback 0, DRC 0 / 0; 4 PROBLEM lines from the shared land type `X2SON4_DQN_W10.3`
+(chamfer 5.5 > half the 10.3 land width; KiCad draws 5.15): a fix in the shared file, not this board's. Files
+`decisions/parts/bottom.yaml` (13 parts) and `decisions/parts/top.yaml` (the die); no board-own land types. Crops
+`work\S206_full\views\p3s206f\` (chk_* = the drawing over B.Cu / B.Mask@Parts / F.Cu; label_caps.png).
+- **No designators are printed** on S206_full: every name is by role, provisional until step 4 (B's designator for the
+  same part in the same role, else the next number after B's highest): U1 (LP5907SNX-2.8 "CI", B's U1; fp3b /
+  SENSORS.md call it U2, the sister S206_half prints U2), C7 / C14 (its output / input 2u2; B's C7 2u2, C14 1u), the
+  left column's three parallel 2u2 || 1n pairs C5 / C17, C16 / C4, C15 / C3 (B's CAM_VCC2 / 14 / 16 pairs; which rail
+  is which: step 4), R2 (10r array, B's R2), R29 (100r array: no B counterpart; S206_half prints R3), R30 (22k
+  pull-down: B's 22k R28 is the VBIAS resistor of sensor land 17, which has no trace here), J10 (the unfitted FPC
+  lands), U3 (the die), P3 (as SENSORS.md; S206_half prints P3).
+- **Values** (IMG_9518, 11 labels for 11 fitted passives): the left column 2u2 / 1n / 1n / 2u2 / 1n / 2u2 from the top;
+  the labels sit alternately above and below the row, two between caps: settled by the body colours (grey 2u2, beige
+  1n on B.Mask@Parts) and the copper (the caps pair up by their left lands, one of each per pair, as on B).
+- **J10 = fp3b's FPC12_P0.5_TABS, not fitted** (`dnp: true`): its 12 contacts and the two 38 x 19 tab lands (fp3a's
+  "bar lands with something fitted") carry only reflowed solder domes; no body, no lead.
+- **P3** DF40C-24DP at (638.38, 318.46) rot 270 (pin 1 at the right row's top); **U1** pin 1 from the copper (C7
+  across OUT / GND on the top row, the input cap C14 and a via on IN, EN alone to a via) and the body's corner mark;
+  **U3** rot 180 (die right of the row; the 5 traceless fingers are B's unconnected / test-point lands 3, 5, 6, 17, 18).
+- Doubtful: R2's lands read 18.5-18.9 long on B.Cu (18.0-18.5 on B.Mask) vs the shared type's 17.9 (edges within
+  0.15-0.51): shared type kept; C14 half under the shutter frame's leg (its lands are clear on B.Cu).
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1 inputs, frame, registrations | drafted (r12s206f), review pending |
 | 2 outline, holes | drafted (r12s206f), review pending |
-| 3 parts | - |
+| 3 parts | drafted (p3s206f), review pending |
 | 4 netlist (G2) | - |
 | 5 routing (G3) | - |
 | 6 pours (G3) | - |
