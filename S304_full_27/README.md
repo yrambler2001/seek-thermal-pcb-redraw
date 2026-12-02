@@ -74,13 +74,40 @@ the six questions (2026-12-01) are applied.
   `ovl_xray_fcu.jpg`, `ovl_xrayA_bcu.jpg`; drawing checks `chk_holes.png`, `chk_outline.png` (view.py, both faces).
 - `board.yaml`: copper_layers 2 (provisional for G1; G2 proposes 4 or 6), thickness 1.6 mm (unknown: G5).
 
+### Step 3 draft: parts (drafter p3s27, 2026-12-02)
+
+Report `S304_full_27/reviews/step3_draft_p3s27.md` (saved by the orchestrator). Private build `--work p3s27`: no PROBLEM line,
+readback 0; DRC 22 = clearance between U3's neighbouring bond lands (gap 3.82 mil = the type's 0.24 mm pitch minus its 5.63
+width: the original's lands; rules in step 8), no courtyard / hole finding. Scripts `work\S304_full_27\p3s27\`, crops
+`work\S304_full_27\views\p3s27\` (`chk_*.png`: every part on B.Cu / B.Mask@Parts, P3 also on B.Mask / B.Mask@Dirty, U3 on
+F.Cu).
+- **Files**: `decisions/parts/bottom.yaml` (12 parts) and `decisions/parts/top.yaml` (U3); all on the shared land types
+  (`sensors_common/footprints/`), no board-own type. Centres from `measure.py rect` on B.Cu (clean edges; an unclean edge
+  replaced by the land's other edge +- half the land length), P3 from `measure.py pads` on **B.Mask and B.Mask@Dirty** (the
+  brief: B.Cu's right row reads ~0.4 low there): (545.17, 402.81), rows 94.6 apart on the mask photos (type 94.96).
+- **Names**: printed (B.Mask silk, readable on the values photo IMG_9510): R1, R2, C1, C2, C4, C5, C6, C7, U1, U2, L3, P3
+  -- **no C3** is printed and no land is left for one (a gap in the original's numbering). **U1 / U2 are not ICs**: 0804
+  8-terminal chip arrays (grey, half-round terminations, unmarked), the same bodies as S304_full's L1 / L2 / L4 and C's L2 /
+  L5 (BK20104M121-T bead arrays on DATA0-7): 4-line filters; L3 the same kind (its 4 lines from P3 to the die's fan-out).
+  **Named by role (provisional until step 4): U3** = the sensor die (no designator printed; C's U3).
+- **Values** (the user's red labels on IMG_9510, matched by position): R1 51R, R2 10r (body '100'), C1 2u2, C2 1n, C4 2u2,
+  C5 1n, C6 2u2, C7 1n; U1 / U2 / L3 no label ('4-line filter array 0804'); P3 DF40C-24DP-0.4V(51). The three 2u2 + 1n pairs
+  and R2 are C's sensor-supply circuit (U3's VCC pins 2 / 19 / 21 each through one line of R2 with 2.2 uF + 1 nF; C's R2 is
+  0 R x 4, here 10 R x 4); R1's role (C has 100 R in MCLK / PCLK) in step 4.
+- **Orientation**: two-terminal parts and R2 / L3 rot 0 (pad 1 at -x), U1 / U2 rot 270 (pins 1-4 the P3-side column;
+  arrays have no polarity); P3 rot 270 (fp3a's numbering: pin 1 the right row's 2nd land from the top; pin 7 joins the GND
+  strip with the right corner tabs); **U3 rot 90** (land 1 at the left end): the lands that run on into the copper under the
+  die are the 1st, 18th and 20th from the left = C's GND lands 1 / 18 / 20.
+- **holes.yaml**: H1 / H2 (the shutter coil's terminals, the user's numbers 4 / 3) renamed **TH1 / TH2** as on the other
+  four boards (ref only); H3-H5 unchanged.
+
 ## Status
 
 | Step | State |
 |---|---|
 | 1 inputs, frame, registrations | drafted (r12s27), reviewed (rv12s27), fixed |
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
-| 3 parts | - |
+| 3 parts | drafted (p3s27) |
 | 4 netlist | - |
 | 5 routing | - |
 | 6 pours | - |
