@@ -1,0 +1,51 @@
+# S206_half -- inner copper read from the X-rays (step 4b). Reader: xs206h (X-ray reader), 2026-12-02.
+# Blind to the user's numbers (B.Numbers, IMG_9527, netlist/, decisions/, reviews/ not opened). Visual reading only.
+#
+# X-rays used
+# - x_8055... (registered layer XRay; the sharpest square-on view): read from the 16-bit source PNG sampled through the
+#   registration's homography + the frame's `canvas` field (no CLAHE), and its *_origin.raw for level checks.
+#   Polarity checked: holes / outside black, solder joints (X1, R1, C11, U3) white -> BRIGHT = ABSORBING (copper light).
+#   The PNG is strongly stretched: 0 copper layers ~0-10k, 1 layer ~25-35k, 2 layers ~50-56k, 3+ clip at ~65k
+#   (calibrated on spots with known outer copper). origin.raw is linear but soft: air ~52k, H2 keep-out ring 54.8k,
+#   F + B pours 61.5k, fan-region background (both faces bare) 59.4-59.9k.
+# - x_0c79... (tilted, unregistered): only for the second-angle check of x01 (crop x01_second_angle_0c79_zoom.png,
+#   source px). x_6b42 = the same projection seen from the other side; x_1861 cut by the image border: not used.
+#
+# Outer vs inner: F.Cu and B.Cu photos sampled where their copper lands on the X-ray (face parallax measured in step
+# 1/3: F features at +6.1, -0.7 mil, B features at -4.5, +0.6 mil from the mid-plane registration), shown beside the
+# X-ray, as outlines over it and as a fitted "outer copper only" prediction / residual (xs206h/*.png). F colours:
+# copper = cream (mask gone), light green (left pour), olive (central pour; see doubts), gold pads, light traces;
+# bare = teal / medium green. B (sanded): copper cream, bare dark green; under the potting, at H1 and around H2 the B
+# photo is unsanded (unknown). Parts on the component side (U3, P3, X1, R1-R3, R5-R7, C1-C13, U2, U4) and the die
+# absorb too.
+#
+# Overall: both faces are mostly pours, so most of the board shows 2-3 copper layers and the PNG saturates there:
+# inner copper is readable only where both faces are bare (the fan left of the die, small islands) and as the
+# black anti-pad rings around vias. No via-to-via inner trace is seen end to end with high certainty. What the X-ray
+# does show: (1) inner copper (plane, about 1.5-2 layers' worth) under the fan region with anti-pads around every
+# fan via; (2) black anti-pads (all layers bare out to r ~15-17 mil) around most vias; (3) two line features that
+# are on neither face (x01, x02). Doubts: the F olive area (copper under a dark adhesive?) is assumed copper; at
+# 0.8 mil/X-ray px with ~3 mil blur, thin spokes / traces read low; the via barrels smear +-6 mil in x (parallax),
+# so only the N / S sides of each via are informative.
+
+# ---- paths ------------------------------------------------------------------------------------------------------
+- {path: x01, members: [TH1, V006], points: [[116.8, 241.0], [162, 257], [200, 226], [250, 182], [288, 146], [300.5, 124.1]], w: 4, certainty: low, note: "A dark diagonal band 8-10 mil wide (less copper) from TH1's anti-pad ring (~(162,257)) up-right to V006's anti-pad (~(290,140)); on neither face: F is bare there (teal) for x 200-290 and the band also crosses the F light-green + B pours left of x 200 (still darker in the high-contrast crop); B is a uniform pour. Along x 200-245 it runs ~10 mil inside (and parallel to) F's cream-pour edge, ~10 mil from F's V006 trace. The tilted X-ray x_0c79 resolves it into TWO thin parallel dark lines ~5 mil apart running into TH1's ring: gap-trace-gap, i.e. an inner trace inside an inner plane (or a 2-edge slot in the plane). End points not resolved (both ends inside saturated / via areas). Electrical doubt: V006's F trace runs to the die's top bond lands, so a shutter-lead (TH1) join to V006 would be odd: could equally be a plane slot that only passes near V006. Crops x01_TH1_V006.png (8055, high contrast + outer-copper outlines), x01_bandA_xray_outlines.png, x01_bandA_profiles.png, x01_second_angle_0c79_zoom.png."}
+- {path: x02, members: [], points: [[505, 340], [505, 205], [520, 180], [545, 163], [575, 130], [592, 110]], w: 8, certainty: low, note: "A grey band (less copper) right of the die: vertical at x ~503-508 from y ~340 (beside R3's B lands) up to y ~205, then diagonal up-right toward ~(592,110) (V005 / U2 area). Not on B (uniform pour along it, except where it crosses the B trace at y ~170). F shows a SOFT lighter stripe of the same shape inside the olive area (true x ~510, no crisp copper edges), so it is not an F pour edge; the X-ray band sits ~5-11 mil left of where an F feature would show -> deeper than F. Read as a slot / split line in an inner plane, not a via-to-via trace; no via at either end. Crops x02_right_of_die_xray_F_B.png, r2_tr.png."}
+
+# ---- planes -----------------------------------------------------------------------------------------------------
+- {plane: p01, box: [195, 200, 320, 420], joined: [], cleared: [V011, V012, V013, V016, V017, V021, V022, V026, V028, V031, V032, V034, V035], certainty: medium, note: "The fan region (F bare teal except the fan traces, B bare dark green except traces): the X-ray between the vias is grey (PNG 37-52k; origin.raw 59.4-59.9k vs 54.8k at H2's all-layer keep-out and 61.5k on F + B pours) = inner copper about 1.5-2 copper layers' worth (one thick or two inner planes), while every via here sits in a black ring (all layers bare) of outer radius ~15-17 mil = anti-pads on the inner copper. No via in this box connects to it. Its edge toward the top-left follows x01. Crops p01_fan_plane_xray_F_B.png, p01_fan_plane_xray_outlines_pred_res.png, t_rawcmp_V021.png (origin.raw shows the same rings: not a sharpening halo)."}
+- {plane: p02, box: [15, 15, 715, 630], joined: [], cleared: [V005, V006, V007, V011, V012, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V023, V024, V025, V026, V027, V028, V029, V030, V031, V032, V033, V034, V035, V039, V040, V041, V042, V044, V045, V046, V047], certainty: low, note: "Board-wide inner copper is hidden under the outer pours (PNG saturated), so it is read only through the via rings (table p02_via_annuli_table.txt: X-ray level and outer copper at N / S r 12 / 15 and the diagonals r 13; sheets p02_via_annuli_sheet1-3.png). OFF = the X-ray is ~0-10k (no copper on any layer) directly N and S of the via at r 12 where both faces are bare there -> an inner anti-pad of r >= 12 on every inner layer. Possibly ON (inner copper reaches the via where both faces are bare, ~20-38k = ~1 layer): V008 (31-38k on N / S / NE / NW / SW; but B under the potting is unknown), V049 (N 22k, S 38k), V001 (N 39k, S 21k), V043 (21 / 22k), V048 (22-25k) -- listed here, not in `on`, because one copper layer of thermal spoke or an inner trace leaving the via reads the same. Not readable (outer thermals / pours or potting decide the ring): V002, V003, V004, V009, V010, V036, V037, V038."}
+
+# ---- nothing usable ---------------------------------------------------------------------------------------------
+- {nothing: n01, box: [315, 205, 485, 395], note: "behind the die (U5) and its attach on F, with the B traces under it: the die rectangle dominates; only B traces show through."}
+- {nothing: n02, box: [245, 25, 490, 235], note: "the potting over X1 / C11 / R1: X1's can and solder lands, C11's body and R1's two solder blobs (at ~(341,200) / (380,200): R1's lands carry solder like fitted parts) are white; B copper under the potting is not in the B photo. V002, V006, V008 rings readable, nothing else."}
+- {nothing: n03, box: [572, 180, 712, 462], note: "P3 (DF40C plug) on B: its 28 lands + pins and the B / F pours: saturated; only the via rings (V009, V010, V018, V029, V037, V038) show."}
+- {nothing: n04, box: [225, 450, 350, 612], note: "U3 (USON8 flash) on B: its package lands / leadframe are white; the B lands and traces under it."}
+- {nothing: n05, box: [18, 195, 195, 520], note: "left: F light-green pour + B pour + C1-C7 / R2 bodies and lands: 2-3 layers everywhere, PNG saturated; only the via rings."}
+- {nothing: n06, box: [560, 18, 712, 165], note: "U2 / R5 / C3 / C8 group with F cream + B pour: parts and thermals; only the via rings."}
+- {nothing: n07, box: [455, 255, 535, 335], note: "R3 (4-resistor array) solder lands; x02 passes along its right column."}
+- {nothing: n08, box: [410, 400, 478, 560], note: "U4, R6, R7 bodies and lands on B."}
+- {nothing: n09, box: [70, 25, 220, 150], note: "H1 (plated, ragged hole) and the unsanded B blob around it; F cream pour: saturated."}
+- {nothing: n10, box: [595, 505, 712, 628], note: "H2 (NPTH) and its unsanded B blob; the keep-out ring is the 0-copper reference only."}
+- {nothing: n11, box: [35, 510, 125, 600], note: "TH2 (shutter lead, plated) inside F + B pours: its rings saturate; no inner path from TH2 can be followed (unlike TH1's x01)."}
+- {nothing: n12, box: [15, 15, 245, 195], note: "top-left F cream pour + B pour: saturated except x01's band at its bottom-right edge."}
