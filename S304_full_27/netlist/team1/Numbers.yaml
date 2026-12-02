@@ -1,0 +1,17 @@
+# S304_full_27 -- the user's numbers (numbers photo IMG_9529) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# How: each green dot located on B.Numbers (registered, top view, view NN_all) against the drawn vias; every digit read on
+# the original photo (work\S304_full_27\inputs\src\IMG_9529.jpg, crops orig_cols / orig_top in views\n1s27): 23 dots,
+# all digits clear (no 6/9 or 1/7 doubt). The photo's left column is the top view's right column (mirror); the dots' order
+# down each column is the same in both. 21 vias and the two coil terminals TH1 / TH2 carry numbers; 41 vias have none.
+- {number: 1, members: [V002, V003, V058], note: "two dots on V002 / V003 (above the fan-out, under C5 / C4) and one on V058 (beside P3.24)"}
+- {number: 2, members: [V001, V049], note: "on the R2 'comb' top (V001) and on V049 (the 3rd dot of the short column at x ~535)"}
+- {number: 3, members: [TH2.1, V047], note: "on TH2 (the coil terminal near R2) and on V047 (2nd of the short column)"}
+- {number: 4, members: [TH1.1, V042], note: "on TH1 (top-left coil terminal) and on V042 (1st of the short column)"}
+- {number: 5, members: [V048, V059], note: "7th dot of the right column (V048) and 7th of the middle column (V059, the die's lower-right corner)"}
+- {number: 6, members: [V041, V050], note: "6th of the right column / 6th of the middle column"}
+- {number: 7, members: [V037, V043], note: "5th of the right column / 5th of the middle column"}
+- {number: 8, members: [V035, V036], note: "4th / 4th"}
+- {number: 9, members: [V030, V031], note: "3rd / 3rd"}
+- {number: 10, members: [V028, V029], note: "2nd of the middle column (V028) / 2nd of the right column (V029)"}
+- {number: 11, members: [V023, V024], note: "1st of the middle column (V023) / 1st of the right column (V024)"}
+- {unnumbered: [V004, V005, V006, V007, V008, V009, V010, V011, V012, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V054, V055, V056, V057, V060, V061, V062], note: "no dot on these: the fan-out vias V004-V019, the 7 x 3 grid, V054-V057"}

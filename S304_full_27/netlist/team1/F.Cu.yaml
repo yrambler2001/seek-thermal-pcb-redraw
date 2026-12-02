@@ -1,0 +1,33 @@
+# S304_full_27 F.Cu (sensor side, read through its mask) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# How: by eye on view.py crops of F.Cu (--work v4), bare photo and a G-B contrast copy of the same crops (copper under the
+# blue mask reads greener: traces / pour ~ -10..-30, laminate in gaps ~ -45..-55); measure.py level and point profiles
+# (prof.py / radial.py / grid.py in work\S304_full_27\views\n1s27\: they only print point samples) to check gaps, rings
+# and which land each fan-out trace leaves from. No thresholding, no region growing.
+# The face: one large pour (copper under the mask) over the whole board; round the die's bond lands a cut-out (bare of
+# pour) holds the 16 fan-out traces from the lands up to their vias; the P3-side vias and the die's right-edge vias sit in
+# their own clearances. The bare die is glued over x ~215-465, y ~285-492 and hides the copper under it.
+# Overall doubts: under the die nothing is readable (the X-ray there is dominated by the component side's traces and
+# pours); lands 18 / 20 run on under the die, lands 3 / 4 / 22 / 23 show no trace; TH2 has a small nub across its ring.
+- {group: F1, members: [U3.1, V002, V003, V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V054, V055, V056, V057, V058, V060, V061, V062], note: "the large pour (plainly the ground pour). Vias in it show no clearance ring (radial G-B samples r 8-15 stay at pour level, min > -42; a clearance reads -45..-55): the 7 x 3 grid left of the die, V054-V057 just below the die, V058, and V002 / V003 above the fan-out cut-out. U3.1 joins the pour on its left side at (227-233, 266-276) (G-B grid continuous, no gap); U3.1 also runs on under the die (bright at x 234-236, y 281-283)."}
+- {group: F2, members: [U3.2, V015], note: "fan-out trace from land 2 straight up (x 244-250 at y 261) into V015's ring (view L25 / FGL_255)"}
+- {group: F3, members: [U3.5, V018], note: "V018's teardrop runs down-right (x 266-270 at y 253, 270-276 at y 261) to land 5; lands 3 and 4 have no trace (y 261 dark over x 250.5-269)"}
+- {group: F4, members: [U3.6, V012], note: "trace x 282-287 from land 6 up into V012's ring bottom (copper 273-286 at y 247)"}
+- {group: F5, members: [U3.7, V004], note: "trace from land 7 (292-297 at y 253) up-left to x 286-291 (y 226-241) into V004's ring"}
+- {group: F6, members: [U3.8, V011], note: "trace x 300-306 from land 8 up into V011's ring bottom (y 239)"}
+- {group: F7, members: [U3.9, V005], note: "trace x 310-316 from land 9 up to V005's ring (y 225)"}
+- {group: F8, members: [U3.10, V009], note: "trace x 320-325 from land 10 up into V009's ring (y 235)"}
+- {group: F9, members: [U3.11, V016], note: "trace x 329-335 from land 11 up into V016's ring (y 252)"}
+- {group: F10, members: [U3.12, V006], note: "trace from land 12 up at x 345-350 (y 229-257) into V006's ring bottom (view Z_v6)"}
+- {group: F11, members: [U3.13, V007], note: "trace from land 13 up at x 353-358 (y 229-257), bending right into V007's ring (view Z_v6)"}
+- {group: F12, members: [U3.14, V013], note: "trace from land 14 up-right (361-366 at y 249-253) into V013's ring bottom (y 246)"}
+- {group: F13, members: [U3.15, V008], note: "trace from land 15 up-right (376-383 at y 249, 381-387 at y 233-245) into V008's ring (y 229)"}
+- {group: F14, members: [U3.16, V010], note: "trace from land 16 up-right (390-395 at y 241-245) into V010's ring bottom (y 233)"}
+- {group: F15, members: [U3.17, V014], note: "trace from land 17 diagonally up-right past V010 (dark gap 410-413 at y 233 between them), then along a channel at y ~229-232 to x ~525, ending at V014 (530.9, 237.9), which sits in its own clearance (views FG3, RG3)"}
+- {group: F16, members: [U3.19, V019], note: "trace x 404.5-410.5 at y 261 from land 19 up-right into V019's ring; land 20 has no trace up (y 261 dark over 411-424; the bright arc at y 260 is V019's dimple edge)"}
+- {group: F17, members: [U3.21, V017], note: "V017's teardrop curves down-left to x 423-431 at y 260-262 (G-B grid), onto land 21 (422.5-428.1)", doubt: "the trace foot (centre ~427.5) lies between lands 21 and 22 but overlaps land 21 only; land 22 shows no trace of its own"}
+- {isolated: [V001, TH1.1], note: "full clearance rings in the pour: V001 dark (-45..-55) at r 10-13 at every angle; TH1 dark at r 34-35 at every angle (radial.py)"}
+- {isolated: [TH2.1], note: "clearance ring r ~33-36 round the land, dark at every angle except 180 deg", doubt: "a short nub crosses the outer part of the ring at (362-369, 115-119) (raw crop TH2L: light-blue, i.e. copper-coloured, 3 mil wide with a blob at 360-364); the inner dark arc at x 370-372 looks continuous, so read as not joined. Could be a single thermal spoke to the pour. The user's numbers support 'not joined': TH2 carries 3, the pour's vias carry 1."}
+- {isolated: [V024, V029, V030, V035, V037, V041, V048, V042, V047, V049], note: "P3-side vias, each in its own clearance; neighbouring rings are separated by dark gaps (profiles at x 563-567 and 534-535: e.g. V024|V029 dark 320-323, V035|V037 382.5-386, V041|V048 418-422, V047|V048 dark 544-551 at y 439.5)"}
+- {isolated: [V023, V028, V031, V036, V043, V050, V059], note: "the vias along the die's right edge (and V059 at its lower-right corner): a clearance arc on the outer side of each; their inner halves lie under the die edge / glue", doubt: "inner halves hidden under the die edge (x < ~465); no trace between them is visible, the X-ray cannot separate this face there"}
+- {isolated: [U3.18, U3.20], note: "lands 18 and 20 run on down under the die (bright at x 396-398 and 415-417, y 281-283) like land 1; nothing joins them above", doubt: "hidden under the die: where they go (presumably the copper under the die, perhaps the pour) cannot be read; the X-ray there shows the component side's pour"}
+- {isolated: [U3.3, U3.4, U3.22, U3.23], note: "no trace leaves these lands above (y 258-264 dark over them, views L25 / L21 / R2)", doubt: "they might connect under the die; nothing readable there"}

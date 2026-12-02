@@ -1,0 +1,56 @@
+# S304_full_27 B.Cu (component side, sanded: copper bright, laminate dark) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# How: by eye on view.py crops of B.Cu (--work v4, zoom 6-10 with labels), and character grids of grey point samples at a
+# 1-mil pitch (grid.py) / radial samples (radial.py) to settle every gap; each trace followed from end to end.
+# The face: one large ground pour (left 7 x 3 via grid, the top, round TH2, the right edge strip, the bottom); inside it
+# dark-outlined channels hold the die-signal traces (fan-out vias -> filter inputs U1.5-8 / U2.5-8 / L3.1-4), the filter
+# outputs (U1.1-3 / U2.1-4 -> vias; U1.4 and L3.5-8 -> P3 by long traces), the P3 fan-in and the supply cluster (R2,
+# C1-C7). Three floating copper shapes with no pad or via touch nothing and are not listed (no members): (395-457,
+# 255-298) with a strip x 391-398 down to y 372 between U1's columns; (404-478, 355-392) right of U1.4 / U2.1; (525-553,
+# 342-404) between P3's rows (X-ray: no via barrel in any of them).
+# Overall doubts: few; the P3.MP name covers four separate lands (see F... B1 note).
+- {group: B1, members: [C6.1, C7.1, C2.2, C1.2, P3.MP, P3.2, P3.7, P3.24, V058, V020, V021, V022, V025, V026, V027, V032, V033, V034, V038, V039, V040, V044, V045, V046, V051, V052, V053, V054, V055, V056, V057, V060, V061, V062], note: "the large pour (plainly ground). The grid vias show no clearance (radial grey r 8-15 all > 180). V054-V057 sit in a band y ~493-502 joined to the left pour at x 238-249. C6.1 / C7.1 join the left pour directly; C2.2 by a strip x 500-512 up to the pour; C1.2 by the region x 476-560, y 250-268 that runs on down to P3's left-top MP land (region x 527-541, y 288-338, which also takes P3.2's right end). P3.7 and P3's right-top / right-bottom MP lands join the right edge strip (x 612-632). P3.24's right end joins V058's ring, which joins P3's left-bottom MP land (grid 470-536 x 480-514). The four MP lands are one name here (the connector's shell)."}
+- {group: B2, members: [R2.1, R2.2, R2.3, R2.4, V001], note: "the 'comb': R2's four top lands run up and join in one bar at y ~48-60 round V001, enclosed by a clearance from the pour (grid 250-350 x 30-80)"}
+- {group: B3, members: [R2.7, C6.2, C7.2, V015], note: "R2.7's trace down-left to C6.2 (joins at y 162); C6.2-C7.2 by a short trace x 256-261 (y 184-197); C7.2's trace down-left to V015; V015 has a clearance from the left pour (7 mil gap at y 249)"}
+- {group: B4, members: [R2.6, C5.2, C4.2, V019], note: "R2.6's trace to C5.2's top-left; a band y 175-180 from C5.2's right side to C4.2's top-left (passing over C4.1 with a gap, y 181-184 dark); C4.2's bottom-right diagonal down-right to x 422-427 and down into V019's ring top; V019 sits in a notch of the floating shape below it (gap y 261-267)"}
+- {group: B5, members: [R2.5, C2.1, C1.1, V017], note: "R2.5's trace down-right to a band y 162-167 (x 346-398), then the diagonal (391-398 at y 168 to 432-439 at y 208) into C2.1's top-left; C2.1's bottom leg x 438-443 down into V017's ring; V017's ring joins C1.1's top-left (rows 248-252). Separate from the pour above (gap y 206-208)."}
+- {group: B6, members: [C5.1, V002], note: "C5.1's bottom joins V002's ring by a neck x 290-297, y 185-187; no other copper"}
+- {group: B7, members: [C4.1, V003], note: "C4.1's left side joins V003's ring by a short neck at y ~193-197 (x 341-347)"}
+- {group: B8, members: [R1.1, V014], note: "R1.1's bottom straight down into V014's ring; V014 in its own clearance"}
+- {group: B9, members: [R1.2, P3.8], note: "R1.2's trace down x 568-570, diagonal down-left to x 548-552 (y 286-326), then diagonal down-left (544-548 at y 332 ... 518-522 at y 358) onto P3.8's right end"}
+- {group: B10, members: [V018, L3.1], note: "V018's trace straight down x 259-263 to L3.1"}
+- {group: B11, members: [V012, L3.2], note: "V012's trace down x 272-276, jog right at y ~400-410 to x 280-283, down to L3.2"}
+- {group: B12, members: [V004, L3.3], note: "V004's trace down x 285-288, jog right at y ~404-418 to 300-303, down to L3.3"}
+- {group: B13, members: [V011, L3.4], note: "V011's trace down x 298-301, jog right at y ~404-426 to 320-323, down to L3.4"}
+- {group: B14, members: [V005, U2.5], note: "V005's trace down x 307-310 to y ~404, diagonal down-right to U2.5 (joins at y 456)"}
+- {group: B15, members: [V009, U2.6], note: "V009's trace down x 320-323, x 315-318 from y ~285, diagonal from y ~384 into U2.6 (y 436)"}
+- {group: B16, members: [V016, U2.7], note: "V016's trace down-left to x 327-330 (y 270-280), 323-326 (y 300-370), diagonal to U2.7 (y 418)"}
+- {group: B17, members: [V006, U2.8], note: "V006's trace down x 345-349, jog left to x 331-336 (y 280-366), diagonal down-right to U2.8 (y 397)"}
+- {group: B18, members: [V007, U1.5], note: "V007's trace down x 352-356, jog left to 339-346 (y 270-340), diagonal into U1.5 (y 361)"}
+- {group: B19, members: [V013, U1.6], note: "V013's trace down x 361-366, jog left to 355-359 (y 270-300), down-right into U1.6 (y 342)"}
+- {group: B20, members: [V008, U1.7], note: "V008's trace down x 381-385, diagonal down-left to 364-368 (y 280-290), into U1.7 (y 322)"}
+- {group: B21, members: [V010, U1.8], note: "V010's trace down, diagonal down-left parallel to the floating shape (gap 7-9 mil) to x 372-376 at y 285-300, into U1.8's top"}
+- {group: B22, members: [U1.1, V023], note: "U1.1's right end, trace right along y ~305-308, up-right into V023's ring; no join to P3's MP land (gap at 476-480, 292-298)"}
+- {group: B23, members: [U1.2, V028], note: "trace right along y ~324-328 into V028; dark between V028 and P3.2's left end"}
+- {group: B24, members: [U1.3, V031], note: "trace right along y ~343-348, down-right into V031"}
+- {group: B25, members: [U1.4, P3.16], note: "a trace from U1.4's lower-left corner (403-407, 372) down-left to x 394-397, straight down to y 468, diagonal down-right to (440, 513), right along y ~513-515 under P3's left-bottom MP land to x ~533, up x 533-536, up-right to x 546-550 (y 414-466), round V042 (arc over it, gap on both sides) into P3.16's right end", doubt: "the join at U1.4 is at the land's corner (grid row 372 x 403-407 touches the land's bottom edge); nothing else meets the trace there"}
+- {group: B26, members: [U2.1, V036], note: "trace right along y ~400, up-right into V036's ring bottom"}
+- {group: B27, members: [U2.2, V043], note: "trace right along y ~425 into V043"}
+- {group: B28, members: [U2.3, V050], note: "diagonal from U2.3's bottom-right (427-432 at y 448) down-right into V050's ring"}
+- {group: B29, members: [U2.4, V059], note: "diagonal from U2.4's bottom-right (428-432 at y 468) down-right into V059's ring top (y 496)"}
+- {group: B30, members: [L3.5, P3.17], note: "L3.5's band y 520-523 right to x ~530, up x 541-545, up-right (550-553 at y 476, 568-573 at y 448) onto P3.17's left end"}
+- {group: B31, members: [L3.6, P3.19], note: "L3.6's bottom diagonal down-right to y 535, up to the band y 529-532 (x 331 ->), right to x ~546, up x 549-552, up-right onto P3.19's left end (572-575 at y 462)"}
+- {group: B32, members: [L3.7, P3.21], note: "L3.7's bottom diagonal to the band y 543-545 (x 298-340), step to y 539-541, right to x ~555, up x 557-560, up-right onto P3.21's left end (570 at y 478)"}
+- {group: B33, members: [L3.8, P3.23], note: "L3.8's bottom diagonal to the band y 551-553 (x 295-364), step to y 546-549, right to x ~565, up x 566-569 onto P3.23's left end"}
+- {group: B34, members: [V024, P3.1], note: "V024's ring joins P3.1's left end (x 571, y 313-316 copper)"}
+- {group: B35, members: [V029, P3.3], note: "V029's ring joins P3.3's left end (x 571, y 329-336)"}
+- {group: B36, members: [V030, P3.5], note: "V030's ring joins P3.5's left end (x 571, y 348-352)"}
+- {group: B37, members: [V035, P3.9], note: "V035's ring joins P3.9's left end (x 571, y 376-379); P3.7 between them is not joined at its left end"}
+- {group: B38, members: [V037, P3.11], note: "V037's ring overlaps P3.11's left end"}
+- {group: B39, members: [V041, P3.13], note: "V041's ring joins P3.13's left end (x 571-575, y 408-416)"}
+- {group: B40, members: [V048, P3.15], note: "P3.15's left end runs down-left (564-575 at y 426-428) into V048's ring"}
+- {group: B41, members: [V042, P3.18], note: "from P3.18's right end a diagonal up-right (523-527 at y 432) into V042's ring bottom; separate from V047's ring"}
+- {group: B42, members: [V047, P3.20], note: "from V047's ring bottom a diagonal down-left (518-527 at y 452) onto P3.20's right end"}
+- {group: B43, members: [V049, P3.22], note: "V049's ring bottom-left runs down-left onto P3.22's right end (y 466-470)"}
+- {isolated: [TH1.1, TH2.1], note: "full clearance rings (radial grey dark r 32-37 at every angle); no trace on this face"}
+- {isolated: [R2.8], note: "R2's fourth line: R2.8 touches nothing (dark all round, y 145-160 below it only R2.7's trace)"}
+- {isolated: [P3.4, P3.6, P3.10, P3.12, P3.14], note: "both ends dark (grids 512-562 x 288-410 and 455-490 x 352-400, view BQ1); the floating shapes beside them do not touch them (e.g. the shape's arm ends at x 470 at y 372-375, P3.10 starts at 478)"}
