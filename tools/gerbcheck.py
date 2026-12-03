@@ -55,7 +55,9 @@ def main():
     print(f"fab files {gdir.relative_to(fa.ROOT)} (read with gerbonara) vs the design ({rbdir.relative_to(fa.ROOT)}"
           f"/readback.json) and the photos; pictures in {views.relative_to(fa.ROOT)}")
     summary = []
-    for L in COPPER:
+    n_cu = int((fa.load_yaml(b.dir / "decisions" / "board.yaml") or {}).get("copper_layers", 6))
+    copper = ["F.Cu"] + [f"In{i}.Cu" for i in range(1, n_cu - 1)] + ["B.Cu"]  # the board's own (4 on the sensor boards)
+    for L in copper:
         png = views / f"{L.replace('.', '_')}.png"
         r = subprocess.run([sys.executable, str(TOOLS / "zonecheck.py"), a.board, L, "--gerber", str(gdir), "--png",
                             str(png), "--top", str(a.top)] + vargs, capture_output=True, text=True)

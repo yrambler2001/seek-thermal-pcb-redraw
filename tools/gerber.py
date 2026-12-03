@@ -116,5 +116,10 @@ def drills(d: Path, b: fa.Board):
         for f in e.objects:
             k = 1.0 if f.unit == MM else 25.4
             kd = 1.0 if getattr(f.aperture, "unit", f.unit) == MM else 25.4
+            if hasattr(f, "x1"):  # a routed slot (an oval hole, drill `oval: route`): its centre and overall length
+                ln = ((f.x2 - f.x1) ** 2 + (f.y2 - f.y1) ** 2) ** 0.5
+                out.append((o[0] + (f.x1 + f.x2) / 2 * k / mpu, o[1] - (f.y1 + f.y2) / 2 * k / mpu,
+                            (f.aperture.diameter * kd + ln * k) / mpu, plated))
+                continue
             out.append((o[0] + f.x * k / mpu, o[1] - f.y * k / mpu, f.aperture.diameter * kd / mpu, plated))
     return out
