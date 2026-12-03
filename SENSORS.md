@@ -835,6 +835,33 @@ applied; no per-item fixes), crops `work/<board>/views/g5m/`.
   `gerber.py` needs `fab.yaml`'s origin (the surveys used a wrapper with KiCad's page origin); S304_full's V067 has no
   net (IPC-D-356 lists it so).
 
+### G5 method: the user's answers (2026-12-03, `out/review_sensors/g5_choices.html`)
+
+"1: a, 2: b, 3: a, 4: a, 5: a, 6: a -- u4 74AHC1G32GW. for s206 lets use same parts as s304 for now, 7: b, 8: a --
+place current model(sensor) as on real photos":
+
+1. **a, as B / C**: faithful + JLCPCB + PCBWay at 4 / 4 mil, four finishes each (ENIG / leaded HASL / lead-free HASL /
+   OSP); variant drafters on their own part files (both fabs at once), no reviewer agents; `fab.yaml` per board,
+   `fab.py`, `gerbcheck.py`, three review pages per board; stop S5.
+2. **b, 1.0 mm on all five** (applied: each `board.yaml` `thickness` 1.0mm + a nominal symmetric 4-layer stack
+   0.035 / 0.21 / 0.0175 / 0.475 / 0.0175 / 0.21 / 0.035 mm, mask green (S206 pair) / blue (304 boards), white silk,
+   ENIG). Every via of the five boards is then in PCBWay's normal class (thickness : hole <= 6.6); JLCPCB unchanged.
+3. **a, as B**: bond lands kept where they meet the fabs' minimum; only S206_half's (3.46 = 0.088 mm) widened to 4 in
+   the fab sets.
+4. **a**: S304_full_27's ring flats grown to a 4-mil via ring in the PCBWay set (C's 9a medium class): the neighbours
+   nudged, P3's lands trimmed where needed.
+5. **a**: the mask slivers where the original has one opening (S304_full R5.2 | TP1.1; S304_half the potting circle |
+   L1.3 / L1.4, C4.1 | R2.6) merged into one opening in the fab sets.
+6. **a** with the user's note: **U4 = 74AHC1G32GW** (the "AG" SC-70-5) on S206_half and S304_half (applied in
+   `parts/bottom.yaml`); "for s206 lets use same parts as s304 for now": S206_half's parts take S304_half's entries (X1
+   the same "oscillator 2.5 x 2.0 mm, 4 pads (to be supplied: frequency not read)" on both); in the BOM by package and
+   marking where no part number is known.
+7. **b**: a coloured local copy of Hirose's DF40C-24DP STEP for P3 (as A's J3: black housing, gold contacts; not in
+   git), on all five boards.
+8. **a** with the user's note "place current model (sensor) as on real photos": the user's die model kept, its die body
+   placed where the photo's die is (S304_full_27: ~8 mil right of the stitch-centred placement); the same rule for the
+   other boards' die models where a photo shows the die or its outline.
+
 ## Status
 
 | Group | Steps | State |
@@ -843,7 +870,7 @@ applied; no per-item fixes), crops `work/<board>/views/g5m/`.
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); **S4b reached 2026-12-03** (step 8: 8a rules, 8b drafts, reviews, fixes; DRC 0 / 0 on all five; 3D models; "G4 S4b results"); the user's review in KiCad |
-| G5 | 9: Gerbers, drill, assembly files | surveys g5m206 / g5m304 / g5m27 done 2026-12-03 (probe files, "G5 method surveys"); NPTH inner-copper fix on S304_full_27; **the G5 method page waits** (`out/review_sensors/g5_choices.html`) |
+| G5 | 9: Gerbers, drill, assembly files | surveys g5m206 / g5m304 / g5m27 done 2026-12-03 ("G5 method surveys"); NPTH inner-copper fix on S304_full_27; **method decided 2026-12-03** ("G5 method: the user's answers": 1a, 2b 1.0 mm, 3a-6a, 7b, 8a); stack-up / U4 applied; variant drafters, the 3D agent and fab.yaml next |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
 
