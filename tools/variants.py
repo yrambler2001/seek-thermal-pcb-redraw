@@ -319,6 +319,9 @@ def apply(D, name: str) -> dict:
         for k in PAD_FIELDS & set(e):
             pd[k] = e[k]
         D.info.append(f"variant {name}: pad {e['fp']}.{e['pad']}: {', '.join(sorted(PAD_FIELDS & set(e)))} replaced")
+        if "at" in e:  # G5 (orchestrator, 2026-12-03; drafter v9ze): the pads' board positions (readback check, track
+            # ends named by pad) follow a moved pad: the index was made before the variant was applied
+            D.pad_index = D._place_pads()
     parts = {str(p["ref"]): p for p in D.parts}
     for i, e in enumerate(V.get("mask") or []):
         w = f"{where} mask entry {i + 1}"

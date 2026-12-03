@@ -1,0 +1,7 @@
+# Variant "pcbway", part file of the drafter v9zz (solder mask; board S304_full_27 step 9, G5, 2026-12-03). Units mil.
+# The mask webs (C's 12a; D's answer for this fab on blue: webs >= 4.5, "the openings shrunk just enough", D's sets
+# >= 4.55): PCBWay's mask bridge on a coloured (blue) mask is 4.5 mil in its normal class (4 medium). Measured on the
+# readback of the private build v9zzp (opening polygons incl. the 'mask trim' openings round tented vias; script
+# work/sensors/g5v/v9zz/mask13.py). PCBWay states no land-opening-to-trace rule (JLCPCB's 13a is in jlcpcb.mask.yaml only).
+mask:
+  - {ref: P3, mask: 1.35, note: "C's 12a with D's PCBWay web (blue mask: 4.5 normal class, openings shrunk just enough, >= 4.55 as D): P3's land openings (mask 1.44, step 7's B.Mask reading) leave 26 webs of 4.37 between neighbouring lands (lands 8.5 wide at 0.4 mm = 15.75: gap 7.25 - 2 x 1.44; P3.1 | P3.3 at (572.9, 324.1) ... P3.MP | P3.1 / P3.2, the trims round V037 / V041 / V058 the same); P3's expansion 1.44 -> 1.35 (all its lands, the MP tabs and the trimmed openings with them): every web 7.25 - 2.70 = 4.55. The next web C5.2 | C4.1 4.55 (unchanged); no other web below 4.55"}
