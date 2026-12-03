@@ -1,0 +1,3 @@
+# step 8a (orchestrator, 2026-12-03): documented exceptions of the user's G4 answer 6a. Each rule covers exactly the named items; tested on a
+# build (each removes only its own DRC items). This file loads after rules.yaml (a later rule wins in KiCad).
+- {id: ring_H1, constraint: annular_width, min: 2.4, condition: "A.Type == 'Pad' && A.memberOfFootprint('H1')", note: "the user's 6a: an H1-only ring rule (the burnt GND land as measured, the user's S1a 2a): annular 2.45 = (64.0 - 59.1) / 2; every other pad / via keeps KiCad's default"}

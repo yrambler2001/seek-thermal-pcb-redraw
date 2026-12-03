@@ -1,0 +1,7 @@
+# DRC findings accepted as the original has them (step 8a (orchestrator, 2026-12-03); the user's G4 answer 6a: exclusions for the dangling vias
+# and S304_full_27's no-net islands, as A-D). Each is a KiCad DRC exclusion of that one item's marker, written into
+# the project by draw.py (with this id and note as its comment).
+- {id: EXF01, check: via_dangling, item: V023, note: "MISO (564.9, 326.2): joined on B.Cu only (TB028; its ring touches P3.14's inner end, the same net); a real via (X-ray barrel, the user's number), no copper on F.Cu or the inner layers (g4m206 sec. 4)"}
+- {id: EXF02, check: via_dangling, item: V044, note: "U3_4 (400.8, 437.5): joined on In2 only (TK006); a real via (X-ray barrel, the user's number) in closed clearances on both faces (g4m206 sec. 4)"}
+- {id: EXF03, check: via_dangling, item: V054, note: "FLAG+ (164.7, 539.2): joined on In2 only (TK009); a real via (X-ray barrel, the user's number), bare rings on both faces (g4m206 sec. 4)"}
+- {id: EXF04, check: via_dangling, item: V056, note: "FLAG+ (400.5, 559.2): joined on In1 only (TJ002; the F hole plugged); a real via (X-ray barrel, the user's number) (g4m206 sec. 4)"}

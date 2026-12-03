@@ -1,5 +1,6 @@
 name: SENSOR_18P_P0.229_S206F
 type: smd
+teardrops: false   # step 8a (orchestrator, 2026-12-03): moved here from the per-pad `teardrop: false` entries (S206_full U3; teardrops/main.yaml): none of this type's lands shows a flare on the photo (S3c)
 description: "18 wire-bond lands 12.84 x 3.84 mil at B's 9.0252 mil (0.2292 mm) pitch, rounded ends (S206_full's U3 die)"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). S206_full only. Candidate B's SENSOR_18P_P0.229_tw

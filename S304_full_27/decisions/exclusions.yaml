@@ -1,0 +1,6 @@
+# DRC findings accepted as the original has them (step 8a (orchestrator, 2026-12-03); the user's G4 answer 6a: exclusions for the dangling vias
+# and S304_full_27's no-net islands, as A-D). Each is a KiCad DRC exclusion of that one item's marker, written into
+# the project by draw.py (with this id and note as its comment).
+- {id: EXF01, check: isolated_copper, item: ZB06, note: "no-net B.Cu island 1 under U1 (the agreed reading; on the photo, no pad, via or track joins it; S3c review r3c27): kept, as A / C / D"}
+- {id: EXF02, check: isolated_copper, item: ZB07, note: "no-net B.Cu island 2 east of U1.3 / U1.4 (the agreed reading): kept, as A / C / D"}
+- {id: EXF03, check: isolated_copper, item: ZB08, note: "no-net B.Cu island 3 right of P3.8-P3.12 (the agreed reading): kept, as A / C / D"}

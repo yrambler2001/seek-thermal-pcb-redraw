@@ -686,6 +686,42 @@ bolder glyphs everywhere.
 library copy matches a trimmed pad by number and place (P3's four MP tabs share a number; D rebuilt unchanged); selftest
 M3 / R2 / R3.
 
+## G4 S4b, step 8a: rules, exclusions, teardrop flags (orchestrator, 2026-12-03)
+
+The user's 6a bundle, from the drawn minimums measured on copies of the s4a builds (scratchpad `sensors/drc_min.py`:
+kicad-cli DRC with wide test limits; `edge_min.py`: copper to the outline from the readback, as KiCad measures it, to the
+edge line's centre); values rounded down (edge 0.1, hole-to-hole 0.5, text 0.5 / 0.1). `board.yaml rules`:
+
+| Board | Clearance | Edge (drawn) | Hole-to-hole (drawn) | Hole clearance | Text h / t (drawn) | Own rules, exclusions |
+|---|---|---|---|---|---|---|
+| S206_full | 3.94 (net class too) | 21.4 (21.44 pour corners) | 13.5 (13.91) | 7.5 (In2 CAM_VCC2 past V024 5.62: 8b) | 12.5 / 3.0 (13.0 / 3.10) | EXF01-04 the dangling vias V023 / V044 / V054 / V056 |
+| S206_half | 3.94 | 14.2 (14.27) | 17.5 (17.84) | 7.5 (3 In2 tracks 6.55-7.25: 8b) | 15.0 / 3.4 (15.5 / 3.40) | `rules/step8.yaml ring_H1` 2.5 (2.60); EX01 kept |
+| S304_full | 3.94 | 19.5 (19.55) | 14.5 (14.63) | 7.5 (3 In2 tracks 6.77-7.12: 8b) | 12.0 / 2.8 (12.08 / 2.85) | EXF01 V057 (U3_4's dead end) |
+| S304_half | 3.94 | 9.6 (9.63) | 15.5 (15.68) | 7.5 (2 In2 tracks 6.00 / 6.60: 8b) | 16.5 / 3.9 (16.75 / 4.0) | `ring_H1` 2.4 (2.45) |
+| S304_full_27 | 3.94 + `clear_U3_lands` 3.8 (U3's lands and fan traces, not zones) | 7.8 (7.87: KiCad's default had clipped one pour corner) | 12.0 (12.18) | **6.3 provisional**: the faithful outer copper itself comes to 6.38-7.47 from holes (F.Cu CAM_DATA5 past V011, the fan's vias, P3.MP, ARESET_N); the In1 FLAG+ run (5.60-6.60, supposed) moves in 8b; the rule = the outer minimum after 8b | 18.5 / 4.2 (18.9 / 4.23) | EXF01-03 the no-net islands ZB06-ZB08 |
+
+- `mask_windows_allow_bridges: true` on all five (as B / C): the 199 solder_mask_bridge items (KiCad's cap) gone; the land
+  openings and the `mask xy` polygons stay checked. Left: 5 at P3.9's trimmed opening on S304_full_27 (all DATA0 items:
+  the trim radius 7.56 is inside the round ring 7.9; the ring flats of 8b should clear it).
+- **Teardrop flags into the land types** (`teardrops: false`, the per-pad entries removed): `SENSOR_18P_P0.229_S206F`
+  (13), `SENSOR_18P_P0.233_S206H` (13), `SENSOR_23P_P0.24_S304F` (20), `SENSOR_23P_P0.24_S304H` (23), `ARRAY0804_8P_L23`
+  (48, both 304 boards), S304_full's `MH_PTH_43_61` (2). Stay per pad: the 0402 / cap-link classes, TP2 / TP17
+  (`TP_D18.3` also carries flared TPs), S304_full_27's U3 (funnel class with 1 / 18 / 20 false) and P3 (9 of its lands:
+  8b checks the rest).
+- **Result** (builds `--work o8a`): readback 0 on all five; pours unchanged (S304_full_27's two corners +3.9 mil^2 at the
+  7.8 edge); the teardrops follow the new clearance in four spots (8b checks each on the photo: S206_half one via
+  teardrop now drawn at (238.7, 363.8); S304_full_27 one B.Cu via teardrop gone at (320.6, 231.5) and U3's eight funnel
+  teardrops 5.4 mil^2 narrower each; S206_full In2 +3.4). DRC: S206_full 1 (hole clearance), S206_half 5 (3 hole
+  clearance, the 2 stubs), S304_full 3, S304_half 2 (hole clearance), S304_full_27 97 (90 clearance: 75 at 30 vias'
+  rings, 15 track-land; 2 hole clearance: In1 FLAG+; 5 mask bridges at P3.9); 0 unconnected; the exclusions listed as
+  decided.
+- **8b plan** (the user's 1a, lean): one small drafter per board (S206_full `d8s206f`, S206_half `d8s206h`, S304_full
+  `d8s304f`, S304_half `d8s304h`: the supposed inner tracks moved for 7.5, TH1 / TH2 inner pads where an inner FLAG track
+  leaves (C's `TH_PTH_41_61_IN2`), S206_half lands 13 / 15, the teardrop changes); S304_full_27 two (west `d8w27` x < 450:
+  the die fan's ring flats, L3 / C4 / U1, U3's funnels; east `d8e27`: the P3 field's ring flats, P3's lands, the In1
+  FLAG+ run, the inner pads of V035 / V037 / V047 / V049, P3.9's mask items): ring flats exactly as D (the user's 5b);
+  one 3D-model drafter `m8s` for all five; then one reviewer per board, fixers.
+
 ## Status
 
 | Group | Steps | State |
@@ -721,4 +757,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S4a reached** -- step 7 (mask and silk) done on all five ("G4 S4a results"); review pages `out/review_<board>/index.html` (build s4a) wait for the user's comments. **Next: S4b (step 8)** as the user's G4 answers say: the rules bundle 6a (clearance 0.1 mm + S304_full_27's die rule 3.8; edge / hole-to-hole at each board's drawn minimum; hole clearance 7.5 with the supposed In2 tracks moved; H1's ring rule; exclusions for the dangling vias and the no-net islands; S206_half lands 13 / 15 at photo length; `mask_windows_allow_bridges` and text minimums as B / C), S304_full_27's ring flats exactly as D (5b), the teardrop flags into the land types, 3D models (P3 = Hirose's STEP in sensors_common/models), one reviewer per board, fixers, DRC 0 / 0, the user's review in KiCad; then G5.
+**Resume here (2026-12-03): S4b (step 8) running** -- 8a done by the orchestrator ("G4 S4b, step 8a": rules, exclusions, teardrop flags; builds o8a); 8b drafters d8s206f / d8s206h / d8s304f / d8s304h / d8w27 / d8e27 and the 3D-model drafter m8s (briefs in the scratchpad `briefs/S_d8_*.md`); then one reviewer per board, fixers, DRC 0 / 0, S304_full_27's hole clearance set at its outer minimum, the user's review in KiCad (stop S4b); then G5. Stop S4a's review pages (build s4a) had no comments (the user: "continue").

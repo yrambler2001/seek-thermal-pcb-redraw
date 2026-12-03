@@ -12,8 +12,13 @@ rules:
   min_hole: 5.9              # the vias' drill 6.0; KiCad's default 8 mil is above it
   min_via_dia: 15.7          # the vias' ring 15.8; KiCad's default 16 mil is above it
   min_track: 3.5             # the thin class 3.54 (0.09 mm)
-  clearance: 3.8             # the drafters' DRC: trace-trace 3.94 (0.1 mm), the bond lands 3.82 apart (g3_width_survey_ws3.md); step 8 decides
-netclass_default: {clearance: 3.8, track: 3.54, via_dia: 15.8, via_drill: 6.0}   # G3 widths: thin class, the via
+  clearance: 3.94            # step 8a (orchestrator, 2026-12-03): the user's G4 answer 6a, 0.1 mm as B / C / D (the drafters' 3.8 before: the drafters' DRC: trace-trace 3.94 (0.1 mm), the bond lands 3.82 apart (g3_width_survey_ws3.md); step 8 decides)
+  edge_clearance: 7.8           # step 8a (orchestrator, 2026-12-03): the drawn minimum 7.87 (the B.Cu / In1 GND pours' bottom-right corner, where KiCad's default 0.2 mm clipped the traced corner; the straight sides 8.3-10.7 as measured; H5's land 21.2) (the user's 6a: each board's drawn minimum)
+  hole_to_hole: 12.0            # step 8a (orchestrator, 2026-12-03): the closest drills 12.18 (V011 / V005), rounded down to 0.5 as B / D
+  hole_clearance: 6.3           # step 8a (orchestrator, 2026-12-03): PROVISIONAL (8b decides): the user's 6a said 7.5 with the supposed inner tracks moved, but on this board the faithful outer copper itself comes closer: F.Cu CAM_DATA5 past V011's hole 6.38, B.Cu ARESET_N past FLAG-'s 6.97, P3.MP past PCLK's 7.05, the die fan's vias 7.28-7.41 apart (ring to hole), CAM_DATA0 7.18; the In1 FLAG+ run past four P3-column vias (5.60-6.60, supposed) is moved in 8b; the rule then = the drawn outer minimum
+  min_text_height: 18.5         # step 8a (orchestrator, 2026-12-03): silk text minimums at the drawn class (the 12 designators 21.0 / 5.25, C4 18.9 / 4.72, U1's narrow 4.23 stroke), as B / C
+  min_text_thick: 4.2           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
+netclass_default: {clearance: 3.94, track: 3.54, via_dia: 15.8, via_drill: 6.0}   # G3 widths: thin class, the via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
 via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
 teardrops:                   # step 6 (S3c drafter d3c27, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to this board's own flares (S304_full_27/reviews/step6_draft_d3c27.md)
   via: {length_ratio: 1.0, width_ratio: 1.0, max_length: 3, max_width: 9, curved: true, prefer_zone: false, note: "all vias (ring 15.8; also F.Cu, where the survey g3m304 sees rounded flares under the mask, and the In1 / In2 pads where a track joins). Photo B.Cu (sanded, offset 0): width cuts across the track every 0.5 mil from the drawn ring edge on the track axis (tdb's tdj.py adapted: measure.py's profile, one Otsu threshold per junction), 19 thin via junctions 6.1 / 5.1 / 4.4 / 4.0 / 3.5 / 3.5 at s 0 / 0.5 / 1 / 2 / 3 / 4 (track 3.54): a short flare, back to the track at ~2-3 (smaller than B's or C's); dogbone-like off-centre stubs V004 / V009 11.3 / 9.7 / 8.8, links V024 / V030 / V048 / V014 6.6 / 5.6 / 4.9. Drawn (9 wide, 3 long, curved): 5.7 / 4.9 / 4.4 / 4.3 / 3.6 / 3.6, rms 0.62 (none 0.88, KiCad's default 2.61, B's 7 x 12 1.08); 3 of the 19 get no teardrop from KiCad (V005, V012, V047: track ends not on the axis). Trials 3-5 long x 8-10 wide within 0.05: the middle taken"}
@@ -24,6 +29,7 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-03), as B / C: the mask windows (graphics/mask_*.yaml) go into the board-only footprint MW1 that allows bridged mask (the original's shared openings: KiCad's 199-item cap hid the rest); the land openings (incl. the `mask xy` polygons) stay checked
 mask_expansion: 1.82           # step 7 (drafter d4a27, 2026-12-03): the board's most common land opening = the 0804
                                #   arrays R2 / U1 / U2 / L3 (32 lands): B.Mask saturation profiles from each drawn land
                                #   outward (5 per side), the mask edge at S 110 (the 50 % point bare laminate S ~55 /

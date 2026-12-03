@@ -1,3 +1,4 @@
+# step 8a (orchestrator, 2026-12-03): the per-pad `teardrop: false` entries of U3 moved into their land types (`teardrops: false`); the entries below stay (their types also carry lands with a flare, or a class of their own)
 # Per-pad teardrop classes of sensor board S206_full (drafter d3c206f, step 6 / S3c, 2026-12-02): {id, at, teardrop, note}
 # (README 'Decision file fields' teardrops.yaml); a class here is complete (KiCad's defaults fill the rest). Evidence: width
 # cuts across the track every 0.5 mil from the drawn land edge (measure.py's profile, one Otsu threshold per junction;
@@ -24,16 +25,3 @@
 - {id: TD014, at: C3.2, teardrop: {length_ratio: 1.0, width_ratio: 1.0, max_length: 6, max_width: 18, curved: true, prefer_zone: false}, note: "the VIN link TB004 to V008 (gap 2.5, all flare): photo 14.1 / 14.8 / 12.4 / 11.6 at s 0-2"}
 # U3's bond lands: no teardrop (the method survey: the fan traces end square on the lands; the bare tails read 2.85-2.95
 # true and widen < 1 mil in the last ~2 mil, within the land width 3.84; a rect-class trial changed nothing measurable).
-- {id: TD015, at: U3.1, teardrop: false, note: "bond land, no flare (U3.1's tail TF013)"}
-- {id: TD016, at: U3.2, teardrop: false, note: "bond land, no flare"}
-- {id: TD017, at: U3.4, teardrop: false, note: "bond land, no flare"}
-- {id: TD018, at: U3.7, teardrop: false, note: "bond land, no flare"}
-- {id: TD019, at: U3.8, teardrop: false, note: "bond land, no flare"}
-- {id: TD020, at: U3.9, teardrop: false, note: "bond land, no flare"}
-- {id: TD021, at: U3.10, teardrop: false, note: "bond land, no flare"}
-- {id: TD022, at: U3.11, teardrop: false, note: "bond land, no flare"}
-- {id: TD023, at: U3.12, teardrop: false, note: "bond land, no flare"}
-- {id: TD024, at: U3.13, teardrop: false, note: "bond land, no flare"}
-- {id: TD025, at: U3.14, teardrop: false, note: "bond land, no flare"}
-- {id: TD026, at: U3.15, teardrop: false, note: "bond land, no flare"}
-- {id: TD027, at: U3.16, teardrop: false, note: "bond land, no flare"}

@@ -1,5 +1,6 @@
 name: ARRAY0804_8P_L23
 type: smd
+teardrops: false   # step 8a (orchestrator, 2026-12-03): moved here from the per-pad `teardrop: false` entries (S304_full L1, S304_full L2, S304_full L3, S304_half L1, S304_half L2, S304_half L3; teardrops/main.yaml): none of this type's lands shows a flare on the photo (S3c)
 description: "0804 8-terminal bead / filter array, 0.5 mm row pitch: S304_full's L1 / L2 / L4 and S304_half's L1 / L2 / L3; 8 lands 23.0 x 9.25 mil, inner gap 22.65, columns 45.65 apart; 1-4 down the -x column, 5-8 up the +x column"
 note: >-
   fp3a (step 3, 2026-12-02), own measured type: neither board A's ARRAY0804_8P (20 x 9, columns 43.31 apart: its outer

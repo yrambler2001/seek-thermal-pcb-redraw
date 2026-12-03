@@ -12,8 +12,13 @@ rules:
   min_hole: 6.0              # the vias' drill 6.1; KiCad's default 8 mil is above it
   min_via_dia: 15.6          # the vias' ring 15.7; KiCad's default 16 mil is above it
   min_track: 2.9             # the thin class 3 (0.0762 mm)
-  clearance: 5.0             # the drafters' DRC: trace - ring 5.7, the bond lands 5.3 apart (g3_width_survey_ws2.md); step 8 decides
-netclass_default: {clearance: 5.0, track: 3, via_dia: 15.7, via_drill: 6.1}   # G3 widths: thin class, the via
+  clearance: 3.94            # step 8a (orchestrator, 2026-12-03): the user's G4 answer 6a, 0.1 mm as B / C / D (the drafters' 5.0 before: the drafters' DRC: trace - ring 5.7, the bond lands 5.3 apart (g3_width_survey_ws2.md); step 8 decides)
+  edge_clearance: 9.6           # step 8a (orchestrator, 2026-12-03): the drawn minimum 9.63 (the F.Cu pour's top-left corner arc next to H1; In1 11.55, B.Cu 13.2; P3's lands 20.88) (the user's 6a: each board's drawn minimum)
+  hole_to_hole: 15.5            # step 8a (orchestrator, 2026-12-03): the closest drills 15.68 (V-DATA2 / V-DATA3 at (642.1, 323.9) / (657.6, 339.3)), rounded down to 0.5 as B / D
+  hole_clearance: 7.5           # step 8a (orchestrator, 2026-12-03): the user's 6a: the two supposed In2 tracks below it (DATA1 past V028 6.00, +2V8 past V008 6.60) are moved in 8b; next 7.62
+  min_text_height: 16.5         # step 8a (orchestrator, 2026-12-03): silk text minimums at the drawn class (the 20 designators 16.75 / 4.0), as B / C
+  min_text_thick: 3.9           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
+netclass_default: {clearance: 3.94, track: 3, via_dia: 15.7, via_drill: 6.1}   # G3 widths: thin class, the via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
 via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
 teardrops:                   # step 6 (S3c drafter d3c304h, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to the photo's flares by 13 private builds (S304_half/reviews/step6_draft_d3c304h.md); per-pad classes in decisions/teardrops/main.yaml
   via: {length_ratio: 1.0, width_ratio: 1.0, max_length: 8, max_width: 12, curved: true, prefer_zone: false, note: "every via (ring 15.7), F.Cu and B.Cu (the method survey g3m304: flares at the fan vias on both faces; F read through the mask only by eye, so fitted on B.Cu). Photo (width cuts across the track every 0.5 mil from the drawn ring edge on the track axis, measure.py's profile, one Otsu threshold per junction, B.Cu design = raw + 0.1): 26 thin (3) junctions 7.9 / 7.4 / 7.2 / 6.0 / 5.6 / 4.4 / 3.6 at s 0 / 0.5 / 1 / 2 / 3 / 4 / 5 (back to the track at ~5-6), 9 mid (7) 8.5 / 8.1 / 8.0 / 7.6, 11 wide (9) 10.8 / 10.7 / 10.8 / 10.9. Drawn 8.2 / 7.3 / 6.5 / 5.0 / 4.9 / 4.2 / 3.5. rms drawn - photo over s -1..6: thin 0.82, mid 0.70, wide 1.08; no teardrops 2.62 / 1.16 / 1.69; B's set (7 x 12) 0.92 / 0.65 / 1.39; 6 x 11 1.10; 9 x 13 0.85 (+0.04) / 0.78: flat over 7-9 x 12-13, 8 x 12 taken"}
@@ -24,6 +29,7 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-03), as B / C: the mask windows (graphics/mask_*.yaml) go into the board-only footprint MW1 that allows bridged mask (the original's shared openings: KiCad's 199-item cap hid the rest); the land openings (incl. the `mask xy` polygons) stay checked
 mask_expansion: 1.9            # step 7 (drafter d4a304h, 2026-12-03): the board's land openings on the component side
                                #   (B.Mask = 4_Bottom_No_Components, design = photo - (0.4, 1.1)): per land, the opening's
                                #   edge on the HSV saturation channel (thr 120: mask S 150-210, finish / laminate <= ~100),

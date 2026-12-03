@@ -12,8 +12,13 @@ rules:
   min_hole: 6.8              # the small vias' drill 6.9; KiCad's default 8 mil is above it
   min_via_dia: 15.4          # the small vias' ring 15.5; KiCad's default 16 mil is above it
   min_track: 2.7             # the thin class 2.76 (0.07 mm)
-  clearance: 4.5             # the drafters' DRC: the P3 field's trace-trace 4.7 / trace-land 4.8 (g3_width_survey_ws1.md); step 8 decides
-netclass_default: {clearance: 4.5, track: 2.76, via_dia: 15.5, via_drill: 6.9}   # G3 widths: thin class, the small via
+  clearance: 3.94            # step 8a (orchestrator, 2026-12-03): the user's G4 answer 6a, 0.1 mm as B / C / D (the drafters' 4.5 before: the drafters' DRC: the P3 field's trace-trace 4.7 / trace-land 4.8 (g3_width_survey_ws1.md); step 8 decides)
+  edge_clearance: 19.5          # step 8a (orchestrator, 2026-12-03): the drawn minimum 19.55 (the F / B / In1 GND pours' straight sides; H1's land 21.02) (the user's 6a: each board's drawn minimum)
+  hole_to_hole: 14.5            # step 8a (orchestrator, 2026-12-03): the closest drills 14.63 (V039 / V031), rounded down to 0.5 as B / D
+  hole_clearance: 7.5           # step 8a (orchestrator, 2026-12-03): the user's 6a: the three supposed In2 tracks below it (DATA1 / DATA2 past V030's barrel 6.77 / 6.97, +2V8 past a GND via 7.12) are moved in 8b; next 9.31
+  min_text_height: 12.0         # step 8a (orchestrator, 2026-12-03): silk text minimums at the drawn class (the 16 designators 12.08 / 3.02; the narrowest stroke 2.85 (C1: KiCad's cap at a quarter of the text's width)), as B / C
+  min_text_thick: 2.8           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
+netclass_default: {clearance: 3.94, track: 2.76, via_dia: 15.5, via_drill: 6.9}   # G3 widths: thin class, the small via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
 via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
 teardrops:                   # step 6 (S3c, drafter d3c304f, 2026-12-02): fitted to this board's own flares; per-pad classes in teardrops/main.yaml
   via: {length_ratio: 1.0, width_ratio: 1.0, max_length: 6.5, max_width: 10.5, curved: true, prefer_zone: false, note: "all vias (rings S 15.5 / L 18.5; on In1 / In2 only where a pad is drawn): 10.5 wide at the ring, 6.5 long, curved, mil caps. Photo: 20 B.Cu thin (2.76) junctions 6.9 / 6.2 / 5.6 / 4.4 / 3.7 / 3.1 at s 0 / 0.5 / 1 / 2 / 3 / 4, back to the track at ~5; 10 F.Cu fan junctions (masked) 7.6 / 6.8 / 5.9 / 4.5 / 3.8 / 2.8 (the same flare; 7 more F junctions unreadable through the mask left out); 4 own-width (6.69) 8.4 / 7.9 / 7.6 / 7.0; wide (8.66) < 0.5. Drawn 7.0 / 6.2 / 5.5 / 4.4 / 3.7 / 3.3: rms B thin 0.34, F 0.74, own 0.34, wide 0.72 (no teardrops 1.52 / 1.85 / 0.81 / 0.79). Tried 5 x 9, 5.5 x 9.5, 6 x 10, 6 x 11, 6.5 x 10.5, 7 x 12, 8 x 11 (long x wide): flat over 6-6.5 x 10-11 (B 0.34-0.38), the middle taken"}
@@ -24,6 +29,7 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-03), as B / C: the mask windows (graphics/mask_*.yaml) go into the board-only footprint MW1 that allows bridged mask (the original's shared openings: KiCad's 199-item cap hid the rest); the land openings (incl. the `mask xy` polygons) stay checked
 mask_expansion: 3.1            # step 7 (drafter d4a304f, 2026-12-03): the board's land opening = land + 3.1 per side
                                #   (every pad without its own `mask`), the median of the clean component-side land
                                #   margins on B.Mask (HSV saturation, thr 120 = maskcheck's class edge; the fab's B shift

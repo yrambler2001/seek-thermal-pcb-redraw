@@ -1,5 +1,6 @@
 name: SENSOR_23P_P0.24_S304H
 type: smd
+teardrops: false   # step 8a (orchestrator, 2026-12-03): moved here from the per-pad `teardrop: false` entries (S304_half U5; teardrops/main.yaml): none of this type's lands shows a flare on the photo (S3c)
 description: "23 wire-bond lands 12.4 x 4.18 mil (C's land) on a linear 0.24 mm pitch (S304_half's U3 die)"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). S304_half only. Candidate C's SENSOR_23P_P0.24 (23 lands

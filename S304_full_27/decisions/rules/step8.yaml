@@ -1,0 +1,3 @@
+# step 8a (orchestrator, 2026-12-03): documented exceptions of the user's G4 answer 6a. Each rule covers exactly the named items; tested on a
+# build (each removes only its own DRC items). This file loads after rules.yaml (a later rule wins in KiCad).
+- {id: clear_U3_lands, constraint: clearance, min: 3.8, layer: F.Cu, condition: "(A.memberOfFootprint('U3') || B.memberOfFootprint('U3')) && A.Type != 'Zone' && B.Type != 'Zone'", note: "the user's 6a: a die-only rule 3.8: U3's 23 bond lands 3.82 apart (5.63 wide at 0.24 mm: the land type, read bare on F), the fan traces 3.81 / 3.84 from lands 15 / 16 / 22 (the original's own); zones (the pours, teardrops) keep their own rules"}
