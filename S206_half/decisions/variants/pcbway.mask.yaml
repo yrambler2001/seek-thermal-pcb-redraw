@@ -1,0 +1,6 @@
+# Variant "pcbway", part file of the drafter v9sht (solder mask; board S206_half step 9, 2026-12-03). Joined with
+# pcbway.yaml by tools/variants.py (lists joined). Units mil. Both fabs: H1's B.Mask opening kept at the faithful
+# d 68.9 round its grown 78.9 pad (tracks part file). The bond lands' openings follow the widened lands inside the
+# sensor-side window (U5 mask 0): nothing to draw.
+mask:
+  - {ref: H1, mask: -5.0, note: "v9sht (with the tracks part file's H1 pad d 64.1 -> 78.9, the user's S1a 2a; both fabs): H1's land opening stays where the faithful set has it, d 68.9 (64.1 + 2 x 2.4, the board's mask_expansion: the original's B opening is hidden by the scorch, F lies in the sensor-side window GMT01): 78.9 + 2 x (-5.0) = 68.9 (readback d 68.86 on both faces); without it the opening would grow to d 83.7 round the bigger pad (more bare GND pour on the component side, not on the original). The 10-mil ring's outer 5 mil lie under the mask"}

@@ -1,0 +1,73 @@
+# Fab outputs of sensor board S304_full_27 (step 9, 2026-12-03; the user's G5 answers 1a-8a,
+# out/review_sensors/g5_choices.html: as B / C, reusing their answers and D's, the same fab's board). tools/fab.py
+# S304_full_27 writes them from the built boards (out/S304_full_27, out/S304_full_27-<variant>) into
+# out/S304_full_27/fab/<set>/. Every value here is a decision; fab.py only exports as written. Units mil unless written
+# "mm". The JLCPCB / PCBWay sets follow the probe g5m27 (sensors_common/reviews/g5_method_survey_g5m27.md), B's / C's /
+# D's answers and the user's G5 answers; writer f9s.
+# Lines marked "TO CONFIRM after the variant drafters" carry the probe's numbers for what the variant drafters may still
+# change (sensors_common/reviews/step9_fab_yaml_f9s.md lists them).
+sets:
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-03, G5 answer 1a, as B / C): the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the bond lands and H3's annulus pale cream-gold, as D; board.yaml finish)"}
+  - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-03, G5 answer 1a, as B / C): adapted to PCBWay at 4 / 4 mil (decisions/variants/pcbway.yaml + its part files), copper to edge 0.25 mm (normal; the pour strips clipped, C's 5a); via holes in the normal class at 1.0 mm (G5 answer 2b), via rings medium (C's 9a) and the ring flats grown to a 4-mil ring (G5 answer 4a), plated-hole rings medium (B's q5a); mask webs >= 4.5 mil on blue (D's webs); the bond lands narrowed and P3's tab trimmed (B's q1a); four finishes"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "the user (2026-12-03, G5 answer 1a, as B / C): adapted to JLCPCB at 4 / 4 mil (decisions/variants/jlcpcb.yaml + its part files); the via-hole distances nudged to 0.2 mm (D's 'nudge all'); the ring flats kept (JLCPCB's ring 0.05 mm met); the bond lands narrowed and P3's tab trimmed (B's q1a); four finishes (JLCPCB allows HASL on 4 layers, the 2026-12-03 reading); JLCPCB's CPL / BOM columns"}
+
+marking: {text: "PCB5103 REV1", rev: "1", note: "the original's own print on the component side (step 7 board texts 'PCB5103' / 'REV1'; also 'QVGA'); fab.py puts it in the drawing's title block (rev, comment 2)"}
+
+# Gerber layers: the board's 4 copper layers (never the User.* photo layers: viewing aid only; B.Fab holds the original
+# fab's 'XY-M4' / triangle / dot / '94V-0' / UL / date code '2432' (as D): documentation, not printed)
+layers: [F.Cu, In1.Cu, In2.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
+origin: {at: [0, 725.55], note: "the outline's bounding-box bottom-left corner (left edge x 0, bottom edge y 725.55: outline.yaml E_left / E_bottom): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A-D; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A-D: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do; 6 decimals"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A-D: Excellon in mm with decimal points; plated / unplated in separate files (board S304_full_27: the 62 vias and TH1 / TH2 plated; H3-H5 unplated, with copper lands on F.Cu / B.Cu round them: drilled after plating); drill map in the drawing PDF"}
+assembly: {units: mm, not_placed: [TH1, TH2, H3, H4, H5, U3], note: "as B / C (G5 survey g5m27 section 7): position file and BOM leave out the shutter coil's terminals TH1 / TH2 (the shutter is fitted by hand), the holes H3-H5 and U3 (the image sensor: a bare die glued and wire bonded on its 23 lands, chip on board: not a pick-and-place part); no part is `dnp` on this board; the board-only mask-window footprint MW1 is never placed (not a part). No fiducials, no test lands. 12 placements, all on the component side (P3, R1, R2, C1, C2, C4-C7, U1, U2, L3); U1 / U2 / L3 (4-line filter arrays) without an MPN (none read). Bottom parts in KiCad's convention (seen from the top)"}
+step: {note: "the board with its 3D models, drill origin as above: KiCad's library, the manufacturers' models and the user's own (local copies in sensors_common/models, not in git; INDEX.md): U3 the user's Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm die placed where the photo's die is (the user's G5 answer 8a: ~8 mil right of the stitch-centred placement); P3 a coloured local copy of Hirose's DF40C-24DP STEP (G5 answer 7b: black housing, gold contacts, as A's J3; Hirose's terms: not redistributed); U1 / U2 / L3 A's Taiyo Yuden BK20104 copy; the user's shutter model on TH1 (pin 1 FLAG-)"}
+
+finish_text:
+  ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"
+  HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
+  HASL_leadfree: "HASL, lead-free (RoHS)"
+  OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
+notes:
+  faithful:
+    - "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; D, from the same fab, is 0.8 mm)."
+    - "Stack-up: nominal, symmetric (job file / drawing): F.Cu 0.035, prepreg 0.21, In1 0.0175, core 0.475, In2 0.0175, prepreg 0.21, B.Cu 0.035 mm; the fab's standard 4-layer 1.0 mm stack-up is acceptable. No impedance control."
+    - "Copper: outer layers 0.5 oz base plated to ~1 oz finished (for the fine lines), inner layers 0.5 oz."
+    - "Inner layers: In1 (a GND plane with a few signal runs) and In2 (the routes) are reconstructed ('supposed'): drawn from the via numbering and the X-rays so that every net joins, not read from the original (its inner copper is not photographed). F.Cu and B.Cu follow the original."
+    - "Finest features (as the original board): tracks 0.090 mm (56 tracks), classes 0.110 / 0.140 / 0.190 mm (In1 0.152 / 0.356 mm); copper spacing 0.1 mm, down to 0.097 mm between U3's bond lands, at two fan traces and at P3's mounting tab (as the original); pours 0.076 mm minimum width, crumbs 0.086-0.099 mm between anti-pads; one In1 neck 0.056 mm (supposed copper; no join depends on it alone)."
+    - "Copper to the board edge 0.200 mm or more (the B.Cu / In1 pours' corner; F.Cu 0.208 mm; the straight sides 0.21-0.27 mm; lands 0.539 mm or more)."
+    - "Vias: 62 through vias, hole 0.152 mm, pad 0.401 mm, tented both sides; hole to hole 0.309 mm or more. Ring flats as the original: on 43 outer via layers (F.Cu 15, B.Cu 28; 29 vias) the pad is cut back flat toward its neighbours (a round pad 0.254-0.394 mm plus a flat-sided disc of 0.401 mm), leaving 0.051 mm of ring at the flats at the least (V011 F.Cu); inner pads 0.401 mm (0.391 / 0.371 mm on six). No blind / buried / micro vias. Plated holes: TH1 / TH2 1.072 mm (pad 1.552 mm on F, In1 and B)."
+    - "Unplated holes H3 1.539 / H4 1.626 / H5 1.727 mm, each with a copper land 2.197 / 2.487 / 2.398 mm on both faces (outer layers only), joined to the GND pour (the original's): keep the lands (drill after plating); the inner layers keep no copper within the lands' radius. H4's bore is not round on the original (drawn round)."
+    - "Outline: 16.292 x 18.429 mm, routed all round; four corners r 1.980 mm."
+    - "U3's 23 lands (0.143 x 0.375 mm at 0.24 mm pitch, gaps 0.097 mm) are the wire-bond lands of a chip-on-board image sensor: no solder paste; the finish must suit wire bonding (ENIG, the original's); one sensor-side mask window 5.51 x 0.51 mm round them (no expansion); the die is glued on the mask."
+    - "Solder mask: blue LPI both sides, openings as in the Gerbers (expansion included: 0 to 0.060 mm per land; land openings cut back round 6 tented vias); P3's webs 0.111 mm; no pull-back from the edge (the mask runs to the outline)."
+    - "Silkscreen: white, on the component side only (none on the sensor side); designators 0.53 mm high / 0.133 mm stroke (C4 0.48 / 0.120 mm; U1 stroke 0.107 mm), 'PCB5103' / 'REV1' 0.54 / 0.133 mm, 'QVGA' 0.86 / 0.165 mm; clipped at the mask openings in the files (the original's fab also clipped it round tented vias: the fab's own clipping is acceptable)."
+    - "Markings: the original fab's marks ('XY-M4', a triangle, a dot, '94V-0', UL, date code '2432') are not in the files (the fab adds its own as ordered)."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (S304_full_27.d356)."
+    - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
+  pcbway:
+    - "Material FR-4, Tg 150 or higher, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; PCBWay's 4-layer 1.0 mm stack-up is acceptable; no impedance control."
+    - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round and >= 0.102 mm (4 mil) at the ring flats: medium (C's 9a; the original's flats grown to a 4-mil ring, the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; B's q5a)."  # TO CONFIRM after the variant drafters (the ring flats grown to 4 on 30 via layers)
+    - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.090 mm widened); copper spacing 4 mil minimum (gaps in the die fans and the P3 field nudged by 0.03-0.53 mil; for the 4-mil via rings neighbours moved by up to 1.87 mil and P3's inner land ends trimmed by up to 0.95 mil); copper connections 4 mil minimum except plane necks that have another path."  # TO CONFIRM after the variant drafters (nudges, trims, the remaining necks)
+    - "Copper to the board edge >= 0.25 mm (the pour strips along the sides clipped from the original's 0.20-0.27 mm)."
+    - "Vias: 62 through vias, hole 0.152 mm, pad 0.401 mm (smaller round pads at the ring flats, rings >= 4 mil); tented both sides. No blind / buried / micro vias. Plated holes TH1 / TH2 1.072 mm; unplated H3 1.539 / H4 1.626 / H5 1.727 mm with copper lands 2.197 / 2.487 / 2.398 mm on both outer faces (joined to the GND pour; drill after plating; no inner copper within the lands' radius); copper >= 7 mil from every hole on every layer (two tracks moved off V011 / V016)."  # TO CONFIRM after the variant drafters (the hole-distance moves)
+    - "Outline: routed all round; four corners r 1.980 mm."
+    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 4-mil gaps at 0.24 mm pitch (B's q1a; P3's bottom-left mounting tab trimmed ~0.45 mil the same way): no solder paste."  # TO CONFIRM after the variant drafters (land width, the tab trim)
+    - "Solder mask: blue LPI both sides, openings as in the Gerbers (expansion included); every web between openings >= 4.5 mil (PCBWay's minimum for coloured mask: P3's openings shrunk just enough from the original's 4.37-mil webs)."  # TO CONFIRM after the variant drafters (smallest web)
+    - "Silkscreen: white, component side only (texts only); texts 0.48-0.86 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted); clipped at the mask openings in the files."
+    - "Surface finish: {finish}."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (S304_full_27.d356)."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."
+  jlcpcb:
+    - "Material FR-4, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; JLCPCB's standard 4-layer 1.0 mm stack-up (no impedance requirement)."
+    - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.090 mm widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum (gaps in the die fans and the P3 field nudged by 0.03-0.53 mil); copper connections 4 mil minimum except plane necks that have another path."  # TO CONFIRM after the variant drafters (nudges, the remaining necks)
+    - "Copper to the board edge 0.200 mm or more (>= 0.2 mm)."
+    - "Vias: 62 through vias, hole 0.152 mm / pad 0.401 mm (JLCPCB's 0.15 mm via class); the original's ring flats kept (43 outer via layers, ring at the flats 0.051 mm at the least: pad >= hole + 0.1 mm met); tented both sides. No blind / buried / micro vias. Plated holes TH1 / TH2 1.072 mm; unplated H3 1.539 / H4 1.626 / H5 1.727 mm with copper lands 2.197 / 2.487 / 2.398 mm on both outer faces (joined to the GND pour; drill after plating; no inner copper within the lands' radius); via holes >= 0.2 mm from other copper on every layer (the original's outer copper at 0.156-0.199 mm moved: tracks nudged by up to 1.72 mil, P3's inner land ends trimmed by up to 0.82 mil), inner-layer copper >= 0.3 mm from every plated hole."  # TO CONFIRM after the variant drafters (the hole-distance moves and trims)
+    - "Outline: routed all round; four corners r 1.980 mm."
+    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 4-mil gaps at 0.24 mm pitch (B's q1a; P3's bottom-left mounting tab trimmed ~0.45 mil the same way): no solder paste."  # TO CONFIRM after the variant drafters (land width, the tab trim)
+    - "Solder mask: blue both sides; every web between openings >= 0.10 mm (4 mil; P3's 4.37-mil webs as the original); land openings >= 0.09 mm from copper of other nets (37 openings shrunk locally where the original's were closer: P3, L3, U1, U2, C4, C5)."  # TO CONFIRM after the variant drafters (the shrunk openings)
+    - "Silkscreen: white, component side only (texts only); texts 0.48-0.86 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
+    - "Surface finish: {finish}."
+    - "Coordinates in mm from the outline's bounding-box bottom-left corner."

@@ -1,0 +1,55 @@
+# Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_full step 9, 2026-12-03). Joined with jlcpcb.yaml
+# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a / D's
+# webs answer (every web between two separate openings >= 4 mil = JLCPCB's 0.10 mm bridge on blue mask, the openings shrunk
+# just enough: a 4.05 web), 13a (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as
+# little as needed: opening distance = land distance - expansion, the expansion rounded down to 0.01) and 5a (R5.2 | TP1.1
+# merged into one opening: drawn as new mask graphics, see the end). Measured on the readback of the private
+# builds v9pmfj (JLCPCB) / v9pmfp (PCBWay) with shapely (helpers work/sensors/g5v/v9pm/: mask9.py webs / 13a, solve.py /
+# opt.py the candidate openings, merge.py the 5a fills); report S304_full/reviews/step9_variants_v9pm.md.
+# Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 / R2 (rot 0) [x, y] = [along, across].
+# The tracks drafter (v9pt) and the pour drafter (v9pzf) move copper near some of these lands: 13a is measured again on
+# the builds with their final files (the report says on which).
+mask:
+  # 12a: P3's 28 webs (0.4 mm pitch, lands 7.25 wide, gap 8.50; the step-7 opening 2.6 leaves 3.30 between every two
+  # neighbours of a row and at the four MP tabs) -> 4.06: the openings narrowed ACROSS the lands only (2.6 -> 2.22 per
+  # side), the land ends keep 2.6 (draw.py's `mask xy` polygon per land, as S304_half's P3)
+  - {ref: P3, mask: [2.22, 2.6], note: "12a (D's webs answer, 4.05 at JLCPCB): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.058 (8.498 - 2 x 2.22); across the lands only, the ends keep the step-7 2.6; the photo's webs read 3.3 (the original's own, below the fab's bridge)"}
+  # 13a on P3: the GND strip TB025 past the inner ends of P3.8 / P3.12 (x 617), MCLK TB028 below P3.6's outer end
+  - {ref: P3, pads: [8, 12], mask: [2.22, 1.69], note: "13a: P3.8 [MCLK] / P3.12 [FPA_EN] inner ends 2.639 from TB025 GND (x 617.2; the land 5.239 from it) -> 3.549: the ends 2.6 -> 1.69, across 2.22 as the rest of P3"}
+  - {ref: P3, pads: [6], mask: 1.85, note: "13a: P3.6 [GND] 2.839 from TB028 MCLK below its outer end's lower corner (575.6, 266.7) -> 3.549 (TB028 passes the corner diagonally: one value all round, the largest that passes; (along, across) pairs keep less); its webs to P3.4 / P3.8 4.43"}
+  # 13a: the test lands (round bare lands on the traces, no paste): one value all round (a circle)
+  - {ref: TP5, mask: 1.16, note: "13a: TP5.1 [FRAME] 1.618 from TB017 RW at (575.8, 164.1) -> 3.548 (3.1 -> 1.16; the land d 18.3 keeps a 1.16 ring)"}
+  - {ref: TP8, mask: 1.22, note: "13a: TP8.1 [ARESET_N] 1.677 from TB018 FRAME at (528.1, 234.9) -> 3.547 (3.1 -> 1.22)"}
+  - {ref: TP10, mask: 2.16, note: "13a: TP10.1 [DATA1] 2.618 from TB030 DATA0 at (503.7, 281.1) -> 3.548 (3.1 -> 2.16)"}
+  - {ref: TP11, mask: 2.08, note: "13a: TP11.1 [DATA2] 2.536 from TB035 DATA3 at (455.4, 331.4) -> 3.546 (3.1 -> 2.08)"}
+  - {ref: TP14, mask: 2.08, note: "13a: TP14.1 [DATA7] 2.539 from TB041 DATA6 at (536.3, 459.8) -> 3.550 (3.1 -> 2.08)"}
+  - {ref: TP15, mask: 2.12, note: "13a: TP15.1 [DATA6] 2.578 from TB039 DATA5 at (580.2, 456.4) -> 3.548 (3.1 -> 2.12)"}
+  - {ref: TP7, mask: 2.36, note: "13a: TP7.1 [RW] 2.822 from TB018 FRAME at (528.3, 223.6) -> 3.553 (3.1 -> 2.36); its web to L1.6 4.12 -> 4.86"}
+  # 12a: the three TP webs below 4 (each TP's opening shrunk: the test land's opening is no solder fillet; the photo's
+  # TP9 / TP12 rings read ~1 smaller than drawn there, TP3 / R1.2 both as drawn, crops work/S304_full/views/v9pm/)
+  - {ref: TP9, mask: 1.60, note: "12a: TP9.1 | L1.1 web 2.565 -> 4.06 (TP9's opening 3.1 -> 1.60; the photo's TP9 ring edge ~1 inside the drawn one, its web ~3.6)"}
+  - {ref: TP3, mask: 1.64, note: "12a: TP3.1 | R1.2 web 2.603 -> 4.05 (TP3's opening 3.1 -> 1.64; the photo's web ~2.7, both openings as drawn)"}
+  - {ref: TP12, mask: 2.02, note: "12a: TP12.1 | L3.5 web 2.985 -> 4.06 (TP12's opening 3.1 -> 2.02; the photo's TP12 ring edge ~1.3 inside the drawn one, L3.5's ~1.4: its web ~3.8)"}
+  # 13a: the other land openings
+  - {ref: L1, pads: [8], mask: 0.72, note: "13a: L1.8 [ARESET_N] 1.177 from TB028 MCLK below its inner end (482.0, 264.8) -> 3.557 (3.1 -> 0.72 all round; an (along, across) pair keeps 1 % more: not worth a second shape)"}
+  - {ref: R2, pads: [5], mask: [1.80, 3.1], note: "13a: R2.5 (no net) 2.250 from TB056 CAM_VCC21 past its outer end (86.1, 356.1) -> 3.550: the end 3.1 -> 1.80 (along), the sides keep 3.1 (a uniform 1.80 keeps 13 % less)"}
+  # 13a, from the pour drafter's eased ZB01 (jlcpcb.zones.yaml: jlc_neck_capcol 6.4 to the cap column's pad 1, jlc_neck_R52
+  # 6.2, jlc_neck_C32 6.05; 2a): the GND pour comes 0.4-0.75 nearer these lands than in the probe (3.72-4.3 -> 2.97-3.32)
+  - {ref: C1, pads: [1], mask: 2.87, note: "13a: C1.1 [CAM_VCC21] 3.320 from the eased ZB01 GND pour (jlc_neck_capcol 6.4) -> 3.550 (3.1 -> 2.87); C1.2 unchanged"}
+  - {ref: C2, pads: [1], mask: 2.87, note: "13a: C2.1 [CAM_VCC21] 3.320 from ZB01 (jlc_neck_capcol) -> 3.550 (3.1 -> 2.87)"}
+  - {ref: C4, pads: [1], mask: 2.87, note: "13a: C4.1 [CAM_VCC19] 3.320 from ZB01 (jlc_neck_capcol) -> 3.550 (3.1 -> 2.87)"}
+  - {ref: C5, pads: [1], mask: 2.87, note: "13a: C5.1 [CAM_VCC19] 3.320 from ZB01 (jlc_neck_capcol) -> 3.550 (3.1 -> 2.87)"}
+  - {ref: C6, pads: [1], mask: 2.87, note: "13a: C6.1 [CAM_VCC2] 3.320 from ZB01 (jlc_neck_capcol) -> 3.550 (3.1 -> 2.87)"}
+  - {ref: C7, pads: [1], mask: 2.87, note: "13a: C7.1 [CAM_VCC2] 3.320 from ZB01 (jlc_neck_capcol) -> 3.550 (3.1 -> 2.87)"}
+  - {ref: C3, pads: [2], mask: 2.52, note: "13a: C3.2 [VIN] 2.970 from ZB01 (jlc_neck_C32 6.05) -> 3.550 (3.1 -> 2.52)"}
+  - {ref: R5, pads: [2], mask: 2.67, note: "13a: R5.2 [FPA_EN] 3.120 from ZB01 (jlc_neck_R52 6.2) at its lower right corner -> 3.550 (3.1 -> 2.67); its overlap with TP1.1's opening 1.05 -> 0.62 (the 5a merge below is computed with it)"}
+  - {ref: H2, mask: 1.51, note: "13a: H2.1 (mounting hole, no net) B opening 1.958 from TB001 CAM_MCLK at (307.1, 188.7) -> 3.553 (3.1 -> 1.51; the F side lies in the sensor-side window GMT01, unchanged there)"}
+# 5a (the user's G5 answer): R5.2 | TP1.1 (FPA_EN both; the photo prints one opening) merged into one opening. The two
+# openings overlap (0.62 with R5.2's 13a value 2.67) and left two mask slivers (build v9pmfj without these entries: 1.92
+# wide / 6.56 mil^2 at (647.0, 127.5), 0.83 / 1.13 at (636.9, 125.8)). Two new B.Mask graphics fill them (variants.py: a
+# graphics entry with a new id adds a board graphic; a mask graphic goes into MW1 like the board's windows): the union of
+# the two openings (R5.2 at 2.67, TP1.1 at 3.1) closed with r 2.03 (web / 2 + 0.005; dilate, erode) minus the union,
+# overlapping it by 0.1 (merge.py); no mask narrower than 4.05 is left there; 7.5 from other-net copper (ZB01 GND).
+graphics:
+  - {id: GMBV1, layer: B.Mask, kind: poly, fill: true, w: 0, pts: [[635.245, 126.728], [635.312, 126.737], [636.424, 126.376], [637.764, 126.164], [637.835, 126.115], [637.828, 126.004], [637.429, 125.657], [637.086, 125.206], [636.892, 124.81], [636.758, 124.326], [636.718, 124.271], [636.646, 124.255], [636.693, 124.71], [636.643, 125.156], [636.537, 125.489], [636.375, 125.799], [636.163, 126.077], [635.866, 126.344], [635.568, 126.526], [635.195, 126.671]], note: "5a: R5.2 | TP1.1 merged into one opening (the left sliver), 1.62 mil^2"}
+  - {id: GMBV2, layer: B.Mask, kind: poly, fill: true, w: 0, pts: [[649.867, 126.484], [649.797, 126.455], [642.971, 126.455], [642.901, 126.484], [642.871, 126.554], [642.931, 126.647], [643.909, 126.965], [645.608, 127.831], [647.151, 128.951], [648.29, 130.091], [648.361, 130.12], [648.432, 130.091], [648.196, 129.834], [648.006, 129.542], [647.869, 129.222], [647.796, 128.932], [647.767, 128.635], [647.782, 128.337], [647.84, 128.044], [647.941, 127.762], [648.082, 127.499], [648.259, 127.259], [648.471, 127.048], [648.711, 126.87], [648.974, 126.729], [649.255, 126.629], [649.548, 126.57], [649.897, 126.554]], note: "5a: R5.2 | TP1.1 merged into one opening (the right sliver), 7.95 mil^2"}

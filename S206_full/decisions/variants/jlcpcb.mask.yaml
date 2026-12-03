@@ -1,0 +1,12 @@
+# Variant "jlcpcb", part file of the drafter v9sft (solder mask; board S206_full step 9, 2026-12-03). Joined with
+# jlcpcb.yaml by tools/variants.py (lists joined). Units mil. Measured on the private builds' readback (opening polygons
+# and copper, shapely; helper work/sensors/g5v/v9sft/check.py).
+# 12a (both fabs: mask webs >= 4 mil on green, stubs to 4): nothing to draw on S206_full: the smallest web between two
+# separate openings is 4.18 (B.Mask, between R2's openings), F.Mask none below 7; no stub; the sensor-side window GMT01
+# runs to the outline (no edge strip). The tracks part's nudges move no opening.
+# 13a (JLCPCB only): land openings nearer than 0.09 mm (3.5433 mil) to copper of another net shrunk per pad to >= 3.5433
+# from it (C's / B's rule: expansion = floor(class expansion - (3.5433 - measured opening distance), 0.01), so the
+# polygonised corner arcs of the readback are already in the number). R2's land type RARRAY4_0804_END_L17.9 is shared
+# with R3, so the entry is R2's own pad (part entry {ref, pads, mask}: parts.yaml mask_pads).
+mask:
+  - {ref: R2, pads: [5], mask: 1.53, note: "v9sft (the user's 13a, JLCPCB only: land opening >= 0.09 mm = 3.5433 mil from other-net copper, shrunk locally just enough). R2.5 (no net, the lower inner land of the 10r array; land x 62.40-80.30, y 359.06-372.86) opening 2.475 from CAM_VCC16 TB008 (segment 2, the 8.66-wide SW leg into R2.6; land 5.075 away; TB008 is 8.66 wide in every set, so the opening reads 2.475 in the faithful build too: the survey's '3.10 before the track grew' does not hold) -> expansion 2.6 -> 1.53 (the whole opening 1.07 smaller all round; still over the land): opening distance 3.545 measured on build v9sftj. R2's other lands and R3 unchanged; the webs round R2.5 only grow"}

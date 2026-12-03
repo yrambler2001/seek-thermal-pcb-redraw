@@ -1,0 +1,33 @@
+# Variant "pcbway", part file of the drafter v9pm (solder mask; board S304_full step 9, 2026-12-03). Joined with pcbway.yaml
+# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a / D's
+# webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 mil (PCBWay's normal
+# class for other colours; green would be 4), the openings shrunk just enough (a 4.55 web); 5a (R5.2 | TP1.1 merged into one
+# opening: drawn as new mask graphics, see the end). PCBWay states no land-to-trace rule: no 13a entries here.
+# Measured on the readback of the private build v9pmfp with shapely (helpers work/sensors/g5v/v9pm/); report
+# S304_full/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x];
+# L1-L3 (rot 0) [x, y] = [along, across].
+mask:
+  - {ref: P3, mask: [1.97, 2.6], note: "12a (D's webs answer, 4.55 at PCBWay on blue): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.558 (8.498 - 2 x 1.97); across the lands only, the ends keep the step-7 2.6 (draw.py's mask xy polygon per land)"}
+  - {ref: P3, pads: [6, 8, 12], mask: 1.97, note: "12a, P3's own opening (a number, KiCad's pad margin) instead of the mask xy polygon at these three lands: KiCad's solder_mask_bridge test takes a net-less mask polygon as bridging when other-net copper is within the board's 3.1 expansion of it (build v9pmfp: 24 errors at P3.6 / P3.8 / P3.12 with their ends 2.64-2.96 from TB025 GND / TB028 MCLK, and at L1.8; not excludable); the pad's own margin is checked as the faithful set's: 1.97 all round keeps the 4.558 webs, the ends 2.6 -> 1.97 (0.63, zoom-level)"}
+  # the filter arrays: 21 webs 4.235 between the lands of a column (0.5 mm pitch, lands 9.25 wide: gap 10.435 - 2 x 3.1)
+  - {ref: L1, mask: [3.1, 2.94], note: "12a: L1's 7 webs 4.235 -> 4.555 (10.435 - 2 x 2.94): across the lands only (3.1 -> 2.94), the ends keep 3.1"}
+  - {ref: L2, mask: [3.1, 2.94], note: "12a: L2's 7 webs 4.235 -> 4.555, as L1"}
+  - {ref: L3, mask: [3.1, 2.94], note: "12a: L3's 7 webs 4.235 -> 4.555, as L1"}
+  - {ref: L1, pads: [8], mask: 2.94, note: "12a, L1.8's own opening (a number) instead of the mask xy polygon: KiCad's solder_mask_bridge test (see P3.6 above) flagged L1.8's polygon (1.34 from TB028 MCLK below its inner end); 2.94 all round keeps the 4.555 web, the ends 3.1 -> 2.94"}
+  - {ref: L1, pads: [6], mask: [2.66, 2.94], note: "12a: L1.6's outer end | TP7.1 web 4.124 -> 4.56: L1.6's ends 3.1 -> 2.66 (the photo's L1.6 opening ends ~2.5 inside the drawn one there: the photo's web ~7; TP7's ring as drawn)"}
+  # the three TP webs below 4.5 (each TP's opening shrunk; with L1 / L3 at 2.94 across, as above)
+  - {ref: TP9, mask: 1.26, note: "12a: TP9.1 | L1.1 web 2.565 (2.725 with L1's 2.94) -> 4.56 (TP9's opening 3.1 -> 1.26; the photo's TP9 ring edge ~1 inside the drawn one)"}
+  - {ref: TP3, mask: 1.14, note: "12a: TP3.1 | R1.2 web 2.603 -> 4.55 (TP3's opening 3.1 -> 1.14; the photo's web ~2.7, both openings as drawn)"}
+  # H2's land grown by the tracks drafter (pcbway.tracks.yaml: d 80.33 -> 81.87, PCBWay's 1-oz medium ring): its openings
+  # stay at the faithful size (the orchestrator, 2026-12-03, as S206_half's H1)
+  - {ref: H2, pads: [1], mask: 2.33, note: "H2's openings kept at the faithful d 86.53 (80.33 + 2 x 3.1) with the land grown to 81.87: 3.1 - 0.77 = 2.33 (B opening 1.96 from TB001 CAM_MCLK as in the probe, not 1.19; the F side lies in the window GMT01)"}
+  - {ref: TP12, mask: 1.68, note: "12a: TP12.1 | L3.5 web 2.985 (3.145 with L3's 2.94) -> 4.56 (TP12's opening 3.1 -> 1.68; the photo's TP12 ring edge ~1.3 inside the drawn one)"}
+# 5a (the user's G5 answer): R5.2 | TP1.1 (FPA_EN both; the photo prints one opening) merged into one opening. The two
+# openings overlap by 1.05 and left two mask slivers (build v9pmfp without these entries: 1.98 wide / 6.75 mil^2 at
+# (647.7, 128.0), 0.81 / 1.15 at (636.4, 125.9)). Two new B.Mask graphics fill them (variants.py: a graphics entry with a
+# new id adds a board graphic, into MW1 like the windows): the union of the two openings (both 3.1) closed with r 2.28
+# (web / 2 + 0.005) minus the union, overlapping it by 0.1 (merge.py); no mask narrower than 4.55 is left there; 23.4
+# from other-net copper.
+graphics:
+  - {id: GMBV1, layer: B.Mask, kind: poly, fill: true, w: 0, pts: [[634.655, 126.912], [634.73, 126.926], [636.424, 126.376], [637.239, 126.247], [637.305, 126.206], [637.323, 126.15], [637.3, 126.085], [636.864, 125.648], [636.438, 124.812], [636.353, 124.278], [636.307, 124.217], [636.241, 124.204], [636.284, 124.691], [636.223, 125.186], [636.101, 125.555], [635.919, 125.898], [635.681, 126.205], [635.349, 126.501], [635.017, 126.702], [634.614, 126.86]], note: "5a: R5.2 | TP1.1 merged (left sliver)"}
+  - {id: GMBV2, layer: B.Mask, kind: poly, fill: true, w: 0, pts: [[650.76, 126.914], [650.689, 126.885], [644.169, 126.885], [644.098, 126.915], [644.069, 126.986], [644.123, 127.074], [645.608, 127.831], [647.151, 128.951], [648.499, 130.299], [648.77, 130.672], [648.848, 130.705], [648.903, 130.686], [648.695, 130.37], [648.536, 130.015], [648.449, 129.692], [648.414, 129.416], [648.413, 129.138], [648.456, 128.807], [648.528, 128.538], [648.658, 128.23], [648.831, 127.944], [649.043, 127.687], [649.248, 127.498], [649.522, 127.307], [649.82, 127.157], [650.137, 127.053], [650.467, 126.996], [650.789, 126.984]], note: "5a: R5.2 | TP1.1 merged (right sliver)"}

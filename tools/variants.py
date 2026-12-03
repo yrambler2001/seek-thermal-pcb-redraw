@@ -33,6 +33,9 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
                                      silk_min_line, so an entry is the shape's final geometry
             [{fp, n, note, <fields>}] the same for a footprint's graphic: the n-th (from 1) of its graphics list
                                      (e.g. a silk mark widened in one direction; board B, 2026-12-01)
+            [{id, layer, kind, note, <fields>}] a NEW board graphic (an id no graphics/*.yaml entry has, with every
+                                     field of a graphics entry: e.g. a mask opening merging two land openings
+                                     where the original prints one; sensor boards, G5 2026-12-03)
   vias: [{via, note, <fields>}]      a via's fields replaced (at, dia, dia_inner, dia_layers: a nudge or a smaller pad
                                      for the fab's hole clearance); tracks that end on a moved via by name follow it
 """
@@ -272,6 +275,18 @@ def apply(D, name: str) -> dict:
         w = f"{where} graphics entry {i + 1}"
         if not isinstance(e, dict) or "note" not in e or ("id" in e) == ("fp" in e and "n" in e):
             D.problems.append(f"{w}: must be {{id, note, <graphic fields>}} or {{fp, n, note, <graphic fields>}}")
+            continue
+        if "id" in e and str(e["id"]) not in gby and "layer" in e and "kind" in e:
+            # G5 (orchestrator, 2026-12-03; drafter v9pm): a NEW board graphic, with every field of a graphics/*.yaml
+            # entry (e.g. a mask opening that merges two land openings where the original prints one)
+            g = dict(e)
+            D._fields(g, "graphic", w)
+            g["_where"] = w
+            if g.get("holes") is not None:
+                g["_holes"] = [D.poly_pts(h, w) for h in g["holes"]]
+            D.graphics.append(g)
+            gby[str(e["id"])] = g
+            D.info.append(f"variant {name}: graphic {e['id']} added ({e['layer']} {e['kind']})")
             continue
         bad = set(e) - GRAPHIC_FIELDS - {"id", "fp", "n", "note"}
         if bad:
