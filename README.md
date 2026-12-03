@@ -1097,7 +1097,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards).
+Board A below; board D: `D/README.md`; board C: `C/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `B/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards; **steps 1-9 done 2026-12-03, stop S5**: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal).
 
 | Step | State |
 |---|---|
