@@ -788,6 +788,53 @@ unconnected**, only the decided exclusions (shared builds `out/<board>/`, 2026-1
   S304_full_27's B.Cu / F.Cu ring flats (the pad zones `PZB_*` / `PZF_*`) in the die fan and the P3 field; S206_half's
   lands 13 / 15; F.Mask / B.Mask and the silk (step 7); View -> 3D Viewer (the dies, the shutter, P3).
 
+### G5 method surveys (2026-12-03; to the user on `out/review_sensors/g5_choices.html`)
+
+The user said "continue" after stop S4b (no KiCad comments; the two S4b questions carried to the G5 page as 7 and 8).
+The fabs' 4-layer limits were read 2026-12-03 (`jlcpcb.com/capabilities/pcb-capabilities`,
+`pcbway.com/capabilities.html`; the table in each probe file's `source`): as C's 6-layer reading except JLCPCB's HASL is
+allowed on 4 layers, JLCPCB's 0.1 / 0.2 mm via only on boards <= 1.0 mm with ENIG / OSP, PCBWay's inner hole-to-copper
+7 mil on 4 layers (8 on 6), PCBWay 4-layer boards >= 0.6 mm normal. Survey / probe agents g5m206 (S206_full + S206_half),
+g5m304 (S304_full + S304_half), g5m27 (S304_full_27), Opus: reports `sensors_common/reviews/g5_method_survey_*.md`,
+probe variant files `<board>/decisions/variants/jlcpcb.yaml` / `pcbway.yaml` (global entries with the earlier answers
+applied; no per-item fixes), crops `work/<board>/views/g5m/`.
+
+- **Materials**: the S206 pair green mask both faces, the three 304 boards blue; white silk on the component side only;
+  ENIG (the bond lands pale gold; the part lands silver = solder from the removed parts, as C / D); copper weights not
+  readable. Title blocks "PCB2433 REV3", "PCB1830 REV2", "PCB2436 REV 3", "PCB1887 REV 3", "PCB5103 REV1".
+- **Thickness**: not measurable from the inputs (no edge view; the X-ray parallax needs the unknown beam angle:
+  S304_full_27's poses give 1.05-3.84 mm). The via holes (0.152 mm on S206_full / S304_full_27, 0.155 S304_half, 0.175 /
+  0.218 S304_full, 0.201 S206_half) are 10.5 / 10.3 / 9.1 / 8.0 : 1 at 1.6 mm (PCBWay high / high / medium / normal);
+  at <= 1.2 mm all normal. D (S304_full_27's fab) is 0.8 mm. The user's question 2.
+- **Probe DRC at 4 / 4** (faithful builds 0 / 0 on all five): S206_full JLCPCB 23 / PCBWay 21, S206_half 16 / 13,
+  S304_full 26 / 22, S304_half 9 / 6, S304_full_27 175 / 180 (its 0.09 mm fan tracks widened to 4: 37 nudges of
+  0.03-0.53; 17 outer pairs 6.15-7.85 from a via hole under JLCPCB's 0.2 mm; 30 via layers' rings at the flats 2.0-3.95
+  under PCBWay's 4; the bond lands 3.82 apart). Pour lost at the 4-mil zone minimum ~3,900-4,700 mil^2 per board (most
+  restorable by 2a); S304_full_27's In1 band 6,465 mil^2 on a 2.2-mil web. Plated-hole inner pads: the inner Gerbers
+  equal the design at every plated hole on all five (the S4b tool finding; A-D's step-9 gerbchecks had found them
+  equal too).
+- **Tool finding (g5m27), fixed by the orchestrator (commit f3dff0d)**: KiCad 10 keeps an unplated pad's copper on
+  every copper layer (saved "*.Cu"; "remove unused layers" is saved for plated pads only; a custom-padstack NPTH pad
+  is not plotted at all, tested in `work/sensors/g5m/orch/npth_test.py`), so S304_full_27's H3-H5 lands were also
+  discs on In1 / In2 up to the hole wall (Gerbers only; the pre-save readback could not see them). Now drawn as KiCad's
+  library does (`MountingHole_*_Pad_TopOnly`): the hole an unplated pad of the drill's size, the lands SMD pads of the
+  same number on F.Cu / B.Cu; rules `own_hole_H345` and `plane_H3/H4/H5_hole_In1` (In1's plane keeps its edge at the
+  land radius); `kicad_build.py` refuses an unplated pad with copper on some layers only; draw.py's readback counts
+  KiCad's unnumbered NPTH pad with its lands. Build o5h: readback 0, DRC 0 / 0, all four copper Gerbers = the design.
+  No other board has unplated copper lands.
+- **Also fixed**: S304_half's TH land types `teardrops: false` as S304_full's (KiCad had fitted ~199 mil^2 In1
+  teardrops at TH1 / TH2 on the supposed tracks).
+- **New kinds for the user** (the rest takes the earlier answers: C's 1a-14c, B's q1a-q5a, D's nudges / trims / webs):
+  the 206 dies' bond lands below 4 (3.84 / 3.46), PCBWay's ring at S304_full_27's flats, mask slivers where the original
+  has one opening, the unidentified U4 / X1 in the BOM; plus the thickness, the method and the two S4b questions.
+  Settled on the page without a question: S304_full_27's JLCPCB via-hole distances nudged (D's "nudge all"), S304_full
+  H2's plated ring grown in the PCBWay set and the half boards' H1 rings in both (S1a 2a / C's 10a), S304_full_27's bond
+  lands narrowed 5.63 -> 5.43 and P3's tab trimmed (B's q1a).
+- Notes: KiCad applies the LAST matching custom rule: a fab rule that also matches zones replaces a larger faithful
+  zone rule (g5m304's first JLCPCB plated-hole rule grew In1 to 11.81 round TH1 / TH2 / H2; it now leaves zones out);
+  `gerber.py` needs `fab.yaml`'s origin (the surveys used a wrapper with KiCad's page origin); S304_full's V067 has no
+  net (IPC-D-356 lists it so).
+
 ## Status
 
 | Group | Steps | State |
@@ -796,7 +843,7 @@ unconnected**, only the decided exclusions (shared builds `out/<board>/`, 2026-1
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
 | G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); **S4b reached 2026-12-03** (step 8: 8a rules, 8b drafts, reviews, fixes; DRC 0 / 0 on all five; 3D models; "G4 S4b results"); the user's review in KiCad |
-| G5 | 9: Gerbers, drill, assembly files | - |
+| G5 | 9: Gerbers, drill, assembly files | surveys g5m206 / g5m304 / g5m27 done 2026-12-03 (probe files, "G5 method surveys"); NPTH inner-copper fix on S304_full_27; **the G5 method page waits** (`out/review_sensors/g5_choices.html`) |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
 
@@ -823,4 +870,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S4b reached** -- step 8 done on all five ("G4 S4b results": DRC 0 / 0, 3D models; the raw X-ray as the inner layers' photo); the shared KiCad projects `out/<board>/` and the review pages `out/review_<board>/` wait for the user's review in KiCad ("Your review in KiCad") and two questions (P3's coloured model; S304_full_27's die model). **Next**: the user's comments, then G5 (step 9: the fab files; the tool finding on PTH inner pads), then the schematic for all nine boards.
+**Resume here (2026-12-03): G5 method page waiting** -- stop S4b done (the user said "continue": no KiCad comments); the G5 surveys probed all five boards for JLCPCB / PCBWay at 4 / 4 ("G5 method surveys", commit f3dff0d); `out/review_sensors/g5_choices.html` (8 questions: method, thickness, the 206 bond lands, PCBWay rings at S304_full_27's flats, mask slivers, unidentified BOM parts, the two S4b model questions) waits for the user's answers. **Next**: apply them (fab.yaml per board, stack-up / thickness in board.yaml), variant drafters, fab.py, gerbcheck, review pages, stop S5; then the schematic for all nine boards. The shared `out/S304_full_27` and `out/S304_half` builds predate the f3dff0d fixes (rebuild with KiCad closed).
