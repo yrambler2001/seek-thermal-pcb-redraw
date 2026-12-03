@@ -6,7 +6,9 @@
 # Generated from that file and work/sensors/n4/S206_half_nets.txt by the orchestrator's script (scratchpad
 # sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
 # sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
-- {net: GND, pads: [C1.2, C10.2, C11.2, C13.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, H1.1, P3.2, P3.24, P3.MP, R5.1, R7.2, U2.2, U2.5, U3.4, U4.2, U4.3, U5.1, U5.13, U5.15, X1.2], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; INFERRED JOIN (2 connected sets): S2 3a: U5.15: die land 15 (bond wires, no visible copper) to ground under the die, as B and S206_full (inferred); die lands 1 / 13 (15 open here); V036 brings the die-attach pad; U4.2 here (S304_half: nSS there)'}
+# CHANGED at stop S3c (the user's answer 2a, 2026-12-03): U4.2 moved from GND to CAM_FRAME; the agreed B.Cu reading changed with it
+# (netlist/agreed/B.Cu.yaml: B1 -> B12), then this file rewritten by the same script.
+- {net: GND, pads: [C1.2, C10.2, C11.2, C13.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C8.2, C9.2, H1.1, P3.2, P3.24, P3.MP, R5.1, R7.2, U2.2, U2.5, U3.4, U4.3, U5.1, U5.13, U5.15, X1.2], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; INFERRED JOIN (2 connected sets): S2 3a: U5.15: die land 15 (bond wires, no visible copper) to ground under the die, as B and S206_full (inferred); die lands 1 / 13 (15 open here); V036 brings the die-attach pad; U4.2 moved to CAM_FRAME (the user, S3c 2a, 2026-12-03)'}
 - {net: +2V8, pads: [C8.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: B +2V8 (U1 OUT -> R2''s common side); this board''s own LP5907-2.8 output (U2.1, C8 2u2) to the 10r array R2; not A''s +2V8'}
 - {net: U3_VCC, pads: [C10.1, C13.1, C9.1, R2.8, R6.2, U3.3, U3.7, U3.8, U4.5], note: 'ref: - (B / C have no sensor flash); part-pin name: the flash''s VCC through R2 line 1-8 (10r); WP# / HOLD# tied high, U4 VCC, R6 pull-up, C9 1n / C10 2u2 / C13 100n'}
 - {net: FPA_EN, pads: [P3.12, R5.2, U2.3], note: 'table: FPA_EN; ref: - (B: U1 EN tied to VIN_LDO); LDO enable from A''s J3.14 = E8 P2_10; R5 22k pull-down'}
@@ -18,7 +20,7 @@
 - {net: CAM_DATA0, pads: [R3.1, U3.2, U5.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; die land 9 = the sensor''s MISO, shared with the flash''s SO'}
 - {net: CAM_PCLK, pads: [R3.3, U3.6, U5.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock, shared with the flash''s SCLK'}
 - {net: CAM_DATA1, pads: [R3.4, U3.5, U5.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI, shared with the flash''s SI'}
-- {net: CAM_FRAME, pads: [R3.2, R6.1, U5.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select; R6 22k pull-up to U3_VCC'}
+- {net: CAM_FRAME, pads: [R3.2, R6.1, U4.2, U5.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select; R6 22k pull-up to U3_VCC; U4.2 = the gate''s input B (the user, S3c 2a, 2026-12-03: as the sister S304_half''s U4.2 on nSS)'}
 - {net: CAM_MCLK, pads: [R1.1, U5.12, X1.3], note: 'ref: B CAM_MCLK; die land 12 clocked by X1 OUT; R1 (not fitted) would join P3.8'}
 - {net: U3_CS_N, pads: [U3.1, U4.4], note: 'part-pin name: the flash''s CS# from U4''s output (= ARESET_N through the gate)'}
 - {net: U5_4, pads: [TP1.1, U5.4], note: 'ref: B: land 4 open (TP4 on land 3); C U3_4 (TP5); die land 4 to the test land TP1; part-pin name'}

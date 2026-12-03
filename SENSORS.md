@@ -552,6 +552,22 @@ reviewer per board, fixers ~5 findings each (split by file where two ran at once
 - **For step 8**: the DRC items in the table (exclusions or fixes), the land types' teardrops, S304_full_27's trimmed
   rings and land corners, S206_half's H1 annular ring.
 
+### Stop S3c: the user's answers (2026-12-03, `out/review_sensors/s3c_choices.html`)
+
+"1: a, 2: a" (both as recommended):
+
+1. **a, as C** -- one pour rule per layer and object type plus the land-type rules (U2, H2, mounting holes); a local rule
+   only where a join or a bar / band would be lost or halved: **S304_full's U2 band (ZB04, own rule 7.07) stays**; the
+   other spots stay as drawn and are **known differences** (S206_full C3.2 / V008 2.4-3.6 tighter on the photo and
+   J1.14 ~3.3; S304_half U2.5's bar, not drawn, U2.5 joined through U2.2; S304_full_27 under C5.2 ~2; S206_half P3 0.6-1.0
+   wider and its two thin GND necks that join nothing). No file changed.
+2. **a, S206_half U4.2 on CAM_FRAME** (as the sister S304_half's U4.2 = nSS with R6's pull-up), not GND. Applied by the
+   orchestrator (scratchpad `sensors/apply_s3c_q2.py`, then `netcheck.py --all` -> `work/sensors/n4/S206_half_nets.txt`
+   and `write_nets.py`): `netlist/agreed/B.Cu.yaml` U4.2 from B1 (GND) to B12 (R3.2, V021, R6.1, U4.2), each with a note;
+   `netlist/names_sc206.yaml` and `decisions/nets.yaml` (GND without U4.2, CAM_FRAME with it; a header line). The drawing
+   by fixer `f3c206h4`: the strip a thin CAM_FRAME track R6.1 -> U4.2, U4.2's GND join and the pour's strip removed,
+   region E's GND band a free pour edge.
+
 ## Status
 
 | Group | Steps | State |
