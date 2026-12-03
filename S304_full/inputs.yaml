@@ -24,6 +24,10 @@ layers:
   # the X-ray chosen in step 1 (x_ff103f11d4794ad69037a8d44900defe, the user's S304_full/X/), warped onto the canvas
   # (registration.yaml): every layer at once, copper light (corrected 2026-12-02, X-ray reader xs304f: holes and air black, more copper brighter)
   XRay:    {file: "../work/S304_full/inputs/XRay.jpg", copper: "light (X-ray, all layers; air, holes and bare laminate saturate to black; was 'dark', corrected 2026-12-02)", registration: canvas}
+  # the user's request (2026-12-03): the X-ray's RAW detector frame (X/<id>_origin.raw of the same X-ray) with one
+  # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
+  # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
+  XRayRaw: {file: "../work/S304_full/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
   # the pipeline's UNMASKED stacks (registration.yaml `unmasked:`, tools/sensor_inputs.py unmasked): the board with the mat
   # (top) / the yellow tape (bottom) around it, mapped onto the aligned photo of the same layer (SIFT + quadratic grid
   # field, residual rms 0.03-0.18 px); the aligned photos end in the pipeline's convex cut, these show the true edge
@@ -40,6 +44,8 @@ layers:
 # the X-ray stay on `canvas` (the physical / drill frame).
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
+  In1.Cu: XRayRaw      # the user (2026-12-03): the raw X-ray as the inner layers' photo (no inner photos)
+  In2.Cu: XRayRaw
   F.Cu: F.Cu
   B.Cu: B.Cu
   F.Mask: F.Mask

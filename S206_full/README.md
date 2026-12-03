@@ -140,6 +140,21 @@ Drafter d4a206f, reviewer r4a206f, fixer f4a206f (`reviews/step7_draft_*.md`, `s
 - Build `--work s4a`: readback 0; DRC 231, 0 unconnected: 199 solder_mask_bridge (the F window; KiCad's cap), 14
   text_height + 14 text_thickness (the added designators), 4 via_dangling (step 8).
 
+### Step 8 results: DRC to zero, 3D models (G4 S4b, 2026-12-03, stop S4b)
+
+Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step8_*.md`); the 3D models by m8s (`sensors_common/reviews/step8_3d_models_draft_m8s.md`); SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
+
+- **8a** (orchestrator): clearance 0.1 mm (net class too), edge 21.4, hole-to-hole 13.5, hole clearance 7.5,
+  text 12.5 / 3.0, `mask_windows_allow_bridges` (the F window in MW1); exclusions EXF01-04 (the dangling vias V023,
+  V044, V054, V056: real vias, no copper where none shows); U3's land type `teardrops: false`.
+- **8b** (d8s206f): the supposed In2 CAM_VCC2 (TK007) and CAM_VCC14 (TK011) re-routed (no corridor in place:
+  V024 / V030 0.14 too narrow); smallest hole clearance 8.21; TH1 / TH2 In1 pads (`MH_PTH_41_61`, d 60.5).
+- **Review** r8s206f: 1 wrong -- W1 the In2 CAM_VCC16 run (TK012) V010 -> V027 on the vias' centres (one 45-degree
+  run; its teardrops had been detached), applied.
+- **3D**: U3 the user's 18-wire 0.233 mm die placed as on B (drift +-1.26; B's planned variant fits here too), the
+  shutter on TH1, P3 Hirose's STEP, U2 / R2 / R3 / the 0402s; J1 none (unfitted).
+- Shared build `out/S206_full`: readback 0; DRC 0 violations, 0 unconnected, 4 excluded.
+
 ## Status
 
 | Step | State |
@@ -151,5 +166,5 @@ Drafter d4a206f, reviewer r4a206f, fixer f4a206f (`reviews/step7_draft_*.md`, `s
 | 5 routing (G3) | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours (G3) | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask (G4) | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
-| 8 DRC, 3D (G4) | - |
+| 8 DRC, 3D (G4) | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
 | 9 fab files (G5) | - |

@@ -236,7 +236,7 @@ def main():
     emit("All layers", "All layers (top view, F.Cu on top + F.SilkS)", finish(img),
          pick("F.Notes", "F.Mask", "F.Cu"), outline([(cu["F.Cu"], LINE["cu"]), (silks["F"], LINE["silk"])]))
     for L in COPPER:
-        pl = pick(L, "XRay")
+        pl = pick(L, (b.inputs.get("kicad_layer_photo") or {}).get(L), "XRay")  # the sensor boards: the raw X-ray
         if pl is None or (L not in have and not cu[L].any()):
             continue
         img = bg(); paint(img, cu[L], COL[L])

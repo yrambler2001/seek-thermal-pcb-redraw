@@ -136,6 +136,12 @@ def main():
     b = fa.Board(a.board)
     # photo name -> (photo layer, shift of the print)
     source = {"F.Silk": ("F.Mask", b.fab_shift("F.Mask").get("silk", (0.0, 0.0)))}
+    # an inner layer without its own photo takes inputs.yaml kicad_layer_photo's (the sensor boards: the raw X-ray,
+    # the user's request 2026-12-03); boards with inner photos (A-D) have none mapped, so nothing changes there
+    for kl in ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"):
+        pl = (b.inputs.get("kicad_layer_photo") or {}).get(kl)
+        if pl and pl != kl and kl not in b.layer_names():
+            source[kl] = (pl, (0.0, 0.0))
     out_dir = (fa.work_dir(a.board, a.work) if a.work else
                fa.ROOT / "out" / (f"{a.board}-{a.variant}" if a.variant else a.board))
     pcb = out_dir / f"{a.board}.kicad_pcb"
@@ -171,7 +177,7 @@ def main():
             jp.write_bytes(buf.tobytes())
         uid = str(uuid.uuid5(NS, f"{a.board}/{layer}"))
         uids.append(uid)
-        names[n] = f"Photo {layer}"
+        names[n] = f"Photo {layer}" if src_layer == layer or layer == "F.Silk" else f"Photo {layer} ({src_layer})"
         blocks.append(image_block(jp.read_bytes(), f"User.{n}", centre, scale, uid))
         have.append(layer)
     text = drop_blocks(text, uids)

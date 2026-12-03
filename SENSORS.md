@@ -36,7 +36,7 @@ G1 page): "S304_full_27 pairs with D and the other four with A; 304 is C; 206 is
   one **values photo** (component side, the part values written in red: 51R, 10r, 1n, 2u2, 22k, 100n, 100r) and one
   **numbers photo** (the component side sanded, green numbered dots): S206_full 9518 / 9523, S206_half 9517 / 9527,
   S304_full 9516 / 9528, S304_half 9519 / 9526, S304_full_27 9510 / 9529. Windows' HEIF decoder reads them.
-- **X-rays** (`<board>\X\*.png`, 16-bit 1300 x 1800, with a `_origin.raw` each): S206_full 2, S206_half 4,
+- **X-rays** (`<board>\X\*.png`, 16-bit 1300 x 1800, the scanner's processed image, with its raw detector frame `_origin.raw` each; stop S4b: the raw frame is the inner layers' photo `XRayRaw`): S206_full 2, S206_half 4,
   S304_full 5, S304_half 3, S304_full_27 18. They see both sides and every inner layer at once; the copper under
   the die shows. Not registered.
 - **The scan** (`scanner (use ruler to calibrate) sensors, last 2 pages ... .pdf`, 6 pages; pages 5-6: four of the
@@ -722,6 +722,72 @@ edge line's centre); values rounded down (edge 0.1, hole-to-hole 0.5, text 0.5 /
   FLAG+ run, the inner pads of V035 / V037 / V047 / V049, P3.9's mask items): ring flats exactly as D (the user's 5b);
   one 3D-model drafter `m8s` for all five; then one reviewer per board, fixers.
 
+## G4 S4b results: DRC to zero, 3D models on all five boards (2026-12-03, stop S4b)
+
+Lean method (the user's 1a): 8a by the orchestrator ("G4 S4b, step 8a"), then one small drafter per board (S304_full_27
+two, split at x 450) and one 3D-model drafter for all five, one reviewer per board, fixers; all Opus. Reports
+`<board>/reviews/step8_draft_*.md`, `step8_review1_*.md`, `step8_fix_*.md`, `S304_half/reviews/step8_review2_rr8.md`
+(re-review of two fixes), `sensors_common/reviews/step8_3d_models_draft_m8s.md`. **Every board: DRC 0 violations, 0
+unconnected**, only the decided exclusions (shared builds `out/<board>/`, 2026-12-03).
+
+| Board | 8b (drafter) | Review (wrong / doubtful -> done) | Excluded |
+|---|---|---|---|
+| S206_full | d8s206f: the supposed In2 CAM_VCC2 and CAM_VCC14 runs re-routed (the old corridor 0.14 too narrow; hole clearance now >= 8.21); TH1 / TH2 In1 pads | r8s206f 1 / 0: W1 the In2 CAM_VCC16 run V010 -> V027 on the vias' centres (its teardrops were detached), applied | EXF01-04 dangling vias |
+| S206_half | d8s206h: In2 FLAG+ / CAM_DATA0 moved (8.01-8.57); **lands 13 / 15 at their photo length** in the die type (x 311.4 / 310.6), the stubs gone (EX01 wording updated); TH In2 pads; V026 `teardrop: false` | r8s206h 0 / 0 | EX01 (U5.15) |
+| S304_full | d8s304f: In2 DATA1 / DATA2 either side of V030 (8.17), the +2V8 bus x 55 -> 56 (8.12); TH1 In1 / TH2 In2 pads (a variant type) | r8s304f 0 / 0 | EXF01 V057 |
+| S304_half | d8s304h: In2 DATA1 / +2V8 moved (8.46 / 8.60); TH inner pads | r8s304h 0 / 1: D1 the supposed FLAG- run contradicted the X-ray -> fixer f8s304h re-traced it on the **raw X-ray** as In1 TJ004 (TH1 due east along the plane's channel at y ~551.5); re-review rr8: the exit confirmed, the rest supposed (notes say so) | -- |
+| S304_full_27 | d8w27 / d8e27: **ring flats exactly as D** (the user's 5b) on 49 via layers (`dia_layers` + pad zones `zones/rings_w|e.yaml` + their rules `rules/rings_w|e.yaml`); the array lands at their photo size (10.0 x 21.55; mask expansion 1.82 -> 2.0 so the openings stay); P3-field B.Cu tracks onto the photo (<= 0.65); the In1 FLAG+ run moved (>= 7.6 from holes); smaller supposed inner pads (V029 / V030 / V035 / V037 In2, V047 / V049 In1); TH In1 pads; P3.9's mask items gone | r8s27 1 / 2: W1 the 0402 caps C1 / C2 / C5-C7 as C4 (21.9 across) -> rr8 W1: square corners for those five (`SMD0402_P36_N`; round ones pulled the pour off the photo), C4 keeps its roundrect type; D2 F flats within the mask's noise (kept); D1 the die model (a question) | EXF01-03 the no-net islands |
+
+- **Orchestrator's decisions** (no user question): S304_full_27's **hole clearance 6.3, not 7.5**: the original's own
+  outer copper comes to 6.38 (F.Cu CAM_DATA5 past V011's hole, as the photo shows); all inner copper >= 7.6;
+  `clear_P3MP_ARESET_N` 3.8 (P3's bottom-left tab vs the ARESET_N run: the photo 3.68-4.00, mean 3.80: the original's
+  own, as B's VCW005); min via 9.9 / annular 1.9 (V011's F.Cu flat d 10.0, the original's); S206_half V026 `teardrop:
+  false` (KiCad fitted an F.Cu flare the photo does not show once the clearance was 0.1 mm; one setting per via, so its
+  B.Cu flare went too: a known difference; a zone-type rule does not reach KiCad's teardrop fill, tested).
+- **3D models** (m8s; reviews: every body on its lands, the right side, pin 1 right): the dies the user's own models --
+  S206_full the 18-wire 0.233 mm die placed as on B (stitch drift +-1.26: B's planned variant fits this board too),
+  S206_half the same model as is, the three 304 boards C's 23-wire 0.24 mm die (stitches on the lands; S304_full_27's
+  die sits ~8 mil left of the photo's: the user's question); the user's shutter on TH1 (pin 1 FLAG-) on all five; P3
+  **Hirose's DF40C-24DP STEP unchanged** (its internal part name says "30DP"; 24 contacts, the catalog size; one grey
+  solid: a coloured copy as A's needs the user's say, Hirose's terms); the arrays A's Taiyo Yuden BK20104 (C / D's part
+  in the same role) or KiCad's scaled array, the rest KiCad's exact / closest. Copies in `sensors_common/models/`
+  (not in git; `INDEX.md`).
+- **Inputs, the user's request (2026-12-03)**: the X-ray's **raw detector frame** (`X/<id>_origin.raw`, not the
+  scanner's processed PNG) as a photo layer `XRayRaw` on every board (`tools/sensor_inputs.py <board> raw`: one global
+  linear stretch over the board, no CLAHE; warped with the X-ray's registration); `inputs.yaml kicad_layer_photo`
+  maps In1.Cu / In2.Cu to it, so KiCad shows "Photo In1.Cu (XRayRaw)" / "Photo In2.Cu (XRayRaw)" (User.2 / User.3,
+  presets "Photo In1.Cu" / "Photo In2.Cu") and the review pages show it on In1 / In2; `view.py` overlays the inner
+  layers on it. Tools: `kicad_photos.py` and `review_html.py` take an inner layer's photo from that mapping (A-D
+  unchanged: they have inner photos).
+- **Tool finding** (d8s304h, for G5): KiCad 10 saves plated pads on every copper layer with "remove unused layers", so an
+  outer-only TH pad already had an inner pad in the saved board and the Gerbers wherever an inner track ended in it;
+  the readback is taken before kicad-cli saves, so `view.py` / `innercheck.py` did not see those pads. The explicit
+  inner pads of 8b make the decisions match; G5 checks the other boards' PTH pads (and A-D's) against their Gerbers.
+- **Known differences** (zoom-level, not changed): S206_half V026's B.Cu flare; S304_full_27 U3's funnels ~0.5 mil^2
+  narrower at 0.1 mm, V009's B.Cu via teardrop not placed by KiCad, DATA6 0.5 short of the photo gap to P3.23, P3's
+  lands square (the photo's corners read like the other square lands), C1 ~0.3 per side narrower than 21.9; S304_half's
+  X-ray is slightly oblique (component-side gaps ~5-6 mil right: x read from it may be 3-4 off).
+
+### Your review in KiCad (the five sensor boards, stop S4b)
+
+- **Opening**: `out/<board>/<board>.kicad_pro` in KiCad 10 (S206_full, S206_half, S304_full, S304_half, S304_full_27).
+  Close KiCad before the agent rebuilds (`out/` is regenerated; an open KiCad writes its old project settings over the
+  new ones). Tell the agent what to change, or which edits you made in KiCad, so they move into the decision files. The
+  review pages `out/review_<board>/index.html` take comments at points ("Copy all comments (JSON)").
+- **Photos**: locked images on user layers, in board coordinates: "Photo F.Cu" (User.1), "Photo In1.Cu (XRayRaw)" /
+  "Photo In2.Cu (XRayRaw)" (User.2 / 3: the raw X-ray, the same image on both), "Photo B.Cu" (User.6), "Photo F.Mask" /
+  "Photo B.Mask" (User.7 / 8), "Photo F.Silk" (User.11). Appearance -> Presets (Ctrl+Tab): "Layer <layer>" alone, "Photo
+  <layer>" with its photo, "Board, no photos". View -> Flip Board for the component side (B: the parts are on B).
+- **Inspect -> Design Rules Checker** (tick "Refill all zones" and "Report all errors for each track"): 0 errors, 0
+  warnings, 0 unconnected; "Show exclusions" lists the decided ones (S206_full 4 dangling vias, S206_half EX01,
+  S304_full V057, S304_full_27 its 3 islands).
+- **Board Setup -> Design Rules**: clearance 0.1 mm, edge / hole-to-hole / hole clearance / text as "G4 S4b, step 8a";
+  custom rules: the pour / plane rules (step 6), `ring_H1` (half boards), `clear_U3_lands` / `clear_P3MP_ARESET_N` and
+  the ring-flat rules (S304_full_27).
+- **Worth a look**: each copper layer alone with its photo (In1 / In2 over the raw X-ray: the supposed inner routes);
+  S304_full_27's B.Cu / F.Cu ring flats (the pad zones `PZB_*` / `PZF_*`) in the die fan and the P3 field; S206_half's
+  lands 13 / 15; F.Mask / B.Mask and the silk (step 7); View -> 3D Viewer (the dies, the shutter, P3).
+
 ## Status
 
 | Group | Steps | State |
@@ -729,7 +795,7 @@ edge line's centre); values rounded down (edge 0.1, hole-to-hole 0.5, text 0.5 /
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
-| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); next S4b (step 8) |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); **S4b reached 2026-12-03** (step 8: 8a rules, 8b drafts, reviews, fixes; DRC 0 / 0 on all five; 3D models; "G4 S4b results"); the user's review in KiCad |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
@@ -747,7 +813,7 @@ ones). A stop is taken only when no agent is running.
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page -- **reached 2026-12-02** |
 | S4a | G4 | Step 7: silkscreen and mask | review page -- **reached 2026-12-03** |
-| S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad |
+| S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad -- **reached 2026-12-03** |
 | S5 | G5 | Step 9: fab files per board, gerbcheck | the fab sets' review pages |
 
 At each stop: agent reports saved in `<board>/reviews/`, commit, this file current ("Resume here"; the status
@@ -757,4 +823,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): S4b (step 8) running** -- 8a done by the orchestrator ("G4 S4b, step 8a": rules, exclusions, teardrop flags; builds o8a); 8b drafters d8s206f / d8s206h / d8s304f / d8s304h / d8w27 / d8e27 and the 3D-model drafter m8s (briefs in the scratchpad `briefs/S_d8_*.md`); then one reviewer per board, fixers, DRC 0 / 0, S304_full_27's hole clearance set at its outer minimum, the user's review in KiCad (stop S4b); then G5. Stop S4a's review pages (build s4a) had no comments (the user: "continue").
+**Resume here (2026-12-03): stop S4b reached** -- step 8 done on all five ("G4 S4b results": DRC 0 / 0, 3D models; the raw X-ray as the inner layers' photo); the shared KiCad projects `out/<board>/` and the review pages `out/review_<board>/` wait for the user's review in KiCad ("Your review in KiCad") and two questions (P3's coloured model; S304_full_27's die model). **Next**: the user's comments, then G5 (step 9: the fab files; the tool finding on PTH inner pads), then the schematic for all nine boards.

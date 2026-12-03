@@ -129,6 +129,28 @@ Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_r
 - Build `--work s4a`: readback 0; DRC 287, 0 unconnected: 71 clearance + 3 isolated islands (step 8; the via rings'
   flats: the user's G4 5b), 199 solder_mask_bridge, 14 text_height.
 
+### Step 8 results: DRC to zero, 3D models (G4 S4b, 2026-12-03, stop S4b)
+
+Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator; re-review rr8 W1 applied (`reviews/step8_*.md`); the 3D models by m8s (`sensors_common/reviews/step8_3d_models_draft_m8s.md`); SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
+
+- **8a**: clearance 0.1 mm + `rules/step8.yaml clear_U3_lands` 3.8 (U3's lands and fan traces), edge 7.8,
+  hole-to-hole 12.0, text 18.5 / 4.2, MW1; EXF01-03 the no-net islands ZB06-ZB08.
+- **8b**: **ring flats exactly as D** (the user's 5b) on 49 via layers: `dia_layers` + a pad zone (d 15.8) per via
+  layer (`zones/rings_w.yaml` / `rings_e.yaml`) with its own clearance rule at the photo's gap (`rules/rings_w.yaml`
+  / `rings_e.yaml`); the array lands at their photo size (`ARRAY0804_8P_D` 10.0 x 21.55; `mask_expansion` 1.82 ->
+  2.0 keeps the openings); C4's own land type (roundrect r 3.2); P3-field B.Cu tracks onto the photo (<= 0.65); the
+  In1 FLAG+ run moved (>= 7.6 from holes); supposed inner pads smaller (V029 / V030 / V035 / V037 In2, V047 / V049
+  In1); TH1 / TH2 In1 pads; P3.9's mask items gone (V035's flat). The orchestrator: min via 9.9 / annular 1.9 (V011's
+  F.Cu flat d 10.0), **hole clearance 6.3** (the original's outer copper at 6.38: 7.5 does not fit this board),
+  `clear_P3MP_ARESET_N` 3.8 (the photo 3.80).
+- **Review** r8s27: 1 wrong, 2 doubtful (B.Cu flats: 447 rays on 27 vias, mean -0.02) -- W1 C1 / C2 / C5-C7 like C4:
+  applied; re-review rr8 W1: their round corners pulled the pour off the photo -> square corners for those five
+  (`SMD0402_P36_N`, 21.9 across), C4 keeps its roundrect (its corner clears CAM_VCC21 as the photo); D2 two F flats
+  within the mask's noise (kept); D1 the die model (a question for the user).
+- **3D**: U3 C's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
+  shutter, P3, U1 / U2 / L3 Taiyo Yuden arrays, R2 KiCad's array, the 0402s.
+- Shared build `out/S304_full_27`: readback 0; DRC 0 / 0, 3 islands excluded.
+
 ## Status
 
 | Step | State |
@@ -140,5 +162,5 @@ Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_r
 | 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
-| 8 DRC, 3D | - |
+| 8 DRC, 3D | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
 | 9 fab files | - |

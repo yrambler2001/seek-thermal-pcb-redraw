@@ -136,6 +136,21 @@ Drafter d4a206hm (mask), d4a206hs (silk), reviewer r4a206h, fixer f4a206h (`revi
 - Build `--work s4a`: readback 0; DRC 224, 0 unconnected (U5.15 excluded): 199 solder_mask_bridge, 22 text_height,
   H1 annular, the 2 stubs (step 8).
 
+### Step 8 results: DRC to zero, 3D models (G4 S4b, 2026-12-03, stop S4b)
+
+Drafter d8s206h, reviewer r8s206h, no fixer (`reviews/step8_*.md`); the 3D models by m8s (`sensors_common/reviews/step8_3d_models_draft_m8s.md`); SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
+
+- **8a**: clearance 0.1 mm, edge 14.2, hole-to-hole 17.5, hole clearance 7.5, text 15.0 / 3.4, MW1; `rules/step8.yaml
+  ring_H1` 2.5 (H1 only: 2.60 as measured); EX01 kept (its wording updated after 8b); U5's land type `teardrops: false`.
+- **8b** (d8s206h): **lands 13 / 15 at their photo length** in `SENSOR_18P_P0.233_S206H` (x 311.4 / 310.6), the stubs
+  TF014 / TF015 gone; In2 FLAG+ / CAM_DATA0 moved (8.01-8.57 from holes); TH1 / TH2 In2 pads (`MH_PTH_42_61`, d 61);
+  V026 `teardrop: false` (the orchestrator: the F.Cu flare KiCad fits at 0.1 mm is not on the photo; its B.Cu flare
+  goes too: a known difference).
+- **Review** r8s206h: 0 wrong, 0 doubtful.
+- **3D**: U5 the user's 18-wire 0.233 mm die as is (stitches on the lands), the shutter, P3, U2, U3 (KiCad's WSON-8
+  scaled 4 x 3), U4, X1, the arrays, the 0402s.
+- Shared build `out/S206_half`: readback 0; DRC 0 / 0, EX01 excluded.
+
 ## Status
 
 | Step | State |
@@ -147,5 +162,5 @@ Drafter d4a206hm (mask), d4a206hs (silk), reviewer r4a206h, fixer f4a206h (`revi
 | 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02; the user's S3c answers 1a / 2a applied 2026-12-03 (U4.2 on CAM_FRAME) |
 | 7 silk and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
-| 8 DRC | - |
+| 8 DRC | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
 | 9 fab files | - |

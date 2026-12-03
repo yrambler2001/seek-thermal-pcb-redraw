@@ -19,6 +19,10 @@ layers:
   # The values photo (IMG_9519, red labels) stays unmapped: read by eye from work/S304_half/inputs/src/IMG_9519.jpg.
   B.Numbers: {file: "../work/S304_half/inputs/B.Numbers.jpg", copper: light (the user's numbers photo, warped), registration: canvas_B}
   XRay:    {file: "../work/S304_half/inputs/XRay.jpg", copper: "bright (X-ray, every layer at once, warped: copper and plating bright, copper-free areas and air black)", registration: canvas}
+  # the user's request (2026-12-03): the X-ray's RAW detector frame (X/<id>_origin.raw of the same X-ray) with one
+  # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
+  # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
+  XRayRaw: {file: "../work/S304_half/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
   # the pipeline's UNMASKED stacks (the board with the background around it; the aligned photos above end in the
   # pipeline's convex cut, which runs inside the board at the rounded corners) mapped onto the same layer's aligned photo
   # by tools/sensor_inputs.py unmasked (registration.yaml `unmasked:`; grid residual rms 0.03-0.17 px): the board-edge
@@ -32,6 +36,8 @@ layers:
 # artwork offset, frame.yaml); the sensor-side photos, the X-ray and the *@Unmasked edge layers borrow canvas.
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
+  In1.Cu: XRayRaw      # the user (2026-12-03): the raw X-ray as the inner layers' photo (no inner photos)
+  In2.Cu: XRayRaw
   F.Cu: F.Cu
   B.Cu: B.Cu
   F.Mask: F.Mask

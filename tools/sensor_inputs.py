@@ -15,7 +15,10 @@ values photo, a numbers photo) and the X-rays (16-bit PNG, folder X). This tool 
            onto the aligned photo of the same layer: a SIFT homography, refined by a quadratic field fitted to
            template matches on a grid (method of agent r12s206f, 2026-12-01); bottom-side layers are mirrored to
            top view as bottom_flipped. Writes work/BOARD/inputs/unmasked_<name>.jpg; reports the residuals.
-  all      convert, warp and unmasked (the default).
+  raw      the X-ray's raw detector frame (X/<id>_origin.raw of registration.yaml's XRay) with one global linear
+           stretch over the board (no CLAHE), warped as XRay: work/BOARD/inputs/XRayRaw.jpg (the inner layers' photo
+           in KiCad and on the review page: inputs.yaml kicad_layer_photo In1.Cu / In2.Cu).
+  all      convert, warp, unmasked and raw (the default).
 
 BOARD/registration.yaml (written by the step-1 drafter; units px):
   canvas: F.Cu                      # an inputs.yaml layer: its photo's size is the canvas (all aligned photos share it)
@@ -119,6 +122,41 @@ def warp(board: str) -> None:
               f"{', mirrored' if mirror else ''} -> {dst.relative_to(fa.ROOT)}")
         worst = np.argsort(res)[::-1][:3]
         print("   worst points (row: residual px): " + ", ".join(f"{i}: {res[i]:.1f}" for i in worst))
+
+
+def raw(board: str, src_dir: Path) -> None:
+    """The X-ray's RAW detector frame (<id>_origin.raw beside the scanner's 16-bit PNG, uint16 little-endian, the PNG's
+    pixel grid) as a photo layer XRayRaw: a GLOBAL linear stretch over the board (no CLAHE: the scanner's PNG and our
+    XRay.jpg are contrast-equalised per tile, so a single thin layer can read black in copper-dense areas; the raw counts
+    compare across the whole board), warped with registration.yaml's XRay points (the same homography as XRay).
+    The user's request (2026-12-03): the raw X-ray as the inner layers' photo in KiCad (inputs.yaml kicad_layer_photo)."""
+    b = fa.Board(board)
+    reg = fa.load_yaml(b.dir / "registration.yaml")
+    e = (reg.get("photos") or {}).get("XRay")
+    if not e:
+        fa.die(f"{board}: registration.yaml has no XRay entry")
+    stem = Path(e["src"]).stem
+    stem = stem[2:] if stem.startswith("x_") else stem
+    png, rawf = src_dir / "X" / f"{stem}.png", src_dir / "X" / f"{stem}_origin.raw"
+    shape = cv2.imread(str(png), cv2.IMREAD_UNCHANGED).shape[:2]
+    a = np.fromfile(str(rawf), dtype="<u2")
+    if a.size != shape[0] * shape[1]:
+        fa.die(f"{rawf.name}: {a.size} samples, the PNG has {shape[1]} x {shape[0]}")
+    a = a.reshape(shape).astype(np.float32)
+    # the board = Otsu's bright / dark split of the frame (as xray_to_8bit); stretch between its 0.5 / 99.5 percentiles
+    a8 = cv2.normalize(a, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
+    thr, _ = cv2.threshold(a8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    on = a8 > thr if (a8 > thr).mean() < 0.9 else np.ones_like(a8, bool)
+    lo, hi = np.percentile(a[on], [0.5, 99.5])
+    g = (np.clip((a - lo) / max(hi - lo, 1.0), 0, 1) * 255).astype(np.uint8)
+    pts = np.asarray(e["points"], dtype=np.float64)
+    H, _ = cv2.findHomography(pts[:, :2], pts[:, 2:], 0)
+    full = Image_size(b.photo_path(reg["canvas"]))
+    img = cv2.warpPerspective(cv2.cvtColor(g, cv2.COLOR_GRAY2BGR), H, full, flags=cv2.INTER_CUBIC, borderValue=(0, 0, 0))
+    dst = fa.work_dir(board) / "inputs" / "XRayRaw.jpg"
+    cv2.imwrite(str(dst), img, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    print(f"raw XRay: {rawf.name} ({shape[1]} x {shape[0]}, counts {a.min():.0f}-{a.max():.0f}; board stretch "
+          f"{lo:.0f}-{hi:.0f}, linear) -> {dst.relative_to(fa.ROOT)}")
 
 
 ALIGNED = fa.ROOT.parent / "aligned_sensors"
@@ -231,7 +269,7 @@ def Image_size(p: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("board")
-    ap.add_argument("what", nargs="?", default="all", choices=["convert", "warp", "unmasked", "all"])
+    ap.add_argument("what", nargs="?", default="all", choices=["convert", "warp", "unmasked", "raw", "all"])
     ap.add_argument("--src", help="the board's source folder (default: Desktop/uploads/sensors/sensors/BOARD)")
     a = ap.parse_args()
     src = Path(a.src) if a.src else SRC_ROOT / a.board
@@ -243,6 +281,8 @@ def main():
         warp(a.board)
     if a.what in ("unmasked", "all"):
         unmasked(a.board)
+    if a.what in ("raw", "all"):
+        raw(a.board, src)
 
 
 if __name__ == "__main__":

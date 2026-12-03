@@ -28,6 +28,10 @@ layers:
   # XRay = 8dbe161e... (seen from the component side; the sharper of the two); XRay@2 = 499deeb4... (from the sensor
   # side, the other oblique: features at different depths shift differently between the two -- a depth cue for G2)
   XRay:    {file: "../work/S206_full/inputs/XRay.jpg", copper: "light (X-ray, all layers; holes and air black; was 'dark', corrected 2026-12-02, X-ray reader xs206f)", registration: canvas}
+  # the user's request (2026-12-03): the X-ray's RAW detector frame (X/<id>_origin.raw of the same X-ray) with one
+  # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
+  # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
+  XRayRaw: {file: "../work/S206_full/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
   XRay@2:  {file: "../work/S206_full/inputs/XRay@2.jpg", copper: "light (X-ray, all layers; holes and air black; was 'dark', corrected 2026-12-02, X-ray reader xs206f)", registration: canvas}
   # The pipeline's UNMASKED stacks (out_sensors/work/S206_full_<stem>_straight.jpg: the same stacks before the
   # pipeline blacked out the background with its convex mask) mapped onto the canvas by tools/sensor_inputs.py
@@ -42,6 +46,8 @@ layers:
 # The user's values photo (IMG_9518, red labels) stays unmapped: read by eye from work/S206_full/inputs/src/IMG_9518.jpg.
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
+  In1.Cu: XRayRaw      # the user (2026-12-03): the raw X-ray as the inner layers' photo (no inner photos)
+  In2.Cu: XRayRaw
   F.Cu: F.Cu
   B.Cu: B.Cu
   F.Mask: F.Mask

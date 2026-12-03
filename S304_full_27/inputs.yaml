@@ -22,6 +22,10 @@ layers:
   # oblique along y instead of x: the two views' parallax gives a path's depth). Copper reads BRIGHT on these X-rays
   # (attenuation; holes black). Both mapped on the board's mid-plane (holes + via barrels).
   XRay:      {file: "../work/S304_full_27/inputs/XRay.jpg", copper: "bright (X-ray, both faces projected; warped)", registration: canvas}
+  # the user's request (2026-12-03): the X-ray's RAW detector frame (X/<id>_origin.raw of the same X-ray) with one
+  # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
+  # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
+  XRayRaw: {file: "../work/S304_full_27/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
   XRay@A:    {file: "../work/S304_full_27/inputs/XRay@A.jpg", copper: "bright (X-ray, second view; warped)", registration: canvas}
   # The photo pipeline's UNMASKED stacks (registration.yaml `unmasked:`, tools/sensor_inputs.py unmasked): the board with
   # the tape / mat round it (the aligned photos end in the pipeline's cut, inside the board at the bottom and the
@@ -39,6 +43,8 @@ layers:
 # (B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers).
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
+  In1.Cu: XRayRaw      # the user (2026-12-03): the raw X-ray as the inner layers' photo (no inner photos)
+  In2.Cu: XRayRaw
   F.Cu: F.Cu
   B.Cu: B.Cu
   F.Mask: F.Mask

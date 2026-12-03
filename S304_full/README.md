@@ -116,6 +116,19 @@ Drafter d4a304f, reviewer r4a304f, fixer f4a304f (`reviews/step7_draft_*.md`, `s
   and P3's openings printed 0.9-1.9 lower than the board's shift; the F window's two chamfers 1.2.
 - Build `--work s4a`: readback 0; DRC 232, 0 unconnected: 199 solder_mask_bridge, 16 + 16 text, V057 (step 8).
 
+### Step 8 results: DRC to zero, 3D models (G4 S4b, 2026-12-03, stop S4b)
+
+Drafter d8s304f, reviewer r8s304f, no fixer (`reviews/step8_*.md`); the 3D models by m8s (`sensors_common/reviews/step8_3d_models_draft_m8s.md`); SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
+
+- **8a**: clearance 0.1 mm, edge 19.5, hole-to-hole 14.5, hole clearance 7.5, text 12.0 / 2.8, MW1; EXF01 V057
+  (U3_4's dead end); `teardrops: false` in the land types of L1-L3, U3 and TH1 / TH2.
+- **8b** (d8s304f): In2 DATA1 / DATA2 either side of V030 (8.17), the +2V8 bus x 55 -> 56 (8.12); TH1 In1 pad, TH2
+  In2 pad (`MH_PTH_43_61_IN2`), 60.72.
+- **Review** r8s304f: 0 wrong, 0 doubtful.
+- **3D**: U3 C's 23-wire 0.24 mm die (stitches on the lands), the shutter, P3, L1-L3 (Taiyo Yuden BK20104), U2,
+  R1 / R2, the 0402s.
+- Shared build `out/S304_full`: readback 0; DRC 0 / 0, V057 excluded.
+
 ## Status
 
 | Step | State |
@@ -127,5 +140,5 @@ Drafter d4a304f, reviewer r4a304f, fixer f4a304f (`reviews/step7_draft_*.md`, `s
 | 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
-| 8. DRC to zero, the user's review | - |
+| 8. DRC to zero, the user's review | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
 | 9. Gerbers and drill files | - |

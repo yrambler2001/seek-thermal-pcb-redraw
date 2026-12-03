@@ -76,7 +76,9 @@ DRAFTING.md              rules for drafter / reader / reviewer agents (tools, ev
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
 tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py,
                          netcheck.py, trackcheck.py, zonecheck.py, maskcheck.py (report-only checks),
-                         kicad_photos.py (the layer photos + layer presets in the built board, viewing aid)
+                         kicad_photos.py (the layer photos + layer presets in the built board, viewing aid; an inner
+                         layer without a photo takes inputs.yaml kicad_layer_photo's: the sensor boards' raw X-ray),
+                         sensor_inputs.py (the sensor boards' extra inputs: phone photos, X-rays, the raw X-ray)
 out/A/                   generated KiCad project (git-ignored, regenerate with draw.py)
 work/A/                  generated plan / readback / views / DRC report (git-ignored)
 ```
