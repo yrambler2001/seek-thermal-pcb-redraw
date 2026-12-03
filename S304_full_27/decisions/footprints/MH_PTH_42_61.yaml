@@ -17,4 +17,4 @@ note: >-
 # rms 0.29-0.36; mean +2.35 (S 100 / 120: 2.15 / 2.64). The finish (gray 200) r 30.34-30.56 = the drawn pad (30.55).
 mask: 2.35
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 61.1, drill: 42.2, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 61.1 (F 60.97 / B 61.15 mean of H1 / H2), finished hole 42.2 (F 42.63 / B 41.85)"}
+  - {num: 1, shape: circle, at: [0, 0], size: 61.1, drill: 42.2, layers: [F.Cu, In1.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 61.1 (F 60.97 / B 61.15 mean of H1 / H2), finished hole 42.2 (F 42.63 / B 41.85). STEP 8 d8w27 (2026-12-03): + a pad on In1.Cu (as C's TH_PTH_41_61_IN2 on In2): both inner FLAG tracks leave on In1 (TJ001 FLAG- from TH1, TJ003 FLAG+ from TH2; README Step 5: they ended in the barrels with no inner pad). Size = the outer pad d 61.1, as this board's via inner pads = the outer ring: the X-ray's In1 anti-pad round both holes is dark to r 38.2-40.7 (rules.yaml plane_TH_hole_In1, 12 rays each), so the pad (r 30.55) keeps the plane's 16.5 from the hole (r 37.6: 7.05 beyond the pad, the faces' 7.1); no smaller pad needed"}

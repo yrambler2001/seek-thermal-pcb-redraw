@@ -10,12 +10,17 @@ thickness: 1.6mm             # unknown: decided in G5 (the user may measure one 
 # G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, DRAFTING.md "Width classes, sensor boards"):
 rules:
   min_hole: 5.9              # the vias' drill 6.0; KiCad's default 8 mil is above it
-  min_via_dia: 15.7          # the vias' ring 15.8; KiCad's default 16 mil is above it
+  min_via_dia: 9.9           # STEP 8 (orchestrator, 2026-12-03): the ring flats (the user's 5b, as D: drafters d8w27 /
+                             #   d8e27) draw 49 via layers smaller; the smallest V011 F.Cu d 10.0 (the original's own
+                             #   flat at the die fan, annular 2.0; survey g4m27: 1.1-2.0 on that side), rounded down;
+                             #   was 15.7 (the vias' ring 15.8; KiCad's default 16 mil is above it)
+  min_annular: 1.9           # STEP 8 (orchestrator, 2026-12-03): V011 F.Cu (10.0 - 6.0) / 2 = 2.0, rounded down; then
+                             #   V009 F 2.25, V016 B 2.35, V006 F 2.6, V023 / V042 B 2.9 (KiCad's default 4.0)
   min_track: 3.5             # the thin class 3.54 (0.09 mm)
   clearance: 3.94            # step 8a (orchestrator, 2026-12-03): the user's G4 answer 6a, 0.1 mm as B / C / D (the drafters' 3.8 before: the drafters' DRC: trace-trace 3.94 (0.1 mm), the bond lands 3.82 apart (g3_width_survey_ws3.md); step 8 decides)
   edge_clearance: 7.8           # step 8a (orchestrator, 2026-12-03): the drawn minimum 7.87 (the B.Cu / In1 GND pours' bottom-right corner, where KiCad's default 0.2 mm clipped the traced corner; the straight sides 8.3-10.7 as measured; H5's land 21.2) (the user's 6a: each board's drawn minimum)
   hole_to_hole: 12.0            # step 8a (orchestrator, 2026-12-03): the closest drills 12.18 (V011 / V005), rounded down to 0.5 as B / D
-  hole_clearance: 6.3           # step 8a (orchestrator, 2026-12-03): PROVISIONAL (8b decides): the user's 6a said 7.5 with the supposed inner tracks moved, but on this board the faithful outer copper itself comes closer: F.Cu CAM_DATA5 past V011's hole 6.38, B.Cu ARESET_N past FLAG-'s 6.97, P3.MP past PCLK's 7.05, the die fan's vias 7.28-7.41 apart (ring to hole), CAM_DATA0 7.18; the In1 FLAG+ run past four P3-column vias (5.60-6.60, supposed) is moved in 8b; the rule then = the drawn outer minimum
+  hole_clearance: 6.3           # STEP 8 (orchestrator, 2026-12-03): FINAL after 8b: the board's outer minimum F.Cu CAM_DATA5 past V011's hole 6.38 (d8w27: the photo through the mask cannot tell it otherwise), east 7.05 (P3.MP past V023; d8e27), the inner tracks >= 7.6 (In1 FLAG+ moved), rounded down. Was: step 8a (orchestrator, 2026-12-03): PROVISIONAL (8b decides): the user's 6a said 7.5 with the supposed inner tracks moved, but on this board the faithful outer copper itself comes closer: F.Cu CAM_DATA5 past V011's hole 6.38, B.Cu ARESET_N past FLAG-'s 6.97, P3.MP past PCLK's 7.05, the die fan's vias 7.28-7.41 apart (ring to hole), CAM_DATA0 7.18; the In1 FLAG+ run past four P3-column vias (5.60-6.60, supposed) is moved in 8b; the rule then = the drawn outer minimum
   min_text_height: 18.5         # step 8a (orchestrator, 2026-12-03): silk text minimums at the drawn class (the 12 designators 21.0 / 5.25, C4 18.9 / 4.72, U1's narrow 4.23 stroke), as B / C
   min_text_thick: 4.2           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
 netclass_default: {clearance: 3.94, track: 3.54, via_dia: 15.8, via_drill: 6.0}   # G3 widths: thin class, the via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
@@ -30,7 +35,10 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
 mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-03), as B / C: the mask windows (graphics/mask_*.yaml) go into the board-only footprint MW1 that allows bridged mask (the original's shared openings: KiCad's 199-item cap hid the rest); the land openings (incl. the `mask xy` polygons) stay checked
-mask_expansion: 1.82           # step 7 (drafter d4a27, 2026-12-03): the board's most common land opening = the 0804
+mask_expansion: 2.0            # STEP 8 (orchestrator, 2026-12-03): 1.82 -> 2.0, the same photo openings on the
+                               #   arrays' lands as narrowed by d8w27 (ARRAY0804_8P_D 10.45 x 21.8 -> 10.0 x 21.55):
+                               #   the step-7 readings x 1.89 / y 1.76 against the old land = x 2.12 / y 1.89 against
+                               #   the new one (mean of both axes ~2.0); was: step 7 (drafter d4a27, 2026-12-03): the board's most common land opening = the 0804
                                #   arrays R2 / U1 / U2 / L3 (32 lands): B.Mask saturation profiles from each drawn land
                                #   outward (5 per side), the mask edge at S 110 (the 50 % point bare laminate S ~55 /
                                #   mask S ~165; D's rule for the same fab), expansion = (opening - drawn land) / 2 per
