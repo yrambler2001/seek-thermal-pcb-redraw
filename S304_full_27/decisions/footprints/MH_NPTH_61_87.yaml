@@ -12,5 +12,10 @@ note: >-
   The copper CONTINUES into the surrounding pour on both faces (no clearance ring: B.Cu sanded copper right up to the
   land, F.Cu no pour-edge line round it, X-ray no anti-pad): the land is joined solid to the pour (its net in G2). The
   three NPTH corner holes differ clearly (drill 60.6 / ~64 / 68.0, land 86.5 / 97.9 / 94.4): own footprints.
+# Step 7 (drafter d4a27, 2026-12-03): mask 0 = the opening IS the land (mask-defined over the pour copper, as the survey
+# g4m27): the finish annulus (gray 200, circle fit 72 rays, scratchpad d4a27/maskround.py) r 42.87 (B.Mask) / 43.27
+# (F.Mask) vs the drawn 43.25. The saturation crossing (S 110) reads r 43.86 (B) / 44.98 (F, rms 1.8): on copper the
+# thin mask edge is pale, so S reads outside the true edge (D's survey: use the silver edge there).
+mask: 0
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 86.5, drill: 60.6, plated: false, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "non-plated drill 60.6 (F 60.15 / B 61.13); copper land d 86.5 on both faces = the finished annulus (joined to the pour)"}

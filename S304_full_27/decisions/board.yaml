@@ -24,3 +24,11 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_expansion: 1.82           # step 7 (drafter d4a27, 2026-12-03): the board's most common land opening = the 0804
+                               #   arrays R2 / U1 / U2 / L3 (32 lands): B.Mask saturation profiles from each drawn land
+                               #   outward (5 per side), the mask edge at S 110 (the 50 % point bare laminate S ~55 /
+                               #   mask S ~165; D's rule for the same fab), expansion = (opening - drawn land) / 2 per
+                               #   axis: n 64, median 1.82 (mean 1.83, x 1.89 / y 1.76, range 1.02-2.72); S 100 / 120
+                               #   read 1.57 / 2.31 (a ~1 mil gradient at the edge). Other land types: their parts' own
+                               #   `mask` (0402 2.28 / 2.19, P3 1.44, U3 0) and footprints (TH 2.35, H3-H5 0). Vias are
+                               #   tented (via_tent), so this value opens nothing else

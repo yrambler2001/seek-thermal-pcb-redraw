@@ -1,0 +1,10 @@
+# Sensor-side parts' designators (step 7, drafter d4a206f, 2026-12-03). One entry per top part (6), all hidden: the
+# sensor side carries no silk at all (survey g4m206: only the gold window and edge noise), and the user's G4 answer 3a
+# adds designators on the component side only (holes, TH1 / TH2, the die and the other sensor-side items hidden, as
+# board B's H / FID / TH). The references stay on the Fab layer.
+- {ref: U3, hide: true, note: "the sensor die: on the gold window (no mask to print on); not printed on the original"}
+- {ref: H1, hide: true, note: "mounting hole: no designator (as B / C)"}
+- {ref: H2, hide: true, note: "mounting hole: no designator (as B / C)"}
+- {ref: H3, hide: true, note: "mounting hole: no designator (as B / C)"}
+- {ref: TH1, hide: true, note: "shutter terminal: no designator (as B / C)"}
+- {ref: TH2, hide: true, note: "shutter terminal: no designator (as B / C)"}

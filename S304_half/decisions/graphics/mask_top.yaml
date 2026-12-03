@@ -1,0 +1,46 @@
+# Board S304_half sensor side (F.Mask): the mask opening that is not a land's own (step 7, drafter d4a304h, 2026-12-03).
+# The sensor side is mostly OPEN (no mask): the cream bare-copper pour (the top band with the round burnt H1, the right
+# band, the bottom band), the olive copper-free circle (the F keep-out) with the die and the 23 bond lands, and the bare
+# laminate strips along the top / right / bottom edges. The MASKED parts (survey g4m304's islands 1-5) are, on the photo
+# (crops work/S304_half/views/d4a304h/F_all.png, F_right.png, F_lowmid.png): (1) the left block with TH2 / TH1 and the
+# bond-land fan, its top strip over the die (to x 371.9) and its stepped lower part under the die, joined (the band
+# x 427-449, y 496-508, blue on the photo) to the V054 block (survey island 5); (2) the top-right block, joined through
+# the neck x ~600-618.5, y 150-213 (mask over laminate, blue; the thin light line at (625-645, 130-155) is a copper edge
+# under the mask, not an opening) to the U-shaped block (survey islands 3 and 4: its two arms joined by the bottom bar
+# y ~340-400 round an open pocket x 574.8-627.3, y 213-340 that opens to the right band). Both masked regions touch the
+# board edge (1: the left edge below y 159.9 and the bottom edge left of x 129.8; 2: the top edge right of x 550.4 and
+# the right edge above y 155.3): NO masked island is free-standing on this photo, so the window is one simple polygon
+# (no `holes:`; the brief's islands-as-holes construct does not apply here -- reported).
+# One window, as the photo shows, running to the outline where the open area reaches the edge (the brief's rule; the
+# outline's corner arcs TL / BR centred (78.74, 78.74) / (645.99, 564.94), r 78.74, as points with sagitta <= 0.05).
+# Method: every mask edge measured on F.Mask (3_Top_No_Shutter; it is the F.Cu photo, canvas registration) on the HSV
+# saturation channel at 120 (mask S 150-210 over copper / laminate; open copper S ~5-35, open laminate S 50-100), one
+# profile per mil along a segment I placed on the edge on a crop, normal to it, +-4..6 mil, the crossing met first when
+# walking in from the OPEN side (the mask's light rim belongs to the mask); the median of the profiles (scratchpad
+# d4a304h/edges.py; n = profiles found / taken, iqr): the values below are PHOTO coordinates. 45-degree edges as x + y or
+# x - y; the one slanted edge (G12) as a line fit. Design = photo - fab mask shift F (-0.24, +0.42) (frame.yaml,
+# measured, not drawn): x + 0.24, y - 0.42, x + y - 0.18, x - y + 0.66. The photo's corners (r ~1-2) drawn square.
+# Edges (photo): left block: E1 y 160.30 (x 20-225, n 189/206, iqr 0.72); E2 the 45-degree step x + y 394.1 (row
+# profiles y 141-148 / 155-158: 394.2 / 394.1 / 394.9 / 393.9 / 394.1); E3 y 139.94 (x 250-365, 112/116, iqr 0.19); E4
+# x 371.66 (y 145-177, 33/33); E5 y 180.46 (70/98, 0.14); E6 x 260.57 (the die window's left side, y 190-470, 191/281,
+# 0.79); E7 y 481.12 (93/93, 0.24); E8 x 362.49 (38/38); E9 y 434.42 (35/35, 0.08); E10 x 405.77 (54/54, 0.07); E11
+# y 496.42 (38/38); E12 x 448.87 (62/63, 0.23); E13 y 424.55 (11/16); E14 x 470.49 (8/8); E15 x - y 31.16 (33/43,
+# 0.33); E16 x 507.22 (27/27); E17 y 508.16 (72/73); E18 x 426.86 (38/38); E19 y 554.31 (x 135-425, 189/291, 0.34);
+# E20 x 129.55 (y 559-640, 73/82). Right block: G1 x 550.13 (y 5-58, 46/54); G2 x - y 488.58 (70/70); G3 x 605.48
+# (29/29); G4 x + y 755.54 (122/122, 0.64); G5 x 510.80 (112/115, 0.70; S profile at y 300: open S 80-95 to x 509.5,
+# rim 510.5-511.5, mask 512+); G6 x - y 150.78 (33/33); G7 x 539.91 (26/26); G8 y 422.13 (24/24); G9 x 574.39
+# (12/13); G10 y 449.89 (18/19); G11 x 606.98 (34/34, 0.14); G12 the slanted lower-right edge of the U: column
+# profiles every 4 mil x 612-671, line fit y = 850.625 - 0.74579 x (36.7 deg, rms 0.30, max 0.59; not 45 degrees on the
+# photo); G13 x 674.81 (61/61, 0.11; S profile at y 300: mask to 673.5, rim 674-674.5, open 675+); G14 y 265.14
+# (42/42, 0.19); G15 x 627.08 (65/65); G16 y 340.08 (45/45); G17 x 574.60 (121/123, 0.23); G18 y 213.57 (36/36);
+# G19 x 618.29 (45/45, 0.19); G20 y 155.71 (x 622-720, 73/99). The tab round the via at (591, 433) (G9-G11) has 45-degree
+# chamfered corners on the photo (found by maskcheck: WHITE 45 / OPEN+ 13 / WHITE 8 mil^2 there; crop chk_F_tab.png),
+# drawn: top-left x - y 146.20 (TA, profiles every 0.25, 15/15, iqr 0.02), bottom-left x - y 129.15 (TB, 16/16),
+# bottom-right x + y 1047.61 (TC, 29/29, iqr 0.06); every other corner of the window differs from the photo by less
+# than 4 mil^2 (maskcheck's blobs at the vertices): square.
+# Inside the window: the 23 bond lands (U5, the window's left side 260.8 lies 5.1 left of their left ends), the die
+# (glued on top: the opening is drawn under it, as B's U3 window; nothing under the die is guessed), H1 (burnt round
+# it), H2, and the 6 open vias V001, V002, V012, V052, V067, V068 (cream rings with clover reliefs: open with the window,
+# board.yaml via_tent both tents every other via). TH1 / TH2 lie in the left block: their own land openings (board
+# default 1.9; F fits 1.92 / 1.63).
+- {id: GMT01, layer: F.Mask, kind: poly, fill: true, w: 0, pts: [[0, 159.88], [234.04, 159.88], [254.4, 139.52], [371.9, 139.52], [371.9, 180.04], [260.81, 180.04], [260.81, 480.7], [362.73, 480.7], [362.73, 434], [406.01, 434], [406.01, 496], [449.11, 496], [449.11, 424.13], [470.73, 424.13], [470.73, 438.91], [507.46, 475.64], [507.46, 507.74], [427.1, 507.74], [427.1, 553.89], [129.79, 553.89], [129.79, 643.68], [645.99, 643.68], [651.363, 643.496], [656.712, 642.947], [662.01, 642.033], [667.234, 640.76], [672.358, 639.134], [677.36, 637.161], [682.216, 634.852], [686.902, 632.217], [691.398, 629.268], [695.682, 626.02], [699.734, 622.486], [703.536, 618.684], [707.07, 614.632], [710.318, 610.348], [713.267, 605.852], [715.902, 601.166], [718.211, 596.31], [720.184, 591.308], [721.81, 586.184], [723.083, 580.96], [723.997, 575.662], [724.546, 570.313], [724.73, 564.94], [724.73, 155.29], [618.53, 155.29], [618.53, 213.15], [574.84, 213.15], [574.84, 339.66], [627.32, 339.66], [627.32, 264.72], [675.05, 264.72], [675.05, 346.94], [607.22, 397.52], [607.22, 440.21], [597.96, 449.47], [579.28, 449.47], [574.63, 444.82], [574.63, 427.77], [568.57, 421.71], [540.15, 421.71], [540.15, 388.71], [511.04, 359.6], [511.04, 244.32], [605.72, 149.64], [605.72, 116.48], [550.37, 61.13], [550.37, 0], [78.74, 0], [73.367, 0.184], [68.018, 0.733], [62.72, 1.647], [57.496, 2.92], [52.372, 4.546], [47.37, 6.519], [42.514, 8.828], [37.828, 11.463], [33.332, 14.412], [29.048, 17.66], [24.996, 21.194], [21.194, 24.996], [17.66, 29.048], [14.412, 33.332], [11.463, 37.828], [8.828, 42.514], [6.519, 47.37], [4.546, 52.372], [2.92, 57.496], [1.647, 62.72], [0.733, 68.018], [0.184, 73.367], [0, 78.74]], note: "the sensor side's open area: one window from the left edge at y 159.88 round the left block (E1-E20) to the bottom edge at x 129.79, along the bottom edge and the BR corner arc, up the right edge to y 155.29, round the right block (G20 back to G1) to the top edge at x 550.37, along the top edge and the TL corner arc, down the left edge (the edges' photo readings in the header; design = photo + (0.24, -0.42)). Simple polygon (no masked island stands free on the photo: both masked regions touch the edge); 93 points, no self-crossing (checked)."}

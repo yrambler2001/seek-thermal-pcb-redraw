@@ -53,7 +53,9 @@ layers:
 fab_shift:
   F.Mask: {mask: [-0.24, 0.42], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): TH2 (-0.31, +0.36), TH1 (-0.16, +0.47) (two openings); silk taken as printed"}
   B.Mask: {mask: [0.40, 1.10], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): L1-L3 dy +0.94 / +1.19 / +1.00 (n 15 pairs), R2 (+0.46, +1.26), 0402 (+0.28, +1.48), U4 (+0.41, +1.59), P3 dy +0.98 (n 17), U3 (+0.73, +0.56); the opposite sense to the sister S304_full; silk taken as printed"}
-# maskcheck.py's colour classes (g4m304 sec. 7): as S304_full, WHITE = S <= 120 on both photos.
+# maskcheck.py's colour classes (g4m304 sec. 7): as S304_full, WHITE = S <= 120 on both photos. F also the dark class
+# for the window's olive bare laminate (drafter d4a304h): h <= 45, S <= 170, V <= 160 -- on their build OPEN+ 6866 ->
+# 476 mil^2, WHITE unchanged 4841 (orchestrator, 2026-12-03).
 maskcheck:
-  F.Mask: {smax: 120}
+  F.Mask: {smax: 120, dark: {hmax: 45, smax: 170, vmax: 160}}
   B.Mask: {smax: 120}

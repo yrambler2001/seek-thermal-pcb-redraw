@@ -24,3 +24,14 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_expansion: 3.1            # step 7 (drafter d4a304f, 2026-12-03): the board's land opening = land + 3.1 per side
+                               #   (every pad without its own `mask`), the median of the clean component-side land
+                               #   margins on B.Mask (HSV saturation, thr 120 = maskcheck's class edge; the fab's B shift
+                               #   (-0.26, -2.09) taken out): TP1-TP17 circle fits (measure.py circle, 17) r 12.04-12.73
+                               #   on d 18.3 -> 3.22 (2.89-3.58); L1-L3 long sides (9 profiles per side, both sides
+                               #   clean, n 8) 3.08 / 3.13 / 2.77, cuts 2.8-3.3; 0402 x 2.89 (2.51-3.00, n 6), y cuts
+                               #   3.1-3.5; R2 x 2.74 (n 4), y cuts 3.2-3.4 (the g4m304 survey: TP 3.22, L y 3.1, 0402
+                               #   2.9 / 3.1, R2 2.74). Own values: P3 2.6, U2 0.7, TP18 0 (parts/bottom.yaml), U3 0
+                               #   (parts/top.yaml: its lands lie in the F window), H1 / H3 0
+                               #   (their footprints). F side: TH1 / TH2 F 3.13 / 3.25 (survey circle fits) -> this
+                               #   default; the bond lands lie in the F window (graphics/mask_top.yaml)

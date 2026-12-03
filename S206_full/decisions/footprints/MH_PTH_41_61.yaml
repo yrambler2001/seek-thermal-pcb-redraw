@@ -1,5 +1,6 @@
 name: MH_PTH_41_61
 type: tht
+mask: 0   # step 7 (drafter d4a206f, 2026-12-03): TH1 / TH2's openings = the ring on both faces (the bright open ring, the dark clearance masked): measure.py circle, light->dark edge round the ring: F.Mask TH1 d 60.58, B.Mask TH1 60.04 / TH2 60.27 (pad 60.5)
 description: "netted plated hole for a shutter-coil terminal pin, finished hole 40.7 mil (1.03 mm); round pad d 60.5 on F.Cu and B.Cu (TH2, TH1)"
 note: >-
   Step 2, drafter r12s206f (2026-12-01). The two holes where the coil shutter's terminal pins go (F.Mask@Shutter: the

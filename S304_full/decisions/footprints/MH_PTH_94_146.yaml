@@ -11,4 +11,5 @@ note: >-
   round land d 146.3 on both faces, centred on the hole (the copper round it is the pours': step 6). Plating: assumed
   (finished ring in the opening, the copper of both faces reaches the hole wall); the photos show no barrel directly.
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 146.3, drill: 93.67, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "land d 146.3 = the B mask opening / B.Cu finish ring (1196-1205 px), hole 93.67 (765.95 px, mean of 3 photos)"}
+  # step 7 (drafter d4a304f, 2026-12-03): mask 0 -- the land IS the component-side mask opening (measured as the opening, step 2), as the survey g4m304 (mask-defined); on the sensor side it lies in the F window
+  - {num: 1, shape: circle, at: [0, 0], size: 146.3, drill: 93.67, layers: [F.Cu, B.Cu, F.Mask, B.Mask], mask: 0, note: "land d 146.3 = the B mask opening / B.Cu finish ring (1196-1205 px), hole 93.67 (765.95 px, mean of 3 photos)"}

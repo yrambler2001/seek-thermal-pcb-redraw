@@ -69,8 +69,11 @@ fab_shift:
 # maskcheck.py's colour classes (orchestrator, samples 2026-12-03, scratchpad hsv_boxes.py; g4m206 sec. 6-7): F
 # mask over copper (light green) h 46-58 S 79-105 V 203-238, over laminate (teal) h ~80 S 150-190 V 130-160, finish
 # S ~0-30; the die window's OLIVE bare laminate h 35-38 S 101-114 V 114-126 (box x 430-500, y 120-180) -> the dark
-# class (maskcheck --dark, tool change 2026-12-03): h <= 45, S <= 130, V <= 150 (masked copper is V >= 203).
+# class (maskcheck --dark, tool change 2026-12-03): h <= 45, S <= 130, V <= 150 (masked copper is V >= 203); widened
+# after drafter d4a206hm (the olive within ~5 of each mask edge reads h 46-54): h <= 58, S <= 135, V <= 160 -- on
+# their build OPEN+ 10174 -> 3112 mil^2, WHITE 8685 -> 8706 (no masked area caught). Their B proposal (h <= 50,
+# S <= 100, V <= 150) was NOT taken: OPEN+ -1746 but WHITE +2291 mil^2 (it calls masked areas open).
 # B as S206_full.
 maskcheck:
-  F.Mask: {smax: 60, slam: 130, hlam: 90, dark: {hmax: 45, smax: 130, vmax: 150}}
+  F.Mask: {smax: 60, slam: 130, hlam: 90, dark: {hmax: 58, smax: 135, vmax: 160}}
   B.Mask: {smax: 60, slam: 130, hlam: 90}

@@ -23,3 +23,12 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_expansion: 2.6            # step 7 (drafter d4a206f, 2026-12-03): the board's most common land type, the 0402 caps /
+                               #   R5 (SMD0402_19x19_P1.0mm): B.Mask, S-channel cuts at S 130 (mask over laminate S 165-180,
+                               #   the bare laminate band inside an opening 75-110, the finish < 60), 3 cuts per side per
+                               #   land, sides merged with a neck / trace left out: per-land axis means x 2.68 (n 14,
+                               #   2.42-3.10), y 2.55 (n 11, 2.22-3.60) -> 2.6 (survey g4m206 2.9; S 115 would give 2.35:
+                               #   the edge is the rise to the mask's own saturation). The 4-resistor arrays read the same
+                               #   (x 3.19 / y 2.37, perimeter-weighted 2.7, n 10 / 12): no part value. Openings centred on the
+                               #   lands; the fab's shift (-0.6, -0.1) is frame.yaml's (median here x -0.9, y +0.3 on the
+                               #   0402s). S206_full/reviews/step7_draft_d4a206f.md

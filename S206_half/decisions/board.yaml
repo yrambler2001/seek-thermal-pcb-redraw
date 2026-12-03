@@ -23,3 +23,16 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_expansion: 2.4            # step 7 (drafter d4a206hm, 2026-12-03): the board's land opening = land + 2.4 per side,
+                               #   read at the mask edge's light rim (its inner foot: the half-level V crossing from the
+                               #   bare-laminate band inside the opening up to the rim, the mask S >= 130 behind it; the
+                               #   rim itself is the mask's bevel) on B.Mask with 7 profiles per land side over the
+                               #   middle 60 % (scratchpad d4a206hm rim.py / rimc.py, measure.py-style profiles at the
+                               #   drawn lands; the fab's B mask shift (-0.25, -0.25) taken off first). 0402: 58 free
+                               #   sides median 2.46 (p10-p90 1.87-2.95), 13 lands with both opposite sides free (shift-
+                               #   free) median 2.33 (2.11-2.61); the plated rings TH1 / TH2 (radial, 47-72 rays each)
+                               #   d 65.6-66.0 on both faces = 2.3-2.5; U3 (USON8) pair median 2.6, U4 (SC70-5) 2.7:
+                               #   within the reading noise, so they keep this value. Differs (part-level `mask` in
+                               #   parts/bottom.yaml): P3 1.5, TP1 3.15, the window parts R2 / R3 / U2 0 (and U5 on F,
+                               #   parts/top.yaml). The survey's 2.9 (g4m206 sec. 2) counted the rim as open: its class
+                               #   edge lies at the rim's outer foot, ~0.5 further out. Vias: tented (via_tent).

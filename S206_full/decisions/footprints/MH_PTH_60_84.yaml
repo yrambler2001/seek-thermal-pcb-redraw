@@ -1,5 +1,6 @@
 name: MH_PTH_60_84
 type: tht
+mask: 0   # step 7 (drafter d4a206f, 2026-12-03): H3 is mask-defined: its pad IS the component side's gold annulus = the opening (B.Mask opening d 83.96 vs pad 84.1, step 2); on F it lies in the window (graphics/mask_top.yaml GMT01)
 description: "plated mounting hole in the pour, finished hole 60.3 mil (1.53 mm); round pad d 84.1 on F.Cu and B.Cu (H3)"
 note: >-
   Step 2, drafter r12s206f (2026-12-01). H3 (bottom right). Hole = the drilled edge (outside-in, robust circle fits):

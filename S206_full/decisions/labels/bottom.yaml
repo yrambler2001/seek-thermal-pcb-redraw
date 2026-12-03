@@ -1,0 +1,23 @@
+# Component-side designators (step 7, drafter d4a206f, 2026-12-03). One entry per bottom part (14), all printed.
+# ADDED, not faithful: S206_full prints no designator (survey g4m206 sec. 3; the user's G4 answer 3a: "S206_full's added
+# as on B"; this board splits B's circuit). KiCad's stroke font in ONE class, board B's bottom class size [13.0, 12.5],
+# thick 3.1 (ink 16.1 tall, a two-character name ~22.1 long), mirrored (B.SilkS default), rot 0, or 90 where the free
+# room is vertical (the cap column: 21 between R2's openings and the caps', 15 between the rows). Placed by me next to
+# each part on mask: clear of the land openings (with the board's 2.6 / the parts' own values), the designer's silk
+# (graphics/silk_bottom.yaml: the board text, the bar, U2's dot) and the fab marks (graphics/fab_bottom.yaml); silk may
+# lie over masked copper and tented vias (the original prints its board text over them). at = the ink box centre +
+# 0.046 h (0.6) towards the baseline: +y for rot 0, +x for rot 90 (the letters' tops point -x, as the board text).
+- {ref: C1, at: [94.1, 306.68], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C1 at its row, rot 90 (the cap column's labels in one column x 86-102 between R2's right-column openings (x <= 82.9) and the caps' pad-1 openings (x >= 104.1): ~2.5 each side; the 15-mil webs between the rows take no text, the right side has the vias and the board text)"}
+- {ref: C2, at: [94.1, 340.87], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C2 at its row, rot 90 (the cap column's labels, as C1); over the tented via at (87, 340)"}
+- {ref: C5, at: [94.1, 377.68], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C5 at its row, rot 90 (the cap column's labels, as C1)"}
+- {ref: C4, at: [94.1, 412.80], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C4 at its row, rot 90 (the cap column's labels, as C1)"}
+- {ref: C7, at: [94.1, 449.41], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C7 at its row, rot 90 (the cap column's labels, as C1)"}
+- {ref: C6, at: [94.1, 483.55], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C6 at its row, rot 90 (the cap column's labels, as C1)"}
+- {ref: R2, at: [51.72, 343.8], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Above R2, centred on it (ink y ~335-351, 5 above its openings); left of R2 only ~17 to the board edge"}
+- {ref: R3, at: [384.9, 227.6], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Above R3, centred on it (ink y ~219-235, ~3.5 above its openings), as B's R2 'above R2's window'"}
+- {ref: R5, at: [327.5, 382.03], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Right of R5 at its centre (ink x ~316.5-338.5, ~3.4 right of its openings) on the masked pour; left of it the board text REV3 leaves 18; the UL mark (B.Fab) from x 355"}
+- {ref: U2, at: [588.5, 136.1], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Below U2 inside its U-shaped input trace (ink y ~128-144, ~6 below U2's openings), 6 left of U2's centre to keep off V007's tented ring (607.2, 134.2); left of U2 only ~20 to H1's opening"}
+- {ref: C9, at: [555.4, 40.33], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Left of C9 at its row (ink x ~544.4-566.5, ~3 left of its opening), between H1's opening (x <= ~537 there) and C9; above it only ~27 to the board edge, U2's dot below-right"}
+- {ref: C3, at: [668.2, 97.05], rot: 90, size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Right of C3 at its centre, rot 90 (C3 is vertical; ink x ~659.6-675.7, ~2.5 right of its opening, clear of V006's tented ring at x >= 675.8); above / below it C9, V005 and V008 leave no room"}
+- {ref: P3, at: [638.38, 199.6], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original). Above P3, centred between its rows (ink y ~191-207, ~3.4 above the corner tabs' openings); the band between the rows lies under the mated receptacle"}
+- {ref: J1, at: [475.0, 319.2], size: [13.0, 12.5], thick: 3.1, note: "ADDED (the user's 3a, not printed on the original; J1 is not fitted). Left of J1's contact column at its centre (ink x ~464-486, ~4 left of the openings) over the masked traces to R3; right of the contacts the vias V015-V036 and P3"}

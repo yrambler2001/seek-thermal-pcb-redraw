@@ -1,0 +1,11 @@
+# Board S304_full_27, sensor-side designators (step 7, drafter d4a27, 2026-12-03): one entry per part placed on the
+# sensor side (parts/top.yaml, parts/holes.yaml). The sensor side prints NOTHING (F.Mask = the F.Cu photo
+# 4_Top_No_Shutter and F.Mask@Shutter: no silk ink anywhere; the survey g4m27 sec. 3), and the component side prints
+# no designator for these parts either (B.Mask: the 12 printed designators are the bottom parts'): all hidden (the
+# reference stays on the Fab layer).
+- {ref: U3, hide: true, note: "the sensor die: no designator printed on either face (the die and its bond window only, F.Mask)"}
+- {ref: TH1, hide: true, note: "the shutter coil terminal (top left): no designator on either face (F.Mask / B.Mask: bare mask round its opening)"}
+- {ref: TH2, hide: true, note: "the shutter coil terminal (top middle): no designator on either face"}
+- {ref: H3, hide: true, note: "mounting hole (top right): no designator on either face"}
+- {ref: H4, hide: true, note: "mounting hole (bottom left): no designator on either face"}
+- {ref: H5, hide: true, note: "mounting hole (bottom right): no designator on either face"}

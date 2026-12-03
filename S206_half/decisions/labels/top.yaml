@@ -1,0 +1,8 @@
+# S206_half sensor-side parts and holes (step 7, S4a drafter d4a206hs, 2026-12-03): none has a printed designator.
+# The sensor side prints no silk at all (F.Mask: the gold windows, the olive die window, mask; survey g4m206's ink scan
+# and my F overview), and the holes / TH carry no designator on the component side either (B.Mask).
+- {ref: U5, hide: true, note: "the sensor die on the sensor side: the sensor side prints no silk (F.Mask: the gold / olive windows and the mask only; survey g4m206; my F overview)"}
+- {ref: TH1, hide: true, note: "the shutter coil's lead hole: no designator printed on either face (B.Mask round it: mask, its open ring)"}
+- {ref: TH2, hide: true, note: "the shutter coil's lead hole: no designator printed on either face (B.Mask round it: mask, its open ring)"}
+- {ref: H1, hide: true, note: "plated hole in the burnt top-left corner: no designator printed (B.Mask: the scorch round it; F.Mask: the gold band)"}
+- {ref: H2, hide: true, note: "unplated hole in the burnt bottom-right corner: no designator printed (B.Mask: the scorch round it)"}

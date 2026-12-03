@@ -1,0 +1,15 @@
+# Board S304_half component side: the fab's marks (step 7, drafter d4a304h, 2026-12-03), traced on B.Fab (the user's G4
+# answer: documentation, not printed; a new fab prints its own UL mark and date code; as B / C / D). Two rows at x ~178-248,
+# y ~13-198, turned 90 deg like the designer's texts (rot 90, mirror true): row 1 the UL logo, "JK1", the triangle; row 2
+# "94V-0" and the date code "1519". Read on B.Mask@Parts (1_Bottom: the UL logo there is whole; on 4_Bottom it lies in
+# the scorched patch round H1) in the readable orientation (crops work/S304_half/views/d4a304h/B_fab_r6p.png,
+# scratchpad d4a304h/ink_fab.png). Ink boxes as the designators (scratchpad d4a304h/inkbox.py on B.Mask@Parts: grey
+# >= 185, S <= 95, via discs r 8 left out); texts in KiCad's stroke font at the printed box (h + t = cap - 0.5, w so the
+# string has the printed length - 0.5, thick within KiCad's 25 % cap), `at` from the trial build's readback; the UL
+# logo's stylised raster shape is not traced (its two letters at its box, as B's logo letters); the triangle a filled
+# polygon. Design = photo (silk registration 0).
+- {id: GFB01, layer: B.Fab, kind: text, text: "UL", at: [199.40, 43.68], rot: 90, size: [30.6, 32.7], thick: 7.65, mirror: true, note: "the UL recognition mark (a stylised U + L raster logo; burnt on 4_Bottom). Ink (1_Bottom) x 178.5 .. 217.25 (the box's x 168 start is the scorched copper's glare: x 178.5 from the readable crop) / y 17.0 .. 75.0. Drawn target x 178.75 .. 217.0 / y 17.25 .. 74.75"}
+- {id: GFB02, layer: B.Fab, kind: text, text: "JK1", at: [202.79, 111.82], rot: 90, size: [23.75, 24.76], thick: 5.5, mirror: true, note: "the fab's code 'JK1' (survey g4m304). Ink (1_Bottom) x 186.75 .. 216.50 / y 78.75 .. 143.75; stroke runs ~7.25 -> thick 5.5 (KiCad's cap 0.25 x 23.75 = 5.94). Drawn target x 187.0 .. 216.25 / y 79.0 .. 143.5"}
+- {id: GFB03, layer: B.Fab, kind: poly, fill: true, w: 0, pts: [[186.25, 183.12], [215.0, 168.25], [215.0, 198.0]], note: "the triangle (apex toward -x = up in the readable view). Ink (1_Bottom) x 186.00 .. 215.25 / y 168.00 .. 198.25 (the box from y 160 picks up a trace's glint: 168.0 from the readable crop); drawn 0.25 inside the ink: apex (186.25, 183.12), base x 215.0 from y 168.25 to 198.0"}
+- {id: GFB04, layer: B.Fab, kind: text, text: "94V-0", at: [235.85, 57.50], rot: 90, size: [22.5, 18.0], thick: 4.5, mirror: true, note: "the flammability rating '94V-0'. Ink (1_Bottom) x 220.50 .. 248.00 / y 13.75 .. 101.25 (87.5 for 5 glyphs). Drawn target x 220.75 .. 247.75 / y 14.0 .. 101.0"}
+- {id: GFB05, layer: B.Fab, kind: text, text: "1519", at: [235.33, 149.08], rot: 90, size: [22.5, 22.6], thick: 4.5, mirror: true, note: "the date code '1519' (survey g4m304; week 19 of 2015 or 2015 / 19), on 94V-0's row. Ink (1_Bottom) y 107.70 .. 190.45 (82.75 for 4 glyphs; the second 1 scratched); its x box (218.5 .. 251) picks up the via V010's ring (244.20, 175.29) and scratches: the row's cap from 94V-0 (x 220.5 .. 248.0). Drawn target y 107.95 .. 190.2"}

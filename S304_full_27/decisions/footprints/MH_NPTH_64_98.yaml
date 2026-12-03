@@ -10,5 +10,9 @@ note: >-
   cloth seen through it). LAND: the white finished annulus, F.Cu 98.33 (rms 0.9 px), F.Mask@Shutter 98.71, B.Mask
   97.39, 5_Dirty 97.55, B.Cu finish edge 97.39 -> 97.9 (F 98.33 / B 97.39 mean); round and concentric (the land, not
   the bore, is the design). Joined solid to the pour on both faces (as H3). Own footprint: larger than H3's.
+# Step 7 (drafter d4a27, 2026-12-03): mask 0 = the opening IS the land (mask-defined over the pour copper, as H3): the
+# finish annulus (gray 200, 72-ray circle fit) r 48.65 (B.Mask) / 49.04 (F.Mask) vs the drawn 48.95; S 110 reads r
+# 49.27 (B) / 50.59 (F): the pale thin mask edge on copper (see MH_NPTH_61_87).
+mask: 0
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 97.9, drill: 64.0, plated: false, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "non-plated drill ~64 (not round, faces offset); copper land d 97.9 on both faces (joined to the pour)"}

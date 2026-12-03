@@ -1,5 +1,6 @@
 name: MH_PTH_91_147
 type: tht
+mask: 0   # step 7 (drafter d4a206f, 2026-12-03): H1 is mask-defined: its pad IS the component side's gold annulus = the opening (B.Mask opening d 147.01 vs pad 147.0, step 2); on F it lies in the window (graphics/mask_top.yaml GMT01)
 description: "plated mounting hole in the pour, finished hole 91.1 mil (2.31 mm); round pad d 147.0 on F.Cu and B.Cu (H1)"
 note: >-
   Step 2, drafter r12s206f (2026-12-01). The largest of the five holes (H1, top right, beside P3's top end). Measured

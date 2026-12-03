@@ -1,0 +1,42 @@
+# Board S304_half component-side designators (step 7, drafter d4a304h, 2026-12-03). One entry per bottom part (23): 20
+# printed (as the original: the user's G4 answer 3a), 3 hidden (X1, C11, R1: under the potting, nothing printed there).
+# The survey g4m304 counted 19 printed; the 20th is TP1's: the smeared 3-glyph blob left of the round test land
+# (x 169-197, y 419-467), read T-bar, P, 1 on the readable crops (scratchpad d4a304h/inkr_cmp.png; it is as long as C13's
+# 3 glyphs); doubtful reading, reported.
+# All printed texts are turned 90 deg (reading top to bottom in top view, the caps' tops toward -x): KiCad rot 90,
+# mirrored (B.SilkS default); checked on the build's overlay turned to the readable view (work/S304_half/views/
+# d4a304h/T_U3r.png: the drawn "U3" sits on the printed one).
+# Printed ink boxes: batched row / column profiles in boxes chosen on view.py crops (scratchpad d4a304h/inkbox.py): ink =
+# grey >= 185 and HSV S <= 95 on B.Mask (4_Bottom_No_Components; B.Mask@Parts = 1_Bottom where noted), the drawn land
+# openings (+2) and the via discs (r 8-9) left out, thin glints removed (opening 2.5 mil), the box = the first / last
+# column / row with >= 0.75 mil of ink. Silk registration 0 (frame.yaml fab_shift: taken as printed): design = photo.
+# Class (all 20): printed cap ink (x extent) 19.5-23.75 on the clean texts, median 21.25 (U2 21.25, R5 22.25, P3 22.25,
+# L1 22.0, L2 22.75, R6 19.5, R7 21.5, U4 21.0, C13 21.0, U3 20.0, C5 20.5, C4 20.0, C1 19.75, C2 20.5, R2 22.25) ->
+# drawn h + t = 20.75; printed stroke ~6-7 with bleed (survey ~6): KiCad's cap 25 % of min(h, w) -> thick 4.0, h 16.75;
+# w 16.0 from the 2-glyph lengths (printed 26.0-31.25, median 29.6; build d4a304h trial: drawn - (printed - 0.5) median
+# +0.12 at w 16.0). `at` from the trial build's readback: the drawn glyphs' box centred on the printed box (KiCad puts
+# the ink's centre 0.046 h toward the caps' top, -x here: at_x = ink centre + ~0.83); where a via ring hides one end of
+# the printed text (C3, C10, R7: the start; P3: the end), the drawn text's other end is put on the printed end - 0.25.
+- {ref: U2, at: [560.45, 99.24], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 549.00 .. 570.25 / y 84.75 .. 114.50 (B.Mask@Parts; on 4_Bottom the same box, its right side meets U2's window at x 572); centred; 1.6 clear of the window (design 571.9)"}
+- {ref: C8, at: [646.95, 37.38], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "DOUBTFUL: an ink blob printed round the via V003 (640.17, 35.11), x ~634.25 .. 658.00 / y 21.75 .. 53.00 (the via disc not read; x start from the crop L_gh.png), unreadable since step 3 (name: S206_half's C8); centred on the blob"}
+- {ref: R5, at: [646.45, 149.24], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 634.50 .. 656.75 / y 134.50 .. 164.75; centred"}
+- {ref: C3, at: [681.83, 151.43], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 669.50 .. 692.50 / y (138.75) .. 166.25: the C's start lies on the via V007's ring (679.25, 134.10), not read; the drawn end on 166.0"}
+- {ref: P3, at: [586.45, 178.06], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 574.50 .. 596.75 / y 164.00 .. (192.00): the 3's end runs onto the via V011 (591.07, 198.81); the drawn start on 164.25"}
+- {ref: L1, at: [409.08, 263.76], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 397.25 .. 419.25 / y 252.50 .. 275.75; centred"}
+- {ref: L2, at: [381.20, 318.99], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 369.00 .. 391.75 / y 306.25 .. 332.50; centred"}
+- {ref: L3, at: [408.95, 376.62], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 396.25 .. 420.00 / y 363.75 .. 390.25; centred"}
+- {ref: R6, at: [279.58, 430.24], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 269.00 .. 288.50 / y 416.25 .. 445.00 (the digit smudged: 6 or 8, step 3); centred"}
+- {ref: R7, at: [384.08, 461.45], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 372.50 .. 394.00 / y (446.75) .. 477.00: the R's start lies on the via V053's ring (376.94, 452.58); the drawn end on 476.75"}
+- {ref: U4, at: [384.47, 531.63], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 372.75 .. 393.75 / y 517.25 .. 547.50; centred"}
+- {ref: C13, at: [395.08, 602.13], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 383.75 .. 404.75 / y 581.00 .. 623.25; centred"}
+- {ref: U3, at: [194.83, 490.87], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 184.00 .. 204.00 / y 477.00 .. 505.50 (B.Mask@Parts); centred; the pin-1 dot before it: graphics/silk_bottom.yaml GSB04"}
+- {ref: TP1, at: [183.95, 441.90], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "DOUBTFUL READING (the survey g4m304 had TP1 unprinted): a smeared blob x 169.25 .. 197.00 / y 419.50 .. 467.00 left of the round land, read T-bar, P, 1 in the readable view (3 glyphs, as long as C13's 3); drawn in the class, its start on the blob's start + 0.25 (centred, its end touched U3's pin-1 dot: KiCad silk_overlap; the printed blob touches the dot too)"}
+- {ref: C10, at: [180.08, 607.31], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 167.00 .. 191.50 / y (592.25) .. 629.75: the C is printed round the via V067 (176.83, 587.17), its start not read; the drawn end on 629.5"}
+- {ref: C5, at: [132.58, 449.63], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 121.50 .. 142.00 / y 434.25 .. 465.00 (the digit smudged: 5, step 3); centred"}
+- {ref: C4, at: [139.72, 377.51], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 128.50 .. 148.50 / y 362.75 .. 393.00; centred"}
+- {ref: C1, at: [139.45, 304.52], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 128.75 .. 148.50 / y 291.50 .. 317.50; centred"}
+- {ref: C2, at: [71.58, 299.75], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 60.50 .. 81.00 / y 285.50 .. 314.00; centred"}
+- {ref: R2, at: [63.20, 468.49], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 51.25 .. 73.50 / y 453.25 .. 484.50; centred"}
+- {ref: X1, hide: true, note: "under the potting circle: nothing printed (B.Mask / B.Mask@Parts; step 3 fx3b: no silk under the potting)"}
+- {ref: C11, hide: true, note: "under the potting circle: nothing printed (as X1)"}
+- {ref: R1, hide: true, note: "under the potting circle (not fitted): nothing printed (as X1)"}

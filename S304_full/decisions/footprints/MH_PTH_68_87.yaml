@@ -11,4 +11,5 @@ note: >-
   above the hole (mask registration); on the sensor side the hole lies in the cream field. Drawn: one round land d 86.62
   on both faces, centred on the hole. Plating assumed as H1.
 pads:
-  - {num: 1, shape: circle, at: [0, 0], size: 86.62, drill: 68.32, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "land d 86.62 = the B mask opening / B.Cu finish ring (707.6-712.1 px), hole 68.32 (the faces 67.79 / 68.85)"}
+  # step 7 (drafter d4a304f, 2026-12-03): mask 0 -- the land IS the component-side mask opening (measured as the opening, step 2), as the survey g4m304 (mask-defined); on the sensor side it lies in the F window
+  - {num: 1, shape: circle, at: [0, 0], size: 86.62, drill: 68.32, layers: [F.Cu, B.Cu, F.Mask, B.Mask], mask: 0, note: "land d 86.62 = the B mask opening / B.Cu finish ring (707.6-712.1 px), hole 68.32 (the faces 67.79 / 68.85)"}

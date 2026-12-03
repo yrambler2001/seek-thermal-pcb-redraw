@@ -24,3 +24,17 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
                                #   surveys: no ring shows finish outside the sensor-side windows); the vias inside a
                                #   window open with it (the window graphic), as A-D
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as B / C / D): KiCad keeps every mask web as drawn
+mask_expansion: 1.9            # step 7 (drafter d4a304h, 2026-12-03): the board's land openings on the component side
+                               #   (B.Mask = 4_Bottom_No_Components, design = photo - (0.4, 1.1)): per land, the opening's
+                               #   edge on the HSV saturation channel (thr 120: mask S 150-210, finish / laminate <= ~100),
+                               #   9 profiles per side, expansion per axis = (opposite margins) / 2 where both sides are
+                               #   clean (6 of 9 profiles within 0.6 of the median; scratchpad d4a304h/openings.py,
+                               #   summ.py): pooled median 1.96 over 58 clean axis pairs (mean 1.94, IQR 1.63-2.11);
+                               #   per type (x / y): 0402 2.0 / 1.35 (C 1.45, R 2.0), ARRAY0804_8P_L23 y 1.86 (n 19; x
+                               #   spoilt by the drawn land ends), USON8 (U3) 2.2 / 1.6, SC70-5 (U4) 2.45 / 1.5, R2
+                               #   2.15 / 2.0; TH1 / TH2 circle fits F 1.92 / 1.63, B 1.82 / 1.96 (r 32.37 / 32.08 /
+                               #   32.27 / 32.41 on pad r 30.45; rms 0.22-0.27). The y openings read ~0.5 smaller than
+                               #   the x ones on most types (one KiCad margin cannot follow it): 1.9 = the middle,
+                               #   ~1 mil under the sister S304_full's 3.0 as the survey g4m304 found. Own values
+                               #   (parts/bottom.yaml `mask`): P3 1.0, TP1 2.4; 0 for U2 / X1 / C11 / R1 (in windows).
+                               #   Vias: tented (via_tent), so this value only sets the land openings.

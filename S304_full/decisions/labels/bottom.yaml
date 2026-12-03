@@ -1,0 +1,53 @@
+# Board S304_full, component-side (bottom) designators (step 7, drafter d4a304f, 2026-12-03). One entry per bottom part:
+# 16 printed (as printed: the user's G4 answer 3a) + 18 hidden (TP1-TP18 print none). All texts run along y, letter tops
+# toward -x (top view), read in +y: rot 90, mirrored (B.SilkS default), as checked on the build's overlay
+# (work/S304_full/views/d4a304f/ov_lab_*.png, ov_B.png).
+# Ink boxes measured on B.Mask (registered; silk shift 0: design = photo) with measure.py cut, gray thr 152 = the 50 %
+# point between the ink (~233) and the mask (~72), batched by scratchpad d4a304f/labcuts.py (x-cuts across full-height
+# strokes for the cap line / baseline, y-cuts along the string for its two ends at x chosen on view.py crops); the thin
+# glint lines of copper edges under the mask (~1-1.5 wide, separate plateaus) and the opening rims next to the labels
+# are left out (named in the notes).
+# CLASS: printed cap ink 15.6 (clean labels L1 15.78, L2 15.13, L3 15.05, U2 15.65, R1 15.35, C9 15.84, R5 15.30, P3
+# 16.2: median 15.5-15.65; the survey g4m304 read 16.0 at another threshold), printed strokes 4.5-6.0 (L stems 5.5-5.6,
+# the 1's 5.1, U2 5.7-6.0, R1 4.5-5.4) -> drawn ink h + thick = 15.6 - 0.5 = 15.1 with thick = KiCad's cap 0.25 x
+# min(h, w) (2.85-3.02; the original's strokes are bolder than KiCad allows, as A-C); w per text so the drawn string has
+# the printed length - 0.5; at from the private build's readback of the drawn glyphs (scratchpad d4a304f/labfit.py):
+# the drawn ink box = the printed one shrunk 0.25 per side, x set by the baseline (the cleanest edge; KiCad's 4 rises
+# 0.56 above its cap line). Drawn boxes on target within 0.05 (readback).
+# Where the C of a C-label (and R5's / R2's first letter) is clipped round a tented via (the fab keeps the ink off the
+# via rings), the drawn glyph crosses the ring (not drawn as clipped: as C); where the cap line is lost to a via / an
+# opening rim, it comes from the baseline and the class height (marked).
+- {ref: L1, at: [421.74, 228.46], rot: 90, size: [12.12, 11.95], thick: 2.98, note: "printed ink x 413.16 .. 428.94 (the L's stem, x-cut y 222; the 1's stem 414.16 .. 428.69) / y 219.0 (the L's stem start, y-cuts x 415-424: 218.93-219.08) .. 238.4 (the 1's stem end 238.35-238.41; the trace-edge glint 238.6-239.6 below it left out); length 19.4. Drawn x 413.58 .. 428.68 / y 219.29 .. 238.17"}
+- {ref: L2, at: [342.71, 306.73], rot: 90, size: [12.09, 12.66], thick: 3.01, note: "printed ink x 334.77 .. 349.9 (the L's stem y 301.5: 334.78 .. 349.78; the 2's base y 313.5: 334.75 .. 349.95) / y 296.8 (the L's stem start, x 336-348: 296.43-297.55, median) .. 317.2 (the 2's foot 317.12-317.26; the glint line 317.4-318.4 left out); length 20.4. Drawn x 334.55 .. 349.65 / y 297.09 .. 316.98"}
+- {ref: L3, at: [420.41, 384.53], rot: 90, size: [12.09, 12.89], thick: 3.01, note: "printed ink x 412.55 .. 427.6 (the L's stem y 379: 412.61 .. 427.62; the 3 y 388 / 391: 412.50 .. 427.54 / 427.88) / y 374.45 (374.41-374.49) .. 395.15 (the 3's end 395.07-395.17; the glint 395.4-396.3 left out); length 20.7. Drawn x 412.25 .. 427.35 / y 374.74 .. 394.94"}
+- {ref: U2, at: [593.81, 142.15], rot: 90, size: [12.08, 13.06], thick: 3.02, note: "printed ink x 585.35 (the U's stems, y 136.5 / 142.5: 585.34 / 585.37) .. 601.0 (baseline 600.0-601.3, median) / y 130.45 (the U's first stem 130.28-130.61) .. 154.5 (the 2's end 154.16-154.62); length 24.05 (the U's mouth nearly closed by ink spread). Drawn x 585.65 .. 600.75 / y 130.69 .. 154.23"}
+- {ref: R1, at: [373.11, 139.88], rot: 90, size: [12.17, 11.74], thick: 2.93, note: "printed ink x 364.95 (the R's stem 364.93) .. 380.3 (the R's leg 380.44, the 1 380.04) / y 129.5 (129.48-129.53) .. 150.8 (the 1's stem end 150.78-150.83; R1.1's opening rim 151.5-153.2 below it left out); length 21.3. Drawn x 364.95 .. 380.05 / y 129.75 .. 150.54"}
+- {ref: C9, at: [563.61, 38.10], rot: 90, size: [12.08, 12.91], thick: 3.02, note: "printed ink x 554.96 .. 570.8 (y 32 / 35: 554.96 .. 570.76 / 570.85) / y 26.2 (26.19-26.77) .. 50.0 (49.56-50.02); length 23.8. Drawn x 555.45 .. 570.55 / y 26.45 .. 49.75"}
+- {ref: R5, at: [653.01, 47.17], rot: 90, size: [12.08, 12.69], thick: 3.02, note: "printed ink x 644.9 .. 660.2 (y 46 / 52: 645.14 .. 660.19 / 644.91 .. 660.00) / y 36.05 (the R's stem at x 654-657: 36.01 / 36.10; its cap corner clipped round V004 (645.7, 35.7)) .. 58.9 (the 5's end 58.33-59.03); length 22.85. Drawn x 644.85 .. 659.95 / y 36.29 .. 58.65"}
+- {ref: C3, at: [684.11, 144.10], rot: 90, size: [12.08, 12.78], thick: 3.02, note: "DOUBTFUL start: the C is clipped round V009 (684.5, 134.3) (only its ends show). Printed ink: baseline 691.3 (the 3: 691.08-691.65), cap = baseline - 15.6 (class); y end 155.9 (the 3: 155.21-156.31), start = end - 23.6 (the class length of a C + digit: C2 / C5 / C4 / C7 / C6 23.35-24.0) = 132.3. Drawn x 675.95 .. 691.05 / y 132.55 .. 155.65"}
+- {ref: P3, at: [562.21, 215.10], rot: 90, size: [12.08, 12.39], thick: 3.02, note: "printed ink x 553.2 .. 569.4 (the P's stem y 208: 553.43 .. 569.11; y 220: 552.96 .. 569.60) / y 204.2 (the P's stem 204.17-204.30) .. 226.6 (the 3: 225.27-226.93; its lower end clipped round V018 (568.5, 229.8)); length 22.4. Drawn x 554.05 .. 569.15 (x by the baseline) / y 204.44 .. 226.34"}
+- {ref: R2, at: [56.81, 451.94], rot: 90, size: [12.08, 12.98], thick: 3.02, note: "the R's cap side clipped round V056 (47.5, 455.0) and merged with its ring: printed baseline 64.0 (63.28-64.85), cap = baseline - 15.6 (class) / y 440.6 (440.52-441.40) .. 463.9 (463.37-463.99); length 23.3. Drawn x 48.65 .. 63.75 / y 440.85 .. 463.65"}
+- {ref: C1, at: [172.76, 298.36], rot: 90, size: [12.25, 11.43], thick: 2.85, note: "the C clipped round V026 (166.2, 297.6); the cap side merges with C1.2's opening rim (x < 163.8): printed baseline 179.95 (179.84-179.98), cap from the class / y 287.7 (287.69-288.63) .. 309.0 (308.98-309.03); length 21.3. Drawn x 164.60 .. 179.70 / y 287.95 .. 308.74"}
+- {ref: C2, at: [174.76, 334.65], rot: 90, size: [12.08, 12.71], thick: 3.02, note: "the C clipped round V035 (166.0, 332.6): printed baseline 181.95 (181.40-182.27; 2 mil right of C1's, as printed), cap from the class / y 322.9 (322.83) .. 346.4 (345.90-346.53); length 23.5. Drawn x 166.60 .. 181.70 / y 323.15 .. 346.15"}
+- {ref: C5, at: [173.81, 370.30], rot: 90, size: [12.08, 13.03], thick: 3.02, note: "the C clipped round V043 (166.2, 368.1): printed baseline 181.0 (179.39-181.24), cap from the class / y 358.3 (358.29-359.00) .. 382.3 (380.66-382.38); length 24.0. Drawn x 165.65 .. 180.75 / y 358.55 .. 382.05"}
+- {ref: C4, at: [172.81, 407.98], rot: 90, size: [12.08, 12.20], thick: 3.02, note: "the C clipped round V049 (165.9, 404.8): printed baseline 180.0 (178.67-180.30), cap from the class / y 396.65 (396.65-397.61) .. 419.9 (418.69-420.30); length 23.25. Drawn x 164.09 (KiCad's 4 rises above the cap) .. 179.75 / y 396.88 .. 419.63"}
+- {ref: C7, at: [173.71, 442.49], rot: 90, size: [12.08, 12.54], thick: 3.02, note: "the C clipped round V055 (166.3, 440.0): printed baseline 180.9 (180.56-181.14), cap from the class / y 430.9 (430.93-432.55) .. 454.7 (the 7's top bar end at the cap side 454.74); length 23.8. Drawn x 165.55 .. 180.65 / y 431.13 .. 454.43"}
+- {ref: C6, at: [173.61, 474.40], rot: 90, size: [12.08, 12.78], thick: 3.02, note: "the C clipped round V059 (166.1, 475.1): printed baseline 180.8 (180.10-180.82), cap from the class / y 462.6 (462.63-464.86) .. 486.2 (485.79-486.25); length 23.6. Drawn x 165.45 .. 180.55 / y 462.85 .. 485.95"}
+- {ref: TP1, hide: true, note: "test land: no designator printed (B.Mask / @NoEpoxy; survey g4m304)"}
+- {ref: TP2, hide: true, note: "test land: no designator printed"}
+- {ref: TP3, hide: true, note: "test land: no designator printed"}
+- {ref: TP4, hide: true, note: "test land: no designator printed"}
+- {ref: TP5, hide: true, note: "test land: no designator printed"}
+- {ref: TP6, hide: true, note: "test land: no designator printed"}
+- {ref: TP7, hide: true, note: "test land: no designator printed"}
+- {ref: TP8, hide: true, note: "test land: no designator printed"}
+- {ref: TP9, hide: true, note: "test land: no designator printed"}
+- {ref: TP10, hide: true, note: "test land: no designator printed"}
+- {ref: TP11, hide: true, note: "test land: no designator printed"}
+- {ref: TP12, hide: true, note: "test land: no designator printed"}
+- {ref: TP13, hide: true, note: "test land: no designator printed"}
+- {ref: TP14, hide: true, note: "test land: no designator printed"}
+- {ref: TP15, hide: true, note: "test land: no designator printed"}
+- {ref: TP16, hide: true, note: "test land: no designator printed"}
+- {ref: TP17, hide: true, note: "test land: no designator printed"}
+- {ref: TP18, hide: true, note: "the mask-defined contact: no designator printed"}

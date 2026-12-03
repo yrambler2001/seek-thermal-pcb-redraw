@@ -1,5 +1,6 @@
 name: MH_PTH_OV62x68_90
 type: tht
+mask: 0   # step 7 (drafter d4a206f, 2026-12-03): H2 is mask-defined: its oval pad IS the component side's gold annulus = the opening (B.Mask opening 85.50 x 94.64 vs pad 85.4 x 94.0, step 2); on F it lies in the window (graphics/mask_top.yaml GMT01)
 description: "plated oval mounting hole in the pour, finished hole 68.4 x 61.8 mil (1.74 x 1.57 mm, major axis along local x); oval pad 94.0 x 85.4 on F.Cu and B.Cu (H2)"
 note: >-
   Step 2, drafter r12s206f (2026-12-01). H2 (top, left of H1). The hole is OVAL on every photo (circle fits leave rms

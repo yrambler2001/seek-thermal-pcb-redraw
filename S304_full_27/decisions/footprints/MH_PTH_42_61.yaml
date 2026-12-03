@@ -11,5 +11,10 @@ note: >-
   ring), F.Cu the pour's edge line under the mask d 73.28 / 73.24, B.Mask 73.52 / 74.27. Inner layers: no photo
   (copper_layers 2 for G1): the X-ray shows a dark ring (no plane copper) round both holes. The two holes are alike
   within 0.4 mil: one footprint. Mask openings: step 7.
+# Step 7 (drafter d4a27, 2026-12-03): the round opening on both faces = pad + 2.35 per side. Circle fits to the mask
+# edge (HSV saturation rising through 110 = the 50 % point bare laminate / mask, 72 rays from the pad centre; scratchpad
+# d4a27/maskround.py): B.Mask TH1 r 32.67 (+2.12) / TH2 33.15 (+2.60), F.Mask TH1 32.93 (+2.38) / TH2 32.83 (+2.28),
+# rms 0.29-0.36; mean +2.35 (S 100 / 120: 2.15 / 2.64). The finish (gray 200) r 30.34-30.56 = the drawn pad (30.55).
+mask: 2.35
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 61.1, drill: 42.2, layers: [F.Cu, B.Cu, F.Mask, B.Mask], note: "pad d 61.1 (F 60.97 / B 61.15 mean of H1 / H2), finished hole 42.2 (F 42.63 / B 41.85)"}
