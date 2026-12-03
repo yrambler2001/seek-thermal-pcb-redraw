@@ -13,6 +13,14 @@ openings vs other-net copper; `gen13.py` writes the 13a entries; `crop3.py` crop
 stood then (`*.tracks_e.yaml` v9ze 21:02, `*.tracks_w.yaml` v9zw 21:22): **DRC 0 / 0 on both, readback 0**. If the
 tracks / vias files change after that, 13a is re-run with the two commands in section 4.
 
+**Final check (21:27, the orchestrator's request once v9zw / v9ze were finished):** the track drafters' final part files
+are the ones of 21:02 (`tracks_e`) / 21:22 (`tracks_w`), already in the 21:23 builds; since then only notes changed in
+the global `jlcpcb.yaml` / `pcbway.yaml` (via_drill / min_hole / header notes). Rebuilt `v9zzj` / `v9zzp` with every
+final file: readback 0, no PROBLEM, **DRC 0 / 0 on both** (3 excluded). 13a re-run (`mask13.py` + `gen13.py`): OPENCOUNT
+0, every opening distance identical to 21:23, the regenerated file identical: **no change to `jlcpcb.mask.yaml` or
+`pcbway.mask.yaml`**. Webs: JLCPCB smallest 4.368, PCBWay none below 4.5. Necks unchanged (In1 4.06 / 4.13, F finger
+4.10, V028 / V031 4.10); fill vs faithful as the table in section 3 ("all files").
+
 ## 1. Pours and planes (both fabs)
 
 ### The In1 band (C's 2a) -- restored
