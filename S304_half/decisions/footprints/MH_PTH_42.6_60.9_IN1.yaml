@@ -1,6 +1,6 @@
 name: MH_PTH_42.6_60.9_IN1
 type: tht
-description: "plated through-hole, finished hole 42.6 mil (1.08 mm); round pad d 60.9 on F.Cu, In1.Cu and B.Cu; the shutter coil's terminal pin TH2 (FLAG+)"
+description: "plated through-hole, finished hole 42.6 mil (1.08 mm); round pad d 60.9 on F.Cu, In1.Cu and B.Cu; the shutter coil's terminal pins TH2 (FLAG+) and, since STEP 8 f8s304h (2026-12-03), TH1 (FLAG-: its inner track TJ004 leaves on In1 too)"
 note: >-
   STEP 8 d8s304h (2026-12-03): the variant of MH_PTH_42.6_60.9 (same hole and pad, measured there in step 2 by drafter
   r12s304h: pad = the ring's outer edge 60.9, hole = the plated wall 42.6) with the inner pad on In1.Cu, for TH2: FLAG+'s
