@@ -10,7 +10,7 @@ results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 s
 
 | Folder | Board mark | Main board (the user) | Split of (the user) | Notes (first look, 2026-12-01) |
 |---|---|---|---|---|
-| `S206_full` | PCB2435 REV3 | A | B | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
+| `S206_full` | PCB2433 REV3 (read "PCB2435" until the G4 survey g4m206) | A | B | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
 | `S206_half` | PCB1830 REV2 | A | B | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
 | `S304_full` | PCB2436 REV3 | A | C | blue; three 8-pin filters (L1, L2, L3: the silk; "L4" was a phone-photo misreading) |
 | `S304_half` | PCB1887 REV3 | A | C | blue, "QVGA"; SPI flash (MX25...) on the component side |
@@ -224,7 +224,7 @@ Lessons (for the next waves and boards):
   0.24 mm (C's); bare lands, one type per board.
 - Names: the half boards print U3 on the flash, so there the die takes the next free U number (provisional).
 - **Names across the five boards** (the orchestrator's rule after the step-3 drafts, 2026-12-02): the boards come in
-  sister pairs with the same layout family and numbering: **S206_full (PCB2435) / S304_full (PCB2436)** and **S206_half
+  sister pairs with the same layout family and numbering: **S206_full (PCB2433) / S304_full (PCB2436)** and **S206_half
   (PCB1830) / S304_half (PCB1887)**; S304_full_27 (PCB5103) stands alone. (1) A printed designator wins. (2) An
   unprinted or unreadable one takes the sister's printed designator of the same part in the same place and role (e.g.
   S206_full prints nothing: its left cap column is C1, C2, C5, C4, C7, C6 as S304_full's and S206_half's). (3) Else
@@ -255,7 +255,7 @@ Lessons:
 - **A land measured where traces or pours meet it reads long or offset**: the type agent's FPC contacts and 100r arrays
   read 2.5-3.6 mil long (trace tapers), S206_full's cap column 4.4 mil off (the pour's relief edge); reviewers measured
   free ends only. Type agents' instance lists are a start; the drafters moved centres by up to 1.7 mil.
-- **Sister boards share their numbering** (PCB2435 / 2436, PCB1830 / 1887): the naming rule (above) took names from
+- **Sister boards share their numbering** (PCB2433 / 2436, PCB1830 / 1887): the naming rule (above) took names from
   the sister's silk, not from B / C.
 - **Unsanded areas** (potting) show lands ~0.5 mil per side smaller: compare like for like (mask photo with mask photo).
 - `tools/review_html.py` now falls back to the nearest photo layer where a board has no notes / inner-layer photos.
@@ -568,14 +568,44 @@ reviewer per board, fixers ~5 findings each (split by file where two ran at once
    by fixer `f3c206h4`: the strip a thin CAM_FRAME track R6.1 -> U4.2, U4.2's GND join and the pour's strip removed,
    region E's GND band a free pour edge.
 
+### G4 method surveys (2026-12-03; to the user on `out/review_sensors/g4_choices.html`)
+
+Survey agents g4m206 (S206_full + S206_half), g4m304 (S304_full + S304_half), g4m27 (S304_full_27), Opus, report only
+(`sensors_common/reviews/g4_method_survey_g4m206.md` / `_g4m304.md` / `_g4m27.md`, crops `work/sensors/views/g4m/`):
+
+- **Mask photos**: they already sit on the drawing (B.Mask within ~0.1-0.3 mil; F.Mask is the F.Cu photo): no
+  registration step. The fab's mask shift per board, measured, not drawn: S206_full B (-0.6, -0.1); S206_half B (-0.25,
+  -0.25); S304_full B (-0.26, -2.09), F (~0, -1.6); S304_half B (+0.4, +1.1), F (-0.24, +0.42); S304_full_27 B (+0.50,
+  +0.65). Silk has no reference: as printed. `maskcheck` needs its own colour classes for the sensor sides' bare laminate
+  (smax ~120).
+- **Mask openings**: per land, the expansion differs per board (0402 ~2.9 on the 206 pair, ~3.0 S304_full, ~1.8
+  S304_half, 2.2-2.5 S304_full_27; P3 1.0-2.6): per-board part values, not in the shared land types. Sensor sides
+  mostly bare: S206_full one gold window to the edge, S206_half gold bands + a die window with mask islands, S304_full one
+  window, S304_half an open area with mask islands (openings with holes: a tool change), S304_full_27 one bond-land
+  window (die on). B windows: S206_half R2 / R3 / U2, S304_half U2 + the potting circle. Vias tented except those in the
+  F windows (7 / 5 / 6 / 6 + 3 / 0). S206_half's mask stops 1.5-5 short of the edge.
+- **Silk** (component side only): designators printed on S206_half 22, S304_full 16, S304_half 19, S304_full_27 12;
+  **S206_full none** (as B). Board texts: **S206_full "PCB2433 REV3"** (not PCB2435: corrected above) and a bar beside
+  P3; S206_half "PCB1830 REV2", "206"; S304_full "PCB2436 REV 3"; S304_half "PCB1887 REV 3", "QVGA", a pin-1 dot at U3;
+  S304_full_27 "PCB5103 REV1", "QVGA". Fab marks on the component side (-> B.Fab): UL, JK1, triangle, 94V-0, date codes;
+  S304_full_27 "XY-M4" (the fab of D).
+- **DRC now** (frozen s3c): S206_full 4 dangling vias; S206_half H1 ring 2.6, 2 stubs (lands 13 / 15); S304_full V057
+  dangling; S304_half H1 ring 2.45, 6 clearance at the L arrays (4.28 = the photo's own); S304_full_27 71 clearance
+  (64 at the trimmed via rings: photo gaps 3.8-6.6, a 4.4 rule per face fits the flats, sd 0.55; D's ring-flats method)
+  + 3 no-net islands; its bond lands 3.82 apart. Drawn minimums: clearance 5.05 / 4.92 / 4.90 / 4.28; edge 21.5 / 14.4 /
+  19.6 / 9.6 / ~7.8; hole clearance 5.6-6.8 only from supposed In2 tracks.
+- **3D models**: the user's shutter fits all five; C's 23-wire sensor model fits S304_full_27 and (stitches ~6.5-7 mil
+  die-side, on the lands) the 304 pair; the 0.233 mm model fits S206_half; S206_full waits for B's variant. **P3
+  (DF40C-24DP plug) has no model** here (A / D carry the receptacle).
+
 ## Status
 
 | Group | Steps | State |
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c questions open |
-| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | - |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method page `out/review_sensors/g4_choices.html` waits for the user** |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
@@ -603,4 +633,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-02): stop S3c reached** ("G3 S3c results"): all five boards' step 6 drafted, reviewed and fixed, DRC unconnected 0; review pages `out/review_<board>/index.html` (build s3c) and the questions page `out/review_sensors/s3c_choices.html` (1: local rules vs known differences; 2: S206_half U4.2 GND or CAM_FRAME) wait for the user. **Next**: apply the answers (question 2 a = a netlist change: nets.yaml, the agreed reading, the strip as a track, the B pour), then G4 (steps 7-8) with a method page first.
+**Resume here (2026-12-03): G4 method page** (`out/review_sensors/g4_choices.html`, seven questions: how G4 runs, vias tented, designators, S206_half's potting circle, S304_full_27's ring flats, the step-8 rules and exceptions, 3D models / P3) waits for the user; built from the three surveys ("G4 method surveys"). Before: stop S3c reached 2026-12-02, the user's S3c answers 1a / 2a applied 2026-12-03 (cb94a2f). **Next**: apply the G4 answers (fab shifts, mask-check classes, via_tent; the tool change for mask openings with holes), then S4a (step 7) as the answers say.

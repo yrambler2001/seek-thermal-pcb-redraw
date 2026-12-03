@@ -1,4 +1,4 @@
-# Board S206_full (PCB2435 REV3) -- redrawn from its photos, every element decided by the agent
+# Board S206_full (PCB2433 REV3; read "PCB2435" until the G4 survey g4m206) -- redrawn from its photos, every element decided by the agent
 
 Shared inputs, the user's facts and decisions, the method and the stops of the five sensor boards: `SENSORS.md`. The
 principle, conventions, decision-file fields, tools and the process checklist: the top-level `README.md`; the agent
