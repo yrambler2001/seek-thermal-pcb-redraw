@@ -133,7 +133,11 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   build gives such a part its own library variant `<footprint>__<model>`. A part's own `mask` (mask expansion)
   overrides its footprint's (board D: one 0402 land type on both sides with different openings); `mask_pads:
   {NUM: expansion | null}` sets one pad's value for this part only, `null` = the pad gets no opening of its own (its
-  opening is a mask graphic, e.g. trimmed round a covered via next to the land).
+  opening is a mask graphic, e.g. trimmed round a covered via next to the land). Both also take `[x, y]` (sensor
+  boards, 2026-12-03): an opening grown x along the pad's own x axis and y along its y axis (KiCad has one margin
+  per pad, so such a pad has no opening of its own and the build draws it as a mask polygon `mask xy REF.NUM`: the
+  pad grown by min(x, y) with round corners plus the rest along one axis); a pad's own `mask` in its land type wins
+  over the part's `[x, y]`.
 - **nets.yaml**: `{net, pads: [REF.NUM, ...], note}`.
 - **tracks/LAYER.yaml**: `{id, net, w, path: [point, ...], note}` -- each consecutive pair is one segment.
 - **vias.yaml**: `{id, at, drill, dia, net, span: [F.Cu, B.Cu] (default through), tent (both | none | front |

@@ -196,6 +196,7 @@ if os.path.isdir(lib_dir):  # regenerated every time from the decisions
         if fn.endswith(".kicad_mod"):
             os.remove(os.path.join(lib_dir, fn))
 saved_fps = set()
+mask_xy = []  # (pad, [mx, my] mm, size mm, ref, num, mask layer): openings drawn after the placement
 with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "fp-lib-table"), "w", encoding="utf-8") as t:
     t.write('(fp_lib_table\n  (version 7)\n  (lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.pretty")(options "")'
             '(descr "footprints generated from the decision files"))\n)\n' % (plan["fp_lib"], plan["fp_lib"]))
@@ -280,6 +281,9 @@ for f in plan["footprints"]:
         pad.SetThermalSpokeAngleDegrees(90)
         if pd.get("mask") is not None:
             pad.SetLocalSolderMaskMargin(nm(pd["mask"]))
+        if pd.get("mask_xy"):  # drawn after the placement (a mask polygon), see "mask xy" below
+            mask_xy.append((pad, pd["mask_xy"], pd["size"], f["ref"], str(pd["num"]),
+                            "B.Mask" if f["side"] == "bottom" else "F.Mask"))
         tdc = f.get("teardrops")
         if tdc is None and B.get("teardrops"):
             tdc = B["teardrops"]["round" if pd["shape"] in ("circle", "oval") else "rect"]
@@ -317,6 +321,31 @@ for f in plan["footprints"]:
         if nn:
             pad.SetNet(nets[nn])
     idmap[fp.m_Uuid.AsString()] = f["ref"]
+
+# ---- land openings wider along one pad axis (parts' mask / mask_pads [mx, my], sensor boards step 7) -----------
+# KiCad has one solder mask margin per pad: such a pad gets no opening of its own and a filled mask polygon (id
+# "mask xy REF.NUM") takes its place: the pad's own shape grown by (mx - m, my - m) along its axes, then by m = min(mx,
+# my) all round (round corners, as KiCad's own margin), on the mask layer of each outer copper layer it is on.
+for pad, (mx, my), size, ref, num, _ in mask_xy:
+    m = min(mx, my)
+    tmp = p.PAD(pad)
+    tmp.SetSize(p.F_Cu, V((size[0] + 2 * (mx - m), size[1] + 2 * (my - m))))
+    for cname, mname in (("F.Cu", "F.Mask"), ("B.Cu", "B.Mask")):
+        clid = layer_id(cname)
+        if not pad.IsOnLayer(clid):
+            continue
+        poly = p.SHAPE_POLY_SET()
+        tmp.TransformShapeToPolygon(poly, clid, nm(m), nm(0.0005), p.ERROR_OUTSIDE)
+        sh = p.PCB_SHAPE(b)
+        sh.SetShape(p.SHAPE_T_POLY)
+        sh.SetPolyShape(poly)
+        sh.SetFilled(True)
+        sh.SetWidth(0)
+        sh.SetLayer(layer_id(mname))
+        b.Add(sh)
+        idmap[sh.m_Uuid.AsString()] = f"mask xy {ref}.{num}"
+if mask_xy:
+    print(f"mask xy openings: {len(mask_xy)} pads")
 
 # ---- designators (labels/*.yaml): each part's reference text where the photo prints it ---------------
 # (after the flip and placement: position and angle are absolute board values; hidden = stays on the Fab layer)
@@ -683,7 +712,11 @@ if MT:
                 tid = f"mask trim {fp.GetReference()}.{pd.GetNumber()}"
                 idmap[s.m_Uuid.AsString()] = tid
                 trims.append(f"{fp.GetReference()}.{pd.GetNumber()}({len(cut)})")
-                trimmed.setdefault(fp.GetReference(), (fp, []))[1].append((pd.GetNumber(), mname))
+                # the pad's place in its footprint (several pads may share a number, e.g. a connector's MP tabs);
+                # KiCad reports a flipped footprint's pads with y negated (any rotation): the library copy is top side
+                rel = pd.GetFPRelativePosition()
+                loc = (rel.x, -rel.y) if fp.IsFlipped() else (rel.x, rel.y)
+                trimmed.setdefault(fp.GetReference(), (fp, []))[1].append((pd.GetNumber(), mname, loc))
     print(f"mask trims ({len(trims)} lands, number of vias): " + " ".join(trims))
     # a part with trimmed lands gets its own library variant <land type>__<ref> (the library copy without those
     # lands' openings), so the board's footprint matches its library footprint
@@ -692,14 +725,20 @@ if MT:
     for ref, (fp, nums) in trimmed.items():
         try:
             lib = io.FootprintLoad(lib_dir, str(fp.GetFPID().GetLibItemName()))
-            for lp in lib.Pads():
-                for num, mname in nums:
-                    if lp.GetNumber() == num:  # the library copy is top side: a bottom land's B.Mask is F.Mask there
-                        mlid = layer_id(mname if lib.GetLayer() == fp.GetLayer() else
-                                        ("B.Mask" if mname == "F.Mask" else "F.Mask"))
-                        ls = lp.GetLayerSet()
-                        ls.RemoveLayer(mlid)
-                        lp.SetLayerSet(ls)
+            for num, mname, loc in nums:
+                # the library pad of that number at that place (1 um tolerance)
+                hit = [lp for lp in lib.Pads() if lp.GetNumber() == num and
+                       abs(lp.GetPosition().x - lib.GetPosition().x - loc[0]) <= 1000 and
+                       abs(lp.GetPosition().y - lib.GetPosition().y - loc[1]) <= 1000]
+                if len(hit) != 1:
+                    errors.append(f"trimmed footprint {ref}: {len(hit)} library pads {num} at its place, not 1")
+                    continue
+                lp = hit[0]  # the library copy is top side: a bottom land's B.Mask is F.Mask there
+                mlid = layer_id(mname if lib.GetLayer() == fp.GetLayer() else
+                                ("B.Mask" if mname == "F.Mask" else "F.Mask"))
+                ls = lp.GetLayerSet()
+                ls.RemoveLayer(mlid)
+                lp.SetLayerSet(ls)
             name = f"{fp_type[ref]}__{ref}"
             lib.SetFPID(p.LIB_ID(plan["fp_lib"], name))
             io.FootprintSave(lib_dir, lib)

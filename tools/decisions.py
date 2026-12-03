@@ -115,9 +115,11 @@ class Design:
                     self._fields(md, "model", f"{pt['_where']} model")
                     if md.get("file") and not fa.model_path(self.b.dir, str(md["file"])).is_file():
                         self.problems.append(f"{pt['_where']} model: file {md['file']} not found")
+        def xy(v):  # [mx, my]: a land opening wider along the pad's own x / y axis than the other (sensor boards)
+            return (isinstance(v, list) and len(v) == 2 and all(isinstance(q, (int, float)) for q in v))
         for pt in self.parts:  # a part's own mask expansion (overrides its footprint's)
-            if pt.get("mask") is not None and not isinstance(pt["mask"], (int, float)):
-                self.problems.append(f"{pt['_where']}: mask must be a number (mask expansion per side)")
+            if pt.get("mask") is not None and not isinstance(pt["mask"], (int, float)) and not xy(pt["mask"]):
+                self.problems.append(f"{pt['_where']}: mask must be a number (mask expansion per side) or [x, y]")
             mp = pt.get("mask_pads")
             if mp is not None:
                 fpd = self.footprints.get(pt.get("fp")) or {}
@@ -128,8 +130,8 @@ class Design:
                     for k, v in mp.items():
                         if str(k) not in nums:
                             self.problems.append(f"{pt['_where']}: mask_pads names pad {k}, which {pt.get('fp')} does not have")
-                        elif v is not None and not isinstance(v, (int, float)):
-                            self.problems.append(f"{pt['_where']}: mask_pads {k} must be a number or null")
+                        elif v is not None and not isinstance(v, (int, float)) and not xy(v):
+                            self.problems.append(f"{pt['_where']}: mask_pads {k} must be a number, [x, y] or null")
         self._check_ids()
         self.pad_index = self._place_pads()
         self.pad_net = self._nets()

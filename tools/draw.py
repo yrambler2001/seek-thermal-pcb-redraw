@@ -197,11 +197,18 @@ def main():
             # the part's own value for this pad: a number (its mask expansion) or none (no opening of its own: the
             # opening is a mask graphic, e.g. trimmed round a tented via next to the land)
             mp = {str(k): v for k, v in (pt.get("mask_pads") or {}).items()}
-            if str(pd["num"]) in mp:
-                if mp[str(pd["num"])] is None:
-                    q["layers"] = [l for l in q["layers"] if not l.endswith(".Mask")]
-                else:
-                    q["mask"] = mm(mp[str(pd["num"])])
+            own = (mp[str(pd["num"])] if str(pd["num"]) in mp else  # a pad's own `mask` (land type) wins over the part's [x, y]
+                   pt["mask"] if isinstance(pt.get("mask"), list) and pd.get("mask") is None else "-")
+            if own is None:
+                q["layers"] = [l for l in q["layers"] if not l.endswith(".Mask")]
+            elif isinstance(own, list):
+                # [mx, my] along the pad's own x / y axes (sensor boards, step 7: e.g. P3's openings longer at the
+                # land ends than at its sides): no opening of its own; the build draws it as a mask polygon
+                # ("mask xy REF.NUM"): the pad grown by min(mx, my) with round corners, plus the rest along one axis
+                q["mask_xy"] = [mm(own[0]), mm(own[1])]
+                q["layers"] = [l for l in q["layers"] if not l.endswith(".Mask")]
+            elif own != "-":
+                q["mask"] = mm(own)
             if pd.get("zone"):
                 q["zone"] = pd["zone"]
             tdo = td_own.get(f'{pt["ref"]}.{pd["num"]}', "-")  # the pad's own teardrop class (teardrops/*.yaml)
@@ -230,7 +237,8 @@ def main():
                                                  teardrop_class(fp.get("teardrops"), mm) if fp.get("teardrops") else None),
                                    # the land type's mask expansion, or the part's own (e.g. one land type on both
                                    # sides with different openings); pads may override it with their own `mask`
-                                   "mask": (mm(pt["mask"]) if pt.get("mask") is not None else
+                                   "mask": (None if isinstance(pt.get("mask"), list) else  # [x, y]: per pad
+                                            mm(pt["mask"]) if pt.get("mask") is not None else
                                             mm(fp["mask"]) if fp.get("mask") is not None else None)})
     for t in D.tracks:
         pts = t["_pts"]
