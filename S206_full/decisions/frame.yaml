@@ -45,4 +45,7 @@ fab_shift:
 # only at h >= 90.
 maskcheck:
   F.Mask: {smax: 60, slam: 130, hlam: 90}
-  B.Mask: {smax: 60, slam: 130, hlam: 90}
+# B dark class (orchestrator, 2026-12-03, after fixer f4a206h's sample h 63-73 S 80-103 V 73-129 of the bare-laminate band
+# inside the land openings): h <= 75, S <= 110, V <= 135 -- on build f4a206f OPEN+ 7313 -> 3264 mil^2, WHITE 15357 ->
+# 15620. NOT on S206_half (there WHITE +9300: the dark potting dome / scorch).
+  B.Mask: {smax: 60, slam: 130, hlam: 90, dark: {hmax: 75, smax: 110, vmax: 135}}
