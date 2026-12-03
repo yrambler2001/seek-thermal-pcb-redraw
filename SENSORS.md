@@ -640,6 +640,52 @@ you download":
 - Baselines `--work g4` on all five: readback 0; DRC as at S3c (S206_full 4 dangling vias, S206_half 3, S304_full 1,
   S304_half 7, S304_full_27 74).
 
+## G4 S4a results: mask and silk on all five boards (2026-12-03, stop S4a)
+
+Lean method (the user's 1a): six drafters (S206_half split mask / silk), one reviewer per board, fixers; all Opus.
+Reports `<board>/reviews/step7_draft_*.md`, `step7_review1_*.md`, `step7_fix_*.md`; builds `--work s4a`; review pages
+`out/review_<board>/index.html` (the layers "F.Mask + F.SilkS", "B.Mask + B.SilkS", "B side"; drawn openings / silk moved
+by the fab's shift in the outline view).
+
+**The opening's edge**: every board's openings carry a thin light rim (the mask's sloped edge, mask-coloured on its
+inner part); the drafters took the edge at the rim's inner side (S304_full_27: the 50 % saturation point, D's rule), so
+the expansions came out 0.3-0.5 smaller than the G4 surveys' (which counted the rim as open); the reviewers confirmed it
+(S206_half: inner side 2.43, outer 3.03). **Land expansions** (board default `mask_expansion` + part values):
+
+| Board | Default | Own values | Windows (mask graphics) | Silk (B) | Review wrong (fixed) | DRC s4a |
+|---|---|---|---|---|---|---|
+| S206_full | 2.6 | P3 [1.45, 3.25], J1 [3.0, 1.6] (tabs 2.8), U2 -1.6 / pad -2.1, TH 2.9, U3 / H 0 | F one window to the outline (7 vias open); no B window | 14 designators ADDED (3a; B's class 13.0 / 12.5 / 3.1), "PCB2433", "REV" + "3", the bar, U2 dot | 1 + 3 doubtful (4) | 231: 199 bridge, 14 + 14 text, 4 dangling |
+| S206_half | 2.4 | P3 [1.45, 2.8], TP1 3.15, R2 / R3 / U2 / U5 0 | F one window with 5 masked islands (holes), 5 band vias open; B R3 / R2 / U2; the potting: land openings only (4a) | 22 designators (15.5 / 3.85), "PCB1830", "REV 2", "206", U3 / U4 dots | 2 (2) | 224: 199 bridge, 22 text, H1 annular, 2 stubs |
+| S304_full | 3.1 | P3 2.6, U2 0.7, TP18 / H1 / H3 / U3 0; H3 its own printed opening (circle d 87.9, pad -1.0) | F one window to the outline (6 vias, H1-H3, the die inside); no B window | 16 designators (12.08 / 3.02), "PCB2436", "REV" + "3", U2 dot | 2 (2; TP18 moved to its design place) | 232: 199 bridge, 16 + 16 text, V057 |
+| S304_half | 1.9 | P3 [1.0, 2.3], TP1 2.4, U2 / X1 / C11 / R1 0 | F one window (its islands join edge blocks: no holes), 6 vias open; B U2, the potting circle (r 115.5) | 20 designators (16.75 / 16.0 / 4.0; TP1 a doubtful blob), "PCB1887", "REV 3", "QVGA", U3 dot | 2 (2) | 226: 199 bridge, 20 text, H1 annular, 6 L-array clearance |
+| S304_full_27 | 1.82 (arrays) | 0402 2.28, R1 2.19, P3 1.44, TH 2.35, H3-H5 / U3 0; `mask_via_trim` B 7.56 (as D) | F the bond-land window (die on); no B window; all vias tented | 12 designators (21.0 / 5.25; C4 its own 18.9 / 4.72), "PCB5103", "REV1", "QVGA" | 2 (2) | 287: 71 clearance + 3 islands, 199 bridge, 14 text |
+
+Fab marks on B.Fab on every board (UL -- S206_half's traced on B.Mask@Parts, hidden by the scorch on B.Mask --, JK1, the
+triangle, 94V-0, the date codes; S304_full_27 "XY-M4"). The 199 solder_mask_bridge items are KiCad's cap (all from the
+windows, step 8 as B / C); the text items are the designators under KiCad's default minimums (step 8).
+
+**Orchestrator's decisions** (no user question): S304_full_27's openings trimmed round tented vias as D (the same fab;
+the user's choice on D), radius measured 7.56 (D's 8.7 would cut lands the photo does not); S206_full's R2 comb as four
+openings (the photo's webs; the survey's strip was a proposal, not an answer); S206_full's F mask ~1.9 left at TH1 /
+TH2 not recorded as a fab shift (as S206_half, whose TH openings sit ~1 off while its window edges sit on the copper;
+not at 1x); maskcheck dark classes for bare olive laminate set per photo only where they leave masked areas alone
+(S206_half F, S206_full B, S304_full F, S304_half F; rejected on S206_half B: +9300 mil^2 WHITE); the shared land types
+keep no mask value (each board: its default + part values).
+
+**Known differences** (on the review pages; not changed): S304_full L1-L3's openings sit ~1 inward of their lands (one
+value per type leaves the trace ends ~2.6 long; perhaps the shared land type's length at the trace end, step 3), U2's and
+P3's openings printed 0.9-1.9 lower than the board's shift (the fab's artwork), the F window's two chamfers 1.2; S304_half
+P3's openings off-centre in x (left row ~0.9: ends ~0.6 short / long), the potting circle's lower-left spread, U2's
+window corner rounded off at a via; S206_full J1's openings off-centre 1.1-1.7, R2 / R3's ends 0.5-0.75 short;
+S206_half the MP tabs' outer sides ~1.2 wider, TH1 / TH2's F openings ~1 off, square window corners (photo r 1-3);
+S304_full_27 the original clips its silk round tented vias (a step-9 fab note); KiCad's stroke font vs the original's
+bolder glyphs everywhere.
+
+**Tools (2026-12-03)**: graphics `poly` with `holes:`; `maskcheck.py` dark class (`dark: {hmax, smax, vmax}`); parts'
+`mask` / `mask_pads` `[x, y]` along the pad's own axes (drawn as mask polygons `mask xy REF.NUM`); `mask_via_trim`'s
+library copy matches a trimmed pad by number and place (P3's four MP tabs share a number; D rebuilt unchanged); selftest
+M3 / R2 / R3.
+
 ## Status
 
 | Group | Steps | State |
@@ -647,7 +693,7 @@ you download":
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
-| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a (step 7) drafters next** |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); next S4b (step 8) |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
@@ -664,7 +710,7 @@ ones). A stop is taken only when no agent is running.
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page -- **reached 2026-12-02** |
-| S4a | G4 | Step 7: silkscreen and mask | review page |
+| S4a | G4 | Step 7: silkscreen and mask | review page -- **reached 2026-12-03** |
 | S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad |
 | S5 | G5 | Step 9: fab files per board, gerbcheck | the fab sets' review pages |
 
@@ -675,4 +721,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): S4a (step 7, mask and silk)** -- the user's G4 answers are applied ("G4 method: the user's answers" and "Applied before S4a"); next the S4a drafters (one per board, S206_half two: mask / silk), one reviewer per board, fixers ~5 findings each, a review page per board, stop S4a. Then S4b (step 8: the rules bundle 6a, S304_full_27's ring flats exactly as D (5b), S206_half lands 13 / 15, 3D models with Hirose's P3), then G5.
+**Resume here (2026-12-03): stop S4a reached** -- step 7 (mask and silk) done on all five ("G4 S4a results"); review pages `out/review_<board>/index.html` (build s4a) wait for the user's comments. **Next: S4b (step 8)** as the user's G4 answers say: the rules bundle 6a (clearance 0.1 mm + S304_full_27's die rule 3.8; edge / hole-to-hole at each board's drawn minimum; hole clearance 7.5 with the supposed In2 tracks moved; H1's ring rule; exclusions for the dangling vias and the no-net islands; S206_half lands 13 / 15 at photo length; `mask_windows_allow_bridges` and text minimums as B / C), S304_full_27's ring flats exactly as D (5b), the teardrop flags into the land types, 3D models (P3 = Hirose's STEP in sensors_common/models), one reviewer per board, fixers, DRC 0 / 0, the user's review in KiCad; then G5.

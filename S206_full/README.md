@@ -123,6 +123,23 @@ scripts `work\S206_full\fx3a\`.
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.25 mm (U2 strip) and 0.09 mm (F.Cu V010 - U3.16, CAM_VCC16: found by the drafter, confirmed by the review); outer F.Cu 13 / B.Cu 41 tracks (drafter t3a206f; review r3a206f: 2 wrong -- C9.2 - V004 and the cap column's GND links -- fixed by f3a206); inner In1 4 / In2 12 (t3b206f, supposed: the X-ray's paths x01-x08 followed, innercheck: every number joined); left for step 6: the pours, R2's +2V8 comb (an area), the GND strips by the cap columns and between R2's / R3's columns; review page `out/review_S206_full/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206f, review r3c206f (4 wrong: J1.1's S spoke, the cap-column pockets traced as one cell per row, P3's centre band edge fixed by f3c206f; C3.2 / V008 and J1.14 gaps tighter than the rules: the user's S3c question 1); teardrops via 8 x 11, lands 4 x 9, the cap links 6 x 18, none at the bond lands; 19 pour rules (per via type); F pour + bond-cavity keep-out (stepped for U3.1's tail), B pour + R2's +2V8 comb + the GND strips at the photo width, In1 plane (H1-H3 cleared); V014 joins the F pour (a neck the S2 reading missed); DRC 0 unconnected, 4 via_dangling (V023 / V044 / V054 / V056: step 8); review page `out/review_S206_full/index.html` (build s3c).
+### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
+
+Drafter d4a206f, reviewer r4a206f, fixer f4a206f (`reviews/step7_draft_*.md`, `step7_review1_r4a206f.md`, `step7_fix_f4a206f.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
+
+- **Mask** (edge = the inner side of the mask's light rim): board default `mask_expansion` 2.6; P3 `[1.45, 3.25]`,
+  J1 `[3.0, 1.6]` (tabs 2.8) along each pad's own axes (the openings are longer at the land ends); U2 -1.6 / centre
+  pad -2.1 (the mask covers its land edges); TH1 / TH2 2.9 (`MH_PTH_41_61`); U3 / H1-H3 0. F: one window
+  (`graphics/mask_top.yaml` GMT01) through the pull-back to the outline at the top, right and bottom; its 7 vias open.
+  No B window; R2's comb four separate openings (the photo's webs). Vias tented.
+- **Silk**: "PCB2433", "REV" + "3" (rot 90 mirrored, 33.2 / 8.0), the bar beside P3, U2's pin-1 dot; **14
+  designators ADDED** (the user's G4 3a, as B; not printed on the original): B's bottom class 13.0 / 12.5 / 3.1.
+- **Fab marks** on B.Fab: UL, JK1, the triangle, 94V-0, 0820.
+- Known differences: the F mask ~1.9 left at TH1 / TH2 (the F fab shift kept 0; not at 1x); J1's openings off-centre
+  1.1-1.7; R2 / R3's ends 0.5-0.75 short.
+- Build `--work s4a`: readback 0; DRC 231, 0 unconnected: 199 solder_mask_bridge (the F window; KiCad's cap), 14
+  text_height + 14 text_thickness (the added designators), 4 via_dangling (step 8).
+
 ## Status
 
 | Step | State |
@@ -133,6 +150,6 @@ scripts `work\S206_full\fx3a\`.
 | 4 netlist (G2) | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing (G3) | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours (G3) | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
-| 7 silk, mask (G4) | - |
+| 7 silk, mask (G4) | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D (G4) | - |
 | 9 fab files (G5) | - |

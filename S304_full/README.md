@@ -102,6 +102,20 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as C; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `out/review_S304_full/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304f, review r3c304f (8 wrong, fixed by f3c304f1 / f3c304f2: U2 land rule 8.84 with the GND band between U2.1 / U2.4 kept as zone ZB04 with its own rule (the user's S3c question 1), H2 rule 7.58, the strip's straight edge, the die strip's relief pockets, the three via-cap links as zones, R2's column flares); teardrops via 6.5 x 10.5, lands 4 x 7.5, none at L1-L3 / bond lands / keyholes; F pour + bond-window keep-out + supposed copper under the die, B pour (min width 1.0), In1 plane; DRC 0 unconnected, V057 via_dangling (step 8); review page `out/review_S304_full/index.html` (build s3c).
+### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
+
+Drafter d4a304f, reviewer r4a304f, fixer f4a304f (`reviews/step7_draft_*.md`, `step7_review1_r4a304f.md`, `step7_fix_f4a304f.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
+
+- **Mask**: board default 3.1; P3 2.6; U2 0.7; TP18 / H1 / H3 / U3 0; H3 its own printed opening (`graphics/
+  mask_bottom.yaml` GMB01, circle d 87.9; H3's pad -1.0). TP18 moved to its design place (483.65, 557.99) (step 3 had
+  put it at the printed opening). F: one window to the outline along the olive bands (the 6 vias, H1-H3, the die and
+  its bond lands inside); TH1 / TH2 own openings. No B window.
+- **Silk**: 16 designators (rot 90 mirrored, 12.08 / 3.02), "PCB2436", "REV" + "3", U2's pin-1 dot.
+- **Fab marks** on B.Fab: UL, the triangle, JK1, 94V-0, 1320.
+- Known differences: L1-L3's openings ~1 inward of their lands (trace ends ~2.6 long with one value per type); U2's
+  and P3's openings printed 0.9-1.9 lower than the board's shift; the F window's two chamfers 1.2.
+- Build `--work s4a`: readback 0; DRC 232, 0 unconnected: 199 solder_mask_bridge, 16 + 16 text, V057 (step 8).
+
 ## Status
 
 | Step | State |
@@ -112,6 +126,6 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 | 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
-| 7. Silkscreen and mask | - |
+| 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8. DRC to zero, the user's review | - |
 | 9. Gerbers and drill files | - |

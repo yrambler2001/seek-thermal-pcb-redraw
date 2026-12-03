@@ -117,6 +117,25 @@ Main board A; a split of board B (SENSORS.md).
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.1 mm (F.Cu V011 - U5.16, V012 - U5.14; V031 - U5.2 is thin: the review's measurement, against the survey); outer F.Cu 15 / B.Cu 55 (t3a206h, incl. the supposed copper under the potting from the user's screenshot and the land 13 / 15 stubs; review r3a206h: 1 wrong, fixed by f3a206); inner In1 4 / In2 11 (t3b206h: FPA_EN on x02 measured through the F window, E1 V006 -> V039 for the S2 4b join); left for step 6: the pours, the die-attach pad, the keep-outs; review page `out/review_S206_half/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206h, review r3c206h (14 wrong, fixed by f3c206h1 / f3c206h2 / f3c206h3; W7 / W8 thin necks and W11 P3's gap known differences); teardrops via 8.5 x 13, lands 4 x 11, none at the bond lands; 10 pour rules; F ring pour + die-window keep-out + supposed die-attach pad, B pour + potting-circle keep-out, H2 keep-out, In1 plane (every GND via by an orthogonal relief: the X-ray's equalised image reads one thin layer black); EX01 the user's 6a (U5.15 unconnected, the new exclusion kind); **U4.2 on CAM_FRAME** (the user's S3c answer 2a, 2026-12-03: nets.yaml and the agreed B.Cu reading changed; fixer f3c206h4: TB056 R6.1 -> U4.2 thin, JB28 removed, ZB01's strip removed; `reviews/step6_fix_f3c206h4.md`); DRC 0 unconnected, H1 annular, land 13 / 15 stubs (step 8); review page `out/review_S206_half/index.html` (build s3c).
+### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
+
+Drafter d4a206hm (mask), d4a206hs (silk), reviewer r4a206h, fixer f4a206h (`reviews/step7_draft_*.md`, `step7_review1_r4a206h.md`, `step7_fix_f4a206h.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
+
+- **Mask** (edge = the inner side of the mask's light rim; the reviewer: inner 2.43, outer 3.03): board default
+  2.4; P3 `[1.45, 2.8]` along the pad's own axes; TP1 3.15; R2 / R3 / U2 / U5 0 (in windows). F: one window with 5
+  masked islands as `holes:` (round V003, V009, the C round V024 / V027, the bar round V018 / V029, V037), fan edge x
+  278.3 / 281.3; the 5 band vias open. B windows R3 / R2 / U2. **The potting circle: land openings only** (the user's
+  G4 4a). The mask's 1.5-5 bare strip at the edge not drawn.
+- **Silk**: 22 designators (rot 90 mirrored, 15.5 / 3.85; X1 / C11 hidden under the potting), "PCB1830", "REV 2",
+  "206", U3's and U4's pin-1 dots.
+- **Fab marks** on B.Fab: 94V-0, 1220, JK1, the triangle, the UL mark (traced on B.Mask@Parts: H1's scorch hides it on
+  B.Mask).
+- **H1** (the user's G4 6a note): joined to the B.Cu pour solid (JB40), as on F.Cu and In1.
+- Known differences: the MP tabs' outer sides ~1.2 wider; TH1 / TH2's F openings ~1 off their pads; window corners
+  square (photo r 1-3); C8 / C9 unreadable (names kept).
+- Build `--work s4a`: readback 0; DRC 224, 0 unconnected (U5.15 excluded): 199 solder_mask_bridge, 22 text_height,
+  H1 annular, the 2 stubs (step 8).
+
 ## Status
 
 | Step | State |
@@ -127,6 +146,6 @@ Main board A; a split of board B (SENSORS.md).
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02; the user's S3c answers 1a / 2a applied 2026-12-03 (U4.2 on CAM_FRAME) |
-| 7 silk and mask | - |
+| 7 silk and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC | - |
 | 9 fab files | - |

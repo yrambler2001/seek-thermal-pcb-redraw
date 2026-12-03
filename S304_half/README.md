@@ -92,6 +92,21 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.12 mm (CAM_VCC2); outer F.Cu 22 / B.Cu 75 (t3a304h, incl. the supposed X1 copper (S2 5a) and the die-pad joins (S2 3a); review r3a304h: 10 wrong on B.Cu, fixed by f3a304h1 / f3a304h2); inner In1 3 / In2 17 (t3b304h: In1 only 263 mil outside the X-ray's blind areas; the X-ray's second inner pour not drawn); left for step 6: the pours, the die pad, the +2V8 area, the round keep-out; review page `out/review_S304_half/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304h, review r3c304h (5 wrong; fixed by f3c304h: H2 rule 11.55, C8.2's corner, the 12 GND land-via bars at the photo width; U2.5's bar not drawn (known difference); V009 stays joined on In1 (the user's number 1) against the X-ray's ring); teardrops via 8 x 12, lands 6 x 11, none at L1-L3 / U5; 17 pour rules; F pour + the round keep-out + supposed die pad, B pour + potting circle (cuts the top band, as the photo), +2V8 comb, T-bars, In1 whole; DRC 0 unconnected, H1 annular + 6 land clearances (step 8); review page `out/review_S304_half/index.html` (build s3c).
+### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
+
+Drafter d4a304h, reviewer r4a304h, fixer f4a304h (`reviews/step7_draft_*.md`, `step7_review1_r4a304h.md`, `step7_fix_f4a304h.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
+
+- **Mask**: board default 1.9; P3 `[1.0, 2.3]` along the pad's own axes; TP1 2.4; U2 / X1 / C11 / R1 0 (in windows).
+  F: one window to the outline (the survey's islands join masked blocks at the edge: no holes); the 6 vias open. B:
+  U2's window and the potting circle (centre (363.52, 128.93), r 115.54; V001 / V008 / V009 inside).
+- **Silk**: 20 designators (rot 90 mirrored, 16.75 / 16.0 / 4.0; TP1's a doubtful blob, kept), "PCB1887", "REV 3",
+  "QVGA", U3's pin-1 dot.
+- **Fab marks** on B.Fab: UL, JK1, the triangle, 94V-0, 1519.
+- Known differences: P3's openings off-centre in x (left row ~0.9: ends ~0.6 short / long); the potting circle's
+  lower-left spread; U2's window corner rounded off at a via.
+- Build `--work s4a`: readback 0; DRC 226, 0 unconnected: 199 solder_mask_bridge, 20 text_height, H1 annular, 6
+  L-array clearance (step 8).
+
 ## Status
 
 | Step | State |
@@ -102,6 +117,6 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 | 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
-| 7. Silkscreen and mask | - |
+| 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8. DRC, the user's review | - |
 | 9. Fab files | - |
