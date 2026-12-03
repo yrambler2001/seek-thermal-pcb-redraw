@@ -1,0 +1,6 @@
+# S206_half In1.Cu -- tracks drawn by the user in KiCad (out/S206_half_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
+- {id: TU001, net: "CAM_VCC2", w: 3, path: [[186.1499, 493.0589], [186.1499, 405.4507], [187.4706, 404.13], V031], note: "drawn by the user in KiCad (2026-12-04)"}
+- {id: TJ004, net: "ARESET_N", w: 3, path: [V026, [236.0213, 373.9713], [324.0563, 373.9713], [358.06, 407.975], [358.06, 466.34], V042], note: "re-routed by the user in KiCad (2026-12-04; was TJ004: the agent's route is in git history)"}
+- {id: TU002, net: "CAM_VCC2", w: 3, path: [[186.1499, 493.0589], [186.1499, 238.6804], [300.46, 124.3703], V006], note: "drawn by the user in KiCad (2026-12-04)"}
+- {id: TU003, net: "CAM_VCC2", w: 3, path: [[186.1499, 493.0589], [175.1256, 504.0832], [110.6332, 504.0832], V039], note: "drawn by the user in KiCad (2026-12-04)"}
+- {id: TJ002, net: "FPA_EN", w: 3, path: [V005, [626.9005, 116.9995], [626.9005, 310.1605], V018], note: "re-routed by the user in KiCad (2026-12-04; was TJ002: the agent's route is in git history)"}

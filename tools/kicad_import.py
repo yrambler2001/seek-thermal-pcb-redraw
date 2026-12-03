@@ -14,6 +14,10 @@ not taken).
   --write       apply it: removed / re-routed entries are taken out of their files (one-line entries only), re-routed
                 and new ones written to decisions/tracks/<layer>/user.yaml (ids TU001 ... for new ones), each with a
                 note "drawn by the user in KiCad"
+Router leftovers of a route moved to the other layer are tidied first (tidy()): a piece lying wholly inside one via's
+copper is dropped, a free end inside a via's copper is taken onto its centre. Removed / re-routed ids still named in
+decisions/variants/*.yaml are reported (a variant track_paths entry replaces the whole path: it would put the old route
+back in that fab set; take it out and nudge the new route if the fab needs it).
 Tracks are compared as chains: a chain runs between ends (a via / pad centre, a junction of 3+ segments, a free end),
 collinear pieces merged, so splitting a segment in KiCad without moving it changes nothing. A chain end on a via / pad
 centre is written as its name (V043, TH2.1), anything else as [x, y] (board units, from the board's origin).
@@ -210,7 +214,7 @@ def main():
     today = datetime.date.today().isoformat()
     n_new = 0
     for L in layers:
-        mine = chains([(n, w / mpu, U(s), U(e)) for (l, n, w, s, e) in segs if l == L], term)
+        mine = tidy(chains([(n, w / mpu, U(s), U(e)) for (l, n, w, s, e) in segs if l == L], term), rb, L, names)
         dec = [t for t in D.tracks if t["layer"] == L]
         # the decisions' chains, each with the decision ids it is made of
         dsegs, owner = [], []
@@ -287,7 +291,7 @@ def main():
     dropped = {t for v in plan_out.values() for t in v["drop"]}
     vdir = b.dir / "decisions" / "variants"
     for f in sorted(vdir.glob("*.yaml")) if vdir.is_dir() else []:
-        hit = sorted(t for t in dropped if re.search(rf"{re.escape(t)}", f.read_text(encoding="utf-8")))
+        hit = sorted(t for t in dropped if re.search(rf"\b{re.escape(t)}\b", f.read_text(encoding="utf-8")))
         if hit:
             print(f"NOTE variants/{f.name} names {', '.join(hit)}: step 9's entries for them need redoing")
     if not a.write:
@@ -330,6 +334,45 @@ def main():
         p.write_text(head + old + "\n".join(v["add"]) + "\n", encoding="utf-8", newline="\n")
         print(f"wrote tracks/{L}/user.yaml: {len(v['add'])} entries")
     print(f"next: draw.py {a.board} (rebuild) and innercheck.py {a.board}; step 9 (fab sets) is out of date")
+
+
+def tidy(chs, rb, L, names):
+    """Router leftovers of a route moved to another layer (the user's S206 drawings, 2026-12-03): a chain lying
+    wholly inside one via's copper on this layer is dropped (a stub left on the old layer), and a free chain end inside
+    a via's copper but off its centre is taken onto the centre (the last segment extended when it points there, else a
+    short piece added), so the track joins the via as every drawn track does."""
+    vias = [(str(it["id"]), tuple(it["at"]), float((it.get("dia_by_layer") or {}).get(L, it["dia"])) / 2)
+            for it in rb["items"] if it["kind"] == "via"]
+    inside = lambda p: next((v for v in vias if math.dist(p, v[1]) < v[2] - 0.05), None)
+    count = defaultdict(int)
+    for _, _, pts in chs:
+        count[key(pts[0])] += 1
+        count[key(pts[-1])] += 1
+    out = []
+    for net, w, pts in chs:
+        v = inside(pts[0])
+        if v and all(math.dist(p, v[1]) < v[2] for p in pts):
+            print(f"  {L} {net}: dropped a {math.dist(pts[0], pts[-1]):.2f} long piece inside {v[0]} (router leftover)")
+            continue
+        pts = list(pts)
+        for end in (0, -1):
+            p = pts[end]
+            if key(p) in names or count[key(p)] > 1:
+                continue  # on a via / pad centre already, or a junction of chains
+            v = inside(p)
+            if not v:
+                continue
+            q = pts[end + 1] if end == 0 else pts[end - 1]  # the neighbour along the chain
+            cross = (p[0] - q[0]) * (v[1][1] - p[1]) - (p[1] - q[1]) * (v[1][0] - p[0])
+            if abs(cross) < 1e-3 * max(1.0, math.dist(q, p)):
+                pts[end] = v[1]
+            elif end == 0:
+                pts.insert(0, v[1])
+            else:
+                pts.append(v[1])
+            print(f"  {L} {net}: end {math.dist(p, v[1]):.2f} off {v[0]}'s centre taken onto it")
+        out.append((net, w, pts))
+    return out
 
 
 def on_seg(pk, a, b):

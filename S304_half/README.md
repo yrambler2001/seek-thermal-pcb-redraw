@@ -129,8 +129,8 @@ Drafter d8s304h, reviewer r8s304h, fixer f8s304h (D1), re-review rr8 (`reviews/s
 | 2. Outline and holes | drafted (r12s304h), reviewed (rv12s304h), fixed 2026-12-02 |
 | 3. Parts | drafted (p3s304h, 2026-12-02), reviewed (rv3s304h), fixed (fx3b: R1, C8, C11 names, the potting lands, TH value); stop S1b 2026-12-02 |
 | 4. Netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
-| 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
+| 5. Routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; SENSORS.md "After S5") |
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8. DRC, the user's review | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9. Fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9pt / v9pzh / v9pm (5a merges: the potting circle / L1, C4.1 / R2.6); DRC 0 / 0, gerbcheck equal; U4 = 74AHC1G32GW |
+| 9. Fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9pt / v9pzh / v9pm (5a merges: the potting circle / L1, C4.1 / R2.6); DRC 0 / 0, gerbcheck equal; U4 = 74AHC1G32GW; **redone 2026-12-04** after the user's inner tracks: MOSI TK009 nudged in both copies (U3_VCC via pad 3.44 -> 4.04), FLAG+ TJ001 in JLCPCB (hole 7.76 -> 7.91); the old JLCPCB TK014 entry taken out (it shorted DATA2 / DATA3); DRC 0 / 0 all three sets |

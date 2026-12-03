@@ -159,8 +159,8 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
 | 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
-| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
+| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; SENSORS.md "After S5") |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9zw / v9ze / v9zz (PCBWay 4-mil rings at the flats, bond lands 5.43); H3-H5 as hole + SMD lands (G5 tool fix); DRC 0 / 0, gerbcheck equal; die model on the photo's die |
+| 9 fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9zw / v9ze / v9zz (PCBWay 4-mil rings at the flats, bond lands 5.43); H3-H5 as hole + SMD lands (G5 tool fix); DRC 0 / 0, gerbcheck equal; die model on the photo's die; **redone 2026-12-04** after the user's inner tracks: FLAG+ TJ003 (In1, w 6) jogged west past the via column in both copies (holes 6.30 -> 7.92 JLCPCB / 7.05 PCBWay; V042 pad 3.94 -> 4.03); the old JLCPCB TJ003 entry replaced; DRC 0 / 0 all three sets |

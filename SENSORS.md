@@ -927,6 +927,39 @@ copper (but there is a trace) are very dark on raw renderers, how can we render 
   track on S304_half gave exactly the re-route and the new track, and the written files rebuilt with readback 0.
   After an import: rebuild, innercheck, DRC; step 9 (the fab sets) is redone for that board.
 
+### The user's inner tracks, imported (drawn 2026-12-03, imported 2026-12-04)
+
+The user drew In1 / In2 on all five (S304_half in the shared `out/S304_half`, "i updated 2 s304 half accidentally so use
+only those i specify"; the others in `out/<board>_draw`): "thin wires are placed correctly IMHO. power wires/planes are
+not placed (wired with previous thin wiring) since it is hard to see them on xray"; the GND planes were removed in the
+copies to see the X-ray ("pls get gnd planes back"). Then, being no KiCad expert: "i believe you need to place those
+wires correctly"; power nets **a** (kept thin: placeholders that join the right vias; the schematic needs only the
+joins); "do".
+
+- **Kept**: the drawings in `work/<board>/user_drawing_2026-12-03/` (the board, project, local settings); the used copies
+  renamed `out/<board>_draw_used_2026-12-03/`; fresh `out/<board>_draw/` made from the rebuilt boards (images at 100 %
+  opacity: the user found the X-ray dark at KiCad's 60 %).
+- **Imported** (`kicad_import.py --write`): S206_full 5 + 6, S206_half 5 + 5, S304_full 3 + 1, S304_half 5 + 8,
+  S304_full_27 3 + 7 entries in `tracks/In1.Cu|In2.Cu/user.yaml` (re-routed tracks keep their ids; new ones TU001 ...;
+  every segment 0 / 45 / 90 as drawn). Tidied: three router leftovers of routes moved to the other layer (a 2.9 / 3.1 /
+  7.8 piece left inside V044 / V054 (S206_full) and V011 (S206_half) on the old layer, the moved track ending off the
+  via's centre; KiCad counted V011's as not joined) -> the pieces dropped, the ends taken onto the via centres (new
+  importer step `tidy`). The planes were not taken from the copies: the rebuild restored them (In1 GND on all five,
+  S206_full's F / B GND pours too). S206_full EXF04 (V056 joined on In1 only) taken out: the user's tracks join V056 on
+  both inner layers; EXF02 / EXF03 notes updated.
+- **Checks**: the five rebuilt: readback 0, DRC 0 / 0 (as decided); innercheck: every number joined, 0 open, 0 EXTRA
+  JOIN (S206_half's inferred V006 join as before).
+- **Fab sets** (redone): five old JLCPCB `track_paths` entries named tracks the user re-routed (S206_half TK001 / TK009
+  / TK010, S304_half TK014, S304_full_27 TJ003): a track_paths entry replaces the whole path, so they put the agent's old
+  routes back in that fab set (a FLAG+ / CAM_VCC16 crossing and a DATA2 / DATA3 short in the first variant DRC) ->
+  taken out. The importer's warning for this never fired (a patch wrote backspace bytes for `\b` in its regex): fixed.
+  New nudges of the user's routes (fab copies only, the user's 1a): S206_full FPA_EN TK008 / FLAG- TK010 on In2 (both
+  fabs: 3.42 / 3.57 -> 4.03 at 4 mil wide); S304_half MOSI TK009 (both: U3_VCC via pad 3.44 -> 4.04) and FLAG+ TJ001
+  (JLCPCB: hole 7.76 -> 7.91); S304_full_27 FLAG+ TJ003 (In1, w 6, between FLAG- via V042 and the via column at x 563:
+  a 45-degree jog west at y 382 / 381, holes 6.30 -> 7.92 JLCPCB / 7.05 PCBWay, V042's pad 3.94 -> 4.03). Ten variant
+  builds DRC 0 / 0; fab.py 12 zips per board; gerbcheck all 15 sets equal (0.0 after edge pixels; drills match; no
+  paste on the bare lands); review pages regenerated.
+
 ## Status
 
 | Group | Steps | State |
@@ -962,4 +995,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); B's U3 variant. **After S5 (2026-12-03)**: X-ray renders 2-4 in KiCad and the drawing copies `out/<board>_draw/` ("After S5: X-ray renders and the user's inner tracks"): waiting for the user's inner tracks; then `kicad_import.py`, rebuild, innercheck, DRC, step 9 again for the changed boards. **Next**: the schematic for all nine boards (A-D + the five sensor boards; sensor + A / D = split B / C): method page first.
+**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); B's U3 variant. **After S5 (2026-12-03 / 04)**: X-ray renders 2-4 in KiCad; **the user's inner tracks imported on all five** ("The user's inner tracks, imported": power nets kept thin, the user's a), rebuilt with the planes, innercheck clean, DRC 0 / 0, fab sets redone (gerbcheck equal); fresh `out/<board>_draw/` copies for any further drawing. **Next**: the schematic for all nine boards (A-D + the five sensor boards; sensor + A / D = split B / C): method page first.

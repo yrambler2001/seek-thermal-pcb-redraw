@@ -159,8 +159,8 @@ Drafter d8s206h, reviewer r8s206h, no fixer (`reviews/step8_*.md`); the 3D model
 | 2 outline and holes | drafted (r12s206h), reviewed (rv12s206h, rr12b), fixed |
 | 3 parts | drafted (p3s206h), reviewed (rv3s206h), fixed (fx3b: R3 own END_L18.3, TH value); stop S1b 2026-12-02; fx3c: C11 100n, the user's screenshot |
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
-| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02 |
+| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; SENSORS.md "After S5") |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02; the user's S3c answers 1a / 2a applied 2026-12-03 (U4.2 on CAM_FRAME) |
 | 7 silk and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, green / white, ENIG; three sets x 4 finishes; bond lands 4 mil in the fab sets (the user's 3a); drafters v9sht / v9shz; DRC 0 / 0, gerbcheck equal; U4 = 74AHC1G32GW |
+| 9 fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, green / white, ENIG; three sets x 4 finishes; bond lands 4 mil in the fab sets (the user's 3a); drafters v9sht / v9shz; DRC 0 / 0, gerbcheck equal; U4 = 74AHC1G32GW; **redone 2026-12-04** after the user's inner tracks: 3 old JLCPCB track_paths (TK001 / TK009 / TK010) taken out (they put the agent's routes back); no new nudge; DRC 0 / 0 all three sets |
