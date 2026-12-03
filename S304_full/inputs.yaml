@@ -28,6 +28,11 @@ layers:
   # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
   # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
   XRayRaw: {file: "../work/S304_full/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
+  # renders 2-4 of the same raw frame (tools/sensor_inputs.py raw; the user, 2026-12-03: keep all four): black / white
+  # from the board's own pixels (XRayRaw crushes via holes / anti-pad halos to black), ONE global curve (no tiles)
+  XRayEq:       {file: "../work/S304_full/inputs/XRayEq.png", copper: "bright (raw X-ray, every layer at once; one global curve from the board's histogram, no grey step coarser than the pixel noise)", registration: canvas}
+  XRayEqDetail: {file: "../work/S304_full/inputs/XRayEqDetail.png", copper: "bright (XRayEq + the local detail: raw - a 6 px blur)", registration: canvas}
+  XRayDetail:   {file: "../work/S304_full/inputs/XRayDetail.png", copper: "brighter than its surroundings (the local detail alone: raw - a 6 px blur; mid grey = the surroundings, no absolute level)", registration: canvas}
   # the pipeline's UNMASKED stacks (registration.yaml `unmasked:`, tools/sensor_inputs.py unmasked): the board with the mat
   # (top) / the yellow tape (bottom) around it, mapped onto the aligned photo of the same layer (SIFT + quadratic grid
   # field, residual rms 0.03-0.18 px); the aligned photos end in the pipeline's convex cut, these show the true edge
@@ -53,3 +58,8 @@ kicad_layer_photo:
   B.Mask: B.Mask
   B.SilkS: B.Mask
   Edge.Cuts: B.Mask@Unmasked
+# more photo layers in KiCad (kicad_photos.py: User.12 on), each with a preset per copper layer in `with`
+kicad_extra_photos:
+  XRayEq:       {label: "X-ray 2 global", with: [In1.Cu, In2.Cu]}
+  XRayEqDetail: {label: "X-ray 3 global + detail", with: [In1.Cu, In2.Cu]}
+  XRayDetail:   {label: "X-ray 4 detail", with: [In1.Cu, In2.Cu]}

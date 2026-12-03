@@ -899,6 +899,34 @@ files, both fabs each, no reviewer agents), the 3D agent m9s, the fab.yaml write
 - **Known**: S304_full V067 has no net (the IPC-D-356 lists it so); the drafters' fab-set judgement calls are in their
   reports (S206_half's per-type 13a shrink, S304_full's right-side move, S206_half's eased pours).
 
+## After S5: X-ray renders and the user's inner tracks (2026-12-03)
+
+The user: "i want to adjust inner traces so i want to draw them to you somehow" and "vias area where there is no
+copper (but there is a trace) are very dark on raw renderers, how can we render raws so that no info is lost". Then
+"research and discuss", and the answers: all four renders, drawing "maybe a" (KiCad tracks).
+
+- **Why the via areas were dark** (measured on all five raw frames): XRayRaw's stretch takes its black point from
+  0.5 % of an Otsu "bright" mask, which leaves out the board's darkest real pixels (via holes, anti-pad halos,
+  copper-free areas): 2.5-3.6 % of each board's pixels (S304_full 12.4 %) were crushed to black, up to ~5,500 counts
+  (36-65 x the pixel noise) below the black point. Its white point is 65535, which only the frame's corners outside
+  the board reach (the board tops out at ~60,000-64,500), so 112-165 of the 255 grey levels were used. The data fits
+  8 bits: the board spans ~12,000 counts and the pixel noise is 91-155 counts.
+- **Renders** (`tools/sensor_inputs.py raw`, all kept; photo layers in inputs.yaml):
+  1 XRayRaw (as before, JPEG); 2 **XRayEq**: black / white from the pixels inside the board's outline, ONE global
+  curve from the board's histogram, noise-limited (every 25-count bin keeps >= one grey level per 0.9 x noise; no
+  step coarser than the noise: 24-108 counts per level), lossless PNG; 3 **XRayEqDetail**: 2 + the local detail
+  (raw - a 6 px blur); 4 **XRayDetail**: the local detail alone (traces as lines whatever the level around them; no
+  absolute level). In KiCad: render 1 on the In1 / In2 photo layers as before, 2-4 on User.12-14 (inputs.yaml
+  `kicad_extra_photos`), presets "Photo In1.Cu, X-ray 2 global" etc. The review pages still show render 1.
+- **Drawing (option A)**: `out/<board>_draw/` = a copy of the shared project for the user's drawing (draw.py never
+  writes there). The user routes In1 / In2 tracks in KiCad and saves; `tools/kicad_import.py <board>` compares the
+  copy's inner tracks with the decisions (chains between via / pad centres; unchanged, re-routed with the same ends =
+  same id, removed, new = TU001 ...) and `--write` puts them in `decisions/tracks/<layer>/user.yaml` (the user's
+  decisions: DRAFTING.md "Drafting tracks"). Vias, zones and outer layers are not taken from the copy (differences
+  reported). Tested: the untouched copies of all five give "no track changes"; a synthetic re-route + split + new
+  track on S304_half gave exactly the re-route and the new track, and the written files rebuilt with readback 0.
+  After an import: rebuild, innercheck, DRC; step 9 (the fab sets) is redone for that board.
+
 ## Status
 
 | Group | Steps | State |
@@ -934,4 +962,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); B's U3 variant. **Next**: the schematic for all nine boards (A-D + the five sensor boards; sensor + A / D = split B / C): method page first.
+**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); B's U3 variant. **After S5 (2026-12-03)**: X-ray renders 2-4 in KiCad and the drawing copies `out/<board>_draw/` ("After S5: X-ray renders and the user's inner tracks"): waiting for the user's inner tracks; then `kicad_import.py`, rebuild, innercheck, DRC, step 9 again for the changed boards. **Next**: the schematic for all nine boards (A-D + the five sensor boards; sensor + A / D = split B / C): method page first.

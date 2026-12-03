@@ -191,6 +191,8 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 - **Entry:** `- {id: <PREFIX>001, net: NET, w: W, path: [END, CORNER, ..., END], note: "..."}` in the file your
   brief names (`A/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
   continuous trace between two ends; a branch is its own entry ending on the trunk.
+- **`tracks/<layer>/user.yaml`** holds tracks the user drew in KiCad (`tools/kicad_import.py`): they are the user's
+  decisions. Keep them as they are; if one cannot stay (a DRC error, a net clash), report it, do not re-route it.
 - **Net:** the net of the pads / vias it joins (`items.py` shows them; `A/decisions/nets.yaml`). `draw.py` reports
   a track whose end names a pad or via of another net.
 - **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's

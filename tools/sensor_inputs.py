@@ -17,7 +17,8 @@ values photo, a numbers photo) and the X-rays (16-bit PNG, folder X). This tool 
            top view as bottom_flipped. Writes work/BOARD/inputs/unmasked_<name>.jpg; reports the residuals.
   raw      the X-ray's raw detector frame (X/<id>_origin.raw of registration.yaml's XRay) with one global linear
            stretch over the board (no CLAHE), warped as XRay: work/BOARD/inputs/XRayRaw.jpg (the inner layers' photo
-           in KiCad and on the review page: inputs.yaml kicad_layer_photo In1.Cu / In2.Cu).
+           in KiCad and on the review page: inputs.yaml kicad_layer_photo In1.Cu / In2.Cu); and renders 2-4 of the same
+           frame (raw_renders: XRayEq, XRayEqDetail, XRayDetail .png; KiCad: inputs.yaml kicad_extra_photos).
   all      convert, warp, unmasked and raw (the default).
 
 BOARD/registration.yaml (written by the step-1 drafter; units px):
@@ -157,6 +158,55 @@ def raw(board: str, src_dir: Path) -> None:
     cv2.imwrite(str(dst), img, [cv2.IMWRITE_JPEG_QUALITY, 95])
     print(f"raw XRay: {rawf.name} ({shape[1]} x {shape[0]}, counts {a.min():.0f}-{a.max():.0f}; board stretch "
           f"{lo:.0f}-{hi:.0f}, linear) -> {dst.relative_to(fa.ROOT)}")
+    raw_renders(board, a, on, H, full)
+
+
+def raw_renders(board: str, a: np.ndarray, on: np.ndarray, H: np.ndarray, full) -> None:
+    """Renders 2-4 of the raw X-ray (the user, 2026-12-03: all four kept; render 1 = XRayRaw above). XRayRaw's stretch
+    crushes the darkest board pixels (via holes, anti-pad halos, copper-free areas: 2.5-12 % of each board) to black and
+    sets white at 65535, which only the frame's corners outside the board reach. These take the black / white points
+    from the pixels inside the board's outline and ONE global curve (the same counts -> the same grey everywhere):
+      XRayEq        the board's histogram, noise-limited: every 25-count bin keeps at least one grey level per 0.9 x the
+                    pixel noise (no step coarser than the noise: nothing lost); the rest of the 255 levels follow the
+                    histogram, each bin capped at 3x the mean (levels go where the board's pixels are)
+      XRayEqDetail  XRayEq + the local detail (raw - a 6 px Gaussian blur, 1 grey level per 0.16 noise)
+      XRayDetail    the local detail alone (mid grey = the surroundings; +-6 noise = black / white): traces show as
+                    lines whatever the level around them; no absolute level
+    Written as lossless 8-bit PNG (XRayRaw is JPEG), warped like XRayRaw."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats(on.astype(np.uint8))
+    # the board = the largest bright part not touching the frame's top (the corners there are saturated, not board)
+    best = max((i for i in range(1, n) if st[i, cv2.CC_STAT_TOP] > 0), key=lambda i: st[i, cv2.CC_STAT_AREA])
+    cnts, _ = cv2.findContours((lab == best).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    inside = np.zeros(a.shape, np.uint8)
+    cv2.fillPoly(inside, [cv2.convexHull(max(cnts, key=cv2.contourArea))], 1)
+    inside = cv2.erode(inside, np.ones((9, 9), np.uint8)) > 0
+    v = a[inside]
+    d = (a[:, 1:] - a[:, :-1])[inside[:, 1:] & inside[:, :-1]]
+    noise = float(1.4826 * np.median(np.abs(d - np.median(d))) / np.sqrt(2))
+    edges = np.arange(float(v.min()), float(v.max()) + 25.0, 25.0)
+    h = np.histogram(v, edges)[0].astype(float)
+    m = h.mean()
+    for _ in range(20):  # cap each bin at 3x the mean, the excess spread over all bins (as CLAHE, but one tile)
+        h = np.minimum(h, 3 * m) + np.clip(h - 3 * m, 0, None).sum() / len(h)
+    t = 25.0 / (0.9 * noise * 255)
+    if len(h) * t >= 1:
+        fa.die(f"{board}: the board's counts span {len(h) * 25} counts, more than 255 levels of 0.9 x noise {noise:.0f}")
+    share = t + (1 - len(h) * t) * h / h.sum()
+    cdf = np.concatenate([[0.0], np.cumsum(share)])
+    cdf /= cdf[-1]
+    G = np.interp(a, edges, cdf)
+    det = a - cv2.GaussianBlur(a, (0, 0), 6)
+    step = 25.0 / (share * 255)
+    out = {"XRayEq": G, "XRayEqDetail": G + det / (40 * noise), "XRayDetail": 0.5 + det / (12 * noise)}
+    for name, img in out.items():
+        g8 = np.round(np.clip(img, 0, 1) * 255).astype(np.uint8)
+        w = cv2.warpPerspective(g8, H, full, flags=cv2.INTER_CUBIC, borderValue=0)
+        dst = fa.work_dir(board) / "inputs" / f"{name}.png"
+        cv2.imwrite(str(dst), w, [cv2.IMWRITE_PNG_COMPRESSION, 6])
+        print(f"   {name} -> {dst.relative_to(fa.ROOT)} ({dst.stat().st_size / 1e6:.1f} MB)")
+    print(f"   board inside its outline: counts {v.min():.0f}-{v.max():.0f}, pixel noise {noise:.0f}; XRayEq "
+          f"{step.min():.0f}-{step.max():.0f} counts per grey level (XRayRaw crushed {np.mean(v < np.percentile(a[on], 0.5)) * 100:.1f}"
+          f"% of these pixels to black)")
 
 
 ALIGNED = fa.ROOT.parent / "aligned_sensors"

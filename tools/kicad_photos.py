@@ -3,7 +3,9 @@
 Viewing aid only (not a decision, not part of the design): each photo layer is rendered in board coordinates (top
 view, with its registration field from frame.yaml, exactly as view.py / measure.py see it) and placed as a locked
 KiCad reference image on its own user layer ("Photo F.Cu" on User.1, ...). The project file gets layer presets that
-show one copper / mask / notes layer with its photo. The images live only in the generated board (out/, git-ignored);
+show one copper / mask / notes layer with its photo. inputs.yaml `kicad_extra_photos` (photo layer: {label, with:
+[copper layers]}) adds more photos on User.12 on (lossless PNG), each with a preset "Photo <layer>, <label>" per copper
+layer in `with` (the sensor boards: the X-ray renders 2-4). The images live only in the generated board (out/, git-ignored);
 Gerbers plot only the layers they name, so the photos never reach the fab.
 
   --res R   pixels per board unit (default 3 px/mil; the photos have ~8)
@@ -25,7 +27,8 @@ import fa
 # drawn at the design positions, compared on this photo)
 PHOTOS = [("F.Cu", 1), ("In1.Cu", 2), ("In2.Cu", 3), ("In3.Cu", 4), ("In4.Cu", 5), ("B.Cu", 6),
           ("F.Mask", 7), ("B.Mask", 8), ("F.Notes", 9), ("B.Notes", 10), ("F.Silk", 11)]
-USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 12)}  # User.1 = 39, User.2 = 41, ... (KiCad 9+ layer ids)
+USER_ID = {n: 39 + 2 * (n - 1) for n in range(1, 46)}  # User.1 = 39, User.2 = 41, ... User.45 (KiCad 9+ layer ids)
+EXTRA_FROM = 12  # inputs.yaml kicad_extra_photos go on User.12, User.13, ... (the sensor boards' X-ray renders 2-4)
 LID = {"F.Cu": 0, "B.Cu": 2, "In1.Cu": 4, "In2.Cu": 6, "In3.Cu": 8, "In4.Cu": 10, "F.Mask": 1, "B.Mask": 3,
        "F.SilkS": 5, "B.SilkS": 7, "Edge.Cuts": 25, "B.CrtYd": 29, "F.CrtYd": 31, "B.Fab": 33, "F.Fab": 35}
 RENDER = ["vias", "footprint_text", "footprint_anchors", "ratsnest", "footprints_front", "footprints_back",
@@ -104,7 +107,7 @@ def set_user_layers(text: str, names: dict) -> str:
     return text[:m.start(1)] + "\n".join(new) + text[m.end(1):]
 
 
-def presets(have):
+def presets(have, extra=()):
     def p(name, layers, active):
         return {"name": name, "activeLayer": LID.get(active, active), "flipBoard": False,
                 "layers": [LID[l] if isinstance(l, str) else l for l in layers], "renderLayers": RENDER}
@@ -121,6 +124,9 @@ def presets(have):
             continue
         lays = side.get(layer, [layer])
         out.append(p(f"Photo {layer}", lays + [USER_ID[n], "Edge.Cuts"], lays[0]))
+    for n, label, with_ in extra:  # kicad_extra_photos: one preset per copper layer it is meant for
+        for L in with_:
+            out.append(p(f"Photo {L}, {label}", [L, USER_ID[n], "Edge.Cuts"], L))
     out.append(p("Board, no photos", ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu", "F.Mask", "B.Mask",
                                       "F.SilkS", "B.SilkS", "Edge.Cuts", "F.CrtYd", "B.CrtYd", "F.Fab", "B.Fab"], "F.Cu"))
     return out
@@ -180,6 +186,25 @@ def main():
         names[n] = f"Photo {layer}" if src_layer == layer or layer == "F.Silk" else f"Photo {layer} ({src_layer})"
         blocks.append(image_block(jp.read_bytes(), f"User.{n}", centre, scale, uid))
         have.append(layer)
+    # inputs.yaml kicad_extra_photos (photo layer -> {label, with: [copper layers]}): more photos on User.12 on, as
+    # lossless PNG (the sensor boards' X-ray renders 2-4: the user, 2026-12-03, "have all four variants")
+    extra = []
+    for k, (pl, e) in enumerate((b.inputs.get("kicad_extra_photos") or {}).items()):
+        n = EXTRA_FROM + k
+        if pl not in b.layer_names():
+            fa.die(f"kicad_extra_photos: {pl!r} is not a photo layer of inputs.yaml")
+        if n > 45:
+            fa.die("kicad_extra_photos: more photos than KiCad's user layers (User.45)")
+        pp = cache / f"extra_{pl}_r{a.res:g}.png"
+        src = [b.photo_path(pl), Path(fa.__file__)] + deps
+        if not pp.exists() or pp.stat().st_mtime < max(p.stat().st_mtime for p in src):
+            ok, buf = cv2.imencode(".png", render(b, pl, box, a.res), [cv2.IMWRITE_PNG_COMPRESSION, 6])
+            pp.write_bytes(buf.tobytes())
+        uid = str(uuid.uuid5(NS, f"{a.board}/extra/{pl}"))
+        uids.append(uid)
+        names[n] = f"{e.get('label', pl)} ({pl})"
+        blocks.append(image_block(pp.read_bytes(), f"User.{n}", centre, scale, uid))
+        extra.append((n, e.get("label", pl), [L for L in e.get("with", []) if L in LID]))
     text = drop_blocks(text, uids)
     text = set_user_layers(text, names)
     t = text.rstrip()
@@ -192,12 +217,13 @@ def main():
     if pro.exists():
         proj = json.loads(pro.read_text(encoding="utf-8"))
         proj.setdefault("meta", {})["version"] = 3  # KiCad 9+ layer ids and named render layers in the presets
-        proj.setdefault("board", {})["layer_presets"] = presets(have)
+        proj.setdefault("board", {})["layer_presets"] = presets(have, extra)
         pro.write_text(json.dumps(proj, indent=2), encoding="utf-8")
     size = sum(len(x) for x in blocks) / 1e6
-    print(f"photos: {len(have)} layer photos placed on User.1-{len(have)} ({a.res:g} px/{b.units}, "
-          f"box {box[0]:g}..{box[2]:g} x {box[1]:g}..{box[3]:g} {b.units}, {size:.1f} MB in the board); "
-          f"{len(presets(have))} layer presets")
+    print(f"photos: {len(have)} layer photos placed on User.1-11"
+          f"{f' + {len(extra)} extra on User.{EXTRA_FROM}-{EXTRA_FROM + len(extra) - 1}' if extra else ''} "
+          f"({a.res:g} px/{b.units}, box {box[0]:g}..{box[2]:g} x {box[1]:g}..{box[3]:g} {b.units}, {size:.1f} MB in "
+          f"the board); {len(presets(have, extra))} layer presets")
 
 
 if __name__ == "__main__":
