@@ -141,4 +141,4 @@ Drafter d8s304f, reviewer r8s304f, no fixer (`reviews/step8_*.md`); the 3D model
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8. DRC to zero, the user's review | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9. Gerbers and drill files | - |
+| 9. Gerbers and drill files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9pt / v9pzf / v9pm (5a merges R5.2 / TP1.1); DRC 0 / 0, gerbcheck equal; die model -2.41 mil onto the photo's die |

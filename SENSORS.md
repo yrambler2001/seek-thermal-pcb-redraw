@@ -862,6 +862,43 @@ place current model(sensor) as on real photos":
    placed where the photo's die is (S304_full_27: ~8 mil right of the stitch-centred placement); the same rule for the
    other boards' die models where a photo shows the die or its outline.
 
+## G5 results: fab outputs on all five boards (2026-12-03, stop S5)
+
+The user's method 1a (as B / C): three sets per board, **faithful** (the design as decided, spec sheet), **JLCPCB** and
+**PCBWay** at 4 / 4 mil (`decisions/variants/<fab>.yaml` + part files `<fab>.<part>.yaml`), each in four finishes
+(ENIG / leaded HASL / lead-free HASL / OSP): 12 zips per board (Gerber X2 + job file, Excellon PTH / NPTH + drill map,
+IPC-D-356, fab notes, drawing PDF), assembly files (position + BOM; JLCPCB's CPL / BOM in its set) and a STEP per set
+in `out/<board>/fab/<set>/`. Stack-up 1.0 mm (the user's 2b) on all five. Eleven variant drafters (Opus, own part
+files, both fabs each, no reviewer agents), the 3D agent m9s, the fab.yaml writer f9s; reports
+`<board>/reviews/step9_variants_*.md`, `sensors_common/reviews/step9_3d_models_m9s.md`, `step9_fab_yaml_f9s.md`.
+
+| Board | Drafters | The fab sets' main changes | Builds (shared) | Fab files |
+|---|---|---|---|---|
+| S206_full | v9sft (tracks / mask), v9sfz (pours) | 3 fan nudges 0.05-0.23; JLCPCB TK007 (In2) 7.90 from two via holes with a 0.8-mil jog; V023 - P3.14 joint 4.0; R2.5's opening (JLCPCB 13a); 7 of 8 cut-off pour pieces back (lost 4,018 -> 767 mil^2), 9 same-net loop necks 3.7 by documented rules; V002's F.Cu spoke lost at the 4-mil minimum (V002 joined on B / In1) | faithful / JLCPCB / PCBWay: readback 0, DRC 0 / 0 (4 excluded) | 13 placements, 7 BOM lines; gerbcheck equal (65 drills) |
+| S206_half | v9sht, v9shz | U5's 18 bond lands 3.46 -> 4.0 (the user's 3a); 4 fan nudges; JLCPCB In2 TK001 / TK009 / TK010 7.91; H1 pad d 78.9 (opening kept 68.9); 48 JLCPCB openings (one value per land type); pours: lost 4,288 -> 415 mil^2 (1,599 mil^2 new B.Cu where neighbours were eased) | readback 0, DRC 0 / 0 (EX01) | 22 placements, 11 BOM lines (U4 74AHC1G32GW, X1 to be supplied); gerbcheck equal (53 drills) |
+| S304_full | v9pt (tracks, both 304), v9pzf, v9pm (mask, both 304) | 13 gaps nudged to 4.03; JLCPCB In2 TK001 / TK007 / TK008 off H1 / V021 / V030; PCBWay H2 land 81.87 (ring 8.03, opening kept); pours: lost 4,743 -> 546 mil^2, the three pours' right side 1.75 out (the pieces beside V011 back); P3 webs 3.30 -> 4.06 / 4.56, 21 JLCPCB openings; **5a** R5.2 / TP1.1 merged (GMBV1 / GMBV2) | readback 0, DRC 0 / 0 (EXF01) | 16 placements, 8 BOM lines; gerbcheck equal (72 drills) |
+| S304_half | v9pt, v9pzh, v9pm | 5 gap nudges; JLCPCB TK004 11.84 from TH2, TK014 7.90 from V043; H1 ring d 70.97 / 75.16 (opening kept 67.8); pours: lost 3,882 -> 442 mil^2 (the In1 piece kept by the raw X-ray's bridge); 12 JLCPCB openings; **5a** potting circle / L1.3-L1.4 and C4.1 / R2.6 merged (GMBV1-GMBV4) | JLCPCB / PCBWay: readback 0, DRC 0 / 0; faithful: see below | see below |
+| S304_full_27 | v9zw (west tracks / flats), v9ze (east), v9zz (pours / mask) | U3's 23 bond lands 5.63 -> 5.43 (gaps 4.02; `clear_U3_lands` dropped); 25 + east nudges, the F.Cu fan with 22.5-degree chamfers where 45 cannot keep 4; JLCPCB via-hole distances 7.89+ (TF004 1.75); **PCBWay 4a**: 30 via layers grown to a 4-mil ring (pads 14.0-14.05), neighbours nudged, P3.12 cut back, chamfers on P3.7 / 9 / 16 / 19 (P3's MP tabs cannot be trimmed: the `pads` field takes the first pad of a number; tracks nudged instead); ring-flat rules raised to 4 one by one; In1 band (6,465 mil^2) kept; P3 webs 4.55 (PCBWay, blue), 39 JLCPCB openings | readback 0, DRC 0 / 0 (3 islands) | 12 placements, 7 BOM lines; gerbcheck equal (67 drills) |
+
+- **gerbcheck** (gerbonara): on every finished set every copper layer, both masks / silks and the outline equal their
+  design (0.0 mil^2 after edge slivers < 0.75), every drill hit matches (largest offset 0.027 mil), no paste on the
+  bond / test / bare lands. Review pages `out/review_<board>/`, `out/review_<board>-jlcpcb/`,
+  `out/review_<board>-pcbway/` (comments kept per page).
+- **3D (m9s; the user's 7b / 8a)**: P3 = `Hirose_DF40C-24DP-0.4V_coloured.step` (colours only, local, not in git) on
+  all five; the die models placed on the photos' dies: S304_full_27 +6.0 / +0.7 mil and 1.17 deg (its model's wires
+  then end on the neighbouring land: the user's choice; a model variant with the pads shifted would fix it), S304_full
+  -2.41 mil; S206_full / S304_half within 0.35 mil and S206_half 1.6-1.8 (under the 2-mil rule): kept.
+- **Tool changes**: unplated holes with outer lands as hole pad + SMD lands (f3dff0d); `variants.py` adds a NEW board
+  graphic for a `graphics` entry with a new id + layer / kind (the 5a merges), and a variant pad's moved `at`
+  refreshes the pad positions; `gerbcheck.py` uses the board's own copper layers; `gerber.drills` reads routed slots
+  (S206_full's oval TH hole).
+- **Found, for the user's review (faithful design, not changed)**: a neighbour's relief keep-out pinches a pour spoke
+  the photo shows wider: S206_full V002's F.Cu spoke 1.6 (photo ~7), S304_full C6.2's S spoke 3.2 (photo ~6; C1.2's N
+  similar). `board.yaml relief_spokes_cross` (B's option) was tested on the S206 pair and not adopted (it adds more
+  copper off the photo than it restores).
+- **Known**: S304_full V067 has no net (the IPC-D-356 lists it so); the drafters' fab-set judgement calls are in their
+  reports (S206_half's per-type 13a shrink, S304_full's right-side move, S206_half's eased pours).
+
 ## Status
 
 | Group | Steps | State |

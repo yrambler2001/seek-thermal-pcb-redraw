@@ -133,4 +133,4 @@ Drafter d8s304h, reviewer r8s304h, fixer f8s304h (D1), re-review rr8 (`reviews/s
 | 6. Zones | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7. Silkscreen and mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8. DRC, the user's review | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9. Fab files | - |
+| 9. Fab files | **in progress** (2026-12-03): JLCPCB / PCBWay sets built (drafters v9pt / v9pzh / v9pm; 5a merges; DRC 0 / 0); the faithful shared build, fab.py and gerbcheck wait for KiCad to be closed |

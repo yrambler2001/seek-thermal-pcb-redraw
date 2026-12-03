@@ -167,4 +167,4 @@ Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step
 | 6 pours (G3) | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask (G4) | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D (G4) | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files (G5) | - |
+| 9 fab files (G5) | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm 4-layer, green / white, ENIG; faithful + JLCPCB + PCBWay x 4 finishes (`out/S206_full/fab/`), drafters v9sft / v9sfz (`reviews/step9_variants_*.md`); DRC 0 / 0 all sets, gerbcheck equal; review pages `out/review_S206_full*` |
