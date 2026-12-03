@@ -8,7 +8,9 @@ The mask photo (registration applied, as view.py / measure.py) is split into WHI
   laminate in an opening  h 77-94, S 61-87         mask over copper       h 54-74, S 96-152
   mask over laminate      h ~84, S 167-200         thin / worn mask (B)   h 16-19, S 65-86
 WHITE = S <= --smax (55), or S <= --slam (130) with h >= --hlam (75) (bare laminate inside an opening).
-A board's own values (another mask colour) come from frame.yaml `maskcheck:` (per mask photo).
+A board's own values (another mask colour) come from frame.yaml `maskcheck:` (per mask photo); an optional dark
+laminate class there, `dark: {hmax, smax, vmax}` (or --dark HMAX SMAX VMAX), also counts as WHITE: h <= hmax and
+S <= smax and V <= vmax (the sensor boards: S206_half's olive bare laminate in its die window, h ~37, S ~105, V ~115).
 Drawn (the board read back by draw.py, or --work NAME):
   OPEN = the side's mask openings: lands grown by their mask expansion, untented vias (ring + expansion),
          mask graphics (filled shapes, lines with their width)
@@ -51,6 +53,9 @@ def main():
     ap.add_argument("--smax", type=float, default=None, help="photo white: HSV saturation at most this (default 55, or frame.yaml maskcheck)")
     ap.add_argument("--slam", type=float, default=None, help="laminate in an opening: S at most this (default 130) ...")
     ap.add_argument("--hlam", type=float, default=None, help="... with hue at least this (default 75; OpenCV 0-180)")
+    ap.add_argument("--dark", nargs=3, type=float, metavar=("HMAX", "SMAX", "VMAX"), default=None,
+                    help="dark bare laminate in an opening: h <= HMAX and S <= SMAX and V <= VMAX (default off, or "
+                         "frame.yaml maskcheck dark)")
     ap.add_argument("--tol", type=float, default=1.5, help="ignore differences thinner than this (mil, default 1.5)")
     ap.add_argument("--min-area", type=float, default=4.0, help="list blobs of at least this area (mil^2)")
     ap.add_argument("--top", type=int, default=40, help="list at most this many blobs per kind")
@@ -73,6 +78,8 @@ def main():
     for k, dv in (("smax", 55.0), ("slam", 130.0), ("hlam", 75.0)):
         if getattr(a, k) is None:
             setattr(a, k, float(cls.get(k, dv)))
+    if a.dark is None and cls.get("dark"):
+        a.dark = [float(cls["dark"][k]) for k in ("hmax", "smax", "vmax")]
     rbdir = fa.work_dir(a.board) / "variants" / a.variant if a.variant else fa.work_dir(a.board, a.work)
     rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
 
@@ -221,6 +228,8 @@ def main():
             img[c][i0:i0 + 256] = fa.sample(im, p[:, 0], p[:, 1]).reshape(xx.shape)
     valid = (inside > 0) & (ignore == 0) & np.isfinite(img["v"])
     white = (img["s"] <= a.smax) | ((img["s"] <= a.slam) & (img["h"] >= a.hlam))
+    if a.dark:
+        white |= (img["h"] <= a.dark[0]) & (img["s"] <= a.dark[1]) & (img["v"] <= a.dark[2])
 
     kt = max(1, int(round(a.tol / r)))
     ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kt, kt))
@@ -233,7 +242,8 @@ def main():
     s_ex = clean((silk > 0) & (opened == 0) & ~white)
 
     print(f"{a.board} side {S}: box x {x0:.1f}..{x1:.1f} y {y0:.1f}..{y1:.1f}, grid {r} {b.units}; drawn {n_open} "
-          f"opening shapes on {ML}, {n_silk} silk items on {SL}; photo white = S <= {a.smax:g} or (S <= {a.slam:g} and h >= {a.hlam:g}) "
+          f"opening shapes on {ML}, {n_silk} silk items on {SL}; photo white = S <= {a.smax:g} or (S <= {a.slam:g} and h >= {a.hlam:g})"
+          f"{f' or (h <= {a.dark[0]:g} and S <= {a.dark[1]:g} and V <= {a.dark[2]:g})' if a.dark else ''} "
           f"({100 * (white & valid).sum() / max(1, valid.sum()):.1f} % of the board); differences thinner than "
           f"{kt * r:.2f} ignored, blobs >= {a.min_area} {b.units}^2 listed; drawn openings moved by "
           f"({msh[0]:+.2f}, {msh[1]:+.2f}), silk by ({ssh[0]:+.2f}, {ssh[1]:+.2f}) (fab registration)")

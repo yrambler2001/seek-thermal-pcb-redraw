@@ -109,6 +109,17 @@ def shape(owner, g, layer):
         for q in g["pts"]:
             vv.append(V(q))
         s.SetPolyPoints(vv)
+        if g.get("holes"):  # islands inside (graphics holes:): outline minus holes, fractured into one outline
+            ps = p.SHAPE_POLY_SET()
+            ps.NewOutline()
+            for q in g["pts"]:
+                ps.Append(V(q).x, V(q).y, 0)
+            for h in g["holes"]:
+                hi = ps.NewHole(0)
+                for q in h:
+                    ps.Append(V(q).x, V(q).y, 0, hi)
+            ps.Fracture()
+            s.SetPolyShape(ps)
     else:
         errors.append(f"unknown graphic kind {k}")
     s.SetLayer(layer_id(layer))

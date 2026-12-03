@@ -598,6 +598,48 @@ Survey agents g4m206 (S206_full + S206_half), g4m304 (S304_full + S304_half), g4
   die-side, on the lands) the 304 pair; the 0.233 mm model fits S206_half; S206_full waits for B's variant. **P3
   (DF40C-24DP plug) has no model** here (A / D carry the receptacle).
 
+### G4 method: the user's answers (2026-12-03, `out/review_sensors/g4_choices.html`)
+
+"1: a, 2: a, 3: a, 4: a, 5: b, 6: a -- plated hole 58.9 should be connected to front and back planes at least, 7: b --
+you download":
+
+1. **a, lean as G3** -- S4a (step 7): one drafter per board for both faces' mask and silk (S206_half two: mask / silk),
+   one reviewer per board, fixers ~5 findings each, a review page per board, then the stop. S4b (step 8): the rules and
+   exclusions by the orchestrator, one small drafter per board, one 3D-model drafter for all five, one reviewer per
+   board, fixers; DRC 0 / 0 and the user's review in KiCad. No mask registration step; the fab mask shifts are measured,
+   not drawn.
+2. **a, vias tented on both faces**; the vias inside a sensor-side window open with it.
+3. **a, designators as printed** on S206_half / S304_full / S304_half / S304_full_27 (the unprinted ones hidden);
+   **S206_full's added as on B** (one class, next to each part, on mask, clear of the openings).
+4. **a, S206_half's potting circle: land openings only** (each land its own opening, the rest masked).
+5. **b, S304_full_27's ring flats exactly as D**: each via layer at its own photo gap (D's `dia_layers` + a pad zone whose
+   clearance makes the flat), not one clearance per face. Drawn in S4b.
+6. **a, the step-8 bundle**: clearance 0.1 mm on all five + a die-only rule 3.8 on S304_full_27; edge and hole-to-hole
+   at each board's drawn minimum; hole clearance 7.5 with the supposed In2 tracks moved; an H1-only ring rule on the half
+   boards; exclusions for the dangling vias and S304_full_27's no-net islands; S206_half's lands 13 / 15 drawn at their
+   photo length in its die land type (the stubs go). **The user's note: "plated hole 58.9 should be connected to front
+   and back planes at least"** = S206_half's H1 (`MH_PTH_59_64`, GND): it joined F.Cu and In1 already; its B.Cu join
+   (JB40, a closed clearance ring: the copper under the scorch blob cannot be read) becomes **solid**, as on F.Cu.
+   The sister S304_half's H1 (59.1) joins GND on both faces already (B.Cu JB11 solid, F.Cu F1; its README's step-2
+   "no net" was stale: corrected).
+7. **b, the orchestrator downloads Hirose's DF40C-24DP-0.4V(51) STEP** (the user's OK in this answer; kept local, not in
+   git) and P3 gets it on all five; the rest as B / C.
+
+**Applied before S4a (orchestrator, 2026-12-03):**
+- S206_half `joins/bcu.yaml` JB40 (H1) `join: solid` (6a's note); build `--work g4`: DRC the same 3 (H1's ring, the
+  two stubs), H1 in solid B.Cu copper.
+- Each board's `frame.yaml`: `fab_shift` (mask as the surveys, silk 0 = as printed) and `maskcheck` classes (206 pair
+  smax 60 / hlam 90, S206_half F also the dark class for its olive window: h <= 45, S <= 130, V <= 150, sampled on the
+  photo; 304 pair smax 120; S304_full_27 smax 95, laminate rule off). Each `board.yaml`: `via_tent: both`,
+  `mask_min_web: 0`.
+- Tools: graphics `poly` with `holes:` (a window with masked islands; KiCad stores it fractured; selftest M3, readback
+  0); `maskcheck.py` optional dark-laminate class (`dark: {hmax, smax, vmax}` / `--dark`, off by default).
+- P3's model: Hirose's own STEP (CL0684-4011-1-51, zip 189351 bytes, the "Read me" terms as A's DF40C(2.0)-24DS:
+  personal, non-commercial, no redistribution or modification without Hirose's permission) in
+  `sensors_common/models/Hirose_DF40C-24DP-0.4V.step` (not in git; `sensors_common/models/INDEX.md`). Placed in S4b.
+- Baselines `--work g4` on all five: readback 0; DRC as at S3c (S206_full 4 dangling vias, S206_half 3, S304_full 1,
+  S304_half 7, S304_full_27 74).
+
 ## Status
 
 | Group | Steps | State |
@@ -605,7 +647,7 @@ Survey agents g4m206 (S206_full + S206_half), g4m304 (S304_full + S304_half), g4
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_half under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
 | G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
-| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method page `out/review_sensors/g4_choices.html` waits for the user** |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a (step 7) drafters next** |
 | G5 | 9: Gerbers, drill, assembly files | - |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
@@ -633,4 +675,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): G4 method page** (`out/review_sensors/g4_choices.html`, seven questions: how G4 runs, vias tented, designators, S206_half's potting circle, S304_full_27's ring flats, the step-8 rules and exceptions, 3D models / P3) waits for the user; built from the three surveys ("G4 method surveys"). Before: stop S3c reached 2026-12-02, the user's S3c answers 1a / 2a applied 2026-12-03 (cb94a2f). **Next**: apply the G4 answers (fab shifts, mask-check classes, via_tent; the tool change for mask openings with holes), then S4a (step 7) as the answers say.
+**Resume here (2026-12-03): S4a (step 7, mask and silk)** -- the user's G4 answers are applied ("G4 method: the user's answers" and "Applied before S4a"); next the S4a drafters (one per board, S206_half two: mask / silk), one reviewer per board, fixers ~5 findings each, a review page per board, stop S4a. Then S4b (step 8: the rules bundle 6a, S304_full_27's ring flats exactly as D (5b), S206_half lands 13 / 15, 3D models with Hirose's P3), then G5.

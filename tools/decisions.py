@@ -39,8 +39,11 @@ FIELDS = {
     "rule": ({"id", "constraint"}, {"min", "max", "opt", "layer", "condition", "severity", "note"}),
     # a DRC finding accepted as the original has it (step 8): KiCad's exclusion of that one item's marker
     "exclusion": ({"id", "check", "item"}, {"zone", "note"}),
+    # holes (kind poly only; the sensor boards' step 7): islands inside the polygon, each a point list as a zone hole
+    # (points, pad / via names, {arc: ...}); e.g. a mask window with masked islands in it (KiCad stores the shape
+    # fractured: one outline joined to its holes by zero-width bridges, as its own Gerber regions)
     "graphic": ({"id", "layer", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "fill", "text", "at", "size", "thick",
-                                          "rot", "mirror", "justify", "note"}),
+                                          "rot", "mirror", "justify", "note", "holes"}),
     # where a part's designator (its KiCad reference text) is printed (step 7); hide: true = not printed
     "label": ({"ref"}, {"at", "rot", "size", "thick", "hide", "justify", "layer", "mirror", "note"}),
 }
@@ -133,6 +136,7 @@ class Design:
         self.via_index = {v["id"]: v for v in self.vias}
         self._resolve_tracks()
         self._check_zones()
+        self._check_graphic_holes()
         self._check_joins()
         self._check_rules()
         self._check_labels()
@@ -419,6 +423,19 @@ class Design:
                 self.problems.append(f"{where}: connect must be solid, thermal or none")
             if z.get("smoothing") not in (None, "chamfer", "fillet"):
                 self.problems.append(f"{where}: smoothing must be chamfer or fillet")
+
+    def _check_graphic_holes(self):
+        for g in self.graphics:
+            if g.get("holes") is None:
+                continue
+            where = g["_where"]
+            if g.get("kind") != "poly" or g.get("fill") is False:
+                self.problems.append(f"{where}: holes only go with a filled poly")
+                continue
+            g["_holes"] = [self.poly_pts(h, where) for h in (g.get("holes") or [])]
+            for h in g["_holes"]:
+                if len(h) < 3:
+                    self.problems.append(f"{where}: a hole needs at least 3 points")
 
     COMPASS = {"E": 0, "SE": 45, "S": 90, "SW": 135, "W": 180, "NW": 225, "N": 270, "NE": 315}
 

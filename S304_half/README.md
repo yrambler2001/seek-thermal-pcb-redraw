@@ -39,7 +39,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   (median of 9 clean fits 76.4-80.9). Not drawn (damage / depaneling): a 1-4 mm stretch in the middle of each side leaves
   the line by 2.5-8 mil (tab remnants out on the left / top, over-filed dips on the right / bottom); the TL corner on the
   sensor side (burnt round H1) and the BR corner on 4_Bottom (chipped next to H2).
-- **Holes**: H1 (TL) plated, hole 59.1, pad 64.0 (the clean B.Cu ring; F side torn), at its hole centre, no net (the d ~106
+- **Holes**: H1 (TL) plated, hole 59.1, pad 64.0 (the clean B.Cu ring; F side torn), at its hole centre, GND (step 4: joined on both faces; "no net" here until then) (the d ~106
   gold ring on the parts photo = the post's eyelet flange, not design); H2 (BR) NPTH ~67 (66.9; rough wall), at its hole
   centre, no net; TH2 / TH1 the shutter coil's terminal pins, plated 42.6 / pad 60.9, **the user's numbers 14 / 15**. The
   shutter's two posts sit in H1 / H2 (heat-staked heads on the parts photo).

@@ -94,7 +94,8 @@ def main():
             pts = [D.pt(q, where) for q in g["pts"]]
             return [dict(out, a=conv(pts[0]), b=conv(pts[1]), fill=bool(g.get("fill")))]
         if k == "poly":
-            return [dict(out, pts=[conv(D.pt(q, where)) for q in g["pts"]], fill=bool(g.get("fill", True)))]
+            return [dict(out, pts=[conv(D.pt(q, where)) for q in g["pts"]], fill=bool(g.get("fill", True)),
+                         holes=[[conv(q) for q in h] for h in g.get("_holes") or []])]
         if k == "text":
             sz = g.get("size", [40, 40])
             return [dict(out, text=str(g["text"]), at=conv(D.pt(g["at"], where)), size=[mm(sz[0]), mm(sz[1])],

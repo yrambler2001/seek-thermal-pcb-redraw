@@ -47,3 +47,13 @@ layers:
   # = canvas + that constant; borrowed by B.Cu, B.Mask, B.Mask@Parts, B.Numbers (the *@Unmasked edge layers and the X-ray
   # stay on canvas: the board edge and the drills are one physical object for both faces).
   canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [0.68, 3.6113, 0, 0, 0, 0], dy: [0.63, 0, 0, 0, 0, 0], note: "B ring / pad centre minus F ring / pad centre, measured in the canvas frame: TH2 (+0.94, +0.62), TH1 (+0.56, +0.28) (ringfit.py, rms 0.27-0.31), 6 free via rings (faceoff.py, both faces rms <= 0.45): (+0.97, +1.28), (-0.20, +0.51), (+0.90, +1.47), (+0.50, +0.58), (+0.59, +0.63), (+0.76, +0.88) -> median of the 8 (+0.68, +0.63), sd 0.37 / 0.37 (the F via rings read through the tented mask, d 11-14.6 vs B 15.5-15.9: noisier); a linear term is not clearly needed (8 points, the linear fit leaves sd 0.36). The drilled holes agree between the faces within 0.2 (TH2 (+0.16, -0.22), TH1 (-0.01, -0.07), vias median (-0.19, +0.03)): the offset is the fab's layer registration. Reviewer rv12s304h: (+0.5..0.8, +0.25..0.8) at TH2 / TH1."}
+# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
+# surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
+# printed element is centred on a part, so it is taken as printed (shift 0).
+fab_shift:
+  F.Mask: {mask: [-0.24, 0.42], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): TH2 (-0.31, +0.36), TH1 (-0.16, +0.47) (two openings); silk taken as printed"}
+  B.Mask: {mask: [0.40, 1.10], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): L1-L3 dy +0.94 / +1.19 / +1.00 (n 15 pairs), R2 (+0.46, +1.26), 0402 (+0.28, +1.48), U4 (+0.41, +1.59), P3 dy +0.98 (n 17), U3 (+0.73, +0.56); the opposite sense to the sister S304_full; silk taken as printed"}
+# maskcheck.py's colour classes (g4m304 sec. 7): as S304_full, WHITE = S <= 120 on both photos.
+maskcheck:
+  F.Mask: {smax: 120}
+  B.Mask: {smax: 120}

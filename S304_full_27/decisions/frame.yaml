@@ -41,3 +41,15 @@ layers:
   # The faces' artwork offset (review rv12s27; SENSORS.md "G1 wave 1: the orchestrator's rules"): the component-side rings /
   # lands sit (-1.18, +0.75) mil from the sensor-side ones while the drills agree; the design = the F artwork frame.
   canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [-1.18, -3.8969, 0, 0, 0, 0], dy: [0.75, 0, 0, 0, 0, 0], note: "= canvas + the constant B - F artwork offset, borrowed by the component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers); the edge layers *@Unmasked and the X-rays stay on canvas. Offset = the mean of B ring / land centre minus F ring / land centre at the 5 holes on 3 component-side photos (agent r12s27, work/S304_full_27/r12s27/frame3.py, canvas field applied): H1 B.Cu (-0.82, +1.42) / B.Mask (-0.84, +1.06) / @Dirty (-0.83, +1.07), H2 (-2.02, +0.17) / (-1.79, +0.50) / (-1.66, +0.36), H3 (-0.80, +0.97) / (-1.14, +0.94) / (-1.19, +0.57), H4 (-1.07, +0.18) / (-1.41, +1.20) / (-1.75, +0.92), H5 (-0.37, +0.93) / (-1.07, +0.56) / (-0.96, +0.46) -> (-1.181, +0.754), sd (0.44, 0.37), n 15; no trend with x or y (top vs bottom holes alike: a constant). The review read (-1.1, +0.9). Cross-check on 12 vias with clean pad fits on both faces (B.Cu copper pad vs F.Cu pad edge under the mask; viaoff.py): (-0.85, +1.67) sd 0.5, biased in +y by the B pads' teardrops / traces (most leave downwards): not used."}
+# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
+# surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
+# printed element is centred on a part, so it is taken as printed (shift 0).
+fab_shift:
+  F.Mask: {mask: [0.00, 0.00], silk: [0.00, 0.00], note: "g4m27 (sensors_common/reviews/g4_method_survey_g4m27.md sec. 1): not measurable (no individual land openings; one window and five round openings): 0; silk taken as printed"}
+  B.Mask: {mask: [0.50, 0.65], silk: [0.00, 0.00], note: "g4m27 (sensors_common/reviews/g4_method_survey_g4m27.md sec. 1): opening centre - drawn land centre, both sides of each land (maskland.py), median, n 67 (mean (+0.41, +0.71), sd 0.62; P3 (+0.30, +0.52), arrays (+0.70, +0.75), 0402 (+0.52, +0.77)); silk taken as printed"}
+# maskcheck.py's colour classes for the blue mask (g4m27 sec. 1): mask S 135-185 (h 97-107), silk S 40-90, finish
+# S < 20, the bare laminate band inside an opening S 45-65, F's window laminate S 50-90 -> WHITE = S <= 95 on both
+# photos; the laminate rule off (mask's h 97-107 would pass it).
+maskcheck:
+  F.Mask: {smax: 95, slam: 0, hlam: 180}
+  B.Mask: {smax: 95, slam: 0, hlam: 180}

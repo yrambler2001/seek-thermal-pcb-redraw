@@ -550,7 +550,10 @@ on board A.
   - `A/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
     `B.SilkS`, `kind: text`, `justify: left` where the line starts at a measured left edge.
   - `A/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
-    F.Mask / B.Mask, `fill: true`), e.g. an opening running from a land over a neck onto a via.
+    F.Mask / B.Mask, `fill: true`), e.g. an opening running from a land over a neck onto a via. A window with
+    masked islands inside it (the sensor boards): one `poly` with `holes: [[...], ...]` (each hole a point list as a
+    zone hole: points, pad / via names, `{arc: [cx, cy, r, a0, a1]}`); KiCad stores it fractured (one outline joined
+    to its holes by zero-width bridges), which every tool reads as the window minus the islands.
   - Part marks (body outlines, pin-1 dots) go into **the part's footprint file** (`graphics:` list, layer
     **F.SilkS** even for bottom parts: footprints are defined in top / component view and KiCad flips them), in
     footprint-local coordinates: `tools\fplocal.py A REF X Y` converts a board point (it prints a round-trip

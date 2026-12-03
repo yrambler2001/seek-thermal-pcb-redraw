@@ -3,3 +3,4 @@
 - {id: S3, layer: B.SilkS, kind: text, text: "BOT", at: [150, 160], size: [25, 20], thick: 4, mirror: true, justify: left, rot: 90}
 - {id: M1, layer: F.Mask, kind: poly, pts: [[120, 140], [140, 140], [140, 150], [120, 150]], fill: true}
 - {id: M2, layer: B.Mask, kind: circle, c: [130, 170], r: 6, fill: true}
+- {id: M3, layer: F.Mask, kind: poly, pts: [[150, 140], [190, 140], [190, 158], [150, 158]], fill: true, holes: [[[155, 144], [162, 144], [162, 150], [155, 150]], [{arc: [178, 149, 4, 0, 360]}]], note: "tool test (2026-12-03): a mask window with two masked islands (graphics holes:)"}
