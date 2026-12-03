@@ -1,5 +1,6 @@
 name: SMD0402_P39
 type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): S304_full_27's R1 (51R, the only part on this land type): 0402 chip resistor 1.0 x 0.5 x 0.35 mm (no MPN: the standard 0402, as A-D); KiCad's R_0402_1005Metric is exact. Pad 1 at -x: no offset / rotation. Checked in private build m8s (kicad-cli GLB export; renders work/S304_full_27/views/m8s): 1.000 x 0.500 x 0.350 mm, centred 0.00 mil, seated on the bottom face, both terminals on the lands."}
 description: "0402 two-terminal land with 39.5 mil pitch, lands 20.05 x 19.9 (board D's land type, NOT board C's SMD0402_P39): S304_full_27's R1; pad 1 at -x"
 note: >-
   Board D's values (D/decisions/footprints/SMD0402_P39.yaml, geometry and numbering only; board C has a different type of

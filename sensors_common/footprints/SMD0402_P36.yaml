@@ -1,5 +1,6 @@
 name: SMD0402_P36
 type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 m8s (2026-12-03): S304_full_27's capacitors C1, C2, C4-C7 (2u2 / 1n, no MPNs): 0402 MLCC 1.0 x 0.5 x 0.5 mm; KiCad's C_0402_1005Metric is exact (D's choice on this land type). Pad 1 at -x: no offset / rotation. Checked in private build m8s (kicad-cli GLB export; renders work/S304_full_27/views/m8s): 1.000 x 0.500 x 0.500 mm, centred 0.00 mil, seated on the bottom face, both terminals on the 0.90 mm-pitch lands."}
 description: "0402 two-terminal land with 35.58 mil (0.90 mm) pitch, lands 19.8 x 22.4 (board D's land type): S304_full_27's caps C1, C2, C4-C7; pad 1 at -x"
 note: >-
   Board D's values (D/decisions/footprints/SMD0402_P36.yaml, geometry and numbering only), verified on S304_full_27 (main

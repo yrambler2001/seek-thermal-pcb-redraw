@@ -1,5 +1,6 @@
 name: SMD0402_19x19_P1.0mm
 type: smd
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 m8s (2026-12-03): the capacitors on this land type (S206_full C1-C7, C9; S206_half C1-C11, C13; S304_full C1-C7, C9; S304_half C1-C5, C8, C10, C11, C13): 0402 / 1005-metric MLCC 1.0 x 0.5 x 0.5 mm (values only, no MPNs: the standard 0402 MLCC, as A-D). KiCad's C_0402_1005Metric is 1.0 x 0.5 x 0.5: exact. The resistors on this type (S206_full R5; S206_half R1, R5-R7; S304_full R1, R5; S304_half R1, R5-R7) carry their own R_0402 model in the parts files (each kind its own model, as A-D). Pad 1 at -x as KiCad's 0402: no offset / rotation. Checked in private build m8s (kicad-cli GLB export per part; renders work/<board>/views/m8s): every capacitor 1.000 x 0.500 x 0.500 mm, centred 0.00 mil on its lands, seated on its side's face (bottom), both terminals on their lands."}
 description: "0402 two-terminal land (C, R) of the four A-family sensor boards: 19 x 19 mil lands, 1.0 mm centre pitch; pad 1 at -x (board A's land type)"
 note: >-
   Board A's values (A/decisions/footprints/SMD0402_19x19_P1.0mm.yaml, geometry and numbering only), verified on the sensor

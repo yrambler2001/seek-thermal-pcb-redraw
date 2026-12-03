@@ -1,0 +1,15 @@
+name: MH_PTH_43_61_IN2
+type: tht
+teardrops: false   # as MH_PTH_43_61 (step 8a, orchestrator, 2026-12-03): none of this type's lands shows a flare on the photo (S3c); the inner layer has no photo (accepted)
+description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu, In2.Cu and B.Cu: the shutter coil's terminal TH2 (FLAG+, the user's number 5). Step 8 d8s304f: MH_PTH_43_61 (TH1) with In2.Cu instead of In1.Cu, as C's TH_PTH_41_61_IN2"
+note: >-
+  STEP 8 d8s304f (2026-12-03): new variant of MH_PTH_43_61 (land, hole and numbers there: step 2, drafter r12s304f) for
+  TH2 only. FLAG+'s supposed In2 track TK004 (TH2 -> V062) leaves TH2 on In2 and joined only through the barrel before
+  (SENSORS.md G3 S3a / S3b results; the g4m304 survey): TH2 gets an inner pad on In2, the outer pad's size 60.72 (this
+  board's inner pads = the outer ring size; no inner photo). Not smaller: In2 has no pour; the nearest other-net In2
+  copper is TK005 (CAM_VCC19) 45.3 from TH2's centre (x 77: 13.6 from this pad's edge; its 45-degree legs 13.1 / 18.6),
+  TK003 (CAM_VCC21) 60 from the centre, TK001 (+2V8) 34.6 from the pad; the nearest other-net drill V020 (CAM_ARESET_N)
+  16.3 from the pad's edge (hole clearance 7.5). On In1 TH2 keeps no pad (nothing joins it there; the GND plane clears it
+  by plane_TH_In1, unchanged). TH1 (FLAG-, its inner track on In1) stays on MH_PTH_43_61 (In1.Cu added there).
+pads:
+  - {num: 1, shape: circle, at: [0, 0], size: 60.72, drill: 42.68, layers: [F.Cu, In2.Cu, B.Cu, F.Mask, B.Mask], note: "STEP 8 d8s304f (2026-12-03): MH_PTH_43_61's pad with In2.Cu added (pads F.Cu + In2.Cu + B.Cu). pad d 60.72 (4 ring fits 60.29-61.11), finished hole 42.68 (4 fits 42.24-43.04)"}
