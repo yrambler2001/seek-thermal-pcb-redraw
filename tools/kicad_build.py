@@ -261,6 +261,14 @@ for f in plan["footprints"]:
             # is drawn by removing the pad's copper where nothing connects to it (the readback lists where it
             # is flashed, and draw.py compares that with the decision)
             pad.Padstack().SetUnconnectedLayerMode(p.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
+        if pd["attrib"] == "npth" and 0 < n_cu < int(B["copper_layers"]) and "*.Cu" not in pd["layers"]:
+            # G5 (orchestrator, 2026-12-03; survey g5m27): KiCad 10 keeps a through-hole pad on every copper layer
+            # (saved as "*.Cu"; "remove unused layers" is saved for plated pads only, and a custom padstack NPTH pad
+            # is not plotted at all, tested): an unplated pad's copper would come out on the inner layers too. Such
+            # lands are drawn as KiCad's library does (MountingHole_*_Pad_TopOnly): the hole as an unplated pad of
+            # the drill's size, the lands as SMD pads of the same number on their own layers (S304_full_27 H3-H5)
+            raise SystemExit(f"{f['ref']} pad {pd['num']}: an unplated pad with copper on some layers only: draw the "
+                             f"hole (size = drill, no copper layer) and the lands as SMD pads of the same number")
         if pd.get("sizes"):  # per-copper-layer sizes: KiCad custom padstack, every copper layer set explicitly
             ps = pad.Padstack()
             ps.SetMode(p.PADSTACK.MODE_CUSTOM)

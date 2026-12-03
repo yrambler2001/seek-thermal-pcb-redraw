@@ -1,5 +1,6 @@
 name: MH_PTH_42.6_60.9
 type: tht
+teardrops: false   # G5 (orchestrator, 2026-12-03; survey g5m304): as S304_full's TH types (step 8a): KiCad fitted a teardrop (~199 mil^2) where the supposed In1 tracks leave TH1 / TH2 (board.yaml teardrops round); no flare shows on the photo or the X-ray
 description: "plated through-hole, finished hole 42.6 mil (1.08 mm); round pad d 60.9 on F.Cu and B.Cu (the measured base type; STEP 8 f8s304h (2026-12-03): no part uses it now: TH1 and TH2 both take the In1 variant MH_PTH_42.6_60.9_IN1, FLAG- having moved to In1; the In2 pad that d8s304h added for TH1 is removed again)"
 note: >-
   Step 2, drafter r12s304h (2026-12-01). Measured on TH2 / TH1 with work/S304_half/r12s304h/ringfit.py (rays every 3 deg

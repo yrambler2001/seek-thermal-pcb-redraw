@@ -441,8 +441,9 @@ def compare(D, rb):
             got.setdefault(f"{it['ref']}.{it['pad']}", []).append(it)
     for key, poss in D.pad_index.items():
         items = got.get(key, [])
-        if not items:  # KiCad keeps no number on NPTH pads: compare with the part's unnumbered pads
-            items = [it for it in got.get(key.split(".", 1)[0] + ".", []) if it["attrib"] == "npth"]
+        if len(items) < len(poss):  # KiCad keeps no number on NPTH pads: add the part's unnumbered pads (G5: an
+            # unplated hole with SMD lands of the same number, S304_full_27 H3-H5)
+            items = items + [it for it in got.get(key.split(".", 1)[0] + ".", []) if it["attrib"] == "npth"]
         if len(items) != len(poss):
             bad.append(f"pad {key}: {len(poss)} in decisions, {len(items)} in the board")
             continue
