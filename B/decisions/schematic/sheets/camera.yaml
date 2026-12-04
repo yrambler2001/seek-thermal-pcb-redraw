@@ -1,0 +1,52 @@
+# Board B, sheet "Camera" (page 5, A3; drafter xb, 2026-12-04, phase 2).
+# Blocks (style 9): Camera bus and sensor supply = U2 unit E (board-own) + template die18 (U3, R2, rail caps, TP1-TP4,
+# PWR_FLAGs, the land-17 bias Q1 / R28 / C28, the notes) in one frame. B drives the die over SPI straight from U2
+# (no series parts): the die sits beside U2's middle (its MCLK row = U2's empty row 11), so CLK0 (K3) steps down
+# (passing 300 mil under rail C, left of C5) and the SPI group (P1_4 + P2_13, P3_0 + P1_3, P1_2, P1_1) climbs in a
+# staircase together with ARESET_N (F5); each line lands on a die row that is an empty / no-connect row of U2. The
+# second balls of ARESET_N (K4) and nSS (J4) sit far from the line: local labels at the unit (a fan-out where wires
+# would cross). The camera nets are named by local labels in one column 200 mil before the die's pin ends (as C).
+# BUCK_MODE (K7) and CP_RST (G1) land in unit E and leave by global labels (style 6.5).
+# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2, global labels FLAG+ / FLAG-), identity as C.
+frames:
+  - {at: [800, 1000], size: [9800, 6800], title: "Camera bus and sensor supply: U2 unit E (SPI), +2V8 -> die (U3)"}
+symbols:
+  - {ref: U2, unit: 5, at: [1500, 5400]}
+templates:
+  - {template: die18, at: [6500, 5300],
+     refs: {T_U3: U3, T_R2: R2, T_C3: C3, T_C15: C15, T_C4: C4, T_C16: C16, T_C5: C5, T_C17: C17,
+            T_TP1: TP1, T_TP2: TP2, T_TP3: TP3, T_TP4: TP4, T_Q1: Q1, T_R28: R28, T_C28: C28}}
+  - {template: shutter, at: [11500, 2100],
+     refs: {T_U2: U2, T_R8: R8, T_R9: R9, T_C11: C11, T_TH1: TH1, T_TH2: TH2}}
+wires:
+  # MCLK: CLK0 (row 0) steps down to the die's MCLK row (U2 row 11)
+  - [U2.K3, [3400, 4000], [3400, 5100], U3.12]
+  # ARESET_N from F5, nSS from J2 (+ A10), SCLK from A8 (+ J1), MOSI, MISO: a staircase up to the die's rows
+  - [U2.F5, [3600, 5800], [3600, 5200], U3.7]
+  - [U2.J2, [3700, 6200], [3700, 5400], U3.8]
+  - [U2.A10, [2200, 6100], [2200, 6200]]
+  - [U2.A8, [3800, 6300], [3800, 5500], U3.11]
+  - [U2.J1, [2300, 6400], [2300, 6300]]
+  - [U2.K1, [3900, 6500], [3900, 5600], U3.10]
+  - [U2.K2, [4000, 6600], [4000, 5700], U3.9]
+  # label stubs at the unit
+  - [U2.K4, [2300, 4300]]
+  - [U2.J4, [2300, 4400]]
+  - [U2.K7, [2300, 4600]]
+  - [U2.G1, [2300, 5300]]
+labels:
+  # the camera bus at the die side: one column, 200 mil before the pin ends (x 6000)
+  - {net: CAM_MCLK, at: [5800, 5100], dir: left, kind: local}
+  - {net: CAM_ARESET_N, at: [5800, 5200], dir: left, kind: local}
+  - {net: CAM_SCT_NSS, at: [5800, 5400], dir: left, kind: local}
+  - {net: CAM_SCLK, at: [5800, 5500], dir: left, kind: local}
+  - {net: CAM_MOSI, at: [5800, 5600], dir: left, kind: local}
+  - {net: CAM_MISO, at: [5800, 5700], dir: left, kind: local}
+  # second balls of ARESET_N / nSS, and the two signals of other blocks that land in unit E
+  - {net: CAM_ARESET_N, at: [2300, 4300], dir: right, kind: local}
+  - {net: CAM_SCT_NSS, at: [2300, 4400], dir: right, kind: local}
+  - {net: BUCK_MODE, at: [2300, 4600], dir: right, kind: global, shape: output}
+  - {net: CP_RST, at: [2300, 5300], dir: right, kind: global, shape: output}
+nc: [U2.J5, U2.J7, U2.H8, U2.J9, U2.K10, U2.J8, U2.G2, U2.K8, U2.H9, U2.G10, U2.G7, U2.G9, U2.E8]
+texts:
+  - {at: [1000, 7600], text: "U2 is the SPI master (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS from GPIO P2_13"}
