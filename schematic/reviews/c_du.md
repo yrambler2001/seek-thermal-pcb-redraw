@@ -143,6 +143,7 @@ codes sat 25 mil over their own signal wires; L4's code ended 95 mil from the ID
 | `auth_mfi337` | each pull-up on a 100 mil stub above its line (texts 125 mil clear); block 200 lower (R10's VDD clear of the title); U6 400 right ([3400, 1700]: SDA's drop at x 2900, 230 mil past R11's code); C18 to [4100, 1250] (B's 100nF code); frame 4400 x 2900 -> 5400 x 3100 | R11's code no longer crosses SDA; R10 / R11 codes off their wires |
 | `usb.yaml` | placements unchanged (usb_fpc [700, 1200], usb_phy [5600, 1200] = + [4900, 0], auth [700, 4600]) | - |
 | `root.yaml` | legend line "Parts: Reference, Value and order code (MPN). No code: H, FID, TP, TH, J1 pads, die U3, DNP C18."; Board frame 3500 -> 3700 high | the reader of page 1 learns what the third (magenta) line is |
+| `root.yaml` (review rv4-6) | second legend line "Order code printed once: U2's under U2A (Power); J2, L3, U6: the Value is the code." at [1000, 7100], U2 units line to 7300, Board frame 3700 -> 3900 high; rebuilt: tool 0 / 0, lint 0, ERC 8 accepted, netlist 68 / 68 | a reader looking for U2's code on pages 3-5 finds where it is |
 
 Template descriptions updated: B's J6 (rot 180 at local [300, 2700]; J6.5 -> [1700, 2500] -> [1700, 1600] -> the
 corner [700, 1600]; J6.4 -> [1900, 2600] -> the ID corner [1900, 2400]; frame 3600 high), D's C13 (rail from the

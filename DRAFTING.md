@@ -892,7 +892,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 
    | Between | Minimum |
    |---|---|
-   | shunt parts in a row (caps to GND, pull-ups) | 500 mil (400 when every value has <= 6 characters) |
+   | shunt parts in a row (caps to GND, pull-ups) | 1000-1300 mil when the parts print order codes (2.7; C's rows: 1300); 500 mil only for parts without a code |
    | a series part and the next tap or pin | 200 mil of wire on each side |
    | two T-joins on one wire | 200 mil (100 only inside a comb, 3.8) |
    | parallel wires | 100 mil (a bus), 200 mil between wires of different blocks |
@@ -917,7 +917,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    takes the MPN one line under the Value. Never on a body, wire or text **[lint]**, never turned (all horizontal)
    **[lint]**, 50 mil like every text (7.1). Values are the field convention's (`100nF`, `237k`, `2.2uH`,
    `LPC4330`), the codes the maker's (`GRM155R71C104KA88D`, 18 characters = 880 mil): leave room for 20 characters
-   (about 1000 mil) beside every passive. The 500 mil of a shunt row (2.4) does not hold a code: the codes of
+   (about 1000 mil) beside every passive. A 500 mil shunt row does not hold a code (hence 2.4's 1000-1300 mil): the codes of
    neighbours overlap (C's decoupling rows, lint `text_overlap`, tool_tx2.md).
 
 ### 3. Wires
