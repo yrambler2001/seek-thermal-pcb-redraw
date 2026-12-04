@@ -7,7 +7,7 @@ datasheet: "https://www.st.com/resource/en/datasheet/ecmf02-4cmx8.pdf"
 source: "ST DS8677 Rev 4: p.1 pinout (pins named, not numbered; dot = pin 1 = VBUS; numbered counter-clockwise: 1-4 down the connector-side column VBUS, D-, D+, ID; 5-8 up the other column GND, D+, D-, GND) and p.6 Fig 19 (connector on the VBUS / ID side, 'towards USB transceiver' on the GND side); the numbering agrees with the wiring of A, B, C and D"
 fits: "micro QFN-8L 2.5 x 1.2: A's QFN8_L3_P0.5mm, B's QFN8_2.5x1.2_P0.5_bs1, C's QFN8_2.5x1.2_P0.5_BE, D's QFN8_2.5x1.2_P0.5 (pads 1-8, no centre land)"
 units:
-  - width: 10.16
+  - width: 15.24      # review rv2-5: at 10.16 the D- / D+ names touched the vertical VBUS / GND names
     pins:
       left:
         - {num: "2", name: D-, type: passive}
@@ -19,5 +19,7 @@ units:
         - {num: "6", name: D+, type: passive}
       top:
         - {num: "1", name: VBUS, type: passive}
-      bottom:
-        - {num: ["5", "8"], name: GND, type: power_in}
+      bottom:             # review rv2-5: two GND pins, not one stacked [5,8] (its number drew turned on a bottom pin)
+        - {num: "5", name: GND, type: power_in}
+        - {gap: 1}
+        - {num: "8", name: GND, type: power_in}

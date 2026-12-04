@@ -96,3 +96,32 @@ pin at all)"; parity is silent on them. Placed pinless parts could be filtered.
 
 `work/schematic/du/C_du-1.png` (Overview), `work/schematic/du/C_du-4.png` (USB), PDF `work/schematic/du/C_du.pdf`;
 proofs `work/schematic/du/B_du-2.png`, `work/schematic/du/D_du-2.png`.
+
+## Fix round (after reviews rv1 / rv2, 2026-12-04)
+
+| Item | Change | Where |
+|---|---|---|
+| Labels (decided) | local labels USB0_DM / USB0_DP / USB0_ID in one column at local x 200 of the PHY frame (on usb_fpc's wires; ids l_dm / l_dp / l_id). KiCad names: `/USB/USB0_DM`, `/USB/USB0_DP`, `/USB/USB0_ID`; USB0_RREF and the cable ground stay unnamed (decided) | `usb_phy` |
+| rv2-2 C18 | U6's VCC bypass cap: T_C18 rot 180 at local [3700, 1050] on its own tap [3000, 900] of U6's VCC stub, GND under it (omit T_C18 drops cap, tap and GND); U6's fields moved to the body's lower right (the tap crossed them); block shifted 200 mil right (the intersheet references of the left labels now keep ~280 mil to the frame); f_auth 3700 -> 4400 | `auth_mfi337`, `usb.yaml` refs `T_C18: C18` |
+| ERC flags | PWR_FLAG on USB0_VDDA3V3 (stub up beside the name stub, after L6) and on USB0_VSSA (stub up from the D3 stub, after L7), ids fl_vdda / fl_vssa; L6 / +2V8 moved 200 mil left to make room | `usb_phy` |
+| rv2-5 ECMF02 | `ECMF02-4CMX8.yaml`: width 10.16 -> 15.24; the stacked GND [5,8] split into two bottom pins GND 5 / GND 8 (pin order kept); `sch.py --lib --gallery`: 12 symbols, 0 errors, 0 warnings. usb_fpc: L3 moved 300 mil right (L3.4 drop at x 3100, so the USB_DP_CONN label's "[3]" keeps ~150 mil), the two GND pins to one GND symbol by a comb, frame 4300 -> 4600, usb_phy now at usb_fpc + [4900, 0]. D's U3 (same symbol) gets the two GND pins too | symbol, `usb_fpc` |
+| rv2-1 | power-tree line "Cable ground: J2.5 -> L4 -> GND" (no net name) | `root.yaml` |
+| rv2-7 | PHY title "USB PHY: USB0 D- / D+ -> U2 unit D (U2)"; the other two titles were already in the 1.3 form | `usb_phy` |
+| rv2-8 | the three long notes shortened (91 / 95 / 95 characters) | `root.yaml` |
+| rv2-9 | legend "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels." (98) | `root.yaml` |
+| rv2-10 | FID rows y 2800 / 3100 -> 2700 / 3000 (FID4-6 values ~220 mil above the frame line) | `root.yaml` |
+| rv2-6 | nothing from me; checked after the tool change landed: USB0_VSSA now draws as a ground symbol (rebuild: 0 errors, netlist 68 / 68, lint 0) | - |
+| A's R22 | the template description now says `turn: [T_R22]` (tested), not omit + re-place | `usb_phy` |
+
+Checks:
+
+| Build | Result |
+|---|---|
+| C private (`--work du`, my two sheets only) | tool 0 errors; lint 0; netlist 0 split / 0 joined (every pad of my parts incl. C18 on its net); ERC only the partial-build items (GND / VBUS / VDD / +2V8 not driven, U6 RST / CP_RST, U2's other units) |
+| C full check (`--work du_full`: my sheets + read-only copies of the current power / mcu / camera sheets) | tool 0 errors, 0 warnings; **netlist 68 / 68 same pads**, 0 split / 0 joined; lint 0; ERC 8 = the decided pin_to_pin items (MCU, U2 balls tied to VDD / GND); no pin_not_connected left for my flags |
+| Proofs | B (usb_fpc + usb_phy + auth_mfi337 with C18 100nF + J6), A (turn: [T_R22]), D (usb_phy; l_dm / l_dp / l_id omitted because D's USB-C block is not drawn in the proof): all 0 errors, 0 split / 0 joined, lint 0 |
+
+Looked at at 1x (`work/schematic/du/Cfull-4.png`, `-1.png`): intersheet references "[3]" clear the L3.4 drop and the
+auth frame; the PWR_FLAG texts clear U2's body and the USB0_VDDA3V3 text (~140 mil); L3's names read cleanly. Files:
+`C/decisions/schematic/sheets/usb.yaml`, `root.yaml`; templates `usb_fpc`, `usb_phy`, `auth_mfi337`; symbol
+`ECMF02-4CMX8.yaml`.

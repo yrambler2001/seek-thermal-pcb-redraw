@@ -1,14 +1,15 @@
-# Template usb_phy (drafter du, phase 1, 2026-12-04): U2's USB0 PHY with its analog supply filter and RREF.
-# Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ + board C's ref.
+# Template usb_phy (drafter du, phase 1, 2026-12-04; fix round after review rv2): U2's USB0 PHY with its analog
+# supply filter and RREF. Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ + board C's ref.
 description: >-
   USB PHY (USB sheet): U2 unit D (USB0 + the unused USB1), USB0_VDDA3V3 from +2V8 through bead L6 with C13, USB0_VSSA
-  to GND through bead L7, R22 12k RREF to GND, VBUS sense by a power symbol, USB1 open (no-connect flags). Boards A,
-  B, C, D. The left signal balls USB0_DM / USB0_DP / USB0_ID are left bare: A / B / C wire them from template usb_fpc
-  (placed at this placement's at - [4600, 0]); D wires them from its own USB-C block and puts a no-connect flag on
-  U2.F1 (USB0_ID open on D). D maps T_L6 / T_L7 to FB4 / FB5 and T_C13 to C4 (100nF) and adds its C13 (4.7uF) on the
-  rail beyond T_C13 (rail extended from T_C13.2 to local [4000, 600], the cap there, frame f_phy omitted and drawn
-  wider). A's R22 has its pads the other way round (pad 1 = USB0_RREF): A omits T_R22 (its wire and GND go with it)
-  and draws R22 rot 0 at local [500, 1950], the wire T_U2.F3 -> [500, 1700] -> R22.1 and GND at R22.2.
+  to GND through bead L7, each rail named and PWR_FLAGged where it is made, R22 12k RREF to GND, VBUS sense by a
+  power symbol, USB1 open (no-connect flags). Boards A, B, C, D. The left signal balls USB0_DM / USB0_DP / USB0_ID are
+  not wired here: A / B / C wire them from template usb_fpc (placed at this placement's at - [4900, 0]); the local
+  labels l_dm / l_dp / l_id at local x 200 sit on those wires. D wires them from its own USB-C block (D's wires must
+  pass local [200, 1300] / [200, 1400] for l_dm / l_dp), omits l_id and puts a no-connect flag on U2.F1 (USB0_ID open
+  on D). D maps T_L6 / T_L7 to FB4 / FB5 and T_C13 to C4 (100nF) and adds its C13 (4.7uF) on the rail beyond T_C13
+  (rail extended from T_C13.2 to local [4000, 600], the cap there, frame f_phy omitted and drawn wider). A's R22 has
+  its pads the other way round (pad 1 = USB0_RREF): A places this template with turn: [T_R22].
 uses:
   T_U2: "family:LPC4330FET100"
   T_L6: "Device:FerriteBead"
@@ -16,11 +17,11 @@ uses:
   T_C13: "Device:C"
   T_R22: "Device:R"
 frames:
-  - {at: [0, 0], size: [4000, 3100], title: "USB PHY: U2 unit D, USB0 analog supply, RREF", id: f_phy}
+  - {at: [0, 0], size: [4000, 3100], title: "USB PHY: USB0 D- / D+ -> U2 unit D (U2)", id: f_phy}
 symbols:
   - {ref: T_U2, unit: 4, at: [1800, 1500]}
   - {ref: T_R22, at: [500, 1950], rot: 180}
-  - {ref: T_L6, at: [2000, 600], rot: 90}
+  - {ref: T_L6, at: [1800, 600], rot: 90}
   - {ref: T_C13, at: [3400, 750], rot: 180}
   - {ref: T_L7, at: [3000, 2350], rot: 180}
 wires:
@@ -28,25 +29,36 @@ wires:
   - [T_U2.E3, [700, 1200]]
   # RREF: 12k to ground
   - [T_U2.F3, [500, 1700], T_R22.2]
-  # +2V8 -> L6 -> USB0_VDDA3V3 rail over the unit: name stub, comb to D1 / D2, C13 at the rail end
-  - [[1600, 600], T_L6.1]
+  # +2V8 -> L6 -> USB0_VDDA3V3 rail over the unit: flag stub and name stub up, comb to D1 / D2, C13 at the rail end
+  - [[1400, 600], T_L6.1]
   - [T_L6.2, T_C13.2]
-  - [[2500, 600], [2500, 400]]
+  - {pts: [[2200, 600], [2200, 400]], id: w_fl_vdda}
+  - [[2800, 600], [2800, 400]]
   - [[3000, 600], [3000, 1300]]
   - [T_U2.D1, [3000, 1200]]
   - [T_U2.D2, [3000, 1300]]
-  # USB0_VSSA: D3 / F2 comb -> L7 -> GND; the rail's power symbol at the D3 stub's end
-  - [T_U2.D3, [3300, 1900]]
+  # USB0_VSSA: D3 / F2 comb -> L7 -> GND; flag stub up and the rail's power symbol at the D3 stub's end
+  - [T_U2.D3, [3400, 1900]]
+  - {pts: [[3200, 1900], [3200, 1700]], id: w_fl_vssa}
   - [T_U2.F2, [3000, 2000]]
   - [[3000, 1900], T_L7.2]
+labels:
+  # the USB pair and ID, named as a designer would (on usb_fpc's wires, or D's own)
+  - {net: USB0_DM, at: [200, 1300], dir: right, kind: local, id: l_dm}
+  - {net: USB0_DP, at: [200, 1400], dir: right, kind: local, id: l_dp}
+  - {net: USB0_ID, at: [200, 1500], dir: right, kind: local, id: l_id}
 power:
   - {net: VBUS, at: [700, 1200], dir: up}
   - {net: GND, at: T_R22.1, dir: down}
-  - {net: +2V8, at: [1600, 600], dir: up}
-  - {net: USB0_VDDA3V3, at: [2500, 400], dir: up}
+  - {net: +2V8, at: [1400, 600], dir: up}
+  - {net: USB0_VDDA3V3, at: [2800, 400], dir: up}
   - {net: GND, at: T_C13.1, dir: down}
-  - {net: USB0_VSSA, at: [3300, 1900], dir: down}
+  - {net: USB0_VSSA, at: [3400, 1900], dir: down}
   - {net: GND, at: T_L7.1, dir: down}
+flags:
+  # ERC: both rails are made here (L6 / L7 outputs, no power-output pin): PWR_FLAG on a 200 mil stub, pointing away
+  - {at: [2200, 400], dir: up, id: fl_vdda}
+  - {at: [3200, 1700], dir: up, id: fl_vssa}
 nc: [T_U2.E10, T_U2.E9]
 texts:
   - {at: [200, 2900], text: "As built: USB0_VDDA3V3 is fed from +2V8, below the datasheet's 3.0 V minimum", id: n_vdda}

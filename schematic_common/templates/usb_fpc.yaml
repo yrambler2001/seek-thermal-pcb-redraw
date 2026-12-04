@@ -1,28 +1,29 @@
-# Template usb_fpc (drafter du, phase 1, 2026-12-04): the USB cable entry of boards A, B, C.
+# Template usb_fpc (drafter du, phase 1, 2026-12-04; fix round after review rv2): the USB cable entry of boards A, B, C.
 # Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ + board C's ref.
 description: >-
   USB connector and ESD (USB sheet): J2 FPC (VBUS, D-, D+, ID, cable ground), L3 ECMF02 common-mode filter + ESD,
-  L4 bead from the cable ground USB_GND_CONN to GND; USB_DM_CONN / USB_DP_CONN leave by global labels (J1's USB pads
-  on the MCU sheet). Boards A, B, C. Its three output wires (w_dm, w_dp, w_id) end on U2 unit D's USB0_DM / USB0_DP /
-  USB0_ID balls: place template usb_phy at this placement's at + [4600, 0] (frames 300 mil apart, wires straight
-  across the gap). B adds J6 (5-way solder lands, same nets as J2) below J2 as its own item: rotated 180 at local
-  [300, 2500] (pins 5 .. 1 top to bottom, so its ID / cable-ground wires nest inside J2's without a crossing),
-  J6.5 -> [1600, 2300] -> [1600, 1600] -> T_L4.2, J6.4 -> the ID corner [1800, 2400], J6.1 a VBUS power symbol,
-  J6.2 / J6.3 the global labels USB_DM_CONN / USB_DP_CONN; B omits f_conn and n_mp and draws a taller frame.
+  L4 bead from the cable ground to GND; USB_DM_CONN / USB_DP_CONN leave by global labels (J1's USB pads on the MCU
+  sheet). Boards A, B, C. Its three output wires (w_dm, w_dp, w_id) end on U2 unit D's USB0_DM / USB0_DP / USB0_ID
+  balls: place template usb_phy at this placement's at + [4900, 0] (frames 300 mil apart, wires straight across the
+  gap; usb_phy's local labels USB0_DM / USB0_DP / USB0_ID sit on these wires). B adds J6 (5-way solder lands, same nets
+  as J2) below J2 as its own item: rotated 180 at local [300, 2500] (pins 5 .. 1 top to bottom, so its ID /
+  cable-ground wires nest inside J2's without a crossing), J6.5 -> [1600, 2300] -> [1600, 1600] -> T_L4.2, J6.4 -> the
+  ID corner [1800, 2400], J6.1 a VBUS power symbol, J6.2 / J6.3 the global labels USB_DM_CONN / USB_DP_CONN; B omits
+  f_conn and n_mp and draws a taller frame.
 uses:
   T_J2: "Connector_Generic_MountingPin:Conn_01x05_MountingPin"
   T_L3: "family:ECMF02-4CMX8"
   T_L4: "Device:FerriteBead"
 frames:
-  - {at: [0, 0], size: [4300, 3100], title: "USB connector and ESD: J2 -> USB0 (L3)", id: f_conn}
+  - {at: [0, 0], size: [4600, 3100], title: "USB connector and ESD: J2 -> USB0 (L3)", id: f_conn}
 symbols:
   - {ref: T_J2, at: [300, 1400], mirror: y, field_at: {Reference: [200, 800], Value: [200, 900]}}
   - {ref: T_L4, at: [800, 1750], rot: 180}
-  - {ref: T_L3, at: [3400, 1400], field_at: {Reference: [3550, 1000], Value: [3550, 1100]}}
+  - {ref: T_L3, at: [3700, 1400], field_at: {Reference: [3850, 1000], Value: [3850, 1100]}}
 wires:
   # VBUS: J2.1 -> its power symbol; L3's VBUS TVS takes its own (the wire would cross the J1 tap)
   - [T_J2.1, [900, 1200]]
-  - [T_L3.1, [3400, 900]]
+  - [T_L3.1, [3700, 900]]
   # D- / D+ straight from J2 through L3 (same rows), taps up / down to the J1 pads' global labels
   - [T_J2.2, T_L3.2]
   - [T_J2.3, T_L3.3]
@@ -31,22 +32,23 @@ wires:
   # cable ground J2.5 -> L4 -> GND
   - [T_J2.5, T_L4.2]
   # ID: J2.4 down and under L3 (L3's ID TVS joins from below), then up to U2's USB0_ID
-  - [T_J2.4, [1800, 1500], [1800, 2400], [2900, 2400]]
-  - [T_L3.4, [2900, 1600], [2900, 2400]]
-  - {pts: [[2900, 2400], [3900, 2400], [3900, 1500], U2.F1], id: w_id}
+  - [T_J2.4, [1800, 1500], [1800, 2400], [3100, 2400]]
+  - [T_L3.4, [3100, 1600], [3100, 2400]]
+  - {pts: [[3100, 2400], [4300, 2400], [4300, 1500], U2.F1], id: w_id}
   # L3's transceiver side straight across the frame gap to U2 unit D (template usb_phy)
   - {pts: [T_L3.7, U2.E2], id: w_dm}
   - {pts: [T_L3.6, U2.E1], id: w_dp}
-  # L3 ground
-  - [T_L3.5, [3400, 2000]]
+  # L3's two ground pins: a comb, one GND symbol
+  - [T_L3.5, [3600, 2000], [3800, 2000], T_L3.8]
+  - [[3700, 2000], [3700, 2100]]
 labels:
   - {net: USB_DM_CONN, at: [2100, 900], dir: right, kind: global, shape: bidirectional}
   - {net: USB_DP_CONN, at: [2100, 1800], dir: right, kind: global, shape: bidirectional}
 power:
   - {net: VBUS, at: [900, 1200], dir: up}
-  - {net: VBUS, at: [3400, 900], dir: up}
+  - {net: VBUS, at: [3700, 900], dir: up}
   - {net: GND, at: T_L4.1, dir: down}
-  - {net: GND, at: [3400, 2000], dir: down}
+  - {net: GND, at: [3700, 2100], dir: down}
 nc: [T_J2.MP]
 texts:
   - {at: [200, 2900], text: "As built: J2's two tabs (MP) are not joined to any net", id: n_mp}
