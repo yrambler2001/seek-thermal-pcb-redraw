@@ -10,8 +10,10 @@ units:
   - width: 20.32   # rsy2: 17.78 left one character between ARESET_N and VBIAS (and the library's only build warning)
     pins:
       left:
-        - {num: "7", name: ARESET_N, type: input}
+        # MCLK above ARESET_N (as Sensor_Die_23L): B's U2 has K3 (CLK0) above K4, P3 has MCLK (P3.8) above
+        # ARESET_N (P3.16) in its even column: straight wires on B and on the 206 boards
         - {num: "12", name: MCLK, type: input}
+        - {num: "7", name: ARESET_N, type: input}
         - {gap: 1}
         - {num: "8", name: nSS, type: input}
         - {num: "11", name: SCLK, type: input}

@@ -9,7 +9,7 @@ nets per board), `check_symbols.py` (my files vs the land types), `stockpins.py`
 
 | File (lib_id) | Used by | Pins | Layout |
 |---|---|---|---|
-| `Sensor_Die_18L.yaml` (`family:Sensor_Die_18L`) | B U3, S206_full U3, S206_half U5 | 18 = lands 1-18 | body 20.32 mm wide (after review); left: ARESET_N, MCLK, gap, nSS, SCLK, MOSI, MISO (the host interface); right: VBIAS, gap, UNK 3 / 4, gap, UNK 5 / 6 / 18; top: VCC 2 / 14 / 16; bottom: GND 1 / 13 / 15 |
+| `Sensor_Die_18L.yaml` (`family:Sensor_Die_18L`) | B U3, S206_full U3, S206_half U5 | 18 = lands 1-18 | body 20.32 mm wide (after review); left: MCLK, ARESET_N (after review), gap, nSS, SCLK, MOSI, MISO (the host interface); right: VBIAS, gap, UNK 3 / 4, gap, UNK 5 / 6 / 18; top: VCC 2 / 14 / 16; bottom: GND 1 / 13 / 15 |
 | `Sensor_Die_23L.yaml` (`family:Sensor_Die_23L`) | C U3, S304_full U3, S304_half U5, S304_full_27 U3 | 23 = lands 1-23 | left (after review): MCLK_P, gap, ARESET_N, FRAME_P, RW_P, PCLK_P, gap, DATA0-DATA7; right: UNK 3 / 4, gap, UNK 22 / 23; top: VCC 2 / 19 / 21; bottom: GND 1 / 18 / 20 |
 | `XRCGB24M.yaml` (`family:XRCGB24M`, after review) | A, B, C, D X1 | 4 | 1 left, 3 right (the crystal, passive), 2 top, 4 bottom (`no_connect`: no flag needed); numbers only |
 | `Conn_01x12_Tabs.yaml` (`family:Conn_01x12_Tabs`) | S206_full J1 (not fitted) | 14 = 1-12 + tabs 13 / 14 stacked | generic connector look: pins 1-12 on the left, numbers only (empty names), the two tabs as one stacked pin at the bottom (as KiCad's MountPin) |
@@ -146,13 +146,15 @@ Libraries in full: `Connector_Generic:`, `Connector_Generic_MountingPin:`, `Devi
 |---|---|---|
 | 1 | `Sensor_Die_18L` width 17.78 -> **20.32 mm** | "ARESET_N" and "VBIAS" had one character between them at 1x; it was the library's only build warning |
 | 2 | `Sensor_Die_23L` left side: **MCLK_P, gap, ARESET_N, FRAME_P, RW_P, PCLK_P**, gap, DATA0-7 (body unchanged) | the filter array carrying die lands 13-16 (S304_full / S304_half L1 pads 1-4, S304_full_27 U1 pads 5-8, checked in rsy2's `arrays.txt`) now draws without crossings |
+| 4 | `Sensor_Die_18L` left side: **MCLK above ARESET_N** (was ARESET_N, MCLK; sy1's note after its U2 order) | B: U2 lists K3 (CLK0 = MCLK) above K4 (ARESET), so the two wires no longer cross. S206_full / S206_half: P3's even column has MCLK (P3.8) above ARESET_N (P3.16), so better there too (no board gets worse). Same order as the 23-land die now |
 | 3 | NEW `family:XRCGB24M` for A-D X1 (replaces stock `Crystal_GND24`) | Murata: (1) / (3) crystal, (2) "No connect" with the 4th land joined to it; pins 2 / 4 `no_connect`, so nothing reads as a ground and no flag is needed. Pad check on all four land types (`XTAL_2016_4P` A / D, `_bn` B, `_BE` C): 1-4 counter-clockwise, 1 / 3 one diagonal (XTAL1 / XTAL2 on all four), 2 / 4 the other (no net on all four) |
 
 Not taken over (rsy2's drafting note, not a symbol change): draw the S206 boards' R3 as `Device:R_Pack04_Split` so the
 MISO line does not cross nSS / SCLK / MOSI; the drafters decide (the symbol keeps the usual SPI order).
 
 Checks after the changes:
-- `tools/sch.py --lib --gallery --out work/schematic/sy3/`: 13 family symbols, **0 errors, 0 warnings**; gallery PDF
+- `tools/sch.py --lib --gallery --out work/schematic/sy3/`: 13 family symbols, **0 errors, 0 warnings** (also
+  after change 4; crop `c_die18.png`: MCLK, ARESET_N, gap, nSS ...); gallery PDF
   rendered and looked at (crops `work/schematic/sy3/c_dies.png`, `c_xtal.png`, `c_fpc.png`): the 18L names have a
   clear gap, the 23L order reads ARESET_N / FRAME_P / RW_P / PCLK_P, the crystal shows 1 / 3 with KiCad's X marks on
   the no-connect pins 2 / 4.
