@@ -440,14 +440,19 @@ on S304_full_27_D's root.
 
 | Stop | What | State |
 |---|---|---|
-| SC3 | five sensor boards + five pair projects, PCBs synced, fab sets, review pages | **reached 2026-12-04** |
+| SC3 | five sensor boards + five pair projects, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema is ok" |
 
 Open for the user at SC3: (1) the half boards' X1 frequency (no code without it; crops); (2) S304_full + A: keep the
 grounded SPI contacts drawn as joins (recommended) or list only; (3) S304_full_27 + D: P3.12 / J3.14 listed open
 (recommended); comments on the ten review pages. Not counted as findings: the sensor boards' titles without "Board "
 (decided).
 
-**Resume here (2026-12-04)**: stop SC3 reached; waiting for the user's answers (X1 frequency, the two pair questions)
-and comments on `out/review_sch_<B>/` (five sensor boards, five pairs). Next: phase 4 = the user's comments applied
-(fixers, re-checks, sync / fab where a net or part changes); then the schematic stage is done. Parked: boardview, the
-faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.
+The user's SC3 answers (2026-12-04): (1) X1's frequency: "leave as is for now" (X1 stays `?MHz`, no order code, the
+"To be supplied: X1 frequency" note); (2) "S304_full grounds joined" (the pair keeps the four GND contacts drawn as joins);
+(3) "ok" (S304_full_27's P3.12 / J3.14 listed open); "schema is ok" (no comments on the ten pages). The question pins
+are cleared from the four pages. **Phase 4 has nothing to apply: the schematic stage is done** (nine board projects with
+schematic + PCB + fab sets in `out/<B>/`, five pair projects in `out/pairs/`, review pages `out/review_sch_*`).
+
+**Resume here (2026-12-04)**: the schematic stage is finished (stops SC0-SC3 answered, the user: "schema is ok").
+Open, outside the stage and only on the user's word: X1's frequency on the half boards (when known: a code + value),
+boardview, the faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.
