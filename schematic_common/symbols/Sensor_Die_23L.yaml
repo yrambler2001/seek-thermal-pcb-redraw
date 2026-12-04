@@ -10,12 +10,14 @@ units:
   - width: 17.78
     pins:
       left:
-        - {num: "13", name: ARESET_N, type: input}
+        # rsy2: ARESET_N / FRAME_P / RW_P / PCLK_P in the order of the filter array that carries them (S304_full /
+        # S304_half L1 pads 1-4, S304_full_27 U1 pads 5-8 = die lands 13 / 14 / 15 / 16): its wires do not cross
         - {num: "17", name: MCLK_P, type: input}
         - {gap: 1}
-        - {num: "16", name: PCLK_P, type: output}
+        - {num: "13", name: ARESET_N, type: input}
         - {num: "14", name: FRAME_P, type: output}
         - {num: "15", name: RW_P, type: output}
+        - {num: "16", name: PCLK_P, type: output}
         - {gap: 1}
         - {num: "12", name: DATA0, type: bidirectional}
         - {num: "11", name: DATA1, type: bidirectional}

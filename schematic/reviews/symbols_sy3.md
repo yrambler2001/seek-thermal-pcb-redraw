@@ -1,7 +1,7 @@
 # Symbols sy3: the sensor dies, connectors and the rest (agent sy3, 2026-12-04)
 
-Brief: `SCH0_sy.md` part sy3. Written: three family symbol files in `schematic_common/symbols/`; everything else is a
-stock KiCad 10 symbol (no file). Scratch scripts (git-ignored) in `work/schematic/sy3/`: `dump_parts.py` (parts, lands,
+Brief: `SCH0_sy.md` part sy3. Written: four family symbol files in `schematic_common/symbols/` (the crystal added after the review, section 7);
+everything else is a stock KiCad 10 symbol (no file). Scratch scripts (git-ignored) in `work/schematic/sy3/`: `dump_parts.py` (parts, lands,
 nets per board), `check_symbols.py` (my files vs the land types), `stockpins.py` (stock pins), `ptest.py` /
 `ptest_fpc.py` (KiCad parity test on private copies of built boards, below).
 
@@ -9,8 +9,9 @@ nets per board), `check_symbols.py` (my files vs the land types), `stockpins.py`
 
 | File (lib_id) | Used by | Pins | Layout |
 |---|---|---|---|
-| `Sensor_Die_18L.yaml` (`family:Sensor_Die_18L`) | B U3, S206_full U3, S206_half U5 | 18 = lands 1-18 | left: ARESET_N, MCLK, gap, nSS, SCLK, MOSI, MISO (the host interface); right: VBIAS, gap, UNK 3 / 4, gap, UNK 5 / 6 / 18; top: VCC 2 / 14 / 16; bottom: GND 1 / 13 / 15 |
-| `Sensor_Die_23L.yaml` (`family:Sensor_Die_23L`) | C U3, S304_full U3, S304_half U5, S304_full_27 U3 | 23 = lands 1-23 | left: ARESET_N, MCLK_P, gap, PCLK_P, FRAME_P, RW_P, gap, DATA0-DATA7; right: UNK 3 / 4, gap, UNK 22 / 23; top: VCC 2 / 19 / 21; bottom: GND 1 / 18 / 20 |
+| `Sensor_Die_18L.yaml` (`family:Sensor_Die_18L`) | B U3, S206_full U3, S206_half U5 | 18 = lands 1-18 | body 20.32 mm wide (after review); left: ARESET_N, MCLK, gap, nSS, SCLK, MOSI, MISO (the host interface); right: VBIAS, gap, UNK 3 / 4, gap, UNK 5 / 6 / 18; top: VCC 2 / 14 / 16; bottom: GND 1 / 13 / 15 |
+| `Sensor_Die_23L.yaml` (`family:Sensor_Die_23L`) | C U3, S304_full U3, S304_half U5, S304_full_27 U3 | 23 = lands 1-23 | left (after review): MCLK_P, gap, ARESET_N, FRAME_P, RW_P, PCLK_P, gap, DATA0-DATA7; right: UNK 3 / 4, gap, UNK 22 / 23; top: VCC 2 / 19 / 21; bottom: GND 1 / 18 / 20 |
+| `XRCGB24M.yaml` (`family:XRCGB24M`, after review) | A, B, C, D X1 | 4 | 1 left, 3 right (the crystal, passive), 2 top, 4 bottom (`no_connect`: no flag needed); numbers only |
 | `Conn_01x12_Tabs.yaml` (`family:Conn_01x12_Tabs`) | S206_full J1 (not fitted) | 14 = 1-12 + tabs 13 / 14 stacked | generic connector look: pins 1-12 on the left, numbers only (empty names), the two tabs as one stacked pin at the bottom (as KiCad's MountPin) |
 
 **The 18-land die** (no datasheet, no pin list; functions from the wiring):
@@ -53,7 +54,7 @@ Every fit below was checked pad by pad against the land types (`dump_parts.py`, 
 | B's 5-way solder lands (J6) | `Connector_Generic:Conn_01x05` | 1-5 = J2's order (VBUS, D-, D+, ID, USB_GND_CONN). Parity |
 | B's single contact lands (J3, J4, J5, J7, J8, J9; all GND) | `Connector_Generic:Conn_01x01` | pad 1. Parity |
 | Shutter terminals TH1 / TH2 (B, C, all five sensor boards) | `Connector_Generic:Conn_01x01` (one each) | pad 1; TH1 = SHUTTER_B / FLAG-, TH2 = SHUTTER_A / FLAG+. Note on the sheet: "to the shutter coil (off board)". Parity |
-| Crystal XRCGB24M (A-D X1) | `Device:Crystal_GND24` | 1 / 3 crystal, 2 / 4 one stacked "G" pin. Murata Fig. 1: (2) "No connect", the 4th land joined to (2) inside the package; no net on A-D -> NC flag on the G pin. Parity |
+| ~~Crystal XRCGB24M (A-D X1)~~ (replaced after review by `family:XRCGB24M`) | ~~`Device:Crystal_GND24`~~ | 1 / 3 crystal, 2 / 4 one stacked "G" pin. Murata Fig. 1: (2) "No connect", the 4th land joined to (2) inside the package; no net on A-D -> NC flag on the G pin. Parity |
 | Oscillator 2.5 x 2.0, 4 pads (S206_half, S304_half X1) | `Oscillator:ECS-2520MV-xxx-xx` | 1 Tri-State (EN), 2 GND, 3 OUT, 4 VDD = our wiring (1 / 4 CAM_VCC2, 2 GND, 3 CAM_MCLK). Clear its Datasheet field (ECS's): the part is unknown. Parity |
 | 74AHC1G32GW (S206_half, S304_half U4) | `74xGxx:74AHC1G32` | 1 A, 2 B, 3 GND, 4 Y, 5 VCC; one unit. Parity |
 | MMBT3906T SOT-523 (B Q1) | `Transistor_BJT:MMBT3906` | 1 B, 2 E, 3 C = Diodes' SOT-523 numbering (ds30271) and B's land; B / C on GND, E on CAM_VBIAS (diode-connected). Its fields say SOT-23: Value MMBT3906T, Description / Datasheet to the field convention. Parity |
@@ -70,10 +71,10 @@ Not mine: sy1 (U2, U4, U1 / sensor U2 LDO, flashes), sy2 (MFi, FSUSB42, ECMF02, 
 
 | Board | family | stock |
 |---|---|---|
-| A | - | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; J3 `Conn_02x12_Odd_Even`; X1 `Crystal_GND24`; R3 `R_Pack04`; H1 `MountingHole_Pad`; TP7 `TestPoint` |
-| B | U3 `Sensor_Die_18L` | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; J3, J4, J5, J7, J8, J9 `Conn_01x01`; J6 `Conn_01x05`; TH1, TH2 `Conn_01x01`; X1 `Crystal_GND24`; Q1 `MMBT3906`; R2, R3 `R_Pack04`; H1-H13 `MountingHole`; FID1-6 `Fiducial`; TP1-TP4, TP7-TP9 `TestPoint` |
-| C | U3 `Sensor_Die_23L` | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; TH1, TH2 `Conn_01x01`; X1 `Crystal_GND24`; R2, R3 `R_Pack04`; H1-H5 `MountingHole`; FID1-6 `Fiducial`; TP1-TP5, TP7-TP9 `TestPoint` |
-| D | - | J1 `Conn_02x05_Odd_Even`; J3 `Conn_02x12_Odd_Even`; X1 `Crystal_GND24`; R3 `R_Pack04` |
+| A | X1 `XRCGB24M` | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; J3 `Conn_02x12_Odd_Even`; R3 `R_Pack04`; H1 `MountingHole_Pad`; TP7 `TestPoint` |
+| B | U3 `Sensor_Die_18L`; X1 `XRCGB24M` | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; J3, J4, J5, J7, J8, J9 `Conn_01x01`; J6 `Conn_01x05`; TH1, TH2 `Conn_01x01`; Q1 `MMBT3906`; R2, R3 `R_Pack04`; H1-H13 `MountingHole`; FID1-6 `Fiducial`; TP1-TP4, TP7-TP9 `TestPoint` |
+| C | U3 `Sensor_Die_23L`; X1 `XRCGB24M` | J1 `Conn_02x05_Odd_Even`; J2 `Conn_01x05_MountingPin`; TH1, TH2 `Conn_01x01`; R2, R3 `R_Pack04`; H1-H5 `MountingHole`; FID1-6 `Fiducial`; TP1-TP5, TP7-TP9 `TestPoint` |
+| D | X1 `XRCGB24M` | J1 `Conn_02x05_Odd_Even`; J3 `Conn_02x12_Odd_Even`; R3 `R_Pack04` |
 | S206_full | U3 `Sensor_Die_18L`; J1 `Conn_01x12_Tabs` (DNP) | P3 `Conn_02x12_Odd_Even_MountingPin`; TH1, TH2 `Conn_01x01`; R2, R3 `R_Pack04`; H1-H3 `MountingHole_Pad` |
 | S206_half | U5 `Sensor_Die_18L` | P3 `Conn_02x12_Odd_Even_MountingPin`; TH1, TH2 `Conn_01x01`; X1 `ECS-2520MV-xxx-xx`; U4 `74AHC1G32`; R2, R3 `R_Pack04`; H1 `MountingHole_Pad`; H2 `MountingHole`; TP1 `TestPoint` |
 | S304_full | U3 `Sensor_Die_23L` | P3 `Conn_02x12_Odd_Even_MountingPin`; TH1, TH2 `Conn_01x01`; R2 `R_Pack04`; H1, H3 `MountingHole_Pad`; H2 `MountingHole`; TP1-TP18 `TestPoint` |
@@ -117,7 +118,7 @@ Libraries in full: `Connector_Generic:`, `Connector_Generic_MountingPin:`, `Devi
    UNK. **Land 17** (VBIAS) is wired on B only.
 5. **23-land die names keep the user's "_P"** (FRAME_P, RW_P, PCLK_P, MCLK_P) while the nets drop it (CAM_FRAME ...):
    a one-line change per pin if the user prefers the short names.
-6. **Crystal "G" pin = the datasheet's "No connect"** (XRCGB24M (2) and the land joined to it): the stock symbol's
+6. (Settled after review: the family `XRCGB24M` makes 2 / 4 `no_connect`.) **Crystal "G" pin = the datasheet's "No connect"** (XRCGB24M (2) and the land joined to it): the stock symbol's
    label reads as ground; on A-D it stays open (NC flag), as Murata allows.
 7. **MMBT3906 stock fields** (Description, Footprint filter, Datasheet) describe the SOT-23 part; B's is the SOT-523
    MMBT3906T: set Value / Description / Datasheet by the field convention.
@@ -138,3 +139,27 @@ Libraries in full: `Connector_Generic:`, `Connector_Generic_MountingPin:`, `Devi
   probe's box writer, not by the real library build. Two contract points the tool must handle: stacked pins
   (`num: [..]`, `Conn_01x12_Tabs` 13 / 14) and the empty pin name `""` (KiCad's unnamed pin; not "~").
 - Point 2 (die-side SPI net names) and point 8 (FPC tabs to MP) go to the SC0a page.
+
+## 7. After review (rsy2, `schematic/reviews/symbols_review_rsy2.md`; applied 2026-12-04)
+
+| # | Change | Why |
+|---|---|---|
+| 1 | `Sensor_Die_18L` width 17.78 -> **20.32 mm** | "ARESET_N" and "VBIAS" had one character between them at 1x; it was the library's only build warning |
+| 2 | `Sensor_Die_23L` left side: **MCLK_P, gap, ARESET_N, FRAME_P, RW_P, PCLK_P**, gap, DATA0-7 (body unchanged) | the filter array carrying die lands 13-16 (S304_full / S304_half L1 pads 1-4, S304_full_27 U1 pads 5-8, checked in rsy2's `arrays.txt`) now draws without crossings |
+| 3 | NEW `family:XRCGB24M` for A-D X1 (replaces stock `Crystal_GND24`) | Murata: (1) / (3) crystal, (2) "No connect" with the 4th land joined to it; pins 2 / 4 `no_connect`, so nothing reads as a ground and no flag is needed. Pad check on all four land types (`XTAL_2016_4P` A / D, `_bn` B, `_BE` C): 1-4 counter-clockwise, 1 / 3 one diagonal (XTAL1 / XTAL2 on all four), 2 / 4 the other (no net on all four) |
+
+Not taken over (rsy2's drafting note, not a symbol change): draw the S206 boards' R3 as `Device:R_Pack04_Split` so the
+MISO line does not cross nSS / SCLK / MOSI; the drafters decide (the symbol keeps the usual SPI order).
+
+Checks after the changes:
+- `tools/sch.py --lib --gallery --out work/schematic/sy3/`: 13 family symbols, **0 errors, 0 warnings**; gallery PDF
+  rendered and looked at (crops `work/schematic/sy3/c_dies.png`, `c_xtal.png`, `c_fpc.png`): the 18L names have a
+  clear gap, the 23L order reads ARESET_N / FRAME_P / RW_P / PCLK_P, the crystal shows 1 / 3 with KiCad's X marks on
+  the no-connect pins 2 / 4.
+- `check_symbols.py` (now also X1 on A-D): 0 problems, every land's pads once.
+- `ptest_x.py` (parity + ERC on a copy of A with X1 = `XRCGB24M`, no flags on pins 2 / 4): parity only the known
+  `unconnected-(X1-Pad2)` / `(X1-Pad4)` items (the checker's filter); ERC: no unconnected-pin item for 2 / 4.
+- For the tool (tw): its sheet check warns "no PCB net and no no-connect flag" also for pins of type `no_connect`
+  (X1.2 / X1.4, the MFi parts' NC pins); KiCad needs no flag there, so the warning could skip that pin type
+  (or drafters add the flag anyway).
+
