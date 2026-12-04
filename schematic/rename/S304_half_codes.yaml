@@ -1,0 +1,6 @@
+# S304_half: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
+# B Q1 left out: its maker is not known (an mpn is never guessed).
+- {ref: P3, mpn: "DF40C-24DP-0.4V(51)", manufacturer: "Hirose", datasheet: "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN"}
+- {ref: U2, mpn: "LP5907SNX-2.8/NOPB", manufacturer: "Texas Instruments", datasheet: "https://www.ti.com/lit/ds/symlink/lp5907.pdf"}
+- {ref: U4, mpn: "74AHC1G32GW,125", manufacturer: "Nexperia", datasheet: "https://assets.nexperia.com/documents/data-sheet/74AHC_AHCT1G32.pdf"}
+- {ref: U3, mpn: "MX25L3233FZBI-08G", manufacturer: "Macronix", datasheet: "https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F,%203V,%2032Mb,%20v1.7.pdf", description: "SPI NOR flash 32 Mbit 3 V, USON-8 4 x 3 mm; marking MX25 L3233F; the last letter (G / Q, manufacturing site) open"}

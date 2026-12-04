@@ -107,7 +107,7 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 |---|---|---|
 | M | Method page answered | **answered 2026-12-04** (above) |
 | SC0a | conventions page, tools, symbols | **answered 2026-12-04** (above) |
-| SC0 | PCBs refactored, tools, symbol library, style guide | **reached 2026-12-04** (below); the order-code research (oc) is merged when it reports |
+| SC0 | PCBs refactored, tools, symbol library, style guide | **reached 2026-12-04** (below), order codes merged |
 
 ### Phase 0 wave 1 results (2026-12-04)
 
@@ -132,6 +132,7 @@ a report. Open for wave 2: X1 (A-D) family crystal with pins 2 / 4 no-connect; S
 | Style guide (sg) | `DRAFTING.md` "Schematic style": ~60 numbered rules (13a label policy), the family sheet plan (A-D A3: Overview / Power / MCU / USB / Camera; sensor boards A4: Overview / Connector / Power / Sensor (+ Flash on the half boards); S304_full_27 no Power sheet), 16 templates; sample = A's Power sheet (lint 0; `work/schematic/sg/A_power_sample-2.png`); `style_sg.md` |
 | Renames applied (ra1-ra4) | all nine boards through `tools/rename.py` (106 net renames, every part line), dry runs clean; private builds before / after of every board AND both fab variants: **samecopper IDENTICAL on all 27 pairs**, DRC 0 / 0 with the same decided exclusions, readback 0, the fields on every footprint; reports `apply_ra1..4.md` |
 | By hand (orchestrator) | S206_full J1 tabs 13 / 14 -> MP (ra3, shared footprint FPC12_P0.5_TABS: S206_full its only user; `Conn_01x12_Tabs` deleted); S304_full fab note `+2V8_CAM`; B's EXB04 note; a dated header line in every nets.yaml |
+| Order codes (oc, the user's 10a "search order codes in the internet") | `schematic/reviews/order_codes.md`, `schematic/rename/order_codes.yaml`: TPS62590DRVR (A-D U4; R / T reel letter open), DF40C(2.0)-24DS-0.4V(51) (A / D J3), S25FL032P0XNFI011 (B U5; packing digit open), MX25L3233FZBI-08G (half boards' U3; site letter G / Q open), 74AHC1G32GW,125 (half boards' U4); LP5907SNX-2.8/NOPB and the P3 code confirmed. B's Q1 keeps no mpn (maker unknown: Diodes / onsemi / MCC all make an MMBT3906T; never guessed). Merged by the orchestrator via `schematic/rename/<B>_codes.yaml` + `rename.py --parts`; A, B, C, D, S206_half, S304_half rebuilt: DRC 0 / 0, readback 0 |
 | Shared builds | the nine `out/<B>/` rebuilt with `draw.py <B> --drc` (logs `work/schematic/orch/rebuild_<B>.log`). The fab sets in `out/<B>/fab/` are NOT regenerated: they keep the old net names / fields until each board's schematic sync (the user's 13a) |
 
 Notes for the drafters (from the reviews): draw the 206 boards' R3 as `Device:R_Pack04_Split` (MISO crosses
@@ -141,4 +142,4 @@ otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB
 **Resume here (2026-12-04)**: stop SC0 (compaction). Next: phase 1, the pilot board C: sheet drafters per the
 sheet plan (Overview, Power, MCU, USB, Camera), templates cut from C (processor block, 23-land die block),
 reviewers, fixers; checks parity / netlist / ERC / lint; review page; sync C's PCB names to KiCad's (13a), C's fab
-sets regenerated; stop SC1. Merge the order codes (oc, `schematic/rename/order_codes.yaml`) when it reports.
+sets regenerated; stop SC1.
