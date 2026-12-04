@@ -27,6 +27,9 @@ note: >-
   528.9-530.8 on the +-3.5 rows (median 529.65, ~0.4 short in the corner rounding, r ~3.5) -> 530.45; the long
   edges leave their straight line from x ~527-529 (edgeline, j10prof.py); pins 3 / 5 / 7 / 9 run into their via
   pads (535+), pin 12 into the pour. Tabs unchanged. Paste kept (the photo shows solder; the orchestrator).
+  Schematic stage (agent ra3, 2026-12-04; the user's SC0a "settled" list): the two tabs renumbered 13 / 14 -> MP, as
+  P3's / A's J2's / C's FPC tabs (KiCad's mounting-pad name; the stock symbol Conn_01x12_MountingPin fits); copper
+  unchanged. S206_full is the only user (moved into the shared folder by the orchestrator).
 pads:
   - {num: 1, shape: rect, at: [-31.0, "-2.75mm"], size: [38.4, 10.7]}
   - {num: 2, shape: rect, at: [-31.0, "-2.25mm"], size: [38.4, 10.7]}
@@ -40,5 +43,5 @@ pads:
   - {num: 10, shape: rect, at: [-31.0, "1.75mm"], size: [38.4, 10.7]}
   - {num: 11, shape: rect, at: [-31.0, "2.25mm"], size: [38.4, 10.7]}
   - {num: 12, shape: rect, at: [-31.0, "2.75mm"], size: [38.4, 10.7]}
-  - {num: 13, shape: rect, at: [31.25, -139.6], size: [37.85, 19.4], note: "tab land beside pin 1's end (side bottom, rot 0: the board's bottom tab, y 458.1)"}
-  - {num: 14, shape: rect, at: [31.25, 139.6], size: [37.85, 19.4], note: "tab land beside pin 12's end (side bottom, rot 0: the board's top tab, y 178.9)"}
+  - {num: MP, shape: rect, at: [31.25, -139.6], size: [37.85, 19.4], note: "tab land beside pin 1's end (side bottom, rot 0: the board's bottom tab, y 458.1); was 13"}
+  - {num: MP, shape: rect, at: [31.25, 139.6], size: [37.85, 19.4], note: "tab land beside pin 12's end (side bottom, rot 0: the board's top tab, y 178.9); was 14"}

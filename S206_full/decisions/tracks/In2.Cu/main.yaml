@@ -19,11 +19,11 @@
 # Width: the thin class w 2.76 (0.07 mm; DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil.
 
 # ---- number 8 (+2V8): V003 -> V026 -> V046 (not seen on the X-ray)
-- {id: TK001, net: +2V8, w: 2.76, path: [V003, [554.6, 30.0], [446.0, 30.0], [414.0, 62.0], [118.0, 62.0], [58.0, 122.0], [58.0, 322.7], V026], note: "supposed (inner; number 8, +2V8): shortest clean route (the layer trial's path, squared to 45 degrees); not seen on the X-ray (the reader: the top strip is readable and shows no gap pair). Over H1 at y 30 (21 from its hole; 30 from the top edge), down to y 62 to pass under V001's hole (24.7), W along y 62, down x 58 between V017 / V019 (14.9 / 15.7 from their holes) into V026."}
-- {id: TK002, net: +2V8, w: 2.76, path: [V026, [38.0, 456.9], V046], note: "supposed (inner; number 8, +2V8): shortest clean route V026 -> V046 down x 38 (49 from V040 / V048). The user numbered V046 8 with V026 and V003: joined inside as well as by R2's left-column strip on B.Cu."}
+- {id: TK001, net: +2V8_CAM, w: 2.76, path: [V003, [554.6, 30.0], [446.0, 30.0], [414.0, 62.0], [118.0, 62.0], [58.0, 122.0], [58.0, 322.7], V026], note: "supposed (inner; number 8, +2V8): shortest clean route (the layer trial's path, squared to 45 degrees); not seen on the X-ray (the reader: the top strip is readable and shows no gap pair). Over H1 at y 30 (21 from its hole; 30 from the top edge), down to y 62 to pass under V001's hole (24.7), W along y 62, down x 58 between V017 / V019 (14.9 / 15.7 from their holes) into V026."}
+- {id: TK002, net: +2V8_CAM, w: 2.76, path: [V026, [38.0, 456.9], V046], note: "supposed (inner; number 8, +2V8): shortest clean route V026 -> V046 down x 38 (49 from V040 / V048). The user numbered V046 8 with V026 and V003: joined inside as well as by R2's left-column strip on B.Cu."}
 
 # ---- number 13 (VIN): V008 -> V037
-- {id: TK003, net: VIN, w: 2.76, path: [V008, [644.8, 310.1], V037], note: "supposed (inner; number 13, VIN): shortest clean route (X-ray blind: the P3 field): down V008's x 644.8, SW on V037's diagonal x+y 954.9 (22.3 from V031, 45 from V023's hole)."}
+- {id: TK003, net: VIN_A, w: 2.76, path: [V008, [644.8, 310.1], V037], note: "supposed (inner; number 13, VIN): shortest clean route (X-ray blind: the P3 field): down V008's x 644.8, SW on V037's diagonal x+y 954.9 (22.3 from V031, 45 from V023's hole)."}
 
 # ---- number 7 (MCLK): V016 -> V015
 

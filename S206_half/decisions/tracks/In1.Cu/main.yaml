@@ -11,4 +11,4 @@
 # Coordinates: y for horizontal runs, x for vertical, x+y for NE/SW diagonals, x-y for NW/SE diagonals. Distances below
 # are centre-to-centreline (mil); "gap" = edge to edge (track edge to the other via's hole wall on In1: no inner pad
 # there, board.yaml via_unconnected_layers).
-- {id: TJ003, net: U3_VCC, w: 3, path: [V045, [301.38, 438.64], V034], note: "supposed (inner; number 10, with In2's V034 -> V046): the layer trial lt206's C2 (In2 has no room: CAM_PCLK's descent cuts V045 off from V034), shortest clean route: V045 -> NE 45 (x+y 740.02) -> a 0.83-mil stub along y 438.64 inside V034's pad to its centre. Tightest: V044 22.7 from the diagonal (hole gap 17.2); V032 46.2."}
+- {id: TJ003, net: FLASH_VCC, w: 3, path: [V045, [301.38, 438.64], V034], note: "supposed (inner; number 10, with In2's V034 -> V046): the layer trial lt206's C2 (In2 has no room: CAM_PCLK's descent cuts V045 off from V034), shortest clean route: V045 -> NE 45 (x+y 740.02) -> a 0.83-mil stub along y 438.64 inside V034's pad to its centre. Tightest: V044 22.7 from the diagonal (hole gap 17.2); V032 46.2."}
