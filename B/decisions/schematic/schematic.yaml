@@ -2,7 +2,7 @@
 # Family sheet plan (DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
 # sheet symbols 2000 x 1000 mil at x = 1000 + 2500 k, y = 1700, no sheet pins (sheets join by global labels and
 # power symbols).
-title: "Board B: camera main board with on-board sensor (18-land die)"
+title: "Board B: camera main board with on-board sensor"
 original: {name: "PN 297", rev: "2", date: "30 Sept 2014"}
 date: "2026-12-04"
 rev: "1"

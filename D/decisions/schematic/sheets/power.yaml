@@ -1,0 +1,65 @@
+# Board D, sheet "Power" (page 2, A3), drafter xp (phase 2, 2026-12-04), from dp2's proof and C's sheet.
+# Flow left -> right, supplies up, ground down. Blocks as on C: the buck (template buck_tps62590) and the LDO (template
+# ldo_main) side by side on the top row, the MCU supply pins (template mcu_power, full width) on the second row, the
+# ERC power flags (D's own frame, style 4.5) at the bottom.
+# D's deltas: buck: FB1 (bead, the same symbol as T_L1) mapped and turned, L8 and C6 turned, no TPs; LDO: FB3 (bead,
+# another symbol than C's inductor L27) as D's own part on T_L27's point, C14 turned, no C7, no TP9; MCU supply pins:
+# C8, C25, R26 turned. D's +2V8 also leaves the board at J3.4 (Camera sheet): an "Off board:" note.
+
+templates:
+  - template: buck_tps62590
+    at: [700, 900]
+    refs: {T_L1: FB1, T_C1: C1, T_U4: U4, T_R1: R1, T_L8: L8, T_R19: R19, T_C23: C23, T_R24: R24, T_C6: C6}
+    omit: [T_TP7, T_TP8]
+    turn: [T_L1, T_L8, T_C6]
+  - template: ldo_main
+    at: [9100, 900]
+    refs: {T_C14: C14, T_U1: U1, T_C2: C2}
+    omit: [T_L27, T_C7, T_TP9]
+    turn: [T_C14]
+  - template: mcu_power
+    at: [700, 4000]
+    refs: {T_U2: U2, T_C8: C8, T_C24: C24, T_C25: C25, T_C26: C26, T_C27: C27, T_C9: C9, T_C10: C10,
+           T_R25: R25, T_C12: C12, T_R26: R26}
+    turn: [T_C8, T_C25, T_R26]
+
+symbols:
+  # LDO: D's own bead on T_L27's point (template [1000, 600] + [9100, 900]); D: 1 = VIN (left), 2 = VIN_A
+  - {ref: FB3, at: [10100, 1500], rot: 90}
+
+texts:
+  # D's own note in the LDO frame (the template leaves this line free)
+  - {at: [9300, 2700], text: "Off board: +2V8 also supplies the sensor board through J3.4 (Camera sheet)"}
+
+frames:
+  - {at: [700, 8400], size: [5300, 1200], title: "ERC power flags"}
+
+wires:
+  # one 200 mil wire per power net of this sheet that no power-output pin drives, in power-tree order (+2V8 has U1 OUT:
+  # no flag); the USB / camera rails (USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) take their flags where they are made
+  - [[1100, 9000], [1100, 9200]]
+  - [[1800, 9000], [1800, 9200]]
+  - [[2500, 9000], [2500, 9200]]
+  - [[3200, 9000], [3200, 9200]]
+  - [[3900, 9000], [3900, 9200]]
+  - [[4600, 9000], [4600, 9200]]
+  - [[5300, 9000], [5300, 9200]]
+
+power:
+  # supplies: symbol on top pointing up, the flag below; grounds: the flag on top, the symbol below
+  - {net: VBUS, at: [1100, 9000], dir: up}
+  - {net: VIN, at: [1800, 9000], dir: up}
+  - {net: VIN_A, at: [2500, 9000], dir: up}
+  - {net: VDD, at: [3200, 9000], dir: up}
+  - {net: VDDA, at: [3900, 9000], dir: up}
+  - {net: VSSA, at: [4600, 9200], dir: down}
+  - {net: GND, at: [5300, 9200], dir: down}
+
+flags:
+  - {at: [1100, 9200], dir: down}
+  - {at: [1800, 9200], dir: down}
+  - {at: [2500, 9200], dir: down}
+  - {at: [3200, 9200], dir: down}
+  - {at: [3900, 9200], dir: down}
+  - {at: [4600, 9000], dir: up}
+  - {at: [5300, 9000], dir: up}
