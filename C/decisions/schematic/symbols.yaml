@@ -14,7 +14,7 @@
 - {ref: U5, symbol: "Memory_Flash:W25Q32JVSS"}
 - {ref: U6, symbol: "family:MFI337S3959"}
 - {ref: X1, symbol: "family:XRCGB24M"}
-- {ref: J1, symbol: "Connector_Generic:Conn_02x05_Odd_Even"}
+- {ref: J1, symbol: "Connector_Generic:Conn_01x10"}   # pad field drawn as one column (rv1-q1)
 - {ref: J2, symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin"}
 - {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}
 - {refs: [H1, H2, H3, H4, H5], symbol: "Mechanical:MountingHole"}

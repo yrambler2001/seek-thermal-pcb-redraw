@@ -1,4 +1,4 @@
-# Board C, sheet "MCU" (page 3, A3), agent dm, 2026-12-04 (schematic phase 1, pilot).
+# Board C, sheet "MCU" (page 3, A3), agent dm, 2026-12-04 (schematic phase 1, pilot; fix round after rv1).
 # Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + C's
 # own port-6 ties, CP_RST, boot note), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2:
 # Straps and unused | SPI flash. U2 units here: B System, G GPIO, C SPIFI (style 6.5).
@@ -7,32 +7,32 @@ templates:
     at: [700, 700]
     refs: {T_U2: U2, T_X1: X1, T_C20: C20, T_C21: C21, T_C19: C19, T_R3: R3, T_J1: J1}
   - template: mcu_gpio
-    at: [700, 3700]
+    at: [700, 4000]
     refs: {T_U2: U2}
     omit: [boot3_p1_0, nc_g4]            # C: P2_9 / P1_0 open; P1_7 = CP_RST
   - template: spi_flash
-    at: [5400, 3700]
+    at: [5800, 4000]
     refs: {T_U2: U2, T_U5: U5, T_C22: C22}
 
-# ---- C's own items in the Straps block (template at [700, 3700]: U2 unit G at [2300, 5200], left pins x 1400,
+# ---- C's own items in the Straps block (template at [700, 4000]: U2 unit G at [2300, 5500], left pins x 1400,
 #      right pins x 3200)
 wires:
   # CP_RST (P1_7, G4) -> the authentication chip U6 on the USB sheet
-  - [U2.G4, [3500, 4600]]
+  - [U2.G4, [3500, 4900]]
   # port 6: P6_1, P6_4, P6_5, P6_11 tied to GND (comb, bus x 1200, GND at its bottom end); P6_0, P6_9 open
-  - [U2.G5, [1200, 5700], [1200, 6100], U2.C9]
-  - [U2.F6, [1200, 5800]]
-  - [U2.F9, [1200, 5900]]
+  - [U2.G5, [1200, 6000], [1200, 6400], U2.C9]
+  - [U2.F6, [1200, 6100]]
+  - [U2.F9, [1200, 6200]]
 
 labels:
-  - {net: CP_RST, at: [3500, 4600], dir: right, kind: global, shape: output}
+  - {net: CP_RST, at: [3500, 4900], dir: right, kind: global, shape: output}
 
 power:
-  - {net: GND, at: [1200, 6100], dir: down}
+  - {net: GND, at: [1200, 6400], dir: down}
 
 nc: [U2.B10, U2.H1, U2.H7, U2.F8]
 
 texts:
-  - {at: [900, 6900], text: "Unused, tied to GND as built: P6_1, P6_4, P6_5, P6_11; P6_0, P6_9, P2_9, P1_0 open"}
-  - {at: [900, 7100], text: "As built: boot pins P2_9, P2_8, P1_2, P1_1 all HIGH (P2_8 on VDD, the rest pulled up)"}
-  - {at: [900, 7300], text: "As built: all HIGH is no pin boot mode: the boot source comes from the OTP (BOOT_SRC)"}
+  - {at: [900, 7200], text: "Unused, tied to GND as built: P6_1, P6_4, P6_5, P6_11; P6_0, P6_9, P2_9, P1_0 open"}
+  - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
+  - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}

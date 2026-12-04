@@ -90,3 +90,46 @@ Global labels / power symbols keep their names.
 - C's sheet: `work/schematic/dm/C_dm-3.png` (page 3 of `work/schematic/dm/C_dm.pdf`), crops `work/schematic/dm/crop_a.png`,
   `crop_b.png` (row 1), `crop_c.png` (row 2).
 - A's proof: `work/schematic/dm/A_dm-2.png`, crop `work/schematic/dm/crop_A.png`.
+
+## 7. Fix round (after review rv1, 2026-12-04)
+
+Brief: the coordinator's fix list (rv1 items for the MCU sheet + the decided SPIFI labels and J1 drawing). Written:
+`C/decisions/schematic/sheets/mcu.yaml`, `schematic_common/templates/mcu_system.yaml`, `spi_flash.yaml`, `mcu_gpio.yaml`,
+and the J1 line of `C/decisions/schematic/symbols.yaml` (only that line). Round-1 templates kept in
+`work/schematic/dm/*_round1.yaml`.
+
+| Item | What changed |
+|---|---|
+| SPIFI labels (decided) | `spi_flash`: local labels SPIFI_CS, SPIFI_SCK, SPIFI_MOSI, SPIFI_MISO, SPIFI_SIO2, SPIFI_SIO3 on the six wires, one column (local x 1800); U5 / C22 / the rail moved 200 mil right to give the labels room; KiCad now names them `/MCU/SPIFI_*` |
+| rv1-q1, J1 as one column (decided) | symbol `Connector_Generic:Conn_01x10` (pads 1-10 = pin numbers; parity unchanged). Pads 1-5 face U2B's TCK, TMS, TDI, TDO, RESET: five straight wires carrying their local labels (one column at local x 5000; DBGEN's label at its stub end in the same column); C19 now hangs from the RESET_N line itself (the reset RC at the line). Pads 6-10 leave in a 200 mil staircase downward: GND, VBUS (turning left under pad 6's GND, symbol pointing up), GND, USB_DM_CONN / USB_DP_CONN global labels turning right under J1. Reason for the staircase: a GND (pointing down) directly above VBUS (pointing up) cannot both sit on straight stubs at 100 mil pitch |
+| R3 | R3's line order still crosses U2's in any wired drawing (checked again: from above the bundle the drops would cross 10 times), so R3 sits right of J1, turned (rot 270) with its four local labels in ONE column on the left and the VDD comb on the right (rule 5.2 now met; the two-column staircase of round 1 is gone). Labels: 10 instead of 15 |
+| rv1-2 / rv1-3 (`[4]` references) | solved by the new layout: USB_DM_CONN / USB_DP_CONN point right with nothing after them (their `[4]` free), no symbol near them; the Reset and debug frame is 6800 wide now (was 7800) |
+| rv1-5 | `mcu_gpio` note: "P2_7 (ISP) tied to VDD: no ISP entry at reset; P2_8 (BOOT2) tied to VDD (boot pin)" |
+| rv1-6 | C's boot notes: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside" / "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"; the Straps frame is 4800 wide (was 4400) so the lines fit |
+| rv1-7 | `spi_flash` note: "As built: U5 on +2V8, U2's SPIFI pins on VDD 2.28 V (U5 VIH = 0.7 x 2.8 V = 1.96 V)"; frame 4400 x 2900, notes at local y 2500 / 2700 |
+| X1 (new crystal graphics) | fields "X1 / 24MHz" above the body, clear of the XTAL1 wire; load caps and their values unchanged and clear. Zoom-only: the pin numbers "2" / "4" touch the no-connect X at pins 2 / 4 (the symbol's numbers; not visible at 1x) |
+| Sheet layout | row 1 frames 3000 tall (was 2700); row 2 at y 4000 (Straps) and x 5800 / y 4000 (SPI flash) |
+
+**Other boards' deltas, updated** (proofs rebuilt):
+
+| Board | mcu_system | spi_flash | symbols.yaml |
+|---|---|---|---|
+| A | omit `[T_R3, r3_pullups]`; own R3 at local [8700, 900] rot 90 (pads 5-8 on the left: DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK), the same label column (x 8300) and VDD comb (x 9100); C19 as C | `turn: [T_C22]` | J1 -> `Connector_Generic:Conn_01x10` |
+| B | none | omit `[T_U5, u5_gnd]`, own S25FL032P at local [3000, 1400], six SPIFI wires (the labels stay on them), VCC stub to [3100, 600], GND stub + symbol at [3100, 2100] | J1 -> `Conn_01x10` |
+| D | as A + `turn: [T_C19]` | `turn: [T_C22]` | J1 -> `Conn_01x10` |
+
+J1 nets are the same on A, B, C, D (1 TCK_SWCLK, 2 TMS_SWDIO, 3 TDI, 4 TDO_SWO, 5 RESET_N, 6 / 8 GND, 7 VBUS, 9
+USB_DP_CONN, 10 USB_DM_CONN): their `symbols.yaml` need the same J1 line.
+
+**Checks**
+
+| Check | Result |
+|---|---|
+| C private build (`--work dm`, MCU sheet only) | 0 errors (warnings: other sheets not placed); lint **0**; netlist **0 split, 0 joined** |
+| C integrated view (`--work dm_int`: today's `C/decisions/schematic` with this `mcu.yaml`) | 0 errors, 0 warnings; netlist **68 / 68 nets same pads**, 0 split / 0 joined; lint 0; ERC 8 items, all 8 on the accepted list, 0 left; parity: no footprint / value / DNP item on my parts (net names only) |
+| A proof (`work/schematic/dm/A_sch/`, mcu_system + mcu_gpio) | 0 errors; 0 split / 0 joined; lint 0 |
+| D proof (`work/schematic/dm/D_sch/`, spi_flash + mcu_system with `turn: [T_C19]`, `[T_C22]`) | 0 errors; 0 split / 0 joined; lint 0 |
+| B try (`work/schematic/dm/B_sch/`, spi_flash with S25FL032P) | 0 errors; 0 split / 0 joined; lint 0 |
+
+Pictures: `work/schematic/dm/C_dm-3.png` (the integrated page 3), crops `work/schematic/dm/crop_a.png`,
+`crop_b.png` (row 1), `crop_c.png` (row 2); A: `work/schematic/dm/crop_A.png`.

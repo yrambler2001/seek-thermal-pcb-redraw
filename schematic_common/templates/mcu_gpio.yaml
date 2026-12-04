@@ -1,4 +1,4 @@
-# Template mcu_gpio (agent dm, 2026-12-04; schematic phase 1, pilot board C): block "Straps and unused pins" of the
+# Template mcu_gpio (agent dm, 2026-12-04; schematic phase 1, pilot board C; note fixed after review rv1): block "Straps and unused pins" of the
 # MCU sheet: U2 unit G (GPIO) with the tie-offs and no-connects. Local coordinates, mil; the frame's top-left = [0, 0].
 #
 # Boards: A, B, C, D (symbols_sy1.md section 4 + appendix). The template holds what all four share, plus three
@@ -18,7 +18,7 @@ uses:
   T_U2: "family:LPC4330FET100"
 
 frames:
-  - {at: [0, 0], size: [4400, 3800], title: "Straps and unused pins: U2 unit G (GPIO)"}
+  - {at: [0, 0], size: [4800, 3800], title: "Straps and unused pins: U2 unit G (GPIO)"}
 
 symbols:
   - {ref: T_U2, unit: 7, at: [1600, 1500]}
@@ -60,6 +60,6 @@ nc:
   - T_U2.H4
 
 texts:
-  - {at: [200, 2800], text: "P2_7 (ISP) and P2_8 (BOOT2) tied to VDD: no ISP entry at reset"}
+  - {at: [200, 2800], text: "P2_7 (ISP) tied to VDD: no ISP entry at reset; P2_8 (BOOT2) tied to VDD (boot pin)"}
   - {at: [200, 3000], text: "Unused, tied to GND as built: ADC0_0 to ADC0_3, CLK2 (CLK2 resets as an output)"}
   - {at: [200, 3200], text: "As built: P2_9 (BOOT3) joined only to P1_0, both pulled up inside", id: boot3_p1_0}
