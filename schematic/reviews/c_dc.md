@@ -122,3 +122,52 @@ Checks:
 | ERC (private) | +2V8 and GND not driven (made / flagged on Power) + U2 units not placed: expected; the CAM_VCC rails no longer appear |
 | proofs with the new templates + `turn` | A (cam_mcu + shutter), D (the same), S304_half (die23): each 0 errors, 0 split, 0 joined, lint 0 (S304_half: 1, the proof root's sheet-symbol text) |
 | integrated snapshot (all sheets as on disk, `--work dc_all --force`) | the USB sheet is mid-fix (rv2-2: `T_C18` in auth_mfi337 not mapped yet: 4 tool errors there, not Camera); forced build: netlist 68 / 68 same pads, 0 split, 0 joined; lint 0; ERC 8 items, all the decided `pin_to_pin` (MCU), none on Camera |
+
+## Round 1b (order codes) (drafter dc2, 2026-12-04)
+
+The user's review of C: order codes on the schematic for all parts. With the tool showing Reference / Value / MPN
+(tx2), the Camera sheet had 11 lint problems + 1 style note (my private build before any change; tx2 counted 12):
+the rail caps' codes overlapping in their 500 mil pairs (C3 / C15, C4 / C16, C5 / C17) and crossed by the VCC drops,
+R2's code crossed by the fan-out, R5's Reference on the RW line, L2's code on its own body and pin numbers. Nothing
+hidden, no smaller or turned text: the blocks were re-spaced. Changed: `C/decisions/schematic/sheets/camera.yaml`,
+`schematic_common/templates/cam_mcu.yaml`, `die23.yaml` (`shutter.yaml` unchanged: no finding on C, A, B, D).
+
+| Where | What moved | Why |
+|---|---|---|
+| `cam_mcu` control lines | FRAME now leaves from J4 (row 4); RW climbs from row 7 to row 5 at x 1200; PCLK climbs after R5 to row 6 at x 1800 (was row 8). Far column: MCLK 0, ARESET 2, FRAME 4, RW 5, PCLK 6 | frees rows 7-11 over R5 and L2: R5's three texts stand above it (rows 7-9, 150 mil from RW's climb, 100 from PCLK's), L2's above L2 (rows 8-10, 175 mil under PCLK, 125 over its pin numbers) |
+| `cam_mcu` arrays | L2 [2200, 0] -> [2300, 0], L5 [2700, 400] -> [2800, 400]; far column x 3100 -> 3200; L2 / L5 texts by `field_at` (Reference, Value; the code one line under) | L2's texts right of PCLK's climb; L5's texts below it (rows 21-23) |
+| `die23` rails | rail pitch 800 -> 1000 mil (A y -3600, B -2600, C -1600); caps 2.2uF x -1100 -> -2800, 1nF -600 -> -1400; TPs between the caps (x -2400, TP4 -2000) | each cap's texts stand right of it with room for 20 characters before the next cap / the drops (style 2.7); a TP circle (320 mil over its rail) clears the codes of the rail above |
+| `die23` R2 | texts under R2 (`field_at` x -4800, y -2200 / -2100, code -2000) | the fan-out runs up over R2 |
+| `die23` note | `note_die` y 2200 -> 2400 | cam_mcu sits 200 mil lower on C |
+| C sheet | cam_mcu at [1500, 5900] (was 5500), die23 at [6700, 5300] (was 5100), frame 7300 x 6900; board wires: FRAME / RW / PCLK straight, MCLK / ARESET_N step down one row, the data bus steps up four rows together (x 4800-5500); labels unchanged (x 6100, die rows) | the template's new far-column rows meet the die's rows |
+
+Kept: every net, label, flag, the blocks and the review fixes (13 local CAM_* labels, FLAG+ / FLAG- global, the
+PWR_FLAGs where the rails are made, the as-built note).
+
+Template deltas for the other boards (headers rewritten):
+- `cam_mcu` A / D: own L5 at [2800, 400] (A rot 270, D rot 90) with `field_at` Reference [2800, 675, center],
+  Value [2800, 775, center] (the code under them); own PCLK wire U2.J8 -> [1800, -400] -> [1800, -800] ->
+  [3200, -800]; camera labels at x 3200. The SSP lines (A10 + J2, A8 + J1, K1, K2 -> R2, A: E8) can no longer pass
+  under L5 (its code needs rows 21-23): in the proofs their labels stand in a column at x 1900 (A's FPA_EN one row
+  lower, under R2's code). A / D's own sheets (phase 2) decide where J3 goes.
+- `die23` S304 boards: rail starts for S304_full's own fan-out [-4200, -3600] / [-4400, -2600] / [-4000, -1600];
+  S304_half's own R2 (FLASH_VCC leaving pin 8 downwards at x -4300) puts its texts left under it.
+
+Checks:
+
+| Build | Tool | Lint before -> after | Netlist |
+|---|---|---|---|
+| C, all five sheets (`--work dc2`, my copy) | 0 errors | Camera 11 + 1 style -> **0** (whole C 0) | 68 / 68 same pads, 0 split, 0 joined; ERC 8, all accepted; parity 0 left; names 0 differ |
+| C, all sheets as on disk after copying mine (`--work dc2_all`, dp2 / dm2 / du2 committed) | 0 errors, 0 warnings | **0** problems, 0 style notes | 68 / 68, 0 split, 0 joined; ERC 8 accepted, 0 left; parity 0 left |
+| proof A (cam_mcu + shutter, `--work dc2_A`) | 0 errors (warnings: not placed only) | 3 + 1 style -> **0** | 32 same pads, 0 split, 0 joined (as before) |
+| proof D (cam_mcu + shutter, `--work dc2_D`) | 0 errors (not placed only) | 3 + 1 style -> **0** | 31 same pads, 0 split, 0 joined (as before) |
+| proof S304_half (die23, `--work dc2_S304_half`) | 0 errors (not placed / die bus pins open) | sensor sheet 2 -> **0**; the proof root's sheet-symbol file name (1, not the template) stays | 20 same pads, 0 split, 0 joined (as before) |
+
+Rules bent: 3.9-like collinear gaps (the staircase's U2-row end and a die row on one line, 400 mil apart; J7's
+stub dot and RW's corner on row 5, 300 mil apart): readable at 1x, as the pilot's accepted 200 mil gaps. 5.2 in the
+A / D proofs only (SSP labels one column left of the camera labels).
+
+Pictures (`work/schematic/dc2/`): `C_dc2-5.png` (page 5, after), `C_dc2_before-5.png` (before), crops
+`c_frame.png`, `c_shutter.png`; proofs `A_dc2-2.png`, `D_dc2-2.png` (crops `A_crop.png`, `D_crop.png`,
+`AD_shut.png`), `S304_half_dc2-2.png` (crop `S304_half_crop.png`). Proof decision copies: `work/schematic/dc2/A_sch`,
+`D_sch`, `S304_half_sch`.

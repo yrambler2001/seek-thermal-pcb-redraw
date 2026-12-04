@@ -1,24 +1,27 @@
-# Template die23 (drafter dc, 2026-12-04, phase 1 pilot C; fix round after review rv2): the 23-land image-sensor
-# die with its supply.
+# Template die23 (drafter dc, 2026-12-04, phase 1 pilot C; fix round after review rv2; re-spaced for the order codes
+# by dc2, phase 1b): the 23-land image-sensor die with its supply.
 # Local coordinates (mil): origin = the die (Sensor_Die_23L): left pins end at x -400 (MCLK_P y -700, ARESET_N
 # -500, FRAME_P -400, RW_P -300, PCLK_P -200, DATA0-7 y 0 ... 700), top VCC 2 / 19 / 21 at x -100 / 0 / 100,
 # y -1100, bottom GND at y 1100, right UNK 3 / 4 / 22 / 23 at x 500, y -700 / -600 / -400 / -300.
 # The die's left pins are left open here: the board wires its bus to them and names it (C: from cam_mcu, local labels
 # CAM_* 200 mil before the pin ends; the 304 sensor boards: from their filter arrays L1-L3 / U1 / U2 and R1).
 # Supply: +2V8 -> comb -> R2 (4 x 0R, horizontal, inputs 1-4 left) -> three rails fanned out from its outputs:
-# rail A (VCC21, top, y -3400), rail B (VCC19, y -2600, straight from the middle output), rail C (VCC2, y -1800);
+# rail A (VCC21, top, y -3600), rail B (VCC19, y -2600, straight from the middle output), rail C (VCC2, y -1600);
+# rails 1000 mil apart, so a rail's test points (circle 320 mil over it) stay clear of the caps' texts above;
 # each rail where R2 makes it: its power symbol (stub up, x -3700) and its PWR_FLAG (stub down, x -3200: a rail
-# behind a resistor has no power output, style 4.5), then its test point(s), 2.2uF + 1nF near the die, then a drop
-# into its VCC pin (nested: the top rail to the right pin, so nothing crosses).
-# Note `note_die` (along the board frame's bottom on C): every board keeps it (the text names no ref).
+# behind a resistor has no power output, style 4.5), then 2.2uF (x -2800), its test point(s) (up, x -2400 / -2000),
+# 1nF (x -1400), then a drop into its VCC pin (nested: the top rail to the right pin, so nothing crosses). Each cap's
+# Reference / Value / order code stand right of it with room for 20 characters (1000 mil) before the next cap or the
+# drops (style 2.7); R2's texts stand under it (the fan-out runs up over it; a board's own R2 places its own).
+# Note `note_die` (local y 2400, along the board frame's bottom on C): every board keeps it (the text names no ref).
 # Design for the other boards (style 8):
 #   - parts numbered the other way round on a board: 2-pin caps take `turn:` (wires stay); R2 (8 pins) is drawn by
 #     COORDINATES, so a board whose R2 lines run in another order omits T_R2 and places its own R2 with the pins on
 #     the same points. R2 line order: C 1-8 VCC21, 2-7 VCC19, 3-6 VCC2, 4-5 unused; S304_half / S304_full_27 have
 #     4-5 VCC21, 3-6 VCC19, 2-7 VCC2, 1-8 FLASH_VCC / unused: their R2 = rot 270 + mirror x at [-4600, -2600] (same
 #     pin points; its pin 8 sits where C's R2.5 has the no-connect). S304_full (3-6 VCC21, 2-7 VCC19, 1-8 VCC2, 4-5
-#     unused) needs its own fan-out: omit T_R2 and `r2`, redraw comb / fan-out to the rail starts [-4200, -3400] /
-#     [-4400, -2600] / [-4000, -1800] and its own +2V8_CAM symbol.
+#     unused) needs its own fan-out: omit T_R2 and `r2`, redraw comb / fan-out to the rail starts [-4200, -3600] /
+#     [-4400, -2600] / [-4000, -1600] and its own +2V8_CAM symbol.
 #   - each cap's stub and GND symbol carry the id t_<cap> (omit it with the T_ ref when a board lacks the cap).
 #   - test points hang on their own stubs (REF.PIN): omitting T_TPn removes the stub.
 #   - the PWR_FLAGs carry the id `erc_flag` (all four boards make these rails behind R2, so all keep them; a board
@@ -26,7 +29,8 @@
 #   Per board (checked against each nets.yaml):
 #     S304_half: refs T_U3: U5, T_C3: C1, T_C4: C4, T_C5: C5, T_TP5: TP1; nets {"+2V8": "+2V8_CAM"}; turn [T_C4, T_C5];
 #       omit [T_R2, T_C15, t_c15, T_C16, t_c16, T_C17, t_c17, T_TP1, T_TP2, T_TP3, T_TP4]; own R2 as above, its
-#       pin 8 -> FLASH_VCC; C2 (1nF on +2V8_CAM) board-own.
+#       pin 8 -> FLASH_VCC (down at x -4300, so R2's texts go left under it: field_at right-justified at x -5100,
+#       proof dc2); C2 (1nF on +2V8_CAM) board-own.
 #     S304_full_27: refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7 (no turn); omit [T_R2,
 #       T_TP1 ... T_TP5]; own R2 as above with a no-connect on its pin 8; a no-connect on U3.4 (open).
 #     S304_full: refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; turn [T_C4, T_C16, T_C5,
@@ -50,19 +54,19 @@ uses:
   T_TP5: "Connector:TestPoint"
 symbols:
   - {ref: T_U3, at: [0, 0], field_at: {Reference: [250, -1300], Value: [250, -1200]}}
-  - {ref: T_R2, at: [-4600, -2500], rot: 270}
-  # rail caps: 2.2uF farther from the die, 1nF nearest (C: VCC21 caps pin 1 up, the others pin 2 up)
-  - {ref: T_C3, at: [-1100, -3100]}
-  - {ref: T_C15, at: [-600, -3100]}
-  - {ref: T_C4, at: [-1100, -2300], rot: 180}
-  - {ref: T_C16, at: [-600, -2300], rot: 180}
-  - {ref: T_C5, at: [-1100, -1500], rot: 180}
-  - {ref: T_C17, at: [-600, -1500], rot: 180}
-  # test points on the rails (circle up) and on land 4 (circle right)
-  - {ref: T_TP1, at: [-2800, -3600], hide: [Value]}
-  - {ref: T_TP2, at: [-2800, -2800], hide: [Value]}
-  - {ref: T_TP3, at: [-2800, -2000], hide: [Value]}
-  - {ref: T_TP4, at: [-2400, -2000], hide: [Value]}
+  - {ref: T_R2, at: [-4600, -2500], rot: 270, field_at: {Reference: [-4800, -2200], Value: [-4800, -2100]}}
+  # rail caps: 2.2uF farther from the die, 1nF nearest (C: VCC21 caps pin 1 up, the others pin 2 up); texts right
+  - {ref: T_C3, at: [-2800, -3300]}
+  - {ref: T_C15, at: [-1400, -3300]}
+  - {ref: T_C4, at: [-2800, -2300], rot: 180}
+  - {ref: T_C16, at: [-1400, -2300], rot: 180}
+  - {ref: T_C5, at: [-2800, -1300], rot: 180}
+  - {ref: T_C17, at: [-1400, -1300], rot: 180}
+  # test points on the rails (circle up, between the two caps) and on land 4 (circle right)
+  - {ref: T_TP1, at: [-2400, -3800], hide: [Value]}
+  - {ref: T_TP2, at: [-2400, -2800], hide: [Value]}
+  - {ref: T_TP3, at: [-2400, -1800], hide: [Value]}
+  - {ref: T_TP4, at: [-2000, -1800], hide: [Value]}
   - {ref: T_TP5, at: [800, -600], rot: 270, hide: [Value]}
 wires:
   # +2V8 comb on R2's inputs (pins 1-4, left)
@@ -71,58 +75,58 @@ wires:
   - {pts: [[-4800, -2500], [-5000, -2500]], id: r2}
   - {pts: [[-4800, -2400], [-5000, -2400], [-5000, -2900]], id: r2}
   # fan-out of R2's outputs: top output up to rail A, bottom one down to rail C (rail B starts on the middle one)
-  - {pts: [[-4400, -2700], [-4200, -2700], [-4200, -3400]], id: r2}
-  - {pts: [[-4400, -2500], [-4000, -2500], [-4000, -1800]], id: r2}
+  - {pts: [[-4400, -2700], [-4200, -2700], [-4200, -3600]], id: r2}
+  - {pts: [[-4400, -2500], [-4000, -2500], [-4000, -1600]], id: r2}
   # the rails, each ending in its VCC pin
-  - [[-4200, -3400], [100, -3400], T_U3.21]
+  - [[-4200, -3600], [100, -3600], T_U3.21]
   - [[-4400, -2600], [0, -2600], T_U3.19]
-  - [[-4000, -1800], [-100, -1800], T_U3.2]
+  - [[-4000, -1600], [-100, -1600], T_U3.2]
   # power symbol stubs (where each rail is made)
-  - [[-3700, -3400], [-3700, -3600]]
+  - [[-3700, -3600], [-3700, -3800]]
   - [[-3700, -2600], [-3700, -2800]]
-  - [[-3700, -1800], [-3700, -2000]]
+  - [[-3700, -1600], [-3700, -1800]]
   # PWR_FLAG stubs (down, away from the rail)
-  - {pts: [[-3200, -3400], [-3200, -3200]], id: erc_flag}
+  - {pts: [[-3200, -3600], [-3200, -3400]], id: erc_flag}
   - {pts: [[-3200, -2600], [-3200, -2400]], id: erc_flag}
-  - {pts: [[-3200, -1800], [-3200, -1600]], id: erc_flag}
+  - {pts: [[-3200, -1600], [-3200, -1400]], id: erc_flag}
   # test points
-  - [[-2800, -3400], T_TP1.1]
-  - [[-2800, -2600], T_TP2.1]
-  - [[-2800, -1800], T_TP3.1]
-  - [[-2400, -1800], T_TP4.1]
+  - [[-2400, -3600], T_TP1.1]
+  - [[-2400, -2600], T_TP2.1]
+  - [[-2400, -1600], T_TP3.1]
+  - [[-2000, -1600], T_TP4.1]
   - [T_U3.4, T_TP5.1]
   # cap stubs
-  - {pts: [[-1100, -3400], [-1100, -3250]], id: t_c3}
-  - {pts: [[-600, -3400], [-600, -3250]], id: t_c15}
-  - {pts: [[-1100, -2600], [-1100, -2450]], id: t_c4}
-  - {pts: [[-600, -2600], [-600, -2450]], id: t_c16}
-  - {pts: [[-1100, -1800], [-1100, -1650]], id: t_c5}
-  - {pts: [[-600, -1800], [-600, -1650]], id: t_c17}
+  - {pts: [[-2800, -3600], [-2800, -3450]], id: t_c3}
+  - {pts: [[-1400, -3600], [-1400, -3450]], id: t_c15}
+  - {pts: [[-2800, -2600], [-2800, -2450]], id: t_c4}
+  - {pts: [[-1400, -2600], [-1400, -2450]], id: t_c16}
+  - {pts: [[-2800, -1600], [-2800, -1450]], id: t_c5}
+  - {pts: [[-1400, -1600], [-1400, -1450]], id: t_c17}
   # GND comb under the die
   - [T_U3.1, [-100, 1300], [300, 1300]]
   - [T_U3.18, [0, 1300]]
   - [T_U3.20, [100, 1300]]
 power:
   - {net: "+2V8", at: [-5000, -2900], dir: up, id: r2}
-  - {net: CAM_VCC21, at: [-3700, -3600], dir: up}
+  - {net: CAM_VCC21, at: [-3700, -3800], dir: up}
   - {net: CAM_VCC19, at: [-3700, -2800], dir: up}
-  - {net: CAM_VCC2, at: [-3700, -2000], dir: up}
-  - {net: GND, at: [-1100, -2950], dir: down, id: t_c3}
-  - {net: GND, at: [-600, -2950], dir: down, id: t_c15}
-  - {net: GND, at: [-1100, -2150], dir: down, id: t_c4}
-  - {net: GND, at: [-600, -2150], dir: down, id: t_c16}
-  - {net: GND, at: [-1100, -1350], dir: down, id: t_c5}
-  - {net: GND, at: [-600, -1350], dir: down, id: t_c17}
+  - {net: CAM_VCC2, at: [-3700, -1800], dir: up}
+  - {net: GND, at: [-2800, -3150], dir: down, id: t_c3}
+  - {net: GND, at: [-1400, -3150], dir: down, id: t_c15}
+  - {net: GND, at: [-2800, -2150], dir: down, id: t_c4}
+  - {net: GND, at: [-1400, -2150], dir: down, id: t_c16}
+  - {net: GND, at: [-2800, -1150], dir: down, id: t_c5}
+  - {net: GND, at: [-1400, -1150], dir: down, id: t_c17}
   - {net: GND, at: [300, 1300], dir: down}
 flags:
-  - {at: [-3200, -3200], dir: down, id: erc_flag}
+  - {at: [-3200, -3400], dir: down, id: erc_flag}
   - {at: [-3200, -2400], dir: down, id: erc_flag}
-  - {at: [-3200, -1600], dir: down, id: erc_flag}
+  - {at: [-3200, -1400], dir: down, id: erc_flag}
 nc:
   - T_U3.3
   - T_U3.22
   - T_U3.23
   - T_R2.5
 texts:
-  - {at: [-5700, 2200], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)",
+  - {at: [-5700, 2400], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)",
      id: note_die}
