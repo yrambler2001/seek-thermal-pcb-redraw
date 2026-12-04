@@ -1,0 +1,7 @@
+# S206_half, sheet Flash (agent yf, 2026-12-04, phase 3): the SPI flash U3, its select gate U4, R6 / R7, C9 / C10 /
+# C13 (DRAFTING.md style 9, page 5). One block: the template sensor_flash as drawn (S206_half is its board of origin).
+# The die-side SPI nets CAM_SCLK / CAM_MOSI / CAM_MISO / CAM_SCT_NSS and ARESET_N are global labels (the die U5 and
+# R3 on the Sensor sheet, P3.16 on the Connector sheet); FLASH_VCC is made and flagged on the Sensor sheet (R2 pin 8).
+templates:
+  - {template: sensor_flash, at: [1000, 700],
+     refs: {T_U3: U3, T_U4: U4, T_R6: R6, T_R7: R7, T_C9: C9, T_C10: C10, T_C13: C13}}
