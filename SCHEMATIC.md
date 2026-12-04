@@ -43,13 +43,52 @@ Two agents ran before the method page:
 - **Cost** (probe's estimate): labels style ~1.5-3 h agent time per main board, ~1 h per sensor board; wires
   everywhere ~35-50 h for all nine; mixed about half of that.
 
+## The user's method answers (2026-12-04)
+
+| # | Question | Answer (the user's notes verbatim) |
+|---|---|---|
+| 1 | Drawing style | **b, wires everywhere**: "i need natural production ready schematic how would a senior designer draw it" |
+| 2 | U2 (LPC4330) | **a**: an own symbol in units by function, ball names from the datasheet (KiCad's as the cross-check) |
+| 3 | Other symbols | **a**: stock where the numbers match, one shared library for the other 11 |
+| 4 | Sheets, repeated circuits | **a**, templates; "if something is different across pcbs (e.g. naming) we likely need to refactor pcbs" |
+| 5 | Split relation | **b**: nine projects + one combined camera schematic per pair (sensor + A / D, refs prefixed) |
+| 6 | Net names and refs | **b**: "we need to refactor pcbs to have same/similar net names if they differ by accident or there is no point of having a difference etc." |
+| 7 | Part fields | **a**: "we need to unify pcbs conventions etc, e.g. we need to write part numbers into same field across pcbs." |
+| 8 | Order, agents, stops | **a**: tools, symbols, pilot C (SC1), B / A / D (SC2), sensor boards + pairs (SC3) |
+| - | Compactions | "compactions also need to be planned" (table below) |
+
+What follows from 4 / 6 / 7: **the PCBs are refactored first** (phase 0): one net name per signal across the
+family (a net crossing P3 <-> J3 gets the same name on both boards, so a combined schematic joins them by name),
+one field convention (Value = the electrical value; MPN / Manufacturer / Datasheet in their own fields on every
+board), refs that WE named (not printed on the original) follow the family; refs printed on the originals stay (the
+silk is faithful). Copper does not change: every renamed board is rebuilt and checked to have identical geometry,
+DRC 0 / 0, fab sets regenerated, gerbcheck equal.
+
+## Plan and compaction stops
+
+| Phase / stop | Work | Agents (all Opus, small scopes) |
+|---|---|---|
+| 0, wave 1 | tools: schematic writer `tools/sch.py` (+ symbol library from YAML), checks `tools/schcheck.py` + schematic review page; PCB side: footprint fields + symbol links in the build, `tools/netrename.py` with an identical-copper check; surveys: family net names, part conventions; symbols: U2 units + the 11 new symbols | tw, tc, tp, nn, nc, sy1, sy2, sy3 |
+| **SC0a** (question stop) | the naming / conventions page for the user (renames per board, conflicts with earlier answers); symbols reviewed (rsy) | rsy |
+| 0, wave 2 | apply the renames / fields / refs on all nine boards, rebuild (identical copper), DRC, fab sets, gerbcheck; the schematic style guide (`DRAFTING.md` "Schematic") | ra (+ fab rebuild) |
+| **SC0** (compaction) | phase 0 committed: PCBs refactored, tools, symbol library, style guide | |
+| 1 | pilot C: sheet drafters (supply, MCU + memory, USB + auth, sensor + shutter), templates cut from C (processor block, 23-land die block), "senior designer" reviewers, fixers; checks parity 0 / netlist 0 / ERC 0 | ~4 drafters, 2 reviewers, fixers |
+| **SC1** (compaction) | C's schematic + review page for the user | |
+| 2 | B (own 18-land die template), A, D from C's templates; reviews | ~4-6 drafters, reviewers |
+| **SC2** (compaction) | B / A / D + review page | |
+| 3 | five sensor boards from B's / C's sensor templates; five combined pair projects; pair check vs B / C | ~5 drafters, reviewers |
+| **SC3** (compaction) | sensor boards + pairs + review page | |
+| 4 | the user's comments applied | fixers |
+
+At every stop: commit, this file current (status, "Resume here"), memory note, then ask the user to compact. Also a
+checkpoint whenever a session gets long mid-phase, only right after a committed sub-step.
+
 ## Status
 
 | Stop | What | State |
 |---|---|---|
-| M | Method page answered | page written 2026-12-04, waiting for the user |
+| M | Method page answered | **answered 2026-12-04** (above) |
+| SC0a | conventions page, tools, symbols | phase 0 wave 1 running |
 
-**Resume here (2026-12-04)**: method research done (si, sp; reports in `schematic/reviews/`); the method page
-`out/review_schematic/method_choices.html` (8 questions, generator in the session scratchpad `sch/choices_m.py`)
-waits for the user's answers. Sample pictures: `work/schematic/method/` (copies of the probe's
-`work/schematic_probe/samples/`).
+**Resume here (2026-12-04)**: phase 0 wave 1 running (tw, tc, tp, nn, nc, sy1, sy2, sy3; briefs in the session
+scratchpad `briefs/SCH0_*.md`). Next: collect, symbols review, the SC0a naming / conventions page.
