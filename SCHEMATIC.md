@@ -88,7 +88,22 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 | Stop | What | State |
 |---|---|---|
 | M | Method page answered | **answered 2026-12-04** (above) |
-| SC0a | conventions page, tools, symbols | phase 0 wave 1 running |
+| SC0a | conventions page, tools, symbols | **wave 1 done 2026-12-04**: tools (tw, tc, tp), symbols (sy1-sy3), proposals (nn, nc); the SC0a page `out/review_schematic/sc0a_choices.html` (13 questions) waits for the user; symbol reviews rsy1 / rsy2 and the style guide sg running |
 
-**Resume here (2026-12-04)**: phase 0 wave 1 running (tw, tc, tp, nn, nc, sy1, sy2, sy3; briefs in the session
-scratchpad `briefs/SCH0_*.md`). Next: collect, symbols review, the SC0a naming / conventions page.
+### Phase 0 wave 1 results (2026-12-04)
+
+| Agent | Result (report in `schematic/reviews/`) |
+|---|---|
+| tw | `tools/sch.py` writer (+ `sch_ids.py`, `sexpr.py`; `DRAFTING.md` "Schematic decision files"): family library from YAML (KiCad 10 stacked pins `[6,7]`), sheets in mil on the 50 mil grid, wires / labels / power / templates / hierarchy / pair projects, refusals; `tool_tw.md`. KiCad facts: footprint link path has no root uuid; local labels name nets `/<sheet>/NAME` (no setting changes it: SC0a q13); unlabelled nets `Net-(U4-FB)`; turn then mirror |
+| tc | `tools/schcheck.py` (ERC minus an accepted list, parity with the unconnected filter, pad sets vs nets.yaml, drawing lint, `--pair` via `schematic_common/pairs/<pair>.yaml`), `tools/sch_review_html.py` (comments at sheet mm); `tool_tc.md` |
+| tp | build writes MPN / Manufacturer / Datasheet / Description + symbol links onto footprints; `fab.py` BOM columns; `tools/rename.py` (nets / refs / part fields), `tools/samecopper.py` (identical copper through the map; fills within 0.005 mm); `tool_tp.md` |
+| sy1-sy3 | 12 family symbols in `schematic_common/symbols/` (LPC4330 in 7 units ...), stock lib_ids per board ref; `symbols_sy1..3.md` |
+| nn | net-name convention + 94 renames (`schematic/rename/<B>_nets.yaml`), 7 questions; `naming_nets.md` |
+| nc | part-field convention (`schematic/rename/<B>_parts.yaml`), no ref changes, 4 questions; `naming_parts.md` |
+
+Two name maps exist (tw's `--names` -> `net_names.yaml`, tc's -> `names_map.yaml`): tw's feeds the PCB sync, tc's is
+a report. Open for wave 2: X1 (A-D) family crystal with pins 2 / 4 no-connect; S206_full J1 tabs 13 / 14 -> MP.
+
+**Resume here (2026-12-04)**: SC0a page waits for the user (generator: session scratchpad `sch/choices_sc0a.py`);
+rsy1 / rsy2 / sg running (briefs `briefs/SCH0_rsy.md`, `SCH0_sg.md`). Next: apply the answers (wave 2: rename.py on
+all nine, samecopper, DRC), symbol fixes via sy1-sy3, then SC0.
