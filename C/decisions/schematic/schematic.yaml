@@ -1,0 +1,15 @@
+# Board C schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 1 pilot).
+# Family sheet plan (DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
+# sheet symbols 2000 x 1000 mil at x = 1000 + 2500 k, y = 1700, no sheet pins (sheets join by global labels and
+# power symbols).
+title: "Board C: camera main board with on-board sensor"
+original: {name: "PN 714", rev: "D", date: "17 Apr 2017"}
+date: "2026-12-04"
+rev: "1"
+comments: ["Redrawn from photos, 2026"]
+paper: A3
+sheets:
+  - {id: power, name: "Power", parent: root, page: 2, paper: A3, at: [1000, 1700], size: [2000, 1000]}
+  - {id: mcu, name: "MCU", parent: root, page: 3, paper: A3, at: [3500, 1700], size: [2000, 1000]}
+  - {id: usb, name: "USB", parent: root, page: 4, paper: A3, at: [6000, 1700], size: [2000, 1000]}
+  - {id: camera, name: "Camera", parent: root, page: 5, paper: A3, at: [8500, 1700], size: [2000, 1000]}

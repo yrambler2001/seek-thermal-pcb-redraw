@@ -965,7 +965,10 @@ class Drawing:
         pins = set(ls.pad_pins)
         pads = self.B.pads.get(ref, set())
         iss = self.sym_issues.setdefault(ref, [])
-        if pins != pads:
+        # a pin-less symbol (Mechanical:MountingHole / Fiducial) fits a land whose pads all have no net: KiCad's
+        # parity is silent for a pad with no net and no pin (sy3, symbols_sy3.md section 4)
+        no_net_land = all(self.B.pad_net.get(f"{ref}.{n}") in (None, "") for n in pads)
+        if pins != pads and not (not pins and no_net_land):
             a, b = sorted(pins - pads), sorted(pads - pins)
             iss.append((where, f"{ref}: symbol {ls.lib_id} does not fit the land {self.B.parts[ref].get('fp')}: "
                                + (f"pins without a pad {a}" if a else "") + ("; " if a and b else "")
