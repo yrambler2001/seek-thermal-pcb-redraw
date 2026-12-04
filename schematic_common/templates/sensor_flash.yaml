@@ -3,22 +3,27 @@
 # gate U4 (74AHC1G32, CS# = ARESET_N OR nSS: the flash can be selected only while the die is held in reset), R7 22k
 # pull-down on the die's reset, R6 22k pull-up on the SPI select. Local coordinates, mil; the frame's top-left = [0, 0].
 # Flow left -> right: every input in one label column (x 1200): reset and select into the gate (R7 / R6 between the
-# two lines in one column at x 1600: R7 hangs from the reset line, R6 stands on the select line), the gate's output
-# FLASH_CS_N (local label) right and down to U3's CS#, SCLK / MOSI / MISO straight across under the gate to U3 (no
-# crossing on the page); FLASH_VCC by power symbols (made and flagged on the Sensor sheet, R2 line 1-8): the gate's
-# rail with C13 (U4's bypass, beside U4 on the PCB), U3's rail with the 1nF / 2.2uF pair (beside U3 / R2 on the PCB;
-# smallest nearest the pin), WP# / HOLD# tied to FLASH_VCC by a hook down-left (the stock symbol has every signal pin
-# on the left: a stub up would cross the SPI lines).
+# two lines in one column at x 1600: R7 hangs from the reset line, R6 stands on the select line, each on a 100 mil
+# stub so its texts clear the line), the gate's output FLASH_CS_N (local label) right and down to U3's CS#, SCLK /
+# MOSI / MISO straight across under the gate to U3 (no crossing on the page); FLASH_VCC by power symbols (made and
+# flagged on the Sensor sheet, R2 line 1-8): the gate's rail with C13 (U4's bypass, beside U4 on the PCB), U3's rail
+# with the 1nF / 2.2uF pair on 150 mil stubs (beside U3 / R2 on the PCB; smallest nearest the pin), WP# / HOLD# tied
+# to FLASH_VCC by a hook down-left (the stock symbol has every signal pin on the left: a stub up would cross the SPI
+# lines).
 # Two-pin parts as S206_half numbers them: R6 rot 180 (pin 2 = FLASH_VCC on top), R7 / C9 / C10 / C13 pin 1 on top.
 #
 # Boards (refs = S206_half's, nets = S206_half's names):
 #   S206_half: refs identity; nets as drawn (the die-side SPI nets CAM_*: the die on the Sensor sheet shares them).
-#   S304_half: refs identity, omit [T_C9, note_cs, note_pull, note_spi] (no C9; the three notes name the board's
-#              nets: its own three lines at the same places), turn [T_R6] (R6.1 = FLASH_VCC there; "R6's net
-#              differs": P3's SCT_NSS, not the die side), nets {ARESET_N: CAM_ARESET_N, CAM_SCT_NSS: SCT_NSS,
-#              CAM_SCLK: SCLK, CAM_MOSI: MOSI, CAM_MISO: MISO}. U3's rail runs through C9's place as two wires end
-#              to end, so it stays whole when C9 is omitted.
-description: "SPI flash of the half sensor boards: U3 MX25L3233F + C9 / C10, CS# gate U4 74AHC1G32 (ARESET_N OR nSS) + C13, R7 reset pull-down, R6 select pull-up; FLASH_VCC by power symbols; S206_half (made), S304_half (omit C9, turn R6, P3's SPI names)"
+#   S304_half: its one rail cap C10 takes the near place: refs {T_C9: C10} (C10.1 = FLASH_VCC as T_C9.1: no turn),
+#              omit [T_C10, rail_c10, note_cs, note_pull, note_spi] (the far cap and its rail stretch; the three notes
+#              name the board's nets: its own three lines at the same places), turn [T_R6] (R6.1 = FLASH_VCC there;
+#              "R6's net differs": P3's SCT_NSS, not the die side), nets {ARESET_N: CAM_ARESET_N, CAM_SCT_NSS:
+#              SCT_NSS, CAM_SCLK: SCLK, CAM_MOSI: MOSI, CAM_MISO: MISO}.
+# Fix round (reviews rv8-2, rv9-3, rv9-8): R7 / R6 / C9 / C10 on stubs (their texts 19-24 mil from the lines before);
+# the select line 200 mil lower (y 2800); the far rail stretch has the id rail_c10; the "Inferred: calibration data"
+# line dropped (a guess about firmware, not shown by copper or datasheet: kept in `note:` below).
+note: "Not drawn (rv9-8): U3 probably holds the sensor's calibration data, read by the main board while the die is held in reset; a guess about the firmware, neither the copper nor a datasheet shows it"
+description: "SPI flash of the half sensor boards: U3 MX25L3233F + C9 / C10, CS# gate U4 74AHC1G32 (ARESET_N OR nSS) + C13, R7 reset pull-down, R6 select pull-up; FLASH_VCC by power symbols; S206_half (made), S304_half (C10 at C9's place, turn R6, P3's SPI names)"
 uses:
   T_U3: "Memory_Flash:MX25L3233FM2"
   T_U4: "74xGxx:74AHC1G32"
@@ -29,26 +34,28 @@ uses:
   T_C13: "Device:C"
 
 frames:
-  - {at: [0, 0], size: [8800, 5600], title: "SPI flash: main board's SPI -> 32 Mbit NOR flash (U3), select gate (U4)"}
+  - {at: [0, 0], size: [8800, 5400], title: "SPI flash: main board's SPI -> 32 Mbit NOR flash (U3), select gate (U4)"}
 
 symbols:
   - {ref: T_U4, at: [3300, 1600],
      field_at: {Reference: [3550, 1800], Value: [3550, 1900]}}          # MPN one line under (2000)
-  - {ref: T_R7, at: [1600, 1650]}                                      # pull-down: pin 1 on the reset line, GND under
-  - {ref: T_R6, at: [1600, 2450], rot: 180}                            # pull-up: pin 2 on FLASH_VCC on top
+  - {ref: T_R7, at: [1600, 1750]}                                      # pull-down: pin 1 on a stub from the reset line
+  - {ref: T_R6, at: [1600, 2550], rot: 180}                            # pull-up: pin 2 on FLASH_VCC on top
   - {ref: T_C13, at: [4500, 950]}
   - {ref: T_U3, at: [5500, 3200],
      field_at: {Reference: [5900, 3100], Value: [5900, 3200]}}          # right of the body (no pins there)
-  - {ref: T_C9, at: [6300, 2550]}
-  - {ref: T_C10, at: [7500, 2550]}
+  - {ref: T_C9, at: [6300, 2700]}
+  - {ref: T_C10, at: [7500, 2700]}
 
 wires:
-  # reset into the gate's input A, R7 hanging from it
-  - [T_U4.1, T_R7.1]
-  - [T_R7.1, [1200, 1500]]
-  # select into input B: down to its own line under R7, R6 standing on it
-  - [T_U4.2, [2500, 1700], [2500, 2600], T_R6.1]
-  - [T_R6.1, [1200, 2600]]
+  # reset into the gate's input A, R7 hanging from it on a 100 mil stub
+  - [T_U4.1, [1600, 1500]]
+  - [[1600, 1500], [1200, 1500]]
+  - [[1600, 1500], T_R7.1]
+  # select into input B: down to its own line under R7, R6 standing on it on a 100 mil stub
+  - [T_U4.2, [2500, 1700], [2500, 2800], [1600, 2800]]
+  - [[1600, 2800], [1200, 2800]]
+  - [T_R6.1, [1600, 2800]]
   # U4's supply rail (FLASH_VCC at its left end) with C13; GND stub
   - [[3100, 800], T_C13.1]
   - [T_U4.5, [3300, 800]]
@@ -59,9 +66,10 @@ wires:
   - [[1200, 3000], T_U3.6]
   - [[1200, 3100], T_U3.5]
   - [[1200, 3200], T_U3.2]
-  # U3's supply rail: FLASH_VCC at its left end, VCC tap, C9 (1nF) then C10 (2.2uF); two wires end to end at C9.1
+  # U3's supply rail: FLASH_VCC at its left end, VCC tap, C9 (1nF) then C10 (2.2uF), each on a 150 mil stub
   - [[5100, 2400], [6300, 2400]]
-  - [[6300, 2400], T_C10.1]
+  - [T_C9.1, [6300, 2400]]
+  - {pts: [[6300, 2400], [7500, 2400], T_C10.1], id: rail_c10}
   - [T_U3.8, [5500, 2400]]
   # WP# / HOLD# tied to FLASH_VCC: a hook down-left, the supply symbol pointing up below the SPI lines
   - [T_U3.3, [4900, 3300], [4900, 3600], [4500, 3600]]
@@ -70,7 +78,7 @@ wires:
 
 labels:
   - {net: ARESET_N, at: [1200, 1500], dir: left, kind: global, shape: input}
-  - {net: CAM_SCT_NSS, at: [1200, 2600], dir: left, kind: global, shape: input}
+  - {net: CAM_SCT_NSS, at: [1200, 2800], dir: left, kind: global, shape: input}
   - {net: CAM_SCLK, at: [1200, 3000], dir: left, kind: global, shape: input}
   - {net: CAM_MOSI, at: [1200, 3100], dir: left, kind: global, shape: input}
   - {net: CAM_MISO, at: [1200, 3200], dir: left, kind: global, shape: output}
@@ -96,5 +104,4 @@ texts:
   - {at: [200, 4800], id: note_spi,
      text: "The die U5 (Sensor sheet) shares the CAM_ SPI lines behind R3: U4 locks U3 out while the die runs"}
   - {at: [200, 5000], text: "WP# and HOLD# tied to FLASH_VCC: no quad I/O, no hardware write protect, no hold"}
-  - {at: [200, 5200], text: "Inferred: U3 holds the sensor's calibration data, read by the main board while the die is in reset"}
-  - {at: [200, 5400], text: "As built: FLASH_VCC = 2.8 V - R2 10R x 15 mA (U3 program / erase max) = 2.65 V = U3's VCC minimum"}
+  - {at: [200, 5200], text: "As built: FLASH_VCC = 2.8 V - R2 10R x 15 mA (U3 program / erase max) = 2.65 V = U3's VCC minimum"}

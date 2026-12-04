@@ -1,14 +1,15 @@
 # S304_half, sheet Flash (agent yf, 2026-12-04, phase 3): the SPI flash U3, its select gate U4, R6 / R7, C10 / C13
 # (DRAFTING.md style 9, page 5). One block: the template sensor_flash (made on S206_half) with this board's deltas:
-# no C9 (omit), R6 numbered the other way round (turn: R6.1 = FLASH_VCC), R6 on P3's SCT_NSS (not a die-side net),
+# its one rail cap C10 at the template's near place (T_C9; the far cap T_C10 and its rail stretch rail_c10 omitted;
+# review rv9-3), R6 numbered the other way round (turn: R6.1 = FLASH_VCC), R6 on P3's SCT_NSS (not a die-side net),
 # the SPI straight from P3 (SCLK / MOSI / MISO / SCT_NSS: global labels, P3 on the Connector sheet), the die's reset
 # CAM_ARESET_N (behind L1 on the Sensor sheet). The template's three notes that name nets are replaced by this
 # board's own three lines at the same places. FLASH_VCC is made and flagged on the Sensor sheet (R2 pin 8).
 templates:
   - {template: sensor_flash, at: [1000, 700],
-     refs: {T_U3: U3, T_U4: U4, T_R6: R6, T_R7: R7, T_C10: C10, T_C13: C13},
+     refs: {T_U3: U3, T_U4: U4, T_R6: R6, T_R7: R7, T_C9: C10, T_C13: C13},
      nets: {ARESET_N: CAM_ARESET_N, CAM_SCT_NSS: SCT_NSS, CAM_SCLK: SCLK, CAM_MOSI: MOSI, CAM_MISO: MISO},
-     omit: [T_C9, note_cs, note_pull, note_spi],
+     omit: [T_C10, rail_c10, note_cs, note_pull, note_spi],
      turn: [T_R6]}
 texts:
   - {at: [1200, 5100], text: "U4: FLASH_CS_N = CAM_ARESET_N OR SCT_NSS, so U3 is selected only while the die is held in reset"}

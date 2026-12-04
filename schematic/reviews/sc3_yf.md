@@ -76,3 +76,28 @@ margin is zero at the datasheet's program / erase maximum (2.65 V, "As built:" n
 
 `work/schematic/yf/S206_half_yf-5.png`, `work/schematic/yf/S304_half_yf-5.png` (PDFs beside them); build / check /
 render script `work/schematic/yf/run.sh <B>`.
+
+## Fix round (reviews rv8 / rv9, 2026-12-04)
+
+| Row | Change (`schematic_common/templates/sensor_flash.yaml`, local mil) | Boards |
+|---|---|---|
+| rv8-2 | R7 at [1600, 1750] on a 100 mil stub from the reset line (y 1500); the select line 200 mil lower (y 2800: label, R6's T, U4.2's run at x 2500), R6 at [1600, 2550] on a 100 mil stub; C9 / C10 at y 2700 on 150 mil stubs from U3's rail (y 2400). R7's Reference, R6's code and C9's Reference now sit ~150-190 mil from their lines (were 19-24); R7's GND and R6's FLASH_VCC texts stay 150 mil apart | both |
+| rv9-3 | the far rail stretch `[[6300, 2400], [7500, 2400], T_C10.1]` has the id `rail_c10`; S304_half maps `T_C9: C10` and omits `[T_C10, rail_c10]`: its only cap stands 800 mil from U3's VCC tap (C10.1 = FLASH_VCC as T_C9.1: no turn). S206_half unchanged | S304_half |
+| rv9-8 | the "Inferred: U3 holds the sensor's calibration data ..." line dropped on both boards (the reading kept in the template's `note:`); the gate note (U3 selectable only while the die is held in reset) stays. Frame 200 mil shorter (5400) | both |
+
+Checks, each board whole from its decisions (`tools/sch.py <B> --work yf_<B>_fix`, `tools/schcheck.py <B> --work
+yf_<B>_fix`):
+
+| | S206_half | S304_half |
+|---|---|---|
+| tool | 0 errors / 0 warnings | 0 / 0 |
+| ERC | 14 items, 14 accepted, 0 left | 2 items, 2 accepted, 0 left |
+| netlist | 35 / 35 same pads, 0 split, 0 joined | 42 / 42, 0 split, 0 joined |
+| lint | 0 problems, 0 style notes | 0 / 0 |
+| parity on my parts | only `/Flash/FLASH_CS_N` (13a) | the same |
+
+Correction to "Checks" above: the whole-board ERC does give two Flash items, U3 pins 3 / 7 (WP# / HOLD#, bidirectional,
+tied to the flagged FLASH_VCC): pin_to_pin. The orchestrator has already put them in both boards' `erc_accepted.yaml`
+("tied to FLASH_VCC as built").
+
+Pictures: `work/schematic/yf/S206_half_yf_fix-5.png`, `work/schematic/yf/S304_half_yf_fix-5.png`.
