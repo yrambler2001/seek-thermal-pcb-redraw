@@ -22,9 +22,9 @@
 - {net: CAM_SCLK, pads: [R3.3, U3.6, U5.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock, shared with the flash''s SCLK'}
 - {net: CAM_MOSI, pads: [R3.4, U3.5, U5.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI, shared with the flash''s SI'}
 - {net: CAM_SCT_NSS, pads: [R3.2, R6.1, U4.2, U5.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select; R6 22k pull-up to U3_VCC; U4.2 = the gate''s input B (the user, S3c 2a, 2026-12-03: as the sister S304_half''s U4.2 on nSS)'}
-- {net: CAM_MCLK, pads: [R1.1, U5.12, X1.3], note: 'ref: B CAM_MCLK; die land 12 clocked by X1 OUT; R1 (not fitted) would join P3.8'}
-- {net: FLASH_CS_N, pads: [U3.1, U4.4], note: 'part-pin name: the flash''s CS# from U4''s output (= ARESET_N through the gate)'}
-- {net: U5_4, pads: [TP1.1, U5.4], note: 'ref: B: land 4 open (TP4 on land 3); C U3_4 (TP5); die land 4 to the test land TP1; part-pin name'}
+- {net: /Sensor/CAM_MCLK, pads: [R1.1, U5.12, X1.3], note: 'ref: B CAM_MCLK; die land 12 clocked by X1 OUT; R1 (not fitted) would join P3.8'}
+- {net: /Flash/FLASH_CS_N, pads: [U3.1, U4.4], note: 'part-pin name: the flash''s CS# from U4''s output (= ARESET_N through the gate)'}
+- {net: Net-(TP1-Pad1), pads: [TP1.1, U5.4], note: 'ref: B: land 4 open (TP4 on land 3); C U3_4 (TP5); die land 4 to the test land TP1; part-pin name'}
 - {net: FLAG+, pads: [P3.20, TH2.1], note: 'table: FLAG+; ref: B SHUTTER_A (B''s TH2 = the same terminal position; A J3.6 = D8 + R8 -> H10); S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH2 here = B''s TH2 by position; polarity as B'}
 - {net: FLAG-, pads: [P3.18, TH1.1], note: 'table: FLAG-; ref: B SHUTTER_B (B''s TH1; A J3.8 = D9 + R9 -> D10); S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH1 here = B''s TH1 by position'}
 - {net: SCT_NSS, pads: [P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: B CAM_FRAME (here the die side); connector side of R3 line 2-7; A J3.16 -> A10 + J2'}

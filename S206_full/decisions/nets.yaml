@@ -22,11 +22,11 @@
 - {net: SCLK, pads: [J1.10, P3.6, R3.6], note: 'table: SCLK; ref: B CAM_PCLK (here the die side U3.11 - R3.3); connector side of R3 line 3-6; A J3.20 -> A8 P3_0 SSP0_SCK + J1 P1_3'}
 - {net: MOSI, pads: [J1.11, P3.4, R3.5], note: 'table: MOSI; ref: B CAM_DATA1 (here the die side U3.10 - R3.4); connector side of R3 line 4-5; A J3.22 -> K1 P1_2 SSP0_MOSI'}
 - {net: SCT_NSS, pads: [J1.8, P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: B CAM_FRAME (here the die side U3.8 - R3.2); connector side of R3 line 2-7; A J3.16 -> A10 P2_13 (GPIO) + J2 P1_4'}
-- {net: CAM_MISO, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
-- {net: CAM_SCT_NSS, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select'}
-- {net: CAM_SCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock'}
-- {net: CAM_MOSI, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI'}
-- {net: U3_4, pads: [U3.4], note: 'ref: B: land 4 open (B''s test land TP4 on land 3); C U3_4 (TP5); one pad + V033, V044 (number 5): a probe via; part-pin name'}
+- {net: /Sensor/CAM_MISO, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
+- {net: /Sensor/CAM_SCT_NSS, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select'}
+- {net: /Sensor/CAM_SCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock'}
+- {net: /Sensor/CAM_MOSI, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI'}
+- {net: /Sensor/U3_4, pads: [U3.4], note: 'ref: B: land 4 open (B''s test land TP4 on land 3); C U3_4 (TP5); one pad + V033, V044 (number 5): a probe via; part-pin name'}
 - {net: PCLK, pads: [P3.1], note: 'table: PCLK; ref: - (C CAM_PCLK; A J3.23 -> J8); open: the 304 bus, unused by the 206 die'}
 - {net: RW, pads: [P3.3], note: 'table: RW; ref: - (C CAM_RW; A J3.21); open'}
 - {net: FRAME, pads: [P3.5], note: 'table: FRAME; ref: - (C CAM_FRAME; A J3.19 -> J4 + J7 + K7); open'}

@@ -29,17 +29,17 @@
 - {net: MCLK, pads: [P3.8, R1.2, TP3.1], note: 'table: MCLK (table: Not Used); ref: - (C: CAM_MCLK / CLK0 around its one R4); USED: P3.8 <-> A''s J3.18 -> A''s R4 100R -> CLK0 (K3); here a second series R (R1 51R) before the die'}
 - {net: FLAG-, pads: [P3.18, TH1.1, TP17.1], note: 'table: FLAG-; ref: SHUTTER_B; S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to B''s / C''s names; number 8 (TH1 / V042); TH1 here sits at C''s TH1 place (C''s TH1 = SHUTTER_B); P3.18 <-> A''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3. Name and the TH designators: the user''s S2 choice'}
 - {net: FLAG+, pads: [P3.20, TH2.1, TP2.1], note: 'table: FLAG+; ref: SHUTTER_A; S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to B''s / C''s names; number 5 (TH2 / V045 / V062); TH2 here sits at C''s TH2 place (C''s TH2 = SHUTTER_A); P3.20 <-> A''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3. Name: the user''s S2 choice'}
-- {net: CAM_ARESET_N, pads: [L1.1, U3.13], note: 'ref: CAM_ARESET_N; die land 13 -> L1 line 1-8'}
-- {net: CAM_FRAME, pads: [L1.2, U3.14], note: 'ref: CAM_FRAME; die land 14 -> L1 line 2-7'}
-- {net: CAM_RW, pads: [L1.3, U3.15], note: 'ref: CAM_RW; die land 15 -> L1 line 3-6'}
-- {net: CAM_PCLK, pads: [L1.4, U3.16], note: 'ref: CAM_PCLK; die land 16 -> L1 line 4-5'}
-- {net: CAM_DATA3, pads: [L2.1, U3.9], note: 'ref: CAM_DATA3; die land 9 -> L2 line 1-8'}
-- {net: CAM_DATA2, pads: [L2.2, U3.10], note: 'ref: CAM_DATA2; die land 10 -> L2 line 2-7'}
-- {net: CAM_DATA1, pads: [L2.3, U3.11], note: 'ref: CAM_DATA1; die land 11 -> L2 line 3-6'}
-- {net: CAM_DATA0, pads: [L2.4, U3.12], note: 'ref: CAM_DATA0; die land 12 -> L2 line 4-5'}
-- {net: CAM_DATA7, pads: [L3.1, U3.5], note: 'ref: CAM_DATA7; die land 5 -> L3 line 1-8'}
-- {net: CAM_DATA6, pads: [L3.2, U3.6], note: 'ref: CAM_DATA6; die land 6 -> L3 line 2-7'}
-- {net: CAM_DATA5, pads: [L3.3, U3.7], note: 'ref: CAM_DATA5; die land 7 -> L3 line 3-6'}
-- {net: CAM_DATA4, pads: [L3.4, U3.8], note: 'ref: CAM_DATA4; die land 8 -> L3 line 4-5'}
-- {net: CAM_MCLK, pads: [R1.1, U3.17], note: 'ref: CAM_MCLK; die land 17 <- R1 51R (C: <- R4 100R)'}
-- {net: U3_4, pads: [U3.4], note: 'ref: U3_4; die land 4 -> V057 (number 3, no partner on this board); C: U3_4 -> TP5 (C''s name, the user''s 2a); named at S3a so that its F.Cu trace can be drawn'}
+- {net: /Sensor/CAM_ARESET_N, pads: [L1.1, U3.13], note: 'ref: CAM_ARESET_N; die land 13 -> L1 line 1-8'}
+- {net: /Sensor/CAM_FRAME, pads: [L1.2, U3.14], note: 'ref: CAM_FRAME; die land 14 -> L1 line 2-7'}
+- {net: /Sensor/CAM_RW, pads: [L1.3, U3.15], note: 'ref: CAM_RW; die land 15 -> L1 line 3-6'}
+- {net: /Sensor/CAM_PCLK, pads: [L1.4, U3.16], note: 'ref: CAM_PCLK; die land 16 -> L1 line 4-5'}
+- {net: /Sensor/CAM_DATA3, pads: [L2.1, U3.9], note: 'ref: CAM_DATA3; die land 9 -> L2 line 1-8'}
+- {net: /Sensor/CAM_DATA2, pads: [L2.2, U3.10], note: 'ref: CAM_DATA2; die land 10 -> L2 line 2-7'}
+- {net: /Sensor/CAM_DATA1, pads: [L2.3, U3.11], note: 'ref: CAM_DATA1; die land 11 -> L2 line 3-6'}
+- {net: /Sensor/CAM_DATA0, pads: [L2.4, U3.12], note: 'ref: CAM_DATA0; die land 12 -> L2 line 4-5'}
+- {net: /Sensor/CAM_DATA7, pads: [L3.1, U3.5], note: 'ref: CAM_DATA7; die land 5 -> L3 line 1-8'}
+- {net: /Sensor/CAM_DATA6, pads: [L3.2, U3.6], note: 'ref: CAM_DATA6; die land 6 -> L3 line 2-7'}
+- {net: /Sensor/CAM_DATA5, pads: [L3.3, U3.7], note: 'ref: CAM_DATA5; die land 7 -> L3 line 3-6'}
+- {net: /Sensor/CAM_DATA4, pads: [L3.4, U3.8], note: 'ref: CAM_DATA4; die land 8 -> L3 line 4-5'}
+- {net: /Sensor/CAM_MCLK, pads: [R1.1, U3.17], note: 'ref: CAM_MCLK; die land 17 <- R1 51R (C: <- R4 100R)'}
+- {net: /Sensor/U3_4, pads: [U3.4], note: 'ref: U3_4; die land 4 -> V057 (number 3, no partner on this board); C: U3_4 -> TP5 (C''s name, the user''s 2a); named at S3a so that its F.Cu trace can be drawn'}
