@@ -595,7 +595,7 @@ exactly that (it never moves anything), checks and reviewers verify. Background:
 
 | File | Who writes it | What |
 |---|---|---|
-| `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: the schematic briefs' common contract; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
+| `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: "Symbol files" below; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
 | `schematic_common/templates/<name>.yaml` | template agents | a circuit drawn once in local coordinates with generic refs (`T_C1`), placed by sheets |
 | `<B>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
 | `<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
@@ -605,6 +605,39 @@ Part fields are NOT written here: Value, MPN, Manufacturer, Datasheet, Descripti
 `parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`, `datasheet`, `description`, `dnp`); the Footprint
 field is the built PCB's footprint ID (`out/<B>/<B>.kicad_pcb`). Every part needs a `value` (for an empty one
 KiCad's netlist takes the ref, and parity then flags the footprint).
+
+### Symbol files (`schematic_common/symbols/<Name>.yaml`, mm)
+
+The common contract of the schematic briefs, as `tools/sch.py` reads it:
+
+```yaml
+name: TPS62590DRV            # symbol name in the library `family` (letters, digits, _ - .)
+ref: U                       # reference prefix
+value: TPS62590DRV           # default Value (a placed part's Value comes from the board's parts files)
+description: "..."           # keywords, datasheet (the maker's URL), source (where every pin comes from),
+keywords: "..."              # fits (which land numbering it matches): texts
+pin_length: 2.54             # optional, mm, a multiple of 2.54 (default 2.54); 5.08 where pin numbers have 3
+                             # characters (BGA balls G10, A10 ...), so they clear the body outline
+pin_names: hide              # optional: hide all pin names (also automatic when no pin has a name)
+pin_numbers: hide            # optional
+units:                       # one entry = one KiCad unit (A, B, C ...)
+  - name: "Power"            # optional: drawn as a text in the body's top-left corner
+    width: 15.24             # optional, a multiple of 2.54 (else sized from the pin names)
+    pins:                    # left / right: top to bottom; top / bottom: left to right
+      left:
+        - {num: "5", name: VIN, type: power_in}       # type: KiCad's electrical type; shape: optional (line ...)
+        - {gap: 1}                                    # empty pin slot(s)
+      right: [...]
+      top: [...]
+      bottom:
+        - {num: ["6", "7"], name: GND, type: power_in}   # stacked: one pin numbered [6,7] (KiCad 10), both pads
+```
+- The body height is sized by the tool: side pins on the 2.54 mm grid from one slot below the top edge; a top /
+  bottom pin name (vertical text) pushes the side rows down / the bottom edge out only where its x meets a side
+  pin's name (and the unit label); every top / bottom name ends inside the body. Top / bottom pins are centred.
+- A symbol with more than one unit is written with KiCad's "units not interchangeable" flag (`ki_locked`). Units
+  carry no KiCad `unit_name`: KiCad 10 would then show the reference as `U2Power` instead of `U2A`.
+- `tools/sch.py --lib --gallery` builds and checks every symbol file and draws all units on one sheet + PDF.
 
 ### Coordinates
 

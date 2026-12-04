@@ -111,3 +111,25 @@ the PCB is the orchestrator's / user's call (the alternative: global labels on e
 - Not implemented: bus entries / buses (not needed by these boards so far); repeated sheet instances (one file used
   twice; templates cover repeated circuits instead).
 - Every part needs a value (fact 9); all nine boards have one.
+
+## After review (symbol reviews rsy1 / rsy2, sy2's notes; 2026-12-04)
+
+| Finding | Change in `tools/sch.py` | Result |
+|---|---|---|
+| T1 / S4 / S2: top / bottom pin names reserved their full length above / below every side pin | new `unit_layout()`: a top / bottom name (vertical text) pushes the side rows down, or the bottom edge out, only where its x range meets a side pin's name (or the unit label); every top / bottom name still ends inside the body; top and bottom names on one line must not meet | heights (mm, before -> after): S25FL032P 33.02 -> 22.86 (VCC / CS as the stock flash; GND one slot lower than the stock's because "GND" would touch "~{HOLD}/IO3" at 20.32), ECMF02-4CMX8 27.94 -> 12.7, LP5907SNX-2.8 15.24 -> 10.16, TPS62590DRV 20.32 -> 17.78, MFI343S00176 25.4 -> 17.78, MFI337S3959 27.94 -> 22.86, FSUSB42UMX 30.48 -> 25.4, Sensor_Die_23L 55.88 -> 50.8; LPC4330FET100 Power unit 27.94 -> 20.32, USB unit now 38.1 x 27.94 (with sy1's move of the analog balls) |
+| S3: 3-character ball numbers hit the body outline | new optional symbol key `pin_length` (mm, a multiple of 2.54, default 2.54); checked, used for every pin of the symbol | sy1 set 5.08 on LPC4330FET100: G10 / A10 / K10 ... clear the outline in the gallery |
+| M1: units interchangeable, no unit names | multi-unit symbols get `(property "ki_locked" "")` (KiCad's "units not interchangeable", the form KiCad 10's own demo libraries use). Unit names: tested again with `unit_name` in the unit (with and without the lock): KiCad 10 lists the names in the netlist but shows the reference as `G14LDO` / `G14PWR` instead of `G14A` / `G14B`, and the project file has no setting for it (`schematic.drawing` / `subpart_*` only set the letter form). So no `unit_name`; the unit name stays a text in the body's top-left corner | KiCad loads the library (gallery, ERC, `sym export svg`) |
+| sy2: a tool-level number offset | not needed now: `pin_length: 5.08` per symbol (CX60's A10-A12 / B10-B12 could use it too) | - |
+
+Format documented in `DRAFTING.md` "Symbol files" (new subsection, with `pin_length`, the sizing rule and the lock)
+and one line in the briefs' common contract.
+
+Checks after the change:
+- `tools/sch.py --lib --gallery --out work/schematic/tw/`: 13 family symbols, **0 errors, 0 warnings**; gallery
+  `work/schematic/tw/gallery.pdf`.
+- The change moves the pins of most family symbols relative to their origin (body heights changed): any sheet drawn
+  before must be re-run. The A test drawing showed it: the tool refused it with 20 errors (diagonal / dangling ends
+  at U4 and L2) until U4's template place and L2's two units moved by 100 mil. After that, unchanged results:
+  **ERC 0 errors** (6 warnings of the partial test), **netlist 0 pad-set problems**, parity only the known kinds
+  (15 name-only conflicts, 3 MPN fields the build does not write yet, L2's unplaced pads). Orientation test, selftest
+  and the S304_half + A pair: unchanged results.

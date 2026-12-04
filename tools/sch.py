@@ -339,7 +339,12 @@ def ceil_to(v, step):
 def family_symbol(spec: dict, where: str, P: Problems):
     """A family symbol (YAML, the common contract) -> its lib_symbols s-expression named "family:<name>"."""
     check_keys(spec, {"name", "units"}, {"ref", "value", "description", "keywords", "datasheet", "source", "fits",
-                                         "note", "pin_names", "pin_numbers"}, where, P)
+                                         "note", "pin_names", "pin_numbers", "pin_length"}, where, P)
+    pin_len = spec.get("pin_length", PIN_LEN)
+    if not isinstance(pin_len, (int, float)) or pin_len <= 0 or abs(pin_len / PIN_PITCH - round(pin_len / PIN_PITCH)) > 1e-6:
+        P.err(where, f"pin_length {pin_len!r}: mm, a multiple of 2.54 (2.54 default, 5.08 for 3-character numbers)")
+        pin_len = PIN_LEN
+    pin_len = float(pin_len)
     name = str(spec.get("name", ""))
     if not re.fullmatch(r"[A-Za-z0-9_.\-]+", name):
         P.err(where, f"bad symbol name {name!r} (letters, digits, _ - .)")
@@ -394,15 +399,8 @@ def family_symbol(spec: dict, where: str, P: Problems):
         uname = str(u.get("name", "")) if u.get("name") is not None else ""
         lname = max([text_w(s[1]) for s in sides["left"] if s] + [0])
         rname = max([text_w(s[1]) for s in sides["right"] if s] + [0])
-        tname = max([text_w(s[1]) for s in sides["top"] if s] + [0])
-        bname = max([text_w(s[1]) for s in sides["bottom"] if s] + [0])
         off = 1.016
-        top_room = ceil_to(tname + off + 1.27, PIN_PITCH) if sides["top"] else 0.0
-        bot_room = ceil_to(bname + off + 1.27, PIN_PITCH) if sides["bottom"] else 0.0
-        label_room = PIN_PITCH if uname else 0.0
         rows = max(len(sides["left"]), len(sides["right"]))
-        mid = (rows + 1) * PIN_PITCH if rows else 2 * PIN_PITCH
-        h = top_room + label_room + mid + bot_room
         ntb = max(len(sides["top"]), len(sides["bottom"]))
         w_lr = (lname + off if sides["left"] else 0) + (rname + off if sides["right"] else 0) + PIN_PITCH
         w_need = max(w_lr, (ntb + 1) * PIN_PITCH, (text_w(uname) + 2.54) if uname else 0, 5.08)
@@ -420,6 +418,8 @@ def family_symbol(spec: dict, where: str, P: Problems):
             w = ceil_to(w_need, PIN_PITCH)
         x0 = -math.floor(round(w / 2 / PIN_PITCH, 6)) * PIN_PITCH
         x1 = x0 + w
+        layout = unit_layout(sides, x0, w, uname, off)
+        h, s0, label_depth, tb_x = layout["h"], layout["s0"], layout["label"], layout["tb_x"]
         top = math.floor(round(h / 2 / PIN_PITCH, 6)) * PIN_PITCH
         bot = top - h
         items = []
@@ -427,30 +427,23 @@ def family_symbol(spec: dict, where: str, P: Problems):
                        S("stroke", S("width", 0.254), S("type", Sym("default"))),
                        S("fill", S("type", Sym("background")))))
         if uname:
-            items.append(S("text", uname, S("at", r4(x0 + 0.762), r4(top - top_room - 1.27), 0),
-                           eff(TEXT, "left")))
+            items.append(S("text", uname, S("at", r4(x0 + 0.762), r4(top - label_depth), 0), eff(TEXT, "left")))
 
         def pin(slot, x, y, ang):
             nums, nm, et, sh = slot
             num = nums[0] if len(nums) == 1 else "[" + ",".join(nums) + "]"
-            return S("pin", Sym(et), Sym(sh), S("at", r4(x), r4(y), ang), S("length", PIN_LEN),
+            return S("pin", Sym(et), Sym(sh), S("at", r4(x), r4(y), ang), S("length", pin_len),
                      S("name", nm, eff()), S("number", num, eff()))
-        y_first = top - top_room - label_room - PIN_PITCH
-        for side, x, ang in (("left", x0 - PIN_LEN, 0), ("right", x1 + PIN_LEN, 180)):
+        for side, x, ang in (("left", x0 - pin_len, 0), ("right", x1 + pin_len, 180)):
             for i, slot in enumerate(sides[side]):
                 if slot:
-                    items.append(pin(slot, x, y_first - i * PIN_PITCH, ang))
-        for side, y, ang in (("top", top + PIN_LEN, 270), ("bottom", bot - PIN_LEN, 90)):
-            n = len(sides[side])
-            if not n:
-                continue
-            start = x0 + round((w - (n - 1) * PIN_PITCH) / 2 / PIN_PITCH) * PIN_PITCH
-            for i, slot in enumerate(sides[side]):
-                if slot:
-                    items.append(pin(slot, start + i * PIN_PITCH, y, ang))
+                    items.append(pin(slot, x, top - (s0 + i) * PIN_PITCH, ang))
+        for side, y, ang in (("top", top + pin_len, 270), ("bottom", bot - pin_len, 90)):
+            for x, slot in tb_x[side]:
+                items.append(pin(slot, x, y, ang))
         body.append(S("symbol", f"{name}_{ui}_1", *items))
         if first_box is None:
-            first_box = (x0, top + (PIN_LEN if sides["top"] else 0), bot - (PIN_LEN if sides["bottom"] else 0))
+            first_box = (x0, top + (pin_len if sides["top"] else 0), bot - (pin_len if sides["bottom"] else 0))
     if first_box is None:
         return None
     x0, ytop, ybot = first_box
@@ -469,8 +462,75 @@ def family_symbol(spec: dict, where: str, P: Problems):
              prop("Footprint", "", hide=True),
              prop("Datasheet", spec.get("datasheet", "") or "", hide=True),
              prop("Description", spec.get("description", "") or "", hide=True),
+             *([S("property", "ki_locked", "", S("at", 0, 0, 0), eff())] if len(body) > 1 else []),
              *([prop("ki_keywords", spec["keywords"], hide=True)] if spec.get("keywords") else []),
              *body, S("embedded_fonts", Sym("no")))
+
+
+def unit_layout(sides, x0, w, uname, off):
+    """Body height and row places of one unit: top / bottom pin names (vertical text from the edge) only push the
+    side rows (and the unit label) down / the bottom edge out where their x range meets a side name's x range.
+    Depths are measured down from the body's top edge (mm). Returns {h, s0 (first side row slot), label (depth of
+    the unit label's centre), tb_x {top|bottom: [(x, slot)]}}."""
+    HT = 0.8                                   # half a 1.27 mm text line + clearance
+    x1 = x0 + w
+    tb_x = {}
+    for side in ("top", "bottom"):
+        n = len(sides[side])
+        start = x0 + round((w - (n - 1) * PIN_PITCH) / 2 / PIN_PITCH) * PIN_PITCH if n else 0
+        tb_x[side] = [(start + i * PIN_PITCH, slot) for i, slot in enumerate(sides[side]) if slot]
+    # vertical names: (x from, x to, length from their edge)
+    vert = {side: [(x - HT, x + HT, off + text_w(sl[1]) + 0.3) for x, sl in tb_x[side] if sl[1]]
+            for side in ("top", "bottom")}
+    rows = max(len(sides["left"]), len(sides["right"]))
+    row_x = []                                 # per row: the x ranges of its names
+    for i in range(rows):
+        xs = []
+        lt = sides["left"][i] if i < len(sides["left"]) else None
+        rt = sides["right"][i] if i < len(sides["right"]) else None
+        if lt and lt[1]:
+            xs.append((x0, x0 + off + text_w(lt[1]) + 0.3))
+        if rt and rt[1]:
+            xs.append((x1 - off - text_w(rt[1]) - 0.3, x1))
+        row_x.append(xs)
+    lab_x = (x0, x0 + 0.762 + text_w(uname) + 0.3) if uname else None
+
+    def meets(xa, xb):
+        return xa[0] < xb[1] and xb[0] < xa[1]
+
+    def clear_top(xr, depth):                  # a horizontal text centred at `depth` vs the top names
+        return all(not meets(xr, (a, b)) or depth - HT >= ln for a, b, ln in vert["top"])
+    label = None
+    if uname:
+        label = 1.27
+        while not clear_top(lab_x, label):
+            label += PIN_PITCH
+    s0 = 1
+    while rows and not all(clear_top(xr, (s0 + i) * PIN_PITCH) and
+                           (label is None or not meets(xr, lab_x) or (s0 + i) * PIN_PITCH - label >= 2 * HT)
+                           for i in range(rows) for xr in row_x[i]):
+        s0 += 1
+    last = (s0 + rows - 1) * PIN_PITCH if rows else (label + HT if label is not None else 0.0)
+    h = max(last + PIN_PITCH, 2 * PIN_PITCH)
+    h = ceil_to(h, PIN_PITCH)
+
+    def clear_bottom(h):
+        for a, b, ln in vert["bottom"]:
+            for i in range(rows):
+                for xr in row_x[i]:
+                    if meets(xr, (a, b)) and h - (s0 + i) * PIN_PITCH - HT < ln:
+                        return False
+            if label is not None and meets(lab_x, (a, b)) and h - label - HT < ln:
+                return False
+            for ta, tb, tl in vert["top"]:          # a top and a bottom name on one line must not meet
+                if meets((a, b), (ta, tb)) and tl + ln > h:
+                    return False
+        return True
+    while not clear_bottom(h):
+        h += PIN_PITCH
+    longest = max([ln for side in vert.values() for a, b, ln in side] + [0])
+    h = max(h, ceil_to(longest + 0.5, PIN_PITCH))   # every top / bottom name ends inside the body
+    return {"h": h, "s0": s0, "label": label, "tb_x": tb_x}
 
 
 class Library:
