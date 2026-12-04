@@ -1,0 +1,112 @@
+# Role map of the pair project S304_full_27 + D vs the complete board C (tools/sch.py --pair draws the pair project
+# from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
+# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S304_full_27/reviews/
+# step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
+# D's own blocks (DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_half+A.yaml (header).
+pair: S304_full_27+D
+complete: C
+split: "S304_full_27 + D = a split variant of board C: C's 23-land die block moves onto the sensor board."
+notes:
+  - "No LDO on S304_full_27: P3.22 carries D's +2V8 (J3.4) straight to the die rails (R2)."
+boards:
+  S304_full_27: {prefix: "S_"}
+  D: {prefix: "D_"}
+mate:
+  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  - {a: S304_full_27.P3, b: D.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+contacts:
+  - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_full_27 (no LDO), no net on D's J3.14"}
+roles:
+  S304_full_27:
+    U3: U3                                                      # the 23-land die (same land numbers)
+    R2: {ref: R2, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # rail array (lines in the other order)
+    C1: C3                                                      # CAM_VCC21: 2u2
+    C2: C15                                                     # CAM_VCC21: 1n
+    C4: C4                                                      # CAM_VCC19: 2u2
+    C5: C16                                                     # CAM_VCC19: 1n
+    C6: C5                                                      # CAM_VCC2: 2u2
+    C7: C17                                                     # CAM_VCC2: 1n
+    TH1: TH1                                                    # shutter FLAG-
+    TH2: TH2                                                    # shutter FLAG+
+  D:
+    U2: U2
+    U1: U1
+    U4: U4
+    U5: U5
+    X1: X1
+    J1: J1
+    U3: L3                                                      # ESD array ECMF02-4CMX8 (L3 on C)
+    P1: {ref: J2, pins: {A4: 1, A7: 2, A6: 3, A1: 5}}           # USB connector: USB-C (D) for C's micro-B J2
+    FB1: {ref: L1, pins: swap}                                  # VBUS -> VIN bead
+    FB2: {ref: L4, pins: swap}                                  # connector ground bead
+    FB3: L27                                                    # VIN -> VIN_A (bead on D, 2.2uH on C)
+    FB4: L6
+    FB5: L7
+    L2: L2                                                      # camera data filter DATA0-3 (same as C's)
+    L5: {ref: L5, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # DATA4-7
+    L8: {ref: L8, pins: swap}
+    U6: {ref: U6, pins: {A1: 6, A2: 8, B1: 2, B2: 1}}           # authentication chip: MFI343 (D) for C's MFI337
+    R6: {ref: R11, pins: swap}                                  # I2C SCL pull-up
+    R7: {ref: R10, pins: swap}                                  # I2C SDA pull-up
+    C5: {ref: C18, pins: swap}                                  # the authentication chip's bypass (C18: DNP on C)
+    C4: C13                                                     # 100n on USB0_VDDA3V3
+    C1: C1
+    C2: C2
+    C9: C9
+    C10: C10
+    C12: C12
+    C20: C20
+    C21: C21
+    C23: C23
+    C24: C24
+    C26: C26
+    C27: C27
+    C3: {ref: C11, pins: swap}                                  # cap across the shutter lines
+    C6: {ref: C6, pins: swap}
+    C8: {ref: C8, pins: swap}
+    C14: {ref: C14, pins: swap}
+    C19: {ref: C19, pins: swap}
+    C22: {ref: C22, pins: swap}
+    C25: {ref: C25, pins: swap}
+    R1: R1
+    R4: R4                                                      # MCLK series 100R
+    R8: R8
+    R19: R19
+    R22: R22
+    R24: R24
+    R25: R25
+    R9: {ref: R9, pins: swap}
+    R26: {ref: R26, pins: swap}
+    R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
+through:
+  S304_full_27:
+    U1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on PCLK / RW / FRAME / ARESET_N
+    U2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
+    L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
+    R1: [[1, 2]]                                                # MCLK series 51R, before D's R4
+  D:
+    R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
+  complete:
+    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter U1)
+extra:
+  S304_full_27:
+    - {refs: [H3, H4, H5], note: "holes"}
+  D:
+    - {refs: [U7, R5], note: "USB switch FSUSB42 between P1 and the ESD array; CC pull-down 5.1k (USB-C)"}
+    - {refs: [C13], note: "4.7 uF on USB0_VDDA3V3 (beside C4 100n)"}
+absent:
+  C:
+    - {refs: [TP1, TP2, TP3, TP4, TP5, TP7, TP8, TP9], note: "test points (D has none)"}
+    - {refs: [C7], note: "22 uF on +2V8"}
+    - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
+known:
+  - {pads: [U2.A10, U2.J2], note: "D joins U2 A10 + J2 (nSS, J3.16); C leaves both open."}
+  - {pads: [U2.A8, U2.J1], note: "D joins U2 A8 + J1 (SCLK, J3.20); C leaves both open."}
+  - {pads: [U2.B10, U2.H1], note: "D joins U2 B10 + H1 (P1_0); C leaves both open."}
+  - {nets: [VDD, GND], pads: [U2.F6, U2.F8], note: "D ties U2 F6 / F8 (P6_4 / P6_9, unused) to VDD; C: F6 on GND, F8 open."}
+  - {nets: [GND], pads: [U2.H7], note: "D ties U2 H7 (P6_0, unused) to GND; C leaves it open."}
+  - {nets: [+2V8], pads: [C18.2, R10.2, R11.2, U6.8],
+     note: "D's authentication chip U6 (MFI343), its pull-ups R6 / R7, bypass C5 on +2V8; C's (MFI337) on VDD."}
+  - {pads: [L3.2, L3.3], note: "D's USB passes the switch U7 (FSUSB42) before the ESD array U3; C: J2 straight to L3."}
+  - {nets: [GND], pads: [U2.F1, L3.4], note: "No USB ID line on D (USB-C): the ESD array's ID line on GND, U2 F1 open."}
+erc: []

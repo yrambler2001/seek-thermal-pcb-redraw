@@ -4,7 +4,8 @@
                                            copy of the PCB project, so ERC / parity / netlist checks run there)
     sch.py <B> --pins REF[,REF] [--work]   print the placed pins of REF (sheet, unit, pin, x / y in mil, direction, net)
     sch.py --names <B> [--work NAME]       KiCad's net names of the drawn schematic vs nets.yaml -> rename map
-    sch.py --pair S304_half+A [--work NAME] a combined pair project in work/pairs/<pair>/ (both boards as sub-sheets)
+    sch.py --pair S304_half+A [--work NAME] a combined pair project in work/pairs/S304_half_A/ (--work: work/pairs/NAME/;
+                                           both boards as sub-sheets under an A3 overview; schematic_common/pairs/)
     sch.py --lib [--out DIR] [--gallery]   only build + check the family symbol library (schematic_common/symbols);
                                            --gallery: all units on one sheet + PDF, for symbol reviews
 
@@ -2518,8 +2519,118 @@ def cmd_names(a):
     return 1 if notes else 0
 
 
+def pair_folder(pair, work=None, publish=False):
+    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_half+A -> S304_half_A:
+    S304_half_A.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
+    out/pairs/<stem>/). tools/schcheck.py --pair finds the project by the same rule (agent tq, phase 3)."""
+    stem = pair.replace("+", "_")
+    if publish:
+        return ROOT / "out" / "pairs" / stem, stem
+    if work:
+        if not re.fullmatch(r"[A-Za-z0-9_\-]+", work):
+            sys.exit("--work NAME: letters, digits, _ or - only")
+        return ROOT / "work" / "pairs" / work, stem
+    return ROOT / "work" / "pairs" / stem, stem
+
+
+PAIR_MAP_KEYS = {"pair", "complete", "title", "split", "notes", "boards", "mate", "contacts", "roles", "through",
+                 "extra", "absent", "known", "erc", "note"}
+
+
+def pair_global_name(n):
+    """A net name that a global label on the pair root can join: KiCad's name of a global label / power symbol net
+    (not a local '/sheet/NAME', not an automatic Net-(..) / unconnected-(..) name)."""
+    return bool(n) and not n.startswith(("/", "Net-(", "unconnected-("))
+
+
+def pair_ref_groups(v):
+    """A role map's extra / absent value: a list of refs, or of {refs: [...], note: "..."} groups -> [(refs, note)]."""
+    out = []
+    for g in v or []:
+        if isinstance(g, dict):
+            out.append(([str(r) for r in g.get("refs") or []], str(g.get("note") or "")))
+        else:
+            out.append(([str(g)], ""))
+    return out
+
+
+def pair_wrap(head, words, width=100):
+    """Lines of at most `width` characters: head + words joined by ', ' (continuation lines indented)."""
+    lines, cur = [], head
+    for i, w in enumerate(words):
+        piece = w + ("," if i < len(words) - 1 else "")
+        if len(cur) + 1 + len(piece) > width and cur.strip():
+            lines.append(cur)
+            cur = "    " + piece
+        else:
+            cur = f"{cur} {piece}" if cur else piece
+    lines.append(cur)
+    return lines
+
+
+def pair_drop_flags(dr, joined, net_map):
+    """In the pair project only (the board's Drawing in memory; its own project is not touched): leave out the
+    sensor board's PWR_FLAGs on nets the pair joins with the main board through P3 / J3 (GND, VIN_A, D's +2V8): the
+    main board drives or flags those nets, and two flags (or a flag and D's LDO output) on one net are a KiCad ERC
+    error (review rv10-8). A flag on its own 200 mil stub (a wire to one power symbol, style 4.5) goes with its wire
+    and power symbol; a frame left with nothing inside (the 'ERC power flags' frame) goes too.
+    -> [(sheet name, net)] left out."""
+    out = []
+    for sh in dr.sheets:
+        if not sh.flags:
+            continue
+        pins = {K(pos) for pl in sh.placed for (pos, _d, _p) in pl.pins.values()}
+        labels = {K(lb["at"]) for lb in sh.labels}
+        adj = {}
+        for i, (a, b, _w) in enumerate(sh.wires):
+            adj.setdefault(K(a), []).append(i)
+            adj.setdefault(K(b), []).append(i)
+        pw_at = {}
+        for j, q in enumerate(sh.power):
+            pw_at.setdefault(K(q["at"]), []).append(j)
+        fl_at = {K(q["at"]) for q in sh.flags}
+        keep, drop_w, drop_p, dropped_pts = [], set(), set(), []
+        for q in sh.flags:
+            pts, ws, stack = set(), set(), [K(q["at"])]
+            while stack:
+                p = stack.pop()
+                if p in pts:
+                    continue
+                pts.add(p)
+                for i in adj.get(p, []):
+                    if i not in ws:
+                        ws.add(i)
+                        stack += [K(sh.wires[i][0]), K(sh.wires[i][1])]
+            nets = {net_map.get(sh.power[j]["net"], sh.power[j]["net"]) for p in pts for j in pw_at.get(p, [])}
+            if len(nets) != 1 or next(iter(nets)) not in joined:
+                keep.append(q)
+                continue
+            out.append((sh.name, next(iter(nets))))
+            dropped_pts.append(q["at"])
+            if not (pts & pins) and not (pts & labels) and len(ws) <= 1 and len(pts & fl_at) == 1:
+                drop_w |= ws
+                drop_p |= {j for p in pts for j in pw_at.get(p, [])}
+                dropped_pts += [sh.wires[i][k] for i in ws for k in (0, 1)]
+        if len(keep) == len(sh.flags):
+            continue
+        sh.flags = keep
+        sh.wires = [w for i, w in enumerate(sh.wires) if i not in drop_w]
+        sh.power = [q for j, q in enumerate(sh.power) if j not in drop_p]
+
+        def inside(p, f):
+            return f["at"][0] <= p[0] <= f["at"][0] + f["size"][0] and f["at"][1] <= p[1] <= f["at"][1] + f["size"][1]
+        rest = [q["at"] for q in sh.flags + sh.power] + [p for w in sh.wires for p in w[:2]] + \
+            [pl.at for pl in sh.placed] + [lb["at"] for lb in sh.labels] + [t["at"] for t in sh.texts]
+        sh.frames = [f for f in sh.frames if not any(inside(p, f) for p in dropped_pts)
+                     or any(inside(p, f) for p in rest)]
+    return out
+
+
 def cmd_pair(a):
-    """Two boards (sensor + main) as sub-sheets of one root; refs prefixed; nets joined by equal global names."""
+    """Two boards (sensor + main) as sub-sheets of one root; refs prefixed; nets joined by equal global names.
+    The role map schematic_common/pairs/<pair>.yaml (tools/schcheck.py --pair) gives the prefixes, the mated pin
+    table, the contacts whose two sides carry different nets (`contacts`: joined on the pair root by a global label
+    pair, as the copper does, or listed as open), the overview's notes and the known differences it lists."""
     boards = a.pair.split("+")
     if len(boards) != 2:
         sys.exit("--pair SENSOR+MAIN, e.g. S304_half+A")
@@ -2527,40 +2638,63 @@ def cmd_pair(a):
     lib = Library(P, a.symbol_dir or ())
     dirs = dict(x.split("=", 1) for x in (a.sch_dirs or []))
     drs = [Drawing(b, P, lib, Path(dirs[b]) if b in dirs else None) for b in boards]
-    report(P, f"pair {a.pair}")
-    if P.errors:
-        print("NOT WRITTEN (errors above)")
-        return 1
-    pair = a.pair.replace("+", "_")
-    d = ROOT / "work" / "pairs" / pair if not a.publish else ROOT / "out" / "pairs" / pair
-    d.mkdir(parents=True, exist_ok=True)
+    sensor = next((b for b in boards if b.startswith("S")), boards[0])
+    main = next(b for b in boards if b != sensor)
     prefixes = {b: ("S" if b.startswith("S") else b) + "_" for b in boards}
     if len(set(prefixes.values())) != 2:
         prefixes = {b: f"{b}_" for b in boards}
-    sensor = next((b for b in boards if b.startswith("S")), boards[0])
-    main = next(b for b in boards if b != sensor)
-    # the mated pins: the pair's role map (schematic_common/pairs/<pair>.yaml, tools/schcheck.py --pair) when it
-    # names them, else the family rule (P3 even n <-> J3 26 - n, odd n <-> J3 24 - n)
+    # the mated pins: the pair's role map when it names them, else the family rule (P3 even n <-> J3 26 - n, odd n
+    # <-> J3 24 - n)
     pm = ROOT / "schematic_common" / "pairs" / f"{a.pair}.yaml"
     mate_pairs = [(f"{sensor}.{MATE['sensor']}.{n}", f"{main}.{MATE['main']}.{mate_pin(n)}")
                   for n in map(str, range(1, 25))]
+    spec = {}
     if pm.is_file():
         spec = load_yaml(pm, P) or {}
+        if not isinstance(spec, dict):
+            P.err(rel(pm), "not a mapping")
+            spec = {}
+        for k in sorted(set(spec) - PAIR_MAP_KEYS):
+            P.err(rel(pm), f"unknown key {k}")
         for b, v in (spec.get("boards") or {}).items():
             if b in prefixes and isinstance(v, dict) and v.get("prefix"):
                 prefixes[b] = str(v["prefix"])
         if spec.get("mate"):
             mate_pairs = [(f"{m['a']}.{x}", f"{m['b']}.{y}") for m in spec["mate"]
                           for x, y in (m.get("pins") or {}).items()]
-        print(f"   prefixes and mated pins from {rel(pm)}")
+        print(f"   prefixes, mated pins and contacts from {rel(pm)}")
+    else:
+        P.warn(rel(pm), "no role map: the family mating rule, no contacts, a bare overview")
+    mate_of = {x: y for x, y in mate_pairs}
+    # contacts: mated pin pairs whose sides carry different nets on the boards, as decided in the map
+    contacts = {}
+    for i, c in enumerate(spec.get("contacts") or []):
+        w = f"{rel(pm)} contacts {i + 1}"
+        if not isinstance(c, dict) or set(c) - {"pins", "join", "note"} or not isinstance(c.get("pins"), list) \
+                or len(c["pins"]) != 2 or not isinstance(c.get("join"), bool):
+            P.err(w, "expected {pins: [P3.n, J3.m], join: true | false, note: ...}")
+            continue
+        x, y = f"{sensor}.{c['pins'][0]}", f"{main}.{c['pins'][1]}"
+        if mate_of.get(x) != y:
+            P.err(w, f"{c['pins'][0]} and {c['pins'][1]} are not a mated pin pair")
+            continue
+        contacts[(x, y)] = c
+    report(P, f"pair {a.pair}")
+    if P.errors:
+        print("NOT WRITTEN (errors above)")
+        return 1
+    d, stem = pair_folder(a.pair, a.work, a.publish)
+    d.mkdir(parents=True, exist_ok=True)
 
     def pref(pin):              # "S304_half.P3.4" -> "S_P3.4"
         b, ref, n = pin.split(".", 2)
         return f"{prefixes[b]}{ref}.{n}"
+    info = {"pair": a.pair, "stem": stem, "sensor": sensor, "main": main, "spec": spec, "prefixes": prefixes,
+            "rows": None, "joins": [], "collisions": []}
     net_maps = {b: {} for b in boards}
     for attempt in range(2):
-        files = write_pair(d, pair, drs, prefixes, net_maps, lib)
-        nets = kicad_netlist(d / f"{pair}.kicad_sch", d / f"{pair}.xml")
+        files = write_pair(d, stem, drs, prefixes, net_maps, lib, info)
+        nets = kicad_netlist(d / f"{stem}.kicad_sch", d / f"{stem}.xml")
         # the mated pads (prefixed refs) and which net each is in
         where = {pk: nm for nm, pads in nets.items() for pk in pads}
         mates = {pref(x): pref(y) for x, y in mate_pairs}
@@ -2575,45 +2709,244 @@ def cmd_pair(a):
         for nm in coll:
             for b in boards:
                 net_maps[b][nm] = f"{prefixes[b]}{nm}"
+        info["collisions"] += coll
         print(f"   name collisions (same global name on both boards, not through {MATE['sensor']} <-> "
               f"{MATE['main']}): {coll} -> prefixed per board")
-    problems = [f"{s} ({where.get(s)}) and {m} ({where.get(m)}) are not joined" for s, m in sorted(mates.items())
-                if where.get(s) != where.get(m)]
-    print(f"wrote {rel(d)}: {len(files)} files; {len(mates)} mated pin pairs, {len(problems)} not joined by name")
+    # the mating table as the boards name the nets, and the contacts to join on the root
+    rows, problems = [], []
+    for x, y in mate_pairs:
+        nx, ny = where.get(pref(x)), where.get(pref(y))
+        c = contacts.get((x, y))
+        if nx is not None and nx == ny:
+            st = "name"
+            if c:
+                problems.append(f"contacts {x.split('.', 1)[1]} / {y.split('.', 1)[1]}: already joined by name "
+                                f"({nx}); remove the entry")
+        elif c is None:
+            st = "NOT JOINED"
+            problems.append(f"{pref(x)} ({nx}) and {pref(y)} ({ny}) are not joined (no `contacts` entry)")
+        elif c["join"]:
+            st = "contact"
+            if not (pair_global_name(nx) and pair_global_name(ny)):
+                problems.append(f"contacts {x.split('.', 1)[1]} / {y.split('.', 1)[1]}: join needs global names on "
+                                f"both sides ({nx} / {ny}): set join: false")
+                st = "NOT JOINED"
+            else:
+                info["joins"].append((nx, ny, x.split(".", 1)[1], y.split(".", 1)[1], c.get("note", ""), True))
+        else:
+            st = "open"
+            info["joins"].append((nx, ny, x.split(".", 1)[1], y.split(".", 1)[1], c.get("note", ""), False))
+        rows.append((x.split(".", 1)[1], nx, y.split(".", 1)[1], ny, st))
+    info["rows"] = rows
+    # the sensor board's PWR_FLAGs on nets joined with the main board: left out in the pair (pair_drop_flags)
+    joined = {nm for nm, pads in nets.items()
+              if {next((b for b in boards if p.startswith(prefixes[b])), None) for p in pads} >= set(boards)}
+    info["flags_dropped"] = pair_drop_flags(next(dr for dr in drs if dr.board == sensor), joined, net_maps[sensor])
+    if info["flags_dropped"]:
+        print(f"   {sensor}'s PWR_FLAGs left out (nets joined with {main}): "
+              + ", ".join(f"{n} ({s})" for s, n in info["flags_dropped"]))
+    files = write_pair(d, stem, drs, prefixes, net_maps, lib, info)
+    for old in d.glob("*.kicad_sch"):          # sheet files of an earlier build that this one does not write
+        if old.name not in files:
+            old.unlink()
+    nets = kicad_netlist(d / f"{stem}.kicad_sch", d / f"{stem}.xml")
+    where = {pk: nm for nm, pads in nets.items() for pk in pads}
+    n_name = n_join = n_open = 0
+    for x, y in mate_pairs:
+        c = contacts.get((x, y))
+        joined = where.get(pref(x)) is not None and where.get(pref(x)) == where.get(pref(y))
+        if c and c["join"] and not joined:
+            problems.append(f"contact {pref(x)} <-> {pref(y)}: drawn on the root but not joined in the netlist")
+        elif c and not c["join"] and joined:
+            problems.append(f"contact {pref(x)} <-> {pref(y)}: marked open but joined")
+        n_name += joined and not c
+        n_join += bool(joined and c)
+        n_open += bool(c and not c["join"])
+    print(f"wrote {rel(d)}: {len(files)} files; {len(mates)} mated pin pairs: {n_name} joined by name, "
+          f"{n_join} contacts joined on the root, {n_open} open (listed); {len(problems)} problem(s)")
+    for nx, ny, px, py, note, jn in info["joins"]:
+        print(f"  {'JOIN' if jn else 'OPEN'} {prefixes[sensor]}{px} ({nx}) <-> {prefixes[main]}{py} ({ny}): {note}")
     for p in problems:
-        print("  NOT JOINED", p)
+        print("  PROBLEM", p)
     return 1 if problems else 0
 
 
-def write_pair(d: Path, pair: str, drs, prefixes, net_maps, lib: Library):
-    ruuid = sch_ids.uid(f"{pair}/pair-root")
+def pair_root(info, ctx: Ctx, ruuid, drs, pages):
+    """The pair root (A3, the overview of a pair): frames 'Boards' (the two boards' sheet symbols), 'Pair' (what it
+    is, which complete board it splits, how nets join; the map's notes), 'Board-to-board connector' (the mating rule
+    and the 24 mated pin pairs with the net each board puts on them), 'Contacts between different nets' (a global
+    label pair per contact joined as the copper is; open ones listed) and 'Differences from <complete>' (the map's
+    known entries, extra and absent parts). -> the root's items."""
+    spec, stem, sensor, main = info["spec"], info["stem"], info["sensor"], info["main"]
+    pre = info["prefixes"]
+    comp = str(spec.get("complete") or "?")
+    items = []
+    used = {}
+
+    def key(s):
+        used[s] = used.get(s, 0) + 1
+        return sch_ids.uid(f"{stem}/pair-root/{s}/{used[s]}")
+
+    def mm(v):
+        return r4(v * 0.0254)
+
+    def text(x, y, s, bold=False):
+        items.append(S("text", s, S("exclude_from_sim", Sym("no")), S("at", mm(x), mm(y), 0),
+                       eff(TEXT, "left bottom", bold=bold), S("uuid", key(f"text/{x}/{y}"))))
+
+    def frame(x, y, w, h, title):
+        items.append(S("rectangle", S("start", mm(x), mm(y)), S("end", mm(x + w), mm(y + h)),
+                       S("stroke", S("width", 0.254), S("type", Sym("dash"))), S("fill", S("type", Sym("none"))),
+                       S("uuid", key(f"frame/{x}/{y}"))))
+        items.append(S("text", title, S("exclude_from_sim", Sym("no")), S("at", r4(mm(x) + 1.27), r4(mm(y) + 2.54), 0),
+                       eff(1.524, "left bottom", bold=True), S("uuid", key(f"frame/{x}/{y}/title"))))
+
+    def glabel(name, x, y, ang):
+        ctx.net_map = {}
+        items.append(emit_label({"kind": "global_label", "net": name, "at": (mm(x), mm(y)), "angle": ang,
+                                 "size": TEXT, "shape": "passive"}, ctx, f"{stem}/pair-root/label/{name}/{x}/{y}"))
+
+    # ---- Boards: the two sheet symbols (style 1.5: A3 2000 x 1000 at x = 1000 + 2500 k, y 1700)
+    frame(700, 1000, 5400, 2400, "Boards")
+    for k, dr in enumerate(drs):
+        b = dr.board
+        x = 1000 + 2500 * k
+        fake = type("S", (), {})()
+        fake.name, fake.file = b, f"{b}.kicad_sch"
+        c = {"sheet": fake, "at": (mm(x), mm(1700)), "size": (mm(2000), mm(1000)), "pins": []}
+        items.append(emit_sheet_symbol(c, ctx, f"/{ruuid}", pages[b][0], sch_ids.uid(f"{stem}/sheet/{b}"),
+                                       name=b, fname=f"{b}.kicad_sch"))
+        role = "sensor board, P3" if b == sensor else f"main board, {MATE['main']}"
+        p0, p1 = pages[b]
+        text(x, 3000, f"{role}; refs {pre[b]}*")
+        text(x, 3200, f"pages {p0}-{p1}")
+    # ---- Pair: what it is
+    lines = [f"{sensor} (sensor board, refs {pre[sensor]}) plugs into {main} (main board, refs {pre[main]}) by "
+             f"{MATE['sensor']} -> {MATE['main']}."]
+    if spec.get("split"):
+        lines.append(str(spec["split"]))
+    lines += ["Each board's sheets are its own project's, unchanged; only the references carry the board prefix.",
+              f"Nets join across {MATE['sensor']} / {MATE['main']} by equal global names (global labels and power "
+              "symbols on both boards)."]
+    if any(j[5] for j in info["joins"]):
+        lines.append("Mated contacts whose two sides carry different nets are joined on this page, as the copper "
+                     "is (Contacts).")
+    if info.get("flags_dropped"):
+        fl = sorted({n for _s, n in info["flags_dropped"]})
+        lines.append(f"{sensor}'s PWR_FLAGs on {' / '.join(fl)} (ERC only) are left out here: {main} drives or "
+                     "flags these nets.")
+    if info["collisions"]:
+        lines += pair_wrap("Same name on both boards, not through the connector: prefixed per board:",
+                           [f"{pre[sensor]}{n} / {pre[main]}{n}" for n in info["collisions"]])
+    lines += [str(s) for s in spec.get("notes") or []]
+    frame(6400, 1000, 9400, 2400, f"Pair {sensor} + {main}" + (f": a split variant of board {comp}"
+                                                                 if spec.get("complete") else ""))
+    for i, s in enumerate(lines[:9]):
+        text(6600, 1500 + 200 * i, s)
+    # ---- Board-to-board connector: the mating rule and the table (odd P3 pins left, even right)
+    rows = info["rows"] or []
+    frame(700, 3700, 9100, 3600, f"Board-to-board connector: {MATE['sensor']} ({sensor}) <-> {MATE['main']} ({main})")
+    text(900, 4200, f"Mating rule (the user's table, SENSORS.md): {MATE['sensor']} even n <-> {MATE['main']} 26 - n, "
+                    f"odd n <-> {MATE['main']} 24 - n.")
+    text(900, 4400, "Joined: name = the same global name on both boards; contact = joined on this page; open = not "
+                    "joined.")
+
+    def short(n):
+        if n is None or n.startswith("unconnected-("):
+            return "(no net)"
+        return n
+    for col, parity in enumerate((1, 0)):
+        x0 = 900 + 4500 * col
+        y = 4700
+        for dx, h in ((0, MATE["sensor"]), (500, sensor), (1600, MATE["main"]), (2100, main), (3200, "joined")):
+            text(x0 + dx, y, h, bold=True)
+        sel = [r for r in rows if r[0].split(".")[-1].isdigit() and int(r[0].split(".")[-1]) % 2 == parity]
+        for i, (px, nx, py, ny, st) in enumerate(sel):
+            yy = y + 200 * (i + 1)
+            for dx, t in ((0, px), (500, short(nx)), (1600, py), (2100, short(ny)), (3200, st)):
+                text(x0 + dx, yy, t)
+    # ---- Contacts between different nets
+    joins = info["joins"]
+    frame(10100, 3700, 5700, 600 + 500 * max(1, len(joins)), "Contacts between different nets")
+    if not joins:
+        text(10300, 4200, "None: every mated pin pair carries one net name on both boards.")
+    for i, (nx, ny, px, py, note, jn) in enumerate(joins):
+        y = 4300 + 500 * i
+        if jn:
+            glabel(nx, 11300, y, 180)
+            glabel(ny, 12100, y, 0)
+            items.append(S("wire", S("pts", S("xy", mm(11300), mm(y)), S("xy", mm(12100), mm(y))),
+                           S("stroke", S("width", 0), S("type", Sym("default"))), S("uuid", key(f"wire/{y}"))))
+            text(12900, y + 25, f"{pre[sensor]}{px} <-> {pre[main]}{py}")
+        else:
+            nm = {n: short(n) if short(n).startswith("(") else f"({n})" for n in (nx, ny)}
+            text(10300, y + 25, f"{pre[sensor]}{px} {nm[nx]} <-> {pre[main]}{py} {nm[ny]}: open, not joined")
+        text(10300, y + 250, note)
+    # ---- Differences from the complete board
+    dl = [str(k.get("note") or "") for k in spec.get("known") or [] if k.get("note")]
+    for b in (sensor, main):
+        for refs, note in pair_ref_groups((spec.get("extra") or {}).get(b)):
+            dl += pair_wrap(f"Not on {comp}:", [pre[b] + r for r in refs])
+            if note:
+                dl[-1] += f": {note}" if len(dl[-1]) + len(note) < 98 else ""
+                if not dl[-1].endswith(note):
+                    dl.append(f"    {note}")
+    for refs, note in pair_ref_groups((spec.get("absent") or {}).get(comp)):
+        dl += pair_wrap(f"{comp} parts not in the pair:", refs)
+        if note:
+            dl[-1] += f": {note}" if len(dl[-1]) + len(note) < 98 else ""
+            if not dl[-1].endswith(note):
+                dl.append(f"    {note}")
+    if spec.get("complete"):
+        dl = dl or ["None."]
+        rows = len(dl) if len(dl) <= 14 else (len(dl) + 1) // 2      # two columns when long (A3: 16 rows fit)
+        while rows < len(dl) and dl[rows].startswith("    "):        # a wrapped item stays in one column
+            rows += 1
+        if rows > 16:
+            print(f"   WARNING: {len(dl)} lines of differences: the frame runs past the page (16 rows x 2 fit)")
+        frame(700, 7600, 10800, 500 + 200 * rows, f"Differences from board {comp} (role map schematic_common/pairs/"
+                                                  f"{info['pair']}.yaml; tools/schcheck.py --pair)")
+        for i, s in enumerate(dl):
+            text(900 + 5300 * (i // rows), 8100 + 200 * (i % rows), s)
+    return items
+
+
+def write_pair(d: Path, stem: str, drs, prefixes, net_maps, lib: Library, info=None):
+    """Write the pair project into d: the pair root <stem>.kicad_sch (A3 overview, pair_root) and each board's
+    sheets (its root as a sub-sheet, refs prefixed, nets renamed by net_maps). -> {file name: text}."""
+    ruuid = sch_ids.uid(f"{stem}/pair-root")
     files = {}
-    ctx = Ctx(pair)
+    ctx = Ctx(stem)
     ctx.gpages, page = {}, 2        # global label pages over both boards (their renamed names, pair pages)
+    pages = {}
     for dr in drs:
         global_pages(dr, net_maps[dr.board], page - 1, ctx.gpages)
+        pages[dr.board] = (page, page + len(dr.sheets) - 1)
         page += len(dr.sheets)
-    root_items = []
-    page = 2
-    x = 25.4
+    for nx, ny, *_r, jn in info["joins"]:        # the root's contact labels: page 1
+        if jn:
+            ctx.gpages.setdefault(nx, set()).add(1)
+            ctx.gpages.setdefault(ny, set()).add(1)
+    root_items = pair_root(info, ctx, ruuid, drs, pages)
     for dr in drs:
         b = dr.board
         ctx.ref_prefix, ctx.net_map = prefixes[b], net_maps[b]
-        suuid = sch_ids.uid(f"{pair}/sheet/{b}")
-        fake = type("S", (), {})()
-        fake.name, fake.file = b, f"{b}.kicad_sch"
-        c = {"sheet": fake, "at": (x, 25.4), "size": (50.8, 25.4), "pins": []}
-        root_items.append(emit_sheet_symbol(c, ctx, f"/{ruuid}", page, suuid, name=b, fname=f"{b}.kicad_sch"))
-        x += 76.2
-        files.update(board_files(dr, pair, ctx, root_inst=f"/{ruuid}/{suuid}", root_as_child=page - 1))
-        page += len(dr.sheets)
-    root_sheet = Sheet("root", "", f"{pair}.kicad_sch", "A4", None, 1, f"Pair {pair.replace('_', ' ')}", None, "")
+        suuid = sch_ids.uid(f"{stem}/sheet/{b}")
+        files.update(board_files(dr, stem, ctx, root_inst=f"/{ruuid}/{suuid}", root_as_child=pages[b][0] - 1))
+    sensor, main = info["sensor"], info["main"]
+    spec = info["spec"]
+    comp = spec.get("complete")
+    root_sheet = Sheet("root", "", f"{stem}.kicad_sch", "A3", None, 1, str(spec.get("title") or (
+        f"Pair {sensor} + {main}" + (f": split variant of board {comp}" if comp else ""))), None, "")
+    tops = {dr.board: dr.top for dr in drs}
+    orig = " + ".join(f"{(t.get('original') or {}).get('name', b)}"
+                      + (f" rev {t['original']['rev']}" if (t.get("original") or {}).get("rev") else "")
+                      for b, t in tops.items())
     fake_dr = type("D", (), {})()
-    fake_dr.top = {"title": f"Pair {pair}", "comments": [
-        f"Combined camera schematic: {' + '.join(dr.board for dr in drs)}; refs prefixed "
-        + ", ".join(f"{v}= {k}" for k, v in prefixes.items()),
-        "Nets joined by equal global names across the board-to-board connector"]}
-    files[f"{pair}.kicad_sch"] = sheet_file(fake_dr, root_sheet, ruuid, root_items, True, {})
+    fake_dr.top = {"date": max(str(t.get("date") or "") for t in tops.values()), "rev": "1", "comments": [
+        f"{sensor} (refs {prefixes[sensor]}) + {main} (refs {prefixes[main]}), mated by {MATE['sensor']} <-> "
+        f"{MATE['main']}", "Redrawn from photos, 2026 (tools/sch.py --pair)", f"Originals: {orig}"]}
+    files[f"{stem}.kicad_sch"] = sheet_file(fake_dr, root_sheet, ruuid, root_items, True, {})
     for nm, txt in files.items():
         (d / nm).write_text(txt, encoding="utf-8")
     lib.write_lib(d / "family.kicad_sym")
@@ -2623,7 +2956,7 @@ def write_pair(d: Path, pair: str, drs, prefixes, net_maps, lib: Library):
         f'{Path(os.path.relpath(ROOT / "out" / dr.board / (dr.board + ".pretty"), d)).as_posix()}")'
         '(options "")(descr ""))\n' for dr in drs) + ")\n"
     (d / "fp-lib-table").write_text(fp, encoding="utf-8")
-    write_project(d / f"{pair}.kicad_pro")
+    write_project(d / f"{stem}.kicad_pro")
     return files
 
 
@@ -2703,7 +3036,8 @@ def main():
     ap.add_argument("--force", action="store_true", help="--work only: write even with errors (to look at them)")
     ap.add_argument("--pins", metavar="REF[,REF]", help="print the placed pins of these refs (mil) and stop")
     ap.add_argument("--names", action="store_true", help="KiCad's net names vs nets.yaml -> net_names.yaml")
-    ap.add_argument("--pair", metavar="SENSOR+MAIN", help="combined pair project in work/pairs/<pair>/")
+    ap.add_argument("--pair", metavar="SENSOR+MAIN", help="combined pair project in work/pairs/<S>_<M>/ (--work NAME: "
+                    "work/pairs/NAME/)")
     ap.add_argument("--publish", action="store_true", help="--pair: write to out/pairs/ (orchestrator only)")
     ap.add_argument("--lib", action="store_true", help="only build and check the family symbol library")
     ap.add_argument("--out", help="--lib: folder for family.kicad_sym (and the gallery)")

@@ -1,0 +1,114 @@
+# Role map of the pair project S206_half + A vs the complete board B (tools/sch.py --pair draws the pair project
+# from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
+# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S206_full/reviews/
+# step4c_sense_sc206.md (its "Sister" section, S206_half/reviews/step4c_sense_sc206.md), inventory.md 4 / 6,
+# schematic/reviews/sc3_ya.md (P3.7). The map's keys: schematic_common/pairs/S304_half+A.yaml (header).
+pair: S206_half+A
+complete: B
+split: "S206_half + A = a split variant of board B: B's 18-land die block moves onto the sensor board."
+notes:
+  - "The 18-land die talks SPI (P3's even row); P3's odd row (the 304 camera bus) is open on S206_half."
+boards:
+  S206_half: {prefix: "S_"}
+  A: {prefix: "A_"}
+mate:
+  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  - {a: S206_half.P3, b: A.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+contacts:
+  - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_half (its one-pad net P3_7); A's J3.17 is GND"}
+roles:
+  S206_half:
+    U5: U3                                                      # the 18-land die (same land numbers as B's)
+    R2: {ref: R2, pins: {1: 5, 2: 6, 3: 7, 4: 8, 5: 1, 6: 2, 7: 3, 8: 4}}   # rail array; line 1-8 FLASH_VCC = B's spare
+    TP1: TP4                                                    # the die's test land (land 4 here, land 3 on B)
+    C1: {ref: C3, pins: swap}                                   # CAM_VCC16: 2u2
+    C2: C15                                                     # CAM_VCC16: 1n
+    C4: {ref: C4, pins: swap}                                   # CAM_VCC14: 2u2
+    C5: {ref: C16, pins: swap}                                  # CAM_VCC14: 1n
+    C6: {ref: C5, pins: swap}                                   # CAM_VCC2: 2u2
+    C7: {ref: C17, pins: swap}                                  # CAM_VCC2: 1n
+    TH1: TH1                                                    # shutter FLAG-
+    TH2: TH2                                                    # shutter FLAG+
+  A:
+    U2: U2
+    U1: U1
+    U4: U4
+    U5: U5                                                      # B: S25FL032P, the same pins
+    X1: X1
+    J1: J1
+    J2: J2
+    L1: L1
+    L3: L3
+    L4: L4
+    L6: L6
+    L7: L7
+    L8: L8
+    L27: L27
+    TP7: TP7
+    R8: R8
+    R25: R25
+    R26: R26
+    C2: C7                                                      # LP5907 output cap (C7 on B)
+    C9: C9
+    C10: C10
+    C13: C13
+    C19: C19
+    C20: C20
+    C21: C21
+    C24: C24
+    C26: C26
+    C27: C27
+    C1: {ref: C1, pins: swap}
+    C6: {ref: C6, pins: swap}
+    C8: {ref: C8, pins: swap}
+    C12: {ref: C12, pins: swap}
+    C14: {ref: C14, pins: swap}
+    C22: {ref: C22, pins: swap}
+    C23: {ref: C23, pins: swap}
+    C25: {ref: C25, pins: swap}
+    R1: {ref: R1, pins: swap}
+    R9: {ref: R9, pins: swap}
+    R19: {ref: R19, pins: swap}
+    R22: {ref: R22, pins: swap}
+    R24: {ref: R24, pins: swap}
+    R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
+    C3: {ref: C11, pins: swap}                                  # cap across the shutter lines
+through:
+  S206_half:
+    R3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # 100r in the die's four SPI lines
+  A:
+    R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
+    R4: [[1, 2]]                                                # MCLK 100R from CLK0 (K3)
+    L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # the 304 bus filters: to P3's open odd row here
+    L5: [[1, 8], [2, 7], [3, 6], [4, 5]]
+extra:
+  S206_half:
+    - {refs: [U2, C3, C8, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}
+    - {refs: [X1, C11, R1], note: "own die clock X1; R1 (MCLK from A) not fitted"}
+    - {refs: [U3, U4, R6, R7, C9, C10, C13], note: "SPI flash U3 on the die's SPI, CS = OR of nSS and reset (U4)"}
+    - {refs: [H1, H2], note: "holes"}
+  A:
+    - {refs: [H1], note: "hole"}
+absent:
+  B:
+    - {refs: [Q1, R28, C28], note: "bias of die land 17 (CAM_VBIAS); land 17 open on S206_half"}
+    - {refs: [TP1, TP2, TP3, TP8, TP9], note: "rail test points"}
+    - {refs: [U6, R10, R11, C18], note: "authentication block (A has none)"}
+    - {refs: [J6], note: "USB solder lands beside J2"}
+    - {refs: [J3, J4, J5, J7, J8, J9], note: "single GND contact lands"}
+    - {refs: [H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13, FID1, FID2, FID3, FID4, FID5, FID6],
+       note: "holes, fiducials"}
+known:
+  - {nets: [+2V8], pads: [R2.5, R2.6, R2.7, R2.8], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); B feeds R2 from U1's +2V8."}
+  - {nets: [/Camera/CAM_ARESET_N], pads: [U2.F5, U2.J5],
+     note: "Die reset on A's J5 + K4 (J3.10); B: F5 + K4. A's F5 goes to its 304 bus filter L5 (sc206 c)."}
+  - {nets: [/Camera/CAM_SCT_NSS], pads: [U2.J4], note: "Die select on A's A10 + J2; B adds J4. A's J4 is FRAME (to open P3.5) (sc206 c)."}
+  - {nets: [BUCK_MODE, GND], pads: [U2.H6, U2.K7],
+     note: "The buck's MODE from A's U2 H6 (K7 on the 304 bus FRAME); B drives it from K7, H6 on GND."}
+  - {nets: [GND], pads: [U2.C9, U2.F6, U2.F8, U2.G5], note: "A ties U2 C9 / F6 / F8 / G5 (unused) to GND; B leaves them open."}
+  - {pads: [U2.J4, U2.J7, U2.K7, U2.H8, U2.J9, U2.K10],
+     note: "A joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); B: J4 select, K7 MODE, rest open."}
+  - {pads: [U3.12, U2.K3], note: "Die clock from S206_half's X1 (R1 not fitted); B clocks it from U2 CLK0 (K3)."}
+  - {pads: [U3.3, U3.4, TP4.1], note: "Die test land TP1 on land 4 (as C's, S304_half's); B's TP4 on land 3 (sc206 odd 5)."}
+erc:
+  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_half's open P3.7 (net P3_7) on A's GND while mated"}

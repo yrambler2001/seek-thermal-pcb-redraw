@@ -31,13 +31,15 @@ Checks (each section lists its problems; exit code 0 even with problems, 2 when 
            through one, no two overlapping (their own texts are checked like any text); style notes (redundant
            junctions, a field on its own body, vertical field text). Text boxes are estimated from KiCad's stroke-font advance widths (measured
            from its SVG export) and its placement rules; tolerance 0.1 mm.
-  --pair   the combined pair project (work/pairs/<pair>/<pair>.kicad_sch, or --work / --dir) vs the complete board
+  --pair   the combined pair project (work/pairs/<S>_<M>/<S>_<M>.kicad_sch as tools/sch.py --pair writes it; --work NAME:
+           work/pairs/NAME/; --dir) vs the complete board
            through the role map schematic_common/pairs/<pair>.yaml (format in that folder's files): series parts
            and the mated connector are passed through, parts mapped to their complete-board roles, then the pad
            sets compared. With a pair project (or --netlist, its kicadxml export) the pair is also checked against
            its own two boards: the same nets, joined only through the mated connector (a global name used on both
            boards, e.g. +2V8, joins nets the boards keep apart). --from-decisions builds the pair netlist from the
            two boards' nets.yaml + the map's mating table instead (a test of the map before the project exists).
+           The pair's ERC: KiCad's items minus each board's own accepted list (on its sheets) minus the map's `erc`.
 
 Output: a summary on stdout and <report>/schcheck.json (every finding, with sheet, x / y in mm, what)."""
 from __future__ import annotations
@@ -1543,7 +1545,14 @@ def check_pair(a):
             for q in ps:
                 if q in cp_:
                     gs[cfind(q)].append(q)
-            if len(gs) > 1:
+            nonet = [v for v in gs.values() if all(cname_of.get(q, "").split("/", 1)[-1].startswith("(no net")
+                                                   for q in v)]
+            if len(gs) > 1 and len(nonet) == len(gs) and len({q.split(".")[0] for v in nonet for q in v}) == 1:
+                # one part's own no-net pads on one net (a stacked pin, e.g. D's P1 shield S1-S4), as the board's
+                # own check notes it (compare_pads, in_part)
+                own_notes.append(f"pair net {n} ties one part's no-net pads (stacked pin): "
+                                 f"{pads_txt([q for v in nonet for q in v])}")
+            elif len(gs) > 1:
                 own.append({"what": f"pair net {n} joins nets that the boards keep apart: " + " | ".join(
                     f"{'/'.join(sorted({cname_of.get(q, q) for q in v}))}: {pads_txt(v, 4)}" for v in gs.values())})
         seen_g = collections.defaultdict(set)
@@ -1730,7 +1739,7 @@ def check_pair(a):
         for cp in cps:
             cgs[cf(cp)].add(cp)
         if len(cgs) > 1:
-            order = sorted(cgs, key=lambda x: (-len(cg[x]), cname(x)))
+            order = sorted(cgs, key=lambda x: (-len(cgs[x]), -len(cg[x]), cname(x)))   # into = the most pads here
             big = order[0]
             for x in order[1:]:
                 diffs.append({"kind": "joined", "complete": cname(x), "into": cname(big),

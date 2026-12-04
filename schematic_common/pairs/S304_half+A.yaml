@@ -1,39 +1,49 @@
-# Role map of the combined pair project S304_half + A vs the complete board C (read by tools/schcheck.py --pair).
-# TEST MAP (agent tc, 2026-12-04): written from schematic/reviews/inventory.md section 6 (the sensor roles) and the
-# boards' nets.yaml (pin orders checked net by net); to be reviewed when the real pair project exists.
+# Role map of the pair project S304_half + A vs the complete board C (tools/sch.py --pair draws the pair project
+# from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04): reviewed and rewritten from agent tc's
+# test map against the real pair project and both boards' nets.yaml; sources of the reasons: SENSORS.md "4c sense
+# checks" + "Stop S2", S304_half/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
+# Changes against the test map: A's L2 / L5 take C's filter roles (same refs, same template cam_mcu as C) and the
+# sensor's L2 / L3 pass through; R1 (DNP) is not passed through (not fitted = no copper path: X1 clocks the die);
+# TP1 takes C's TP5 (the test land on die land 4 on both); extra / absent in groups with reasons.
 #
 # Format
 #   pair / complete      the pair's name (<sensor>+<main>) and the complete board it is a split variant of
+#   title, split, notes  the pair root's title (default "Pair <S> + <M>: split variant of board <complete>"), its
+#                        split line and extra note lines (one line each, <= 100 characters)
 #   boards               per board of the pair: prefix = how the pair project names that board's refs (S_U5 ...)
 #   mate                 the board-to-board connector: a = sensor connector, b = main connector, pins a -> b
 #                        (the pair project joins them by net name; --from-decisions joins them by this table)
+#   contacts             mated pin pairs whose two sides carry different nets on the boards: join: true = drawn on
+#                        the pair root as a global label pair (the copper joins them), false = listed as open
 #   roles                per board: pair ref -> complete-board ref; `pins` maps pin numbers when they differ
-#                        (same = default, swap = 1 <-> 2, or a mapping {pair pin: complete pin})
+#                        (same = default, swap = 1 <-> 2, or a mapping {pair pin: complete pin}; a pin left out of
+#                        a mapping has no counterpart)
 #   through              series parts whose pin groups are joined, then dropped, before the comparison: per pair
 #                        board, and `complete` for the complete board's own series parts that the pair lacks
-#   extra                pair parts with no role on the complete board (listed, not errors)
-#   absent               complete-board parts the pair lacks (listed, not errors)
+#   extra                pair parts with no role on the complete board (refs, or {refs, note} groups)
+#   absent               complete-board parts the pair lacks (refs, or {refs, note} groups)
 #   known                known differences: {nets: [complete-board net names], pads: [complete pads], note}
+#   erc                  ERC items of the pair project accepted beyond the two boards' own lists {type, where, note}
 pair: S304_half+A
 complete: C
+split: "S304_half + A = a split variant of board C: C's 23-land die block moves onto the sensor board."
 boards:
   S304_half: {prefix: "S_"}
   A: {prefix: "A_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
   - {a: S304_half.P3, b: A.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+contacts: []                                                    # all 24 mated pin pairs carry one name on both boards
 roles:
   S304_half:
     U5: U3                                                      # the 23-land die (same land numbers)
     R2: {ref: R2, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # rail array (lines in the other order)
-    C1: C3                                                      # rail 21: 2u2
-    C4: {ref: C4, pins: swap}                                   # rail 19: 2u2
-    C5: {ref: C5, pins: swap}                                   # rail 2: 2u2
-    L2: {ref: L2, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # data filter DATA0-3 (C's L2)
-    L3: {ref: L5, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # data filter DATA4-7 (C's L5)
+    C1: C3                                                      # CAM_VCC21: 2u2
+    C4: {ref: C4, pins: swap}                                   # CAM_VCC19: 2u2
+    C5: {ref: C5, pins: swap}                                   # CAM_VCC2: 2u2
     TP1: TP5                                                    # test land on die land 4
-    TH1: TH1                                                    # shutter FLAG- / SHUTTER_B
-    TH2: TH2                                                    # shutter FLAG+ / SHUTTER_A
+    TH1: TH1                                                    # shutter FLAG-
+    TH2: TH2                                                    # shutter FLAG+
   A:
     U2: U2
     U1: U1
@@ -43,6 +53,8 @@ roles:
     J1: J1
     J2: J2
     L1: L1
+    L2: L2                                                      # camera data filter DATA0-3 (same as C's)
+    L5: {ref: L5, pins: {1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1}}   # DATA4-7, numbered the other way round
     L3: L3
     L4: L4
     L6: L6
@@ -52,6 +64,7 @@ roles:
     R25: R25
     R26: R26
     R8: R8
+    C9: C9
     C10: C10
     C13: C13
     C14: C14
@@ -61,42 +74,52 @@ roles:
     C24: C24
     C26: C26
     C27: C27
-    C9: C9
     C1: {ref: C1, pins: swap}
-    C12: {ref: C12, pins: swap}
     C2: {ref: C2, pins: swap}
+    C6: {ref: C6, pins: swap}
+    C8: {ref: C8, pins: swap}
+    C12: {ref: C12, pins: swap}
     C22: {ref: C22, pins: swap}
     C23: {ref: C23, pins: swap}
     C25: {ref: C25, pins: swap}
-    C6: {ref: C6, pins: swap}
-    C8: {ref: C8, pins: swap}
     L27: {ref: L27, pins: swap}
     R1: {ref: R1, pins: swap}
+    R4: {ref: R4, pins: swap}                                   # MCLK series 100R
+    R9: {ref: R9, pins: swap}
     R19: {ref: R19, pins: swap}
     R22: {ref: R22, pins: swap}
     R24: {ref: R24, pins: swap}
-    R4: {ref: R4, pins: swap}                                   # MCLK series 100R (C has it too)
-    R9: {ref: R9, pins: swap}
-    R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array used mirrored
+    R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
     C3: {ref: C11, pins: swap}                                  # cap across the shutter lines
 through:
   S304_half:
-    L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # control-line filter (C: none)
-    R1: [[1, 2]]                                                # MCLK series 51R place, DNP on this board
+    L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on ARESET_N / FRAME / RW / PCLK
+    L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
+    L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
   A:
-    L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # A's data filters: a second filter in series
-    L5: [[1, 8], [2, 7], [3, 6], [4, 5]]
-    R2: [[1, 2]]                                                # BOOT0 / MISO series 100R (C: K2 open)
+    R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
-    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: L1 line 4-5)
+    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_half's L1)
 extra:
-  S304_half: [U2, C3, C8, C2, R5, U3, U4, R6, R7, C10, C13, X1, C11, H1, H2]   # own LDO + EN pull-down, flash + OR gate + oscillator, holes
-  A: [H1]
+  S304_half:
+    - {refs: [U2, C3, C8, C2, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}
+    - {refs: [X1, C11, R1], note: "own die clock X1; R1 (MCLK from A) not fitted"}
+    - {refs: [U3, U4, R6, R7, C10, C13], note: "SPI flash U3 on MOSI / MISO / SCLK, CS = OR of nSS and reset (U4)"}
+    - {refs: [H1, H2], note: "holes"}
+  A:
+    - {refs: [H1], note: "hole"}
 absent:
-  C: [U6, R10, R11, C7, C15, C16, C17, C18, TP1, TP2, TP3, TP4, TP8, TP9, FID1, FID2, FID3, FID4, FID5, FID6, H1, H2, H3, H4, H5]
+  C:
+    - {refs: [C15, C16, C17], note: "1n per die rail (S304_half: one 2u2 each)"}
+    - {refs: [TP1, TP2, TP3, TP4, TP8, TP9], note: "rail test points"}
+    - {refs: [C7], note: "22 uF on +2V8"}
+    - {refs: [U6, R10, R11, C18], note: "authentication block (A has none)"}
+    - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
 known:
-  - {nets: [+2V8], note: "the sensor board's own LDO (U2) feeds the die rails; C has one LDO for all (inventory 4)"}
-  - {pads: [U2.A10, U2.J2], note: "A joins A10 + J2 to J3.16 (nSS); C leaves both open"}
-  - {pads: [U2.A8, U2.J1], note: "A joins A8 + J1 to J3.20 (SCLK); C leaves both open"}
-  - {pads: [U2.B10, U2.H1], note: "A joins B10 + H1 (P2_9_P1_0); C leaves both open"}
-  - {pads: [U2.F8, U2.F9], note: "A ties F8 to GND, C ties F9 (inventory 3)"}
+  - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); C feeds R2 from U1's +2V8."}
+  - {pads: [U3.17, R4.1], note: "Die clock from S304_half's X1 (R1 not fitted); C clocks it from U2 CLK0 via R4."}
+  - {nets: [GND], pads: [U2.F8, U2.F9], note: "A ties U2 F8 to GND, C ties F9 (inventory 3)."}
+  - {pads: [U2.A10, U2.J2], note: "A joins U2 A10 + J2 (nSS, J3.16); C leaves both open."}
+  - {pads: [U2.A8, U2.J1], note: "A joins U2 A8 + J1 (SCLK, J3.20); C leaves both open."}
+  - {pads: [U2.B10, U2.H1], note: "A joins U2 B10 + H1 (P1_0); C leaves both open."}
+erc: []
