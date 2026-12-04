@@ -13,7 +13,10 @@ import fa
 # allowed fields per kind of entry: (required, optional)
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
-    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "note", "dnp", "ref_text", "value_text", "model", "mask", "mask_pads"}),
+    # mpn / manufacturer / datasheet / description (schematic stage, 2026-12-04): the part's fields, written onto its
+    # footprint (hidden, Fab layer) so KiCad's schematic parity finds the same fields as on the schematic symbol
+    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "manufacturer", "datasheet", "description", "note",
+                                                  "dnp", "ref_text", "value_text", "model", "mask", "mask_pads"}),
     "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model", "teardrops"}),
     # the footprint's 3D model (3D view only): KiCad's library ("${KICAD10_3DMODEL_DIR}/...") or models/<file>
     # (the board folder's models/, a manufacturer's model); offset in board units (or "0.1mm"), rotate in degrees
@@ -47,6 +50,13 @@ FIELDS = {
     # where a part's designator (its KiCad reference text) is printed (step 7); hide: true = not printed
     "label": ({"ref"}, {"at", "rot", "size", "thick", "hide", "justify", "layer", "mirror", "note"}),
 }
+# a part's fields (parts.yaml key -> KiCad field name), the same on the footprint (draw.py / kicad_build.py) and on the
+# schematic symbol (tools/sch.py): KiCad's schematic parity compares every symbol field with the footprint's.
+# Datasheet / Description are KiCad's built-in fields (on every footprint and symbol, empty unless written); MPN /
+# Manufacturer are user fields, written only where the part has the key.
+PART_FIELDS = [("mpn", "MPN"), ("manufacturer", "Manufacturer"), ("datasheet", "Datasheet"),
+               ("description", "Description")]
+BUILTIN_FIELDS = {"Datasheet", "Description"}
 LABEL_LAYERS = {"F.SilkS", "B.SilkS", "F.Fab", "B.Fab"}
 JUSTIFY = {"left", "center", "right"}
 TENT = {"both", "none", "front", "back"}
@@ -65,6 +75,16 @@ STACK_FIELDS = {"layer", "dielectric", "thickness", "color", "material", "er", "
 TD_FIELDS = {"length_ratio", "width_ratio", "max_length", "max_width", "curved", "filter_ratio", "two_segments",
              "prefer_zone", "note"}
 TD_CLASSES = {"via", "round", "rect", "note"}
+
+
+def part_fields(pt: dict) -> dict:
+    """A part's fields as KiCad field name -> text (PART_FIELDS; only the keys the part has, empty ones left out)."""
+    out = {}
+    for k, name in PART_FIELDS:
+        v = pt.get(k)
+        if v is not None and str(v) != "":
+            out[name] = str(v)
+    return out
 
 
 class Design:
@@ -132,6 +152,11 @@ class Design:
                             self.problems.append(f"{pt['_where']}: mask_pads names pad {k}, which {pt.get('fp')} does not have")
                         elif v is not None and not isinstance(v, (int, float)) and not xy(v):
                             self.problems.append(f"{pt['_where']}: mask_pads {k} must be a number, [x, y] or null")
+        for pt in self.parts:  # the part's fields (PART_FIELDS) and value: one line of text each
+            for k in ["value"] + [k for k, _ in PART_FIELDS]:
+                v = pt.get(k)
+                if v is not None and (isinstance(v, (dict, list, bool)) or "\n" in str(v)):
+                    self.problems.append(f"{pt['_where']}: {k} must be one line of text")
         self._check_ids()
         self.pad_index = self._place_pads()
         self.pad_net = self._nets()

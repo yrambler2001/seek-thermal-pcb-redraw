@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -141,6 +142,10 @@ def main():
         plan["graphics"] += graphic_plan(e, P, e["_where"])
     # per-pad / per-via teardrop classes (teardrops/*.yaml): 'REF.NUM' or via id -> class mapping or False
     td_own = {str(e["at"]): e["teardrop"] for e in D.tdrops}
+    # each footprint's link to its schematic symbol (schematic stage): KiCad's "Update PCB from Schematic" then keeps
+    # the footprints without re-linking; from tools/sch_ids.py (none yet, or no schematic yet: no links)
+    links, link_msg = footprint_links(a.board, [str(pt["ref"]) for pt in D.parts], D.problems)
+    print(link_msg)
 
     # footprints
     for pt in D.parts:
@@ -226,6 +231,8 @@ def main():
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
                                    "dnp": bool(pt.get("dnp", False)),  # not fitted: KiCad's DNP flag, out of BOM / pos files
+                                   # the part's fields (MPN, Manufacturer, Datasheet, Description) and its symbol link
+                                   "fields": decisions.part_fields(pt), "link": links.get(str(pt["ref"])),
                                    "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
                                    # a part that differs from its land type gets its own library variant: its own
                                    # mask values (<fp>__<ref>) or its own 3D model (<fp>__<model>)
@@ -373,7 +380,7 @@ def main():
             print(f"teardrops: {ntd} teardrop fill pieces (kicad-cli, from the pads' / vias' teardrop settings)")
     if excl:  # after the fill: an island's marker sits on its fill outline
         write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl, work)
-    compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")))
+    compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")), links)
     if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
         got = read_stackup(pcb)
         want = [(l, round(t, 6)) for l, t, *_ in stackup_items(BD, mm)]
@@ -409,6 +416,33 @@ def model_plan(D, fp, mm):
             "scale": [float(v) for v in (md.get("scale") or [1, 1, 1])]}
 
 
+LINK_PATH = re.compile(r"(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})+")
+
+
+def footprint_links(board, refs, problems):
+    """ref -> {path, sheetname, sheetfile} (the footprint's schematic symbol, KiCad's footprint path: the sheet path
+    without the root sheet + the symbol's uuid) from tools/sch_ids.py footprint_link(board, ref); a ref it returns None
+    for stays unlinked. No sch_ids.py yet: no links. Returns (links, message)."""
+    try:
+        import sch_ids
+    except ImportError:
+        return {}, "symbol links: none (no tools/sch_ids.py yet)"
+    links = {}
+    for r in refs:
+        lk = sch_ids.footprint_link(board, r)
+        if lk is None:
+            continue
+        if (not isinstance(lk, dict) or set(lk) != {"path", "sheetname", "sheetfile"}
+                or not LINK_PATH.fullmatch(str(lk["path"]))):
+            problems.append(f"sch_ids.footprint_link({board!r}, {r!r}) gave {lk!r}: want {{path: /<uuid>[/<uuid>...], "
+                            f"sheetname, sheetfile}} (footprint not linked)")
+            continue
+        links[r] = {k: str(lk[k]) for k in ("path", "sheetname", "sheetfile")}
+    msg = (f"symbol links: {len(links)} of {len(refs)} footprints linked to their schematic symbols (tools/sch_ids.py)"
+           if links else "symbol links: none (tools/sch_ids.py: no schematic for this board yet)")
+    return links, msg
+
+
 def via_dia(v, ln):
     """A via's decided pad diameter on copper layer ln: dia_layers, else dia_inner on inner layers, else dia."""
     if ln in (v.get("dia_layers") or {}):
@@ -416,7 +450,7 @@ def via_dia(v, ln):
     return v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"]
 
 
-def compare(D, rb):
+def compare(D, rb, links=None):
     """Every pad / via / track end in the board must be where the decision files put it."""
     tol = 1e-4  # board units
     worst = 0.0
@@ -426,6 +460,18 @@ def compare(D, rb):
         if it["kind"] != "footprint":
             continue
         pt = next((q for q in D.parts if q.get("ref") == it["ref"]), None)
+        if pt is not None and "fields" in it:  # value, fields (hidden) and symbol link as decided
+            if it.get("value") != str(pt.get("value", "")):
+                bad.append(f"{it['ref']}: value {it.get('value')!r} in the board, decisions {str(pt.get('value', ''))!r}")
+            want_f = decisions.part_fields(pt)
+            if it["fields"] != want_f:
+                bad.append(f"{it['ref']}: fields {it['fields']} in the board, decisions {want_f}")
+            if it.get("fields_shown"):
+                bad.append(f"{it['ref']}: fields {', '.join(it['fields_shown'])} shown in the board (decided hidden)")
+            want_l = (links or {}).get(str(pt["ref"])) or {"path": "", "sheetname": "", "sheetfile": ""}
+            got_l = {k: it.get(k, "") for k in ("path", "sheetname", "sheetfile")}
+            if got_l != want_l:
+                bad.append(f"{it['ref']}: symbol link {got_l} in the board, {want_l} from tools/sch_ids.py")
         exp = (model_plan(D, pt if pt.get("model") else D.footprints.get(pt["fp"], {}), mm) if pt else None)
         got_m = it.get("models", [])
         if exp is None and got_m:

@@ -120,7 +120,14 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                     continue
                 items.append({"kind": "court" if "CrtYd" in ln else "graphic", "layer": ln, "ref": ref,
                               "poly": pts, "closed": closed, "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
+        # the part's fields (not Reference / Value; empty built-in Datasheet / Description left out), which of them are
+        # shown, and the schematic link (path, sheet name / file; empty when not linked)
+        flds = {f.GetName(): f.GetText() for f in fp.GetFields()
+                if f.GetName() not in ("Reference", "Value", "Footprint") and (f.GetText() or f.GetId() == 0)}
         items.append({"kind": "footprint", "ref": ref, "at": U(fp.GetPosition()), "rot": fp.GetOrientationDegrees(),
+                      "value": fp.GetValue(), "fields": flds,
+                      "fields_shown": [n for f in fp.GetFields() for n in [f.GetName()] if n in flds and f.IsVisible()],
+                      "path": fp.GetPath().AsString(), "sheetname": fp.GetSheetname(), "sheetfile": fp.GetSheetfile(),
                       "side": "bottom" if fp.IsFlipped() else "top", "fp": fp.GetFPID().GetLibItemName().wx_str(),
                       "models": [{"file": m.m_Filename, "offset": [m.m_Offset.x, m.m_Offset.y, m.m_Offset.z],
                                   "rotate": [m.m_Rotation.x, m.m_Rotation.y, m.m_Rotation.z],

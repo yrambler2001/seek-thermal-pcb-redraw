@@ -319,6 +319,25 @@ for f in plan["footprints"]:
             saved_fps.add(lib_name)
         except Exception as e:  # report, never fix
             errors.append(f"could not save footprint {f['fp']} to the library: {e}")
+    # the part's fields (parts.yaml mpn / manufacturer / datasheet / description), on the board's footprint only (the
+    # library copy is the land type, shared by parts with other fields): hidden, on F.Fab (B.Fab after the flip), as
+    # KiCad writes the schematic's fields onto a footprint; Datasheet / Description are KiCad's built-in fields
+    for name, text in (f.get("fields") or {}).items():
+        if name == "Datasheet":
+            fld = fp.GetField(p.FIELD_T_DATASHEET)
+        elif name == "Description":
+            fld = fp.GetField(p.FIELD_T_DESCRIPTION)
+        else:
+            fp.SetField(name, text)
+            fld = fp.GetField(name)
+        fld.SetText(text)
+        fld.SetLayer(p.F_Fab)
+        fld.SetVisible(False)
+    lk = f.get("link")
+    if lk:  # the schematic symbol's path (sheet path without the root + symbol uuid), sheet name and file
+        fp.SetPath(p.KIID_PATH(lk["path"]))
+        fp.SetSheetname(lk["sheetname"])
+        fp.SetSheetfile(lk["sheetfile"])
     b.Add(fp)
     if f["side"] == "bottom":
         fp.Flip(fp.GetPosition(), p.FLIP_DIRECTION_LEFT_RIGHT)

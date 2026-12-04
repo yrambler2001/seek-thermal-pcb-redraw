@@ -136,7 +136,14 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   rotate [x, y, z] (degrees), scale, source, note}`; `file` is KiCad's library (`${KICAD10_3DMODEL_DIR}/...`) or
   `models/<name>.step` (the board folder's `models/`: manufacturers' models, not in git, listed in
   `models/INDEX.md`; copied next to the built board as `3dmodels/`).
-- **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, model, note}`; a part's own `model`
+- **parts.yaml**: `{ref, fp, side (top | bottom), at, rot, value, mpn, manufacturer, datasheet, description, model,
+  note}`. The part's fields (schematic stage, 2026-12-04): `value` (KiCad's Value), `mpn` (the order code),
+  `manufacturer`, `datasheet` (the maker's URL), `description` (plain text, ratings / package): one line of text
+  each, optional. The build writes them onto the part's footprint as KiCad does with a schematic's fields (hidden,
+  on F.Fab / B.Fab): `MPN` / `Manufacturer` as fields of their own (only where the part has the key), `Datasheet` /
+  `Description` into KiCad's built-in fields; KiCad's schematic parity compares every symbol field with the
+  footprint's (`decisions.PART_FIELDS` is the shared name list). The footprint also gets its schematic symbol's
+  link (path, sheet name / file) from `tools/sch_ids.py` once the board has a schematic. A part's own `model`
   (same fields as the footprint's) overrides its footprint's (e.g. C / R / L parts on one 0402 land type); the
   build gives such a part its own library variant `<footprint>__<model>`. A part's own `mask` (mask expansion)
   overrides its footprint's (board D: one 0402 land type on both sides with different openings); `mask_pads:
@@ -241,7 +248,7 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - `draw.py A [--drc]`: decisions -> `work/A/plan.json` -> `out/A/A.kicad_pro` + `A.kicad_dru` + `A.kicad_pcb`
   (KiCad's Python) -> readback (`work/A/readback.json`) -> zones: kicad-cli fills them with the project's rules
   and saves the board, the fills are read back from the file -> plan-vs-board check (pads, vias, track ends,
-  zone outlines) -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
+  zone outlines; the parts' value, fields and symbol links) -> optional DRC (`kicad-cli`, report `work/A/drc.json`).
 - `zonecheck.py A LAYER [--work NAME] [--box ...] [--png FILE]` (zones step, report-only; the user's choice):
   where the drawn copper and the photo's copper differ (MISSING / EXTRA blobs with place and size).
   `--work NAME` builds privately into `work/A/drafts/NAME` (for parallel drafters; `view.py` / `items.py` take the
@@ -258,8 +265,9 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
 - `fab.py A [--set NAME] [--no-step]` (step 9): the fab outputs of `fab.yaml` from the built boards (refuses a board
   older than its decision files) into `out/A/fab/<set>/`: per finish a folder with Gerber X2 + job file, Excellon
   drill files + map, IPC-D-356 netlist, `fab_notes.txt` and a drawing PDF (outline with dimensions, notes,
-  stack-up; drill map), and its zip; `assembly/` (position file and BOM; JLCPCB's CPL / BOM for `assembly:
-  jlcpcb`); the board as STEP with its 3D models. Works on a copy per finish (photos stripped, finish, fab origin,
+  stack-up; drill map), and its zip; `assembly/` (position file and BOM: one line per value + MPN + manufacturer +
+  description + land type, 2026-12-04; JLCPCB's CPL / BOM for `assembly: jlcpcb`); the board as STEP with its 3D
+  models. Works on a copy per finish (photos stripped, finish, fab origin,
   title block).
 - `gerbcheck.py A [--set NAME]` (step 9, report-only): the fab files read with **gerbonara** (an independent
   Gerber / Excellon reader in the venv, not KiCad) and compared with the design (every copper layer, mask openings,
@@ -289,6 +297,18 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   all comments (JSON)" gives `{build, comments: [{n, board, layer, x, y, units: mil, kicad_mm, view, text}]}`. 5
   px/mil (~50 MB of images). The page template is `tools/review_page.html`; `--page-only` rewrites index.html from
   data.json.
+- `rename.py B --nets MAP.yaml [--refs MAP.yaml] [--parts MAP.yaml] [--dry-run] [--diff FILE] [--dir COPY]`
+  (schematic stage, 2026-12-04): renames nets / refs in ALL of a board's decision files, in place (only the changed
+  values' characters; quotes, line ends, comments, the one-line style stay; notes keep their history), exact tokens
+  only, at the places that hold such names (listed in its doc string); anything else naming an old name is reported,
+  not changed; a PRINTED ref only with `OLD: {ref: NEW, printed: true}`. `--parts`: part fields set / added / removed
+  (`[{ref, value, mpn, manufacturer, datasheet, description}]`, null = remove). Every changed line is listed; each
+  file must read back as planned, else it is left. Maps: `schematic/rename/<B>_nets.yaml` etc.
+- `samecopper.py BEFORE AFTER [--nets MAP.yaml] [--refs MAP.yaml]` (report-only): two builds' `readback.json` (e.g.
+  `work/<B>/drafts/X`) compared item by item for identical geometry (pads, tracks, vias, zones, fills as areas within
+  `--fill-tol` 0.005 mm since kicad-cli's fill differs slightly from run to run, mask / silk / fab graphics, outline,
+  holes, designators, footprints), BEFORE's names through the maps; values / fields / symbol links listed apart; the
+  two DRC reports compared. Exit 0 = identical.
 - Self-test: `draw.py selftest --drc` must report `readback check: 0 differences`.
 
 KiCad notes: KiCad 10's standalone Python cannot `LoadBoard()` a board containing text (font code asserts on the

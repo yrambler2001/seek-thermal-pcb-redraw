@@ -135,6 +135,36 @@ def corner_radius(D):
     return rs.pop() if len(rs) == 1 else None
 
 
+def write_bom(parts, skip, path, jlcpcb=False):
+    """The BOM from the parts (parts.yaml): one line per value + MPN + manufacturer + description + land type, parts
+    in `skip` (fab.yaml assembly not_placed) left out. Columns: ours (with the part fields of the schematic stage:
+    MPN, Manufacturer, Description: the ratings live there, the value is the bare value), or JLCPCB's for assembly:
+    jlcpcb. Returns the groups."""
+    groups = OrderedDict()
+    for p in parts:
+        if str(p["ref"]) in skip:
+            continue
+        k = (str(p.get("value", "")), str(p.get("mpn", "") or ""), str(p.get("manufacturer", "") or ""),
+             str(p.get("description", "") or ""), p["fp"])
+        groups.setdefault(k, []).append(p)
+    key = lambda r: (re.sub(r"\d+", "", r), int(re.sub(r"\D+", "", r) or 0))
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if jlcpcb:
+            w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
+        else:
+            w.writerow(["Item", "Qty", "Designators", "Value", "MPN", "Manufacturer", "Description", "Land pattern",
+                        "Side"])
+        for i, ((val, mpn, mfr, desc, fp), ps) in enumerate(sorted(groups.items(),
+                                                                   key=lambda kv: key(str(kv[1][0]["ref"])))):
+            refs = ",".join(sorted((str(p["ref"]) for p in ps), key=key))
+            if jlcpcb:
+                w.writerow([f"{val} {mpn}".strip(), refs, fp, ""])
+            else:
+                w.writerow([i + 1, len(ps), refs, val, mpn, mfr, desc, fp, "/".join(sorted({p["side"] for p in ps}))])
+    return groups
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
@@ -293,25 +323,7 @@ def main():
                 for r in rows:
                     w.writerow([r["Ref"], parts[r["Ref"]].get("value", ""), r["Package"], r["PosX"], r["PosY"],
                                 r["Rot"], r["Side"]])
-        groups = OrderedDict()
-        for p in D.parts:
-            if str(p["ref"]) in skip:
-                continue
-            k = (str(p.get("value", "")), str(p.get("mpn", "") or ""), p["fp"])
-            groups.setdefault(k, []).append(p)
-        key = lambda r: (re.sub(r"\d+", "", r), int(re.sub(r"\D+", "", r) or 0))
-        with open(asm / f"{B}_{name}_BOM.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh)
-            if s.get("assembly") == "jlcpcb":
-                w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
-            else:
-                w.writerow(["Item", "Qty", "Designators", "Value", "MPN", "Land pattern", "Side"])
-            for i, ((val, mpn, fp), ps) in enumerate(sorted(groups.items(), key=lambda kv: key(str(kv[1][0]["ref"])))):
-                refs = ",".join(sorted((str(p["ref"]) for p in ps), key=key))
-                if s.get("assembly") == "jlcpcb":
-                    w.writerow([f"{val} {mpn}".strip(), refs, fp, ""])
-                else:
-                    w.writerow([i + 1, len(ps), refs, val, mpn, fp, "/".join(sorted({p["side"] for p in ps}))])
+        groups = write_bom(D.parts, skip, asm / f"{B}_{name}_BOM.csv", s.get("assembly") == "jlcpcb")
         print(f"{name}: assembly {len(rows)} placements, {len(groups)} BOM lines in {asm.relative_to(fa.ROOT)}")
         if not a.no_step:
             st = dst / f"{B}_{name}.step"
