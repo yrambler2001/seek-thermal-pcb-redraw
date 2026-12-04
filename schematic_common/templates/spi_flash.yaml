@@ -1,4 +1,5 @@
-# Template spi_flash (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1): block
+# Template spi_flash (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1; round 1b
+# (dm2): frame 500 mil wider so C22's order code ends 270 mil inside the frame line): block
 # "SPI flash" of the MCU sheet: U2 unit C (SPIFI) face to face with the quad-SPI flash U5, its decoupling cap C22.
 # Local coordinates, mil; the frame's top-left = [0, 0]. The six SPIFI lines run straight across in pin order (style
 # 3.9): the SPIFI unit's right side and the flash's left side list CS, SCK, IO0 (MOSI), IO1 (MISO), IO2, IO3 in the
@@ -17,7 +18,7 @@ uses:
   T_C22: "Device:C"
 
 frames:
-  - {at: [0, 0], size: [4400, 2900], title: "SPI flash: U2 SPIFI -> 32 Mbit quad SPI flash (U5)"}
+  - {at: [0, 0], size: [4900, 2900], title: "SPI flash: U2 SPIFI -> 32 Mbit quad SPI flash (U5)"}
 
 symbols:
   - {ref: T_U2, unit: 3, at: [900, 1300]}

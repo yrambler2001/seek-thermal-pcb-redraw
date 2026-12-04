@@ -2,6 +2,9 @@
 # Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + C's
 # own port-6 ties, CP_RST, boot note), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2:
 # Straps and unused | SPI flash. U2 units here: B System, G GPIO, C SPIFI (style 6.5).
+# Round 1b (dm2, order codes + J1's pad map): the re-spacing is in the templates (Clock 3200 wide with the crystal
+# drops 1200 apart, Reset and debug 10600 wide with J1's staircase moved right of C19's code, J1's pad map beside J1,
+# R3 right of the map; SPI flash 4900 wide); this file's own items are unchanged.
 templates:
   - template: mcu_system
     at: [700, 700]

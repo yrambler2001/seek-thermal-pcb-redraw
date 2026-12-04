@@ -1,25 +1,33 @@
-# Template mcu_system (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1): two
-# blocks of the MCU sheet, "Clock" (X1 + load caps on U2 unit B's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B,
-# C19 reset cap, the J1 debug / USB pad field, the R3 pull-up array). Local coordinates, mil; the Clock frame's
+# Template mcu_system (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1; round 1b
+# (dm2): re-spaced for the order codes (Reference / Value / MPN under every part) + J1's pad map): two blocks of the
+# MCU sheet, "Clock" (X1 + load caps on U2 unit B's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B, C19 reset cap,
+# the J1 debug / USB pad field with its pad map, the R3 pull-up array). Local coordinates, mil; the Clock frame's
 # top-left = [0, 0].
 #
+# Clock: XTAL1 / XTAL2 drop 1200 mil apart so X1's code (centred above the crystal) clears both drops; the load caps
+# hang under the drops, their three field lines to the right (C20's code ends 170 mil before C21).
 # J1 is a pad field (no fitted part), drawn as one 10-pin column (Connector_Generic:Conn_01x10, pins = pad numbers):
 # pads 1-5 (TCK, TMS, TDI, TDO, RESET) are in U2 unit B's pin order, so the five debug lines run straight across;
 # pads 6-10 (GND, VBUS, GND, USB D+, USB D-) leave in a staircase downward (a GND above VBUS cannot both take a
-# power symbol on straight stubs at 100 mil pitch), VBUS turning left under pad 6's GND.
+# power symbol on straight stubs at 100 mil pitch), VBUS turning left under pad 6's GND. The staircase starts 270 mil
+# right of C19's code. J1's pad map (style 6.11) sits directly right of J1 (about 350 mil past the USB labels' [4]), the
+# pads as the fixture sees them; the board's side decides the view (B / C bottom, A / D top).
 # R3's line order (B / C: pads 1-4 = TCK, DBGEN, RESET_N, TMS) crosses U2's order in any wired drawing, so R3 sits
-# beside J1 with a local label per line (one column) and its VDD comb; the debug lines carry the partner labels.
+# right of the pad map with a local label per line (one column) and its VDD comb; the debug lines carry the partner
+# labels.
 #
 # Boards: A, B, C, D (same balls, same nets on all four; checked against each nets.yaml 2026-12-04).
 # Deltas:
 #   - R3 (id r3_pullups): drawn for B / C. A / D have VDD on pads 1-4 and DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK on
-#     5-8: omit [T_R3, r3_pullups] and place their R3 at local [8700, 900] rot 90 (pads 5-8 on the left, top to
-#     bottom DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK; 4-1 on the right), the same four 200 mil stubs to local labels at
-#     x 8300 (their names in that order) and the same VDD comb (work/schematic/dm/A_sch/).
+#     5-8: omit [T_R3, r3_pullups] and place their R3 at local [13400, 900] rot 90 (pads 5-8 on the left, top to
+#     bottom DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK; 4-1 on the right), field_at Reference [13400, 1300, center],
+#     Value [13400, 1400, center], the same four 200 mil stubs to local labels at x 13000 (their names in that
+#     order) and the same VDD comb (x 13800, VDD at [13800, 600]) (work/schematic/dm2/A_sch/).
 #   - C19: D has GND on pad 1 (A, B, C: RESET_N): D `turn: [T_C19]`.
+#   - Pad map: A / D top view (J1 on the top side), up to 2000 x 1800 mil; B / C bottom view, 1700 x 2000.
 # Nets: labels / power symbols use the family names (naming_nets.md): TCK_SWCLK, TMS_SWDIO, TDI, TDO_SWO, RESET_N,
 # DBGEN (local: they stay on this sheet), USB_DP_CONN / USB_DM_CONN (global, to the USB sheet), VBUS, VDD, GND.
-description: "Clock (X1 24 MHz + C20 / C21) and Reset and debug (U2 unit B, C19, J1 debug / USB pad field as one 10-pin column, R3 pull-ups) of the LPC4330 main boards A, B, C, D; R3 drawn for B / C (A / D omit r3_pullups and place theirs), D turns C19"
+description: "Clock (X1 24 MHz + C20 / C21) and Reset and debug (U2 unit B, C19, J1 debug / USB pad field as one 10-pin column + its pad map, R3 pull-ups) of the LPC4330 main boards A, B, C, D; R3 drawn for B / C (A / D omit r3_pullups and place theirs), D turns C19"
 uses:
   T_U2: "family:LPC4330FET100"
   T_X1: "family:XRCGB24M"
@@ -30,86 +38,90 @@ uses:
   T_J1: "Connector_Generic:Conn_01x10"
 
 frames:
-  - {at: [0, 0], size: [2500, 3000], title: "Clock: 24 MHz crystal (X1)"}
-  - {at: [2800, 0], size: [6800, 3000], title: "Reset and debug: U2 unit B, J1 debug / USB pads, R3 pull-ups"}
+  - {at: [0, 0], size: [3200, 3000], title: "Clock: 24 MHz crystal (X1)"}
+  - {at: [3500, 0], size: [10600, 3000], title: "Reset and debug: U2 unit B, J1 debug / USB pads, R3 pull-ups"}
 
 symbols:
   # ---- Clock: X1 horizontal between XTAL1 / XTAL2, a load cap under each end (style 6.3)
-  - {ref: T_X1, at: [1100, 1400], field_at: {Reference: [1100, 950, center], Value: [1100, 1050, center]}}
-  - {ref: T_C20, at: [700, 1700], rot: 180}          # pad 2 XTAL1 up, pad 1 GND down (A-D)
-  - {ref: T_C21, at: [1500, 1700]}                   # pad 1 XTAL2 up, pad 2 GND down (A-D)
+  - {ref: T_X1, at: [1300, 1500], field_at: {Reference: [1300, 950, center], Value: [1300, 1050, center]}}
+  - {ref: T_C20, at: [700, 2000], rot: 180}          # pad 2 XTAL1 up, pad 1 GND down (A-D)
+  - {ref: T_C21, at: [1900, 2000]}                   # pad 1 XTAL2 up, pad 2 GND down (A-D)
   # ---- Reset and debug
-  - {ref: T_U2, unit: 2, at: [4000, 1200]}
-  - {ref: T_C19, at: [5700, 1700]}                   # A, B, C: pad 1 RESET_N up, pad 2 GND down (D: turn)
-  - {ref: T_J1, at: [7500, 1200], field_at: {Reference: [7650, 1550], Value: [7650, 1650]}}
-  - {ref: T_R3, at: [8700, 1000], rot: 270, field_at: {Reference: [8700, 1300, center], Value: [8700, 1400, center]}, id: r3_pullups}
+  - {ref: T_U2, unit: 2, at: [4700, 1200]}
+  - {ref: T_C19, at: [6400, 1700]}                   # A, B, C: pad 1 RESET_N up, pad 2 GND down (D: turn)
+  - {ref: T_J1, at: [8900, 1200], field_at: {Reference: [9050, 1550], Value: [9050, 1650]}}
+  - {ref: T_R3, at: [13400, 1000], rot: 270, field_at: {Reference: [13400, 1300, center], Value: [13400, 1400, center]}, id: r3_pullups}
 
 wires:
   # ---- Clock: XTAL1 / XTAL2 leave U2 as a pair, XTAL1 (upper) turns down first, so they never cross
-  - [T_U2.B1, [700, 800], [700, 1400], T_X1.1]
-  - [[700, 1400], T_C20.2]
-  - [T_U2.C1, [1500, 900], [1500, 1400], T_X1.3]
-  - [[1500, 1400], T_C21.1]
+  - [T_U2.B1, [700, 800], [700, 1500], T_X1.1]
+  - [[700, 1500], T_C20.2]
+  - [T_U2.C1, [1900, 900], [1900, 1500], T_X1.3]
+  - [[1900, 1500], T_C21.1]
   # ---- U2 unit B, left: RTC / wake-up inputs tied to GND
-  - [T_U2.A5, [3100, 1100]]
-  - [T_U2.A4, [3100, 1400]]
+  - [T_U2.A5, [3800, 1100]]
+  - [T_U2.A4, [3800, 1400]]
   # ---- debug lines: U2 unit B -> J1 pads 1-5, straight (same order); C19 on RESET_N; DBGEN to its label
   - [T_U2.H2, T_J1.1]
   - [T_U2.C4, T_J1.2]
   - [T_U2.G3, T_J1.3]
   - [T_U2.H3, T_J1.4]
   - [T_U2.B6, T_J1.5]
-  - [[5700, 1200], T_C19.1]
-  - [T_U2.A6, [5000, 1300]]
+  - [[6400, 1200], T_C19.1]
+  - [T_U2.A6, [5700, 1300]]
   # ---- J1 pads 6-10: staircase down (200 mil steps), GND / VBUS / GND / USB D+ / USB D-
-  - [T_J1.6, [6300, 1300], [6300, 1900]]
-  - [T_J1.7, [6500, 1400], [6500, 2300], [6000, 2300]]
-  - [T_J1.8, [6700, 1500], [6700, 1900]]
-  - [T_J1.9, [6900, 1600], [6900, 2300], [7600, 2300]]
-  - [T_J1.10, [7100, 1700], [7100, 2100], [7600, 2100]]
+  - [T_J1.6, [7700, 1300], [7700, 1900]]
+  - [T_J1.7, [7900, 1400], [7900, 2300], [7400, 2300]]
+  - [T_J1.8, [8100, 1500], [8100, 1900]]
+  - [T_J1.9, [8300, 1600], [8300, 2300], [9000, 2300]]
+  - [T_J1.10, [8500, 1700], [8500, 2100], [9000, 2100]]
   # ---- R3 pull-ups (B / C): a label per line on the left (one column), VDD comb on the right
-  - [T_R3.1, [8300, 800]]
-  - [T_R3.2, [8300, 900]]
-  - [T_R3.3, [8300, 1000]]
-  - [T_R3.4, [8300, 1100]]
-  - [T_R3.8, [9100, 800]]
-  - [T_R3.7, [9100, 900]]
-  - [T_R3.6, [9100, 1000]]
-  - [T_R3.5, [9100, 1100]]
-  - {pts: [[9100, 1100], [9100, 600]], id: r3_pullups}
+  - [T_R3.1, [13000, 800]]
+  - [T_R3.2, [13000, 900]]
+  - [T_R3.3, [13000, 1000]]
+  - [T_R3.4, [13000, 1100]]
+  - [T_R3.8, [13800, 800]]
+  - [T_R3.7, [13800, 900]]
+  - [T_R3.6, [13800, 1000]]
+  - [T_R3.5, [13800, 1100]]
+  - {pts: [[13800, 1100], [13800, 600]], id: r3_pullups}
 
 labels:
   # debug lines (one column on the wires; DBGEN at its stub end)
-  - {net: TCK_SWCLK, at: [5000, 800], dir: right, kind: local}
-  - {net: TMS_SWDIO, at: [5000, 900], dir: right, kind: local}
-  - {net: TDI, at: [5000, 1000], dir: right, kind: local}
-  - {net: TDO_SWO, at: [5000, 1100], dir: right, kind: local}
-  - {net: RESET_N, at: [5000, 1200], dir: right, kind: local}
-  - {net: DBGEN, at: [5000, 1300], dir: right, kind: local}
+  - {net: TCK_SWCLK, at: [5700, 800], dir: right, kind: local}
+  - {net: TMS_SWDIO, at: [5700, 900], dir: right, kind: local}
+  - {net: TDI, at: [5700, 1000], dir: right, kind: local}
+  - {net: TDO_SWO, at: [5700, 1100], dir: right, kind: local}
+  - {net: RESET_N, at: [5700, 1200], dir: right, kind: local}
+  - {net: DBGEN, at: [5700, 1300], dir: right, kind: local}
   # J1's USB pads
-  - {net: USB_DM_CONN, at: [7600, 2100], dir: right, kind: global, shape: bidirectional}
-  - {net: USB_DP_CONN, at: [7600, 2300], dir: right, kind: global, shape: bidirectional}
+  - {net: USB_DM_CONN, at: [9000, 2100], dir: right, kind: global, shape: bidirectional}
+  - {net: USB_DP_CONN, at: [9000, 2300], dir: right, kind: global, shape: bidirectional}
   # R3 (B / C)
-  - {net: TCK_SWCLK, at: [8300, 800], dir: left, kind: local, id: r3_pullups}
-  - {net: DBGEN, at: [8300, 900], dir: left, kind: local, id: r3_pullups}
-  - {net: RESET_N, at: [8300, 1000], dir: left, kind: local, id: r3_pullups}
-  - {net: TMS_SWDIO, at: [8300, 1100], dir: left, kind: local, id: r3_pullups}
+  - {net: TCK_SWCLK, at: [13000, 800], dir: left, kind: local, id: r3_pullups}
+  - {net: DBGEN, at: [13000, 900], dir: left, kind: local, id: r3_pullups}
+  - {net: RESET_N, at: [13000, 1000], dir: left, kind: local, id: r3_pullups}
+  - {net: TMS_SWDIO, at: [13000, 1100], dir: left, kind: local, id: r3_pullups}
 
 power:
   - {net: GND, at: T_C20.1, dir: down}
   - {net: GND, at: T_C21.2, dir: down}
-  - {net: GND, at: [3100, 1100], dir: down}
-  - {net: GND, at: [3100, 1400], dir: down}
+  - {net: GND, at: [3800, 1100], dir: down}
+  - {net: GND, at: [3800, 1400], dir: down}
   - {net: GND, at: T_C19.2, dir: down}
-  - {net: GND, at: [6300, 1900], dir: down}
-  - {net: VBUS, at: [6000, 2300], dir: up}
-  - {net: GND, at: [6700, 1900], dir: down}
-  - {net: VDD, at: [9100, 600], dir: up, id: r3_pullups}
+  - {net: GND, at: [7700, 1900], dir: down}
+  - {net: VBUS, at: [7400, 2300], dir: up}
+  - {net: GND, at: [8100, 1900], dir: down}
+  - {net: VDD, at: [13800, 600], dir: up, id: r3_pullups}
 
 nc: [T_U2.B5, T_U2.B4, T_U2.C3, T_X1.2, T_X1.4]
+
+# J1's lands as the board has them (style 6.11): directly right of J1, about 350 mil past the USB labels' [4]
+padmaps:
+  - {ref: T_J1, at: [10200, 300]}
 
 texts:
   - {at: [200, 2600], text: "CL = 18 pF x 18 pF / 36 pF = 9 pF + stray"}
   - {at: [200, 2800], text: "As built: X1 is specified for 6 pF load"}
-  - {at: [3000, 2600], text: "Unused, tied to GND as built: RTCX1, WAKEUP0 (the RTC is not used); RTCX2, TRST, RTC_ALARM open"}
-  - {at: [3000, 2800], text: "R3 holds DBGEN high: functional mode with the JTAG / SWD debug port on J1"}
+  - {at: [3700, 2600], text: "Unused, tied to GND as built: RTCX1, WAKEUP0 (the RTC is not used); RTCX2, TRST, RTC_ALARM open"}
+  - {at: [3700, 2800], text: "R3 holds DBGEN high: functional mode with the JTAG / SWD debug port on J1"}

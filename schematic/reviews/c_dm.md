@@ -133,3 +133,64 @@ USB_DP_CONN, 10 USB_DM_CONN): their `symbols.yaml` need the same J1 line.
 
 Pictures: `work/schematic/dm/C_dm-3.png` (the integrated page 3), crops `work/schematic/dm/crop_a.png`,
 `crop_b.png` (row 1), `crop_c.png` (row 2); A: `work/schematic/dm/crop_A.png`.
+
+## 8. Round 1b (order codes), drafter dm2, 2026-12-04
+
+Brief: the user's review of C ("order codes on the schematic for all parts", "the jtag/usb pads pads drawing"): the
+tool (tx2) now prints Reference / Value / MPN under every coded part, and draws pad maps (`padmaps:`, style 6.11).
+Written: `schematic_common/templates/mcu_system.yaml`, `spi_flash.yaml` (`mcu_gpio.yaml` unchanged: unit G has no
+coded part on the sheet; U2's code prints once, under U2A on the Power sheet), `C/decisions/schematic/sheets/mcu.yaml`
+(header comment only: C's own items did not move). Round-1 templates kept in `work/schematic/dm2/*_before1b.yaml`.
+No code hidden, no smaller or turned text.
+
+**What moved and why** (template local mil; C = local + [700, 700])
+
+| Block | Change | Why |
+|---|---|---|
+| Clock | frame 2500 -> **3200** wide; XTAL1 / XTAL2 drop at x 700 / **1900** (was 700 / 1500); X1 at [1300, 1500] (100 lower), fields centred above it at x 1300; C20 / C21 at [700, 2000] / [1900, 2000] (300 lower), fields right | X1's code (880 mil) was crossed by the XTAL1 drop: the drops are 1200 apart now, the code clears both by 160 and the pin-2 no-connect by 100. C20's code ran into C21 (800 apart): at 1200 it ends 170 before C21. The caps moved down so their field rows clear X1's pin-4 no-connect |
+| Reset and debug | everything +700 (the Clock frame grew); J1 and its pads 6-10 staircase another **+700** (J1 at [8900, 1200], staircase x 7700-8500, VBUS at [7400, 2300], USB labels at x 9000) | C19's code (fields right of C19, at [6400, 1700]) was crossed by pad 6's GND drop: it now ends 270 mil before the staircase. C19 keeps its place on RESET_N and its default fields |
+| Reset and debug: J1 pad map | `padmaps: [{ref: T_J1, at: [10200, 300]}]`, directly right of J1 (about 350 mil past the USB labels' `[4]`; C: map frame [10900, 1000] - [12600, 3000], 1700 x 2000, bottom view) | style 6.11, the brief: "where a reader of the debug block sees it beside J1". tx2 had proposed it right of R3; I put it next to J1 instead and moved R3 past it (R3 is joined by labels only, so its place is free) |
+| Reset and debug: R3 | R3 at [13400, 1000] rot 270 (was [8700, 1000]), label column x 13000, VDD comb x 13800; frame **10600** wide (was 6800; tx2's proposal 9300) | right of the widest map (A / D top views, 2000 wide: R3's labels start 350 mil after D's map) |
+| SPI flash | frame 4400 -> **4900** wide | C22's code ran across the frame line (seen at 1x; the lint does not check frame lines): it now ends 270 mil inside |
+
+The sheet's own items (CP_RST, port 6, notes) and the placements ([700, 700], [700, 4000], [5800, 4000]) are
+unchanged. Row 1 now ends at x 14800 (page limit 15835); row 2 at 10700.
+
+**Lint** (`tools/schcheck.py`, problems on the MCU sheet; "before" = round-1 templates with the new tool, built from
+`work/schematic/dm2/before/` with `--template-dir`)
+
+| Build | Before | After |
+|---|---|---|
+| C (`--work dm2`, all five sheets) | 3 (C20 / C21 codes overlap, X1 code on the XTAL1 drop, C19 code on J1.6's drop) | **0** |
+| A proof (round 1: mcu_system + mcu_gpio) | 3 (the same three) | **0** (now mcu_system + map, mcu_gpio, spi_flash) |
+| B proof (round 1: spi_flash) | 0 (C22's code over the frame line, not linted) | **0** (now all three templates + map) |
+| D proof (mcu_system + spi_flash) | 3 (the same three) | **0** (+ map) |
+
+**C checks** (`work/C/schematic/dm2`, the other drafters' templates as they stood at my build): `sch.py` 0 errors (1
+warning, Power sheet: not mine); ERC 8 items, all 8 accepted, 0 left; parity 0 left; netlist **68 / 68 same pads, 0
+split, 0 joined**, names 0 of 68 differ (the map adds no symbol: nothing in the BOM / netlist); lint 0 on MCU
+(the 11 left are on Power / USB / Camera).
+
+**Proofs** (`work/schematic/dm2/<B>_sch/`, `tools/sch.py <B> --work dm2_<B>` + `schcheck.py --no-erc --no-parity`):
+every proof 0 tool errors (warnings only "not placed": the other sheets), **0 split, 0 joined**, lint 0, one drawing
+(the map) each.
+
+| Board | Templates placed | Deltas (updated for 1b) | Pad map (from the board's J1 footprint) |
+|---|---|---|---|
+| A | mcu_system, mcu_gpio, spi_flash | mcu_system: omit `[T_R3, r3_pullups]`, own R3 at local **[13400, 900]** rot 90, labels x **13000**, VDD comb x **13800** (VDD at [13800, 600]), field_at Reference [13400, 1300, center] / Value [13400, 1400, center]; mcu_gpio: omit `[i2c]` + no-connect D6 / E6, own port 6 (G5, F6, F8, C9 to GND); spi_flash: `turn: [T_C22]` | top view, 2 columns of 5, pad 1 top-left; frame 1900 x 1800 |
+| B | mcu_system, mcu_gpio, spi_flash | mcu_system: none; mcu_gpio: omit `[buck_mode]` + H6 stub to GND, port 6 all no-connect; spi_flash: omit `[T_U5, u5_gnd]`, own S25FL032P U5 at local [3000, 1400] (as round 1) | bottom view, 2 rows (as C); 1700 x 1900 |
+| D | mcu_system, spi_flash | mcu_system: as A + `turn: [T_C19]`; spi_flash: `turn: [T_C22]` | top view as A, pad 1 drawn as its custom land; 2000 x 1800 |
+
+Looked at each map beside its J1 (and D's against tx2's PCB view `work/schematic/tx2/padmap_D.png`: same order,
+pad 1 top-left beside U2). In the proofs U2B prints U2's code (`LPC4330FET100,551`) because unit A is not on the
+proof sheet; on the boards U2A on the Power sheet carries it (tool rule). Not proved, as in round 1: mcu_gpio on D
+(its port-6 balls interleave GND and VDD, a board-own drawing for phase 2).
+
+**Rules**: 2.4 / 2.7 met (codes clear of every wire, body and text, all horizontal, 50 mil); 6.11 met (in J1's
+block, right of the symbol, 300 mil from the frame top, about 350 from the circuit (the USB labels' `[4]`), nothing on it). Rule 6.4 / 5.2 notes
+of round 1 unchanged (R3 by labels).
+
+Pictures: C page 3 `work/schematic/dm2/C_dm2-3.png` (before: `work/schematic/dm2/C_dm2_before-3.png`), crops
+`work/schematic/dm2/crop_clk.png` (Clock + U2B), `crop_dbg.png` (J1, map, R3), `crop_spi.png`; proofs
+`work/schematic/dm2/A_dm2-2.png`, `B_dm2-2.png`, `D_dm2-2.png`, crops `crop_A_row1.png`, `crop_B_row1.png`,
+`crop_D_row1.png`.
