@@ -88,7 +88,7 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 | q | Answer (the user's notes verbatim) |
 |---|---|
 | 1 shutter nets | **a** `FLAG+` / `FLAG-` on all nine |
-| 2 connector supply pin | **a** `VIN_A`; the user asked "why and where to use vin_a? why vin_ldo in a-d?" (answered in chat: VIN_A = the net after L27, U1's input + EN + C14 on A-D and A / D's J3.4 -> the sensor boards' P3.22 = their own LDO's input; VIN_LDO was our step-4 name after its load; VIN_A is the connector table's name for that pin) |
+| 2 connector supply pin | **a** `VIN_A`; the user asked "why and where to use vin_a? why vin_ldo in a-d?" (answered in chat: VIN_A = the net after L27, U1's input + EN + C14 on A-D and A / D's J3.4 -> the sensor boards' P3.22 = their own LDO's input; VIN_LDO was our step-4 name after its load; VIN_A is the connector table's name for that pin); asked "so what is "A" in vin_a" (the table never says); then **"ok with vin_a"** (2026-12-04): VIN_A stays |
 | 3 active-low | **b** the table's pin name `SCT_NSS` (nSS -> SCT_NSS); other active-low nets keep `_N`; on B / the 206 die side `CAM_SCT_NSS` (rule CAM_ + table name, with 8a) |
 | 4 B's die land 7 | **a** `CAM_ARESET_N` |
 | 5 206 unused row | **a** the table's names, `P3_7` stays |
