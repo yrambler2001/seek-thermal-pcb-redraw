@@ -171,3 +171,6 @@ Pictures (`work/schematic/dc2/`): `C_dc2-5.png` (page 5, after), `C_dc2_before-5
 `c_frame.png`, `c_shutter.png`; proofs `A_dc2-2.png`, `D_dc2-2.png` (crops `A_crop.png`, `D_crop.png`,
 `AD_shut.png`), `S304_half_dc2-2.png` (crop `S304_half_crop.png`). Proof decision copies: `work/schematic/dc2/A_sch`,
 `D_sch`, `S304_half_sch`.
+
+rv4-3 (J7's stub and CAM_RW collinear 300 mil apart on row 5): `cam_mcu` FRAME comb moved x 900 -> 700 (J7 / K7 stubs 100 mil), so J7's dot now ends 500 mil before RW's corner (`work/schematic/dc2/c_ctrl_rv4.png`); A / D take it with the template.
+Checks after it: C (all sheets as on disk, `--work dc2_all`) 0 errors / 0 warnings, lint 0, ERC 8 accepted, netlist 68 / 68 (0 split, 0 joined); proofs A / D lint 0, nets unchanged (32 / 31 same pads, 0 split, 0 joined).

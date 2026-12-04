@@ -7,7 +7,7 @@
 # labels to J3.
 # Lines at the far column: MCLK row 0 (after R4), ARESET row 2, FRAME row 4, RW row 5, PCLK row 6 (after R5, C),
 # DATA0-7 rows 12-19 (after L2 / L5). The control lines climb into the free rows 4-6 right of the ball joins
-# (FRAME leaves from J4, RW climbs at x 1200, PCLK at x 1800), so R5's three texts (Reference / Value / order code)
+# (FRAME leaves from J4 with J7 / K7 joined at x 700, RW climbs at x 1200, PCLK at x 1800), so R5's three texts (Reference / Value / order code)
 # fit above R5 and L2's above L2 (rows 8-10), clear of the lines and of the arrays' pin numbers.
 # Design for the other boards (style 8). R4 (2-pin) takes `turn:` where its pads run the other way; the bead arrays
 # (8 pins) are wired by COORDINATES, so a board whose array is turned the other way on its PCB omits the T_ ref and
@@ -47,10 +47,11 @@ wires:
   # ARESET_N: J5 (row 2) carries the line, K4 (row 3) joins at x 800
   - [T_U2.J5, [3200, -1200]]
   - [T_U2.K4, [800, -1100], [800, -1200]]
-  # FRAME: J4 (row 4) carries the line, J7 / K7 join at x 900
+  # FRAME: J4 (row 4) carries the line, J7 / K7 join at x 700 (100 mil stubs: J7's dot ends 500 mil before RW's
+  # corner on row 5, so the two nets do not read as one line; rv4-3)
   - [T_U2.J4, [3200, -1000]]
-  - [T_U2.K7, [900, -800], [900, -1000]]
-  - [T_U2.J7, [900, -900]]
+  - [T_U2.K7, [700, -800], [700, -1000]]
+  - [T_U2.J7, [700, -900]]
   # RW: H8 (row 7) carries the line and climbs to row 5 at x 1200; J9 / K10 join at x 800
   - [T_U2.H8, [1200, -700], [1200, -900], [3200, -900]]
   - [T_U2.K10, [800, -500], [800, -700]]
