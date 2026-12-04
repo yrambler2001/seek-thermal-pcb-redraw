@@ -2,6 +2,8 @@
 # templates: Connector + ESD (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame
 # gap (usb_phy at usb_fpc + [4900, 0]), Authentication (auth_mfi337, with U6's bypass cap C18, DNP on C) below.
 # Flow left -> right: cable -> filter -> U2; the MCU's I2C0 / CP_RST come in from the left by global labels.
+# Round 1b (du2, order codes under every part): the three templates re-spaced (usb_phy 5300 wide, auth_mfi337
+# 5400 x 3100); placements unchanged.
 templates:
   - {template: usb_fpc, at: [700, 1200], refs: {T_J2: J2, T_L3: L3, T_L4: L4}}
   - {template: usb_phy, at: [5600, 1200], refs: {T_U2: U2, T_L6: L6, T_L7: L7, T_C13: C13, T_R22: R22}}

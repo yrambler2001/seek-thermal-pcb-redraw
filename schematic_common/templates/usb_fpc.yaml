@@ -1,15 +1,18 @@
-# Template usb_fpc (drafter du, phase 1, 2026-12-04; fix round after review rv2): the USB cable entry of boards A, B, C.
-# Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ + board C's ref.
+# Template usb_fpc (drafter du, phase 1, 2026-12-04; fix round after review rv2; round 1b for the order codes, du2):
+# the USB cable entry of boards A, B, C. Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ +
+# board C's ref. Round 1b: L4 hangs on a 100 mil drop at local x 700 (its Reference / Value / code clear the wires
+# above and B's J6 wire), the ID drop moved to x 1900 (300 mil from L4's code).
 description: >-
   USB connector and ESD (USB sheet): J2 FPC (VBUS, D-, D+, ID, cable ground), L3 ECMF02 common-mode filter + ESD,
   L4 bead from the cable ground to GND; USB_DM_CONN / USB_DP_CONN leave by global labels (J1's USB pads on the MCU
   sheet). Boards A, B, C. Its three output wires (w_dm, w_dp, w_id) end on U2 unit D's USB0_DM / USB0_DP / USB0_ID
   balls: place template usb_phy at this placement's at + [4900, 0] (frames 300 mil apart, wires straight across the
   gap; usb_phy's local labels USB0_DM / USB0_DP / USB0_ID sit on these wires). B adds J6 (5-way solder lands, same nets
-  as J2) below J2 as its own item: rotated 180 at local [300, 2500] (pins 5 .. 1 top to bottom, so its ID /
-  cable-ground wires nest inside J2's without a crossing), J6.5 -> [1600, 2300] -> [1600, 1600] -> T_L4.2, J6.4 -> the
-  ID corner [1800, 2400], J6.1 a VBUS power symbol, J6.2 / J6.3 the global labels USB_DM_CONN / USB_DP_CONN; B omits
-  f_conn and n_mp and draws a taller frame.
+  as J2) below J2 as its own item: rotated 180 at local [300, 2700] (pins 5 .. 1 top to bottom, so its ID /
+  cable-ground wires nest inside J2's without a crossing), J6.5 -> [1700, 2500] -> [1700, 1600] -> the corner
+  [700, 1600] of J2.5's wire (above L4's drop, 125 mil over L4's Reference), J6.4 -> [1900, 2600] -> the ID corner
+  [1900, 2400], J6.3 / J6.2 the global labels USB_DP_CONN / USB_DM_CONN, J6.1 a VBUS power symbol; B omits f_conn
+  and n_mp and draws a taller frame (3600, the MP note at local [200, 3400]).
 uses:
   T_J2: "Connector_Generic_MountingPin:Conn_01x05_MountingPin"
   T_L3: "family:ECMF02-4CMX8"
@@ -18,7 +21,7 @@ frames:
   - {at: [0, 0], size: [4600, 3100], title: "USB connector and ESD: J2 -> USB0 (L3)", id: f_conn}
 symbols:
   - {ref: T_J2, at: [300, 1400], mirror: y, field_at: {Reference: [200, 800], Value: [200, 900]}}
-  - {ref: T_L4, at: [800, 1750], rot: 180}
+  - {ref: T_L4, at: [700, 1850], rot: 180}
   - {ref: T_L3, at: [3700, 1400], field_at: {Reference: [3850, 1000], Value: [3850, 1100]}}
 wires:
   # VBUS: J2.1 -> its power symbol; L3's VBUS TVS takes its own (the wire would cross the J1 tap)
@@ -29,10 +32,10 @@ wires:
   - [T_J2.3, T_L3.3]
   - [[2100, 1300], [2100, 900]]
   - [[2100, 1400], [2100, 1800]]
-  # cable ground J2.5 -> L4 -> GND
-  - [T_J2.5, T_L4.2]
+  # cable ground J2.5 -> L4 (on a 100 mil drop) -> GND
+  - [T_J2.5, [700, 1600], T_L4.2]
   # ID: J2.4 down and under L3 (L3's ID TVS joins from below), then up to U2's USB0_ID
-  - [T_J2.4, [1800, 1500], [1800, 2400], [3100, 2400]]
+  - [T_J2.4, [1900, 1500], [1900, 2400], [3100, 2400]]
   - [T_L3.4, [3100, 1600], [3100, 2400]]
   - {pts: [[3100, 2400], [4300, 2400], [4300, 1500], U2.F1], id: w_id}
   # L3's transceiver side straight across the frame gap to U2 unit D (template usb_phy)

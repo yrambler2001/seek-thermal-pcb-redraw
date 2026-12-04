@@ -125,3 +125,47 @@ Looked at at 1x (`work/schematic/du/Cfull-4.png`, `-1.png`): intersheet referenc
 auth frame; the PWR_FLAG texts clear U2's body and the USB0_VDDA3V3 text (~140 mil); L3's names read cleanly. Files:
 `C/decisions/schematic/sheets/usb.yaml`, `root.yaml`; templates `usb_fpc`, `usb_phy`, `auth_mfi337`; symbol
 `ECMF02-4CMX8.yaml`.
+
+## Round 1b (order codes, drafter du2, 2026-12-04)
+
+Brief `SCH1b_drafters.md`: Reference / Value / MPN now print under every coded part (tx2). Private build
+`work/C/schematic/du2` from `work/schematic/du2/C_sch/` (a copy of `C/decisions/schematic/`); sheets copied back to
+`C/decisions/schematic/sheets/usb.yaml`, `root.yaml`. No `hide: [MPN]`, no smaller or turned text.
+
+What the codes broke on my sheet (1x): R22's code ran onto U2D's body and the USB1 pin names; C13's 18-character code
+ran past the PHY frame line; L7's code ended 70 mil from that line; R11's code crossed SDA's drop to U6.2; R10's / R11's
+codes sat 25 mil over their own signal wires; L4's code ended 95 mil from the ID drop.
+
+| Template / sheet | Moved (local mil) | Why |
+|---|---|---|
+| `usb_phy` | U2 unit D 600 right ([1800, 1500] -> [2400, 1500]); R22 to [1200, 1950] with `fields: left` (300 mil from the RREF ball, its three texts under the USB0_* labels); VBUS sense symbol on a 200 mil stub at [1300, 1200]; L6 to [2700, 600], +2V8 at [2300, 600] (a 20-character code under L6 clears U2D's Reference / Value: D's FB4 code is 16); rail: flag stub [3100], comb [3600], name stub USB0_VDDA3V3 [3800] (after the comb now: the two texts 200 mil apart); C13 at the rail end on a 100 mil drop ([4000, 850]); L7 / USB0_VSSA / its flag 600 right; frame 4000 -> 5300 wide | R22's code off U2; C13's / L7's codes inside the frame (>= 260 mil); the drop keeps C13's texts 125 mil under the rail, so D can run the rail on past it |
+| `usb_fpc` | L4 to [700, 1850] on a 100 mil drop from J2.5's wire (corner [700, 1600]); the ID drop x 1800 -> 1900 | L4's code 300 mil from the ID drop; B's J6.5 joins at the corner without passing over L4's texts |
+| `auth_mfi337` | each pull-up on a 100 mil stub above its line (texts 125 mil clear); block 200 lower (R10's VDD clear of the title); U6 400 right ([3400, 1700]: SDA's drop at x 2900, 230 mil past R11's code); C18 to [4100, 1250] (B's 100nF code); frame 4400 x 2900 -> 5400 x 3100 | R11's code no longer crosses SDA; R10 / R11 codes off their wires |
+| `usb.yaml` | placements unchanged (usb_fpc [700, 1200], usb_phy [5600, 1200] = + [4900, 0], auth [700, 4600]) | - |
+| `root.yaml` | legend line "Parts: Reference, Value and order code (MPN). No code: H, FID, TP, TH, J1 pads, die U3, DNP C18."; Board frame 3500 -> 3700 high | the reader of page 1 learns what the third (magenta) line is |
+
+Template descriptions updated: B's J6 (rot 180 at local [300, 2700]; J6.5 -> [1700, 2500] -> [1700, 1600] -> the
+corner [700, 1600]; J6.4 -> [1900, 2600] -> the ID corner [1900, 2400]; frame 3600 high), D's C13 (rail from the
+corner [4000, 600] to [5200, 600], C13 rot 180 at [5200, 850], frame 6600 wide). A: `turn: [T_R22]` as before.
+
+Lint (`schcheck.py`; my sheets only):
+
+| Build | Before (round-1 templates) | After |
+|---|---|---|
+| C, USB | 2 (R22 code on U2D body, on pin name USB1_DP) + the 1x issues above | **0** |
+| C, Overview | 0 | **0** |
+| Proof B (`work/schematic/du2/B_sch`, + J6) | 0 (placements only: the round-1 J6 wires no longer fit) | **0** |
+| Proof D (`D_sch`, + C13, NC U2.F1) | 1 (U2D Value over FB4's code; placements only) | **0** |
+| Proof A (`A_sch`, `turn: [T_R22]`) | 0 | **0** |
+
+Checks: C (`--work du2`): tool 0 errors (1 warning, on the Power sheet: not mine); ERC 8, all accepted, 0 left;
+netlist **68 / 68 same pads, 0 split, 0 joined**, names 0 of 68 differ; parity 0 left. Proofs (`--work du2_B`,
+`du2_D`, `du2_A`): 0 tool errors (warnings: parts not placed; on D U2.E2 / E1 "nothing attached", D's USB-C block not
+drawn); 0 split / 0 joined; every net's pad set and KiCad name equal to the round-1 template build of the same
+placements (B 22 nets, D 11, A 15; J6 / D's C13 only add pads to existing nets). On a proof sheet U2 unit D is U2's
+only unit, so it prints U2's code (`LPC4330FET100,551`) above its body; the layout holds that too (lint 0); on the
+real boards the code goes on U2A (Power).
+
+Pictures (150 dpi): `work/schematic/du2/C_du2-4.png` (USB), `C_du2-1.png` (Overview), proofs `B_du2-2.png`,
+`D_du2-2.png`, `A_du2-2.png`; before `C_du2_before-4.png`. Looked at at 1x: every code readable, >= 100 mil from any
+text, wire, body or frame line.
