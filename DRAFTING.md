@@ -836,6 +836,7 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 .venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
 .venv\Scripts\python.exe tools\sch.py --pair S304_half+A          combined pair project in work/pairs/S304_half_A/
+                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_half_A/)
 ```
 Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`). Checks of a drawn schematic:
 `tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
@@ -843,7 +844,13 @@ Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`).
 **Pair projects**: both boards' sheets under one root (board root = a sub-sheet), refs prefixed `S_` (sensor board)
 and `A_` / `D_`; nets cross P3 <-> J3 by equal **global** names (global label or power symbol on both boards).
 A global name on both boards that is not joined through a mated P3 / J3 pin pair is prefixed per board
-(`S_VIN`, `A_VIN`); mated pins whose nets have different names are listed as "not joined".
+(`S_VIN`, `A_VIN`). Mated pins whose two sides carry different nets are listed in the role map's `contacts`
+(phase 3, agent tq): joined on the pair root by a global label pair (the copper joins them: e.g. S304_full's grounded
+P3 SPI pins put A's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_full_27's P3.12 vs D's J3.14, no net);
+an unlisted mated pair not joined by name is a problem. The sensor board's PWR_FLAGs on nets the pair joins with the
+main board are left out of the pair (one flag per net). Role-map format: the header of
+`schematic_common/pairs/S304_half+A.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
+the complete board B / C; ERC minus both boards' accepted lists and the map's `erc` list).
 
 ## Schematic style (agent sg, 2026-12-04)
 

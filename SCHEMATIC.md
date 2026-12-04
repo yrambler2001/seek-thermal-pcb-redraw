@@ -337,7 +337,7 @@ Open for the user at SC2: B's six GND contact lands J3-J5 / J7-J9 (what touches 
 information: A's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
 board-version strap ("Inferred:"), D's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
 
-**Resume here (2026-12-04)**: stop SC2 answered ("schema ok"). Next: phase 3 (SC3): the five sensor boards from
+Phase 2 ended (2026-12-04): stop SC2 answered ("schema ok"). Then phase 3 (SC3): the five sensor boards from
 `die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
 the five pair projects (`sch.py --pair`, the J3 <-> P3 mating rule), the pair check; the half boards' X1 frequency
 question; sync + fab sets per board; stop SC3.
@@ -389,3 +389,65 @@ the identifier); S304_full_27's FPA_EN accepted-list note; the Flash page's "Inf
 (rv9-8: a guess about firmware); rv10-8 (the pair projects' duplicate PWR_FLAGs) and rv9's S304_full + A grounded SPI
 pins go to the pair agent tq. Fix round by the same drafters (SendMessage; ys1 first adds an id to `mclk_osc`'s
 output stub so ys2 can wire X1 on S304_half).
+
+Fix round (commits 666e056 .. 106cef7; "Fix round" sections in `sc3_<id>.md`): ya S304_full_27's flags frame; ys1
+land 17 note, R2 texts above R2, land-4 note, `mclk_osc` id `out_end`, R3 references raised (the pairs' `S_` prefix);
+ys2 S304_half X1 wired to MCLK, the inferred X1 / C11 supply note, C2, frame title, land-4 note; yf Flash parts on
+stubs, C10 beside U3, the calibration guess dropped; yp the five Overviews' wording. `schcheck.py`: a placed symbol
+without pins (holes) is `pinless_symbol`, not "not in the schematic" (bc4c2e9). Every board after the fixes: 0 tool
+errors, lint 0, netlists unchanged, ERC 0 left.
+
+PCB sync (13a; `schematic/rename/<B>_sync.yaml`: S206_full 5, S206_half 3, S304_full 14, S304_half 14, S304_full_27
+13 nets: the local labels -> `/Sensor/..`, `/Flash/..`, S206_half / S304_half's land-4 net -> `Net-(TP1-Pad1)`; no P3
+net renamed; script `work/schematic/orch/sc3_sync.sh`, `sc3_sync.out`; commit 8d84b7d): **samecopper IDENTICAL on all
+15 builds**, DRC 0 / 0 (decided exclusions).
+
+Pair projects (agent tq, `schematic/reviews/sc3_tq.md`, commit 9da9eb8): role maps `schematic_common/pairs/<pair>.yaml`
+for all five; pair tools (one folder rule, pinless holes, pair ERC minus the boards' accepted lists and the map's `erc`
+list, the sensor's PWR_FLAGs left out on nets joined with the main board (rv10-8), an A3 pair overview with the 24
+mated pin pairs, the contacts and the differences from B / C); board builds byte-identical. Mated pins with different
+nets (`contacts`): the 206 boards' P3.7 (one-pad P3_7) vs A's J3.17 GND and S304_full's GND-tied P3.4 / 6 / 10 / 14 vs
+A's MOSI / SCLK / SCT_NSS / MISO joined on the pair root by a global label pair (the copper joins them); S304_full_27's
+P3.12 vs D's J3.14 (no net) listed open. Not noted before (now `known`): B drives the buck's MODE from K7 where A uses H6;
+D ties F6 / F8 to VDD and H7 to GND.
+
+Shared builds (script `work/schematic/orch/sc3_shared.sh`, `sc3_shared.out`; pairs `sc3_pairs.sh`):
+
+| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `out/<B>/<B>.kicad_sch` | Fab sets + gerbcheck |
+|---|---|---|---|
+| S206_full | DRC 0 / 0 (3 decided) x 3, samecopper vs the sync's after builds identical x 3 | ERC 0 left (13 accepted), parity 0 left, netlist 32 / 32, names 0, lint 0 | regenerated; copper 0 after slivers, drills 65 / 65 x 3 |
+| S206_half | DRC 0 / 0 (1) x 3, identical x 3 | ERC 0 left (14), parity 0, 35 / 35, names 0, lint 0 | regenerated; copper 0, drills 53 / 53 x 3 |
+| S304_full | DRC 0 / 0 (1) x 3, identical x 3 | ERC 0 left (1), parity 0, 36 / 36, names 0, lint 0 | regenerated; copper 0, drills 72 / 72 x 3 |
+| S304_half | DRC 0 / 0 x 3, identical x 3 | ERC 0 left (2), parity 0, 42 / 42, names 0, lint 0 | regenerated; copper 0 (faithful In1.Cu 1.2 mil^2 after slivers: fill), drills 72 / 72 x 3 |
+| S304_full_27 | DRC 0 / 0 (3) x 3; jlcpcb / pcbway identical, faithful 2 zone-fill differences (ring-flat pad zones PZB_V005 / V009, edges <= 1 mil) | ERC 0 left (5), parity 0, 38 / 38, names 0, lint 0 | regenerated; copper 0, drills 67 / 67 x 3 |
+
+KiCad's zone fill is not deterministic on S304_full_27's small ring-flat zones: a third private build of the same
+decisions differs from both others in other PZB zones (edges <= 1 mil, 1-6 mil^2; README: "kicad-cli's fill differs
+slightly from run to run"); tracks, pads, vias, zone outlines identical.
+
+| Pair (`out/pairs/<stem>/`) | vs its own boards | vs the complete board | ERC | lint |
+|---|---|---|---|---|
+| S206_full + A (vs B) | 0 differences | 81 nets same, 15 differences all known | 0 left (1 new, accepted: P3_7 contact) | 0 |
+| S206_half + A (vs B) | 0 | 78 same, 18 known | 0 left (1 new, accepted) | 0 |
+| S304_full + A (vs C) | 0 | 88 same, 10 known | 0 left (6 new, accepted: A's SPI balls on GND) | 0 |
+| S304_half + A (vs C) | 0 | 89 same, 7 known | 0 left | 0 |
+| S304_full_27 + D (vs C) | 1 known (the open contact) | 84 same, 13 known | 0 left | 0 |
+
+Review pages: `out/review_sch_<B>/index.html` + `<B>_schematic.pdf` for the five sensor boards and the five pairs
+(`out/review_sch_S206_full_A` ... `S304_full_27_D`); question pins: X1's frequency on S206_half / S304_half (Sensor
+sheet, with the photo crop `<B>_X1_parts.png` beside the page), the GND contacts on S304_full_A's root, the open contact
+on S304_full_27_D's root.
+
+| Stop | What | State |
+|---|---|---|
+| SC3 | five sensor boards + five pair projects, PCBs synced, fab sets, review pages | **reached 2026-12-04** |
+
+Open for the user at SC3: (1) the half boards' X1 frequency (no code without it; crops); (2) S304_full + A: keep the
+grounded SPI contacts drawn as joins (recommended) or list only; (3) S304_full_27 + D: P3.12 / J3.14 listed open
+(recommended); comments on the ten review pages. Not counted as findings: the sensor boards' titles without "Board "
+(decided).
+
+**Resume here (2026-12-04)**: stop SC3 reached; waiting for the user's answers (X1 frequency, the two pair questions)
+and comments on `out/review_sch_<B>/` (five sensor boards, five pairs). Next: phase 4 = the user's comments applied
+(fixers, re-checks, sync / fab where a net or part changes); then the schematic stage is done. Parked: boardview, the
+faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.
