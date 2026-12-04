@@ -1314,13 +1314,19 @@ def lint(sheets):
 # ======================================================================== pairs
 PAIR_DOC = """Role map of a combined pair project (sensor board + main board) vs the complete board.
   pair: S304_half+A          complete: C
+  title / split / notes      the pair root's title, its split line and note lines (tools/sch.py --pair draws them)
   boards: {S304_half: {prefix: "S_"}, A: {prefix: "A_"}}    # how the pair project names each board's refs
   mate: [{a: S304_half.P3, b: A.J3, pins: {1: 23, 2: 24, ...}}]   # the mated connector (a pin -> b pin)
+  contacts: [{pins: [P3.4, J3.22], join: true, note: "..."}]    # mated pins whose sides carry different nets on
+                                         # the boards: join (drawn on the pair root, as the copper is) or open
   roles: {S304_half: {U5: U3, R2: {ref: R2, pins: {1: 4, ...}}, C1: {ref: C3, pins: swap}}, A: {...}}
   through: {S304_half: {L1: [[1, 8], [2, 7]]}, A: {R4: [[1, 2]]}, complete: {R5: [[1, 2]]}}   # series parts
-  absent: {C: [U6, R10, ...]}            # complete-board parts the pair lacks (listed, not errors)
-  extra: {S304_half: [U3, U4], A: [H1]}  # pair parts with no role (listed, not errors)
-  known: [{nets: [+2V8], pads: [U2.K1], note: "..."}]   # known differences: matched by complete net or pad"""
+  absent: {C: [U6, R10, ...]}            # complete-board parts the pair lacks (refs, or {refs: [...], note})
+  extra: {S304_half: [U3, U4], A: [H1]}  # pair parts with no role (refs, or {refs: [...], note})
+  known: [{nets: [+2V8], pads: [U2.K1], note: "..."}]   # known differences: complete-board nets / pads
+  erc: [{type, where, note}]             # ERC items of the pair project accepted beyond the boards' own lists"""
+PAIR_KEYS = {"pair", "complete", "title", "split", "notes", "boards", "mate", "contacts", "roles", "through",
+             "absent", "extra", "known", "erc", "note"}
 
 
 def load_pair_map(pair, path=None):
@@ -1329,9 +1335,32 @@ def load_pair_map(pair, path=None):
         die(f"no role map {rel(p)}\n{PAIR_DOC}")
     m = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
     probs = []
-    for k in set(m) - {"pair", "complete", "boards", "mate", "roles", "through", "absent", "extra", "known", "note"}:
+    for k in sorted(set(m) - PAIR_KEYS):
         probs.append(f"{p.name}: unknown key {k}")
     return p, m, probs
+
+
+def pair_groups(v):
+    """extra / absent: a list of refs, or of {refs: [...], note} groups -> [refs]."""
+    out = []
+    for g in v or []:
+        out += [str(r) for r in g.get("refs") or []] if isinstance(g, dict) else [str(g)]
+    return out
+
+
+def pair_folder(pair, a):
+    """The pair project's .kicad_sch, as tools/sch.py --pair writes it: work/pairs/<stem>/<stem>.kicad_sch with
+    stem = the pair name with '+' -> '_' (--work NAME: work/pairs/<NAME>/<stem>.kicad_sch; --dir: a folder or a
+    .kicad_sch)."""
+    stem = pair.replace("+", "_")
+    if a.dir:
+        sch = Path(a.dir).resolve()
+        return sch if sch.suffix == ".kicad_sch" else sch / f"{stem}.kicad_sch"
+    if a.work:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", a.work):
+            die(f"--work name {a.work!r}: use letters, digits, '_' or '-' only")
+        return ROOT / "work" / "pairs" / a.work / f"{stem}.kicad_sch"
+    return ROOT / "work" / "pairs" / stem / f"{stem}.kicad_sch"
 
 
 def pin_map(spec, nums):
@@ -1349,6 +1378,55 @@ def pads_txt(ps, n=8):
     return ", ".join(ps) if len(ps) <= n else f"{len(ps)} pads ({', '.join(ps[:4])}, ...)"
 
 
+def pair_erc(sch_copy, rep, boards, M, prefix):
+    """ERC of the pair project: KiCad's items minus each board's own accepted list (on that board's sheets: the
+    sheet path starts with /<board>/; the item's texts read with the board's ref prefix taken off, "Symbol A_U2" ->
+    "Symbol U2", as the board's own ERC names them) minus the map's `erc` list (the pair's own accepted items, with
+    notes; `where` = a text, a list of texts that must all be in the item, or [x, y] mm)."""
+    e = check_erc("pair", sch_copy, rep, rep / "_none_.yaml")
+    if "error" in e:
+        return e
+    lists = {}
+    for b in boards:
+        f_ = ROOT / b / "decisions" / "schematic" / "erc_accepted.yaml"
+        lists[b] = [dict(x, hits=0) for x in (yaml.safe_load(f_.read_text(encoding="utf-8")) or [])] \
+            if f_.exists() else []
+    plist = [dict(x, hits=0) for x in (M.get("erc") or [])]
+
+    def hit(en, it, b=None):
+        if en.get("type") not in ("*", it["type"]):
+            return False
+        w = en.get("where")
+        if isinstance(w, list) and len(w) == 2 and all(isinstance(v, (int, float)) for v in w):
+            return any(math.hypot(p[0] - f(w[0]), p[1] - f(w[1])) <= 0.5 for p in it["pos"])
+        texts = [it["description"]] + it["items"]
+        if b:
+            texts = [s.replace(f"Symbol {prefix[b]}", "Symbol ") for s in texts]
+        blob = " | ".join([it["sheet"]] + texts)
+        return all(str(x) in blob for x in (w if isinstance(w, list) else [w]))
+    by_board, by_pair, left = [], [], []
+    for it in e["left"]:
+        b = next((b for b in boards if it["sheet"].startswith(f"/{b}/")), None)
+        # KiCad lists some items of a sub-sheet (isolated_pin_label) under the root "/": then either board's list
+        en = next((en for en in lists.get(b, []) if hit(en, it, b)), None) if b else             next(((bb, en) for bb in boards for en in lists[bb] if hit(en, it, bb)), (None, None))[1]
+        if b is None and en is not None:
+            b = next(bb for bb in boards if en in lists[bb])
+        if en:
+            en["hits"] += 1
+            by_board.append(dict(it, accepted=f"{b}: {en.get('note', '')}"))
+            continue
+        en = next((en for en in plist if hit(en, it)), None)
+        if en:
+            en["hits"] += 1
+            by_pair.append(dict(it, accepted=en.get("note", "")))
+            continue
+        left.append(it)
+    return {"total": e["total"], "excluded": len(e["accepted"]), "board_lists": by_board, "pair_list": by_pair,
+            "left": left, "stale_pair": [f"erc {en.get('type')} {en.get('where')}" for en in plist if not en["hits"]],
+            "board_entries_unused": {b: [f"{en.get('type')} {en.get('where')}" for en in v if not en["hits"]]
+                                     for b, v in lists.items()}}
+
+
 def check_pair(a):
     pair = a.pair
     if "+" not in pair:
@@ -1361,6 +1439,11 @@ def check_pair(a):
         if b not in boards:
             probs.append(f"{mp.name}: boards has no entry for {b}")
     prefix = {b: str((boards.get(b) or {}).get("prefix", "")) for b in (sensor, main)}
+    # the contacts the map leaves open (mated pins whose two sides carry different nets, not joined in the project)
+    open_c = {}
+    for c in M.get("contacts") or []:
+        if isinstance(c, dict) and not c.get("join") and len(c.get("pins") or []) == 2:
+            open_c[(f"{sensor}:{c['pins'][0]}", f"{main}:{c['pins'][1]}")] = str(c.get("note", ""))
     # ---- the pair netlist: {net: [board-qualified pads "B:REF.PIN"]}
     designs = {}
 
@@ -1378,7 +1461,7 @@ def check_pair(a):
         for p in pads:            # no-net pads as single nets, so they take part
             if p not in inn:
                 composed[f"{b}/(no net {p})"] = [f"{b}:{p}"]
-    pair_nets = {}
+    pair_nets, comps, rep, erc = {}, {}, None, None
     if a.from_decisions:
         source = f"{sensor} + {main} nets.yaml + the map's mating table"
         pair_nets = dict(composed)
@@ -1387,20 +1470,22 @@ def check_pair(a):
             nets, comps = read_netlist(Path(a.netlist))
             source = rel(Path(a.netlist))
         else:
-            if a.dir:
-                sch = Path(a.dir).resolve()
-                sch = sch if sch.is_file() else sch / f"{pair}.kicad_sch"
-            elif a.work:
-                sch = ROOT / "work" / "pairs" / a.work / f"{pair}.kicad_sch"
-            else:
-                sch = ROOT / "work" / "pairs" / pair / f"{pair}.kicad_sch"
+            sch = pair_folder(pair, a)
             if not sch.exists():
-                die(f"no pair project {rel(sch)} (use --from-decisions to test the map without one)")
+                die(f"no pair project {rel(sch)} (tools/sch.py --pair {pair} writes it; --from-decisions tests the "
+                    "map without one)")
             rep = Path(a.report).resolve() if a.report else sch.parent / "check"
             rep.mkdir(parents=True, exist_ok=True)
             copy = scratch_copy(sch, [s.path for s in load_hierarchy(sch)], rep)
+            # the pair's fp-lib-table points at out/<B>/<B>.pretty relative to the project: absolute in the copy
+            fpt = copy.parent / "fp-lib-table"
+            if fpt.exists():
+                fpt.write_text(re.sub(r"\$\{KIPRJMOD\}/([^\")]*)", lambda m_: (sch.parent / m_.group(1)).resolve()
+                                      .as_posix(), fpt.read_text(encoding="utf-8")), encoding="utf-8")
             nets, comps = export_netlist(copy, rep)
             source = rel(sch)
+            if not a.no_erc:
+                erc = pair_erc(copy, rep, (sensor, main), M, prefix)
         bypre = sorted(((prefix[b], b) for b in (sensor, main)), key=lambda t: -len(t[0]))
         for n, ps in nets.items():
             q = []
@@ -1412,8 +1497,9 @@ def check_pair(a):
                 else:
                     probs.append(f"pair pad {p} has no board prefix ({', '.join(prefix.values())})")
             pair_nets[n] = q
-    # ---- the pair project vs its own two boards: the same nets, joined only through the mated connector
-    own = []
+    # ---- the pair project vs its own two boards: the same nets, joined only through the mated connector (every
+    # mated pin pair is copper: the boards' nets + the mating table = what the mated pair does)
+    own, own_notes = [], []
     if not a.from_decisions:
         cp_ = {}
 
@@ -1438,27 +1524,53 @@ def check_pair(a):
                 cp_[cfind(x)] = cfind(y)
         allp = {q for ps in pair_nets.values() for q in ps}
         missing = sorted(set(cp_) - allp, key=lambda q: (q.split(":")[0], pad_key(q.split(":")[1])))
+        # a pad with no net on its board whose part is in the pair project as a symbol without pins (a hole drawn
+        # as Mechanical:MountingHole): nothing to compare
+        pinless = {r for r in comps if not any(p.split(".", 1)[0] == r for ps in nets.values() for p in ps)} \
+            if comps else set()
+        holes = [q for q in missing if cname_of.get(q, "").split("/", 1)[-1].startswith("(no net")
+                 and prefix[q.split(":")[0]] + q.split(":")[1].split(".")[0] in pinless]
+        missing = [q for q in missing if q not in holes]
+        if holes:
+            own_notes.append(f"no-net pads of symbols without pins (holes), not compared: {pads_txt(holes)}")
         extra_p = sorted(allp - set(cp_), key=lambda q: (q.split(":")[0], pad_key(q.split(":")[1])))
         if missing:
-            own.append(f"pads of the boards missing in the pair project: {pads_txt(missing)}")
+            own.append({"what": f"pads of the boards missing in the pair project: {pads_txt(missing)}"})
         if extra_p:
-            own.append(f"pair pads that are not on the boards: {pads_txt(extra_p)}")
+            own.append({"what": f"pair pads that are not on the boards: {pads_txt(extra_p)}"})
         for n, ps in sorted(pair_nets.items()):
             gs = collections.defaultdict(list)
             for q in ps:
                 if q in cp_:
                     gs[cfind(q)].append(q)
             if len(gs) > 1:
-                own.append(f"pair net {n} joins nets that the boards keep apart: " + " | ".join(
-                    f"{'/'.join(sorted({cname_of.get(q, q) for q in v}))}: {pads_txt(v, 4)}" for v in gs.values()))
+                own.append({"what": f"pair net {n} joins nets that the boards keep apart: " + " | ".join(
+                    f"{'/'.join(sorted({cname_of.get(q, q) for q in v}))}: {pads_txt(v, 4)}" for v in gs.values())})
         seen_g = collections.defaultdict(set)
+        net_of = {}
         for n, ps in pair_nets.items():
             for q in ps:
+                net_of[q] = n
                 if q in cp_:
                     seen_g[cfind(q)].add(n)
         for g, ns in seen_g.items():
             if len(ns) > 1:
-                own.append(f"one net of the boards is split in the pair project: {', '.join(sorted(ns))}")
+                it = {"what": f"one net of the boards is split in the pair project: {', '.join(sorted(ns))}"}
+                # explained when the map's open contacts are what keeps the pieces apart
+                jp = {n: n for n in ns}
+
+                def jf(x):
+                    while jp[x] != x:
+                        x = jp[x]
+                    return x
+                notes = []
+                for (x, y), note in open_c.items():
+                    if net_of.get(x) in ns and net_of.get(y) in ns and jf(net_of[x]) != jf(net_of[y]):
+                        jp[jf(net_of[x])] = jf(net_of[y])
+                        notes.append(note)
+                if len({jf(n) for n in ns}) == 1:
+                    it["known"] = "open contact: " + "; ".join(notes)
+                own.append(it)
     # ---- union-find over the pair pads
     parent = {}
 
@@ -1480,6 +1592,7 @@ def check_pair(a):
         for p in ps[1:]:
             union(ps[0], p)
     dropped = collections.defaultdict(set)     # board -> refs passed through / dropped
+    open_mates = []
     for m in M.get("mate") or []:
         ab, bb = str(m["a"]).split("."), str(m["b"]).split(".")
         for pa, pb in (m.get("pins") or {}).items():
@@ -1487,7 +1600,11 @@ def check_pair(a):
             if a.from_decisions:
                 union(x, y)
             elif fnd(x) != fnd(y):
-                probs.append(f"mate {x} <-> {y}: not joined in the pair project")
+                oc = (f"{sensor}:{ab[1]}.{pa}", f"{main}:{bb[1]}.{pb}")
+                if oc in open_c:
+                    open_mates.append(f"{x} <-> {y}: open ({open_c[oc]})")
+                else:
+                    probs.append(f"mate {x} <-> {y}: not joined in the pair project (no open contact in the map)")
         dropped[ab[0]].add(ab[1])
         dropped[bb[0]].add(bb[1])
     thr = M.get("through") or {}
@@ -1548,6 +1665,8 @@ def check_pair(a):
                 probs.append(f"roles {b}.{ref}: {ex}")
                 continue
             for n in nums:
+                if n not in pm and isinstance(spec, dict) and isinstance(spec.get("pins"), dict):
+                    continue           # a pin the mapping leaves out: no counterpart on the complete board
                 cp = f"{cref}.{pm.get(n, n)}"
                 if cp not in cpads:
                     probs.append(f"roles {b}.{ref}.{n} -> {cp}: {comp} has no such pad")
@@ -1558,17 +1677,28 @@ def check_pair(a):
         if len(srcs) > 1:
             probs.append(f"{comp} pad {cp} is the role of several pair pads: {', '.join(srcs)}")
     role_refs = {(b, str(r)) for b in (sensor, main) for r in (roles.get(b) or {})}
-    extra_decl = {(b, str(r)) for b in (sensor, main) for r in ((M.get("extra") or {}).get(b) or [])}
-    unmapped = sorted({k for k in pads_by_ref if k not in role_refs and k[1] not in dropped[k[0]]},
+    for b in (sensor, main):
+        for r in sorted(dropped[b] & {r for bb, r in role_refs if bb == b}):
+            probs.append(f"{b}.{r}: both a role and passed through")
+    extra_decl = {(b, r) for b in (sensor, main) for r in pair_groups((M.get("extra") or {}).get(b))}
+    present = set(pads_by_ref)          # + the pair's symbols without pins (holes drawn as MountingHole)
+    for r in comps:
+        for pre, b in sorted(((prefix[b], b) for b in (sensor, main)), key=lambda t: -len(t[0])):
+            if r.startswith(pre) and not r.startswith("#"):
+                present.add((b, r[len(pre):]))
+                break
+    unmapped = sorted({k for k in present if k not in role_refs and k[1] not in dropped[k[0]]},
                       key=lambda k: (k[0], ref_key(k[1])))
     unexplained_extra = [k for k in unmapped if k not in extra_decl]
+    stale_extra = sorted(f"{b}.{r}" for b, r in extra_decl if (b, r) not in set(unmapped))
     cmapped = set(mapped.values())
-    absent_decl = {str(r) for r in ((M.get("absent") or {}).get(comp) or [])}
+    absent_decl = set(pair_groups((M.get("absent") or {}).get(comp)))
     cref_pads = collections.defaultdict(list)
     for p in cpads:
         cref_pads[p.split(".", 1)[0]].append(p)
     absent = sorted({r for r, ps in cref_pads.items() if r not in cdrop and not any(p in cmapped for p in ps)}, key=ref_key)
     unexplained_absent = [r for r in absent if r not in absent_decl]
+    stale_absent = sorted(absent_decl - set(absent), key=ref_key)
     # ---- compare partitions on the common pads
     Q = set(cmapped)
     pg = collections.defaultdict(set)      # pair group -> complete pads
@@ -1589,37 +1719,101 @@ def check_pair(a):
             if pg[pgid] == cps:
                 matches.append((cname(g), sorted({name_of.get(x, "?") for x in parent if fnd(x) == pgid and x in name_of})[:3]))
         else:
-            big = max(groups.values(), key=len)
+            big = max(groups.values(), key=lambda v: (len(v), sorted(v)))
             diffs.append({"kind": "split", "complete": cname(g), "pads": sorted(cps, key=pad_key),
                           "minor": sorted({p for v in groups.values() if v is not big for p in v}, key=pad_key),
                           "what": f"{comp} {'/'.join(cname(g))} is split in the pair: " +
                           " | ".join(pads_txt(v) for v in groups.values())})
+    # a join: one difference per complete-board group joined into the pair group's largest one
     for pgid, cps in pg.items():
         cgs = collections.defaultdict(set)
         for cp in cps:
             cgs[cf(cp)].add(cp)
         if len(cgs) > 1:
-            names = sorted({n for x in cgs for n in cname(x)})
-            diffs.append({"kind": "joined", "complete": names, "pads": sorted(cps, key=pad_key),
-                          "what": f"the pair joins {comp}'s " + " + ".join(names) + ": " +
-                          " | ".join(f"{'/'.join(cname(x))}: {pads_txt(v)}" for x, v in cgs.items())})
-    # a known entry explains a split when the net is named in it or every pad outside the split's main group is one
-    # of its pads; a join when every complete-board net it joins is named in it or holds one of its pads
+            order = sorted(cgs, key=lambda x: (-len(cg[x]), cname(x)))
+            big = order[0]
+            for x in order[1:]:
+                diffs.append({"kind": "joined", "complete": cname(x), "into": cname(big),
+                              "pads": sorted(cgs[x], key=pad_key), "into_pads": sorted(cgs[big], key=pad_key),
+                              "what": f"the pair joins {comp}'s {'/'.join(cname(x))} ({pads_txt(cgs[x], 4)}) into "
+                                      f"{'/'.join(cname(big))} ({pads_txt(cgs[big], 4)})"})
+    # a known entry explains a split when every pad outside the split's main group is one of its pads (an entry
+    # without pads: when it names the net); a join when it covers both sides (a net named in it, or one of its pads)
     known = M.get("known") or []
+    k_hits = [0] * len(known)
     for d in diffs:
-        for k in known:
+        for i, k in enumerate(known):
             kn = set(map(str, k.get("nets") or []))
             kp_ = set(map(str, k.get("pads") or []))
-            cover = kn | {cnet_of.get(p, f"(no net {p})") for p in kp_}
-            if d["kind"] == "split" and (set(d["complete"]) <= kn or (d["minor"] and set(d["minor"]) <= kp_)) or                     d["kind"] == "joined" and set(d["complete"]) <= cover:
+            if d["kind"] == "split":       # with pads: the pads that split off; without: the net by name
+                ok = bool(d["minor"]) and set(d["minor"]) <= kp_ if kp_ else set(d["complete"]) <= kn
+            else:
+                ok = (set(d["complete"]) <= kn or bool(set(d["pads"]) & kp_)) and \
+                     (set(d["into"]) <= kn or bool(set(d["into_pads"]) & kp_))
+            if ok:
                 d["known"] = k.get("note", "")
+                k_hits[i] += 1
                 break
-    return {"pair": pair, "complete": comp, "map": rel(mp), "source": source, "problems": probs, "own": own,
+    stale_known = [str(k.get("note", k)) for i, k in enumerate(known) if not k_hits[i]]
+    return {"pair": pair, "complete": comp, "map": rel(mp), "source": source, "report": rel(rep) if rep else None,
+            "problems": probs, "own": own, "own_notes": own_notes, "open_mates": open_mates, "erc": erc,
             "matches": len(matches), "diffs": diffs, "unmapped_extra": [f"{b}.{r}" for b, r in unexplained_extra],
             "extra_declared": [f"{b}.{r}" for b, r in unmapped if (b, r) in extra_decl],
+            "stale_extra": stale_extra, "stale_absent": stale_absent, "stale_known": stale_known,
             "absent": absent, "absent_unexplained": unexplained_absent,
             "through": {b: sorted(dropped[b], key=ref_key) for b in dropped} | {comp: sorted(cdrop, key=ref_key)},
             "common_pads": len(Q)}
+
+
+def report_pair(a):
+    r = check_pair(a)
+    print(f"pair {r['pair']} vs {r['complete']} (map {r['map']}; pair netlist from {r['source']})")
+    for p in r["problems"]:
+        print("PROBLEM:", p)
+    if r["source"].endswith("mating table"):
+        print("  (the pair netlist is the boards' own nets + the mating table: the pair project itself is not checked)")
+    else:
+        un = [x for x in r["own"] if not x.get("known")]
+        print(f"  pair project vs its two boards (nets.yaml + the mating table): {len(r['own'])} differences, "
+              f"{len(r['own']) - len(un)} known, {len(un)} unexplained")
+        for x in r["own"]:
+            print(f"    {'known' if x.get('known') else 'DIFF '} {x['what']}" + (f"  [{x['known']}]" if x.get("known") else ""))
+        for x in r["own_notes"] + r["open_mates"]:
+            print("    note ", x)
+    print(f"  passed through (series parts, connector): " +
+          "; ".join(f"{b}: {', '.join(v)}" for b, v in r["through"].items() if v))
+    nk = sum(1 for d in r["diffs"] if d.get("known"))
+    print(f"  {r['common_pads']} {r['complete']} pads with a role; {r['matches']} nets match pad for pad; "
+          f"{len(r['diffs'])} differences ({nk} known, {len(r['diffs']) - nk} unexplained)")
+    for d in r["diffs"]:
+        print(f"    {'known' if d.get('known') else 'DIFF '} {d['what']}" + (f"  [{d['known']}]" if d.get("known") else ""))
+    print(f"  pair parts with no role: declared extra {', '.join(r['extra_declared']) or '-'}; "
+          f"NOT declared {', '.join(r['unmapped_extra']) or '-'}")
+    print(f"  {r['complete']} parts the pair lacks: {', '.join(r['absent']) or '-'}; "
+          f"not declared absent: {', '.join(r['absent_unexplained']) or '-'}")
+    for k in ("stale_extra", "stale_absent", "stale_known"):
+        if r[k]:
+            print(f"  PROBLEM (map) {k.replace('_', ' ')}: {'; '.join(r[k])}")
+    e = r.get("erc")
+    if e:
+        if "error" in e:
+            print("  ERC: PROBLEM:", e["error"])
+        else:
+            print(f"  ERC: {e['total']} items; {len(e['board_lists'])} on the boards' own accepted lists; "
+                  f"{len(e['pair_list'])} new in the pair, accepted by the map (erc); {len(e['left'])} left")
+            for it in e["pair_list"]:
+                print(f"    pair  {it['type']} @ {it['sheet']}: {it['description']} | {'; '.join(it['items'])}  "
+                      f"[{it['accepted']}]")
+            for it in e["left"][:a.limit]:
+                print(f"    LEFT  {it['type']} @ {it['sheet']} ({it['x']}, {it['y']}): {it['description']} | "
+                      f"{'; '.join(it['items'])}")
+            for s in e["stale_pair"]:
+                print("    PROBLEM (map erc) matches nothing:", s)
+    out = Path(a.report).resolve() if a.report else (ROOT / r["report"] if r["report"] else
+                                                       ROOT / "work" / "pairs" / r["pair"].replace("+", "_") / "check")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "pair_check.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
+    print(f"written {rel(out / 'pair_check.json')}")
 
 
 # ======================================================================== report
@@ -1649,31 +1843,7 @@ def main():
     if a.work and a.dir:
         die("--work and --dir cannot be combined")
     if a.pair:
-        r = check_pair(a)
-        print(f"pair {r['pair']} vs {r['complete']} (map {r['map']}; pair netlist from {r['source']})")
-        for p in r["problems"]:
-            print("PROBLEM:", p)
-        if r["source"].endswith("mating table"):
-            print("  (the pair netlist is the boards' own nets + the mating table: the pair project itself is not checked)")
-        else:
-            print(f"  pair project vs its two boards (nets.yaml + the mating table): {len(r['own'])} differences")
-            for x in r["own"]:
-                print("    DIFF ", x)
-        print(f"  passed through (series parts, connector): " +
-              "; ".join(f"{b}: {', '.join(v)}" for b, v in r["through"].items() if v))
-        print(f"  {r['common_pads']} {r['complete']} pads with a role; {r['matches']} nets match pad for pad; "
-              f"{len(r['diffs'])} differences ({sum(1 for d in r['diffs'] if d.get('known'))} known)")
-        for d in r["diffs"]:
-            print(f"    {'known' if d.get('known') else 'DIFF '} {d['what']}" + (f"  [{d['known']}]" if d.get("known") else ""))
-        print(f"  pair parts with no role: declared extra {', '.join(r['extra_declared']) or '-'}; "
-              f"NOT declared {', '.join(r['unmapped_extra']) or '-'}")
-        print(f"  {r['complete']} parts the pair lacks: {', '.join(r['absent']) or '-'}; "
-              f"not declared absent: {', '.join(r['absent_unexplained']) or '-'}")
-        out = Path(a.report).resolve() if a.report else ROOT / "work" / "pairs" / r["pair"] / "check"
-        out.mkdir(parents=True, exist_ok=True)
-        (out / "pair_check.json").write_text(json.dumps(r, indent=1), encoding="utf-8")
-        print(f"written {rel(out / 'pair_check.json')}")
-        return
+        return report_pair(a)
     if not a.board:
         die("name a board (or --pair)")
     B = a.board
@@ -1725,6 +1895,19 @@ def main():
             nets, comps = export_netlist(copy, rep)
             d, pnets, ppads, prefs = pcb_design(B)
             probs, matched, st = compare_pads(pnets, ppads, nets)
+            # a part placed as a symbol with no pins (holes, fiducials: Mechanical:MountingHole / Fiducial) is in the
+            # schematic: its PCB pads have no pin by design (phase 3: "H2 not in the schematic" misled a drafter)
+            for pr in probs:
+                if pr["kind"] == "part_missing":
+                    nopin = [r for r in pr["refs"] if r in comps]
+                    miss = [r for r in pr["refs"] if r not in comps]
+                    pr["refs"] = miss
+                    pr["what"] = f"parts not in the schematic (no pin at all): {', '.join(miss)}"
+                    if nopin:
+                        probs.append({"kind": "pinless_symbol", "refs": nopin,
+                                      "what": f"placed as symbols without pins (their PCB pads have no pin: holes / "
+                                              f"fiducials): {', '.join(nopin)}"})
+            probs = [pr for pr in probs if not (pr["kind"] == "part_missing" and not pr["refs"])]
             diff = write_names_map(names_file, matched, B, sch)
             res["netlist"] = {"stats": st, "problems": probs, "names": [{"pcb": p, "sch": s, "kind": k} for p, s, k in diff],
                               "names_map": rel(names_file), "decision_problems": d.problems}
