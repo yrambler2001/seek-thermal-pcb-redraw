@@ -57,8 +57,8 @@
 #        F.Cu: VL052, VL067).
 - {id: VL001, at: [63.496, 382.329], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (55/59 rays); F drill +0.8/-0.5 off; F.Cu ring merges with the land/trace on its right: fit uses the free left half (95-265 deg alone gives the same centre); B.Cu ring (in a thermal relief) gives y 1.0 smaller after the photo offset -- doubtful +-0.5"}
 - {id: VL002, at: [171.045, 380.836], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.2 (57/63 rays); F drill +0.8/-1.2 off; B.Cu ring in a thermal relief"}
-- {id: VL003, at: [453.687, 380.541], net: J3_20, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +0.8/-1.5 off"}
-- {id: VL004, at: [485.189, 381.531], net: J3_22, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +1.0/-1.8 off"}
+- {id: VL003, at: [453.687, 380.541], net: SCLK, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +0.8/-1.5 off"}
+- {id: VL004, at: [485.189, 381.531], net: MOSI, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +1.0/-1.8 off"}
 - {id: VL005, at: [389.778, 385.241], net: P1_15, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (65/69 rays); F drill +0.6/-0.9 off"}
 - {id: VL006, at: [545.403, 385.429], net: TCK_SWCLK, drill: 6.3, dia: 16.5, note: "in pad J1.1 (land centre (545.05, 386.9); via +0.1/-0.4 from it); B.Cu ring centre (545.20, 386.32), ring d 16.6 (60/66 rays), minus the local B.Cu-F.Cu photo offset (+0.01, -0.22) (5 nearest free vias); B drill +0.6/+0.0 off"}
 - {id: VL007, at: [595.303, 385.229], net: TMS_SWDIO, drill: 6.3, dia: 16.5, note: "in pad J1.2 (land centre (595.05, 386.9); via +0.0/-0.6 from it); B.Cu ring centre (595.06, 386.12), ring d 16.9 (62/67 rays), minus the local B.Cu-F.Cu photo offset (+0.00, -0.21) (5 nearest free vias)"}
@@ -69,17 +69,17 @@
 - {id: VL012, at: [337.775, 424.603], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.2 (64/68 rays); F drill +1.1/-1.4 off"}
 - {id: VL013, at: [179.311, 430.028], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.6 (55/62 rays); F drill +1.0/-1.1 off"}
 - {id: VL014, at: [283.067, 429.325], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (58/61 rays); F drill +0.8/-1.2 off. step 8c: moved (283.8, 430.0) -> (283.2, 429.6) (0.72 mil away from L3.7's top-left land corner; its joins follow); photo ring centre F.Cu (283.80, 430.01) d 16.09, B.Cu (283.70, 429.42) d 17.15, In3 (283.70, 429.68) (circle): new centre 0.73 / 0.53 / 0.50 from them (0.54 from their mean): borderline, at the limit of the noise; photo gap ring - L3.7 corner 7.00 raw (cut 30.5 --dark) = 6.5 design: the photo land has no sharp corner there; gap to L3.7 4.35 -> 5.07."}
-- {id: VL015, at: [499.041, 435.295], net: P1_1_BOOT0, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (58/60 rays); F drill +0.7/-0.9 off"}
+- {id: VL015, at: [499.041, 435.295], net: P1_1, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (58/60 rays); F drill +0.7/-0.9 off"}
 - {id: VL016, at: [545.003, 435.529], net: TDI, drill: 6.3, dia: 16.5, note: "in pad J1.3 (land centre (545.05, 436.9); via -0.3/-0.3 from it); B.Cu ring centre (544.76, 436.43), ring d 17.0 (60/67 rays), minus the local B.Cu-F.Cu photo offset (-0.03, -0.13) (5 nearest free vias); B drill +1.6/-0.9 off; F.Cu drill hole visible in the land at (546.2, 435.4)"}
 - {id: VL017, at: [594.903, 435.429], net: TDO_SWO, drill: 6.3, dia: 16.5, note: "in pad J1.4 (land centre (595.05, 436.9); via -0.3/-0.4 from it); B.Cu ring centre (594.72, 436.39), ring d 16.8 (63/67 rays), minus the local B.Cu-F.Cu photo offset (-0.03, -0.12) (5 nearest free vias); B drill +0.5/-0.2 off; F.Cu drill hole visible in the land at (595.7, 435.8)"}
 - {id: VL018, at: [545.203, 485.029], net: RESET_N, drill: 6.3, dia: 16.5, note: "in pad J1.5 (land centre (545.05, 486.9); via -0.1/-0.8 from it); B.Cu ring centre (544.82, 486.24), ring d 17.1 (57/67 rays), minus the local B.Cu-F.Cu photo offset (-0.16, +0.13) (5 nearest free vias); B drill +1.3/-1.4 off; F.Cu: hole only a faint filled outline in the land"}
 - {id: VL019, at: [595.203, 485.529], net: GND, drill: 6.3, dia: 16.5, note: "in pad J1.6 (land centre (595.05, 486.9); via -0.0/-0.3 from it); B.Cu ring centre (594.87, 486.67), ring d 17.3 (44/51 rays), minus the local B.Cu-F.Cu photo offset (-0.14, +0.08) (5 nearest free vias); B drill +1.3/-0.8 off; F.Cu: hole only a faint filled outline in the land; B.Cu ring in a thermal relief"}
-- {id: VL020, at: [366.001, 501.822], net: J3_15, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (63/69 rays); F drill +0.8/-1.3 off"}
-- {id: VL021, at: [389.828, 501.877], net: J3_13, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +0.6/-0.6 off"}
-- {id: VL022, at: [417.131, 501.972], net: J3_11, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (63/67 rays); F drill +0.9/-1.1 off"}
-- {id: VL023, at: [441.861, 502.215], net: J3_9, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (66/69 rays); F drill +0.8/-0.9 off"}
+- {id: VL020, at: [366.001, 501.822], net: DATA0, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (63/69 rays); F drill +0.8/-1.3 off"}
+- {id: VL021, at: [389.828, 501.877], net: DATA1, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (62/68 rays); F drill +0.6/-0.6 off"}
+- {id: VL022, at: [417.131, 501.972], net: DATA2, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (63/67 rays); F drill +0.9/-1.1 off"}
+- {id: VL023, at: [441.861, 502.215], net: DATA3, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (66/69 rays); F drill +0.8/-0.9 off"}
 - {id: VL024, at: [278.662, 509.437], net: VBUS, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (46/56 rays); F drill -0.5/-1.8 off"}
-- {id: VL025, at: [498.943, 513.893], net: J3_12, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (60/63 rays); F drill +1.1/-1.2 off"}
+- {id: VL025, at: [498.943, 513.893], net: MISO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (60/63 rays); F drill +1.1/-1.2 off"}
 - {id: VL026, at: [199.956, 531.087], net: +2V8, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (58/61 rays); F drill +0.8/-0.5 off"}
 - {id: VL027, at: [239.064, 529.924], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F drill +0.9/-0.7 off"}
 - {id: VL028, at: [27.62, 534.53], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (58/64 rays); F.Cu hole not dark (smeared); ring free except the trace going down"}
@@ -87,39 +87,39 @@
 - {id: VL030, at: [595.203, 534.829], net: GND, drill: 6.3, dia: 16.5, note: "in pad J1.8 (land centre (595.05, 536.9); via -0.1/-1.0 from it); B.Cu ring centre (594.63, 536.28), ring d 17.5 (36/43 rays), minus the local B.Cu-F.Cu photo offset (-0.36, +0.40) (5 nearest free vias); B drill -0.0/-0.5 off; F.Cu: hole only a faint filled outline in the land; B.Cu ring in a thermal relief"}
 - {id: VL031, at: [296.491, 546.163], net: USB_DM_CONN, drill: 6.3, dia: 16.5, note: "B.Cu ring centre (295.80, 546.65), ring d 17.2 (64/66 rays), minus the local B.Cu-F.Cu photo offset (-0.28, +1.15) (5 nearest free vias); F.Cu ring merged with a trace (F fit unreliable). step 8c: moved (296.1, 545.5) -> (296.4, 545.8) (0.42 mil NE, square to TBM016's SW diagonal; the TBR001 / TFS005 stub ends follow, stubs stay horizontal); photo ring centre B.Cu (296.16, 545.71) d 17.14, F.Cu (296.53, 545.87) d 17.02 (circle): new centre 0.26 / 0.15 from them; TBM016 diagonal x+y 821.01/821.34/821.04/821.17/820.87, TBS016 diagonal 809.93/809.93/809.95/809.90 (cut 45) leave TBM016 no room (5.06 to TBS016); photo gap ring - TBM016 4.47 raw (cut 45 --dark through the centre) = 4.9 design; gap to TBM016 4.67 -> 5.10."}
 - {id: VL032, at: [323.893, 545.249], net: USB_DP_CONN, drill: 6.3, dia: 16.5, note: "B.Cu ring centre (323.66, 545.69), ring d 16.9 (66/68 rays), minus the local B.Cu-F.Cu photo offset (-0.19, +0.83) (5 nearest free vias); B drill +0.8/-0.8 off; F.Cu ring partly merged (F fit (324.0, 545.0), 45 rays)"}
-- {id: VL033, at: [262.0, 554.039], net: J3_20, drill: 6.3, dia: 16.5, note: "V3 RESHAPE (2026-11-26, DRC): x -0.317 after the move, clear of TFS002's VBUS vertical (F.Cu): 4.74 -> 5.06. F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.2/-1.0 off"}
-- {id: VL034, at: [388.855, 550.746], net: VIN_LDO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (71/72 rays); F drill +0.3/-0.6 off"}
+- {id: VL033, at: [262.0, 554.039], net: SCLK, drill: 6.3, dia: 16.5, note: "V3 RESHAPE (2026-11-26, DRC): x -0.317 after the move, clear of TFS002's VBUS vertical (F.Cu): 4.74 -> 5.06. F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.2/-1.0 off"}
+- {id: VL034, at: [388.855, 550.746], net: VIN_A, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (71/72 rays); F drill +0.3/-0.6 off"}
 - {id: VL035, at: [56.392, 568.581], net: VDD, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (58/62 rays); F drill +1.3/-1.0 off"}
 - {id: VL036, at: [81.888, 568.938], net: BUCK_MODE, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F.Cu hole ragged"}
-- {id: VL037, at: [491.262, 580.642], net: J3_6, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.2 (71/72 rays); F drill +0.1/-1.2 off"}
+- {id: VL037, at: [491.262, 580.642], net: FLAG+, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.2 (71/72 rays); F drill +0.1/-1.2 off"}
 - {id: VL038, at: [127.225, 589.037], net: BUCK_FB, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (61/68 rays); F drill +0.6/-0.5 off"}
 - {id: VL039, at: [545.203, 584.729], net: USB_DP_CONN, drill: 6.3, dia: 16.5, note: "in pad J1.9 (land centre (545.05, 586.9); via -0.1/-1.1 from it); B.Cu ring centre (544.61, 586.23), ring d 17.0 (63/67 rays), minus the local B.Cu-F.Cu photo offset (-0.36, +0.44) (5 nearest free vias); B drill +1.5/-0.7 off; F.Cu: no hole visible in the land (filled); hole present on In1..B.Cu -> through via"}
 - {id: VL040, at: [595.003, 585.029], net: USB_DM_CONN, drill: 6.3, dia: 16.5, note: "in pad J1.10 (land centre (595.05, 586.9); via -0.2/-0.8 from it); B.Cu ring centre (594.42, 586.57), ring d 17.2 (64/66 rays), minus the local B.Cu-F.Cu photo offset (-0.39, +0.42) (5 nearest free vias); B drill +1.7/+0.6 off; F.Cu drill hole visible in the land at (595.8, 586.3)"}
 - {id: VL041, at: [36.864, 596.038], net: BUCK_SW, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (60/65 rays); F drill +1.0/-1.3 off"}
 - {id: VL042, at: [460.783, 590.651], net: GND, drill: 6.3, dia: 16.5, note: "V3 RESHAPE (2026-11-26, DRC): 0.11 down-right after the move, clear of T3011's diagonal (In3, J3_10): 4.94 -> 5.05. F.Cu ring centre, ring d 15.9 (50/59 rays); F drill +0.3/-0.9 off"}
-- {id: VL043, at: [525.5, 602.191], net: J3_8, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays)"}
-- {id: VL044, at: [272.996, 613.665], net: J3_16, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (71/72 rays); F drill +1.5/-1.3 off"}
-- {id: VL045, at: [333.596, 613.865], net: J3_12, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (70/72 rays); F drill +1.0/-0.8 off"}
+- {id: VL043, at: [525.5, 602.191], net: FLAG-, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays)"}
+- {id: VL044, at: [272.996, 613.665], net: SCT_NSS, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (71/72 rays); F drill +1.5/-1.3 off"}
+- {id: VL045, at: [333.596, 613.865], net: MISO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (70/72 rays); F drill +1.0/-0.8 off"}
 - {id: VL046, at: [151.92, 627.368], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.6 (47/56 rays)"}
-- {id: VL047, at: [363.296, 626.765], net: J3_10, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.8/-1.0 off"}
+- {id: VL047, at: [363.296, 626.765], net: ARESET_N, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.8/-1.0 off"}
 - {id: VL048, at: [40.889, 638.794], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays)"}
 - {id: VL049, at: [127.391, 638.269], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.3 (72/72 rays); F drill +0.6/-0.9 off"}
-- {id: VL050, at: [272.996, 635.265], net: J3_14, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.9/-0.9 off"}
+- {id: VL050, at: [272.996, 635.265], net: FPA_EN, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.9/-0.9 off"}
 - {id: VL051, at: [508.005, 632.872], net: +2V8, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (69/72 rays)"}
 - {id: VL052, at: [571.8, 634.444], net: GND, drill: 6.3, dia: 16.5, note: "V3 RESHAPE (2026-11-26, DRC): 0.25 up-left (x+y -0.354) after the move, clear of T2007's diagonal (In2, J3_3): 4.82 -> 5.07. B.Cu ring centre (570.80, 636.21), ring d 16.8 (46/51 rays), minus the local B.Cu-F.Cu photo offset (-0.49, +0.53) (5 nearest free vias); B drill +1.3/-0.1 off; F.Cu ring in a thermal relief (F fit (571.4, 635.8), 44 rays, agrees)"}
-- {id: VL053, at: [224.341, 645.086], net: J3_19, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.6 (72/72 rays); F drill +0.6/-1.0 off"}
-- {id: VL054, at: [325.996, 641.965], net: J3_11, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F drill +0.9/-0.9 off"}
-- {id: VL055, at: [202.057, 646.473], net: J3_21, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F drill +0.7/-0.9 off"}
-- {id: VL056, at: [351.496, 646.165], net: J3_9, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.9/-0.7 off"}
-- {id: VL057, at: [289.596, 651.465], net: J3_15, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (71/72 rays); F drill +0.7/-1.0 off"}
-- {id: VL058, at: [127.289, 662.617], net: VIN_LDO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.2 (70/72 rays); F drill +0.2/-0.8 off"}
+- {id: VL053, at: [224.341, 645.086], net: FRAME, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.6 (72/72 rays); F drill +0.6/-1.0 off"}
+- {id: VL054, at: [325.996, 641.965], net: DATA2, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F drill +0.9/-0.9 off"}
+- {id: VL055, at: [202.057, 646.473], net: RW, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (72/72 rays); F drill +0.7/-0.9 off"}
+- {id: VL056, at: [351.496, 646.165], net: DATA3, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.9/-0.7 off"}
+- {id: VL057, at: [289.596, 651.465], net: DATA0, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.7 (71/72 rays); F drill +0.7/-1.0 off"}
+- {id: VL058, at: [127.289, 662.617], net: VIN_A, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.2 (70/72 rays); F drill +0.2/-0.8 off"}
 - {id: VL059, at: [269.041, 663.386], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (53/58 rays); F drill +0.8/-1.1 off"}
-- {id: VL060, at: [310.341, 662.686], net: J3_13, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.5/-1.2 off"}
-- {id: VL061, at: [202.37, 668.959], net: J3_23, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.7/-1.1 off"}
-- {id: VL062, at: [357.341, 668.686], net: J3_7, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (72/72 rays); F drill +1.1/-1.4 off"}
-- {id: VL063, at: [381.191, 667.936], net: J3_5, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays); F drill +0.4/-1.3 off. step 8c: moved (380.9, 667.6) -> (381.05, 667.45) (0.21 mil along T2006's In2 diagonal x+y 1048.5, which stays exactly 45 degrees; away from J3.3's top-left corner); photo ring centre F.Cu (380.94, 667.60) d 15.94, B.Cu (380.65, 667.41) d 16.94 (circle): 0.19 / 0.40 from them; TBR009's end (373.09, 667.6) stays inside the ring (7.96 from the centre); photo gap ring - J3.3 corner 6.36 raw (cut 73 --dark) = 6.8 design; gap to J3.3 4.98 -> 5.08."}
-- {id: VL064, at: [404.541, 667.186], net: J3_3, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays); F drill +0.8/-1.2 off"}
-- {id: VL065, at: [428.188, 668.159], net: J3_1, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (72/72 rays)"}
-- {id: VL066, at: [571.073, 669.28], net: VIN_LDO, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (71/72 rays); F drill +0.6/-1.1 off; B.Cu ring (569.8, 670.8) gives y 0.8 smaller after the photo offset"}
+- {id: VL060, at: [310.341, 662.686], net: DATA1, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.5/-1.2 off"}
+- {id: VL061, at: [202.37, 668.959], net: PCLK, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.8 (72/72 rays); F drill +0.7/-1.1 off"}
+- {id: VL062, at: [357.341, 668.686], net: DATA4, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.1 (72/72 rays); F drill +1.1/-1.4 off"}
+- {id: VL063, at: [381.191, 667.936], net: DATA5, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays); F drill +0.4/-1.3 off. step 8c: moved (380.9, 667.6) -> (381.05, 667.45) (0.21 mil along T2006's In2 diagonal x+y 1048.5, which stays exactly 45 degrees; away from J3.3's top-left corner); photo ring centre F.Cu (380.94, 667.60) d 15.94, B.Cu (380.65, 667.41) d 16.94 (circle): 0.19 / 0.40 from them; TBR009's end (373.09, 667.6) stays inside the ring (7.96 from the centre); photo gap ring - J3.3 corner 6.36 raw (cut 73 --dark) = 6.8 design; gap to J3.3 4.98 -> 5.08."}
+- {id: VL064, at: [404.541, 667.186], net: DATA6, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (72/72 rays); F drill +0.8/-1.2 off"}
+- {id: VL065, at: [428.188, 668.159], net: DATA7, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 16.0 (72/72 rays)"}
+- {id: VL066, at: [571.073, 669.28], net: VIN_A, drill: 6.3, dia: 16.5, note: "F.Cu ring centre, ring d 15.9 (71/72 rays); F drill +0.6/-1.1 off; B.Cu ring (569.8, 670.8) gives y 0.8 smaller after the photo offset"}
 - {id: VL067, at: [506.1, 672.324], net: GND, drill: 6.3, dia: 16.5, note: "B.Cu ring centre (504.95, 673.55), ring d 16.8 (55/58 rays), minus the local B.Cu-F.Cu photo offset (-0.55, +0.73) (5 nearest free vias); B drill +0.3/-1.1 off; F.Cu ring in a thermal relief (F fit unreliable)"}
 - {id: VL068, at: [171.473, 682.034], net: VIN, drill: 6.3, dia: 16.5, note: "B.Cu ring centre (170.93, 683.49), ring d 16.4 (51/57 rays), minus the local B.Cu-F.Cu photo offset (-0.96, +2.48) (5 nearest free vias); B drill +0.8/-0.8 off; F.Cu ring merged with pour/trace (F fit (171.8, 680.4), 48 rays, 0.7 off in y) -- doubtful +-0.7; step-4a review: y from 681.0: reviewer y 680.5; orchestrator B.Cu ring (172.19, 680.57) with registration; x difference 0.3 = noise"}
