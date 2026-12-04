@@ -8,7 +8,7 @@
 # its right above the title block (bottom 6200 < 6500).
 frames:
   - {at: [700, 1200], size: [9500, 1900], title: "Sheets"}
-  - {at: [700, 3400], size: [5950, 2800], title: "Board"}
+  - {at: [700, 3400], size: [5950, 3000], title: "Board"}
   - {at: [6950, 3400], size: [3250, 2800], title: "Mechanical"}
 symbols:
   - {ref: H1, at: [7400, 4000]}
@@ -28,7 +28,7 @@ texts:
   - {at: [3300, 2900], text: "LDO U2: VIN_A -> +2V8_CAM"}
   - {at: [5600, 2900], text: "Die U3, rail array R2, series array R3"}
   # Board
-  - {at: [1000, 3800], text: "Sensor board: bare 18-land image-sensor die U3 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
+  - {at: [1000, 3800], text: "Sensor board: bare 18-land sensor die U3 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
   - {at: [1000, 4000], text: "Plugs into board A's J3 by P3 (DF40C plug); S206_full + A = a split variant of board B."}
   - {at: [1000, 4200], text: "J1 (12-way FPC, not fitted): an alternative cable connection on P3's nets."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
@@ -39,6 +39,7 @@ texts:
   - {at: [1000, 5600], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
   - {at: [1000, 5800], text: "P3's odd row is not used here: label stubs with the connector table's names (P3_7 included)."}
   - {at: [1000, 6000], text: "Parts: Reference, Value and order code (MPN). No code: H1-H3, TH1, TH2, die U3."}
+  - {at: [1000, 6200], text: "Order code printed once: R3's under R3A (Sensor)."}
   # Mechanical
   - {at: [7200, 5000], text: "H1-H3: plated, pads in the GND pour."}
   - {at: [7200, 5200], text: "Outline 18.5 x 16.4 mm, 1.0 mm thick."}

@@ -18,17 +18,17 @@ symbols:
 texts:
   # under the sheet symbols
   - {at: [1000, 2900], text: "P3 (to D's J3), TH1 / TH2, ERC flags"}
-  - {at: [3300, 2900], text: "Die U3, R2, filter arrays U1, U2, L3, R1"}
+  - {at: [3300, 2900], text: "Die U3, rail array R2, filter arrays U1, U2, L3, R1"}
   # Board
-  - {at: [1000, 3800], text: "Sensor board for board D: bare 23-land image-sensor die U3 (wire-bonded, part unknown), shutter TH1 / TH2;"}
-  - {at: [1000, 4000], text: "camera bus from P3 through the filter arrays U1, U2, L3. No LDO: the die's supply comes from D."}
+  - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U3 (wire-bonded, part unknown), shutter TH1 / TH2."}
+  - {at: [1000, 4000], text: "Camera bus through the filter arrays U1, U2, L3. No LDO: the die's supply comes from D."}
   - {at: [1000, 4200], text: "Plugs into board D's J3 by P3 (DF40C plug); S304_full_27 + D = a split variant of board C."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
-  - {at: [1000, 4700], text: "+2V8: D's U1 LDO -> J3.4 -> P3.22: R2 (10R array)"}
-  - {at: [1000, 4900], text: "CAM_VCC2 / 19 / 21: +2V8 -> R2 -> die U3 lands 2 / 19 / 21"}
+  - {at: [1000, 4700], text: "+2V8: D's U1 LDO -> J3.4 -> P3.22: R2"}
+  - {at: [1000, 4900], text: "CAM_VCC2 / 19 / 21: +2V8 -> R2 (10R array) -> die U3 lands 2 / 19 / 21"}
   - {at: [1000, 5200], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
   - {at: [1000, 5400], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
-  - {at: [1000, 5600], text: "P3.4 / 6 / 10 / 12 / 14 (SPI, FPA_EN) are not used here: label stubs with the table's names."}
+  - {at: [1000, 5600], text: "P3.4 / 6 / 10 / 12 / 14 (SPI, FPA_EN) unused here: label stubs with the connector table's names."}
   - {at: [1000, 5800], text: "Parts: Reference, Value and order code (MPN). No code: H3-H5, TH1, TH2, die U3."}
   - {at: [1000, 6000], text: "U1, U2: 4-line filter arrays as L3 (the refs as printed on the board)."}
   # Mechanical

@@ -84,3 +84,31 @@ sheets. One PWR_FLAG per net: VIN_A and GND only here (four boards); the Connect
 
 `work/schematic/yp/<B>_yp-1.png` (Overview) and `<B>_yp-3.png` (Power) for S206_full, S206_half, S304_full,
 S304_half; `work/schematic/yp/S304_full_27_yp-1.png` (Overview); PDFs `work/schematic/yp/<B>_yp.pdf`.
+
+## Fix round (reviews rv8, rv9, rv10; 2026-12-04)
+
+Only the five Overviews (`root.yaml`) changed; the Power sheets and `sensor_ldo` are unchanged.
+
+| Item | Fix |
+|---|---|
+| rv10-1 / rv9-4 / rv8-3 | Board frame line 1 on all five now <= 100 characters ("image-sensor die" -> "sensor die"; S304_full_27 drops "for board D"), and each note is one line ending in "."; S206_half / S304_half: the run-on part is now "Also on board: the die's own clock oscillator X1; SPI flash U3 with OR gate U4."; the 304 boards' second line starts "Camera bus through the filter arrays ..." |
+| rv10-2 | S304_full_27: "+2V8: D's U1 LDO -> J3.4 -> P3.22: R2" and "CAM_VCC2 / 19 / 21: +2V8 -> R2 (10R array) -> die U3 lands 2 / 19 / 21" |
+| rv10-6 (a-d), rv8-3 (Sheets) | one wording per fact: "the die's own clock oscillator X1", "Camera bus through the filter arrays ...", "label stubs with the connector table's names", "rail array R2" on every Sensor contents line |
+| rv9-5 | S304_full: "P3.4 / 6 / 10 / 14 (the SPI positions) are tied to GND on this board (as built)." (P3.7 is the table's GND pin) |
+| rv8-4 | S206_full / S206_half: "Order code printed once: R3's under R3A (Sensor)." after the Parts line |
+
+Board frames grown where lines were added: S206_full 2800 -> 3000, S206_half 3200 -> 3400 (bottom 6800), S304_half
+3000 -> 3200 (bottom 6600); all stay left of the title block. The longest note on every Overview is now 99 characters.
+
+Whole-board checks from the real decisions (`tools/sch.py <B> --work yp_<B>_fix`, `tools/schcheck.py`):
+
+| Board | Tool | Lint | ERC | Netlist | Parity |
+|---|---|---|---|---|---|
+| S206_full | 0 / 0 | 0 | 13, all accepted, 0 left | 32 / 32 same pads, 0 split / joined | only name conflicts (13a sync) |
+| S206_half | 0 / 0 | 0 | 14 accepted, 0 left | 35 / 35 | only names |
+| S304_full | 0 / 0 | 0 | 1 accepted, 0 left | 36 / 36 | only names |
+| S304_half | 0 / 0 | 0 | 2 accepted, 0 left | 42 / 42 | only names |
+| S304_full_27 | 0 / 0 | 0 | 5 accepted, 0 left | 38 / 38 | only names |
+
+(The plain MountingHole parts show as "part_missing (no pin at all)", as before: placed, no pin.) Pictures:
+`work/schematic/yp/<B>_fix-1.png`.

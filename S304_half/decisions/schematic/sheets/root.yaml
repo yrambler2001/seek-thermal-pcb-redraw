@@ -8,7 +8,7 @@
 # the left (right edge 6650, left of the title block); Mechanical to its right above the title block (bottom 6200).
 frames:
   - {at: [700, 1200], size: [9500, 1900], title: "Sheets"}
-  - {at: [700, 3400], size: [5950, 3000], title: "Board"}
+  - {at: [700, 3400], size: [5950, 3200], title: "Board"}
   - {at: [6950, 3400], size: [3250, 2800], title: "Mechanical"}
 symbols:
   - {ref: H1, at: [7400, 4000]}
@@ -21,21 +21,22 @@ texts:
   # under the sheet symbols
   - {at: [1000, 2900], text: "P3 (to A's J3), TH1 / TH2"}
   - {at: [3300, 2900], text: "LDO U2: VIN_A -> +2V8_CAM"}
-  - {at: [5600, 2900], text: "Die U5, R2, filter arrays L1-L3, clock X1"}
+  - {at: [5600, 2900], text: "Die U5, rail array R2, filter arrays L1-L3, clock X1"}
   - {at: [7900, 2900], text: "SPI flash U3, OR gate U4 (flash select)"}
   # Board
-  - {at: [1000, 3800], text: "Sensor board: bare 23-land image-sensor die U5 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2;"}
-  - {at: [1000, 4000], text: "camera bus through the filter arrays L1-L3; the die's own clock X1; SPI flash U3 with OR gate U4."}
-  - {at: [1000, 4200], text: "Plugs into board A's J3 by P3 (DF40C plug); S304_half + A = a split variant of board C."}
-  - {at: [1000, 4500], text: "Power tree, one line per rail:"}
-  - {at: [1000, 4700], text: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN"}
-  - {at: [1000, 4900], text: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"}
-  - {at: [1000, 5100], text: "CAM_VCC2 / 19 / 21: +2V8_CAM -> R2 (10R array) -> die U5 lands 2 / 19 / 21; CAM_VCC2 also X1"}
-  - {at: [1000, 5300], text: "FLASH_VCC: +2V8_CAM -> R2 line 1-8 -> flash U3, OR gate U4, pull-up R6"}
-  - {at: [1000, 5600], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
-  - {at: [1000, 5800], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
-  - {at: [1000, 6000], text: "Parts: Reference, Value and order code (MPN). No code: H1, H2, TH1, TH2, TP1, die U5, R1 (DNP), X1."}
-  - {at: [1000, 6200], text: "X1: frequency unknown (Value ?MHz), to be supplied."}
+  - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U5 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
+  - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3."}
+  - {at: [1000, 4200], text: "Also on board: the die's own clock oscillator X1; SPI flash U3 with OR gate U4."}
+  - {at: [1000, 4400], text: "Plugs into board A's J3 by P3 (DF40C plug); S304_half + A = a split variant of board C."}
+  - {at: [1000, 4700], text: "Power tree, one line per rail:"}
+  - {at: [1000, 4900], text: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN"}
+  - {at: [1000, 5100], text: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"}
+  - {at: [1000, 5300], text: "CAM_VCC2 / 19 / 21: +2V8_CAM -> R2 (10R array) -> die U5 lands 2 / 19 / 21; CAM_VCC2 also X1"}
+  - {at: [1000, 5500], text: "FLASH_VCC: +2V8_CAM -> R2 line 1-8 -> flash U3, OR gate U4, pull-up R6"}
+  - {at: [1000, 5800], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
+  - {at: [1000, 6000], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
+  - {at: [1000, 6200], text: "Parts: Reference, Value and order code (MPN). No code: H1, H2, TH1, TH2, TP1, die U5, R1 (DNP), X1."}
+  - {at: [1000, 6400], text: "X1: frequency unknown (Value ?MHz), to be supplied."}
   # Mechanical
   - {at: [7200, 5000], text: "H1: plated, pad on GND."}
   - {at: [7200, 5200], text: "H2: not plated, no net."}
