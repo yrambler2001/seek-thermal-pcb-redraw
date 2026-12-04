@@ -33,7 +33,7 @@ texts:
   - {at: [1000, 6000], text: "USB0_VDDA3V3 / USB0_VSSA: +2V8 -> L6 -> U2 USB0 supply; U2 USB0 ground -> L7 -> GND"}
   - {at: [1000, 6200], text: "Cable ground: J2.5 -> L4 -> GND"}
   - {at: [1000, 6500], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
-  - {at: [1000, 6700], text: "J3: every pin a global label or power symbol with the family name (pairs join J3 and P3 by name)."}
+  - {at: [1000, 6700], text: "J3: every used pin a global label or power symbol with the family name (pairs join J3 / P3 by name)."}
   - {at: [1000, 6900], text: "Parts: Reference, Value and order code (MPN). No code: H1, TP7, J1 pads."}
   - {at: [1000, 7100], text: "Order code printed once: U2's under U2A (Power); J2, L3: the Value is the code."}
   - {at: [1000, 7300], text: "U2 units: A Power; B System, C SPIFI, G GPIO (MCU); D USB (USB); E Sensor, F Shutter (Camera)."}

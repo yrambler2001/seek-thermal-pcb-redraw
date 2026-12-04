@@ -19,14 +19,14 @@ texts:
   - {at: [1000, 4600], text: "Power tree, one line per rail:"}
   - {at: [1000, 4800], text: "VBUS: USB-C P1 A4 / A9 / B4 / B9 (and J1.7) -> FB1; U3 (ESD); U7 VCC + SEL; U2 USB0_VBUS (sense)"}
   - {at: [1000, 5000], text: "VIN: VBUS -> FB1 -> U4 buck (VIN + EN), FB3"}
-  - {at: [1000, 5200], text: "VDD 2.28 V: U4 -> L8: U2 VDDREG / VDDIO, pull-ups R3, P2_7 / P2_8 straps, unused P6_4 / P6_9"}
+  - {at: [1000, 5200], text: "VDD 2.28 V: U4 -> L8: U2 VDDREG / VDDIO, pull-ups R3, P2_7 / P2_8 straps, P6_4 / P6_9 tied"}
   - {at: [1000, 5400], text: "VIN_A: VIN -> FB3: U1 LDO (IN + EN)"}
   - {at: [1000, 5600], text: "+2V8: U1 LDO: flash U5, USB PHY (FB4), MFi U6 + pull-ups R6 / R7; J3.4 -> sensor board"}
   - {at: [1000, 5800], text: "VDDA / VSSA: VDD -> R25 10R -> U2 VDDA; U2 VSSA -> R26 0R -> GND"}
   - {at: [1000, 6000], text: "USB0_VDDA3V3 / USB0_VSSA: +2V8 -> FB4 -> U2 USB0 supply; U2 USB0 ground -> FB5 -> GND"}
   - {at: [1000, 6200], text: "Cable ground: P1 GND contacts (A1 / A12 / B1 / B12) and R5 (CC) -> FB2 -> GND"}
   - {at: [1000, 6500], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
-  - {at: [1000, 6700], text: "J3: every pin a global label or power symbol with the family name (pairs join J3 and P3 by name)."}
+  - {at: [1000, 6700], text: "J3: every used pin a global label or power symbol with the family name (pairs join J3 / P3 by name)."}
   - {at: [1000, 6900], text: "Parts: Reference, Value and order code (MPN). No code: J1 pads."}
   - {at: [1000, 7100], text: "Order code printed once: U2's under U2A (Power); P1, U3, U6: the Value is the code."}
   - {at: [1000, 7300], text: "U2 units: A Power; B System, C SPIFI, G GPIO (MCU); D USB (USB); E Sensor, F Shutter (Camera)."}

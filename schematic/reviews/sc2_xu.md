@@ -85,3 +85,29 @@ labels clear of wires and frames. Overviews: all texts inside their frames, noth
 `work/schematic/xu/A_xu-1.png`, `A_xu-4.png`, `B_xu-1.png`, `B_xu-4.png`, `D_xu-1.png` (decisions builds, 150 dpi);
 crops `b_usb_top.png`, `b_usb_auth.png`, `bf_conn.png` (with intersheet references), `b_mech.png`, `d_board.png`,
 `d_mech.png`; PDFs `work/schematic/xu/A_xu.pdf`, `B_xu.pdf`, `D_xu.pdf`.
+
+## Fix round (rv6)
+
+Finding rv6-5 (`schematic/reviews/review_rv6.md`): D's Overview said "J3: every pin a global label ...", but J3.14 has
+no net on D (no-connect flag, no FPA_EN). Private copies refreshed from `<B>/decisions/schematic/` (all five sheets);
+only `root.yaml` edited.
+
+| Board | Line (Board frame) | Change |
+|---|---|---|
+| D | J3 legend (y 6700) | "J3: every used pin a global label or power symbol with the family name (pairs join J3 / P3 by name)." (100) |
+| D | VDD power tree (y 5200) | "... P2_7 / P2_8 straps, unused P6_4 / P6_9" -> "... P2_7 / P2_8 straps, P6_4 / P6_9 tied": the same kind of claim as rv6-6 ("unused" is not shown anywhere; the port-6 ties differ per board) |
+| A | J3 legend | the same wording as D (true on A too: all 24 J3 pins have nets), so the line reads the same on both pair boards |
+| B | - | checked, no such claim: no J3 connector (J3-J9 are GND lands), no "unused" wording; the "No code" list holds J6 within "J3-J9 lands" |
+
+Checks on the WHOLE boards (`tools/sch.py <B> --work xu_<B> --sch-dir work/schematic/xu/<B>_sch`, then again from
+the current `<B>/decisions/schematic/` as `--work xu_<B>_dec` after copying back):
+
+| Board | Tool | ERC | Netlist | Lint |
+|---|---|---|---|---|
+| A | 0 / 0 | 8, all accepted, 0 left | 67 / 67 same pads, 0 split, 0 joined | 0 |
+| B | 0 / 0 | 5, all accepted, 0 left | 53 / 53 same pads, 0 split, 0 joined (the 19 "pads without a pin" = the pinless H1-H13 / FID1-FID6, as on C) | 0 |
+| D | 0 / 0 | 10, all accepted, 0 left | 70 / 70 same pads, 0 split, 0 joined | 0 |
+
+Page 1 of A and D looked at at 100 % (`work/schematic/xu/A_rv6-1.png`, `D_rv6-1.png`; crops `A_rv6_board.png`,
+`D_rv6_board.png`): both lines inside the Board frame, nothing touched. Copied back: `A/decisions/schematic/sheets/
+root.yaml`, `D/decisions/schematic/sheets/root.yaml` (B unchanged).
