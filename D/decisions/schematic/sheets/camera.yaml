@@ -110,6 +110,6 @@ labels:
   - {net: MOSI, at: [7300, 3700], dir: right, kind: global, shape: output}
 texts:
   - {at: [1000, 5000], text: "Off board: the sensor board (image sensor, no LDO: it runs from +2V8 on J3.4) plugs into J3"}
-  - {at: [1000, 5200], text: "As built: MOSI / MISO sit on the boot pins P1_2 / P1_1; the sensor board can set them at reset"}
+  - {at: [1000, 5200], text: "As built: MOSI / MISO on the boot pins P1_2 / P1_1; no boot effect while P2_9 / P2_8 are HIGH (MCU)"}
   # shutter frame (template note_coil omitted: the coil terminals are on the sensor board)
   - {at: [1000, 7800], text: "Off board: shutter coil on the sensor board, via J3.6 (FLAG+) / J3.8 (FLAG-)"}

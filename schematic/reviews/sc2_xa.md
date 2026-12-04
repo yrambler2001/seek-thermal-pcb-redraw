@@ -80,3 +80,24 @@ None.
 `work/schematic/xa/A_all-5.png`, `work/schematic/xa/D_all-5.png` (integrated snapshots: U2E without the code, as it
 will be); J3 crops `work/schematic/xa/A_j3.png`, `work/schematic/xa/D_j3.png`. Private decision copies:
 `work/schematic/xa/A_sch/`, `work/schematic/xa/D_sch/`.
+
+## Fix round (rv5)
+
+rv5-1 (`schematic/reviews/review_rv5.md`): the camera note said the sensor board "can set" the boot pins, while the
+MCU page says the boot source is the OTP. Checked against the datasheet's Table 5 (boot mode when the OTP BOOT_SRC
+bits are zero): no row has P2_9 = P2_8 = HIGH, so with A / D's straps (P2_8 on VDD, P2_9 pulled up inside;
+`symbols_sy1.md` sections 4-5) P1_2 / P1_1 select no listed mode, which is what the MCU page's straps notes say. New
+text on A and D (`camera.yaml`, the camera frame's second note, the reviewer's wording, 99 characters):
+"As built: MOSI / MISO on the boot pins P1_2 / P1_1; no boot effect while P2_9 / P2_8 are HIGH (MCU)".
+
+Private copies refreshed from `<B>/decisions/schematic/` (all five sheets + `erc_accepted.yaml`), only `camera.yaml`
+edited, whole board built and checked before and after:
+
+| Board | Tool | ERC | Netlist | Lint | Parity |
+|---|---|---|---|---|---|
+| A (`--work xa_A5`) | 0 / 0 | 8 items, 8 accepted, **0 left** | 67 / 67 same pads, 0 split, 0 joined (unchanged) | **0** | 77 name items only (unchanged; 13a) |
+| D (`--work xa_D5`) | 0 / 0 | 10 items, 10 accepted, **0 left** | 70 / 70 same pads, 0 split, 0 joined (unchanged) | **0** | 84 name items only (unchanged) |
+
+Pictures: `work/schematic/xa/A_rv5-5.png`, `work/schematic/xa/D_rv5-5.png` (page 5), crop
+`work/schematic/xa/A_rv5_note.png`. Copied back to `A/decisions/schematic/sheets/camera.yaml` and
+`D/decisions/schematic/sheets/camera.yaml`.
