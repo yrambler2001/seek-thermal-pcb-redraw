@@ -230,7 +230,7 @@ the agents' questions: C1 on VIN keeps the user's list rating (6.3 V, as built);
 choice; Digi-Key no longer stocks it: noted); 1 nF stays 25 V (the lists' rating); resistor descriptions carry the
 code's rating (1/10 W, jumper 1 A: higher than the lists' 1/16 W, same body); BK20104M121-T is "phaseout" at Taiyo
 Yuden (the user's own part on A / C / D, kept: noted). Without a code: the half boards' X1 (frequency unknown: needs a
-measurement of CAM_MCLK; a question for the user at SC3), S206_full J1 (FPC lands match no maker's land pattern), the
+measurement of CAM_MCLK; a question for the user at SC3), S206_full J1 now coded by oc4 (`order_codes_oc4.md`: Amphenol FCI `59453-121110EDHLF`, the 12-way of A / B / C's J2 family, long tail; tabs within 0.08 mm; not fitted, an alternative to P3; the user's "fpc connector??"), the
 DNP parts of unknown value, and the non-parts (TP, H, FID, TH, pad fields, dies).
 
 **Resume here (2026-12-04)**: phase 1b running (tx2; PCB rebuilds of the eight other boards). Next: merge the catalogues (all nine boards' parts),

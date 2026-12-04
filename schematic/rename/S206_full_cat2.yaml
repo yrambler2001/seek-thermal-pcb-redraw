@@ -1,0 +1,3 @@
+# S206_full: J1's order code from agent oc4 (schematic/rename/catalogue_oc4.yaml, schematic/reviews/order_codes_oc4.md;
+# the user's "fpc connector??"), merged by the orchestrator 2026-12-04. J1 stays not fitted (an alternative to P3).
+- {ref: J1, mpn: "59453-121110EDHLF", manufacturer: "Amphenol FCI", datasheet: "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/59453.pdf", description: "FPC connector 12 contacts 0.5 mm + 2 fixing tabs, bottom contact, 0.9 mm high, back flip, long solder tail; not fitted (alternative to P3)"}
