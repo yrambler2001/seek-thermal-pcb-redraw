@@ -16,11 +16,15 @@
 #   A: turn [T_R4] (R4.1 = CLK0 on A); omit [T_R5, T_L5, nc_ssp, nc_e8]; own L5 rot 270 at [2800, 400] (A's L5 has
 #      the MCU on pins 1-4) with field_at Reference [2800, 675, center], Value [2800, 775, center] (texts below it,
 #      order code on the third line); own PCLK wire U2.J8 -> [1800, -400] -> [1800, -800] -> [3200, -800] (no R5 on
-#      A); own SSP lines (A10 + J2 -> SCT_NSS, A8 + J1 -> SCLK, K1 -> MOSI, K2 -> R2 -> MISO, E8 -> FPA_EN) with
-#      their J3 labels in a column at x 1900, left of L5's texts (the camera bus labels / J3 at x 3200).
-#   D: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 400] (D's L5: MCU on 5-8 in the other order), texts as A;
-#      own PCLK wire as A; own SSP lines as A (R2 rot 270: R2.2 = P1_1), labels at x 1900; E8 stays a no-connect
-#      (keep nc_e8).
+#      A); own SSP lines: A10 joins J2 at x 700, A8 joins J1 at x 900, R2 rot 90 at [1400, 1200] on K2 (fields
+#      below), then the group steps down together under L5's texts (bottom line first: MISO at x 1800 row 26 -> 30,
+#      MOSI x 1900 25 -> 29, SCLK x 2000 24 -> 28, SCT_NSS x 2100 22 -> 27); FPA_EN: E8 down at x 800 to row 31.
+#      Every line ends in a global label at the far column x 3200 (one column, rows 0-6, 12-19, 27-31); J3 (board
+#      own) carries the same names at its pins (a label pair: the data bus reaches J3 in the reverse order).
+#   D: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 300] (D's L5: MCU on 5-8 in the other order; same pin
+#      points), texts as A; own PCLK wire and SSP lines as A (R2 rot 270: R2.2 = P1_1); E8 stays a no-connect (keep
+#      nc_e8), no FPA_EN line.
+#   The A / D own items are written out in A/decisions/schematic/sheets/camera.yaml and D/.../camera.yaml (xa, phase 2).
 description: "Camera bus, MCU side: U2 unit E (Sensor) with the ball groups joined at the unit (ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10), R4 on MCLK (CLK0), R5 on PCLK (C only), the bead arrays L2 / L5 on DATA0-7; ends at the far column x = 3200. Boards: C (pilot, identity), A, D (phase 2: far side to J3)"
 uses:
   T_U2: "family:LPC4330FET100"

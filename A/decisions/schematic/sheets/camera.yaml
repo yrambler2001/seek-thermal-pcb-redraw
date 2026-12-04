@@ -1,0 +1,119 @@
+# Board A, sheet "Camera" (page 5, A3; drafter xa, 2026-12-04, phase 2).
+# Blocks (style 9): Camera bus = template cam_mcu (U2 unit E, R4, L2) + A's own L5 (turned the other way on the PCB),
+# PCLK wire (no R5 on A), the SSP / enable lines (R2 on MISO) and the board-to-board receptacle J3 to the sensor
+# board, all in one frame; Shutter = template shutter (U2 unit F, R8, R9, C3; no TH1 / TH2 on A: the coil sits on the
+# sensor board), its own frame below.
+# Every line of U2 unit E ends in a GLOBAL label in one column (x 4700); every signal pin of J3 carries the same name
+# by a global label in one column per side (x 6400 left, x 7300 right): the data bus arrives at J3 in the reverse
+# order (DATA7 on pin 1), so wires would cross every line (style 5.1: a label pair). J3's supply pins take power
+# symbols (4.4): J3.2 GND on a hook up (J3.4 VIN_A points up just below it), J3.17 GND past the left label column,
+# J3.24 GND on its stub. The pair projects (phase 3) join J3 with the sensor board's P3 by these global names.
+# cam_mcu origin at [1500, 3100]: far column x 4700, row n of U2E at y 1700 + 100 n.
+frames:
+  - {at: [800, 1000], size: [7500, 4400], title: "Camera bus: U2 unit E -> sensor board connector (J3)"}
+templates:
+  - {template: cam_mcu, at: [1500, 3100], refs: {T_U2: U2, T_L2: L2, T_R4: R4},
+     omit: [T_R5, T_L5, nc_ssp, nc_e8], turn: [T_R4]}
+  - {template: shutter, at: [1400, 6800], refs: {T_U2: U2, T_R8: R8, T_R9: R9, T_C11: C3},
+     omit: [T_TH1, T_TH2, note_coil], turn: [T_R9, T_C11]}
+symbols:
+  # cam_mcu delta: A's L5 has the MCU on pins 1-4 (turned the other way on the PCB): own symbol, pins on the
+  # template's points; texts below it (order code on the third line)
+  - {ref: L5, at: [4300, 3500], rot: 270, field_at: {Reference: [4300, 3775, center], Value: [4300, 3875, center]}}
+  # MISO series resistor (pin 1 on U2's side), texts below it
+  - {ref: R2, at: [2900, 4300], rot: 90, fields: below}
+  # board-to-board receptacle to the sensor board: odd pins (left) face the arrays, pin 1 at the top (6.6)
+  - {ref: J3, at: [6800, 3200], field_at: {Reference: [6850, 2100, center], Value: [6850, 2200, center]}}
+wires:
+  # PCLK: P1_14 straight to the far column (no series resistor on A)
+  - [U2.J8, [3300, 2700], [3300, 2300], [4700, 2300]]
+  # SSP lines: SCT_NSS = A10 + J2, SCLK = A8 + J1, MOSI = K1, MISO = K2 -> R2; the group steps down together
+  # (bottom line first) under L5's texts to rows 27-30 of the far column
+  - [U2.A10, [2200, 3800], [2200, 3900]]
+  - [U2.J2, [3600, 3900], [3600, 4400], [4700, 4400]]
+  - [U2.A8, [2400, 4000], [2400, 4100]]
+  - [U2.J1, [3500, 4100], [3500, 4500], [4700, 4500]]
+  - [U2.K1, [3400, 4200], [3400, 4600], [4700, 4600]]
+  - [U2.K2, R2.1]
+  - [R2.2, [3300, 4300], [3300, 4700], [4700, 4700]]
+  # FPA_EN: P2_10 (E8), under R2's texts (row 31)
+  - [U2.E8, [2300, 4500], [2300, 4800], [4700, 4800]]
+  # J3 supply pins
+  - [J3.2, [7200, 2700], [7200, 2500], [7900, 2500]]
+  - [J3.4, [7500, 2800]]
+  - [J3.17, [5600, 3500]]
+  - [J3.24, [7300, 3800]]
+  # J3 signal stubs, left (odd) side
+  - [J3.1, [6400, 2700]]
+  - [J3.3, [6400, 2800]]
+  - [J3.5, [6400, 2900]]
+  - [J3.7, [6400, 3000]]
+  - [J3.9, [6400, 3100]]
+  - [J3.11, [6400, 3200]]
+  - [J3.13, [6400, 3300]]
+  - [J3.15, [6400, 3400]]
+  - [J3.19, [6400, 3600]]
+  - [J3.21, [6400, 3700]]
+  - [J3.23, [6400, 3800]]
+  # J3 signal stubs, right (even) side
+  - [J3.6, [7300, 2900]]
+  - [J3.8, [7300, 3000]]
+  - [J3.10, [7300, 3100]]
+  - [J3.12, [7300, 3200]]
+  - [J3.14, [7300, 3300]]
+  - [J3.16, [7300, 3400]]
+  - [J3.18, [7300, 3500]]
+  - [J3.20, [7300, 3600]]
+  - [J3.22, [7300, 3700]]
+power:
+  - {net: GND, at: [7900, 2500], dir: down}
+  - {net: VIN_A, at: [7500, 2800], dir: up}
+  - {net: GND, at: [5600, 3500], dir: down}
+  - {net: GND, at: [7300, 3800], dir: down}
+labels:
+  # U2 unit E side: one column at the far column (x 4700)
+  - {net: MCLK, at: [4700, 1700], dir: right, kind: global, shape: output}
+  - {net: ARESET_N, at: [4700, 1900], dir: right, kind: global, shape: output}
+  - {net: FRAME, at: [4700, 2100], dir: right, kind: global, shape: input}
+  - {net: RW, at: [4700, 2200], dir: right, kind: global, shape: input}
+  - {net: PCLK, at: [4700, 2300], dir: right, kind: global, shape: input}
+  - {net: DATA0, at: [4700, 2900], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA1, at: [4700, 3000], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA2, at: [4700, 3100], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA3, at: [4700, 3200], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA4, at: [4700, 3300], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA5, at: [4700, 3400], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA6, at: [4700, 3500], dir: right, kind: global, shape: bidirectional}
+  - {net: DATA7, at: [4700, 3600], dir: right, kind: global, shape: bidirectional}
+  - {net: SCT_NSS, at: [4700, 4400], dir: right, kind: global, shape: output}
+  - {net: SCLK, at: [4700, 4500], dir: right, kind: global, shape: output}
+  - {net: MOSI, at: [4700, 4600], dir: right, kind: global, shape: output}
+  - {net: MISO, at: [4700, 4700], dir: right, kind: global, shape: input}
+  - {net: FPA_EN, at: [4700, 4800], dir: right, kind: global, shape: output}
+  # J3 left (odd) pins
+  - {net: DATA7, at: [6400, 2700], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA6, at: [6400, 2800], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA5, at: [6400, 2900], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA4, at: [6400, 3000], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA3, at: [6400, 3100], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA2, at: [6400, 3200], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA1, at: [6400, 3300], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA0, at: [6400, 3400], dir: left, kind: global, shape: bidirectional}
+  - {net: FRAME, at: [6400, 3600], dir: left, kind: global, shape: input}
+  - {net: RW, at: [6400, 3700], dir: left, kind: global, shape: input}
+  - {net: PCLK, at: [6400, 3800], dir: left, kind: global, shape: input}
+  # J3 right (even) pins
+  - {net: FLAG+, at: [7300, 2900], dir: right, kind: global, shape: output}
+  - {net: FLAG-, at: [7300, 3000], dir: right, kind: global, shape: output}
+  - {net: ARESET_N, at: [7300, 3100], dir: right, kind: global, shape: output}
+  - {net: MISO, at: [7300, 3200], dir: right, kind: global, shape: input}
+  - {net: FPA_EN, at: [7300, 3300], dir: right, kind: global, shape: output}
+  - {net: SCT_NSS, at: [7300, 3400], dir: right, kind: global, shape: output}
+  - {net: MCLK, at: [7300, 3500], dir: right, kind: global, shape: output}
+  - {net: SCLK, at: [7300, 3600], dir: right, kind: global, shape: output}
+  - {net: MOSI, at: [7300, 3700], dir: right, kind: global, shape: output}
+texts:
+  - {at: [1000, 5000], text: "Off board: the sensor board (image sensor, its LDO fed by VIN_A, enabled by FPA_EN) plugs into J3"}
+  - {at: [1000, 5200], text: "As built: MOSI / MISO sit on the boot pins P1_2 / P1_1; the sensor board can set them at reset"}
+  # shutter frame (template note_coil omitted: the coil terminals are on the sensor board)
+  - {at: [1000, 7800], text: "Off board: shutter coil on the sensor board, via J3.6 (FLAG+) / J3.8 (FLAG-)"}

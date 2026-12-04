@@ -8,7 +8,8 @@
 # Design for the other boards (style 8; checked against each nets.yaml):
 #   B: identity (same pads as C).
 #   A / D: refs T_C11: C3; omit [T_TH1, T_TH2, note_coil] (the TH stubs go with them); turn [T_R9, T_C11]
-#      (R9.1 = P2_5 and C3.1 = FLAG+ on A / D).
+#      (R9.1 = P2_5 and C3.1 = FLAG+ on A / D); their own note at note_coil's place [-400, 1000]: "Off board: shutter
+#      coil on the sensor board, via J3.6 (FLAG+) / J3.8 (FLAG-)" (J3 carries FLAG+ / FLAG- by the same global labels).
 description: "Shutter coil drive: U2 unit F (P2_3 / P1_17 / P2_4 / P2_5), R8 / R9 100R, the cap across FLAG+ / FLAG-, global labels FLAG+ / FLAG- at the line ends, coil terminals TH2 (FLAG+) / TH1 (FLAG-) on side stubs. Boards: C (pilot, identity), B (identity), A / D (no TH1 / TH2: the labels go to J3)"
 uses:
   T_U2: "family:LPC4330FET100"
