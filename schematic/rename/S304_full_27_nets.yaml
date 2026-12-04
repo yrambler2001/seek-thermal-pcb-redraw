@@ -1,4 +1,4 @@
-# Net renames, board S304_full_27 (agent nn, 2026-12-04; proposal: schematic/reviews/naming_nets.md). OLD: NEW, changed names only.
-# (+2V8 stays: P3.22 carries D's own +2V8, the same rail; no LDO on this board)
-# Active-low: one style family-wide (_N suffix, upper case)
-nSS: SS_N             # QUESTION q3
+# Net renames, board S304_full_27 (agent nn, 2026-12-04; the user's SC0a answers applied; schematic/reviews/naming_nets.md).
+# OLD: NEW, exactly the renames to apply. (+2V8 stays: P3.22 carries D's own +2V8, the same rail; no LDO here.)
+# The select at P3.10 (single pad, mates D's J3.16): the table's pin name
+nSS: SCT_NSS          # q3 b
