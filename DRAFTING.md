@@ -584,3 +584,154 @@ temporary file in a subfolder named after your id (the same id as your view fold
 - run git, `draw.py` (unless the brief says so, and then only with `--work <your-id>`), or anything that changes
   the input photos;
 - copy images anywhere outside `work\A\views\<your-id>\`.
+
+## Schematic decision files (`tools/sch.py`; agent tw, 2026-12-04)
+
+The schematic follows the same principle as the PCB: **agents decide every element** in YAML, `tools/sch.py` draws
+exactly that (it never moves anything), checks and reviewers verify. Background: `SCHEMATIC.md`; KiCad facts:
+`schematic/reviews/probe.md`, `schematic/reviews/tool_tw.md`.
+
+### Where the decisions live
+
+| File | Who writes it | What |
+|---|---|---|
+| `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: the schematic briefs' common contract; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
+| `schematic_common/templates/<name>.yaml` | template agents | a circuit drawn once in local coordinates with generic refs (`T_C1`), placed by sheets |
+| `<B>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
+| `<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
+| `<B>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
+
+Part fields are NOT written here: Value, MPN, Manufacturer, Datasheet, Description and DNP come from the board's
+`parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`, `datasheet`, `description`, `dnp`); the Footprint
+field is the built PCB's footprint ID (`out/<B>/<B>.kicad_pcb`). Every part needs a `value` (for an empty one
+KiCad's netlist takes the ref, and parity then flags the footprint).
+
+### Coordinates
+
+- **mil**, KiCad's page: origin = the page's top-left corner, **x right, y down**. Every connection point (symbol
+  `at`, wire points, labels, power symbols, sheet pins) on the **50 mil grid** (KiCad's connection grid). A value may
+  carry its unit: `"12.7mm"`.
+- Pages: A4 = 11693 x 8268 mil, A3 = 16535 x 11693 mil. Keep 400 mil inside the page edge (the frame) and keep the
+  title block (bottom-right, about 4330 x 1340 mil inside the frame) clear: the tool warns.
+- A point is `[x, y]` or **`REF.PIN`** = that pin's end (the unit holding the pin must be placed on the same sheet).
+  `tools/sch.py <B> --work <id> --pins U4,R19` prints every placed pin: sheet, unit, name, `[x, y]`, the way it
+  points out of the body, the PCB net.
+- Angles: `rot` 0 / 90 / 180 / 270 = KiCad's (counter-clockwise); `mirror: x` (top <-> bottom) or `mirror: y`
+  (left <-> right), applied after the rotation, as KiCad does. `dir: up | down | left | right` = which way a power
+  symbol points or a label's text runs from its connection point.
+
+### `schematic.yaml`
+
+```yaml
+title: "Board C: thermal camera core"         # title block title (sub-sheets: "<title>: <sheet name>", or their own title)
+original: {name: "XYZ-C", rev: "1.2", date: "2019"}   # what the original prints (a comment line in the title block)
+date: "2026-12-04"
+rev: "1"
+company: ""
+comments: ["Redrawn from photos 2026"]        # title block comment lines (up to 9 with the original's)
+paper: A3                                      # the root sheet <B>.kicad_sch (content: sheets/root.yaml)
+sheets:                                        # sub-sheets: one file <B>_<id>.kicad_sch each (or `file:`)
+  - {id: supply, name: "Power supply", parent: root, page: 2, paper: A3,
+     at: [12000, 2000], size: [2000, 1500],    # the sheet symbol on its parent sheet
+     pins: [{name: VIN, at: [12000, 2400], shape: input}]}   # a sheet pin on the symbol's edge; its name =
+                                               # a hierarchical label (kind: hier) on that sheet, and back
+```
+
+### `symbols.yaml`
+
+```yaml
+- {ref: U2, symbol: "family:LPC4330FET100"}
+- {refs: [R1, R19, R24], symbol: "Device:R"}  # KiCad 10 stock lib_id (copied into the file, `extends` flattened)
+- {ref: MW1, symbol: none, note: "board-only mask windows footprint"}
+```
+The tool checks each symbol against the part's land: every pad number exactly once (stacked pins count each
+number), no hidden power-input pins (KiCad would join them by name), stacked pins on one PCB net. These are errors
+for placed parts, warnings for parts not placed yet.
+
+### `sheets/<id>.yaml`
+
+```yaml
+symbols:
+  - {ref: U4, at: [5200, 3300]}                         # unit 1 (default)
+  - {ref: U2, unit: 3, at: [3000, 4000], rot: 0, mirror: y}
+  - {ref: R19, at: [6600, 3300], rot: 180, fields: left}  # fields: right | left | above | below | split
+  - {ref: C23, at: [6900, 3300], show: [MPN], hide: [Value]}
+  - {ref: L8, at: [6000, 3000], rot: 270, field_at: {Reference: [5900, 2800], Value: [5900, 2900, left]}}
+wires:                                                  # polylines, orthogonal segments only
+  - [U4.1, L8.2]
+  - [U4.3, [5700, 3200], [5700, 3600], [6600, 3600]]
+  - {pts: [C23.1, [6900, 3700], [6600, 3700]], id: w_ff}   # mapping form (id: for templates' omit)
+labels:
+  - {net: BUCK_MODE, at: [4400, 3300], dir: left, kind: global, shape: input}  # kind: global | local | hier
+power:
+  - {net: GND, at: [5200, 3900], dir: down}             # the symbol is picked by net (power:<net> if KiCad has
+  - {net: VIN_LDO, at: [4000, 2200], dir: up, symbol: "power:VCC"}   # it, else power:VCC / power:GND styled)
+flags:
+  - {at: [3600, 3000], dir: down}                       # PWR_FLAG (ERC: a power net with no power output)
+nc: [U2.A9, U2.B10]                                     # no-connect flags (on a pin end; the pad must have no net)
+texts:
+  - {at: [5600, 4700], text: "VDD = 0.6 V x (1 + R19 / R24) = 2.28 V", size: 50, justify: left}
+frames:
+  - {at: [1900, 2100], size: [6000, 2800], title: "Buck VIN -> VDD"}   # dashed block box, title inside top-left
+templates:
+  - {template: buck, at: [1900, 2100], refs: {T_U1: U4, T_C1: C1}, nets: {VOUT: VDD}, omit: [T_C4, w_extra]}
+```
+- **Fields**: Reference and Value are shown, the rest hidden. Not given: the tool places them beside the body as
+  KiCad's autoplace would (2-pin parts: right of a vertical part, ref above / value below a horizontal one; boxes:
+  the side with the fewest pins, left-aligned). `field_at` = the text's anchor on the page (mil), always
+  horizontal, justified left (default), right or center; KiCad's stored angle / justification is worked out for
+  the symbol's orientation.
+- **Wires**: the tool splits a wire where another wire ends (or a power symbol / flag sits) on its middle and puts a
+  junction dot where 3 or more ends meet (wire ends, pins, sheet pins, power pins); it warns at 4 wire ends in one
+  point and at a wire running across a symbol body.
+- **Labels**: a label sits on a wire (end or middle) or on a pin end. Hierarchical labels only on sub-sheets, each
+  with a sheet pin of the same name.
+- **Templates** (`schematic_common/templates/<name>.yaml`): the same keys as a sheet (no `templates`), in local
+  coordinates, plus `uses: {T_U1: "family:TPS62590DRV", ...}` (the symbol each ref was drawn with; the board must use
+  the same) and `description`. A placement moves everything by `at` (50 mil grid), renames refs (`refs`; a `T_` ref
+  must be mapped or omitted; other refs stay as written), renames label / power nets (`nets`), and `omit` drops a
+  ref (its symbol and every wire / label / flag on its pins) or any item by its `id`.
+
+### What the tool refuses (nothing is written; `--force` writes a `--work` build anyway)
+
+Diagonal or zero-length segments; points off the 50 mil grid (also a pin landing off it); a wire end on nothing;
+a wire passing over a pin or a sheet pin (end it on the pin); two collinear wires overlapping; `REF.PIN` naming a
+missing pin or a unit not on that sheet; a label / power symbol / flag not on a wire or pin; a no-connect flag on a
+wired pin or on a pin whose pad has a PCB net; a symbol that does not fit its land; a unit placed twice; sheet pins
+and hierarchical labels that do not pair up; unknown keys, refs, units, fields. Warnings (written anyway): parts or
+units not placed, a pin with a PCB net and nothing attached, a pin without net and without a no-connect flag,
+overlapping symbol bodies, items off the page frame or on the title block.
+
+### Net names (KiCad 10.0.8, tested)
+
+| Net drawn with | KiCad's net name |
+|---|---|
+| a global label or a power symbol | `NAME` |
+| a local label | `/<sheet path>/NAME` (`/NAME` on the root sheet; `/Power supply/NAME` on that sub-sheet) |
+| hierarchical label + sheet pin, no other label | `/<child sheet path>/NAME` |
+| no label | `Net-(<REF>-<pin name>)`, or `Net-(<REF>-Pad<N>)` for unnamed pins: the alphabetically first pin |
+| one unconnected pin | `unconnected-(<REF>-<pin name>-Pad<N>)` (`<REF>-Pad<N>` for unnamed pins; a multi-unit part: REF + unit letter) |
+
+Several names on one net (ERC warns `multiple_net_names`): global label > power symbol > local label >
+hierarchical label; equal kinds: the alphabetically first; across the hierarchy at equal kind the higher sheet's
+name wins. KiCad 10 has no setting that drops the sheet path of local labels. Drafters label nets as a designer
+would (global labels / power symbols for nets that leave a sheet or the board, local labels inside a sheet, short
+obvious nets may stay unnamed); `tools/sch.py --names <B> --work <id>` then lists KiCad's name of every PCB net
+(`net_names.yaml`, PCB name -> KiCad name) for the PCB rename.
+
+### Commands
+
+```
+.venv\Scripts\python.exe tools\sch.py <B> --work <id>            draw into work/<B>/schematic/<id>/ (+ a PCB project copy)
+.venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
+.venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
+.venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
+.venv\Scripts\python.exe tools\sch.py --pair S304_half+A          combined pair project in work/pairs/S304_half_A/
+```
+Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`). Checks of a drawn schematic:
+`tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
+
+**Pair projects**: both boards' sheets under one root (board root = a sub-sheet), refs prefixed `S_` (sensor board)
+and `A_` / `D_`; nets cross P3 <-> J3 by equal **global** names (global label or power symbol on both boards).
+A global name on both boards that is not joined through a mated P3 / J3 pin pair is prefixed per board
+(`S_VIN`, `A_VIN`); mated pins whose nets have different names are listed as "not joined".

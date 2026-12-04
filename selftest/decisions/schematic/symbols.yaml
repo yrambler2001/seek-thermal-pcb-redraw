@@ -1,0 +1,2 @@
+- {refs: [R1, R2, R3], symbol: "Device:R"}
+- {ref: J1, symbol: none, note: "selftest: lands 1, 2, MH fit no stock symbol (tests symbol: none)"}

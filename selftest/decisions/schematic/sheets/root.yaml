@@ -1,0 +1,13 @@
+symbols:
+  - {ref: R1, at: [2000, 2000], rot: 180}
+wires:
+  - [R1.2, [2000, 1600], [3000, 1600]]
+  - [R1.1, [2000, 2400]]
+labels:
+  - {net: SIG, at: [2500, 1600], dir: up, kind: global, shape: bidirectional}
+power:
+  - {net: GND, at: [2000, 2400], dir: down}
+flags:
+  - {at: [2000, 2300], dir: left}
+texts:
+  - {at: [1500, 3000], text: "selftest root: R1 between SIG and GND; SIG goes down to the sub-sheet"}

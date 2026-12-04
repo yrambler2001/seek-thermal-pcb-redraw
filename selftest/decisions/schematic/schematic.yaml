@@ -1,0 +1,11 @@
+# selftest (tool test for tools/sch.py): every schematic decision kind on the fake board; draw with
+#   tools/sch.py selftest --work t   (writes work/selftest/schematic/t/ beside a copy of out/selftest)
+title: "selftest schematic"
+original: {name: "selftest", rev: "-", date: "-"}
+date: "2026-12-04"
+rev: "1"
+comments: ["tools/sch.py selftest: hierarchy, power, labels, flags, no-connects, texts, frames, field places"]
+paper: A4
+sheets:
+  - {id: sub, name: "Sub sheet", parent: root, page: 2, paper: A4, at: [3000, 1300], size: [1500, 800],
+     pins: [{name: SIG, at: [3000, 1600], shape: input}]}
