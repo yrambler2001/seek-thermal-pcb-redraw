@@ -358,16 +358,24 @@ def compare_pads(pcb_nets, pcb_pads, sch_nets):
             others = [p for p in sch_nets[g] if p in pcb_pads and p_of.get(p) != n]
             if not others:
                 matched.append((n, g))
-    seen = set()
+    seen, nin_part = set(), 0
     for g, ps in sorted(sch_nets.items()):
         pn = collections.defaultdict(list)
         for p in ps:
             if p in pcb_pads:
                 pn[p_of.get(p)].append(p)
         if len(pn) == 1 and None in pn and len(pn[None]) > 1:
+            pads_ = sorted(pn[None], key=pad_key)
+            if len({p.split(".", 1)[0] for p in pads_}) == 1 and len(ps) == len(pads_):
+                # one part's own no-net pads on one schematic net and nothing else (a stacked pin, e.g. D's P1 shell
+                # S1-S4: the part joins them itself; orchestrator, phase 2): a note, not a join
+                nin_part += 1
+                probs.append({"kind": "in_part", "net": g, "what": f"schematic net {g} ties one part's no-net pads "
+                              f"together (stacked pin; the part joins them itself): {', '.join(pads_)}"})
+                continue
             njoin += 1
             probs.append({"kind": "joined", "net": g, "what": f"schematic net {g} joins pads that have no net on the "
-                          f"PCB: {', '.join(sorted(pn[None], key=pad_key))}"})
+                          f"PCB: {', '.join(pads_)}"})
         if len(pn) > 1 and g not in seen:
             seen.add(g)
             njoin += 1
@@ -376,7 +384,7 @@ def compare_pads(pcb_nets, pcb_pads, sch_nets):
             probs.append({"kind": "joined", "net": g, "what": f"schematic net {g} joins pads of several PCB nets: {desc}"})
     nonet = [p for p in pcb_pads if p not in p_of and p in s_of]
     single = sum(1 for p in nonet if len([q for q in sch_nets[s_of[p]] if q in pcb_pads]) == 1)
-    stats = {"pcb_nets": len(pcb_nets), "same_pads": len(matched), "split": nsplit, "joined": njoin,
+    stats = {"pcb_nets": len(pcb_nets), "same_pads": len(matched), "split": nsplit, "joined": njoin, "in_part": nin_part,
              "no_net_pads": len([p for p in pcb_pads if p not in p_of]), "no_net_alone": single,
              "missing_pads": len(missing), "extra_pins": len(extra)}
     return probs, matched, stats
@@ -1716,7 +1724,9 @@ def main():
             res["netlist"] = {"stats": st, "problems": probs, "names": [{"pcb": p, "sch": s, "kind": k} for p, s, k in diff],
                               "names_map": rel(names_file), "decision_problems": d.problems}
             print(f"Netlist vs {B}/decisions/nets.yaml (pad sets): {st['pcb_nets']} PCB nets: {st['same_pads']} same "
-                  f"pads, {st['split']} split, {st['joined']} joined; {st['no_net_pads']} no-net pads "
+                  f"pads, {st['split']} split, {st['joined']} joined"
+                  + (f" ({st['in_part']} stacked pin(s) tying one part's no-net pads: noted)" if st.get("in_part") else "")
+                  + f"; {st['no_net_pads']} no-net pads "
                   f"({st['no_net_alone']} alone in the schematic); {st['missing_pads']} pads without a pin, "
                   f"{st['extra_pins']} pins without a pad")
             show(probs, lambda x: f"{x['kind']}: {x['what']}", a.limit)

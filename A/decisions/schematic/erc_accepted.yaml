@@ -1,0 +1,11 @@
+# Board A: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 2; style 6.7, drafter xm's list in
+# schematic/reviews/sc2_xm.md). U2's unused / strap balls are bidirectional pins tied to VDD or GND as built; the rail
+# carries a PWR_FLAG (power output), so KiCad warns "Bidirectional and Power output are connected".
+- {type: pin_to_pin, where: "Symbol U2 Pin C10 [", note: "P2_7/ISP strap tied to VDD as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin C6 [", note: "P2_8/BOOT2 strap tied to VDD as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin A2 [", note: "ADC0_0/ADC1_0/DAC unused, tied to GND as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin K6 [", note: "CLK2 unused, tied to GND as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin G5 [", note: "P6_1 unused, tied to GND as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin F6 [", note: "P6_4 unused, tied to GND as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin F8 [", note: "P6_9 unused, tied to GND as built"}
+- {type: pin_to_pin, where: "Symbol U2 Pin C9 [", note: "P6_11 unused, tied to GND as built"}

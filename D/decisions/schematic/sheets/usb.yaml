@@ -1,0 +1,118 @@
+# Board D, sheet "USB" (page 4, A3; drafter xd, phase 2, 2026-12-04). D's own USB page (style 8: "D's own blocks")
+# plus the template usb_phy. Flow left -> right on one line: USB-C plug P1 -> switch U7 -> ESD / common-mode filter U3
+# -> U2's USB0 balls (template usb_phy); the D- / D+ pair runs straight at y 2500 / 2600 from P1 to U2, across the
+# two frame gaps (style 1.4: main signal path, two wires).
+# Row 1: "USB-C plug" (P1, R5, FB2; tall: P1's 24 contacts), "USB switch and ESD" (U7, U3), "USB PHY" (usb_phy: U2
+# unit D, FB4, FB5, C4, R22 + D's own C13). Row 2, under the switch: "Authentication" (U6 MFI343, R6, R7, C5: D's own
+# block in the style of template auth_mfi337, whose symbol is the MFI337).
+# Labels (13a): USB_DM_CONN / USB_DP_CONN global (J1's USB pads on MCU), I2C0_SDA / I2C0_SCL global (U2 unit G on
+# MCU); local USB_CC (a label pair: R5 hangs from the cable ground under P1, a wire would cross the pair), USB_DM_SW /
+# USB_DP_SW (the pair between U7 and U3, named by the note on U7's crossed pins), USB0_DM / USB0_DP (usb_phy); the
+# cable ground (P1 GND -> FB2, R5) stays one unlabelled wire, as C's J2.5 -> L4.
+
+frames:
+  - {at: [700, 1200], size: [2900, 5100], title: "USB-C plug: cable -> D- / D+ (P1)"}
+  - {at: [3900, 1200], size: [4100, 3400], title: "USB switch and ESD: D- / D+ -> USB0 (U7, U3)"}
+  - {at: [8300, 1200], size: [6600, 3400], title: "USB PHY: USB0 D- / D+ -> U2 unit D (U2)"}
+  - {at: [3900, 4900], size: [5400, 2700], title: "Authentication: I2C0 -> MFi coprocessor (U6)"}
+
+templates:
+  # D: FB4 / FB5 for L6 / L7, C4 (100nF) for C13; USB0_ID open on D (l_id omitted, no-connect below); the frame is
+  # drawn here (6600 wide for D's C13 on the rail, 3400 high as the switch frame beside it with its 4 notes) and the
+  # as-built note n_vdda moves down with the frame line
+  - {template: usb_phy, at: [8300, 1200], refs: {T_U2: U2, T_L6: FB4, T_L7: FB5, T_C13: C4, T_R22: R22},
+     omit: [f_phy, l_id, n_vdda]}
+
+symbols:
+  # ---- USB-C plug
+  - {ref: P1, at: [1300, 3200], field_at: {Reference: [1000, 1500], Value: [1000, 1600]}}
+  - {ref: R5, at: [2100, 4850], rot: 180}
+  - {ref: FB2, at: [1500, 5350]}
+  # ---- USB switch and ESD
+  - {ref: U7, at: [5300, 2700], field_at: {Reference: [5450, 3300], Value: [5450, 3400]}}
+  - {ref: U3, at: [7000, 2600], field_at: {Reference: [7150, 2200], Value: [7150, 2300]}}
+  # ---- PHY: D's 4.7uF on the USB0_VDDA3V3 rail, farther out than C4
+  - {ref: C13, at: [13500, 2050], rot: 180}
+  # ---- Authentication
+  - {ref: U6, at: [7300, 6500], field_at: {Reference: [7650, 6800], Value: [7650, 6900]}}
+  - {ref: R7, at: [5400, 5650]}
+  - {ref: R6, at: [5900, 6350]}
+  - {ref: C5, at: [8000, 6150]}
+
+wires:
+  # ---- USB-C plug: VBUS and CC on stubs, the pair straight on to U7
+  - [P1.A4, [2100, 2000]]
+  - [P1.A5, [1900, 2200]]
+  - [P1.A7, U7.1]
+  - [P1.A6, U7.2]
+  # taps to J1's USB pads (MCU sheet)
+  - [[2500, 2500], [2500, 2300]]
+  - [[2500, 2600], [2500, 2800]]
+  # cable ground: P1's GND contacts -> FB2 -> GND; R5 (Rd) from CC returns to it
+  - [P1.A1, [1500, 5000], FB2.1]
+  - [[1500, 5000], R5.1]
+  - [R5.2, [2100, 4500]]
+  # ---- USB switch and ESD: VBUS rail over U7 (VCC) and U3 (VBUS TVS)
+  - [[4700, 1800], [5300, 1800], [7000, 1800], U3.1]
+  - [U7.9, [5300, 1800]]
+  # U7: /OE to GND (always on), SEL to VBUS (HSD2)
+  - [U7.8, [4600, 2800], [4600, 3100]]
+  - [U7.10, [4300, 2900]]
+  - [U7.3, [5300, 3500]]
+  # the pair U7 -> U3 -> U2 (usb_phy's labels USB0_DM / USB0_DP sit on the last two)
+  - [U7.7, U3.2]
+  - [U7.6, U3.3]
+  - [U3.7, U2.E2]
+  - [U3.6, U2.E1]
+  # U3: ID to GND, the two GND pins by a comb
+  - [U3.4, [6400, 2800]]
+  - [U3.5, [6900, 3200], [7100, 3200], U3.8]
+  - [[7000, 3200], [7000, 3300]]
+  # ---- PHY: D's C13 on the rail beyond C4
+  - [[12300, 1800], [13500, 1800], C13.2]
+  # ---- Authentication: SDA enters one row higher so R6 (on SCL) rises to +2V8 without crossing it
+  - [[4900, 5900], [6800, 5900], [6800, 6500], U6.B1]
+  - [R7.2, [5400, 5900]]
+  - [[4900, 6600], U6.A1]
+  - [R6.2, [5900, 6600]]
+  - [U6.A2, [7300, 5900]]
+  - [[7300, 6000], C5.1]
+  - [U6.B2, [7300, 7200]]
+
+labels:
+  - {net: USB_CC, at: [1900, 2200], dir: right, kind: local}
+  - {net: USB_CC, at: [2100, 4500], dir: up, kind: local}
+  - {net: USB_DM_CONN, at: [2500, 2300], dir: right, kind: global, shape: bidirectional}
+  - {net: USB_DP_CONN, at: [2500, 2800], dir: right, kind: global, shape: bidirectional}
+  - {net: USB_DM_SW, at: [5900, 2500], dir: right, kind: local}
+  - {net: USB_DP_SW, at: [5900, 2600], dir: right, kind: local}
+  - {net: I2C0_SDA, at: [4900, 5900], dir: left, kind: global, shape: bidirectional}
+  - {net: I2C0_SCL, at: [4900, 6600], dir: left, kind: global, shape: input}
+
+power:
+  - {net: VBUS, at: [2100, 2000], dir: up}
+  - {net: GND, at: FB2.2, dir: down}
+  - {net: VBUS, at: [4700, 1800], dir: up}
+  - {net: VBUS, at: [4300, 2900], dir: up}
+  - {net: GND, at: [4600, 3100], dir: down}
+  - {net: GND, at: [5300, 3500], dir: down}
+  - {net: GND, at: [6400, 2800], dir: down}
+  - {net: GND, at: [7000, 3300], dir: down}
+  - {net: GND, at: C13.1, dir: down}
+  - {net: +2V8, at: R7.1, dir: up}
+  - {net: +2V8, at: R6.1, dir: up}
+  - {net: +2V8, at: [7300, 5900], dir: up}
+  - {net: GND, at: C5.2, dir: down}
+  - {net: GND, at: [7300, 7200], dir: down}
+
+nc: [P1.B5, P1.B10, P1.B11, P1.A3, P1.A2, P1.A10, P1.A11, P1.B3, P1.B2, P1.A8, P1.B8, P1.B6, P1.B7, P1.S1,
+     U7.5, U7.4, U2.F1]
+
+texts:
+  - {at: [900, 5900], text: "R5: Rd 5.1k on CC, the board is a USB sink", size: 50, justify: left}
+  - {at: [900, 6100], text: "As built: P1's shell (S1-S4) is not joined to any net", size: 50, justify: left}
+  - {at: [4100, 3800], text: "U7 always on (/OE on GND); SEL on VBUS selects HSD2", size: 50, justify: left}
+  - {at: [4100, 4000], text: "As built: U7 VCC on VBUS (5 V), above the datasheet's 2.4-4.4 V range", size: 50, justify: left}
+  - {at: [4100, 4200], text: "As built: U7's D+ / D- pins carry D- / D+ on both sides (no swap)", size: 50, justify: left}
+  - {at: [4100, 4400], text: "As built: U3's ID line (pin 4) tied to GND", size: 50, justify: left}
+  - {at: [8500, 4400], text: "As built: USB0_VDDA3V3 is fed from +2V8, below the datasheet's 3.0 V minimum", size: 50, justify: left}
