@@ -3,4 +3,4 @@
 - {id: TJ004, net: "FLAG-", w: 3, path: [TH1.1, [181.7937, 551.49], [242.1161, 611.8124], [412.1377, 611.8124], [541.9936, 481.9564], [588.0086, 481.9564], [618.36, 451.605], V039], note: "re-routed by the user in KiCad (2026-12-04; was TJ004: the agent's route is in git history)"}
 - {id: TJ001, net: "FLAG+", w: 3, path: [TH2.1, [118.5169, 236.2831], [422.2766, 236.2831], [455.813, 269.8194], [455.813, 358.0588], [483.0011, 385.2469], [547.1031, 385.2469], V043], note: "re-routed by the user in KiCad (2026-12-04; was TJ001: the agent's route is in git history)"}
 - {id: TJ003, net: "FPA_EN", w: 3, path: [V006, [623.1048, 116.2452], [623.1048, 246.7952], V028], note: "re-routed by the user in KiCad (2026-12-04; was TJ003: the agent's route is in git history)"}
-- {id: TU001, net: "U3_VCC", w: 3, path: [V064, [380.41, 564], [243.73, 564], V063], note: "drawn by the user in KiCad (2026-12-04)"}
+- {id: TU001, net: "FLASH_VCC", w: 3, path: [V064, [380.41, 564], [243.73, 564], V063], note: "drawn by the user in KiCad (2026-12-04)"}

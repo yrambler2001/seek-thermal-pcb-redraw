@@ -41,6 +41,6 @@
 - {net: CAM_MCLK, pads: [R1.1, U3.17], note: 'ref: CAM_MCLK; die land 17 <- R1 51R (C: <- R4 100R)'}
 - {net: MOSI, pads: [P3.4], note: 'table: MOSI; single pad: no copper on this board; P3.4 <-> D''s J3.22 -> P1_2 (K1, BOOT1 / SSP0_MOSI); C leaves K1 open'}
 - {net: SCLK, pads: [P3.6], note: 'table: SCLK; single pad; P3.6 <-> D''s J3.20 -> P3_0 (A8, SSP0_SCK) + P1_3 (J1); C leaves A8 / J1 open'}
-- {net: nSS, pads: [P3.10], note: 'table: nSS (SCT_NSS); single pad; P3.10 <-> D''s J3.16 -> P2_13 (A10) + P1_4 (J2); C leaves A10 / J2 open'}
+- {net: SCT_NSS, pads: [P3.10], note: 'table: nSS (SCT_NSS); single pad; P3.10 <-> D''s J3.16 -> P2_13 (A10) + P1_4 (J2); C leaves A10 / J2 open'}
 - {net: FPA_EN, pads: [P3.12], note: 'table: FPA_EN; single pad; P3.12 <-> D''s J3.14, open on D too'}
 - {net: MISO, pads: [P3.14], note: 'table: MISO; single pad; P3.14 <-> D''s J3.12 -> R2 100R -> P1_1 (K2, BOOT0 / SSP0_MISO); C leaves K2 open'}
