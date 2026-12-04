@@ -10,6 +10,7 @@ units:
   - width: 15.24
     pins:
       right:
+        - {gap: 2}
         - {num: ["A4", "A9", "B4", "B9"], name: VBUS, type: passive}
         - {gap: 1}
         - {num: "A5", name: CC, type: bidirectional}
@@ -39,4 +40,5 @@ units:
       top: []
       bottom:
         - {num: ["S1", "S2", "S3", "S4"], name: SHIELD, type: passive}
+        - {gap: 2}
         - {num: ["A1", "A12", "B1", "B12"], name: GND, type: passive}

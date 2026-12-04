@@ -27,7 +27,7 @@ every pin has a pad, and that stacked pins share one net on every board.
 | MFI343S00176 | 10.16 | SDA B1, SCL A1, gap | - | VCC A2 | GND B2 |
 | FSUSB42UMX | 15.24 | D+ 1, D- 2, gap, ~{OE} 8, SEL 10 | HSD2+ 7, HSD2- 6, gap, HSD1+ 5, HSD1- 4 | VCC 9 | GND 3 |
 | ECMF02-4CMX8 | 10.16 | D- 2, D+ 3, gap, ID 4 (connector side) | D- 7, D+ 6 (transceiver side) | VBUS 1 | GND 5 + 8 stacked |
-| CX60-24S-UNIT | 15.24 | - | VBUS (A4, A9, B4, B9 stacked), gap, CC A5, VCONN B5, gap, D- A7, D+ A6, gap, RX1- B10, RX1+ B11, gap, TX1- A3, TX1+ A2, gap, RX2- A10, RX2+ A11, gap, TX2- B3, TX2+ B2, gap, SBU1 A8, SBU2 B8, gap, NC B6, NC B7 | - | SHIELD (S1-S4 stacked), GND (A1, A12, B1, B12 stacked) |
+| CX60-24S-UNIT | 15.24 | - | gap 2 (after review), VBUS (A4, A9, B4, B9 stacked), gap, CC A5, VCONN B5, gap, D- A7, D+ A6, gap, RX1- B10, RX1+ B11, gap, TX1- A3, TX1+ A2, gap, RX2- A10, RX2+ A11, gap, TX2- B3, TX2+ B2, gap, SBU1 A8, SBU2 B8, gap, NC B6, NC B7 | - | SHIELD (S1-S4 stacked), gap 2 (after review), GND (A1, A12, B1, B12 stacked) |
 
 Why they look like this:
 - **Both MFi chips** have the same face: the I2C pair SDA / SCL at the top left, supply on top, GND at the bottom.
@@ -105,3 +105,22 @@ fitting symbol for any of the five family parts.
 - Widths are chosen so a centred top / bottom pin name (vertical text) clears the side pin names at 1.27 mm text.
   If the tool sizes heights as (slots + 1) x 2.54, the tallest body is CX60 (25 slots on the right, ~66 mm).
 - Every pin number is a quoted string.
+
+## 7. After review (rsy2, 2026-12-04)
+
+The reviewer (`schematic/reviews/symbols_review_rsy2.md`) found no wrong pin in any of my symbols. It rated
+MFI337S3959, MFI343S00176, FSUSB42UMX, ECMF02-4CMX8 and the stock `Device:L_Pack04` arrays OK. CX60-24S-UNIT had
+right pins but two layout findings. I applied both as the reviewer tested them (`work/schematic/rsy2/proposed/CX60_fix.yaml`):
+
+| Finding | Change in `CX60-24S-UNIT.yaml` | Result |
+|---|---|---|
+| should: the stacked number lists `[S1..S4]` and `[A1,A12,B1,B12]` overlapped at the bottom | bottom = SHIELD, `{gap: 2}`, GND (3 slots apart, like stock `Connector:USB_C_Plug`: SH at -7.62, GND at 0) | the two lists sit side by side, both readable |
+| minor: VBUS's 4-number list rose above the body into the Value text | `{gap: 2}` first on the right side | the list now stays inside the body height |
+
+Check: `tools/sch.py --lib --gallery --out work/schematic/sy2/` built the library of 12 symbols with 0 errors and
+0 warnings. In the rendered gallery (`work/schematic/sy2/gal_hi-1.png`, crops `c_*.png`), all five of my symbols
+read cleanly. My `check_symbols.py` still finds 0 problems (P1: 28 pads = 28 pins).
+
+Left as it is (zoom only): the 3-character pin numbers A10, A11, B10, B11 are a little wider than the 2.54 mm pin.
+KiCad centres them on the pin, so their first letter touches the body outline. They still read at 1x. The pin length
+is fixed by the contract; a tool-level number offset would cure it for every symbol, if ever wanted.
