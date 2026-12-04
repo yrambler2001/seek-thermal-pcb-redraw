@@ -100,3 +100,20 @@ two-digit number; the symbol's, as C's die23 "22" / "23").
 
 None. (B's extra balls tied to the SPI lines, P1_3 on SCLK, P1_4 / P1_5 on nSS, P1_6 on ARESET_N, are drawn as
 built.)
+
+## Fix round (rv7)
+
+rv7-1 (major, 7.2): the note named P2_13 as the nSS driver, but the board ties nSS to three balls and nothing shows
+which one firmware drives. Checked against `B/decisions/nets.yaml`: CAM_SCT_NSS = U2.A10 (P2_13) + J2 (P1_4) + J4
+(P1_5); CAM_SCLK = A8 (P3_0) + J1 (P1_3); CAM_ARESET_N = F5 (P2_2) + K4 (P1_6); MOSI / MISO / MCLK one ball each.
+Changed (only `B/decisions/schematic/sheets/camera.yaml`, from a fresh copy of B's five sheets):
+
+| Where | Was | Now |
+|---|---|---|
+| note, [1000, 7600] | "U2 is the SPI master (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS from GPIO P2_13" | "SPI master U2 (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS by GPIO (P2_13, P1_4 or P1_5)" (93) |
+| note, [1000, 7800] (new) | - | "As built: balls in parallel: SCLK = P3_0 + P1_3; nSS = P2_13 + P1_4 + P1_5; ARESET_N = P2_2 + P1_6" (98) |
+| Camera frame | size [9800, 6800] | [9800, 7000] (the template notes `note_die` / `note_bias` stay at 7200 / 7400) |
+
+Checks, whole board B from its decisions (`--work xb_Bdec`): tool 0 errors / 0 warnings; ERC 5 accepted, 0 left;
+netlist 53 / 53 same pads, 0 split, 0 joined; lint 0; parity only names. Page 5 at 100 %:
+`work/schematic/xb/B_rv7-5.png` (crop `c_rv7_notes.png`).

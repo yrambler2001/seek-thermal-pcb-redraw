@@ -9,7 +9,7 @@
 # BUCK_MODE (K7) and CP_RST (G1) land in unit E and leave by global labels (style 6.5).
 # Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2, global labels FLAG+ / FLAG-), identity as C.
 frames:
-  - {at: [800, 1000], size: [9800, 6800], title: "Camera bus and sensor supply: U2 unit E (SPI), +2V8 -> die (U3)"}
+  - {at: [800, 1000], size: [9800, 7000], title: "Camera bus and sensor supply: U2 unit E (SPI), +2V8 -> die (U3)"}
 symbols:
   - {ref: U2, unit: 5, at: [1500, 5400]}
 templates:
@@ -49,4 +49,5 @@ labels:
   - {net: CP_RST, at: [2300, 5300], dir: right, kind: global, shape: output}
 nc: [U2.J5, U2.J7, U2.H8, U2.J9, U2.K10, U2.J8, U2.G2, U2.K8, U2.H9, U2.G10, U2.G7, U2.G9, U2.E8]
 texts:
-  - {at: [1000, 7600], text: "U2 is the SPI master (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS from GPIO P2_13"}
+  - {at: [1000, 7600], text: "SPI master U2 (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS by GPIO (P2_13, P1_4 or P1_5)"}
+  - {at: [1000, 7800], text: "As built: balls in parallel: SCLK = P3_0 + P1_3; nSS = P2_13 + P1_4 + P1_5; ARESET_N = P2_2 + P1_6"}
