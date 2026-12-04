@@ -278,5 +278,21 @@ templates (reports `schematic/reviews/sc2_<id>.md`):
 Any template edit is re-checked on C (lint 0, netlist 68 / 68, ERC 8 accepted). Then: integration per board,
 reviews, fixes, PCB sync per board (13a), shared builds, fab sets, review pages, stop SC2.
 
-**Resume here (2026-12-04)**: phase 2 running (the six drafters above). Next: integrate B / A / D (`sch.py <B> --work
-int`, schcheck, `erc_accepted.yaml`), reviews, fixes, sync, shared builds, fab sets, review pages; stop SC2.
+Drafting results (commits d7f51fb .. 67574db; reports `sc2_xp|xm|xu|xd|xb|xa.md`): every sheet 0 tool errors / lint 0,
+every pad of its parts on its PCB net. Template changes: `mcu_gpio` two ids (`gnd_adc`, `straps_frame`; C
+byte-identical), new `die18` (die23's layout + B's land-17 bias; proved on S206_half and S206_full); the rest only
+header comments. Board-own drawings: D's port 6 (one GND comb, VDD hops: 2 crossings, rule 3.5 bent), D's USB page
+(P1 -> U7 -> U3 -> PHY, U6 MFI343), A / D's J3 with a global label / power symbol per pin (J3 numbers the bus the
+other way round: joined by label pairs in one frame). Orchestrator: B / D titles shortened (title block);
+`erc_accepted.yaml` for A (8) / B (5) / D (10) (U2 balls tied to rails as built); `schcheck.py`: a stacked pin tying
+one part's no-net pads (D's P1 shell S1-S4, one SHIELD pin with a no-connect) is a note, not a join. Question for the
+user (xu): what B's GND contact lands J3-J5 / J7-J9 touch (drawn as plain GND lands).
+
+Integrated (`work/<B>/schematic/int`, logs `work/schematic/orch/sc2_check_<B>.log`): A ERC 8 / 8 accepted, netlist
+67 / 67, lint 0; D ERC 10 / 10, netlist 70 / 70 (P1 shell noted), lint 0; B ERC 5 / 5, netlist 53 / 53, lint 0;
+parity only names (13a). No J3 net is renamed by the sync. Reviews rv5 (A), rv6 (D), rv7 (B) running.
+
+**Resume here (2026-12-04)**: phase 2: reviews rv5 / rv6 / rv7 running (`schematic/reviews/review_rv5|6|7.md`,
+brief scratchpad `SCH2_review.md`). Next: fixes by the drafters (SendMessage or new agents with the same ids), a
+verification review, PCB sync per board (13a: `sch.py --names` -> `rename/<B>_sync.yaml` -> `rename.py`, samecopper
+x3), shared builds, fab sets, gerbcheck, review pages `out/review_sch_<B>`; stop SC2.
