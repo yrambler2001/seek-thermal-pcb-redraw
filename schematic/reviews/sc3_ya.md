@@ -32,7 +32,7 @@ Two frames, placed at [2300, 2400] on every board (P3's origin):
 | S206_half | omit `[gnd7]` | P3.7 stub + global label `P3_7`; note "Not used on this board: odd pins P3.1 - P3.23 (PCLK, RW, FRAME, P3_7, DATA0-7), open" |
 | S206_full | omit `[gnd7]` | as S206_half; frame "FPC connector, not fitted: cable -> P3's lines (J1)" [5300, 2500] 3300 x 2400: J1 (`Conn_01x12_MountingPin`, DNP, `mirror: y` so its pins face right as P3's source side), J1.1 GND hook, J1.2 VIN_A past the labels, J1.3-11 global labels (the P3 names), J1.12 GND, MP no-connect (no net), texts left of the body; note "Not fitted: J1, a 12-way FPC footprint on P3's lines (a cable option)" |
 | S304_full | omit `[p4, p6, p10, p14, gnd2]` | GND comb: P3.2 / 4 / 6 / 10 / 14 to a bus at x 4000 (past the right labels), GND at its lower end; note "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on A's J3) tied to GND"; frame "Test points: P3 lines (TP1-TP18)" [5300, 2500] 3300 x 3000: each TP on a 200 mil stub at its net's global label (VIN_A / GND: power symbols), circle right, Value hidden; left column the bus in P3's order (TP4 PCLK, TP7 RW, TP5 FRAME, TP9-TP13 DATA0-4, TP16 DATA5, TP15 DATA6, TP14 DATA7), right column TP6 VIN_A, TP3 MCLK, TP1 FPA_EN, TP8 ARESET_N, TP17 FLAG-, TP2 FLAG+, TP18 GND; note "As built: TP18 is a round opening in the GND pour" |
-| S304_full_27 | nets `{VIN_A: "+2V8"}`, omit `[note_mate]` | note "Not used on this board: P3.4 / 6 / 10 / 12 / 14 (MOSI, SCLK, SCT_NSS, FPA_EN, MISO), open" (their stubs / labels kept); own mating note naming D's J3; frame "ERC power flags" [800, 4500] 1500 x 1200: +2V8 (symbol up, flag below), GND (flag up, symbol below), style 4.5 |
+| S304_full_27 | nets `{VIN_A: "+2V8"}`, omit `[note_mate]` | note "Not used on this board: P3.4 / 6 / 10 / 12 / 14 (MOSI, SCLK, SCT_NSS, FPA_EN, MISO), open" (their stubs / labels kept); own mating note naming D's J3; frame "ERC power flags" [700, 6100] 1600 x 1200 (the page's bottom-left, as on the Power sheets; fix round rv10-7): +2V8 (symbol up, flag below) at x 1100, GND (flag up, symbol below) at x 1800, style 4.5 |
 
 PWR_FLAGs: only S304_full_27's +2V8 / GND (no Power sheet there). GND / VIN_A of the other four are flagged on yp's
 Power sheet (seen in an integration preview: no power_pin_not_driven left on the Connector sheet).
@@ -105,6 +105,12 @@ S304_full, S304_half: none from this sheet.
 
 None new from the Connector sheets (the open pins, the grounded SPI positions on S304_full and J1 not fitted are the
 answered S2 / SC0a facts, drawn with their notes).
+
+## Fix round (review rv10, 2026-12-04)
+
+| Item | Change | Check |
+|---|---|---|
+| rv10-7 | S304_full_27 Connector: the "ERC power flags" frame moved from under P3's frame ([800, 4500] 1500 x 1200) to the page's bottom-left as on the Power sheets: [700, 6100] 1600 x 1200, +2V8 / GND wires at x 1100 / 1800 (y 6700-6900); clear of the title block (right edge x 2300) | whole board from `S304_full_27/decisions` (`--work ya_S304_full_27_fix`): sch.py 0 errors / 0 warnings; netlist 38 / 38 same pads, 0 split, 0 joined; lint 0; ERC 5 items, all 5 accepted, 0 left; parity only net names (the 13a sync); page `work/schematic/ya/S304_full_27_fix-2.png` |
 
 ## Pictures
 
