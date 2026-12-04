@@ -713,8 +713,9 @@ symbols:
   - {ref: U4, at: [5200, 3300]}                         # unit 1 (default)
   - {ref: U2, unit: 3, at: [3000, 4000], rot: 0, mirror: y}
   - {ref: R19, at: [6600, 3300], rot: 180, fields: left}  # fields: right | left | above | below | split
-  - {ref: C23, at: [6900, 3300], show: [MPN], hide: [Value]}
+  - {ref: C23, at: [6900, 3300], hide: [MPN]}           # shown: Reference, Value, MPN (when the part has one)
   - {ref: L8, at: [6000, 3000], rot: 270, field_at: {Reference: [5900, 2800], Value: [5900, 2900, left]}}
+                                                        # MPN not given: one line (100 mil) under the Value
 wires:                                                  # polylines, orthogonal segments only
   - [U4.1, L8.2]
   - [U4.3, [5700, 3200], [5700, 3600], [6600, 3600]]
@@ -737,15 +738,42 @@ texts:
   - {at: [5600, 4700], text: "VDD = 0.6 V x (1 + R19 / R24) = 2.28 V", size: 50, justify: left}
 frames:
   - {at: [1900, 2100], size: [6000, 2800], title: "Buck VIN -> VDD"}   # dashed block box, title inside top-left
+padmaps:                                                # a part's lands as the board has them (pad map, 6.11)
+  - {ref: J1, at: [10500, 1000]}                        # at = the map frame's top-left; optional (defaults below):
+                                                        # view: bottom | top, scale: 6, names: {9: "D+"},
+                                                        # names_rot: 0 | 90, title: "...", id: (templates' omit)
 templates:
   - {template: buck, at: [1900, 2100], refs: {T_U1: U4, T_C1: C1, T_R2: R19}, nets: {VOUT: VDD}, omit: [T_C4, w_extra],
      turn: [T_C1, T_R2]}                                # 2-pin parts whose pads run the other way on this board
 ```
-- **Fields**: Reference and Value are shown, the rest hidden. Not given: the tool places them beside the body as
-  KiCad's autoplace would (2-pin parts: right of a vertical part, ref above / value below a horizontal one; boxes:
-  the side with the fewest pins, left-aligned). `field_at` = the text's anchor on the page (mil), always
-  horizontal, justified left (default), right or center; KiCad's stored angle / justification is worked out for
-  the symbol's orientation.
+- **Fields**: Reference, Value and **MPN** (the order code, from the parts files) are shown, the rest hidden (agent
+  tx2, the user's review of C 2026-12-04: "order codes on the schematic for all parts"). MPN only for a part that
+  has an `mpn` differing from its `value` (equal texts print once; `show: [MPN]` prints both); `hide: [MPN]` opts a
+  symbol out; a field the part does not have (MPN, Manufacturer) is never shown. A multi-unit part (U2) shows its
+  MPN on ONE unit: the unit with `show: [MPN]`, else its lowest placed unit (KiCad keeps each unit's field
+  visibility: the code would print once per unit; tested: U2A shows it, U2B-U2G do not). Not given: the tool
+  places the fields beside the body as KiCad's autoplace would, in the order Reference, Value, MPN (2-pin parts:
+  right of a vertical part, three lines centred on the body; reference above / value and MPN below a horizontal
+  one; boxes: the side with the fewest pins, left-aligned, MPN nearest the body). `field_at` = the text's anchor on
+  the page (mil), always horizontal, justified left (default), right or center; KiCad's stored angle /
+  justification is worked out for the symbol's orientation. With `field_at` for the Value but none for the MPN,
+  the MPN goes one line (100 mil) under the Value, same justification; `field_at: {MPN: [...]}` places it alone.
+- **Pad maps** (`padmaps:`; also in a template, its `ref` mapped like the template's refs, dropped with an omitted
+  ref or by `id`): the part's lands drawn from the board's own footprint (`<B>/decisions/footprints/` or the shared
+  folder) with the part's `at` / `rot` / `side` (the PCB build's geometry, `decisions.Design.place`), as seen from
+  `view` (default the part's side; `bottom` = the board turned over, the top view mirrored left <-> right, as a
+  pogo fixture sees the lands): every pad's outline (circle, oval, rect, roundrect, chamfrect, custom) at its true
+  place and shape, its number inside, its name outside the field (1-2 rows: top row above, bottom row below; else
+  1-2 columns: left / right; more rows AND columns are refused), a pin-1 dot beside pad 1 (away from the field), a
+  title (default "J1 pads, bottom view, 1.27 mm pitch"), a solid frame whose top-left = `at` (mil, 50 mil grid;
+  size: the tool's, in 100 mil steps, printed as an `info` line). `scale` = sheet mm per board mm (default the
+  whole number that makes the pitch >= 300 mil: 6 for 1.27 mm). `names`: `{pad: text}` overrides; default the
+  pad's PCB net (`nets.yaml`) without its `/<sheet>/` path, `nc` for a pad without a net; a pad on an unlabelled
+  `Net-(...)` net is refused until `names:` gives it. `names_rot`: 0 (horizontal) or 90 (reading upwards); default
+  horizontal when every name fits between its row neighbours, else 90 (J1's names). Sheet graphics and texts only
+  (no symbol: nothing in the BOM, netlist or parity), held in one KiCad group "Pad map J1" (moved as one item in
+  the editor); the tool warns when a symbol, wire, label or text lies on the map, the lint finds it as
+  `*_over_drawing`.
 - **Wires**: the tool splits a wire where another wire ends (or a power symbol / flag sits) on its middle and puts a
   junction dot where 3 or more ends meet (wire ends, pins, sheet pins, power pins); it warns at 4 wire ends in one
   point and at a wire running across a symbol body.
@@ -771,9 +799,12 @@ Diagonal or zero-length segments; points off the 50 mil grid (also a pin landing
 a wire passing over a pin or a sheet pin (end it on the pin); two collinear wires overlapping; `REF.PIN` naming a
 missing pin or a unit not on that sheet; a label / power symbol / flag not on a wire or pin; a no-connect flag on a
 wired pin or on a pin whose pad has a PCB net; a symbol that does not fit its land; a unit placed twice; sheet pins
-and hierarchical labels that do not pair up; unknown keys, refs, units, fields. Warnings (written anyway): parts or
-units not placed, a pin with a PCB net and nothing attached, a pin without net and without a no-connect flag,
-overlapping symbol bodies, items off the page frame or on the title block.
+and hierarchical labels that do not pair up; unknown keys, refs, units, fields; a pad map of a part that is not on
+the board, with a bad `view` / `scale` / `names_rot`, a `names` key that is not a pad, a pad on an unlabelled net
+without `names`, a field of more than 2 rows and 2 columns. Warnings (written anyway): parts or units not placed, a
+pin with a PCB net and nothing attached, a pin without net and without a no-connect flag, overlapping symbol bodies,
+items off the page frame or on the title block, a pad map whose part has no unit on its sheet or that lies on a
+symbol, wire, label or text.
 
 ### Net names (KiCad 10.0.8, tested)
 
@@ -877,12 +908,17 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 6. **Polarized parts** (none of 2 pins on these boards so far): anode / + toward the higher potential (top or
    left). Transistors: emitter / source toward its rail (B's Q1: emitter up to CAM_VBIAS, base + collector down to
    GND).
-7. **Fields**: Reference and Value shown, the rest hidden (the tool's default; TP: Value hidden too, `hide:
-   [Value]`). Vertical 2-pin part: right of the body, Reference over Value (`fields: left` if the right is busy);
-   horizontal 2-pin part: Reference above, Value below, centred (default `split`; `fields: above` when a wire runs
-   within 150 mil below); IC / connector: above the body, left-aligned (the default picks the side with no pins).
-   Never on a body, wire or text **[lint]**, never turned (all horizontal) **[lint]**. Values are the field
-   convention's (`100nF`, `237k`, `2.2uH`, `LPC4330`): leave room for 12 characters beside every passive.
+7. **Fields**: Reference, Value and MPN (the order code) shown, the rest hidden (the tool's default, the user's
+   review of C 2026-12-04; MPN only where the part has one that differs from its Value, on one unit of U2; TP:
+   Value hidden too, `hide: [Value]`). Vertical 2-pin part: right of the body, Reference over Value over MPN
+   (`fields: left` if the right is busy); horizontal 2-pin part: Reference above, Value and MPN below, centred
+   (default `split`; `fields: above` when a wire runs within 250 mil below); IC / connector: above the body,
+   left-aligned, MPN nearest the body (the default picks the side with no pins). A `field_at` for Reference / Value
+   takes the MPN one line under the Value. Never on a body, wire or text **[lint]**, never turned (all horizontal)
+   **[lint]**, 50 mil like every text (7.1). Values are the field convention's (`100nF`, `237k`, `2.2uH`,
+   `LPC4330`), the codes the maker's (`GRM155R71C104KA88D`, 18 characters = 880 mil): leave room for 20 characters
+   (about 1000 mil) beside every passive. The 500 mil of a shunt row (2.4) does not hold a code: the codes of
+   neighbours overlap (C's decoupling rows, lint `text_overlap`, tool_tx2.md).
 
 ### 3. Wires
 
@@ -988,6 +1024,18 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
     under it); B's single GND contact lands J3-J5, J7-J9 there too, each with GND. TH1 / TH2 (shutter terminals)
     are circuit: on the shutter block with the note "Off board: shutter coil between TH1 (FLAG-) and TH2 (FLAG+)".
     MW1 (mask windows) has no symbol (`symbol: none`).
+11. **Pad fields: a pad map beside the symbol** (agent tx2; the user's review of C: "the jtag/usb pads ... maybe a
+    correct way is to have a boardview"). A field of bare lands for pogo pins or a programming clip (J1 on A-D:
+    debug TCK / TMS / TDI / TDO / RESET and USB VBUS / D+ / D- / GND, no fitted part) keeps its electrical symbol
+    (`Conn_01x10`, wired like a connector, 6.6) and gets a **pad map** beside it (`padmaps:`, the decision files
+    section): the lands as the board has them, seen from the side the fixture touches (J1 on B / C: bottom view;
+    on A / D: top view, J1 sits on the top side there), each pad numbered, the signal name outside the field, a
+    pin-1 dot, the title "J1 pads, bottom view, 1.27 mm pitch". It is drawn by the tool from the footprint (never
+    by hand) and is not a symbol (no BOM line, nothing in the netlist). Place: in the block of its symbol (J1's
+    "Reset and debug" frame), right of or below the symbol, 200 mil from the frame line and 300 mil from the
+    circuit; nothing of the circuit on it **[tool warns, lint `*_over_drawing`]**, no block frame line through it
+    **[lint `drawing_over_frame`]**. Its size depends on the names (J1 with vertical names: about 1700 x 2000 mil):
+    the block frame grows for it (1.3: blocks never squeezed).
 
 ### 7. Texts and notes
 
@@ -1039,7 +1087,7 @@ D's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and D's U6 (MFI343, R6 
 Pilot C (2026-12-04) made these templates (`schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`, `c_dc.md`): A / D's
 camera block = `cam_mcu` (U2 unit E, L2 / L5, the series resistors) + J3 as the board's own items (no `b2b_main`);
 `die23` and `cam_mcu` carry no frame (the board's frame holds both); J1 on A-D is drawn as one column
-(`Connector_Generic:Conn_01x10`, a pad field); a part numbered the other way round on a board takes the placement's
+(`Connector_Generic:Conn_01x10`, a pad field) with its pad map beside it (6.11); a part numbered the other way round on a board takes the placement's
 `turn:` (8-pin arrays: omit + the board's own symbol).
 
 ### 9. The family sheet plan

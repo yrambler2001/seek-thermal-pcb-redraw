@@ -16,7 +16,9 @@ labels without a sheet pin (and back), unknown refs / units / fields. It only ad
 split at T-joins, junction dots where 3+ ends meet, field places when not given (beside the body, as KiCad's autoplace
 would), #PWR / #FLG references, deterministic UUIDs (tools/sch_ids.py), the parts' fields from the PCB decisions,
 the intersheet references beside global labels ("[2,5]": KiCad's place; the project file's schematic.drawing
-setting that shows them is merged into <B>.kicad_pro, every other key kept).
+setting that shows them is merged into <B>.kicad_pro, every other key kept), the MPN (order code) shown under the
+Value (one unit of a multi-unit part), pad maps (`padmaps:`: a part's lands drawn from its footprint as sheet
+graphics in one KiCad group, as seen from the part's side).
 
 Coordinates on sheets / templates: mil (KiCad's 50 mil = 1.27 mm grid), x right, y down, page origin top-left; a value
 may carry its unit as a string ("12.7mm"). Symbol files (schematic_common/symbols/*.yaml): mm (the common contract).
@@ -757,6 +759,22 @@ def rect_of(pts):
     return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
 
 
+def arc_points(s, m, e, n=24):
+    """Points along the arc start -> mid -> end (for its extent); collinear points -> the three themselves."""
+    ax, ay, bx, by, cx, cy = s[0], s[1], m[0], m[1], e[0], e[1]
+    d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+    if abs(d) < 1e-12:
+        return [s, m, e]
+    ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d
+    uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d
+    r = math.hypot(ax - ux, ay - uy)
+    a0, a1, am = (math.atan2(p[1] - uy, p[0] - ux) for p in (s, e, m))
+    sweep = (a1 - a0) % (2 * math.pi)
+    if (am - a0) % (2 * math.pi) > sweep:      # the mid point lies on the other way round
+        sweep -= 2 * math.pi
+    return [(ux + r * math.cos(a0 + sweep * i / n), uy + r * math.sin(a0 + sweep * i / n)) for i in range(n + 1)]
+
+
 # ====================================================================================================== board data
 class BoardData:
     """What the schematic takes from the PCB side: parts and their fields, land pads, nets, footprint IDs."""
@@ -802,7 +820,7 @@ class BoardData:
 
 
 # ============================================================================================ schematic decisions
-SHEET_KEYS = {"symbols", "wires", "labels", "power", "flags", "nc", "texts", "frames", "templates", "note"}
+SHEET_KEYS = {"symbols", "wires", "labels", "power", "flags", "nc", "texts", "frames", "padmaps", "templates", "note"}
 ITEM_KEYS = {
     "symbols": ({"ref", "at"}, {"unit", "rot", "mirror", "fields", "show", "hide", "field_at", "id", "note"}),
     "wires": ({"pts"}, {"id", "note"}),
@@ -812,6 +830,7 @@ ITEM_KEYS = {
     "nc": ({"at"}, {"id", "note"}),
     "texts": ({"at", "text"}, {"size", "justify", "rot", "bold", "id", "note"}),
     "frames": ({"at", "size"}, {"title", "id", "note"}),
+    "padmaps": ({"ref", "at"}, {"view", "scale", "names", "names_rot", "title", "id", "note"}),
     "templates": ({"template", "at"}, {"refs", "nets", "omit", "turn", "id", "note"}),
 }
 TOP_KEYS = {"title", "original", "date", "rev", "company", "comments", "paper", "sheets", "note", "root_title"}
@@ -950,6 +969,14 @@ def expand_templates(content, where, P):
                     if any(names_omitted(q) for q in pts):
                         continue
                     e["pts"] = [shift_pt(q, d, refmap, turn) for q in pts]
+                elif kind == "padmaps":           # the map of a template ref's pads: mapped like the symbol
+                    if str(e["ref"]) in omit:
+                        continue
+                    if str(e["ref"]).startswith("T_") and str(e["ref"]) not in refmap:
+                        P.err(e["_where"], f"padmaps: template ref {e['ref']} has no board ref (refs:)")
+                        continue
+                    e["ref"] = refmap.get(str(e["ref"]), str(e["ref"]))
+                    e["at"] = shift_pt(e["at"], d, refmap)
                 else:
                     if names_omitted(e.get("at")):
                         continue
@@ -991,6 +1018,7 @@ class Sheet:
         self.placed: list[Placed] = []
         self.wires, self.junctions, self.labels, self.power, self.flags = [], [], [], [], []
         self.ncs, self.texts, self.frames = [], [], []
+        self.padmaps = []           # pad maps: sheet graphics + texts (Drawing._padmap)
         self.children = []          # Sheet symbols on this sheet: dicts (sheet, at, size, pins)
         self.libs: dict[str, LibSym] = {}
         self.hier_labels = {}
@@ -1006,6 +1034,7 @@ class Drawing:
         self.sheets: list[Sheet] = []
         self.symbol_of: dict[str, str] = {}
         self.sym_issues: dict[str, list] = {}     # ref -> [(where, msg)]: errors if the part is placed, else warnings
+        self.mpn_unit: dict[str, int] = {}        # multi-unit part -> the unit that shows its MPN (_fields)
         if not (self.dir / "schematic.yaml").is_file():
             P.err(rel(self.dir), "no schematic.yaml (no schematic decisions for this board)")
             return
@@ -1013,6 +1042,7 @@ class Drawing:
         self._symbols()
         for sh in self.sheets:
             self._draw(sh)
+        self._fields()
         self._check_hierarchy()
         self._check_board()
 
@@ -1441,9 +1471,12 @@ class Drawing:
                 continue
             size = (length(sz[0], w, P), length(sz[1], w, P))
             sh.frames.append({"at": at, "size": size, "title": str(e.get("title") or "")})
-        # fields ------------------------------------------------------------------------------------------------
-        for pl in sh.placed:
-            self.place_fields(pl)   # a turned template ref too: its `fields:` side / field_at as the template says
+        # fields: placed after every sheet is drawn (Drawing._fields: the MPN of a multi-unit part goes on one unit)
+        # pad maps ----------------------------------------------------------------------------------------------
+        for e in content["padmaps"]:
+            pm = self._padmap(e, sh)
+            if pm is not None:
+                sh.padmaps.append(pm)
         # per-pin hints against the PCB nets -----------------------------------------------------------------------
         nc_pts = {K(p) for p in sh.ncs}
         attached = set(deg) | label_pts | set(pwr_pts) | set(sheetpin_pts)
@@ -1469,9 +1502,28 @@ class Drawing:
                 a, b = boxes[i][0], boxes[j][0]
                 if a[0] < b[2] - 0.01 and b[0] < a[2] - 0.01 and a[1] < b[3] - 0.01 and b[1] < a[3] - 0.01:
                     P.warn(rel(sh.content_path), f"symbol bodies overlap: {boxes[i][1]} and {boxes[j][1]}")
+        for pm in sh.padmaps:        # a pad map is a drawing: nothing of the circuit on it
+            f = pm["frame"]
+            for pl in sh.placed:
+                g = pl.bbox
+                if g[0] < f[2] and f[0] < g[2] and g[1] < f[3] and f[1] < g[3]:
+                    P.warn(pm["where"], f"pad map {pm['ref']} overlaps {pl.ref}" +
+                           (f" unit {pl.unit}" if len(pl.ls.units) > 1 else ""))
+            for a, b, w in wires:
+                if min(a[0], b[0]) < f[2] and max(a[0], b[0]) > f[0] and min(a[1], b[1]) < f[3] and \
+                        max(a[1], b[1]) > f[1]:
+                    P.warn(pm["where"], f"pad map {pm['ref']}: a wire runs across it ({w})")
+                    break
+            for q in [lb["at"] for lb in sh.labels] + [q["at"] for q in sh.power + sh.flags] + \
+                     [t["at"] for t in sh.texts]:
+                if f[0] < q[0] < f[2] and f[1] < q[1] < f[3]:
+                    P.warn(pm["where"], f"pad map {pm['ref']}: a label / power symbol / text at {mil(q[0])}, "
+                                        f"{mil(q[1])} mil lies on it")
+                    break
         pw, ph = PAPER.get(sh.paper, PAPER["A3"])
         pts = [p for a, b, w in wires for p in (a, b)] + [pl.bbox[:2] for pl in sh.placed] + \
-              [pl.bbox[2:] for pl in sh.placed] + [lb["at"] for lb in sh.labels]
+              [pl.bbox[2:] for pl in sh.placed] + [lb["at"] for lb in sh.labels] + \
+              [p for pm in sh.padmaps for p in (pm["frame"][:2], pm["frame"][2:])]
         tx, ty = pw - FRAME_MARGIN - TITLE_BLOCK[0], ph - FRAME_MARGIN - TITLE_BLOCK[1]
         for p in pts:
             if not (FRAME_MARGIN <= p[0] <= pw - FRAME_MARGIN and FRAME_MARGIN <= p[1] <= ph - FRAME_MARGIN):
@@ -1571,8 +1623,30 @@ class Drawing:
         return DIR_ANGLE[DIRS[d]]
 
     # ---------------------------------------------------------------------------------------------- fields
+    def _fields(self):
+        """Field places of every placed unit (place_fields). A part with several units shows its MPN on ONE unit:
+        the unit with `show: [MPN]`, else its lowest placed unit (KiCad stores the fields per placed unit, each with
+        its own visibility: shown on every unit, the code would print once per unit)."""
+        units = {}
+        for sh in self.sheets:
+            for pl in sh.placed:
+                units.setdefault(pl.ref, []).append(pl)
+        for ref, pls in units.items():
+            if len(pls[0].ls.units) < 2:
+                continue
+            asked = sorted(pl.unit for pl in pls if "MPN" in [str(x) for x in pl.spec.get("show") or []])
+            if len(asked) > 1:
+                self.P.warn(pls[0].where, f"{ref}: show: [MPN] on units {asked} (the order code belongs on one unit)")
+            self.mpn_unit[ref] = asked[0] if asked else min(pl.unit for pl in pls)
+        for sh in self.sheets:
+            for pl in sh.placed:
+                self.place_fields(pl)   # a turned template ref too: its `fields:` side / field_at as the template says
+
     def place_fields(self, pl: Placed):
-        """Rendered places (horizontal text) of Reference / Value (+ shown fields), beside the body."""
+        """Rendered places (horizontal text) of Reference / Value / MPN (+ shown fields), beside the body. MPN (the
+        order code) is shown by default when the part has an mpn that differs from its Value (`hide: [MPN]` opts
+        out, `show: [MPN]` shows it even when equal); a field the part does not have (MPN, Manufacturer) is never
+        shown. With `field_at` for the Value but not the MPN, the MPN goes one line (100 mil) under the Value."""
         P = self.P
         e = pl.spec
         w = pl.where
@@ -1582,7 +1656,14 @@ class Drawing:
         for f in hide | set(show):
             if f not in known:
                 P.err(w, f"field {f} unknown ({', '.join(sorted(known))})")
-        vis = [f for f in ["Reference", "Value"] + show if f not in hide]
+        part = self.B.parts.get(pl.ref) or {}
+        have = {nm for k, nm in PART_FIELDS if part.get(k) not in (None, "")}
+        mpn = "MPN" in have and str(part.get("mpn")) != str(part.get("value") if part.get("value") is not None
+                                                             else "") and self.mpn_unit.get(pl.ref, pl.unit) == pl.unit
+        vis = ["Reference", "Value"] + (["MPN"] if mpn else [])
+        vis += [f for f in show if f not in vis]
+        extra = {nm for _, nm in PART_FIELDS}
+        vis = [f for f in vis if f not in hide and (f not in extra or f in have)]
         x0, y0, x1, y1 = pl.bbox
         gx0, gy0, gx1, gy1 = pl.gbox
         side = e.get("fields")
@@ -1619,6 +1700,7 @@ class Drawing:
             cx = (gx0 + gx1) / 2
             for i, f in enumerate(vis):
                 out[f] = (r4(cx), r4(y0 - 1.27) if i == 0 else r4(y1 + 1.27 + (i - 1) * PIN_PITCH), "center")
+        fa = {}
         for f, v in (e.get("field_at") or {}).items():
             if f not in known:
                 P.err(w, f"field_at: field {f} unknown")
@@ -1635,10 +1717,289 @@ class Drawing:
             if j not in ("left", "right", "center"):
                 P.err(w, f"field_at {f}: justify left, right or center")
                 j = "left"
-            out[f] = (r4(xy[0]), r4(xy[1]), j)
+            fa[f] = (r4(xy[0]), r4(xy[1]), j)
             if f in hide:
                 P.err(w, f"field {f} is both hidden and placed")
+        pinned = None         # a shown field after Reference / Value follows the field placed by hand before it
+        for f in vis:
+            if f in fa:
+                out[f] = pinned = fa[f]
+            elif pinned is not None and f not in ("Reference", "Value"):
+                out[f] = pinned = (pinned[0], r4(pinned[1] + PIN_PITCH), pinned[2])
+            else:
+                pinned = None
+        for f, v in fa.items():
+            out[f] = v
         pl.fields = out
+
+    # ---------------------------------------------------------------------------------------------- pad maps
+    def _padmap(self, e, sh: Sheet):
+        """A pad map (`padmaps:` item): the physical arrangement of a part's lands, drawn from the board's own
+        footprint and the part's rot / side (the geometry of the PCB build, decisions.Design.place) as seen from
+        `view` (bottom = the board turned over: top view mirrored left <-> right), scaled by `scale` (sheet mm per
+        board mm): every pad's outline, its number inside, its name outside the field (top row above, bottom row
+        below; or left / right of a field of 1-2 columns), a pin-1 dot, a title, a frame whose top-left = `at`.
+        Sheet graphics and texts only (no symbol: nothing in the BOM / netlist / parity), one KiCad group."""
+        P, w = self.P, e["_where"]
+        ref = str(e["ref"])
+        D = self.B.D
+        part = self.B.parts.get(ref)
+        if part is None:
+            P.err(w, f"padmaps: {ref} is not a part of {self.board}")
+            return None
+        fp = D.footprints.get(part.get("fp")) or {}
+        pads = [pd for pd in fp.get("pads") or [] if isinstance(pd, dict) and pd.get("at") is not None]
+        if not pads:
+            P.err(w, f"padmaps: {ref}'s land {part.get('fp')} has no pads")
+            return None
+        at = self.pt(e["at"], w, sh, {}, allow_pin=False)
+        if at is None:
+            return None
+        if not any(pl.ref == ref for pl in sh.placed):
+            P.warn(w, f"padmaps: {ref} has no unit on sheet {sh.id} (a pad map goes beside its symbol)")
+        side = str(part.get("side", "top"))
+        view = str(e.get("view") or side)
+        if view not in ("top", "bottom"):
+            P.err(w, f"padmaps {ref}: view {view!r}: top or bottom")
+            view = side
+        L, mpu = D.L, D.b.mm_per_unit
+        pat, prot = part.get("_at") or (0.0, 0.0), float(part.get("rot", 0) or 0)
+        sx = -1.0 if view == "bottom" else 1.0
+
+        def board_mm(pd, q):          # pad-local point (board units) -> view (mm, x right, y down)
+            r = math.radians(float(pd.get("rot", 0) or 0))
+            c, s = math.cos(r), math.sin(r)
+            x, y = q
+            lx, ly = x * c + y * s, -x * s + y * c                     # the pad's own turn (KiCad: CCW)
+            b = D.place((L(pd["at"][0]) + lx, L(pd["at"][1]) + ly), pat, prot, side)
+            return (sx * b[0] * mpu, b[1] * mpu)
+
+        try:
+            centres = [board_mm(pd, (0.0, 0.0)) for pd in pads]
+        except (TypeError, ValueError, IndexError) as ex:
+            P.err(w, f"padmaps {ref}: pad geometry not readable ({ex})")
+            return None
+        dist = [math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(centres) for b in centres[i + 1:]]
+        dist = [d for d in dist if d > 1e-3]
+        pitch = min(dist) if dist else None
+        scale = e.get("scale")
+        if scale is not None and (isinstance(scale, bool) or not isinstance(scale, (int, float)) or scale <= 0):
+            P.err(w, f"padmaps {ref}: scale {scale!r}: a number > 0 (sheet mm per board mm)")
+            scale = None
+        if scale is None:             # pitch >= 300 mil on the sheet: whole multiples
+            ref_len = pitch or max(1e-3, max(self._pad_size(pd, L)[0] * mpu for pd in pads))
+            scale = float(max(1, math.ceil(7.62 / ref_len - 0.05)))   # 0.05: a pitch measured 49.9 mil stays x 6
+        scale = float(scale)
+        cx0 = (min(c[0] for c in centres) + max(c[0] for c in centres)) / 2
+        cy0 = (min(c[1] for c in centres) + max(c[1] for c in centres)) / 2
+
+        def T(pd, q):                 # pad-local point -> map point (sheet mm, field centre = 0, 0)
+            b = board_mm(pd, q)
+            return (scale * (b[0] - cx0), scale * (b[1] - cy0))
+
+        # names: names: > the PCB net (no /sheet/ path) > "nc"
+        given = e.get("names") or {}
+        if not isinstance(given, dict):
+            P.err(w, f"padmaps {ref}: names: a mapping {{pad: text}}")
+            given = {}
+        given = {str(k): str(v) for k, v in given.items()}
+        nums = [str(pd["num"]) for pd in pads]
+        for k in given:
+            if k not in nums:
+                P.err(w, f"padmaps {ref}: names: {ref} has no pad {k}")
+        names = {}
+        for n in nums:
+            if n in given:
+                names[n] = given[n]
+                continue
+            net = self.B.pad_net.get(f"{ref}.{n}")
+            if net in (None, ""):
+                names[n] = "nc"
+            elif net.startswith(("Net-(", "unconnected-(")):
+                P.err(w, f"padmaps {ref}: pad {n} is on the unlabelled net {net}: give its name in names: {{{n}: ...}}")
+                names[n] = "?"
+            else:
+                names[n] = net.rsplit("/", 1)[-1] if net.startswith("/") else net
+        # pads: outlines on the map, their boxes
+        gfx, texts, boxes = [], [], []
+        pinfo = []
+        for pd, n in zip(pads, nums):
+            prims = []
+            for pr in self._pad_outline(pd, L):
+                if pr[0] == "circle":
+                    c = T(pd, pr[1])
+                    prims.append(("circle", c, pr[2] * mpu * scale))
+                elif pr[0] == "arc":
+                    prims.append(("arc",) + tuple(T(pd, q) for q in pr[1:]))
+                else:
+                    prims.append(("poly", [T(pd, q) for q in pr[1]], pr[2]))
+            pts = []
+            for pr in prims:
+                if pr[0] == "circle":
+                    pts += [(pr[1][0] - pr[2], pr[1][1] - pr[2]), (pr[1][0] + pr[2], pr[1][1] + pr[2])]
+                elif pr[0] == "arc":
+                    pts += arc_points(*pr[1:])
+                else:
+                    pts += pr[1]
+            if len(prims) == 1 and prims[0][0] == "poly" and len(prims[0][1]) == 4 and prims[0][2]:
+                q = prims[0][1]          # an axis-aligned rectangle -> KiCad's rectangle
+                xs, ys = sorted({round(p[0], 4) for p in q}), sorted({round(p[1], 4) for p in q})
+                if len(xs) == 2 and len(ys) == 2:
+                    prims = [("rect", (xs[0], ys[0]), (xs[1], ys[1]))]
+            gfx += prims
+            bx = rect_of(pts)
+            boxes.append(bx)
+            c = T(pd, (0.0, 0.0))
+            pinfo.append((n, c, bx))
+            texts.append({"text": n, "at": c, "rot": 0, "justify": None})
+        # names outside the field: rows (1-2) above / below, else columns (1-2) left / right
+        GAP, R1 = 1.27, 0.635
+        rows = {}
+        for n, c, bx in pinfo:
+            rows.setdefault(round(c[1], 2), []).append((n, c, bx))
+        cols = {}
+        for n, c, bx in pinfo:
+            cols.setdefault(round(c[0], 2), []).append((n, c, bx))
+        th = TEXT
+        nrot = e.get("names_rot")
+        if nrot not in (None, 0, 90):
+            P.err(w, f"padmaps {ref}: names_rot {nrot!r}: 0 (horizontal) or 90 (reading upwards)")
+            nrot = None
+        if len(rows) <= 2:
+            mode = "rows"
+            if nrot is None:          # horizontal when every name fits between its row neighbours
+                nrot = 0
+                for ys, row in rows.items():
+                    xs = sorted(c[0] for _, c, _ in row)
+                    sp = min((b - a for a, b in zip(xs, xs[1:])), default=None)
+                    if sp is not None and any(kicad_text_w(names[n], th) + GAP > sp for n, _, _ in row):
+                        nrot = 90
+            ykeys = sorted(rows)
+            for k, ys in enumerate(ykeys):
+                row = rows[ys]
+                above = k == 0
+                if above:
+                    ya = min(bx[1] for _, _, bx in row) - GAP
+                else:
+                    ya = max(bx[3] for _, _, bx in row) + GAP
+                for n, c, bx in row:
+                    tw = kicad_text_w(names[n], th)
+                    if nrot == 90:
+                        texts.append({"text": names[n], "at": (c[0], ya), "rot": 90,
+                                      "justify": "left" if above else "right"})
+                        boxes.append((c[0] - th / 2, ya - tw, c[0] + th / 2, ya) if above else
+                                     (c[0] - th / 2, ya, c[0] + th / 2, ya + tw))
+                    else:
+                        texts.append({"text": names[n], "at": (c[0], ya), "rot": 0,
+                                      "justify": "bottom" if above else "top"})
+                        boxes.append((c[0] - tw / 2, ya - th, c[0] + tw / 2, ya) if above else
+                                     (c[0] - tw / 2, ya, c[0] + tw / 2, ya + th))
+        elif len(cols) <= 2:
+            mode = "cols"
+            if nrot == 90:
+                P.err(w, f"padmaps {ref}: names_rot 90 only for a field of 1-2 rows (names above / below)")
+            xkeys = sorted(cols)
+            for k, xs in enumerate(xkeys):
+                col = cols[xs]
+                right = k == len(xkeys) - 1
+                xa = max(bx[2] for _, _, bx in col) + GAP if right else min(bx[0] for _, _, bx in col) - GAP
+                for n, c, bx in col:
+                    tw = kicad_text_w(names[n], th)
+                    texts.append({"text": names[n], "at": (xa, c[1]), "rot": 0, "justify": "left" if right else "right"})
+                    boxes.append((xa, c[1] - th / 2, xa + tw, c[1] + th / 2) if right else
+                                 (xa - tw, c[1] - th / 2, xa, c[1] + th / 2))
+        else:
+            P.err(w, f"padmaps {ref}: {len(rows)} rows and {len(cols)} columns of pads: the names fit outside a "
+                     "field of 1-2 rows or 1-2 columns only")
+            return None
+        # pin-1 mark: a dot beside pad 1, away from the field's centre (rows: left / right; columns: above / below)
+        n1 = "1" if "1" in nums else sorted(nums, key=lambda s: (len(s), s))[0]
+        _, c1, b1 = next(p for p in pinfo if p[0] == n1)
+        if mode == "rows":
+            d = (1 if c1[0] >= 0 else -1, 0)
+        else:
+            d = (0, 1 if c1[1] > 0 else -1)
+        RD = 0.508                    # the dot: 40 mil across, 25 mil clear of pad 1
+        if d[0]:
+            dot = (b1[2] + R1 + RD if d[0] > 0 else b1[0] - R1 - RD, c1[1])
+        else:
+            dot = (c1[0], b1[3] + R1 + RD if d[1] > 0 else b1[1] - R1 - RD)
+        gfx.append(("dot", dot, RD))
+        boxes.append((dot[0] - RD, dot[1] - RD, dot[0] + RD, dot[1] + RD))
+        # title and frame (top-left = at; the content centred under the title, 100 mil margins; size in 100 mil)
+        pitch_mm = round(pitch, 2) if pitch else None
+        title = e.get("title")
+        title_default = title is None
+        if title_default:
+            title = f"{{ref}} pads, {view} view" + (f", {pitch_mm:g} mm pitch" if pitch_mm else "")
+        title = str(title)
+        cb = rect_of([(b[0], b[1]) for b in boxes] + [(b[2], b[3]) for b in boxes])
+        tw = kicad_text_w(title.replace("{ref}", ref), TEXT)
+        W = ceil_to(max(cb[2] - cb[0] + 2 * 2.54, tw + 2 * 1.27), 2.54)
+        H = ceil_to(5.08 + cb[3] - cb[1] + 2.54, 2.54)
+        ox = at[0] + W / 2 - (cb[0] + cb[2]) / 2
+        oy = at[1] + 5.08 - cb[1] + (H - (5.08 + cb[3] - cb[1] + 2.54)) / 2   # the rounding's slack: half above
+
+        def mv(p):
+            return (r4(p[0] + ox), r4(p[1] + oy))
+        out_g = [("frame", at, (r4(at[0] + W), r4(at[1] + H)))]
+        for g in gfx:
+            if g[0] == "rect":
+                out_g.append(("rect", mv(g[1]), mv(g[2])))
+            elif g[0] in ("circle", "dot"):
+                out_g.append((g[0], mv(g[1]), r4(g[2])))
+            elif g[0] == "arc":
+                out_g.append(("arc", mv(g[1]), mv(g[2]), mv(g[3])))
+            else:
+                out_g.append(("poly", [mv(p) for p in g[1]], g[2]))
+        out_t = [{"text": title, "at": (r4(at[0] + 1.27), r4(at[1] + 2.54)), "rot": 0, "justify": "left bottom"}]
+        out_t += [dict(t, at=mv(t["at"])) for t in texts]
+        frame = (at[0], at[1], r4(at[0] + W), r4(at[1] + H))
+        P.info.append(f"{rel(sh.content_path)}: pad map {ref} ({view} view, scale {scale:g}): frame [{mil(frame[0])}, "
+                      f"{mil(frame[1])}] - [{mil(frame[2])}, {mil(frame[3])}] mil")
+        return {"ref": ref, "where": w, "frame": frame, "gfx": out_g, "texts": out_t, "title_default": title_default}
+
+    @staticmethod
+    def _pad_size(pd, L):
+        sz = pd.get("size")
+        if isinstance(sz, list) and len(sz) == 2:
+            return (L(sz[0]), L(sz[1]))
+        return (L(sz), L(sz))
+
+    def _pad_outline(self, pd, L):
+        """A pad's outline in its own frame (board units, y down): [("circle", c, r) | ("arc", start, mid, end) |
+        ("poly", [points], closed)] for KiCad's pad shapes (oval = a stadium, roundrect = arcs at the corners)."""
+        wv, hv = self._pad_size(pd, L)
+        shape = str(pd.get("shape"))
+        x, y = wv / 2, hv / 2
+        if shape == "circle" or (shape == "oval" and abs(wv - hv) < 1e-9):
+            return [("circle", (0.0, 0.0), x)]
+        if shape == "oval":
+            if wv > hv:
+                r, a = y, x - y
+                return [("poly", [(-a, -r), (a, -r)], False), ("arc", (a, -r), (x, 0.0), (a, r)),
+                        ("poly", [(a, r), (-a, r)], False), ("arc", (-a, r), (-x, 0.0), (-a, -r))]
+            r, a = x, y - x
+            return [("poly", [(r, -a), (r, a)], False), ("arc", (r, a), (0.0, y), (-r, a)),
+                    ("poly", [(-r, a), (-r, -a)], False), ("arc", (-r, -a), (0.0, -y), (r, -a))]
+        if shape == "roundrect" and float(L(pd.get("r", 0) or 0)) > 0:
+            r = min(float(L(pd["r"])), x, y)
+            k = r * (1 - 1 / math.sqrt(2))
+            return [("poly", [(-x + r, -y), (x - r, -y)], False), ("arc", (x - r, -y), (x - k, -y + k), (x, -y + r)),
+                    ("poly", [(x, -y + r), (x, y - r)], False), ("arc", (x, y - r), (x - k, y - k), (x - r, y)),
+                    ("poly", [(x - r, y), (-x + r, y)], False), ("arc", (-x + r, y), (-x + k, y - k), (-x, y - r)),
+                    ("poly", [(-x, y - r), (-x, -y + r)], False), ("arc", (-x, -y + r), (-x + k, -y + k), (-x + r, -y))]
+        if shape == "chamfrect" and float(L(pd.get("chamfer", 0) or 0)) > 0:
+            c = min(float(L(pd["chamfer"])), x, y)
+            corners = {str(s) for s in pd.get("corners") or []}
+            pts = []
+            for cx, cy, nm, d1, d2 in ((-x, -y, "tl", (0, c), (c, 0)), (x, -y, "tr", (-c, 0), (0, c)),
+                                       (x, y, "br", (0, -c), (-c, 0)), (-x, y, "bl", (c, 0), (0, -c))):
+                pts += [(cx + d1[0], cy + d1[1]), (cx + d2[0], cy + d2[1])] if nm in corners else [(cx, cy)]
+            return [("poly", pts, True)]
+        if shape == "custom" and pd.get("pts"):
+            return [("poly", [(float(L(q[0])), float(L(q[1]))) for q in pd["pts"]], True)]
+        return [("poly", [(-x, -y), (x, -y), (x, y), (-x, y)], True)]
 
     # ---------------------------------------------------------------------------------------------- checks
     def _check_hierarchy(self):
@@ -1838,8 +2199,46 @@ def sheet_items(dr: Drawing, sh: Sheet, ctx: Ctx, inst_path: str, child_paths: d
             items.append(S("text", f["title"], S("exclude_from_sim", Sym("no")), S("at", r4(x + 1.27), r4(y + 2.54), 0),
                            eff(1.524, "left bottom", bold=True),
                            S("uuid", sch_ids.uid(f"{board}/{sh.id}/frame/{i}/title"))))
+    for i, pm in enumerate(sh.padmaps):
+        items += padmap_items(pm, ctx, f"{board}/{sh.id}/padmap/{i}/{pm['ref']}")
     for c in sh.children:
         items.append(emit_sheet_symbol(c, ctx, inst_path, child_paths[c["sheet"].id][1], child_paths[c["sheet"].id][0]))
+    return items
+
+
+def padmap_items(pm, ctx: Ctx, key):
+    """A pad map's sheet graphics and texts + one KiCad group holding them ("Pad map J1": moved as one item)."""
+    items, members = [], []
+
+    def stroke(wd=0):
+        return S("stroke", S("width", wd), S("type", Sym("default")))
+
+    def fill(kind="none"):
+        return S("fill", S("type", Sym(kind)))
+    for i, g in enumerate(pm["gfx"]):
+        u = sch_ids.uid(f"{key}/g/{i}")
+        if g[0] in ("frame", "rect"):
+            it = S("rectangle", S("start", g[1][0], g[1][1]), S("end", g[2][0], g[2][1]),
+                   S("stroke", S("width", 0), S("type", Sym("solid"))) if g[0] == "frame" else stroke(0.254), fill())
+        elif g[0] in ("circle", "dot"):
+            it = S("circle", S("center", g[1][0], g[1][1]), S("radius", g[2]), stroke(0 if g[0] == "dot" else 0.254),
+                   fill("outline" if g[0] == "dot" else "none"))
+        elif g[0] == "arc":
+            it = S("arc", S("start", *g[1]), S("mid", *g[2]), S("end", *g[3]), stroke(0.254), fill())
+        else:
+            pts = list(g[1]) + ([g[1][0]] if g[2] else [])
+            it = S("polyline", S("pts", *[S("xy", p[0], p[1]) for p in pts]), stroke(0.254), fill())
+        it.append(S("uuid", u))
+        items.append(it)
+        members.append(u)
+    ref = ctx.ref_prefix + pm["ref"]
+    for i, t in enumerate(pm["texts"]):
+        u = sch_ids.uid(f"{key}/t/{i}")
+        txt = t["text"].replace("{ref}", ref) if (i == 0 and pm["title_default"]) else t["text"]
+        items.append(S("text", txt, S("exclude_from_sim", Sym("no")), S("at", t["at"][0], t["at"][1], t["rot"]),
+                       eff(TEXT, t["justify"]), S("uuid", u)))
+        members.append(u)
+    items.append(S("group", f"Pad map {ref}", S("uuid", sch_ids.uid(f"{key}/group")), S("members", *members)))
     return items
 
 
@@ -1980,6 +2379,8 @@ def report(P: Problems, title):
         print("  warn ", w)
     if len(P.warnings) > 200:
         print(f"  ... {len(P.warnings) - 200} more warnings")
+    for i in P.info:
+        print("  info ", i)
 
 
 def out_dir(board, work):

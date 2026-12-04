@@ -26,8 +26,10 @@ Checks (each section lists its problems; exit code 0 even with problems, 2 when 
            4-way joins; overlapping / diagonal / zero-length wires; labels not on a wire; no-connect flags off a
            pin; overlapping texts (fields, labels, pin names / numbers, notes), texts over symbol bodies or wires,
            symbols overlapping, wires through bodies, pins ending in another body; fields stored turned 180 / 270
-           (KiCad shows them turned back: "upside down"); style notes (redundant junctions, a field on its own
-           body, vertical field text). Text boxes are estimated from KiCad's stroke-font advance widths (measured
+           (KiCad shows them turned back: "upside down"); drawings (a KiCad group of sheet graphics: the pad maps of
+           tools/sch.py `padmaps:`): no text, wire, symbol body or pin of the circuit on one, no block frame line
+           through one, no two overlapping (their own texts are checked like any text); style notes (redundant
+           junctions, a field on its own body, vertical field text). Text boxes are estimated from KiCad's stroke-font advance widths (measured
            from its SVG export) and its placement rules; tolerance 0.1 mm.
   --pair   the combined pair project (work/pairs/<pair>/<pair>.kicad_sch, or --work / --dir) vs the complete board
            through the role map schematic_common/pairs/<pair>.yaml (format in that folder's files): series parts
@@ -624,6 +626,58 @@ class LibSym:
         return [d for u, s, k, d in self.parts if k == kind and u in (0, unit) and s in (0, style)]
 
 
+def graphic_box(g):
+    """The drawn extent (mm, the pen included) of a sheet graphic: rectangle, circle, arc, polyline, bezier."""
+    k = str(g[0])
+    try:
+        if k == "rectangle":
+            s, e = find(g, "start"), find(g, "end")
+            pts = [(f(s[1]), f(s[2])), (f(e[1]), f(e[2]))]
+        elif k == "circle":
+            c, r = find(g, "center"), f(find(g, "radius")[1])
+            pts = [(f(c[1]) - r, f(c[2]) - r), (f(c[1]) + r, f(c[2]) + r)]
+        elif k == "arc":
+            (ax, ay), (bx, by), (cx, cy) = [(f(find(g, q)[1]), f(find(g, q)[2])) for q in ("start", "mid", "end")]
+            pts = [(ax, ay), (bx, by), (cx, cy)]
+            d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+            if abs(d) > 1e-12:          # the circle's extremes that lie on the arc
+                ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d
+                uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d
+                r = math.hypot(ax - ux, ay - uy)
+                a0, a1, am = (math.atan2(p[1] - uy, p[0] - ux) for p in ((ax, ay), (cx, cy), (bx, by)))
+                sweep = (a1 - a0) % (2 * math.pi)
+                if (am - a0) % (2 * math.pi) > sweep:
+                    sweep -= 2 * math.pi
+                pts += [(ux + r * math.cos(a0 + sweep * i / 24), uy + r * math.sin(a0 + sweep * i / 24))
+                        for i in range(25)]
+        else:
+            pp = find(g, "pts")
+            pts = [(f(q[1]), f(q[2])) for q in find_all(pp, "xy")] if pp is not None else []
+        if not pts:
+            return None
+        st = find(g, "stroke")
+        wd = f(find(st, "width")[1], 0) if st is not None and find(st, "width") else 0.0
+        h = max(wd, PEN) / 2
+        return (min(p[0] for p in pts) - h, min(p[1] for p in pts) - h, max(p[0] for p in pts) + h,
+                max(p[1] for p in pts) + h)
+    except (TypeError, IndexError, ValueError):
+        return None
+
+
+def sheet_drawings(sh):
+    """Drawings of a sheet: each KiCad group holding sheet graphics (a pad map: tools/sch.py `padmaps:`) ->
+    (group name, box over its graphics and texts, member uuids)."""
+    out = []
+    for gr in sh.groups:
+        bs = [g["box"] for g in sh.graphics if g["uuid"] in gr["members"]]
+        if not bs:
+            continue
+        bs += [text_box(t)[0] for t in sh.texts if t.get("uuid") in gr["members"]]
+        out.append((gr["name"] or "group", (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs),
+                                            max(b[3] for b in bs)), gr["members"]))
+    return out
+
+
 class Sheet:
     """One schematic file: its items in sheet mm (y down)."""
 
@@ -633,6 +687,7 @@ class Sheet:
         ls = find(self.root, "lib_symbols")
         self.lib = {str(s[1]): LibSym(s) for s in (find_all(ls, "symbol") if ls else [])}
         self.symbols, self.wires, self.junctions, self.ncs, self.labels, self.texts, self.sheets = [], [], [], [], [], [], []
+        self.graphics, self.groups = [], []      # sheet graphics (block frames, pad maps ...), KiCad groups
         self.problems = []
         for it in self.root[1:]:
             if not isinstance(it, list) or not it:
@@ -660,9 +715,23 @@ class Sheet:
             elif k == "text":
                 at = find(it, "at")
                 size, hj, vj, hide = effects_of(it)
+                u = find(it, "uuid")
                 if not hide:
                     self.texts.append({"text": str(it[1]), "x": f(at[1]), "y": f(at[2]),
-                                       "a": f(at[3]) if len(at) > 3 else 0.0, "size": size, "hj": hj, "vj": vj})
+                                       "a": f(at[3]) if len(at) > 3 else 0.0, "size": size, "hj": hj, "vj": vj,
+                                       "uuid": str(u[1]) if u is not None else None})
+            elif k in ("rectangle", "circle", "arc", "polyline", "bezier"):
+                b = graphic_box(it)
+                st = find(it, "stroke")
+                ty = find(st, "type") if st is not None else None
+                u = find(it, "uuid")
+                if b is not None:
+                    self.graphics.append({"kind": k, "box": b, "dash": ty is not None and str(ty[1]) != "solid"
+                                          and str(ty[1]) != "default", "uuid": str(u[1]) if u is not None else None})
+            elif k == "group":
+                mem = find(it, "members")
+                self.groups.append({"name": str(it[1]) if len(it) > 1 and not isinstance(it[1], list) else "",
+                                    "members": {str(x) for x in (mem[1:] if mem is not None else [])}})
             elif k == "sheet":
                 at, sz = find(it, "at"), find(it, "size")
                 props = {str(p[1]): str(p[2]) for p in find_all(it, "property")}
@@ -964,7 +1033,7 @@ def texts_and_bodies(sh, placed, add=None):
                   "ref": None, "at": (lb["x"], lb["y"]), "pin": None})
     for t in sh.texts:
         T.append({"box": text_box(t)[0], "kind": "text", "text": t["text"], "owner": None, "ref": None,
-                  "at": (t["x"], t["y"]), "pin": None})
+                  "at": (t["x"], t["y"]), "pin": None, "uuid": t.get("uuid")})
     bodies = [(s, body) for s, _, _, body in placed if body is not None]
     for st in sh.sheets:
         bodies.append(({"ref": f"sheet {st['name']}", "lib_id": "sheet"},
@@ -1186,6 +1255,39 @@ def lint(sheets):
                 if seg_hits_box(w, shrink(body, TOL)):
                     add(sh, (w[0][0] + w[1][0]) / 2, (w[0][1] + w[1][1]) / 2, "wire_over_body",
                         f"wire ({w[0][0]:.2f}, {w[0][1]:.2f})-({w[1][0]:.2f}, {w[1][1]:.2f}) runs through the body of {s['ref']}")
+        # ---- drawings (a KiCad group of sheet graphics, e.g. a pad map): nothing of the circuit on them; its own
+        # texts are checked like any text above
+        drawings = sheet_drawings(sh)
+        stats["drawings"] += len(drawings)
+        frames = [g["box"] for g in sh.graphics if g["kind"] == "rectangle" and g["dash"]
+                  and not any(g["uuid"] in m for _, _, m in drawings)]
+        for i, (name, box, mem) in enumerate(drawings):
+            bb = shrink(box, TOL)
+            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            for t in T:
+                if t.get("uuid") not in mem and overlap(t["box"], box):
+                    add(sh, t["at"][0], t["at"][1], "text_over_drawing", f"{desc(t)} lies on the drawing '{name}'")
+            for w in wires:
+                if seg_hits_box(w, bb):
+                    add(sh, (w[0][0] + w[1][0]) / 2, (w[0][1] + w[1][1]) / 2, "wire_over_drawing",
+                        f"wire ({w[0][0]:.2f}, {w[0][1]:.2f})-({w[1][0]:.2f}, {w[1][1]:.2f}) runs across the drawing '{name}'")
+            for s, pins, _, body in placed + [(s, [], [], body) for s, body in bodies if s.get("lib_id") == "sheet"]:
+                if body is not None and overlap(body, box):
+                    add(sh, (body[0] + body[2]) / 2, (body[1] + body[3]) / 2, "symbol_over_drawing",
+                        f"the body of {s['ref']} lies on the drawing '{name}'")
+                    continue
+                p = next((p for p in pins if inside(p["at"], box) or seg_hits_box((p["at"], p["end"]), bb)), None)
+                if p is not None:
+                    add(sh, p["at"][0], p["at"][1], "pin_over_drawing",
+                        f"pin {s['ref']}.{p['num']} lies on the drawing '{name}'")
+            for fb in frames:            # a block frame's line through the drawing
+                within = fb[0] - TOL <= box[0] and fb[1] - TOL <= box[1] and box[2] <= fb[2] + TOL and box[3] <= fb[3] + TOL
+                holds = box[0] - TOL <= fb[0] and box[1] - TOL <= fb[1] and fb[2] <= box[2] + TOL and fb[3] <= box[3] + TOL
+                if overlap(fb, box) and not within and not holds:
+                    add(sh, cx, cy, "drawing_over_frame", f"the drawing '{name}' crosses a frame line")
+            for name2, box2, _ in drawings[i + 1:]:
+                if overlap(box, box2):
+                    add(sh, cx, cy, "drawing_overlap", f"the drawings '{name}' and '{name2}' overlap")
     # one finding per (sheet, kind, place, what)
     seen, out = set(), []
     for x in F:
@@ -1629,7 +1731,9 @@ def main():
         probs = [x for x in F if x["class"] == "problem"]
         style = [x for x in F if x["class"] == "style"]
         print(f"Drawing lint: {st.get('symbols', 0)} symbol units, {st.get('wires', 0)} wire segments, "
-              f"{st.get('labels', 0)} labels, {st.get('texts', 0)} texts: {len(probs)} problems, {len(style)} style notes")
+              f"{st.get('labels', 0)} labels, {st.get('texts', 0)} texts"
+              + (f", {st['drawings']} drawings" if st.get("drawings") else "")
+              + f": {len(probs)} problems, {len(style)} style notes")
         for cls, items in (("problems", probs), ("style", style)):
             c = collections.Counter(x["kind"] for x in items)
             if c:
