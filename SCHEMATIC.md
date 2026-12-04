@@ -154,8 +154,22 @@ decisions, each block drawn as a template in `schematic_common/templates/` and p
 | dc | Camera | `cam_mcu`, `die23`, `shutter` |
 | tx | (tool) | intersheet references beside global labels (style guide open point 1) |
 
-Then: integration build + checks, "senior designer" reviewers, fixers, review page, PCB name sync, fab sets.
+Wave 1 results (commits 4b85e7b, 353a9d7, 4964892; reports `schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`,
+`c_dc.md`, `tool_tx.md`): every sheet 0 tool errors / lint 0, each template proved on other boards (dp on A, B, D;
+dm on A, B, D; du on B, D, A; dc on A, D, S304_half). Found: two-pin parts are numbered the other way round on other
+boards (most passives on A vs C): tx added a template `turn:` option (drawn turned 180 degrees in place, wires stay);
+the templates' omit + re-place workarounds become `turn:` lists in phase 2. tx: intersheet references `[2,5]` beside
+every global label (project setting merged by `sch.py`; `draw.py` now keeps the project's schematic settings).
+`usb_fpc` was split into `usb_fpc` + `usb_phy` (D reuses the PHY block).
 
-**Resume here (2026-12-04)**: phase 1 wave 1 running (dp, dm, du, dc, tx). Next: integrate the four sheets
-(`sch.py C --work int`, `schcheck.py C --work int`), reviewers, fixers; review page; sync C's PCB names to KiCad's
-(13a), C's fab sets regenerated; stop SC1.
+Integration (`sch.py C --work int`): 0 errors / 0 warnings; schcheck: netlist 68 / 68 same pads, 0 split, 0 joined;
+lint 0; parity only names; ERC 13. Orchestrator decisions (13a "as a designer would"): local labels on the camera
+bus die side, the SPIFI lines, USB0_DP / DM, USB0_ID (else KiCad names them `Net-(U2C-P3_8/SPIFI_CS)`); FLAG+ /
+FLAG- global labels on every board (the user's q1 names, the shutter template shared with A / D); series-part MCU
+stubs, BUCK_SW / FB, XTAL, RREF stay unnamed. ERC: the 5 flags on rails made on other sheets move to those rails;
+8 pin_to_pin (U2 balls tied to rails as built) -> `erc_accepted.yaml`. Reviewers rv1 (Power, MCU), rv2 (USB, Camera,
+Overview) running.
+
+**Resume here (2026-12-04)**: phase 1 review running (rv1, rv2; brief SCH1_review). Next: fixers (decisions above +
+findings), re-integrate + checks, review page `sch_review_html.py C`, sync C's PCB names to KiCad's (13a), C's fab
+sets regenerated; stop SC1.
