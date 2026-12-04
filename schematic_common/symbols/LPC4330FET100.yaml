@@ -1,0 +1,183 @@
+# NXP LPC4330FET100 (U2 on A, B, C, D), agent sy1, 2026-12-04.
+# Seven units by function as these boards use the chip. Ball names: the datasheet's Table 3 symbol names
+# (TFBGA100 column); a multiplexed port pin is named by its port (P1_12), with the function added only where the
+# hardware fixes it on every board: the SPIFI pins (the flash on all four boards) and the boot / ISP pins sampled
+# at reset (Table 5). Grounds are VSSIO as in Table 3 (TFBGA100: VSS joined to VSSIO inside; KiCad's stock symbol
+# calls them VSS). How each board wires every ball: schematic/reviews/symbols_sy1.md.
+name: LPC4330FET100
+ref: U
+value: LPC4330FET100
+description: "NXP LPC4330 ARM Cortex-M4/M0 MCU, 204 MHz, flashless, 264 kB SRAM, HS USB, SPIFI, SGPIO; TFBGA-100 9 x 9 mm, 0.8 mm pitch (SOT926-1)"
+keywords: "NXP LPC43xx LPC4330 microcontroller Cortex-M4 Cortex-M0 SPIFI SGPIO USB JTAG SWD"
+datasheet: "https://www.nxp.com/docs/en/data-sheet/LPC4350_30_20_10.pdf"
+source: "datasheet LPC4350_30_20_10 Rev. 4.6: Table 3 pin description, TFBGA100 column (p.9-61); Fig 4 ball map (p.7); Table 5 boot pins (p.66); cross-checked with KiCad MCU_NXP_LPC:LPC433xxET100 (all 100 balls equal; its VSS = VSSIO here)"
+fits: "TFBGA-100 SOT926-1 lands, balls A1-K10 (rows A-H, J, K): A BGA100_P0.8mm_10x10, B BGA100_P0.8_D15.45_BU, C BGA100_P0.8_BE, D BGA100_P0.8"
+units:
+  # ---- unit 1 (A): supplies and grounds. Each ball its own pin, so a decoupling cap can sit at "its" ball.
+  - name: "Power"
+    pins:
+      top:
+        - {num: "E4", name: VDDREG, type: power_in}
+        - {num: "E5", name: VDDREG, type: power_in}
+        - {num: "F4", name: VDDREG, type: power_in}
+        - {num: "F10", name: VDDIO, type: power_in}
+        - {num: "K5", name: VDDIO, type: power_in}
+        - {gap: 1}
+        - {num: "B2", name: VDDA, type: power_in}
+        - {gap: 1}
+        - {num: "C5", name: VBAT, type: power_in}        # open on A-D (no RTC battery)
+      bottom:
+        - {num: "C8", name: VSSIO, type: power_in}
+        - {num: "D4", name: VSSIO, type: power_in}
+        - {num: "D5", name: VSSIO, type: power_in}
+        - {num: "G8", name: VSSIO, type: power_in}
+        - {num: "J3", name: VSSIO, type: power_in}
+        - {num: "J6", name: VSSIO, type: power_in}
+        - {num: "C2", name: VSSA, type: power_in}        # under VDDA (C12 across them)
+
+  # ---- unit 2 (B): main crystal, RTC oscillator, reset, debug. Right side in the order of the J1 pad field
+  # (1 TCK, 2 TMS, 3 TDI, 4 TDO, 5 RESET) and the R3 pull-ups (TCK, TMS, RESET, DBGEN).
+  - name: "System"
+    pins:
+      left:
+        - {num: "B1", name: XTAL1, type: input}
+        - {num: "C1", name: XTAL2, type: output}
+        - {gap: 1}
+        - {num: "A5", name: RTCX1, type: input}          # GND on A-D (RTC oscillator unused)
+        - {num: "B5", name: RTCX2, type: output}         # open on A-D
+        - {gap: 1}
+        - {num: "A4", name: WAKEUP0, type: input}        # GND on A-D (no internal pull-up)
+      right:
+        - {num: "H2", name: TCK/SWDCLK, type: input}
+        - {num: "C4", name: TMS/SWDIO, type: bidirectional}
+        - {num: "G3", name: TDI, type: input}
+        - {num: "H3", name: TDO/SWO, type: output}
+        - {num: "B6", name: "~{RESET}", type: input}
+        - {num: "A6", name: DBGEN, type: input}
+        - {gap: 1}
+        - {num: "B4", name: "~{TRST}", type: input}      # open on A-D (internal pull-up)
+        - {gap: 1}
+        - {num: "C3", name: RTC_ALARM, type: open_collector}   # open on A-D
+
+  # ---- unit 3 (C): SPIFI quad-SPI flash port; same order as the flash symbols' left side (CS, CLK, IO0-IO3).
+  - name: "SPIFI"
+    pins:
+      right:
+        - {num: "E7", name: P3_8/SPIFI_CS, type: output}
+        - {num: "A7", name: P3_3/SPIFI_SCK, type: output}
+        - {num: "D7", name: P3_7/SPIFI_MOSI, type: bidirectional}
+        - {num: "C7", name: P3_6/SPIFI_MISO, type: bidirectional}
+        - {num: "B7", name: P3_5/SPIFI_SIO2, type: bidirectional}
+        - {num: "B8", name: P3_4/SPIFI_SIO3, type: bidirectional}
+
+  # ---- unit 4 (D): USB0 PHY with its own analog supplies, and the unused USB1 full-speed pins.
+  # Left side in the micro-USB / J2 contact order (VBUS, D-, D+, ID).
+  - name: "USB"
+    pins:
+      top:
+        - {num: "D1", name: USB0_VDDA3V3_DRIVER, type: power_in}
+        - {num: "D2", name: USB0_VDDA3V3, type: power_in}
+      left:
+        - {num: "E3", name: USB0_VBUS, type: input}
+        - {num: "E2", name: USB0_DM, type: bidirectional}
+        - {num: "E1", name: USB0_DP, type: bidirectional}
+        - {num: "F1", name: USB0_ID, type: input}
+        - {gap: 1}
+        - {num: "F3", name: USB0_RREF, type: passive}
+        - {gap: 1}
+        - {num: "E10", name: USB1_DM, type: bidirectional}   # open on A-D
+        - {num: "E9", name: USB1_DP, type: bidirectional}    # open on A-D
+      bottom:
+        - {num: "D3", name: USB0_VSSA_TERM, type: power_in}
+        - {num: "F2", name: USB0_VSSA_REF, type: power_in}
+
+  # ---- unit 5 (E): the image-sensor port: the balls that reach the sensor die (B, C) or the board-to-board
+  # receptacle J3 (A, D). Groups (gaps between): parallel data = SGPIO0-7 (C: CAM_DATA0-7 through L2 / L5);
+  # then the multi-ball control nets in the 23-land die's land order 13-17 (ARESET_N, FRAME, RW, PCLK, MCLK);
+  # then the serial group B's 18-land die uses (FRAME, DATA0, DATA1, PCLK = SSP pins); then A's J3.14 (FPA_EN).
+  # Balls of one net on a board sit next to each other, so a short wire joins them.
+  - name: "Sensor"
+    pins:
+      right:
+        - {num: "G2", name: P0_0, type: bidirectional}     # SGPIO0
+        - {num: "G1", name: P0_1, type: bidirectional}     # SGPIO1 (B: CP_RST)
+        - {num: "K8", name: P1_15, type: bidirectional}    # SGPIO2
+        - {num: "H9", name: P1_16, type: bidirectional}    # SGPIO3
+        - {num: "G10", name: P2_0, type: bidirectional}    # SGPIO4 / U0_TXD
+        - {num: "G7", name: P2_1, type: bidirectional}     # SGPIO5 / U0_RXD
+        - {num: "F5", name: P2_2, type: bidirectional}     # SGPIO6 (B: CAM_CTRL with K4)
+        - {num: "G9", name: P2_6, type: bidirectional}     # SGPIO7
+        - {gap: 1}
+        - {num: "J5", name: P1_9, type: bidirectional}     # C ARESET_N, A / D J3.10
+        - {num: "K4", name: P1_6, type: bidirectional}
+        - {gap: 1}
+        - {num: "J4", name: P1_5, type: bidirectional}     # C FRAME, A / D J3.19 (B: FRAME with A10 / J2)
+        - {num: "J7", name: P1_11, type: bidirectional}
+        - {num: "K7", name: P1_12, type: bidirectional}    # (B: BUCK_MODE)
+        - {gap: 1}
+        - {num: "H8", name: P1_13, type: bidirectional}    # C RW, A / D J3.21
+        - {num: "J9", name: P6_2, type: bidirectional}
+        - {num: "K10", name: P1_20, type: bidirectional}
+        - {gap: 1}
+        - {num: "J8", name: P1_14, type: bidirectional}    # C PCLK (via R5), A / D J3.23
+        - {num: "K3", name: CLK0, type: bidirectional}     # sensor MCLK (CLKOUT); A, C, D via R4
+        - {gap: 1}
+        - {num: "A10", name: P2_13, type: bidirectional}   # B FRAME, A / D J3.16
+        - {num: "J2", name: P1_4, type: bidirectional}
+        - {num: "K2", name: P1_1/BOOT0, type: bidirectional}   # B DATA0, A / D J3.12 via R2
+        - {num: "K1", name: P1_2/BOOT1, type: bidirectional}   # B DATA1, A / D J3.22
+        - {num: "A8", name: P3_0, type: bidirectional}     # B PCLK, A / D J3.20
+        - {num: "J1", name: P1_3, type: bidirectional}
+        - {gap: 1}
+        - {num: "E8", name: P2_10, type: bidirectional}    # A J3.14 (FPA_EN); open on B, C, D
+
+  # ---- unit 6 (F): shutter drive. Each terminal has a direct ball and a ball through 100R
+  # (C: SHUTTER_A = D8 + H10 via R8, SHUTTER_B = D9 + D10 via R9; A / D the same to J3.6 / J3.8).
+  - name: "Shutter"
+    pins:
+      right:
+        - {num: "D8", name: P2_3, type: bidirectional}
+        - {num: "H10", name: P1_17, type: bidirectional}
+        - {gap: 1}
+        - {num: "D9", name: P2_4, type: bidirectional}
+        - {num: "D10", name: P2_5, type: bidirectional}
+
+  # ---- unit 7 (G): boot straps, I2C0 (the authentication coprocessor), the buck MODE control and the
+  # remaining port pins. Left: pins the boards tie to a rail (straps, unused analog, CLK2, port 6);
+  # right: pins with a signal, then the ones open on all four boards.
+  - name: "GPIO"
+    pins:
+      left:
+        - {num: "C10", name: P2_7/ISP, type: bidirectional}     # VDD on A-D (LOW at reset = ISP)
+        - {num: "C6", name: P2_8/BOOT2, type: bidirectional}    # VDD on A-D
+        - {num: "B10", name: P2_9/BOOT3, type: bidirectional}   # joined to H1 only (A, B, D); open on C
+        - {num: "H1", name: P1_0, type: bidirectional}
+        - {gap: 1}
+        - {num: "A2", name: ADC0_0/ADC1_0/DAC, type: bidirectional}   # GND on A-D
+        - {num: "A1", name: ADC0_1/ADC1_1, type: input}               # GND on A-D
+        - {num: "B3", name: ADC0_2/ADC1_2, type: input}               # GND on A-D
+        - {num: "A3", name: ADC0_3/ADC1_3, type: input}               # GND on A-D
+        - {gap: 1}
+        - {num: "K6", name: CLK2, type: bidirectional}                # GND on A-D
+        - {gap: 1}
+        - {num: "H7", name: P6_0, type: bidirectional}    # D GND
+        - {num: "G5", name: P6_1, type: bidirectional}    # A, C, D GND
+        - {num: "F6", name: P6_4, type: bidirectional}    # A, C GND; D VDD
+        - {num: "F9", name: P6_5, type: bidirectional}    # C, D GND
+        - {num: "F8", name: P6_9, type: bidirectional}    # A GND; D VDD
+        - {num: "C9", name: P6_11, type: bidirectional}   # A, C, D GND
+      right:
+        - {num: "D6", name: I2C0_SCL, type: bidirectional}     # B, C, D: U6 SCL
+        - {num: "E6", name: I2C0_SDA, type: bidirectional}     # B, C, D: U6 SDA
+        - {num: "G4", name: P1_7, type: bidirectional}         # C: CP_RST
+        - {gap: 1}
+        - {num: "H6", name: P1_10, type: bidirectional}        # A, C, D: BUCK_MODE; B: GND
+        - {gap: 1}
+        - {num: "H5", name: P1_8, type: bidirectional}         # open on A-D from here down
+        - {num: "J10", name: P1_18, type: bidirectional}
+        - {num: "K9", name: P1_19, type: bidirectional}
+        - {num: "A9", name: P2_11, type: bidirectional}
+        - {num: "B9", name: P2_12, type: bidirectional}
+        - {num: "F7", name: P3_1, type: bidirectional}
+        - {num: "G6", name: P3_2, type: bidirectional}
+        - {num: "H4", name: PF_4, type: bidirectional}

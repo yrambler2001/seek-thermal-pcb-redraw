@@ -1,0 +1,22 @@
+# TI LP5907SNX-2.8 in X2SON-4 (DQN) (U1 on A, B, C, D; U2 on S206_full, S206_half, S304_full, S304_half),
+# agent sy1, 2026-12-04. KiCad's LP5907MFX-2.8 is the SOT-23-5 numbering (1 IN, 2 GND, 3 EN, 4 NC, 5 OUT) and does
+# not fit; this is the X2SON numbering. The thermal pad (5) is its own pin: the datasheet allows "GND or leave
+# floating"; all eight boards tie it to GND, so the sheet shows that choice with a wire.
+name: LP5907SNX-2.8
+ref: U
+value: LP5907SNX-2.8
+description: "250 mA ultra-low-noise low-IQ LDO, fixed 2.8 V, X2SON-4 1 x 1 mm (DQN) + thermal pad"
+keywords: "LDO linear regulator low noise"
+datasheet: "https://www.ti.com/lit/ds/symlink/lp5907.pdf"
+source: "datasheet SNVS798Q p.3 Fig 4-2 (DQN 4-pin X2SON, bottom view: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad) + Table 4-2 Pin Functions: X2SON"
+fits: "X2SON-4 DQN lands with pads 1-4 + 5 (thermal pad): A X2SON4_DQN_EP, B X2SON4_1x1_P0.65_bm, C X2SON4_1x1_P0.65, D X2SON4_1x1, sensor boards X2SON4_DQN_EP / X2SON4_DQN_W10.3"
+units:
+  - pins:
+      left:
+        - {num: "4", name: IN, type: power_in}
+        - {num: "3", name: EN, type: input}
+      right:
+        - {num: "1", name: OUT, type: power_out}
+      bottom:
+        - {num: "2", name: GND, type: power_in}
+        - {num: "5", name: PAD, type: passive}

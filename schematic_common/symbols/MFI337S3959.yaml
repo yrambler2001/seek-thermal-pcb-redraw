@@ -1,0 +1,24 @@
+name: MFI337S3959
+ref: U
+value: MFI337S3959
+description: "Apple MFi authentication coprocessor 2.0C, I2C slave, PG-USON-8-1 2.5 x 2.5 mm, 0.5 mm pitch (bottom thermal pad: open or GND)"
+keywords: "Apple MFi authentication coprocessor CP 2.0C I2C"
+datasheet: ""
+source: "the user's pinout screenshots of Apple's CP 2.0C spec (Table 2-1 'CP signals' + Figure 2-1 'CP chip pinouts, top view'): datasheets/MFI337S3959/MFI337S3959_pinout.png; pins 3-5 'must not be connected'"
+fits: "PG-USON-8-1: B's USON8_2.5x2.5_P0.5_bn and C's USON8_2.5x2.5_P0.5_BE (pads 1-8, no centre land)"
+units:
+  - width: 10.16
+    pins:
+      left:
+        - {num: "2", name: SDA, type: bidirectional}
+        - {num: "6", name: SCL, type: input}
+        - {gap: 1}
+        - {num: "7", name: RST, type: input}
+      right:
+        - {num: "3", name: NC, type: no_connect}
+        - {num: "4", name: NC, type: no_connect}
+        - {num: "5", name: NC, type: no_connect}
+      top:
+        - {num: "8", name: VCC, type: power_in}
+      bottom:
+        - {num: "1", name: GND, type: power_in}

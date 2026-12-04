@@ -1,0 +1,41 @@
+name: Sensor_Die_23L
+ref: U
+value: "image sensor (unknown)"
+description: "Image sensor die, part unknown: chip on board, 23 wire-bond lands, 8-bit parallel data bus. Pin names from the user's pin list (UNK = unknown function)"
+keywords: "image sensor die chip-on-board wire-bond unknown parallel camera bus"
+datasheet: ""
+source: "the user's pin list for C's U3 (uploads 'parts C.txt': 1 GND, 2 VCC, 3 / 4 UNK, 5-12 DATA7-DATA0, 13 ARESET_N, 14 FRAME_P, 15 RW_P, 16 PCLK_P, 17 MCLK_P, 18 GND, 19 VCC, 20 GND, 21 VCC, 22 / 23 UNK), names kept as the user spells them; land 1 at the top confirmed on C by DATA0-7 on SGPIO0-7 in order (C/decisions/nets.yaml header). Directions from the user's connector table (SENSORS.md, processor side: PCLK / RW / FRAME in, DATA0-7 I/O, MCLK / ARESET_N out) seen from the die. Wiring checked on C, S304_full, S304_half, S304_full_27 (nets.yaml): supplies 2 / 19 / 21 each through one R2 array line; 1 / 18 / 20 GND (S304_full_27's 18 / 20 inferred, S2 answer 3a); land 4 to a test point (C TP5, S304_half TP1, S304_full a probe via, open on S304_full_27); 3 / 22 / 23 open on all four"
+fits: "C's SENSOR_23P_P0.24 and sensors_common SENSOR_23P_P0.24_S304F / SENSOR_23P_P0.24_S304H / SENSOR_23P_P0.24_S27: lands 1-23, the same land order on all four (sc304, sc27)"
+units:
+  - width: 17.78
+    pins:
+      left:
+        - {num: "13", name: ARESET_N, type: input}
+        - {num: "17", name: MCLK_P, type: input}
+        - {gap: 1}
+        - {num: "16", name: PCLK_P, type: output}
+        - {num: "14", name: FRAME_P, type: output}
+        - {num: "15", name: RW_P, type: output}
+        - {gap: 1}
+        - {num: "12", name: DATA0, type: bidirectional}
+        - {num: "11", name: DATA1, type: bidirectional}
+        - {num: "10", name: DATA2, type: bidirectional}
+        - {num: "9", name: DATA3, type: bidirectional}
+        - {num: "8", name: DATA4, type: bidirectional}
+        - {num: "7", name: DATA5, type: bidirectional}
+        - {num: "6", name: DATA6, type: bidirectional}
+        - {num: "5", name: DATA7, type: bidirectional}
+      right:
+        - {num: "3", name: UNK, type: passive}
+        - {num: "4", name: UNK, type: passive}
+        - {gap: 1}
+        - {num: "22", name: UNK, type: passive}
+        - {num: "23", name: UNK, type: passive}
+      top:
+        - {num: "2", name: VCC, type: power_in}
+        - {num: "19", name: VCC, type: power_in}
+        - {num: "21", name: VCC, type: power_in}
+      bottom:
+        - {num: "1", name: GND, type: power_in}
+        - {num: "18", name: GND, type: power_in}
+        - {num: "20", name: GND, type: power_in}

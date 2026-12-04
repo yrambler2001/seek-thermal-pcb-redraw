@@ -1,0 +1,36 @@
+name: Sensor_Die_18L
+ref: U
+value: "image sensor (unknown)"
+description: "Image sensor die, part unknown: chip on board, 18 wire-bond lands. Pin functions read from the boards' wiring (no datasheet); SPI interface on lands 8-11; UNK = a bonded land of unknown function"
+keywords: "image sensor die chip-on-board wire-bond unknown SPI"
+datasheet: ""
+source: "wiring only (no datasheet, no pin list): B/decisions/nets.yaml (U3), S206_full/decisions/nets.yaml (U3), S206_half/decisions/nets.yaml (U5). Lands 7-12 from the user's connector table (SENSORS.md) through P3 + A's J3 and the step-4c sense check (S206_full/reviews/step4c_sense_sc206.md): 7 = ARESET_N, 8 / 9 / 10 / 11 = nSS / MISO / MOSI / SCLK on A's SSP0 (LPC master: MISO K2, MOSI K1, SCK A8, nSS GPIO A10), 12 = MCLK (CLK0 K3, or the half board's oscillator). MISO is tri-state: S206_half shares lands 9-11 with its SPI flash (SO / SI / SCLK). Land 17 = B's ~0.6 V bias from diode-connected Q1 + R28 22k + C28 (B/reviews/step4_netlist_sense_check_P.md), open on the 206 boards. Supplies 2 / 14 / 16 each through one R2 array line with 2u2 + 1n; 1 / 13 / 15 GND. Lands 3 / 4 are test lands (B: TP4 on land 3; the 206 boards: TP1 / a probe via on land 4); 5 / 6 / 18 open on all three boards; every land carries a bond wire (B's step-3 note), so none is named NC"
+fits: "B's SENSOR_18P_P0.229_tw and sensors_common SENSOR_18P_P0.229_S206F / SENSOR_18P_P0.233_S206H: lands 1-18, the same land order on all three (sc206)"
+units:
+  - width: 17.78
+    pins:
+      left:
+        - {num: "7", name: ARESET_N, type: input}
+        - {num: "12", name: MCLK, type: input}
+        - {gap: 1}
+        - {num: "8", name: nSS, type: input}
+        - {num: "11", name: SCLK, type: input}
+        - {num: "10", name: MOSI, type: input}
+        - {num: "9", name: MISO, type: tri_state}
+      right:
+        - {num: "17", name: VBIAS, type: passive}
+        - {gap: 1}
+        - {num: "3", name: UNK, type: passive}
+        - {num: "4", name: UNK, type: passive}
+        - {gap: 1}
+        - {num: "5", name: UNK, type: passive}
+        - {num: "6", name: UNK, type: passive}
+        - {num: "18", name: UNK, type: passive}
+      top:
+        - {num: "2", name: VCC, type: power_in}
+        - {num: "14", name: VCC, type: power_in}
+        - {num: "16", name: VCC, type: power_in}
+      bottom:
+        - {num: "1", name: GND, type: power_in}
+        - {num: "13", name: GND, type: power_in}
+        - {num: "15", name: GND, type: power_in}

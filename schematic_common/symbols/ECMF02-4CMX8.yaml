@@ -1,0 +1,23 @@
+name: ECMF02-4CMX8
+ref: U
+value: ECMF02-4CMX8
+description: "USB 2.0 common-mode filter on D+ / D- with ESD protection on D+, D-, VBUS and ID, micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch; left = connector side, right = transceiver side"
+keywords: "USB common mode filter CMF ESD TVS EMI"
+datasheet: "https://www.st.com/resource/en/datasheet/ecmf02-4cmx8.pdf"
+source: "ST DS8677 Rev 4: p.1 pinout (pins named, not numbered; dot = pin 1 = VBUS; numbered counter-clockwise: 1-4 down the connector-side column VBUS, D-, D+, ID; 5-8 up the other column GND, D+, D-, GND) and p.6 Fig 19 (connector on the VBUS / ID side, 'towards USB transceiver' on the GND side); the numbering agrees with the wiring of A, B, C and D"
+fits: "micro QFN-8L 2.5 x 1.2: A's QFN8_L3_P0.5mm, B's QFN8_2.5x1.2_P0.5_bs1, C's QFN8_2.5x1.2_P0.5_BE, D's QFN8_2.5x1.2_P0.5 (pads 1-8, no centre land)"
+units:
+  - width: 10.16
+    pins:
+      left:
+        - {num: "2", name: D-, type: passive}
+        - {num: "3", name: D+, type: passive}
+        - {gap: 1}
+        - {num: "4", name: ID, type: passive}
+      right:
+        - {num: "7", name: D-, type: passive}
+        - {num: "6", name: D+, type: passive}
+      top:
+        - {num: "1", name: VBUS, type: passive}
+      bottom:
+        - {num: ["5", "8"], name: GND, type: power_in}

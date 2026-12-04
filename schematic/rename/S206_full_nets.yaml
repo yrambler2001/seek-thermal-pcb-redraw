@@ -1,0 +1,20 @@
+# Net renames, board S206_full (agent nn, 2026-12-04; proposal: schematic/reviews/naming_nets.md). OLD: NEW, changed names only.
+# Supplies: this board's own LP5907 output is not A's +2V8 (a pair schematic would join the two LDO outputs by name)
+"+2V8": "+2V8_CAM"    # QUESTION q6
+# P3.22 = A's J3.4 (A's U1 input after L27): the table's VIN_A, not A's VIN (the buck input, another net)
+VIN: VIN_A            # QUESTION q2
+# Active-low: one style family-wide (_N suffix, upper case)
+nSS: SS_N             # QUESTION q3
+# P3's open odd row: the table's names (the pins mate A's used J3 nets: the pair joins them by name, as
+# S304_full_27's open P3.4 / 6 / 10 / 12 / 14); P3_7 stays (its table name GND would be a false join here)
+P3_1: PCLK            # QUESTION q5
+P3_3: RW              # QUESTION q5
+P3_5: FRAME           # QUESTION q5
+P3_9: DATA0           # QUESTION q5
+P3_11: DATA1          # QUESTION q5
+P3_13: DATA2          # QUESTION q5
+P3_15: DATA3          # QUESTION q5
+P3_17: DATA4          # QUESTION q5
+P3_19: DATA5          # QUESTION q5
+P3_21: DATA6          # QUESTION q5
+P3_23: DATA7          # QUESTION q5

@@ -1,0 +1,11 @@
+# Net renames, board C (agent nn, 2026-12-04; proposal: schematic/reviews/naming_nets.md). OLD: NEW, changed names only.
+# Shutter coil terminals: the connector table's FLAG+ / FLAG- (the same net as the sensor boards' TH2 / TH1, no
+# series part between): TH2 = SHUTTER_A = FLAG+, TH1 = SHUTTER_B = FLAG-
+SHUTTER_A: "FLAG+"    # QUESTION q1
+SHUTTER_B: "FLAG-"    # QUESTION q1
+# Supply: U1's input after L27, one name family-wide (= the sensor boards' P3.22, the table's VIN_A)
+VIN_LDO: VIN_A        # QUESTION q2
+# MCU side of a series part = the U2 ball's port name (as P0_0 / P2_2 / P2_6 / P1_14 ...); here U0_TXD / U0_RXD
+# carry CAM_DATA4 / CAM_DATA5 through L5 (SGPIO4 / 5), not a UART
+U0_TXD: P2_0          # QUESTION q7 (series-part convention)
+U0_RXD: P2_1          # QUESTION q7

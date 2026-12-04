@@ -1,0 +1,26 @@
+# Spansion / Cypress S25FL032P (B's U5, marking "FL032PIF"), agent sy1, 2026-12-04. No KiCad stock symbol for
+# S25FL. Same numbering as W25Q32JV / MX25L3233F; the layout copies KiCad's flash symbols (W25Q32JVSS used for U5 on
+# A, C, D: every pin on the left in the order CS, clock, IO0-IO3, VCC top, GND bottom) so B's sheet matches the
+# others. Names from the datasheet (CS#, W#/ACC/IO2, HOLD#/IO3 active low).
+name: S25FL032P
+ref: U
+value: S25FL032P
+description: "32 Mbit (4 MB) 3.0 V SPI flash, dual / quad I/O, 8-contact SO / USON / WSON pinout"
+keywords: "flash memory SPI quad NOR"
+datasheet: "https://www.infineon.com/assets/row/public/documents/10/49/infineon-s25fl032p-32-mbit-3.0-v-flash-memory-datasheet-en.pdf?redirId=DS532"
+source: "datasheet 002-00650 Rev. *L p.5 Fig 2-4 (SO-8, USON 5 x 6, WSON 6 x 8: 1 CS#, 2 SO/IO1, 3 W#/ACC/IO2, 4 GND, 5 SI/IO0, 6 SCK, 7 HOLD#/IO3, 8 VCC) + p.7 Table 1"
+fits: "8 lands 1-8, no exposed-pad land: B SON8_P1.27_31x15.5_te"
+units:
+  - width: 17.78
+    pins:
+      left:
+        - {num: "1", name: "~{CS}", type: input}
+        - {num: "6", name: SCK, type: input}
+        - {num: "5", name: SI/IO0, type: bidirectional}
+        - {num: "2", name: SO/IO1, type: bidirectional}
+        - {num: "3", name: "~{W}/ACC/IO2", type: bidirectional}
+        - {num: "7", name: "~{HOLD}/IO3", type: bidirectional}
+      top:
+        - {num: "8", name: VCC, type: power_in}
+      bottom:
+        - {num: "4", name: GND, type: power_in}

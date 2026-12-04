@@ -1,0 +1,42 @@
+name: CX60-24S-UNIT
+ref: P
+value: CX60-24S-UNIT
+description: "Hirose USB Type-C plug, paddle-card mount straddling the PCB edge: 2 x 12 contact fingers (B6 / B7 without plug contact) + 4 shell end pads"
+keywords: "USB C Type-C plug connector paddle"
+datasheet: ""
+source: "Hirose drawing ADC3-631979 (CX60-24S-UNIT, CL6240-0001-9), 'USB Type-C Plug Interface (Front View)': A1-A12 = GND TX1+ TX1- Vbus CC D+ D- SBU1 Vbus RX2- RX2+ GND, B1-B12 = GND TX2+ TX2- Vbus VCONN - - SBU2 Vbus RX1- RX1+ GND; the 4 wide end pads of 'RECOMMENDED PCB LAY OUT' = shell (S1-S4 = D's land names); pin order on the body as KiCad's Connector:USB_C_Plug"
+fits: "D's P1 land (A1-A12, B1-B12, S1-S4: 28 pads)"
+units:
+  - width: 15.24
+    pins:
+      right:
+        - {num: ["A4", "A9", "B4", "B9"], name: VBUS, type: passive}
+        - {gap: 1}
+        - {num: "A5", name: CC, type: bidirectional}
+        - {num: "B5", name: VCONN, type: bidirectional}
+        - {gap: 1}
+        - {num: "A7", name: D-, type: bidirectional}
+        - {num: "A6", name: D+, type: bidirectional}
+        - {gap: 1}
+        - {num: "B10", name: RX1-, type: bidirectional}
+        - {num: "B11", name: RX1+, type: bidirectional}
+        - {gap: 1}
+        - {num: "A3", name: TX1-, type: bidirectional}
+        - {num: "A2", name: TX1+, type: bidirectional}
+        - {gap: 1}
+        - {num: "A10", name: RX2-, type: bidirectional}
+        - {num: "A11", name: RX2+, type: bidirectional}
+        - {gap: 1}
+        - {num: "B3", name: TX2-, type: bidirectional}
+        - {num: "B2", name: TX2+, type: bidirectional}
+        - {gap: 1}
+        - {num: "A8", name: SBU1, type: bidirectional}
+        - {num: "B8", name: SBU2, type: bidirectional}
+        - {gap: 1}
+        - {num: "B6", name: NC, type: no_connect}
+        - {num: "B7", name: NC, type: no_connect}
+      left: []
+      top: []
+      bottom:
+        - {num: ["S1", "S2", "S3", "S4"], name: SHIELD, type: passive}
+        - {num: ["A1", "A12", "B1", "B12"], name: GND, type: passive}

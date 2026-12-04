@@ -1,0 +1,31 @@
+# Net renames, board D (agent nn, 2026-12-04; proposal: schematic/reviews/naming_nets.md). OLD: NEW, changed names only.
+# D keeps A's names where the signal is the same (D's step 4 rule): the same map as A. J3.14 has no net on D;
+# J3.4 is +2V8 on D (= S304_full_27's P3.22: kept).
+# J3 (board-to-board connector): the connector table's names (the user's S2 1a), so a pair schematic joins D and
+# S304_full_27 by name. Mate map: J3 even n <-> P3 26 - n, odd n <-> P3 24 - n.
+J3_1: DATA7
+J3_3: DATA6
+J3_5: DATA5
+J3_7: DATA4
+J3_9: DATA3
+J3_11: DATA2
+J3_13: DATA1
+J3_15: DATA0
+J3_23: PCLK
+J3_21: RW
+J3_19: FRAME
+J3_18: MCLK
+J3_10: ARESET_N
+J3_22: MOSI
+J3_20: SCLK
+J3_12: MISO
+J3_16: SS_N           # QUESTION q3 (active-low style: the table's nSS)
+# J3 shutter pins: the table's FLAG+ / FLAG- (= B / C's SHUTTER_A / SHUTTER_B)
+J3_6: "FLAG+"         # QUESTION q1
+J3_8: "FLAG-"         # QUESTION q1
+# Supply: U1's input after FB3 (A / B / C: after L27), one name family-wide
+VIN_LDO: VIN_A        # QUESTION q2
+# MCU side of a series part = the U2 ball's port name; U0_TXD / U0_RXD carry camera DATA4 / DATA5 (SGPIO4 / 5)
+U0_TXD: P2_0          # QUESTION q7 (series-part convention)
+U0_RXD: P2_1          # QUESTION q7
+P1_1_BOOT0: P1_1      # QUESTION q7

@@ -1,0 +1,10 @@
+# Net renames, board B (agent nn, 2026-12-04; proposal: schematic/reviews/naming_nets.md). OLD: NEW, changed names only.
+# Shutter coil terminals: the connector table's FLAG+ / FLAG- (the same net as the sensor boards' TH2 / TH1, no
+# series part between): TH2 = SHUTTER_A = FLAG+, TH1 = SHUTTER_B = FLAG-
+SHUTTER_A: "FLAG+"    # QUESTION q1
+SHUTTER_B: "FLAG-"    # QUESTION q1
+# Supply: U1's input after L27, one name family-wide (= the sensor boards' P3.22, the table's VIN_A)
+VIN_LDO: VIN_A        # QUESTION q2
+# Die land 7 = the sensor reset (the 206 boards: P3.16 ARESET_N -> A's J5 + K4); complete board = CAM_ + the
+# table's name, as C's CAM_ARESET_N (B step 4 2a kept CAM_CTRL while the function was unknown)
+CAM_CTRL: CAM_ARESET_N   # QUESTION q4

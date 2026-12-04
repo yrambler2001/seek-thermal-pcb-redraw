@@ -1,0 +1,27 @@
+name: FSUSB42UMX
+ref: U
+value: FSUSB42UMX
+description: "Low-power two-port high-speed USB 2.0 (480 Mbps) DPDT switch, UMLP-10 / UQFN-10 1.4 x 1.8 mm, 0.4 mm pitch (UMLP pin numbers)"
+keywords: "USB 2.0 switch mux DPDT analog high speed"
+datasheet: "https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf"
+source: "onsemi FSUSB42/D Rev. 3 (May 2022) p.2: Figure 2 '10-Lead UMLP (Top-Through View)' + Pin Description (UMLP Pin#) + truth table (OE active low; SEL low = HSD1, high = HSD2); pin order on the body as KiCad's Interface_USB:FSUSB42MUX"
+fits: "UMLP-10 / UQFN-10 1.4 x 1.8: D's UQFN10_1.4x1.8_P0.4 (pads 1-10); not the MSOP-10 numbering of Interface_USB:FSUSB42MUX"
+units:
+  - width: 15.24
+    pins:
+      left:
+        - {num: "1", name: D+, type: bidirectional}
+        - {num: "2", name: D-, type: bidirectional}
+        - {gap: 1}
+        - {num: "8", name: "~{OE}", type: input}
+        - {num: "10", name: SEL, type: input}
+      right:
+        - {num: "7", name: HSD2+, type: bidirectional}
+        - {num: "6", name: HSD2-, type: bidirectional}
+        - {gap: 1}
+        - {num: "5", name: HSD1+, type: bidirectional}
+        - {num: "4", name: HSD1-, type: bidirectional}
+      top:
+        - {num: "9", name: VCC, type: power_in}
+      bottom:
+        - {num: "3", name: GND, type: power_in}

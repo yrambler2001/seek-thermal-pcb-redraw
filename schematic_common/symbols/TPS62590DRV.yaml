@@ -1,0 +1,24 @@
+# TI TPS62590DRV (U4 on A, B, C, D), agent sy1, 2026-12-04. No KiCad stock symbol (no TPS6259x).
+# The exposed pad (land 7) is stacked with GND (6): the datasheet says it "should be connected to GND", and all
+# four boards do so.
+name: TPS62590DRV
+ref: U
+value: TPS62590DRV
+description: "1 A 2.25 MHz synchronous step-down converter, 2.5-5.5 V in, adjustable output (FB), WSON-6 2 x 2 mm + exposed pad"
+keywords: "buck regulator step-down DC-DC switching"
+datasheet: "https://www.ti.com/lit/ds/symlink/tps62590.pdf"
+source: "datasheet SLVS897C p.3 Pin Configuration and Functions (DRV 6-pin WSON, top view; Pin Functions table)"
+fits: "WSON-6 + EP lands with pads 1-6 + 7 (EP): A WSON6_DRV_EP, B WSON6_2x2_EP_P0.65_bs2, C WSON6_2x2_EP_BE, D WSON6_2x2_P0.65_EP"
+units:
+  - pins:
+      left:
+        - {num: "5", name: VIN, type: power_in}
+        - {num: "4", name: EN, type: input}
+        - {gap: 1}
+        - {num: "2", name: MODE, type: input}
+      right:
+        - {num: "1", name: SW, type: power_out}
+        - {gap: 1}
+        - {num: "3", name: FB, type: input}
+      bottom:
+        - {num: ["6", "7"], name: GND, type: power_in}
