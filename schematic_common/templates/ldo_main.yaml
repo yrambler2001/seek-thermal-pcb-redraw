@@ -1,0 +1,61 @@
+# Template ldo_main (drafter dp, phase 1, 2026-12-04): the main 2.8 V LDO, VIN -> L27 -> VIN_A -> U1 LP5907 ->
+# +2V8, as TI's typical application (input cap left, EN tied to IN, output caps right). Local coordinates (mil): the
+# frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
+#
+# Pad orientation: drawn with board C's pads (C's map is the identity). L27, C14 and C2 (on every board) are wired by
+# COORDINATES: a board whose pads run the other way (or with another symbol: D's bead FB3) omits the T_ ref and places
+# its own part at the same point (turned by 180 where its pads are reversed). The optional parts are wired by REF.PIN
+# so `omit` drops their wires: C7 (C's 22 uF bulk cap) on its own tap, TP9 at the end of the rail extension right of
+# the +2V8 name (omitting T_TP9 drops the extension; omit T_C7 with it).
+# The frame leaves one free note line (y 1800) for a board's own "As built:" note.
+#
+# Boards: A (omit T_C7, T_TP9; turn L27, C2), B (no C2: its single output cap C7 sits on C2's place, turned; omit
+# T_C2, T_C7; turn L27, C14), C (identity), D (FB3 for L27: omit T_L27, own FB3; omit T_C7, T_TP9; turn C14).
+description: "Main LDO VIN -> L27 -> VIN_A -> +2V8 2.8 V (LP5907 X2SON, EN = IN, input cap C14, output cap C2 (+ C7 on C), TP9 on +2V8); boards A, B, C, D"
+uses:
+  T_L27: "Device:L"
+  T_C14: "Device:C"
+  T_U1: "family:LP5907SNX-2.8"
+  T_C2: "Device:C"
+  T_C7: "Device:C"
+  T_TP9: "Connector:TestPoint"
+
+frames:
+  - {at: [0, 0], size: [6200, 2000], title: "LDO: VIN -> +2V8 2.8 V (U1)"}
+
+symbols:
+  - {ref: T_L27, at: [1100, 600], rot: 90}               # C: 1 = VIN (left), 2 = VIN_A
+  - {ref: T_C14, at: [1700, 900], rot: 180}              # C: 2 = VIN_A (top), 1 = GND
+  - {ref: T_U1, at: [3500, 700]}
+  - {ref: T_C2, at: [4300, 900], rot: 180}               # C: 2 = +2V8 (top), 1 = GND
+  - {ref: T_C7, at: [5200, 900], rot: 0}                 # C: 1 = +2V8 (top), 2 = GND (C only)
+  - {ref: T_TP9, at: [5700, 400], hide: [Value]}         # +2V8 test point (B, C)
+
+wires:
+  # VIN -> L27 -> VIN_A rail -> U1 IN; taps: C14, VIN_A name, EN tie
+  - [[300, 600], [950, 600]]
+  - [[1250, 600], T_U1.4]
+  - [[1700, 600], [1700, 750]]
+  - [[2100, 600], [2100, 400]]
+  - [T_U1.3, [3000, 700], [3000, 600]]
+  # grounds: GND pin on a stub, the thermal pad joined to it
+  - [T_U1.2, [3500, 1200]]
+  - [T_U1.5, [3600, 1100], [3500, 1100]]
+  # OUT -> +2V8 rail; C2 tap; +2V8 named on a stub; the extension to C7 / TP9 (dropped with T_TP9)
+  - [T_U1.1, [4800, 600]]
+  - [[4300, 600], [4300, 750]]
+  - [[4800, 600], [4800, 400]]
+  - [[4800, 600], [5700, 600], T_TP9.1]
+  - [[5200, 600], T_C7.1]
+
+power:
+  - {net: VIN, at: [300, 600], dir: up}
+  - {net: GND, at: [1700, 1050], dir: down}
+  - {net: VIN_A, at: [2100, 400], dir: up}
+  - {net: GND, at: [3500, 1200], dir: down}
+  - {net: GND, at: [4300, 1050], dir: down}
+  - {net: +2V8, at: [4800, 400], dir: up}
+  - {net: GND, at: T_C7.2, dir: down}
+
+texts:
+  - {at: [200, 1600], text: "U1: fixed 2.8 V, EN tied to IN (always on); PAD (thermal pad) tied to GND"}

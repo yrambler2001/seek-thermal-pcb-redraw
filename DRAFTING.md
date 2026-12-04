@@ -707,7 +707,8 @@ texts:
 frames:
   - {at: [1900, 2100], size: [6000, 2800], title: "Buck VIN -> VDD"}   # dashed block box, title inside top-left
 templates:
-  - {template: buck, at: [1900, 2100], refs: {T_U1: U4, T_C1: C1}, nets: {VOUT: VDD}, omit: [T_C4, w_extra]}
+  - {template: buck, at: [1900, 2100], refs: {T_U1: U4, T_C1: C1, T_R2: R19}, nets: {VOUT: VDD}, omit: [T_C4, w_extra],
+     turn: [T_C1, T_R2]}                                # 2-pin parts whose pads run the other way on this board
 ```
 - **Fields**: Reference and Value are shown, the rest hidden. Not given: the tool places them beside the body as
   KiCad's autoplace would (2-pin parts: right of a vertical part, ref above / value below a horizontal one; boxes:
@@ -723,7 +724,15 @@ templates:
   coordinates, plus `uses: {T_U1: "family:TPS62590DRV", ...}` (the symbol each ref was drawn with; the board must use
   the same) and `description`. A placement moves everything by `at` (50 mil grid), renames refs (`refs`; a `T_` ref
   must be mapped or omitted; other refs stay as written), renames label / power nets (`nets`), and `omit` drops a
-  ref (its symbol and every wire / label / flag on its pins) or any item by its `id`.
+  ref (its symbol and every wire / label / flag on its pins) or any item by its `id`. `turn: [T_C1, ...]` draws
+  those refs turned by 180 degrees in place (same origin, `rot` + 180), for a board whose pads of that part are
+  numbered the other way round: everything in the template that names their pins (`T_C1.1` in wires, labels,
+  power, flags, nc) still means the UNTURNED pin 1's place, so every wire stays where it is and now ends on pin 2.
+  Only for a symmetric 2-pin symbol (`Device:R`, `C`, `L`, `FerriteBead` ...: the two pin ends swap under the turn;
+  refused for any other symbol, a ref not in the template, an omitted ref). A turned ref may be mapped to another
+  ref of the same symbol (`refs: {T_L1: FB1}`). Fields: a `fields:` side / `field_at` as the template says; else
+  the tool's default for the turned part (the same side; a body that is not symmetric, `Device:L`'s arcs, can move
+  them by a fraction of the grid, clear of the body).
 
 ### What the tool refuses (nothing is written; `--force` writes a `--work` build anyway)
 
@@ -751,6 +760,11 @@ name wins. KiCad 10 has no setting that drops the sheet path of local labels. Dr
 would (global labels / power symbols for nets that leave a sheet or the board, local labels inside a sheet, short
 obvious nets may stay unnamed); `tools/sch.py --names <B> --work <id>` then lists KiCad's name of every PCB net
 (`net_names.yaml`, PCB name -> KiCad name) for the PCB rename.
+
+**Intersheet references** are on: the writer merges KiCad's setting into `<B>.kicad_pro` (and the pair project), so
+beside every global label KiCad prints the other pages holding that name, `[2,5]` (nothing when no other page has
+it); keep about 250 mil free past each global label's end for it, 70 mil more per extra page
+(`schematic/reviews/tool_tx.md`).
 
 ### Commands
 

@@ -1,0 +1,69 @@
+# Board C, sheet "Power" (page 2, A3), drafter dp (phase 1, 2026-12-04). Flow left -> right, supplies up, ground
+# down. Blocks: the buck (template buck_tps62590), the LDO (template ldo_main) under it, the MCU supply pins (template
+# mcu_power) right of them, the ERC power flags (board C's own frame, style 4.5) at the bottom.
+# C is the pilot: every template is placed with the identity ref map (T_X -> X) and C's family net names.
+
+templates:
+  - template: buck_tps62590
+    at: [700, 900]
+    refs: {T_L1: L1, T_C1: C1, T_TP8: TP8, T_U4: U4, T_R1: R1, T_L8: L8, T_R19: R19, T_C23: C23, T_R24: R24,
+           T_TP7: TP7, T_C6: C6}
+  - template: ldo_main
+    at: [700, 4000]
+    refs: {T_L27: L27, T_C14: C14, T_U1: U1, T_C2: C2, T_C7: C7, T_TP9: TP9}
+  - template: mcu_power
+    at: [8100, 900]
+    refs: {T_U2: U2, T_C18: C18, T_C8: C8, T_C24: C24, T_C25: C25, T_C26: C26, T_C27: C27, T_C9: C9, T_C10: C10,
+           T_R25: R25, T_C12: C12, T_R26: R26}
+
+frames:
+  - {at: [700, 6300], size: [8500, 1200], title: "ERC power flags"}
+
+wires:
+  # one 200 mil wire per power net that no power-output pin drives, in power-tree order (+2V8 has U1 OUT: no flag);
+  # the USB and camera rails are drawn on their sheets and joined here by their power symbols
+  - [[1100, 6900], [1100, 7100]]
+  - [[1800, 6900], [1800, 7100]]
+  - [[2500, 6900], [2500, 7100]]
+  - [[3200, 6900], [3200, 7100]]
+  - [[3900, 6900], [3900, 7100]]
+  - [[4600, 6900], [4600, 7100]]
+  - [[5300, 6900], [5300, 7100]]
+  - [[6000, 6900], [6000, 7100]]
+  - [[6700, 6900], [6700, 7100]]
+  - [[7400, 6900], [7400, 7100]]
+  - [[8100, 6900], [8100, 7100]]
+  - [[8800, 6900], [8800, 7100]]
+
+power:
+  # supplies: symbol on top pointing up, the flag below; grounds: the flag on top, the symbol below
+  - {net: VBUS, at: [1100, 6900], dir: up}
+  - {net: VIN, at: [1800, 6900], dir: up}
+  - {net: VIN_A, at: [2500, 6900], dir: up}
+  - {net: VDD, at: [3200, 6900], dir: up}
+  - {net: VDDA, at: [3900, 6900], dir: up}
+  - {net: USB0_VDDA3V3, at: [4600, 6900], dir: up}
+  - {net: CAM_VCC21, at: [5300, 6900], dir: up}
+  - {net: CAM_VCC19, at: [6000, 6900], dir: up}
+  - {net: CAM_VCC2, at: [6700, 6900], dir: up}
+  - {net: VSSA, at: [7400, 7100], dir: down}
+  - {net: USB0_VSSA, at: [8100, 7100], dir: down}
+  - {net: GND, at: [8800, 7100], dir: down}
+
+flags:
+  - {at: [1100, 7100], dir: down}
+  - {at: [1800, 7100], dir: down}
+  - {at: [2500, 7100], dir: down}
+  - {at: [3200, 7100], dir: down}
+  - {at: [3900, 7100], dir: down}
+  - {at: [4600, 7100], dir: down}
+  - {at: [5300, 7100], dir: down}
+  - {at: [6000, 7100], dir: down}
+  - {at: [6700, 7100], dir: down}
+  - {at: [7400, 6900], dir: up}
+  - {at: [8100, 6900], dir: up}
+  - {at: [8800, 6900], dir: up}
+
+texts:
+  # board C's own note in the LDO frame (the template leaves this line free)
+  - {at: [900, 5800], text: "As built: C2 2.2 uF + C7 22 uF on OUT, above the datasheet's 0.7-10 uF output range"}

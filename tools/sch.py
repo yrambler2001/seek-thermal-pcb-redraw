@@ -14,7 +14,9 @@ nothing, a wire passing over a pin, overlapping collinear wires, a wire end nami
 sheet, a label / no-connect flag not on a wire or pin, a symbol whose pins do not match its land's pads, hierarchical
 labels without a sheet pin (and back), unknown refs / units / fields. It only adds what follows mechanically: wires
 split at T-joins, junction dots where 3+ ends meet, field places when not given (beside the body, as KiCad's autoplace
-would), #PWR / #FLG references, deterministic UUIDs (tools/sch_ids.py), the parts' fields from the PCB decisions.
+would), #PWR / #FLG references, deterministic UUIDs (tools/sch_ids.py), the parts' fields from the PCB decisions,
+the intersheet references beside global labels ("[2,5]": KiCad's place; the project file's schematic.drawing
+setting that shows them is merged into <B>.kicad_pro, every other key kept).
 
 Coordinates on sheets / templates: mil (KiCad's 50 mil = 1.27 mm grid), x right, y down, page origin top-left; a value
 may carry its unit as a string ("12.7mm"). Symbol files (schematic_common/symbols/*.yaml): mm (the common contract).
@@ -22,6 +24,7 @@ may carry its unit as a string ("12.7mm"). Symbol files (schematic_common/symbol
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import re
@@ -127,6 +130,54 @@ def text_w(s, size=TEXT):
     if s == "~":                                       # KiCad's empty pin name
         return 0.0
     return len(s) * CW * size / TEXT
+
+
+# KiCad 10 stroke font advance per character / text size (measured from kicad-cli's SVG export by agent tc, the
+# table of tools/schcheck.py); a string's width = size x sum + 0.0254 per character + 0.2032
+ADV = {' ': 0.7419, '!': 0.4562, '"': 0.7419, '#': 0.98, '$': 0.9324, '%': 1.1228, '&': 1.2181, "'": 0.4562,
+       '(': 0.6467, ')': 0.6467, '*': 0.7419, '+': 1.2181, ',': 0.4562, '-': 1.2181, '.': 0.4562, '/': 1.0276,
+       '0': 0.9324, '1': 0.9324, '2': 0.9324, '3': 0.9324, '4': 0.9324, '5': 0.9324, '6': 0.9324, '7': 0.9324,
+       '8': 0.9324, '9': 0.9324, ':': 0.4562, ';': 0.4562, '<': 1.2181, '=': 1.2181, '>': 1.2181, '?': 0.8372,
+       '@': 1.2657, 'A': 0.8372, 'B': 0.98, 'C': 0.98, 'D': 0.98, 'E': 0.8847, 'F': 0.8372, 'G': 0.98, 'H': 1.0276,
+       'I': 0.4562, 'J': 0.7419, 'K': 0.98, 'L': 0.7895, 'M': 1.1228, 'N': 1.0276, 'O': 1.0276, 'P': 0.98,
+       'Q': 1.0276, 'R': 0.98, 'S': 0.9324, 'T': 0.7419, 'U': 1.0276, 'V': 0.8372, 'W': 1.1228, 'X': 0.9324,
+       'Y': 0.8372, 'Z': 0.9324, '[': 0.6467, '\\': 0.6467, ']': 0.6467, '^': 0.5514, '_': 0.7419, '`': 0.3609,
+       'a': 0.8847, 'b': 0.8847, 'c': 0.8372, 'd': 0.8847, 'e': 0.8372, 'f': 0.5514, 'g': 0.8847, 'h': 0.8847,
+       'i': 0.4562, 'j': 0.4562, 'k': 0.7895, 'l': 0.5038, 'm': 1.3133, 'n': 0.8847, 'o': 0.8847, 'p': 0.8847,
+       'q': 0.8847, 'r': 0.5991, 's': 0.7895, 't': 0.5514, 'u': 0.8847, 'v': 0.7419, 'w': 1.0276, 'x': 0.7895,
+       'y': 0.7419, 'z': 0.7895, '{': 0.6467, '|': 0.9324, '}': 0.6467, '~': 0.6943, '°': 0.7419,
+       '±': 1.2181, '²': 0.7419, '³': 0.7419, 'µ': 1.0276, 'Ω': 1.1228}
+LABEL_SIZE_RATIO = 0.375      # KiCad 10 defaults (project schematic.drawing label_size_ratio / text_offset_ratio)
+TEXT_OFFSET_RATIO = 0.15
+LABEL_ARROWS = {"input": 1, "output": 1, "bidirectional": 2, "tri_state": 2, "passive": 0}
+
+
+def kicad_text_w(s, size=TEXT):
+    """A string's width as KiCad 10 draws it (the measured advance table)."""
+    prev, s = None, str(s)
+    while prev != s:
+        prev, s = s, re.sub(r"[~_^]\{([^{}]*)\}", r"\1", s)
+    if not s:
+        return 0.0
+    return max(size * sum(ADV.get(c, 0.93) for c in ln) + 0.0254 * len(ln) + 0.2032 for ln in s.split("\n"))
+
+
+def global_label_len(text, size, shape):
+    """A global label's flag outline along its direction, from the connection point (mm; as tools/schcheck.py's
+    measured label box: text + 2 x margin + pen + one half-height point per arrow end)."""
+    m = LABEL_SIZE_RATIO * size
+    return kicad_text_w(text, size) + 2 * m + 0.178 + LABEL_ARROWS.get(shape, 0) * (size / 2 + m)
+
+
+def intersheet_ref_at(at, ang, text, size, shape):
+    """Where KiCad 10's autoplace puts a global label's Intersheetrefs field: on the label's axis, past the flag's
+    far end by 2 x the text offset + the pen; horizontal text for 0 / 180, vertical for 90 / 270; justified away
+    from the label. -> (x, y, field angle, justify). Checked against KiCad's own placement (kicad-cli autoplaces
+    the root sheet's labels at load): schematic/reviews/tool_tx.md."""
+    off = global_label_len(text, size, shape) + 2 * round(TEXT_OFFSET_RATIO * size, 4) + 0.1524
+    d = {0: (1, 0), 90: (0, -1), 180: (-1, 0), 270: (0, 1)}[ang]
+    return (r4(at[0] + d[0] * off), r4(at[1] + d[1] * off), 0 if ang in (0, 180) else 90,
+            "left" if ang in (0, 90) else "right")
 
 
 def load_yaml(p: Path, P: Problems, where=None):
@@ -669,7 +720,7 @@ ITEM_KEYS = {
     "nc": ({"at"}, {"id", "note"}),
     "texts": ({"at", "text"}, {"size", "justify", "rot", "bold", "id", "note"}),
     "frames": ({"at", "size"}, {"title", "id", "note"}),
-    "templates": ({"template", "at"}, {"refs", "nets", "omit", "id", "note"}),
+    "templates": ({"template", "at"}, {"refs", "nets", "omit", "turn", "id", "note"}),
 }
 TOP_KEYS = {"title", "original", "date", "rev", "company", "comments", "paper", "sheets", "note", "root_title"}
 SHEETDEF_KEYS = ({"id", "name", "parent", "at", "size"}, {"file", "paper", "pins", "page", "title", "note"})
@@ -713,10 +764,13 @@ def load_sheet_content(path: Path, where: str, P: Problems):
     return {k: norm_items(k, data.get(k), where, P) for k in ITEM_KEYS}
 
 
-def shift_pt(q, d, refmap):
-    """A template point moved by d (mm) with its refs mapped: [x, y] or "REF.PIN"."""
+def shift_pt(q, d, refmap, turn=()):
+    """A template point moved by d (mm) with its refs mapped: [x, y] or "REF.PIN". A pin of a turned ref (`turn`)
+    becomes ["__turn", "REF.PIN"]: that pin's end on the UNTURNED geometry (Drawing.pt)."""
     if isinstance(q, str):
         ref, _, pin = q.partition(".")
+        if ref in turn:
+            return ["__turn", f"{refmap.get(ref, ref)}.{pin}"]
         return f"{refmap.get(ref, ref)}.{pin}"
     return q if not isinstance(q, list) else ["__mm", q, d]
 
@@ -763,6 +817,17 @@ def expand_templates(content, where, P):
         for o in omit:
             if o not in trefs and o not in known_ids:
                 P.err(tw, f"omit: {o} is neither a ref nor an item id of template {name}")
+        # turn: those refs drawn turned by 180 degrees in place; their REF.PIN points keep the unturned geometry
+        traw = t.get("turn") or []
+        if not isinstance(traw, list):
+            P.err(tw, "turn: a list of template refs")
+            traw = []
+        turn = {str(x) for x in traw}
+        for r in sorted(turn):
+            if r not in trefs:
+                P.err(tw, f"turn: {r} is not a ref of template {name}")
+            elif r in omit:
+                P.err(tw, f"turn: {r} is omitted")
 
         def names_omitted(q):
             return isinstance(q, str) and q.partition(".")[0] in omit
@@ -779,6 +844,10 @@ def expand_templates(content, where, P):
                     if e["ref"] in omit:
                         continue
                     e["_tpl_ref"] = e["ref"]
+                    if e["ref"] in turn:
+                        r0 = e.get("rot", 0)
+                        e["rot"] = (r0 + 180) % 360 if r0 in (0, 90, 180, 270) else r0
+                        e["_turn"] = True
                     e["ref"] = refmap.get(e["ref"], e["ref"])
                     e["at"] = shift_pt(e["at"], d, refmap)
                     if isinstance(e.get("field_at"), dict):
@@ -788,11 +857,11 @@ def expand_templates(content, where, P):
                     pts = e.get("pts") or []
                     if any(names_omitted(q) for q in pts):
                         continue
-                    e["pts"] = [shift_pt(q, d, refmap) for q in pts]
+                    e["pts"] = [shift_pt(q, d, refmap, turn) for q in pts]
                 else:
                     if names_omitted(e.get("at")):
                         continue
-                    e["at"] = shift_pt(e["at"], d, refmap)
+                    e["at"] = shift_pt(e["at"], d, refmap, turn)
                     if "net" in e:
                         e["net"] = netmap.get(str(e["net"]), str(e["net"]))
                 content[kind].append(e)
@@ -990,6 +1059,10 @@ class Drawing:
         if isinstance(q, list) and len(q) == 3 and q[0] == "__mm":     # moved template point
             base = self.pt(q[1], where, sh, placed_by_pin, allow_pin)
             return None if base is None else (r4(base[0] + q[2][0]), r4(base[1] + q[2][1]))
+        if isinstance(q, list) and len(q) == 2 and q[0] == "__turn":   # a turned template ref's pin, unturned
+            ref, _, num = str(q[1]).partition(".")
+            hit = placed_by_pin.get(("__turn", ref, num)) if allow_pin else None
+            return hit if hit is not None else self.pt(q[1], where, sh, placed_by_pin, allow_pin)
         if isinstance(q, str):
             if not allow_pin:
                 P.err(where, f"{q}: a pin name is not allowed here")
@@ -1065,6 +1138,15 @@ class Drawing:
                     break
             for n, (pos, d, pin) in pl.pins.items():
                 placed_by_pin[(ref, n)] = pos
+            if e.get("_turn"):      # template `turn`: only a 2-pin symbol whose two pin ends swap under 180 degrees
+                ends = {n: K(pos) for n, (pos, d, pin) in pl.pins.items()}
+                swap = {n: K((2 * at[0] - pos[0], 2 * at[1] - pos[1])) for n, (pos, d, pin) in pl.pins.items()}
+                if len(ends) != 2 or len(set(ends.values())) != 2 or \
+                        any(swap[n] == ends[n] or swap[n] not in ends.values() for n in ends):
+                    P.err(w, f"{ref}: turn: {sym} is not a symmetric 2-pin symbol (its pins do not swap under a "
+                             "180 degree turn)")
+                for n, (pos, d, pin) in pl.pins.items():
+                    placed_by_pin[("__turn", ref, n)] = (r4(2 * at[0] - pos[0]), r4(2 * at[1] - pos[1]))
             sh.placed.append(pl)
             sh.libs[sym] = ls
         # power symbols, flags --------------------------------------------------------------------------------
@@ -1263,7 +1345,7 @@ class Drawing:
             sh.frames.append({"at": at, "size": size, "title": str(e.get("title") or "")})
         # fields ------------------------------------------------------------------------------------------------
         for pl in sh.placed:
-            self.place_fields(pl)
+            self.place_fields(pl)   # a turned template ref too: its `fields:` side / field_at as the template says
         # per-pin hints against the PCB nets -----------------------------------------------------------------------
         nc_pts = {K(p) for p in sh.ncs}
         attached = set(deg) | label_pts | set(pwr_pts) | set(sheetpin_pts)
@@ -1519,6 +1601,17 @@ class Ctx:
         self.project, self.ref_prefix, self.net_map = project, ref_prefix, net_map or {}
         self.pwr = 0
         self.flg = 0
+        self.gpages = None          # global label name -> pages holding it (the whole project; global_pages)
+
+
+def global_pages(dr, net_map, page_off, into):
+    """{shown global label name: {project page numbers}} of one drawing, added to `into` (KiCad's intersheet
+    references list the other pages holding a global label of the same name; power symbols do not count)."""
+    for sh in dr.sheets:
+        for lb in sh.labels:
+            if lb["kind"] == "global_label":
+                into.setdefault(net_map.get(lb["net"], lb["net"]), set()).add(sh.page + page_off)
+    return into
 
 
 def emit_symbol(pl: Placed, ctx: Ctx, inst_path, B: BoardData, board):
@@ -1601,8 +1694,12 @@ def emit_label(lb, ctx: Ctx, key):
     it = S(lb["kind"], name, S("shape", Sym(lb["shape"])), S("at", at[0], at[1], ang),
            S("fields_autoplaced", Sym("yes")), eff(size, j), S("uuid", u))
     if lb["kind"] == "global_label":
-        it.append(S("property", "Intersheetrefs", "${INTERSHEET_REFS}", S("at", at[0], at[1], 0),
-                    eff(size, j, hide=True)))
+        # shown by the project setting (SCH_DRAWING, written by write_project), not by this field's hide flag;
+        # a name on no other page gets an empty field (KiCad would draw "[]"), when ISR_BLANK_LONE
+        fx, fy, fa, fj = intersheet_ref_at(at, ang, name, size, lb["shape"])
+        lone = ISR_BLANK_LONE and ctx.gpages is not None and len(ctx.gpages.get(name, ())) < 2
+        it.append(S("property", "Intersheetrefs", "" if lone else "${INTERSHEET_REFS}", S("at", fx, fy, fa),
+                    eff(size, fj, hide=True)))
     return it
 
 
@@ -1707,6 +1804,8 @@ def board_files(dr: Drawing, project: str, ctx: Ctx, root_inst: str | None = Non
     ruuid = sch_ids.root_uuid(board)
     paths["root"] = root_inst or f"/{ruuid}"
     page_off = root_as_child or 0
+    if ctx.gpages is None:          # a board project (write_pair sets the pair's own)
+        ctx.gpages = global_pages(dr, ctx.net_map, page_off, {})
     def path_of(sid):
         if sid in paths:
             return paths[sid]
@@ -1723,6 +1822,46 @@ def board_files(dr: Drawing, project: str, ctx: Ctx, root_inst: str | None = Non
         out[sh.file] = sheet_file(dr, sh, file_uuid, items, root=(sh.id == "root" and root_as_child is None),
                                   libs=libs)
     return out
+
+
+# KiCad 10 project settings merged into every project this tool writes (<B>.kicad_pro, the pair project): intersheet
+# references beside each global label, full form "[2,5]" = the OTHER pages holding the net (agent tx, 2026-12-04;
+# without `intersheets_ref_show` KiCad hides them whatever the label's field says; prefix / suffix default to "")
+SCH_DRAWING = {"intersheets_ref_show": True, "intersheets_ref_short": False, "intersheets_ref_own_page": False,
+               "intersheets_ref_prefix": "[", "intersheets_ref_suffix": "]"}
+ISR_BLANK_LONE = True         # a global label whose name is on no other page: no reference (else KiCad draws "[]")
+
+
+def merge_sch_settings(pro: dict) -> dict:
+    """SCH_DRAWING into a project's JSON (schematic.drawing); every other key is kept."""
+    sch = pro.setdefault("schematic", {})
+    if not isinstance(sch, dict):
+        sys.exit("project file: 'schematic' is not an object")
+    drawing = sch.setdefault("drawing", {})
+    if not isinstance(drawing, dict):
+        sys.exit("project file: 'schematic.drawing' is not an object")
+    drawing.update(SCH_DRAWING)
+    return pro
+
+
+def write_project(path: Path):
+    """Merge SCH_DRAWING into the project file `path` (created when missing; an existing file keeps every other
+    key). Refuses a file that is not a JSON object rather than overwrite it."""
+    pro = {}
+    if path.is_file():
+        txt = path.read_text(encoding="utf-8-sig")
+        if txt.strip():
+            try:
+                pro = json.loads(txt)
+            except ValueError as ex:
+                sys.exit(f"{rel(path)}: not valid JSON ({ex}); not changed")
+        if not isinstance(pro, dict):
+            sys.exit(f"{rel(path)}: not a JSON object; not changed")
+    new = json.dumps(merge_sch_settings(pro), indent=2, ensure_ascii=False) + "\n"
+    if not path.is_file() or path.read_text(encoding="utf-8-sig") != new:
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(new, encoding="utf-8")
+        tmp.replace(path)
 
 
 def sym_lib_table():
@@ -1794,8 +1933,7 @@ def cmd_board(a):
         (d / nm).write_text(txt, encoding="utf-8")
     lib.write_lib(d / "family.kicad_sym")
     (d / "sym-lib-table").write_text(sym_lib_table(), encoding="utf-8")
-    if not (d / f"{a.board}.kicad_pro").exists():
-        (d / f"{a.board}.kicad_pro").write_text("{}\n", encoding="utf-8")
+    write_project(d / f"{a.board}.kicad_pro")      # the PCB build's project (or its copy) + SCH_DRAWING
     n = sum(len(sh.placed) for sh in dr.sheets)
     print(f"wrote {rel(d)}: {len(files)} sheet file(s), {n} symbol units, "
           f"{sum(len(sh.wires) for sh in dr.sheets)} wires, {sum(len(sh.junctions) for sh in dr.sheets)} junctions, "
@@ -1944,6 +2082,10 @@ def write_pair(d: Path, pair: str, drs, prefixes, net_maps, lib: Library):
     ruuid = sch_ids.uid(f"{pair}/pair-root")
     files = {}
     ctx = Ctx(pair)
+    ctx.gpages, page = {}, 2        # global label pages over both boards (their renamed names, pair pages)
+    for dr in drs:
+        global_pages(dr, net_maps[dr.board], page - 1, ctx.gpages)
+        page += len(dr.sheets)
     root_items = []
     page = 2
     x = 25.4
@@ -1974,8 +2116,7 @@ def write_pair(d: Path, pair: str, drs, prefixes, net_maps, lib: Library):
         f'{Path(os.path.relpath(ROOT / "out" / dr.board / (dr.board + ".pretty"), d)).as_posix()}")'
         '(options "")(descr ""))\n' for dr in drs) + ")\n"
     (d / "fp-lib-table").write_text(fp, encoding="utf-8")
-    if not (d / f"{pair}.kicad_pro").exists():
-        (d / f"{pair}.kicad_pro").write_text("{}\n", encoding="utf-8")
+    write_project(d / f"{pair}.kicad_pro")
     return files
 
 

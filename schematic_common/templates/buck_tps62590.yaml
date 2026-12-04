@@ -1,0 +1,81 @@
+# Template buck_tps62590 (drafter dp, phase 1, 2026-12-04): the buck converter VBUS -> L1 -> VIN -> U4 TPS62590 ->
+# L8 -> VDD 2.28 V, as TI's typical application (input cap left, MODE pull-down, divider + feed-forward cap right of
+# the IC). Local coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
+#
+# Pad orientation: drawn with board C's pads (C's map is the identity). The 2-pin parts that every board has (L1, C1,
+# R1, L8, R19, C23, R24, C6) are wired by COORDINATES, not REF.PIN, because other boards number their pads the other
+# way round: such a board omits the T_ ref and places its own part at the same point turned by 180 (the wires stay).
+# The optional parts (TP7, TP8) are wired by REF.PIN on their own stub, so `omit` drops the stub with the part.
+#
+# Boards: A (omit T_TP8; turn C1, R1, R19, R24, C23, C6), B (identity, all parts), C (identity),
+# D (FB1 for L1, no TPs: omit T_L1, T_TP7, T_TP8, own FB1; turn L8, C6).
+description: "Buck converter VBUS -> VIN -> VDD 2.28 V (TPS62590, L8 2.2 uH, divider 665k / 237k, 22 pF feed-forward, MODE pull-down R1, input bead L1, TP7 on VDD, TP8 on VIN); boards A, B, C, D"
+uses:
+  T_L1: "Device:FerriteBead"
+  T_C1: "Device:C"
+  T_TP8: "Connector:TestPoint"
+  T_U4: "family:TPS62590DRV"
+  T_R1: "Device:R"
+  T_L8: "Device:L"
+  T_R19: "Device:R"
+  T_C23: "Device:C"
+  T_R24: "Device:R"
+  T_TP7: "Connector:TestPoint"
+  T_C6: "Device:C"
+
+frames:
+  - {at: [0, 0], size: [7100, 2800], title: "Buck converter: VBUS -> VDD 2.28 V (U4)"}
+
+symbols:
+  - {ref: T_L1, at: [800, 800], rot: 90}                 # C: 1 = VBUS (left), 2 = VIN
+  - {ref: T_C1, at: [1500, 1100], rot: 0}                # C: 1 = VIN (top), 2 = GND
+  - {ref: T_TP8, at: [2000, 600], hide: [Value]}         # VIN test point (B, C)
+  - {ref: T_U4, at: [3300, 1000]}
+  - {ref: T_R1, at: [2700, 1400], rot: 180, fields: left}  # C: 2 = BUCK_MODE (top), 1 = GND
+  - {ref: T_L8, at: [4400, 800], rot: 270}               # C: 2 = BUCK_SW (left), 1 = VDD
+  - {ref: T_R19, at: [4900, 1100], rot: 0, fields: left} # C: 1 = VDD (top), 2 = BUCK_FB
+  - {ref: T_C23, at: [5300, 1100], rot: 0}               # C: 1 = VDD (top), 2 = BUCK_FB
+  - {ref: T_R24, at: [4900, 1900], rot: 180}             # C: 2 = BUCK_FB (top), 1 = GND
+  - {ref: T_TP7, at: [5800, 600], hide: [Value]}         # VDD test point (A, B, C)
+  - {ref: T_C6, at: [6400, 1100], rot: 0}                # C: 1 = VDD (top), 2 = GND
+
+wires:
+  # VBUS -> L1 -> VIN rail -> U4 VIN; taps: VIN name, C1, TP8, EN tie
+  - [[300, 800], [650, 800]]
+  - [[950, 800], T_U4.5]
+  - [[1200, 800], [1200, 600]]
+  - [[1500, 800], [1500, 950]]
+  - [[2000, 800], T_TP8.1]
+  - [T_U4.4, [2800, 900], [2800, 800]]
+  # MODE: global label from the MCU, R1 pull-down tapped 300 mil from the pin
+  - [T_U4.2, [2500, 1100]]
+  - [[2700, 1100], [2700, 1250]]
+  - [T_U4.6, [3300, 1600]]
+  # SW -> L8 -> VDD rail; taps: R19, C23, TP7, C6
+  - [T_U4.1, [4250, 800]]
+  - [[4550, 800], [6800, 800]]
+  - [[4900, 800], [4900, 950]]
+  - [[5300, 800], [5300, 950]]
+  - [[5800, 800], T_TP7.1]
+  - [[6400, 800], [6400, 950]]
+  # divider node R19 / R24: FB joins at 1400, the feed-forward cap C23 at 1600 (no 4-way)
+  - [[4900, 1250], [4900, 1750]]
+  - [T_U4.3, [3900, 1000], [3900, 1400], [4900, 1400]]
+  - [[5300, 1250], [5300, 1600], [4900, 1600]]
+
+labels:
+  - {net: BUCK_MODE, at: [2500, 1100], dir: left, kind: global, shape: input}
+
+power:
+  - {net: VBUS, at: [300, 800], dir: up}
+  - {net: VIN, at: [1200, 600], dir: up}
+  - {net: GND, at: [1500, 1250], dir: down}
+  - {net: GND, at: [2700, 1550], dir: down}
+  - {net: GND, at: [3300, 1600], dir: down}
+  - {net: GND, at: [4900, 2050], dir: down}
+  - {net: GND, at: [6400, 1250], dir: down}
+  - {net: VDD, at: [6800, 800], dir: up}
+
+texts:
+  - {at: [200, 2400], text: "R1 holds MODE low (power save) until U2 drives BUCK_MODE high (forced PWM)"}
+  - {at: [200, 2600], text: "VDD = 0.6 V x (1 + R19 / R24) = 0.6 x (1 + 665k / 237k) = 2.28 V"}

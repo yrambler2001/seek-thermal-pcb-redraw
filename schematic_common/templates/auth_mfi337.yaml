@@ -1,0 +1,38 @@
+# Template auth_mfi337 (drafter du, phase 1, 2026-12-04): the Apple MFi authentication coprocessor on I2C0.
+# Local coordinates (mil), origin = the frame's top-left corner. Refs: T_ + board C's ref.
+description: >-
+  Authentication (USB sheet): U6 MFI337S3959 (CP 2.0C) on I2C0 with R10 / R11 2.2k pull-ups to VDD, RST from U2
+  (CP_RST); I2C0_SDA / I2C0_SCL / CP_RST arrive by global labels (their U2 balls sit in units on the MCU sheet: C E6 /
+  D6 / G4 in unit G, B E6 / D6 in unit G and G1 in unit E). Pins 3-5 must stay open (no-connect flags). Boards B, C
+  (D's MFI343 U6 has no RST and other refs: D's own block).
+uses:
+  T_U6: "family:MFI337S3959"
+  T_R10: "Device:R"
+  T_R11: "Device:R"
+frames:
+  - {at: [0, 0], size: [3700, 2900], title: "Authentication: I2C0 -> MFi coprocessor (U6)", id: f_auth}
+symbols:
+  - {ref: T_U6, at: [2800, 1500], field_at: {Reference: [2950, 850], Value: [2950, 950]}}
+  - {ref: T_R10, at: [1300, 650], rot: 180}
+  - {ref: T_R11, at: [1800, 1350], rot: 180}
+wires:
+  # SDA enters one row higher, so R11 (on SCL) rises to VDD without crossing it
+  - [[800, 800], T_R10.1]
+  - [T_R10.1, [2300, 800], [2300, 1400], T_U6.2]
+  - [[800, 1500], T_R11.1]
+  - [T_R11.1, T_U6.6]
+  - [[800, 1700], T_U6.7]
+  - [T_U6.8, [2800, 800]]
+  - [T_U6.1, [2800, 2300]]
+labels:
+  - {net: I2C0_SDA, at: [800, 800], dir: left, kind: global, shape: bidirectional}
+  - {net: I2C0_SCL, at: [800, 1500], dir: left, kind: global, shape: input}
+  - {net: CP_RST, at: [800, 1700], dir: left, kind: global, shape: input}
+power:
+  - {net: VDD, at: T_R10.2, dir: up}
+  - {net: VDD, at: T_R11.2, dir: up}
+  - {net: VDD, at: [2800, 800], dir: up}
+  - {net: GND, at: [2800, 2300], dir: down}
+nc: [T_U6.3, T_U6.4, T_U6.5]
+texts:
+  - {at: [200, 2700], text: "U6 RST (CP_RST): selects the I2C address at reset, later a warm reset", id: n_rst}

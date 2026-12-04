@@ -1,0 +1,41 @@
+# Board C, the root sheet = Overview (page 1; drafter du, phase 1, 2026-12-04; style 1.5 / 7.3).
+# Frame "Sheets": the four sheet symbols (placed by schematic.yaml at x = 1000 + 2500 k, y 1700) + one line of
+# contents under each. Frame "Board": what board C is, the power tree (one line per rail, from C's nets.yaml), the net
+# legend, U2's unit map. Frame "Mechanical": H1-H5 (no pad net), FID1-FID6 (no pins).
+frames:
+  - {at: [700, 1200], size: [10300, 2100], title: "Sheets"}
+  - {at: [700, 3600], size: [10300, 3500], title: "Board"}
+  - {at: [11300, 1200], size: [4500, 2100], title: "Mechanical"}
+symbols:
+  - {ref: H1, at: [11800, 1800]}
+  - {ref: H2, at: [13200, 1800]}
+  - {ref: H3, at: [14600, 1800]}
+  - {ref: H4, at: [11800, 2300]}
+  - {ref: H5, at: [13200, 2300]}
+  - {ref: FID1, at: [11800, 2800]}
+  - {ref: FID2, at: [13200, 2800]}
+  - {ref: FID3, at: [14600, 2800]}
+  - {ref: FID4, at: [11800, 3100]}
+  - {ref: FID5, at: [13200, 3100]}
+  - {ref: FID6, at: [14600, 3100]}
+texts:
+  # under the sheet symbols
+  - {at: [1000, 3000], text: "Buck U4, LDO U1, U2 supply pins"}
+  - {at: [3500, 3000], text: "Clock, reset / debug J1, straps, flash U5"}
+  - {at: [6000, 3000], text: "J2 + ESD L3, USB PHY, MFi U6"}
+  - {at: [8500, 3000], text: "Sensor die U3, camera bus, shutter"}
+  # Board
+  - {at: [1000, 4100], text: "Camera main board, complete: LPC4330 (U2) with the 23-land sensor die U3 on board, USB (J2), MFi authentication (U6)."}
+  - {at: [1000, 4300], text: "Split variant of the same camera: board A + sensor board S304_full or S304_half, or board D + S304_full_27 (die on the sensor board)."}
+  - {at: [1000, 4600], text: "Power tree, one line per rail:"}
+  - {at: [1000, 4800], text: "VBUS: USB J2.1 (and J1.7) -> L1; L3 (ESD); U2 USB0_VBUS (sense)"}
+  - {at: [1000, 5000], text: "VIN: VBUS -> L1 -> U4 buck (VIN + EN), L27, TP8"}
+  - {at: [1000, 5200], text: "VDD 2.28 V: U4 -> L8: U2 VDDREG / VDDIO, U6, pull-ups R3 / R10 / R11, P2_7 / P2_8 straps, TP7"}
+  - {at: [1000, 5400], text: "VIN_A: VIN -> L27: U1 LDO (IN + EN)"}
+  - {at: [1000, 5600], text: "+2V8: U1 LDO: flash U5, USB PHY (L6), sensor rails (R2), TP9"}
+  - {at: [1000, 5800], text: "VDDA / VSSA: VDD -> R25 10R -> U2 VDDA; U2 VSSA -> R26 0R -> GND"}
+  - {at: [1000, 6000], text: "USB0_VDDA3V3 / USB0_VSSA: +2V8 -> L6 -> U2 USB0 supply; U2 USB0 ground -> L7 -> GND"}
+  - {at: [1000, 6200], text: "CAM_VCC2 / 19 / 21: +2V8 -> R2 (0R array) -> die U3 lands 2 / 19 / 21"}
+  - {at: [1000, 6400], text: "USB_GND_CONN: cable ground J2.5 -> L4 -> GND"}
+  - {at: [1000, 6700], text: "Nets: supplies by power symbols; signals between sheets by global labels; inside a sheet by wires."}
+  - {at: [1000, 6900], text: "U2 (LPC4330) in units: A Power (Power); B System, C SPIFI, G GPIO (MCU); D USB (USB); E Sensor, F Shutter (Camera)."}

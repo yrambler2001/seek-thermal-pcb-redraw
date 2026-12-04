@@ -1,0 +1,8 @@
+# Board C, sheet "USB" (page 4; drafter du, phase 1, 2026-12-04). Three blocks, all templates:
+# Connector + ESD (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame gap,
+# Authentication (auth_mfi337) below. Flow left -> right: cable -> filter -> U2; the MCU's I2C0 / CP_RST come in from
+# the left by global labels.
+templates:
+  - {template: usb_fpc, at: [700, 1200], refs: {T_J2: J2, T_L3: L3, T_L4: L4}}
+  - {template: usb_phy, at: [5300, 1200], refs: {T_U2: U2, T_L6: L6, T_L7: L7, T_C13: C13, T_R22: R22}}
+  - {template: auth_mfi337, at: [700, 4600], refs: {T_U6: U6, T_R10: R10, T_R11: R11}}

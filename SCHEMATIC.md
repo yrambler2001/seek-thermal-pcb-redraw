@@ -139,7 +139,23 @@ Notes for the drafters (from the reviews): draw the 206 boards' R3 as `Device:R_
 otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB42 D+ / D- crossed on both sides
 (note); A / D's J3 Value is the order code `DF40C(2.0)-24DS-0.4V` (as the maps say).
 
-**Resume here (2026-12-04)**: stop SC0 (compaction). Next: phase 1, the pilot board C: sheet drafters per the
-sheet plan (Overview, Power, MCU, USB, Camera), templates cut from C (processor block, 23-land die block),
-reviewers, fixers; checks parity / netlist / ERC / lint; review page; sync C's PCB names to KiCad's (13a), C's fab
-sets regenerated; stop SC1.
+### Phase 1: the pilot board C (started 2026-12-04)
+
+Setup (commit 98c0056): `C/decisions/schematic/schematic.yaml` (title block from the silk "PN 714 / Rev D / 17 Apr
+2017", Overview + Power / MCU / USB / Camera on A3), `symbols.yaml` (all 80 parts); `sch.py`: a pin-less symbol
+(hole, fiducial) fits a land whose pads have no net. Wave 1: four sheet drafters, each on a private copy of the
+decisions, each block drawn as a template in `schematic_common/templates/` and proved on one other board:
+
+| Agent | Sheet | Templates |
+|---|---|---|
+| dp | Power | `buck_tps62590`, `ldo_main`, `mcu_power` (+ board-own ERC flags frame) |
+| dm | MCU | `mcu_system`, `mcu_gpio`, `spi_flash` |
+| du | USB + Overview | `usb_fpc`, `usb_phy`, `auth_mfi337` |
+| dc | Camera | `cam_mcu`, `die23`, `shutter` |
+| tx | (tool) | intersheet references beside global labels (style guide open point 1) |
+
+Then: integration build + checks, "senior designer" reviewers, fixers, review page, PCB name sync, fab sets.
+
+**Resume here (2026-12-04)**: phase 1 wave 1 running (dp, dm, du, dc, tx). Next: integrate the four sheets
+(`sch.py C --work int`, `schcheck.py C --work int`), reviewers, fixers; review page; sync C's PCB names to KiCad's
+(13a), C's fab sets regenerated; stop SC1.

@@ -1,0 +1,125 @@
+# Board C, sheet "Power" (page 2): drafter dp (phase 1, 2026-12-04)
+
+Written: `C/decisions/schematic/sheets/power.yaml` (C's sheet), the templates
+`schematic_common/templates/buck_tps62590.yaml`, `ldo_main.yaml`, `mcu_power.yaml`, this report. Scratch and proofs in
+`work/schematic/dp/` (git-ignored). Nothing else was changed. Start: the style sample
+`work/schematic/sg/A_sch/sheets/power.yaml`, made C's.
+
+## 1. The sheet (A3)
+
+| Frame (page place, size in mil) | Block | Parts |
+|---|---|---|
+| [700, 900], 7100 x 2800, template `buck_tps62590` | "Buck converter: VBUS -> VDD 2.28 V (U4)" | L1, C1, TP8, U4, R1, L8, R19, C23, R24, TP7, C6 |
+| [700, 4000], 6200 x 2000, template `ldo_main` | "LDO: VIN -> +2V8 2.8 V (U1)" | L27, C14, U1, C2, C7, TP9 |
+| [8100, 900], 7600 x 4100, template `mcu_power` | "MCU supply pins: U2 unit A, decoupling, VDDA filter" | U2 unit 1, C18 (DNP), C8, C24, C25, C26, C27, C9, C10, R25, C12, R26 |
+| [700, 6300], 8500 x 1200, C's own | "ERC power flags" | 12 PWR_FLAGs (section 4) |
+
+How it reads:
+- **Buck**: VBUS -> L1 -> the VIN rail (VIN named on a stub after L1, C1, TP8, EN tied to VIN) -> U4. MODE has R1
+  (100k) to GND and the global label BUCK_MODE (input). SW -> L8 -> the VDD rail with R19, C23, TP7, C6 and VDD named at
+  the end. FB joins the R19 / R24 node 200 mil above C23's join (no 4-way). Notes: the R1 / MODE function, the VDD
+  formula 0.6 x (1 + 665k / 237k) = 2.28 V (TPS62590 Vref 0.6 V, MODE high = forced PWM: datasheet SLVS897C).
+- **LDO**: VIN -> L27 -> the VIN_A rail (C14, VIN_A named, EN tied to IN) -> U1 -> the +2V8 rail with C2, the +2V8 name
+  on a stub, then C7 and TP9. GND and PAD on one stub. Notes: "U1: fixed 2.8 V, EN tied to IN (always on); PAD tied to
+  GND" and C's own "As built: C2 2.2 uF + C7 22 uF on OUT, above the datasheet's 0.7-10 uF output range" (LP5907
+  SNVS798Q: output capacitor range 0.7-10 uF).
+- **MCU supply pins**: one VDD rail over the five VDDREG / VDDIO pins (a comb), the caps hanging from it, the largest
+  farthest (100nF x 5, 10nF, 1nF nearest), C18 (DNP) on the rail's left end; R25 (10R) makes VDDA on a line above the
+  rail to B2 and C12; VSSA (C2) under the unit through R26 (0R) to GND, C12 across VDDA / VSSA; the six VSSIO pins on
+  one short comb with one GND symbol; VBAT (C5) a no-connect with the note "As built: VBAT (C5) open, the RTC is not
+  used".
+
+Leaves the sheet: BUCK_MODE (global label; on C it is U2.H6 in unit G on the MCU sheet: dm needs a BUCK_MODE global
+label there, shape output). Supplies by power symbols: VBUS, VIN, VIN_A, VDD, +2V8, VDDA, VSSA, GND.
+
+## 2. Templates
+
+All three: local coordinates, frame top-left = [0, 0], refs `T_<C's ref>`, C's family net names (A-D use the same names
+after phase 0: no `nets:` map needed on any board).
+
+**The pad-orientation problem.** The 2-pin parts are numbered differently on each board (e.g. C23 pad 1 is VDD on B,
+C, D but BUCK_FB on A; A's C8 pad 2 is VDD, C's pad 1). A template drawn with C's turn would put A's pads on the wrong
+nets. So in all three templates:
+- the 2-pin parts every board has are wired by **coordinates** (not `REF.PIN`): a board whose pads run the other way
+  `omit`s the `T_` ref and places its own part on the same point turned by 180; the wires and the GND symbols stay;
+- the optional parts (TP7, TP8, TP9, C7, C18) are wired by `REF.PIN` on their own stub or extension, so `omit` drops
+  them with their wires and GND symbols (no dangling wire, no gap: C18 sits on the VDD rail's left extension, C7 / TP9
+  on the +2V8 rail's extension right of the +2V8 name).
+
+Recommendation (tool, not done: not my file): a placement key `turn: [T_C1, ...]` (rot + 180 for those refs) would
+make these boards a plain ref map instead of omit + own part. D's FB3 still needs omit + own part (a bead where C has
+the inductor L27: another symbol).
+
+### Deltas per board (all four proven, see section 3)
+
+"own" = omit the `T_` ref and place the board's part on the template point (local, add the placement's `at`) with
+the given `rot`.
+
+| Template | A | B | C | D |
+|---|---|---|---|---|
+| `buck_tps62590` | omit T_TP8; own C1 [1500,1100] rot 180, R1 [2700,1400] rot 0 (`fields: left`), R19 [4900,1100] rot 180 (`fields: left`), C23 [5300,1100] rot 180, R24 [4900,1900] rot 0, C6 [6400,1100] rot 180 | identity (all 11) | identity | omit T_L1, T_L8, T_C6, T_TP7, T_TP8; own FB1 (`Device:FerriteBead`) [800,800] rot 270, L8 [4400,800] rot 90, C6 [6400,1100] rot 180 |
+| `ldo_main` | omit T_C7, T_TP9; own L27 [1100,600] rot 270, C2 [4300,900] rot 0 | omit T_L27, T_C14, T_C2, T_C7; own L27 [1100,600] rot 270, C14 [1700,900] rot 0, **C7 (B's only output cap, 2.2 uF) on C2's point** [4300,900] rot 0 | identity | omit T_L27, T_C14, T_C7, T_TP9; own FB3 (`Device:FerriteBead`) [1100,600] rot 90, C14 [1700,900] rot 0 |
+| `mcu_power` | omit T_C18; own C8 [1200,1400] rot 180, C25 [2200,1400] rot 0, C12 [6500,2400] rot 180 | identity (C18 100nF fitted) | identity (C18 DNP) | omit T_C18; own C8 [1200,1400] rot 180, C25 [2200,1400] rot 0, R26 [7100,3400] rot 0 |
+
+Board-own notes go in the free note line of the LDO frame (local y 1800); the other frames' notes hold for A-D (the
+divider values 665k / 237k are the same on all four; R1 is 100k on C, 237k on A / B / D: the note does not name it).
+
+### Proofs (private builds, the same page places as C)
+
+| Board | Templates | Decisions | `sch.py` | Netlist (pad sets) | Parity on the template parts | Lint |
+|---|---|---|---|---|---|---|
+| D (brief: buck + LDO) | all three | `work/schematic/dp/D_sch/` | 0 errors | 11 nets same pads, 0 split, 0 joined | only BUCK_FB / BUCK_SW names (13a) | 0 |
+| A (brief: mcu_power) | all three | `work/schematic/dp/A_sch/` | 0 errors | 11 same, 0 split, 0 joined | only BUCK_FB / BUCK_SW names | 0 |
+| B (extra: C7 in C2's place, TPs, C18) | all three | `work/schematic/dp/B_sch/` | 0 errors | 11 same, 0 split, 0 joined | only BUCK_FB / BUCK_SW names | 0 |
+
+Pictures: `work/schematic/dp/A_proof-2.png`, `B_proof-2.png`, `D_proof-2.png`.
+
+## 3. Checks on C (private build `tools/sch.py C --work dp`, other sheets empty)
+
+| Check | Result |
+|---|---|
+| `tools/sch.py` | 0 errors; warnings only for parts / U2 units of other sheets |
+| Lint | **0 problems, 0 style notes** |
+| Netlist | the 11 nets drawn here: same pads as nets.yaml, **0 split, 0 joined**; VBAT C5 alone (no net, no-connect) |
+| Parity on my parts | no wrong value / footprint / net; only the names BUCK_FB -> `Net-(U4-FB)`, BUCK_SW -> `Net-(U4-SW)` (unlabelled short nets, 13a: the PCB is synced to these) |
+| ERC (9 items, all expected in a partial build) | 4 x U2 units B-G not placed; 5 x `pin_not_connected` on the power symbols of USB0_VDDA3V3, CAM_VCC21, CAM_VCC19, CAM_VCC2, USB0_VSSA in the flags frame (their pins are on the USB / Camera sheets; gone when those sheets are in) |
+
+**ERC power flags** (style 4.5, all of C's in this frame, power-tree order): VBUS, VIN, VIN_A, VDD, VDDA,
+USB0_VDDA3V3, CAM_VCC21, CAM_VCC19, CAM_VCC2, VSSA, USB0_VSSA, GND. +2V8 has none (U1 OUT is a power output). The
+USB / camera rails are flagged here because their pins are power inputs (U2 D1 / D2 / D3 / F2, the die's VCC lands);
+du's `usb_phy` names USB0_VDDA3V3 / USB0_VSSA by power symbols, dc must name CAM_VCC21 / 19 / 2 by power symbols
+(style 4.1) or the flags here need labels. USB_GND_CONN gets no flag (only passive pins, no power symbol in du's
+template). If the integrated ERC shows a flagged rail without a power-input pin, drop that flag.
+
+For `erc_accepted.yaml` (expected at integration, not seen in my build): the PWR_FLAGs on VDD and GND meet U2's
+bidirectional GPIO balls tied to those rails on the MCU sheet (C6 / C10 on VDD; C9, F6, F9, G5 GPIO balls on GND;
+sy1 report section 5 point 6): pin-type warnings that are the board's design, note "U2 unused / strap GPIO balls tied
+to VDD / GND as built".
+
+## 4. Rules not followed, and why
+
+| Rule | What | Why |
+|---|---|---|
+| 2.3 | wires end on the 50 mil grid at every 2-pin part (taps 950 / 1250 ...) | Device:R / C / L pins sit 150 mil from the origin; origins are on 100 mil, so the pins force 50 (allowed by 2.3) |
+| 1.3 | the MCU frame title is not "<in> -> <out>" | the sample's wording kept ("MCU supply pins: U2 unit A, decoupling, VDDA filter"); the block has no single in -> out |
+| 6.1 "order by ball group" | caps ordered by value only | on C, C8 / C9 / C10 sit between the buck and U2, C24 / C26 near VDDIO K5, C25 / C27 near VDDREG; all on one rail and one net, so the row runs largest -> smallest toward the pins |
+
+## 5. Questions for the user
+
+None blocking. Drawn as built with a note: C's +2V8 has 24 uF on the LP5907 output (C7 22 uF beside U1, C2 2.2 uF
+far away beside the camera rail array R2), above the datasheet's 10 uF (Power, LDO frame, C2 / C7).
+
+## 6. Picture
+
+`work/schematic/dp/C_dp-2.png` (150 dpi, page 2; PDF `work/schematic/dp/C_dp.pdf`).
+
+## Summary
+
+- C's Power sheet: three template placements (buck, LDO, MCU supply pins) + C's ERC flags frame and C's LDO note; lint
+  0, netlist 11 / 11 nets exact (0 split / 0 joined), parity clean except the 13a names BUCK_FB / BUCK_SW.
+- Templates `buck_tps62590`, `ldo_main`, `mcu_power` proven on A, B and D (all three each): 0 tool errors, 0 split /
+  0 joined, lint 0. Per-board deltas in section 2.
+- Pad orientation differs per board: always-present 2-pin parts are wired by coordinates (omit + own part turned);
+  optional parts by REF.PIN. A `turn:` placement key in `sch.py` would simplify A / D (recommendation).
+- ERC flags include the USB / camera rails (dc must use power symbols for CAM_VCC<n>); BUCK_MODE needs a global label
+  at U2.H6 on the MCU sheet (dm).

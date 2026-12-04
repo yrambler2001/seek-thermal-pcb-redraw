@@ -2,7 +2,8 @@
 (--work NAME: a private build in work/<B>/drafts/NAME, so parallel drafters do not overwrite each other.)
 
   1. load and check the decision files (tools/decisions.py) -> problems are listed, never fixed
-  2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml)
+  2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml; the
+     other top-level keys of an existing project file are kept, e.g. the schematic settings of tools/sch.py)
   3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py)
   4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
      and every pad / track end / via is compared with the plan (any difference is reported)
@@ -692,6 +693,16 @@ def write_project(path, BD, mm):
             "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}],
             "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []},
     }
+    # merge: the keys above are the PCB build's (written fresh); every other top-level key of an existing project
+    # file is kept, e.g. `schematic` (tools/sch.py's intersheet reference settings), `erc`, `text_variables`
+    old = {}
+    if path.is_file():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8-sig"))
+        except ValueError:
+            print(f"NOTE: {path.name} was not valid JSON: written from scratch")
+    if isinstance(old, dict):
+        proj.update({k: v for k, v in old.items() if k not in proj})
     path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
 
 
