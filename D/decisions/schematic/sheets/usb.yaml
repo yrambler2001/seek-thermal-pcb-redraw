@@ -8,13 +8,14 @@
 # Labels (13a): USB_DM_CONN / USB_DP_CONN global (J1's USB pads on MCU), I2C0_SDA / I2C0_SCL global (U2 unit G on
 # MCU); local USB_CC (a label pair: R5 hangs from the cable ground under P1, a wire would cross the pair), USB_DM_SW /
 # USB_DP_SW (the pair between U7 and U3, named by the note on U7's crossed pins), USB0_DM / USB0_DP (usb_phy); the
-# cable ground (P1 GND -> FB2, R5) stays one unlabelled wire, as C's J2.5 -> L4.
+# cable ground USB_GND_CONN (P1 GND -> FB2, R5: a local label, review rv6-4: unlabelled KiCad would call it
+# Net-(P1-GND), and it is not GND).
 
 frames:
-  - {at: [700, 1200], size: [2900, 5100], title: "USB-C plug: cable -> D- / D+ (P1)"}
+  - {at: [700, 1200], size: [2900, 5300], title: "USB-C plug: cable -> D- / D+ (P1)"}
   - {at: [3900, 1200], size: [4100, 3400], title: "USB switch and ESD: D- / D+ -> USB0 (U7, U3)"}
   - {at: [8300, 1200], size: [6600, 3400], title: "USB PHY: USB0 D- / D+ -> U2 unit D (U2)"}
-  - {at: [3900, 4900], size: [5400, 2700], title: "Authentication: I2C0 -> MFi coprocessor (U6)"}
+  - {at: [3900, 4900], size: [5400, 2900], title: "Authentication: I2C0 -> MFi coprocessor (U6)"}
 
 templates:
   # D: FB4 / FB5 for L6 / L7, C4 (100nF) for C13; USB0_ID open on D (l_id omitted, no-connect below); the frame is
@@ -27,7 +28,7 @@ symbols:
   # ---- USB-C plug
   - {ref: P1, at: [1300, 3200], field_at: {Reference: [1000, 1500], Value: [1000, 1600]}}
   - {ref: R5, at: [2100, 4850], rot: 180}
-  - {ref: FB2, at: [1500, 5350]}
+  - {ref: FB2, at: [1500, 5550]}
   # ---- USB switch and ESD
   - {ref: U7, at: [5300, 2700], field_at: {Reference: [5450, 3300], Value: [5450, 3400]}}
   - {ref: U3, at: [7000, 2600], field_at: {Reference: [7150, 2200], Value: [7150, 2300]}}
@@ -48,10 +49,12 @@ wires:
   # taps to J1's USB pads (MCU sheet)
   - [[2500, 2500], [2500, 2300]]
   - [[2500, 2600], [2500, 2800]]
-  # cable ground: P1's GND contacts -> FB2 -> GND; R5 (Rd) from CC returns to it
+  # cable ground USB_GND_CONN: P1's GND contacts -> FB2 -> GND; R5 (Rd) from CC returns to it; named on a stub
+  # from the run down to FB2
   - [P1.A1, [1500, 5000], FB2.1]
   - [[1500, 5000], R5.1]
   - [R5.2, [2100, 4500]]
+  - [[1500, 5200], [1700, 5200]]
   # ---- USB switch and ESD: VBUS rail over U7 (VCC) and U3 (VBUS TVS)
   - [[4700, 1800], [5300, 1800], [7000, 1800], U3.1]
   - [U7.9, [5300, 1800]]
@@ -82,6 +85,7 @@ wires:
 labels:
   - {net: USB_CC, at: [1900, 2200], dir: right, kind: local}
   - {net: USB_CC, at: [2100, 4500], dir: up, kind: local}
+  - {net: USB_GND_CONN, at: [1700, 5200], dir: right, kind: local}
   - {net: USB_DM_CONN, at: [2500, 2300], dir: right, kind: global, shape: bidirectional}
   - {net: USB_DP_CONN, at: [2500, 2800], dir: right, kind: global, shape: bidirectional}
   - {net: USB_DM_SW, at: [5900, 2500], dir: right, kind: local}
@@ -109,10 +113,11 @@ nc: [P1.B5, P1.B10, P1.B11, P1.A3, P1.A2, P1.A10, P1.A11, P1.B3, P1.B2, P1.A8, P
      U7.5, U7.4, U2.F1]
 
 texts:
-  - {at: [900, 5900], text: "R5: Rd 5.1k on CC, the board is a USB sink", size: 50, justify: left}
-  - {at: [900, 6100], text: "As built: P1's shell (S1-S4) is not joined to any net", size: 50, justify: left}
+  - {at: [900, 6100], text: "R5: Rd 5.1k on CC, the board is a USB sink", size: 50, justify: left}
+  - {at: [900, 6300], text: "As built: P1's shell (S1-S4) is not joined to any net", size: 50, justify: left}
   - {at: [4100, 3800], text: "U7 always on (/OE on GND); SEL on VBUS selects HSD2", size: 50, justify: left}
-  - {at: [4100, 4000], text: "As built: U7 VCC on VBUS (5 V), above the datasheet's 2.4-4.4 V range", size: 50, justify: left}
+  - {at: [4100, 4000], text: "As built: U7 VCC on VBUS 5 V (no cap on VBUS): > 4.4 V operating max, < 5.6 V abs. max", size: 50, justify: left}
   - {at: [4100, 4200], text: "As built: U7's D+ / D- pins carry D- / D+ on both sides (no swap)", size: 50, justify: left}
   - {at: [4100, 4400], text: "As built: U3's ID line (pin 4) tied to GND", size: 50, justify: left}
   - {at: [8500, 4400], text: "As built: USB0_VDDA3V3 is fed from +2V8, below the datasheet's 3.0 V minimum", size: 50, justify: left}
+  - {at: [4100, 7600], text: "As built: I2C0 pulled up to +2V8, U2 I/O on VDD 2.28 V (I2C0 pads: open-drain, 5 V tolerant)", size: 50, justify: left}

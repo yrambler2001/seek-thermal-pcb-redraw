@@ -40,5 +40,5 @@ units:
       top: []
       bottom:
         - {num: ["S1", "S2", "S3", "S4"], name: SHIELD, type: passive}
-        - {gap: 2}
+        - {gap: 3}            # review rv6-1 (xd): at gap 2 the two stacked numbers and SHIELD's no-connect cross ran together
         - {num: ["A1", "A12", "B1", "B12"], name: GND, type: passive}

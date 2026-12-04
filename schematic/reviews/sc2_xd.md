@@ -87,3 +87,21 @@ U3's ID on GND.
 
 `work/schematic/xd/D_xd-4.png` (private build), `work/schematic/xd/D_int-4.png` (integrated, with the intersheet
 references), PDFs `work/schematic/xd/D_xd.pdf`, `D_int.pdf`; C's re-check `work/schematic/xd/C_xd-4.png`.
+
+## Fix round (rv6)
+
+Review `schematic/reviews/review_rv6.md` rows rv6-1 .. rv6-4. Private copy refreshed from `D/decisions/schematic/` (all
+five sheets), only `usb.yaml` (and the CX60 symbol) edited; sheet copied back to `D/decisions/schematic/sheets/usb.yaml`.
+
+| Row | Change | Checked against |
+|---|---|---|
+| rv6-1 P1's bottom numbers | symbol `schematic_common/symbols/CX60-24S-UNIT.yaml`: gap between SHIELD and GND 2 -> 3 (pins, numbers, names unchanged; used only by D's P1). SHIELD moves 100 mil left (now P1 x - 200), GND stays at P1 x + 200, so FB2 / R5's wires are unchanged; the two stacked numbers and SHIELD's no-connect cross now read as two groups | `sch.py --lib`: 12 symbols, 0 errors, 0 warnings |
+| rv6-2 U7 note | "As built: U7 VCC on VBUS 5 V (no cap on VBUS): > 4.4 V operating max, < 5.6 V abs. max" (86 characters; the suggested 98-character line would run past the frame line) | FSUSB42 datasheet: recommended VCC 2.4-4.4 V, absolute maximum 5.6 V; `D/decisions/nets.yaml` VBUS: FB1.2, J1.7, P1 (4), U2.E3, U3.1, U7.9, U7.10: no capacitor |
+| rv6-3 I2C0 rails | note "As built: I2C0 pulled up to +2V8, U2 I/O on VDD 2.28 V (I2C0 pads: open-drain, 5 V tolerant)" at [4100, 7600]; Authentication frame 2700 -> 2900 high | LPC4330 data sheet Table 3: I2C0_SCL D6 / I2C0_SDA E6 are pad type [10] "open-drain 5 V tolerant"; VDD = 0.6 V x (1 + 665k / 237k) = 2.28 V (D's R19 / R24), VDDIO F10 / K5 on VDD |
+| rv6-4 cable ground | local label `USB_GND_CONN` on a 200 mil stub from the P1 GND -> FB2 run (T at [1500, 5200], label at [1700, 5200]); FB2 and its GND 200 mil lower ([1500, 5550]); the plug frame 5100 -> 5300 high, its two notes 200 lower. KiCad name now `/USB/USB_GND_CONN` (was `Net-(P1-GND)`); the Overview's "Cable ground" line (xu's root) may now name it | names_map |
+
+Whole board D (`--work xd_D`, sch-dir `work/schematic/xd/D_sch` = the five current sheets): tool 0 errors, 0 warnings;
+**ERC 10, all accepted, 0 left**; **netlist 70 / 70 same pads, 0 split, 0 joined** (the checker now notes P1's
+shell stacked pin instead of calling it joined); parity 84 left, all net-name differences (13a), none a wrong pad /
+footprint / value / field; **lint 0**. Page 4 looked at at 100 % (`work/schematic/xd/D_xd-4.png`): the P1 groups
+separate, the new label clear of R5's return wire (150 mil) and FB2's fields, both notes inside their frames.
