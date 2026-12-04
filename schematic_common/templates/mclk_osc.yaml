@@ -1,0 +1,62 @@
+# Template mclk_osc (drafter ys1, 2026-12-04, phase 3; pilot board S206_half): the die's clock oscillator on the half
+# sensor boards. X1 (Oscillator:ECS-2520MV-xxx-xx, 2.5 x 2.0 mm XO: 1 OE, 2 GND, 3 OUT, 4 VDD) runs from the die rail
+# CAM_VCC2 (behind R2; flagged in the die template, not here) with OE tied to VDD (always on), C11 100nF its bypass;
+# its OUT drives CAM_MCLK, the die's MCLK land. R1 (DNP) is the not-fitted alternative: the main board's MCLK (P3.8)
+# onto CAM_MCLK instead of X1. X1's Value `?MHz` (frequency unknown: the note `note_freq`, a question for the user).
+# No frame: the board's sensor frame holds it (as die18 / die23).
+# Local coordinates (mil): origin = X1. X1's pins: OE [-400, 0], VDD [0, -300], GND [0, 300], OUT [400, 0]; X1's
+# Reference / Value right-justified at [-400, 300 / 400] (below-left of the body: right of it runs the OUT wire).
+#   - Supply: CAM_VCC2 power symbol at the left end of a short rail (y -500, x -2000 ... 0) -> C11 (x -1700, GND
+#     under it; its Reference / Value / order code right of it, to x ~-800), the OE tie (x -500), X1's VDD (x 0).
+#   - The clock line (y 1000): the global label MCLK (input, from P3) at [-1400, 1000] -> R1 at [-900, 1000]
+#     (horizontal, pin 2 on MCLK, pin 1 on CAM_MCLK; its texts ABOVE the line, so the board's next line may run
+#     200 mil below) -> the T at [700, 1000] where X1's OUT drops in -> the OUTPUT END [1000, 1000]: the board
+#     continues this wire to the die's MCLK pin (a funnel / staircase as its bus needs) and, if it names its die
+#     lines, puts a local label CAM_MCLK on it (CAM_MCLK stays on the Sensor sheet).
+#   - Notes (ids note_freq, note_r1) at [-2000, 1400] / [-2000, 1600], under the block: a board whose bus runs under
+#     the clock line omits them and writes the same texts along its frame's bottom (S206_half does).
+#   Extent: x -2200 (the CAM_VCC2 text) ... 1000, y -700 (the CAM_VCC2 text) ... 1050 (+ the notes to 1650); a board
+#   puts other lines >= 200 mil under the clock line and keeps x < -2200 / > 1000 free above it.
+# Boards (checked against each nets.yaml: X1.1 / X1.4 / C11.1 on CAM_VCC2, X1.2 / C11.2 on GND, X1.3 + R1.1 on
+# CAM_MCLK with the die's MCLK land, R1.2 on MCLK = P3.8):
+#   S206_half (proved, pilot): refs {T_X1: X1, T_C11: C11, T_R1: R1}; placed at [3400, 3100] (the clock line = the
+#     bus's top line, y 4100; the MCLK label in the column of the board's P3 labels, x 2000; R1 in the column of R3's
+#     first units, x 2500); omit [note_freq, note_r1] (the same texts along the Sensor frame's bottom); its wire from
+#     the output end [4400, 4100] runs into the die U5's land 12 (MCLK) through the bus funnel; a local label CAM_MCLK
+#     on it at x 4600 (the column of the die-side SPI labels).
+#   S304_half (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_half_sch): refs {T_X1: X1,
+#     T_C11: C11, T_R1: R1} (the same refs, pins and nets: no turn); the wire from the output end goes to U5's MCLK_P
+#     (land 17; die23 local [-400, -700], the die's top left pin): the clock line can be the bus's top line, the L1
+#     lines (ARESET_N ...) >= 200 mil under it. S304_half's own note on the CAM_VCC2 join differs from S206_half's
+#     (nets.yaml: X1.4 / C11.1 to X1.1 by copper as designed, not an inferred inner join).
+description: "Die clock oscillator: X1 ECS-2520MV-type XO on CAM_VCC2 (OE tied to VDD), C11 100nF bypass, OUT -> CAM_MCLK; R1 (DNP) the not-fitted alternative MCLK (P3) -> CAM_MCLK; X1 frequency to be supplied. Boards: S206_half (pilot, identity), S304_half (phase 3)"
+uses:
+  T_X1: "Oscillator:ECS-2520MV-xxx-xx"
+  T_C11: "Device:C"
+  T_R1: "Device:R"
+symbols:
+  - {ref: T_X1, at: [0, 0], field_at: {Reference: [-400, 300, right], Value: [-400, 400, right]}}
+  - {ref: T_C11, at: [-1700, -200]}
+  # R1 horizontal on the clock line: pin 2 (MCLK) left, pin 1 (CAM_MCLK) right; texts above (the line below is free)
+  - {ref: T_R1, at: [-900, 1000], rot: 270, fields: above}
+wires:
+  # CAM_VCC2 rail: C11, the OE tie, VDD
+  - [[-2000, -500], [0, -500], T_X1.4]
+  - [[-1700, -500], T_C11.1]
+  - [T_X1.1, [-500, 0], [-500, -500]]
+  # X1 ground
+  - [T_X1.2, [0, 500]]
+  # the clock line: MCLK -> R1 -> CAM_MCLK; X1's OUT drops into it; output end [1000, 1000]
+  - [[-1400, 1000], T_R1.2]
+  - [T_R1.1, [700, 1000]]
+  - [T_X1.3, [700, 0], [700, 1000]]
+  - [[700, 1000], [1000, 1000]]
+power:
+  - {net: CAM_VCC2, at: [-2000, -500], dir: up}
+  - {net: GND, at: T_C11.2, dir: down}
+  - {net: GND, at: [0, 500], dir: down}
+labels:
+  - {net: MCLK, at: [-1400, 1000], dir: left, kind: global, shape: input}
+texts:
+  - {at: [-2000, 1400], text: "To be supplied: X1 frequency", id: note_freq}
+  - {at: [-2000, 1600], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used", id: note_r1}

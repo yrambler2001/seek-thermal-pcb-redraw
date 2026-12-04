@@ -37,20 +37,24 @@
 #     on land 3 (land 4 no-connect, id nc_4). The 206 boards: no rail test points; land 3 open, land 4 tested.
 #   Per board:
 #     B: identity (refs T_x -> x).
-#     S206_half: refs T_U3: U5, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; nets {"+2V8":
-#       "+2V8_CAM"}; turn [T_C3, T_C4, T_C16, T_C5, T_C17]; omit [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1,
-#       T_R28, T_C28, bias, note_bias, note_die]; own: R2 as above + R2.8 -> FLASH_VCC (power symbol, the Flash
-#       sheet's supply, + a PWR_FLAG where R2.8 makes it: ERC), no-connects on U5.3 and U5.17, TP1 on land 4
-#       (rot 270 at [800, 100], as T_TP4 one row lower), the notes ("As built: ... bare die", "Inferred: land 15 to GND") where its frame ends; the bus (R3,
-#       CAM_* global labels: the flash shares them) and X1 / C11 / R1 on CAM_MCLK (CAM_VCC2 by its power symbol)
-#       beside the die. Proof: work/schematic/xb/S206_half_sch (report schematic/reviews/sc2_xb.md).
-#     S206_full: refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7 (T_U3 -> U3); nets {"+2V8":
-#       "+2V8_CAM"}; turn as S206_half; omit [T_R2, comb, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28,
-#       bias, note_bias, note_die]; own R2 + comb as above, no-connects on U3.3, U3.17 and R2.5; land 4 (U3_4,
-#       one pad, a probe via) a 200 mil stub with a local label U3_4; the bus through R3 as S206_half; the as-built
-#       note where its frame ends.
-#   A4 (sensor boards): place die18 at x >= 6400 (the comb's "+2V8_CAM" text clears a frame at x 1000) and y <= 4950
-#   (the block's frame bottom stays <= 6450, above the title block, while its right side passes x 6950).
+#     S206_half (phase 3, ys1: S206_half/decisions/schematic/sheets/sensor.yaml): refs T_U3: U5, T_C3: C1, T_C15: C2,
+#       T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; nets {"+2V8": "+2V8_CAM"}; turn [T_C3, T_C4, T_C16, T_C5, T_C17];
+#       omit [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]; placed at
+#       [9200, 4900] (left of it: the clock, template mclk_osc, and the bus). Own: R2 as above (texts right-justified
+#       left of the comb) + R2.8 -> FLASH_VCC (power symbol pointing down, the Flash sheet's supply, + its PWR_FLAG on a
+#       stub where R2.8 makes it), no-connects on U5.3 and U5.17, TP1 on land 4 (rot 270 at [800, 100], as T_TP4 one row
+#       lower); the bus from P3's global labels (one column) through R3 (R_Pack04_Split, one unit per line, two columns)
+#       and a funnel into lands 12 / 7 / 8 / 11 / 10 / 9; the die-side SPI nets CAM_* as global labels on drops after R3
+#       (the flash shares them); the notes along its frame's bottom.
+#     S206_full (phase 3, ys1): refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7 (T_U3 -> U3);
+#       nets {"+2V8": "+2V8_CAM"}; turn as S206_half; omit [T_R2, comb, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28,
+#       T_C28, bias, note_bias, note_die]; placed at [6800, 4900]; own R2 + comb as above (texts under the comb),
+#       no-connects on U3.3, U3.17 and R2.5; land 4 (U3_4, one pad, vias only) a 200 mil stub with a local label
+#       U3_4; the bus as S206_half's (same columns and line levels, local labels CAM_* on the die side, MCLK straight
+#       to land 12); the notes along its frame's bottom.
+#   A4 (sensor boards): die18 at y 4900 (the rails' power-symbol texts clear a frame at y 700; the frame bottom 6450
+#   stays above the title block while its right side passes x 6950; the bus lines from y 4100 down clear the rail-C
+#   caps' GND texts) and x >= 6400 (the comb's "+2V8_CAM" text clears a frame at x 1000).
 description: "18-land image-sensor die (Sensor_Die_18L) + its supply: +2V8 -> R2 (10R per rail) -> CAM_VCC16 / CAM_VCC14 / CAM_VCC2 rails (power symbol + PWR_FLAG where made) with 2.2uF + 1nF and a test point each, GND comb, TP on land 3, no-connects on lands 4 / 5 / 6 / 18, B's land-17 bias (R28 22k, Q1 diode-connected, C28 1uF -> CAM_VBIAS), the as-built note. Boards: B (pilot, identity), S206_full, S206_half (phase 3)"
 uses:
   T_U3: "family:Sensor_Die_18L"

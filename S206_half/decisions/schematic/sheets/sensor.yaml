@@ -1,0 +1,81 @@
+# S206_half, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U5 with its supply (template
+# die18), the die's bus from P3 (global labels, the column at x 2000) and its clock (template mclk_osc).
+# Die U5 at [9200, 4900]: R2 line order 4-5 VCC16 / 3-6 VCC14 / 2-7 VCC2 / 1-8 FLASH_VCC (own R2 rot 270 + mirror x,
+# 100 mil above the template's, on the same eight points); every cap pin 1 on its rail (turn); no rail test points,
+# TP1 on land 4; lands 3 / 17 open; +2V8_CAM from the board's own LDO (Power sheet); FLASH_VCC made here (R2.8) and
+# flagged here (the Flash sheet takes it by its power symbol).
+# The bus (left -> right, in the die's pin order): MCLK (R1 DNP, X1's OUT: mclk_osc) y 4100, ARESET_N 4300, the SPI
+# lines through R3 (Device:R_Pack04_Split, one unit per line, P3 side left; columns x 2500 / 3500 so the texts of
+# lines 300 mil apart do not meet) SCT_NSS 4600, SCLK 4900, MOSI 5200 (straight), MISO 5500; then a funnel into the
+# die's pins (MCLK 4700 ... MISO 5300, 100 mil pitch): lines above their pin step down (the upper ones bend nearer the
+# die), MISO steps up. The die-side SPI nets (CAM_SCT_NSS / SCLK / MOSI / MISO) also reach the flash (Flash sheet):
+# each takes its global label on a 100 mil drop at x 4600, right after R3. CAM_MCLK stays on this sheet: a local
+# label on its line (x 4600, the same column).
+frames:
+  - {at: [1000, 700], size: [9500, 5750], title: "Image sensor: +2V8_CAM -> die (U5), clock X1, SPI from P3 via R3"}
+templates:
+  - {template: die18, at: [9200, 4900], nets: {"+2V8": "+2V8_CAM"},
+     refs: {T_U3: U5, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7},
+     turn: [T_C3, T_C4, T_C16, T_C5, T_C17],
+     omit: [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]}
+  - {template: mclk_osc, at: [3400, 3100], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_freq, note_r1]}
+symbols:
+  # own R2: rot 270 + mirror x, 100 mil above the template's R2 (its pins on the same points; pin 8 = FLASH_VCC);
+  # its texts left of the +2V8_CAM comb
+  - {ref: R2, at: [4600, 2300], rot: 270, mirror: x,
+     field_at: {Reference: [4100, 2200, right], Value: [4100, 2300, right]}}
+  # TP1 on land 4 (as B's TP4 on land 3, one row lower)
+  - {ref: TP1, at: [10000, 5000], rot: 270, hide: [Value]}
+  # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right
+  - {ref: R3, unit: 2, at: [2500, 4600], rot: 90}
+  - {ref: R3, unit: 3, at: [3500, 4900], rot: 90}
+  - {ref: R3, unit: 4, at: [2500, 5200], rot: 90}
+  - {ref: R3, unit: 1, at: [3500, 5500], rot: 90}
+wires:
+  # FLASH_VCC from R2.8, its PWR_FLAG on a stub to the left
+  - [R2.8, [4900, 2500], [4900, 3000]]
+  - [[4900, 2700], [4700, 2700]]
+  # TP1 on land 4
+  - [U5.4, TP1.1]
+  # MCLK: from mclk_osc's output end [4400, 4100] into the funnel
+  - [[4400, 4100], [8300, 4100], [8300, 4700], U5.12]
+  # ARESET_N
+  - [[2000, 4300], [8100, 4300], [8100, 4800], U5.7]
+  # SPI: P3 label -> R3 (P3 side)
+  - [[2000, 4600], R3.7]
+  - [[2000, 4900], R3.6]
+  - [[2000, 5200], R3.5]
+  - [[2000, 5500], R3.8]
+  # SPI: R3 (die side) -> funnel -> die
+  - [R3.2, [7900, 4600], [7900, 5000], U5.8]
+  - [R3.3, [7700, 4900], [7700, 5100], U5.11]
+  - [R3.4, U5.10]
+  - [R3.1, [8200, 5500], [8200, 5300], U5.9]
+  # drops of the die-side global labels (shared with the flash)
+  - [[4600, 4600], [4600, 4700]]
+  - [[4600, 4900], [4600, 5000]]
+  - [[4600, 5200], [4600, 5300]]
+  - [[4600, 5500], [4600, 5600]]
+power:
+  - {net: FLASH_VCC, at: [4900, 3000], dir: down}
+flags:
+  - {at: [4700, 2700], dir: down}
+labels:
+  # P3 side (from the Connector sheet), one column
+  - {net: ARESET_N, at: [2000, 4300], dir: left, kind: global, shape: input}
+  - {net: SCT_NSS, at: [2000, 4600], dir: left, kind: global, shape: input}
+  - {net: SCLK, at: [2000, 4900], dir: left, kind: global, shape: input}
+  - {net: MOSI, at: [2000, 5200], dir: left, kind: global, shape: input}
+  - {net: MISO, at: [2000, 5500], dir: left, kind: global, shape: output}
+  # die side (also the flash's, Flash sheet)
+  - {net: CAM_SCT_NSS, at: [4600, 4700], dir: right, kind: global, shape: output}
+  - {net: CAM_SCLK, at: [4600, 5000], dir: right, kind: global, shape: output}
+  - {net: CAM_MOSI, at: [4600, 5300], dir: right, kind: global, shape: output}
+  - {net: CAM_MISO, at: [4600, 5600], dir: right, kind: global, shape: bidirectional}
+  - {net: CAM_MCLK, at: [4600, 4100], dir: right, kind: local}
+nc: [U5.3, U5.17]
+texts:
+  - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
+  - {at: [1200, 6250], text: "Inferred: land 15 to GND and X1 / C11 on CAM_VCC2 (joins under the potting, not visible)"}
+  - {at: [5300, 6050], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}
+  - {at: [5300, 6250], text: "To be supplied: X1 frequency"}

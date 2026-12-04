@@ -1,0 +1,69 @@
+# S206_full, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U3 with its supply (template
+# die18) and the die's bus from P3 (global labels, the column at x 2000), drawn as S206_half's (same columns, same
+# line levels) without the oscillator: the die sits 2400 mil further left, the frame ends at x 8000.
+# Die U3 at [6800, 4900]: R2 line order 3-6 VCC16 / 2-7 VCC14 / 1-8 VCC2 / 4-5 unused (own R2 rot 270 + mirror x,
+# 200 mil above the template's: its outputs on the rail points, pin 5 on [-4400, -2800] with a no-connect; its inputs
+# then sit at y -2800 ... -2500: own comb at x -5000, +2V8_CAM on top); every cap pin 1 on its rail (turn); no rail
+# test points; lands 3 / 17 open; land 4 (U3_4, one pad: a probe via) on a stub with a local label.
+# The bus: MCLK (straight to land 12) y 4100, ARESET_N 4300, the SPI lines through R3 (Device:R_Pack04_Split, one unit
+# per line, P3 side left; columns x 2500 / 3500) SCT_NSS 4600, SCLK 4900, MOSI 5200 (straight), MISO 5500; then the
+# funnel into the die's pins (MCLK 4700 ... MISO 5300). The die-side SPI nets stay on this sheet: local labels CAM_*
+# on their lines at x 4600 (S206_half: global labels on drops there, its flash shares them).
+frames:
+  - {at: [1000, 700], size: [7000, 5750], title: "Image sensor: +2V8_CAM -> die (U3), SPI from P3 via R3"}
+templates:
+  - {template: die18, at: [6800, 4900], nets: {"+2V8": "+2V8_CAM"},
+     refs: {T_U3: U3, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7},
+     turn: [T_C3, T_C4, T_C16, T_C5, T_C17],
+     omit: [T_R2, comb, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]}
+symbols:
+  # own R2: rot 270 + mirror x, 200 mil above the template's R2; texts right-justified left of its own comb
+  - {ref: R2, at: [2200, 2200], rot: 270, mirror: x,
+     field_at: {Reference: [1700, 2100, right], Value: [1700, 2200, right]}}
+  # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right
+  - {ref: R3, unit: 2, at: [2500, 4600], rot: 90}
+  - {ref: R3, unit: 3, at: [3500, 4900], rot: 90}
+  - {ref: R3, unit: 4, at: [2500, 5200], rot: 90}
+  - {ref: R3, unit: 1, at: [3500, 5500], rot: 90}
+wires:
+  # own +2V8_CAM comb: R2's inputs at y 2100 ... 2400
+  - [R2.4, [1800, 2100]]
+  - [R2.3, [1800, 2200]]
+  - [R2.2, [1800, 2300]]
+  - [R2.1, [1800, 2400], [1800, 1900]]
+  # land 4: the probe via (one-pad net U3_4)
+  - [U3.4, [7500, 5000]]
+  # MCLK straight to land 12
+  - [[2000, 4100], [5900, 4100], [5900, 4700], U3.12]
+  # ARESET_N
+  - [[2000, 4300], [5700, 4300], [5700, 4800], U3.7]
+  # SPI: P3 label -> R3 (P3 side)
+  - [[2000, 4600], R3.7]
+  - [[2000, 4900], R3.6]
+  - [[2000, 5200], R3.5]
+  - [[2000, 5500], R3.8]
+  # SPI: R3 (die side) -> funnel -> die
+  - [R3.2, [5500, 4600], [5500, 5000], U3.8]
+  - [R3.3, [5300, 4900], [5300, 5100], U3.11]
+  - [R3.4, U3.10]
+  - [R3.1, [5800, 5500], [5800, 5300], U3.9]
+power:
+  - {net: "+2V8_CAM", at: [1800, 1900], dir: up}
+labels:
+  # P3 side (from the Connector sheet), one column
+  - {net: MCLK, at: [2000, 4100], dir: left, kind: global, shape: input}
+  - {net: ARESET_N, at: [2000, 4300], dir: left, kind: global, shape: input}
+  - {net: SCT_NSS, at: [2000, 4600], dir: left, kind: global, shape: input}
+  - {net: SCLK, at: [2000, 4900], dir: left, kind: global, shape: input}
+  - {net: MOSI, at: [2000, 5200], dir: left, kind: global, shape: input}
+  - {net: MISO, at: [2000, 5500], dir: left, kind: global, shape: output}
+  # die side (this sheet only)
+  - {net: CAM_SCT_NSS, at: [4600, 4600], dir: right, kind: local}
+  - {net: CAM_SCLK, at: [4600, 4900], dir: right, kind: local}
+  - {net: CAM_MOSI, at: [4600, 5200], dir: right, kind: local}
+  - {net: CAM_MISO, at: [4600, 5500], dir: right, kind: local}
+  - {net: U3_4, at: [7500, 5000], dir: right, kind: local}
+nc: [U3.3, U3.17, R2.5]
+texts:
+  - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
+  - {at: [1200, 6250], text: "As built: land 4 (U3_4) ends in vias, no part on it (a probe point)"}
