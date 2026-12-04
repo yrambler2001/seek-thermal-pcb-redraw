@@ -120,3 +120,32 @@ D's J1 numbering is the PCB stage's assumption, IDC-like with the octagonal pad 
   `B_xm_int-3.png`, `D_xm_int-3.png`.
 - Crops: `work/schematic/xm/crop_<B>_row1.png` (Clock, Reset and debug, J1 map), `crop_<B>_straps.png` (Straps block;
   D's port 6), `work/schematic/xm/crop_B_spi.png` (B's S25FL032P).
+
+## 7. Fix round (rv5-rv7), 2026-12-04
+
+Brief: the coordinator's list from `review_rv5.md` (A), `review_rv6.md` (D), `review_rv7.md` (B). Private copies were
+refreshed from `<B>/decisions/schematic/` (all five sheets). I edited only `mcu.yaml` and copied it back to A, B and D.
+On C I changed only the port-6 note, as allowed. In `mcu_gpio.yaml` only the header comment changed (port 6 = inferred
+strap); nothing is drawn differently.
+
+| Finding | Change |
+|---|---|
+| rv5-2: two Straps notes both said P2_9 is pulled up inside (A, B, D) | the board's boot line now refers to the template's P2_9 line: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3" (A, D; B: "... to the die") |
+| rv5-3: A's J1 caption did not name pad 1's shape | A: three lines: "Top side, right edge, beside U2's corner" (moved up to y 3100) / "Oval lands 0.47 x 0.66 mm, pad 1 a rounded rectangle" / "Silk dot above pad 1". The single line the reviewer proposed (74 characters) would run past the block's frame line, so it is split in two. B checked: pad 1 is an oval like the other nine, so the caption is now "All lands oval 0.63 x 0.45 mm; silk dot at pad 1". D's caption is unchanged ("pad 1 octagonal"; D has no silk mark) |
+| rv6-6 (orchestrator): port 6 is a likely board-version strap, not "unused" | one line per board, style 7.2 "Inferred:", under 100 characters: A "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs on A-D)"; B "... P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs on A-D)" + its own line "Unused, tied to GND as built: P1_10"; C "... P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs on A-D)" (C's line no longer lists P2_9 / P1_0 open: C's boot line says P2_9 is open and P1_0 has its no-connect flag); D "... P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD (differs on A-D)". The `erc_accepted.yaml` notes stay as they are. A drops "I2C0_SCL, I2C0_SDA open" (the no-connect flags show it) |
+
+B now has seven Straps note lines, so its own frame is 4200 tall (last note at y 8000, 200 mil above the frame line).
+A and D keep six lines in a 4000 frame. C keeps five lines in the template's 3800 frame, unchanged.
+
+**Checks** (whole boards, `tools/sch.py <B> --work xm_<B> --sch-dir work/schematic/xm/<B>_sch` + schcheck; C also from
+its real decisions, `--work xm_C`):
+
+| Board | tool | ERC | netlist | parity | lint |
+|---|---|---|---|---|---|
+| A | 0 / 0 | 8 items, 8 accepted, **0 left** | **67 / 67** same pads, 0 split / joined | net names only (13a), 0 on my parts | **0** |
+| B | 0 / 0 | 5, 5 accepted, **0 left** | **53 / 53** | net names only | **0** |
+| C | 0 / 0 | 8, 8 accepted, **0 left** | **68 / 68**, names 0 differ | **0 left** | **0** |
+| D | 0 / 0 | 10, 10 accepted, **0 left** | **70 / 70** | net names only | **0** |
+
+Pictures: pages `work/schematic/xm/<B>_fix-3.png` (A, B, C, D); crops `work/schematic/xm/fix_<B>_straps.png`,
+`fix_A_map.png`, `fix_B_map.png`. At 100 % every line ends inside its frame; nothing touches.

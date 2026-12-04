@@ -67,7 +67,8 @@ texts:
   # J1's pad map caption (PADS2x5_P50: round lands d 35.2 mil, pad 1 an octagon 35.9; no silk mark)
   - {at: [11700, 3300], text: "Top side, right edge, beside U2's corner"}
   - {at: [11700, 3500], text: "Round lands 0.89 mm, pad 1 octagonal"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200)
-  - {at: [900, 7400], text: "Unused, tied as built: P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD"}
-  - {at: [900, 7600], text: "As built: boot pins P2_8 on VDD, P2_9 pulled up inside: both HIGH; P1_2, P1_1 (unit E) to J3"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
+  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
+  - {at: [900, 7400], text: "Inferred: board-version strap: P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD (differs on A-D)"}
+  - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}

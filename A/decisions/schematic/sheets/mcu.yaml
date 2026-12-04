@@ -61,9 +61,12 @@ nc: [U2.D6, U2.E6, U2.H7, U2.F9]
 
 texts:
   # J1's pad map caption (J1_USER_2x5_P50: ovals 18.5 x 26 mil, pad 1 a rounded rectangle; printed dot above pad 1)
-  - {at: [11700, 3300], text: "Top side, right edge, beside U2's corner"}
-  - {at: [11700, 3500], text: "Oval lands 0.47 x 0.66 mm, silk dot at pad 1"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200)
-  - {at: [900, 7400], text: "Unused, tied to GND as built: P6_1, P6_4, P6_9, P6_11; P6_0, P6_5, I2C0_SCL, I2C0_SDA open"}
-  - {at: [900, 7600], text: "As built: boot pins P2_8 on VDD, P2_9 pulled up inside: both HIGH; P1_2, P1_1 (unit E) to J3"}
+  # rv5-3: three lines (pad 1's own shape named, as D's caption): the first moves up to 3100
+  - {at: [11700, 3100], text: "Top side, right edge, beside U2's corner"}
+  - {at: [11700, 3300], text: "Oval lands 0.47 x 0.66 mm, pad 1 a rounded rectangle"}
+  - {at: [11700, 3500], text: "Silk dot above pad 1"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
+  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
+  - {at: [900, 7400], text: "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs on A-D)"}
+  - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}

@@ -7,7 +7,7 @@
 #     view.
 #   mcu_gpio: B drives its buck MODE from unit E (K7, Camera sheet); P1_10 (H6) is tied to GND as built -> omit
 #     buck_mode, H6 by a stub to GND; P1_7 (G4) open (nc_g4 kept), P2_9 / P1_0 joined (boot3_p1_0 kept), I2C0 to the
-#     auth chip U6 on USB (i2c kept); port 6 all open; six note lines: the frame is drawn 4000 tall (omit
+#     auth chip U6 on USB (i2c kept); port 6 all open; seven note lines: the frame is drawn 4200 tall (omit
 #     straps_frame).
 #   spi_flash: U5 is family:S25FL032P (the template's T_U5 is the stock W25Q32JVSS) -> omit T_U5 and its GND symbol,
 #     B's U5 at the template's spot ([3000, 1400] local = [8800, 5400]) with the same six wires (the SPIFI labels stay
@@ -26,7 +26,7 @@ templates:
     omit: [T_U5, u5_gnd]
 
 frames:
-  - {at: [700, 4000], size: [4800, 4000], title: "Straps and unused pins: U2 unit G (GPIO)"}
+  - {at: [700, 4000], size: [4800, 4200], title: "Straps and unused pins: U2 unit G (GPIO)"}
 
 symbols:
   - {ref: U5, at: [8800, 5400], field_at: {Reference: [9250, 5500], Value: [9250, 5600]}}   # as the template's U5
@@ -53,8 +53,10 @@ nc: [U2.H7, U2.G5, U2.F6, U2.F9, U2.F8, U2.C9]
 texts:
   # J1's pad map caption (PADS2x5_P50_24.8x17.75_bs1: ovals 24.8 x 17.75 mil; printed dot beside pad 1)
   - {at: [11700, 3300], text: "Bottom side, lower edge, between U2 and H3"}
-  - {at: [11700, 3500], text: "Oval lands 0.63 x 0.45 mm, silk dot at pad 1"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200)
-  - {at: [900, 7400], text: "Unused, tied to GND as built: P1_10; P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 open"}
-  - {at: [900, 7600], text: "As built: boot pins P2_8 on VDD, P2_9 pulled up inside: both HIGH; P1_2, P1_1 (unit E) to the die"}
-  - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
+  - {at: [11700, 3500], text: "All lands oval 0.63 x 0.45 mm; silk dot at pad 1"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
+  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
+  - {at: [900, 7400], text: "Inferred: board-version strap: P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs on A-D)"}
+  - {at: [900, 7600], text: "Unused, tied to GND as built: P1_10"}
+  - {at: [900, 7800], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to the die"}
+  - {at: [900, 8000], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}

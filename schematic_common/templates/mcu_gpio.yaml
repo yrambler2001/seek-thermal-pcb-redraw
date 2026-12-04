@@ -10,7 +10,8 @@
 #   buck_mode:  P1_10 -> BUCK_MODE global label (A, C, D; B: omit, H6 tied to GND as built)
 #   nc_g4:      P1_7 open (A, B, D; C: omit, CP_RST global label at G4)
 # Board-own (beside the template, on the board's sheet): the port-6 balls P6_0 / P6_1 / P6_4 / P6_5 / P6_9 / P6_11
-# (H7, G5, F6, F9, F8, C9: tied to GND, VDD or open, different on every board), drawn as a comb at x = 500 from
+# (H7, G5, F6, F9, F8, C9: tied to GND, VDD or open, different on every board: an inferred board-version strap,
+# review rv6-6; each board's note says so), drawn as a comb at x = 500 from
 # y >= 2000 down (the ADC comb's GND text ends at y 1875; x 200-400 stays free for a second bus: D ties F6 / F8
 # to VDD between GND balls), and the board's boot-mode note (y >= 3200).
 # Phase 2 (agent xm, 2026-12-04), two ids, nothing moved (C unchanged):
