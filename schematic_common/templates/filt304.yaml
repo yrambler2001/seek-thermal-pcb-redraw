@@ -1,0 +1,139 @@
+# Template filt304 (drafter ys2, 2026-12-04, phase 3): the 304 sensor boards' camera bus between P3 and the 23-land
+# die: MCLK through R1 (51R), the control lines through L1 and the data bus through L2 / L3 (4-line 120R@100MHz
+# ferrite arrays, BK20104M121-T; line k = pads k / 9 - k), and the die-side stubs.
+# Placed at the SAME `at` as `die23` (local origin = the die's origin: its left pins end at x -400, MCLK_P y -700,
+# ARESET_N / FRAME_P / RW_P / PCLK_P y -500 ... -200, DATA0-7 y 0 ... 700).
+# Why two blocks on the A4 sheet: the die block (die23, 6.7 x 5.7 inch) spans the page width past the title block, so
+# it must end above it; the arrays with their order codes need about 3 inches of height, which the die block has
+# only below the die. So the filters are their own block "Camera bus filters" (frame `frame_a`, left of the die
+# block, local x -8500 ... -5700, y -4100 ... -300) and join the die by local-label pairs CAM_* (style 1.4 / 5.1):
+# P3's signals come in as global labels in one column (x -7500, the board's P3 names from nets.yaml), the series
+# parts stand in one column (x -6900: R1 on MCLK, texts above; L1 / L2 / L3 with Reference / Value / order code
+# centred under each), the die side of each line leaves as a local label CAM_* (x -6500); at the die each left pin
+# takes a 200 mil stub with the same local label (x -600, as C's labels before the die).
+# The arrays' lines are wired by COORDINATES (pin ends at x -7100 / -6700), so a board whose array runs the other
+# way omits the T_ ref and places its own array with its pins on the same points. R1 is wired by REF.PIN.
+# Ids: `mclk` (the filters' MCLK global label and CAM_MCLK local label; R1's wires go with T_R1; the die's MCLK stub
+# and its CAM_MCLK label stay on every board: a board with another clock source names its source CAM_MCLK),
+# `lbl_areset` (CAM_ARESET_N's two local labels and their 200 mil stubs: a board where that net leaves the sheet
+# draws its own global labels; at 100 mil pitch a global label's flag would touch the local text under it),
+# `frame_a` (the filters' frame).
+# Boards (checked against each nets.yaml):
+#   S304_full:     refs {T_R1: R1, T_L1: L1, T_L2: L2, T_L3: L3}: identity (L1 1-4 die side CAM_ARESET_N / FRAME /
+#                  RW / PCLK, 8-5 P3 side; L2 / L3 5-8 P3 side DATA0-3 / DATA4-7, 4-1 die side).
+#   S304_full_27:  refs {T_R1: R1, T_L3: L3}; omit [T_L1, T_L2, frame_a] (own frame titled U1, U2, L3, R1); own U1
+#                  rot 270 mirror x at [-6900, -3100] (U1 4-1 P3 side ARESET_N / FRAME / RW / PCLK, 5-8 die side),
+#                  own U2 rot 270 at [-6900, -2000] (U2 1-4 P3 side DATA0-3, 8-5 die side), each with field_at
+#                  Reference / Value as T_L1 / T_L2 here.
+#   S304_half:     refs {T_L1: L1, T_L2: L2, T_L3: L3}; omit [T_R1, mclk, lbl_areset]; MCLK / R1 (not fitted) / X1
+#                  by `mclk_osc` in the die block, its output end named CAM_MCLK (local label, the die's pair);
+#                  CAM_ARESET_N reaches R7 / U4 on the Flash sheet: omit `frame_a` too (own frame, title without R1)
+#                  and draw two global labels: L1's pin 1 up into the free R1 row ([-6600, -3200] -> [-6600, -3500],
+#                  label pointing left), the die's land 13 on a stub out to x -1200 (left of the local-label column).
+description: "304 sensor boards' camera bus filters: P3 global labels -> R1 (MCLK) / L1 (control) / L2, L3 (data) ferrite arrays -> CAM_* local labels, and the die-side stubs with the same labels (placed at die23's origin). Boards: S304_full (identity), S304_full_27 (own U1 / U2), S304_half (no R1: mclk_osc)"
+uses:
+  T_R1: "Device:R"
+  T_L1: "Device:L_Pack04"
+  T_L2: "Device:L_Pack04"
+  T_L3: "Device:L_Pack04"
+frames:
+  - {at: [-8500, -4100], size: [2800, 3800], title: "Camera bus filters: P3 -> CAM_* (L1-L3, R1)", id: frame_a}
+symbols:
+  # R1: pin 2 on the P3 side (left); texts above it
+  - {ref: T_R1, at: [-6900, -3500], rot: 270, fields: above}
+  # L1: P3 side pins 8-5 left, die side 1-4 right (rows -3200 ... -2900); texts under it
+  - {ref: T_L1, at: [-6900, -3000], rot: 90, mirror: x,
+     field_at: {Reference: [-6900, -2700, center], Value: [-6900, -2600, center]}}
+  # L2 / L3: P3 side pins 5-8 left, die side 4-1 right; texts under each
+  - {ref: T_L2, at: [-6900, -2100], rot: 90,
+     field_at: {Reference: [-6900, -1700, center], Value: [-6900, -1600, center]}}
+  - {ref: T_L3, at: [-6900, -1100], rot: 90,
+     field_at: {Reference: [-6900, -700, center], Value: [-6900, -600, center]}}
+wires:
+  # MCLK: P3 -> R1 -> CAM_MCLK
+  - {pts: [[-7500, -3500], T_R1.2], id: mclk}
+  - {pts: [T_R1.1, [-6500, -3500]], id: mclk}
+  # control lines through L1
+  - [[-7500, -3200], [-7100, -3200]]
+  - [[-7500, -3100], [-7100, -3100]]
+  - [[-7500, -3000], [-7100, -3000]]
+  - [[-7500, -2900], [-7100, -2900]]
+  - {pts: [[-6700, -3200], [-6500, -3200]], id: lbl_areset}
+  - [[-6700, -3100], [-6500, -3100]]
+  - [[-6700, -3000], [-6500, -3000]]
+  - [[-6700, -2900], [-6500, -2900]]
+  # DATA0-3 through L2
+  - [[-7500, -2200], [-7100, -2200]]
+  - [[-7500, -2100], [-7100, -2100]]
+  - [[-7500, -2000], [-7100, -2000]]
+  - [[-7500, -1900], [-7100, -1900]]
+  - [[-6700, -2200], [-6500, -2200]]
+  - [[-6700, -2100], [-6500, -2100]]
+  - [[-6700, -2000], [-6500, -2000]]
+  - [[-6700, -1900], [-6500, -1900]]
+  # DATA4-7 through L3
+  - [[-7500, -1200], [-7100, -1200]]
+  - [[-7500, -1100], [-7100, -1100]]
+  - [[-7500, -1000], [-7100, -1000]]
+  - [[-7500, -900], [-7100, -900]]
+  - [[-6700, -1200], [-6500, -1200]]
+  - [[-6700, -1100], [-6500, -1100]]
+  - [[-6700, -1000], [-6500, -1000]]
+  - [[-6700, -900], [-6500, -900]]
+  # the die's left pins: 200 mil stubs
+  - [[-400, -700], [-600, -700]]
+  - {pts: [[-400, -500], [-600, -500]], id: lbl_areset}
+  - [[-400, -400], [-600, -400]]
+  - [[-400, -300], [-600, -300]]
+  - [[-400, -200], [-600, -200]]
+  - [[-400, 0], [-600, 0]]
+  - [[-400, 100], [-600, 100]]
+  - [[-400, 200], [-600, 200]]
+  - [[-400, 300], [-600, 300]]
+  - [[-400, 400], [-600, 400]]
+  - [[-400, 500], [-600, 500]]
+  - [[-400, 600], [-600, 600]]
+  - [[-400, 700], [-600, 700]]
+labels:
+  # P3 side: global labels, one column
+  - {net: MCLK, at: [-7500, -3500], dir: left, kind: global, shape: input, id: mclk}
+  - {net: ARESET_N, at: [-7500, -3200], dir: left, kind: global, shape: input}
+  - {net: FRAME, at: [-7500, -3100], dir: left, kind: global, shape: output}
+  - {net: RW, at: [-7500, -3000], dir: left, kind: global, shape: output}
+  - {net: PCLK, at: [-7500, -2900], dir: left, kind: global, shape: output}
+  - {net: DATA0, at: [-7500, -2200], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA1, at: [-7500, -2100], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA2, at: [-7500, -2000], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA3, at: [-7500, -1900], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA4, at: [-7500, -1200], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA5, at: [-7500, -1100], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA6, at: [-7500, -1000], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA7, at: [-7500, -900], dir: left, kind: global, shape: bidirectional}
+  # die side of the filters: local labels, one column
+  - {net: CAM_MCLK, at: [-6500, -3500], dir: right, kind: local, id: mclk}
+  - {net: CAM_ARESET_N, at: [-6500, -3200], dir: right, kind: local, id: lbl_areset}
+  - {net: CAM_FRAME, at: [-6500, -3100], dir: right, kind: local}
+  - {net: CAM_RW, at: [-6500, -3000], dir: right, kind: local}
+  - {net: CAM_PCLK, at: [-6500, -2900], dir: right, kind: local}
+  - {net: CAM_DATA0, at: [-6500, -2200], dir: right, kind: local}
+  - {net: CAM_DATA1, at: [-6500, -2100], dir: right, kind: local}
+  - {net: CAM_DATA2, at: [-6500, -2000], dir: right, kind: local}
+  - {net: CAM_DATA3, at: [-6500, -1900], dir: right, kind: local}
+  - {net: CAM_DATA4, at: [-6500, -1200], dir: right, kind: local}
+  - {net: CAM_DATA5, at: [-6500, -1100], dir: right, kind: local}
+  - {net: CAM_DATA6, at: [-6500, -1000], dir: right, kind: local}
+  - {net: CAM_DATA7, at: [-6500, -900], dir: right, kind: local}
+  # at the die: the same local labels, one column 200 mil before the pin ends
+  - {net: CAM_MCLK, at: [-600, -700], dir: left, kind: local}
+  - {net: CAM_ARESET_N, at: [-600, -500], dir: left, kind: local, id: lbl_areset}
+  - {net: CAM_FRAME, at: [-600, -400], dir: left, kind: local}
+  - {net: CAM_RW, at: [-600, -300], dir: left, kind: local}
+  - {net: CAM_PCLK, at: [-600, -200], dir: left, kind: local}
+  - {net: CAM_DATA0, at: [-600, 0], dir: left, kind: local}
+  - {net: CAM_DATA1, at: [-600, 100], dir: left, kind: local}
+  - {net: CAM_DATA2, at: [-600, 200], dir: left, kind: local}
+  - {net: CAM_DATA3, at: [-600, 300], dir: left, kind: local}
+  - {net: CAM_DATA4, at: [-600, 400], dir: left, kind: local}
+  - {net: CAM_DATA5, at: [-600, 500], dir: left, kind: local}
+  - {net: CAM_DATA6, at: [-600, 600], dir: left, kind: local}
+  - {net: CAM_DATA7, at: [-600, 700], dir: left, kind: local}

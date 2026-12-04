@@ -1,0 +1,52 @@
+# S304_full, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
+# Two blocks, joined by local-label pairs CAM_* (style 1.4 / 5.1): "Camera bus filters" (template filt304: R1 on
+# MCLK, L1 / L2 / L3 ferrite arrays, frame included) on the left, and the die with its supply (template die23, the
+# board's frame) on the right; both templates are placed at the die's origin [9200, 4800].
+# A4 deltas of die23 (the die block spans the page width, so it must end above the title block): the three rail
+# names on 100 mil stubs (omit `vcc_sym`) and the GND comb 100 mil under the die's pins (omit `gnd`).
+# Board deltas (die23 header): caps C4 / C5 / C6 / C7 have pin 1 on the rail (turn); R2 lines 3-6 CAM_VCC21, 2-7
+# CAM_VCC19, 1-8 CAM_VCC2, 4-5 unused: own R2 (rot 270 + mirror x, 100 mil above the half boards' R2) with its own
+# +2V8_CAM comb and fan-out to the template's rail starts; no rail test points; land 4 = net U3_4 (one pad, a via):
+# a stub with a local label.
+frames:
+  - {at: [3800, 700], size: [6750, 5700], title: "Image sensor die and supply: +2V8_CAM -> R2 -> die (U3)"}
+templates:
+  - {template: die23, at: [9200, 4800], nets: {"+2V8": "+2V8_CAM"},
+     refs: {T_U3: U3, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7},
+     turn: [T_C4, T_C16, T_C5, T_C17],
+     omit: [T_R2, r2, T_TP1, T_TP2, T_TP3, T_TP4, T_TP5, note_die, vcc_sym, gnd]}
+  - {template: filt304, at: [9200, 4800], refs: {T_R1: R1, T_L1: L1, T_L2: L2, T_L3: L3}}
+symbols:
+  # R2: inputs 4-1 left (x 4400), outputs 5-8 right (x 4800, rows 2000-2300); texts above it
+  - {ref: R2, at: [4600, 2100], rot: 270, mirror: x,
+     field_at: {Reference: [4600, 1600, center], Value: [4600, 1700, center]}}
+wires:
+  # +2V8_CAM comb on R2's inputs
+  - [[4400, 2000], [4200, 2000]]
+  - [[4400, 2100], [4200, 2100]]
+  - [[4400, 2200], [4200, 2200]]
+  - [[4400, 2300], [4200, 2300], [4200, 1800]]
+  # fan-out to the template's rail starts: CAM_VCC21 up to rail A, CAM_VCC19 = rail B's start (R2.7), CAM_VCC2 down
+  - [R2.6, [5000, 2100], [5000, 1200]]
+  - [R2.8, [5200, 2300], [5200, 3200]]
+  # die23 A4 deltas: rail names on 100 mil stubs, GND comb 100 mil under the pins
+  - [[5500, 1200], [5500, 1100]]
+  - [[5500, 2200], [5500, 2100]]
+  - [[5500, 3200], [5500, 3100]]
+  - [U3.1, [9100, 6000], [9500, 6000]]
+  - [U3.18, [9200, 6000]]
+  - [U3.20, [9300, 6000]]
+  # land 4: net U3_4 (one pad)
+  - [U3.4, [9900, 4200]]
+power:
+  - {net: "+2V8_CAM", at: [4200, 1800], dir: up}
+  - {net: CAM_VCC21, at: [5500, 1100], dir: up}
+  - {net: CAM_VCC19, at: [5500, 2100], dir: up}
+  - {net: CAM_VCC2, at: [5500, 3100], dir: up}
+  - {net: GND, at: [9500, 6000], dir: down}
+labels:
+  - {net: U3_4, at: [9900, 4200], dir: right, kind: local}
+nc: [R2.5]
+texts:
+  - {at: [4000, 6000], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
+  - {at: [4000, 6200], text: "As built: land 4 (U3_4) goes only to a via, no test point"}

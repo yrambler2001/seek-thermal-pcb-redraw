@@ -1,0 +1,65 @@
+# S304_half, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
+# The same two blocks as S304_full / S304_full_27, joined by local-label pairs CAM_*: "Camera bus filters" (template
+# filt304, frame included; no R1 there) on the left, the die with its supply and its clock (templates die23 and
+# mclk_osc, the board's frame) on the right; filt304 and die23 placed at the die's origin [9200, 4800].
+# A4 deltas of die23: the three rail names on 100 mil stubs (omit `vcc_sym`), the GND comb 100 mil under the die's
+# pins (omit `gnd`).
+# Board deltas (die23 header): die U5 (U3 is the flash here); one 2.2uF per rail (C1, C4, C5; C4 / C5 pin 1 on the
+# rail: turn); R2 lines 4-5 CAM_VCC21, 3-6 CAM_VCC19, 2-7 CAM_VCC2, 1-8 FLASH_VCC: own R2 rot 270 + mirror x on the
+# template's points, the template's comb and fan-out; FLASH_VCC made here (R2.8: power symbol + PWR_FLAG); C2 1nF on
+# +2V8_CAM at the foot of R2's input comb; TP1 on land 4 (the template's TP5 place); CAM_ARESET_N also reaches R7 /
+# U4 on the Flash sheet: global labels at both ends (filt304's local pair omitted; the filters' own frame, titled
+# without R1). The clock: template mclk_osc (X1 on CAM_VCC2, C11, R1 not fitted) under the rails, its
+# output end named CAM_MCLK (a local label, the pair of the die's, as the filters' R1 on the full boards); its two
+# notes along the frame's bottom.
+frames:
+  - {at: [700, 700], size: [2800, 3800], title: "Camera bus filters: P3 -> CAM_* (L1-L3)"}
+  - {at: [3800, 700], size: [6750, 5700], title: "Image sensor die, supply and clock: +2V8_CAM -> R2 -> die (U5), X1"}
+templates:
+  - {template: die23, at: [9200, 4800], nets: {"+2V8": "+2V8_CAM"},
+     refs: {T_U3: U5, T_C3: C1, T_C4: C4, T_C5: C5, T_TP5: TP1}, turn: [T_C4, T_C5],
+     omit: [T_R2, T_C15, t_c15, T_C16, t_c16, T_C17, t_c17, T_TP1, T_TP2, T_TP3, T_TP4, note_die, vcc_sym, gnd]}
+  - {template: filt304, at: [9200, 4800], refs: {T_L1: L1, T_L2: L2, T_L3: L3}, omit: [T_R1, mclk, lbl_areset, frame_a]}
+  - {template: mclk_osc, at: [6200, 4400], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_freq, note_r1]}
+symbols:
+  # R2: inputs 4-1 left (x 4400), outputs 5-8 right (x 4800, rows 2100-2400); texts above it
+  - {ref: R2, at: [4600, 2200], rot: 270, mirror: x,
+     field_at: {Reference: [4600, 1700, center], Value: [4600, 1800, center]}}
+  # C2 1nF on +2V8_CAM: pin 2 up
+  - {ref: C2, at: [4200, 3250], rot: 180}
+wires:
+  # FLASH_VCC from R2.8 (line 1-8), its PWR_FLAG on a stub to the left
+  - [R2.8, [4800, 2800]]
+  - [[4800, 2600], [4500, 2600]]
+  # +2V8_CAM: the comb runs on down to C2
+  - [[4200, 2400], [4200, 3100]]
+  # CAM_ARESET_N also reaches R7 / U4 on the Flash sheet: global labels at both ends (L1's output up into the
+  # filters' free top row; the die's land 13 out to the left of the local-label column)
+  - [[2500, 1600], [2600, 1600], [2600, 1300]]
+  - [U5.13, [8000, 4300]]
+  # die23 A4 deltas: rail names on 100 mil stubs, GND comb 100 mil under the pins
+  - [[5500, 1200], [5500, 1100]]
+  - [[5500, 2200], [5500, 2100]]
+  - [[5500, 3200], [5500, 3100]]
+  - [U5.1, [9100, 6000], [9500, 6000]]
+  - [U5.18, [9200, 6000]]
+  - [U5.20, [9300, 6000]]
+power:
+  - {net: FLASH_VCC, at: [4800, 2800], dir: down}
+  - {net: GND, at: C2.1, dir: down}
+  - {net: CAM_VCC21, at: [5500, 1100], dir: up}
+  - {net: CAM_VCC19, at: [5500, 2100], dir: up}
+  - {net: CAM_VCC2, at: [5500, 3100], dir: up}
+  - {net: GND, at: [9500, 6000], dir: down}
+flags:
+  - {at: [4500, 2600], dir: down}
+labels:
+  - {net: CAM_ARESET_N, at: [2600, 1300], dir: left, kind: global, shape: output}
+  - {net: CAM_ARESET_N, at: [8000, 4300], dir: left, kind: global, shape: input}
+  # X1's output end: the pair of the die's CAM_MCLK label (a wire up to the die would pass CAM_ARESET_N's flag)
+  - {net: CAM_MCLK, at: [7200, 5400], dir: right, kind: local}
+texts:
+  - {at: [4000, 5600], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
+  - {at: [4000, 5800], text: "Inferred: lands 1 / 18 / 20 to GND through the die pad under the die (not visible)"}
+  - {at: [4000, 6000], text: "To be supplied: X1 frequency"}
+  - {at: [4000, 6200], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}
