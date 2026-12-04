@@ -1,0 +1,24 @@
+# Board B: the symbol of every part (orchestrator, 2026-12-04, phase 2; from schematic/reviews/symbols_sy1..3.md and
+# board C's choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
+- {refs: [R1, R8, R9, R10, R11, R19, R22, R24, R25, R26, R28], symbol: "Device:R"}
+- {refs: [R2, R3], symbol: "Device:R_Pack04"}
+- {refs: [C1, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28], symbol: "Device:C"}
+- {refs: [L1, L4, L6, L7], symbol: "Device:FerriteBead"}
+- {refs: [L8, L27], symbol: "Device:L"}
+- {ref: L3, symbol: "family:ECMF02-4CMX8"}
+- {ref: Q1, symbol: "Transistor_BJT:MMBT3906"}
+- {ref: U1, symbol: "family:LP5907SNX-2.8"}
+- {ref: U2, symbol: "family:LPC4330FET100"}
+- {ref: U3, symbol: "family:Sensor_Die_18L"}
+- {ref: U4, symbol: "family:TPS62590DRV"}
+- {ref: U5, symbol: "family:S25FL032P"}
+- {ref: U6, symbol: "family:MFI337S3959"}
+- {ref: X1, symbol: "family:XRCGB24M"}
+- {ref: J1, symbol: "Connector_Generic:Conn_01x10"}   # pad field drawn as one column (as C, rv1-q1)
+- {ref: J2, symbol: "Connector_Generic_MountingPin:Conn_01x05_MountingPin"}
+- {ref: J6, symbol: "Connector_Generic:Conn_01x05"}
+- {refs: [J3, J4, J5, J7, J8, J9], symbol: "Connector_Generic:Conn_01x01"}
+- {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}
+- {refs: [H1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11, H12, H13], symbol: "Mechanical:MountingHole"}
+- {refs: [FID1, FID2, FID3, FID4, FID5, FID6], symbol: "Mechanical:Fiducial"}
+- {refs: [TP1, TP2, TP3, TP4, TP7, TP8, TP9], symbol: "Connector:TestPoint"}

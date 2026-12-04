@@ -253,9 +253,30 @@ after slivers, drills 144 / 144). Review page `out/review_sch_C/index.html` + `C
 
 | Stop | What | State |
 |---|---|---|
-| SC1b | the user's review of C applied (order codes on every part, J1's pad map) | **reached 2026-12-04**: waits for the user |
+| SC1b | the user's review of C applied (order codes on every part, J1's pad map) | **reached 2026-12-04**; the user: "Continue, ignore boardview for now" |
 
-**Resume here (2026-12-04)**: stop SC1b (compaction). The user looks at C again on `out/review_sch_C/index.html`
-(comments pasted as JSON); open question to them: a boardview (none / an HTML page per board / OpenBoardView files).
-Next: their comments; then phase 2: B (own `die18` template, `turn:` lists, J1 `Conn_01x10`), A, D from C's templates
-(now with codes and pad maps); reviews; sync; fab sets; stop SC2.
+After SC1b the user said (2026-12-04): "Continue, ignore boardview for now" (the boardview question is parked; no
+comments on C's page).
+
+### Phase 2: boards B, A, D (started 2026-12-04)
+
+Setup (orchestrator): `<B>/decisions/schematic/schematic.yaml` (title blocks from the printed silk: A "PCB604 Rev B
+15 Mar 2016", B "PN 297, Rev 2 30 Sept 2014", D "PCB5070 REV8"; Overview + Power / MCU / USB / Camera on A3, as C)
+and `symbols.yaml` (every part, from the sy reports and C's choices; J1 one column `Conn_01x10` on all three); a
+setup build of each: 0 errors, every part has a symbol. Six drafters at once, each owning one kind of sheet and its
+templates (reports `schematic/reviews/sc2_<id>.md`):
+
+| Agent | Sheets | Templates owned |
+|---|---|---|
+| xp | Power on B, A, D | `buck_tps62590`, `ldo_main`, `mcu_power` |
+| xm | MCU on B, A, D (D's port 6, B's S25FL032P, pad maps) | `mcu_system`, `mcu_gpio`, `spi_flash` |
+| xu | USB on A, B; Overview of A, B, D | `usb_fpc`, `auth_mfi337` |
+| xd | USB on D (P1 USB-C, U7, U3, U6 MFI343, the PHY) | `usb_phy` |
+| xb | Camera on B | new `die18` (proved on S206_half) |
+| xa | Camera on A, D (J3: every pin a global label for the pairs) | `cam_mcu`, `shutter` |
+
+Any template edit is re-checked on C (lint 0, netlist 68 / 68, ERC 8 accepted). Then: integration per board,
+reviews, fixes, PCB sync per board (13a), shared builds, fab sets, review pages, stop SC2.
+
+**Resume here (2026-12-04)**: phase 2 running (the six drafters above). Next: integrate B / A / D (`sch.py <B> --work
+int`, schcheck, `erc_accepted.yaml`), reviews, fixes, sync, shared builds, fab sets, review pages; stop SC2.

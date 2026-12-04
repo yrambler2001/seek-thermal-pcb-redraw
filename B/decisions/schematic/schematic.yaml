@@ -1,0 +1,15 @@
+# Board B schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 2; as board C's).
+# Family sheet plan (DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
+# sheet symbols 2000 x 1000 mil at x = 1000 + 2500 k, y = 1700, no sheet pins (sheets join by global labels and
+# power symbols).
+title: "Board B: camera main board with on-board sensor (18-land die)"
+original: {name: "PN 297", rev: "2", date: "30 Sept 2014"}
+date: "2026-12-04"
+rev: "1"
+comments: ["Redrawn from photos, 2026"]
+paper: A3
+sheets:
+  - {id: power, name: "Power", parent: root, page: 2, paper: A3, at: [1000, 1700], size: [2000, 1000]}
+  - {id: mcu, name: "MCU", parent: root, page: 3, paper: A3, at: [3500, 1700], size: [2000, 1000]}
+  - {id: usb, name: "USB", parent: root, page: 4, paper: A3, at: [6000, 1700], size: [2000, 1000]}
+  - {id: camera, name: "Camera", parent: root, page: 5, paper: A3, at: [8500, 1700], size: [2000, 1000]}
