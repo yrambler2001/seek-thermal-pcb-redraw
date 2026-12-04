@@ -92,3 +92,23 @@ nearly touch ("Tri-State" beside the vertical "VDD" / "GND"); the symbol's own l
 | Board / place | Question |
 |---|---|
 | S206_half, Sensor B2 (X1; also S304_half's X1) | X1's frequency: the part is unmarked, drawn `?MHz` with the note "To be supplied: X1 frequency" (a measurement of CAM_MCLK on a working board would give it) |
+
+## Fix round (reviews rv8 / rv9 / rv10)
+
+| Item | Where | Was | Now |
+|---|---|---|---|
+| rv9-1 | `mclk_osc` | the output-end stub `[[700, 1000], [1000, 1000]]` had no id | `{pts: [[700, 1000], [1000, 1000]], id: out_end}`; the header says a board that takes the clock from X1's OUT corner [700, 0] (S304_half) omits it. S206_half rebuilt: `S206_half_sensor.kicad_sch` identical to the build before the edit |
+| rv8-1 (major) | S206_half [5300, 5850] (above the right note column); S206_full [1200, 5850] | land 17 (VBIAS) open with no word | "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open" |
+| rv10-4 | both 206 boards, R2 | Reference / Value / code right-justified left of the +2V8_CAM comb | centred above R2, as on the 304 boards: S206_half R2 [4600, 2300] -> Reference [4600, 1800], Value [4600, 1900] (code 2000); S206_full R2 [2200, 2200] -> [2200, 1700] / [2200, 1800] (code 1900); clear of the +2V8_CAM text and the rail-A riser |
+| rv10-5 | S206_full [1200, 6250] | "As built: land 4 (U3_4) ends in vias, no part on it (a probe point)" | "As built: land 4 (U3_4) goes only to vias, no part on it" |
+
+`die18` not changed in this round (no B re-check needed). Copied to `<B>/decisions/schematic/sheets/sensor.yaml`;
+whole boards from the real decisions (`--work ys1_<B>_fix`):
+
+| Board | Tool | ERC | Netlist | Lint | Parity |
+|---|---|---|---|---|---|
+| S206_half | 0 / 0 | 14 items, 14 accepted, 0 left | 35 / 35 same pads, 0 split, 0 joined | 0 | names only (13a) |
+| S206_full | 0 / 0 | 13 items, 13 accepted, 0 left | 32 / 32 same pads, 0 split, 0 joined | 0 | names only (13a) |
+
+Crops of the changed places: `work/schematic/ys1/fx_half_r2.png`, `fx_full_r2.png`, `fx_half_notes.png`,
+`fx_full_notes.png`. Still seen, not mine: S206_half's H2 has no symbol in the Overview (netlist: 1 pad without a pin).

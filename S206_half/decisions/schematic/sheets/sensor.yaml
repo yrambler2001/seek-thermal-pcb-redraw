@@ -21,9 +21,9 @@ templates:
   - {template: mclk_osc, at: [3400, 3100], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_freq, note_r1]}
 symbols:
   # own R2: rot 270 + mirror x, 100 mil above the template's R2 (its pins on the same points; pin 8 = FLASH_VCC);
-  # its texts left of the +2V8_CAM comb
+  # its texts centred above it (as on the 304 boards)
   - {ref: R2, at: [4600, 2300], rot: 270, mirror: x,
-     field_at: {Reference: [4100, 2200, right], Value: [4100, 2300, right]}}
+     field_at: {Reference: [4600, 1800, center], Value: [4600, 1900, center]}}
   # TP1 on land 4 (as B's TP4 on land 3, one row lower)
   - {ref: TP1, at: [10000, 5000], rot: 270, hide: [Value]}
   # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right
@@ -77,5 +77,6 @@ nc: [U5.3, U5.17]
 texts:
   - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
   - {at: [1200, 6250], text: "Inferred: land 15 to GND and X1 / C11 on CAM_VCC2 (joins under the potting, not visible)"}
+  - {at: [5300, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open"}
   - {at: [5300, 6050], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}
   - {at: [5300, 6250], text: "To be supplied: X1 frequency"}

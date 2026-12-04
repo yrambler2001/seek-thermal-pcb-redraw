@@ -17,9 +17,9 @@ templates:
      turn: [T_C3, T_C4, T_C16, T_C5, T_C17],
      omit: [T_R2, comb, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]}
 symbols:
-  # own R2: rot 270 + mirror x, 200 mil above the template's R2; texts right-justified left of its own comb
+  # own R2: rot 270 + mirror x, 200 mil above the template's R2; texts centred above it (as on the 304 boards)
   - {ref: R2, at: [2200, 2200], rot: 270, mirror: x,
-     field_at: {Reference: [1700, 2100, right], Value: [1700, 2200, right]}}
+     field_at: {Reference: [2200, 1700, center], Value: [2200, 1800, center]}}
   # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right
   - {ref: R3, unit: 2, at: [2500, 4600], rot: 90}
   - {ref: R3, unit: 3, at: [3500, 4900], rot: 90}
@@ -65,5 +65,6 @@ labels:
   - {net: U3_4, at: [7500, 5000], dir: right, kind: local}
 nc: [U3.3, U3.17, R2.5]
 texts:
+  - {at: [1200, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open"}
   - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
-  - {at: [1200, 6250], text: "As built: land 4 (U3_4) ends in vias, no part on it (a probe point)"}
+  - {at: [1200, 6250], text: "As built: land 4 (U3_4) goes only to vias, no part on it"}

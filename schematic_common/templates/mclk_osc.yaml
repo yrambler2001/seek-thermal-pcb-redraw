@@ -13,6 +13,9 @@
 #     200 mil below) -> the T at [700, 1000] where X1's OUT drops in -> the OUTPUT END [1000, 1000]: the board
 #     continues this wire to the die's MCLK pin (a funnel / staircase as its bus needs) and, if it names its die
 #     lines, puts a local label CAM_MCLK on it (CAM_MCLK stays on the Sensor sheet).
+#     The output-end stub [700, 1000] -> [1000, 1000] carries the id `out_end` (fix round rv9-1): a board that takes
+#     the clock to its die from X1's OUT corner [700, 0] instead (S304_half) omits it; the clock line then ends at
+#     the T, which becomes a corner (R1's line up into X1's OUT).
 #   - Notes (ids note_freq, note_r1) at [-2000, 1400] / [-2000, 1600], under the block: a board whose bus runs under
 #     the clock line omits them and writes the same texts along its frame's bottom (S206_half does).
 #   Extent: x -2200 (the CAM_VCC2 text) ... 1000, y -700 (the CAM_VCC2 text) ... 1050 (+ the notes to 1650); a board
@@ -25,10 +28,11 @@
 #     the output end [4400, 4100] runs into the die U5's land 12 (MCLK) through the bus funnel; a local label CAM_MCLK
 #     on it at x 4600 (the column of the die-side SPI labels).
 #   S304_half (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_half_sch): refs {T_X1: X1,
-#     T_C11: C11, T_R1: R1} (the same refs, pins and nets: no turn); the wire from the output end goes to U5's MCLK_P
-#     (land 17; die23 local [-400, -700], the die's top left pin): the clock line can be the bus's top line, the L1
-#     lines (ARESET_N ...) >= 200 mil under it. S304_half's own note on the CAM_VCC2 join differs from S206_half's
-#     (nets.yaml: X1.4 / C11.1 to X1.1 by copper as designed, not an inferred inner join).
+#     T_C11: C11, T_R1: R1} (the same refs, pins and nets: no turn); a wire to U5's MCLK_P (land 17; die23 local
+#     [-400, -700], the die's top left pin), either from the output end or (S304_half's sheet, fix round rv9-1:
+#     omit `out_end`) from X1's OUT corner [700, 0] up and right to the die's stub. S304_half's own note on the
+#     CAM_VCC2 join differs from S206_half's (nets.yaml: X1.4 / C11.1 to X1.1 as designed, inferred; the unit has
+#     a hand-made wire).
 description: "Die clock oscillator: X1 ECS-2520MV-type XO on CAM_VCC2 (OE tied to VDD), C11 100nF bypass, OUT -> CAM_MCLK; R1 (DNP) the not-fitted alternative MCLK (P3) -> CAM_MCLK; X1 frequency to be supplied. Boards: S206_half (pilot, identity), S304_half (phase 3)"
 uses:
   T_X1: "Oscillator:ECS-2520MV-xxx-xx"
@@ -50,7 +54,7 @@ wires:
   - [[-1400, 1000], T_R1.2]
   - [T_R1.1, [700, 1000]]
   - [T_X1.3, [700, 0], [700, 1000]]
-  - [[700, 1000], [1000, 1000]]
+  - {pts: [[700, 1000], [1000, 1000]], id: out_end}
 power:
   - {net: CAM_VCC2, at: [-2000, -500], dir: up}
   - {net: GND, at: T_C11.2, dir: down}
