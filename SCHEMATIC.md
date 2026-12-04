@@ -233,7 +233,29 @@ Yuden (the user's own part on A / C / D, kept: noted). Without a code: the half 
 measurement of CAM_MCLK; a question for the user at SC3), S206_full J1 now coded by oc4 (`order_codes_oc4.md`: Amphenol FCI `59453-121110EDHLF`, the 12-way of A / B / C's J2 family, long tail; tabs within 0.08 mm; not fitted, an alternative to P3; the user's "fpc connector??"), the
 DNP parts of unknown value, and the non-parts (TP, H, FID, TH, pad fields, dies).
 
-**Resume here (2026-12-04)**: phase 1b running (tx2; PCB rebuilds of the eight other boards). Next: merge the catalogues (all nine boards' parts),
-rebuild the PCBs (fields only), drafters re-space C for the codes + dm places J1's pad map, review, shared rebuild of
-C + fab + review page; then the user; then phase 2: B (own `die18` template, `turn:` lists, J1 `Conn_01x10`), A, D
-from C's templates; reviews; sync; fab sets; stop SC2.
+Tool (tx2, `tool_tx2.md`, commit 3764202): Reference / Value / **MPN** shown under every coded part (once on a
+multi-unit part: U2A; `hide: [MPN]` opts out, never used); `padmaps:` (sheet / template item: a pad field drawn from
+the board's footprint, bottom / top view by the part's side, pad numbers, net names, pin-1 dot, frame; grouped graphics,
+nothing in BOM / netlist / parity; schcheck lint sees it). C's lint went 0 -> 24 with the codes (500 mil decoupling
+rows). PCBs rebuilt with the codes: all nine DRC 0 / 0, readback 0. Drafters dp2 / dm2 / du2 / dc2 (sections "Round
+1b" in `c_dp|dm|du|dc.md`) re-spaced the sheets and the 11 templates with codes (decoupling rows 1300 mil, wider
+blocks; style 2.4 / 2.7 / 4.5 updated), every template re-proved on its boards (lint 0), J1's pad map in `mcu_system`
+beside J1 (bottom view on B / C, top view on A / D) with a caption from the footprint; the Overview legend explains the
+code line. Review rv4 (`review_rv4.md`): every catalogue code decoded against its value / rating / package (220 parts,
+all correct), every code shown, the pad map matches the PCB, nothing earlier broke: 0 error / 0 major / 7 minor, all
+fixed by the drafters (commits 470fa5c .. 09e439a). The user also asked about the S206_full FPC connector ("fpc
+connector??"): oc4 found it (commit 44dea88).
+
+Shared build (logs `work/schematic/orch/sc1b_*.log`): `out/C` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3 decided
+exclusions); `sch.py C`: 0 / 0; **schcheck on `out/C`: ERC 0 left (8 accepted), parity 0 left, netlist 68 / 68, names
+0 differ, lint 0**; fab sets regenerated (the BOMs carry the order codes), gerbcheck equal on all three sets (copper 0
+after slivers, drills 144 / 144). Review page `out/review_sch_C/index.html` + `C_schematic.pdf` rebuilt.
+
+| Stop | What | State |
+|---|---|---|
+| SC1b | the user's review of C applied (order codes on every part, J1's pad map) | **reached 2026-12-04**: waits for the user |
+
+**Resume here (2026-12-04)**: stop SC1b (compaction). The user looks at C again on `out/review_sch_C/index.html`
+(comments pasted as JSON); open question to them: a boardview (none / an HTML page per board / OpenBoardView files).
+Next: their comments; then phase 2: B (own `die18` template, `turn:` lists, J1 `Conn_01x10`), A, D from C's templates
+(now with codes and pad maps); reviews; sync; fab sets; stop SC2.
