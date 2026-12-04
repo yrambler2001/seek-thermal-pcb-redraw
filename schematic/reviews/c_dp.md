@@ -182,3 +182,5 @@ with, so it is left free.
 Pictures (150 dpi, page 2): `work/schematic/dp2/C_dp2-2.png` (after), `C_dp2_before-2.png` (before);
 proofs `work/schematic/dp2/A_proof-2.png`, `B_proof-2.png`, `D_proof-2.png`. Before-builds of the proofs:
 `work/schematic/dp2/run_old.py` (tools/sch.py with the phase-1 templates first, kept in `old_templates/`).
+rv4-1 (2026-12-04): T_L8 `field_at` Reference / Value one line higher (code 125 mil over its wire, was 24), T_L27's Value one line lower (Value / code 125 mil under its wire, was 49): the arcs no longer touch the texts (`work/schematic/dp2/rv4_1.png`: C's L8 / L27, A's turned L8 / L27, D's turned L8).
+After: C 0 tool errors, ERC 8 accepted / 0 left, netlist 68 / 68 (0 split / 0 joined), lint 0 (whole build); proofs A / B / D 0 errors, 11 / 11 nets, lint 0; `power.yaml` unchanged (fix in the two templates), re-copied.

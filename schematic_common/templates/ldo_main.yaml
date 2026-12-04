@@ -29,7 +29,9 @@ frames:
   - {at: [0, 0], size: [6650, 2000], title: "LDO: VIN -> +2V8 2.8 V (U1)"}
 
 symbols:
-  - {ref: T_L27, at: [1000, 600], rot: 90}               # C: 1 = VIN (left), 2 = VIN_A
+  # L27: C: 1 = VIN (left), 2 = VIN_A; Reference above (the tool's), the Value one line lower than the default (the
+  # L's arcs hang under the wire on C; rv4-1), the code follows 100 mil under it
+  - {ref: T_L27, at: [1000, 600], rot: 90, field_at: {Value: [1000, 750, center]}}
   - {ref: T_C14, at: [1600, 900], rot: 180}              # C: 2 = VIN_A (top), 1 = GND
   - {ref: T_U1, at: [3400, 700]}
   - {ref: T_C2, at: [4100, 900], rot: 180}               # C: 2 = +2V8 (top), 1 = GND

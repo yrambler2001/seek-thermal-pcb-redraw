@@ -37,7 +37,9 @@ symbols:
   - {ref: T_TP8, at: [2300, 600], hide: [Value]}         # VIN test point (B, C)
   - {ref: T_U4, at: [3600, 1000]}
   - {ref: T_R1, at: [3000, 1400], rot: 180, fields: left}  # C: 2 = BUCK_MODE (top), 1 = GND
-  - {ref: T_L8, at: [4600, 800], rot: 270, fields: above}  # C: 2 = BUCK_SW (left), 1 = VDD; texts above (R19 below)
+  # L8: C: 2 = BUCK_SW (left), 1 = VDD; texts above (R19 below), one line higher than `fields: above` (the L's arcs
+  # rise from the wire on C; rv4-1): Reference / Value placed, the code follows 100 mil under the Value
+  - {ref: T_L8, at: [4600, 800], rot: 270, field_at: {Reference: [4600, 450, center], Value: [4600, 550, center]}}
   - {ref: T_R19, at: [5100, 1100], rot: 0, fields: left} # C: 1 = VDD (top), 2 = BUCK_FB
   - {ref: T_C23, at: [5500, 1100], rot: 0}               # C: 1 = VDD (top), 2 = BUCK_FB
   - {ref: T_R24, at: [5100, 1900], rot: 180}             # C: 2 = BUCK_FB (top), 1 = GND
