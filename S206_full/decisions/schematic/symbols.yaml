@@ -1,0 +1,12 @@
+# S206_full: the symbol of every part (orchestrator, 2026-12-04, phase 3; from schematic/reviews/symbols_sy1..3.md, section 3
+# of sy3 and the A-D choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
+- {refs: [R5], symbol: "Device:R"}
+- {ref: R2, symbol: "Device:R_Pack04"}
+- {ref: R3, symbol: "Device:R_Pack04_Split"}   # series lines P3 <-> die, one unit per line (as xb's die18 proof)
+- {refs: [C1, C2, C3, C4, C5, C6, C7, C9], symbol: "Device:C"}
+- {ref: U2, symbol: "family:LP5907SNX-2.8"}
+- {ref: U3, symbol: "family:Sensor_Die_18L"}
+- {ref: P3, symbol: "Connector_Generic_MountingPin:Conn_02x12_Odd_Even_MountingPin"}   # DF40 plug: P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+- {ref: J1, symbol: "Connector_Generic_MountingPin:Conn_01x12_MountingPin"}   # FPC 12-way, not fitted (DNP)
+- {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}   # shutter coil terminals
+- {refs: [H1, H2, H3], symbol: "Mechanical:MountingHole_Pad"}

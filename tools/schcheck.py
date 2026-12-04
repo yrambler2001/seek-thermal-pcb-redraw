@@ -1047,12 +1047,14 @@ def texts_and_bodies(sh, placed, add=None):
                   "at": (t["x"], t["y"]), "pin": None, "uuid": t.get("uuid")})
     bodies = [(s, body) for s, _, _, body in placed if body is not None]
     for st in sh.sheets:
-        bodies.append(({"ref": f"sheet {st['name']}", "lib_id": "sheet"},
-                       (st["x"], st["y"], st["x"] + st["w"], st["y"] + st["h"])))
+        sd = {"ref": f"sheet {st['name']}", "lib_id": "sheet"}
+        bodies.append((sd, (st["x"], st["y"], st["x"] + st["w"], st["y"] + st["h"])))
+        # a sheet's own name / file name texts are KiCad's autoplaced fields beside its box: never "on" their own box
+        # (the estimate here sits closer than KiCad draws them; phase 3: a '4' in an S304 file name touched it)
         for txt, y, vj in ((st["name"], st["y"] - 0.2, "bottom"), (st["file"], st["y"] + st["h"] + 0.2, "top")):
             if txt:
                 T.append({"box": text_box({"text": txt, "x": st["x"], "y": y, "a": 0, "size": 1.27, "hj": "left",
-                                           "vj": vj})[0], "kind": "sheet text", "text": txt, "owner": None,
+                                           "vj": vj})[0], "kind": "sheet text", "text": txt, "owner": id(sd),
                           "ref": None, "at": (st["x"], y), "pin": None})
     return T, bodies
 
@@ -1228,7 +1230,7 @@ def lint(sheets):
         for t in T:
             for s, body in bodies:
                 own = t["owner"] is not None and t["owner"] == id(s)
-                if own and t["kind"].startswith("pin"):
+                if own and (t["kind"].startswith("pin") or t["kind"] == "sheet text"):
                     continue
                 if overlap(t["box"], body):
                     if own:

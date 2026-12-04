@@ -1,0 +1,13 @@
+# S304_full: the symbol of every part (orchestrator, 2026-12-04, phase 3; from schematic/reviews/symbols_sy1..3.md, section 3
+# of sy3 and the A-D choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
+- {refs: [R1, R5], symbol: "Device:R"}
+- {ref: R2, symbol: "Device:R_Pack04"}
+- {refs: [C1, C2, C3, C4, C5, C6, C7, C9], symbol: "Device:C"}
+- {refs: [L1, L2, L3], symbol: "Device:L_Pack04"}
+- {ref: U2, symbol: "family:LP5907SNX-2.8"}
+- {ref: U3, symbol: "family:Sensor_Die_23L"}
+- {ref: P3, symbol: "Connector_Generic_MountingPin:Conn_02x12_Odd_Even_MountingPin"}   # DF40 plug: P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+- {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}   # shutter coil terminals
+- {refs: [H1, H3], symbol: "Mechanical:MountingHole_Pad"}
+- {ref: H2, symbol: "Mechanical:MountingHole"}
+- {refs: [TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9, TP10, TP11, TP12, TP13, TP14, TP15, TP16, TP17, TP18], symbol: "Connector:TestPoint"}

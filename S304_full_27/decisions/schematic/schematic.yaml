@@ -1,0 +1,13 @@
+# S304_full_27 schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 3).
+# Family sheet plan (DRAFTING.md "Schematic style" 1 / 9): A4 landscape, Overview (root) + Connector / Sensor,
+# sheet symbols 2000 x 900 mil at x = 1000 + 2300 k, y = 1700, no sheet pins (sheets join by global labels and
+# power symbols; the pair projects join this board to D by the global names at P3).
+title: "S304_full_27: sensor board for D, 23-land die"
+original: {name: "PCB5103", rev: "1"}
+date: "2026-12-04"
+rev: "1"
+comments: ["Redrawn from photos, 2026"]
+paper: A4
+sheets:
+  - {id: connector, name: "Connector", parent: root, page: 2, paper: A4, at: [1000, 1700], size: [2000, 900]}
+  - {id: sensor, name: "Sensor", parent: root, page: 3, paper: A4, at: [3300, 1700], size: [2000, 900]}

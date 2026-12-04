@@ -872,7 +872,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 4. **Between blocks of one sheet**: a wire only when the blocks are side by side and the wire runs straight across
    the gap (main signal path, at most 4 wires); otherwise a power symbol (supplies) or a pair of labels (5.1).
 5. **Overview** (the root sheet, page 1): frame "Sheets" with one sheet symbol per sub-sheet in page order, left
-   -> right (A3: 2000 x 1000 mil at x = 1000 + 2500 k, y 1700; A4: 1800 x 900 at x = 1000 + 2200 k), **no sheet
+   -> right (A3: 2000 x 1000 mil at x = 1000 + 2500 k, y 1700; A4: 2000 x 900 at x = 1000 + 2300 k), **no sheet
    pins** (sheets join by global labels and power symbols); frame "Board" with the notes of 7.3; frame
    "Mechanical" with the holes, fiducials and contact lands (6.10).
 6. **Sheet names and order**: the family plan (section 9) on every board, same names, same order (the user's 4a);
