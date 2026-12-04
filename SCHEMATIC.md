@@ -377,3 +377,15 @@ flash WP# / HOLD# on FLASH_VCC): ERC 0 left; parity only names (13a). Reviews rv
 S304_half), rv10 (S304_full_27 + family consistency) and the pair agent tq (five pair projects, role maps, pair
 checks; it owns the pair functions of sch.py / schcheck.py) running. X1 frequency question: crops
 `out/sc3_questions/S206_half_X1_parts.png`, `S304_half_X1_parts.png` (not in git).
+
+Reviews (`review_rv8.md` S206_half / S206_full: 0 error / 1 major / 4 minor; `review_rv9.md` S304_half / S304_full:
+0 / 2 / 6; `review_rv10.md` S304_full_27 + family: 0 / 0 / 9). Every connection matches nets.yaml, every IC's pins
+its datasheet, every value / code its part, every P3 net joins J3 by name under the mating rule. Majors: rv8-1 die land
+17 (VBIAS) open without a note on the 206 boards; rv9-1 S304_half's X1 -> MCLK by a label pair inside one block (wire
+it); rv9-2 S304_half's X1 / C11 supply join is inferred (note). Orchestrator's decisions: the half boards' titles name
+the die ("S206_half: sensor board, 18-land die, X1, flash", "S304_half: ... 23-land die, X1, flash"); **no "Board "
+prefix on the sensor boards** (rv8-5 / rv9: the A4 title field would overflow with ": Connector"; the board name is
+the identifier); S304_full_27's FPA_EN accepted-list note; the Flash page's "Inferred: calibration data" line dropped
+(rv9-8: a guess about firmware); rv10-8 (the pair projects' duplicate PWR_FLAGs) and rv9's S304_full + A grounded SPI
+pins go to the pair agent tq. Fix round by the same drafters (SendMessage; ys1 first adds an id to `mclk_osc`'s
+output stub so ys2 can wire X1 on S304_half).
