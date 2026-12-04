@@ -363,3 +363,17 @@ once (briefs: common rules + one section each; reports `schematic/reviews/sc3_<i
 Rules new in phase 3: every P3 pin's net a global label / power symbol (the pair projects join by name); P3 pins on
 one-pad nets named after the connector table keep the name (SC0a 5a) as a label stub + "Not used on this board" note;
 one PWR_FLAG per net (yp GND / VIN_A, ya GND / +2V8 on S304_full_27, the die drafters the die rails / FLASH_VCC).
+
+Drafting results (commits a488db5 .. cdfa06a; reports `sc3_ya|yp|yf|ys1|ys2.md`): every sheet 0 tool errors / lint 0,
+every pad of its parts on its PCB net. New templates `p3_plug`, `sensor_ldo`, `sensor_flash`, `mclk_osc`, `filt304`
+(the 304 boards' "Camera bus filters": on A4 the 304 Sensor page is two blocks, filters left + die23 right, joined by
+CAM_* label pairs); `die18` header only (B rebuilt identical), `die23` two ids for the A4 boards (C byte-identical).
+
+Integrated (`work/<B>/schematic/int`, script `work/schematic/orch/sc3_int.sh`, logs `sc3_check_<B>.log`, pages
+`work/schematic/sc3int/`; commit b5fcfc4): 0 tool errors, lint 0, netlists S206_full 32 / 32, S206_half 35 / 35,
+S304_full 36 / 36, S304_half 42 / 42, S304_full_27 38 / 38 same pads (0 split, 0 joined); `erc_accepted.yaml` per
+board (13 / 14 / 1 / 2 / 5: the one-pad P3 nets kept named for the pair join, U3_4 probe-via lands, the half boards'
+flash WP# / HOLD# on FLASH_VCC): ERC 0 left; parity only names (13a). Reviews rv8 (206 boards), rv9 (S304_full /
+S304_half), rv10 (S304_full_27 + family consistency) and the pair agent tq (five pair projects, role maps, pair
+checks; it owns the pair functions of sch.py / schcheck.py) running. X1 frequency question: crops
+`out/sc3_questions/S206_half_X1_parts.png`, `S304_half_X1_parts.png` (not in git).
