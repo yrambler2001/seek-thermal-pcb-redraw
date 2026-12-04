@@ -341,3 +341,25 @@ board-version strap ("Inferred:"), D's U7 powered from 5 V VBUS above its 4.4 V 
 `die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
 the five pair projects (`sch.py --pair`, the J3 <-> P3 mating rule), the pair check; the half boards' X1 frequency
 question; sync + fab sets per board; stop SC3.
+
+### Phase 3: the five sensor boards and the pair projects (started 2026-12-04)
+
+Setup (orchestrator, commit e00af5f): `<B>/decisions/schematic/schematic.yaml` (A4; titles with the printed board
+numbers: S206_full "PCB2433 REV 3", S206_half "PCB1830 REV 2", S304_full "PCB2436 REV 3", S304_half "PCB1887 REV 3",
+S304_full_27 "PCB5103 REV1"; Overview + Connector / Power / Sensor (/ Flash on the half boards; S304_full_27 without
+Power); sheet symbols 2000 x 900 at x = 1000 + 2300 k) and `symbols.yaml` (every part, from `symbols_sy1..3.md`;
+R3 on the 206 boards `R_Pack04_Split` as xb's die18 proof); setup builds 0 errors. `schcheck.py`: a sheet's own
+name / file texts are never "on" its own box (the S304 file names' '4' touched it in the estimate). Five drafters at
+once (briefs: common rules + one section each; reports `schematic/reviews/sc3_<id>.md`):
+
+| Agent | Sheets | Templates owned |
+|---|---|---|
+| ya | Connector on all five (P3 + labels, TH1 / TH2, S206_full J1 DNP, S304_full TP1-TP18, S304_full_27 flags) | new `p3_plug` |
+| yp | Power on four (LDO U2, flags GND / VIN_A); Overview of all five | new `sensor_ldo` |
+| yf | Flash on S206_half, S304_half (U3, U4, R6, R7, caps) | new `sensor_flash` |
+| ys1 | Sensor on S206_half, S206_full (die18, R3) | `die18`, new `mclk_osc` (placed by ys2 on S304_half) |
+| ys2 | Sensor on S304_full, S304_full_27, S304_half (die23, filter arrays, R1) | `die23` (+ filter-array layout) |
+
+Rules new in phase 3: every P3 pin's net a global label / power symbol (the pair projects join by name); P3 pins on
+one-pad nets named after the connector table keep the name (SC0a 5a) as a label stub + "Not used on this board" note;
+one PWR_FLAG per net (yp GND / VIN_A, ya GND / +2V8 on S304_full_27, the die drafters the die rails / FLASH_VCC).

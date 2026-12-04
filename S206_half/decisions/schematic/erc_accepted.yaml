@@ -1,0 +1,16 @@
+# S206_half: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
+# schematic/reviews/sc3_ya.md, sc3_ys1.md, sc3_ys2.md).
+- {type: isolated_pin_label, where: "Global Label 'PCLK'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'RW'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'FRAME'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'P3_7'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA0'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA1'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA2'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA3'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA4'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA5'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA6'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'DATA7'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: pin_to_pin, where: "Symbol U3 Pin 3 [", note: "flash WP#/SIO2 tied to FLASH_VCC as built (the rail carries its PWR_FLAG)"}
+- {type: pin_to_pin, where: "Symbol U3 Pin 7 [", note: "flash HOLD#/SIO3 tied to FLASH_VCC as built (the rail carries its PWR_FLAG)"}

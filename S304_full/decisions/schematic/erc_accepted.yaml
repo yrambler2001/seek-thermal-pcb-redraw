@@ -1,0 +1,3 @@
+# S304_full: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
+# schematic/reviews/sc3_ya.md, sc3_ys1.md, sc3_ys2.md).
+- {type: isolated_pin_label, where: "Label 'U3_4'", note: "die land 4 goes only to a probe via (one-pad net U3_4), as built"}
