@@ -329,14 +329,15 @@ contact lands).
 
 | Stop | What | State |
 |---|---|---|
-| SC2 | B / A / D schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**: waits for the user |
+| SC2 | B / A / D schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema ok" |
+
+The user's SC2 answers (2026-12-04): B's GND contact lands: "nothing touches those bare ground contacts on a final assembled device, maybe they are used for testing etc" -> B's Overview note "Inferred: test contacts; nothing touches them in the assembled device." (out/B schematic + review page rebuilt: all checks 0); "schema ok"; asked what PWR_FLAG is (answered in chat: KiCad's ERC marker for a supplied net, no part).
 
 Open for the user at SC2: B's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on B's page); for their
 information: A's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
 board-version strap ("Inferred:"), D's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
 
-**Resume here (2026-12-04)**: stop SC2 (compaction). The user looks at `out/review_sch_A|B|D/index.html` (comments
-pasted as JSON; C's page is rebuilt too). Next: their comments; then phase 3 (SC3): the five sensor boards from
+**Resume here (2026-12-04)**: stop SC2 answered ("schema ok"). Next: phase 3 (SC3): the five sensor boards from
 `die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
 the five pair projects (`sch.py --pair`, the J3 <-> P3 mating rule), the pair check; the half boards' X1 frequency
 question; sync + fab sets per board; stop SC3.
