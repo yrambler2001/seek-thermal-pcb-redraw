@@ -409,7 +409,10 @@ def name_kind(pcb, sch):
 
 
 def write_names_map(path, matched, board, sch):
-    diff = [(p, s, name_kind(p, s)) for p, s in matched if p != s]
+    # an automatic name's "/" (from a pin name) is stored escaped as {slash} on the PCB (KiCad's form; sch.py --names)
+    def stored(s):
+        return "Net-(" + s[5:].replace("/", "{slash}") if s.startswith("Net-(") else s
+    diff = [(p, stored(s), name_kind(p, stored(s))) for p, s in matched if p != stored(s)]
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"# names_map: PCB net name -> schematic (KiCad) net name, for nets with the same pads",
              f"# written by tools/schcheck.py {time.strftime('%Y-%m-%d %H:%M')} from {rel(sch)} (board {board})",

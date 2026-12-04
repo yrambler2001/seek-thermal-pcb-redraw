@@ -308,6 +308,35 @@ without a net: noted in the map); no J3 net renamed; dry runs clean (156 / 181 /
 `work/schematic/orch/sc2_sync.sh` (private builds before / after x 3, samecopper), then `sc2_shared.sh` (shared builds,
 C's schematic again, fab sets, gerbcheck, review pages with B's question pin on its GND lands).
 
-**Resume here (2026-12-04)**: phase 2: PCB sync of A / B / D running (`work/schematic/orch/sc2_sync.out`; expect
-samecopper IDENTICAL x 9), then `sh work/schematic/orch/sc2_shared.sh` (no KiCad open), commit, stop SC2 (review
-pages `out/review_sch_A|B|D/index.html`, C's rebuilt for its MCU note).
+Sync results (`work/schematic/orch/sc2_sync.out`, commit 8788603): rename.py clean on all three, **samecopper IDENTICAL
+on all nine builds**, DRC 0 / 0 with the decided exclusions. The first shared parity check found one name form: KiCad
+stores the "/" of a pin name escaped in an automatic net name (`Net-(U2E-P1_1{slash}BOOT0)`, A / D's MOSI / MISO
+series stub on the boot pin P1_1), while its netlist export shows "/": `sch.py --names` and schcheck's names map now
+give the stored form (orchestrator); `A|D_sync2.yaml` renamed that one net; A / D rebuilt, samecopper IDENTICAL again
+(x 6).
+
+Shared builds (logs `work/schematic/orch/sc2_*.log`, `sc2b_*.log`; scripts `sc2_shared.sh`, `sc2_shared2.sh`):
+
+| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `out/<B>/<B>.kicad_sch` | Fab sets + gerbcheck |
+|---|---|---|---|
+| A | readback 0, DRC 0 / 0 (2 decided) x 3 | ERC 0 left (8 accepted), parity 0 left, netlist 67 / 67, names 0 differ, lint 0 | regenerated; equal x 3 (copper 0 after slivers, drills 152 / 152) |
+| B | DRC 0 / 0 (5-6 decided) x 3 | ERC 0 left (5), parity 0 left, netlist 53 / 53, names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
+| C | unchanged (PCB not touched) | rebuilt for its port-6 note: ERC 0 left (8), parity 0 left, 68 / 68, names 0, lint 0 | unchanged (SC1b) |
+| D | DRC 0 / 0 (12 decided) x 3 | ERC 0 left (10), parity 0 left, netlist 70 / 70 (P1 shell noted), names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
+
+Review pages `out/review_sch_A|B|C|D/index.html` + `<B>_schematic.pdf` (B's page carries a question pin on its GND
+contact lands).
+
+| Stop | What | State |
+|---|---|---|
+| SC2 | B / A / D schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**: waits for the user |
+
+Open for the user at SC2: B's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on B's page); for their
+information: A's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
+board-version strap ("Inferred:"), D's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
+
+**Resume here (2026-12-04)**: stop SC2 (compaction). The user looks at `out/review_sch_A|B|D/index.html` (comments
+pasted as JSON; C's page is rebuilt too). Next: their comments; then phase 3 (SC3): the five sensor boards from
+`die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
+the five pair projects (`sch.py --pair`, the J3 <-> P3 mating rule), the pair check; the half boards' X1 frequency
+question; sync + fab sets per board; stop SC3.

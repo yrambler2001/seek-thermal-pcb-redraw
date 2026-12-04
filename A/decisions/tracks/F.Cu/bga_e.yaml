@@ -20,7 +20,7 @@
 - {id: TFE008, net: Net-(U2E-P1_15), w: 3, path: [U2.K8, VU038], note: "F44 dogbone. x+y 615.40/615.34/615.68 (K8 615.99, VU038 615.40). w meas 3.66/3.54/5.65 -> thin neck."}
 - {id: TFE009, net: VDD, w: 8.5, path: [U2.K5, VU060], note: "F45 wide dogbone. x+y 710.04/710.35/710.30 (K5 710.48, VU060 710.10). w meas 9.05/8.57/8.67 -> wide."}
 - {id: TFE010, net: Net-(U2E-CLK0), w: 3, path: [U2.K3, VU074], note: "F46 dogbone. x-y 166.90/166.27/166.26 (K3 165.99, VU074 166.40). w meas 4.78/3.23/4.90 -> thin neck."}
-- {id: TFE011, net: Net-(U2E-P1_1/BOOT0), w: 3, path: [U2.K2, VU083], note: "F47 dogbone. x-y 134.97/134.49/134.71 (K2 134.49, VU083 134.60). w meas 4.21/3.62/5.04 -> thin neck."}
+- {id: TFE011, net: "Net-(U2E-P1_1{slash}BOOT0)", w: 3, path: [U2.K2, VU083], note: "F47 dogbone. x-y 134.97/134.49/134.71 (K2 134.49, VU083 134.60). w meas 4.21/3.62/5.04 -> thin neck."}
 - {id: TFE012, net: MOSI, w: 3, path: [U2.K1, VL004], note: "F48 dogbone. x-y 103.38/103.31/103.31 (K1 103.00, VL004 103.10). w meas 3.87/3.51/4.88 -> thin neck."}
 - {id: TFE013, net: PCLK, w: 3, path: [U2.J8, VU028], note: "F49 dogbone. x+y 583.79/583.88/584.24 (J8 584.50, VU028 583.80). w meas 5.10/4.62/3.99 -> thin neck."}
 - {id: TFE014, net: GND, w: 8.5, path: [U2.J3, VU073], note: "F50 wide dogbone. x-y 134.82/134.89/134.84 (J3 134.50, VU073 135.00). w meas 9.18/8.44/8.57 -> wide."}

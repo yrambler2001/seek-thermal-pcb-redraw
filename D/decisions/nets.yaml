@@ -69,7 +69,7 @@
 - {net: /MCU/TDI, pads: [J1.3, U2.G3], note: "A's name. TDI G3, J1.3; vias VL029 VU071"}
 - {net: Net-(U2D-USB0_RREF), pads: [R22.2, U2.F3], note: "A's name. USB0_RREF F3 -> R22 12k 1 % to GND; vias VL004"}
 - {net: Net-(U2E-CLK0), pads: [R4.2, U2.K3], note: "A's name. CLK0 K3 -> R4 100R; vias VL006"}
-- {net: Net-(U2E-P1_1/BOOT0), pads: [R2.2, U2.K2], note: "A's name. P1_1 (BOOT0) -> R2 100R; vias VL014 VL027"}
+- {net: "Net-(U2E-P1_1{slash}BOOT0)", pads: [R2.2, U2.K2], note: "A's name. P1_1 (BOOT0) -> R2 100R; vias VL014 VL027"}
 - {net: MOSI, pads: [J3.22, U2.K1], note: "A's name. J3.22: P1_2 (K1, BOOT1); vias VL017"}
 - {net: Net-(U4-SW), pads: [L8.1, U4.1], note: "A's name. U4 SW (1) -> L8; vias VL053"}
 - {net: MISO, pads: [J3.12, R2.1], note: "A's name. J3.12 -> R2 100R -> P1_1; vias VL037 VL050"}

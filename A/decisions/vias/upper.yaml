@@ -138,4 +138,4 @@
 - {id: VU080, at: [233.887, 349.442], net: VSSA, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 54/66 rays); drill +0.8,-0.7 off; F.Cu: neck NE; B.Cu: neck N, ring d 16.8"}
 - {id: VU081, at: [390.887, 349.942], net: GND, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 15.8, 68/72 rays); drill +0.7,-0.4 off; F.Cu: free ring; B.Cu: thermal spokes N/E in the pour, ring d 17.0"}
 - {id: VU082, at: [453.887, 349.942], net: SCT_NSS, drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.1, 44/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
-- {id: VU083, at: [485.187, 350.041], net: Net-(U2E-P1_1/BOOT0), drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}
+- {id: VU083, at: [485.187, 350.041], net: "Net-(U2E-P1_1{slash}BOOT0)", drill: 6.3, dia: 16.5, note: "F.Cu ring centre (circle, d 16.0, 58/69 rays); drill +0.8,-0.9 off; F.Cu: neck NW; B.Cu: free ring, ring d 16.7"}

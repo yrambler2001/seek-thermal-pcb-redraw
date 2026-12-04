@@ -2490,6 +2490,11 @@ def cmd_names(a):
         if kn.startswith("unconnected-("):
             notes.append(f"{pcb_name}: one pad and no label in the schematic (KiCad: {kn}); give it a label")
             continue
+        if kn.startswith("Net-("):
+            # KiCad stores a "/" of a pin name escaped in an automatic net name (Net-(U2E-P1_1{slash}BOOT0)); the
+            # netlist export shows it unescaped; the PCB must hold the stored form, else the parity check flags it
+            # (orchestrator, phase 2: A / D's P1_1/BOOT0 stub)
+            kn = "Net-(" + kn[5:].replace("/", "{slash}")
         if kn != pcb_name:
             mapping[pcb_name] = kn
     for kn, pads in sorted(nets.items()):

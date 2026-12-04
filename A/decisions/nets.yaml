@@ -51,7 +51,7 @@
 - {net: Net-(U2E-P2_1), pads: [L5.2, U2.G7], note: "P2_1 (G7) -> L5.2 (USART0 RXD, ISP/boot USART); vias VU029 VU037"}
 - {net: Net-(U2E-P2_2), pads: [L5.3, U2.F5], note: "MCU side of L5 line 3-6 (F5, U0_UCLK); vias VU041 VU058"}
 - {net: Net-(U2E-P2_6), pads: [L5.4, U2.G9], note: "MCU side of L5 line 4-5 (G9, U0_DIR); vias VU015 VU046"}
-- {net: Net-(U2E-P1_1/BOOT0), pads: [R2.1, U2.K2], note: "P1_1 (K2, boot pin) -> R2 100R; vias VL015 VU083"}
+- {net: "Net-(U2E-P1_1{slash}BOOT0)", pads: [R2.1, U2.K2], note: "P1_1 (K2, boot pin) -> R2 100R; vias VL015 VU083"}
 - {net: /MCU/SPIFI_MOSI, pads: [U2.D7, U5.5], note: "P3_7 SPIFI_MOSI/SIO0 (D7) -> U5.5 DI (IO0); vias VU022 VU050"}
 - {net: Net-(U2B-XTAL1), pads: [C20.2, U2.B1, X1.1], note: "U2 XTAL1 B1, X1.1, C20 18 pF to GND; vias none"}
 - {net: Net-(U2B-XTAL2), pads: [C21.1, U2.C1, X1.3], note: "U2 XTAL2 C1, X1.3, C21 18 pF to GND; vias none"}
