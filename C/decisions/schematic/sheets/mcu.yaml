@@ -4,7 +4,8 @@
 # Straps and unused | SPI flash. U2 units here: B System, G GPIO, C SPIFI (style 6.5).
 # Round 1b (dm2, order codes + J1's pad map): the re-spacing is in the templates (Clock 3200 wide with the crystal
 # drops 1200 apart, Reset and debug 10600 wide with J1's staircase moved right of C19's code, J1's pad map beside J1,
-# R3 right of the map; SPI flash 4900 wide); this file's own items are unchanged.
+# R3 right of the map; SPI flash 4900 wide); this file's own items are unchanged. Review rv4: R3 back beside J1, the
+# map at the block's right end (rv4-4), U5's fields lower (rv4-2), and C's caption under J1's map (rv4-5, below).
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -39,3 +40,7 @@ texts:
   - {at: [900, 7200], text: "Unused, tied to GND as built: P6_1, P6_4, P6_5, P6_11; P6_0, P6_9, P2_9, P1_0 open"}
   - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
   - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}
+  # J1's pad map caption (template local [11000, 2600] / [11000, 2800]): where J1 sits on C, its lands (footprint
+  # PADS2x5_P50_BE: oval 26.25 x 18.7 mil; printed pin-1 dot beside pad 1)
+  - {at: [11700, 3300], text: "Bottom side, lower edge, between U2 and H3"}
+  - {at: [11700, 3500], text: "Oval lands 0.67 x 0.47 mm, silk dot at pad 1"}

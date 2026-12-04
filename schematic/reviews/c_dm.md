@@ -194,3 +194,17 @@ Pictures: C page 3 `work/schematic/dm2/C_dm2-3.png` (before: `work/schematic/dm2
 `work/schematic/dm2/crop_clk.png` (Clock + U2B), `crop_dbg.png` (J1, map, R3), `crop_spi.png`; proofs
 `work/schematic/dm2/A_dm2-2.png`, `B_dm2-2.png`, `D_dm2-2.png`, crops `crop_A_row1.png`, `crop_B_row1.png`,
 `crop_D_row1.png`.
+
+**Review rv4 fixes (dm2, 2026-12-04; these supersede the R3 / map / frame rows above)**
+
+| Finding | Change |
+|---|---|
+| rv4-2 (C22's GND text 44 mil over "U5") | `spi_flash`: U5's fields by `field_at` Reference [3450, 1500] / Value [3450, 1600] (code at 1700), 200 mil lower: the GND text now ends ~250 mil above "U5". B's own S25FL032P U5 takes the same `field_at` (global [9250, 5500] / [9250, 5600] in the B proof; noted in the template header) |
+| rv4-4 (R3 behind the map) | taken: R3 back beside J1 as in int2 (local [10100, 1000] rot 270, labels x 9700, VDD comb x 10500); the map at the block's right end (`at: [11000, 300]`, 500 mil right of the comb); Reset and debug frame **9800** wide (was 10600). A / D's own R3: local **[10100, 900]** rot 90, field_at [10100, 1300 / 1400, center], labels x **9700**, comb x **10500**, VDD at [10500, 600] |
+| rv4-5 (where J1 is, land size) | a two-line caption under each board's map (board-own texts at template local [11000, 2600] / [11000, 2800], the block's note rows), from each footprint and the part's place: C "Bottom side, lower edge, between U2 and H3" / "Oval lands 0.67 x 0.47 mm, silk dot at pad 1"; B the same place, "Oval lands 0.63 x 0.45 mm, silk dot at pad 1"; A "Top side, right edge, beside U2's corner" / "Oval lands 0.47 x 0.66 mm, silk dot at pad 1"; D the same place, "Round lands 0.89 mm, pad 1 octagonal" (D has no silk mark). Two short lines instead of one so the caption stays within the map's width; a sheet text inside the map's frame would be linted as `text_over_drawing` |
+
+Checks after the fixes: C (`--work dm2`, the other sheets refreshed from `C/decisions/schematic/` at this build)
+0 errors / 0 warnings, ERC 8 / 8 accepted, parity 0 left, netlist 68 / 68 same pads, 0 split / 0 joined, **lint 0**
+(whole schematic). Proofs A / B / D: 0 tool errors, 0 split / 0 joined, **lint 0** each. Pictures (redone):
+`work/schematic/dm2/C_dm2-3.png`, `crop_dbg.png`, `crop_spi.png`; proofs `A_dm2-2.png`, `B_dm2-2.png`, `D_dm2-2.png`,
+`crop_A_row1.png`, `crop_B_row1.png`, `crop_D_row1.png`, `crop_B_spi.png`.

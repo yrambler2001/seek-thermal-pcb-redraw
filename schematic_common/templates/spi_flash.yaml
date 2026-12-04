@@ -1,5 +1,6 @@
 # Template spi_flash (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1; round 1b
-# (dm2): frame 500 mil wider so C22's order code ends 270 mil inside the frame line): block
+# (dm2): frame 500 mil wider so C22's order code ends 270 mil inside the frame line; review rv4-2: U5's fields 200
+# mil lower, clear of C22's GND text): block
 # "SPI flash" of the MCU sheet: U2 unit C (SPIFI) face to face with the quad-SPI flash U5, its decoupling cap C22.
 # Local coordinates, mil; the frame's top-left = [0, 0]. The six SPIFI lines run straight across in pin order (style
 # 3.9): the SPIFI unit's right side and the flash's left side list CS, SCK, IO0 (MOSI), IO1 (MISO), IO2, IO3 in the
@@ -10,7 +11,8 @@
 #   - B: U5 is family:S25FL032P (same pin order, GND one slot lower), so B cannot map T_U5: omit [T_U5, u5_gnd]
 #     and place its U5 at [3000, 1400] with the same six SPIFI wires (the signal pins land where the stock's do; the
 #     labels stay on the wires); its VCC / GND pins sit 100 mil right of the origin: VCC stub to the rail at
-#     [3100, 600], GND stub to a GND symbol at [3100, 2100] ("B copies the layout"; tried in work/schematic/dm/B_sch/).
+#     [3100, 600], GND stub to a GND symbol at [3100, 2100] ("B copies the layout"; tried in work/schematic/dm2/B_sch/);
+#     its fields as the template's U5: field_at Reference [3450, 1500], Value [3450, 1600].
 description: "SPI flash: U2 unit C (SPIFI) face to face with U5 (W25Q32JV) and C22 on +2V8, SPIFI_* local labels on the six lines; boards A, C, D (C22 for B / C orientation, A / D turn it; B places its S25FL032P U5 itself)"
 uses:
   T_U2: "family:LPC4330FET100"
@@ -22,7 +24,8 @@ frames:
 
 symbols:
   - {ref: T_U2, unit: 3, at: [900, 1300]}
-  - {ref: T_U5, at: [3000, 1400], fields: right}
+  - {ref: T_U5, at: [3000, 1400], field_at: {Reference: [3450, 1500], Value: [3450, 1600]}}   # right of the body,
+                                                     # 200 mil under C22's GND symbol text (the code follows at 1700)
   - {ref: T_C22, at: [3600, 900], rot: 180}
 
 wires:
