@@ -4,7 +4,9 @@
 # ERC power flags (A's own frame, style 4.5) at the bottom.
 # A's deltas: TP7 on VDD only (no TP8, no TP9); no C7 (C2 2.2 uF is the only LDO output cap). Many of A's 2-pin parts
 # are numbered the other way round than C's: `turn:` (the wires stay, each pad on its PCB net).
-# A's VIN_A also leaves the board at J3.4 (Camera sheet): the sensor board's own LDO input (an "Off board:" note).
+# A's VIN_A also leaves the board at J3.4 (Camera sheet): the sensor board's own LDO input. L27 (TDK MLF1005G2R2JT000,
+# rated 30 mA max: datasheets/inductors-beads/inductor_commercial_standard_mlf1005_en.pdf p.2, 2.2 uH row) carries
+# both: an "As built:" note in the LDO frame (fix round rv5, orchestrator's decision; board-own, C unchanged).
 
 templates:
   - template: buck_tps62590
@@ -26,7 +28,7 @@ templates:
 
 texts:
   # A's own note in the LDO frame (the template leaves this line free)
-  - {at: [9300, 2700], text: "Off board: VIN_A also feeds the sensor board's own LDO through J3.4 (Camera sheet)"}
+  - {at: [9300, 2700], text: "As built: L27 (TDK MLF1005, rated 30 mA) feeds U1 and, through J3.4, the sensor board's LDO input"}
 
 frames:
   - {at: [700, 8400], size: [5300, 1200], title: "ERC power flags"}

@@ -4,7 +4,9 @@
 # ERC power flags (B's own frame, style 4.5) at the bottom.
 # B's deltas: buck and MCU supply pins are the identity (B's pads run as C's; TP7 on VDD, TP8 on VIN). LDO: B has no
 # C2; its single output cap C7 (2.2 uF) takes T_C2's place (`refs`), C's bulk cap T_C7 is omitted; L27, C14 and C7 are
-# numbered the other way round (`turn:`); TP9 on +2V8 as C. C18 (100 nF, fitted on B) is U6's bypass cap: USB sheet.
+# numbered the other way round (`turn:`). TP9 on +2V8: B's own, on a 200 mil stub 300 mil right of the +2V8 name
+# (T_TP9 omitted: on B the template's extension would carry nothing but TP9; fix round rv7-2). C18 (100 nF, fitted on
+# B) is U6's bypass cap: USB sheet.
 
 templates:
   - template: buck_tps62590
@@ -13,18 +15,24 @@ templates:
            T_TP7: TP7, T_C6: C6}
   - template: ldo_main
     at: [9100, 900]
-    refs: {T_L27: L27, T_C14: C14, T_U1: U1, T_C2: C7, T_TP9: TP9}
-    omit: [T_C7]
+    refs: {T_L27: L27, T_C14: C14, T_U1: U1, T_C2: C7}
+    omit: [T_C7, T_TP9]
     turn: [T_L27, T_C14, T_C2]
   - template: mcu_power
     at: [700, 4000]
     refs: {T_U2: U2, T_C8: C8, T_C24: C24, T_C25: C25, T_C26: C26, T_C27: C27, T_C9: C9, T_C10: C10,
            T_R25: R25, T_C12: C12, T_R26: R26}
 
+symbols:
+  # LDO: TP9 on a 200 mil stub from the +2V8 rail end (U1 OUT -> +2V8 name at [13700, 1500])
+  - {ref: TP9, at: [14000, 1300], hide: [Value]}
+
 frames:
   - {at: [700, 8400], size: [5300, 1200], title: "ERC power flags"}
 
 wires:
+  # LDO: TP9's stub
+  - [[13700, 1500], [14000, 1500], [14000, 1300]]
   # one 200 mil wire per power net of this sheet that no power-output pin drives, in power-tree order (+2V8 has U1 OUT:
   # no flag); the USB / camera rails (USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) take their flags where they are made
   - [[1100, 9000], [1100, 9200]]

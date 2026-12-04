@@ -86,3 +86,27 @@ None.
 `work/schematic/xp/A_buck.png`, `A_ldo.png`, `B_ldo.png`, `D_buck.png`, `D_ldo.png`, `B_title.png`. C's page for
 comparison: `work/schematic/xp/C_ref-2.png`. Helper scripts: `work/schematic/xp/power_nets.py` (pads of the Power
 parts per board), `mine.py` (parity items on my parts), `erc_expect.py` / `erc_expect2.py` (the expected ERC lines).
+
+## Fix round (rv5, rv7) (xp, 2026-12-04)
+
+Private copies refreshed from `<B>/decisions/schematic/` (all five sheets + `erc_accepted.yaml`); only `power.yaml`
+edited; templates untouched (C unchanged).
+
+| Item | What changed |
+|---|---|
+| rv5 question (orchestrator's decision), A only | A's LDO note line (local y 1800, page [9300, 2700]) now reads "As built: L27 (TDK MLF1005, rated 30 mA) feeds U1 and, through J3.4, the sensor board's LDO input" (97 characters). It replaces A's earlier "Off board: VIN_A also feeds ..." line (same fact, now with the rating), so the frame keeps its size and the template does not change. Figure verified in `datasheets/inductors-beads/inductor_commercial_standard_mlf1005_en.pdf` p.2, G series table, 2.2 uH +-5 % row (MLF1005G2R2JT000): DC resistance 1.3 ohm max (0.99 typ), rated current 30 mA max |
+| rv7-2, B | applied: `ldo_main` placement omits T_TP9 too (the empty 1300 mil +2V8 extension goes with it); TP9 is B's own part at [14000, 1300] (`hide: [Value]`) on the stub [[13700, 1500], [14000, 1500], [14000, 1300]], 300 mil right of the +2V8 name. Reads better at 1x (`work/schematic/xp/B_ldo_fix.png`): the rail ends at the +2V8 name, TP9 beside it |
+
+Checks, whole boards (`--work xp_A`, `xp_B`, all five sheets), before -> after:
+
+| Check | A | B |
+|---|---|---|
+| `tools/sch.py` | 0 errors, 0 warnings | 0 errors, 0 warnings |
+| ERC | 8 items, 8 accepted, **0 left** (unchanged) | 5 items, 5 accepted, **0 left** (unchanged) |
+| Netlist | 67 / 67 same pads, 0 split, 0 joined (unchanged) | 53 / 53 same pads, 0 split, 0 joined (unchanged) |
+| Names map | identical to the build before the fix | identical |
+| Parity | 77 left, all net names (13a), same count as before | 77 left, same as before |
+| Lint | **0 problems, 0 style notes** | **0 / 0** |
+
+Pictures: `work/schematic/xp/A_xp-2.png`, `B_xp-2.png` (page 2 of the whole-board builds), crops
+`work/schematic/xp/A_ldo_fix.png`, `B_ldo_fix.png`. D's sheet unchanged.
