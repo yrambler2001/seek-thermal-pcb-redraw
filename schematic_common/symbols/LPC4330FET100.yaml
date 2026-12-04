@@ -12,6 +12,7 @@ keywords: "NXP LPC43xx LPC4330 microcontroller Cortex-M4 Cortex-M0 SPIFI SGPIO U
 datasheet: "https://www.nxp.com/docs/en/data-sheet/LPC4350_30_20_10.pdf"
 source: "datasheet LPC4350_30_20_10 Rev. 4.6: Table 3 pin description, TFBGA100 column (p.9-61); Fig 4 ball map (p.7); Table 5 boot pins (p.66); cross-checked with KiCad MCU_NXP_LPC:LPC433xxET100 (all 100 balls equal; its VSS = VSSIO here)"
 fits: "TFBGA-100 SOT926-1 lands, balls A1-K10 (rows A-H, J, K): A BGA100_P0.8mm_10x10, B BGA100_P0.8_D15.45_BU, C BGA100_P0.8_BE, D BGA100_P0.8"
+pin_length: 5.08   # review rsy1 S3: 3-character ball numbers (A10 ... K10) clear the body (KiCad's stock LPC433x: 5.08 too)
 units:
   # ---- unit 1 (A): supplies and grounds. Each ball its own pin, so a decoupling cap can sit at "its" ball.
   - name: "Power"
@@ -71,12 +72,17 @@ units:
         - {num: "B8", name: P3_4/SPIFI_SIO3, type: bidirectional}
 
   # ---- unit 4 (D): USB0 PHY with its own analog supplies, and the unused USB1 full-speed pins.
-  # Left side in the micro-USB / J2 contact order (VBUS, D-, D+, ID).
+  # Left side in the micro-USB / J2 contact order (VBUS, D-, D+, ID). The PHY's analog supply / ground balls sit on
+  # the right (supply at the top, grounds at the bottom row), where L6 / C13 / L7 are drawn: review rsy1 S2 (as
+  # top / bottom pins their 19-character names made the box 15 x 74 mm).
   - name: "USB"
     pins:
-      top:
+      right:
         - {num: "D1", name: USB0_VDDA3V3_DRIVER, type: power_in}
         - {num: "D2", name: USB0_VDDA3V3, type: power_in}
+        - {gap: 5}
+        - {num: "D3", name: USB0_VSSA_TERM, type: power_in}
+        - {num: "F2", name: USB0_VSSA_REF, type: power_in}
       left:
         - {num: "E3", name: USB0_VBUS, type: input}
         - {num: "E2", name: USB0_DM, type: bidirectional}
@@ -87,18 +93,29 @@ units:
         - {gap: 1}
         - {num: "E10", name: USB1_DM, type: bidirectional}   # open on A-D
         - {num: "E9", name: USB1_DP, type: bidirectional}    # open on A-D
-      bottom:
-        - {num: "D3", name: USB0_VSSA_TERM, type: power_in}
-        - {num: "F2", name: USB0_VSSA_REF, type: power_in}
 
   # ---- unit 5 (E): the image-sensor port: the balls that reach the sensor die (B, C) or the board-to-board
-  # receptacle J3 (A, D). Groups (gaps between): parallel data = SGPIO0-7 (C: CAM_DATA0-7 through L2 / L5);
-  # then the multi-ball control nets in the 23-land die's land order 13-17 (ARESET_N, FRAME, RW, PCLK, MCLK);
-  # then the serial group B's 18-land die uses (FRAME, DATA0, DATA1, PCLK = SSP pins); then A's J3.14 (FPA_EN).
-  # Balls of one net on a board sit next to each other, so a short wire joins them.
+  # receptacle J3 (A, D). Order (review rsy1 S1) = the die symbols' left sides, so the camera wires do not cross:
+  # MCLK, then the 23-land die's control nets (ARESET_N, FRAME, RW, PCLK = Sensor_Die_23L's order), then its
+  # parallel data SGPIO0-7 (C: CAM_DATA0-7 through L2 / L5), then the SSP group in Sensor_Die_18L's order (nSS,
+  # SCLK, MOSI, MISO; B direct), then A's J3.14 (FPA_EN). Balls of one net on a board sit next to each other, so a
+  # short wire joins them (C: ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10; A / D: J3.10 / .19 / .21 /
+  # .16 / .20). A / D face J3, whose pin order crosses any U2 order: they lose nothing.
   - name: "Sensor"
     pins:
       right:
+        - {num: "K3", name: CLK0, type: bidirectional}     # sensor MCLK (CLKOUT): C via R4, B direct, A / D J3.18 via R4
+        - {gap: 1}
+        - {num: "J5", name: P1_9, type: bidirectional}     # C ARESET_N, A / D J3.10
+        - {num: "K4", name: P1_6, type: bidirectional}     # (B: CAM_CTRL with F5)
+        - {num: "J4", name: P1_5, type: bidirectional}     # C FRAME, A / D J3.19 (B: FRAME with A10 / J2)
+        - {num: "J7", name: P1_11, type: bidirectional}
+        - {num: "K7", name: P1_12, type: bidirectional}    # (B: BUCK_MODE)
+        - {num: "H8", name: P1_13, type: bidirectional}    # C RW, A / D J3.21
+        - {num: "J9", name: P6_2, type: bidirectional}
+        - {num: "K10", name: P1_20, type: bidirectional}
+        - {num: "J8", name: P1_14, type: bidirectional}    # C PCLK (via R5), A / D J3.23
+        - {gap: 1}
         - {num: "G2", name: P0_0, type: bidirectional}     # SGPIO0
         - {num: "G1", name: P0_1, type: bidirectional}     # SGPIO1 (B: CP_RST)
         - {num: "K8", name: P1_15, type: bidirectional}    # SGPIO2
@@ -108,26 +125,12 @@ units:
         - {num: "F5", name: P2_2, type: bidirectional}     # SGPIO6 (B: CAM_CTRL with K4)
         - {num: "G9", name: P2_6, type: bidirectional}     # SGPIO7
         - {gap: 1}
-        - {num: "J5", name: P1_9, type: bidirectional}     # C ARESET_N, A / D J3.10
-        - {num: "K4", name: P1_6, type: bidirectional}
-        - {gap: 1}
-        - {num: "J4", name: P1_5, type: bidirectional}     # C FRAME, A / D J3.19 (B: FRAME with A10 / J2)
-        - {num: "J7", name: P1_11, type: bidirectional}
-        - {num: "K7", name: P1_12, type: bidirectional}    # (B: BUCK_MODE)
-        - {gap: 1}
-        - {num: "H8", name: P1_13, type: bidirectional}    # C RW, A / D J3.21
-        - {num: "J9", name: P6_2, type: bidirectional}
-        - {num: "K10", name: P1_20, type: bidirectional}
-        - {gap: 1}
-        - {num: "J8", name: P1_14, type: bidirectional}    # C PCLK (via R5), A / D J3.23
-        - {num: "K3", name: CLK0, type: bidirectional}     # sensor MCLK (CLKOUT); A, C, D via R4
-        - {gap: 1}
-        - {num: "A10", name: P2_13, type: bidirectional}   # B FRAME, A / D J3.16
+        - {num: "A10", name: P2_13, type: bidirectional}   # B nSS (CAM_FRAME), A / D J3.16
         - {num: "J2", name: P1_4, type: bidirectional}
-        - {num: "K2", name: P1_1/BOOT0, type: bidirectional}   # B DATA0, A / D J3.12 via R2
-        - {num: "K1", name: P1_2/BOOT1, type: bidirectional}   # B DATA1, A / D J3.22
-        - {num: "A8", name: P3_0, type: bidirectional}     # B PCLK, A / D J3.20
+        - {num: "A8", name: P3_0, type: bidirectional}     # B SCLK (CAM_PCLK), A / D J3.20
         - {num: "J1", name: P1_3, type: bidirectional}
+        - {num: "K1", name: P1_2/BOOT1, type: bidirectional}   # B MOSI (CAM_DATA1), A / D J3.22
+        - {num: "K2", name: P1_1/BOOT0, type: bidirectional}   # B MISO (CAM_DATA0), A / D J3.12 via R2
         - {gap: 1}
         - {num: "E8", name: P2_10, type: bidirectional}    # A J3.14 (FPA_EN); open on B, C, D
 

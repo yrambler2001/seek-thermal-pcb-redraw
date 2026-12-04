@@ -65,8 +65,8 @@ WSON / USON part SOIC-8.
 | 1 (A) | Power | 14 | top: VDDREG E4, E5, F4, VDDIO F10, K5, gap, VDDA B2, gap, VBAT C5; bottom: VSSIO C8, D4, D5, G8, J3, J6, VSSA C2 | 13 / 13 / 13 / 13 (VBAT open) |
 | 2 (B) | System | 13 | left: XTAL1 B1, XTAL2 C1, gap, RTCX1 A5, RTCX2 B5, gap, WAKEUP0 A4; right: TCK/SWDCLK H2, TMS/SWDIO C4, TDI G3, TDO/SWO H3, ~{RESET} B6, DBGEN A6, gap, ~{TRST} B4, gap, RTC_ALARM C3 | 10 each |
 | 3 (C) | SPIFI | 6 | right: P3_8/SPIFI_CS E7, P3_3/SPIFI_SCK A7, P3_7/SPIFI_MOSI D7, P3_6/SPIFI_MISO C7, P3_5/SPIFI_SIO2 B7, P3_4/SPIFI_SIO3 B8 | 6 each |
-| 4 (D) | USB | 11 | top: USB0_VDDA3V3_DRIVER D1, USB0_VDDA3V3 D2; left: USB0_VBUS E3, USB0_DM E2, USB0_DP E1, USB0_ID F1, gap, USB0_RREF F3, gap, USB1_DM E10, USB1_DP E9; bottom: USB0_VSSA_TERM D3, USB0_VSSA_REF F2 | 9 / 9 / 9 / 8 |
-| 5 (E) | Sensor | 25 | right: P0_0, P0_1, P1_15, P1_16, P2_0, P2_1, P2_2, P2_6, gap, P1_9, P1_6, gap, P1_5, P1_11, P1_12, gap, P1_13, P6_2, P1_20, gap, P1_14, CLK0, gap, P2_13, P1_4, P1_1/BOOT0, P1_2/BOOT1, P3_0, P1_3, gap, P2_10 | 25 / 12 / 18 / 24 |
+| 4 (D) | USB | 11 | left: USB0_VBUS E3, USB0_DM E2, USB0_DP E1, USB0_ID F1, gap, USB0_RREF F3, gap, USB1_DM E10, USB1_DP E9; right: USB0_VDDA3V3_DRIVER D1, USB0_VDDA3V3 D2, gap 5, USB0_VSSA_TERM D3, USB0_VSSA_REF F2 (after review S2) | 9 / 9 / 9 / 8 |
+| 5 (E) | Sensor | 25 | right (after review S1): CLK0, gap, P1_9, P1_6, P1_5, P1_11, P1_12, P1_13, P6_2, P1_20, P1_14, gap, P0_0, P0_1, P1_15, P1_16, P2_0, P2_1, P2_2, P2_6, gap, P2_13, P1_4, P3_0, P1_3, P1_2/BOOT1, P1_1/BOOT0, gap, P2_10 | 25 / 12 / 18 / 24 |
 | 6 (F) | Shutter | 4 | right: P2_3 D8, P1_17 H10, gap, P2_4 D9, P2_5 D10 | 4 each |
 | 7 (G) | GPIO | 27 | left: P2_7/ISP C10, P2_8/BOOT2 C6, P2_9/BOOT3 B10, P1_0 H1, gap, ADC0_0/ADC1_0/DAC A2, ADC0_1/ADC1_1 A1, ADC0_2/ADC1_2 B3, ADC0_3/ADC1_3 A3, gap, CLK2 K6, gap, P6_0 H7, P6_1 G5, P6_4 F6, P6_5 F9, P6_9 F8, P6_11 C9; right: I2C0_SCL D6, I2C0_SDA E6, P1_7 G4, gap, P1_10 H6, gap, P1_8, P1_18, P1_19, P2_11, P2_12, P3_1, P3_2, PF_4 | 14 / 12 / 15 / 18 |
 
@@ -80,16 +80,17 @@ How the units were laid out:
   boards. For example, K7 is CAM_FRAME on C, J3.19 on A / D and BUCK_MODE on B. A function is added only where the
   hardware fixes it on all four boards: SPIFI (the flash is on every board) and the pins sampled at reset (BOOT0-3,
   ISP). Active-low pins use overbars: `~{RESET}`, `~{TRST}`.
-- **Sensor unit order** follows the dies. The data group is SGPIO0-7 (C: CAM_DATA0-7 through L2 / L5). The control
-  nets follow the 23-land die's land order 13-17 (ARESET_N, FRAME, RW, PCLK, MCLK). B's 18-land die group comes next:
-  FRAME, DATA0, DATA1, PCLK, which are SSP pins. The balls of one net sit next to each other: C's FRAME is J4 / J7 /
-  K7, RW is H8 / J9 / K10, and ARESET_N is J5 / K4. A / D use the same groups for J3.10 / .19 / .21 / .16 / .20, so a
-  short wire joins each group.
+- **Sensor unit order** (after review S1) is the order of the die symbols' left sides, so the camera wires do not
+  cross. First comes MCLK (CLK0). Then come the 23-land die's control nets (ARESET_N, FRAME, RW, PCLK) and its data
+  SGPIO0-7 (C: CAM_DATA0-7 through L2 / L5). Last comes B's 18-land die SSP group (nSS, SCLK, MOSI, MISO). The balls
+  of one net sit next to each other: C's FRAME is J4 / J7 / K7, RW is H8 / J9 / K10, and ARESET_N is J5 / K4. A / D
+  use the same groups for J3.10 / .19 / .21 / .16 / .20, so a short wire joins each group.
 - **System right side** follows the J1 pad field (1 TCK, 2 TMS, 3 TDI, 4 TDO, 5 RESET). DBGEN comes next, because
   the R3 pull-ups cover TCK, TMS, RESET and DBGEN.
 - **USB left side** follows the micro-USB / J2 contact order (VBUS, D-, D+, ID). D- is above D+, the same as on the
   transceiver side of sy2's ECMF02 symbol, so those two wires do not cross. The USB PHY's own supply and ground balls
-  are in this unit. They are filtered separately (L6 from +2V8, L7 to GND) and are drawn with the USB block.
+  are in this unit, on its right side (after review S2). They are filtered separately (L6 from +2V8, L7 to GND) and
+  are drawn with the USB block.
 - **Each supply / ground ball is its own pin** (not stacked), so a designer can draw a decoupling cap at "its" ball.
 - **Types** come from the datasheet:
   - GPIO: bidirectional. XTAL2 / RTCX2 / TDO: output.
@@ -169,6 +170,37 @@ The symbol does not depend on which board ties what: each board's sheet draws it
    - U5: 1 CS ... 8 +2V8 on all four.
    - The half boards' U3: 1 U3_CS_N, 2 / 5 / 6 the die's SPI, 3 / 7 / 8 U3_VCC, 4 GND.
 
+## After review (rsy1, 2026-12-04)
+
+The reviewer (`schematic/reviews/symbols_review_rsy1.md`) found no wrong pin, number or name. Three layout findings
+were applied to `LPC4330FET100.yaml`. The ball set did not change: my check still gives 100 balls, each once, and
+0 problems.
+
+| Finding | Change |
+|---|---|
+| S1: the Sensor unit's order crossed the die symbols' wires on B and C | The right side now runs CLK0, gap, P1_9, P1_6, P1_5, P1_11, P1_12, P1_13, P6_2, P1_20, P1_14, gap, the data P0_0 ... P2_6, gap, P2_13, P1_4, P3_0, P1_3, P1_2/BOOT1, P1_1/BOOT0, gap, P2_10. On C this is `Sensor_Die_23L`'s new left side (MCLK_P, gap, ARESET_N, FRAME_P, RW_P, PCLK_P, gap, DATA0-7) group for group. On B the SSP group meets `Sensor_Die_18L`'s nSS, SCLK, MOSI, MISO in order. A / D face J3 and lose nothing. |
+| S2: the USB unit was 15 x 74 mm | The four USB0 analog balls moved to the empty right side: D1, D2 at the top, a gap of 5, then D3, F2 in the bottom rows (opposite USB1_DM / DP). The gallery now shows about 38 x 33 mm. |
+| S3: 3-character ball numbers hit the body | Added `pin_length: 5.08` at the top level, as KiCad's stock LPC433x has. |
+
+Tool check: on the first run, `tools/sch.py --lib --gallery --out work/schematic/sy1/` did not support `pin_length`
+yet ("unknown field(s) pin_length"). After tw's update (02:25) the same command gives **0 errors, 0 warnings** for all
+13 family symbols.
+
+What the rendered gallery shows (`work/schematic/sy1/gallery.pdf`; 1x crops `crop_power_sys_spifi.png`,
+`crop_usb.png`, `crop_sensor_gpio.png`):
+- With 5.08 mm pins every ball number clears the body, including A10, B10, C10, D10, F10, G10, H10, J10 and K10.
+- USB is now a two-sided box about 38 mm wide: signals on the left, the analog supplies at the top right, the
+  grounds at the bottom right.
+- The Sensor unit reads CLK0 / control / data / SSP / P2_10 top to bottom.
+- Nothing overlaps.
+
+Left for others:
+- **B's two top die wires.** U2 now has MCLK above ARESET because the 23-land die wants that order.
+  `Sensor_Die_18L` lists ARESET_N above MCLK, so on B the wires K3 -> MCLK and K4 -> ARESET_N cross once. Swapping
+  those two pins in `Sensor_Die_18L`, as `Sensor_Die_23L` now has them, would make B straight too. That is sy3's
+  choice, because the 18-land die also faces P3 on the 206 boards.
+- **M1 (tool, minor).** KiCad's "units not interchangeable" flag and the unit names are tw's.
+
 ## Appendix: every U2 ball, its unit and its net on each board (nets.yaml as of 2026-12-04; `-` = no net)
 
 | Unit | Ball | Pin name | A | B | C | D |
@@ -208,6 +240,8 @@ The symbol does not depend on which board ties what: each board's sheet draws it
 | 3 SPIFI | B8 | `P3_4/SPIFI_SIO3` | SPIFI_SIO3 | SPIFI_SIO3 | SPIFI_SIO3 | SPIFI_SIO3 |
 | 4 USB | D1 | `USB0_VDDA3V3_DRIVER` | USB0_VDDA3V3 | USB0_VDDA3V3 | USB0_VDDA3V3 | USB0_VDDA3V3 |
 | 4 USB | D2 | `USB0_VDDA3V3` | USB0_VDDA3V3 | USB0_VDDA3V3 | USB0_VDDA3V3 | USB0_VDDA3V3 |
+| 4 USB | D3 | `USB0_VSSA_TERM` | USB0_VSSA | USB0_VSSA | USB0_VSSA | USB0_VSSA |
+| 4 USB | F2 | `USB0_VSSA_REF` | USB0_VSSA | USB0_VSSA | USB0_VSSA | USB0_VSSA |
 | 4 USB | E3 | `USB0_VBUS` | VBUS | VBUS | VBUS | VBUS |
 | 4 USB | E2 | `USB0_DM` | USB0_DM | USB0_DM | USB0_DM | USB0_DM |
 | 4 USB | E1 | `USB0_DP` | USB0_DP | USB0_DP | USB0_DP | USB0_DP |
@@ -215,16 +249,7 @@ The symbol does not depend on which board ties what: each board's sheet draws it
 | 4 USB | F3 | `USB0_RREF` | USB0_RREF | USB0_RREF | USB0_RREF | USB0_RREF |
 | 4 USB | E10 | `USB1_DM` | - | - | - | - |
 | 4 USB | E9 | `USB1_DP` | - | - | - | - |
-| 4 USB | D3 | `USB0_VSSA_TERM` | USB0_VSSA | USB0_VSSA | USB0_VSSA | USB0_VSSA |
-| 4 USB | F2 | `USB0_VSSA_REF` | USB0_VSSA | USB0_VSSA | USB0_VSSA | USB0_VSSA |
-| 5 Sensor | G2 | `P0_0` | P0_0 | - | P0_0 | P0_0 |
-| 5 Sensor | G1 | `P0_1` | P0_1 | CP_RST | P0_1 | P0_1 |
-| 5 Sensor | K8 | `P1_15` | P1_15 | - | P1_15 | P1_15 |
-| 5 Sensor | H9 | `P1_16` | P1_16 | - | P1_16 | P1_16 |
-| 5 Sensor | G10 | `P2_0` | U0_TXD | - | U0_TXD | U0_TXD |
-| 5 Sensor | G7 | `P2_1` | U0_RXD | - | U0_RXD | U0_RXD |
-| 5 Sensor | F5 | `P2_2` | P2_2 | CAM_CTRL | P2_2 | P2_2 |
-| 5 Sensor | G9 | `P2_6` | P2_6 | - | P2_6 | P2_6 |
+| 5 Sensor | K3 | `CLK0` | CLK0 | CAM_MCLK | CLK0 | CLK0 |
 | 5 Sensor | J5 | `P1_9` | J3_10 | - | CAM_ARESET_N | J3_10 |
 | 5 Sensor | K4 | `P1_6` | J3_10 | CAM_CTRL | CAM_ARESET_N | J3_10 |
 | 5 Sensor | J4 | `P1_5` | J3_19 | CAM_FRAME | CAM_FRAME | J3_19 |
@@ -234,13 +259,20 @@ The symbol does not depend on which board ties what: each board's sheet draws it
 | 5 Sensor | J9 | `P6_2` | J3_21 | - | CAM_RW | J3_21 |
 | 5 Sensor | K10 | `P1_20` | J3_21 | - | CAM_RW | J3_21 |
 | 5 Sensor | J8 | `P1_14` | J3_23 | - | P1_14 | J3_23 |
-| 5 Sensor | K3 | `CLK0` | CLK0 | CAM_MCLK | CLK0 | CLK0 |
+| 5 Sensor | G2 | `P0_0` | P0_0 | - | P0_0 | P0_0 |
+| 5 Sensor | G1 | `P0_1` | P0_1 | CP_RST | P0_1 | P0_1 |
+| 5 Sensor | K8 | `P1_15` | P1_15 | - | P1_15 | P1_15 |
+| 5 Sensor | H9 | `P1_16` | P1_16 | - | P1_16 | P1_16 |
+| 5 Sensor | G10 | `P2_0` | U0_TXD | - | U0_TXD | U0_TXD |
+| 5 Sensor | G7 | `P2_1` | U0_RXD | - | U0_RXD | U0_RXD |
+| 5 Sensor | F5 | `P2_2` | P2_2 | CAM_CTRL | P2_2 | P2_2 |
+| 5 Sensor | G9 | `P2_6` | P2_6 | - | P2_6 | P2_6 |
 | 5 Sensor | A10 | `P2_13` | J3_16 | CAM_FRAME | - | J3_16 |
 | 5 Sensor | J2 | `P1_4` | J3_16 | CAM_FRAME | - | J3_16 |
-| 5 Sensor | K2 | `P1_1/BOOT0` | P1_1_BOOT0 | CAM_DATA0 | - | P1_1_BOOT0 |
-| 5 Sensor | K1 | `P1_2/BOOT1` | J3_22 | CAM_DATA1 | - | J3_22 |
 | 5 Sensor | A8 | `P3_0` | J3_20 | CAM_PCLK | - | J3_20 |
 | 5 Sensor | J1 | `P1_3` | J3_20 | CAM_PCLK | - | J3_20 |
+| 5 Sensor | K1 | `P1_2/BOOT1` | J3_22 | CAM_DATA1 | - | J3_22 |
+| 5 Sensor | K2 | `P1_1/BOOT0` | P1_1_BOOT0 | CAM_DATA0 | - | P1_1_BOOT0 |
 | 5 Sensor | E8 | `P2_10` | J3_14 | - | - | - |
 | 6 Shutter | D8 | `P2_3` | J3_6 | SHUTTER_A | SHUTTER_A | J3_6 |
 | 6 Shutter | H10 | `P1_17` | P1_17 | P1_17 | P1_17 | P1_17 |
