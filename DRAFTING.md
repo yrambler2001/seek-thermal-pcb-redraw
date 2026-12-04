@@ -961,7 +961,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    inputs, so this includes nets fed from a connector (VBUS: the sample's ERC error) and nets behind a bead,
    inductor or resistor (VIN, VIN_A, VDD, VDDA, VSSA, USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) and GND; never one on
    a net with a power-output pin (+2V8 of U1 OUT, the buck's SW: KiCad reports an error). The flags of the rails
-   that live on the frame's sheet sit in one frame "ERC power flags" (main boards: Power sheet, below the LDO;
+   that live on the frame's sheet sit in one frame "ERC power flags" (main boards: Power sheet, at the bottom of the page;
    sensor boards: Power, S304_full_27: Connector): per net a 200 mil vertical wire, supply symbol on top pointing
    up with the flag below pointing down, or for a ground the flag on top and the GND symbol below; 700 mil apart,
    in power-tree order. A rail made on ANOTHER sheet (C: USB0_VDDA3V3 / USB0_VSSA after L6 / L7 in `usb_phy`,

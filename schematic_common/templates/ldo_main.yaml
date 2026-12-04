@@ -1,7 +1,9 @@
-# Template ldo_main (drafter dp, phase 1, 2026-12-04; fix round 2026-12-04: header deltas as refs / turn): the main
-# 2.8 V LDO, VIN -> L27 -> VIN_A -> U1 LP5907 -> +2V8, as TI's typical application (input cap left, EN tied to IN,
-# output caps right). Local coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on
-# the page.
+# Template ldo_main (drafter dp, phase 1, 2026-12-04; fix round 2026-12-04: header deltas as refs / turn; round 1b
+# 2026-12-04 (dp2): re-spaced for the order codes (Reference / Value / MPN under every part): C2 and C7 1300 mil apart
+# (C2's ~900 mil code ran into C7), the input side 100 mil tighter, frame 6200 -> 6650 wide, so it fits beside the
+# buck on the Power sheet's top row): the main 2.8 V LDO, VIN -> L27 -> VIN_A -> U1 LP5907 -> +2V8, as TI's typical
+# application (input cap left, EN tied to IN, output caps right). Local coordinates (mil): the frame's top-left =
+# [0, 0]; a placement's `at` = the frame's place on the page.
 #
 # Pad orientation: drawn with board C's pads (C's map is the identity). L27, C14 and C2 (on every board) are wired by
 # COORDINATES: a board whose pads run the other way lists the ref in the placement's `turn:`; a board part of the same
@@ -12,7 +14,7 @@
 # The frame leaves one free note line (y 1800) for a board's own "As built:" note.
 #
 # Boards: A (omit T_C7, T_TP9; turn: T_L27, T_C2), B (no C2: refs T_C2: C7, its single output cap, the same Device:C;
-# omit T_C7; turn: T_L27, T_C14, T_C2), C (identity), D (omit T_L27 + own FB3 Device:FerriteBead on [1100, 600]
+# omit T_C7; turn: T_L27, T_C14, T_C2), C (identity), D (omit T_L27 + own FB3 Device:FerriteBead on [1000, 600]
 # rot 90; omit T_C7, T_TP9; turn: T_C14).
 description: "Main LDO VIN -> L27 -> VIN_A -> +2V8 2.8 V (LP5907 X2SON, EN = IN, input cap C14, output cap C2 (+ C7 on C), TP9 on +2V8); boards A, B, C, D"
 uses:
@@ -24,40 +26,40 @@ uses:
   T_TP9: "Connector:TestPoint"
 
 frames:
-  - {at: [0, 0], size: [6200, 2000], title: "LDO: VIN -> +2V8 2.8 V (U1)"}
+  - {at: [0, 0], size: [6650, 2000], title: "LDO: VIN -> +2V8 2.8 V (U1)"}
 
 symbols:
-  - {ref: T_L27, at: [1100, 600], rot: 90}               # C: 1 = VIN (left), 2 = VIN_A
-  - {ref: T_C14, at: [1700, 900], rot: 180}              # C: 2 = VIN_A (top), 1 = GND
-  - {ref: T_U1, at: [3500, 700]}
-  - {ref: T_C2, at: [4300, 900], rot: 180}               # C: 2 = +2V8 (top), 1 = GND
-  - {ref: T_C7, at: [5200, 900], rot: 0}                 # C: 1 = +2V8 (top), 2 = GND (C only)
-  - {ref: T_TP9, at: [5700, 400], hide: [Value]}         # +2V8 test point (B, C)
+  - {ref: T_L27, at: [1000, 600], rot: 90}               # C: 1 = VIN (left), 2 = VIN_A
+  - {ref: T_C14, at: [1600, 900], rot: 180}              # C: 2 = VIN_A (top), 1 = GND
+  - {ref: T_U1, at: [3400, 700]}
+  - {ref: T_C2, at: [4100, 900], rot: 180}               # C: 2 = +2V8 (top), 1 = GND
+  - {ref: T_C7, at: [5400, 900], rot: 0}                 # C: 1 = +2V8 (top), 2 = GND (C only)
+  - {ref: T_TP9, at: [5900, 400], hide: [Value]}         # +2V8 test point (B, C)
 
 wires:
   # VIN -> L27 -> VIN_A rail -> U1 IN; taps: C14, VIN_A name, EN tie
-  - [[300, 600], [950, 600]]
-  - [[1250, 600], T_U1.4]
-  - [[1700, 600], [1700, 750]]
-  - [[2100, 600], [2100, 400]]
-  - [T_U1.3, [3000, 700], [3000, 600]]
+  - [[300, 600], [850, 600]]
+  - [[1150, 600], T_U1.4]
+  - [[1600, 600], [1600, 750]]
+  - [[2000, 600], [2000, 400]]
+  - [T_U1.3, [2900, 700], [2900, 600]]
   # grounds: GND pin on a stub, the thermal pad joined to it
-  - [T_U1.2, [3500, 1200]]
-  - [T_U1.5, [3600, 1100], [3500, 1100]]
+  - [T_U1.2, [3400, 1200]]
+  - [T_U1.5, [3500, 1100], [3400, 1100]]
   # OUT -> +2V8 rail; C2 tap; +2V8 named on a stub; the extension to C7 / TP9 (dropped with T_TP9)
-  - [T_U1.1, [4800, 600]]
-  - [[4300, 600], [4300, 750]]
-  - [[4800, 600], [4800, 400]]
-  - [[4800, 600], [5700, 600], T_TP9.1]
-  - [[5200, 600], T_C7.1]
+  - [T_U1.1, [4600, 600]]
+  - [[4100, 600], [4100, 750]]
+  - [[4600, 600], [4600, 400]]
+  - [[4600, 600], [5900, 600], T_TP9.1]
+  - [[5400, 600], T_C7.1]
 
 power:
   - {net: VIN, at: [300, 600], dir: up}
-  - {net: GND, at: [1700, 1050], dir: down}
-  - {net: VIN_A, at: [2100, 400], dir: up}
-  - {net: GND, at: [3500, 1200], dir: down}
-  - {net: GND, at: [4300, 1050], dir: down}
-  - {net: +2V8, at: [4800, 400], dir: up}
+  - {net: GND, at: [1600, 1050], dir: down}
+  - {net: VIN_A, at: [2000, 400], dir: up}
+  - {net: GND, at: [3400, 1200], dir: down}
+  - {net: GND, at: [4100, 1050], dir: down}
+  - {net: +2V8, at: [4600, 400], dir: up}
   - {net: GND, at: T_C7.2, dir: down}
 
 texts:

@@ -140,3 +140,45 @@ on my sheet: only the U2 "units not placed" items (the 5 `pin_not_connected` are
 (`C/decisions/schematic` + this sheet, `--work dp_int`): 0 errors, netlist 68 / 68 nets, 0 split / 0 joined, lint 0;
 ERC 5 `power_pin_not_driven` (the USB / camera rails until du / dc add their flags) + the 8 decided `pin_to_pin`.
 Picture: `work/schematic/dp/C_dp-2.png` (my build), `work/schematic/dp/C_dp_int-2.png` (page 2 with the `[3]`).
+
+## Round 1b (order codes; drafter dp2, 2026-12-04)
+
+The writer now prints Reference / Value / MPN under every part (tx2). On the Power sheet the codes (~900 mil each)
+did not fit the phase-1 spacing: lint 8 (L1's code on C1's value, L8's code on R19's reference, the decoupling row's
+codes over each other at 500 mil, C10's code crossed by E4's comb wire), and three codes ran over a frame line (C6
+out of the buck frame into the gap, C7 out of the LDO frame, R26 out of the MCU frame: not linted, seen at 1x).
+
+| Where | What moved | Why |
+|---|---|---|
+| `buck_tps62590` | L1 and L8 `fields: above` (Reference / Value / code over the part); L1 + 100, VIN stub 1200 -> 1400, C1 1500 -> 1800 (texts still left), TP8 2000 -> 2300; U4 and everything right of it + 300 (R1 2700 -> 3000, BUCK_MODE label 2500 -> 2800, EN tie 3100, FB bend 4200), L8 4400 -> 4600, R19 / R24 4900 -> 5100, C23 5300 -> 5500, TP7 5800 -> 6200, C6 6400 -> 6800, VDD 6800 -> 7300; frame 7100 -> 8100 wide | the codes under L1 / L8 ran into C1 / R19; C1's texts stay left of C1 and BUCK_MODE's `[3]` now ends ~200 mil right of C1; C23 -> C6 1300 apart so C23's code ends 200 mil before C6; C6's code stays inside the frame |
+| `ldo_main` | input side 100 tighter (L27 1000, C14 1600, VIN_A 2000, U1 3400, EN tie 2900), C2 4100, +2V8 stub 4600, C7 5200 -> 5400, TP9 5900; frame 6200 -> 6650 wide | C2's code ran into C7; the frame fits beside the buck on the top row (right edge 15750 mil, limit 15835) |
+| `mcu_power` | decoupling row 500 -> 1300 mil pitch (C8 800 ... C10 8600); U2, R25, the VDDA / VSSA parts and the VSSIO comb + 5000 (U2 at 10200); frame 7200 -> 12600 wide | a code is ~900 mil: 1300 leaves ~200 mil to the next cap; E4's comb 200 mil right of C10's code; R26's code inside the frame |
+| C's `power.yaml` | buck [700, 900] and LDO [9100, 900] on the top row, MCU supply [700, 4000] full width on the second row, ERC flags [700, 8400] at the bottom; C's LDO note -> [9300, 2700] | the 12600 mil MCU block no longer fits right of the buck / LDO column; reading order buck -> LDO -> MCU supply -> flags |
+
+Kept: every wire, label, power symbol, flag, note and pad orientation of phase 1 and the fix round (only coordinates
+changed); no code hidden, no smaller or turned text. The proofs are now written in `turn:` form (the template
+headers' deltas, the fix round's open item): A `turn` C1 / R1 / R19 / R24 / C23 / C6, L27 / C2, C8 / C25 / C12 (omit
+TP8, C7, TP9); B identity except the LDO (`T_C2: C7`, omit C7, `turn` L27 / C14 / C2); D `T_L1: FB1` + `turn` FB1 /
+L8 / C6 (omit TP7 / TP8), FB3 own part on T_L27's point [10100, 1500] rot 90 (omit L27, C7, TP9; `turn` C14), `turn`
+C8 / C25 / R26. These placement blocks are what phase 2 copies (`work/schematic/dp2/<B>_sch/sheets/power.yaml`).
+
+| Check | Before (phase-1 templates, new writer) | After |
+|---|---|---|
+| C, lint on Power (`--work dp2`, all of C's sheets) | 8 problems | **0** |
+| C, tool / ERC / netlist | - | 0 errors 0 warnings; ERC 8 items, all accepted, 0 left; netlist 68 / 68 same pads, 0 split, 0 joined |
+| A proof (`--work dp2_A`) | 8 problems (`--work dp2_A_old`) | **0**; 0 tool errors; 11 nets same pads, 0 split, 0 joined |
+| B proof (`--work dp2_B`) | 8 | **0**; 0 errors; 11 / 11, 0 / 0 |
+| D proof (`--work dp2_D`) | 8 | **0**; 0 errors; 11 / 11, 0 / 0 |
+
+Parity on the template parts (all four boards): only the unlabelled names BUCK_FB / BUCK_SW -> `Net-(U4-FB)` /
+`Net-(U4-SW)` (13a; synced on C). The other sheets' lint in my build (MCU / USB / Camera, 11 problems) belongs to the
+other drafters' rounds running at the same time.
+
+Rules: 4.5 says the flags frame sits "below the LDO"; with the LDO on the top row it sits at the bottom of the sheet,
+below the MCU block (suggest the style guide read "at the bottom of the Power sheet"). The MCU frame has free space
+under the decoupling row (left of U2): the row sets the width, U2's VDDA / VSSA parts the height; nothing to fill it
+with, so it is left free.
+
+Pictures (150 dpi, page 2): `work/schematic/dp2/C_dp2-2.png` (after), `C_dp2_before-2.png` (before);
+proofs `work/schematic/dp2/A_proof-2.png`, `B_proof-2.png`, `D_proof-2.png`. Before-builds of the proofs:
+`work/schematic/dp2/run_old.py` (tools/sch.py with the phase-1 templates first, kept in `old_templates/`).

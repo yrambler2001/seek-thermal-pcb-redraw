@@ -1,7 +1,8 @@
-# Board C, sheet "Power" (page 2, A3), drafter dp (phase 1, 2026-12-04; fix round: C18 to the USB sheet, 7 flags).
-# Flow left -> right, supplies up, ground down. Blocks: the buck (template buck_tps62590), the LDO (template
-# ldo_main) under it, the MCU supply pins (template mcu_power) right of them, the ERC power flags (board C's own
-# frame, style 4.5) at the bottom.
+# Board C, sheet "Power" (page 2, A3), drafter dp (phase 1, 2026-12-04; fix round: C18 to the USB sheet, 7 flags;
+# round 1b (dp2): re-spaced for the order codes, the blocks in three rows).
+# Flow left -> right, supplies up, ground down. Blocks: the buck (template buck_tps62590) and the LDO (template
+# ldo_main) side by side on the top row, the MCU supply pins (template mcu_power, a full-width block: the decoupling
+# row with the order codes) on the second row, the ERC power flags (board C's own frame, style 4.5) at the bottom.
 # C is the pilot: every template is placed with the identity ref map (T_X -> X) and C's family net names.
 
 templates:
@@ -10,46 +11,46 @@ templates:
     refs: {T_L1: L1, T_C1: C1, T_TP8: TP8, T_U4: U4, T_R1: R1, T_L8: L8, T_R19: R19, T_C23: C23, T_R24: R24,
            T_TP7: TP7, T_C6: C6}
   - template: ldo_main
-    at: [700, 4000]
+    at: [9100, 900]
     refs: {T_L27: L27, T_C14: C14, T_U1: U1, T_C2: C2, T_C7: C7, T_TP9: TP9}
   - template: mcu_power
-    at: [8100, 900]
+    at: [700, 4000]
     refs: {T_U2: U2, T_C8: C8, T_C24: C24, T_C25: C25, T_C26: C26, T_C27: C27, T_C9: C9, T_C10: C10,
            T_R25: R25, T_C12: C12, T_R26: R26}
 
 frames:
-  - {at: [700, 6300], size: [5300, 1200], title: "ERC power flags"}
+  - {at: [700, 8400], size: [5300, 1200], title: "ERC power flags"}
 
 wires:
   # one 200 mil wire per power net of this sheet that no power-output pin drives, in power-tree order (+2V8 has U1 OUT:
   # no flag); the USB / camera rails get their flags where they are made (USB / Camera sheets)
-  - [[1100, 6900], [1100, 7100]]
-  - [[1800, 6900], [1800, 7100]]
-  - [[2500, 6900], [2500, 7100]]
-  - [[3200, 6900], [3200, 7100]]
-  - [[3900, 6900], [3900, 7100]]
-  - [[4600, 6900], [4600, 7100]]
-  - [[5300, 6900], [5300, 7100]]
+  - [[1100, 9000], [1100, 9200]]
+  - [[1800, 9000], [1800, 9200]]
+  - [[2500, 9000], [2500, 9200]]
+  - [[3200, 9000], [3200, 9200]]
+  - [[3900, 9000], [3900, 9200]]
+  - [[4600, 9000], [4600, 9200]]
+  - [[5300, 9000], [5300, 9200]]
 
 power:
   # supplies: symbol on top pointing up, the flag below; grounds: the flag on top, the symbol below
-  - {net: VBUS, at: [1100, 6900], dir: up}
-  - {net: VIN, at: [1800, 6900], dir: up}
-  - {net: VIN_A, at: [2500, 6900], dir: up}
-  - {net: VDD, at: [3200, 6900], dir: up}
-  - {net: VDDA, at: [3900, 6900], dir: up}
-  - {net: VSSA, at: [4600, 7100], dir: down}
-  - {net: GND, at: [5300, 7100], dir: down}
+  - {net: VBUS, at: [1100, 9000], dir: up}
+  - {net: VIN, at: [1800, 9000], dir: up}
+  - {net: VIN_A, at: [2500, 9000], dir: up}
+  - {net: VDD, at: [3200, 9000], dir: up}
+  - {net: VDDA, at: [3900, 9000], dir: up}
+  - {net: VSSA, at: [4600, 9200], dir: down}
+  - {net: GND, at: [5300, 9200], dir: down}
 
 flags:
-  - {at: [1100, 7100], dir: down}
-  - {at: [1800, 7100], dir: down}
-  - {at: [2500, 7100], dir: down}
-  - {at: [3200, 7100], dir: down}
-  - {at: [3900, 7100], dir: down}
-  - {at: [4600, 6900], dir: up}
-  - {at: [5300, 6900], dir: up}
+  - {at: [1100, 9200], dir: down}
+  - {at: [1800, 9200], dir: down}
+  - {at: [2500, 9200], dir: down}
+  - {at: [3200, 9200], dir: down}
+  - {at: [3900, 9200], dir: down}
+  - {at: [4600, 9000], dir: up}
+  - {at: [5300, 9000], dir: up}
 
 texts:
   # board C's own note in the LDO frame (the template leaves this line free)
-  - {at: [900, 5800], text: "As built: C2 2.2 uF + C7 22 uF on OUT, above the datasheet's 0.7-10 uF output range"}
+  - {at: [9300, 2700], text: "As built: C2 2.2 uF + C7 22 uF on OUT, above the datasheet's 0.7-10 uF output range"}
