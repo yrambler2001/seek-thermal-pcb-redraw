@@ -20,11 +20,12 @@ symbols:
   # own R2: rot 270 + mirror x, 200 mil above the template's R2; texts centred above it (as on the 304 boards)
   - {ref: R2, at: [2200, 2200], rot: 270, mirror: x,
      field_at: {Reference: [2200, 1700, center], Value: [2200, 1800, center]}}
-  # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right
-  - {ref: R3, unit: 2, at: [2500, 4600], rot: 90}
-  - {ref: R3, unit: 3, at: [3500, 4900], rot: 90}
-  - {ref: R3, unit: 4, at: [2500, 5200], rot: 90}
-  - {ref: R3, unit: 1, at: [3500, 5500], rot: 90}
+  # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right; Reference 150 mil above
+  # the line (clear of the pin numbers also with the pair projects' S_ prefix)
+  - {ref: R3, unit: 2, at: [2500, 4600], rot: 90, field_at: {Reference: [2500, 4450, center]}}
+  - {ref: R3, unit: 3, at: [3500, 4900], rot: 90, field_at: {Reference: [3500, 4750, center]}}
+  - {ref: R3, unit: 4, at: [2500, 5200], rot: 90, field_at: {Reference: [2500, 5050, center]}}
+  - {ref: R3, unit: 1, at: [3500, 5500], rot: 90, field_at: {Reference: [3500, 5350, center]}}
 wires:
   # own +2V8_CAM comb: R2's inputs at y 2100 ... 2400
   - [R2.4, [1800, 2100]]

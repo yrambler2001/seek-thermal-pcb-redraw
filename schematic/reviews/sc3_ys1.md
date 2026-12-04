@@ -112,3 +112,10 @@ whole boards from the real decisions (`--work ys1_<B>_fix`):
 
 Crops of the changed places: `work/schematic/ys1/fx_half_r2.png`, `fx_full_r2.png`, `fx_half_notes.png`,
 `fx_full_notes.png`. Still seen, not mine: S206_half's H2 has no symbol in the Overview (netlist: 1 pad without a pin).
+
+Fix round 2 (tq, `sc3_tq.md`): in the 206 pair projects "S_R3B" etc. ran over R3's pin numbers. R3A-R3D's Reference
+now stands 150 mil above its line (`field_at` [x, y - 150], centred; 60 mil higher than before, 125 mil under the line
+above) on both 206 Sensor sheets. Whole boards from the decisions (`--work ys1_<B>_fix2`): S206_half 35 / 35, ERC 14
+accepted / 0 left, parity 0 left, lint 0; S206_full 32 / 32, ERC 13 accepted / 0 left, parity 0 left, lint 0. Pairs
+(`sch.py --pair S206_full+A` / `S206_half+A --work ys1_pair_<B>`, 0 errors, 23 + 1 mated pairs joined): lint on the
+pair roots `work/pairs/ys1_pair_<B>/<B>_A.kicad_sch` 0 problems (`--dir` on the folder alone checks A's own file).
