@@ -768,3 +768,243 @@ Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`).
 and `A_` / `D_`; nets cross P3 <-> J3 by equal **global** names (global label or power symbol on both boards).
 A global name on both boards that is not joined through a mated P3 / J3 pin pair is prefixed per board
 (`S_VIN`, `A_VIN`); mated pins whose nets have different names are listed as "not joined".
+
+## Schematic style (agent sg, 2026-12-04)
+
+How a senior designer draws these schematics ("natural production ready", the user). Drafters follow these rules
+sheet by sheet, reviewers check against the rule numbers, `tools/schcheck.py` enforces the marked ones:
+**[lint]** = its drawing lint, **[tool]** = `tools/sch.py` refuses or warns, **[ERC]** / **[parity]** = KiCad's
+checks; everything else is checked by reviewers on the 150 dpi PNG at 100 % (only what shows at 1x).
+Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files"). The rules were tried on a sample
+(board A's overview + Power sheet, 26 parts: lint 0, its 11 nets pad for pad equal to the PCB): decisions in
+`work/schematic/sg/A_sch/`, pictures `work/schematic/sg/A_power_sample-1.png` / `-2.png`.
+
+### 1. Pages, blocks, sheets
+
+1. **Paper**: A3 landscape for every sheet of A, B, C, D; A4 landscape for every sheet of the five sensor boards
+   (the user's 4a). No sheet of one board on another size. If blocks do not fit at the spacing of section 2, a
+   block moves to another sheet (1.6); spacing is never squeezed.
+2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / A-D on A4; reviewers point at places
+   as "Power B3"). Everything stays 300 mil inside the inner border (x, y >= 700 mil) and off the title block: A3
+   x > 11800 and y > 9950, A4 x > 6950 and y > 6500 **[tool warns]**. Title block: `schematic.yaml` (title
+   "Board <B>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"); sub-sheets
+   "<title>: <sheet name>" (the tool's default).
+3. **Blocks**: one function per block, each in a dashed frame (`frames:`) with a title "<function>: <in> -> <out>
+   (<main ref>)", e.g. "Buck converter: VBUS -> VDD 2.28 V (U4)". Frames 300 mil apart, never overlapping;
+   200 mil between a frame line and anything inside. Blocks sit in reading order, left -> right then top -> bottom,
+   the source first (input connector, supply); free space goes to the right / bottom, not between blocks.
+4. **Between blocks of one sheet**: a wire only when the blocks are side by side and the wire runs straight across
+   the gap (main signal path, at most 4 wires); otherwise a power symbol (supplies) or a pair of labels (5.1).
+5. **Overview** (the root sheet, page 1): frame "Sheets" with one sheet symbol per sub-sheet in page order, left
+   -> right (A3: 2000 x 1000 mil at x = 1000 + 2500 k, y 1700; A4: 1800 x 900 at x = 1000 + 2200 k), **no sheet
+   pins** (sheets join by global labels and power symbols); frame "Board" with the notes of 7.3; frame
+   "Mechanical" with the holes, fiducials and contact lands (6.10).
+6. **Sheet names and order**: the family plan (section 9) on every board, same names, same order (the user's 4a);
+   a board without a block leaves its sheet out, the order of the rest stays. Sheet ids = the name in lower case
+   (`power`, `mcu`, `usb`, `camera`; `connector`, `sensor`, `flash`). One block never spans two sheets.
+
+### 2. Placement and orientation
+
+1. **Flow**: signals and power run left -> right (source left, load right). A regulator stands on one horizontal
+   "rail line": input rail, part, output rail. Connectors at the sheet side their signals come from (the USB
+   connector left on USB; J3 right on A / D's Camera sheet; P3 left on a sensor board).
+2. **Supplies up, ground down**: supply rails above the parts, ground below; supply symbols point up, GND / VSS
+   symbols point down, never sideways.
+3. **Grid**: symbol origins on the 100 mil grid (the stock and family pins are on 100 mil, so pin ends are too);
+   wires, labels, power symbols on 100 mil, 50 mil only where a pin forces it **[tool, lint: 50 mil]**.
+4. **Spacing** (the minimum; more is fine):
+
+   | Between | Minimum |
+   |---|---|
+   | shunt parts in a row (caps to GND, pull-ups) | 500 mil (400 when every value has <= 6 characters) |
+   | a series part and the next tap or pin | 200 mil of wire on each side |
+   | two T-joins on one wire | 200 mil (100 only inside a comb, 3.8) |
+   | parallel wires | 100 mil (a bus), 200 mil between wires of different blocks |
+   | an IC body and the next part | 300 mil |
+   | a text and another text, body, wire or symbol | 100 mil clear (the lint finds only overlaps: the sample's C1 value touched the BUCK_MODE label with 0 mil) |
+   | power symbols side by side | 300 mil (their texts) |
+
+5. **Orientation**: 2-pin parts to a rail or GND (decoupling, pull-up / -down, shunt) **vertical**; parts in a
+   signal or supply path (series R, bead, inductor) **horizontal**. Only `rot` 0 / 180 (vertical) or 90 / 270
+   (horizontal); turn a non-polarized part by 180 so the pin on the rail / input side points that way: the pad
+   numbers are the PCB's (parity checks every pad), the drawing turns the symbol, it never swaps nets. No mirror on
+   2-pin parts and ICs; a connector may take `mirror: y` so its pins face the circuit.
+6. **Polarized parts** (none of 2 pins on these boards so far): anode / + toward the higher potential (top or
+   left). Transistors: emitter / source toward its rail (B's Q1: emitter up to CAM_VBIAS, base + collector down to
+   GND).
+7. **Fields**: Reference and Value shown, the rest hidden (the tool's default; TP: Value hidden too, `hide:
+   [Value]`). Vertical 2-pin part: right of the body, Reference over Value (`fields: left` if the right is busy);
+   horizontal 2-pin part: Reference above, Value below, centred (default `split`; `fields: above` when a wire runs
+   within 150 mil below); IC / connector: above the body, left-aligned (the default picks the side with no pins).
+   Never on a body, wire or text **[lint]**, never turned (all horizontal) **[lint]**. Values are the field
+   convention's (`100nF`, `237k`, `2.2uH`, `LPC4330`): leave room for 12 characters beside every passive.
+
+### 3. Wires
+
+1. **Wires everywhere a person draws them**: inside a block every connection is a wire; labels only as in 5.1.
+2. Orthogonal, on the grid **[tool]**; at most 3 bends per wire; a wire that needs more goes around the block, or
+   the net takes a label pair.
+3. **No 4-way joins** **[lint four_way]**: move the 4th arm 200 mil along the wire (the sample's divider node: FB
+   joins the R19-R24 wire at one point, the feed-forward cap C23 200 mil lower).
+4. **Junction dots** where 3 things meet (wire ends, pins): the tool places them; a wire end or a pin on the middle
+   of a wire needs one **[lint t_no_junction]**; no dot where only 2 meet **[lint style]**.
+5. No wire over a pin (end it on the pin) **[tool]**, through a body **[lint wire_over_body]**, through a text
+   **[lint text_over_wire]**. Crossings without a dot: at most one per net in a block, never at a pin end.
+6. **Stubs**: a label, tap or power symbol sits >= 100 mil from an IC or connector pin end (200 typical): the pin
+   number is drawn beside the pin end (the sample: U4's stacked "[6,7]" ran into a GND symbol placed on the pin).
+   On a 2-pin part's pin end a power symbol may sit directly (the caps' GND in the sample).
+7. **Rails**: a supply rail is one horizontal wire; parts hang from it with T-joins (shunt parts below it,
+   feeding pins above or below), each tap its own vertical stub.
+8. **Combs**: adjacent pins of one part on the same supply (100 mil pitch, e.g. U2's VDDREG / VDDIO, VSSIO balls)
+   each take a stub to one bus wire 200-500 mil away; one power symbol at the bus end (sample frame 3).
+9. **Buses**: no KiCad bus objects; the lines of a bus run as parallel wires 100 mil apart, in pin order, and bend
+   together. Same-order pins (U2's SPIFI unit and the flash, sy1) are placed face to face so the wires run straight.
+
+### 4. Power symbols and power flags
+
+1. **Every supply and ground net is named by power symbols** (the net is the symbol's value): `GND`, `VBUS`,
+   `VIN`, `VIN_A`, `VDD`, `+2V8`, `VDDA`, `VSSA`, `USB0_VDDA3V3`, `USB0_VSSA`, `CAM_VCC<n>`,
+   `CAM_VBIAS`, `FLASH_VCC`, `+2V8_CAM` (the net convention's R5 list). KiCad's own symbol when it exists
+   (`power:GND`, `VBUS`, `VDD`, `+2V8`, `VDDA`, `VSSA`), else the tool's VCC / GND style.
+2. **Where**: a rail is named where it is made (regulator output, bead output) at the rail's end or on a 200 mil
+   stub up from it; a block takes a rail by a power symbol at its input wire end; a part far from the rail
+   (> 1000 mil, or the wire would cross others) takes its own power symbol. **Never a long wire to a distant
+   rail.** Never two power symbols on one point, never one on a wire's middle (on a wire end or stub).
+3. **GND under every part that needs it**: one GND symbol directly under each shunt part's lower pin and under
+   each IC ground pin (on a stub, 3.6). No shared ground wire between separate parts (each part reads alone, fewer
+   dots); a comb (3.8) only for adjacent pins of one part.
+4. **Connector supply pins** (GND, `VIN_A` at J3.4 / P3.22, D's `+2V8` there, the mounting tabs on GND) take
+   power symbols, not global labels (a power symbol is global too: pair projects join by it).
+5. **PWR_FLAG** **[ERC]**: one on every power net that no power-output pin drives. KiCad's power symbols are power
+   inputs, so this includes nets fed from a connector (VBUS: the sample's ERC error) and nets behind a bead,
+   inductor or resistor (VIN, VIN_A, VDD, VDDA, VSSA, USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) and GND; never one on
+   a net with a power-output pin (+2V8 of U1 OUT, the buck's SW: KiCad reports an error). All flags of a board sit
+   in one frame "ERC power flags" (main boards: Power sheet, below the LDO; sensor boards: Power, S304_full_27:
+   Connector): per net a 200 mil vertical wire, supply symbol on top pointing up with the flag below pointing
+   down, or for a ground the flag on top and the GND symbol below; 700 mil apart, in power-tree order. Reason: the
+   flags are an ERC device, not circuit; one place keeps the circuit clean and the list easy to check.
+
+### 5. Labels and net names (the label policy: the user's question 13, written for **a**)
+
+1. **[13b changes this paragraph]** **Which nets get a label.** Power symbols for supplies (4.1). **Global label**:
+   a signal that leaves the sheet (one per sheet where the net enters a block), and every used signal pin of the
+   board-to-board connector (J3 on A / D, P3 on the sensor boards: the pair projects join the two boards by these
+   names). **Local label**: inside one sheet only where a name helps: a label pair between two blocks that are not
+   side by side (2.4 / 1.4), a net a note or test refers to by name, a fan-out where wires would cross. **No label**
+   on short obvious nets drawn as one wire inside a block (a switch node, a feedback node, crystal pins, the middle
+   of a series part). With KiCad 10, local labels name the net `/<sheet>/NAME` and unlabelled nets `Net-(REF-PIN)`;
+   `tools/sch.py --names` lists them and the PCB nets are renamed to KiCad's names.
+   *Under 13 b this paragraph reads:* every net that has a PCB name carries a power symbol or a global label (no
+   local labels, no named net left unlabelled); a short obvious net gets one global label (shape passive) on a
+   200 mil stub at its node (BUCK_FB at the divider, BUCK_SW after L8), the PCB names stay as they are.
+2. **Placement**: at the end of a stub (3.6), never on a pin end **[lint label_not_on_wire]**; the text runs away
+   from the wire (`dir: left` at a left wire end); horizontal, or on a vertical wire end reading bottom to top
+   (`dir: up`); the labels of one IC side or connector row end in one column (same x).
+3. **Shape** (global labels): as seen from this sheet's circuit: `input` (comes in), `output` (goes out),
+   `bidirectional`, `passive` (analog, both ways unclear); e.g. BUCK_MODE is `input` on Power, `output` on MCU.
+4. **Text = the PCB's net name** after the phase-0 renames (`schematic/reviews/naming_nets.md`) **[parity]**.
+
+### 6. Parts
+
+1. **Decoupling**: one cap per supply pin group, drawn beside that group on its supply wire, GND symbol under each;
+   in a row the largest value farthest from the pins, the smallest nearest; order by the ball group each cap
+   serves on the PCB where it is known. Bulk caps at the regulator output, input caps at the regulator input.
+   Values readable (2.4).
+2. **Regulators** as the datasheet's typical application: input cap left of the IC, inductor and output cap right,
+   the feedback divider vertical right of the IC with the feed-forward cap beside the top resistor, EN / MODE on the
+   left; an EN tied to the input is a wire to the input rail; a formula note (7.2) under the divider.
+3. **Crystal**: horizontal between XTAL1 and XTAL2, a load cap vertical under each end, GND under each.
+4. **Pull-ups / pull-downs**: vertical above (supply on top) or below (GND under) the signal wire, tapped from it.
+   Resistor and bead arrays (`Device:R_Pack04`, `L_Pack04`: one 8-pin body): placed in the line of the 4 signals,
+   the supply side (pull-up arrays) to one power symbol by a comb.
+5. **U2 (LPC4330, 7 units)**: A Power -> Power sheet (block "MCU supply pins"); B System -> MCU (clock, reset,
+   debug); C SPIFI -> MCU (block "SPI flash", face to face with U5); D USB -> USB; E Sensor -> Camera; F Shutter ->
+   Camera; G GPIO -> MCU (straps, unused balls). Each unit once, `rot` 0, beside its circuit. A board signal that
+   lands in another unit (B: CP_RST and BUCK_MODE in unit E; C: CP_RST in unit G) leaves with a global label. Balls
+   of one net in one unit (C's FRAME on J4 / J7 / K7) are joined by short wires at the unit, one label.
+6. **Connectors**: the symbol's pin order is the part's (`Conn_02x12_Odd_Even`: odd left, even right, 1 at the
+   top); the signal name at each pin by a label on a 200 mil stub, labels in one column; supply pins by power
+   symbols (4.4); unused pins (no PCB net) a no-connect flag.
+7. **Unused pins**: a no-connect flag on every pin without a PCB net **[tool warns, lint]**; a pin the PCB ties to a
+   rail (U2's unused ADC / RTC / GPIO balls, straps) gets the rail's power symbol on a stub and one note per group
+   ("Unused, tied to GND as built"). ERC items that are the board's design (U2 GPIO balls on a rail) go to
+   `erc_accepted.yaml` with a note; the drawing is not bent to silence them.
+8. **DNP**: drawn in place like a fitted part; KiCad's DNP cross comes from the part's `dnp` (no extra text). An
+   unknown value says so in the Value (`?MHz`, `DNP`: the field convention).
+9. **Test points** (`Connector:TestPoint`): on a 200 mil stub from the net they test, near the source (TP7 at the
+   buck output), the circle away from the circuit; Reference shown, Value hidden.
+10. **Mechanical**: holes and fiducials in the overview's "Mechanical" frame (a hole with a GND pad: GND symbol
+    under it); B's single GND contact lands J3-J5, J7-J9 there too, each with GND. TH1 / TH2 (shutter terminals)
+    are circuit: on the shutter block with the note "Off board: shutter coil between TH1 (FLAG-) and TH2 (FLAG+)".
+    MW1 (mask windows) has no symbol (`symbol: none`).
+
+### 7. Texts and notes
+
+1. **Sizes**: 50 mil for everything (fields, pin texts, labels, notes); frame titles 60 mil bold (the tool's). No
+   other sizes, no italic.
+2. **Notes**: one line each (<= 100 characters), left-justified, inside the frame of the block they explain, along
+   its bottom (lines 200 mil apart, the last 200 mil above the frame line). Kinds, by their start:
+   - a derived value as a formula with the numbers: "VDD = 0.6 V x (1 + R19 / R24) = 0.6 x (1 + 665k / 237k) =
+     2.28 V";
+   - a function the drawing cannot show, from the datasheet only: "R1 holds MODE low (power save) until U2 drives
+     BUCK_MODE high (forced PWM)";
+   - "As built: ..." a fact of the original that looks odd and is kept (VBAT open; USB0_VDDA3V3 from +2V8, below
+     the datasheet's 3.0 V; CLK2 on GND);
+   - "Inferred: ..." a join not seen in the photos (S2 3a: "Inferred: lands 18 / 20 to GND, not visible");
+   - "Off board: ..." what is outside the PCB (the shutter coil).
+   No history, no sources (they stay in the decision file's `note:`).
+3. **Overview notes** (frame "Board"): what the board is and which board it mates through J3 / P3; the power tree,
+   one line per rail ("VIN -> L27 -> VIN_A -> U1 LDO -> +2V8: flash U5, USB PHY"); the net legend (power symbols
+   = supplies, global labels = between sheets / at J3, wires inside); U2's unit map.
+
+### 8. Templates (`schematic_common/templates/`)
+
+A template is one block, frame included, drawn once by the pilot board (C; the 18-land die from B) in local
+coordinates and placed on every board that has the block (`templates:` with `refs`, `nets`, `omit`); a board's
+deltas are `omit` + its own items beside the placement. The plan implies:
+
+| Template | Block (sheet) | Boards | Deltas to expect |
+|---|---|---|---|
+| `buck_tps62590` | L1 / FB1, C1, U4, L8, C6, R1, R19, R24, C23, TP on VDD / VIN (Power) | A, B, C, D | D: FB1; TP7 A-C, TP8 B / C (omit) |
+| `ldo_main` | L27 / FB3, C14, U1 (EN = IN), output cap(s), TP on +2V8 (Power) | A, B, C, D | out cap C2 / C7 (B); C adds C7 22uF; TP9 B / C |
+| `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | A, B, C, D | B / C: C18 (C's DNP) |
+| `mcu_system` | U2 unit B, X1 + C20 / C21, C19, R3 pull-ups, J1 pad field (MCU) | A, B, C, D | R3's supply side on pins 1-4 (A, D) or 5-8 (B, C): two R3 places |
+| `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects (MCU) | A, B, C, D | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones |
+| `spi_flash` | U2 unit C, U5, C22 (MCU) | A, C, D (B: same layout with `S25FL032P`) | a template fixes the symbol: B copies the layout |
+| `usb_fpc` | U2 unit D, J2, L3, L4, L6 / L7 / C13, R22 (USB) | A, B, C | B adds J6 beside J2 |
+| `auth_mfi337` | U6, R10 / R11, CP_RST (USB) | B, C | - |
+| `shutter` | U2 unit F, R8 / R9, the cap across FLAG+ / FLAG-, TH1 / TH2 (Camera) | A, B, C, D | A / D: TH1 / TH2 omitted, FLAG+ / FLAG- global labels as at J3 |
+| `b2b_main` | U2 unit E, L2 / L5 arrays, R2 / R4, J3 with its labels (Camera) | A, D | J3.4 VIN_A (A) / +2V8 (D); J3.14 FPA_EN only on A |
+| `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | B, S206_full, S206_half | B: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
+| `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | C, S304_full, S304_half, S304_full_27 | 304: L1-L3 (27: U1, U2, L3) + R1; S304_half one cap per rail; 27 no TP |
+| `sensor_ldo` | U2 LP5907, C3 in, out cap, R5 EN pull-down on FPA_EN (Power) | S206_full, S206_half, S304_full, S304_half | out cap C9 / C8 |
+| `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | 206: odd row open; S304_full: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22 |
+| `sensor_flash` | U3 flash, U4 OR gate, R6 / R7, FLASH_VCC caps (Flash) | S206_half, S304_half | R6's net differs |
+| `mclk_osc` | X1 oscillator, C11, R1 (DNP) (Sensor) | S206_half, S304_half | - |
+
+D's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and D's U6 (MFI343, R6 / R7, C5) are D's own blocks.
+
+### 9. The family sheet plan
+
+**A, B, C, D** (A3, five pages):
+
+| Page | Sheet | Blocks | A | B | C | D |
+|---|---|---|---|---|---|---|
+| 1 | Overview | Sheets; Board (notes); Mechanical | H1 | H1-H13, FID1-6, J3-J5, J7-J9 | H1-H5, FID1-6 | notes only |
+| 2 | Power | Buck; LDO; MCU supply pins (U2 A); ERC power flags | L1, C1, U4, L8, C6, R1, R19, R24, C23, TP7; L27, C14, U1, C2; C8-C10, C24-C27, R25, R26, C12 | + TP8; C7 for C2; TP9; C18 | + TP8; C2 + C7; TP9; C18 (DNP) | FB1, FB3; no TPs |
+| 3 | MCU | Clock; Reset and debug (U2 B, C19, R3, J1); Straps and unused (U2 G); SPI flash (U2 C, U5, C22) | X1, C20, C21, C19, R3, J1, U5, C22 | as A (U5 = S25FL032P) | as A; CP_RST label at G4 | as A |
+| 4 | USB | Connector + ESD; USB PHY (U2 D, L6, L7, C13, R22); Authentication | J2, L3, L4 (no auth) | + J6; U6, R10, R11 | U6, R10, R11 | P1, U7, U3, R5, FB2, FB4, FB5, C4, C13; U6 MFI343, R6, R7, C5 |
+| 5 | Camera | Camera bus (U2 E + J3 or the die); Shutter (U2 F) | J3, L2, L5, R2, R4; R8, R9, C3 | die U3, R2, C3-C5, C15-C17, TP1-TP4, Q1, R28, C28; R8, R9, C11, TH1, TH2 | L2, L5, R4, R5, die U3, R2, C3-C5, C15-C17, TP1-TP5; R8, R9, C11, TH1, TH2 | as A |
+
+**Sensor boards** (A4; four or five pages, S304_full_27 three):
+
+| Page | Sheet | S206_full | S206_half | S304_full | S304_half | S304_full_27 |
+|---|---|---|---|---|---|---|
+| 1 | Overview | H1-H3 | H1, H2 | H1-H3 | H1, H2 | H3-H5 |
+| 2 | Connector | P3, TH1, TH2, J1 (DNP FPC) | P3, TH1, TH2 | P3, TH1, TH2, TP1-TP18 | P3, TH1, TH2 | P3, TH1, TH2, ERC flags |
+| 3 | Power | U2, C3, C9, R5, ERC flags | U2, C3, C8, R5, flags | U2, C3, C9, R5, flags | U2, C3, C8, R5, flags | - (no LDO) |
+| 4 (3) | Sensor | U3, R2, R3, C1, C2, C4-C7 | U5, R2, R3, C1, C2, C4-C7, X1, C11, R1 (DNP), TP1 | U3, R2, L1-L3, R1, C1, C2, C4-C7 | U5, R2, L1-L3, R1 (DNP), C1, C2, C4, C5, X1, C11, TP1 | U3, R2, U1, U2, L3, R1, C1, C2, C4-C7 |
+| 5 | Flash | - | U3, U4, R6, R7, C9, C10, C13 | - | U3, U4, R6, R7, C10, C13 | - |
+
+**Pair projects** (`sch.py --pair`): the pair root is an overview with the two boards' sheet symbols and the mating
+note (P3 even n <-> J3 26 - n, odd n <-> J3 24 - n); each board's own sheets follow unchanged.
