@@ -1,0 +1,5 @@
+# S304_half, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400],
+# identity: every pin used, P3.7 on GND as the table).
+templates:
+  - {template: p3_plug, at: [2300, 2400], refs: {T_P3: P3, T_TH1: TH1, T_TH2: TH2}}

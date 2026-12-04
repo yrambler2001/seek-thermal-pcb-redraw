@@ -1,0 +1,24 @@
+# S304_full_27, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]);
+# the ERC power flags of GND and +2V8 (board-own frame below P3: this board has no Power sheet).
+# Delta on P3: P3.22 = D's +2V8 (nets VIN_A -> +2V8; no LDO on this board); the even pins P3.4 / 6 / 10 / 12 / 14
+# (MOSI, SCLK, SCT_NSS, FPA_EN, MISO) are one-pad nets: they keep their stubs / global labels (the pair project joins
+# them with D's J3 by name) and one note says so; the mating note names D's J3 (omit note_mate, own note in its place).
+templates:
+  - {template: p3_plug, at: [2300, 2400], refs: {T_P3: P3, T_TH1: TH1, T_TH2: TH2}, nets: {VIN_A: "+2V8"},
+     omit: [note_mate]}
+frames:
+  - {at: [800, 4500], size: [1500, 1200], title: "ERC power flags"}
+wires:
+  - [[1200, 5100], [1200, 5300]]
+  - [[1900, 5100], [1900, 5300]]
+power:
+  # supplies: symbol on top pointing up, the flag below; grounds: the flag on top, the symbol below
+  - {net: "+2V8", at: [1200, 5100], dir: up}
+  - {net: GND, at: [1900, 5300], dir: down}
+flags:
+  - {at: [1200, 5300], dir: down}
+  - {at: [1900, 5100], dir: up}
+texts:
+  - {at: [1000, 3800], text: "Not used on this board: P3.4 / 6 / 10 / 12 / 14 (MOSI, SCLK, SCT_NSS, FPA_EN, MISO), open"}
+  - {at: [1000, 4000], text: "Mates with D's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"}

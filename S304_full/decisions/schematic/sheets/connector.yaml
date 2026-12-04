@@ -1,0 +1,83 @@
+# S304_full, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]);
+# the test points TP1-TP18 (board-own frame below the TH frame).
+# Delta on P3: the table's SPI positions P3.4 / 6 / 10 / 14 are on GND on this board (as read, S2 7a): omit their
+# stubs / labels (p4, p6, p10, p14) and the P3.2 hook (gnd2); P3.2 / 4 / 6 / 10 / 14 join one GND comb (stubs to a bus
+# at x 4000, past the right label column; GND at its lower end), with an "As built:" note.
+# Test points: each on a 200 mil stub at its net's global label (VIN_A / GND: their power symbols), circle right;
+# grouped as P3 reads: left column the camera bus (P3 odd row order), right column supply / control / shutter.
+templates:
+  - {template: p3_plug, at: [2300, 2400], refs: {T_P3: P3, T_TH1: TH1, T_TH2: TH2}, omit: [p4, p6, p10, p14, gnd2]}
+frames:
+  - {at: [5300, 2500], size: [3300, 3000], title: "Test points: P3 lines (TP1-TP18)"}
+symbols:
+  # left column: camera bus
+  - {ref: TP4, at: [6300, 3000], rot: 270, hide: [Value], field_at: {Reference: [6500, 3000, left]}}
+  - {ref: TP7, at: [6300, 3200], rot: 270, hide: [Value], field_at: {Reference: [6500, 3200, left]}}
+  - {ref: TP5, at: [6300, 3400], rot: 270, hide: [Value], field_at: {Reference: [6500, 3400, left]}}
+  - {ref: TP9, at: [6300, 3600], rot: 270, hide: [Value], field_at: {Reference: [6500, 3600, left]}}
+  - {ref: TP10, at: [6300, 3800], rot: 270, hide: [Value], field_at: {Reference: [6500, 3800, left]}}
+  - {ref: TP11, at: [6300, 4000], rot: 270, hide: [Value], field_at: {Reference: [6500, 4000, left]}}
+  - {ref: TP12, at: [6300, 4200], rot: 270, hide: [Value], field_at: {Reference: [6500, 4200, left]}}
+  - {ref: TP13, at: [6300, 4400], rot: 270, hide: [Value], field_at: {Reference: [6500, 4400, left]}}
+  - {ref: TP16, at: [6300, 4600], rot: 270, hide: [Value], field_at: {Reference: [6500, 4600, left]}}
+  - {ref: TP15, at: [6300, 4800], rot: 270, hide: [Value], field_at: {Reference: [6500, 4800, left]}}
+  - {ref: TP14, at: [6300, 5000], rot: 270, hide: [Value], field_at: {Reference: [6500, 5000, left]}}
+  # right column: supply, control, shutter
+  - {ref: TP6, at: [7900, 3000], rot: 270, hide: [Value], field_at: {Reference: [8100, 3000, left]}}
+  - {ref: TP3, at: [7900, 3200], rot: 270, hide: [Value], field_at: {Reference: [8100, 3200, left]}}
+  - {ref: TP1, at: [7900, 3400], rot: 270, hide: [Value], field_at: {Reference: [8100, 3400, left]}}
+  - {ref: TP8, at: [7900, 3600], rot: 270, hide: [Value], field_at: {Reference: [8100, 3600, left]}}
+  - {ref: TP17, at: [7900, 3800], rot: 270, hide: [Value], field_at: {Reference: [8100, 3800, left]}}
+  - {ref: TP2, at: [7900, 4000], rot: 270, hide: [Value], field_at: {Reference: [8100, 4000, left]}}
+  - {ref: TP18, at: [7900, 4200], rot: 270, hide: [Value], field_at: {Reference: [8100, 4200, left]}}
+wires:
+  # P3's GND comb
+  - [P3.2, [4000, 1900], [4000, 2600]]
+  - [P3.4, [4000, 2000]]
+  - [P3.6, [4000, 2100]]
+  - [P3.10, [4000, 2300]]
+  - [P3.14, [4000, 2500]]
+  # test point stubs
+  - [[6100, 3000], TP4.1]
+  - [[6100, 3200], TP7.1]
+  - [[6100, 3400], TP5.1]
+  - [[6100, 3600], TP9.1]
+  - [[6100, 3800], TP10.1]
+  - [[6100, 4000], TP11.1]
+  - [[6100, 4200], TP12.1]
+  - [[6100, 4400], TP13.1]
+  - [[6100, 4600], TP16.1]
+  - [[6100, 4800], TP15.1]
+  - [[6100, 5000], TP14.1]
+  - [[7700, 3000], TP6.1]
+  - [[7700, 3200], TP3.1]
+  - [[7700, 3400], TP1.1]
+  - [[7700, 3600], TP8.1]
+  - [[7700, 3800], TP17.1]
+  - [[7700, 4000], TP2.1]
+  - [[7700, 4200], TP18.1]
+labels:
+  - {net: PCLK, at: [6100, 3000], dir: left, kind: global, shape: output}
+  - {net: RW, at: [6100, 3200], dir: left, kind: global, shape: output}
+  - {net: FRAME, at: [6100, 3400], dir: left, kind: global, shape: output}
+  - {net: DATA0, at: [6100, 3600], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA1, at: [6100, 3800], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA2, at: [6100, 4000], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA3, at: [6100, 4200], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA4, at: [6100, 4400], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA5, at: [6100, 4600], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA6, at: [6100, 4800], dir: left, kind: global, shape: bidirectional}
+  - {net: DATA7, at: [6100, 5000], dir: left, kind: global, shape: bidirectional}
+  - {net: MCLK, at: [7700, 3200], dir: left, kind: global, shape: input}
+  - {net: FPA_EN, at: [7700, 3400], dir: left, kind: global, shape: input}
+  - {net: ARESET_N, at: [7700, 3600], dir: left, kind: global, shape: input}
+  - {net: FLAG-, at: [7700, 3800], dir: left, kind: global, shape: input}
+  - {net: FLAG+, at: [7700, 4000], dir: left, kind: global, shape: input}
+power:
+  - {net: GND, at: [4000, 2600], dir: down}
+  - {net: VIN_A, at: [7700, 3000], dir: up}
+  - {net: GND, at: [7700, 4200], dir: down}
+texts:
+  - {at: [1000, 3800], text: "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on A's J3) tied to GND"}
+  - {at: [5500, 5300], text: "As built: TP18 is a round opening in the GND pour"}

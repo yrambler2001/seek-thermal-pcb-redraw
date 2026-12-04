@@ -1,0 +1,113 @@
+# Template p3_plug (drafter ya, 2026-12-04, phase 3): the sensor board's board-to-board plug P3 (Hirose DF40 plug,
+# 24 contacts + the 4 retention tabs as MP) with a global label / power symbol on every pin, and the shutter coil
+# terminals TH2 / TH1, two frames side by side (the Connector sheet of all five sensor boards).
+# Local coordinates (mil): origin = P3 (Conn_02x12_Odd_Even_MountingPin, unturned, pin 1 at the top): odd pins end at
+# x -200, even pins at x 300, row k (pins 2k-1 / 2k) at y -600 + 100 k (y -500 ... 600); MP at [50, 800] (down).
+# P3 numbers the bus the other way round from the main board's J3 (P3 even n <-> J3 26 - n, odd n <-> J3 24 - n), so
+# the rows read as A's / D's J3 turned over: odd side PCLK, RW, FRAME, (7), DATA0-7; even side GND, MOSI, SCLK, MCLK,
+# SCT_NSS, FPA_EN, MISO, ARESET_N, FLAG-, FLAG+, VIN_A, GND.
+# Signal pins: a 200 mil stub to a global label, one column per side (x -400 left, x 500 right); each pin's stub and
+# label share the id p<n> (a board omits them together). Shapes as seen from the sensor board: MOSI / SCLK / MCLK /
+# SCT_NSS / FPA_EN / ARESET_N / FLAG+ / FLAG- input, MISO / PCLK / RW / FRAME output, DATA0-7 bidirectional.
+# Supply pins by power symbols (style 4.4; the pair projects join them by name): P3.2 GND on a hook up over the
+# connector (id gnd2, as A's J3.2), P3.24 GND on its stub, MP GND on a stub down (the pin forces x 50), P3.22 VIN_A
+# on a stub past the right label column (pointing up clear of the FLAG labels), P3.7 GND on a stub past the left label
+# column (id gnd7, as A's J3.17). P3's texts centred above it (Reference / Value / order code). The P3 frame
+# [-1500, -1400] 4200 x 3200 (its width = the mating note, 3750 mil) holds the mating note on its last line (id
+# note_mate, local [-1300, 1600]); a board's own note goes one line above it ([-1300, 1400]).
+# Right of the VIN_A column (x 1200) the frame keeps ~1300 mil free: the intersheet references past the right labels
+# ([4,5] after ARESET_N on S206_half ends near x 1270) and S304_full's GND comb (x 1700).
+# TH block (second frame [3000, -1400] 3300 x 1200, right of the P3 frame): FLAG+ / FLAG- enter by global labels (the
+# pair of P3's labels on the same sheet, style 1.4 / 5.1) and end on the coil terminals TH2 / TH1 (Conn_01x01, pin
+# left, texts right); the coil itself is off the board (note_coil).
+# No ERC flag here: GND / VIN_A are flagged on the Power sheet (yp); S304_full_27 adds its own flags frame.
+# Design for the boards (style 8; checked against each nets.yaml, 2026-12-04):
+#   S304_half (identity: refs {T_P3: P3, T_TH1: TH1, T_TH2: TH2}): every pin as drawn; P3.7 GND.
+#   S206_half / S206_full: the odd row is open on the PCB (one-pad nets PCLK, RW, FRAME, P3_7, DATA0-7: the 304
+#     camera bus): keep their stubs / labels (the pair projects join them with A's J3 by name); omit [gnd7] and add a
+#     200 mil stub P3.7 -> [-400, -200] with a global label P3_7 (passive); a note "Not used on this board: ..." at
+#     [-1300, 1400]. S206_full adds J1 (DNP FPC, its own frame below the TH frame, the same labels).
+#   S304_full: P3.4 / 6 / 10 / 14 on GND (the SPI positions grounded): omit [p4, p6, p10, p14, gnd2] and draw a GND
+#     comb (stubs from P3.2 / 4 / 6 / 10 / 14 to a bus at x 1700, from y -500 down to 200, GND at its lower end);
+#     note "As built: ..." at [-1300, 1400]; TP1-TP18 in their own frame (each on a stub at its net's label).
+#   S304_full_27: nets {VIN_A: "+2V8"} (P3.22 = D's +2V8, no LDO); keep p4 / p6 / p10 / p12 / p14 (one-pad nets MOSI,
+#     SCLK, SCT_NSS, FPA_EN, MISO: a note "Not used on this board: ..." at [-1300, 1400]); omit [note_mate] and put
+#     its own note naming D's J3 at [-1300, 1600]; its ERC flags frame (+2V8, GND) below the P3 frame.
+# Placement on the A4 Connector sheet: at [2300, 2400] (P3 frame [800, 1000] - [5000, 4200], TH frame [5300, 1000] -
+# [8600, 2200]); board blocks go right (x >= 5300, y >= 2500) or below (y >= 4500).
+description: "Board-to-board plug P3 (DF40 plug, 24 contacts + MP shell) with a global label per signal pin and power symbols on GND / VIN_A, the mating note; shutter coil terminals TH2 (FLAG+) / TH1 (FLAG-) with the off-board note. Boards: S304_half (identity), S206_half, S206_full, S304_full, S304_full_27 (phase 3)"
+uses:
+  T_P3: "Connector_Generic_MountingPin:Conn_02x12_Odd_Even_MountingPin"
+  T_TH1: "Connector_Generic:Conn_01x01"
+  T_TH2: "Connector_Generic:Conn_01x01"
+frames:
+  - {at: [-1500, -1400], size: [4200, 3200], title: "Board-to-board plug: main board J3 -> sensor board (P3)"}
+  - {at: [3000, -1400], size: [3300, 1200], title: "Shutter coil terminals: FLAG+ / FLAG- -> TH2 / TH1"}
+symbols:
+  - {ref: T_P3, at: [0, 0], field_at: {Reference: [50, -1100, center], Value: [50, -1000, center]}}
+  - {ref: T_TH2, at: [4200, -1000], fields: right}
+  - {ref: T_TH1, at: [4200, -700], fields: right}
+wires:
+  # odd side (left), pin 1 at the top
+  - {pts: [T_P3.1, [-400, -500]], id: p1}
+  - {pts: [T_P3.3, [-400, -400]], id: p3}
+  - {pts: [T_P3.5, [-400, -300]], id: p5}
+  - {pts: [T_P3.7, [-1200, -200]], id: gnd7}
+  - {pts: [T_P3.9, [-400, -100]], id: p9}
+  - {pts: [T_P3.11, [-400, 0]], id: p11}
+  - {pts: [T_P3.13, [-400, 100]], id: p13}
+  - {pts: [T_P3.15, [-400, 200]], id: p15}
+  - {pts: [T_P3.17, [-400, 300]], id: p17}
+  - {pts: [T_P3.19, [-400, 400]], id: p19}
+  - {pts: [T_P3.21, [-400, 500]], id: p21}
+  - {pts: [T_P3.23, [-400, 600]], id: p23}
+  # even side (right)
+  - {pts: [T_P3.2, [400, -500], [400, -700], [700, -700]], id: gnd2}
+  - {pts: [T_P3.4, [500, -400]], id: p4}
+  - {pts: [T_P3.6, [500, -300]], id: p6}
+  - {pts: [T_P3.8, [500, -200]], id: p8}
+  - {pts: [T_P3.10, [500, -100]], id: p10}
+  - {pts: [T_P3.12, [500, 0]], id: p12}
+  - {pts: [T_P3.14, [500, 100]], id: p14}
+  - {pts: [T_P3.16, [500, 200]], id: p16}
+  - {pts: [T_P3.18, [500, 300]], id: p18}
+  - {pts: [T_P3.20, [500, 400]], id: p20}
+  - [T_P3.22, [1200, 500]]
+  - [T_P3.24, [500, 600]]
+  - [T_P3.MP, [50, 1000]]
+  # the coil terminals
+  - [[3800, -1000], T_TH2.1]
+  - [[3800, -700], T_TH1.1]
+labels:
+  - {net: PCLK, at: [-400, -500], dir: left, kind: global, shape: output, id: p1}
+  - {net: RW, at: [-400, -400], dir: left, kind: global, shape: output, id: p3}
+  - {net: FRAME, at: [-400, -300], dir: left, kind: global, shape: output, id: p5}
+  - {net: DATA0, at: [-400, -100], dir: left, kind: global, shape: bidirectional, id: p9}
+  - {net: DATA1, at: [-400, 0], dir: left, kind: global, shape: bidirectional, id: p11}
+  - {net: DATA2, at: [-400, 100], dir: left, kind: global, shape: bidirectional, id: p13}
+  - {net: DATA3, at: [-400, 200], dir: left, kind: global, shape: bidirectional, id: p15}
+  - {net: DATA4, at: [-400, 300], dir: left, kind: global, shape: bidirectional, id: p17}
+  - {net: DATA5, at: [-400, 400], dir: left, kind: global, shape: bidirectional, id: p19}
+  - {net: DATA6, at: [-400, 500], dir: left, kind: global, shape: bidirectional, id: p21}
+  - {net: DATA7, at: [-400, 600], dir: left, kind: global, shape: bidirectional, id: p23}
+  - {net: MOSI, at: [500, -400], dir: right, kind: global, shape: input, id: p4}
+  - {net: SCLK, at: [500, -300], dir: right, kind: global, shape: input, id: p6}
+  - {net: MCLK, at: [500, -200], dir: right, kind: global, shape: input, id: p8}
+  - {net: SCT_NSS, at: [500, -100], dir: right, kind: global, shape: input, id: p10}
+  - {net: FPA_EN, at: [500, 0], dir: right, kind: global, shape: input, id: p12}
+  - {net: MISO, at: [500, 100], dir: right, kind: global, shape: output, id: p14}
+  - {net: ARESET_N, at: [500, 200], dir: right, kind: global, shape: input, id: p16}
+  - {net: FLAG-, at: [500, 300], dir: right, kind: global, shape: input, id: p18}
+  - {net: FLAG+, at: [500, 400], dir: right, kind: global, shape: input, id: p20}
+  # TH block: the FLAG lines arrive from P3's labels (same sheet)
+  - {net: FLAG+, at: [3800, -1000], dir: left, kind: global, shape: input}
+  - {net: FLAG-, at: [3800, -700], dir: left, kind: global, shape: input}
+power:
+  - {net: GND, at: [-1200, -200], dir: down, id: gnd7}
+  - {net: GND, at: [700, -700], dir: down, id: gnd2}
+  - {net: VIN_A, at: [1200, 500], dir: up}
+  - {net: GND, at: [500, 600], dir: down}
+  - {net: GND, at: [50, 1000], dir: down}
+texts:
+  - {at: [-1300, 1600], text: "Mates with A's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n", id: note_mate}
+  - {at: [3200, -400], text: "Off board: shutter coil between TH1 and TH2, driven by the main board", id: note_coil}
