@@ -3,6 +3,7 @@
 # value = the electrical value / generic part name; mpn = full order code where known; manufacturer;
 # datasheet = the maker's URL (datasheets/INDEX.md); description = plain text with ratings / package.
 # DNP flags are not touched. No ref changes are proposed (naming_parts.md section 4).
+# The user's answers 2026-12-04 applied: 9b (A's common parts on B / C / D: none on this board), 10a (full order codes only; an order-code search runs later), 11a (value style), 12b (distributor datasheet links).
 - {ref: P3, value: "DF40C-24DP-0.4V", manufacturer: "Hirose", datasheet: "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN", description: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"}
 - {ref: U3, value: "MX25L3233F", mpn: null, manufacturer: "Macronix", datasheet: "https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F,%203V,%2032Mb,%20v1.7.pdf", description: "SPI NOR flash 32 Mbit 3 V, USON-8 4 x 3 mm; top blank: S304_half's part (the user, G5 answer 6); full order code not known"}
 - {ref: U4, value: "74AHC1G32", mpn: "74AHC1G32GW", manufacturer: "Nexperia", description: "Single 2-input OR gate, SC-70-5 (SOT353), marking AG"}

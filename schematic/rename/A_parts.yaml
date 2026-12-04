@@ -3,6 +3,7 @@
 # value = the electrical value / generic part name; mpn = full order code where known; manufacturer;
 # datasheet = the maker's URL (datasheets/INDEX.md); description = plain text with ratings / package.
 # DNP flags are not touched. No ref changes are proposed (naming_parts.md section 4).
+# The user's answers 2026-12-04 applied: 9b (A's common parts on B / C / D: none on this board), 10a (full order codes only; an order-code search runs later), 11a (value style), 12b (distributor datasheet links).
 - {ref: H1, description: "Mounting hole, plated"}
 - {ref: C8, value: "100nF", description: "Capacitor 100 nF 16 V X7R 10% 0402"}
 - {ref: C6, description: "Capacitor 4.7 uF 6.3 V X5R 20% 0402"}
@@ -17,9 +18,9 @@
 - {ref: C10, description: "Capacitor 1 nF 25 V C0G 5% 0402"}
 - {ref: J1, description: "2 x 5 pad field 1.27 mm, no part: debug (TCK, TMS, TDI, TDO, RESET) and USB (VBUS, D+, D-, GND)"}
 - {ref: U2, value: "LPC4330", mpn: "LPC4330FET100,551", manufacturer: "NXP", datasheet: "https://www.nxp.com/docs/en/data-sheet/LPC4350_30_20_10.pdf", description: "MCU Arm Cortex-M4 + M0, 204 MHz, 264 kB SRAM, no flash, TFBGA-100 9 x 9 mm 0.8 mm"}
-- {ref: L7, value: "600R@100MHz", mpn: "CIM05U601NC", manufacturer: "Samsung Electro-Mechanics", description: "Ferrite bead 600R @ 100 MHz 300 mA, 0402"}
+- {ref: L7, value: "600R@100MHz", mpn: "CIM05U601NC", manufacturer: "Samsung Electro-Mechanics", datasheet: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2350/CIB_CIM05_ds.pdf", description: "Ferrite bead 600R @ 100 MHz 300 mA, 0402"}
 - {ref: C13, value: "100nF", description: "Capacitor 100 nF 16 V X7R 10% 0402"}
-- {ref: L6, value: "600R@100MHz", mpn: "CIM05U601NC", manufacturer: "Samsung Electro-Mechanics", description: "Ferrite bead 600R @ 100 MHz 300 mA, 0402"}
+- {ref: L6, value: "600R@100MHz", mpn: "CIM05U601NC", manufacturer: "Samsung Electro-Mechanics", datasheet: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2350/CIB_CIM05_ds.pdf", description: "Ferrite bead 600R @ 100 MHz 300 mA, 0402"}
 - {ref: L3, mpn: "ECMF02-4CMX8", manufacturer: "STMicroelectronics", datasheet: "https://www.st.com/resource/en/datasheet/ecmf02-4cmx8.pdf", description: "USB 2.0 common-mode filter with ESD protection, micro QFN-8 2.5 x 1.2 mm"}
 - {ref: L2, value: "120R@100MHz", mpn: "BK20104M121-T", manufacturer: "Taiyo Yuden", datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/specSheet?pn=BK20104M121-T", description: "Ferrite bead array 4 x 120R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}
 - {ref: R2, description: "Resistor 100R 5% 1/10 W 0402"}
@@ -40,7 +41,7 @@
 - {ref: C12, value: "100nF", description: "Capacitor 100 nF 16 V X7R 10% 0402"}
 - {ref: C19, value: "100nF", description: "Capacitor 100 nF 16 V X7R 10% 0402"}
 - {ref: R22, description: "Resistor 12k 1% 1/10 W 0402"}
-- {ref: R3, value: "10k", manufacturer: "Panasonic", description: "Resistor array 4 x 10k 5% isolated, 1.4 x 0.6 mm (0.4 mm pitch)"}
+- {ref: R3, value: "10k", manufacturer: "Panasonic", datasheet: "https://datasheet.lcsc.com/datasheet/pdf/45e874bd934a49da039ce7e7afe0034c.pdf?productCode=C178752", description: "Resistor array 4 x 10k 5% isolated, 1.4 x 0.6 mm (0.4 mm pitch)"}
 - {ref: R4, description: "Resistor 100R 5% 1/10 W 0402"}
 - {ref: R19, description: "Resistor 665k 1% 0.066 W 0402"}
 - {ref: C23, value: "22pF", description: "Capacitor 22 pF 50 V C0G 5% 0402"}

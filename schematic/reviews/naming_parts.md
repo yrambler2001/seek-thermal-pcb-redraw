@@ -44,12 +44,14 @@ Value style in detail:
 
 Every part gets a description (none has one today), so every part has a line.
 
+Counts after the user's answers (section 9: Q1b adds 8 MPNs on B / C / D, 12b adds the distributor links):
+
 | Board | Parts | Value changed | mpn added | mpn fixed | mpn removed (Q2) | manufacturer | datasheet |
 |---|---|---|---|---|---|---|---|
-| A | 49 | 32 | 14 | - | - | 19 | 12 |
-| B | 92 | 48 | - | - | 2 (U5, Q1) | 14 | 9 |
-| C | 80 | 48 | - | - | - | 16 | 11 |
-| D | 54 | 42 | - | 1 (FB3) | - | 18 | 10 |
+| A | 49 | 32 | 14 | - | - | 19 | 15 |
+| B | 92 | 48 | 3 (C7, C14, R3) | - | 2 (U5, Q1) | 17 | 14 |
+| C | 80 | 48 | 3 (C2, C14, R3) | - | - | 19 | 15 |
+| D | 54 | 42 | 2 (C2, C14) | 1 (FB3) | - | 20 | 10 |
 | S206_full | 20 | 14 | - | - | - | 2 | 2 |
 | S206_half | 29 | 21 | 1 (U4) | - | 1 (U3) | 4 | 3 |
 | S304_full | 40 | 14 | - | - | - | 2 | 2 |
@@ -142,11 +144,10 @@ A-C use TDK MLZ2012M2R2HT000; D's R3 is an 0804 array (0.5 mm pitch), A-C's R3 t
 | SPI flash, order code open | B U5 (S25FL032P, marking FL032PIF, USON 5 x 6), S304_half U3 (MX25L3233F marking), S206_half U3 (blank top, S304_half's part) | type and maker; packing digit / G-Q letter open |
 | PNP transistor | B Q1 | the user's note "MMBT3906"; SOT-523 land (an MMBT3906T); maker unknown |
 | DNP, value unknown | C C18 (list: N/A), S206_half R1, S304_half R1; S206_full J1 (12-contact FPC, connector unknown) | lands only |
-| Capacitors / resistors / arrays | 88 with ratings from the user's lists (A, C, D), 114 with a value only (B, the sensor boards, and C's / D's 2u2, 1u, 22u, 100k, 2k2, arrays); only A's C2, C14, R3 have an mpn | see Q1 |
+| Capacitors / resistors / arrays | 88 with ratings from the user's lists (A, C, D), 114 with a value only (B, the sensor boards, and C's / D's 2u2, 1u, 22u, 100k, 2k2, arrays); only A's C2, C14, R3 have an mpn | see Q1 (after answer 9b: 194 without mpn, 106 of them value only) |
 
 Datasheet left empty: Apple MFI337S3959 / MFI343S00176 (the user's screenshots / list, no URL), Hirose CX60-24S-UNIT
-(the user's own download), TDK MPZ1608Y101BTA00, Samsung CIM05U601NC, Panasonic EXB-18V103JX (distributor copies only,
-Q4), and parts with no saved datasheet (TDK MPZ1608S121ATAH0, MMZ1005*, Murata LQM21PN2R2NGCD, the GRM capacitors,
+(the user's own download), and parts with no saved datasheet (TDK MPZ1608S121ATAH0, MMZ1005*, Murata LQM21PN2R2NGCD, the GRM capacitors,
 74AHC1G32GW, MMBT3906).
 
 ## 7. Questions for the user
@@ -193,3 +194,40 @@ Digi-Key, EXB-18V from LCSC).
   your connector table with): kept as given. Nexperia for 74AHC1G32GW comes from the type number (GW = Nexperia's
   SOT353 code); you named the type, not the maker. The sensor boards' LP5907 mpn comes from the marking "CI" (step 3,
   as B's U1): kept. C's C7 is 22 uF in an 0402 (your list "22u"); B's C7 on the same net is 2u2: values as the sources.
+
+## 9. The user's answers (2026-12-04, SC0a page) and what changed
+
+| # (page) | Question | Answer | Applied in `schematic/rename/<B>_parts.yaml` |
+|---|---|---|---|
+| 9 | Q1 part numbers for passives | **b** | A's three common parts on the same role and package: 2.2 uF on +2V8 (B C7, C C2, D C2) = GRM155R61A225KE95D (10 V X5R 10%), C14 on B, C, D = GRM155R61C105KA12D (1 uF 16 V X5R 10%), R3 on B, C = EXB-18V103JX (4 x 10k 5%): 8 parts, mpn + manufacturer + the rating in the description |
+| 10 | Q2 mpn = full order codes only | **a**, the user's note "search order codes in the internet" | the four bare entries lose their mpn FOR NOW (B U5, B Q1, S206_half U3, S304_half U3); a separate research agent searches the full codes (list below), its results are merged later |
+| 11 | Q3 value style | **a** | as written (`100nF`, `4.7uF`, `2.2k`, `10R`) |
+| 12 | Q4 distributor datasheet links | **b** | the INDEX links: MPZ1608Y101BTA00 (LCSC; B, C L1 / L4), CIM05U601NC (Digi-Key; A L6 / L7, B L6 / L7, C L6), EXB-18V103JX (LCSC; A R3, and B / C R3 by answer 9) |
+| - | One Value for the dies | the generic name | all seven dies: `Sensor_Die_18L` (B U3, S206_full U3, S206_half U5) and `Sensor_Die_23L` (C U3, S304_full U3, S304_half U5, S304_full_27 U3), the family symbols' names: two parts, two values; today's "image sensor (unknown)" / "image sensor die (unknown)" both go |
+
+Check (`work/schematic/nc/nc_check.py`) after the update: 0 problems; 26 distinct MPNs, each with one value /
+description / manufacturer / datasheet family-wide. Lines per file (one per part): A 49, B 92, C 80, D 54,
+S206_full 20, S206_half 29, S304_full 40, S304_half 28, S304_full_27 18.
+
+### For the order-code research (answer 10: parts with a known type / marking but no full order code)
+
+| # | Board: ref | Known: type, maker | Marking | Package / land | Open part of the code |
+|---|---|---|---|---|---|
+| 1 | B: U5 | S25FL032P SPI NOR flash 32 Mbit 3 V; Spansion (Cypress, now Infineon; "not recommended for new design") | `FL032PIF` (the user's note on B: FL032P + I industrial + F lead-free) | USON-8 5 x 6 mm, 1.27 mm pitch (UNE008, step 8 m3b) | datasheet table gives S25FL032P0XNFI01 + packing digit (0 tray, 1 tube, 3 reel); confirm the valid code and whether it is still sold |
+| 2 | B: Q1 | MMBT3906 PNP 40 V 200 mA (the user's note on B) | part marking not read | SOT-523 (1 B, 2 E, 3 C): the MMBT3906T type | maker unknown: Diodes MMBT3906T (marking 3N, `datasheets/MMBT3906T`) or onsemi / Fairchild MMBT3906T (A06, `datasheets/MMBT3906T-onsemi`); full code with packing (e.g. a -7-F style suffix) |
+| 3 | S304_half: U3 | MX25L3233F SPI NOR flash 32 Mbit 3 V; Macronix | `MX25 / L3233F` (S304_half) | 8-USON 4 x 3 mm, 0.8 mm pitch (ZB) | datasheet p.76: MX25L3233FZBI-08G or MX25L3233FZBI-08Q (G / Q open) |
+| 4 | S206_half: U3 | as #3 (top blank; the user's G5 answer: S304_half's part) | blank | as #3 | as #3 |
+
+Codes we already hold that lack only a packing / option suffix (optional for the same search):
+
+| # | Board: ref | mpn now (source) | Open |
+|---|---|---|---|
+| 5 | A, B, C, D: U4 | `TPS62590DRV` (the user's lists / notes) | TI orderables add R or T (reel size) |
+| 6 | A, D: J3 | `DF40C(2.0)-24DS-0.4V` (the user's lists) | Hirose packing `(51)` 5,000 per reel or `(58)` 1,000 per reel (P3 carries `(51)` from the user's connector table) |
+| 7 | S206_half, S304_half: U4 | `74AHC1G32GW` (the user's G5 answer; marking AG) | Nexperia orderable suffix; maker taken from the GW type code |
+| 8 | S206_full, S206_half, S304_full, S304_half: U2 | `LP5907SNX-2.8/NOPB` (step 3: marking "CI", as B's U1) | verify that TI's marking CI is this 2.8 V X2SON part |
+
+Not for this search (no type or marking known): the seven dies, the nine unmarked 0804 filter arrays (S304_full
+L1-L3, S304_half L1-L3, S304_full_27 U1, U2, L3), the half boards' X1 oscillator (no readable marking), the DNP parts
+(C C18, S206_half R1, S304_half R1, S206_full J1), and the 194 capacitors / resistors / arrays without an mpn
+(answer 9 = b, not c).

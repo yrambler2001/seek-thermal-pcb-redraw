@@ -3,6 +3,7 @@
 # value = the electrical value / generic part name; mpn = full order code where known; manufacturer;
 # datasheet = the maker's URL (datasheets/INDEX.md); description = plain text with ratings / package.
 # DNP flags are not touched. No ref changes are proposed (naming_parts.md section 4).
+# The user's answers 2026-12-04 applied: 9b (A's common parts on B / C / D: none on this board), 10a (full order codes only; an order-code search runs later), 11a (value style), 12b (distributor datasheet links).
 - {ref: P3, value: "DF40C-24DP-0.4V", manufacturer: "Hirose", datasheet: "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN", description: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"}
 - {ref: C2, value: "1nF", description: "Capacitor 1 nF 0402"}
 - {ref: C1, value: "2.2uF", description: "Capacitor 2.2 uF 0402"}
