@@ -195,6 +195,45 @@ Description), gerbcheck equal on all three sets (copper 0 after slivers, drills 
 |---|---|---|
 | SC1 | C's schematic, templates, PCB synced, fab sets | **reached 2026-12-04**: waits for the user's review |
 
-**Resume here (2026-12-04)**: stop SC1 (compaction). The user reviews C's schematic on `out/review_sch_C/index.html`
-(comments pasted as JSON). Next: their comments applied to C (and its templates); then phase 2: B (own `die18`
-template, `turn:` lists, J1 `Conn_01x10`), A, D from C's templates; reviews; sync; fab sets; stop SC2.
+### Phase 1b: the user's comments on C (2026-12-04)
+
+The user, verbatim: "I would like to have order codes on the schematic for all parts. also i would like to have the
+jtag/usb pads pads drawing schematic i am not sure if thats the correct way to have it in the schema, maybe a correct
+way is to have a boardview idk".
+
+Orchestrator's reading (agent decides):
+- **Order codes for all orderable parts** (this replaces the SC0a 9b / 10a limit for passives): unmarked passives
+  get a designer's choice that fits value / rating / package / rail, one family catalogue (Murata GRM, Panasonic
+  ERJ / EXB as A's common parts); identified parts keep theirs. Not orderable, never coded: test points, holes,
+  fiducials, TH, contact lands / pad fields, the sensor dies; DNP parts of unknown value. Research agents oc2
+  (capacitors) and oc3 (resistors, arrays, filter arrays, B's Q1, the half boards' oscillators, S206_full J1) write
+  `schematic/rename/catalogue_oc2|oc3.yaml`; merged into all nine boards' parts with `rename.py --parts`.
+- **Shown on the schematic**: Reference, Value and MPN under each part (tool agent tx2; style rule 2.7 changes); the
+  drafters re-space C's sheets / templates where the longer text needs room.
+- **J1 pad drawing**: the symbol stays electrical (`Conn_01x10` wired to U2); beside it a **pad map** (the pads'
+  physical arrangement, bottom view, pin numbers + signal names) drawn by the tool from the board's footprint (tx2:
+  sheet item `padmaps:`), the common practice for a pogo / programming pad field. A boardview (click a pad, see its
+  net, for repair) is a separate output from the PCB, not part of the schematic: offered to the user.
+
+The user, while oc2 / oc3 ran: "why agent is searching "120 ohms bead" since we already got part numbers for beads
+in txt files??" -> both told: codes already in the user's lists (`uploads/parts A|C|D.txt`) or the decisions are
+reused as they are, no web check; searches only for lines with no code anywhere.
+
+Order codes (oc2 `order_codes_oc2.md`, oc3 `order_codes_oc3.md`; catalogues `schematic/rename/catalogue_oc2|oc3.yaml`,
+27 lines): capacitors Murata GRM155 (100 nF `GRM155R71C104KA88D`, 10 nF, 18 / 22 pF C0G, 4.7 uF, 22 uF
+`GRM155R60J226ME11D` 0.5 mm high, A's 2.2 uF / 1 uF codes reused), 1 nF 25 V C0G Yageo `CC0402JRNPO8BN102` (Murata /
+TDK 25 V are NRND); resistors Panasonic ERJ-2GE (5 %) / ERJ-2RKF (1 %: 12k, 100k, 237k, 665k), arrays EXB-18V /
+EXB-28V; the S304 filter arrays = BK20104M121-T (C's L2 / L5 role; value -> `120R@100MHz`, one form); B Q1 = Diodes
+`MMBT3906T-7-F` (chosen equivalent, maker unknown). Merged by `work/schematic/sc1b/cat_merge.py` ->
+`schematic/rename/<B>_cat.yaml` -> `rename.py --parts` on all nine (204 parts, 0 problems). Orchestrator decisions on
+the agents' questions: C1 on VIN keeps the user's list rating (6.3 V, as built); A's 2.2 uF code stays (the user's
+choice; Digi-Key no longer stocks it: noted); 1 nF stays 25 V (the lists' rating); resistor descriptions carry the
+code's rating (1/10 W, jumper 1 A: higher than the lists' 1/16 W, same body); BK20104M121-T is "phaseout" at Taiyo
+Yuden (the user's own part on A / C / D, kept: noted). Without a code: the half boards' X1 (frequency unknown: needs a
+measurement of CAM_MCLK; a question for the user at SC3), S206_full J1 (FPC lands match no maker's land pattern), the
+DNP parts of unknown value, and the non-parts (TP, H, FID, TH, pad fields, dies).
+
+**Resume here (2026-12-04)**: phase 1b running (tx2; PCB rebuilds of the eight other boards). Next: merge the catalogues (all nine boards' parts),
+rebuild the PCBs (fields only), drafters re-space C for the codes + dm places J1's pad map, review, shared rebuild of
+C + fab + review page; then the user; then phase 2: B (own `die18` template, `turn:` lists, J1 `Conn_01x10`), A, D
+from C's templates; reviews; sync; fab sets; stop SC2.
