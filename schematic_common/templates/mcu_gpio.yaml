@@ -13,12 +13,20 @@
 # (H7, G5, F6, F9, F8, C9: tied to GND, VDD or open, different on every board), drawn as a comb at x = 500 from
 # y >= 2000 down (the ADC comb's GND text ends at y 1875; x 200-400 stays free for a second bus: D ties F6 / F8
 # to VDD between GND balls), and the board's boot-mode note (y >= 3200).
-description: "Straps and unused pins: U2 unit G of the LPC4330 main boards A, B, C, D (ISP / BOOT2 to VDD, ADC + CLK2 to GND, open balls; ids boot3_p1_0, i2c, buck_mode, nc_g4 for the per-board items)"
+# Phase 2 (agent xm, 2026-12-04), two ids, nothing moved (C unchanged):
+#   gnd_adc:      the ADC / CLK2 comb's GND symbol. D ties P6_0 (H7, 200 mil under CLK2) to GND as well: D omits
+#                 it and runs the comb on down x 500 to P6_11 (C9), one GND symbol at the bottom (the H7 stub would
+#                 otherwise pass 25 mil under this symbol's text).
+#   straps_frame: the frame. A, B, D have six note lines (the three here + port 6 + two boot-mode lines; C five):
+#                 they omit it and draw the same frame 4000 mil tall (last note at y 3800).
+# Port 6 per board: A G5, F6, F8, C9 to GND (H7, F9 open); B all open; C G5, F6, F9, C9 to GND (H7, F8 open);
+# D H7, G5, F9, C9 to GND and F6, F8 to VDD (a bus at x 300 left of the GND comb, VDD on its top end).
+description: "Straps and unused pins: U2 unit G of the LPC4330 main boards A, B, C, D (ISP / BOOT2 to VDD, ADC + CLK2 to GND, open balls; ids boot3_p1_0, i2c, buck_mode, nc_g4 for the per-board items; gnd_adc, straps_frame for D's GND comb and the taller frame of A, B, D)"
 uses:
   T_U2: "family:LPC4330FET100"
 
 frames:
-  - {at: [0, 0], size: [4800, 3800], title: "Straps and unused pins: U2 unit G (GPIO)"}
+  - {at: [0, 0], size: [4800, 3800], title: "Straps and unused pins: U2 unit G (GPIO)", id: straps_frame}
 
 symbols:
   - {ref: T_U2, unit: 7, at: [1600, 1500]}
@@ -46,7 +54,7 @@ labels:
 
 power:
   - {net: VDD, at: [500, 500], dir: up}
-  - {net: GND, at: [500, 1700], dir: down}
+  - {net: GND, at: [500, 1700], dir: down, id: gnd_adc}
 
 nc:
   - {at: T_U2.G4, id: nc_g4}

@@ -1,0 +1,69 @@
+# Board A, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
+# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + A's
+# own port-6 ties and boot notes), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2: Straps and
+# unused | SPI flash (C's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
+# Deltas against C (A's nets.yaml / parts, 2026-12-04):
+#   mcu_system: A's R3 has VDD on pads 1-4 (B / C: 5-8) -> omit [T_R3, r3_pullups], A's R3 at the template spot turned
+#     the other way (rot 90), same label column and VDD comb; C19, C20, C21 as C; J1 is on A's top side: the pad map
+#     is a top view.
+#   mcu_gpio: no auth chip on A (I2C0 balls open) -> omit i2c, no-connect D6 / E6; keeps boot3_p1_0, buck_mode,
+#     nc_g4; port 6: P6_1, P6_4, P6_9, P6_11 to GND (comb x 1200), P6_0, P6_5 open; six note lines: the frame is drawn
+#     4000 tall (omit straps_frame).
+#   spi_flash: C22 has +2V8 on pad 1 -> turn.
+templates:
+  - template: mcu_system
+    at: [700, 700]
+    refs: {T_U2: U2, T_X1: X1, T_C20: C20, T_C21: C21, T_C19: C19, T_J1: J1}
+    omit: [T_R3, r3_pullups]
+  - template: mcu_gpio
+    at: [700, 4000]
+    refs: {T_U2: U2}
+    omit: [i2c, straps_frame]
+  - template: spi_flash
+    at: [5800, 4000]
+    refs: {T_U2: U2, T_U5: U5, T_C22: C22}
+    turn: [T_C22]
+
+frames:
+  - {at: [700, 4000], size: [4800, 4000], title: "Straps and unused pins: U2 unit G (GPIO)"}
+
+symbols:
+  # R3 (VDD on pads 1-4): the template spot, turned (pads 5-8 on the left)
+  - {ref: R3, at: [10800, 1600], rot: 90, field_at: {Reference: [10800, 2000, center], Value: [10800, 2100, center]}}
+
+wires:
+  # R3: a label per line on the left (one column), VDD comb on the right
+  - [R3.5, [10400, 1500]]
+  - [R3.6, [10400, 1600]]
+  - [R3.7, [10400, 1700]]
+  - [R3.8, [10400, 1800]]
+  - [R3.4, [11200, 1500]]
+  - [R3.3, [11200, 1600]]
+  - [R3.2, [11200, 1700]]
+  - [R3.1, [11200, 1800]]
+  - [[11200, 1800], [11200, 1300]]
+  # port 6: P6_1, P6_4, P6_9, P6_11 to GND (comb, bus x 1200, GND at its bottom end); P6_0, P6_5 open
+  - [U2.G5, [1200, 6000], [1200, 6400], U2.C9]
+  - [U2.F6, [1200, 6100]]
+  - [U2.F8, [1200, 6300]]
+
+labels:
+  - {net: DBGEN, at: [10400, 1500], dir: left, kind: local}
+  - {net: RESET_N, at: [10400, 1600], dir: left, kind: local}
+  - {net: TMS_SWDIO, at: [10400, 1700], dir: left, kind: local}
+  - {net: TCK_SWCLK, at: [10400, 1800], dir: left, kind: local}
+
+power:
+  - {net: VDD, at: [11200, 1300], dir: up}
+  - {net: GND, at: [1200, 6400], dir: down}
+
+nc: [U2.D6, U2.E6, U2.H7, U2.F9]
+
+texts:
+  # J1's pad map caption (J1_USER_2x5_P50: ovals 18.5 x 26 mil, pad 1 a rounded rectangle; printed dot above pad 1)
+  - {at: [11700, 3300], text: "Top side, right edge, beside U2's corner"}
+  - {at: [11700, 3500], text: "Oval lands 0.47 x 0.66 mm, silk dot at pad 1"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200)
+  - {at: [900, 7400], text: "Unused, tied to GND as built: P6_1, P6_4, P6_9, P6_11; P6_0, P6_5, I2C0_SCL, I2C0_SDA open"}
+  - {at: [900, 7600], text: "As built: boot pins P2_8 on VDD, P2_9 pulled up inside: both HIGH; P1_2, P1_1 (unit E) to J3"}
+  - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
