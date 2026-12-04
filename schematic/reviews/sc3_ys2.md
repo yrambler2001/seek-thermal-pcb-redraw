@@ -31,9 +31,9 @@ board's own part (its line order differs from C's), with its texts above it.
 
 | Board | Template placements (refs / turn / omit) | Own items |
 |---|---|---|
-| S304_full | die23: U3, C1, C2, C4-C7; turn [T_C4, T_C16, T_C5, T_C17]; omit [T_R2, r2, T_TP1-5, note_die, vcc_sym, gnd]. filt304: identity (R1, L1, L2, L3) | R2 rot 270 + mirror x at [4600, 2100]. Lines 3-6 / 2-7 / 1-8 go to rails A / B / C on the template's fan-out points (R2.7 = rail B's start). Pin 5 is a no-connect. Own comb at x 4200 with the +2V8_CAM symbol. U3_4 (land 4, one pad, a via): 200 mil stub with a local label. Notes: the as-built die note; "As built: land 4 (U3_4) goes only to a via, no test point" |
+| S304_full | die23: U3, C1, C2, C4-C7; turn [T_C4, T_C16, T_C5, T_C17]; omit [T_R2, r2, T_TP1-5, note_die, vcc_sym, gnd]. filt304: identity (R1, L1, L2, L3) | R2 rot 270 + mirror x at [4600, 2100]. Lines 3-6 / 2-7 / 1-8 go to rails A / B / C on the template's fan-out points (R2.7 = rail B's start). Pin 5 is a no-connect. Own comb at x 4200 with the +2V8_CAM symbol. U3_4 (land 4, one pad, a via): 200 mil stub with a local label. Notes: the as-built die note; "As built: land 4 (U3_4) goes only to a via, no part on it" |
 | S304_full_27 | die23: U3, C1, C2, C4-C7 (no turn); omit [T_R2, T_TP1-5, note_die, vcc_sym, gnd]; the template's comb / fan-out stay. filt304: R1, L3; omit [T_L1, T_L2, frame_a] | U1 (control lines) and U2 (DATA0-3), printed so, run the other way: rot 270 (+ mirror x for U1), on the template's pin points. Own filters frame titled "(U1, U2, L3, R1)". R2 rot 270 + mirror x at [4600, 2200]; no-connects R2.8 and U3.4. +2V8 from P3.22 (D's J3.4). Notes: the die note; "Inferred: lands 18 / 20 to GND under the die (not visible)" |
-| S304_half | die23: U5, C1, C4, C5, TP1 (= T_TP5, land 4); turn [T_C4, T_C5]; omit [T_R2, T_C15-17 + stubs, T_TP1-4, note_die, vcc_sym, gnd]. filt304: L1, L2, L3; omit [T_R1, mclk, lbl_areset, frame_a]. mclk_osc: X1, C11, R1 at [6200, 4400]; omit [note_freq, note_r1] (the same texts go along the frame's bottom) | R2 as on S304_full_27. R2.8 drops to FLASH_VCC: power symbol pointing down, and its PWR_FLAG on a stub to the left (made and flagged here). C2 1nF on +2V8_CAM at the foot of R2's input comb. CAM_ARESET_N reaches R7 / U4 on the Flash sheet, so it has a global label at both ends: at L1's output, up into the free R1 row of the filters' frame; at the die, on a stub out to x 8000, left of the local-label column (at 100 mil pitch a global flag touches the local text below it). X1's output end is named CAM_MCLK, the pair of the die's label; a wire up to the die would cross CAM_ARESET_N's intersheet reference. Own filters frame titled "(L1-L3)". Notes: the die note; "Inferred: lands 1 / 18 / 20 to GND through the die pad under the die (not visible)"; "To be supplied: X1 frequency"; "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used" |
+| S304_half | die23: U5, C1, C4, C5, TP1 (= T_TP5, land 4); turn [T_C4, T_C5]; omit [T_R2, T_C15-17 + stubs, T_TP1-4, note_die, vcc_sym, gnd]. filt304: L1, L2, L3; omit [T_R1, mclk, lbl_areset, frame_a]. mclk_osc: X1, C11, R1 at [6200, 4400]; omit [note_freq, note_r1, out_end] (the notes' texts go along the frame's bottom) | R2 as on S304_full_27. R2.8 drops to FLASH_VCC: power symbol pointing down, and its PWR_FLAG on a stub to the left (made and flagged here). C2 1nF on +2V8_CAM at the foot of R2's input comb (fix round: [4200, 3150]). CAM_ARESET_N reaches R7 / U4 on the Flash sheet, so it has a global label at both ends: at L1's output, up into the free R1 row of the filters' frame; at the die, on a stub out to x 8000, left of the local-label column (at 100 mil pitch a global flag touches the local text below it). X1's OUT is wired from its corner up to the die's MCLK stub (CAM_MCLK there; fix round rv9-1). Own filters frame titled "(L1-L3)". Notes: the die note; "Inferred: lands 1 / 18 / 20 to GND (die pad) and X1.4 / C11 to CAM_VCC2 (unit: a hand-made wire)"; "To be supplied: X1 frequency"; "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used" |
 
 ## 3. Templates
 
@@ -80,7 +80,6 @@ Lines for `erc_accepted.yaml`:
 | 3.1 (wires inside a block) | The camera bus reaches the die by CAM_* local-label pairs between two blocks | On A4 the die block cannot also hold the filter arrays (section 1). Label pairs between blocks follow 1.4 / 5.1 |
 | 4.2 / die23 (200 mil name stubs), 3.8 (comb 200-500 mil) | Rail names on 100 mil stubs; the die's GND comb 100 mil under its pins | 200 mil of height, so the die block ends 133 mil above the title block |
 | 2.2 (supply symbols up) | S304_half's FLASH_VCC symbol points down at the end of R2.8's drop | There is no room for a stub up between R2, rail C's fan-out and C2. ys1 drew it the same way on S206_half |
-| 3.1 inside the die block | S304_half: X1's output joins the die's MCLK by a CAM_MCLK label pair | A wire would cross CAM_ARESET_N's flag and its intersheet reference |
 
 ## 6. Questions for the user
 
@@ -93,3 +92,26 @@ Pictures (150 dpi, `work/schematic/ys2/`):
 - Integrated snapshots: `S304_full_ys2_int-4.png`, `S304_full_27_ys2_int-3.png`, `S304_half_ys2_int-4.png`.
 - My sheet alone: `S304_full_ys2-4.png`, `S304_full_27_ys2-3.png`, `S304_half_ys2-4.png`.
 - The PDFs are beside them.
+
+## Fix round (reviews rv9 / rv10, 2026-12-04)
+
+| Item | What was done |
+|---|---|
+| rv9-1 (major) | S304_half: X1's clock now reaches the die by a wire. `mclk_osc` is placed with `omit: [..., out_end]` (ys1's new id); the wire `[[6900, 4400], [6900, 4100], [8600, 4100]]` runs from X1's OUT corner up and right to the die's CAM_MCLK stub and label, 200 mil above CAM_ARESET_N's flag and its `[5]`. The local label at [7200, 5400] is gone and R1's line now ends on X1's OUT drop. Section 5's "3.1 inside the die block" row is dropped |
+| rv9-2 (major) | S304_half: the note at [4000, 5800] now reads "Inferred: lands 1 / 18 / 20 to GND (die pad) and X1.4 / C11 to CAM_VCC2 (unit: a hand-made wire)" (96 characters, rv9's text) |
+| rv9-6 | S304_half: C2 is at [4200, 3150] and the comb runs down to [4200, 3000], so C2's GND name sits 300 mil above X1's CAM_VCC2 name. At this place C2's default texts put its order code 25 mil from rail C's fan-out corner [5200, 3200], so the texts sit one line lower (`field_at` Reference [4350, 3150], Value [4350, 3250], code [4350, 3350]): 125 mil clear of the corner, 100 mil from the GND symbol |
+| rv9-7 | S304_half die frame: "Image sensor die, supply and clock: +2V8_CAM -> R2 / X1 -> die (U5)" |
+| rv10-5 | S304_full: "As built: land 4 (U3_4) goes only to a via, no part on it" (one form with S206_full) |
+| Templates | Header comments only: `die23` (S304_half's comb end, `out_end`, the wired clock) and `filt304` (S304_half line). C rebuilt from its real decisions (`--work ys2_C_fix`): all 5 sheet files byte-identical, ERC 8 / 8 accepted (0 left), parity 0 left, netlist 68 / 68 (0 split, 0 joined), lint 0 |
+
+Whole-board checks from the real decisions (`tools/sch.py <B> --work ys2_<B>_fix`, no `--sch-dir`), after copying the
+three sheets:
+
+| Board | sch.py | Netlist | Lint | ERC |
+|---|---|---|---|---|
+| S304_full | 0 errors, 0 warnings | 36 / 36 same pads, 0 split, 0 joined (unchanged) | 0 | 1 item, accepted; 0 left |
+| S304_full_27 | 0 / 0 (sheet unchanged in this round) | 38 / 38, 0 / 0 | 0 | 5 accepted; 0 left |
+| S304_half | 0 / 0 | 42 / 42, 0 / 0 (unchanged; CAM_MCLK stays `/Sensor/CAM_MCLK`) | 0 | 2 accepted; 0 left |
+
+Pictures: `work/schematic/ys2/S304_half_ys2_fix-4.png`, `S304_full_ys2_fix-4.png` (crops `half_fix_crop.png`,
+`half_fix_c2.png`).

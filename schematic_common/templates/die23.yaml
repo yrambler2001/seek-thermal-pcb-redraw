@@ -37,8 +37,9 @@
 #     S304_half: refs T_U3: U5, T_C3: C1, T_C4: C4, T_C5: C5, T_TP5: TP1; nets {"+2V8": "+2V8_CAM"}; turn [T_C4, T_C5];
 #       omit [T_R2, T_C15, t_c15, T_C16, t_c16, T_C17, t_c17, T_TP1, T_TP2, T_TP3, T_TP4]; own R2 as above (texts
 #       above it), its pin 8 -> FLASH_VCC straight down (power symbol pointing down at y -2000, PWR_FLAG on a stub
-#       to the left); C2 (1nF on +2V8_CAM) board-own at the foot of the comb (the comb runs on down to y -1700);
-#       X1 / C11 / R1 by `mclk_osc` under the rails, X1's output wired to the die's MCLK stub.
+#       to the left); C2 (1nF on +2V8_CAM) board-own at the foot of the comb (the comb runs on down to y -1800);
+#       X1 / C11 / R1 by `mclk_osc` under the rails (omit its `out_end`), X1's OUT wired from its corner up to the
+#       die's MCLK stub.
 #     S304_full_27: refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7 (no turn); omit [T_R2,
 #       T_TP1 ... T_TP5]; own R2 as above with a no-connect on its pin 8; a no-connect on U3.4 (open).
 #     S304_full: refs T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; turn [T_C4, T_C16, T_C5,

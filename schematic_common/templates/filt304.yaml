@@ -26,7 +26,7 @@
 #                  own U2 rot 270 at [-6900, -2000] (U2 1-4 P3 side DATA0-3, 8-5 die side), each with field_at
 #                  Reference / Value as T_L1 / T_L2 here.
 #   S304_half:     refs {T_L1: L1, T_L2: L2, T_L3: L3}; omit [T_R1, mclk, lbl_areset]; MCLK / R1 (not fitted) / X1
-#                  by `mclk_osc` in the die block, its output end named CAM_MCLK (local label, the die's pair);
+#                  by `mclk_osc` in the die block (its `out_end` omitted), X1's OUT wired up to the die's MCLK stub;
 #                  CAM_ARESET_N reaches R7 / U4 on the Flash sheet: omit `frame_a` too (own frame, title without R1)
 #                  and draw two global labels: L1's pin 1 up into the free R1 row ([-6600, -3200] -> [-6600, -3500],
 #                  label pointing left), the die's land 13 on a stub out to x -1200 (left of the local-label column).

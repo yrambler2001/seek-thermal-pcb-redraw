@@ -49,4 +49,4 @@ labels:
 nc: [R2.5]
 texts:
   - {at: [4000, 6000], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
-  - {at: [4000, 6200], text: "As built: land 4 (U3_4) goes only to a via, no test point"}
+  - {at: [4000, 6200], text: "As built: land 4 (U3_4) goes only to a via, no part on it"}
