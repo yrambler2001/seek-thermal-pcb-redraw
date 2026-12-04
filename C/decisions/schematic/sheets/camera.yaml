@@ -1,0 +1,34 @@
+# Board C, sheet "Camera" (page 5, A3; drafter dc, 2026-12-04, phase 1 pilot).
+# Blocks (style 9): Camera bus = templates cam_mcu (U2 unit E, R4, R5, L2, L5) + die23 (U3, R2, rail caps, TP1-TP5)
+# in one frame, joined by board-own wires from cam_mcu's far column (x 4600) to the die's left pins: the five
+# control lines (MCLK and ARESET_N step down to the die's rows, FRAME / RW / PCLK run straight) and the data bus,
+# which steps up two rows together (the die sits two rows higher so L2's texts have room above it).
+# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2), frame included.
+frames:
+  - {at: [800, 1000], size: [6700, 6500], title: "Camera bus: U2 unit E -> image sensor die (U3)"}
+templates:
+  - {template: cam_mcu, at: [1500, 5500],
+     refs: {T_U2: U2, T_R4: R4, T_R5: R5, T_L2: L2, T_L5: L5}}
+  - {template: die23, at: [6100, 5100],
+     refs: {T_U3: U3, T_R2: R2, T_C3: C3, T_C15: C15, T_C4: C4, T_C16: C16, T_C5: C5, T_C17: C17,
+            T_TP1: TP1, T_TP2: TP2, T_TP3: TP3, T_TP4: TP4, T_TP5: TP5}}
+  - {template: shutter, at: [8400, 1800],
+     refs: {T_U2: U2, T_R8: R8, T_R9: R9, T_C11: C11, T_TH1: TH1, T_TH2: TH2}}
+wires:
+  # control lines, cam_mcu far column (x 4600) -> die
+  - [[4600, 4100], [4900, 4100], [4900, 4400], U3.17]     # MCLK (row 0 -> die row 3)
+  - [[4600, 4300], [4800, 4300], [4800, 4600], U3.13]     # ARESET_N (row 2 -> die row 5)
+  - [[4600, 4700], U3.14]                                 # FRAME
+  - [[4600, 4800], U3.15]                                 # RW
+  - [[4600, 4900], U3.16]                                 # PCLK
+  # data bus: rows 12-19 -> die rows 10-17, stepping up together
+  - [[4600, 5300], [4800, 5300], [4800, 5100], U3.12]     # DATA0
+  - [[4600, 5400], [4900, 5400], [4900, 5200], U3.11]
+  - [[4600, 5500], [5000, 5500], [5000, 5300], U3.10]
+  - [[4600, 5600], [5100, 5600], [5100, 5400], U3.9]
+  - [[4600, 5700], [5200, 5700], [5200, 5500], U3.8]
+  - [[4600, 5800], [5300, 5800], [5300, 5600], U3.7]
+  - [[4600, 5900], [5400, 5900], [5400, 5700], U3.6]
+  - [[4600, 6000], [5500, 6000], [5500, 5800], U3.5]      # DATA7
+texts:
+  - {at: [1000, 7300], text: "As built: U3 is a bare sensor die bonded to the board, part unknown (UNK = function unknown)"}

@@ -1,0 +1,102 @@
+# Template die23 (drafter dc, 2026-12-04, phase 1 pilot C): the 23-land image-sensor die with its supply.
+# Local coordinates (mil): origin = the die (Sensor_Die_23L): left pins end at x -400 (MCLK_P y -700, ARESET_N
+# -500, FRAME_P -400, RW_P -300, PCLK_P -200, DATA0-7 y 0 ... 700), top VCC 2 / 19 / 21 at x -100 / 0 / 100,
+# y -1100, bottom GND at y 1100, right UNK 3 / 4 / 22 / 23 at x 500, y -700 / -600 / -400 / -300.
+# The die's left pins are left open here: the board wires its bus to them (C from cam_mcu, the 304 sensor boards
+# from their filter arrays L1-L3 / U1 / U2 and R1).
+# Supply: +2V8 -> comb -> R2 (4 x 0R, horizontal, inputs 1-4 left) -> three rails fanned out from its outputs:
+# rail A (VCC21, top, y -3400), rail B (VCC19, y -2600, straight from the middle output), rail C (VCC2, y -1800);
+# each rail: its power symbol where it is made, its test point(s), 2.2uF + 1nF near the die, then a drop into its
+# VCC pin (nested: the top rail to the right pin, so nothing crosses).
+# Design for the other boards (style 8):
+#   - wires to R2 and to the caps are drawn by COORDINATES: a board whose part is turned the other way on its PCB
+#     omits the T_ ref and places its own symbol with the pins on the same points. R2 line order: C 1-8 VCC21,
+#     2-7 VCC19, 3-6 VCC2, 4-5 unused; S304_half / S304_full_27 have 4-5 VCC21, 3-6 VCC19, 2-7 VCC2, 1-8 FLASH_VCC
+#     / unused: their R2 = rot 270 + mirror x at [-4600, -2600] (same pin points). S304_full (3-6 VCC21, 2-7
+#     VCC19, 1-8 VCC2, 4-5 unused) needs its own fan-out: omit r2 too and redraw the comb / fan-out.
+#   - each cap's stub and GND symbol carry the id t_<cap> (omit it with the T_ ref when a board lacks the cap,
+#     e.g. S304_half has one 2.2uF per rail: omit T_C15, t_c15, T_C16, t_c16, T_C17, t_c17).
+#   - test points hang on their own stubs (REF.PIN): omitting T_TPn removes the stub (S304_half keeps only T_TP5
+#     -> its TP1 on land 4; S304_full / S304_full_27 omit all five).
+description: "23-land image-sensor die (Sensor_Die_23L) + its supply: +2V8 -> R2 (0R per rail) -> CAM_VCC21 / CAM_VCC19 / CAM_VCC2 rails with 2.2uF + 1nF each and test points, GND comb, no-connects on UNK 3 / 22 / 23, TP on land 4. Boards: C (pilot, identity), S304_full, S304_half, S304_full_27 (phase 3)"
+uses:
+  T_U3: "family:Sensor_Die_23L"
+  T_R2: "Device:R_Pack04"
+  T_C3: "Device:C"
+  T_C15: "Device:C"
+  T_C4: "Device:C"
+  T_C16: "Device:C"
+  T_C5: "Device:C"
+  T_C17: "Device:C"
+  T_TP1: "Connector:TestPoint"
+  T_TP2: "Connector:TestPoint"
+  T_TP3: "Connector:TestPoint"
+  T_TP4: "Connector:TestPoint"
+  T_TP5: "Connector:TestPoint"
+symbols:
+  - {ref: T_U3, at: [0, 0], field_at: {Reference: [250, -1300], Value: [250, -1200]}}
+  - {ref: T_R2, at: [-4600, -2500], rot: 270}
+  # rail caps: 2.2uF farther from the die, 1nF nearest (C: VCC21 caps pin 1 up, the others pin 2 up)
+  - {ref: T_C3, at: [-1100, -3100]}
+  - {ref: T_C15, at: [-600, -3100]}
+  - {ref: T_C4, at: [-1100, -2300], rot: 180}
+  - {ref: T_C16, at: [-600, -2300], rot: 180}
+  - {ref: T_C5, at: [-1100, -1500], rot: 180}
+  - {ref: T_C17, at: [-600, -1500], rot: 180}
+  # test points on the rails (circle up) and on land 4 (circle right)
+  - {ref: T_TP1, at: [-3200, -3600], hide: [Value]}
+  - {ref: T_TP2, at: [-3200, -2800], hide: [Value]}
+  - {ref: T_TP3, at: [-3200, -2000], hide: [Value]}
+  - {ref: T_TP4, at: [-2800, -2000], hide: [Value]}
+  - {ref: T_TP5, at: [800, -600], rot: 270, hide: [Value]}
+wires:
+  # +2V8 comb on R2's inputs (pins 1-4, left)
+  - {pts: [[-4800, -2700], [-5000, -2700]], id: r2}
+  - {pts: [[-4800, -2600], [-5000, -2600]], id: r2}
+  - {pts: [[-4800, -2500], [-5000, -2500]], id: r2}
+  - {pts: [[-4800, -2400], [-5000, -2400], [-5000, -2900]], id: r2}
+  # fan-out of R2's outputs: top output up to rail A, bottom one down to rail C (rail B starts on the middle one)
+  - {pts: [[-4400, -2700], [-4200, -2700], [-4200, -3400]], id: r2}
+  - {pts: [[-4400, -2500], [-4000, -2500], [-4000, -1800]], id: r2}
+  # the rails, each ending in its VCC pin
+  - [[-4200, -3400], [100, -3400], T_U3.21]
+  - [[-4400, -2600], [0, -2600], T_U3.19]
+  - [[-4000, -1800], [-100, -1800], T_U3.2]
+  # power symbol stubs (where each rail is made)
+  - [[-3600, -3400], [-3600, -3600]]
+  - [[-3600, -2600], [-3600, -2800]]
+  - [[-3600, -1800], [-3600, -2000]]
+  # test points
+  - [[-3200, -3400], T_TP1.1]
+  - [[-3200, -2600], T_TP2.1]
+  - [[-3200, -1800], T_TP3.1]
+  - [[-2800, -1800], T_TP4.1]
+  - [T_U3.4, T_TP5.1]
+  # cap stubs
+  - {pts: [[-1100, -3400], [-1100, -3250]], id: t_c3}
+  - {pts: [[-600, -3400], [-600, -3250]], id: t_c15}
+  - {pts: [[-1100, -2600], [-1100, -2450]], id: t_c4}
+  - {pts: [[-600, -2600], [-600, -2450]], id: t_c16}
+  - {pts: [[-1100, -1800], [-1100, -1650]], id: t_c5}
+  - {pts: [[-600, -1800], [-600, -1650]], id: t_c17}
+  # GND comb under the die
+  - [T_U3.1, [-100, 1300], [300, 1300]]
+  - [T_U3.18, [0, 1300]]
+  - [T_U3.20, [100, 1300]]
+power:
+  - {net: "+2V8", at: [-5000, -2900], dir: up, id: r2}
+  - {net: CAM_VCC21, at: [-3600, -3600], dir: up}
+  - {net: CAM_VCC19, at: [-3600, -2800], dir: up}
+  - {net: CAM_VCC2, at: [-3600, -2000], dir: up}
+  - {net: GND, at: [-1100, -2950], dir: down, id: t_c3}
+  - {net: GND, at: [-600, -2950], dir: down, id: t_c15}
+  - {net: GND, at: [-1100, -2150], dir: down, id: t_c4}
+  - {net: GND, at: [-600, -2150], dir: down, id: t_c16}
+  - {net: GND, at: [-1100, -1350], dir: down, id: t_c5}
+  - {net: GND, at: [-600, -1350], dir: down, id: t_c17}
+  - {net: GND, at: [300, 1300], dir: down}
+nc:
+  - T_U3.3
+  - T_U3.22
+  - T_U3.23
+  - T_R2.5
