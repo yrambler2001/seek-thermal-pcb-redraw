@@ -106,7 +106,8 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 | Stop | What | State |
 |---|---|---|
 | M | Method page answered | **answered 2026-12-04** (above) |
-| SC0a | conventions page, tools, symbols | **wave 1 done 2026-12-04**: tools (tw, tc, tp), symbols (sy1-sy3), proposals (nn, nc); the SC0a page `out/review_schematic/sc0a_choices.html` (13 questions) waits for the user; symbol reviews rsy1 / rsy2 and the style guide sg running |
+| SC0a | conventions page, tools, symbols | **answered 2026-12-04** (above) |
+| SC0 | PCBs refactored, tools, symbol library, style guide | **reached 2026-12-04** (below); the order-code research (oc) is merged when it reports |
 
 ### Phase 0 wave 1 results (2026-12-04)
 
@@ -122,6 +123,22 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 Two name maps exist (tw's `--names` -> `net_names.yaml`, tc's -> `names_map.yaml`): tw's feeds the PCB sync, tc's is
 a report. Open for wave 2: X1 (A-D) family crystal with pins 2 / 4 no-connect; S206_full J1 tabs 13 / 14 -> MP.
 
-**Resume here (2026-12-04)**: SC0a page waits for the user (generator: session scratchpad `sch/choices_sc0a.py`);
-rsy1 / rsy2 / sg running (briefs `briefs/SCH0_rsy.md`, `SCH0_sg.md`). Next: apply the answers (wave 2: rename.py on
-all nine, samecopper, DRC), symbol fixes via sy1-sy3, then SC0.
+### Phase 0 wave 2 results (2026-12-04)
+
+| Work | Result |
+|---|---|
+| Symbol reviews rsy1 / rsy2 | no wrong pin in any symbol; layout fixes applied by sy1-sy3: U2's sensor unit in the dies' order, compact USB unit, `pin_length: 5.08` on U2; CX60 gaps; Sensor_Die_18L wider and MCLK above ARESET_N; Sensor_Die_23L left side in the filter array's order; new `XRCGB24M` (X1 on A-D: pins 2 / 4 no-connect) |
+| Tool fixes (tw) | body sizing by real overlaps (S25FL032P 33 -> 23 mm), per-symbol `pin_length`, multi-unit symbols locked (`ki_locked`; unit names stay a corner text: KiCad would show `U2PWR` instead of `U2A`) |
+| Style guide (sg) | `DRAFTING.md` "Schematic style": ~60 numbered rules (13a label policy), the family sheet plan (A-D A3: Overview / Power / MCU / USB / Camera; sensor boards A4: Overview / Connector / Power / Sensor (+ Flash on the half boards); S304_full_27 no Power sheet), 16 templates; sample = A's Power sheet (lint 0; `work/schematic/sg/A_power_sample-2.png`); `style_sg.md` |
+| Renames applied (ra1-ra4) | all nine boards through `tools/rename.py` (106 net renames, every part line), dry runs clean; private builds before / after of every board AND both fab variants: **samecopper IDENTICAL on all 27 pairs**, DRC 0 / 0 with the same decided exclusions, readback 0, the fields on every footprint; reports `apply_ra1..4.md` |
+| By hand (orchestrator) | S206_full J1 tabs 13 / 14 -> MP (ra3, shared footprint FPC12_P0.5_TABS: S206_full its only user; `Conn_01x12_Tabs` deleted); S304_full fab note `+2V8_CAM`; B's EXB04 note; a dated header line in every nets.yaml |
+| Shared builds | the nine `out/<B>/` rebuilt with `draw.py <B> --drc` (logs `work/schematic/orch/rebuild_<B>.log`). The fab sets in `out/<B>/fab/` are NOT regenerated: they keep the old net names / fields until each board's schematic sync (the user's 13a) |
+
+Notes for the drafters (from the reviews): draw the 206 boards' R3 as `Device:R_Pack04_Split` (MISO crosses
+otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB42 D+ / D- crossed on both sides
+(note); A / D's J3 Value is the order code `DF40C(2.0)-24DS-0.4V` (as the maps say).
+
+**Resume here (2026-12-04)**: stop SC0 (compaction). Next: phase 1, the pilot board C: sheet drafters per the
+sheet plan (Overview, Power, MCU, USB, Camera), templates cut from C (processor block, 23-land die block),
+reviewers, fixers; checks parity / netlist / ERC / lint; review page; sync C's PCB names to KiCad's (13a), C's fab
+sets regenerated; stop SC1. Merge the order codes (oc, `schematic/rename/order_codes.yaml`) when it reports.
