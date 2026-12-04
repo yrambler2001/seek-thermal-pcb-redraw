@@ -1,20 +1,20 @@
-# Template mcu_power (drafter dp, phase 1, 2026-12-04): U2's supply pins (LPC4330 unit 1 "Power") with the VDD
-# decoupling row, the VDDA filter R25 / C12 / R26 and the VBAT no-connect. Local coordinates (mil): the frame's
-# top-left = [0, 0]; a placement's `at` = the frame's place on the page.
+# Template mcu_power (drafter dp, phase 1, 2026-12-04; fix round 2026-12-04: C18 moved to auth_mfi337, title): U2's
+# supply pins (LPC4330 unit 1 "Power") with the VDD decoupling row, the VDDA filter R25 / C12 / R26 and the VBAT
+# no-connect. Local coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on the
+# page.
 #
-# Layout: one VDD rail over the unit's five VDDREG / VDDIO pins (a comb, style 3.8), the caps hanging from it, the
-# largest farthest (style 6.1); VDDA made by R25 on a line above the rail; VSSA under the unit through R26 (0R) to
-# GND; the six VSSIO pins on one short comb with one GND symbol.
-# Pad orientation: drawn with board C's pads (C's map is the identity). The caps and resistors on every board are wired
-# by COORDINATES: a board whose pads run the other way omits the T_ ref and places its own part at the same point
-# turned by 180 (the wires stay). C18 (B / C only) hangs from the rail's left extension, wired by REF.PIN, so
-# omitting T_C18 drops the extension too (the VDD name then sits at the rail's left end).
+# Layout: one VDD rail over the unit's five VDDREG / VDDIO pins (a comb, style 3.8), VDD named at the rail's left end,
+# the caps hanging from it, the largest farthest (style 6.1); VDDA made by R25 on a line above the rail; VSSA under the
+# unit through R26 (0R) to GND; the six VSSIO pins on one short comb with one GND symbol.
+# (C18 on B / C is U6's VCC bypass cap, not U2's: it is drawn in `auth_mfi337` on the USB sheet.)
+# Pad orientation: drawn with board C's pads (C's map is the identity). The caps and resistors are wired by
+# COORDINATES, so a board whose pads run the other way lists the ref in the placement's `turn:` (or omits it and places
+# its own part on the same point turned by 180: the wires stay).
 #
-# Boards: A (omit T_C18; turn C8, C25, C12), B (identity), C (identity; C18 DNP), D (omit T_C18; turn C8, C25, R26).
-description: "MCU supply pins: LPC4330 unit 1 (VDDREG / VDDIO / VDDA / VSSIO / VSSA, VBAT open), VDD decoupling C8, C24-C27, C9, C10 (+ C18 on B / C), VDDA filter R25 10R / C12 / R26 0R; boards A, B, C, D"
+# Boards: A (turn: T_C8, T_C25, T_C12), B (identity), C (identity), D (turn: T_C8, T_C25, T_R26).
+description: "MCU supply pins: LPC4330 unit 1 (VDDREG / VDDIO / VDDA / VSSIO / VSSA, VBAT open), VDD decoupling C8, C24-C27, C9, C10, VDDA filter R25 10R / C12 / R26 0R; boards A, B, C, D"
 uses:
   T_U2: "family:LPC4330FET100"
-  T_C18: "Device:C"
   T_C8: "Device:C"
   T_C24: "Device:C"
   T_C25: "Device:C"
@@ -27,72 +27,68 @@ uses:
   T_R26: "Device:R"
 
 frames:
-  - {at: [0, 0], size: [7600, 4100], title: "MCU supply pins: U2 unit A, decoupling, VDDA filter"}
+  - {at: [0, 0], size: [7200, 4100], title: "MCU supply: VDD -> U2 VDDREG / VDDIO, VDDA filter (U2A)"}
 
 symbols:
-  - {ref: T_U2, unit: 1, at: [5600, 2100], fields: left}
-  - {ref: T_C18, at: [400, 1400], rot: 180}              # C: 2 = VDD (top), 1 = GND (B / C only)
-  - {ref: T_C8, at: [1200, 1400], rot: 0}                # C: 1 = VDD (top)
-  - {ref: T_C24, at: [1700, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C25, at: [2200, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C26, at: [2700, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C27, at: [3200, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C9, at: [3700, 1400], rot: 0}                # C: 1 = VDD (top)
-  - {ref: T_C10, at: [4200, 1400], rot: 0}               # C: 1 = VDD (top)
-  - {ref: T_R25, at: [4800, 900], rot: 90, fields: above}  # C: 1 = VDD (left), 2 = VDDA
-  - {ref: T_C12, at: [6500, 2400], rot: 0}               # C: 1 = VDDA (top), 2 = VSSA
-  - {ref: T_R26, at: [7100, 3400], rot: 180}             # C: 2 = VSSA (top), 1 = GND
+  - {ref: T_U2, unit: 1, at: [5200, 2100], fields: left}
+  - {ref: T_C8, at: [800, 1400], rot: 0}                 # C: 1 = VDD (top)
+  - {ref: T_C24, at: [1300, 1400], rot: 180}             # C: 2 = VDD (top)
+  - {ref: T_C25, at: [1800, 1400], rot: 180}             # C: 2 = VDD (top)
+  - {ref: T_C26, at: [2300, 1400], rot: 180}             # C: 2 = VDD (top)
+  - {ref: T_C27, at: [2800, 1400], rot: 180}             # C: 2 = VDD (top)
+  - {ref: T_C9, at: [3300, 1400], rot: 0}                # C: 1 = VDD (top)
+  - {ref: T_C10, at: [3800, 1400], rot: 0}               # C: 1 = VDD (top)
+  - {ref: T_R25, at: [4400, 900], rot: 90, fields: above}  # C: 1 = VDD (left), 2 = VDDA
+  - {ref: T_C12, at: [6100, 2400], rot: 0}               # C: 1 = VDDA (top), 2 = VSSA
+  - {ref: T_R26, at: [6700, 3400], rot: 180}             # C: 2 = VSSA (top), 1 = GND
 
 wires:
-  # VDD rail: named on a stub at x 800; C18 on the rail's left extension (dropped with T_C18)
-  - [T_C18.2, [400, 1100], [800, 1100]]
-  - [[800, 1100], [800, 900]]
-  - [[800, 1100], [5600, 1100]]
-  - [[1200, 1100], [1200, 1250]]
-  - [[1700, 1100], [1700, 1250]]
-  - [[2200, 1100], [2200, 1250]]
-  - [[2700, 1100], [2700, 1250]]
-  - [[3200, 1100], [3200, 1250]]
-  - [[3700, 1100], [3700, 1250]]
-  - [[4200, 1100], [4200, 1250]]
+  # VDD rail: named at its left end; the caps hang from it
+  - [[400, 1100], [5200, 1100]]
+  - [[800, 1100], [800, 1250]]
+  - [[1300, 1100], [1300, 1250]]
+  - [[1800, 1100], [1800, 1250]]
+  - [[2300, 1100], [2300, 1250]]
+  - [[2800, 1100], [2800, 1250]]
+  - [[3300, 1100], [3300, 1250]]
+  - [[3800, 1100], [3800, 1250]]
   # the comb over VDDREG E4 / E5 / F4 and VDDIO F10 / K5 (the rail ends on K5's stub)
-  - [T_U2.E4, [5200, 1100]]
-  - [T_U2.E5, [5300, 1100]]
-  - [T_U2.F4, [5400, 1100]]
-  - [T_U2.F10, [5500, 1100]]
-  - [T_U2.K5, [5600, 1100]]
-  # VDDA: VDD -> R25 -> the VDDA line -> B2 and C12; named on a stub at x 6200
-  - [[4650, 1100], [4650, 900]]
-  - [[4950, 900], [6500, 900], [6500, 2250]]
-  - [T_U2.B2, [5800, 900]]
-  - [[6200, 900], [6200, 700]]
-  # VSSA: C2 -> the VSSA line -> C12 and R26 (0R) to GND; named on a stub at x 6800
-  - [T_U2.C2, [5900, 3100], [7100, 3100], [7100, 3250]]
-  - [[6500, 2550], [6500, 3100]]
-  - [[6800, 3100], [6800, 3300]]
+  - [T_U2.E4, [4800, 1100]]
+  - [T_U2.E5, [4900, 1100]]
+  - [T_U2.F4, [5000, 1100]]
+  - [T_U2.F10, [5100, 1100]]
+  - [T_U2.K5, [5200, 1100]]
+  # VDDA: VDD -> R25 -> the VDDA line -> B2 and C12; named on a stub at x 5800
+  - [[4250, 1100], [4250, 900]]
+  - [[4550, 900], [6100, 900], [6100, 2250]]
+  - [T_U2.B2, [5400, 900]]
+  - [[5800, 900], [5800, 700]]
+  # VSSA: C2 -> the VSSA line -> C12 and R26 (0R) to GND; named on a stub at x 6400
+  - [T_U2.C2, [5500, 3100], [6700, 3100], [6700, 3250]]
+  - [[6100, 2550], [6100, 3100]]
+  - [[6400, 3100], [6400, 3300]]
   # the six VSSIO pins on one short comb, one GND symbol at its left end
-  - [[5100, 2900], [5800, 2900]]
-  - [T_U2.C8, [5300, 2900]]
-  - [T_U2.D4, [5400, 2900]]
-  - [T_U2.D5, [5500, 2900]]
-  - [T_U2.G8, [5600, 2900]]
-  - [T_U2.J3, [5700, 2900]]
-  - [T_U2.J6, [5800, 2900]]
+  - [[4700, 2900], [5400, 2900]]
+  - [T_U2.C8, [4900, 2900]]
+  - [T_U2.D4, [5000, 2900]]
+  - [T_U2.D5, [5100, 2900]]
+  - [T_U2.G8, [5200, 2900]]
+  - [T_U2.J3, [5300, 2900]]
+  - [T_U2.J6, [5400, 2900]]
 
 power:
-  - {net: VDD, at: [800, 900], dir: up}
-  - {net: GND, at: T_C18.1, dir: down}
-  - {net: GND, at: [1200, 1550], dir: down}
-  - {net: GND, at: [1700, 1550], dir: down}
-  - {net: GND, at: [2200, 1550], dir: down}
-  - {net: GND, at: [2700, 1550], dir: down}
-  - {net: GND, at: [3200, 1550], dir: down}
-  - {net: GND, at: [3700, 1550], dir: down}
-  - {net: GND, at: [4200, 1550], dir: down}
-  - {net: VDDA, at: [6200, 700], dir: up}
-  - {net: VSSA, at: [6800, 3300], dir: down}
-  - {net: GND, at: [7100, 3550], dir: down}
-  - {net: GND, at: [5100, 2900], dir: down}
+  - {net: VDD, at: [400, 1100], dir: up}
+  - {net: GND, at: [800, 1550], dir: down}
+  - {net: GND, at: [1300, 1550], dir: down}
+  - {net: GND, at: [1800, 1550], dir: down}
+  - {net: GND, at: [2300, 1550], dir: down}
+  - {net: GND, at: [2800, 1550], dir: down}
+  - {net: GND, at: [3300, 1550], dir: down}
+  - {net: GND, at: [3800, 1550], dir: down}
+  - {net: VDDA, at: [5800, 700], dir: up}
+  - {net: VSSA, at: [6400, 3300], dir: down}
+  - {net: GND, at: [6700, 3550], dir: down}
+  - {net: GND, at: [4700, 2900], dir: down}
 
 nc: [T_U2.C5]
 

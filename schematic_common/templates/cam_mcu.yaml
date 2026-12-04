@@ -1,17 +1,19 @@
-# Template cam_mcu (drafter dc, 2026-12-04, phase 1 pilot C): the MCU side of the camera bus.
+# Template cam_mcu (drafter dc, 2026-12-04, phase 1 pilot C; fix round after rv2): the MCU side of the camera bus.
 # Local coordinates (mil): origin = U2 unit 5 (E, Sensor); row n of the unit's right side = y -1400 + 100 n
 # (CLK0 row 0, P1_9 / P1_6 rows 2-3, P1_5 / P1_11 / P1_12 rows 4-6, P1_13 / P6_2 / P1_20 rows 7-9, P1_14 row 10,
 # data P0_0 ... P2_6 rows 12-19, P2_13 ... P1_1 rows 21-26, P2_10 row 28). Every line ends at the FAR COLUMN
 # x = 3100, where the board continues it: C with wires to the die (die23), A / D with global labels to J3.
 # Lines at the far column: MCLK row 0 (after R4), ARESET row 2, FRAME row 6, RW row 7, PCLK row 8 (after R5, C),
 # DATA0-7 rows 12-19 (after L2 / L5).
-# Design for the other boards (style 8; wires to R4 / L2 / L5 are drawn by COORDINATES, so a board whose part is
-# turned the other way on its PCB omits the T_ ref and places its own symbol with the pins on the same points):
-#   A: omit [T_R5, T_R4, T_L5, nc_ssp, nc_e8]; own R4 rot 90 at [1400, -1400] (R4.1 = CLK0 on A), own L5 rot 270 at
-#      [2700, 400] (A's L5 has the MCU on pins 1-4), own PCLK wire from U2.J8 (no R5 on A), own SSP lines
-#      (A10 + J2, A8 + J1, K1, K2 -> R2 -> MISO, E8 -> FPA_EN) and the J3 labels at x = 3100.
+# Design for the other boards (style 8). R4 (2-pin) takes `turn:` where its pads run the other way; the bead arrays
+# (8 pins) are wired by COORDINATES, so a board whose array is turned the other way on its PCB omits the T_ ref and
+# places its own array with the pins on the same points. The far side is named by the board (C: local labels CAM_*
+# before the die; A / D: global labels / J3).
+#   A: turn [T_R4] (R4.1 = CLK0 on A); omit [T_R5, T_L5, nc_ssp, nc_e8]; own L5 rot 270 at [2700, 400] (A's L5 has
+#      the MCU on pins 1-4; its texts on one line below it, A's SSP lines pass under), own PCLK wire from U2.J8 (no
+#      R5 on A), own SSP lines (A10 + J2, A8 + J1, K1, K2 -> R2 -> MISO, E8 -> FPA_EN) and the J3 labels at x = 3100.
 #   D: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2700, 300] (D's L5: MCU on 5-8 in the other order), own PCLK
-#      wire, own SSP lines (as A, E8 stays a no-connect: keep nc_e8).
+#      wire, own SSP lines (as A, R2.2 = P1_1; E8 stays a no-connect: keep nc_e8).
 description: "Camera bus, MCU side: U2 unit E (Sensor) with the ball groups joined at the unit (ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10), R4 on MCLK (CLK0), R5 on PCLK (C only), the bead arrays L2 / L5 on DATA0-7; ends at the far column x = 3100. Boards: C (pilot, identity), A, D (phase 2: far side to J3)"
 uses:
   T_U2: "family:LPC4330FET100"

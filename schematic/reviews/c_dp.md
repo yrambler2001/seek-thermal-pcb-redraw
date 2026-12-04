@@ -123,3 +123,20 @@ far away beside the camera rail array R2), above the datasheet's 10 uF (Power, L
   optional parts by REF.PIN. A `turn:` placement key in `sch.py` would simplify A / D (recommendation).
 - ERC flags include the USB / camera rails (dc must use power symbols for CAM_VCC<n>); BUCK_MODE needs a global label
   at U2.H6 on the MCU sheet (dm).
+
+## Fix round (fixer dp, 2026-12-04; reviews `review_rv1.md`, `review_rv2.md`)
+
+| Item | What changed |
+|---|---|
+| rv1-1 (BUCK_MODE `[3]` on C1's value) | `buck_tps62590`: T_C1 `fields: left`; C1's Ref / Value now sit left of the body under the rail, the `[3]` is ~300 mil clear of C1 (checked at 1x on an integrated private build, `work/schematic/dp/C_dp_int-2.png`). A's proof re-placed C1 with `fields: left` too |
+| rv1-4 (MCU frame title, 1.3) | `mcu_power` frame: "MCU supply: VDD -> U2 VDDREG / VDDIO, VDDA filter (U2A)" |
+| rv2-2 (C18 is U6's bypass cap) | `mcu_power`: T_C18, its rail extension and its GND symbol removed; VDD now named at the rail's left end; everything inside the frame moved 400 mil left, frame 7600 -> 7200 wide (new local points: C8 [800,1400], C25 [1800,1400], C12 [6100,2400], R26 [6700,3400]; the rest -400 in x). C's `power.yaml` drops `T_C18: C18` (C18 not placed in my build: expected, du draws it in `auth_mfi337`). Proofs A / B / D updated (C18 out, own-part points -400) and rebuilt: 0 errors, 11 nets same pads, 0 split / 0 joined, lint 0 |
+| ERC flags | the 5 flags (with their power symbols and wires) of USB0_VDDA3V3, USB0_VSSA, CAM_VCC21 / 19 / 2 removed; 7 left, 700 mil apart in power-tree order: VBUS, VIN, VIN_A, VDD, VDDA, VSSA, GND; frame 8500 -> 5300 wide |
+| rv1-10 (optional) | template headers now give each board's delta as `refs:` / `turn:` / `omit` (the tool's new `turn:`): D maps `T_L1: FB1` + turn (same `Device:FerriteBead`), B maps `T_C2: C7` + turn and omits T_C7; D's FB3 (another symbol than T_L27) stays omit + own part. Header lists only: the proofs were not re-written in `turn:` form (not rebuilt for this item) |
+
+Checks after the round: private build `tools/sch.py C --work dp` 0 errors (warnings: other sheets' parts, C18);
+schcheck lint **0**, netlist 11 nets same pads, **0 split / 0 joined**, parity only BUCK_FB / BUCK_SW names (13a); ERC
+on my sheet: only the U2 "units not placed" items (the 5 `pin_not_connected` are gone). Integrated private build
+(`C/decisions/schematic` + this sheet, `--work dp_int`): 0 errors, netlist 68 / 68 nets, 0 split / 0 joined, lint 0;
+ERC 5 `power_pin_not_driven` (the USB / camera rails until du / dc add their flags) + the 8 decided `pin_to_pin`.
+Picture: `work/schematic/dp/C_dp-2.png` (my build), `work/schematic/dp/C_dp_int-2.png` (page 2 with the `[3]`).

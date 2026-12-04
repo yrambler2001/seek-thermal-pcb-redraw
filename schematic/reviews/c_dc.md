@@ -95,3 +95,30 @@ CAM_FRAME -> `Net-(U2E-P1_11)`, P0_0 -> `Net-(U2E-P0_0)`, U3_4 -> `Net-(TP5-Pad1
 | # | Where | Question |
 |---|---|---|
 | 1 | Camera, shutter block (A5-A6), labels FLAG+ / FLAG- | On B / C the coil nets stay on the sheet, so they are local labels and the PCB names become `/Camera/FLAG+` / `/Camera/FLAG-` at the sync, while A, D and the sensor boards keep `FLAG+` / `FLAG-` (global, they cross J3 / P3). (a) keep it so (13a, drawn), or (b) global labels on B / C too, so all nine keep the family name you chose in SC0a q1 |
+
+## Fix round (fixer dc, after review rv2, 2026-12-04)
+
+Changed: `C/decisions/schematic/sheets/camera.yaml`, `schematic_common/templates/cam_mcu.yaml` (header only),
+`die23.yaml`, `shutter.yaml`. Picture: `work/schematic/dc/C_dc-5.png`.
+
+| Item | What was done |
+|---|---|
+| Labels (decided; rv2-3) | 13 local labels CAM_MCLK, CAM_ARESET_N, CAM_FRAME, CAM_RW, CAM_PCLK, CAM_DATA0-7 on C's board-own wires, one column, points at x 6100 = 200 mil before the die's pin ends, `dir: left`; every label clears its line's step (DATA7's step at 5500). For that the die23 placement moved 600 mil right ([6700, 5100]; R2, rails, caps, flags move with it, the board wires end on U3.x and stretch), the frame is 7300 wide (x 800-8100), the shutter placement moved to [9000, 2100] (frame tops level at y 1000, 300 mil gap). Not in die23: the 304 boards name these nets at P3 |
+| rv2-4 | `shutter`: GLOBAL labels FLAG+ / FLAG- at the line ends [3200, -400] / [3200, 200] (`dir: right`, output) on every board; TH2 on a 200 mil stub up from FLAG+ at x 2900 (rot 90, pin down), TH1 on a stub down from FLAG- (rot 270, pin up), fields right; frame top at local -1100, 2300 tall; room for an intersheet reference after each label. A / D: refs `T_C11: C3`, omit `[T_TH1, T_TH2, note_coil]` (the stubs go with them), `turn: [T_R9, T_C11]` |
+| ERC flags (decided) | `die23`: a PWR_FLAG on CAM_VCC21 / 19 / 2 where R2 makes each rail: 200 mil stub down at x -3200, flag pointing down (away from the rail), id `erc_flag`; the power-symbol stubs moved to x -3700, the TPs to -2800 / -2400 so no texts touch |
+| rv2-7 | Camera frame title "Camera bus and sensor supply: U2 unit E, +2V8 -> die (U3)" (retitled, not split) |
+| rv2-11 | die23 header, S304_full: U3.4 (U3_4, one pad, probe via) gets a 200 mil stub with a local label U3_4 (no TP, no no-connect) |
+| rv2-12 | the note is now in `die23` as `note_die` (local [-5700, 2200], C: the frame's bottom row), text without a ref: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"; C's board-own note removed |
+| `turn:` | template headers rewritten: A `turn: [T_R4]` (cam_mcu), A / D `turn: [T_R9, T_C11]` (shutter), S304_half `turn: [T_C4, T_C5]`, S304_full `turn: [T_C4, T_C16, T_C5, T_C17]` (die23); the 8-pin arrays (L5 on A / D, R2 on the 304 boards) stay omit + own part on the same pin points (`turn` is for 2-pin symbols only) |
+| 4.2 long rails | kept (reviewers accepted them) |
+
+Checks:
+
+| Check | Result |
+|---|---|
+| `tools/sch.py C --work dc` (Camera sheet only) | 0 errors; warnings only "not placed" (other sheets) |
+| schcheck lint | 0 problems, 0 style notes |
+| netlist, my 22 parts + U2 E / F | every pad on its PCB net, 0 split, 0 joined; names: CAM_* -> `/Camera/CAM_*`, FLAG+ / FLAG- keep their names (global) |
+| ERC (private) | +2V8 and GND not driven (made / flagged on Power) + U2 units not placed: expected; the CAM_VCC rails no longer appear |
+| proofs with the new templates + `turn` | A (cam_mcu + shutter), D (the same), S304_half (die23): each 0 errors, 0 split, 0 joined, lint 0 (S304_half: 1, the proof root's sheet-symbol text) |
+| integrated snapshot (all sheets as on disk, `--work dc_all --force`) | the USB sheet is mid-fix (rv2-2: `T_C18` in auth_mfi337 not mapped yet: 4 tool errors there, not Camera); forced build: netlist 68 / 68 same pads, 0 split, 0 joined; lint 0; ERC 8 items, all the decided `pin_to_pin` (MCU), none on Camera |

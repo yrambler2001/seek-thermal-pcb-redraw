@@ -387,6 +387,61 @@ def ceil_to(v, step):
     return math.ceil(round(v / step, 6)) * step
 
 
+GFX_KINDS = ("rect", "polyline", "circle", "arc")
+GFX_FILLS = ("none", "outline", "background")
+
+
+def graphic_item(g, where: str, P: Problems):
+    """One `graphics:` item of a family symbol unit (mm, y up, origin = the symbol's anchor) -> KiCad s-expression:
+    {rect: [[x0, y0], [x1, y1]]} | {polyline: [[x, y], ...]} | {circle: [x, y], r: R} | {arc: [start, mid, end]},
+    each with optional width (mm, 0 = KiCad's default line) and fill (none | outline | background)."""
+    if not isinstance(g, dict):
+        P.err(where, "not a mapping")
+        return None
+    kinds = [k for k in GFX_KINDS if k in g]
+    if len(kinds) != 1:
+        P.err(where, f"one of {', '.join(GFX_KINDS)} per item")
+        return None
+    k = kinds[0]
+    check_keys(g, {k} | ({"r"} if k == "circle" else set()), {"width", "fill", "note"}, where, P)
+    width, fill = g.get("width", 0), str(g.get("fill", "none"))
+    if not isinstance(width, (int, float)) or width < 0:
+        P.err(where, f"width {width!r}: mm, 0 or more")
+        width = 0
+    if fill not in GFX_FILLS:
+        P.err(where, f"fill {fill!r}: {', '.join(GFX_FILLS)}")
+        fill = "none"
+
+    def pt(v):
+        if isinstance(v, list) and len(v) == 2 and all(isinstance(c, (int, float)) for c in v):
+            return r4(v[0]), r4(v[1])
+        P.err(where, f"point {v!r}: [x, y] in mm")
+        return None
+    v = g[k]
+    pts = [pt(q) for q in v] if k != "circle" and isinstance(v, list) else ([pt(v)] if k == "circle" else [])
+    need = {"rect": (2, 2), "polyline": (2, 10 ** 6), "arc": (3, 3), "circle": (1, 1)}[k]
+    if not need[0] <= len(pts) <= need[1]:
+        P.err(where, f"{k}: {need[0]}{'' if need[0] == need[1] else ' or more'} point(s)")
+        return None
+    if any(q is None for q in pts):
+        return None
+    if len(set(pts)) < len(pts) and k in ("rect", "arc"):
+        P.err(where, f"{k}: the points must differ")
+        return None
+    tail = [S("stroke", S("width", width), S("type", Sym("default"))), S("fill", S("type", Sym(fill)))]
+    if k == "rect":
+        return S("rectangle", S("start", *pts[0]), S("end", *pts[1]), *tail)
+    if k == "polyline":
+        return S("polyline", S("pts", *[S("xy", *q) for q in pts]), *tail)
+    if k == "arc":
+        return S("arc", S("start", *pts[0]), S("mid", *pts[1]), S("end", *pts[2]), *tail)
+    r = g.get("r")
+    if not isinstance(r, (int, float)) or r <= 0:
+        P.err(where, f"r {r!r}: mm, more than 0")
+        return None
+    return S("circle", S("center", *pts[0]), S("radius", r4(r)), *tail)
+
+
 def family_symbol(spec: dict, where: str, P: Problems):
     """A family symbol (YAML, the common contract) -> its lib_symbols s-expression named "family:<name>"."""
     check_keys(spec, {"name", "units"}, {"ref", "value", "description", "keywords", "datasheet", "source", "fits",
@@ -412,7 +467,11 @@ def family_symbol(spec: dict, where: str, P: Problems):
         if not isinstance(u, dict):
             P.err(uw, "not a mapping")
             continue
-        check_keys(u, {"pins"}, {"name", "width", "note"}, uw, P)
+        check_keys(u, {"pins"}, {"name", "width", "note", "body", "graphics"}, uw, P)
+        body_kind = str(u.get("body", "box"))
+        if body_kind not in ("box", "none"):
+            P.err(uw, f"body {body_kind!r}: box (default) or none")
+            body_kind = "box"
         pins = u.get("pins") or {}
         if not isinstance(pins, dict) or set(pins) - {"left", "right", "top", "bottom"}:
             P.err(uw, "pins: a mapping with left / right / top / bottom lists")
@@ -429,7 +488,22 @@ def family_symbol(spec: dict, where: str, P: Problems):
                     check_keys(e, {"gap"}, set(), pw, P)
                     slots += [None] * int(e["gap"])
                     continue
-                check_keys(e, {"num", "name", "type"}, {"shape", "note"}, pw, P)
+                check_keys(e, {"num", "name", "type"}, {"shape", "note", "at", "length"}, pw, P)
+                pat = plen = None   # explicit connection end [x, y] (mm, y up) / length (mm): else the row layout
+                if e.get("at") is not None:
+                    a = e["at"]
+                    if not (isinstance(a, list) and len(a) == 2 and all(isinstance(v, (int, float)) for v in a)):
+                        P.err(pw, f"at {a!r}: [x, y] in mm, the pin's connection end (y up, origin = the anchor)")
+                    elif not all(abs(v / GRID - round(v / GRID)) < 1e-6 for v in a):
+                        P.err(pw, f"at {a}: not on the 1.27 mm (50 mil) grid")
+                    else:
+                        pat = (float(a[0]), float(a[1]))
+                if e.get("length") is not None:
+                    ln_ = e["length"]
+                    if not isinstance(ln_, (int, float)) or ln_ <= 0 or abs(ln_ / GRID - round(ln_ / GRID)) > 1e-6:
+                        P.err(pw, f"length {ln_!r}: mm, a multiple of 1.27")
+                    else:
+                        plen = float(ln_)
                 nums = [str(x) for x in e["num"]] if isinstance(e.get("num"), list) else [str(e.get("num"))]
                 if not nums or any(not n or n == "None" for n in nums):
                     P.err(pw, "num missing")
@@ -445,7 +519,7 @@ def family_symbol(spec: dict, where: str, P: Problems):
                 if sh not in PIN_SHAPES:
                     P.err(pw, f"shape {sh!r} unknown ({', '.join(sorted(PIN_SHAPES))})")
                 nm = "" if e.get("name") in (None, "~") else str(e.get("name"))   # "~" / "" = no name
-                slots.append((nums, nm, et, sh))
+                slots.append((nums, nm, et, sh, pat, plen))
             sides[side] = slots
         uname = str(u.get("name", "")) if u.get("name") is not None else ""
         lname = max([text_w(s[1]) for s in sides["left"] if s] + [0])
@@ -474,27 +548,45 @@ def family_symbol(spec: dict, where: str, P: Problems):
         top = math.floor(round(h / 2 / PIN_PITCH, 6)) * PIN_PITCH
         bot = top - h
         items = []
-        items.append(S("rectangle", S("start", r4(x0), r4(top)), S("end", r4(x1), r4(bot)),
-                       S("stroke", S("width", 0.254), S("type", Sym("default"))),
-                       S("fill", S("type", Sym("background")))))
+        if body_kind == "box":
+            items.append(S("rectangle", S("start", r4(x0), r4(top)), S("end", r4(x1), r4(bot)),
+                           S("stroke", S("width", 0.254), S("type", Sym("default"))),
+                           S("fill", S("type", Sym("background")))))
         if uname:
             items.append(S("text", uname, S("at", r4(x0 + 0.762), r4(top - label_depth), 0), eff(TEXT, "left")))
+        graphics = u.get("graphics") or []
+        if not isinstance(graphics, list):
+            P.err(uw, "graphics: a list of rect / polyline / circle / arc items")
+            graphics = []
+        for gi, g in enumerate(graphics, 1):
+            gx = graphic_item(g, f"{uw} graphics {gi}", P)
+            if gx is not None:
+                items.append(gx)
 
-        def pin(slot, x, y, ang):
-            nums, nm, et, sh = slot
+        def pin(slot, x, y, ang, ln_):
+            nums, nm, et, sh = slot[:4]
             num = nums[0] if len(nums) == 1 else "[" + ",".join(nums) + "]"
-            return S("pin", Sym(et), Sym(sh), S("at", r4(x), r4(y), ang), S("length", pin_len),
+            return S("pin", Sym(et), Sym(sh), S("at", r4(x), r4(y), ang), S("length", ln_),
                      S("name", nm, eff()), S("number", num, eff()))
-        for side, x, ang in (("left", x0 - pin_len, 0), ("right", x1 + pin_len, 180)):
+        for side, edge, ang, sgn in (("left", x0, 0, -1), ("right", x1, 180, 1)):
             for i, slot in enumerate(sides[side]):
                 if slot:
-                    items.append(pin(slot, x, top - (s0 + i) * PIN_PITCH, ang))
-        for side, y, ang in (("top", top + pin_len, 270), ("bottom", bot - pin_len, 90)):
+                    ln_ = slot[5] if slot[5] is not None else pin_len
+                    x, y = slot[4] if slot[4] is not None else (edge + sgn * ln_, top - (s0 + i) * PIN_PITCH)
+                    items.append(pin(slot, x, y, ang, ln_))
+        for side, edge, ang, sgn in (("top", top, 270, 1), ("bottom", bot, 90, -1)):
             for x, slot in tb_x[side]:
-                items.append(pin(slot, x, y, ang))
+                ln_ = slot[5] if slot[5] is not None else pin_len
+                px, py = slot[4] if slot[4] is not None else (x, edge + sgn * ln_)
+                items.append(pin(slot, px, py, ang, ln_))
         body.append(S("symbol", f"{name}_{ui}_1", *items))
         if first_box is None:
-            first_box = (x0, top + (pin_len if sides["top"] else 0), bot - (pin_len if sides["bottom"] else 0))
+            if body_kind == "box":
+                first_box = (x0, top + (pin_len if sides["top"] else 0), bot - (pin_len if sides["bottom"] else 0))
+            else:               # no box: the fields' library places from the drawn extent
+                ext = LibSym(f"{FAMILY}:{name}", S("symbol", f"{FAMILY}:{name}",
+                                                   S("symbol", f"{name}_1_1", *items))).box(1)
+                first_box = (ext[0], ext[3], ext[1])
     if first_box is None:
         return None
     x0, ytop, ybot = first_box
@@ -715,7 +807,7 @@ ITEM_KEYS = {
     "symbols": ({"ref", "at"}, {"unit", "rot", "mirror", "fields", "show", "hide", "field_at", "id", "note"}),
     "wires": ({"pts"}, {"id", "note"}),
     "labels": ({"net", "at"}, {"dir", "rot", "kind", "shape", "id", "note", "size"}),
-    "power": ({"net", "at"}, {"dir", "rot", "symbol", "id", "note"}),
+    "power": ({"net", "at"}, {"dir", "rot", "symbol", "style", "id", "note"}),
     "flags": ({"at"}, {"dir", "rot", "id", "note"}),
     "nc": ({"at"}, {"id", "note"}),
     "texts": ({"at", "text"}, {"size", "justify", "rot", "bold", "id", "note"}),
@@ -1158,7 +1250,13 @@ class Drawing:
                     continue
                 if kind == "power":
                     net = str(e["net"])
-                    lid = str(e.get("symbol") or self.power_symbol_for(net))
+                    style = e.get("style")
+                    if style is not None and style not in ("ground", "supply"):
+                        P.err(w, f"style {style!r}: ground or supply")
+                        style = None
+                    if style is not None and e.get("symbol"):
+                        P.err(w, "style and symbol together: the symbol decides, drop one")
+                    lid = str(e.get("symbol") or self.power_symbol_for(net, style))
                 else:
                     net, lid = "PWR_FLAG", "power:PWR_FLAG"
                 ls = self.lib.get(lid)
@@ -1435,12 +1533,15 @@ class Drawing:
                 self._children.setdefault(c.parent, []).append({"sheet": c, "at": at, "size": size, "pins": pins})
         return self._children.get(sh.id, [])
 
-    def power_symbol_for(self, net):
-        if self.lib.get(f"power:{net}") is not None:
-            return f"power:{net}"
-        if "GND" in net.upper() or net.upper().startswith("VSS"):
-            return GROUND_GENERIC
-        return SUPPLY_GENERIC
+    def power_symbol_for(self, net, style=None):
+        """The power symbol of a net: ground style for a name holding GND or VSS anywhere (USB0_VSSA, VSSA, VSSIO;
+        KiCad's own symbol only for its GND family: GND, GNDA, GNDD ...), else the supply style (KiCad's own
+        power:<net> when it has one, else power:VCC); `style: ground | supply` overrides the name rule."""
+        u = net.upper()
+        own = f"power:{net}" if self.lib.get(f"power:{net}") is not None else None
+        if style == "ground" or (style is None and ("GND" in u or "VSS" in u)):
+            return own if own and u.startswith("GND") else GROUND_GENERIC
+        return own if own and not u.startswith("GND") else SUPPLY_GENERIC
 
     def dir_rot(self, e, ls: LibSym, w):
         """KiCad rotation of a power symbol / flag from `dir` (where it points) or `rot`."""
@@ -2131,7 +2232,9 @@ def cmd_lib(a):
         print(f"wrote {d / 'family.kicad_sym'}")
     for nm, spec in sorted(lib.specs.items()):
         ls = lib.get(f"{FAMILY}:{nm}")
-        print(f"  {nm}: {len(ls.units)} unit(s), {len(ls.pad_pins)} pads")
+        boxes = "; ".join(f"{u}: [{', '.join(f'{v:g}' for v in ls.box(u, pins=False))}]" for u in sorted(ls.units))
+        print(f"  {nm}: {len(ls.units)} unit(s), {len(ls.pad_pins)} pads; drawn body per unit "
+              f"[x0, y0, x1, y1] mm, y up: {boxes}")
     if a.gallery:
         gallery(lib, Path(a.out) if a.out else ROOT / "work" / "schematic" / "gallery")
     return 1 if P.errors else 0

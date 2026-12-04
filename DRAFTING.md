@@ -637,7 +637,32 @@ units:                       # one entry = one KiCad unit (A, B, C ...)
   pin's name (and the unit label); every top / bottom name ends inside the body. Top / bottom pins are centred.
 - A symbol with more than one unit is written with KiCad's "units not interchangeable" flag (`ki_locked`). Units
   carry no KiCad `unit_name`: KiCad 10 would then show the reference as `U2Power` instead of `U2A`.
-- `tools/sch.py --lib --gallery` builds and checks every symbol file and draws all units on one sheet + PDF.
+- `tools/sch.py --lib --gallery` builds and checks every symbol file and draws all units on one sheet + PDF; `--lib`
+  prints each unit's drawn body `[x0, y0, x1, y1]` (mm, y up), the frame for a unit's `graphics`.
+
+**Graphics and symbols without a box** (agent tx; example `XRCGB24M.yaml`, a crystal drawn as KiCad's
+`Device:Crystal_GND24`). Coordinates in mm, **y up**, origin = the symbol's anchor (KiCad's symbol editor and
+`.kicad_sym` files; the box's corners: `--lib`):
+
+```yaml
+units:
+  - body: none               # optional: box (default: the sized rectangle) | none (only the graphics below)
+    graphics:                # optional, drawn in the unit (with a box: over it); width mm (0 = KiCad's default
+                             # line), fill: none (default) | outline (solid, the line colour) | background (body colour)
+      - {rect: [[-1.143, 2.54], [1.143, -2.54]], width: 0.3048}          # two corners
+      - {polyline: [[-2.032, -1.27], [-2.032, 1.27]], width: 0.508}      # 2 or more points
+      - {circle: [0, 0], r: 1.27, fill: outline}                         # centre + radius
+      - {arc: [[-2.54, 0], [0, 2.54], [2.54, 0]]}                        # start, a point on the arc, end
+    pins:
+      left:
+        - {num: "1", name: "", type: passive, at: [-5.08, 0], length: 2.54}
+```
+- A pin may carry `at: [x, y]` (its connection end, mm, y up, on the 1.27 mm grid) and `length` (mm, a multiple
+  of 1.27); its side still says which way it points (a `left` pin's body end is to the right of `at`). Without
+  `at` a pin takes its row place as above (also with `body: none`: then `width` and the rows set where the pins
+  end, as if there were a box); without `length` it has the symbol's `pin_length`.
+- A symbol with graphics is checked like the others (pins against the land); the drawn extent (graphics and pins)
+  is what field places and the overlap warnings use.
 
 ### Coordinates
 
@@ -697,8 +722,14 @@ wires:                                                  # polylines, orthogonal 
 labels:
   - {net: BUCK_MODE, at: [4400, 3300], dir: left, kind: global, shape: input}  # kind: global | local | hier
 power:
-  - {net: GND, at: [5200, 3900], dir: down}             # the symbol is picked by net (power:<net> if KiCad has
-  - {net: VIN_LDO, at: [4000, 2200], dir: up, symbol: "power:VCC"}   # it, else power:VCC / power:GND styled)
+  - {net: GND, at: [5200, 3900], dir: down}             # the symbol is picked by net: ground style for a name
+                                                        # holding GND or VSS anywhere (USB0_VSSA, VSSA, VSSIO:
+                                                        # power:GND with the name; KiCad's own only for GND, GNDA
+                                                        # ...), else KiCad's power:<net> if it has one, else
+                                                        # power:VCC with the name
+  - {net: VIN_LDO, at: [4000, 2200], dir: up, symbol: "power:VCC"}   # symbol: a fixed one
+  - {net: AGND_X, at: [4400, 2200], dir: down, style: supply}        # style: ground | supply overrides the name
+                                                                     # rule (not together with symbol:)
 flags:
   - {at: [3600, 3000], dir: down}                       # PWR_FLAG (ERC: a power net with no power output)
 nc: [U2.A9, U2.B10]                                     # no-connect flags (on a pin end; the pad must have no net)

@@ -1,16 +1,19 @@
-# Template ldo_main (drafter dp, phase 1, 2026-12-04): the main 2.8 V LDO, VIN -> L27 -> VIN_A -> U1 LP5907 ->
-# +2V8, as TI's typical application (input cap left, EN tied to IN, output caps right). Local coordinates (mil): the
-# frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
+# Template ldo_main (drafter dp, phase 1, 2026-12-04; fix round 2026-12-04: header deltas as refs / turn): the main
+# 2.8 V LDO, VIN -> L27 -> VIN_A -> U1 LP5907 -> +2V8, as TI's typical application (input cap left, EN tied to IN,
+# output caps right). Local coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on
+# the page.
 #
 # Pad orientation: drawn with board C's pads (C's map is the identity). L27, C14 and C2 (on every board) are wired by
-# COORDINATES: a board whose pads run the other way (or with another symbol: D's bead FB3) omits the T_ ref and places
-# its own part at the same point (turned by 180 where its pads are reversed). The optional parts are wired by REF.PIN
-# so `omit` drops their wires: C7 (C's 22 uF bulk cap) on its own tap, TP9 at the end of the rail extension right of
-# the +2V8 name (omitting T_TP9 drops the extension; omit T_C7 with it).
+# COORDINATES: a board whose pads run the other way lists the ref in the placement's `turn:`; a board part of the same
+# symbol under another ref is just mapped (`refs:`); a part with another symbol (D's bead FB3 for the inductor L27)
+# is omitted and placed by the board on the same point (the wires stay). The optional parts are wired by REF.PIN so
+# `omit` drops their wires: C7 (C's 22 uF bulk cap) on its own tap, TP9 at the end of the rail extension right of the
+# +2V8 name (omitting T_TP9 drops the extension; omit T_C7 with it).
 # The frame leaves one free note line (y 1800) for a board's own "As built:" note.
 #
-# Boards: A (omit T_C7, T_TP9; turn L27, C2), B (no C2: its single output cap C7 sits on C2's place, turned; omit
-# T_C2, T_C7; turn L27, C14), C (identity), D (FB3 for L27: omit T_L27, own FB3; omit T_C7, T_TP9; turn C14).
+# Boards: A (omit T_C7, T_TP9; turn: T_L27, T_C2), B (no C2: refs T_C2: C7, its single output cap, the same Device:C;
+# omit T_C7; turn: T_L27, T_C14, T_C2), C (identity), D (omit T_L27 + own FB3 Device:FerriteBead on [1100, 600]
+# rot 90; omit T_C7, T_TP9; turn: T_C14).
 description: "Main LDO VIN -> L27 -> VIN_A -> +2V8 2.8 V (LP5907 X2SON, EN = IN, input cap C14, output cap C2 (+ C7 on C), TP9 on +2V8); boards A, B, C, D"
 uses:
   T_L27: "Device:L"

@@ -135,3 +135,53 @@ tools/sch.py's `SCH_DRAWING` + an `erc` and a `text_variables` key into the buil
 |---|---|
 | before the change | keys `board`, `meta`, `net_settings` only: `schematic`, `erc`, `text_variables` lost |
 | after the change (copy, then the replaced `tools/draw.py`) | `schematic`, `erc`, `text_variables` kept; `meta`, `net_settings` as after a fresh build; `board` too except `drc_exclusions`, whose uuids change with every build (as before) |
+
+## Follow-ups 2 (review rv1-8, rv1-9; coordinator, 2026-12-04)
+
+Tested on copies (`work/schematic/tx/sch.py`; symbol files from `work/schematic/tx/symbols/` through the launcher
+`run_sym.py`), then `tools/sch.py` and `schematic_common/symbols/XRCGB24M.yaml` replaced in one write each (both
+checked unchanged since copied).
+
+### 1. Graphics in family symbols (rv1-8), X1 drawn as a crystal
+
+New keys in a symbol file's unit (DRAFTING.md "Symbol files", new paragraph "Graphics and symbols without a box"):
+
+| Key | What |
+|---|---|
+| `graphics:` | a list drawn in the unit: `{rect: [[x0, y0], [x1, y1]]}`, `{polyline: [[x, y], ...]}`, `{circle: [x, y], r: R}`, `{arc: [start, mid, end]}`; each with `width` (mm, 0 = KiCad's default line) and `fill` (`none` default, `outline`, `background`). mm, **y up**, origin = the anchor, as in `.kicad_sym` (KiCad's own graphics copy over unchanged) |
+| `body: none` | no sized rectangle (default `box`); with a box the graphics are drawn over it |
+| pin `at: [x, y]`, `length` | the pin's connection end (mm, y up, 1.27 mm grid) and length (multiple of 1.27); the side still gives the direction. Without `at` the row layout places the pin (also under `body: none`: `width` + rows, as if there were a box) |
+
+`--lib` now prints each unit's drawn body `[x0, y0, x1, y1]` (the frame for graphics inside a box). Refusals (test
+symbol `symtest_bad/TX_BAD.yaml`, 12 errors): unknown body, unknown or two graphics kinds, wrong point counts, a
+circle without `r`, an arc with equal points, unknown fill, negative width, a bad point, a pin `at` off the 1.27 grid,
+a `length` not a multiple of 1.27. Every kind and fill drawn: `symtest_good/TX_GFX.yaml`, picture
+`work/schematic/tx/gfx_test.png`. Existing symbols: `family.kicad_sym` byte-identical to before.
+
+**XRCGB24M** (fields unchanged; the unit's `note` says where the look comes from): `body: none` and the graphics of
+KiCad's `Device:Crystal_GND24` (two electrodes 0.508 mm wide, the quartz rectangle, the case as brackets above and
+below), plus a case lead up to pin 2 (KiCad's draws only the lower one: its 2 / 4 share one pin). Pins 1 / 3 left /
+right (passive, length 2.54), 2 top / 4 bottom (no_connect, length 1.27). **The pin ends did not move**: 1 [-5.08, 0],
+3 [5.08, 0], 2 [0, 5.08], 4 [0, -5.08] mm, as the box version had them; on C's MCU sheet X1.1 [1600, 2100], X1.3
+[2000, 2100], X1.2 [1800, 1900], X1.4 [1800, 2300] mil (`--pins X1`): the load-cap wires need no change, and X1's
+fields stay where they were. Pictures: gallery `work/schematic/tx/x1_gallery.png`, C's MCU sheet at 150 dpi
+`work/schematic/tx/c_x1_mcu.png`.
+
+### 2. Ground style for VSS names (rv1-9)
+
+`power_symbol_for`: a name holding `GND` or `VSS` anywhere gets the ground style: `power:GND` with the net's name, or
+KiCad's own symbol for its GND family (GND, GNDA, GNDD ...). Other names as before (KiCad's `power:<net>` when it
+exists, else `power:VCC` with the name). New optional `style: ground | supply` on a `power:` item overrides the name
+rule (refused: another value, or together with `symbol:`). Changed picks: **VSSA** (was KiCad's `power:VSSA`, a filled
+arrow), **USB0_VSSA** (was `power:VCC`), VSS; all else as before (checked over 15 names, `style_test.py`). DRAFTING.md:
+the `sheets/<id>.yaml` example's power lines.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `tools/sch.py --lib --gallery` | 12 symbols, 0 errors, 0 warnings; X1 reads as a crystal (picture above) |
+| selftest | ERC 0; parity / netlist as before |
+| style test (`st_style/`: GND drawn `style: supply`, a SIG power symbol `style: ground`; `st_style_bad/`) | `power:VCC` named GND and `power:GND` named SIG; netlist 2 same, 0 split, 0 joined; refusals as listed |
+| Regression (`regress.py`, 7 decision sets) | byte-identical except the intended symbols: VSSA x 2 on the style sample's Power sheet, VSSA x 2 on C's Power, USB0_VSSA on C's USB (only the lib_id and its angle; same places, same values) |
+| C integrated (`tools/sch.py C --work tx_int` + `schcheck --no-erc --no-parity`) | C's decisions are mid-fix right now: `usb.yaml`'s `auth_mfi337` placement has no `T_C18` map yet (4 errors, the same with the old tool), so built with `--force`: **68 nets same pads, 0 split, 0 joined; lint 0 problems, 0 style notes**; missing only C18 (that fix) and the fiducials / holes. VSSA / USB0_VSSA now drawn as grounds: `work/schematic/tx/c_vssa_flags.png`, `c_usb0_vssa.png` |

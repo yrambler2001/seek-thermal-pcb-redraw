@@ -1,18 +1,19 @@
-# Board C, sheet "Camera" (page 5, A3; drafter dc, 2026-12-04, phase 1 pilot).
-# Blocks (style 9): Camera bus = templates cam_mcu (U2 unit E, R4, R5, L2, L5) + die23 (U3, R2, rail caps, TP1-TP5)
-# in one frame, joined by board-own wires from cam_mcu's far column (x 4600) to the die's left pins: the five
-# control lines (MCLK and ARESET_N step down to the die's rows, FRAME / RW / PCLK run straight) and the data bus,
-# which steps up two rows together (the die sits two rows higher so L2's texts have room above it).
-# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2), frame included.
+# Board C, sheet "Camera" (page 5, A3; drafter dc, 2026-12-04, phase 1 pilot; fix round after review rv2).
+# Blocks (style 9): Camera bus and sensor supply = templates cam_mcu (U2 unit E, R4, R5, L2, L5) + die23 (U3, R2,
+# rail caps, PWR_FLAGs, TP1-TP5, the as-built note) in one frame, joined by board-own wires from cam_mcu's far column
+# (x 4600) to the die's left pins: the five control lines (MCLK and ARESET_N step down to the die's rows, FRAME / RW
+# / PCLK run straight) and the data bus, which steps up two rows together (the die sits two rows higher so L2's texts
+# have room above it). The camera nets are named by local labels in one column 200 mil before the die's pin ends.
+# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2, global labels FLAG+ / FLAG-), frame included.
 frames:
-  - {at: [800, 1000], size: [6700, 6500], title: "Camera bus: U2 unit E -> image sensor die (U3)"}
+  - {at: [800, 1000], size: [7300, 6500], title: "Camera bus and sensor supply: U2 unit E, +2V8 -> die (U3)"}
 templates:
   - {template: cam_mcu, at: [1500, 5500],
      refs: {T_U2: U2, T_R4: R4, T_R5: R5, T_L2: L2, T_L5: L5}}
-  - {template: die23, at: [6100, 5100],
+  - {template: die23, at: [6700, 5100],
      refs: {T_U3: U3, T_R2: R2, T_C3: C3, T_C15: C15, T_C4: C4, T_C16: C16, T_C5: C5, T_C17: C17,
             T_TP1: TP1, T_TP2: TP2, T_TP3: TP3, T_TP4: TP4, T_TP5: TP5}}
-  - {template: shutter, at: [8400, 1800],
+  - {template: shutter, at: [9000, 2100],
      refs: {T_U2: U2, T_R8: R8, T_R9: R9, T_C11: C11, T_TH1: TH1, T_TH2: TH2}}
 wires:
   # control lines, cam_mcu far column (x 4600) -> die
@@ -30,5 +31,18 @@ wires:
   - [[4600, 5800], [5300, 5800], [5300, 5600], U3.7]
   - [[4600, 5900], [5400, 5900], [5400, 5700], U3.6]
   - [[4600, 6000], [5500, 6000], [5500, 5800], U3.5]      # DATA7
-texts:
-  - {at: [1000, 7300], text: "As built: U3 is a bare sensor die bonded to the board, part unknown (UNK = function unknown)"}
+labels:
+  # the camera bus at the die side: one column, 200 mil before the pin ends (x 6300)
+  - {net: CAM_MCLK, at: [6100, 4400], dir: left, kind: local}
+  - {net: CAM_ARESET_N, at: [6100, 4600], dir: left, kind: local}
+  - {net: CAM_FRAME, at: [6100, 4700], dir: left, kind: local}
+  - {net: CAM_RW, at: [6100, 4800], dir: left, kind: local}
+  - {net: CAM_PCLK, at: [6100, 4900], dir: left, kind: local}
+  - {net: CAM_DATA0, at: [6100, 5100], dir: left, kind: local}
+  - {net: CAM_DATA1, at: [6100, 5200], dir: left, kind: local}
+  - {net: CAM_DATA2, at: [6100, 5300], dir: left, kind: local}
+  - {net: CAM_DATA3, at: [6100, 5400], dir: left, kind: local}
+  - {net: CAM_DATA4, at: [6100, 5500], dir: left, kind: local}
+  - {net: CAM_DATA5, at: [6100, 5600], dir: left, kind: local}
+  - {net: CAM_DATA6, at: [6100, 5700], dir: left, kind: local}
+  - {net: CAM_DATA7, at: [6100, 5800], dir: left, kind: local}

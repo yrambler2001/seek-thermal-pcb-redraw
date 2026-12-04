@@ -1,14 +1,16 @@
-# Template buck_tps62590 (drafter dp, phase 1, 2026-12-04): the buck converter VBUS -> L1 -> VIN -> U4 TPS62590 ->
-# L8 -> VDD 2.28 V, as TI's typical application (input cap left, MODE pull-down, divider + feed-forward cap right of
-# the IC). Local coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
+# Template buck_tps62590 (drafter dp, phase 1, 2026-12-04; fix round 2026-12-04: C1's texts left of the body, clear
+# of BUCK_MODE's intersheet reference): the buck converter VBUS -> L1 -> VIN -> U4 TPS62590 -> L8 -> VDD 2.28 V, as
+# TI's typical application (input cap left, MODE pull-down, divider + feed-forward cap right of the IC). Local
+# coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
 #
 # Pad orientation: drawn with board C's pads (C's map is the identity). The 2-pin parts that every board has (L1, C1,
 # R1, L8, R19, C23, R24, C6) are wired by COORDINATES, not REF.PIN, because other boards number their pads the other
-# way round: such a board omits the T_ ref and places its own part at the same point turned by 180 (the wires stay).
+# way round: such a board lists the ref in the placement's `turn:` (or omits it and places its own part on the same
+# point turned by 180: the wires stay). A board part of the same symbol under another ref is just mapped (`refs:`).
 # The optional parts (TP7, TP8) are wired by REF.PIN on their own stub, so `omit` drops the stub with the part.
 #
-# Boards: A (omit T_TP8; turn C1, R1, R19, R24, C23, C6), B (identity, all parts), C (identity),
-# D (FB1 for L1, no TPs: omit T_L1, T_TP7, T_TP8, own FB1; turn L8, C6).
+# Boards: A (omit T_TP8; turn: T_C1, T_R1, T_R19, T_R24, T_C23, T_C6), B (identity, all parts), C (identity),
+# D (refs T_L1: FB1, the same Device:FerriteBead; omit T_TP7, T_TP8; turn: T_L1, T_L8, T_C6).
 description: "Buck converter VBUS -> VIN -> VDD 2.28 V (TPS62590, L8 2.2 uH, divider 665k / 237k, 22 pF feed-forward, MODE pull-down R1, input bead L1, TP7 on VDD, TP8 on VIN); boards A, B, C, D"
 uses:
   T_L1: "Device:FerriteBead"
@@ -28,7 +30,7 @@ frames:
 
 symbols:
   - {ref: T_L1, at: [800, 800], rot: 90}                 # C: 1 = VBUS (left), 2 = VIN
-  - {ref: T_C1, at: [1500, 1100], rot: 0}                # C: 1 = VIN (top), 2 = GND
+  - {ref: T_C1, at: [1500, 1100], rot: 0, fields: left}  # C: 1 = VIN (top), 2 = GND; texts left (BUCK_MODE's [3])
   - {ref: T_TP8, at: [2000, 600], hide: [Value]}         # VIN test point (B, C)
   - {ref: T_U4, at: [3300, 1000]}
   - {ref: T_R1, at: [2700, 1400], rot: 180, fields: left}  # C: 2 = BUCK_MODE (top), 1 = GND

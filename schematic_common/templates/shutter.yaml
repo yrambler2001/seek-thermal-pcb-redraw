@@ -1,15 +1,15 @@
-# Template shutter (drafter dc, 2026-12-04, phase 1 pilot C): the shutter coil drive, frame included.
+# Template shutter (drafter dc, 2026-12-04, phase 1 pilot C; fix round after review rv2): the shutter coil drive,
+# frame included.
 # Local coordinates (mil): origin = U2 unit 6 (F, Shutter); its pins end at x 500: P2_3 (D8) y -100, P1_17 (H10)
 # y 0, P2_4 (D9) y 200, P2_5 (D10) y 300. Each coil end is driven by one ball directly and one through 100R:
-# FLAG+ = D8 + (H10 -> R8), FLAG- = D9 + (D10 -> R9); the cap across FLAG+ / FLAG-; the coil terminals TH2 / TH1
-# at the line ends (x 3200).
-# Design for the other boards (style 8; wires to R8 / R9 / C11 by COORDINATES, so a board whose part is turned the
-# other way on its PCB omits the T_ ref and places its own symbol with the pins on the same points):
+# FLAG+ = D8 + (H10 -> R8), FLAG- = D9 + (D10 -> R9); the cap across FLAG+ / FLAG-. The lines end in GLOBAL labels
+# FLAG+ / FLAG- at x 3200 on every board (the user's family names; A / D take them to J3.6 / J3.8); the coil
+# terminals TH2 / TH1 (B, C) hang on 200 mil side stubs at x 2900, so A / D omit them cleanly.
+# Design for the other boards (style 8; checked against each nets.yaml):
 #   B: identity (same pads as C).
-#   A / D: omit [T_TH1, T_TH2, lbl, note_coil, T_R9, T_C11]; own R9 rot 90 at [1200, 600] (R9.1 = P2_5 on A / D),
-#      own C3 rot 0 at [2400, -100] (C3.1 = FLAG+); global labels FLAG+ at [3200, -400] and FLAG- at [3200, 200]
-#      (dir right, shape output: the line ends that TH2 / TH1 take on B / C) to J3.6 / J3.8.
-description: "Shutter coil drive: U2 unit F (P2_3 / P1_17 / P2_4 / P2_5), R8 / R9 100R, the cap across FLAG+ / FLAG-, coil terminals TH2 (FLAG+) / TH1 (FLAG-). Boards: C (pilot, identity), B (identity), A / D (no TH1 / TH2: FLAG+ / FLAG- global labels to J3)"
+#   A / D: refs T_C11: C3; omit [T_TH1, T_TH2, note_coil] (the TH stubs go with them); turn [T_R9, T_C11]
+#      (R9.1 = P2_5 and C3.1 = FLAG+ on A / D).
+description: "Shutter coil drive: U2 unit F (P2_3 / P1_17 / P2_4 / P2_5), R8 / R9 100R, the cap across FLAG+ / FLAG-, global labels FLAG+ / FLAG- at the line ends, coil terminals TH2 (FLAG+) / TH1 (FLAG-) on side stubs. Boards: C (pilot, identity), B (identity), A / D (no TH1 / TH2: the labels go to J3)"
 uses:
   T_U2: "family:LPC4330FET100"
   T_R8: "Device:R"
@@ -18,14 +18,15 @@ uses:
   T_TH1: "Connector_Generic:Conn_01x01"
   T_TH2: "Connector_Generic:Conn_01x01"
 frames:
-  - {at: [-600, -800], size: [4600, 2000], title: "Shutter drive: U2 unit F -> FLAG+ / FLAG- (U2)"}
+  - {at: [-600, -1100], size: [4600, 2300], title: "Shutter drive: U2 unit F -> FLAG+ / FLAG- (U2)"}
 symbols:
   - {ref: T_U2, unit: 6, at: [0, 0]}
   - {ref: T_R8, at: [1200, 0], rot: 90, fields: above}
   - {ref: T_R9, at: [1200, 600], rot: 270}
   - {ref: T_C11, at: [2400, -100], rot: 180}
-  - {ref: T_TH2, at: [3400, -400]}
-  - {ref: T_TH1, at: [3400, 200]}
+  # coil terminals on side stubs: TH2 above FLAG+ (pin down), TH1 below FLAG- (pin up)
+  - {ref: T_TH2, at: [2900, -800], rot: 90, fields: right}
+  - {ref: T_TH1, at: [2900, 600], rot: 270, fields: right}
 wires:
   # FLAG+: D8 direct (up to the line), H10 through R8
   - [T_U2.D8, [700, -100], [700, -400], [3200, -400]]
@@ -38,8 +39,11 @@ wires:
   # the cap across the coil terminals
   - [[2400, -400], [2400, -250]]
   - [[2400, 50], [2400, 200]]
+  # the coil terminals (B, C)
+  - [[2900, -400], T_TH2.1]
+  - [[2900, 200], T_TH1.1]
 labels:
-  - {net: FLAG+, at: [2800, -400], kind: local, dir: right, id: lbl}
-  - {net: FLAG-, at: [2800, 200], kind: local, dir: right, id: lbl}
+  - {net: FLAG+, at: [3200, -400], kind: global, dir: right, shape: output}
+  - {net: FLAG-, at: [3200, 200], kind: global, dir: right, shape: output}
 texts:
   - {at: [-400, 1000], text: "Off board: shutter coil between TH1 (FLAG-) and TH2 (FLAG+)", id: note_coil}
