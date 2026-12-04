@@ -1,0 +1,30 @@
+# S304_half, sheet "Power" (page 3, A4), drafter yp (phase 3, 2026-12-04). Flow left -> right, supplies up, ground
+# down. Blocks: the board's own LDO (template sensor_ldo: VIN_A from P3.22 -> U2 LP5907 -> +2V8_CAM for the die's
+# rails on the Sensor sheet; EN = FPA_EN from the main board, R5 22k pull-down) at the top left, the ERC power flags
+# (style 4.5: VIN_A and GND, the rails fed from P3 with no power output on them) at the bottom of the page.
+# S304_half's pads run as the template's; its output cap is C8 (refs T_C9: C8). +2V8_CAM takes no flag (U2 OUT
+# is a power output); the die rails CAM_VCC2 / 19 / 21 and FLASH_VCC take theirs on the Sensor sheet where R2 makes
+# them.
+# C2 (1nF on +2V8_CAM at R2) is drawn there too (die23, board-own).
+
+templates:
+  - template: sensor_ldo
+    at: [700, 900]
+    refs: {T_U2: U2, T_C3: C3, T_C9: C8, T_R5: R5}
+
+frames:
+  - {at: [700, 6100], size: [1600, 1200], title: "ERC power flags"}
+
+wires:
+  # one 200 mil wire per power net of this sheet that no power-output pin drives, in power-tree order
+  - [[1100, 6700], [1100, 6900]]
+  - [[1800, 6700], [1800, 6900]]
+
+power:
+  # supplies: symbol on top pointing up, the flag below; grounds: the flag on top, the symbol below
+  - {net: VIN_A, at: [1100, 6700], dir: up}
+  - {net: GND, at: [1800, 6900], dir: down}
+
+flags:
+  - {at: [1100, 6900], dir: down}
+  - {at: [1800, 6700], dir: up}

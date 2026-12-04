@@ -1,0 +1,46 @@
+# S304_full, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
+# Frame "Sheets": the three sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900) + one
+# line of contents under each. Frame "Board": what the board is (bare 23-land die behind filter arrays, main board A,
+# the split of C), the power tree (one line per rail, from S304_full/decisions/nets.yaml), the net legend (+ the P3
+# naming lines for the pair project), the parts legend (order codes). Frame "Mechanical": H1, H3 (MountingHole_Pad:
+# plated, pads in the GND pour; pin down to a GND symbol on a 200 mil stub), H2 (MountingHole: plated, no net) + the
+# board's build notes. A4 (same grid on all five sensor boards): Sheets full width on top; Board below on the left
+# (right edge 6650, left of the title block); Mechanical to its right above the title block (bottom 6200 < 6500).
+frames:
+  - {at: [700, 1200], size: [9500, 1900], title: "Sheets"}
+  - {at: [700, 3400], size: [5950, 2800], title: "Board"}
+  - {at: [6950, 3400], size: [3250, 2800], title: "Mechanical"}
+symbols:
+  - {ref: H1, at: [7400, 4000]}
+  - {ref: H2, at: [8350, 4000]}
+  - {ref: H3, at: [9300, 4000]}
+wires:
+  - [H1.1, [7400, 4300]]
+  - [H3.1, [9300, 4300]]
+power:
+  - {net: GND, at: [7400, 4300], dir: down}
+  - {net: GND, at: [9300, 4300], dir: down}
+texts:
+  # under the sheet symbols
+  - {at: [1000, 2900], text: "P3 (to A's J3), TP1-TP18, TH1 / TH2"}
+  - {at: [3300, 2900], text: "LDO U2: VIN_A -> +2V8_CAM"}
+  - {at: [5600, 2900], text: "Die U3, R2, filter arrays L1-L3, R1"}
+  # Board
+  - {at: [1000, 3800], text: "Sensor board: bare 23-land image-sensor die U3 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2;"}
+  - {at: [1000, 4000], text: "camera bus from P3 through the filter arrays L1-L3; test points TP1-TP18 on P3's nets."}
+  - {at: [1000, 4200], text: "Plugs into board A's J3 by P3 (DF40C plug); S304_full + A = a split variant of board C."}
+  - {at: [1000, 4500], text: "Power tree, one line per rail:"}
+  - {at: [1000, 4700], text: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN, TP6"}
+  - {at: [1000, 4900], text: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12, TP1) is high: die rails (R2)"}
+  - {at: [1000, 5100], text: "CAM_VCC2 / 19 / 21: +2V8_CAM -> R2 (10R array) -> die U3 lands 2 / 19 / 21"}
+  - {at: [1000, 5400], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
+  - {at: [1000, 5600], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
+  - {at: [1000, 5800], text: "P3.4 / 6 / 10 / 14 (the SPI positions) and P3.7 are tied to GND on this board (as built)."}
+  - {at: [1000, 6000], text: "Parts: Reference, Value and order code (MPN). No code: H1-H3, TH1, TH2, TP1-TP18, die U3."}
+  # Mechanical
+  - {at: [7200, 5000], text: "H1, H3: plated, pads in the GND pour."}
+  - {at: [7200, 5200], text: "H2: plated, no net."}
+  - {at: [7200, 5400], text: "Outline 18.6 x 16.4 mm, 1.0 mm thick."}
+  - {at: [7200, 5600], text: "4 copper layers; In1 / In2 supposed (not seen)."}
+  - {at: [7200, 5800], text: "Sensor side (top): die U3, shutter TH1 / TH2."}
+  - {at: [7200, 6000], text: "Component side (bottom): P3 and the parts."}
