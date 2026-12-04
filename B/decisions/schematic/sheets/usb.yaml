@@ -1,0 +1,26 @@
+# Board B, sheet "USB" (page 4; drafter xu, phase 2, 2026-12-04). Three blocks as on board C: Connector + ESD
+# (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame gap (usb_phy at
+# usb_fpc + [4900, 0]), Authentication (auth_mfi337, C18 fitted 100nF on B) below. B's own item: J6, 5-way solder
+# lands with J2's nets in J2's order, below J2, turned 180 (pins 5 .. 1 top to bottom) so its cable-ground and ID
+# wires nest inside J2's without a crossing; the connector frame is drawn taller for it (f_conn / n_mp omitted).
+templates:
+  - {template: usb_fpc, at: [700, 1200], refs: {T_J2: J2, T_L3: L3, T_L4: L4}, omit: [f_conn, n_mp]}
+  - {template: usb_phy, at: [5600, 1200], refs: {T_U2: U2, T_L6: L6, T_L7: L7, T_C13: C13, T_R22: R22}}
+  - {template: auth_mfi337, at: [700, 5100], refs: {T_U6: U6, T_R10: R10, T_R11: R11, T_C18: C18}}
+frames:
+  - {at: [700, 1200], size: [4600, 3600], title: "USB connector and ESD: J2 / J6 -> USB0 (L3)"}
+symbols:
+  - {ref: J6, at: [1000, 3900], rot: 180, field_at: {Reference: [900, 4250], Value: [900, 4350]}}
+wires:
+  - [J6.5, [2400, 3700], [2400, 2800], [1400, 2800]]
+  - [J6.4, [2600, 3800], [2600, 3600]]
+  - [J6.3, [1500, 3900]]
+  - [J6.2, [1500, 4000]]
+  - [J6.1, [2900, 4100]]
+labels:
+  - {net: USB_DP_CONN, at: [1500, 3900], dir: right, kind: global, shape: bidirectional}
+  - {net: USB_DM_CONN, at: [1500, 4000], dir: right, kind: global, shape: bidirectional}
+power:
+  - {net: VBUS, at: [2900, 4100], dir: up}
+texts:
+  - {at: [900, 4600], text: "As built: J2's two tabs (MP) are not joined to any net"}

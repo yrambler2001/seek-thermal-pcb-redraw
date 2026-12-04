@@ -1,0 +1,81 @@
+# Board B, the root sheet = Overview (page 1; drafter xu, phase 2, 2026-12-04; style 1.5 / 7.3; as board C's).
+# Frame "Sheets": the four sheet symbols (placed by schematic.yaml at x = 1000 + 2500 k, y 1700) + one line of
+# contents under each. Frame "Board": what board B is, its split variant, the power tree (one line per rail, from
+# B/decisions/nets.yaml), the net legend, the parts legend (order codes), U2's unit map. Frame "Mechanical": H1-H13
+# (MountingHole, no net: H1-H5 plated, H6-H13 not plated), FID1-FID6, and the six GND contact lands J3, J4, J5, J7,
+# J8, J9 (Conn_01x01, pin down to a GND symbol on a 200 mil stub).
+frames:
+  - {at: [700, 1200], size: [10300, 2100], title: "Sheets"}
+  - {at: [700, 3600], size: [10300, 4100], title: "Board"}
+  - {at: [11300, 1200], size: [4500, 6500], title: "Mechanical"}
+symbols:
+  # mounting holes: H1-H5 plated (no net), H6-H13 not plated
+  - {ref: H1, at: [11800, 1800]}
+  - {ref: H2, at: [13200, 1800]}
+  - {ref: H3, at: [14600, 1800]}
+  - {ref: H4, at: [11800, 2300]}
+  - {ref: H5, at: [13200, 2300]}
+  - {ref: H6, at: [11800, 2800]}
+  - {ref: H7, at: [13200, 2800]}
+  - {ref: H8, at: [14600, 2800]}
+  - {ref: H9, at: [11800, 3300]}
+  - {ref: H10, at: [13200, 3300]}
+  - {ref: H11, at: [14600, 3300]}
+  - {ref: H12, at: [11800, 3800]}
+  - {ref: H13, at: [13200, 3800]}
+  # fiducials: FID1-FID3 top side, FID4-FID6 bottom side
+  - {ref: FID1, at: [11800, 4300]}
+  - {ref: FID2, at: [13200, 4300]}
+  - {ref: FID3, at: [14600, 4300]}
+  - {ref: FID4, at: [11800, 4600]}
+  - {ref: FID5, at: [13200, 4600]}
+  - {ref: FID6, at: [14600, 4600]}
+  # GND contact lands (bottom side, no part): pin down to GND
+  - {ref: J3, at: [11800, 5100], rot: 90, fields: right}
+  - {ref: J4, at: [13200, 5100], rot: 90, fields: right}
+  - {ref: J5, at: [14600, 5100], rot: 90, fields: right}
+  - {ref: J7, at: [11800, 5900], rot: 90, fields: right}
+  - {ref: J8, at: [13200, 5900], rot: 90, fields: right}
+  - {ref: J9, at: [14600, 5900], rot: 90, fields: right}
+wires:
+  - [J3.1, [11800, 5500]]
+  - [J4.1, [13200, 5500]]
+  - [J5.1, [14600, 5500]]
+  - [J7.1, [11800, 6300]]
+  - [J8.1, [13200, 6300]]
+  - [J9.1, [14600, 6300]]
+power:
+  - {net: GND, at: [11800, 5500], dir: down}
+  - {net: GND, at: [13200, 5500], dir: down}
+  - {net: GND, at: [14600, 5500], dir: down}
+  - {net: GND, at: [11800, 6300], dir: down}
+  - {net: GND, at: [13200, 6300], dir: down}
+  - {net: GND, at: [14600, 6300], dir: down}
+texts:
+  # under the sheet symbols
+  - {at: [1000, 3000], text: "Buck U4, LDO U1, U2 supply pins"}
+  - {at: [3500, 3000], text: "Clock, reset / debug J1, straps, flash U5"}
+  - {at: [6000, 3000], text: "J2 / J6 + ESD L3, USB PHY, MFi U6"}
+  - {at: [8500, 3000], text: "Sensor die U3, camera bus, shutter"}
+  # Board
+  - {at: [1000, 4100], text: "Camera main board, complete: LPC4330 (U2), 18-land sensor die U3 on board, USB (J2, J6), MFi (U6)."}
+  - {at: [1000, 4300], text: "Split variant: board A + S206_full or S206_half (die on the sensor board)."}
+  - {at: [1000, 4600], text: "Power tree, one line per rail:"}
+  - {at: [1000, 4800], text: "VBUS: USB J2.1 / J6.1 (and J1.7) -> L1; L3 (ESD); U2 USB0_VBUS (sense)"}
+  - {at: [1000, 5000], text: "VIN: VBUS -> L1 -> U4 buck (VIN + EN), L27, TP8"}
+  - {at: [1000, 5200], text: "VDD 2.28 V: U4 -> L8: U2 VDDREG / VDDIO, U6, pull-ups R3 / R10 / R11, P2_7 / P2_8 straps, TP7"}
+  - {at: [1000, 5400], text: "VIN_A: VIN -> L27: U1 LDO (IN + EN)"}
+  - {at: [1000, 5600], text: "+2V8: U1 LDO: flash U5, USB PHY (L6), sensor rails (R2), bias R28, TP9"}
+  - {at: [1000, 5800], text: "VDDA / VSSA: VDD -> R25 10R -> U2 VDDA; U2 VSSA -> R26 0R -> GND"}
+  - {at: [1000, 6000], text: "USB0_VDDA3V3 / USB0_VSSA: +2V8 -> L6 -> U2 USB0 supply; U2 USB0 ground -> L7 -> GND"}
+  - {at: [1000, 6200], text: "CAM_VCC2 / 14 / 16: +2V8 -> R2 (10R array) -> die U3 lands 2 / 14 / 16 (TP3 / TP2 / TP1)"}
+  - {at: [1000, 6400], text: "CAM_VBIAS (about 0.6 V): +2V8 -> R28 22k -> die U3 land 17; Q1 (emitter-base diode) + C28 to GND"}
+  - {at: [1000, 6600], text: "Cable ground: J2.5 / J6.5 -> L4 -> GND"}
+  - {at: [1000, 6900], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
+  - {at: [1000, 7100], text: "Parts: Reference, Value and order code (MPN). No code: H, FID, TP, TH, J1 pads, J3-J9 lands, die U3."}
+  - {at: [1000, 7300], text: "Order code printed once: U2's under U2A (Power); J2, L3, U6: the Value is the code."}
+  - {at: [1000, 7500], text: "U2 units: A Power; B System, C SPIFI, G GPIO (MCU); D USB (USB); E Sensor, F Shutter (Camera)."}
+  # Mechanical
+  - {at: [11500, 7100], text: "H1-H5 plated, no net; H6-H13 not plated."}
+  - {at: [11500, 7300], text: "FID1-FID3 top side, FID4-FID6 bottom side."}
+  - {at: [11500, 7500], text: "J3-J5, J7-J9: GND contact lands, bottom side, no part (J8 tinned)."}

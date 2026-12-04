@@ -1,0 +1,7 @@
+# Board A, sheet "USB" (page 4; drafter xu, phase 2, 2026-12-04). Two blocks, both templates as on board C:
+# Connector + ESD (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame gap
+# (usb_phy at usb_fpc + [4900, 0]). A has no MFi coprocessor (no auth block). A's R22 has pad 1 on USB0_RREF (the
+# other way round from C): turn: [T_R22].
+templates:
+  - {template: usb_fpc, at: [700, 1200], refs: {T_J2: J2, T_L3: L3, T_L4: L4}}
+  - {template: usb_phy, at: [5600, 1200], refs: {T_U2: U2, T_L6: L6, T_L7: L7, T_C13: C13, T_R22: R22}, turn: [T_R22]}
