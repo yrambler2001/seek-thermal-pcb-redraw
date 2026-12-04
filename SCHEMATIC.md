@@ -170,6 +170,31 @@ stubs, BUCK_SW / FB, XTAL, RREF stay unnamed. ERC: the 5 flags on rails made on 
 8 pin_to_pin (U2 balls tied to rails as built) -> `erc_accepted.yaml`. Reviewers rv1 (Power, MCU), rv2 (USB, Camera,
 Overview) running.
 
-**Resume here (2026-12-04)**: phase 1 review running (rv1, rv2; brief SCH1_review). Next: fixers (decisions above +
-findings), re-integrate + checks, review page `sch_review_html.py C`, sync C's PCB names to KiCad's (13a), C's fab
-sets regenerated; stop SC1.
+Reviews (`schematic/reviews/review_rv1.md`, `review_rv2.md`): Power / MCU 0 error, 3 major (intersheet references
+over other texts), 7 minor; USB / Camera / Overview 1 error (an overview note naming a net that loses its name),
+3 major (C18 is U6's bypass cap, not U2's: PCB track U6.8 -> C18.2; room for the camera-bus labels; FLAG labels
+mid-wire), 8 minor. Decided by the orchestrator: J1 drawn as one `Conn_01x10` column (a pad field: pins 1-5 face
+U2B's debug pins with straight wires). Tool (tx): symbol `graphics:` / `body: none` (X1 drawn as a crystal), VSS
+nets in the GND style. Fix round by the four drafters (sections "Fix round" in their reports); verification rv3
+(`review_rv3.md`): all 22 findings + the decisions resolved, 0 new error / major; the style guide updated.
+
+Final checks (`work/C/schematic/int2`): tool 0 / 0; ERC 8, all accepted (`C/decisions/schematic/erc_accepted.yaml`:
+U2 balls tied to VDD / GND as built); netlist 68 / 68 same pads, 0 split, 0 joined; lint 0; parity only names.
+**PCB sync (13a)**: `sch.py --names` -> `schematic/rename/C_sync.yaml` (47 nets: 28 `/<sheet>/NAME`, 19
+`Net-(REF-PIN)`) -> `rename.py` (255 values in 20 files); samecopper IDENTICAL on the three builds (faithful,
+jlcpcb, pcbway), DRC 0 / 0 (commit 3c98130).
+
+Shared build (logs `work/schematic/orch/sc1_*.log`): `out/C` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3
+decided exclusions); `sch.py C` -> `out/C/C.kicad_sch` (+ 4 sub-sheets): 0 / 0; **schcheck on `out/C`: ERC 0 left
+(8 accepted), parity 0 left (36 known unconnected pads filtered), netlist 68 / 68, names 0 of 68 differ, lint 0**;
+fab sets regenerated (`out/C/fab/`: faithful / jlcpcb / pcbway x 4 finishes, BOM with MPN / Manufacturer /
+Description), gerbcheck equal on all three sets (copper 0 after slivers, drills 144 / 144). Review page
+`out/review_sch_C/index.html` (+ `C_schematic.pdf`).
+
+| Stop | What | State |
+|---|---|---|
+| SC1 | C's schematic, templates, PCB synced, fab sets | **reached 2026-12-04**: waits for the user's review |
+
+**Resume here (2026-12-04)**: stop SC1 (compaction). The user reviews C's schematic on `out/review_sch_C/index.html`
+(comments pasted as JSON). Next: their comments applied to C (and its templates); then phase 2: B (own `die18`
+template, `turn:` lists, J1 `Conn_01x10`), A, D from C's templates; reviews; sync; fab sets; stop SC2.
