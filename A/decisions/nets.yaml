@@ -1,4 +1,5 @@
 # Netlist of board A (step 4, orchestrator, 2026-11-22). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/A_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent per-layer readings of all 6 copper photos (A/netlist/team1, team2: identical);
 # a third strictly visual reading of F.Cu / In2 / In3 / B.Cu (A/netlist/team3) agrees everywhere except one
 # spot (B.Cu (518-524, 26-33): R9.2's trace ends in C3.2, 6.8 mil clear of the top-right pour: orchestrator

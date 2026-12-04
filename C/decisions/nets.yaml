@@ -1,4 +1,5 @@
 # Netlist of board C (step 4, orchestrator, 2026-11-27). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/C_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (C/netlist/team1, team2;
 # B.Cu read in a west and an east part per team): the same on In1 / In2 / In4; 17 layer differences (F.Cu 8, In3 2,
 # B.Cu 7) and 30 doubtful spots settled by third visual readers (C/netlist/team3, C/reviews/step4b_spots_n3_*.md;
@@ -22,7 +23,7 @@
 - {net: CAM_VCC19, pads: [C16.2, C4.2, R2.7, TP2.1, U3.19], note: "P: new: +2V8 branch (R2 line 2-7) to sensor VCC pin 19; vias VW021"}
 - {net: TMS_SWDIO, pads: [J1.2, R3.4, U2.C4], note: "P: A / D name; S: A's name; vias VCE009 VCE022 VCE035"}
 - {net: CAM_RW, pads: [U2.H8, U2.J9, U2.K10, U3.15], note: "S: sensor RW_P to P1_13 (SGPIO9) + P6_2 + P1_20 (SGPIO13); vias VCW023 VCW029"}
-- {net: SHUTTER_A, pads: [C11.2, R8.2, TH2.1, U2.D8], note: "S: coil terminal TH2: P2_3 direct (lower ball D8), P1_17 via R8, C11; vias VW001"}
+- {net: FLAG+, pads: [C11.2, R8.2, TH2.1, U2.D8], note: "S: coil terminal TH2: P2_3 direct (lower ball D8), P1_17 via R8, C11; vias VW001"}
 - {net: USB0_VDDA3V3, pads: [C13.2, L6.2, U2.D1, U2.D2], note: "P: A / D name; vias VCE008"}
 - {net: USB_DM_CONN, pads: [J1.10, J2.2, L3.2], note: "S: A's name: connector-side D-; vias VE015 VE038"}
 - {net: USB_DP_CONN, pads: [J1.9, J2.3, L3.3], note: "S: A's name: connector-side D+; vias VE017 VE034"}
@@ -30,10 +31,10 @@
 - {net: I2C0_SDA, pads: [R10.1, U2.E6, U6.2], note: "S: D's name: I2C0_SDA E6 -> U6 SDA, R10 2k2 pull-up; vias VCW015 VE002"}
 - {net: I2C0_SCL, pads: [R11.1, U2.D6, U6.6], note: "S: D's name: I2C0_SCL D6 -> U6 SCL, R11 2k2 pull-up; vias VCW012 VE001"}
 - {net: CAM_ARESET_N, pads: [U2.J5, U2.K4, U3.13], note: "P: new: sensor reset ARESET_N from P1_9 + P1_6; S: sensor ARESET_N from P1_9 + P1_6 (GPIOs); vias VCE024 VCW025"}
-- {net: SHUTTER_B, pads: [C11.1, R9.1, TH1.1, U2.D9], note: "S: coil terminal TH1: P2_4 direct (D9), P2_5 via R9, C11; vias none"}
+- {net: FLAG-, pads: [C11.1, R9.1, TH1.1, U2.D9], note: "S: coil terminal TH1: P2_4 direct (D9), P2_5 via R9, C11; vias none"}
 - {net: VDDA, pads: [C12.1, R25.2, U2.B2], note: "P: A / D name; vias VCE003"}
 - {net: VSSA, pads: [C12.2, R26.2, U2.C2], note: "P: A / D name; vias VCE004"}
-- {net: VIN_LDO, pads: [C14.2, L27.2, U1.3, U1.4], note: "P: A / D name: U1 IN + EN after L27; vias none"}
+- {net: VIN_A, pads: [C14.2, L27.2, U1.3, U1.4], note: "P: A / D name: U1 IN + EN after L27; vias none"}
 - {net: BUCK_FB, pads: [C23.2, R19.2, R24.2, U4.3], note: "P: A / D name: U4 FB; vias none"}
 - {net: TDI, pads: [J1.3, U2.G3], note: "P: A / D name; S: A's name; vias VCE019 VCE029"}
 - {net: USB0_ID, pads: [J2.4, L3.4, U2.F1], note: "S: A's name: J2.4 ID, ECMF ID, USB0_ID; vias VE021"}
@@ -42,7 +43,7 @@
 - {net: P0_1, pads: [L2.7, U2.G1], note: "S: A's / D's name: MCU side of L2 line 2-7 (P0_1 = SGPIO1); vias VCE013 VW016"}
 - {net: P0_0, pads: [L2.8, U2.G2], note: "S: A's / D's name: MCU side of L2 line 1-8 (P0_0 = SGPIO0); vias VCE020 VW018"}
 - {net: P2_2, pads: [L5.6, U2.F5], note: "S: A's / D's name: MCU side of L5 (P2_2 = SGPIO6); vias VCW019 VW004"}
-- {net: U0_RXD, pads: [L5.7, U2.G7], note: "S: A's / D's name for ball G7 (P2_1); used here as SGPIO5 = DATA5; vias VCW021 VW007"}
+- {net: P2_1, pads: [L5.7, U2.G7], note: "S: A's / D's name for ball G7 (P2_1); used here as SGPIO5 = DATA5; vias VCW021 VW007"}
 - {net: DBGEN, pads: [R3.2, U2.A6], note: "P: A / D name; S: A's name (shared with sP if it counts DBGEN as a strap); vias VCE027 VCW004"}
 - {net: P1_14, pads: [R5.2, U2.J8], note: "P: A / D style for the MCU side of a series resistor (as P1_17, P2_5): P1_14 (J8, SGPIO10 clock input); S: MCU side of R5: P1_14 = SGPIO10 (pixel clock in); named like A's P1_17 / P2_5; vias VCW026 VW024"}
 - {net: SPIFI_SIO2, pads: [U2.B7, U5.3], note: "S: A's / D's name: P3_5 -> /WP (IO2); vias VCE032 VCW008"}
@@ -72,7 +73,7 @@
 - {net: USB0_DP, pads: [L3.6, U2.E1], note: "S: A's name: ECMF D+ out -> USB0_DP; vias none"}
 - {net: USB0_DM, pads: [L3.7, U2.E2], note: "S: A's name: ECMF D- out -> USB0_DM; vias none"}
 - {net: P2_6, pads: [L5.5, U2.G9], note: "S: A's / D's name: MCU side of L5 (P2_6 = SGPIO7); vias none"}
-- {net: U0_TXD, pads: [L5.8, U2.G10], note: "S: A's / D's name for ball G10 (P2_0); used here as SGPIO4 = DATA4; vias none"}
+- {net: P2_0, pads: [L5.8, U2.G10], note: "S: A's / D's name for ball G10 (P2_0); used here as SGPIO4 = DATA4; vias none"}
 - {net: BUCK_SW, pads: [L8.2, U4.1], note: "P: A / D name: U4 SW; vias none"}
 - {net: CLK0, pads: [R4.2, U2.K3], note: "P: A / D name: CLK0 (K3) to the series resistor R4; S: A's / D's name: U2 CLK0 (CLKOUT) -> R4; vias none"}
 - {net: P1_17, pads: [R8.1, U2.H10], note: "S: A's / D's name: H10 -> R8 100R -> SHUTTER_A; vias none"}

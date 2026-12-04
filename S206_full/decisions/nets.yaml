@@ -1,4 +1,5 @@
 # Netlist of sensor board S206_full (step 4c, orchestrator, 2026-12-02). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S206_full_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
 # joins. Names: the sense checker's names file netlist/names_sc206.yaml (the user's 2a: B's / C's names where the signal is the

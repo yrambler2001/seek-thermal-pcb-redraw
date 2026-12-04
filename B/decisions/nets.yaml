@@ -1,4 +1,5 @@
 # Netlist of board B (step 4, orchestrator, 2026-12-01). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/B_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (B/netlist/team1, team2; B.Cu read
 # in a west and an east part per team): the same on In1-In4; 4 layer differences (F.Cu 3, B.Cu 1) settled by third
 # visual readers (B/netlist/team3, B/reviews/step4b_spots_n3_*.md: F1 as team 2, F2 and B1 as team 1) -> B/netlist/agreed.
@@ -15,12 +16,12 @@
 - {net: BUCK_FB, pads: [C23.2, R19.2, R24.2, U4.3]}
 - {net: BUCK_MODE, pads: [R1.2, U2.K7, U4.2]}
 - {net: BUCK_SW, pads: [L8.2, U4.1]}
-- {net: CAM_CTRL, pads: [U2.F5, U2.K4, U3.7]}
-- {net: CAM_DATA0, pads: [U2.K2, U3.9]}
-- {net: CAM_DATA1, pads: [U2.K1, U3.10]}
-- {net: CAM_FRAME, pads: [U2.A10, U2.J2, U2.J4, U3.8]}
+- {net: CAM_ARESET_N, pads: [U2.F5, U2.K4, U3.7]}
+- {net: CAM_MISO, pads: [U2.K2, U3.9]}
+- {net: CAM_MOSI, pads: [U2.K1, U3.10]}
+- {net: CAM_SCT_NSS, pads: [U2.A10, U2.J2, U2.J4, U3.8]}
 - {net: CAM_MCLK, pads: [U2.K3, U3.12]}
-- {net: CAM_PCLK, pads: [U2.A8, U2.J1, U3.11]}
+- {net: CAM_SCLK, pads: [U2.A8, U2.J1, U3.11]}
 - {net: CAM_VBIAS, pads: [C28.2, Q1.2, R28.2, U3.17]}
 - {net: CAM_VCC14, pads: [C16.2, C4.2, R2.2, TP2.1, U3.14]}
 - {net: CAM_VCC16, pads: [C15.1, C3.2, R2.1, TP1.1, U3.16]}
@@ -33,8 +34,8 @@
 - {net: P2_5, pads: [R9.2, U2.D10]}
 - {net: P2_9_P1_0, pads: [U2.B10, U2.H1]}
 - {net: RESET_N, pads: [C19.1, J1.5, R3.3, U2.B6]}
-- {net: SHUTTER_A, pads: [C11.2, R8.2, TH2.1, U2.D8]}
-- {net: SHUTTER_B, pads: [C11.1, R9.1, TH1.1, U2.D9]}
+- {net: FLAG+, pads: [C11.2, R8.2, TH2.1, U2.D8]}
+- {net: FLAG-, pads: [C11.1, R9.1, TH1.1, U2.D9]}
 - {net: SPIFI_CS, pads: [U2.E7, U5.1]}
 - {net: SPIFI_MISO, pads: [U2.C7, U5.2]}
 - {net: SPIFI_MOSI, pads: [U2.D7, U5.5]}
@@ -59,7 +60,7 @@
 - {net: VDD, pads: [C10.1, C18.2, C23.1, C24.2, C25.2, C26.2, C27.2, C6.1, C8.1, C9.1, L8.1, R10.2, R11.2, R19.1, R25.1, R3.5, R3.6, R3.7, R3.8, TP7.1, U2.C10, U2.C6, U2.E4, U2.E5, U2.F10, U2.F4, U2.K5, U6.8]}
 - {net: VDDA, pads: [C12.1, R25.2, U2.B2]}
 - {net: VIN, pads: [C1.1, L1.2, L27.2, TP8.1, U4.4, U4.5]}
-- {net: VIN_LDO, pads: [C14.1, L27.1, U1.3, U1.4]}
+- {net: VIN_A, pads: [C14.1, L27.1, U1.3, U1.4]}
 - {net: VSSA, pads: [C12.2, R26.2, U2.C2]}
 - {net: XTAL1, pads: [C20.2, U2.B1, X1.1]}
 - {net: XTAL2, pads: [C21.1, U2.C1, X1.3]}
