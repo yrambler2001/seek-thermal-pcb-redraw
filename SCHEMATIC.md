@@ -83,6 +83,24 @@ DRC 0 / 0, fab sets regenerated, gerbcheck equal.
 At every stop: commit, this file current (status, "Resume here"), memory note, then ask the user to compact. Also a
 checkpoint whenever a session gets long mid-phase, only right after a committed sub-step.
 
+## The user's SC0a answers (2026-12-04)
+
+| q | Answer (the user's notes verbatim) |
+|---|---|
+| 1 shutter nets | **a** `FLAG+` / `FLAG-` on all nine |
+| 2 connector supply pin | **a** `VIN_A`; the user asked "why and where to use vin_a? why vin_ldo in a-d?" (answered in chat: VIN_A = the net after L27, U1's input + EN + C14 on A-D and A / D's J3.4 -> the sensor boards' P3.22 = their own LDO's input; VIN_LDO was our step-4 name after its load; VIN_A is the connector table's name for that pin) |
+| 3 active-low | **b** the table's pin name `SCT_NSS` (nSS -> SCT_NSS); other active-low nets keep `_N`; on B / the 206 die side `CAM_SCT_NSS` (rule CAM_ + table name, with 8a) |
+| 4 B's die land 7 | **a** `CAM_ARESET_N` |
+| 5 206 unused row | **a** the table's names, `P3_7` stays |
+| 6 sensor LDO output | **a** `+2V8_CAM` |
+| 7 series parts | **a** each side named after its end (U0_TXD / U0_RXD -> P2_0 / P2_1, P1_1_BOOT0 -> P1_1) |
+| 8 206 die SPI lines | **a** SPI names: `CAM_SCT_NSS` / `CAM_MISO` / `CAM_MOSI` / `CAM_SCLK` (replaces S2 2b) |
+| 9 passives' part numbers | **b** A's three common parts on the same role on B, C, D |
+| 10 full order codes only | **a**, "search order codes in the internet": a research agent searches the full order codes of every part with a known type / marking |
+| 11 value style | **a** `100nF` / `4.7uF` / `2.2k` |
+| 12 distributor datasheet links | **b** use the distributor's link where only that copy was saved |
+| 13 PCB names vs KiCad's | **a** draw as a designer would; the PCB's net names are synced to KiCad's after each board's schematic; fab sets regenerated per board after its sync |
+
 ## Status
 
 | Stop | What | State |
