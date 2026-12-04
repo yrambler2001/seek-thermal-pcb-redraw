@@ -292,7 +292,22 @@ Integrated (`work/<B>/schematic/int`, logs `work/schematic/orch/sc2_check_<B>.lo
 67 / 67, lint 0; D ERC 10 / 10, netlist 70 / 70 (P1 shell noted), lint 0; B ERC 5 / 5, netlist 53 / 53, lint 0;
 parity only names (13a). No J3 net is renamed by the sync. Reviews rv5 (A), rv6 (D), rv7 (B) running.
 
-**Resume here (2026-12-04)**: phase 2: reviews rv5 / rv6 / rv7 running (`schematic/reviews/review_rv5|6|7.md`,
-brief scratchpad `SCH2_review.md`). Next: fixes by the drafters (SendMessage or new agents with the same ids), a
-verification review, PCB sync per board (13a: `sch.py --names` -> `rename/<B>_sync.yaml` -> `rename.py`, samecopper
-x3), shared builds, fab sets, gerbcheck, review pages `out/review_sch_<B>`; stop SC2.
+Reviews (`review_rv5.md` A: 0 error / 0 major / 3 minor; `review_rv6.md` D: 0 / 0 / 6; `review_rv7.md` B: 0 / 1 / 1).
+Orchestrator's decisions on their questions: A's L27 gets an "As built:" note (TDK MLF1005 rated 30 mA, feeds U1 and
+the sensor board's LDO through J3.4; drawn as built, not changed); D's cable ground labelled `USB_GND_CONN` (else the
+sync names it `Net-(P1-GND)`); the port-6 ties (a different pattern on each of A-D) noted "Inferred: board-version
+strap" on all four boards incl. C. Fixes by the same drafters (commits 3c3c35d .. a860d8b; "Fix round" sections in
+their reports): B's SPI note names the SSP0 pins and the balls tied in parallel (rv7-1, the major); A / D boot-pin
+note; one boot note per board; J1 captions name pad 1's shape; D's U7 / I2C0 notes with datasheet figures, CX60
+symbol shield pin spaced; B's TP9 on a short stub; D's overview J3 line. Every board after the fixes: lint 0, netlist
+unchanged, ERC 0 left. No separate verification review (all fixes were notes / small moves, each re-checked whole-board
+by its drafter).
+
+PCB sync (13a): maps `schematic/rename/A_sync.yaml` (34 nets), `B_sync.yaml` (31), `D_sync.yaml` (36; P1's shell stays
+without a net: noted in the map); no J3 net renamed; dry runs clean (156 / 181 / 211 values). Script
+`work/schematic/orch/sc2_sync.sh` (private builds before / after x 3, samecopper), then `sc2_shared.sh` (shared builds,
+C's schematic again, fab sets, gerbcheck, review pages with B's question pin on its GND lands).
+
+**Resume here (2026-12-04)**: phase 2: PCB sync of A / B / D running (`work/schematic/orch/sc2_sync.out`; expect
+samecopper IDENTICAL x 9), then `sh work/schematic/orch/sc2_shared.sh` (no KiCad open), commit, stop SC2 (review
+pages `out/review_sch_A|B|D/index.html`, C's rebuilt for its MCU note).

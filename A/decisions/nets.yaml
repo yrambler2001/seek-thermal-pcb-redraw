@@ -14,26 +14,26 @@
 - {net: +2V8, pads: [C2.1, C22.1, L6.1, U1.1, U5.8], note: "U1 LP5907-2.8 OUT (1): C2 2.2 uF, C22, flash VCC U5.8, L6 to the USB0 analog supply; vias VL026 VL051 VU055"}
 - {net: VBUS, pads: [J1.7, J2.1, L1.1, L3.1, U2.E3], note: "J2.1 (micro-USB pin-1 order), L3.1 (ECMF VBUS), USB0_VBUS E3, J1.7, L1 input; vias VL024 VL029 VU065"}
 - {net: VIN, pads: [C1.2, L1.2, L27.2, U4.4, U4.5], note: "VBUS after ferrite L1: U4 VIN (5) + EN (4), C1 4.7 uF, L27 to VIN_LDO; vias VL068"}
-- {net: RESET_N, pads: [C19.1, J1.5, R3.6, U2.B6], note: "U2 RESET B6, 10k pull-up R3.6, C19 0.1 uF to GND, J1.5; vias VL018 VU043"}
+- {net: /MCU/RESET_N, pads: [C19.1, J1.5, R3.6, U2.B6], note: "U2 RESET B6, 10k pull-up R3.6, C19 0.1 uF to GND, J1.5; vias VL018 VU043"}
 - {net: FLAG+, pads: [C3.1, J3.6, R8.2, U2.D8], note: "J3.6: P2_3 (D8) direct, P1_17 (H10) via R8 100R, C3 to J3_8; vias VL037 VU008"}
 - {net: FLAG-, pads: [C3.2, J3.8, R9.2, U2.D9], note: "J3.8: P2_4 (D9) direct, P2_5 (D10) via R9 100R, C3 to J3_6; vias VL043 VU005"}
-- {net: TMS_SWDIO, pads: [J1.2, R3.7, U2.C4], note: "U2 TMS/SWDIO C4, 10k pull-up R3.7, J1.2; vias VL007 VU009 VU062"}
+- {net: /MCU/TMS_SWDIO, pads: [J1.2, R3.7, U2.C4], note: "U2 TMS/SWDIO C4, 10k pull-up R3.7, J1.2; vias VL007 VU009 VU062"}
 - {net: SCT_NSS, pads: [J3.16, U2.A10, U2.J2], note: "J3.16: P2_13 (A10) + P1_4 (J2, SSP1_MOSI); vias VL044 VU010 VU082"}
 - {net: FRAME, pads: [J3.19, U2.J4, U2.J7, U2.K7], note: "J3.19: P1_5 (J4, SSP1_SSEL) + P1_11 (J7) + P1_12 (K7); vias VL053 VU040"}
 - {net: SCLK, pads: [J3.20, U2.A8, U2.J1], note: "J3.20: P3_0 (A8, SSP0_SCK) + P1_3 (J1, SSP1_MISO); vias VL003 VL033 VU023"}
 - {net: RW, pads: [J3.21, U2.H8, U2.J9, U2.K10], note: "J3.21: P1_13 (H8, U1_TXD) + P6_2 (J9) + P1_20 (K10, SSP1_SSEL); vias VL055 VU017"}
 - {net: USB0_VDDA3V3, pads: [C13.2, L6.2, U2.D1, U2.D2], note: "USB0_VDDA3V3_DRIVER D1 + USB0_VDDA3V3 D2, C13 0.1 uF, L6 from +2V8; vias VL010"}
-- {net: BUCK_FB, pads: [C23.1, R19.1, R24.1, U4.3], note: "U4 FB (3): R19 665k to VDD, R24 to GND, C23 22 pF feed-forward; vias VL038"}
+- {net: Net-(U4-FB), pads: [C23.1, R19.1, R24.1, U4.3], note: "U4 FB (3): R19 665k to VDD, R24 to GND, C23 22 pF feed-forward; vias VL038"}
 - {net: USB_DM_CONN, pads: [J1.10, J2.2, L3.2], note: "connector-side D-: J2.2, J1.10, L3.2 (ECMF D- in); vias VL031 VL040"}
 - {net: USB_DP_CONN, pads: [J1.9, J2.3, L3.3], note: "connector-side D+: J2.3, J1.9, L3.3 (ECMF D+ in); vias VL032 VL039"}
 - {net: ARESET_N, pads: [J3.10, U2.J5, U2.K4], note: "J3.10: P1_9 (J5, SD_DAT0) + P1_6 (K4, SD_CMD); vias VL047 VU053"}
 - {net: BUCK_MODE, pads: [R1.1, U2.H6, U4.2], note: "U4 MODE (2): R1 pull-down, driven by P1_10 (H6); vias VL036 VU052"}
-- {net: DBGEN, pads: [R3.5, U2.A6], note: "U2 DBGEN A6, 10k pull-up R3.5; vias VU002 VU042 VU061"}
+- {net: /MCU/DBGEN, pads: [R3.5, U2.A6], note: "U2 DBGEN A6, 10k pull-up R3.5; vias VU002 VU042 VU061"}
 - {net: VSSA, pads: [C12.1, R26.2, U2.C2], note: "U2 VSSA C2, R26 0R to GND, C12; vias VU080"}
 - {net: VDDA, pads: [C12.2, R25.2, U2.B2], note: "U2 VDDA B2, R25 10R from VDD, C12; vias VU079"}
-- {net: TCK_SWCLK, pads: [J1.1, R3.8, U2.H2], note: "U2 TCK/SWDCLK H2, 10k pull-up R3.8, J1.1; vias VL006"}
-- {net: TDI, pads: [J1.3, U2.G3], note: "U2 TDI G3, J1.3; vias VL016 VU066"}
-- {net: TDO_SWO, pads: [J1.4, U2.H3], note: "U2 TDO/SWO H3, J1.4; vias VL017 VU067"}
+- {net: /MCU/TCK_SWCLK, pads: [J1.1, R3.8, U2.H2], note: "U2 TCK/SWDCLK H2, 10k pull-up R3.8, J1.1; vias VL006"}
+- {net: /MCU/TDI, pads: [J1.3, U2.G3], note: "U2 TDI G3, J1.3; vias VL016 VU066"}
+- {net: /MCU/TDO_SWO, pads: [J1.4, U2.H3], note: "U2 TDO/SWO H3, J1.4; vias VL017 VU067"}
 - {net: DATA7, pads: [J3.1, L5.5], note: "J3.1 -> L5 line 4-5 -> P2_6 (U0_DIR); vias VL065 VU047"}
 - {net: DATA2, pads: [J3.11, L2.3], note: "J3.11 -> L2 line 3-6 -> P1_15 (U2_TXD); vias VL022 VL054"}
 - {net: MISO, pads: [J3.12, R2.2], note: "J3.12 -> R2 100R -> P1_1 (BOOT0); vias VL025 VL045"}
@@ -45,33 +45,33 @@
 - {net: DATA5, pads: [J3.5, L5.7], note: "J3.5 -> L5 line 2-7 -> P2_1 (U0_RXD); vias VL063 VU030"}
 - {net: DATA4, pads: [J3.7, L5.8], note: "J3.7 -> L5 line 1-8 -> P2_0 (U0_TXD); vias VL062 VU019"}
 - {net: DATA3, pads: [J3.9, L2.4], note: "J3.9 -> L2 line 4-5 -> P1_16 (U2_RXD); vias VL023 VL056"}
-- {net: P1_16, pads: [L2.5, U2.H9], note: "MCU side of L2 line 4-5 (H9); vias VL008 VU016"}
-- {net: P1_15, pads: [L2.6, U2.K8], note: "MCU side of L2 line 3-6 (K8); vias VL005 VU038"}
-- {net: P2_0, pads: [L5.1, U2.G10], note: "P2_0 (G10) -> L5.1 (USART0 TXD, also the ISP/boot USART); vias VU014 VU018"}
-- {net: P2_1, pads: [L5.2, U2.G7], note: "P2_1 (G7) -> L5.2 (USART0 RXD, ISP/boot USART); vias VU029 VU037"}
-- {net: P2_2, pads: [L5.3, U2.F5], note: "MCU side of L5 line 3-6 (F5, U0_UCLK); vias VU041 VU058"}
-- {net: P2_6, pads: [L5.4, U2.G9], note: "MCU side of L5 line 4-5 (G9, U0_DIR); vias VU015 VU046"}
-- {net: P1_1, pads: [R2.1, U2.K2], note: "P1_1 (K2, boot pin) -> R2 100R; vias VL015 VU083"}
-- {net: SPIFI_MOSI, pads: [U2.D7, U5.5], note: "P3_7 SPIFI_MOSI/SIO0 (D7) -> U5.5 DI (IO0); vias VU022 VU050"}
-- {net: XTAL1, pads: [C20.2, U2.B1, X1.1], note: "U2 XTAL1 B1, X1.1, C20 18 pF to GND; vias none"}
-- {net: XTAL2, pads: [C21.1, U2.C1, X1.3], note: "U2 XTAL2 C1, X1.3, C21 18 pF to GND; vias none"}
-- {net: USB0_ID, pads: [J2.4, L3.4, U2.F1], note: "U2 USB0_ID F1, J2.4, L3.4 (ECMF ID); vias none"}
+- {net: Net-(U2E-P1_16), pads: [L2.5, U2.H9], note: "MCU side of L2 line 4-5 (H9); vias VL008 VU016"}
+- {net: Net-(U2E-P1_15), pads: [L2.6, U2.K8], note: "MCU side of L2 line 3-6 (K8); vias VL005 VU038"}
+- {net: Net-(U2E-P2_0), pads: [L5.1, U2.G10], note: "P2_0 (G10) -> L5.1 (USART0 TXD, also the ISP/boot USART); vias VU014 VU018"}
+- {net: Net-(U2E-P2_1), pads: [L5.2, U2.G7], note: "P2_1 (G7) -> L5.2 (USART0 RXD, ISP/boot USART); vias VU029 VU037"}
+- {net: Net-(U2E-P2_2), pads: [L5.3, U2.F5], note: "MCU side of L5 line 3-6 (F5, U0_UCLK); vias VU041 VU058"}
+- {net: Net-(U2E-P2_6), pads: [L5.4, U2.G9], note: "MCU side of L5 line 4-5 (G9, U0_DIR); vias VU015 VU046"}
+- {net: Net-(U2E-P1_1/BOOT0), pads: [R2.1, U2.K2], note: "P1_1 (K2, boot pin) -> R2 100R; vias VL015 VU083"}
+- {net: /MCU/SPIFI_MOSI, pads: [U2.D7, U5.5], note: "P3_7 SPIFI_MOSI/SIO0 (D7) -> U5.5 DI (IO0); vias VU022 VU050"}
+- {net: Net-(U2B-XTAL1), pads: [C20.2, U2.B1, X1.1], note: "U2 XTAL1 B1, X1.1, C20 18 pF to GND; vias none"}
+- {net: Net-(U2B-XTAL2), pads: [C21.1, U2.C1, X1.3], note: "U2 XTAL2 C1, X1.3, C21 18 pF to GND; vias none"}
+- {net: /USB/USB0_ID, pads: [J2.4, L3.4, U2.F1], note: "U2 USB0_ID F1, J2.4, L3.4 (ECMF ID); vias none"}
 - {net: MOSI, pads: [J3.22, U2.K1], note: "J3.22: P1_2 (K1, BOOT1); vias VL004"}
 - {net: USB0_VSSA, pads: [L7.2, U2.D3, U2.F2], note: "USB0_VSSA_TERM D3 + USB0_VSSA_REF F2, L7 ferrite to GND; vias none"}
-- {net: BUCK_SW, pads: [L8.2, U4.1], note: "U4 SW (1) -> L8; vias VL041"}
-- {net: USB0_RREF, pads: [R22.1, U2.F3], note: "U2 USB0_RREF F3 -> R22 12k 1% to GND; vias VU072"}
-- {net: CLK0, pads: [R4.1, U2.K3], note: "U2 CLK0 K3 -> R4 100R (series termination); vias VU074"}
-- {net: P1_17, pads: [R8.1, U2.H10], note: "H10 -> R8 100R -> J3_6; vias VU007"}
-- {net: P2_5, pads: [R9.1, U2.D10], note: "D10 -> R9 100R -> J3_8; vias VU004"}
-- {net: SPIFI_SCK, pads: [U2.A7, U5.6], note: "P3_3 SPIFI_SCK (A7) -> U5.6 CLK; vias VU033"}
-- {net: P2_9_P1_0, pads: [U2.B10, U2.H1], note: "P2_9 (B10, BOOT3) joined to P1_0 (H1) only; vias VL011"}
-- {net: SPIFI_SIO2, pads: [U2.B7, U5.3], note: "P3_5 SPIFI_SIO2 (B7) -> U5.3 /WP (IO2); vias VU034"}
-- {net: SPIFI_SIO3, pads: [U2.B8, U5.7], note: "P3_4 SPIFI_SIO3 (B8) -> U5.7 /HOLD (IO3); vias VU024"}
-- {net: SPIFI_MISO, pads: [U2.C7, U5.2], note: "P3_6 SPIFI_MISO/SIO1 (C7) -> U5.2 DO (IO1); vias VU035"}
-- {net: SPIFI_CS, pads: [U2.E7, U5.1], note: "P3_8 SPIFI_CS (E7) -> U5.1 /CS; vias VU051"}
-- {net: USB_GND_CONN, pads: [J2.5, L4.2], note: "J2.5 (cable GND) -> L4 ferrite -> GND; vias none"}
+- {net: Net-(U4-SW), pads: [L8.2, U4.1], note: "U4 SW (1) -> L8; vias VL041"}
+- {net: Net-(U2D-USB0_RREF), pads: [R22.1, U2.F3], note: "U2 USB0_RREF F3 -> R22 12k 1% to GND; vias VU072"}
+- {net: Net-(U2E-CLK0), pads: [R4.1, U2.K3], note: "U2 CLK0 K3 -> R4 100R (series termination); vias VU074"}
+- {net: Net-(U2F-P1_17), pads: [R8.1, U2.H10], note: "H10 -> R8 100R -> J3_6; vias VU007"}
+- {net: Net-(U2F-P2_5), pads: [R9.1, U2.D10], note: "D10 -> R9 100R -> J3_8; vias VU004"}
+- {net: /MCU/SPIFI_SCK, pads: [U2.A7, U5.6], note: "P3_3 SPIFI_SCK (A7) -> U5.6 CLK; vias VU033"}
+- {net: Net-(U2G-P1_0), pads: [U2.B10, U2.H1], note: "P2_9 (B10, BOOT3) joined to P1_0 (H1) only; vias VL011"}
+- {net: /MCU/SPIFI_SIO2, pads: [U2.B7, U5.3], note: "P3_5 SPIFI_SIO2 (B7) -> U5.3 /WP (IO2); vias VU034"}
+- {net: /MCU/SPIFI_SIO3, pads: [U2.B8, U5.7], note: "P3_4 SPIFI_SIO3 (B8) -> U5.7 /HOLD (IO3); vias VU024"}
+- {net: /MCU/SPIFI_MISO, pads: [U2.C7, U5.2], note: "P3_6 SPIFI_MISO/SIO1 (C7) -> U5.2 DO (IO1); vias VU035"}
+- {net: /MCU/SPIFI_CS, pads: [U2.E7, U5.1], note: "P3_8 SPIFI_CS (E7) -> U5.1 /CS; vias VU051"}
+- {net: Net-(J2-Pin_5), pads: [J2.5, L4.2], note: "J2.5 (cable GND) -> L4 ferrite -> GND; vias none"}
 - {net: MCLK, pads: [J3.18, R4.2], note: "J3.18 -> R4 100R -> CLK0; vias none"}
-- {net: P0_1, pads: [L2.7, U2.G1], note: "MCU side of L2 line 2-7 (G1, SSP1_MOSI); vias none"}
-- {net: P0_0, pads: [L2.8, U2.G2], note: "MCU side of L2 line 1-8 (G2, SSP1_MISO); vias none"}
-- {net: USB0_DP, pads: [L3.6, U2.E1], note: "U2 USB0_DP E1 -> L3.6 (ECMF D+ out); vias none"}
-- {net: USB0_DM, pads: [L3.7, U2.E2], note: "U2 USB0_DM E2 -> L3.7 (ECMF D- out); vias none"}
+- {net: Net-(U2E-P0_1), pads: [L2.7, U2.G1], note: "MCU side of L2 line 2-7 (G1, SSP1_MOSI); vias none"}
+- {net: Net-(U2E-P0_0), pads: [L2.8, U2.G2], note: "MCU side of L2 line 1-8 (G2, SSP1_MISO); vias none"}
+- {net: /USB/USB0_DP, pads: [L3.6, U2.E1], note: "U2 USB0_DP E1 -> L3.6 (ECMF D+ out); vias none"}
+- {net: /USB/USB0_DM, pads: [L3.7, U2.E2], note: "U2 USB0_DM E2 -> L3.7 (ECMF D- out); vias none"}
