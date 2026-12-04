@@ -2,7 +2,7 @@
 # Family sheet plan (DRAFTING.md "Schematic style" 1 / 9): A4 landscape, Overview (root) + Connector / Power / Sensor / Flash,
 # sheet symbols 2000 x 900 mil at x = 1000 + 2300 k, y = 1700, no sheet pins (sheets join by global labels and
 # power symbols; the pair projects join this board to A by the global names at P3).
-title: "S304_half: sensor board, oscillator and flash"
+title: "S304_half: sensor board, 23-land die, X1, flash"
 original: {name: "PCB1887", rev: "3"}
 date: "2026-12-04"
 rev: "1"
