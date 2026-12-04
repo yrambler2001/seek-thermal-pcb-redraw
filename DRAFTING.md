@@ -910,7 +910,8 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 1. **Every supply and ground net is named by power symbols** (the net is the symbol's value): `GND`, `VBUS`,
    `VIN`, `VIN_A`, `VDD`, `+2V8`, `VDDA`, `VSSA`, `USB0_VDDA3V3`, `USB0_VSSA`, `CAM_VCC<n>`,
    `CAM_VBIAS`, `FLASH_VCC`, `+2V8_CAM` (the net convention's R5 list). KiCad's own symbol when it exists
-   (`power:GND`, `VBUS`, `VDD`, `+2V8`, `VDDA`, `VSSA`), else the tool's VCC / GND style.
+   (`power:GND`, `VBUS`, `VDD`, `+2V8`, `VDDA`), else the tool's VCC / GND style; every name containing `GND` or
+   `VSS` (VSSA, USB0_VSSA) is drawn in the GND style (tx, 2026-12-04; `style:` overrides).
 2. **Where**: a rail is named where it is made (regulator output, bead output) at the rail's end or on a 200 mil
    stub up from it; a block takes a rail by a power symbol at its input wire end; a part far from the rail
    (> 1000 mil, or the wire would cross others) takes its own power symbol. **Never a long wire to a distant
@@ -923,11 +924,14 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 5. **PWR_FLAG** **[ERC]**: one on every power net that no power-output pin drives. KiCad's power symbols are power
    inputs, so this includes nets fed from a connector (VBUS: the sample's ERC error) and nets behind a bead,
    inductor or resistor (VIN, VIN_A, VDD, VDDA, VSSA, USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) and GND; never one on
-   a net with a power-output pin (+2V8 of U1 OUT, the buck's SW: KiCad reports an error). All flags of a board sit
-   in one frame "ERC power flags" (main boards: Power sheet, below the LDO; sensor boards: Power, S304_full_27:
-   Connector): per net a 200 mil vertical wire, supply symbol on top pointing up with the flag below pointing
-   down, or for a ground the flag on top and the GND symbol below; 700 mil apart, in power-tree order. Reason: the
-   flags are an ERC device, not circuit; one place keeps the circuit clean and the list easy to check.
+   a net with a power-output pin (+2V8 of U1 OUT, the buck's SW: KiCad reports an error). The flags of the rails
+   that live on the frame's sheet sit in one frame "ERC power flags" (main boards: Power sheet, below the LDO;
+   sensor boards: Power, S304_full_27: Connector): per net a 200 mil vertical wire, supply symbol on top pointing
+   up with the flag below pointing down, or for a ground the flag on top and the GND symbol below; 700 mil apart,
+   in power-tree order. A rail made on ANOTHER sheet (C: USB0_VDDA3V3 / USB0_VSSA after L6 / L7 in `usb_phy`,
+   CAM_VCC<n> after R2 in `die23`) takes its flag where it is made, on a 200 mil stub pointing away from the
+   circuit: KiCad's ERC reports a frame power symbol whose sheet has nothing else on that net as "pin not
+   connected" (pilot C, 2026-12-04). Reason: the flags are an ERC device, not circuit.
 
 ### 5. Labels and net names (the label policy: the user's question 13, written for **a**)
 
@@ -935,7 +939,9 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    a signal that leaves the sheet (one per sheet where the net enters a block), and every used signal pin of the
    board-to-board connector (J3 on A / D, P3 on the sensor boards: the pair projects join the two boards by these
    names). **Local label**: inside one sheet only where a name helps: a label pair between two blocks that are not
-   side by side (2.4 / 1.4), a net a note or test refers to by name, a fan-out where wires would cross. **No label**
+   side by side (2.4 / 1.4), a net a note or test refers to by name, a fan-out where wires would cross. Also
+   every bus or interface line a reader looks for by name (pilot C: the SPIFI lines, the camera bus at the die,
+   USB0_DP / DM / ID), so KiCad does not name them after a long pin name (`Net-(U2C-P3_8/SPIFI_CS)`). **No label**
    on short obvious nets drawn as one wire inside a block (a switch node, a feedback node, crystal pins, the middle
    of a series part). With KiCad 10, local labels name the net `/<sheet>/NAME` and unlabelled nets `Net-(REF-PIN)`;
    `tools/sch.py --names` lists them and the PCB nets are renamed to KiCad's names.
@@ -1012,12 +1018,13 @@ deltas are `omit` + its own items beside the placement. The plan implies:
 |---|---|---|---|
 | `buck_tps62590` | L1 / FB1, C1, U4, L8, C6, R1, R19, R24, C23, TP on VDD / VIN (Power) | A, B, C, D | D: FB1; TP7 A-C, TP8 B / C (omit) |
 | `ldo_main` | L27 / FB3, C14, U1 (EN = IN), output cap(s), TP on +2V8 (Power) | A, B, C, D | out cap C2 / C7 (B); C adds C7 22uF; TP9 B / C |
-| `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | A, B, C, D | B / C: C18 (C's DNP) |
+| `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | A, B, C, D | - (C18 is U6's bypass cap: `auth_mfi337`, rv2-2) |
 | `mcu_system` | U2 unit B, X1 + C20 / C21, C19, R3 pull-ups, J1 pad field (MCU) | A, B, C, D | R3's supply side on pins 1-4 (A, D) or 5-8 (B, C): two R3 places |
 | `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects (MCU) | A, B, C, D | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones |
 | `spi_flash` | U2 unit C, U5, C22 (MCU) | A, C, D (B: same layout with `S25FL032P`) | a template fixes the symbol: B copies the layout |
-| `usb_fpc` | U2 unit D, J2, L3, L4, L6 / L7 / C13, R22 (USB) | A, B, C | B adds J6 beside J2 |
-| `auth_mfi337` | U6, R10 / R11, CP_RST (USB) | B, C | - |
+| `usb_fpc` | J2, L3, L4 (USB) | A, B, C | B adds J6 beside J2; `usb_phy` sits at + [4900, 0] (the wires end on U2's pins) |
+| `usb_phy` | U2 unit D, L6 / L7 / C13, R22, the USB0_VDDA3V3 / USB0_VSSA flags (USB) | A, B, C, D | D: FB4 / FB5 for L6 / L7 |
+| `auth_mfi337` | U6, R10 / R11, C18 (U6's bypass), CP_RST (USB) | B, C | C18 DNP on C |
 | `shutter` | U2 unit F, R8 / R9, the cap across FLAG+ / FLAG-, TH1 / TH2 (Camera) | A, B, C, D | A / D: TH1 / TH2 omitted, FLAG+ / FLAG- global labels as at J3 |
 | `b2b_main` | U2 unit E, L2 / L5 arrays, R2 / R4, J3 with its labels (Camera) | A, D | J3.4 VIN_A (A) / +2V8 (D); J3.14 FPA_EN only on A |
 | `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | B, S206_full, S206_half | B: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
@@ -1029,6 +1036,12 @@ deltas are `omit` + its own items beside the placement. The plan implies:
 
 D's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and D's U6 (MFI343, R6 / R7, C5) are D's own blocks.
 
+Pilot C (2026-12-04) made these templates (`schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`, `c_dc.md`): A / D's
+camera block = `cam_mcu` (U2 unit E, L2 / L5, the series resistors) + J3 as the board's own items (no `b2b_main`);
+`die23` and `cam_mcu` carry no frame (the board's frame holds both); J1 on A-D is drawn as one column
+(`Connector_Generic:Conn_01x10`, a pad field); a part numbered the other way round on a board takes the placement's
+`turn:` (8-pin arrays: omit + the board's own symbol).
+
 ### 9. The family sheet plan
 
 **A, B, C, D** (A3, five pages):
@@ -1036,9 +1049,9 @@ D's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and D's U6 (MFI343, R6 
 | Page | Sheet | Blocks | A | B | C | D |
 |---|---|---|---|---|---|---|
 | 1 | Overview | Sheets; Board (notes); Mechanical | H1 | H1-H13, FID1-6, J3-J5, J7-J9 | H1-H5, FID1-6 | notes only |
-| 2 | Power | Buck; LDO; MCU supply pins (U2 A); ERC power flags | L1, C1, U4, L8, C6, R1, R19, R24, C23, TP7; L27, C14, U1, C2; C8-C10, C24-C27, R25, R26, C12 | + TP8; C7 for C2; TP9; C18 | + TP8; C2 + C7; TP9; C18 (DNP) | FB1, FB3; no TPs |
+| 2 | Power | Buck; LDO; MCU supply pins (U2 A); ERC power flags | L1, C1, U4, L8, C6, R1, R19, R24, C23, TP7; L27, C14, U1, C2; C8-C10, C24-C27, R25, R26, C12 | + TP8; C7 for C2; TP9 | + TP8; C2 + C7; TP9 | FB1, FB3; no TPs |
 | 3 | MCU | Clock; Reset and debug (U2 B, C19, R3, J1); Straps and unused (U2 G); SPI flash (U2 C, U5, C22) | X1, C20, C21, C19, R3, J1, U5, C22 | as A (U5 = S25FL032P) | as A; CP_RST label at G4 | as A |
-| 4 | USB | Connector + ESD; USB PHY (U2 D, L6, L7, C13, R22); Authentication | J2, L3, L4 (no auth) | + J6; U6, R10, R11 | U6, R10, R11 | P1, U7, U3, R5, FB2, FB4, FB5, C4, C13; U6 MFI343, R6, R7, C5 |
+| 4 | USB | Connector + ESD; USB PHY (U2 D, L6, L7, C13, R22); Authentication | J2, L3, L4 (no auth) | + J6; U6, R10, R11, C18 | U6, R10, R11, C18 (DNP) | P1, U7, U3, R5, FB2, FB4, FB5, C4, C13; U6 MFI343, R6, R7, C5 |
 | 5 | Camera | Camera bus (U2 E + J3 or the die); Shutter (U2 F) | J3, L2, L5, R2, R4; R8, R9, C3 | die U3, R2, C3-C5, C15-C17, TP1-TP4, Q1, R28, C28; R8, R9, C11, TH1, TH2 | L2, L5, R4, R5, die U3, R2, C3-C5, C15-C17, TP1-TP5; R8, R9, C11, TH1, TH2 | as A |
 
 **Sensor boards** (A4; four or five pages, S304_full_27 three):

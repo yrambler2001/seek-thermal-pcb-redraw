@@ -175,6 +175,7 @@ class Renamer:
         self.refs = {str(p["ref"]) for p in self.D.parts}
         self.pads = set(self.D.pad_index)
         self.report = []      # problems / refusals / unknown places
+        self.skipped = []     # schematic decision files (never renamed)
         self.texts = []       # free-text mentions (not changed)
         self.notes = Counter()
         self.net_map = self._check_nets(nets_map or {})
@@ -237,7 +238,9 @@ class Renamer:
         for f in sorted(self.ddir.rglob("*.yaml")):
             rel = f.relative_to(self.ddir).as_posix()
             if rel.split("/")[0] == "schematic":
-                self.report.append(f"{rel}: schematic decisions are not renamed by this tool (not changed)")
+                # schematic decisions are skipped on purpose: labels hold the bare names, KiCad derives the net
+                # names (/<sheet>/NAME, Net-(..)) that a schematic sync renames the PCB to (13a)
+                self.skipped.append(rel)
                 continue
             out.append((rel, f))
         return out
@@ -585,6 +588,8 @@ def main():
     if R.notes:
         print("notes / sources that mention an old name (history, left as written): " +
               ", ".join(f"{k} {n}" for k, n in sorted(R.notes.items())))
+    if R.skipped:
+        print(f"skipped (schematic decisions, never renamed: their labels keep the bare names): {len(R.skipped)} files")
     for m in dict.fromkeys(R.report):
         print("PROBLEM:", m)
     if not a.dry_run and n_vals:  # the renamed board must load as before, with the new names
