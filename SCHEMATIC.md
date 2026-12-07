@@ -477,5 +477,30 @@ S + AG) is intended; the replacement part is **visible on the schematic** and in
 said in the model note); the PCB lands stay as drawn (no copper change); the land check of the TDK MZA2010 and Murata
 BLA2A land drawings against the drawn lands: done and reported (no change without the user's word).
 
-**Resume here (2026-12-07)**: RP in progress (tools for the replacement fields, the six boards' part data, the
-S304_full_27 rename, the land check, then the shared rebuild with KiCad closed).
+RP work (2026-12-07; reports in schematic/reviews/):
+- **Tools (rp1, `rp_tools.md`):** part keys `replacement_mpn` / `replacement_manufacturer`, as the fields "Replacement
+  MPN" (shown on the schematic, with its name, one line under the MPN) and "Replacement Manufacturer" (hidden, like
+  Manufacturer). Both are footprint properties on the PCB. The standard BOM gets two columns; the JLCPCB BOM keeps the
+  main part only. Also `sch.py --pcb-dir`, and DRAFTING.md.
+- **Land check (`rp_lands.md`):** every new part fits the drawn lands. TDK MZA2010 is 0.075 mm short of TDK's land at
+  each outer end, leaving 0.325 mm of fillet room. The Taiyo Yuden spec-sheet link form gives a 404 when opened
+  directly, so every array links to the `detail?pn=` page (A too).
+  - Lifecycle as the makers show it: BK2010 "Phaseout", BLA2A "NRND", MZA2010 no longer on TDK's site (datasheet via
+    DigiKey). No change made because of it.
+- **Data (`rp_data1.md`, `rp_data2.md`):** the six boards' arrays as in the table above, plus the 3D model notes
+  (the model stays). S304_full_27: U1/U2 -> L1/L2 with `rename.py --refs` (printed), the texts on the sheets and the
+  pair map updated. Placements: the cam_mcu template's L2/L5 blocks are left-aligned; C's data climbs moved 100 mil
+  right.
+- **Shared rebuild (`work/schematic/orch/rp_shared.sh`, KiCad closed):** six boards x 3 builds give DRC 0 / 0 and
+  samecopper identical. On S304_full_27 the only differences are the L1/L2 silk glyphs and the known ring-flat fill
+  variance (<= 1 mil). ERC / parity / names / lint are 0, fab sets and gerbcheck are done, and the five pairs show
+  0 unexplained, ERC 0 left, lint 0.
+- **Review (`rp_review.md`):** the fields, PCB properties and BOMs match the table.
+  - F1 (fill variance): accepted as build noise, as in phase 3.
+  - F2: the S304 sensor sheets' field blocks sat midway between arrays. Fixed (`rp_fix_f2.md`): the arrays now stand
+    1100 mil apart and the filter frame is 300 mil taller. Republished with `work/schematic/orch/rp_f2.sh`: the three
+    boards and three pairs give ERC / parity / names / lint 0 and 0 unexplained.
+- **Crops for the user:** `out/rp_review/`.
+
+**Resume here (2026-12-07)**: RP done. Open, only on the user's word: X1's frequency on the half boards, boardview,
+the faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.

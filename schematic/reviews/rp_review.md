@@ -51,3 +51,23 @@ tools/sexpr.py (my scripts were in the scratchpad, not in the project).
 Crops for the user: out/rp_review/A_arrays.png, C_arrays.png, D_arrays.png, S304_full_arrays.png,
 S304_half_arrays.png, S304_full_27_arrays.png, S304_full_27_silk.png (B.Cu + B.Silkscreen, mirrored = seen from the
 component side).
+
+## F2 re-check (2026-12-07)
+
+**F2 is resolved.** I checked the published PDFs (built 03:21-03:22, after the fix): the sensor sheets S304_full p.4,
+S304_half p.4, S304_full_27 p.3, and the pairs S304_full_A p.5, S304_half_A p.5, S304_full_27_D p.4. I rendered them at
+150 dpi and judged them at 1x.
+
+- **Each block now plainly belongs to its own array.** Ink rows in the filter column, in px at 150 dpi (the same on all
+  six sheets, +-1 px): from the body/pins to the Reference line is **10-11 px** (about 1.8 mm). From the "Replacement
+  MPN" line to the next array is **37-38 px** (about 6.4 mm); before the fix these were 19 / 18 px. L3's block is
+  33 px clear of the frame line. Each array with its four lines now reads as one group, with a clear gap before the
+  next one. The blocks stay centred under their bodies, in line with R1's block.
+- **No new findings.** I see no overlaps and no crowding. The [n] page references and the DATA / CAM_* labels stay
+  where they were relative to their arrays. The "Camera bus filters" frame now ends at page y 720 px. It stays well
+  inside the border and far from the title block, and every text is inside it. The die block and its frame are
+  unchanged. On S304_half the [5] CAM_ARESET_N label above L1 is unchanged and clear. The pair sheets match their
+  boards, apart from the S_ prefixes and the [3,10] / [3,11] / [3,9] page references, which fit with room to spare.
+
+New crops (same framing as before, x 102-527 at 150 dpi; 45 px taller because the frame grew by 300 mil):
+out/rp_review/S304_full_arrays.png, S304_half_arrays.png, S304_full_27_arrays.png (from the published PDFs).

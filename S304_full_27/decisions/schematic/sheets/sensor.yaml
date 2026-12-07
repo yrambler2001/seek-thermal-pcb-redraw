@@ -13,8 +13,10 @@
 # Replacement part (RP, 2026-12-07, agent rp3): L1-L3 carry "Replacement MPN: BLA2ABD221SN4D" as a fourth line under
 # each array (Reference, Value, MPN, Replacement MPN centred at x 2300, 100 mil apart; the tool puts the MPN and the
 # replacement under the field_at Value, T_L3 the same from the template): the 1410 mil line spans x 1595 .. 3005 inside
-# the frame (700 .. 3500), on the free rows between the arrays (L1 2400 / L2 3400 / L3 4400; the next pins at 2600 /
-# 3600, the frame's bottom at 4500), clear of the labels and wires (lint 0). No field_at needed.
+# the frame (700 .. 3500). RP fix F2 (agent rp4, 2026-12-07; filt304 changed with it): each block hugs its own array
+# (Reference 100 mil under the body, as T_L1 / T_L2 / T_L3) and the arrays stand one grid step farther apart (L2 rows
+# 2700-3000, L3 3800-4100), so the four lines (L1 2050-2350 / L2 3150-3450 / L3 4250-4550) sit ~70 mil under their own
+# body and ~265 mil above the next array's pins; the frame's bottom at 4800; clear of the labels and wires (lint 0).
 frames:
   - {at: [3800, 700], size: [6750, 5700], title: "Image sensor die and supply: +2V8 -> R2 -> die (U3)"}
 templates:
@@ -28,10 +30,10 @@ symbols:
      field_at: {Reference: [4600, 1700, center], Value: [4600, 1800, center]}}
   # L1 (control lines): P3 side 4-1 left, die side 5-8 right, on T_L1's points (rows 1600-1900)
   - {ref: L1, at: [2300, 1700], rot: 270, mirror: x,
-     field_at: {Reference: [2300, 2100, center], Value: [2300, 2200, center]}}
-  # L2 (DATA0-3): P3 side 1-4 left, die side 8-5 right, on T_L2's points (rows 2600-2900)
-  - {ref: L2, at: [2300, 2800], rot: 270,
-     field_at: {Reference: [2300, 3100, center], Value: [2300, 3200, center]}}
+     field_at: {Reference: [2300, 2050, center], Value: [2300, 2150, center]}}
+  # L2 (DATA0-3): P3 side 1-4 left, die side 8-5 right, on T_L2's points (rows 2700-3000)
+  - {ref: L2, at: [2300, 2900], rot: 270,
+     field_at: {Reference: [2300, 3150, center], Value: [2300, 3250, center]}}
 wires:
   # die23 A4 deltas: rail names on 100 mil stubs, GND comb 100 mil under the pins
   - [[5500, 1200], [5500, 1100]]

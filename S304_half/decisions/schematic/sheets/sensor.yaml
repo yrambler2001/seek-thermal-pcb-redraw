@@ -13,7 +13,8 @@
 # OUT wired from its corner up to the die's MCLK stub (CAM_MCLK there; omit `out_end`); its two notes along the
 # frame's bottom.
 frames:
-  - {at: [700, 700], size: [2800, 3800], title: "Camera bus filters: P3 -> CAM_* (L1-L3)"}
+  # the filters' frame: filt304's frame_a place and size (grown to 4100 tall with the template, RP fix F2 2026-12-07)
+  - {at: [700, 700], size: [2800, 4100], title: "Camera bus filters: P3 -> CAM_* (L1-L3)"}
   - {at: [3800, 700], size: [6750, 5700], title: "Image sensor die, supply and clock: +2V8_CAM -> R2 / X1 -> die (U5)"}
 templates:
   - {template: die23, at: [9200, 4800], nets: {"+2V8": "+2V8_CAM"},
