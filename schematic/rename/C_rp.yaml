@@ -1,0 +1,6 @@
+# C: bead-array order codes and replacement part (second source), the user's table 2026-12-07 (SCHEMATIC.md "After
+# the stage: bead-array order codes and replacement parts"); value stays 120R@100MHz; datasheet = the Taiyo Yuden
+# product page (opens directly; the specSheet link is a 404 without a TY-COMPAS Referer: schematic/reviews/rp_lands.md
+# section 4) (agent rp2).
+- {ref: L2, mpn: BK20104W121-T, manufacturer: "Taiyo Yuden", replacement_mpn: BLA2AAG121SN4D, replacement_manufacturer: Murata, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104W121-T"}
+- {ref: L5, mpn: BK20104W121-T, manufacturer: "Taiyo Yuden", replacement_mpn: BLA2AAG121SN4D, replacement_manufacturer: Murata, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104W121-T"}

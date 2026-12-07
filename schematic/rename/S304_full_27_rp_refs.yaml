@@ -1,0 +1,5 @@
+# S304_full_27: the two bead arrays printed U1 / U2 take the refs L1 / L2, silk text included (the user's order
+# 2026-12-07, "use L1 L2 marking"; SCHEMATIC.md "After the stage: bead-array order codes and replacement parts").
+# L3 (the third array) keeps its ref; the die U3 stays.
+U1: {ref: L1, printed: true}
+U2: {ref: L2, printed: true}

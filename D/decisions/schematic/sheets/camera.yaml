@@ -18,8 +18,12 @@ templates:
      omit: [T_TH1, T_TH2, note_coil], turn: [T_R9, T_C11]}
 symbols:
   # cam_mcu delta: D's L5 has the MCU on pins 5-8 in the other order (turned the other way on the PCB): own symbol,
-  # pins on the template's points; texts below it (order code on the third line)
-  - {ref: L5, at: [4300, 3400], rot: 90, field_at: {Reference: [4300, 3775, center], Value: [4300, 3875, center]}}
+  # pins on the template's points; texts below it (order code on the third line, the replacement part on the
+  # fourth). RP (agent rp2, 2026-12-07): LEFT-aligned from x 4100 (its MCU-side pin ends), as A's L5 and the
+  # template's T_L5: centred at 4300 the fourth line "Replacement MPN: ..." (~1400 long) ended on SCT_NSS's climb
+  # at x 3600
+  - {ref: L5, at: [4300, 3400], rot: 90,
+     field_at: {Reference: [4100, 3775], Value: [4100, 3875], MPN: [4100, 3975], "Replacement MPN": [4100, 4075]}}
   # MISO series resistor (pin 2 on U2's side), texts below it
   - {ref: R2, at: [2900, 4300], rot: 270, fields: below}
   # board-to-board receptacle to the sensor board: odd pins (left) face the arrays, pin 1 at the top (6.6)

@@ -3,7 +3,7 @@
 - {ref: R1, symbol: "Device:R"}
 - {ref: R2, symbol: "Device:R_Pack04"}
 - {refs: [C1, C2, C4, C5, C6, C7], symbol: "Device:C"}
-- {refs: [U1, U2, L3], symbol: "Device:L_Pack04"}   # 4-line filter arrays (U1 / U2 printed so)
+- {refs: [L1, L2, L3], symbol: "Device:L_Pack04"}   # 4-line filter arrays (L1 / L2 printed U1 / U2 on the original; L1 / L2 since 2026-12-07, silk too)
 - {ref: U3, symbol: "family:Sensor_Die_23L"}
 - {ref: P3, symbol: "Connector_Generic_MountingPin:Conn_02x12_Odd_Even_MountingPin"}   # DF40 plug: P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
 - {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}   # shutter coil terminals

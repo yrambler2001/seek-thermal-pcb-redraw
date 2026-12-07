@@ -8,7 +8,8 @@
 # Lines at the far column: MCLK row 0 (after R4), ARESET row 2, FRAME row 4, RW row 5, PCLK row 6 (after R5, C),
 # DATA0-7 rows 12-19 (after L2 / L5). The control lines climb into the free rows 4-6 right of the ball joins
 # (FRAME leaves from J4 with J7 / K7 joined at x 700, RW climbs at x 1200, PCLK at x 1800), so R5's three texts (Reference / Value / order code)
-# fit above R5 and L2's above L2 (rows 8-10), clear of the lines and of the arrays' pin numbers.
+# fit above R5 and L2's above L2 (rows 8-10; with the replacement part four lines, rows 7.5-10.5 from x 1900, RP
+# 2026-12-07), clear of the lines and of the arrays' pin numbers.
 # Design for the other boards (style 8). R4 (2-pin) takes `turn:` where its pads run the other way; the bead arrays
 # (8 pins) are wired by COORDINATES, so a board whose array is turned the other way on its PCB omits the T_ ref and
 # places its own array with the pins on the same points. The far side is named by the board (C: local labels CAM_*
@@ -24,6 +25,9 @@
 #   D: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 300] (D's L5: MCU on 5-8 in the other order; same pin
 #      points), texts as A; own PCLK wire and SSP lines as A (R2 rot 270: R2.2 = P1_1); E8 stays a no-connect (keep
 #      nc_e8), no FPA_EN line.
+#   RP (2026-12-07): with the replacement part every array has four text lines, left-aligned: A omits T_L2 too and
+#      places its own L2 on T_L2's point (texts from x 2100); A's and D's own L5 texts from x 2600, local rows
+#      675-975 (= T_L5's field_at); C and D take T_L2's texts from x 1900.
 #   The A / D own items are written out in A/decisions/schematic/sheets/camera.yaml and D/.../camera.yaml (xa, phase 2).
 description: "Camera bus, MCU side: U2 unit E (Sensor) with the ball groups joined at the unit (ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10), R4 on MCLK (CLK0), R5 on PCLK (C only), the bead arrays L2 / L5 on DATA0-7; ends at the far column x = 3200. Boards: C (pilot, identity), A, D (phase 2: far side to J3)"
 uses:
@@ -39,11 +43,16 @@ symbols:
   - {ref: T_R4, at: [1400, -1400], rot: 270, fields: above}
   - {ref: T_R5, at: [1400, -400], rot: 270, fields: above}
   # bead arrays: MCU side (pins 8-5) left, far side (pins 1-4) right; staggered so the bodies do not touch;
-  # L2's texts above it (rows 8-10, under PCLK on row 6), L5's below it (rows 21-23); order code on the third line
+  # L2's texts above it (under PCLK on row 6), L5's below it; order code on the third line, the replacement part
+  # ("Replacement MPN: <code>", about 1400 mil long) on the fourth. RP (agent rp2, 2026-12-07): both blocks
+  # LEFT-aligned, as A's own L2 / L5: centred over L2 the long fourth line lay on L2's pin numbers 1 / 8 (row 11);
+  # L2's four lines on rows 7.5-10.5 from x 1900, 100 right of PCLK's climb at x 1800 (C: R5's wire; A / D: their
+  # own PCLK wire), so they end ~1400 later at x ~3300 (C's data bus climbs from x 3400, C's camera sheet); L5's
+  # four lines below it from x 2600 (its MCU-side pin ends), as A's / D's own L5
   - {ref: T_L2, at: [2300, 0], rot: 90, mirror: x,
-     field_at: {Reference: [2300, -600, center], Value: [2300, -500, center]}}
+     field_at: {Reference: [1900, -650], Value: [1900, -550], MPN: [1900, -450], "Replacement MPN": [1900, -350]}}
   - {ref: T_L5, at: [2800, 400], rot: 90, mirror: x,
-     field_at: {Reference: [2800, 675, center], Value: [2800, 775, center]}}
+     field_at: {Reference: [2600, 675], Value: [2600, 775], MPN: [2600, 875], "Replacement MPN": [2600, 975]}}
 wires:
   # MCLK: CLK0 -> R4 -> far column (row 0)
   - [T_U2.K3, [1250, -1400]]

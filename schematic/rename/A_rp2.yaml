@@ -1,0 +1,5 @@
+# A, second map after A_rp.yaml (agent rp2, 2026-12-07): the main part stays BK20104M121-T, Taiyo Yuden; only the
+# datasheet link changes to the Taiyo Yuden product page (opens directly; the specSheet link is a 404 without a
+# TY-COMPAS Referer: schematic/reviews/rp_lands.md section 4), as on C, D and the S304 boards.
+- {ref: L2, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104M121-T"}
+- {ref: L5, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104M121-T"}

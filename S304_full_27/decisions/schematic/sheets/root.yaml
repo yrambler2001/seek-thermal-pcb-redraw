@@ -3,10 +3,10 @@
 # Power sheet: no LDO on this board) + one line of contents under each. Frame "Board": what the board is (bare 23-land
 # die behind filter arrays, main board D, the split of C, the supply from D), the power tree (one line per rail, from
 # S304_full_27/decisions/nets.yaml), the net legend (+ the P3 naming lines for the pair project), the parts legend
-# (order codes; U1 / U2 are filter arrays). Frame "Mechanical": H3-H5 (MountingHole: not plated, no pad net; their
-# copper lands belong to the GND pour) + the board's build notes. A4 (same grid on all five sensor boards): Sheets full
-# width on top; Board below on the left (right edge 6650, left of the title block); Mechanical to its right above the
-# title block (bottom 6200 < 6500).
+# (order codes, the arrays' replacement part; L1 / L2 printed U1 / U2 on the original, L1 / L2 since 2026-12-07).
+# Frame "Mechanical": H3-H5 (MountingHole: not plated, no pad net; their copper lands belong to the GND pour) + the
+# board's build notes. A4 (same grid on all five sensor boards): Sheets full width on top; Board below on the left
+# (right edge 6650, left of the title block); Mechanical to its right above the title block (bottom 6200 < 6500).
 frames:
   - {at: [700, 1200], size: [9500, 1900], title: "Sheets"}
   - {at: [700, 3400], size: [5950, 2800], title: "Board"}
@@ -18,10 +18,10 @@ symbols:
 texts:
   # under the sheet symbols
   - {at: [1000, 2900], text: "P3 (to D's J3), TH1 / TH2, ERC flags"}
-  - {at: [3300, 2900], text: "Die U3, rail array R2, filter arrays U1, U2, L3, R1"}
+  - {at: [3300, 2900], text: "Die U3, rail array R2, filter arrays L1-L3, R1"}
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U3 (wire-bonded, part unknown), shutter TH1 / TH2."}
-  - {at: [1000, 4000], text: "Camera bus through the filter arrays U1, U2, L3. No LDO: the die's supply comes from D."}
+  - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from D."}
   - {at: [1000, 4200], text: "Plugs into board D's J3 by P3 (DF40C plug); S304_full_27 + D = a split variant of board C."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
   - {at: [1000, 4700], text: "+2V8: D's U1 LDO -> J3.4 -> P3.22: R2"}
@@ -30,7 +30,7 @@ texts:
   - {at: [1000, 5400], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
   - {at: [1000, 5600], text: "P3.4 / 6 / 10 / 12 / 14 (SPI, FPA_EN) unused here: label stubs with the connector table's names."}
   - {at: [1000, 5800], text: "Parts: Reference, Value and order code (MPN). No code: H3-H5, TH1, TH2, die U3."}
-  - {at: [1000, 6000], text: "U1, U2: 4-line filter arrays as L3 (the refs as printed on the board)."}
+  - {at: [1000, 6000], text: "L1-L3: 4-line ferrite bead arrays; Replacement MPN = second source on the same lands."}
   # Mechanical
   - {at: [7200, 5000], text: "H3-H5: corner holes, not plated;"}
   - {at: [7200, 5200], text: "their copper lands are part of the GND pour."}

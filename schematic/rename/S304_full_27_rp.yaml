@@ -1,0 +1,7 @@
+# S304_full_27: the three bead arrays' order code and replacement part, the user's order codes 2026-12-07 (SCHEMATIC.md
+# "After the stage: bead-array order codes and replacement parts"): main part TDK MZA2010Y241C (240R), replacement
+# Murata BLA2ABD221SN4D (220R). Datasheet: TDK's MZA2010 sheet 009-01 / 20090910 as hosted by DigiKey (no TDK-hosted
+# page is left; schematic/reviews/rp_lands.md section 4). Refs after the rename U1 / U2 -> L1 / L2 (S304_full_27_rp_refs.yaml).
+- {ref: L1, value: 240R@100MHz, mpn: MZA2010Y241C, manufacturer: TDK, replacement_mpn: BLA2ABD221SN4D, replacement_manufacturer: Murata, datasheet: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/603/MZA2010.pdf", description: "Ferrite bead array 4 x 240R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}
+- {ref: L2, value: 240R@100MHz, mpn: MZA2010Y241C, manufacturer: TDK, replacement_mpn: BLA2ABD221SN4D, replacement_manufacturer: Murata, datasheet: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/603/MZA2010.pdf", description: "Ferrite bead array 4 x 240R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}
+- {ref: L3, value: 240R@100MHz, mpn: MZA2010Y241C, manufacturer: TDK, replacement_mpn: BLA2ABD221SN4D, replacement_manufacturer: Murata, datasheet: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/603/MZA2010.pdf", description: "Ferrite bead array 4 x 240R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}

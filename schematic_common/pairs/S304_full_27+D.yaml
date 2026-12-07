@@ -80,14 +80,14 @@ roles:
     R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
 through:
   S304_full_27:
-    U1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on PCLK / RW / FRAME / ARESET_N
-    U2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
+    L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on PCLK / RW / FRAME / ARESET_N (printed U1 until 2026-12-07)
+    L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3 (printed U2 until 2026-12-07)
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
     R1: [[1, 2]]                                                # MCLK series 51R, before D's R4
   D:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
-    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter U1)
+    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter L1)
 extra:
   S304_full_27:
     - {refs: [H3, H4, H5], note: "holes"}

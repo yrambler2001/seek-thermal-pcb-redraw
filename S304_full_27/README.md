@@ -90,6 +90,7 @@ F.Cu).
   8-terminal chip arrays (grey, half-round terminations, unmarked), the same bodies as S304_full's L1 / L2 / L4 and C's L2 /
   L5 (BK20104M121-T bead arrays on DATA0-7): 4-line filters; L3 the same kind (its 4 lines from P3 to the die's fan-out).
   **Named by role (provisional until step 4): U3** = the sensor die (no designator printed; C's U3).
+- **Since 2026-12-07** (the user's order): U1 / U2 are **L1 / L2**, refs and silk text (SCHEMATIC.md RP).
 - **Values** (the user's red labels on IMG_9510, matched by position): R1 51R, R2 10r (body '100'), C1 2u2, C2 1n, C4 2u2,
   C5 1n, C6 2u2, C7 1n; U1 / U2 / L3 no label ('4-line filter array 0804'); P3 DF40C-24DP-0.4V(51). The three 2u2 + 1n pairs
   and R2 are C's sensor-supply circuit (U3's VCC pins 2 / 19 / 21 each through one line of R2 with 2.2 uF + 1 nF; C's R2 is
