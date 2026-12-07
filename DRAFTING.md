@@ -601,10 +601,15 @@ exactly that (it never moves anything), checks and reviewers verify. Background:
 | `<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
 | `<B>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
 
-Part fields are NOT written here: Value, MPN, Manufacturer, Datasheet, Description and DNP come from the board's
-`parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`, `datasheet`, `description`, `dnp`); the Footprint
-field is the built PCB's footprint ID (`out/<B>/<B>.kicad_pcb`). Every part needs a `value` (for an empty one
-KiCad's netlist takes the ref, and parity then flags the footprint).
+Part fields are NOT written here: Value, MPN, Manufacturer, Replacement MPN, Replacement Manufacturer, Datasheet,
+Description and DNP come from the board's `parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`,
+`replacement_mpn`, `replacement_manufacturer`, `datasheet`, `description`, `dnp`; the two `replacement_` keys = a
+second source, RP 2026-12-07: optional, written like MPN / Manufacturer onto the symbol AND the footprint (hidden on
+F.Fab; the part's properties in the PCB editor), so parity finds the same fields (KiCad flags a symbol field the
+footprint lacks: `footprint_symbol_field_mismatch`; rebuild the PCB with the parts change, and check a `--work`
+schematic against that PCB: `sch.py <B> --work N --pcb-dir work/<B>/drafts/N`); in the standard BOM as two columns,
+not in the JLCPCB BOM); the Footprint field is the built PCB's footprint ID (`out/<B>/<B>.kicad_pcb`). Every part
+needs a `value` (for an empty one KiCad's netlist takes the ref, and parity then flags the footprint).
 
 ### Symbol files (`schematic_common/symbols/<Name>.yaml`, mm)
 
@@ -716,6 +721,8 @@ symbols:
   - {ref: C23, at: [6900, 3300], hide: [MPN]}           # shown: Reference, Value, MPN (when the part has one)
   - {ref: L8, at: [6000, 3000], rot: 270, field_at: {Reference: [5900, 2800], Value: [5900, 2900, left]}}
                                                         # MPN not given: one line (100 mil) under the Value
+  - {ref: L2, at: [3800, 3100], rot: 90, mirror: x, field_at: {Reference: [3600, 2450], Value: [3600, 2550],
+     MPN: [3600, 2650], "Replacement MPN": [3600, 2750]}}  # a second source: 4th line (A's camera sheet, left-aligned)
 wires:                                                  # polylines, orthogonal segments only
   - [U4.1, L8.2]
   - [U4.3, [5700, 3200], [5700, 3600], [6600, 3600]]
@@ -758,6 +765,17 @@ templates:
   the page (mil), always horizontal, justified left (default), right or center; KiCad's stored angle /
   justification is worked out for the symbol's orientation. With `field_at` for the Value but none for the MPN,
   the MPN goes one line (100 mil) under the Value, same justification; `field_at: {MPN: [...]}` places it alone.
+- **Replacement part** (a second source: `replacement_mpn` / `replacement_manufacturer` in the parts files, RP
+  2026-12-07): **Replacement MPN** is shown, printed WITH its field name (KiCad's "Show name"):
+  `Replacement MPN: BLA2ABD121SN4D`, so it never reads as a second main part, while the field's value (BOM,
+  footprint, parity) stays the bare code; one line (100 mil) under the MPN (or where the MPN would be when the MPN
+  is not shown), same justification, on the MPN's unit of a multi-unit part (`show: [Replacement MPN]` picks the
+  unit like `show: [MPN]`); `hide: [Replacement MPN]` opts out; `field_at: {"Replacement MPN": [x, y, justify]}`
+  places it alone (quote the key: it holds a space). Replacement Manufacturer stays hidden like Manufacturer. The
+  line is long (17 characters of name + the code: 1410 mil for a 14-character code, centred: 705 mil each side): a
+  drafter checks the room (lint) and moves the block by `field_at` where a wire, label, pin number or body is
+  nearer. A template's ref cannot take another `field_at` per board: omit it and place the part on the template's
+  point with its own (A's camera sheet: T_L2).
 - **Pad maps** (`padmaps:`; also in a template, its `ref` mapped like the template's refs, dropped with an omitted
   ref or by `id`): the part's lands drawn from the board's own footprint (`<B>/decisions/footprints/` or the shared
   folder) with the part's `at` / `rot` / `side` (the PCB build's geometry, `decisions.Design.place`), as seen from
@@ -832,6 +850,9 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 
 ```
 .venv\Scripts\python.exe tools\sch.py <B> --work <id>            draw into work/<B>/schematic/<id>/ (+ a PCB project copy)
+.venv\Scripts\python.exe tools\sch.py <B> --work <id> --pcb-dir work\<B>\drafts\<id>
+                                                                the PCB project copied from a private draw.py --work
+                                                                build (part fields changed since out/<B>: parity)
 .venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
 .venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
@@ -921,7 +942,10 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    (`fields: left` if the right is busy); horizontal 2-pin part: Reference above, Value and MPN below, centred
    (default `split`; `fields: above` when a wire runs within 250 mil below); IC / connector: above the body,
    left-aligned, MPN nearest the body (the default picks the side with no pins). A `field_at` for Reference / Value
-   takes the MPN one line under the Value. Never on a body, wire or text **[lint]**, never turned (all horizontal)
+   takes the MPN one line under the Value. A part with a replacement (second source) prints a fourth line under
+   the MPN, `Replacement MPN: <code>` ("Replacement part" under `sheets/<id>.yaml`; about 1400 mil: where a
+   centred line meets a wire, the block goes left-aligned on the part's pin ends, A's L2 / L5). Never on a body,
+   wire or text **[lint]**, never turned (all horizontal)
    **[lint]**, 50 mil like every text (7.1). Values are the field convention's (`100nF`, `237k`, `2.2uH`,
    `LPC4330`), the codes the maker's (`GRM155R71C104KA88D`, 18 characters = 880 mil): leave room for 20 characters
    (about 1000 mil) beside every passive. A 500 mil shunt row does not hold a code (hence 2.4's 1000-1300 mil): the codes of

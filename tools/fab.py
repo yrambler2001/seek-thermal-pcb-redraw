@@ -136,16 +136,19 @@ def corner_radius(D):
 
 
 def write_bom(parts, skip, path, jlcpcb=False):
-    """The BOM from the parts (parts.yaml): one line per value + MPN + manufacturer + description + land type, parts
-    in `skip` (fab.yaml assembly not_placed) left out. Columns: ours (with the part fields of the schematic stage:
-    MPN, Manufacturer, Description: the ratings live there, the value is the bare value), or JLCPCB's for assembly:
-    jlcpcb. Returns the groups."""
+    """The BOM from the parts (parts.yaml): one line per value + MPN + manufacturer + replacement MPN + replacement
+    manufacturer + description + land type, parts in `skip` (fab.yaml assembly not_placed) left out. Columns: ours
+    (with the part fields of the schematic stage: MPN, Manufacturer, Replacement MPN / Manufacturer (a second source,
+    RP 2026-12-07; empty where the part has none), Description: the ratings live there, the value is the bare value),
+    or JLCPCB's for assembly: jlcpcb (the main part only: its format has no second-source column, so its lines are
+    grouped without the replacement fields). Returns the groups."""
     groups = OrderedDict()
+    fld = lambda p, k: str(p.get(k, "") or "")
     for p in parts:
         if str(p["ref"]) in skip:
             continue
-        k = (str(p.get("value", "")), str(p.get("mpn", "") or ""), str(p.get("manufacturer", "") or ""),
-             str(p.get("description", "") or ""), p["fp"])
+        alt = ("", "") if jlcpcb else (fld(p, "replacement_mpn"), fld(p, "replacement_manufacturer"))
+        k = (str(p.get("value", "")), fld(p, "mpn"), fld(p, "manufacturer")) + alt + (fld(p, "description"), p["fp"])
         groups.setdefault(k, []).append(p)
     key = lambda r: (re.sub(r"\d+", "", r), int(re.sub(r"\D+", "", r) or 0))
     with open(path, "w", newline="", encoding="utf-8") as fh:
@@ -153,15 +156,16 @@ def write_bom(parts, skip, path, jlcpcb=False):
         if jlcpcb:
             w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
         else:
-            w.writerow(["Item", "Qty", "Designators", "Value", "MPN", "Manufacturer", "Description", "Land pattern",
-                        "Side"])
-        for i, ((val, mpn, mfr, desc, fp), ps) in enumerate(sorted(groups.items(),
-                                                                   key=lambda kv: key(str(kv[1][0]["ref"])))):
+            w.writerow(["Item", "Qty", "Designators", "Value", "MPN", "Manufacturer", "Replacement MPN",
+                        "Replacement Manufacturer", "Description", "Land pattern", "Side"])
+        for i, ((val, mpn, mfr, alt_mpn, alt_mfr, desc, fp), ps) in enumerate(
+                sorted(groups.items(), key=lambda kv: key(str(kv[1][0]["ref"])))):
             refs = ",".join(sorted((str(p["ref"]) for p in ps), key=key))
             if jlcpcb:
                 w.writerow([f"{val} {mpn}".strip(), refs, fp, ""])
             else:
-                w.writerow([i + 1, len(ps), refs, val, mpn, mfr, desc, fp, "/".join(sorted({p["side"] for p in ps}))])
+                w.writerow([i + 1, len(ps), refs, val, mpn, mfr, alt_mpn, alt_mfr, desc, fp,
+                            "/".join(sorted({p["side"] for p in ps}))])
     return groups
 
 

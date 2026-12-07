@@ -1,7 +1,8 @@
 """Schematic writer: draws a board's KiCad 10 schematic EXACTLY as its schematic decision files say.
 
     sch.py <B> [--work NAME] [--force]     draw <B>: out/<B>/ (orchestrator only) or work/<B>/schematic/<NAME>/ (with a
-                                           copy of the PCB project, so ERC / parity / netlist checks run there)
+           [--pcb-dir DIR]                 copy of the PCB project, so ERC / parity / netlist checks run there; from
+                                           out/<B>, or --pcb-dir: a private PCB build, work/<B>/drafts/<NAME>)
     sch.py <B> --pins REF[,REF] [--work]   print the placed pins of REF (sheet, unit, pin, x / y in mil, direction, net)
     sch.py --names <B> [--work NAME]       KiCad's net names of the drawn schematic vs nets.yaml -> rename map
     sch.py --pair S304_half+A [--work NAME] a combined pair project in work/pairs/S304_half_A/ (--work: work/pairs/NAME/;
@@ -18,7 +19,8 @@ split at T-joins, junction dots where 3+ ends meet, field places when not given 
 would), #PWR / #FLG references, deterministic UUIDs (tools/sch_ids.py), the parts' fields from the PCB decisions,
 the intersheet references beside global labels ("[2,5]": KiCad's place; the project file's schematic.drawing
 setting that shows them is merged into <B>.kicad_pro, every other key kept), the MPN (order code) shown under the
-Value (one unit of a multi-unit part), pad maps (`padmaps:`: a part's lands drawn from its footprint as sheet
+Value (one unit of a multi-unit part) and a replacement part's MPN under it, printed with its field name
+("Replacement MPN: ..."; same unit), pad maps (`padmaps:`: a part's lands drawn from its footprint as sheet
 graphics in one KiCad group, as seen from the part's side).
 
 Coordinates on sheets / templates: mil (KiCad's 50 mil = 1.27 mm grid), x right, y down, page origin top-left; a value
@@ -70,7 +72,12 @@ TITLE_BLOCK = (110.0, 34.0)   # mm: KiCad's default title block (bottom-right, i
 DIRS = {"right": (1, 0), "up": (0, -1), "left": (-1, 0), "down": (0, 1)}
 DIR_ANGLE = {(1, 0): 0, (0, -1): 90, (-1, 0): 180, (0, 1): 270}   # screen angle, counter-clockwise
 SUPPLY_GENERIC, GROUND_GENERIC = "power:VCC", "power:GND"
-PART_FIELDS = (("mpn", "MPN"), ("manufacturer", "Manufacturer"))
+PART_FIELDS = (("mpn", "MPN"), ("manufacturer", "Manufacturer"), ("replacement_mpn", "Replacement MPN"),
+               ("replacement_manufacturer", "Replacement Manufacturer"))   # = decisions.PART_FIELDS' user fields
+# shown fields printed with their name ("Replacement MPN: BLA2ABD121SN4D", KiCad's "Show name"): a second source must
+# never read as a second main part (RP, 2026-12-07)
+SHOW_NAME = {"Replacement MPN"}
+ORDER_CODES = ("MPN", "Replacement MPN")      # shown on ONE unit of a multi-unit part (the same unit)
 # P3 (sensor board plug) <-> J3 (main board receptacle): the user's table (SENSORS.md "The board-to-board connector")
 MATE = {"sensor": "P3", "main": "J3"}
 
@@ -1625,9 +1632,10 @@ class Drawing:
 
     # ---------------------------------------------------------------------------------------------- fields
     def _fields(self):
-        """Field places of every placed unit (place_fields). A part with several units shows its MPN on ONE unit:
-        the unit with `show: [MPN]`, else its lowest placed unit (KiCad stores the fields per placed unit, each with
-        its own visibility: shown on every unit, the code would print once per unit)."""
+        """Field places of every placed unit (place_fields). A part with several units shows its MPN (and its
+        Replacement MPN) on ONE unit: the unit with `show: [MPN]` (or `show: [Replacement MPN]`), else its lowest
+        placed unit (KiCad stores the fields per placed unit, each with its own visibility: shown on every unit, the
+        code would print once per unit)."""
         units = {}
         for sh in self.sheets:
             for pl in sh.placed:
@@ -1635,19 +1643,23 @@ class Drawing:
         for ref, pls in units.items():
             if len(pls[0].ls.units) < 2:
                 continue
-            asked = sorted(pl.unit for pl in pls if "MPN" in [str(x) for x in pl.spec.get("show") or []])
+            asked = sorted({pl.unit for pl in pls if set(ORDER_CODES) & {str(x) for x in pl.spec.get("show") or []}})
             if len(asked) > 1:
-                self.P.warn(pls[0].where, f"{ref}: show: [MPN] on units {asked} (the order code belongs on one unit)")
+                self.P.warn(pls[0].where, f"{ref}: show: [MPN] / [Replacement MPN] on units {asked} (the order codes "
+                                          f"belong on one unit)")
             self.mpn_unit[ref] = asked[0] if asked else min(pl.unit for pl in pls)
         for sh in self.sheets:
             for pl in sh.placed:
                 self.place_fields(pl)   # a turned template ref too: its `fields:` side / field_at as the template says
 
     def place_fields(self, pl: Placed):
-        """Rendered places (horizontal text) of Reference / Value / MPN (+ shown fields), beside the body. MPN (the
-        order code) is shown by default when the part has an mpn that differs from its Value (`hide: [MPN]` opts
-        out, `show: [MPN]` shows it even when equal); a field the part does not have (MPN, Manufacturer) is never
-        shown. With `field_at` for the Value but not the MPN, the MPN goes one line (100 mil) under the Value."""
+        """Rendered places (horizontal text) of Reference / Value / MPN / Replacement MPN (+ shown fields), beside
+        the body. MPN (the order code) is shown by default when the part has an mpn that differs from its Value
+        (`hide: [MPN]` opts out, `show: [MPN]` shows it even when equal); Replacement MPN (a second source,
+        printed with its name) is shown by default when the part has one (`hide: [Replacement MPN]` opts out), on
+        the MPN's unit; a field the part does not have (MPN, Manufacturer, Replacement ...) is never shown. With
+        `field_at` for the Value but not the MPN, the MPN goes one line (100 mil) under the Value, the Replacement
+        MPN one line under the MPN (each shown field follows the one placed by hand before it)."""
         P = self.P
         e = pl.spec
         w = pl.where
@@ -1659,10 +1671,15 @@ class Drawing:
                 P.err(w, f"field {f} unknown ({', '.join(sorted(known))})")
         part = self.B.parts.get(pl.ref) or {}
         have = {nm for k, nm in PART_FIELDS if part.get(k) not in (None, "")}
+        code_unit = self.mpn_unit.get(pl.ref, pl.unit) == pl.unit
         mpn = "MPN" in have and str(part.get("mpn")) != str(part.get("value") if part.get("value") is not None
-                                                             else "") and self.mpn_unit.get(pl.ref, pl.unit) == pl.unit
-        vis = ["Reference", "Value"] + (["MPN"] if mpn else [])
+                                                             else "") and code_unit
+        alt = "Replacement MPN" in have and code_unit
+        vis = ["Reference", "Value"] + (["MPN"] if mpn else []) + (["Replacement MPN"] if alt else [])
         vis += [f for f in show if f not in vis]
+        if "MPN" in vis and "Replacement MPN" in vis:        # the second source always on the line under the MPN
+            vis.remove("Replacement MPN")
+            vis.insert(vis.index("MPN") + 1, "Replacement MPN")
         extra = {nm for _, nm in PART_FIELDS}
         vis = [f for f in vis if f not in hide and (f not in extra or f in have)]
         x0, y0, x1, y1 = pl.bbox
@@ -2046,13 +2063,15 @@ class Drawing:
 
 
 # ========================================================================================================= emission
-def emit_field(name, value, xy, just, pl: Placed, hide=False, size=TEXT):
-    """A placed symbol's property: rendered horizontal place -> KiCad's stored angle / justification."""
+def emit_field(name, value, xy, just, pl: Placed, hide=False, size=TEXT, show_name=False):
+    """A placed symbol's property: rendered horizontal place -> KiCad's stored angle / justification. show_name:
+    KiCad prints "<name>: <value>" (SHOW_NAME fields)."""
     ang = 90 if pl.rot in (90, 270) else 0
     j = just
     if j in ("left", "right") and field_invert(pl.rot, pl.mirror):
         j = "right" if j == "left" else "left"
-    return S("property", name, str(value), S("at", r4(xy[0]), r4(xy[1]), ang), S("show_name", Sym("no")),
+    return S("property", name, str(value), S("at", r4(xy[0]), r4(xy[1]), ang),
+             S("show_name", Sym("yes" if show_name else "no")),
              S("do_not_autoplace", Sym("no")), *([S("hide", Sym("yes"))] if hide else []),
              eff(size, None if j == "center" else j))
 
@@ -2092,10 +2111,11 @@ def emit_symbol(pl: Placed, ctx: Ctx, inst_path, B: BoardData, board):
     vals.update(dict(extra))
     for name in ["Reference", "Value", "Footprint", "Datasheet", "Description"] + [nm for nm, _ in extra]:
         f = pl.fields.get(name)
+        sn = name in SHOW_NAME          # also where hidden: shown later in KiCad, it still reads with its name
         if f:
-            item.append(emit_field(name, vals[name], f[:2], f[2], pl))
+            item.append(emit_field(name, vals[name], f[:2], f[2], pl, show_name=sn))
         else:
-            item.append(emit_field(name, vals[name], pl.at, "left", pl, hide=True))
+            item.append(emit_field(name, vals[name], pl.at, "left", pl, hide=True, show_name=sn))
     done = set()
     for n, (pos, d, pin) in pl.pins.items():
         if pin.num in done:
@@ -2392,8 +2412,9 @@ def out_dir(board, work):
     return ROOT / "out" / board
 
 
-def copy_pcb_project(board, d: Path):
-    src = ROOT / "out" / board
+def copy_pcb_project(board, d: Path, src: Path | None = None):
+    """The PCB project beside a --work schematic (parity / netlist checks run there): out/<B> or --pcb-dir."""
+    src = src or ROOT / "out" / board
     for nm in (f"{board}.kicad_pcb", f"{board}.kicad_pro", f"{board}.kicad_dru", "fp-lib-table"):
         if (src / nm).is_file():
             shutil.copy2(src / nm, d / nm)
@@ -2408,7 +2429,10 @@ def cmd_board(a):
     lib = Library(P, a.symbol_dir or ())
     sch_dir = Path(a.sch_dir) if a.sch_dir else None
     d = out_dir(a.board, a.work)
-    pcb = (ROOT / "out" / a.board / f"{a.board}.kicad_pcb")
+    pcb_src = Path(a.pcb_dir) if a.pcb_dir else None
+    if pcb_src is not None and (not a.work or not (pcb_src / f"{a.board}.kicad_pcb").is_file()):
+        sys.exit(f"--pcb-dir: a --work build only, and a folder holding {a.board}.kicad_pcb (e.g. work/{a.board}/drafts/NAME)")
+    pcb = (pcb_src or ROOT / "out" / a.board) / f"{a.board}.kicad_pcb"
     dr = Drawing(a.board, P, lib, sch_dir, pcb)
     if a.pins:
         for sh in dr.sheets:
@@ -2426,7 +2450,7 @@ def cmd_board(a):
         return 1
     d.mkdir(parents=True, exist_ok=True)
     if a.work:
-        copy_pcb_project(a.board, d)
+        copy_pcb_project(a.board, d, pcb_src)
     ctx = Ctx(a.board)
     files = board_files(dr, a.board, ctx)
     for old in d.glob(f"{a.board}*.kicad_sch"):
@@ -3034,6 +3058,9 @@ def main():
     ap.add_argument("board", nargs="?")
     ap.add_argument("--work", metavar="NAME", help="write to work/<B>/schematic/NAME/ (+ a copy of the PCB project)")
     ap.add_argument("--force", action="store_true", help="--work only: write even with errors (to look at them)")
+    ap.add_argument("--pcb-dir", dest="pcb_dir", metavar="DIR",
+                    help="--work only: copy the PCB project from this build folder (e.g. work/<B>/drafts/NAME, a "
+                         "private draw.py --work build) instead of out/<B>, so parity sees part fields changed since")
     ap.add_argument("--pins", metavar="REF[,REF]", help="print the placed pins of these refs (mil) and stop")
     ap.add_argument("--names", action="store_true", help="KiCad's net names vs nets.yaml -> net_names.yaml")
     ap.add_argument("--pair", metavar="SENSOR+MAIN", help="combined pair project in work/pairs/<S>_<M>/ (--work NAME: "

@@ -1,6 +1,7 @@
 """rename.py BOARD [--nets MAP.yaml] [--refs MAP.yaml] [--parts MAP.yaml] [--dry-run] [--dir DIR] [--diff FILE]
 -- rename nets and / or refs in ALL of a board's decision files, in place, keeping each file's text as it is;
---parts sets the parts' fields (value, mpn, manufacturer, datasheet, description) in the parts files.
+--parts sets the parts' fields (value, mpn, manufacturer, replacement_mpn, replacement_manufacturer, datasheet,
+description) in the parts files.
 
 The maps (schematic stage, 2026-12-04): `{OLD: NEW}` (one per line; a list of one-pair mappings also works). A ref
 whose designator is PRINTED (a labels/*.yaml entry without `hide: true`) is renamed only when its map entry says so:
@@ -21,8 +22,9 @@ of another kind) is REPORTED and not changed. Generated names follow by themselv
 
 --parts MAP.yaml: `- {ref: C8, value: 100nF, description: "Capacitor ..."}` per part (only the keys that change;
 null removes the key; the ref as before or after --refs). A key the entry has gets its new value in its own style;
-a new key goes after the last of ref, fp, side, at, rot, value, mpn, manufacturer, datasheet, description before
-it (so before `note`); one-line entries only.
+a new key goes after the last of ref, fp, side, at, rot, value, mpn, manufacturer, replacement_mpn,
+replacement_manufacturer, datasheet, description before it (so before `note`; decisions.PART_FIELDS' order: a
+replacement part's keys right after manufacturer); one-line entries only.
 
 Each file is edited in place (only the changed scalars' characters; line ends, quotes, comments and the one-line
 style stay), then read again: its structure must be the same and exactly the planned values changed (parts files
@@ -367,8 +369,8 @@ class Renamer:
 
     # ---- part fields (--parts) ----------------------------------------------------------------------------
     def _check_parts(self, entries):
-        """--parts entries [{ref, value / mpn / manufacturer / datasheet / description: text or null}] -> {ref (after
-        the ref renames): {key: text | None}}."""
+        """--parts entries [{ref, value / mpn / manufacturer / replacement_mpn / replacement_manufacturer / datasheet /
+        description: text or null}] -> {ref (after the ref renames): {key: text | None}}."""
         out = {}
         for i, e in enumerate(entries or []):
             if not isinstance(e, dict) or "ref" not in e:
@@ -394,7 +396,8 @@ class Renamer:
     def _parts(self, texts, parts_map):
         """Field edits in the parts files (texts: rel -> [old text, new text], new = after the renames). A field
         that exists gets its new value in its own style; a new one is inserted after the last field before it in
-        the order value, mpn, manufacturer, datasheet, description (or after rot); null removes `, key: value`."""
+        the order value, mpn, manufacturer, replacement_mpn, replacement_manufacturer, datasheet, description (or
+        after rot); null removes `, key: value`."""
         done = set()
         for rel, f in self.files():
             if kind_of(rel) != "parts":

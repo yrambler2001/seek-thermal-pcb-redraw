@@ -319,7 +319,8 @@ for f in plan["footprints"]:
             saved_fps.add(lib_name)
         except Exception as e:  # report, never fix
             errors.append(f"could not save footprint {f['fp']} to the library: {e}")
-    # the part's fields (parts.yaml mpn / manufacturer / datasheet / description), on the board's footprint only (the
+    # the part's fields (parts.yaml mpn / manufacturer / replacement_mpn / replacement_manufacturer / datasheet /
+    # description: decisions.PART_FIELDS), on the board's footprint only (the
     # library copy is the land type, shared by parts with other fields): hidden, on F.Fab (B.Fab after the flip), as
     # KiCad writes the schematic's fields onto a footprint; Datasheet / Description are KiCad's built-in fields
     for name, text in (f.get("fields") or {}).items():

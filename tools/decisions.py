@@ -14,8 +14,10 @@ import fa
 FIELDS = {
     "outline": ({"id", "kind"}, {"pts", "c", "r", "a0", "a1", "w", "note"}),
     # mpn / manufacturer / datasheet / description (schematic stage, 2026-12-04): the part's fields, written onto its
-    # footprint (hidden, Fab layer) so KiCad's schematic parity finds the same fields as on the schematic symbol
-    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "manufacturer", "datasheet", "description", "note",
+    # footprint (hidden, Fab layer) so KiCad's schematic parity finds the same fields as on the schematic symbol;
+    # replacement_mpn / replacement_manufacturer (RP, 2026-12-07): a second source, the same way
+    "part": ({"ref", "fp", "side", "at", "rot"}, {"value", "mpn", "manufacturer", "replacement_mpn",
+                                                  "replacement_manufacturer", "datasheet", "description", "note",
                                                   "dnp", "ref_text", "value_text", "model", "mask", "mask_pads"}),
     "footprint": ({"name", "type", "pads"}, {"note", "graphics", "description", "mask", "model", "teardrops"}),
     # the footprint's 3D model (3D view only): KiCad's library ("${KICAD10_3DMODEL_DIR}/...") or models/<file>
@@ -53,8 +55,10 @@ FIELDS = {
 # a part's fields (parts.yaml key -> KiCad field name), the same on the footprint (draw.py / kicad_build.py) and on the
 # schematic symbol (tools/sch.py): KiCad's schematic parity compares every symbol field with the footprint's.
 # Datasheet / Description are KiCad's built-in fields (on every footprint and symbol, empty unless written); MPN /
-# Manufacturer are user fields, written only where the part has the key.
-PART_FIELDS = [("mpn", "MPN"), ("manufacturer", "Manufacturer"), ("datasheet", "Datasheet"),
+# Manufacturer / Replacement MPN / Replacement Manufacturer (a second source, RP 2026-12-07) are user fields, written
+# only where the part has the key. The order is rename.py --parts' key order too.
+PART_FIELDS = [("mpn", "MPN"), ("manufacturer", "Manufacturer"), ("replacement_mpn", "Replacement MPN"),
+               ("replacement_manufacturer", "Replacement Manufacturer"), ("datasheet", "Datasheet"),
                ("description", "Description")]
 BUILTIN_FIELDS = {"Datasheet", "Description"}
 LABEL_LAYERS = {"F.SilkS", "B.SilkS", "F.Fab", "B.Fab"}

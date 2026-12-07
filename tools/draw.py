@@ -232,7 +232,8 @@ def main():
         plan["footprints"].append({"ref": pt["ref"], "fp": pt["fp"], "type": fp["type"], "side": pt["side"],
                                    "at": P(pt["_at"]), "rot": float(pt["rot"]), "value": str(pt.get("value", "")),
                                    "dnp": bool(pt.get("dnp", False)),  # not fitted: KiCad's DNP flag, out of BOM / pos files
-                                   # the part's fields (MPN, Manufacturer, Datasheet, Description) and its symbol link
+                                   # the part's fields (MPN, Manufacturer, Replacement MPN / Manufacturer, Datasheet,
+                                   # Description: decisions.PART_FIELDS) and its symbol link
                                    "fields": decisions.part_fields(pt), "link": links.get(str(pt["ref"])),
                                    "pads": pads, "graphics": gr, "pad_nets": pad_nets, "model": model_plan(D, pt if pt.get("model") else fp, mm),
                                    # a part that differs from its land type gets its own library variant: its own
