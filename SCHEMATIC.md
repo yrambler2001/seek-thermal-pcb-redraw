@@ -453,6 +453,29 @@ The user's SC3 answers (2026-12-04): (1) X1's frequency: "leave as is for now" (
 are cleared from the four pages. **Phase 4 has nothing to apply: the schematic stage is done** (nine board projects with
 schematic + PCB + fab sets in `out/<B>/`, five pair projects in `out/pairs/`, review pages `out/review_sch_*`).
 
-**Resume here (2026-12-04)**: the schematic stage is finished (stops SC0-SC3 answered, the user: "schema is ok").
+Phase 3 ended (2026-12-04): the schematic stage is finished (stops SC0-SC3 answered, the user: "schema is ok").
 Open, outside the stage and only on the user's word: X1's frequency on the half boards (when known: a code + value),
 boardview, the faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.
+
+## After the stage: bead-array order codes and replacement parts (RP, 2026-12-07)
+
+Until now every 4-line bead array was Taiyo Yuden BK20104M121-T (120R @ 100 MHz, 0804). B, S206_full and S206_half
+have no bead arrays (resistor arrays only): unchanged. The user's order codes (2026-12-07; not to be re-searched):
+
+| Board | Refs | Main part (MPN, manufacturer) | Replacement part |
+|---|---|---|---|
+| A | L2, L5 | BK20104M121-T, Taiyo Yuden (kept, 120R) | BLA2ABD121SN4D, Murata |
+| C | L2, L5 | BK20104W121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
+| D | L2, L5 | BK20104M241-T, Taiyo Yuden (240R) | BLA2ABD221SN4D, Murata (220R) |
+| S304_full_27 | U1, U2 -> **L1, L2** (silk text too), L3 | MZA2010Y241C, TDK (240R) | BLA2ABD221SN4D, Murata (220R) |
+| S304_half | L1, L2, L3 | BK20104S121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
+| S304_full | L1, L2, L3 | BK20104S121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
+
+The user's answers to the discussion (2026-12-07): the grade mix (A: M grade + Murata BD; C: W + AG; S304_full / half:
+S + AG) is intended; the replacement part is **visible on the schematic** and in the part's properties on the PCB
+(footprint fields); 3D model: every array keeps the present BK20104M121-T model (a same-size stand-in for the TDK part,
+said in the model note); the PCB lands stay as drawn (no copper change); the land check of the TDK MZA2010 and Murata
+BLA2A land drawings against the drawn lands: done and reported (no change without the user's word).
+
+**Resume here (2026-12-07)**: RP in progress (tools for the replacement fields, the six boards' part data, the
+S304_full_27 rename, the land check, then the shared rebuild with KiCad closed).
