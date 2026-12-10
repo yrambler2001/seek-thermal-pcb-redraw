@@ -1234,6 +1234,35 @@ finish (gold) instead of grey paste, and the paste layers (the stencil) leave th
   equal their design (0.0 mil^2 after edge slivers < 0.75), 144 / 144 drill hits (largest offset 0.028), no paste on
   the 47 bare lands. Review pages: `out/review_Compact_Pro/`, `out/review_Compact_Pro-jlcpcb/`, `out/review_Compact_Pro-pcbway/`.
 
+## Firmware (the firmware-vs-PCB check, 2026-12-10 / 11)
+
+The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
+
+**What runs on Compact_Pro** (repository `s-f`):
+- Compact PRO FF 4.18.2.0;
+- Compact PRO 9 Hz 4.9.1.15 and 4.9.2.0;
+- Compact PRO 9 Hz and FF 1.0.3.0 and 1.0.3.2 (2016);
+- their bootloaders: `compact_pro_ff_bootloader`, `compact_pro_9hz_bootloader` (was `compact_pro_bootloader`) and
+  the two 1.0.3.0 ones.
+
+All of them drive the on-board 23-land die on the parallel bus (SGPIO), with MCLK on CLK0, ARESET_N on J5, the buck
+MODE on H6 and the MFi chip at I2C 0x11 with its reset on G4 (P1_7).
+
+**Straps.**
+- P6_5 is on GND and P6_9 is open: model **714**, matching the silk "PN 714".
+- P6_4, P6_1 and P6_11 are on GND: revision **0**. The silk says "Rev D"; the revision is only reported (b9).
+- Boot: the boot pins give no Table 5 mode, so Compact_Pro boots from OTP = SPIFI.
+
+**No conflict.** Every pin these firmwares use agrees with the copper. Notes:
+- E8 (P2_10, Mosaic's FPA_EN) is driven high into an open ball (harmless; 1.0.3.0 does not drive it).
+- K4 (the second ARESET_N ball) and H8 (the third RW ball) are never used.
+- CLK2 (K6) is tied to GND, but these firmwares never set it as an output.
+- There is no B10 - H1 link here; the firmware's 603 loop test is not run on a 714.
+- The 1.0.3.0 bootloaders never set P3_3 (SPIFI SCK) and rely on the boot ROM's set-up (c3).
+
+These firmwares would also run on Nano (714, revision 4) and on Mosaic (603) with an S304 board. They must not be
+loaded on Compact: they drive H6 into Compact's GND tie, and 1.0.3.x reboot there (b4).
+
 ## Status
 
 | Step | State |

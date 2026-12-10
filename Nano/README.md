@@ -1011,6 +1011,43 @@ Method and both boards' numbers: top README "The v3 photos and the reshape". D's
   chamfer corner follows the copper in the variants; rule 3.35 again), the In4 loops stay exceptions; edge pours kept
   uniform. DRC 0 / 0 on both.
 
+## Firmware (the firmware-vs-PCB check, 2026-12-10 / 11)
+
+The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
+
+**What runs on Nano** (repository `s-f`):
+- **Nano 300** 44.27.3.10 (27 Hz) and `nano_300_bootloader`, with S304_full_27: the 304 die on the parallel bus
+  (SGPIO).
+- **Nano 200** 42.32.3.10 and `nano_200_bootloader` (was `nano200_bootloader`), with a 206-die sensor board that is
+  not one of our five (b7).
+- The Compact Pro builds would also run here (as model 714).
+
+**Straps.**
+- P6_5 is on GND and P6_9 on VDD: model **714**, like Compact_Pro.
+- P6_4 is on VDD, P6_1 and P6_11 on GND: revision **4**. The silk "PCB5070 REV8" carries neither number, and the
+  3-bit field cannot hold 8. The revision is only reported (b9).
+- Nano 200 reads no model strap: its model is fixed at 603, and P6_1 / P6_11 give revision 0.
+- Boot: the boot pins give no Table 5 mode, so Nano boots from OTP = SPIFI. K1 / K2 (BOOT1 / BOOT0) run to J3 pins
+  that have no copper on S304_full_27.
+
+**Nano 300: no conflict.**
+- The SPI lines (A10 / J2, A8 / J1, K1, K2) and the B10 - H1 link stay idle.
+- E8 (P2_10) is driven high into a free land.
+- The MFi reset pulse on G4 goes to an open ball (U6 has no reset).
+
+**Nano 200**, with its own sensor board:
+- U2's SSP0 is the slave of an 18-land 206 die through J3's SPI lines.
+- The B10 - H1 link `SSP0_SSEL` carries the SCT-made select, and K4 is the SCT's view of ARESET_N. This is why the
+  schematic shows Nano's SPI labels in the slave view (fx2, b078117).
+- Quirks, notes only (the user's answer 2): it drives the buck MODE on K7, which is FRAME here, and never drives
+  H6 (b2); it sets CLK2 (K6) to CLKOUT into its GND tie (b1).
+
+**MFi chip.**
+- U6 is MFI343S00176 at I2C 0x10: 4 balls, no reset.
+- Both firmwares set their `i2c_present` flag only for a 2.0C chip's ID. Whether the MFI343 passes is unknown
+  (b10); the user chose to skip the check.
+- The flag is one byte of a reply; the USB personality depends only on the chip's ACK.
+
 ## Status
 
 | Step | State |

@@ -576,3 +576,5 @@ The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, 
 - Published sheet texts cite the firmware check, not the user. Reports: `fix_fx1.md` (shared rebuild
   `work/schematic/orch/fx_shared.sh`), review `fix_fx1_review_rfx.md` (all OK but D's view -> fx2), `fix_fx2.md`
   (D's six label shapes + comment, DRAFTING.md template rows; D's schematic and the S304_full_27 + D pair to rebuild).
+- The whole firmware check (which firmware runs on which board, straps, every finding, the decisions, the renames):
+  `FIRMWARE.md`.

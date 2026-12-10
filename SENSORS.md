@@ -10,6 +10,9 @@ the checkpoints. Each board's own folder (`S206_full/` ... `S304_full_27/`, the 
 own README from step 1 for its measurements and results. Started 2026-12-01 (the user: "i need to also make 5 PCBs
 for these 5 sensor boards").
 
+Which firmware runs with which sensor board, and the firmware-vs-PCB findings (e.g. S304_full's grounded SPI pins):
+`FIRMWARE.md`.
+
 ## The boards
 
 | Folder | Board mark | Main board (the user) | Split of (the user) | Notes (first look, 2026-12-01) |

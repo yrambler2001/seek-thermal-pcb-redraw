@@ -916,6 +916,42 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
   user's B variant arrives it is placed as on C and only the STEP files are exported again (`fab.py Compact` without
   `--no-step`).
 
+## Firmware (the firmware-vs-PCB check, 2026-12-10 / 11)
+
+The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
+
+**Do not load Compact Pro or Mosaic firmware on this board.** Those firmwares drive H6 (P1_10) high as their buck
+MODE output, and Compact ties H6 to GND (b4). Compact Pro 4.18.2.0 then runs on with H6 driven into ground. The
+1.0.3.x builds refuse the board and reboot, driving H6 high again on every pass. None of Compact's own firmwares
+drives H6: Compact's MODE ball is K7.
+
+**What runs on Compact** (repository `s-f`):
+- the 16 hard-wired builds 0.3.0.1 - 1.3.0.0 (2014; they fit no other board) and 1.3.0.0's bootloader;
+- the strapped builds 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.7 / 4.8.1.9 / 4.8.1.20 and XR 4.8.2.1, with the XR
+  bootloader.
+
+All of them drive the on-board 18-land die over SPI (the die is the master; SSP0 is the slave, with the SCT making the
+select), with MCLK at 60 MHz on CLK0 and the MFi chip at I2C 0x11.
+
+**Straps.**
+- P6_5 and P6_9 are open: model **297**, matching the silk "PN 297".
+- P1_7, P1_8 and P1_9 are open and P1_10 (H6) is on GND: revision **7**. The silk says "Rev 2"; the two numbers are
+  different things, and the revision is only reported (b9).
+- Boot: the boot pins give no Table 5 mode, so Compact boots from OTP = SPIFI.
+
+**Quirks** (original design, no copper change):
+- CLK2 (K6) is set to CLKOUT into its GND tie while streaming, from 0.7.0.7 on (b1). Note only (the user's answer 2).
+- MFi reset: 1.3.0.0 and earlier pulse G1, which is U6.RST. From 1.3.0.8 on, the firmware pulses G4 (P1_7) instead,
+  and G4 is open here. U6 still answers on P0_1's reset pull-up; only the warm reset is lost (b3). Drawn as the
+  copper (rv3 item 3).
+- The XR bootloader drives A10 (`CAM_SCT_NSS`, die land 8) low at boot (b6).
+- Firmware bug: 1.3.0.0 and 0.7.0.7 - 1.2.0.0 release the buck MODE output (K7) at every capture stop; fixed in
+  1.3.0.8 (c1).
+
+**Fixed in our schematic after the check** (copper: no error, rv3):
+- The die's SPI pin types now show the die as the master (fx1, c22b1a7).
+- The B10 - H1 link is named `SSP0_SSEL` (fx1).
+
 ## Status
 
 | Step | State |
