@@ -5,14 +5,22 @@
 # on the left as P3), MP (the fixing tabs) without a net: no-connect.
 # Delta on P3: the odd row is open on this board (one-pad nets PCLK, RW, FRAME, P3_7, DATA0-7: the 304 camera bus);
 # they keep their stubs / global labels for the pair project, P3.7 takes its table name P3_7 (omit gnd7).
+# SPI (fix fx1, 2026-12-10): the die is the SPI master (schematic/reviews/fw_pins/fix_fx1.md), so on this board P3's
+# MOSI / SCLK leave the board and MISO comes in: omit the template's p4 / p6 / p14 and draw the same stubs and labels
+# on the template's points with shapes output / output / input (the template's input / input / output is the half
+# boards' flash view, the processor the master); J1's labels the same.
 templates:
-  - {template: p3_plug, at: [2300, 2400], refs: {T_P3: P3, T_TH1: TH1, T_TH2: TH2}, omit: [gnd7]}
+  - {template: p3_plug, at: [2300, 2400], refs: {T_P3: P3, T_TH1: TH1, T_TH2: TH2}, omit: [gnd7, p4, p6, p14]}
 frames:
   - {at: [5300, 2500], size: [3300, 2400], title: "FPC connector, not fitted: cable -> P3's lines (J1)"}
 symbols:
   - {ref: J1, at: [6500, 3600], mirror: y, field_at: {Reference: [6350, 3500, right], Value: [6350, 3600, right]}}
 wires:
   - [P3.7, [1900, 2200]]
+  # P3's SPI stubs (the template's p4 / p6 / p14 points)
+  - [P3.4, [2800, 2000]]
+  - [P3.6, [2800, 2100]]
+  - [P3.14, [2800, 2500]]
   # J1: GND on a hook up (as P3.2), VIN_A past the label column (pointing up), signals on 200 mil stubs
   - [J1.1, [6800, 3100], [6800, 2900], [7100, 2900]]
   - [J1.2, [7800, 3200]]
@@ -28,15 +36,18 @@ wires:
   - [J1.12, [6900, 4200]]
 labels:
   - {net: P3_7, at: [1900, 2200], dir: left, kind: global, shape: passive}
+  - {net: MOSI, at: [2800, 2000], dir: right, kind: global, shape: output}
+  - {net: SCLK, at: [2800, 2100], dir: right, kind: global, shape: output}
+  - {net: MISO, at: [2800, 2500], dir: right, kind: global, shape: input}
   - {net: FLAG+, at: [6900, 3300], dir: right, kind: global, shape: input}
   - {net: FLAG-, at: [6900, 3400], dir: right, kind: global, shape: input}
   - {net: ARESET_N, at: [6900, 3500], dir: right, kind: global, shape: input}
-  - {net: MISO, at: [6900, 3600], dir: right, kind: global, shape: output}
+  - {net: MISO, at: [6900, 3600], dir: right, kind: global, shape: input}
   - {net: FPA_EN, at: [6900, 3700], dir: right, kind: global, shape: input}
   - {net: SCT_NSS, at: [6900, 3800], dir: right, kind: global, shape: input}
   - {net: MCLK, at: [6900, 3900], dir: right, kind: global, shape: input}
-  - {net: SCLK, at: [6900, 4000], dir: right, kind: global, shape: input}
-  - {net: MOSI, at: [6900, 4100], dir: right, kind: global, shape: input}
+  - {net: SCLK, at: [6900, 4000], dir: right, kind: global, shape: output}
+  - {net: MOSI, at: [6900, 4100], dir: right, kind: global, shape: output}
 power:
   - {net: GND, at: [7100, 2900], dir: down}
   - {net: VIN_A, at: [7800, 3200], dir: up}

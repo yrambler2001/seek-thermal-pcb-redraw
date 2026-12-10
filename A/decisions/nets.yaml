@@ -1,5 +1,6 @@
 # Netlist of board A (step 4, orchestrator, 2026-11-22). One line per net: the pads it joins.
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/A_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/A_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
 # Evidence: two independent per-layer readings of all 6 copper photos (A/netlist/team1, team2: identical);
 # a third strictly visual reading of F.Cu / In2 / In3 / B.Cu (A/netlist/team3) agrees everywhere except one
 # spot (B.Cu (518-524, 26-33): R9.2's trace ends in C3.2, 6.8 mil clear of the top-right pour: orchestrator
@@ -64,7 +65,7 @@
 - {net: Net-(U2F-P1_17), pads: [R8.1, U2.H10], note: "H10 -> R8 100R -> J3_6; vias VU007"}
 - {net: Net-(U2F-P2_5), pads: [R9.1, U2.D10], note: "D10 -> R9 100R -> J3_8; vias VU004"}
 - {net: /MCU/SPIFI_SCK, pads: [U2.A7, U5.6], note: "P3_3 SPIFI_SCK (A7) -> U5.6 CLK; vias VU033"}
-- {net: Net-(U2G-P1_0), pads: [U2.B10, U2.H1], note: "P2_9 (B10, BOOT3) joined to P1_0 (H1) only; vias VL011"}
+- {net: SSP0_SSEL, pads: [U2.B10, U2.H1], note: "P2_9 (B10, BOOT3) joined to P1_0 (H1) only; vias VL011"}
 - {net: /MCU/SPIFI_SIO2, pads: [U2.B7, U5.3], note: "P3_5 SPIFI_SIO2 (B7) -> U5.3 /WP (IO2); vias VU034"}
 - {net: /MCU/SPIFI_SIO3, pads: [U2.B8, U5.7], note: "P3_4 SPIFI_SIO3 (B8) -> U5.7 /HOLD (IO3); vias VU024"}
 - {net: /MCU/SPIFI_MISO, pads: [U2.C7, U5.2], note: "P3_6 SPIFI_MISO/SIO1 (C7) -> U5.2 DO (IO1); vias VU035"}

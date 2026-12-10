@@ -9,6 +9,10 @@
 # Signal pins: a 200 mil stub to a global label, one column per side (x -400 left, x 500 right); each pin's stub and
 # label share the id p<n> (a board omits them together). Shapes as seen from the sensor board: MOSI / SCLK / MCLK /
 # SCT_NSS / FPA_EN / ARESET_N / FLAG+ / FLAG- input, MISO / PCLK / RW / FRAME output, DATA0-7 bidirectional.
+# SPI pins (fix fx1, 2026-12-10; schematic/reviews/fw_pins/fix_fx1.md): MOSI / SCLK input and MISO output are the
+# half boards' flash view (the processor masters the flash; S304_half, the identity); the 18-land die is the SPI
+# master on the same pins (it drives SCLK / MOSI, reads MISO), so the 206 boards omit p4 / p6 / p14 and redraw them
+# on the same points: S206_full output / output / input, S206_half (die and flash) bidirectional.
 # Supply pins by power symbols (style 4.4; the pair projects join them by name): P3.2 GND on a hook up over the
 # connector (id gnd2, as A's J3.2), P3.24 GND on its stub, MP GND on a stub down (the pin forces x 50), P3.22 VIN_A
 # on a stub past the right label column (pointing up clear of the FLAG labels), P3.7 GND on a stub past the left label
@@ -26,7 +30,8 @@
 #   S206_half / S206_full: the odd row is open on the PCB (one-pad nets PCLK, RW, FRAME, P3_7, DATA0-7: the 304
 #     camera bus): keep their stubs / labels (the pair projects join them with A's J3 by name); omit [gnd7] and add a
 #     200 mil stub P3.7 -> [-400, -200] with a global label P3_7 (passive); a note "Not used on this board: ..." at
-#     [-1300, 1400]. S206_full adds J1 (DNP FPC, its own frame below the TH frame, the same labels).
+#     [-1300, 1400]. S206_full adds J1 (DNP FPC, its own frame below the TH frame, the same labels). Both also omit
+#     [p4, p6, p14] and redraw those stubs / labels with the die-master shapes (above; fix fx1).
 #   S304_full: P3.4 / 6 / 10 / 14 on GND (the SPI positions grounded): omit [p4, p6, p10, p14, gnd2] and draw a GND
 #     comb (stubs from P3.2 / 4 / 6 / 10 / 14 to a bus at x 1700, from y -500 down to 200, GND at its lower end);
 #     note "As built: ..." at [-1300, 1400]; TP1-TP18 in their own frame (each on a stub at its net's label).

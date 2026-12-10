@@ -5,7 +5,10 @@
 # items most boards have, each on its own stub with an id so `omit` drops it cleanly:
 #   common: P2_7 (ISP) + P2_8 (BOOT2) to VDD (comb); ADC0_0-3 + CLK2 to GND (comb); P1_8, P1_18, P1_19, P2_11, P2_12,
 #           P3_1, P3_2, PF_4 open (no-connect flags)
-#   boot3_p1_0: P2_9 (BOOT3) joined to P1_0 (A, B, D; C: omit, no-connect flags on B10 / H1)
+#   boot3_p1_0: P2_9 (BOOT3) joined to P1_0 (A, B, D; C: omit, no-connect flags on B10 / H1); the link is named
+#               SSP0_SSEL by a global label on its lower corner (fix fx1, 2026-12-10: P2_9's CTOUT_3 drives P1_0 =
+#               SSP0_SSEL, the SSP0 slave select in the 206-die capture; schematic/reviews/fw_pins/fix_fx1.md); global
+#               so the PCB net is SSP0_SSEL (a local label would make it /MCU/SSP0_SSEL); shape passive (both ends here)
 #   i2c:        I2C0_SCL / I2C0_SDA global labels to the auth chip (B, C, D; A: omit, no-connect flags on D6 / E6)
 #   buck_mode:  P1_10 -> BUCK_MODE global label (A, C, D; B: omit, H6 tied to GND as built)
 #   nc_g4:      P1_7 open (A, B, D; C: omit, CP_RST global label at G4)
@@ -52,6 +55,8 @@ labels:
   - {net: I2C0_SCL, at: [2800, 700], dir: right, kind: global, shape: output, id: i2c}
   - {net: I2C0_SDA, at: [2800, 800], dir: right, kind: global, shape: bidirectional, id: i2c}
   - {net: BUCK_MODE, at: [2800, 1100], dir: right, kind: global, shape: output, id: buck_mode}
+  # the P2_9 - P1_0 link, on its lower corner (the text runs left between the VDD and the GND combs)
+  - {net: SSP0_SSEL, at: [600, 1000], dir: left, kind: global, shape: passive, id: boot3_p1_0}
 
 power:
   - {net: VDD, at: [500, 500], dir: up}
@@ -71,4 +76,5 @@ nc:
 texts:
   - {at: [200, 2800], text: "P2_7 (ISP) tied to VDD: no ISP entry at reset; P2_8 (BOOT2) tied to VDD (boot pin)"}
   - {at: [200, 3000], text: "Unused, tied to GND as built: ADC0_0 to ADC0_3, CLK2 (CLK2 resets as an output)"}
-  - {at: [200, 3200], text: "As built: P2_9 (BOOT3) joined only to P1_0, both pulled up inside", id: boot3_p1_0}
+  - {at: [200, 3200], text: "As built: P2_9 (BOOT3, CTOUT_3) joined only to P1_0 (SSP0_SSEL), both pulled up inside",
+     id: boot3_p1_0}

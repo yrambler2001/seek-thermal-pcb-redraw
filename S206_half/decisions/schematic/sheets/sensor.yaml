@@ -12,7 +12,7 @@
 # each takes its global label on a 100 mil drop at x 4600, right after R3. CAM_MCLK stays on this sheet: a local
 # label on its line (x 4600, the same column).
 frames:
-  - {at: [1000, 700], size: [9500, 5750], title: "Image sensor: +2V8_CAM -> die (U5), clock X1, SPI from P3 via R3"}
+  - {at: [1000, 700], size: [9500, 5750], title: "Image sensor: +2V8_CAM -> die (U5), clock X1, SPI via R3 to P3"}
 templates:
   - {template: die18, at: [9200, 4900], nets: {"+2V8": "+2V8_CAM"},
      refs: {T_U3: U5, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7},
@@ -62,13 +62,15 @@ power:
 flags:
   - {at: [4700, 2700], dir: down}
 labels:
-  # P3 side (from the Connector sheet), one column
+  # P3 side (the Connector sheet), one column; SPI both ways (fix fx1, 2026-12-10): the die masters it while it runs,
+  # the processor masters the flash while the die is held in reset
   - {net: ARESET_N, at: [2000, 4300], dir: left, kind: global, shape: input}
   - {net: SCT_NSS, at: [2000, 4600], dir: left, kind: global, shape: input}
-  - {net: SCLK, at: [2000, 4900], dir: left, kind: global, shape: input}
-  - {net: MOSI, at: [2000, 5200], dir: left, kind: global, shape: input}
-  - {net: MISO, at: [2000, 5500], dir: left, kind: global, shape: output}
-  # die side (also the flash's, Flash sheet)
+  - {net: SCLK, at: [2000, 4900], dir: left, kind: global, shape: bidirectional}
+  - {net: MOSI, at: [2000, 5200], dir: left, kind: global, shape: bidirectional}
+  - {net: MISO, at: [2000, 5500], dir: left, kind: global, shape: bidirectional}
+  # die side (also the flash's, Flash sheet): SCLK / MOSI leave this sheet in both modes (driven by the die, or by P3
+  # through R3), the flash only takes them; CAM_MISO both ways (the die's input, the flash's SO)
   - {net: CAM_SCT_NSS, at: [4600, 4700], dir: right, kind: global, shape: output}
   - {net: CAM_SCLK, at: [4600, 5000], dir: right, kind: global, shape: output}
   - {net: CAM_MOSI, at: [4600, 5300], dir: right, kind: global, shape: output}

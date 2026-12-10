@@ -1,5 +1,6 @@
 # Netlist of board B (step 4, orchestrator, 2026-12-01). One line per net: the pads it joins.
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/B_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/B_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (B/netlist/team1, team2; B.Cu read
 # in a west and an east part per team): the same on In1-In4; 4 layer differences (F.Cu 3, B.Cu 1) settled by third
 # visual readers (B/netlist/team3, B/reviews/step4b_spots_n3_*.md: F1 as team 2, F2 and B1 as team 1) -> B/netlist/agreed.
@@ -32,7 +33,7 @@
 - {net: I2C0_SDA, pads: [R10.1, U2.E6, U6.2]}
 - {net: Net-(U2F-P1_17), pads: [R8.1, U2.H10]}
 - {net: Net-(U2F-P2_5), pads: [R9.2, U2.D10]}
-- {net: Net-(U2G-P1_0), pads: [U2.B10, U2.H1]}
+- {net: SSP0_SSEL, pads: [U2.B10, U2.H1]}
 - {net: /MCU/RESET_N, pads: [C19.1, J1.5, R3.3, U2.B6]}
 - {net: FLAG+, pads: [C11.2, R8.2, TH2.1, U2.D8]}
 - {net: FLAG-, pads: [C11.1, R9.1, TH1.1, U2.D9]}

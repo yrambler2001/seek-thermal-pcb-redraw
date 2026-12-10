@@ -1,0 +1,3 @@
+# D: fix fx1 (2026-12-10): the U2 link P2_9 (B10) - P1_0 (H1) named SSP0_SSEL (global label of mcu_gpio, id boot3_p1_0;
+# schematic/reviews/fw_pins/fix_fx1.md); before: KiCad's automatic name from the 13a sync (D_sync.yaml, P2_9_P1_0)
+"Net-(U2G-P1_0)": "SSP0_SSEL"

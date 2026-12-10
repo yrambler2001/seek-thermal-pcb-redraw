@@ -30,7 +30,7 @@ gives the answer id). No decision file was changed. Scripts (git-ignored): `work
 | R4 | **Series parts** (resistor, bead, filter line, switch): each net is named after the END it reaches: U2 -> the ball's port name `Px_y` (or its dedicated pin name: `CLK0`, `USB0_DP`); the sensor die -> `CAM_<signal>`; the board-to-board connector -> the table's name; the USB connector -> `USB_<line>_CONN` (after D's switch `USB_<line>_SW`); a supply -> each side its own rail |
 | R5 | **Supplies**, KiCad style, one spelling per rail: `GND`, `VBUS`, `VIN`, `VIN_A`, `VDD`, `+2V8`, `+2V8_CAM`, `VDDA` / `VSSA`, `USB0_VDDA3V3` / `USB0_VSSA`, `CAM_VCC<land>`, `CAM_VBIAS`, `FLASH_VCC`. A rail made by another regulator is another rail |
 | R6 | **Active-low**: `_N` suffix, upper case (`RESET_N`, `ARESET_N`, `CAM_ARESET_N`, `FLASH_CS_N`); the one exception is the select line, which keeps the table's pin name `SCT_NSS` (`CAM_SCT_NSS` at the die) (q3 b) |
-| R7 | **Neutral names**: a net whose function is unknown, or test-only / unused on that board: `<REF>_<PAD>` (`U3_3`, `U3_4`, `U5_4`, `P3_7`). A strap between two U2 balls: both port names (`P2_9_P1_0`) |
+| R7 | **Neutral names**: a net whose function is unknown, or test-only / unused on that board: `<REF>_<PAD>` (`U3_3`, `U3_4`, `U5_4`, `P3_7`). A strap between two U2 balls: both port names (`P2_9_P1_0`; that link became `SSP0_SSEL` on 2026-12-10, its function known: see section 3) |
 | R8 | Characters `A-Z 0-9 _ + -`, no spaces; `+` / `-` only in supply prefixes (`+2V8`) and `FLAG+` / `FLAG-` |
 
 ## 2. Renames per board (the maps)
@@ -127,7 +127,10 @@ through a mated pin = a false join):
 
 **Unchanged blocks (one name on A-D already):** `RESET_N`, `DBGEN`, `TCK_SWCLK`, `TMS_SWDIO`, `TDI`, `TDO_SWO`,
 `XTAL1` / `2`, `SPIFI_CS` / `SCK` / `MOSI` / `MISO` / `SIO2` / `SIO3`, `BUCK_SW` / `FB` / `MODE`, `USB0_ID` /
-`RREF`, `USB_GND_CONN`, `USB_CC` (D), `I2C0_SCL` / `SDA` (B, C, D), `CP_RST` (B, C), `P2_9_P1_0` (A, B, D).
+`RREF`, `USB_GND_CONN`, `USB_CC` (D), `I2C0_SCL` / `SDA` (B, C, D), `CP_RST` (B, C), `SSP0_SSEL` (A, B, D: the U2
+link P2_9 (B10, CTOUT_3) - P1_0 (H1, SSP0_SSEL); planned here as `P2_9_P1_0`, KiCad's automatic name
+`Net-(U2G-P1_0)` after the 13a sync, named `SSP0_SSEL` on 2026-12-10 after the firmware pin check:
+`schematic/reviews/fw_pins/fix_fx1.md`).
 Sensor-only: `FPA_EN`, `MOSI` / `MISO` / `SCLK` / `SCT_NSS`, `FLASH_CS_N` (was `U3_CS_N`).
 
 ## 4. The questions as asked (all answered, see the top)

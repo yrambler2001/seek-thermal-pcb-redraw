@@ -1,5 +1,6 @@
 # Netlist of board D (step 4, orchestrator, 2026-11-24). One line per net: the pads it joins.
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/D_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/D_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (D/netlist/team1, team2):
 # identical on F.Cu and the four inner layers; on B.Cu one difference (J3.6 / J3.8 with VL033 / VL034 / VL036),
 # settled for team 1 by a third visual reader (D/netlist/team3/spots.yaml) and the orchestrator; every spot a
@@ -44,7 +45,7 @@
 - {net: /USB/USB0_DP, pads: [U2.E1, U3.6], note: "A's name. U2 USB0_DP E1 <- ECMF D+ out (pin 6); vias none"}
 - {net: Net-(U2E-P0_0), pads: [L2.8, U2.G2], note: "A's name. MCU side of L2 line 1-8 (G2, SSP1_MISO); vias none"}
 - {net: Net-(U2E-P0_1), pads: [L2.7, U2.G1], note: "A's name. MCU side of L2 line 2-7 (G1, SSP1_MOSI); vias none"}
-- {net: Net-(U2G-P1_0), pads: [U2.B10, U2.H1], note: "A's name. P2_9 (BOOT3) joined to P1_0 only; vias VL025 VU014"}
+- {net: SSP0_SSEL, pads: [U2.B10, U2.H1], note: "A's name. P2_9 (BOOT3) joined to P1_0 only; vias VL025 VU014"}
 - {net: /USB/USB_DM_SW, pads: [U3.2, U7.7], note: "new. Real D- after the switch (U7 HSD2+, pin 7) into the ECMF D- input (pin 2); vias none"}
 - {net: /USB/USB_DP_SW, pads: [U3.3, U7.6], note: "new. Real D+ after the switch (U7 HSD2-, pin 6) into the ECMF D+ input (pin 3); vias none"}
 - {net: DATA1, pads: [J3.13, L2.2], note: "A's name. J3.13 -> L2 2-7 -> P0_1; vias VL064"}

@@ -1,7 +1,7 @@
 # Board B, sheet "Camera" (page 5, A3; drafter xb, 2026-12-04, phase 2).
 # Blocks (style 9): Camera bus and sensor supply = U2 unit E (board-own) + template die18 (U3, R2, rail caps, TP1-TP4,
-# PWR_FLAGs, the land-17 bias Q1 / R28 / C28, the notes) in one frame. B drives the die over SPI straight from U2
-# (no series parts): the die sits beside U2's middle (its MCLK row = U2's empty row 11), so CLK0 (K3) steps down
+# PWR_FLAGs, the land-17 bias Q1 / R28 / C28, the notes) in one frame. U2 and the die share the SPI lines straight
+# (no series parts; the die is the SPI master, U2's SSP0 the slave: fix fx1, 2026-12-10): the die sits beside U2's middle (its MCLK row = U2's empty row 11), so CLK0 (K3) steps down
 # (passing 300 mil under rail C, left of C5) and the SPI group (P1_4 + P2_13, P3_0 + P1_3, P1_2, P1_1) climbs in a
 # staircase together with ARESET_N (F5); each line lands on a die row that is an empty / no-connect row of U2. The
 # second balls of ARESET_N (K4) and nSS (J4) sit far from the line: local labels at the unit (a fan-out where wires
@@ -49,5 +49,5 @@ labels:
   - {net: CP_RST, at: [2300, 5300], dir: right, kind: global, shape: output}
 nc: [U2.J5, U2.J7, U2.H8, U2.J9, U2.K10, U2.J8, U2.G2, U2.K8, U2.H9, U2.G10, U2.G7, U2.G9, U2.E8]
 texts:
-  - {at: [1000, 7600], text: "SPI master U2 (SSP0): P3_0 = SCK, P1_2 = MOSI, P1_1 = MISO; nSS by GPIO (P2_13, P1_4 or P1_5)"}
+  - {at: [1000, 7600], text: "SPI master = the die, slave = U2 (SSP0): SCK P3_0 / MOSI P1_2 in, MISO P1_1 out, SSEL P1_0 (MCU)"}
   - {at: [1000, 7800], text: "As built: balls in parallel: SCLK = P3_0 + P1_3; nSS = P2_13 + P1_4 + P1_5; ARESET_N = P2_2 + P1_6"}
