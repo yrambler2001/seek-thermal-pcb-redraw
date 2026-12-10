@@ -621,3 +621,9 @@ Scratch (`work/fw_pins/fwA3/`): `dis_scan.py` (fwA2's scanner, full-slot extents
 `mmio_*.txt` / `dump_*.txt` (both images, the bootloader, 8.108.1.19, 4.218.1.15, 10.109.1.15, Compact 4.8.1.9 /
 4.8.1.20, Compact Pro 1.0.3.2 / FF 1.0.3.2), `cmpsets.py` -> `cmp_all.txt`, `cmp_compact.txt`, `cmpfuncs.py`,
 `difffunc.py`, `litcheck.py`, `pcbnets.py`, `balltable.py` -> `balltable.md`, `strs.py`, `findwords.py`.
+
+## The user's decision (2026-12-10)
+
+Question 2 (LPC43S30 vs LPC4330): **keep LPC4330** (the user: "keep lpc4330"). U2 stays LPC4330FET100 on A, B, C
+and D, as the part lists say; the firmware project recorded the same correction on 2026-09-21. The `43S30`
+strings in the dump trailers are build-target names; nothing in the schematic changes.
