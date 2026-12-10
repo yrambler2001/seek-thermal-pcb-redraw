@@ -73,9 +73,12 @@ power:
   - {net: GND, at: [5600, 3500], dir: down}
   - {net: GND, at: [7300, 3800], dir: down}
 labels:
-  # SPI shapes (fix fx1, 2026-12-10; schematic/reviews/fw_pins/fix_fx1.md): bidirectional as on A (the same J3 pins
-  # and U2 balls; the family's sensor boards use them with either side as the SPI master); on D they carry nothing:
-  # D's firmware leaves SSP0 unused and S304_full_27 leaves P3.4 / 6 / 14 open. SCT_NSS stays output (the table)
+  # SPI shapes (fix fx1, corrected by fix fx2, 2026-12-10; schematic/reviews/fw_pins/fix_fx2.md): no D firmware is
+  # the SPI master. Nano 200 runs U2's SSP0 as the SLAVE of an 18-land 206 die (a sensor board not among ours: SCLK /
+  # MOSI in, MISO out, SSEL from the SCT over the B10-H1 link; fw_pins_r2_pro_49x_nano200.md 5.1 / 5.3); Nano 300
+  # leaves the lines idle (fw_pins_D.md 3; S304_full_27 leaves P3.4 / 6 / 14 open). So D shows the slave view, as
+  # seen from U2: SCLK / MOSI input, MISO output (A stays bidirectional: master in some firmwares, slave in others).
+  # SCT_NSS stays output (the connector table)
   # U2 unit E side: one column at the far column (x 4700)
   - {net: MCLK, at: [4700, 1700], dir: right, kind: global, shape: output}
   - {net: ARESET_N, at: [4700, 1900], dir: right, kind: global, shape: output}
@@ -91,9 +94,9 @@ labels:
   - {net: DATA6, at: [4700, 3500], dir: right, kind: global, shape: bidirectional}
   - {net: DATA7, at: [4700, 3600], dir: right, kind: global, shape: bidirectional}
   - {net: SCT_NSS, at: [4700, 4400], dir: right, kind: global, shape: output}
-  - {net: SCLK, at: [4700, 4500], dir: right, kind: global, shape: bidirectional}
-  - {net: MOSI, at: [4700, 4600], dir: right, kind: global, shape: bidirectional}
-  - {net: MISO, at: [4700, 4700], dir: right, kind: global, shape: bidirectional}
+  - {net: SCLK, at: [4700, 4500], dir: right, kind: global, shape: input}
+  - {net: MOSI, at: [4700, 4600], dir: right, kind: global, shape: input}
+  - {net: MISO, at: [4700, 4700], dir: right, kind: global, shape: output}
   # J3 left (odd) pins
   - {net: DATA7, at: [6400, 2700], dir: left, kind: global, shape: bidirectional}
   - {net: DATA6, at: [6400, 2800], dir: left, kind: global, shape: bidirectional}
@@ -110,11 +113,11 @@ labels:
   - {net: FLAG+, at: [7300, 2900], dir: right, kind: global, shape: output}
   - {net: FLAG-, at: [7300, 3000], dir: right, kind: global, shape: output}
   - {net: ARESET_N, at: [7300, 3100], dir: right, kind: global, shape: output}
-  - {net: MISO, at: [7300, 3200], dir: right, kind: global, shape: bidirectional}
+  - {net: MISO, at: [7300, 3200], dir: right, kind: global, shape: output}
   - {net: SCT_NSS, at: [7300, 3400], dir: right, kind: global, shape: output}
   - {net: MCLK, at: [7300, 3500], dir: right, kind: global, shape: output}
-  - {net: SCLK, at: [7300, 3600], dir: right, kind: global, shape: bidirectional}
-  - {net: MOSI, at: [7300, 3700], dir: right, kind: global, shape: bidirectional}
+  - {net: SCLK, at: [7300, 3600], dir: right, kind: global, shape: input}
+  - {net: MOSI, at: [7300, 3700], dir: right, kind: global, shape: input}
 texts:
   - {at: [1000, 5000], text: "Off board: the sensor board (image sensor, no LDO: it runs from +2V8 on J3.4) plugs into J3"}
   - {at: [1000, 5200], text: "As built: MOSI / MISO on the boot pins P1_2 / P1_1; no boot effect while P2_9 / P2_8 are HIGH (MCU)"}

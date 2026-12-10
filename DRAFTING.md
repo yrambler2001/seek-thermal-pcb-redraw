@@ -1099,7 +1099,7 @@ deltas are `omit` + its own items beside the placement. The plan implies:
 | `ldo_main` | L27 / FB3, C14, U1 (EN = IN), output cap(s), TP on +2V8 (Power) | A, B, C, D | out cap C2 / C7 (B); C adds C7 22uF; TP9 B / C |
 | `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | A, B, C, D | - (C18 is U6's bypass cap: `auth_mfi337`, rv2-2) |
 | `mcu_system` | U2 unit B, X1 + C20 / C21, C19, R3 pull-ups, J1 pad field (MCU) | A, B, C, D | R3's supply side on pins 1-4 (A, D) or 5-8 (B, C): two R3 places |
-| `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects (MCU) | A, B, C, D | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones |
+| `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects; the B10 - H1 link (P2_9 / CTOUT_3 -> P1_0) with the global label `SSP0_SSEL`, shape passive (MCU) | A, B, C, D | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones; C omits the link (id `boot3_p1_0`: no-connects on B10 / H1); the label since fix fx1 (2026-12-10) |
 | `spi_flash` | U2 unit C, U5, C22 (MCU) | A, C, D (B: same layout with `S25FL032P`) | a template fixes the symbol: B copies the layout |
 | `usb_fpc` | J2, L3, L4 (USB) | A, B, C | B adds J6 beside J2; `usb_phy` sits at + [4900, 0] (the wires end on U2's pins) |
 | `usb_phy` | U2 unit D, L6 / L7 / C13, R22, the USB0_VDDA3V3 / USB0_VSSA flags (USB) | A, B, C, D | D: FB4 / FB5 for L6 / L7 |
@@ -1109,7 +1109,7 @@ deltas are `omit` + its own items beside the placement. The plan implies:
 | `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | B, S206_full, S206_half | B: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
 | `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | C, S304_full, S304_half, S304_full_27 | 304: L1-L3 (27: U1, U2, L3) + R1; S304_half one cap per rail; 27 no TP |
 | `sensor_ldo` | U2 LP5907, C3 in, out cap, R5 EN pull-down on FPA_EN (Power) | S206_full, S206_half, S304_full, S304_half | out cap C9 / C8 |
-| `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | 206: odd row open; S304_full: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22 |
+| `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | the SPI shapes (MOSI / SCLK input, MISO output) are the flash view (S304_half); 206: odd row open, and p4 / p6 / p14 omitted and redrawn on the same points with the die-master shapes (S206_full MOSI / SCLK output, MISO input; S206_half bidirectional: die and flash; fix fx1, 2026-12-10); S304_full: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22, SPI pins open (template shapes) |
 | `sensor_flash` | U3 flash, U4 OR gate, R6 / R7, FLASH_VCC caps (Flash) | S206_half, S304_half | R6's net differs |
 | `mclk_osc` | X1 oscillator, C11, R1 (DNP) (Sensor) | S206_half, S304_half | - |
 

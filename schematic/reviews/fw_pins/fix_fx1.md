@@ -3,6 +3,16 @@
 Two schematic fixes approved on 2026-12-10 after the firmware-vs-PCB pin check (`fw_pins_B.md`,
 `fw_pins_review_rv1.md` item 4, `fw_pins_review_rv3.md` item 5, `fw_pins_names.md` F24 / section 7).
 
+> **fx2 follow-up (2026-12-10, `fix_fx2.md`, after review rfx item 2.5):** the D lines below are out of date. D's
+> firmware does use these lines: Nano 200 (`fw_pins_r2_pro_49x_nano200.md` 5.1 / 5.3) runs D's SSP0 as the SLAVE of an
+> 18-land 206 die on a sensor board not among ours, Nano 300 (`fw_pins_D.md` 3) leaves them idle, and no D firmware is
+> the SPI master. So D's six SPI labels (U2 column x 4700, J3 column x 7300) are now SCLK / MOSI `input`, MISO
+> `output` (the slave view), not `bidirectional`, and the comment in `D/decisions/schematic/sheets/camera.yaml`
+> cites both reports. A stays `bidirectional`. Affected lines: Summary item 1 ("D the same pins, unused"), "Facts
+> used" ("D's firmware uses no SSP block": true of Nano 300 only), the decision table's D row, the A / D rows of
+> "Files changed (Fix 1)". The select loop's users (Fix 2: "four firmwares") now also include Nano 200 on D
+> (`fw_pins_names.md` F24 / 8b).
+
 ## Summary
 
 1. **Die = SPI master.** `Sensor_Die_18L`: land 11 SCLK and 10 MOSI `input` -> `output`, land 9 MISO `tri_state` ->
@@ -58,7 +68,7 @@ Decision per net (label shapes are "as seen from this sheet's circuit", style 5.
 | `sensor_flash` template (S206_half, S304_half Flash sheets) | `input` (kept) | `output` (kept) | the flash is always a slave |
 | `p3_plug` template default (S304_half identity, S304_full_27) | `input` (kept) | `output` (kept) | S304_half: P3's SPI reaches only the flash (processor master); S304_full_27: open one-pad nets, no driver; S304_full: omitted (GND). Comment updated |
 | A J3 + U2 columns | `bidirectional` | `bidirectional` | A runs both roles: SSP0 slave to the 206 die, SSP0 master to the half boards' flash at boot |
-| D J3 + U2 columns | `bidirectional` | `bidirectional` | same pins and balls as A; nothing drives them on D (no SSP use in D's firmware, S304_full_27 open): A's family view |
+| D J3 + U2 columns | `bidirectional` | `bidirectional` | same pins and balls as A; nothing drives them on D (no SSP use in D's firmware, S304_full_27 open): A's family view **[fx2: superseded, now MOSI / SCLK `input`, MISO `output`; see the note at the top]** |
 | `SCT_NSS` everywhere | unchanged (A / D `output`, sensor boards `input`) | | land 8 as the connector table has it |
 
 Files changed (Fix 1):
@@ -72,7 +82,7 @@ Files changed (Fix 1):
 | `S206_half/decisions/schematic/sheets/connector.yaml` | p3_plug omit `[gnd7]` -> `[gnd7, p4, p6, p14]` + the three stubs / labels redrawn: MOSI / SCLK / MISO `bidirectional`; header comment |
 | `S206_half/decisions/schematic/sheets/sensor.yaml` | P3-side labels SCLK / MOSI `input` -> `bidirectional`, MISO `output` -> `bidirectional`; die-side labels kept (comment says why); frame title "... SPI from P3 via R3" -> "... SPI via R3 to P3" |
 | `A/decisions/schematic/sheets/camera.yaml` | U2-side (x 4700) and J3-side (x 7300) SCLK / MOSI `output` -> `bidirectional`, MISO `input` -> `bidirectional`; comment |
-| `D/decisions/schematic/sheets/camera.yaml` | the same six labels as A; comment |
+| `D/decisions/schematic/sheets/camera.yaml` | the same six labels as A; comment **[fx2: the six labels now SCLK / MOSI `input`, MISO `output`; comment rewritten]** |
 | `schematic_common/templates/p3_plug.yaml` | comment only (the SPI shapes = the flash view; the 206 boards redraw p4 / p6 / p14); data unchanged |
 
 Checks after Fix 1 (private builds, `--work fx1`): A, B, D, S206_full, S206_half: 0 tool errors / 0 warnings, ERC 0

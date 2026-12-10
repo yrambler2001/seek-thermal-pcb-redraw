@@ -544,3 +544,31 @@ The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (S
 `sp_shared.out` / `sp_shared2.out`).
 
 **Resume here (2026-12-10)**: X1, die model, B's U3 and the spokes done. Open, only on the user's word: boardview.
+
+## After the stage: the firmware pin check, fixes fx1 / fx2 (2026-12-10)
+
+The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, round 2, reviews rv1-rv3,
+`fw_pins_names.md`) found the 18-land die's SPI drawn the other way round. On the user's answers (2026-12-10):
+
+- **The 18-land die is the SPI master** (fx1): `Sensor_Die_18L` lands 11 SCLK / 10 MOSI `output`, 9 MISO `input` (were
+  input / input / tri_state); land 8 nSS unchanged (the connector table). In the 206 capture the processor's SSP0 is
+  the slave (`fw_pins_B.md` 3, `fw_pins_review_rv1.md` 4); in a boot probe it masters the half boards' sensor flash
+  while the die is held in reset (`fw_pins_review_rv2.md` 3).
+- **Label shapes per board** (as seen from each sheet, style 5.3):
+
+| Board | SCLK / MOSI | MISO | Why |
+|---|---|---|---|
+| B | local labels | | the SPI note: die master, U2 (SSP0) slave |
+| A | bidirectional | bidirectional | SSP0 slave of the die in some firmwares, master of the half boards' flash in others |
+| D | input | output | fx2: slave only. Nano 200 runs SSP0 as the slave of a 206 die on a sensor board not among ours (`fw_pins_r2_pro_49x_nano200.md` 5.3); Nano 300 leaves the lines idle (`fw_pins_D.md` 3); no D firmware is the master |
+| S206_full | output | input | the die only (P3, J1, Sensor sheet) |
+| S206_half | bidirectional | bidirectional | die master in capture; the processor masters the flash while the die is in reset |
+| S304_half, S304_full_27 | input | output | template `p3_plug` default (the flash view; S304_full_27: open pins) |
+| C, S304_full | - | - | no SPI labels (C: balls open; S304_full: P3's SPI pins on GND) |
+
+- **`SSP0_SSEL`** (fx1): the B10 - H1 link (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL, the SCT-made slave select;
+  `fw_pins_names.md` F24) carries the global label `SSP0_SSEL` (template `mcu_gpio`) on A, B, D (C has no link); the
+  PCB net `Net-(U2G-P1_0)` renamed by `schematic/rename/A|B|D_ssel.yaml` (copper identical, samecopper x 9).
+- Published sheet texts cite the firmware check, not the user. Reports: `fix_fx1.md` (shared rebuild
+  `work/schematic/orch/fx_shared.sh`), review `fix_fx1_review_rfx.md` (all OK but D's view -> fx2), `fix_fx2.md`
+  (D's six label shapes + comment, DRAFTING.md template rows; D's schematic and the S304_full_27 + D pair to rebuild).
