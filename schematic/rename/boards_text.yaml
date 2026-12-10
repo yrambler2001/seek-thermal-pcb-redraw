@@ -1,0 +1,433 @@
+# Board rename, T-emit (rename_plan.md 2.1 / 6.2): the texts that end up in a generated file (schematic titles and
+# sheet texts, template texts, the pair overview's split / notes / contact / known / extra / absent notes, the five
+# sensor boards' P3 description, the sensor boards' fab notes) and name a board. One entry per scalar: `file` = the
+# path at BASE (old names), `at` = the key path there, `old` = the scalar's text now (tools/board_rename.py refuses
+# an entry whose scalar reads otherwise), `new` = its text after the rename. The processor boards' "(X.d356)" fab
+# notes are rule Y-fab (not listed here). Wording: only the board letter changes (O4: "Board Mosaic: ..."), except
+# "(differs on A-D)" (the four main boards) -> "(differs per main board)". Written by tooling agent rn1 from
+# `board_rename.py --text-candidates` (2026-12-10); false positives left out (U2 units A-G, Rev B / Rev D, D+ / D-,
+# USB-C, 1 A, F / B copper sides, N/A, ball rows (A-B)). Length: `board_rename.py --lint-preview` (these texts and
+# the Mosaic_ / Nano_ ref prefixes written into copies of the published schematics, then schcheck's Drawing lint)
+# finds 0 new overlaps and no pair-overview text past its frame, so no entry carries a `flag:` (re-spacing needed);
+# the pair overviews' Differences frames re-flow (S304_full+A and S304_full_27+D: one column -> two): look at page 1.
+texts:
+  - file: A/decisions/schematic/schematic.yaml
+    at: "title"
+    old: "Board A: camera main board, sensor board on J3"
+    new: "Board Mosaic: camera main board, sensor board on J3"
+  - file: A/decisions/schematic/sheets/mcu.yaml
+    at: "texts[3].text"
+    old: "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs on A-D)"
+    new: "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs per main board)"
+  - file: A/decisions/schematic/sheets/root.yaml
+    at: "texts[5].text"
+    old: "Pairs with S206_full / S206_half (= split board B) or S304_full / S304_half (= split board C) on J3."
+    new: "Pairs with S206_full / S206_half (= split board Compact) or S304_full / S304_half (= split board Compact_Pro) on J3."
+  - file: B/decisions/schematic/schematic.yaml
+    at: "title"
+    old: "Board B: camera main board with on-board sensor"
+    new: "Board Compact: camera main board with on-board sensor"
+  - file: B/decisions/schematic/sheets/mcu.yaml
+    at: "texts[2].text"
+    old: "Inferred: board-version strap: P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs on A-D)"
+    new: "Inferred: board-version strap: P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs per main board)"
+  - file: B/decisions/schematic/sheets/root.yaml
+    at: "texts[5].text"
+    old: "Split variant: board A + S206_full or S206_half (die on the sensor board)."
+    new: "Split variant: board Mosaic + S206_full or S206_half (die on the sensor board)."
+  - file: C/decisions/schematic/schematic.yaml
+    at: "title"
+    old: "Board C: camera main board with on-board sensor"
+    new: "Board Compact_Pro: camera main board with on-board sensor"
+  - file: C/decisions/schematic/sheets/mcu.yaml
+    at: "texts[0].text"
+    old: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs on A-D)"
+    new: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs per main board)"
+  - file: C/decisions/schematic/sheets/root.yaml
+    at: "texts[5].text"
+    old: "Split variant: board A + S304_full or S304_half, or D + S304_full_27 (die on the sensor board)."
+    new: "Split variant: board Mosaic + S304_full or S304_half, or Nano + S304_full_27 (die on the sensor board)."
+  - file: D/decisions/schematic/schematic.yaml
+    at: "title"
+    old: "Board D: USB-C camera main board, sensor on J3"
+    new: "Board Nano: USB-C camera main board, sensor on J3"
+  - file: D/decisions/schematic/sheets/mcu.yaml
+    at: "texts[2].text"
+    old: "Inferred: board-version strap: P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD (differs on A-D)"
+    new: "Inferred: board-version strap: P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD (differs per main board)"
+  - file: D/decisions/schematic/sheets/root.yaml
+    at: "texts[5].text"
+    old: "Pairs with S304_full_27 on J3 (D + S304_full_27 = a split variant of board C)."
+    new: "Pairs with S304_full_27 on J3 (Nano + S304_full_27 = a split variant of board Compact_Pro)."
+  - file: S206_full/decisions/fab.yaml
+    at: "notes.pcbway[1]"
+    old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 / 0.201 mm at 1.0 mm (thickness : hole 6.6 / 5.0: normal); via rings 0.116 mm (4.55 mil) on the 49 small vias (medium, 4 mil) and 0.136 mm on the 11 large (normal); plated-hole rings of TH1 / TH2 0.251 mm (9.9 mil: medium, 8 mil at 1 oz; B's q5a)."
+    new: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 / 0.201 mm at 1.0 mm (thickness : hole 6.6 / 5.0: normal); via rings 0.116 mm (4.55 mil) on the 49 small vias (medium, 4 mil) and 0.136 mm on the 11 large (normal); plated-hole rings of TH1 / TH2 0.251 mm (9.9 mil: medium, 8 mil at 1 oz; Compact's q5a)."
+  - file: S206_full/decisions/parts/bottom.yaml
+    at: "[0].description"
+    old: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"
+    new: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to Mosaic's / Nano's J3)"
+  - file: S206_full/decisions/schematic/sheets/root.yaml
+    at: "texts[0].text"
+    old: "P3 (to A's J3), J1 (FPC, not fitted), TH1 / TH2"
+    new: "P3 (to Mosaic's J3), J1 (FPC, not fitted), TH1 / TH2"
+  - file: S206_full/decisions/schematic/sheets/root.yaml
+    at: "texts[4].text"
+    old: "Plugs into board A's J3 by P3 (DF40C plug); S206_full + A = a split variant of board B."
+    new: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_full + Mosaic = a split variant of board Compact."
+  - file: S206_full/decisions/schematic/sheets/root.yaml
+    at: "texts[7].text"
+    old: "VIN_A: A's VIN_A (J3.4) -> P3.22 (and J1.2): U2 LDO IN"
+    new: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22 (and J1.2): U2 LDO IN"
+  - file: S206_full/decisions/schematic/sheets/root.yaml
+    at: "texts[8].text"
+    old: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails (R2)"
+    new: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails (R2)"
+  - file: S206_full/decisions/schematic/sheets/sensor.yaml
+    at: "texts[0].text"
+    old: "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open"
+    new: "As built: land 17 (VBIAS; biased by Q1 on board Compact) has no trace on this board: open"
+  - file: S206_half/decisions/fab.yaml
+    at: "notes.pcbway[1]"
+    old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.201 mm at 1.0 mm (thickness : hole 5.0: normal), via rings 0.127 mm (5.0 mil: normal); plated-hole rings of TH1 / TH2 0.243 mm (9.55 mil: medium, 8 mil at 1 oz; B's q5a); H1's land grown to d 2.004 mm (ring 0.254 mm = 10 mil, normal; the original's burnt 0.066 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.750 mm."
+    new: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.201 mm at 1.0 mm (thickness : hole 5.0: normal), via rings 0.127 mm (5.0 mil: normal); plated-hole rings of TH1 / TH2 0.243 mm (9.55 mil: medium, 8 mil at 1 oz; Compact's q5a); H1's land grown to d 2.004 mm (ring 0.254 mm = 10 mil, normal; the original's burnt 0.066 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.750 mm."
+  - file: S206_half/decisions/parts/bottom.yaml
+    at: "[0].description"
+    old: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"
+    new: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to Mosaic's / Nano's J3)"
+  - file: S206_half/decisions/schematic/sheets/root.yaml
+    at: "texts[0].text"
+    old: "P3 (to A's J3), TH1 / TH2"
+    new: "P3 (to Mosaic's J3), TH1 / TH2"
+  - file: S206_half/decisions/schematic/sheets/root.yaml
+    at: "texts[6].text"
+    old: "Plugs into board A's J3 by P3 (DF40C plug); S206_half + A = a split variant of board B."
+    new: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_half + Mosaic = a split variant of board Compact."
+  - file: S206_half/decisions/schematic/sheets/root.yaml
+    at: "texts[8].text"
+    old: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN"
+    new: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22: U2 LDO IN"
+  - file: S206_half/decisions/schematic/sheets/root.yaml
+    at: "texts[9].text"
+    old: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"
+    new: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"
+  - file: S206_half/decisions/schematic/sheets/sensor.yaml
+    at: "texts[2].text"
+    old: "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open"
+    new: "As built: land 17 (VBIAS; biased by Q1 on board Compact) has no trace on this board: open"
+  - file: S304_full/decisions/fab.yaml
+    at: "notes.pcbway[1]"
+    old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.175 / 0.218 mm at 1.0 mm (thickness : hole 5.7 / 4.6: normal); via rings 0.109 / 0.126 mm (4.3 / 4.95 mil: medium, 4 mil; C's 9a); plated-hole rings of TH1 / TH2 0.229 mm (9.02 mil) and H3 0.232 mm (9.15 mil): medium, 8 mil at 1 oz (B's q5a); H2's land grown to d 2.080 mm (81.87 mil, ring 0.204 mm = 8.03 mil; the original's 7.26 mil) in this set, its mask opening kept at the original's d 2.198 mm."
+    new: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.175 / 0.218 mm at 1.0 mm (thickness : hole 5.7 / 4.6: normal); via rings 0.109 / 0.126 mm (4.3 / 4.95 mil: medium, 4 mil; Compact_Pro's 9a); plated-hole rings of TH1 / TH2 0.229 mm (9.02 mil) and H3 0.232 mm (9.15 mil): medium, 8 mil at 1 oz (Compact's q5a); H2's land grown to d 2.080 mm (81.87 mil, ring 0.204 mm = 8.03 mil; the original's 7.26 mil) in this set, its mask opening kept at the original's d 2.198 mm."
+  - file: S304_full/decisions/parts/bottom.yaml
+    at: "[0].description"
+    old: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"
+    new: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to Mosaic's / Nano's J3)"
+  - file: S304_full/decisions/schematic/sheets/connector.yaml
+    at: "texts[0].text"
+    old: "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on A's J3) tied to GND"
+    new: "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on Mosaic's J3) tied to GND"
+  - file: S304_full/decisions/schematic/sheets/root.yaml
+    at: "texts[0].text"
+    old: "P3 (to A's J3), TP1-TP18, TH1 / TH2"
+    new: "P3 (to Mosaic's J3), TP1-TP18, TH1 / TH2"
+  - file: S304_full/decisions/schematic/sheets/root.yaml
+    at: "texts[5].text"
+    old: "Plugs into board A's J3 by P3 (DF40C plug); S304_full + A = a split variant of board C."
+    new: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S304_full + Mosaic = a split variant of board Compact_Pro."
+  - file: S304_full/decisions/schematic/sheets/root.yaml
+    at: "texts[7].text"
+    old: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN, TP6"
+    new: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22: U2 LDO IN, TP6"
+  - file: S304_full/decisions/schematic/sheets/root.yaml
+    at: "texts[8].text"
+    old: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12, TP1) is high: die rails (R2)"
+    new: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12, TP1) is high: die rails (R2)"
+  - file: S304_full_27/decisions/fab.yaml
+    at: "notes.faithful[0]"
+    old: "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; D, from the same fab, is 0.8 mm)."
+    new: "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; Nano, from the same fab, is 0.8 mm)."
+  - file: S304_full_27/decisions/fab.yaml
+    at: "notes.pcbway[1]"
+    old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round, medium (C's 9a); the 30 via layers whose original ring flats leave less than 4 mil grown to round pads of 0.356-0.357 mm (14.0-14.05 mil, ring 4.0-4.025 mil: the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; B's q5a)."
+    new: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round, medium (Compact_Pro's 9a); the 30 via layers whose original ring flats leave less than 4 mil grown to round pads of 0.356-0.357 mm (14.0-14.05 mil, ring 4.0-4.025 mil: the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; Compact's q5a)."
+  - file: S304_full_27/decisions/fab.yaml
+    at: "notes.pcbway[7]"
+    old: "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (B's q1a): no solder paste."
+    new: "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact's q1a): no solder paste."
+  - file: S304_full_27/decisions/fab.yaml
+    at: "notes.jlcpcb[6]"
+    old: "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (B's q1a): no solder paste."
+    new: "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact's q1a): no solder paste."
+  - file: S304_full_27/decisions/parts/bottom.yaml
+    at: "[0].description"
+    old: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"
+    new: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to Mosaic's / Nano's J3)"
+  - file: S304_full_27/decisions/schematic/schematic.yaml
+    at: "title"
+    old: "S304_full_27: sensor board for D, 23-land die"
+    new: "S304_full_27: sensor board for Nano, 23-land die"
+  - file: S304_full_27/decisions/schematic/sheets/connector.yaml
+    at: "texts[1].text"
+    old: "Mates with D's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"
+    new: "Mates with Nano's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"
+  - file: S304_full_27/decisions/schematic/sheets/root.yaml
+    at: "texts[0].text"
+    old: "P3 (to D's J3), TH1 / TH2, ERC flags"
+    new: "P3 (to Nano's J3), TH1 / TH2, ERC flags"
+  - file: S304_full_27/decisions/schematic/sheets/root.yaml
+    at: "texts[3].text"
+    old: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from D."
+    new: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from Nano."
+  - file: S304_full_27/decisions/schematic/sheets/root.yaml
+    at: "texts[4].text"
+    old: "Plugs into board D's J3 by P3 (DF40C plug); S304_full_27 + D = a split variant of board C."
+    new: "Plugs into board Nano's J3 by P3 (DF40C plug); S304_full_27 + Nano = a split variant of board Compact_Pro."
+  - file: S304_full_27/decisions/schematic/sheets/root.yaml
+    at: "texts[6].text"
+    old: "+2V8: D's U1 LDO -> J3.4 -> P3.22: R2"
+    new: "+2V8: Nano's U1 LDO -> J3.4 -> P3.22: R2"
+  - file: S304_half/decisions/fab.yaml
+    at: "notes.pcbway[1]"
+    old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.155 mm at 1.0 mm (thickness : hole 6.5: normal), via rings 0.122 mm (4.8 mil: medium, 4 mil; C's 9a); plated-hole rings of TH1 / TH2 0.232 mm (9.15 mil: medium, 8 mil at 1 oz; B's q5a); H1's land grown to d 1.909 mm (75.16 mil, ring 0.204 mm = 8.03 mil: medium; the original's burnt 0.062 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.722 mm."
+    new: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.155 mm at 1.0 mm (thickness : hole 6.5: normal), via rings 0.122 mm (4.8 mil: medium, 4 mil; Compact_Pro's 9a); plated-hole rings of TH1 / TH2 0.232 mm (9.15 mil: medium, 8 mil at 1 oz; Compact's q5a); H1's land grown to d 1.909 mm (75.16 mil, ring 0.204 mm = 8.03 mil: medium; the original's burnt 0.062 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.722 mm."
+  - file: S304_half/decisions/parts/bottom.yaml
+    at: "[0].description"
+    old: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to A's / D's J3)"
+    new: "Board-to-board plug 24 contacts 0.4 mm + 4 retention tabs (to Mosaic's / Nano's J3)"
+  - file: S304_half/decisions/schematic/sheets/root.yaml
+    at: "texts[0].text"
+    old: "P3 (to A's J3), TH1 / TH2"
+    new: "P3 (to Mosaic's J3), TH1 / TH2"
+  - file: S304_half/decisions/schematic/sheets/root.yaml
+    at: "texts[7].text"
+    old: "Plugs into board A's J3 by P3 (DF40C plug); S304_half + A = a split variant of board C."
+    new: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S304_half + Mosaic = a split variant of board Compact_Pro."
+  - file: S304_half/decisions/schematic/sheets/root.yaml
+    at: "texts[9].text"
+    old: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN"
+    new: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22: U2 LDO IN"
+  - file: S304_half/decisions/schematic/sheets/root.yaml
+    at: "texts[10].text"
+    old: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"
+    new: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "split"
+    old: "S206_full + A = a split variant of board B: B's 18-land die block moves onto the sensor board."
+    new: "S206_full + Mosaic = a split variant of board Compact: Compact's 18-land die block moves onto the sensor board."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "contacts[0].note"
+    old: "P3.7 is open on S206_full (its one-pad net P3_7); A's J3.17 is GND"
+    new: "P3.7 is open on S206_full (its one-pad net P3_7); Mosaic's J3.17 is GND"
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "absent.B[2].note"
+    old: "authentication block (A has none)"
+    new: "authentication block (Mosaic has none)"
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[0].note"
+    old: "Die rails from the sensor's own LDO U2 (+2V8_CAM); B feeds R2 from U1's +2V8."
+    new: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact feeds R2 from U1's +2V8."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[1].note"
+    old: "Die reset on A's J5 + K4 (J3.10); B: F5 + K4. A's F5 goes to its 304 bus filter L5 (sc206 c)."
+    new: "Die reset on Mosaic's J5 + K4 (J3.10); Compact: F5 + K4. Mosaic's F5 goes to its 304 bus filter L5 (sc206 c)."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[2].note"
+    old: "Die select on A's A10 + J2; B adds J4. A's J4 is FRAME (to open P3.5) (sc206 c)."
+    new: "Die select on Mosaic's A10 + J2; Compact adds J4. Mosaic's J4 is FRAME (to open P3.5) (sc206 c)."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[3].note"
+    old: "The buck's MODE from A's U2 H6 (K7 on the 304 bus FRAME); B drives it from K7, H6 on GND."
+    new: "The buck's MODE from Mosaic's U2 H6 (K7 on the 304 bus FRAME); Compact drives it from K7, H6 on GND."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[4].note"
+    old: "A ties U2 C9 / F6 / F8 / G5 (unused) to GND; B leaves them open."
+    new: "Mosaic ties U2 C9 / F6 / F8 / G5 (unused) to GND; Compact leaves them open."
+  - file: schematic_common/pairs/S206_full+A.yaml
+    at: "known[5].note"
+    old: "A joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); B: J4 select, K7 MODE, rest open."
+    new: "Mosaic joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); Compact: J4 select, K7 MODE, rest open."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "split"
+    old: "S206_half + A = a split variant of board B: B's 18-land die block moves onto the sensor board."
+    new: "S206_half + Mosaic = a split variant of board Compact: Compact's 18-land die block moves onto the sensor board."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "contacts[0].note"
+    old: "P3.7 is open on S206_half (its one-pad net P3_7); A's J3.17 is GND"
+    new: "P3.7 is open on S206_half (its one-pad net P3_7); Mosaic's J3.17 is GND"
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "extra.S206_half[1].note"
+    old: "own die clock X1; R1 (MCLK from A) not fitted"
+    new: "own die clock X1; R1 (MCLK from Mosaic) not fitted"
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "absent.B[2].note"
+    old: "authentication block (A has none)"
+    new: "authentication block (Mosaic has none)"
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[0].note"
+    old: "Die rails from the sensor's own LDO U2 (+2V8_CAM); B feeds R2 from U1's +2V8."
+    new: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact feeds R2 from U1's +2V8."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[1].note"
+    old: "Die reset on A's J5 + K4 (J3.10); B: F5 + K4. A's F5 goes to its 304 bus filter L5 (sc206 c)."
+    new: "Die reset on Mosaic's J5 + K4 (J3.10); Compact: F5 + K4. Mosaic's F5 goes to its 304 bus filter L5 (sc206 c)."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[2].note"
+    old: "Die select on A's A10 + J2; B adds J4. A's J4 is FRAME (to open P3.5) (sc206 c)."
+    new: "Die select on Mosaic's A10 + J2; Compact adds J4. Mosaic's J4 is FRAME (to open P3.5) (sc206 c)."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[3].note"
+    old: "The buck's MODE from A's U2 H6 (K7 on the 304 bus FRAME); B drives it from K7, H6 on GND."
+    new: "The buck's MODE from Mosaic's U2 H6 (K7 on the 304 bus FRAME); Compact drives it from K7, H6 on GND."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[4].note"
+    old: "A ties U2 C9 / F6 / F8 / G5 (unused) to GND; B leaves them open."
+    new: "Mosaic ties U2 C9 / F6 / F8 / G5 (unused) to GND; Compact leaves them open."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[5].note"
+    old: "A joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); B: J4 select, K7 MODE, rest open."
+    new: "Mosaic joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); Compact: J4 select, K7 MODE, rest open."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[6].note"
+    old: "Die clock from S206_half's X1 (R1 not fitted); B clocks it from U2 CLK0 (K3)."
+    new: "Die clock from S206_half's X1 (R1 not fitted); Compact clocks it from U2 CLK0 (K3)."
+  - file: schematic_common/pairs/S206_half+A.yaml
+    at: "known[7].note"
+    old: "Die test land TP1 on land 4 (as C's, S304_half's); B's TP4 on land 3 (sc206 odd 5)."
+    new: "Die test land TP1 on land 4 (as Compact_Pro's, S304_half's); Compact's TP4 on land 3 (sc206 odd 5)."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "split"
+    old: "S304_full + A = a split variant of board C: C's 23-land die block moves onto the sensor board."
+    new: "S304_full + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "notes[0]"
+    old: "S304_full grounds P3.4 / 6 / 10 / 14: with it, A's SSP0 lines MOSI, SCLK, SCT_NSS, MISO sit on GND."
+    new: "S304_full grounds P3.4 / 6 / 10 / 14: with it, Mosaic's SSP0 lines MOSI, SCLK, SCT_NSS, MISO sit on GND."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "contacts[0].note"
+    old: "S304_full's GND meets A's MOSI (U2 K1): held low while mated"
+    new: "S304_full's GND meets Mosaic's MOSI (U2 K1): held low while mated"
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "contacts[1].note"
+    old: "S304_full's GND meets A's SCLK (U2 A8 + J1): held low"
+    new: "S304_full's GND meets Mosaic's SCLK (U2 A8 + J1): held low"
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "contacts[2].note"
+    old: "S304_full's GND meets A's SCT_NSS (U2 A10 + J2): held low"
+    new: "S304_full's GND meets Mosaic's SCT_NSS (U2 A10 + J2): held low"
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "contacts[3].note"
+    old: "S304_full's GND meets A's MISO (via R2 to U2 K2, BOOT0): held low"
+    new: "S304_full's GND meets Mosaic's MISO (via R2 to U2 K2, BOOT0): held low"
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "absent.C[2].note"
+    old: "authentication block (A has none)"
+    new: "authentication block (Mosaic has none)"
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "known[0].note"
+    old: "Die rails from the sensor's own LDO U2 (+2V8_CAM); C feeds R2 from U1's +2V8."
+    new: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro feeds R2 from U1's +2V8."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "known[1].note"
+    old: "S304_full grounds P3.4 / 6 / 10 / 14: A's MOSI K1, SCLK A8 + J1, nSS A10 + J2, MISO K2 on GND; C: open."
+    new: "S304_full grounds P3.4 / 6 / 10 / 14: Mosaic's MOSI K1, SCLK A8 + J1, nSS A10 + J2, MISO K2 on GND; Compact_Pro: open."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "known[2].note"
+    old: "A ties U2 F8 to GND, C ties F9 (inventory 3)."
+    new: "Mosaic ties U2 F8 to GND, Compact_Pro ties F9 (inventory 3)."
+  - file: schematic_common/pairs/S304_full+A.yaml
+    at: "known[3].note"
+    old: "A joins U2 B10 + H1 (P1_0); C leaves both open."
+    new: "Mosaic joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "split"
+    old: "S304_full_27 + D = a split variant of board C: C's 23-land die block moves onto the sensor board."
+    new: "S304_full_27 + Nano = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "notes[0]"
+    old: "No LDO on S304_full_27: P3.22 carries D's +2V8 (J3.4) straight to the die rails (R2)."
+    new: "No LDO on S304_full_27: P3.22 carries Nano's +2V8 (J3.4) straight to the die rails (R2)."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "contacts[0].note"
+    old: "Both open: FPA_EN unused on S304_full_27 (no LDO), no net on D's J3.14"
+    new: "Both open: FPA_EN unused on S304_full_27 (no LDO), no net on Nano's J3.14"
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "absent.C[0].note"
+    old: "test points (D has none)"
+    new: "test points (Nano has none)"
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[0].note"
+    old: "D joins U2 A10 + J2 (nSS, J3.16); C leaves both open."
+    new: "Nano joins U2 A10 + J2 (nSS, J3.16); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[1].note"
+    old: "D joins U2 A8 + J1 (SCLK, J3.20); C leaves both open."
+    new: "Nano joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[2].note"
+    old: "D joins U2 B10 + H1 (P1_0); C leaves both open."
+    new: "Nano joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[3].note"
+    old: "D ties U2 F6 / F8 (P6_4 / P6_9, unused) to VDD; C: F6 on GND, F8 open."
+    new: "Nano ties U2 F6 / F8 (P6_4 / P6_9, unused) to VDD; Compact_Pro: F6 on GND, F8 open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[4].note"
+    old: "D ties U2 H7 (P6_0, unused) to GND; C leaves it open."
+    new: "Nano ties U2 H7 (P6_0, unused) to GND; Compact_Pro leaves it open."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[5].note"
+    old: "D's authentication chip U6 (MFI343), its pull-ups R6 / R7, bypass C5 on +2V8; C's (MFI337) on VDD."
+    new: "Nano's authentication chip U6 (MFI343), its pull-ups R6 / R7, bypass C5 on +2V8; Compact_Pro's (MFI337) on VDD."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[6].note"
+    old: "D's USB passes the switch U7 (FSUSB42) before the ESD array U3; C: J2 straight to L3."
+    new: "Nano's USB passes the switch U7 (FSUSB42) before the ESD array U3; Compact_Pro: J2 straight to L3."
+  - file: schematic_common/pairs/S304_full_27+D.yaml
+    at: "known[7].note"
+    old: "No USB ID line on D (USB-C): the ESD array's ID line on GND, U2 F1 open."
+    new: "No USB ID line on Nano (USB-C): the ESD array's ID line on GND, U2 F1 open."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "split"
+    old: "S304_half + A = a split variant of board C: C's 23-land die block moves onto the sensor board."
+    new: "S304_half + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "extra.S304_half[1].note"
+    old: "own die clock X1; R1 (MCLK from A) not fitted"
+    new: "own die clock X1; R1 (MCLK from Mosaic) not fitted"
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "absent.C[3].note"
+    old: "authentication block (A has none)"
+    new: "authentication block (Mosaic has none)"
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[0].note"
+    old: "Die rails from the sensor's own LDO U2 (+2V8_CAM); C feeds R2 from U1's +2V8."
+    new: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro feeds R2 from U1's +2V8."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[1].note"
+    old: "Die clock from S304_half's X1 (R1 not fitted); C clocks it from U2 CLK0 via R4."
+    new: "Die clock from S304_half's X1 (R1 not fitted); Compact_Pro clocks it from U2 CLK0 via R4."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[2].note"
+    old: "A ties U2 F8 to GND, C ties F9 (inventory 3)."
+    new: "Mosaic ties U2 F8 to GND, Compact_Pro ties F9 (inventory 3)."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[3].note"
+    old: "A joins U2 A10 + J2 (nSS, J3.16); C leaves both open."
+    new: "Mosaic joins U2 A10 + J2 (nSS, J3.16); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[4].note"
+    old: "A joins U2 A8 + J1 (SCLK, J3.20); C leaves both open."
+    new: "Mosaic joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro leaves both open."
+  - file: schematic_common/pairs/S304_half+A.yaml
+    at: "known[5].note"
+    old: "A joins U2 B10 + H1 (P1_0); C leaves both open."
+    new: "Mosaic joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."
+  - file: schematic_common/templates/p3_plug.yaml
+    at: "texts[0].text"
+    old: "Mates with A's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"
+    new: "Mates with Mosaic's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"
+  - file: schematic_common/templates/sensor_ldo.yaml
+    at: "texts[0].text"
+    old: "U2 is off until the main board drives FPA_EN high (A: LPC4330 P2_10 via J3.14); R5 holds EN low"
+    new: "U2 is off until the main board drives FPA_EN high (Mosaic: LPC4330 P2_10 via J3.14); R5 holds EN low"
