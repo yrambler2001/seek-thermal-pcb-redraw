@@ -344,3 +344,9 @@ Also for the schematic owners (not a net name): `Sensor_Die_18L.yaml` pin types 
 ## Where I am
 
 All sections written (0, 1, 3-11) and the Summary. Done; open leads only in the questions Q1-Q5. Scratch scripts: `work/fw_pins/fwB/scan_asm.py`, `scan_bin.py` (read-only scans of the asm / binaries).
+
+## Erratum (round 2, 2026-12-10)
+
+Line 175 cites `s-f/targets/compact_8hz_4_8_1_20/src/xflash.c` as a sibling's sensor-flash master set-up. Round 2
+(`fw_pins_r2_compact_48x.md`) found that code is in none of the 4.8.1.7 / 4.8.1.9 / 4.8.1.20 images (a source file
+present in the target folder, not linked into the image); the citation does not change this report's verdicts.
