@@ -482,3 +482,18 @@ Estimated: S1 ~40 min, S8 ~40 min, S9 ~15 min of scripts; agents ~1-2 h (emitted
 | O8 | PCB review pages `out/review_B*`, `out/review_C*` (comments stored per board name) | **regenerate as `review_Compact*`, `review_Compact_Pro*` only when the user wants to review again** / regenerate now (~50 MB each, 6 pages) |
 | O9 | The user's own files: `C.zip`, `out/C2.zip`, `out/<B>/<B>.kicad_prl` (KiCad view settings) | **leave the zips; copy each `.kicad_prl` to the new project name** / leave all |
 | O10 | Commits | **four (moves / tools + maps + texts / docs / verified status)** / one |
+
+## 8. The user's decisions (2026-12-10)
+
+| # | Decision |
+|---|---|
+| O1 | **`Mosaic_` / `Nano_`** as the main board's ref prefix in the five pair projects (the user, after the reason was explained: unique refs in a combined project). Expect longer refs on the pair sheets: lint overlaps get reworded / re-spaced by agents. |
+| O2 | new names as UUID keys (recommended default) |
+| O3 | rename the land types to `ARRAY0804_8P_Mosaic` / `ARRAY0804_8P_Nano` (recommended default) |
+| O4 | **`Board Mosaic: ...`** (only the letter changes) |
+| O5 | **D1**: commands / paths everywhere + the live sections' prose + a mapping note; dated sections keep their letters |
+| O6 | keep hand-made data, notes and review reports as written (mapping note) (recommended default) |
+| O7 | rename `work/A`..`work/D` in place before the rebuild; delete the old `out/` folders only after the user's OK, from an explicit list (recommended default) |
+| O8 | regenerate the PCB review pages under the new names only when the user wants to review again; the old pages (and their stored comments) stay until the S11 deletion, which needs the user's OK |
+| O9 | leave the user's zips; copy each `.kicad_prl` to the new project name (recommended default) |
+| O10 | four commits (recommended default) |
