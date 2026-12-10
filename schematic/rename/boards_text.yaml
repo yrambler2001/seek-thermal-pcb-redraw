@@ -14,7 +14,7 @@ texts:
   - file: A/decisions/schematic/schematic.yaml
     at: "title"
     old: "Board A: camera main board, sensor board on J3"
-    new: "Board Mosaic: camera main board, sensor board on J3"
+    new: "Board Mosaic: camera main board, sensor on J3"
   - file: A/decisions/schematic/sheets/mcu.yaml
     at: "texts[3].text"
     old: "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs on A-D)"
@@ -26,7 +26,7 @@ texts:
   - file: B/decisions/schematic/schematic.yaml
     at: "title"
     old: "Board B: camera main board with on-board sensor"
-    new: "Board Compact: camera main board with on-board sensor"
+    new: "Board Compact: main board, on-board sensor"
   - file: B/decisions/schematic/sheets/mcu.yaml
     at: "texts[2].text"
     old: "Inferred: board-version strap: P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs on A-D)"
@@ -38,7 +38,7 @@ texts:
   - file: C/decisions/schematic/schematic.yaml
     at: "title"
     old: "Board C: camera main board with on-board sensor"
-    new: "Board Compact_Pro: camera main board with on-board sensor"
+    new: "Board Compact_Pro: main board, on-board sensor"
   - file: C/decisions/schematic/sheets/mcu.yaml
     at: "texts[0].text"
     old: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs on A-D)"
@@ -146,7 +146,7 @@ texts:
   - file: S304_full_27/decisions/fab.yaml
     at: "notes.faithful[0]"
     old: "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; D, from the same fab, is 0.8 mm)."
-    new: "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; Nano, from the same fab, is 0.8 mm)."
+    new: "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; board Nano, from the same fab, is 0.8 mm)."
   - file: S304_full_27/decisions/fab.yaml
     at: "notes.pcbway[1]"
     old: "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round, medium (C's 9a); the 30 via layers whose original ring flats leave less than 4 mil grown to round pads of 0.356-0.357 mm (14.0-14.05 mil, ring 4.0-4.025 mil: the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; B's q5a)."
@@ -178,7 +178,7 @@ texts:
   - file: S304_full_27/decisions/schematic/sheets/root.yaml
     at: "texts[3].text"
     old: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from D."
-    new: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from Nano."
+    new: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from board Nano."
   - file: S304_full_27/decisions/schematic/sheets/root.yaml
     at: "texts[4].text"
     old: "Plugs into board D's J3 by P3 (DF40C plug); S304_full_27 + D = a split variant of board C."
