@@ -62,6 +62,8 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   under the potting), C14 (2u2 left of U2: its silk is an unreadable ink blob), C15 (the 100n under the potting), C16 (an
   empty 0402 site under the potting, `dnp`), TP1. Doubtful readings: C5 (smudged: 5, maybe 6 / 8), R6 (smudged: 6 or 8;
   S206_half prints R6 there).
+- **X1 since 2026-12-10** (the user's word): 24 MHz, the sensor runs at 9 FPS; order code
+  ECS-2520MV-240-BN-TR (ECS Inc., the designer's choice; schematic/reviews/x1_data.md).
 - **Labels**: the "100n" beside the can names the 0402 C15 (the label covers it), not the can; the 13th 0402 (C16) is not
   fitted, hence 12 labels.
 - **Board-own land type** `SMD0402_19x19_P1.0mm_POT` (C15, C16): the four lands under the potting read 17.6 x 17.7 (B.Cu and

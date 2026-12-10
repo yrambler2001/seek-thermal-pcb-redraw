@@ -35,9 +35,9 @@ texts:
   - {at: [1000, 5600], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
   - {at: [1000, 5800], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
   - {at: [1000, 6000], text: "P3's odd row is not used here: label stubs with the connector table's names (P3_7 included)."}
-  - {at: [1000, 6200], text: "Parts: Reference, Value and order code (MPN). No code: H1, H2, TH1, TH2, TP1, die U5, R1 (DNP), X1."}
+  - {at: [1000, 6200], text: "Parts: Reference, Value and order code (MPN). No code: H1, H2, TH1, TH2, TP1, die U5, R1 (DNP)."}
   - {at: [1000, 6400], text: "Order code printed once: R3's under R3A (Sensor)."}
-  - {at: [1000, 6600], text: "X1: frequency unknown (Value ?MHz), to be supplied."}
+  - {at: [1000, 6600], text: "X1: 16 MHz oscillator, the sensor runs at 8 FPS; order code chosen for the type (2.5 x 2.0 mm XO)."}
   # Mechanical
   - {at: [7200, 5000], text: "H1: plated, pad on GND."}
   - {at: [7200, 5200], text: "H2: not plated, no net."}

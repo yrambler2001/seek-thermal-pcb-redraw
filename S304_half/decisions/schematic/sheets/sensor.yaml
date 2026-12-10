@@ -21,7 +21,7 @@ templates:
      refs: {T_U3: U5, T_C3: C1, T_C4: C4, T_C5: C5, T_TP5: TP1}, turn: [T_C4, T_C5],
      omit: [T_R2, T_C15, t_c15, T_C16, t_c16, T_C17, t_c17, T_TP1, T_TP2, T_TP3, T_TP4, note_die, vcc_sym, gnd]}
   - {template: filt304, at: [9200, 4800], refs: {T_L1: L1, T_L2: L2, T_L3: L3}, omit: [T_R1, mclk, lbl_areset, frame_a]}
-  - {template: mclk_osc, at: [6200, 4400], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_freq, note_r1, out_end]}
+  - {template: mclk_osc, at: [6200, 4400], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_r1, out_end]}
 symbols:
   # R2: inputs 4-1 left (x 4400), outputs 5-8 right (x 4800, rows 2100-2400); texts above it
   - {ref: R2, at: [4600, 2200], rot: 270, mirror: x,
@@ -63,5 +63,5 @@ labels:
 texts:
   - {at: [4000, 5600], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
   - {at: [4000, 5800], text: "Inferred: lands 1 / 18 / 20 to GND (die pad) and X1.4 / C11 to CAM_VCC2 (unit: a hand-made wire)"}
-  - {at: [4000, 6000], text: "To be supplied: X1 frequency"}
+  - {at: [4000, 6000], text: "X1 = 24 MHz: the sensor runs at 9 FPS"}
   - {at: [4000, 6200], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}

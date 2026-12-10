@@ -81,6 +81,8 @@ Main board A; a split of board B (SENSORS.md).
   (S304_half's pair is empty; the X-ray cannot tell). The second X-ray x_6b42 (other side, unregistered) confirms the y
   spacings within 0.8; its x components (2.6-4.7 off) are not used.
 - Open points: R1 fitted or not, C11's value, X1's pin 1 / part, U4's function; S304_half's drafter places the same can.
+- **X1 since 2026-12-10** (the user's word): 16 MHz, the sensor runs at 8 FPS; order code
+  ECS-2520MV-160-BN-TR (ECS Inc., the designer's choice; schematic/reviews/x1_data.md).
 - Private build `--work p3s206h`: readback 0 differences, no PROBLEM lines; DRC 1 = H1's annular width (the user's 2a, step
   8). Check PNGs `work/S206_half/views/p3s206h/m_*.png`.
 - **Step 3 fix (fx3b), R3** (the 100r array; review rv3s206h finding 1): on the board-own

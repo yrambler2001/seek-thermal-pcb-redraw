@@ -18,7 +18,7 @@ templates:
      refs: {T_U3: U5, T_C3: C1, T_C15: C2, T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7},
      turn: [T_C3, T_C4, T_C16, T_C5, T_C17],
      omit: [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]}
-  - {template: mclk_osc, at: [3400, 3100], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_freq, note_r1]}
+  - {template: mclk_osc, at: [3400, 3100], refs: {T_X1: X1, T_C11: C11, T_R1: R1}, omit: [note_r1]}
 symbols:
   # own R2: rot 270 + mirror x, 100 mil above the template's R2 (its pins on the same points; pin 8 = FLASH_VCC);
   # its texts centred above it (as on the 304 boards)
@@ -80,4 +80,4 @@ texts:
   - {at: [1200, 6250], text: "Inferred: land 15 to GND and X1 / C11 on CAM_VCC2 (joins under the potting, not visible)"}
   - {at: [5300, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on board B) has no trace on this board: open"}
   - {at: [5300, 6050], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}
-  - {at: [5300, 6250], text: "To be supplied: X1 frequency"}
+  - {at: [5300, 6250], text: "X1 = 16 MHz: the sensor runs at 8 FPS"}

@@ -8,7 +8,7 @@
 - {ref: U3, symbol: "Memory_Flash:MX25L3233FM2"}   # MX25L3233F USON-8 (the 8-SOP pinout; no EP land)
 - {ref: U4, symbol: "74xGxx:74AHC1G32"}
 - {ref: U5, symbol: "family:Sensor_Die_18L"}   # the die (this board prints U3 on the flash)
-- {ref: X1, symbol: "Oscillator:ECS-2520MV-xxx-xx"}   # 2.5 x 2.0 mm XO: 1 OE, 2 GND, 3 OUT, 4 VDD; frequency unknown
+- {ref: X1, symbol: "Oscillator:ECS-2520MV-xxx-xx"}   # 2.5 x 2.0 mm XO: 1 OE, 2 GND, 3 OUT, 4 VDD; ECS-2520MV-160-BN-TR, 16 MHz (2026-12-10)
 - {ref: P3, symbol: "Connector_Generic_MountingPin:Conn_02x12_Odd_Even_MountingPin"}   # DF40 plug: P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
 - {refs: [TH1, TH2], symbol: "Connector_Generic:Conn_01x01"}   # shutter coil terminals
 - {ref: H1, symbol: "Mechanical:MountingHole_Pad"}

@@ -502,5 +502,36 @@ RP work (2026-12-07; reports in schematic/reviews/):
     boards and three pairs give ERC / parity / names / lint 0 and 0 unexplained.
 - **Crops for the user:** `out/rp_review/`.
 
-**Resume here (2026-12-07)**: RP done. Open, only on the user's word: X1's frequency on the half boards, boardview,
-the faithful design's pinched spokes, the S304_full_27 die model, B's U3 variant.
+RP ended (2026-12-07). Open then, only on the user's word: X1's frequency on the half boards, boardview, the faithful
+design's pinched spokes, the S304_full_27 die model, B's U3 variant.
+
+## After the stage: the half boards' oscillator X1 (2026-12-10)
+
+The user (2026-12-10): "206 half sensor has a 16MHz crystal generator clock, 304 sensor has a 24MHz, can you update
+etc, i assume generator is similar to one used elsewhere on these pcbs"; then "also add info/note to them (on that
+generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 `?MHz`, "to be supplied").
+
+| Board | X1 Value | Order code (agent x1a's choice) | The sensor's frame rate (the user) |
+|---|---|---|---|
+| S206_half | 16MHz | ECS Inc. ECS-2520MV-160-BN-TR | 8 FPS |
+| S304_half | 24MHz | ECS Inc. ECS-2520MV-240-BN-TR | 9 FPS |
+
+- "Similar to elsewhere": the only other clock part (A-D's X1, Murata XRCGB24M000F0L00R0) is a passive 2.0 x 1.6 mm
+  crystal; the half boards' X1 is an active 2.5 x 2.0 mm oscillator (OE / VDD on CAM_VCC2 2.8 V, OUT -> the die's
+  MCLK), and Murata has no general 2520 CMOS oscillator (TCXOs only). So the family the symbol already names, ECS-2520MV (quartz, 1.6-3.6 V, CMOS,
+  pins 1 OE, 2 GND, 3 OUT, 4 VDD), grade BN (+-50 ppm, -40..+85 C); both codes active at DigiKey. Datasheet
+  https://ecsxtal.com/store/pdf/ECS-2520MV.pdf. Report `schematic/reviews/x1_data.md`.
+- The FPS fact: X1's description (PCB footprint Description, BOM), a note on each Sensor sheet ("X1 = 16 MHz: the
+  sensor runs at 8 FPS"), the X1 line on each Overview sheet; X1's note in parts/bottom.yaml (the user's word, dated).
+- Land check (report only, lands as drawn): each terminal sits on its own land (overlap 0.55 x 0.64 mm); the drawn
+  lands end just inside the body (no toe fillet, the joint forms underneath, as the original can on the same lands).
+  3D model: the SG210 stand-in stays (same 2.5 x 2.0 x 0.8; KiCad 10's ECS-2520MV model file is not installed).
+- Rename maps `schematic/rename/S206_half_x1.yaml` / `S304_half_x1.yaml`; `mclk_osc` lost `note_freq`; the "to be
+  supplied" texts and X1 in the "No code" lists are gone; S304_half's fab.yaml note on L1-L3 updated to the RP codes
+  (stale since 2026-12-07). Shared rebuild (`work/schematic/orch/x1_shared.sh`, then `x1_text.sh` for the reworded
+  sheet notes): both boards x 3 builds DRC 0 / 0, samecopper IDENTICAL x 6; ERC / parity / netlist (35 / 42 same
+  pads) / names / lint 0; fab sets + gerbcheck; both pairs 0 unexplained, ERC 0 left, lint 0. Review x1r:
+  `schematic/reviews/x1_review.md`; crops `out/x1_review/`.
+
+**Resume here (2026-12-10)**: X1 done. Open, only on the user's word: boardview, the faithful design's pinched spokes,
+the S304_full_27 die model, B's U3 variant.
