@@ -951,5 +951,5 @@ Also on demand when a session gets long, only right after a committed sub-step.
 **Resume here (2026-12-01, checkpoint C7): board B done through step 9** (sections "Step 9 method" / "Step 9
 results"; fab files `out/B/fab/<set>/`, review pages `out/review_B/`, `out/review_B-jlcpcb/`, `out/review_B-pcbway/`;
 `out/B` / `out/B-jlcpcb` / `out/B-pcbway` current, KiCad closed). Open: the user's look at the fab sets' review pages;
-**U3's model**: the user makes a B variant later (then place it as on C and re-export the STEP files only). Next: **the
+**U3's model**: the user makes a B variant later (then place it as on C and re-export the STEP files only). The user (2026-12-10): "use as is": no variant, the model stays as placed. Next: **the
 schematic** (PCB -> schematic for the boards, its method discussed with the user first).

@@ -536,5 +536,7 @@ generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 
 The S304_full_27 die model (U3's 3D model on the photo's die, its wires then ending on the neighbouring land): the
 user (2026-12-10): "use as is" -> closed, no model variant.
 
-**Resume here (2026-12-10)**: X1 done. Open, only on the user's word: boardview, the faithful design's pinched spokes,
-B's U3 variant.
+B's U3 model variant (the user's 18-wire model, stitches 0.76 mm out vs the photo's 0.556): the user (2026-12-10):
+"use as is too" -> closed, the model stays as placed in step 8.
+
+**Resume here (2026-12-10)**: X1 done. Open, only on the user's word: boardview, the faithful design's pinched spokes.
