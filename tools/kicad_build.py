@@ -532,11 +532,15 @@ PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z
 # layer, not only its own, so a neighbour's gap piece cannot cut a spoke the photo shows. Off by default (boards A / C /
 # D are built without it).
 SPOKE_MASKS = {}  # layer -> [(join id, spoke strip clipped to its relief)]
-PENDING_RELIEFS = []  # (join id, layer, keep-out polygon set) when relief_spokes_cross is on
+PENDING_RELIEFS = []  # (join id, layer, keep-out polygon set) when relief_spokes_cross is on (or a join's cross)
+# a join's own `cross` (sensor boards, 2026-12-10, the user's "fix it"): relief_spokes_cross for the listed spokes of
+# that one join (e.g. S304_full C6.2's S spoke through V059's relief): those spokes, clipped to their own relief, are
+# taken out of the other joins' keep-outs on that layer; keep-outs they do not overlap are left exactly as drawn
+JOIN_CROSS = any(j.get("cross") for j in plan.get("joins", []))
 
 
 def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), own=None, rnd=0, square=False,
-           grow=None):
+           grow=None, cross=()):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
     - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers) and restored by
     a pad zone (PZ.._<via id>, board D): a keep-out (which stops every zone's fill) must not cut that ring, as it never
@@ -570,17 +574,32 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
     widths = spoke_w if isinstance(spoke_w, list) else [spoke_w] * len(spokes)
     hull = ring.CloneDropTriangulation()  # the relief's outer extent (for the spoke masks below)
     hull.BooleanAdd(inner)
-    for a, w in zip(spokes, widths):
+    r = min(int(rnd), int(gap * 0.48)) if rnd else 0
+    own_cross = []  # a join's own `cross` spokes (their masks are made after the rounding below)
+    for i, (a, w) in enumerate(zip(spokes, widths)):
         st = rect_poly(centre, a, reach, w)
         ring.BooleanSubtract(st)
         if B.get("relief_spokes_cross"):
             st.BooleanIntersection(hull)  # the spoke's own crossing of its gap, kept free of the neighbours' keep-outs
             SPOKE_MASKS.setdefault(layer, []).append((jid, st))
+        elif i in cross:
+            own_cross.append(st)
     if rnd:
-        r = min(int(rnd), int(gap * 0.48))
         ring.Deflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
         ring.Inflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
-    if B.get("relief_spokes_cross"):  # zones made after every join's spokes are known (relief_zones below)
+    for st in own_cross:  # the spoke as this relief draws it: its strip in the relief, and (round) its rounded roots
+        m = st.CloneDropTriangulation()  # (the gap corners the rounding gave back beside the spoke, away from the
+        m.BooleanIntersection(hull)      # relief's outer edge, where a neighbouring pocket may carry on; 2026-12-10)
+        if r:
+            f = st.CloneDropTriangulation()
+            f.Inflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+            core = hull.CloneDropTriangulation()
+            core.Deflate(r, p.CORNER_STRATEGY_ROUND_ALL_CORNERS, MAXERR)
+            f.BooleanIntersection(core)
+            f.BooleanSubtract(ring)
+            m.BooleanAdd(f)
+        SPOKE_MASKS.setdefault(layer, []).append((jid, m))
+    if B.get("relief_spokes_cross") or JOIN_CROSS:  # zones made after every join's spokes are known (relief_zones below)
         PENDING_RELIEFS.append((jid, layer, ring))
         return
     relief_zones(jid, layer, ring)
@@ -650,7 +669,8 @@ for j in plan.get("joins", []):
                         rnd = (rp.get("round") or {}).get(ln)
                     g = [nm(v) for v in j["gap"]] if isinstance(j["gap"], list) else nm(j["gap"])  # list: N, E, S, W
                     relief(j["id"], ln, shp, (c.x, c.y), g, j["spokes"], nmw(j.get("spoke_w")),
-                           rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square", grow=grow)
+                           rnd=nm(rnd) if rnd else 0, square=rp.get("corners") == "square", grow=grow,
+                           cross=j.get("cross") or ())
     else:
         if j["join"] == "solid":
             continue
@@ -673,11 +693,16 @@ for j in plan.get("joins", []):
                 rnd = (B.get("relief_round") or {}).get(ln)
             relief(j["id"], ln, circle_poly(c, nm(d) / 2), c, nm(j["gap"]),
                    j["spokes"] if j["join"] == "spokes" else [], nmw(j.get("spoke_w")), overlap=ov, own=j["at"],
-                   rnd=nm(rnd) if rnd else 0)
+                   rnd=nm(rnd) if rnd else 0, cross=j.get("cross") or ())
 
 for jid, ln, ring in PENDING_RELIEFS:  # relief_spokes_cross: the other joins' spokes on this layer cut the keep-out too
     for oid, st in SPOKE_MASKS.get(ln, []):
         if oid != jid:
+            if not B.get("relief_spokes_cross"):  # a join's own cross: only a keep-out the spoke overlaps is changed
+                ov = ring.CloneDropTriangulation()
+                ov.BooleanIntersection(st)
+                if not ov.OutlineCount() or ov.Area() <= 0:
+                    continue
             ring.BooleanSubtract(st)
     relief_zones(jid, ln, ring)
 

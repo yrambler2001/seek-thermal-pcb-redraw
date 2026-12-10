@@ -6,7 +6,10 @@
       --grid G        grid step in board units (default: chosen from the crop size); every 5th line labelled
       --overlay L     drawing layers to show: 'auto' (the photo's own layer + drills + outline, default),
                       'none', 'all', or a comma list such as F.Cu,Edge.Cuts
-      --fill          fill the drawn copper (translucent) instead of outlines only
+      --fill          fill the drawn copper (translucent) instead of outlines only: every copper item of a shown
+                      copper layer (zone fills, pads, tracks, via pads where flashed) in ONE colour, so the fill shows
+                      the true copper (a pad or via under a relief keep-out is not shown cut); outlines per kind; copper
+                      graphics (drawn lines on a copper layer) stay 1-px outlines (review spr finding 4)
       --labels        write pad names / net names / ids next to the drawn items
       --mark X,Y[,TEXT]  extra cross at a point (repeatable)
       --out PATH      output file (default <work>/views/<layer>_<x>_<y>_<w>.png)
@@ -205,8 +208,8 @@ def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
         elif k == "track" and on(it["layer"]):
             cv2.polylines(img, [P(it["poly"])], True, COL["track"], 1, cv2.LINE_AA, shift=4)
             cv2.polylines(img, [P([it["a"], it["b"]])], False, COL["trackc"], 1, cv2.LINE_AA, shift=4)
-            if a.fill:
-                cv2.fillPoly(fill, [P(it["poly"])], COL["track"], cv2.LINE_AA, shift=4)
+            if a.fill:  # the true copper: one colour for every copper item (2026-12-10, sp2)
+                cv2.fillPoly(fill, [P(it["poly"])], COL["zone"], cv2.LINE_AA, shift=4)
             if a.labels:
                 X, Y = U(*((np.array(it["a"]) + np.array(it["b"])) / 2))
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 3, int(Y) - 3),
@@ -223,8 +226,8 @@ def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
             polys = pbl[shown[0]] if shown else it["polys"]
             for poly in polys:
                 cv2.polylines(img, [P(poly)], True, COL["pad"], 1, cv2.LINE_AA, shift=4)
-                if a.fill:
-                    cv2.fillPoly(fill, [P(poly)], COL["pad"], cv2.LINE_AA, shift=4)
+                if a.fill:  # a copper layer's pad: the copper colour (true copper); else (mask views) the pad colour
+                    cv2.fillPoly(fill, [P(poly)], COL["zone"] if shown else COL["pad"], cv2.LINE_AA, shift=4)
             if it.get("drill"):
                 X, Y = U(*it["at"])
                 cv2.ellipse(img, (int(X * 16), int(Y * 16)), (int(it["drill"][0] / 2 * zoom * 16), int(it["drill"][1] / 2 * zoom * 16)),
@@ -243,8 +246,11 @@ def draw_overlay(img, rb, show, P, U, zoom, a, fab=None):
             fl = it.get("flashed", it["layers"])  # copper layers where the via has a pad (others: barrel only)
             if show is None or any(l in show for l in fl):
                 dl = it.get("dia_by_layer") or {}  # pad size per copper layer (via padstack): one circle per size shown
-                for d in sorted({dl.get(l, it["dia"]) for l in fl if show is None or l in show} or {it["dia"]}):
+                ds = sorted({dl.get(l, it["dia"]) for l in fl if show is None or l in show} or {it["dia"]})
+                for d in ds:
                     cv2.circle(img, c, int(d / 2 * zoom * 16), COL["via"], 1, cv2.LINE_AA, shift=4)
+                if a.fill:  # the via's pad is copper on its flashed layers (true copper; 2026-12-10, sp2)
+                    cv2.circle(fill, c, int(max(ds) / 2 * zoom * 16), COL["zone"], -1, cv2.LINE_AA, shift=4)
             cv2.circle(img, c, int(it["drill"] / 2 * zoom * 16), COL["drill"], 1, cv2.LINE_AA, shift=4)
             if a.labels:
                 cv2.putText(img, f"{it.get('id', '')} {it.get('net', '')}", (int(X) + 5, int(Y) - 5),

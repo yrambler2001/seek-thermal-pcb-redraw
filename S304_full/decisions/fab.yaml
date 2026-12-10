@@ -26,6 +26,10 @@ finish_text:
   HASL_SnPb: "HASL, tin-lead (leaded; not RoHS)"
   HASL_leadfree: "HASL, lead-free (RoHS)"
   OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
+# 2026-12-10 (agent sp1, the user's "fix it"): the pcbway / jlcpcb notes' tracks line no longer names an exception: it
+#   ended "...; copper connections 4 mil minimum except C6.2's S spoke root, 3.2 mil (the original's relief; C6.2 is
+#   joined on three other sides)." C6.2's S spoke now crosses V059's relief whole (joins JB19 cross: [S]): 5.3 mil from
+#   the pad to the pour row in all three sets; the variants' jlc_cw_C62 / pw_cw_C62 rules are gone (DRC 0 / 0 without them).
 notes:
   faithful:
     - "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness)."
@@ -47,7 +51,7 @@ notes:
     - "Material FR-4, Tg 150 or higher, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; PCBWay's 4-layer 1.0 mm stack-up is acceptable; no impedance control."
     - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.175 / 0.218 mm at 1.0 mm (thickness : hole 5.7 / 4.6: normal); via rings 0.109 / 0.126 mm (4.3 / 4.95 mil: medium, 4 mil; C's 9a); plated-hole rings of TH1 / TH2 0.229 mm (9.02 mil) and H3 0.232 mm (9.15 mil): medium, 8 mil at 1 oz (B's q5a); H2's land grown to d 2.080 mm (81.87 mil, ring 0.204 mm = 8.03 mil; the original's 7.26 mil) in this set, its mask opening kept at the original's d 2.198 mm."
     - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
-    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070 / 0.1 mm widened); copper spacing 4 mil minimum (four tracks in the P3 field and the die fan nudged by 0.16-0.35 mil for it); copper connections 4 mil minimum except C6.2's S spoke root, 3.2 mil (the original's relief; C6.2 is joined on three other sides)."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070 / 0.1 mm widened); copper spacing 4 mil minimum (four tracks in the P3 field and the die fan nudged by 0.16-0.35 mil for it); copper connections 4 mil minimum."
     - "Copper to the board edge 0.497 mm or more (>= 0.25 mm); the three GND pours' right side moved 0.044 mm (1.75 mil) out, 0.555 mm from the edge."
     - "Vias: 67 through vias: 56 hole 0.175 mm / pad 0.394 mm, 11 hole 0.218 mm / pad 0.470 mm; tented both sides except 6 in the sensor-side window; V067 has no net. No blind / buried / micro vias. Plated holes H1 2.379 mm, H2 1.672 mm, H3 1.735 mm, TH1 / TH2 1.084 mm; no unplated holes; copper >= 7 mil from every hole on every layer."
     - "Outline: routed all round; four corners r 1.948 mm."
@@ -60,7 +64,7 @@ notes:
   jlcpcb:
     - "Material FR-4, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; JLCPCB's standard 4-layer 1.0 mm stack-up (no impedance requirement)."
     - "Copper: outer 1 oz, inner 0.5 oz (JLCPCB defaults)."
-    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070 / 0.1 mm widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum (four tracks in the P3 field and the die fan nudged by 0.16-0.35 mil for it); copper connections 4 mil minimum except C6.2's S spoke root, 3.2 mil (the original's relief; C6.2 is joined on three other sides)."
+    - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.070 / 0.1 mm widened; JLCPCB's minimum is 0.09 mm); copper spacing 4 mil minimum (four tracks in the P3 field and the die fan nudged by 0.16-0.35 mil for it); copper connections 4 mil minimum."
     - "Copper to the board edge 0.497 mm or more (>= 0.2 mm); the three GND pours' right side moved 0.044 mm (1.75 mil) out, 0.555 mm from the edge."
     - "Vias: 67 through vias: 56 hole 0.175 mm / pad 0.394 mm (JLCPCB's 0.15 mm via class), 11 hole 0.218 mm / pad 0.470 mm; tented both sides except 6 in the sensor-side window; V067 has no net. No blind / buried / micro vias. Plated holes H1 2.379 mm, H2 1.672 mm, H3 1.735 mm, TH1 / TH2 1.084 mm; no unplated holes; via holes >= 0.2 mm from other copper (the supposed In2 runs moved 0.35-0.40 mil off V030 / V021), inner-layer copper >= 0.3 mm from every plated hole (the supposed In2 +2V8_CAM run moved 1.24 mil off H1)."
     - "Outline: routed all round; four corners r 1.948 mm."

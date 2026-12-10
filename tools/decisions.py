@@ -37,7 +37,8 @@ FIELDS = {
                                        "thermal_spoke", "keepout", "note", "island", "layers", "name", "holes",
                                        "smoothing", "smooth_r"}),
     # how a pad / via joins the pours of one copper layer (zones step); KiCad's own thermal or explicit spokes
-    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "round", "note"}),
+    "join": ({"id", "at", "join"}, {"layer", "layers", "gap", "spoke_w", "spokes", "angle", "disc", "round", "cross",
+                                     "note"}),
     # one pad's / via's own teardrop class (overrides board.yaml's / its footprint's class for that item only)
     "tdrop": ({"id", "at", "teardrop"}, {"note"}),
     # custom DRC / fill rules -> <board>.kicad_dru (the fill is done by kicad-cli, so the rules shape the fill too)
@@ -538,6 +539,31 @@ class Design:
                     self.problems.append(f"{where}: round only goes with a relief drawn by the tool (join spokes, or none on a via)")
                 elif not isinstance(j["round"], (int, float)) or j["round"] < 0:
                     self.problems.append(f"{where}: round must be a radius >= 0")
+            # cross (sensor boards, 2026-12-10, the user's "fix it"; board.yaml relief_spokes_cross for one join): the
+            # listed spokes of this join (true = all of them), each clipped to this join's own relief, are kept free of
+            # the OTHER joins' relief keep-outs on its layers (a neighbour's gap stops at the spoke, as the photo shows)
+            j["_cross"] = []
+            if j.get("cross") is not None:
+                cr = j["cross"]
+                if kind != "spokes" or not angs:
+                    self.problems.append(f"{where}: cross only goes with join: spokes (the spokes it keeps whole)")
+                elif cr is True:
+                    j["_cross"] = list(range(len(angs)))
+                elif isinstance(cr, list) and cr:
+                    for sp in cr:
+                        if isinstance(sp, str) and sp.upper() in self.COMPASS:
+                            a = float(self.COMPASS[sp.upper()])
+                        elif isinstance(sp, (int, float)) and not isinstance(sp, bool):
+                            a = float(sp) % 360
+                        else:
+                            self.problems.append(f"{where}: cross item {sp!r} is not an angle or N/NE/E/SE/S/SW/W/NW")
+                            continue
+                        hit = [i for i, b in enumerate(angs) if abs((a - b + 180) % 360 - 180) < 1e-6]
+                        if not hit:
+                            self.problems.append(f"{where}: cross item {sp!r} is not one of the join's spokes")
+                        j["_cross"] += [i for i in hit if i not in j["_cross"]]
+                else:
+                    self.problems.append(f"{where}: cross is true or a list of the join's spokes (e.g. [S])")
 
     def _check_labels(self):
         parts = {p["ref"]: p for p in self.parts}

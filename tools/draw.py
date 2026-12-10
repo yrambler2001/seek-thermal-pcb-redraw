@@ -322,6 +322,8 @@ def main():
         if j.get("spoke_w") is not None:  # one width for all spokes, or one per spoke
             sw = j["spoke_w"]
             q["spoke_w"] = [mm(v) for v in sw] if isinstance(sw, list) else mm(sw)
+        if j.get("_cross"):  # the spokes (indices) kept free of the other joins' relief keep-outs (2026-12-10)
+            q["cross"] = j["_cross"]
         plan["joins"].append(q)
 
     work = fa.work_dir(a.board, a.work)

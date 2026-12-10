@@ -539,4 +539,8 @@ user (2026-12-10): "use as is" -> closed, no model variant.
 B's U3 model variant (the user's 18-wire model, stitches 0.76 mm out vs the photo's 0.556): the user (2026-12-10):
 "use as is too" -> closed, the model stays as placed in step 8.
 
-**Resume here (2026-12-10)**: X1 done. Open, only on the user's word: boardview, the faithful design's pinched spokes.
+The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (SENSORS.md "G5 results", the
+"Found, for the user's review" bullet; S206_full / S304_full rebuilt: `work/schematic/orch/sp_shared.sh`, outputs
+`sp_shared.out` / `sp_shared2.out`).
+
+**Resume here (2026-12-10)**: X1, die model, B's U3 and the spokes done. Open, only on the user's word: boardview.

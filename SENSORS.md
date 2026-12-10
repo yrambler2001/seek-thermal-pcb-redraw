@@ -895,7 +895,15 @@ files, both fabs each, no reviewer agents), the 3D agent m9s, the fab.yaml write
 - **Found, for the user's review (faithful design, not changed)**: a neighbour's relief keep-out pinches a pour spoke
   the photo shows wider: S206_full V002's F.Cu spoke 1.6 (photo ~7), S304_full C6.2's S spoke 3.2 (photo ~6; C1.2's N
   similar). `board.yaml relief_spokes_cross` (B's option) was tested on the S206 pair and not adopted (it adds more
-  copper off the photo than it restores).
+  copper off the photo than it restores). **Fixed 2026-12-10** (the user: "fix it"; agent sp1, report
+  `sensors_common/reviews/spokes_fix_sp1.md`): a per-join `cross` field (listed spokes, with their rounded roots, are
+  exempt from the other reliefs' keep-outs on that layer): V002 E 3.4 -> 5.5, C6.2 S 3.2 -> 5.3, C1.2 N 3.4 -> 5.6
+  (the "1.6" was the piece the fab sets had lost; there the joints are back at full width, S304_full's jlc_cw_C62 /
+  pw_cw_C62 exceptions retired). Round 2 after the user's crop review ("vias cut in half", "pad has to be
+  symmetrical"): view.py `--fill` painted pour / pads in different colours and never filled via pads (the rings were
+  whole in the Gerbers); now one colour for all copper; the real difference was the cap column's pocket corners and
+  spoke roots, round (r ~3) on the photo and drawn square: `round: 3` on S304_full JB14-JB19, `cross` on the three
+  hourglass links. Review spr: `sensors_common/reviews/spokes_review_spr.md`.
 - **Known**: S304_full V067 has no net (the IPC-D-356 lists it so); the drafters' fab-set judgement calls are in their
   reports (S206_half's per-type 13a shrink, S304_full's right-side move, S206_half's eased pours).
 

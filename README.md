@@ -176,7 +176,13 @@ work/A/                  generated plan / readback / views / DRC report (git-ign
   item joins solid and the relief gap between the listed spokes (angles, or N / NE / E / SE / S / SW / W / NW;
   N = up) is drawn as fill keep-outs named `relief <id>` (KiCad 10 joins vias to zones solid only, so via spokes
   can only be drawn this way). `none` on a via: a closed ring of width `gap`. No entry: pads follow the zone's
-  `connect`, vias join solid.
+  `connect`, vias join solid. `cross` (join: spokes; 2026-12-10, sensor boards, the user's "fix it"): `true` or a
+  list of the join's spokes (e.g. `[S]`): those spokes, clipped to this join's own relief, are taken out of the
+  OTHER joins' relief keep-outs on its layers, so a neighbour's gap stops at the spoke where the photo shows the
+  spoke crossing it whole (board.yaml `relief_spokes_cross` does this for every join of a board; `cross` for one
+  join's named spokes; a keep-out the spoke does not overlap is left exactly as drawn). With `round` the spoke's
+  rounded roots go with it (the gap corners the rounding gives back within `round` of the spoke, away from the
+  relief's outer edge; round 2 of the same day: S304_full's cap column).
 - **rules.yaml**: custom rules -> `<board>.kicad_dru`: `{id, constraint (KiCad name, e.g. hole_clearance,
   clearance, silk_clearance), min, opt, max, layer (copper, outer / inner, F.SilkS / B.SilkS, F.Mask / B.Mask),
   condition (KiCad expression), severity (error | warning | ignore: KiCad's severity for what the rule matches; a
