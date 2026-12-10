@@ -1,47 +1,50 @@
 # Firmware vs PCB: family-wide signal name table (agent nm, 2026-12-10)
 
 Scope: one row per signal FUNCTION across boards A, B, C, D and the five sensor boards (S206_full,
-S206_half, S304_full, S304_half, S304_full_27) and the firmware targets checked in
-`fw_pins_{A1,A2,B,C,D}.md`. For each function: one proposed shared name, the current PCB net name per
+S206_half, S304_full, S304_half, S304_full_27) and the eleven firmware targets checked in
+`fw_pins_{A1,A2,A3,B,C,D,1300}.md`. For each function: one proposed shared name, the current PCB net name per
 board, the firmware identifiers (file:line), what would change, notes. Misleading / wrong firmware names
-are listed separately. Rename nothing (this is a proposal only).
+are listed separately. **Rename nothing** (this is a proposal only). **U2 stays LPC4330** (the user, 2026-12-10;
+the 43S30 strings in some dumps are build-target names): nothing here raises it.
 
-Sources: `schematic/reviews/fw_pins/fw_pins_{A1,A2,B,C,D}.md`, `schematic/reviews/naming_nets.md`,
+Sources: `schematic/reviews/fw_pins/fw_pins_{A1,A2,A3,B,C,D,1300}.md`, `schematic/reviews/naming_nets.md`,
 `schematic/rename/*_nets.yaml`, `<board>/decisions/nets.yaml`, `SCHEMATIC.md`, firmware `s-f/targets/*`.
 
 ## Summary
 
-- **28 functions** (F1-F28). The PCB names already follow one family convention and the firmware confirms their
-  meaning everywhere (`SCT_NSS` is the SCT's input in the SSP-slave firmwares, `RW` is the bus direction, `MISO` /
-  `MOSI` fit both the die-as-master and the flash-as-slave use). Proposal: **keep the PCB names, rename the firmware**.
-  18 rows already agree (or the firmware has no name); in 10 the firmware's words differ.
+- **28 functions** (F1-F28), unchanged by A3 / 1300 (no new function, no new PCB name). The PCB names already
+  follow one family convention and the firmware confirms their meaning everywhere (`SCT_NSS` is the SCT's input in
+  the four SSP-slave firmwares, `RW` is the bus direction, `MISO` / `MOSI` fit both the die-as-master and the
+  flash-as-slave use). Proposal: **keep the PCB names, rename the firmware**. 18 rows already agree (or the firmware
+  has no name); in 10 the firmware's words differ. Per-target status of m3824, m31025, c1300: section 8a.
 - **PCB renames implied: 3 nets, one function**: the B10-H1 link (`Net-(U2G-P1_0)` on A, B, D) -> `SSP0_SSEL`
-  (or back to `P2_9_P1_0`); it is not a series stub, and in xr / m8 it carries the SCT-made SSP0 select. The other
-  KiCad automatic names (68 on six boards, 41 on firmware-driven lines; fwB's `Net-(U2F-P1_17)` / `Net-(U2F-P2_5)`
-  among them) come from the 13a sync, where the drafters left series stubs unlabelled; kept unless the user wants
-  them labelled (O2). Two PCB-only name splits with no firmware link: `USB_GND_CONN` (labelled on D only) and the die
-  test land (`U3_4` vs `Net-(TP*-Pad1)`) (O4).
-- **Firmware renames implied: 17 identifiers** (in up to 8 targets + the 2 pending), 6 comment / doc fix groups,
-  and 3 misnamed target folders (names only).
-- **Firmware names WRONG about the hardware** (section 8.1): `gpio_display_enable_set` / "display enable" = the
-  sensor reset `ARESET_N` (enable = 1 holds the sensor in reset); `sensor_reset_pulse` = the MFi chip's reset
-  `CP_RST`; `gpio_p1_10_set` drives P1_12 in xr and m8; the comments' "P1_2" / "P0_14" (= P1_9 / P2_10; P1_2 is
-  another real pin, BOOT1 / MOSI); "two coils of a two-phase actuator" (one coil, two parallel drive pairs);
-  `clk_setup_sgpio_48mhz` / "BASE_PERIPH ... for SGPIO" (it is the sensor MCLK on CLKOUT, 60 / 72 MHz on m8 / mff);
-  P2_9 called an "SCT capture input" (it is CTOUT_3, an output); `scu_config_pin_group` / `scu_pin_apply` /
-  `scu_pin_table` (CCU clocks, no pins); `FRAME_RATE.md`'s 12 MHz crystal (24 MHz); the target folders
-  `compact_8hz_3_8_1_24` / `compact_pro_3_10_1_25` (+ its bootloader folder), which are Mosaic firmwares for A;
-  m10109's "206x156" file name.
+  (or back to `P2_9_P1_0`); it is not a series stub, and in four firmwares (xr, m8, m3824, c1300) it carries the
+  SCT-made SSP0 select (in five others only a 603 board marker). The other KiCad automatic names (68 on six boards,
+  41 on firmware-driven lines; fwB's `Net-(U2F-P1_17)` / `Net-(U2F-P2_5)` among them) come from the 13a sync, where
+  the drafters left series stubs unlabelled; kept unless the user wants them labelled (O2). Two PCB-only name splits
+  with no firmware link: `USB_GND_CONN` (labelled on D only) and the die test land (`U3_4` vs `Net-(TP*-Pad1)`) (O4).
+- **Firmware renames implied: 20 identifiers** (each in up to 11 targets), 7 comment / doc fix groups, 1 code slip
+  noted (c1300's direction bits, W13), and 3 misnamed target folders (names only).
+- **Firmware names WRONG about the hardware** (section 8.1): `gpio_display_enable_set` / "display enable" and c1300's
+  `display_enable_set` / "P5_2 enable line" = the sensor reset `ARESET_N` (enable = 1 holds the sensor in reset);
+  `sensor_reset_pulse` = the MFi chip's reset `CP_RST` (P1_7, or P0_1 in c1300); `gpio_p1_10_set` drives P1_12 in
+  xr, m8, m3824 and c1300; the comments' "P1_2" / "P0_14" (= P1_9 / P2_10; P1_2 is another real pin, BOOT1 / MOSI);
+  "two coils of a two-phase actuator" (one coil, two parallel drive pairs); `clk_setup_sgpio_48mhz` / "BASE_PERIPH
+  ... for SGPIO" (the sensor MCLK on CLKOUT, 60 / 72 MHz in m8, m3824 / mff); P2_9 called an "SCT capture input"
+  (CTOUT_3, an output); `scu_config_pin_group` / `scu_pin_apply` / `scu_pin_table` (CCU clocks, no pins);
+  `cgu_base_enable` (powers the PLL down); `FRAME_RATE.md`'s 12 MHz crystal (24 MHz); the target folders
+  `compact_8hz_3_8_1_24` / `compact_pro_3_10_1_25` (+ its bootloader folder), which fwA3 confirms are Mosaic
+  (Starter-Kit) builds for A; m10109's "206x156" file name.
 - **Boards genuinely differ** (one name, different ball): sensor reset F5 on B / J5 elsewhere; `BUCK_MODE` K7 on B /
-  H6 elsewhere; `CP_RST` G1 on B / G4 on C; J4 is `CAM_SCT_NSS` on B but `FRAME` on A / C / D; no B10-H1 link on C.
+  H6 elsewhere; `CP_RST` G1 on B / G4 on C (the firmware family knows both: c1300 pulses G1, all later images G4);
+  J4 is `CAM_SCT_NSS` on B but `FRAME` on A / C / D; no B10-H1 link on C.
 - **Open choices** O1-O5 (section 9): keep `X` / `CAM_X` (recommended); label the auto-named stubs or not; the link's
-  name (`SSP0_SSEL` / `P2_9_P1_0` / auto); the two PCB-only splits; whether the firmware repo adopts the names.
-- **Pending:** `fw_pins_A3.md` (m3824, m31025 on A): their LIVE uses per row (section 10 has the pre-located lines;
-  lead: m3824's `gpio_p1_10_set` body writes P1_12, as xr / m8).
+  name (`SSP0_SSEL` recommended / `P2_9_P1_0` / auto); the two PCB-only splits; whether the firmware repo adopts the
+  names (c1300's `clkout_*` names are a ready model for F1).
 
 ## Progress
 
-- [x] 1. Inputs read (five pin reports, naming rules, SC0a answers); conventions of this table (section 1)
+- [x] 1. Inputs read (seven pin reports, naming rules, SC0a answers); conventions of this table (section 1)
 - [x] 2. Sensor interface (clock, reset, power enable, SPI, frame / line sync, data bus)
 - [x] 3. Shutter / flag drive
 - [x] 4. Power and buck control
@@ -50,12 +53,14 @@ Sources: `schematic/reviews/fw_pins/fw_pins_{A1,A2,B,C,D}.md`, `schematic/review
 - [x] 7. Auto names still in nets.yaml
 - [x] 8. Firmware names that are WRONG about the hardware (and the mere style differences)
 - [x] 9. Counts, open choices, Summary
-- [ ] 10. A3 targets (m3824, m31025): pre-located, waiting for `fw_pins_A3.md`
+- [x] 10. Addendum (section 8a): `fw_pins_A3.md` (m3824, m31025) and `fw_pins_1300.md` (c1300): per-row identifiers and status
+- [x] 11. Sections 1, 5, 6, 8, 9 and the Summary updated for the three targets; the user's LPC4330 decision noted
 
 ## 1. Inputs and conventions of this table
 
 **Inputs.** The five pin reports (`fw_pins_A1.md`: board A vs mff / m9 / m8 + bootloaders; `fw_pins_A2.md`: A vs
-m4218 / m10109; `fw_pins_B.md`; `fw_pins_C.md`; `fw_pins_D.md`), `schematic/reviews/naming_nets.md` (rules R1-R8 and
+m4218 / m10109; `fw_pins_B.md`; `fw_pins_C.md`; `fw_pins_D.md`; added in a second pass: `fw_pins_A3.md`: A vs
+m3824 / m31025, `fw_pins_1300.md`: B vs c1300), `schematic/reviews/naming_nets.md` (rules R1-R8 and
 the user's SC0a answers q1-q8, q13), `schematic/rename/<board>_nets.yaml` (the 106 renames, applied 2026-12-04) and
 `<board>_sync.yaml` (the 13a sync to KiCad's names), the nine `<board>/decisions/nets.yaml` as they are today
 (dump: `work/fw_pins/nm/nets_all.txt`, script `work/fw_pins/nm/dump_nets.py`), `SCHEMATIC.md` (SC0a, 13a, sync notes).
@@ -72,7 +77,9 @@ the C function heads; the reports' line numbers were checked against them).
 | m8 | `mosaic_8hz_8_108_1_19` (+ `mosaic_8hz_8_108_1_19_bootloader`) | A | SSP0 slave + SCT, 206 die; xflash |
 | m4218, m10109 | `mosaic_18hz_4_218_1_15`, `mosaic_18hz_10_109_1_15` (no bootloader target) | A | SGPIO, 304 die; m10109 xflash |
 | nano | `nano_300_27hz_44_27_3_10` (+ `nano_300_bootloader`) | D | SGPIO, 304 die |
-| m3824, m31025 | `compact_8hz_3_8_1_24`, `compact_pro_3_10_1_25` (+ `compact_pro_3_10_1_25_bootloader`): Mosaic firmwares 3.8.1.24 / 3.10.1.25 for A with S206_full / S304_full (the coordinator; the folder names say "compact": section 8.1) | A | **pending `fw_pins_A3.md`**: their cells are marked "A3: pending" below |
+| m3824 | `compact_8hz_3_8_1_24` (no bootloader target): **Mosaic** 3.8.1.24 (fwA3: Starter-Kit build; the folder name says "compact", W10) | A + S206_full | SSP0 slave + SCT, 206 die; = m8 without xflash |
+| m31025 | `compact_pro_3_10_1_25` (+ `compact_pro_3_10_1_25_bootloader`): **Mosaic** 3.10.1.25 (same, W10) | A + S304_full | SGPIO, 304 die; = m4218 |
+| c1300 | `compact_8hz_1_3_0_0` (+ `compact_8hz_1_3_0_0_bootloader`, layout only): Seek Compact 1.3.0.0, Oct 2014 (`fw_pins_1300.md`) | B only (hard-wired, no model straps) | SSP0 slave + SCT, 206 die |
 
 In the cells, `gpio.c` 235 cpff / 286 xr ... means `s-f/targets/<that target>/src/gpio.c:<line>`. m9 has the same
 lines as mff, m10109 the same as m4218 unless given.
@@ -97,9 +104,9 @@ schematic); firmware rename = a C identifier or comment in `s-f` (the owner's re
 ## 2. Sensor interface
 
 Marks in the firmware column: **[W]** = the name or comment is wrong about the hardware (section 8.1); **[M]** =
-misleading or only a style difference (section 8.2). Balls: U2 ball, port pin. **m3824 / m31025 (A3: pending)**:
-their identifiers are pre-located in section 10 (same function names); whether each use is LIVE on A and with which
-sensor board comes from `fw_pins_A3.md`.
+misleading or only a style difference (section 8.2). Balls: U2 ball, port pin. **m3824, m31025 and c1300** are not
+repeated in the cells of sections 2-6: their identifiers and status per row are in section 8a (same function names,
+except c1300's own `display_enable_set` / `clkout_*` / `i2c_dev_init`).
 
 | # | Function | Proposed name | PCB net now, per board | Firmware identifiers (file:line per target) | What would change | Note |
 |---|---|---|---|---|---|---|
@@ -130,7 +137,7 @@ P2_5 the other one, so both pairs drive the same coil the same way (all five rep
 
 | # | Function | Proposed name | PCB net now, per board | Firmware identifiers | What would change | Note |
 |---|---|---|---|---|---|---|
-| F14 | Buck converter U4 (TPS62590) MODE: 1 = forced PWM (full-speed power mode), 0 = power save; R1 pull-down holds it low until driven | `BUCK_MODE` | A: **H6 P1_10** `BUCK_MODE` (U4.2, R1 237k to GND). B: **K7 P1_12** `BUCK_MODE` (U4.2, R1 237k); H6 tied to GND. C: H6 `BUCK_MODE` (R1 100k per fwC). D: H6 `BUCK_MODE` (R1 237k) | `gpio_p1_10_set(int force_pwm)` `gpio.c` 197 cpff / 245 xr / 197 mff / 244 m8 / 209 m4218 / 197 nano; head comment "drive P1_10 / GPIO_PORT_B_35_ ... MODE pin for the TI TPS62590DRV" (one to six lines above). xr and m8 write **P1_12** (SFSP1_12, GPIO1[5]; the body comment in xr `gpio.c:251-255` says so) **[W]** for xr / m8 (name and head comment say P1_10); called from the power-mode code (`clocks.c` 1003-1063 cpff) | Firmware: rename to e.g. `buck_mode_set(int force_pwm)` (the pin moves with the board; the function stays). PCB: none | **Boards differ**: B has the MODE line on K7 (P1_12), A / C / D on H6 (P1_10); xr follows B. m8 drives K7 on A (fwA1 conflict 1). The name is the same on all four |
+| F14 | Buck converter U4 (TPS62590) MODE: 1 = forced PWM (full-speed power mode), 0 = power save; R1 pull-down holds it low until driven | `BUCK_MODE` | A: **H6 P1_10** `BUCK_MODE` (U4.2, R1 237k to GND). B: **K7 P1_12** `BUCK_MODE` (U4.2, R1 237k); H6 tied to GND. C: H6 `BUCK_MODE` (R1 100k per fwC). D: H6 `BUCK_MODE` (R1 237k) | `gpio_p1_10_set(int force_pwm)` `gpio.c` 197 cpff / 245 xr / 197 mff / 244 m8 / 209 m4218 / 197 nano; head comment "drive P1_10 / GPIO_PORT_B_35_ ... MODE pin for the TI TPS62590DRV" (one to six lines above). xr and m8 write **P1_12** (SFSP1_12, GPIO1[5]; the body comment in xr `gpio.c:251-255` says so) **[W]** for xr / m8 (name and head comment say P1_10); called from the power-mode code (`clocks.c` 1003-1063 cpff) | Firmware: rename to e.g. `buck_mode_set(int force_pwm)` (the pin moves with the board; the function stays). PCB: none | **Boards differ**: B has the MODE line on K7 (P1_12), A / C / D on H6 (P1_10); xr and c1300 follow B. m8 and m3824 drive K7 on A (fwA1 conflict 1, fwA3 conflict 1). The name is the same on all four |
 
 Supplies (`VIN`, `VIN_A`, `+2V8`, `+2V8_CAM`, `VDD`, `FLASH_VCC`): no firmware control (U1 EN is tied to its input on A-D;
 the sensor boards' LDO EN is F3). Nothing to name.
@@ -140,7 +147,7 @@ the sensor boards' LDO EN is F3). Nothing to name.
 | # | Function | Proposed name | PCB net now, per board | Firmware identifiers | What would change | Note |
 |---|---|---|---|---|---|---|
 | F15 | I2C0 to the MFi coprocessor U6 (dedicated open-drain pads D6 / E6, 400 kHz) | `I2C0_SCL` / `I2C0_SDA` | B, C: `I2C0_SCL` / `I2C0_SDA` to U6.6 / U6.2 (MFI337S3959), R11 / R10 2.2k to VDD. D: the same names to U6.A1 / U6.B1 (MFI343S00176), R6 / R7 2.2k to +2V8. A: D6 / E6 no net (no U6) | `i2c_init` `i2c.c` 255 cpff / 227 xr / 256 mff / 239 m8 / 256 m4218 / 303 nano (`SFSI2C0` = 0x808), `i2c_deinit` `i2c.c` 169 cpff / 102 xr / 170 mff / 110 m8 / 170 m4218 / 214 nano; address 7-bit 0x11 (cpff, xr, mosaic) / 0x10 (nano); comments name the part "Apple MFI APN337S3959" (`i2c.c:1-2` all) **[M]** | none (firmware comment may give the marking MFI337S3959; D's part is MFI343S00176, fwD Q1) | Names agree. A: the probe runs into open pads (CODE-ONLY) |
-| F16 | MFi coprocessor reset (U6 RST; its level at reset also selects the I2C address) | `CP_RST` | B: **G1 P0_1** `CP_RST` to U6.7, no resistor (no firmware drives G1; RST sits on P0_1's internal pull-up). C: **G4 P1_7** `CP_RST` to U6.7. A: G4 no net (no U6). D: G4 no net (MFI343 has no reset ball) | `sensor_reset_pulse(int deassert)` `i2c.c` 145 cpff / 78 xr / 146 mff / 86 m8 / 146 m4218 / 190 nano **[W]** (it resets the MFi chip, not the sensor); its body comment "GPIO_PORT_B_32_ is the reset pin for the Apple MFI APN337S3959" `i2c.c` 152 cpff / 85 xr / 153 mff / 93 m8 / 153 m4218 / 197 nano (right); every target pulses **P1_7** (G4) | Firmware: rename to e.g. `cp_reset_pulse`. PCB: none | **Boards differ**: B's U6 RST is on G1 (P0_1), C's on G4 (P1_7); the firmware family only knows G4, so on B the pulse goes to an open ball (fwB conflict 3). The name `CP_RST` fits both boards |
+| F16 | MFi coprocessor reset (U6 RST; its level at reset also selects the I2C address) | `CP_RST` | B: **G1 P0_1** `CP_RST` to U6.7, no resistor (no firmware drives G1; RST sits on P0_1's internal pull-up). C: **G4 P1_7** `CP_RST` to U6.7. A: G4 no net (no U6). D: G4 no net (MFI343 has no reset ball) | `sensor_reset_pulse(int deassert)` `i2c.c` 145 cpff / 78 xr / 146 mff / 86 m8 / 146 m4218 / 190 nano **[W]** (it resets the MFi chip, not the sensor); its body comment "GPIO_PORT_B_32_ is the reset pin for the Apple MFI APN337S3959" `i2c.c` 152 cpff / 85 xr / 153 mff / 93 m8 / 153 m4218 / 197 nano (right); every target pulses **P1_7** (G4) | Firmware: rename to e.g. `cp_reset_pulse`. PCB: none | **Boards differ**: B's U6 RST is on G1 (P0_1), C's on G4 (P1_7); every firmware from 1.3.0.8 on pulses G4, so under xr the pulse goes to an open ball on B (fwB conflict 3); B's first firmware c1300 pulses G1, as wired (`fw_pins_1300.md` 6). The name `CP_RST` fits both boards |
 
 ## 6. Flash, USB, straps, boot pins, crystal, debug, LEDs
 
@@ -153,7 +160,7 @@ the sensor boards' LDO EN is F3). Nothing to name.
 | F21 | USB0 ID | `USB0_ID` | A, B, C: F1 `USB0_ID` to the micro-USB ID pin. D: F1 open (USB-C) | never read (device only) | none | |
 | F22 | Board-model straps (read with the internal pull-up: open = 1) | no net name (ties); proposed schematic note "model strap" | P6_5 (F9) / P6_9 (F8): A open / `GND`; B open / open; C `GND` / open; D `GND` / `VDD` | `peripherals_init` `periph_init.c:45` (50 nano), variables `strap_hi` / `strap_lo` (`periph_init.c` 70-71; 75-76 nano) **[M]**; xr and m8 read only P6_9, inline in `app_init.c` 301 xr / 433 m8. Model codes: B 297, A 603, C 714, D 714 | none on the PCB; firmware optional (e.g. `model_strap_p6_5` / `model_strap_p6_9`, comments "297 = B (PN 297), 603 = A (silk PCB604), 714 = C (PN 714) and D") | A's silk says "PCB604" while the firmware calls A "603" (fwA1, fwA2 Q1): a numbering note, not a net name |
 | F23 | Board-revision straps | no net name (ties) | 603 / 714 set P6_4 (F6), P6_1 (G5), P6_11 (C9): A, C all `GND` (rev 0); D F6 `VDD`, G5 / C9 `GND` (rev 4). 297 set P1_7..P1_10 (G4, H5, J5, H6): B open, open, open, `GND` (rev 7) | `rev603_b2..b0`, `rev297_b3..b0` (`periph_init.c:50-51` cpff), xr `app_init.c:332-352`, m8 `app_init.c:464-484` | none | On A / C / D the 297 revision balls carry other nets (`CP_RST` on C, `ARESET_N`, `BUCK_MODE`): read only on a 297 board |
-| F24 | Link P2_9 (B10, BOOT3) - P1_0 (H1): the SCT-made SSP0 slave select in the 206 capture (CTOUT_3 -> SSP0_SSEL); also the 603 / 714 board marker of the 304 firmwares | **`SSP0_SSEL`** (alternative: keep R7's neutral `P2_9_P1_0`; open choice O3) | A, B, D: `Net-(U2G-P1_0)` (B10 + H1 only; `naming_nets.md` decided `P2_9_P1_0`). C: B10, H1 open (no link) | (a) select loop in xr / m8: P2_9 = `CTOUT_3` (`capture_engine_target.c` 965 xr / 795 m8, value 0x11), P1_0 = SSP0_SSEL (1151 xr / 986 m8); the file comment calls P2_9 an "SCT capture input" (`capture_engine_target.c` 14 and 932 xr, 14 and 762 m8) **[W]**. (b) marker: `peripherals_init` drives P1_0 and reads P2_9 when the model straps read code 2 (`periph_init.c:129-153` cpff / mff / m4218, 134-158 nano), LIVE on A only | PCB: rename on A, B, D (`Net-(U2G-P1_0)` -> `SSP0_SSEL`, or -> `P2_9_P1_0`) = 3 nets. Firmware: fix the comment | Not a series-part stub (both ends are U2 balls), so 13a's "stubs stay unnamed" does not cover it. **Boards differ**: C has no link, which is exactly what the 603 / 714 test looks for |
+| F24 | Link P2_9 (B10, BOOT3) - P1_0 (H1): the SCT-made SSP0 slave select in the 206 capture (CTOUT_3 -> SSP0_SSEL); also the 603 / 714 board marker of the 304 firmwares | **`SSP0_SSEL`** (alternative: keep R7's neutral `P2_9_P1_0`; open choice O3) | A, B, D: `Net-(U2G-P1_0)` (B10 + H1 only; `naming_nets.md` decided `P2_9_P1_0`). C: B10, H1 open (no link) | (a) select loop in xr / m8 (and m3824, c1300: section 8a): P2_9 = `CTOUT_3` (`capture_engine_target.c` 965 xr / 795 m8, value 0x11), P1_0 = SSP0_SSEL (1151 xr / 986 m8); the file comment calls P2_9 an "SCT capture input" (`capture_engine_target.c` 14 and 932 xr, 14 and 762 m8) **[W]**. (b) marker: `peripherals_init` drives P1_0 and reads P2_9 when the model straps read code 2 (`periph_init.c:129-153` cpff / mff / m4218, 134-158 nano), LIVE on A only | PCB: rename on A, B, D (`Net-(U2G-P1_0)` -> `SSP0_SSEL`, or -> `P2_9_P1_0`) = 3 nets. Firmware: fix the comment | Not a series-part stub (both ends are U2 balls), so 13a's "stubs stay unnamed" does not cover it. **Boards differ**: C has no link, which is exactly what the 603 / 714 test looks for |
 | F25 | Boot pins (datasheet Table 5) | none (ties) | P2_8 BOOT2 (C6) and P2_7 ISP (C10): `VDD` on A-D. P1_1 BOOT0 / P1_2 BOOT1 = F6 / F5; P2_9 BOOT3 = F24 | none (all bootloaders assume OTP BOOT_SRC = SPIFI) | none | |
 | F26 | Crystal (24 MHz on A-D) | `XTAL1` / `XTAL2` | A-D: B1 / C1 `Net-(U2B-XTAL1)` / `Net-(U2B-XTAL2)` (decided `XTAL1` / `XTAL2`) | `OscRateIn` = 24 MHz (`data_unattributed.c:79` cpff; `:81` mff, `:88` m9 per fwA1; m8 `app_init.c:355`) | none (auto names: section 7) | the repo's `s-f/docs/FRAME_RATE.md` 2.3 assumes a 12 MHz crystal **[W]** |
 | F27 | Debug and reset | `TCK_SWCLK`, `TMS_SWDIO`, `TDI`, `TDO_SWO`, `RESET_N`, `DBGEN` | A-D: H2, C4, G3, H3, B6, A6 under these names (sheet `/MCU/`) | none | none | |
@@ -192,17 +199,19 @@ S206_half 1, S304_half 1); 41 of them carry a signal the firmware drives or read
 
 | # | Name / comment | Where | What the hardware is |
 |---|---|---|---|
-| W1 | `gpio_display_enable_set(enable)`, "display enable (active-low)" | `gpio.c` 235 cpff / 286 xr / 235 mff / 285 m8 / 247 m4218 / 235 nano | the **sensor reset** `ARESET_N` (F2): `enable = 1` drives the pin low = reset asserted; there is no display |
-| W2 | `sensor_reset_pulse(deassert)` | `i2c.c` 145 cpff / 78 xr / 146 mff / 86 m8 / 146 m4218 / 190 nano | the **MFi coprocessor reset** `CP_RST` (F16), on P1_7; the sensor reset is W1 |
-| W3 | `gpio_p1_10_set`, head comment "drive P1_10 ... MODE pin" | xr `gpio.c:245` (comment 241), m8 `gpio.c:244` (comment 241) | in xr and m8 the body drives **P1_12** (K7): B's `BUCK_MODE` ball; on A, K7 is `FRAME` (F14). Right only in cpff, mff, m9, m4218, m10109, nano |
+| W1 | `gpio_display_enable_set(enable)`, "display enable (active-low)"; c1300's `display_enable_set(enable)`, "drive the P5_2 enable line" | `gpio.c` 235 cpff / 286 xr / 235 mff / 285 m8 / 247 m4218 / 235 nano / 286 m3824 / 249 m31025; c1300 `periph_init.c:521` (comment 511; "P5_2" = GPIO5[2] = P2_2) | the **sensor reset** `ARESET_N` (F2): `enable = 1` drives the pin low = reset asserted; there is no display |
+| W2 | `sensor_reset_pulse(deassert)` | `i2c.c` 145 cpff / 78 xr / 146 mff / 86 m8 / 146 m4218 / 190 nano / 91 m3824 / 146 m31025 / 181 c1300 (c1300 pulses P0_1 = B's G1) | the **MFi coprocessor reset** `CP_RST` (F16), on P1_7; the sensor reset is W1 |
+| W3 | `gpio_p1_10_set`, head comment "drive P1_10 ... MODE pin" | xr `gpio.c:245` (comment 241), m8 `gpio.c:244` (comment 241), m3824 `gpio.c:245`, c1300 `gpio.c:232` (comment 198; 202 says P1_12) | in xr and m8 the body drives **P1_12** (K7): B's `BUCK_MODE` ball; on A, K7 is `FRAME` (F14). Right only in cpff, mff, m9, m4218, m10109, m31025, nano. In m3824 it drives A's `FRAME` ball (fwA3 conflict 1) |
 | W4 | GPIO numbers written as port pins: "603/714 -> **P1_2**, 297 -> P5_2, 368 -> P4_15" and "603/714 -> **P0_14** ... 368 -> P3_15" | `gpio.c` 234 and 260 cpff / 285 and 315 xr / 234 and 260 mff / 284 and 314 m8 / 246 and 272 m4218 / 234 and 262 nano; repeated in `s-f/docs/MFI_I2C_BRINGUP.md:374-376` (which also lists "P1_9, P2_10" as a third, separate pin pair) | GPIO1[2] = **P1_9** (J5), GPIO5[2] = P2_2, GPIO4[15] = P9_3, GPIO0[14] = **P2_10** (E8), GPIO3[15] = P7_7. P1_2 and P0_14 are real, different pins (P1_2 = K1 = BOOT1 = `MOSI`) |
 | W5 | "two coils of a two-phase actuator under wave drive"; `SHUTTER_COAST` "both coils released" | `gpio.c` 323 cpff / 402 xr / 324 mff / 405 m8 / 329 m4218 / 382 nano; `include/sequencer.h:428`, `:449` (all six) | **one coil** (TH1 / TH2) on `FLAG+` / `FLAG-`, driven by a direct pair and a 100R pair in parallel (F12 / F13) |
-| W6 | `clk_setup_sgpio_48mhz`, comment "bring up BASE_PERIPH at 48 MHz for SGPIO" | `clocks.c` 755 cpff / 573 xr / 755 mff / 478 m8 / 760 m4218 / 765 nano; comment 754 cpff / 764 nano | it sets **BASE_OUT = CLKOUT = the sensor's MCLK** on CLK0 (F1), not BASE_PERIPH / SGPIO; the rate is the target's (m8's own rate word 60 MHz, mff 72 MHz) |
-| W7 | "P2_13, P1_6 and P2_9 are the SCT capture inputs" | xr `capture_engine_target.c` 14, 932, 962; m8 14, 762, 792 | P2_9 is set to 0x11 = **CTOUT_3, an output** (965 xr / 795 m8) that drives SSP0_SSEL through the B10-H1 link (F24); only P2_13 and P1_6 are inputs |
+| W6 | `clk_setup_sgpio_48mhz`, comment "bring up BASE_PERIPH at 48 MHz for SGPIO" | `clocks.c` 755 cpff / 573 xr / 755 mff / 478 m8 / 760 m4218 / 765 nano; comment 754 cpff / 764 nano | it sets **BASE_OUT = CLKOUT = the sensor's MCLK** on CLK0 (F1), not BASE_PERIPH / SGPIO; the rate is the target's (m8's and m3824's own rate word 60 MHz, mff 72 MHz; m3824 `clocks.c:573` has no SGPIO at all). c1300's `clkout_pll0audio_start` names the same job right |
+| W7 | "P2_13, P1_6 and P2_9 are the SCT capture inputs" | xr `capture_engine_target.c` 14, 932, 962; m8 14, 762, 792; m3824 14, 663, 693 | P2_9 is set to 0x11 = **CTOUT_3, an output** (965 xr / 795 m8) that drives SSP0_SSEL through the B10-H1 link (F24); only P2_13 and P1_6 are inputs |
 | W8 | `scu_config_pin_group`, `scu_pin_apply`, `scu_pin_table` | `clocks.c` 635 / 532 cpff, 436 / 333 xr, 635 / 532 mff, 341 m8, 640 / 537 m4218, 643 / 540 nano | a **CCU clock-branch** table: no SCU pin is touched (fwB, fwC, fwD) |
 | W9 | `s-f/docs/FRAME_RATE.md` 2.3: "Fin = crystal (12 MHz)" | `s-f/docs/FRAME_RATE.md:179` | every board has a **24 MHz** crystal (X1) and every target's `OscRateIn` is 24 MHz (F26); FRAME_RATE.md flags it as an assumption itself |
-| W10 | target folders `compact_8hz_3_8_1_24`, `compact_pro_3_10_1_25` (and `compact_pro_3_10_1_25_bootloader`, the same name) | `s-f/targets/` | **Mosaic** firmwares 3.8.1.24 / 3.10.1.25 for board A, run with S206_full / S304_full (the user, via the coordinator); details in `fw_pins_A3.md` (pending). Names only, rename nothing |
+| W10 | target folders `compact_8hz_3_8_1_24`, `compact_pro_3_10_1_25` (and `compact_pro_3_10_1_25_bootloader`, the same name) | `s-f/targets/` | **Mosaic** firmwares 3.8.1.24 / 3.10.1.25 for board A, run with S206_full / S304_full (the user). Confirmed by fwA3 0.3: Starter-Kit build targets `32K_43S30_STARTER_KIT-8HZ` / `K_43S30_STARTER_KIT-CM-ALT-MIXED` (Compacts say `..._COMPACT-...`), platform string "32k Starter Kit", pin code = m8 without xflash / = m4218, both read A as model 603. Names in the Mosaic style would be `mosaic_8hz_3_8_1_24`, `mosaic_9hz_3_10_1_25` (+ `_bootloader`) (fwA3 10.2). Names only, rename nothing. (c1300's `compact_8hz_1_3_0_0` is right.) |
 | W11 | m10109's file name "Mosaic 206x156 Flex Cable" | `fw_pins_A2.md` Q3 | its pins can only drive the 320 x 240 (304) die over SGPIO; it has no SSP-slave capture for a 206 die (the owner's "320x240" agrees). The user's call (fwA2 Q3) |
+| W12 | `cgu_base_enable(n)` | `clock_18xx_43xx.c:213` xr / m8 / m3824; `clocks.c:224` cpff / mff / m4218 / m31025 / nano (fwA3 10.2) | it SETS bit 0 of PLL0USB_CTRL / PLL0AUDIO_CTRL, the power-down bit: it powers the PLL down (`cgu_base_clock_enable2` clears it). A clock name, not a pin, listed because it governs MCLK's PLL (F1) |
+| W13 | c1300's capture-pin release: GPIO direction bits indexed by the SCU port / pin number ("P1_5" -> DIR1 bit 5) | `sct_capture_pins_release` `periph_init.c:332`, `capture_pins_release_all` 404, `capture_link_start` 1037, `capture_link_stop` 482 (fw13 3.3) | a code slip, not an identifier: DIR1 bit 5 is GPIO1[5] = **P1_12 = B's `BUCK_MODE`** (K7), so every capture stop releases the MODE output to R1's pull-down; the camera pins themselves are unaffected |
 
 ### 8.2 Misleading or only style (the hardware reading is right, the word is not)
 
@@ -218,6 +227,61 @@ S206_half 1, S304_half 1); 41 of them carry a signal the firmware drives or read
 | M8 | `device_set_streaming_off` (it STARTS the stream: SGPIO pins on, MCLK on, reset released) | `device.c` 114 cpff / 126 xr / 115 mff / 126 m8 / 126 m4218 / 124 nano | `cam_stream_start` (fwA2, fwD) |
 | M9 | "Apple MFI APN337S3959" | `i2c.c:1-2` and comments, all targets | the marking is MFI337S3959 (B, C); D carries MFI343S00176 at 0x10 (fwD Q1) |
 | M10 | IDA aliases `gpio_1000569C`, `gpio_100056F8`, `scu_1000574C` in the targets' name maps | m4218 / m10109 / xr (fwA2, fwB) | any rename of W1 / M1 / M4 must update these maps too |
+| M11 | c1300's `clkout_enable` (it turns CLKOUT / MCLK off: BASE_OUT back to the IRC, PLL0AUDIO off) | `compact_8hz_1_3_0_0/src/periph_init.c:128` | `clkout_stop` (its siblings `clkout_pin_enable` / `clkout_pll0audio_start` are right) |
+| M12 | c1300's `sensor_gpio_control(unsigned result)` and "two coils" | `gpio.c:360`, `include/sequencer.h:436` | as M5 / W5 |
+
+## 8a. Addendum: m3824, m31025 (`fw_pins_A3.md`) and c1300 (`fw_pins_1300.md`)
+
+Added 2026-12-10 after both reports. m3824 = `compact_8hz_3_8_1_24` (Mosaic 3.8.1.24, A + S206_full, SSP0 slave + SCT;
+fwA3: pin for pin = m8 without its sensor-flash driver; no bootloader target); m31025 = `compact_pro_3_10_1_25`
+(+ `_bootloader`; Mosaic 3.10.1.25, A + S304_full, SGPIO; fwA3: pin for pin = m4218); c1300 = `compact_8hz_1_3_0_0`
+(+ `_bootloader`, layout only; Seek Compact 1.3.0.0, Oct 2014; fw13: **B only**, hard-wired, no model straps). Status
+LIVE unless stated; "-" = not used by that image. Paths `s-f/targets/<t>/src/`.
+
+| Row | m3824 on A + S206_full | m31025 on A + S304_full | c1300 on B |
+|---|---|---|---|
+| F1 MCLK | SFSCLK_0 = 0xF1 inline in `app_init` (`fsm.c:1179`); `clk_setup_sgpio_48mhz` `clocks.c:573` = **60 MHz**, no SGPIO in the image **[W]** | `sgpio_clock_enable` `gpio.c:225`, `sgpio_clock_reenable` `gpio.c:297`, `clk_setup_sgpio_48mhz` `clocks.c:760` (48 MHz) | `clkout_pin_enable` `periph_init.c:120`, `clkout_pll0audio_start` `periph_init.c:278` (60 MHz): **right names**; `clkout_enable` `periph_init.c:128` turns MCLK OFF **[M]** |
+| F2 ARESET_N | `gpio_display_enable_set` `gpio.c:286` (P1_9 on 603) **[W]**; P1_9 made an output inline in `app_init`; K4 = CTIN_5 (`capture_engine_start` `capture_engine_target.c:683`) | `gpio_display_enable_set` `gpio.c:249` **[W]**, `scu_display_pins_init` `gpio.c:404` **[M]**; K4 untouched | `display_enable_set(enable)` `periph_init.c:521`, comment "drive the P5_2 enable line" `periph_init.c:511` **[W]** (= GPIO5[2] = P2_2, the sensor reset; hard-wired, no model test); K4 = CTIN_5 (`sct_capture_pins_init` `periph_init.c:151`) |
+| F3 FPA_EN | P2_10 driven high inline in `app_init` (603) | `gpio_power_reset_set` `gpio.c:276` **[M]** | - (B has none) |
+| F4 SCT_NSS | CTIN_4 (`capture_engine_start`); never an output; no xflash | - | CTIN_4 (`sct_capture_pins_init`); never an output; the bootloader does not touch it |
+| F5-F7 MOSI / MISO / SCLK | SSP0 slave (`capture_engine_start` 683; idle `capture_ssp_pins_idle` 259) | - (no SSP code: S304_full's grounded P3.4 / 6 / 10 / 14 meet only pull-ups) | SSP0 slave (`capture_link_start` `periph_init.c:1037`; release `capture_pins_release_all` 404, `capture_link_stop` 482) |
+| F8-F11 parallel bus | - (no SGPIO, no PIN_INT) | `sgpio_pin_setup` `gpio.c:601`, `sgpio_pin_config` 448, `sgpio_display_init` 499 **[M]**; `PIN_INT0..3_IRQHandler` `isr.c` 258 / 165 / 307 / 359 | - (B has no bus) |
+| F12, F13 shutter | `sensor_gpio_control` `gpio.c:417` **[M]** | `gpio.c:343` **[M]** | `sensor_gpio_control(unsigned result)` `gpio.c:360` **[M]**; "two coils" `include/sequencer.h:436` **[W]** |
+| F14 BUCK_MODE | `gpio_p1_10_set` `gpio.c:245` drives **P1_12** = A's `FRAME` (fwA3 conflict 1) **[W]** | `gpio_p1_10_set` `gpio.c:209` drives P1_10 = A's `BUCK_MODE` (right ball) **[M]** | `gpio_p1_10_set` `gpio.c:232` drives P1_12 = B's `BUCK_MODE` (right ball, name says P1_10; comment `gpio.c:202` says so) **[W]**; the capture release clears its DIR bit (see W13) |
+| F15 I2C0 | `i2c_init` `i2c.c:240`, `i2c_deinit` 115 (A: open pads) | `i2c_init` `i2c.c:256`, `i2c_deinit` 170 (A: open pads) | `i2c_dev_init` `hand_i2c.c:28`, `i2c_shutdown` `i2c.c:447`; only when an iOS host talks iAP or on GetFirmwareInfo |
+| F16 CP_RST | `sensor_reset_pulse` `i2c.c:91` (inlined), P1_7 (A: open) **[W]** | `sensor_reset_pulse` `i2c.c:146`, P1_7 (A: open) **[W]** | `sensor_reset_pulse` `i2c.c:181` pulses **P0_1 = G1 = B's `CP_RST`** (its comment names the MFi reset) **[W]** for the function name only: fwB's conflict 3 does not exist under c1300 |
+| F17 SPIFI | no bootloader target | bootloader `compact_pro_3_10_1_25_bootloader/src/boot_main.c:54-59` | application `spifi_bringup` `hand_spifi.c:79` + bootloader (P3_4-P3_8) |
+| F18 sensor-board flash | - | - | - |
+| F19-F21 USB0 | ROM stack | ROM stack | own stack; `app_init` switches the USB0_ID pull-up off (OTGSC IDPU), ID never read |
+| F22 model straps | P6_9 only, inline in `app_init` -> 603 | `peripherals_init` `periph_init.c:47` (`strap_hi` / `strap_lo`) **[M]** -> 603 | **none** (no P6_x read; the model codes in `app_init.c:145-147` belong to sibling revisions) |
+| F23 revision straps | P6_11, P6_1 inline -> 0 | P6_4, P6_1, P6_11 -> 0 | P1_7..P1_10, only in GetFirmwareInfo case 16 (`rpc_cmds.c:2301-2483`) -> 7 |
+| F24 B10-H1 link | **SCT CTOUT_3 -> SSP0_SSEL** (`capture_engine_start`) | 603 marker (`peripherals_init`) | **SCT CTOUT_3 -> SSP0_SSEL** (`sct_capture_pins_init` 151, `capture_link_start` 1037) |
+| F25 boot pins | - | - (SPIFI boot assumed) | - |
+| F26 crystal | 24 MHz | 24 MHz | `OscRateIn` 24 MHz |
+| F27 debug | - | - | - |
+| F28 LEDs / buttons | - | - | - |
+| (K6 CLK2, not a row) | SFSCLK_2 = CLKOUT into A's GND tie (fwA3 conflict 2) | never written | SFSCLK_2 = CLKOUT into B's GND tie (fw13 conflict 1) |
+
+What the three add to the table:
+
+- **No new function and no new PCB name.** Every PCB name is confirmed again (fwA3 10.1 and fw13 12 propose the same
+  shared names); `CAM_SCT_NSS` / `SCT_NSS` is the SCT's CTIN_4 in m3824 and c1300 as in xr / m8.
+- **F24 (the B10-H1 link)**: now four of the ten firmwares that run on A / B use it as the SCT-made SSP0 select (xr,
+  m8, m3824 on A and B; c1300 on B), five as the 603 marker (mff, m9, m4218, m10109, m31025 on A). This strengthens
+  O3's `SSP0_SSEL` (fw13 proposes it too; fwA3 repeats fwA1's `SCT_SSEL`).
+- **F16 (`CP_RST`)**: the firmware family itself knows both balls: c1300 pulses B's G1, every later image C's G4. The
+  shared name `CP_RST` holds on both; the ball genuinely differs between B and C.
+- **F1**: c1300's `clkout_pin_enable` / `clkout_pll0audio_start` already name the hardware right (CLKOUT): a ready
+  model for the rename of `sgpio_clock_enable` / `clk_setup_sgpio_48mhz` in the later images.
+- **New misleading / wrong names** (section 8): c1300 `display_enable_set` + "P5_2" (W1), c1300's
+  `sensor_reset_pulse` on P0_1 (W2), m3824 and c1300 `gpio_p1_10_set` on P1_12 (W3), m3824's
+  `clk_setup_sgpio_48mhz` at 60 MHz without SGPIO (W6), `cgu_base_enable` powers a PLL down (W12, fwA3), c1300's
+  direction bits indexed by port pin (W13, a code slip), c1300 `clkout_enable` turns CLKOUT off (M11).
+- **Target folder names**: fwA3 confirms m3824 / m31025 are Mosaic (Starter-Kit) builds (W10). c1300's folder name
+  `compact_8hz_1_3_0_0` is right (a Seek Compact image for B).
+
+**Noted for the whole table:** the user decided U2 stays **LPC4330** (fwA3's Q2 on the LPC43S30 dump strings,
+answered 2026-12-10: "keep lpc4330"); nothing here raises 43S30. Rename nothing (this table is a proposal only).
 
 ## 9. Counts and open choices
 
@@ -228,7 +292,7 @@ F8, F12-F14, F16, F22 optional, F24).
 
 **Boards genuinely differ** (one name kept, the ball changes; no forced rename): the sensor reset is F5 P2_2 on B,
 J5 P1_9 on A / C / D (F2); `BUCK_MODE` is K7 P1_12 on B, H6 P1_10 on A / C / D (F14); `CP_RST` is G1 P0_1 on B, G4
-P1_7 on C, absent on A / D (F16); J4 P1_5 is `CAM_SCT_NSS` on B but `FRAME` on A / C / D (F4, F10); B has no FRAME /
+P1_7 on C, absent on A / D (F16; c1300 pulses G1, every later image G4); J4 P1_5 is `CAM_SCT_NSS` on B but `FRAME` on A / C / D (F4, F10); B has no FRAME /
 RW / PCLK / DATA bus, C no SPI lines; C has no B10-H1 link (F24); `FPA_EN` only reaches a sensor LDO on A (F3).
 
 **What the table implies:**
@@ -238,9 +302,10 @@ RW / PCLK / DATA bus, C no SPI lines; C has no B10-H1 link (F24); `FPA_EN` only 
 | PCB net renames (recommended) | **3** nets, one function | F24: `Net-(U2G-P1_0)` -> `SSP0_SSEL` on A, B, D (or -> `P2_9_P1_0`, O3) |
 | PCB, optional | up to 41 + 8 | O2: label the firmware-touched series stubs (`P1_17`, `P2_5`, `CLK0`, the eight data-bus ports, `P1_14`, `P1_1`) and `XTAL1` / `XTAL2` |
 | PCB-only inconsistencies (no firmware link) | 3 + 4 | O4: `USB_GND_CONN` (A, B, C auto vs D labelled); die test land (`U3_4` labelled on two full boards, `Net-(TP*-Pad1)` on B, C, the half boards) |
-| Firmware identifier renames | **17** identifiers (each in up to 8 targets + the 2 pending) | `gpio_display_enable_set`, `sensor_reset_pulse`, `gpio_p1_10_set`, `clk_setup_sgpio_48mhz`, `scu_config_pin_group`, `scu_pin_apply`, `scu_pin_table` (the 7 wrong ones, W1-W3, W6, W8); `scu_display_pins_init`, `sgpio_display_init`, `sgpio_clock_enable`, `sgpio_clock_reenable`, `gpio_power_reset_set`, `sensor_gpio_control`, `fsm_sensor_clamp_t.low` / `.high`, `fsm_sensor_config_t.mode_a`, `device_set_streaming_off` (the 10 misleading ones, M1-M5, M8) |
-| Firmware comment / doc fixes | 6 groups | W4 (port-pin names), W5 (two coils), W6 (BASE_PERIPH), W7 (P2_9 an "input"), W9 (`FRAME_RATE.md` 12 MHz), M9 (part marking) |
-| Firmware folder names (names only) | 3 folders | W10 |
+| Firmware identifier renames | **20** identifiers (each in up to 11 targets) | `gpio_display_enable_set` and c1300's `display_enable_set`, `sensor_reset_pulse`, `gpio_p1_10_set`, `clk_setup_sgpio_48mhz`, `scu_config_pin_group`, `scu_pin_apply`, `scu_pin_table`, `cgu_base_enable` (the 9 wrong ones, W1-W3, W6, W8, W12); `scu_display_pins_init`, `sgpio_display_init`, `sgpio_clock_enable`, `sgpio_clock_reenable`, c1300's `clkout_enable`, `gpio_power_reset_set`, `sensor_gpio_control`, `fsm_sensor_clamp_t.low` / `.high`, `fsm_sensor_config_t.mode_a`, `device_set_streaming_off` (the 11 misleading ones, M1-M5, M8, M11) |
+| Firmware comment / doc fixes | 7 groups | W4 (port-pin names; c1300's "P5_2"), W5 (two coils), W6 (BASE_PERIPH), W7 (P2_9 an "input"), W9 (`FRAME_RATE.md` 12 MHz), M9 (part marking), W3's head comments ("drive P1_10") |
+| Firmware folder names (names only) | 3 folders | W10 (confirmed by fwA3) |
+| Firmware code slip (not a name) | 1 | W13: c1300 releases B's `BUCK_MODE` output at every capture stop |
 
 **Open choices for the user:**
 
@@ -249,36 +314,17 @@ RW / PCLK / DATA bus, C no SPI lines; C has no B10-H1 link (F24); `FPA_EN` only 
   spellings name different copper).
 - **O2** The KiCad automatic names on the MCU-side series stubs (13a as applied, recommended to keep) or labels with
   the R4 port names, so every ball the firmware drives has a readable name.
-- **O3** The B10-H1 link: `SSP0_SSEL` (recommended: in xr / m8 it carries the SCT-made SSP0 slave select; family style
+- **O3** The B10-H1 link: `SSP0_SSEL` (recommended: in xr, m8, m3824 and c1300 it carries the SCT-made SSP0 slave select; fwB and fw13 propose it, fwA1 / fwA3 `SCT_SSEL`; family style
   uses the LPC function name, as `SPIFI_CS`, `I2C0_SCL`, `USB0_ID`), `P2_9_P1_0` (R7, neutral), or keep the auto name.
 - **O4** The two PCB-only name splits (USB cable ground, die test land): unify or leave.
 - **O5** Whether the firmware repo adopts the section 8 names (its owner's tooling: `functions.csv`, `target.json`,
   the IDA name maps).
 
-## 10. Room for `fw_pins_A3.md` (m3824, m31025: pending)
+## 10. A3 pre-location (superseded)
 
-To fill when the report arrives: for each row F1-F28 the LIVE status and pin of m3824 / m31025 on A with S206_full /
-S304_full, any new identifier, and their conflicts' effect on names. Pre-located definition lines (grep only, not yet
-checked against the images; `work/fw_pins/nm/a3_prelocate.txt`):
-
-| Identifier (row) | m3824 `compact_8hz_3_8_1_24/src/` | m31025 `compact_pro_3_10_1_25/src/` |
-|---|---|---|
-| `sgpio_clock_enable` / `sgpio_clock_reenable` / `clk_setup_sgpio_48mhz` (F1) | `gpio.c:264` / `gpio.c:338` / `clocks.c:573` | `gpio.c:225` / `gpio.c:297` / `clocks.c:760` |
-| `gpio_display_enable_set` / `scu_display_pins_init` (F2) | `gpio.c:286` / `gpio.c:484` | `gpio.c:249` / `gpio.c:404` |
-| `gpio_power_reset_set` (F3) | `gpio.c:317` | `gpio.c:276` |
-| SSP / SCT capture (F4-F7, F24) | `capture_engine_target.c` 259 / 276 / 683 (`capture_ssp_pins_idle` / `capture_sct_pins_idle` / `capture_engine_start`) | none found |
-| `sgpio_pin_config` / `sgpio_display_init` / `sgpio_pin_setup` (F8-F11) | `gpio.c` 528 / 579 / 681 | `gpio.c` 448 / 499 / 601 |
-| `PIN_INT0..3_IRQHandler` (F10, F11) | `isr.c` 322 / 224 / 371 / 423 | `isr.c` 258 / 165 / 307 / 359 |
-| `sensor_gpio_control` (F12, F13) | `gpio.c:417` | `gpio.c:343` |
-| `gpio_p1_10_set` (F14) | `gpio.c:245`; its C body writes **P1_12** as xr / m8 do (lead: if LIVE, the same buck-MODE-on-FRAME issue as m8 on A, fwA1 conflict 1) | `gpio.c:209` |
-| `i2c_init` / `sensor_reset_pulse` (F15, F16) | `i2c.c:240` / `i2c.c:91` | `i2c.c:256` / `i2c.c:146` |
-| `peripherals_init` (F22-F24) | `periph_init.c:45` | `periph_init.c:47` |
-| `device_set_streaming_off` (M8) | `device.c:126` | `device.c:128` |
+The grep-only pre-location of m3824 / m31025 written before `fw_pins_A3.md` arrived is replaced by section 8a, which takes the lines and the LIVE status from that report (the lines agreed, except that m3824 reads its straps
+inline in `app_init`, `fsm.c:1179`, not in `peripherals_init`). Scratch: `work/fw_pins/nm/a3_prelocate.txt`.
 
 ## Where I am
 
-2026-12-10: sections 1-9 and the Summary done. Open: section 10, the two A3 targets (m3824, m31025). When
-`fw_pins_A3.md` arrives: add their file:line and LIVE status to F1-F28's firmware cells (or a column note per row),
-check whether m3824's `gpio_p1_10_set` (P1_12) is LIVE on A (would extend W3), whether either uses the xflash /
-SSP lines with S206_full / S304_full (F4-F7), and re-count section 9. Scratch: `work/fw_pins/nm/` (`dump_nets.py`,
-`nets_all.txt`, `a3_prelocate.txt`).
+2026-12-10, second pass done: m3824, m31025 (`fw_pins_A3.md`) and c1300 (`fw_pins_1300.md`) added (section 8a per row; sections 1, 5, 6, 8, 9 and the Summary updated; W12 / W13 / M11 / M12 new; the user's LPC4330 decision noted at the top). Nothing open. If another report arrives: add a column to section 8a, extend the W / M rows' target lists, re-count section 9. Scratch: `work/fw_pins/nm/` (`dump_nets.py`, `nets_all.txt`, `a3_prelocate.txt`).
