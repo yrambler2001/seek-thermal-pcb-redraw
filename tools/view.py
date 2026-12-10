@@ -1,6 +1,6 @@
 """view.py -- a photo crop with a coordinate grid and the current drawing over it (for deciding and checking).
 
-  view.py A LAYER X Y W [H]   crop centred on X,Y (board units, see decisions/frame.yaml), W x H units
+  view.py <B> LAYER X Y W [H] crop centred on X,Y (board units, see decisions/frame.yaml), W x H units
       --px            X Y W H in photo pixels (no frame needed; the grid is then in px)
       --zoom Z        output pixels per board unit (default: about 1400 px wide)
       --grid G        grid step in board units (default: chosen from the crop size); every 5th line labelled

@@ -114,5 +114,5 @@ power:
   - {net: GND, at: [500, 600], dir: down}
   - {net: GND, at: [50, 1000], dir: down}
 texts:
-  - {at: [-1300, 1600], text: "Mates with A's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n", id: note_mate}
+  - {at: [-1300, 1600], text: "Mates with Mosaic's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n", id: note_mate}
   - {at: [3200, -400], text: "Off board: shutter coil between TH1 and TH2, driven by the main board", id: note_coil}

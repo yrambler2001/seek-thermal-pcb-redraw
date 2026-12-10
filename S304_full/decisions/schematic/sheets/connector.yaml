@@ -79,5 +79,5 @@ power:
   - {net: VIN_A, at: [7700, 3000], dir: up}
   - {net: GND, at: [7700, 4200], dir: down}
 texts:
-  - {at: [1000, 3800], text: "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on A's J3) tied to GND"}
+  - {at: [1000, 3800], text: "As built: P3.4 / 6 / 10 / 14 (MOSI, SCLK, SCT_NSS, MISO on Mosaic's J3) tied to GND"}
   - {at: [5500, 5300], text: "As built: TP18 is a round opening in the GND pour"}

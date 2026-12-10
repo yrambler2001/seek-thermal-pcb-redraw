@@ -1,6 +1,6 @@
 """review_html.py -- a local HTML review page of one board's drawing, every layer, with comments (report-only).
 
-  review_html.py C [--work NAME | --variant NAME] [--out DIR] [--res 5] [--page-only]
+  review_html.py <B> [--work NAME | --variant NAME] [--out DIR] [--res 5] [--page-only]
 
 Reads the build's readback (work/<B>/readback.json, or the private build of draw.py --work NAME) and the board's
 photos, and renders every layer into the board frame (mil, the outline box + 15 mil, `--res` px per mil):

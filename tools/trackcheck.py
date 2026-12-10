@@ -1,12 +1,12 @@
 """trackcheck.py -- what the DRAWN copper of one layer joins, compared with a netlist reading (report-only).
 
-  trackcheck.py A LAYER [--work NAME] [--reading DIR] [--box X0 Y0 X1 Y1] [--groups G1,G2,...]
+  trackcheck.py <B> LAYER [--work NAME] [--reading DIR] [--box X0 Y0 X1 Y1] [--groups G1,G2,...]
 
 The drawn copper is taken from the KiCad board as read back (work/<B>/readback.json, or the private build of
 draw.py --work NAME): pads with copper on LAYER, vias, track segments and filled zones on LAYER. Two pieces are
 joined when their copper shapes touch or overlap. The result is compared with the reading of the same layer
-(default A/netlist/agreed/<LAYER>.yaml where that folder exists (board C: team 1 with the third readers'
-settlements), else A/netlist/team1/<LAYER>.yaml, the agreed netlist reading):
+(default <B>/netlist/agreed/<LAYER>.yaml where that folder exists (board C: team 1 with the third readers'
+settlements), else <B>/netlist/team1/<LAYER>.yaml, the agreed netlist reading):
 
   joined       every member of the reading's group is in one piece of drawn copper
   open         the group's members are in more than one drawn piece (lists the pieces; a member touched by

@@ -5,25 +5,25 @@ in which case they are photo pixels. Every answer is printed in board units, mm 
 Edges are taken where the brightness crosses a threshold: by default Otsu's threshold of the pixels around
 the measured spot (printed, with the two brightness levels, so the result can be judged); --thr fixes it.
 
-  measure.py A width   LAYER X Y [--angle DEG]    copper (or gap, --dark) width across a line through X,Y;
+  measure.py <B> width   LAYER X Y [--angle DEG]  copper (or gap, --dark) width across a line through X,Y;
                                                    without --angle the direction of the narrowest cut is used
-  measure.py A cut     LAYER X Y --angle DEG      one profile through X,Y in direction DEG (+-len, default 20 mil):
+  measure.py <B> cut     LAYER X Y --angle DEG    one profile through X,Y in direction DEG (+-len, default 20 mil):
                                                    every copper plateau crossed (gap with --dark): centre, width,
                                                    x+y and x-y of the centre (for diagonal runs)
-  measure.py A circle  LAYER X Y [--rmax R]       circles fitted to the 1st, 2nd, ... edge met along rays
+  measure.py <B> circle  LAYER X Y [--rmax R]     circles fitted to the 1st, 2nd, ... edge met along rays
                                                    from X,Y (drill, ring, clearance ...): centre + radius
-  measure.py A rect    LAYER X Y [--hint W,H]     pad/blob at X,Y: 4 sides, centre, size, corner radius;
+  measure.py <B> rect    LAYER X Y [--hint W,H]   pad/blob at X,Y: 4 sides, centre, size, corner radius;
                                                    with --hint: median of 9 profiles per side (robust to traces)
-  measure.py A edges   LAYER X1 Y1 X2 Y2          every edge crossing along a segment
-  measure.py A edgeline LAYER X1 Y1 X2 Y2 --angle DEG   edge points sampled along a segment (profiles in
+  measure.py <B> edges   LAYER X1 Y1 X2 Y2        every edge crossing along a segment
+  measure.py <B> edgeline LAYER X1 Y1 X2 Y2 --angle DEG edge points sampled along a segment (profiles in
                                                    direction DEG, +-len), with a straight-line fit
                                                    (--step, --pick near|first|last, --rising up|down)
-  measure.py A holes   LAYER X1 Y1 X2 Y2          dark round blobs (drill holes) in a box: centre, diameter
+  measure.py <B> holes   LAYER X1 Y1 X2 Y2        dark round blobs (drill holes) in a box: centre, diameter
                                                    (--dmin, --dmax)
-  measure.py A pads    LAYER X1 Y1 X2 Y2          lands in a box after removing traces by an opening of
+  measure.py <B> pads    LAYER X1 Y1 X2 Y2        lands in a box after removing traces by an opening of
                                                    radius --open: centre, size, fill, corner radius
-  measure.py A level   LAYER X Y [--r R]          brightness statistics in a disc
-  measure.py A fit     POINTS.yaml                fit px -> nominal transform (similarity + affine) and residuals
+  measure.py <B> level   LAYER X Y [--r R]        brightness statistics in a disc
+  measure.py <B> fit     POINTS.yaml              fit px -> nominal transform (similarity + affine) and residuals
 Batch: several --at X,Y options instead of X Y run the same measurement at each point.
 """
 from __future__ import annotations

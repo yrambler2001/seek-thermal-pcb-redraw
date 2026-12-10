@@ -5,7 +5,7 @@
                                            out/<B>, or --pcb-dir: a private PCB build, work/<B>/drafts/<NAME>)
     sch.py <B> --pins REF[,REF] [--work]   print the placed pins of REF (sheet, unit, pin, x / y in mil, direction, net)
     sch.py --names <B> [--work NAME]       KiCad's net names of the drawn schematic vs nets.yaml -> rename map
-    sch.py --pair S304_half+A [--work NAME] a combined pair project in work/pairs/S304_half_A/ (--work: work/pairs/NAME/;
+    sch.py --pair <S>+<M> [--work NAME] a combined pair project in work/pairs/<S>_<M>/ (--work: work/pairs/NAME/;
                                            both boards as sub-sheets under an A3 overview; schematic_common/pairs/)
     sch.py --lib [--out DIR] [--gallery]   only build + check the family symbol library (schematic_common/symbols);
                                            --gallery: all units on one sheet + PDF, for symbol reviews
@@ -2544,8 +2544,8 @@ def cmd_names(a):
 
 
 def pair_folder(pair, work=None, publish=False):
-    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_half+A -> S304_half_A:
-    S304_half_A.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
+    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_half+Mosaic -> S304_half_Mosaic:
+    S304_half_Mosaic.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
     out/pairs/<stem>/). tools/schcheck.py --pair finds the project by the same rule (agent tq, phase 3)."""
     stem = pair.replace("+", "_")
     if publish:
@@ -2657,7 +2657,7 @@ def cmd_pair(a):
     pair, as the copper does, or listed as open), the overview's notes and the known differences it lists."""
     boards = a.pair.split("+")
     if len(boards) != 2:
-        sys.exit("--pair SENSOR+MAIN, e.g. S304_half+A")
+        sys.exit("--pair SENSOR+MAIN, e.g. S304_half+Mosaic")
     P = Problems()
     lib = Library(P, a.symbol_dir or ())
     dirs = dict(x.split("=", 1) for x in (a.sch_dirs or []))

@@ -38,7 +38,7 @@ nc: [U2.B10, U2.H1, U2.H7, U2.F8]
 
 texts:
   # port 6 note: an inferred board-version strap (phase 2 review rv6-6, the orchestrator's decision; xm)
-  - {at: [900, 7200], text: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs on A-D)"}
+  - {at: [900, 7200], text: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs per main board)"}
   - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
   - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}
   # J1's pad map caption (template local [11000, 2600] / [11000, 2800]): where J1 sits on C, its lands (footprint

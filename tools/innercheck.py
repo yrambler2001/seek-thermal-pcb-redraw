@@ -1,9 +1,9 @@
 """innercheck.py -- what the DRAWN inner copper joins, compared with the user's numbered vias (report-only).
 
-  innercheck.py A [--work NAME] [--skip N[,N...]] [--extra V1+V2[,V3+V4...]]
+  innercheck.py <B> [--work NAME] [--skip N[,N...]] [--extra V1+V2[,V3+V4...]]
 
 Boards without inner photos (the sensor boards) get their inner layers from the user's numbers
-(A/netlist/agreed/Numbers.yaml: vias / plated pads with the same number are joined inside the board). This tool takes
+(<B>/netlist/agreed/Numbers.yaml: vias / plated pads with the same number are joined inside the board). This tool takes
 the drawn copper of every inner layer (In1.Cu ... from the KiCad board as read back: work/<B>/readback.json, or the
 private build of draw.py --work NAME): tracks, filled zones, the vias (one object through all layers: a via joins its
 copper on every inner layer) and the plated pads (their inner pads, or their plated barrel where a pad has no inner

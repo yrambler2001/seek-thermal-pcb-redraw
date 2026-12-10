@@ -1,4 +1,4 @@
-name: ARRAY0804_8P_A
+name: ARRAY0804_8P_Mosaic
 type: smd
 model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): S304_half's R2 (10r x 4, the only part on this type; no MPN): 0804 resistor array 2.0 x 1.0 mm, pitch 0.5. B.Mask@Parts (crop work/S304_half/views/m8s/R2_parts.png): straight square terminals, no notches in the body edge = the convex type. KiCad's R_Array_Convex_4x0402 (1.0 x 2.0 x 0.35 mm, pitch 0.5) is exact, unscaled; pins 1-4 down the -x column as KiCad's footprint: no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/S304_half/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
 description: "0804 (2.0 x 1.0 mm) 4-element array, 0.5 mm row pitch (board A's ARRAY0804_8P): S304_half's 10r resistor array; 8 lands 20 x 9, columns 1.1 mm apart; 1-4 down the -x column, 5-8 up the +x column"

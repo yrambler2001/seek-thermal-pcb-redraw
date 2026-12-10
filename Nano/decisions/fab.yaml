@@ -35,7 +35,7 @@ notes:
     - "Solder mask: blue LPI both sides, openings as in the Gerbers (expansion included); thin webs (0.043 mm between P1's end pads and the next finger, 0.051 mm at U7, 0.066 mm between P1's fingers, 0.081 mm at the 0.4 mm-pitch J3): keep where the process allows."
     - "Silkscreen: white, both sides; texts 0.41-0.69 mm high, strokes 0.10-0.15 mm (as the original); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (D.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (Nano.d356)."
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner (left edge, tongue tip)."
   pcbway:
     - "Material FR-4, Tg 150 or higher, 6 copper layers, finished thickness 0.80 mm +-0.1 mm (the tongue is a USB-C plug's paddle card); PCBWay's 6-layer 0.8 mm stack-up is acceptable (their medium class below 0.9 mm); no impedance control."
@@ -48,7 +48,7 @@ notes:
     - "Solder mask: blue LPI both sides; every web between openings >= 4.5 mil (PCBWay's minimum for coloured mask)."
     - "Silkscreen: white, both sides; outlines 0.15 mm; texts 0.41-0.69 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted)."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (D.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (Nano.d356)."
     - "Coordinates in mm from the outline's bounding-box bottom-left corner (left edge, tongue tip)."
   jlcpcb:
     - "Material FR-4, 6 copper layers, finished thickness 0.8 mm (the tongue is a USB-C plug's paddle card); JLCPCB's standard 6-layer 0.8 mm stack-up (no impedance requirement)."

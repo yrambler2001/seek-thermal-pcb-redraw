@@ -19,7 +19,7 @@ power:
   - {net: GND, at: [7400, 4300], dir: down}
 texts:
   # under the sheet symbols
-  - {at: [1000, 2900], text: "P3 (to A's J3), TH1 / TH2"}
+  - {at: [1000, 2900], text: "P3 (to Mosaic's J3), TH1 / TH2"}
   - {at: [3300, 2900], text: "LDO U2: VIN_A -> +2V8_CAM"}
   - {at: [5600, 2900], text: "Die U5, rail array R2, filter arrays L1-L3, clock X1"}
   - {at: [7900, 2900], text: "SPI flash U3, OR gate U4 (flash select)"}
@@ -27,10 +27,10 @@ texts:
   - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U5 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
   - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3."}
   - {at: [1000, 4200], text: "Also on board: the die's own clock oscillator X1; SPI flash U3 with OR gate U4."}
-  - {at: [1000, 4400], text: "Plugs into board A's J3 by P3 (DF40C plug); S304_half + A = a split variant of board C."}
+  - {at: [1000, 4400], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S304_half + Mosaic = a split variant of board Compact_Pro."}
   - {at: [1000, 4700], text: "Power tree, one line per rail:"}
-  - {at: [1000, 4900], text: "VIN_A: A's VIN_A (J3.4) -> P3.22: U2 LDO IN"}
-  - {at: [1000, 5100], text: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"}
+  - {at: [1000, 4900], text: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22: U2 LDO IN"}
+  - {at: [1000, 5100], text: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"}
   - {at: [1000, 5300], text: "CAM_VCC2 / 19 / 21: +2V8_CAM -> R2 (10R array) -> die U5 lands 2 / 19 / 21; CAM_VCC2 also X1"}
   - {at: [1000, 5500], text: "FLASH_VCC: +2V8_CAM -> R2 line 1-8 -> flash U3, OR gate U4, pull-up R6"}
   - {at: [1000, 5800], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}

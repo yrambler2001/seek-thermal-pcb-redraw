@@ -1,6 +1,6 @@
 """compare_html.py -- a local HTML page comparing two versions of the drawings over their own photos (report-only).
 
-  compare_html.py --prev out/prev_73d4fe7 [--out out/compare] [--res 4] [--boards A D]
+  compare_html.py --prev out/prev_73d4fe7 [--out out/compare] [--res 4] [--boards Mosaic Nano]
 
 For every board and photo layer, both trees (the previous one, e.g. a `git archive` of an older commit built in its own
 folder, and this project) are rendered into the same board frame (mil, the outline box + 15 mil, `--res` px per mil):
@@ -144,7 +144,7 @@ def main():
     ap.add_argument("--prev", help="root of the previous tree (built: its work/<B>/readback.json exists)")
     ap.add_argument("--out", default=str(HERE.parents[1] / "out" / "compare"))
     ap.add_argument("--res", type=float, default=4.0)
-    ap.add_argument("--boards", nargs="+", default=["A", "D"])
+    ap.add_argument("--boards", nargs="+", default=["Mosaic", "Nano"])
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json (no rendering)")
     ap.add_argument("--render", nargs=8, metavar=("ROOT", "BOARD", "X0", "Y0", "X1", "Y1", "OUTDIR", "TAG"),
                     help=argparse.SUPPRESS)

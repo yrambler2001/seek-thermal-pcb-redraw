@@ -45,7 +45,7 @@ notes:
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
   pcbway:
     - "Material FR-4, Tg 150 or higher, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; PCBWay's 4-layer 1.0 mm stack-up is acceptable; no impedance control."
-    - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.155 mm at 1.0 mm (thickness : hole 6.5: normal), via rings 0.122 mm (4.8 mil: medium, 4 mil; C's 9a); plated-hole rings of TH1 / TH2 0.232 mm (9.15 mil: medium, 8 mil at 1 oz; B's q5a); H1's land grown to d 1.909 mm (75.16 mil, ring 0.204 mm = 8.03 mil: medium; the original's burnt 0.062 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.722 mm."
+    - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.155 mm at 1.0 mm (thickness : hole 6.5: normal), via rings 0.122 mm (4.8 mil: medium, 4 mil; Compact_Pro's 9a); plated-hole rings of TH1 / TH2 0.232 mm (9.15 mil: medium, 8 mil at 1 oz; Compact's q5a); H1's land grown to d 1.909 mm (75.16 mil, ring 0.204 mm = 8.03 mil: medium; the original's burnt 0.062 mm ring: the user's S1a 2a), its mask opening kept at the original's d 1.722 mm."
     - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
     - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.076 mm widened); copper spacing 4 mil minimum (four tracks at L3 and in the sensor-side fan nudged by 0.03-0.25 mil for it); copper connections 4 mil minimum."
     - "Copper to the board edge >= 0.25 mm (the F pour's corner next to H1 pulled back from the original's 0.245 mm)."

@@ -1,9 +1,9 @@
 """netcheck.py -- bookkeeping for the netlist readings (report-only; it decides nothing).
 
-  netcheck.py A DIR              check one team's per-layer readings and merge them into nets
-  netcheck.py A DIR1 DIR2        ... and compare two teams, layer by layer and net by net
-  netcheck.py A DIR --layer L    check one layer's file only (completeness, names, duplicates)
-  netcheck.py A DIR --layer L --part NAME --x X0 X1
+  netcheck.py <B> DIR            check one team's per-layer readings and merge them into nets
+  netcheck.py <B> DIR1 DIR2      ... and compare two teams, layer by layer and net by net
+  netcheck.py <B> DIR --layer L  check one layer's file only (completeness, names, duplicates)
+  netcheck.py <B> DIR --layer L --part NAME --x X0 X1
                                  check one part of a layer read in parts (L.NAME.yaml; completeness for the
                                  objects whose centre x lies in [X0, X1))
 

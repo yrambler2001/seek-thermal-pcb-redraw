@@ -24,16 +24,16 @@ power:
   - {net: GND, at: [9300, 4300], dir: down}
 texts:
   # under the sheet symbols
-  - {at: [1000, 2900], text: "P3 (to A's J3), J1 (FPC, not fitted), TH1 / TH2"}
+  - {at: [1000, 2900], text: "P3 (to Mosaic's J3), J1 (FPC, not fitted), TH1 / TH2"}
   - {at: [3300, 2900], text: "LDO U2: VIN_A -> +2V8_CAM"}
   - {at: [5600, 2900], text: "Die U3, rail array R2, series array R3"}
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 18-land sensor die U3 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
-  - {at: [1000, 4000], text: "Plugs into board A's J3 by P3 (DF40C plug); S206_full + A = a split variant of board B."}
+  - {at: [1000, 4000], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_full + Mosaic = a split variant of board Compact."}
   - {at: [1000, 4200], text: "J1 (12-way FPC, not fitted): an alternative cable connection on P3's nets."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
-  - {at: [1000, 4700], text: "VIN_A: A's VIN_A (J3.4) -> P3.22 (and J1.2): U2 LDO IN"}
-  - {at: [1000, 4900], text: "+2V8_CAM: U2 LDO, on while FPA_EN (A's J3.14 -> P3.12) is high: die rails (R2)"}
+  - {at: [1000, 4700], text: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22 (and J1.2): U2 LDO IN"}
+  - {at: [1000, 4900], text: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails (R2)"}
   - {at: [1000, 5100], text: "CAM_VCC2 / 14 / 16: +2V8_CAM -> R2 (10R array) -> die U3 lands 2 / 14 / 16"}
   - {at: [1000, 5400], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
   - {at: [1000, 5600], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}
