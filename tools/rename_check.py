@@ -40,6 +40,16 @@ list), UUIDs are numbered in order of first appearance per file; then before and
   V9  fab per board x set: file lists, CSVs, d356, drill / job / Gerber files (headers dropped; copper rasterised
       when the fill differs), fab notes, drawing text (pdftotext), STEP size, gerbcheck lines
   V10 schematic review pages: exit line, sheet count, PDF written
+Benign classes listed as EXPECTED with their proof (review rv-rn, schematic/reviews/fw_pins/rename_check_review.md):
+  V3  README.md lines inside a bullet about the old tree out/prev_73d4fe7 (its folders are A/ D/; docs agent rd1)
+  V6  a .kicad_pro whose only difference is KiCad-save keys (before only, KiCad's empty defaults / the root sheet
+      entry): a project folder KiCad once saved keeps them (the tools merge), a fresh one has none
+  V8  the pair lint's text count off by exactly the overview's re-flowed lines, 0 problems on both sides
+  V9  Gerbers equal as multisets of drawing objects (aperture by definition, not number: KiCad saves footprints in
+      UUID order and draw.py's footprint UUIDs are new on every build); .d356 equal as multisets of lines; drawing
+      PDFs whose words (pdftotext -raw) differ only by board letters -> new names (re-flowed notes); gerbcheck
+      summary lines off by one photo blob per kind when the set's copper Gerbers are equal at 5 um (fill noise)
+Kept UNEXPECTED: any geometry difference beyond those, e.g. a zone fill that differs (samecopper / raster).
 """
 from __future__ import annotations
 
@@ -149,7 +159,8 @@ class Names:
         o = re.escape(old)
         s = re.sub(rf'(?<![A-Za-z0-9_]){o}(?=\.kicad_\w+|\.pretty|\.d356|\.step|\.xml|_\w+\.kicad_sch)', new, s)
         s = re.sub(rf'(?<![A-Za-z0-9_]){o}(?=-(?:F|B|In\d)_\w+|-(?:Edge_Cuts|PTH|NPTH|job)\b)', new, s)
-        s = re.sub(rf'(?<![A-Za-z0-9_]){o}(?=_(?:faithful|jlcpcb|pcbway|schematic)\b)', new, s)
+        # (?![A-Za-z0-9]), not \b: the finish folders / zips go on with an underscore (A_faithful_ENIG, review rv-rn)
+        s = re.sub(rf'(?<![A-Za-z0-9_]){o}(?=_(?:faithful|jlcpcb|pcbway|schematic)(?![A-Za-z0-9]))', new, s)
         s = re.sub(rf'\(project "{o}"', f'(project "{new}"', s)
         s = re.sub(rf'(?<=")({o}):', rf"{new}:", s)                       # lib nickname "A:SMD0402..."
         s = re.sub(rf'\(name "{o}"\)', f'(name "{new}")', s)
@@ -476,9 +487,34 @@ class Checker:
         self.R.ok("V3", "kept: " + "; ".join(f"{k} {n}" for k, n in sc.kept.most_common(8)) + " ...")
         if not sc.listed:
             self.R.ok("V3", "no hit outside the kept classes")
+        files = {}
         for h in sc.listed[:60]:
-            self.R.bad("V3", f"{h['file']}:{h['line']} [{h['place']}{', ' + h['strong'] if h['strong'] else ''}] "
-                       f"{h['text'][:150]}")
+            txt = f"{h['file']}:{h['line']} [{h['place']}{', ' + h['strong'] if h['strong'] else ''}] {h['text'][:150]}"
+            if self.old_tree_note(files, h):
+                self.R.exp("V3", f"{txt} -- kept on purpose: the bullet describes the old tree out/prev_73d4fe7 (git "
+                           f"archive of tag pre-v3-reshape, folders A/ D/), docs agent rd1 items 2 and 4 (review rv-rn F7)")
+            else:
+                self.R.bad("V3", txt)
+
+    def old_tree_note(self, files, h):
+        """A README.md hit inside a bullet / paragraph that names the old tree `out/prev_73d4fe7` (rd1 kept its board
+        letters: that tree still has A/ and D/)."""
+        if Path(str(h["file"])).name != "README.md" or Path(str(h["file"])).parent.name not in ("", "."):
+            return False
+        p = ROOT / str(h["file"])
+        if p not in files:
+            files[p] = rtext(p).split("\n") if p.is_file() else []
+        L = files[p]
+        i = int(h["line"]) - 1
+        if not 0 <= i < len(L):
+            return False
+        j = i
+        while j > 0 and not L[j].lstrip().startswith("- ") and L[j].strip():
+            j -= 1
+        k = i
+        while k + 1 < len(L) and L[k + 1].strip() and not L[k + 1].lstrip().startswith("- "):
+            k += 1
+        return "out/prev_73d4fe7" in "\n".join(L[j:k + 1])
 
     # ---------------------------------------------------------------- V4
     def mapped_readback(self, src, dst, after_rb, old, new):
@@ -574,9 +610,12 @@ class Checker:
                     sa = Counter(re.findall(r'\(text "((?:[^"\\]|\\.)*)"', ta))
                     root_texts = (sb - sa, sa - sb)
                     continue
+            why = self.pro_gui_keys(tb, ta, new_stem) if fb.suffix == ".kicad_pro" else None
             tb, ta = norm_uuids(tb), norm_uuids(ta)
             if tb == ta:
                 nb += 1
+            elif why:
+                self.R.exp(check, f"{label}: {name}: {why}")
             else:
                 self.R.bad(check, f"{label}: {name} differs: " + " | ".join(diff_lines(tb, ta, 6)))
         extra = sorted({p.name for p in adir.iterdir() if p.suffix in (".kicad_sch",)} -
@@ -592,6 +631,52 @@ class Checker:
                            f"{sum(gone.values())}: {list(gone)[:4]}; after only {sum(came.values())}: {list(came)[:4]}")
             else:
                 self.R.ok(check, f"{label}: overview texts equal (as a set)")
+        return root_texts
+
+    # KiCad's own keys (empty defaults) that a KiCad save writes into a project file; tools/draw.py and tools/sch.py
+    # write only board / meta / net_settings / schematic.drawing and keep every other key of an existing file, so a
+    # project folder that a KiCad program once saved keeps them and a fresh one (out/<new name>/) has none.
+    PRO_GUI = {"boards", "component_class_settings", "cvpcb", "libraries", "pcbnew", "sheets", "text_variables",
+               "tuning_profiles"}
+    PRO_GUI_SCH = {"bus_aliases", "legacy_lib_dir", "legacy_lib_list", "top_level_sheets"}
+
+    def pro_gui_keys(self, tb, ta, stem):
+        """A .kicad_pro that differs only by KiCad-save keys (before only, KiCad's empty defaults; the root sheet
+        entry `top_level_sheets` naming the project's own root): the reason, else None (review rv-rn F2)."""
+        try:
+            B, A = json.loads(tb), json.loads(ta)
+        except ValueError:
+            return None
+        if not isinstance(B, dict) or not isinstance(A, dict):
+            return None
+
+        def empty(v):
+            if isinstance(v, dict):
+                return all(empty(x) for x in v.values())
+            return v in ("", [], {}, None, False, 0)
+        gone = []
+        for k in list(B):
+            if k not in A and k in self.PRO_GUI and empty(B[k]):
+                gone.append(k)
+                del B[k]
+        sb, sa = B.get("schematic"), A.get("schematic")
+        if isinstance(sb, dict) and isinstance(sa, dict):
+            for k in list(sb):
+                if k in sa or k not in self.PRO_GUI_SCH:
+                    continue
+                v = sb[k]
+                root = k == "top_level_sheets" and isinstance(v, list) and len(v) == 1 and \
+                    isinstance(v[0], dict) and v[0].get("filename") == f"{stem}.kicad_sch" and \
+                    v[0].get("uuid") == "00000000-0000-0000-0000-000000000000"
+                if empty(v) or root:
+                    gone.append(f"schematic.{k}")
+                    del sb[k]
+        if not gone:
+            return None
+        if norm_uuids(json.dumps(B, sort_keys=True)) != norm_uuids(json.dumps(A, sort_keys=True)):
+            return None
+        return (f"only KiCad-save keys differ ({', '.join(gone)}: before only, KiCad's empty defaults / the root "
+                f"sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal")
 
     def v6(self):
         for old, new in self.N.boards():
@@ -676,18 +761,40 @@ class Checker:
                              ("plint", r"^Drawing"), ("preview", r"sheet\(s\)")):
                 lb, la = self.log(self.a.before_tag, f"{kind}_{stem}"), self.log(self.a.tag, f"{kind}_{nstem}")
                 b = [self.N.pair(x, pair, old_prefix) for x in self.lines(lb, rx)] if lb is not None else None
+                if kind == "plint":                                     # after the overview's texts (below)
+                    plint = (b, self.lines(la, rx) if la is not None else None)
+                    continue
                 self.compare_lines("V8", f"{nstem} {kind}", b, self.lines(la, rx) if la is not None else None,
                                    main, newm)
             bdir, adir = self.before / "pairs" / stem, ROOT / "out" / "pairs" / nstem
             if not bdir.is_dir() or not adir.is_dir():
                 self.R.missing("V8", f"{nstem}: pair folder missing")
+                self.compare_lines("V8", f"{nstem} plint", *plint, main, newm)
                 continue
-            self.sch_compare("V8", nstem, bdir, adir, stem, nstem, main, newm, pair=pair, old_prefix=old_prefix)
+            rt = self.sch_compare("V8", nstem, bdir, adir, stem, nstem, main, newm, pair=pair, old_prefix=old_prefix)
+            self.plint_lines(nstem, plint, rt, main, newm)
             fa_ = self.tmp / f"{nstem}.xml"
             if export_netlist(adir / f"{nstem}.kicad_sch", fa_) and (bdir / "netlist.xml").is_file():
                 self.net_compare("V8", nstem, bdir / "netlist.xml", fa_, main, newm, pair=pair, old_prefix=old_prefix)
             else:
                 self.R.missing("V8", f"{nstem}: netlist missing")
+
+    def plint_lines(self, nstem, plint, root_texts, main, newm):
+        """The pair lint's Drawing line: a text count that differs by exactly the overview's re-flowed lines (texts
+        after only - before only, sch_compare) with 0 problems / 0 style notes on both sides is EXPECTED."""
+        b, a = plint
+        rx = r"^Drawing lint: (.*), (\d+) texts, (.*): 0 problems, 0 style notes$"
+        if b and a and len(b) == len(a) == 1 and b != a and root_texts:
+            qb, qa = re.match(rx, b[0].strip()), re.match(rx, a[0].strip())
+            gone, came = root_texts
+            d = sum(came.values()) - sum(gone.values())
+            if qb and qa and qb.group(1) == qa.group(1) and qb.group(3) == qa.group(3) and \
+                    int(qa.group(2)) - int(qb.group(2)) == d:
+                self.R.exp("V8", f"{nstem} plint: {qb.group(2)} -> {qa.group(2)} texts = the overview's {d:+d} "
+                           f"re-flowed text lines (the longer names wrap one list line into two), 0 problems and 0 "
+                           f"style notes on both sides (review rv-rn F6)")
+                return
+        self.compare_lines("V8", f"{nstem} plint", b, a, main, newm)
 
     # ---------------------------------------------------------------- V9 fab
     DROP = re.compile(r"TF\.CreationDate|TF\.ProjectId|Created by KiCad|DRILL file KiCad|\"CreationDate\"|"
@@ -746,104 +853,169 @@ class Checker:
         except Exception as e:                                         # noqa: BLE001
             return f"raster compare failed: {e}"
 
+    def pdf_names_only(self, pb, pa, old, new):
+        """A drawing PDF whose text differs: its words in content order (pdftotext -raw, whitespace ignored), the
+        planned texts and file names mapped, then word hunks: each must be board letters -> their new names (the
+        longer names re-flow the wrapped notes). (n hunks, []) or (n, the hunks that are not names)."""
+        rb, ra = pdftext(pb, raw=True), pdftext(pa, raw=True)
+        if rb is None or ra is None:
+            return 0, ["pdftotext -raw failed"]
+        ws = lambda s: " ".join(s.split())                              # noqa: E731
+        tb = self.N.files(self.N.emitted(ws(lf(rb)), esc=ws), old, new)
+        ta = ws(lf(ra))
+        tb, ta = (re.sub(r"\d{4}-\d{2}-\d{2}(T[\d:+-]+)?", "DATE", x) for x in (tb, ta))
+        return word_hunks(tb, ta, self.N.tokens)
+
+    def blob_noise(self, b, a):
+        """Two gerbcheck summary lines that differ only by one photo blob more / less per kind (zonecheck's
+        MISSING / EXTRA, GERBER equal): the blobs at the 4 mil^2 listing threshold come and go with kicad-cli's
+        run-to-run fill noise (review rv-rn F4)."""
+        rx = r"summary: (\d+) MISSING, (\d+) EXTRA(?:, (\d+) GERBER)?"
+        qb, qa = re.search(rx, b), re.search(rx, a)
+        if not qb or not qa or re.sub(rx, "", b) != re.sub(rx, "", a) or qb.group(3) != qa.group(3):
+            return False
+        return abs(int(qb.group(1)) - int(qa.group(1))) <= 1 and abs(int(qb.group(2)) - int(qa.group(2))) <= 1
+
     def v9(self):
         for old, new in self.N.boards():
             for st in SETS:
                 bd = self.before / "boards" / old / "fab" / st
                 ad = ROOT / "out" / new / "fab" / st
                 lb, la = self.log(self.a.before_tag, f"gerbcheck_{old}_{st}"), self.log(self.a.tag, f"gerbcheck_{new}_{st}")
-                self.compare_lines("V9", f"{new} {st} gerbcheck", self.lines(lb, r"summary:|^drills|Paste:|^Edge"),
-                                   self.lines(la, r"summary:|^drills|Paste:|^Edge"), old, new)
-                if not bd.is_dir() or not ad.is_dir():
-                    self.R.missing("V9", f"{new} {st}: fab folder missing")
+                grx = r"summary:|^drills|Paste:|^Edge"
+                gcheck = (self.lines(lb, grx) if lb is not None else None, self.lines(la, grx) if la is not None else None)
+                cu_bad = self.v9_files(old, new, st, bd, ad)
+                gb, ga = gcheck
+                gbm = [self.map_line(x, old, new) for x in gb] if gb else gb
+                if gb and ga and gbm != ga and len(gbm) == len(ga) and cu_bad is False and \
+                        all(x == y or self.blob_noise(x, y) for x, y in zip(gbm, ga)):
+                    d = [f"{x.strip()[:48]} -> {y.strip()[9:48]}" for x, y in zip(gbm, ga) if x != y]
+                    self.R.exp("V9", f"{new} {st} gerbcheck: photo-blob counts +-1 ({'; '.join(d)}): blobs at "
+                               f"zonecheck's 4 mil^2 threshold, kicad-cli fill noise; the set's copper Gerbers equal "
+                               f"at 5 um (review rv-rn F4)")
+                else:
+                    self.compare_lines("V9", f"{new} {st} gerbcheck", gb, ga, old, new)
+
+    def v9_files(self, old, new, st, bd, ad):
+        """One board x set's fab folder. Returns True when a copper Gerber differs beyond kicad-cli's fill noise,
+        False when none does, None when the folder could not be compared."""
+        if not bd.is_dir() or not ad.is_dir():
+            self.R.missing("V9", f"{new} {st}: fab folder missing")
+            return None
+        first = rtext(bd / "first_name.txt").strip() if (bd / "first_name.txt").is_file() else None
+        if not first:
+            self.R.missing("V9", f"{new} {st}: no finish folder in the snapshot")
+            return None
+        nfirst = self.N.files(first, old, new)
+        fb_dir, fa_dir = bd / "first", ad / nfirst
+        if not fa_dir.is_dir():
+            self.R.bad("V9", f"{new} {st}: {nfirst} missing")
+            return None
+        names_b = {self.N.files(p.name, old, new): p for p in fb_dir.iterdir()}
+        names_a = {p.name: p for p in fa_dir.iterdir()}
+        if set(names_b) != set(names_a):
+            self.R.bad("V9", f"{new} {st}: file list differs: only before {sorted(set(names_b) - set(names_a))}, "
+                       f"only after {sorted(set(names_a) - set(names_b))}")
+        same, raster, bad, cu_bad = 0, 0, [], False
+        reorder, d356, pdfs = [], [], []
+        for nm in sorted(set(names_b) & set(names_a)):
+            pb, pa = names_b[nm], names_a[nm]
+            if pb.suffix.lower() == ".pdf":
+                tb, ta = pdftext(pb), pdftext(pa)
+                if tb is None or ta is None:
+                    self.R.missing("V9", f"{new} {st}: pdftotext not available for {nm}")
                     continue
-                first = rtext(bd / "first_name.txt").strip() if (bd / "first_name.txt").is_file() else None
-                if not first:
-                    self.R.missing("V9", f"{new} {st}: no finish folder in the snapshot")
+                tb = self.fab_text(tb, old, new, True, prose=True)
+                ta = self.fab_text(ta, new, new, False)
+                if re.sub(r"\d{4}-\d{2}-\d{2}", "DATE", tb) == re.sub(r"\d{4}-\d{2}-\d{2}", "DATE", ta):
+                    same += 1
                     continue
-                nfirst = self.N.files(first, old, new)
-                fb_dir, fa_dir = bd / "first", ad / nfirst
-                if not fa_dir.is_dir():
-                    self.R.bad("V9", f"{new} {st}: {nfirst} missing")
-                    continue
-                names_b = {self.N.files(p.name, old, new): p for p in fb_dir.iterdir()}
-                names_a = {p.name: p for p in fa_dir.iterdir()}
-                if set(names_b) != set(names_a):
-                    self.R.bad("V9", f"{new} {st}: file list differs: only before {sorted(set(names_b) - set(names_a))}, "
-                               f"only after {sorted(set(names_a) - set(names_b))}")
-                same, raster, bad = 0, 0, []
-                for nm in sorted(set(names_b) & set(names_a)):
-                    pb, pa = names_b[nm], names_a[nm]
-                    if pb.suffix.lower() == ".pdf":
-                        tb, ta = pdftext(pb), pdftext(pa)
-                        if tb is None or ta is None:
-                            self.R.missing("V9", f"{new} {st}: pdftotext not available for {nm}")
-                            continue
-                        tb = self.fab_text(tb, old, new, True, prose=True)
-                        ta = self.fab_text(ta, new, new, False)
-                        if re.sub(r"\d{4}-\d{2}-\d{2}", "DATE", tb) == re.sub(r"\d{4}-\d{2}-\d{2}", "DATE", ta):
-                            same += 1
-                        else:
-                            bad.append(f"{nm} (text): " + " | ".join(diff_lines(tb, ta, 4)))
-                        continue
-                    tb = self.fab_text(rtext(pb), old, new, True, prose=(nm == "fab_notes.txt"))
-                    ta = self.fab_text(rtext(pa), new, new, False)
-                    if nm == "fab_notes.txt":
-                        tb, ta = (re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", x) for x in (tb, ta))
-                    if tb == ta:
-                        same += 1
-                    elif re.search(r"_Cu\.g", nm):
-                        why = self.raster_same(pb, pa)
-                        if why:
-                            bad.append(f"{nm}: {why}")
-                        else:
-                            raster += 1
-                    else:
-                        bad.append(f"{nm}: " + " | ".join(diff_lines(tb, ta, 4)))
-                self.R.ok("V9", f"{new} {st} {nfirst}: {same} files equal after mapping" +
-                          (f", {raster} copper layers equal as rasters (fill)" if raster else ""))
-                if raster:
-                    self.R.exp("V9", f"{new} {st}: {raster} copper Gerbers differ as text only in kicad-cli's fill "
-                               f"(equal at 5 um after one edge pixel)")
-                for x in bad:
-                    self.R.bad("V9", f"{new} {st}: {x}")
-                # every finish's notes, assembly, zip lists, STEP
-                for f in sorted((bd / "notes").glob("*.txt")):
-                    nf = self.N.files(f.stem, old, new)
-                    pa = ad / nf / "fab_notes.txt"
-                    if not pa.is_file():
-                        self.R.bad("V9", f"{new} {st}: {nf}/fab_notes.txt missing")
-                        continue
-                    tb = re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", self.fab_text(rtext(f), old, new, True, prose=True))
-                    ta = re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", self.fab_text(rtext(pa), new, new, False))
-                    if tb != ta:
-                        self.R.bad("V9", f"{new} {st} {nf} fab notes: " + " | ".join(diff_lines(tb, ta, 4)))
-                if (bd / "assembly").is_dir():
-                    for f in sorted((bd / "assembly").iterdir()):
-                        pa = ad / "assembly" / self.N.files(f.name, old, new)
-                        if not pa.is_file():
-                            self.R.bad("V9", f"{new} {st}: assembly {pa.name} missing")
-                        elif self.fab_text(rtext(f), old, new, True) != self.fab_text(rtext(pa), new, new, False):
-                            self.R.bad("V9", f"{new} {st}: assembly {pa.name}: " + " | ".join(
-                                diff_lines(self.fab_text(rtext(f), old, new, True), self.fab_text(rtext(pa), new, new, False), 4)))
-                zb = json.loads(rtext(bd / "zips.json")) if (bd / "zips.json").is_file() else {}
-                import zipfile
-                for z, lst in zb.items():
-                    za = ad / self.N.files(z, old, new)
-                    if not za.is_file():
-                        self.R.bad("V9", f"{new} {st}: zip {za.name} missing")
-                        continue
-                    with zipfile.ZipFile(za) as zf:
-                        la_ = sorted(i.filename for i in zf.infolist())
-                    if sorted(self.N.files(x, old, new) for x in lst) != la_:
-                        self.R.bad("V9", f"{new} {st}: zip {za.name}: file list differs")
-                sb = json.loads(rtext(bd / "step.json")) if (bd / "step.json").is_file() else {}
-                for s, size in sb.items():
-                    sa = ad / self.N.files(s, old, new)
-                    if not sa.is_file():
-                        self.R.bad("V9", f"{new} {st}: {sa.name} missing")
-                    elif abs(sa.stat().st_size - size) > 0.01 * size:
-                        self.R.bad("V9", f"{new} {st}: {sa.name} size {sa.stat().st_size} vs {size} (> 1 %)")
+                n, wbad = self.pdf_names_only(pb, pa, old, new)
+                if not wbad:
+                    pdfs.append(f"{nm} ({n} word hunks)")
+                else:
+                    bad.append(f"{nm} (text, pdftotext -raw, word hunks that are not names): " + " | ".join(wbad[:4]))
+                continue
+            tb = self.fab_text(rtext(pb), old, new, True, prose=(nm == "fab_notes.txt"))
+            ta = self.fab_text(rtext(pa), new, new, False)
+            if nm == "fab_notes.txt":
+                tb, ta = (re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", x) for x in (tb, ta))
+            if tb == ta:
+                same += 1
+                continue
+            gbr = re.search(r"\.g[a-z0-9]{1,2}$", nm.lower()) is not None
+            cb = gerber_canon(tb) if gbr else None
+            ca = gerber_canon(ta) if gbr else None
+            if cb is not None and ca is not None and cb == ca:
+                reorder.append(f"{nm} ({sum(ca[1].values())} objects)")
+            elif re.search(r"_Cu\.g", nm):
+                why = self.raster_same(pb, pa)
+                if why:
+                    bad.append(f"{nm}: {why}")
+                    cu_bad = True
+                else:
+                    raster += 1
+            elif nm.endswith(".d356") and Counter(tb.split("\n")) == Counter(ta.split("\n")):
+                d356.append(f"{nm} ({len(ta.split(chr(10)))} lines)")
+            else:
+                bad.append(f"{nm}: " + " | ".join(diff_lines(tb, ta, 4)))
+        self.R.ok("V9", f"{new} {st} {nfirst}: {same} files equal after mapping" +
+                  (f", {raster} copper layers equal as rasters (fill)" if raster else ""))
+        if raster:
+            self.R.exp("V9", f"{new} {st}: {raster} copper Gerbers differ as text only in kicad-cli's fill "
+                       f"(equal at 5 um after one edge pixel)")
+        if reorder:
+            self.R.exp("V9", f"{new} {st}: {len(reorder)} Gerbers hold the same objects (aperture by definition, "
+                       f"attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the "
+                       f"footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn "
+                       f"F3): {', '.join(reorder)}")
+        if d356:
+            self.R.exp("V9", f"{new} {st}: {', '.join(d356)}: the same IPC-D-356 records in another order "
+                       f"(footprint order, review rv-rn F3)")
+        if pdfs:
+            self.R.exp("V9", f"{new} {st}: {', '.join(pdfs)}: the same words in the same order once board letters "
+                       f"read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes "
+                       f"(review rv-rn F5)")
+        for x in bad:
+            self.R.bad("V9", f"{new} {st}: {x}")
+        # every finish's notes, assembly, zip lists, STEP
+        for f in sorted((bd / "notes").glob("*.txt")):
+            nf = self.N.files(f.stem, old, new)
+            pa = ad / nf / "fab_notes.txt"
+            if not pa.is_file():
+                self.R.bad("V9", f"{new} {st}: {nf}/fab_notes.txt missing")
+                continue
+            tb = re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", self.fab_text(rtext(f), old, new, True, prose=True))
+            ta = re.sub(r"\(\d{4}-\d{2}-\d{2}\)", "(DATE)", self.fab_text(rtext(pa), new, new, False))
+            if tb != ta:
+                self.R.bad("V9", f"{new} {st} {nf} fab notes: " + " | ".join(diff_lines(tb, ta, 4)))
+        if (bd / "assembly").is_dir():
+            for f in sorted((bd / "assembly").iterdir()):
+                pa = ad / "assembly" / self.N.files(f.name, old, new)
+                if not pa.is_file():
+                    self.R.bad("V9", f"{new} {st}: assembly {pa.name} missing")
+                elif self.fab_text(rtext(f), old, new, True) != self.fab_text(rtext(pa), new, new, False):
+                    self.R.bad("V9", f"{new} {st}: assembly {pa.name}: " + " | ".join(
+                        diff_lines(self.fab_text(rtext(f), old, new, True), self.fab_text(rtext(pa), new, new, False), 4)))
+        zb = json.loads(rtext(bd / "zips.json")) if (bd / "zips.json").is_file() else {}
+        import zipfile
+        for z, lst in zb.items():
+            za = ad / self.N.files(z, old, new)
+            if not za.is_file():
+                self.R.bad("V9", f"{new} {st}: zip {za.name} missing")
+                continue
+            with zipfile.ZipFile(za) as zf:
+                la_ = sorted(i.filename for i in zf.infolist())
+            if sorted(self.N.files(x, old, new) for x in lst) != la_:
+                self.R.bad("V9", f"{new} {st}: zip {za.name}: file list differs")
+        sb = json.loads(rtext(bd / "step.json")) if (bd / "step.json").is_file() else {}
+        for s, size in sb.items():
+            sa = ad / self.N.files(s, old, new)
+            if not sa.is_file():
+                self.R.bad("V9", f"{new} {st}: {sa.name} missing")
+            elif abs(sa.stat().st_size - size) > 0.01 * size:
+                self.R.bad("V9", f"{new} {st}: {sa.name} size {sa.stat().st_size} vs {size} (> 1 %)")
+        return cu_bad
 
     # ---------------------------------------------------------------- V10
     def v10(self):
@@ -880,13 +1052,131 @@ class Checker:
         return only
 
 
-def pdftext(p):
+def pdftext(p, raw=False):
     exe = shutil.which("pdftotext")
     if not exe:
         return None
-    r = subprocess.run([exe, "-layout", str(p), "-"], capture_output=True, text=True, encoding="utf-8",
-                       errors="replace")
+    r = subprocess.run([exe, "-raw" if raw else "-layout", str(p), "-"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
     return r.stdout if r.returncode == 0 else None
+
+
+# ------------------------------------------------------------------ benign classes (review rv-rn, 2026-12-10)
+# KiCad saves footprints sorted by side, then by their UUID, and draw.py's footprints get a new random UUID on every
+# build: the plot order (Gerber objects, the aperture numbers KiCad hands out by first use, FreePoly<n> macro names,
+# IPC-D-356 records) changes from build to build, renamed or not. These helpers compare what does not depend on it.
+GBR_ST = re.compile(r"%[^%]*%|[^%*]*\*")
+GBR_XY = re.compile(r"([XYIJ])(-?\d+)")
+
+
+def gerber_canon(text):
+    """A Gerber file as (header, Counter of drawing objects): every flash / draw / arc / region with its aperture's
+    DEFINITION (template, parameters, macro body, aperture attributes; not its D number), the object attributes,
+    the polarity block it sits in and its coordinates. Equal results = the same image, only the order of the
+    objects and the aperture / macro numbering differ. None when the file uses something this does not model."""
+    macros, aps, ta, to = {}, {}, {}, {}
+    head, objs = [], Counter()
+    cur, ap, interp, pol, block = (0, 0), None, "G01", "D", 0
+    region = None
+    for m in GBR_ST.finditer(text):
+        st = m.group(0).strip()
+        if not st:
+            continue
+        if st.startswith("%"):
+            parts = [x.strip() for x in st.strip("%").split("*") if x.strip()]
+            if not parts:
+                continue
+            p0 = parts[0]
+            if p0.startswith("AM"):
+                macros[p0[2:]] = tuple(x for x in parts[1:] if not x.startswith("0 "))
+            elif p0.startswith("ADD"):
+                q = re.fullmatch(r"ADD(\d+)([^,]*)(?:,(.*))?", p0)
+                if not q:
+                    return None
+                tpl = q.group(2)                                        # a macro: its body, not its name
+                aps[q.group(1)] = (macros.get(tpl, tpl), q.group(3) or "", tuple(sorted(ta.items())))
+            elif p0.startswith("TA"):
+                k, _, v = p0[2:].partition(",")
+                ta[k] = v
+            elif p0.startswith("TO"):
+                k, _, v = p0[2:].partition(",")
+                to[k] = v
+            elif p0.startswith("TD"):
+                k = p0[2:]
+                if k:
+                    ta.pop(k, None)
+                    to.pop(k, None)
+                else:
+                    ta.clear()
+                    to.clear()
+            elif p0.startswith("LP"):
+                pol, block = p0[2:], block + 1
+            elif p0.startswith(("TF", "FS", "MO")):
+                head.append(p0)
+            else:                                                       # LM / LR / LS / SR / ...: not modelled
+                return None
+            continue
+        st = st[:-1]
+        if st.startswith("G04"):
+            continue
+        q = re.match(r"G0?([123])(?!\d)", st)
+        if q:
+            interp, st = f"G0{q.group(1)}", st[q.end():]
+        if st in ("G75", "G74", ""):
+            continue
+        if st == "G36":
+            region = []
+            continue
+        if st == "G37":
+            if region is None:
+                return None
+            objs[("R", pol, block, tuple(sorted(to.items())), tuple(tuple(c) for c in region if c))] += 1
+            region = None
+            continue
+        if re.fullmatch(r"D\d+", st) and int(st[1:]) >= 10:
+            ap = aps.get(st[1:])
+            if ap is None:
+                return None
+            continue
+        if st == "M02":
+            continue
+        q = re.fullmatch(r"((?:[XYIJ]-?\d+)*)(D0?[123])", st)
+        if not q:
+            return None
+        c = dict(GBR_XY.findall(q.group(1)))
+        xy = (int(c.get("X", cur[0])), int(c.get("Y", cur[1])))
+        op = q.group(2)[-1]
+        if op == "2":
+            if region is not None:
+                region.append([("M", xy)])
+        elif op == "1":
+            seg = (interp, cur, xy, int(c.get("I", 0)), int(c.get("J", 0)))
+            if region is not None:
+                if not region:
+                    region.append([("M", cur)])
+                region[-1].append(seg)
+            else:
+                objs[("D", ap, pol, block, tuple(sorted(to.items()))) + seg] += 1
+        else:
+            objs[("F", ap, pol, block, tuple(sorted(to.items())), xy)] += 1
+        cur = xy
+    return head, objs
+
+
+def word_hunks(before, after, mapper):
+    """Word-level diff of two texts (whitespace ignored): the hunks whose before words, through `mapper`, are not
+    the after words. [] = the same words in the same order once the names are mapped (lines may re-flow)."""
+    import difflib
+    wb, wa = before.split(), after.split()
+    bad, n = [], 0
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wb, wa, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        n += 1
+        hb, ha = " ".join(wb[i1:i2]), " ".join(wa[j1:j2])
+        if mapper(hb) != ha:
+            bad.append(f"'{hb[:80]}' -> '{ha[:80]}'")
+    return n, bad
 
 
 def write_report(C, only, path):

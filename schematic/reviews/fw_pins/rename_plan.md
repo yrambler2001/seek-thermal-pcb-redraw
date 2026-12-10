@@ -501,3 +501,21 @@ Estimated: S1 ~40 min, S8 ~40 min, S9 ~15 min of scripts; agents ~1-2 h (emitted
 **S11 addendum (doc agent rd3, 2026-12-10):** `out/review_B/` and `out/review_C/` hold 12 hand-made choice pages
 (`step*_choices.html`) that no tool regenerates. Before S11 deletes the old `out/` folders, copy them to
 `out/review_Compact/` / `out/review_Compact_Pro/` (or leave those two folders out of the deletion list).
+
+## 9. Result (2026-12-11)
+
+- **Commits:** moves c8b7a0b, edits 14cfc03, docs ffc4a07 + 0d0ea61.
+- **Baseline and rebuild:** baseline rn0 at 581dc15, rebuild rn1 with the new names, then `rename_check.py`. The
+  first run flagged 132 UNEXPECTED. Review `rename_check_review.md` classified all of them with evidence:
+  - 0 real changes;
+  - 102 name / reorder only;
+  - 7 intended;
+  - 23 tool artefacts.
+
+  The checker fixes made it compare the 12 main-board fab sets too and recognise the proven benign classes. After
+  them, 2 items remain. Both are S304_full_27's fill tie-break, which existed before the rename: zones PZB_V005 /
+  PZB_V009 have equal priority and random UUIDs, so the ~1 mil gap goes to either zone; DRC 0 in both states.
+- **S10:** the user's KiCad view settings were copied: `out/<new>/<new>.kicad_prl` taken from the old projects;
+  the generated ones are kept as `.kicad_prl.generated`.
+- **S11 waits for the user's OK:** delete the old `out/A*`..`out/D*`, `out/pairs/*_A|_D` and old review folders
+  from an explicit list. Keep the hand-made `step*_choices.html` pages (see the addendum).
