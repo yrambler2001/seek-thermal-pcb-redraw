@@ -147,7 +147,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
 - **Review** r8s27: 1 wrong, 2 doubtful (B.Cu flats: 447 rays on 27 vias, mean -0.02) -- W1 C1 / C2 / C5-C7 like C4:
   applied; re-review rr8 W1: their round corners pulled the pour off the photo -> square corners for those five
   (`SMD0402_P36_N`, 21.9 across), C4 keeps its roundrect (its corner clears CAM_VCC21 as the photo); D2 two F flats
-  within the mask's noise (kept); D1 the die model (a question for the user).
+  within the mask's noise (kept); D1 the die model (a question for the user; the user 2026-12-10: "use as is": kept as placed, no variant).
 - **3D**: U3 C's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
   shutter, P3, U1 / U2 / L3 Taiyo Yuden arrays, R2 KiCad's array, the 0402s.
 - Shared build `out/S304_full_27`: readback 0; DRC 0 / 0, 3 islands excluded.

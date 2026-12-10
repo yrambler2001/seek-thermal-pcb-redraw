@@ -533,5 +533,8 @@ generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 
   pads) / names / lint 0; fab sets + gerbcheck; both pairs 0 unexplained, ERC 0 left, lint 0. Review x1r:
   `schematic/reviews/x1_review.md`; crops `out/x1_review/`.
 
+The S304_full_27 die model (U3's 3D model on the photo's die, its wires then ending on the neighbouring land): the
+user (2026-12-10): "use as is" -> closed, no model variant.
+
 **Resume here (2026-12-10)**: X1 done. Open, only on the user's word: boardview, the faithful design's pinched spokes,
-the S304_full_27 die model, B's U3 variant.
+B's U3 variant.
