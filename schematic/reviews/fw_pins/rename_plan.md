@@ -497,3 +497,7 @@ Estimated: S1 ~40 min, S8 ~40 min, S9 ~15 min of scripts; agents ~1-2 h (emitted
 | O8 | regenerate the PCB review pages under the new names only when the user wants to review again; the old pages (and their stored comments) stay until the S11 deletion, which needs the user's OK |
 | O9 | leave the user's zips; copy each `.kicad_prl` to the new project name (recommended default) |
 | O10 | four commits (recommended default) |
+
+**S11 addendum (doc agent rd3, 2026-12-10):** `out/review_B/` and `out/review_C/` hold 12 hand-made choice pages
+(`step*_choices.html`) that no tool regenerates. Before S11 deletes the old `out/` folders, copy them to
+`out/review_Compact/` / `out/review_Compact_Pro/` (or leave those two folders out of the deletion list).

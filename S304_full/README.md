@@ -1,9 +1,13 @@
 # Board S304_full (PCB2436 REV3) -- redrawn from its photos, every element decided by the agent
 
-Same principle, conventions, tools and agent rules as boards A-D: the shared inputs, the user's decisions for the sensor
-boards, the method and the stops are in `SENSORS.md`; the principle, conventions, decision-file fields and tools in the
-top-level `README.md`; the agent rules in `DRAFTING.md` (for this board every `A` in its commands and paths reads
-`S304_full`). This file holds board S304_full's inputs, measurements, results and status. Main board A; a split of C.
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
+Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the shared
+inputs, the user's decisions for the sensor boards, the method and the stops are in `SENSORS.md`; the principle,
+conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in `DRAFTING.md` (for this
+board every `Mosaic` in its commands and paths reads `S304_full`). This file holds board S304_full's inputs,
+measurements, results and status. Main board Mosaic; a split of Compact_Pro.
 
 ## Inputs
 

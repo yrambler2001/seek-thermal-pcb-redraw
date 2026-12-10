@@ -1,9 +1,12 @@
-# Board B: manufacturers' and the user's 3D models
+# Board Compact: manufacturers' and the user's 3D models
+
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
 The model files in this folder are not in git (each source's own terms); this index is. `draw.py` copies the files
 named by the decision files (`model: {file: "models/<name>.step", ...}`) next to the built board as `3dmodels/`.
 All four are unchanged copies (sha256 checked against their sources), made by drafter m3b (step 8, 2026-12-01). Nothing
-was downloaded for B; no terms were accepted.
+was downloaded for Compact; no terms were accepted.
 
 | Part(s) | File (used?) | Source | Date | Size (bytes), sha256 | Terms (as stated by the source) |
 |---|---|---|---|---|---|

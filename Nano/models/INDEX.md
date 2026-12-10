@@ -1,4 +1,7 @@
-# Board D: manufacturers' and adapted 3D models
+# Board Nano: manufacturers' and adapted 3D models
+
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
 The model files in this folder are not in git (each source's own terms); this index is. `draw.py` copies the files
 named by the decision files (`model: {file: "models/<name>.step", ...}`) next to the built board as `3dmodels/`.

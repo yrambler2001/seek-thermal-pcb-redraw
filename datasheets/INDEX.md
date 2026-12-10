@@ -1,5 +1,8 @@
 # Datasheet index
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 All files were downloaded from the manufacturer's own site on 2026-11-22. Page numbers are PDF page numbers (1-based), followed by the printed page or figure label where it differs.
 
 | Part | Document (title / revision) | Source URL | Local file | Size (bytes) | Pinout | Land pattern / package |

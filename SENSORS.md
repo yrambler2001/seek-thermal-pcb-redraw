@@ -1,25 +1,29 @@
 # The five sensor boards -- redrawn from their photos, every element decided by the agent
 
-Same principle, conventions, tools and agent rules as boards A-D: the top-level `README.md` (principle, conventions,
-decision-file fields, tools, the process checklist) and `DRAFTING.md`. This file holds what the five boards share:
-their inputs, the user's facts and decisions, the method, the status and the checkpoints. Each board's own folder
-(`S206_full/` ... `S304_full_27/`, the same layout as `Compact/`) gets its own README from step 1 for its measurements and
-results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 sensor boards").
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
+Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the
+top-level `README.md` (principle, conventions, decision-file fields, tools, the process checklist) and `DRAFTING.md`.
+This file holds what the five boards share: their inputs, the user's facts and decisions, the method, the status and
+the checkpoints. Each board's own folder (`S206_full/` ... `S304_full_27/`, the same layout as `Compact/`) gets its
+own README from step 1 for its measurements and results. Started 2026-12-01 (the user: "i need to also make 5 PCBs
+for these 5 sensor boards").
 
 ## The boards
 
 | Folder | Board mark | Main board (the user) | Split of (the user) | Notes (first look, 2026-12-01) |
 |---|---|---|---|---|
-| `S206_full` | PCB2433 REV3 (read "PCB2435" until the G4 survey g4m206) | A | B | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
-| `S206_half` | PCB1830 REV2 | A | B | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
-| `S304_full` | PCB2436 REV3 | A | C | blue; three 8-pin filters (L1, L2, L3: the silk; "L4" was a phone-photo misreading) |
-| `S304_half` | PCB1887 REV3 | A | C | blue, "QVGA"; SPI flash (MX25...) on the component side |
-| `S304_full_27` | PCB5103 REV1 | **D** | C | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
+| `S206_full` | PCB2433 REV3 (read "PCB2435" until the G4 survey g4m206) | Mosaic | Compact | green; sensor die + shutter on the sensor side; 30-pin board-to-board connector on the component side |
+| `S206_half` | PCB1830 REV2 | Mosaic | Compact | green; SPI flash (8-pin, 6 x 5) on the component side; a grey blob over the shutter's coil area |
+| `S304_full` | PCB2436 REV3 | Mosaic | Compact_Pro | blue; three 8-pin filters (L1, L2, L3: the silk; "L4" was a phone-photo misreading) |
+| `S304_half` | PCB1887 REV3 | Mosaic | Compact_Pro | blue, "QVGA"; SPI flash (MX25...) on the component side |
+| `S304_full_27` | PCB5103 REV1 | **Nano** | Compact_Pro | blue, "QVGA", "XY-M4", date 2432; R1, R2 (10 R array), C1-C7, U1, U2, L3 |
 
 Each board is ~17-21 mm a side with ~15-25 parts: on the sensor side a bare die, glued and wire bonded, and a coil
 shutter over it; on the component side the board-to-board connector (P3), 0402 parts, a 4-resistor array, 8-pin
 filters, 6-pin ICs (and the SPI flash on the two "half" boards). The pairs and splits are the user's (2026-12-01,
-G1 page): "S304_full_27 pairs with D and the other four with A; 304 is C; 206 is B".
+G1 page, in the old letters): "S304_full_27 pairs with D and the other four with A; 304 is C; 206 is B".
 
 ## Inputs (read-only)
 
@@ -63,30 +67,31 @@ G1 page): "S304_full_27 pairs with D and the other four with A; 304 is C; 206 is
 ### What follows from them
 
 - **Outer layers faithful, inner layers supposed.** F.Cu (the sensor side) and B.Cu (the component side) are read
-  from the photos as on A-D. The inner layers have no photos: they are drawn as **supposed** copper whose job is to
-  join every group of vias the user numbered alike, following the X-ray where it shows a path. They are marked as
-  not faithful (layer names like `In1.Supposed`; the README and the fab notes say so). The number of inner layers
-  (2 or 4, i.e. 4 or 6 copper layers) is the fewest that join every numbered group cleanly; decided in G2 / G3 from
-  the netlist, with crops to the user.
+  from the photos as on the four main boards. The inner layers have no photos: they are drawn as **supposed** copper
+  whose job is to join every group of vias the user numbered alike, following the X-ray where it shows a path. They
+  are marked as not faithful (layer names like `In1.Supposed`; the README and the fab notes say so). The number of
+  inner layers (2 or 4, i.e. 4 or 6 copper layers) is the fewest that join every numbered group cleanly; decided in
+  G2 / G3 from the netlist, with crops to the user.
 - **The numbers**: same number = one connection on the inner layers between vias (measured by the user). **The
   numbering is per photo** (the user: "my numbers might differ across images so "1 is gnd on all PCBs" might be not
   true, but might be true"): a net is identified per board from its copper and parts, never from the number alone.
 - **Paths that no photo shows**: from the X-ray where it shows one, else the shortest clean inner path, listed as
   inferred. A reading that contradicts the user's numbers goes to the user with crops.
 
-### Sensor + main board = a split B or C (the user, 2026-12-01)
+### Sensor + main board = a split Compact or Compact_Pro (the user, 2026-12-01)
 
-The user: "A PCB connected to Sensor PCB ("D" is PCB for sensor "27") schema should be similar to complete "B"
-schema or complete "C" schema (with very small deviations) e.g. these sensors +A or +D pcb is a splitted variants
-of B or C PCBs."
+The user, in the old letters: "A PCB connected to Sensor PCB ("D" is PCB for sensor "27") schema should be similar to
+complete "B" schema or complete "C" schema (with very small deviations) e.g. these sensors +A or +D pcb is a
+splitted variants of B or C PCBs."
 
-- Boards B and C carry their sensor (U3, a wire-bonded die: B 18 fingers at 0.229 mm, C 23 lands at 0.24 mm) and
-  the shutter (TH1 / TH2) on the main board. A sensor board + A (or + D) splits the same circuit over two boards
-  joined by the board-to-board connector.
-- Use in **G2 (netlist)**: a sense check and a naming source. The sensor board's nets should match B's or C's U3 /
-  shutter / filter nets (CAM_DATA0-7, PCLK, MCLK, FRAME, RW, ARESET_N, SHUTTER_A / B, the supplies) up to small
-  deviations; A's or D's connector pins carry the other end. Differences go to the user.
-- Use in **the schematic** (after G5): sensor + A and sensor + D are drawn as split variants of B's or C's schematic.
+- Boards Compact and Compact_Pro carry their sensor (U3, a wire-bonded die: Compact 18 fingers at 0.229 mm,
+  Compact_Pro 23 lands at 0.24 mm) and the shutter (TH1 / TH2) on the main board. A sensor board + Mosaic (or + Nano)
+  splits the same circuit over two boards joined by the board-to-board connector.
+- Use in **G2 (netlist)**: a sense check and a naming source. The sensor board's nets should match Compact's or
+  Compact_Pro's U3 / shutter / filter nets (CAM_DATA0-7, PCLK, MCLK, FRAME, RW, ARESET_N, SHUTTER_A / B, the
+  supplies) up to small deviations; Mosaic's or Nano's connector pins carry the other end. Differences go to the user.
+- Use in **the schematic** (after G5): sensor + Mosaic and sensor + Nano are drawn as split variants of Compact's or
+  Compact_Pro's schematic.
 
 ### The board-to-board connector (the user, 2026-12-01, G1 page)
 
@@ -162,13 +167,14 @@ recommendations stand (1a, 3a).
 ### Settled at the start (method page, no objection)
 
 - Folder names as the user's folders. Inputs and the user's folders read-only.
-- Scale from the ruler scan, checked in step 1 against a known pitch (the pitch wins if they differ, as B's U2 grid).
-- Values from the red labels; IC types from markings; footprints reused from A-D where the part is the same; the
-  sensor die as on B / C (bond fingers are lands, no paste), the shutter as on B / C (its coil terminals); 3D
-  models in step 8 (the user's own sensor / shutter library where it fits).
+- Scale from the ruler scan, checked in step 1 against a known pitch (the pitch wins if they differ, as Compact's U2
+  grid).
+- Values from the red labels; IC types from markings; footprints reused from the four main boards where the part is
+  the same; the sensor die as on Compact / Compact_Pro (bond fingers are lands, no paste), the shutter as on Compact
+  / Compact_Pro (its coil terminals); 3D models in step 8 (the user's own sensor / shutter library where it fits).
 - The design is drawn, not the damage (scorched or scraped corners, glue, epoxy, the blob on S206_half).
 - Board thickness: needed in G5; the user may measure one board with calipers before then.
-- Fab sets: decided in G5 (B's: faithful, JLCPCB, PCBWay x 4 finishes).
+- Fab sets: decided in G5 (Compact's: faithful, JLCPCB, PCBWay x 4 finishes).
 
 ## G1 wave 1 results: steps 1-2 on all five boards (2026-12-02, stop S1a)
 
@@ -981,14 +987,14 @@ joins); "do".
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
 
 Five boards run together, so one stop per group would carry five boards' agent reports in one context. Planned
-instead: a stop at every step, and the big steps split (B needed 9 stops for one board; here 9 for five smaller
-ones). A stop is taken only when no agent is running.
+instead: a stop at every step, and the big steps split (Compact needed 9 stops for one board; here 9 for five
+smaller ones). A stop is taken only when no agent is running.
 
 | Stop | Group | When | For the user |
 |---|---|---|---|
 | S1a | G1 | Steps 1-2 done for all five: inputs registered (the numbers photos onto the sanded layer, the X-rays onto both sides; the values photos are read by eye), scale checked, frames, outlines, holes; reviewed, fixed, committed | crops of the registrations -- **reached 2026-12-02** |
 | S1b | G1 | Step 3 done: parts identified and placed, reviewed, fixed, committed | review page per board (the drawing over the photos, located comments) -- **reached 2026-12-02** |
-| S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (B / C as the reference); the layer count proposed | the netlist questions and the layer count, with crops -- **reached 2026-12-02** |
+| S2 | G2 | Step 4 done: vias, outer readings, the numbered groups, nets named (Compact / Compact_Pro as the reference); the layer count proposed | the netlist questions and the layer count, with crops -- **reached 2026-12-02** |
 | S3a | G3 | Step 5, outer layers: F.Cu and B.Cu routed faithfully, reviewed, fixed | review page -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3b | G3 | Step 5, inner layers: the supposed layers join every numbered group (the X-ray followed where it shows a path), reviewed | review page incl. the X-ray overlay -- **reached 2026-12-02** (S3b without a review: the user's widths 1a) |
 | S3c | G3 | Step 6: teardrops, pours, planes; every net joined, DRC unconnected 0 | review page -- **reached 2026-12-02** |
@@ -1003,4 +1009,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); B's U3 variant. **After S5 (2026-12-03 / 04)**: X-ray renders 2-4 in KiCad; **the user's inner tracks imported on all five** ("The user's inner tracks, imported": power nets kept thin, the user's a), rebuilt with the planes, innercheck clean, DRC 0 / 0, fab sets redone (gerbcheck equal); fresh `out/<board>_draw/` copies for any further drawing. **Next**: the schematic for all nine boards (A-D + the five sensor boards; sensor + A / D = split B / C): method page first.
+**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `out/<board>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `out/review_<board>[-jlcpcb|-pcbway]/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_full V002, S304_full C6.2 / C1.2: "G5 results"); S304_full_27's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); Compact's U3 variant. **After S5 (2026-12-03 / 04)**: X-ray renders 2-4 in KiCad; **the user's inner tracks imported on all five** ("The user's inner tracks, imported": power nets kept thin, the user's a), rebuilt with the planes, innercheck clean, DRC 0 / 0, fab sets redone (gerbcheck equal); fresh `out/<board>_draw/` copies for any further drawing. **Next**: the schematic for all nine boards (Mosaic, Compact, Compact_Pro, Nano + the five sensor boards; sensor + Mosaic / Nano = split Compact / Compact_Pro): method page first.

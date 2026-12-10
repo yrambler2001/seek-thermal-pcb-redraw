@@ -1,12 +1,15 @@
-# pcb_faithful -- boards A and D redrawn from their layer photos, every element decided by the agent
+# pcb_faithful -- boards Mosaic and Nano redrawn from their layer photos, every element decided by the agent
 
-Goal: a production-ready, faithful KiCad 10 design of PCB **board A** (6 copper layers, outline, holes, mask,
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
+Goal: a production-ready, faithful KiCad 10 design of PCB **board Mosaic** (6 copper layers, outline, holes, mask,
 silkscreen, footprints; KiCad project + Gerber and drill files), redrawn from the photos of its ground-down layers.
-**Board A is complete** (steps 1-9). **Board D** follows with the same method and tools (started 2026-11-23): its
-inputs, user decisions, measurements, status and next steps are in **`Nano/README.md`**; this file keeps the
-principle, conventions, decision-file fields and tools (shared by both boards) and board A's own record. Every
-tool takes the board as its first argument (`draw.py Nano`, `view.py Nano ...`). **Board C** (started 2026-11-26, same
-method; the user's order: C, then B, then the schematic): **`Compact_Pro/README.md`**.
+**Board Mosaic is complete** (steps 1-9). **Board Nano** follows with the same method and tools (started 2026-11-23):
+its inputs, user decisions, measurements, status and next steps are in **`Nano/README.md`**; this file keeps the
+principle, conventions, decision-file fields and tools (shared by both boards) and board Mosaic's own record. Every
+tool takes the board as its first argument (`draw.py Nano`, `view.py Nano ...`). **Board Compact_Pro** (started
+2026-11-26, same method; the user's order: Compact_Pro, then Compact, then the schematic): **`Compact_Pro/README.md`**.
 
 ## The principle (the user's, non-negotiable)
 
@@ -46,9 +49,9 @@ measurements, outputs); everything here comes from the photos and the user's own
 ## Layout
 
 ```
-Nano/                    board D, same layout as Mosaic/ (Nano/README.md: its inputs, decisions, results, status)
-Compact_Pro/             board C, same layout (Compact_Pro/README.md; started 2026-11-26)
-Compact/                 board B, same layout (Compact/README.md; started 2026-11-30)
+Nano/                    board Nano, same layout as Mosaic/ (Nano/README.md: its inputs, decisions, results, status)
+Compact_Pro/             board Compact_Pro, same layout (Compact_Pro/README.md; started 2026-11-26)
+Compact/                 board Compact, same layout (Compact/README.md; started 2026-11-30)
 SENSORS.md               the five sensor boards (started 2026-12-01): shared inputs, the user's decisions, method, status,
                          checkpoints S1a-S5; one folder each, same layout: S206_full/ S206_half/ S304_full/ S304_half/ S304_full_27/
 SCHEMATIC.md             the schematic for all nine boards (started 2026-12-04): method research, the user's
@@ -108,12 +111,13 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   `mask_min_web` (KiCad's minimum mask web: openings closer than this merge), `via_tent` (both | none | front |
   back: the sides where the mask covers the vias; KiCad's default both), `mask_via_trim` (`{F: r, B: r, note}`:
   every land opening is cut back by a circle of radius r round each tented via next to it, as the original's fab
-  does (board D); a via whose centre lies on the land is skipped; the build draws each trimmed opening as a mask
+  does (board Nano); a via whose centre lies on the land is skipped; the build draws each trimmed opening as a mask
   polygon `mask trim REF.NUM`, takes the land's own opening away and gives the part its own library variant
   `<land type>__<ref>`; it prints the list). Not written = KiCad's default stays.
   Zones (step 6): `relief_disc_overlap` (mil): how far a plane relief's keep-out overlaps the copper disc of a
-  join with `disc`; default 0.5 (boards A / D were built so: their discs come out 1 mil smaller in diameter than
-  written); board C sets 0 (the disc is drawn at its decided diameter; found by C's step-6b re-review).
+  join with `disc`; default 0.5 (boards Mosaic / Nano were built so: their discs come out 1 mil smaller in diameter
+  than written); board Compact_Pro sets 0 (the disc is drawn at its decided diameter; found by Compact_Pro's step-6b
+  re-review).
   Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
   prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`), `silk_color`, `finish`
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
@@ -146,7 +150,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   link (path, sheet name / file) from `tools/sch_ids.py` once the board has a schematic. A part's own `model`
   (same fields as the footprint's) overrides its footprint's (e.g. C / R / L parts on one 0402 land type); the
   build gives such a part its own library variant `<footprint>__<model>`. A part's own `mask` (mask expansion)
-  overrides its footprint's (board D: one 0402 land type on both sides with different openings); `mask_pads:
+  overrides its footprint's (board Nano: one 0402 land type on both sides with different openings); `mask_pads:
   {NUM: expansion | null}` sets one pad's value for this part only, `null` = the pad gets no opening of its own (its
   opening is a mask graphic, e.g. trimmed round a covered via next to the land). Both also take `[x, y]` (sensor
   boards, 2026-12-03): an opening grown x along the pad's own x axis and y along its y axis (KiCad has one margin
@@ -169,7 +173,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   `{arc: [cx, cy, r, a0, a1]}` (degrees, 0 = +x, 90 = +y down; drawn as straight pieces, sagitta <= 0.05 mil).
 - **joins.yaml** (and `joins/<area>.yaml`): how a pad or via joins the pours of a layer: `{id, at (via id or
   REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w (one width, or a list with
-  one width per spoke for join: spokes), spokes, angle, disc, note}`. `disc` (vias, board D's plane reliefs):
+  one width per spoke for join: spokes), spokes, angle, disc, note}`. `disc` (vias, board Nano's plane reliefs):
   the relief gap starts at a copper disc of this diameter round the via (the zone's own fill) instead of at the
   via's pad.
   `thermal` (pads only): KiCad's own relief with these gap / spoke width / spoke angle overrides. `spokes`: the
@@ -214,7 +218,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   arcs / unfilled shapes widened; filled polygons get an outline stroke; texts unchanged), `rules` (board.yaml
   rules replaced), `drop_rules` ({rule, note}), `add_rules` (rules.yaml entries), `mask` ({fp, mask, pads?, note}
   or {ref, mask, note}: one part's own value), `track_paths` ({track, path, note}: a track's path replaced in the
-  variant, e.g. a nudge for the fab's spacing); added for board D: `via_drill` (smaller via holes drilled at it),
+  variant, e.g. a nudge for the fab's spacing); added for board Nano: `via_drill` (smaller via holes drilled at it),
   `pads` ({fp, pad, note, pts / size / at / shape ...}: a land's geometry replaced, e.g. a corner trimmed for the
   fab's edge distance), `vias` ({via, note, at / dia / dia_inner / dia_layers}: a via moved or a pad made smaller;
   tracks ending on a moved via follow it), `graphics` ({id, note, pts / c / r / w ...}: a board graphic's geometry,
@@ -222,7 +226,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   clearance / min_width / thermal_gap ...}, applied after `zone_min_width`), `exclusions` (DRC findings accepted in
   that variant only).
   `draw.py Mosaic --variant NAME` applies it to the loaded decisions in memory (nothing is written back) and builds
-  `out/Mosaic-NAME/`. **Part files** `variants/NAME.<part>.yaml` (board C, 2026-11-30) are joined with the main file
+  `out/Mosaic-NAME/`. **Part files** `variants/NAME.<part>.yaml` (board Compact_Pro, 2026-11-30) are joined with the main file
   (list fields joined in file order, `rules` merged, other fields only in the main file), so that drafters working
   in parallel each keep their own entries; a part's `mask` entry may name `pads` (that part's `mask_pads` only).
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
@@ -247,7 +251,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
 - `items.py Mosaic X0 Y0 X1 Y1 [--kind ...]`: what the board contains in a box (geometry and nets, no notes).
 - `netcheck.py Mosaic DIR [DIR2]`: bookkeeping of the netlist readings (step 4b): completeness per layer, merge into
   nets through shared vias / plated holes, comparison of two teams. Report-only.
-  A layer may be read in parts (board C's B.Cu: `B.Cu.west.yaml` + `B.Cu.east.yaml`, groups crossing the part
+  A layer may be read in parts (board Compact_Pro's B.Cu: `B.Cu.west.yaml` + `B.Cu.east.yaml`, groups crossing the part
   line name the other part's objects under `ext:`); `--layer L --part NAME --x X0 X1` checks one part.
 - `trackcheck.py Mosaic LAYER [--work NAME] [--box X0 Y0 X1 Y1]`: what the drawn copper of a layer joins, compared with
   the agreed reading (`Mosaic/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
@@ -295,6 +299,8 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   Comments: MIDDLE click (or "comment mode" + left click) = a pin with text; "Copy all comments (JSON)" gives
   `[{board, layer, x, y, units: mil, view, text}]` to paste to Claude (kept in the browser). The page template is
   `tools/compare_page.html`; `--page-only` rewrites index.html from `out/compare/data.json` without rendering.
+  Since the 2026-12-10 rename it cannot compare against `out/prev_73d4fe7` (that tree's boards are `A/` / `D/`, the
+  tool looks for the same board name in both trees; `schematic/reviews/fw_pins/rename_plan.md` P11).
 - `review_html.py Compact_Pro [--work NAME | --variant NAME]` (report-only, the user 2026-11-30): `out/review_Compact_Pro/index.html` (or
   `<work>/review/` for a private build, `out/review_Compact_Pro-NAME/` for a fab variant; comments are kept per build), a local review page of one board's drawing, every layer: All layers (top), F.Cu .. B.Cu,
   F.Mask + F.SilkS, B.Mask + B.SilkS, B side. Each layer as KiCad draws it (default colours), its photo in the board
@@ -327,7 +333,7 @@ step 7 every text was square). A footprint field's `SetTextAngleDegrees` is the 
 The readback's mask opening of a land is KiCad's own shape grown by the expansion (rounded corners on a
 rectangle); step 9 checked it against the plotted Gerbers: equal, except that **KiCad 10 plots a custom-padstack
 pad's mask opening at the bare pad size** (no footprint, board or pad margin; tested on a one-pad board), so H1's
-decided openings are drawn as mask shapes in its footprint (board B: TH1's top opening, a per-face oval padstack, as
+decided openings are drawn as mask shapes in its footprint (board Compact: TH1's top opening, a per-face oval padstack, as
 the board graphic GMT08; step 9's gerbcheck found it).
 
 ## Inputs
@@ -357,7 +363,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ## User facts and decisions
 
-- Board A 1.2 mm thick (board D: 0.8 mm, user 2026-11-23, see Nano/README.md). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
+- Board Mosaic 1.2 mm thick (board Nano: 0.8 mm, user 2026-11-23, see Nano/README.md). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
 - U1 = LP5907SNX-2.8/NOPB. J1 = the user's own non-standard pad layout (JTAG/USB); no library part.
 - Clearance 5 mil (approved). Teardrops on. Ground pours follow the original's areas. Vias and pads join pours
   as on the photo: thermal spokes where the photo shows them, solid where it is solid (user, 2026-11-23; this
@@ -1088,8 +1094,9 @@ D 5632 x 8320). Both boards' inputs now point there.
   D: TBW015's SW run 0.11): DRC 0 violations, 0 unconnected on both; readback 0.
 - **The previous version** (for comparison, the user 2026-11-26): git tag `pre-v3-reshape` (= 73d4fe7, step 9 done,
   v2 photos). Built into `out/prev_73d4fe7/` (git-ignored): `git archive pre-v3-reshape | tar -x -C out/prev_73d4fe7`,
-  photo paths in its `Mosaic|Nano/inputs.yaml` made absolute (the copy sits deeper), `Mosaic|Nano/models` copied, then from that folder
-  `../../.venv/Scripts/python.exe tools/draw.py Mosaic --drc` (D likewise) -> `out/prev_73d4fe7/out/A/A.kicad_pro`.
+  photo paths in its `A|D/inputs.yaml` made absolute (the copy sits deeper), `A|D/models` copied in (since the
+  rename from `Mosaic|Nano/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py A --drc`
+  (D likewise) -> `out/prev_73d4fe7/out/A/A.kicad_pro` (the old tree keeps the old names).
 - **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): A vias F.Cu rms 0.49
   (140 rings; 3 vias-in-J1-pads read the oval land, not the ring), B.Cu rms 0.43 (max 0.93), U2 balls rms 0.40
   (max 0.87); D vias F.Cu rms 0.23 (max 0.61), B.Cu rms 0.39 (max 0.89), U2 balls rms 0.31 (max 0.67).
@@ -1129,7 +1136,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Status
 
-Board A below; board D: `Nano/README.md`; board C: `Compact_Pro/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board B: `Compact/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards; **steps 1-9 done 2026-12-03, stop S5**: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the schematic for all nine boards**: `SCHEMATIC.md` (started 2026-12-04: method research done, the method page waits for the user).
+Board Mosaic below; board Nano: `Nano/README.md`; board Compact_Pro: `Compact_Pro/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board Compact: `Compact/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards; **steps 1-9 done 2026-12-03, stop S5**: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the schematic for all nine boards**: `SCHEMATIC.md` (started 2026-12-04: method research done, the method page waits for the user).
 
 | Step | State |
 |---|---|
@@ -1142,7 +1149,7 @@ Board A below; board D: `Nano/README.md`; board C: `Compact_Pro/README.md` (step
 | 7. Silkscreen and mask | **done**: method (register, survey, parallel drafters); mask expansion per land type (2.0 class, U2 2.57, J2 2.5, L3 1.4, U4 EP 0), all vias tented; designators as reference texts, part marks, board text; 2 surveys, 2 independent reviews processed ("Step 7a/7b/7c results") |
 | 8. DRC to zero, then the user's review in KiCad | **done**: lands re-measured and reviewed (8a), silk text rule, silk / via / tight-spot exceptions as decided by the user, 9 clearance spots moved <= 0.72 mil (8c); 0 violations, 0 unconnected; the user's first KiCad findings done (8d) |
 | 9. Gerbers and drill files | **done (C7)**: two sets (faithful in 3 finishes, JLCPCB-adapted in ENIG), all outputs; stack-up; independent Gerber check (gerbonara) = design; 3 reviews vs photos; fixes: H1 / U1 mask openings, teardrops (fitted to the original's flares) |
-| 10. Reshape to the v3 photos (A and D, 2026-11-26) | **done**: v2 -> v3 measured (smooth: A twist max 2.1, D stretch max 1.1), the user's choices (BGA scale, outline kept, scripts + 1 reviewer per board); drawing moved, tracks squared, photo frame / cubic fields on v3; 2 independent reviews (~0.3 mil rms); variants re-tuned (v10); DRC 0 / 0 on all 6 builds; fab files regenerated; the user: edge pours kept uniform, loop necks "widen 2, keep 2" |
+| 10. Reshape to the v3 photos (Mosaic and Nano, 2026-11-26) | **done**: v2 -> v3 measured (smooth: Mosaic twist max 2.1, Nano stretch max 1.1), the user's choices (BGA scale, outline kept, scripts + 1 reviewer per board); drawing moved, tracks squared, photo frame / cubic fields on v3; 2 independent reviews (~0.3 mil rms); variants re-tuned (v10); DRC 0 / 0 on all 6 builds; fab files regenerated; the user: edge pours kept uniform, loop necks "widen 2, keep 2" |
 
 ## Compaction checkpoints (user, 2026-11-22)
 
@@ -1161,7 +1168,7 @@ Before asking, the agent:
 | C4 | Step 6 done: zones drawn, reviewed, DRC on zones clean |
 | C5 | Step 7 done: silkscreen and mask |
 | C6 | Step 8: DRC at zero, before the user's own KiCad review |
-| C7 | Step 9 done: Gerbers / drill files written and checked (before board D) |
+| C7 | Step 9 done: Gerbers / drill files written and checked (before board Nano) |
 
 **After C1 the agent works as an orchestrator** (user's OK, 2026-11-22). Drafter agents do the image-heavy
 measuring and write decision entries with evidence notes. Each drafter writes its own file, so parallel agents
@@ -1180,9 +1187,9 @@ The PDFs are not in git; the index is.
 There is also a checkpoint whenever a session gets long in the middle of a step: only right after a committed
 sub-step (one area, one layer), never with uncommitted findings or reviewer results held only in context.
 
-## Process checklist for every board (orchestrator; written 2026-11-27 after board C started without it)
+## Process checklist for every board (orchestrator; written 2026-11-27 after board Compact_Pro started without it)
 
-Read this at a board's start and again before each step. Board C began from memory notes and D's README only, and
+Read this at a board's start and again before each step. Board Compact_Pro began from memory notes and Nano's README only, and
 missed the compaction plan and the agent-size rule below; this list is the fix.
 
 1. **At the board's start**, re-read: this README's "The principle", "Conventions", "Layout", "Decision file fields",
@@ -1191,17 +1198,17 @@ missed the compaction plan and the agent-size rule below; this list is the fix.
    with comments and crops, marks are hints, no over-polishing, compaction checkpoints, always commit).
 2. **The board's README** gets, from the start: inputs, the user's decisions, a **C1-C7 compaction checkpoint table**,
    a status table and a "Resume here" line.
-3. **Every step's method is discussed with the user first** (D, C); research and surveys go to AGENTS, not to my own
+3. **Every step's method is discussed with the user first** (Nano, Compact_Pro); research and surveys go to AGENTS, not to my own
    measuring loops (user 2026-11-26: "you should run agent to research").
 4. **Agents in small batches**: ~5 items per agent (2-3 when large), in waves; all agents on **Opus** (the user,
    2026-11-27: "use opus, not sonnet"; replaces the earlier Sonnet suggestion for fixers); checking by
    separate REVIEWER agents (photos + drawing only, never the drafter's notes), also in small groups; I do not
    re-render or re-verify single fixes myself, I route the reviewer's verdict to a fixer and its result to a
-   re-review (the user, 2026-11-26). Board C's step-3 drafters (22-28 parts each, ~350-430k tokens, 140-200 tool
+   re-review (the user, 2026-11-26). Board Compact_Pro's step-3 drafters (22-28 parts each, ~350-430k tokens, 140-200 tool
    calls) were too big: split such work by area AND by part count.
 5. **Questions to the user always come with crops**; at checkpoints, a review page with the drawing over the photos
    and located comments (`tools/compare_html.py`, middle-click comments -> JSON).
-6. **Builds**: agents only `draw.py Compact --work <id>`; a plain `draw.py Compact` only when no agent drafts or reviews on the
+6. **Builds**: agents only `draw.py <B> --work <id>`; a plain `draw.py <B>` only when no agent drafts or reviews on the
    shared build, and with KiCad closed.
 7. **Commit at every working state**; at each checkpoint: commit, README current (status, open questions, "Resume
    here"), memory note, then ask the user to compact. Agent reports are saved in `<B>/reviews/` before anything
@@ -1226,4 +1233,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (2026-11-26): boards A and D reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `out/Mosaic/fab/`, `out/Nano/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). The user's word on the follow-ups: edge pours kept uniform (1-2.7 mil off v3 along the top), loop necks "widen 2, keep 2". Rebuild a board: `draw.py Compact --drc`, `draw.py Compact --variant jlcpcb|pcbway --drc`, `fab.py Compact`, `gerbcheck.py Compact --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for A and D together (user, 2026-11-23): discuss the method with the user first.
+**Resume here (2026-11-26): boards Mosaic and Nano reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `out/Mosaic/fab/`, `out/Nano/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). The user's word on the follow-ups: edge pours kept uniform (1-2.7 mil off v3 along the top), loop necks "widen 2, keep 2". Rebuild a board: `draw.py <B> --drc`, `draw.py <B> --variant jlcpcb|pcbway --drc`, `fab.py <B>`, `gerbcheck.py <B> --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for Mosaic and Nano together (user, 2026-11-23): discuss the method with the user first.

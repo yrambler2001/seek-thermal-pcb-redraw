@@ -1,9 +1,12 @@
 # Board S206_full (PCB2433 REV3; read "PCB2435" until the G4 survey g4m206) -- redrawn from its photos, every element decided by the agent
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 Shared inputs, the user's facts and decisions, the method and the stops of the five sensor boards: `SENSORS.md`. The
 principle, conventions, decision-file fields, tools and the process checklist: the top-level `README.md`; the agent
-rules: `DRAFTING.md` (for this board every `A` in its commands and paths reads `S206_full`). Main board A; a split of
-board B (SENSORS.md). This file holds the board's own inputs, measurements, results and status.
+rules: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S206_full`). Main board Mosaic; a
+split of board Compact (SENSORS.md). This file holds the board's own inputs, measurements, results and status.
 
 ## Inputs
 

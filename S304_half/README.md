@@ -1,9 +1,13 @@
 # Board S304_half (PCB1887 REV3) -- redrawn from its photos, every element decided by the agent
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 The five sensor boards share their inputs, the user's facts and decisions, the method and the stops: `SENSORS.md`. The
 principle, conventions, decision-file fields and tools: the top-level `README.md`; the rules for drafter / reader /
-reviewer agents: `DRAFTING.md` (for this board every `A` in its commands and paths reads `S304_half`). This file holds
-board S304_half's inputs, measurements, decisions and status. Main board A; a split of board C (SENSORS.md). Marked "QVGA".
+reviewer agents: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_half`). This file
+holds board S304_half's inputs, measurements, decisions and status. Main board Mosaic; a split of board Compact_Pro
+(SENSORS.md). Marked "QVGA".
 
 ## Inputs
 

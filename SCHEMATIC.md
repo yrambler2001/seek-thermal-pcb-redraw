@@ -1,13 +1,17 @@
 # The schematic for all nine boards (started 2026-12-04)
 
-Boards A, B, C, D and the five sensor boards (S206_full, S206_half, S304_full, S304_half, S304_full_27) are drawn
-(steps 1-9 done; `README.md`, `<board>/README.md`, `SENSORS.md`). This stage draws their schematics from the PCBs
-(PCB -> schematic), with the same principle: agents decide every element in YAML decision files, scripts draw,
-checks and independent reviewers verify.
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
+Boards Mosaic, Compact, Compact_Pro, Nano and the five sensor boards (S206_full, S206_half, S304_full, S304_half,
+S304_full_27) are drawn (steps 1-9 done; `README.md`, `<board>/README.md`, `SENSORS.md`). This stage draws their
+schematics from the PCBs (PCB -> schematic), with the same principle: agents decide every element in YAML decision
+files, scripts draw, checks and independent reviewers verify.
 
 The user's order (2026-12-01, SENSORS.md 1a): the sensor boards first, then the schematic for all nine boards with
-one method. The split relation (SENSORS.md): a sensor board + A (or + D) is a split variant of the complete board
-B or C (206 = split of B, 304 = split of C; S304_full_27 pairs with D, the other four with A).
+one method. The split relation (SENSORS.md): a sensor board + Mosaic (or + Nano) is a split variant of the complete
+board Compact or Compact_Pro (206 = split of Compact, 304 = split of Compact_Pro; S304_full_27 pairs with Nano, the
+other four with Mosaic).
 
 ## Method research (2026-12-04)
 
@@ -72,11 +76,11 @@ DRC 0 / 0, fab sets regenerated, gerbcheck equal.
 | **SC0a** (question stop) | the naming / conventions page for the user (renames per board, conflicts with earlier answers); symbols reviewed (rsy) | rsy |
 | 0, wave 2 | apply the renames / fields / refs on all nine boards, rebuild (identical copper), DRC, fab sets, gerbcheck; the schematic style guide (`DRAFTING.md` "Schematic") | ra (+ fab rebuild) |
 | **SC0** (compaction) | phase 0 committed: PCBs refactored, tools, symbol library, style guide | |
-| 1 | pilot C: sheet drafters (supply, MCU + memory, USB + auth, sensor + shutter), templates cut from C (processor block, 23-land die block), "senior designer" reviewers, fixers; checks parity 0 / netlist 0 / ERC 0 | ~4 drafters, 2 reviewers, fixers |
-| **SC1** (compaction) | C's schematic + review page for the user | |
-| 2 | B (own 18-land die template), A, D from C's templates; reviews | ~4-6 drafters, reviewers |
-| **SC2** (compaction) | B / A / D + review page | |
-| 3 | five sensor boards from B's / C's sensor templates; five combined pair projects; pair check vs B / C | ~5 drafters, reviewers |
+| 1 | pilot Compact_Pro: sheet drafters (supply, MCU + memory, USB + auth, sensor + shutter), templates cut from Compact_Pro (processor block, 23-land die block), "senior designer" reviewers, fixers; checks parity 0 / netlist 0 / ERC 0 | ~4 drafters, 2 reviewers, fixers |
+| **SC1** (compaction) | Compact_Pro's schematic + review page for the user | |
+| 2 | Compact (own 18-land die template), Mosaic, Nano from Compact_Pro's templates; reviews | ~4-6 drafters, reviewers |
+| **SC2** (compaction) | Compact / Mosaic / Nano + review page | |
+| 3 | five sensor boards from Compact's / Compact_Pro's sensor templates; five combined pair projects; pair check vs Compact / Compact_Pro | ~5 drafters, reviewers |
 | **SC3** (compaction) | sensor boards + pairs + review page | |
 | 4 | the user's comments applied | fixers |
 
@@ -543,7 +547,7 @@ The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (S
 "Found, for the user's review" bullet; S206_full / S304_full rebuilt: `work/schematic/orch/sp_shared.sh`, outputs
 `sp_shared.out` / `sp_shared2.out`).
 
-**Resume here (2026-12-10)**: X1, die model, B's U3 and the spokes done. Open, only on the user's word: boardview.
+**Resume here (2026-12-10)**: X1, die model, Compact's U3 and the spokes done. Open, only on the user's word: boardview.
 
 ## After the stage: the firmware pin check, fixes fx1 / fx2 (2026-12-10)
 

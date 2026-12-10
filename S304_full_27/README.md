@@ -1,9 +1,13 @@
 # Board S304_full_27 (PCB5103 REV1) -- redrawn from its photos, every element decided by the agent
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 One of the five sensor boards: the shared inputs, the user's facts and decisions, the method and the stops are in
 `SENSORS.md`; the principle, conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in
-`DRAFTING.md` (for this board every `A` in its commands and paths reads `S304_full_27`). This file holds the board's own
-inputs, measurements, results and status. Main board **D**, a split of board **C** (the user, SENSORS.md).
+`DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_full_27`). This file holds the board's
+own inputs, measurements, results and status. Main board **Nano**, a split of board **Compact_Pro** (the user,
+SENSORS.md).
 
 ## Inputs
 

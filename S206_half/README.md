@@ -1,8 +1,11 @@
 # Board S206_half (PCB1830 REV2) -- redrawn from its photos, every element decided by the agent
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 One of the five sensor boards: shared inputs, the user's decisions, the method and the stops are in `../SENSORS.md`;
 the principle, conventions, decision-file fields and tools in `../README.md`, the agents' rules in `../DRAFTING.md`.
-Main board A; a split of board B (SENSORS.md).
+Main board Mosaic; a split of board Compact (SENSORS.md).
 
 ## Inputs
 

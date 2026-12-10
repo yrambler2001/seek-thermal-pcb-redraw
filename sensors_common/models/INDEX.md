@@ -1,5 +1,8 @@
 # Sensor boards: shared manufacturers' 3D models
 
+> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
+> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
 The model files in this folder are not in git (each source's own terms); this index is. A board's decision files
 reach them as `model: {file: "../sensors_common/models/<name>.step", ...}` (`fa.model_path` = the board folder +
 the file), and `draw.py` copies the files in use next to the built board as `3dmodels/`. Downloads are handled as data
