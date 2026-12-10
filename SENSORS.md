@@ -3,7 +3,7 @@
 Same principle, conventions, tools and agent rules as boards A-D: the top-level `README.md` (principle, conventions,
 decision-file fields, tools, the process checklist) and `DRAFTING.md`. This file holds what the five boards share:
 their inputs, the user's facts and decisions, the method, the status and the checkpoints. Each board's own folder
-(`S206_full/` ... `S304_full_27/`, the same layout as `B/`) gets its own README from step 1 for its measurements and
+(`S206_full/` ... `S304_full_27/`, the same layout as `Compact/`) gets its own README from step 1 for its measurements and
 results. Started 2026-12-01 (the user: "i need to also make 5 PCBs for these 5 sensor boards").
 
 ## The boards

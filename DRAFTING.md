@@ -2,15 +2,15 @@
 
 You are helping redraw PCB **board A** in KiCad 10 from photos of its ground-down layers. Read this file
 completely before you start. **Board D** uses the same rules: when your brief names board D, every `A` in the
-commands and paths below reads `D` (`tools\view.py D ...`, `D/decisions/...`, `work\D\views\<your-id>\`), and
-`D/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
+commands and paths below reads `D` (`tools\view.py Nano ...`, `Nano/decisions/...`, `work\Nano\views\<your-id>\`), and
+`Nano/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
 which single file you write. `README.md` has the background, the measurements so far and the decision-file field
 reference ("Decision file fields").
 
 ## The principle
 
 Every element of the design is a decision made by an agent from photo evidence and written into a decision file
-(`A/decisions/...`), one entry per element, with a `note:` that gives the evidence. Scripts only draw
+(`Mosaic/decisions/...`), one entry per element, with a `note:` that gives the evidence. Scripts only draw
 (`draw.py`), show (`view.py`, `items.py`) and measure (`measure.py`); they never decide or correct anything.
 So: **you decide, and you write down why.** When you cannot decide, say so in your report. Never guess silently,
 and never round a value to make it look nice.
@@ -21,11 +21,11 @@ and never round a value to make it look nice.
 |---|---|---|
 | Drafter | photos, tools, the decision files | only the file named in the brief, plus a short report |
 | Reader (netlist) | photos, tools, the drawing (parts, vias); not the other readers' files | only its own reading file |
-| Reviewer | photos and the drawing only (`view.py`, `items.py`, `measure.py`); **not** the decision files' notes, not the drafter's report | only its review in `A/reviews/` |
+| Reviewer | photos and the drawing only (`view.py`, `items.py`, `measure.py`); **not** the decision files' notes, not the drafter's report | only its review in `Mosaic/reviews/` |
 
 The orchestrator (the main session) writes the briefs, checks drafts, resolves disagreements, redraws, runs DRC
 and commits. **Agents never run git, never run `draw.py` unless the brief says so, and then only as
-`draw.py A --work <your-id>`** (a private build; plain runs would overwrite the shared `out/` and `work/` files),
+`draw.py Mosaic --work <your-id>`** (a private build; plain runs would overwrite the shared `out/` and `work/` files),
 and never edit files other than their own.
 
 ## Board, units, coordinates
@@ -36,7 +36,7 @@ and never edit files other than their own.
   in top view: one (x, y) is the same place on every layer.
 - KiCad shows the same numbers relative to its grid origin (page (4000, 4000) mil).
 - 6 copper layers, top to bottom: F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu. Board 1.2 mm thick.
-- Parts: 49 placed (`A/decisions/parts.yaml`); a pad is named `REF.NUM` (e.g. `U2.C3`, `J1.4`, `C8.1`).
+- Parts: 49 placed (`Mosaic/decisions/parts.yaml`); a pad is named `REF.NUM` (e.g. `U2.C3`, `J1.4`, `C8.1`).
   BGA U2 balls are named by row letter + column (A1 .. K10, no I).
 
 ## Photos (read-only inputs)
@@ -67,7 +67,7 @@ the mask, residual 0.4 / 0.65 mil), so a mask opening and its land are compared 
 them is the fab's own mask registration. The notes photos (F.Notes, B.Notes) are not corrected (~1-3 mil off):
 use them only to read texts and marks, never for positions or sizes.
 
-The photos are the user's **final** repaired set. `A/inputs.yaml` also lists `LAYER@preview` (the older preview
+The photos are the user's **final** repaired set. `Mosaic/inputs.yaml` also lists `LAYER@preview` (the older preview
 photos, same geometry): use those only when a brief asks for a before / after comparison; otherwise always use
 the plain layer names of the table above.
 
@@ -81,38 +81,38 @@ connects to it; unconnected vias show only the plated barrel (d ~8.7).
 
 Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (Bash).
 
-- **view** (X Y = the crop's centre): `tools\view.py A LAYER X Y W [H] --zoom Z --overlay auto|none|all|L1,L2 [--fill] [--labels]
-  [--grid G] [--mark X,Y,TEXT] --out work\A\views\<your-id>\<name>.png` -> a PNG crop with a coordinate grid
+- **view** (X Y = the crop's centre): `tools\view.py Mosaic LAYER X Y W [H] --zoom Z --overlay auto|none|all|L1,L2 [--fill] [--labels]
+  [--grid G] [--mark X,Y,TEXT] --out work\Mosaic\views\<your-id>\<name>.png` -> a PNG crop with a coordinate grid
   (labels in mil) and the current drawing over it; open the PNG with your file-reading tool to see it.
-  **Always use `--out` under your own folder** `work\A\views\<your-id>\` (several agents run at once).
+  **Always use `--out` under your own folder** `work\Mosaic\views\<your-id>\` (several agents run at once).
   Good sizes: 100-150 mil crops at `--zoom 5`-`6`; BGA and fine pitch 50-80 mil at `--zoom 10`-`12`.
   `--overlay none` shows the bare photo; `--labels` writes pad / via / net names on the drawing.
-- **items**: `tools\items.py A X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L]` ->
+- **items**: `tools\items.py Mosaic X0 Y0 X1 Y1 [--kind pad,via,track,zone,edge,graphic,footprint] [--layer L]` ->
   what the drawn board has in a box (positions, sizes, nets), without notes.
-- **private build** (only when your brief says so): `tools\draw.py A --work <your-id> [--drc]` draws the board
-  from all decision files (yours included) into `work\A\drafts\<your-id>\` only; then pass `--work <your-id>` to
+- **private build** (only when your brief says so): `tools\draw.py Mosaic --work <your-id> [--drc]` draws the board
+  from all decision files (yours included) into `work\Mosaic\drafts\<your-id>\` only; then pass `--work <your-id>` to
   `view.py` and `items.py` to see your own drawing. Never run `draw.py` without `--work`.
-- **trackcheck** (report-only): `tools\trackcheck.py A LAYER --work <your-id> [--box X0 Y0 X1 Y1]` -> which
-  groups of the agreed netlist reading (`A\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
+- **trackcheck** (report-only): `tools\trackcheck.py Mosaic LAYER --work <your-id> [--box X0 Y0 X1 Y1]` -> which
+  groups of the agreed netlist reading (`Mosaic\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
   `joined`, `open` (in several pieces), `not drawn yet`, `EXTRA JOIN` (drawn copper joins different groups:
   a mistake) and `loose` (copper touching no pad / via).
-- **zonecheck** (report-only, zones step): `tools\zonecheck.py A LAYER [--work <your-id>] [--box X0 Y0 X1 Y1]
-  [--thr T] [--tol 1] [--png work\A\views\<your-id>\<name>.png]` -> the spots where the drawn copper of the
+- **zonecheck** (report-only, zones step): `tools\zonecheck.py Mosaic LAYER [--work <your-id>] [--box X0 Y0 X1 Y1]
+  [--thr T] [--tol 1] [--png work\Mosaic\views\<your-id>\<name>.png]` -> the spots where the drawn copper of the
   layer (fills, tracks, lands, flashed via rings) and the photo's copper differ: `MISSING` (photo copper not
   drawn) and `EXTRA` (drawn copper over bare laminate), with centre, box, area and thickness, largest first;
   differences thinner than `--tol` (edge noise, registration) and the drill holes (d 10 around each) are not
   compared. Teardrop flares at lands / vias show as small MISSING slivers (KiCad adds teardrops later). The
   picture shows the photo grey, MISSING red, EXTRA blue, the drawn outline green. Look at every listed spot
   with `view.py` and measure it: the tool decides nothing.
-- **maskcheck** (report-only, step 7): `tools\maskcheck.py A F|B [--work <your-id>] [--box X0 Y0 X1 Y1]
-  [--tol 1.5] [--png work\A\views\<your-id>\<name>.png]` -> where the drawn mask openings / silkscreen of one
+- **maskcheck** (report-only, step 7): `tools\maskcheck.py Mosaic F|B [--work <your-id>] [--box X0 Y0 X1 Y1]
+  [--tol 1.5] [--png work\Mosaic\views\<your-id>\<name>.png]` -> where the drawn mask openings / silkscreen of one
   side differ from the mask photo (F = F.Mask photo, B = B.Mask photo): `WHITE` (not mask on the photo --
   opening finish, bare laminate inside an opening, or silk ink -- that is neither a drawn opening nor drawn silk;
   `cu` = share on drawn copper), `OPEN+` (drawn opening where the photo has mask), `SILK+` (drawn silk where the
   photo has mask), with centre, box, area and thickness. The fab's measured mask / silk shifts (step 7) are
   applied to the drawing before comparing; via discs (d 20) are not compared. Bright reflections along copper
   edges under the mask also read white: look at every spot with `view.py`; the tool decides nothing.
-- **measure** (report-only): `tools\measure.py A COMMAND LAYER ...`
+- **measure** (report-only): `tools\measure.py Mosaic COMMAND LAYER ...`
   - `width LAYER X Y [--angle DEG] [--dark] [--len L]`: copper (or gap) width across a line.
   - `cut LAYER X Y --angle DEG [--len L] [--dark]` (DEG = the direction of the profile line, across the trace):
     one profile through a point: every copper plateau (gap with `--dark`) it crosses, with centre, width, x+y and
@@ -157,8 +157,8 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   fields". Coordinates in mil, `[x, y]`. Track ends may name a pad (`U2.C3`) or a via id.
 - Ids are unique across the whole board: use the id prefix your brief gives you.
 - Every entry has a `note:` with the evidence (command, layer, numbers), unless the brief says otherwise.
-- Per-drafter files: `A/decisions/vias/<area>.yaml`, `A/decisions/tracks/<layer>/<area>.yaml`,
-  `A/decisions/zones/<area>.yaml`, `A/decisions/graphics/<area>.yaml` are all loaded together with the plain
+- Per-drafter files: `Mosaic/decisions/vias/<area>.yaml`, `Mosaic/decisions/tracks/<layer>/<area>.yaml`,
+  `Mosaic/decisions/zones/<area>.yaml`, `Mosaic/decisions/graphics/<area>.yaml` are all loaded together with the plain
   `vias.yaml` / `tracks/<layer>.yaml` / ... files. Write only the file named in your brief.
 - Generated folders `out/` and `work/` are overwritten by every redraw: never put decisions there.
 
@@ -168,7 +168,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 - Each finding: place (x, y, layer), what the photo shows, the measured numbers (command), what the drawing has,
   and a suggested change; classify as **wrong** (measured difference above noise or a misread connection),
   **doubtful** (cannot be decided from the photos) or **ok**. Also list what you checked and found right.
-- Write the review to `A/reviews/<name given in the brief>.md`.
+- Write the review to `Mosaic/reviews/<name given in the brief>.md`.
 
 ## Your final report (your last message)
 
@@ -189,11 +189,11 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 5: list each one in your report (place, which pads / vias it joins) for the zones step.
 
 - **Entry:** `- {id: <PREFIX>001, net: NET, w: W, path: [END, CORNER, ..., END], note: "..."}` in the file your
-  brief names (`A/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
+  brief names (`Mosaic/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
   continuous trace between two ends; a branch is its own entry ending on the trunk.
 - **`tracks/<layer>/user.yaml`** holds tracks the user drew in KiCad (`tools/kicad_import.py`): they are the user's
   decisions. Keep them as they are; if one cannot stay (a DRC error, a net clash), report it, do not re-route it.
-- **Net:** the net of the pads / vias it joins (`items.py` shows them; `A/decisions/nets.yaml`). `draw.py` reports
+- **Net:** the net of the pads / vias it joins (`items.py` shows them; `Mosaic/decisions/nets.yaml`). `draw.py` reports
   a track whose end names a pad or via of another net.
 - **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's
   axis passes within ~1 mil of that centre (the last segment then aims at the centre; the measured axis is not
@@ -214,12 +214,12 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   segment is exactly horizontal, vertical or diagonal (|dx| = |dy|), on the measured centreline. Another angle
   only where the photo clearly shows one (say so in the note; `draw.py` lists every off-45 segment). Curves
   become short 45-degree steps.
-- **Centreline:** measure it, do not guess. Best: `measure.py A cut LAYER X Y --angle DEG [--len L]` (one profile
+- **Centreline:** measure it, do not guess. Best: `measure.py Mosaic cut LAYER X Y --angle DEG [--len L]` (one profile
   across the trace(s): each copper plateau's centre, width, and x+y / x-y for diagonals; `--at` repeats it at
   more points); also `edges` (centre = midpoint of the two edges) or `edgeline` along a long run. Note the
   numbers. Coordinates read by eye off a crop can be 2-5 mil off even at high zoom: confirm a position with
   `view.py --mark X,Y` or a cut before you use it.
-- **Width:** measure at least 2 spots on straight runs (`measure.py A width LAYER X Y --angle DEG`, the angle
+- **Width:** measure at least 2 spots on straight runs (`measure.py Mosaic width LAYER X Y --angle DEG`, the angle
   across the trace, **with `--len 10`** or a fixed `--thr` at the mid-level of the printed laminate / copper
   levels: the default +-40 mil search can take in neighbouring copper and give false 1-2 mil readings; `cut`
   gives the width too) and write the values in the note (`w meas 4.2 / 4.4`). `w` is the **width class** from the
@@ -228,20 +228,20 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 - **Visual drafting only:** find and follow traces by eye on `view.py` crops. No scripts that trace copper
   automatically (skeletons, contours, connected components, Hough lines); scripts that only batch `measure.py`
   calls at points you chose are fine.
-- **Self-check before reporting:** `draw.py A --work <your-id> --drc`: no PROBLEM line for your file; off-45 notes
-  only where you meant them; DRC (`work\A\drafts\<your-id>\drc.json`): no clearance error or short involving
+- **Self-check before reporting:** `draw.py Mosaic --work <your-id> --drc`: no PROBLEM line for your file; off-45 notes
+  only where you meant them; DRC (`work\Mosaic\drafts\<your-id>\drc.json`): no clearance error or short involving
   your tracks unless the photo shows that gap (then give the measured gap; a centreline shift of up to 0.2 mil,
-  below the measurement noise, to keep the 5-mil clearance is fine: note it; never more). `trackcheck.py A LAYER --work
+  below the measurement noise, to keep the 5-mil clearance is fine: note it; never more). `trackcheck.py Mosaic LAYER --work
   <your-id> --box <your area>`: every group your tracks serve `joined`, no `EXTRA JOIN`, no `loose`; the open
   groups left are pours / areas for the zones step (list them). Check your drawing over the photo with
   `view.py --work <your-id> --overlay auto` along every trace.
 - **Ownership:** your brief lists the reading groups you own (ids and members from
-  `A/netlist/team1/<layer>.yaml`, whose notes describe each copper path). Draw every plain trace of those groups
+  `Mosaic/netlist/team1/<layer>.yaml`, whose notes describe each copper path). Draw every plain trace of those groups
   completely, also where it runs outside your area; draw nothing of other groups (other drafters work at the same
   time, so their tracks may appear in your build, or a half-written file of theirs may be reported: ignore it).
   `trackcheck.py ... --groups G1,G2,...` reports just your groups.
 
-**Width classes** (orchestrator, 2026-11-23, from the width survey `A/reviews/step5a_width_survey.md`). Each
+**Width classes** (orchestrator, 2026-11-23, from the width survey `Mosaic/reviews/step5a_width_survey.md`). Each
 layer's photo reads all copper a little wider or narrower (etch, grinding, photo): the same offset shows on the via
 rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width = raw reading + layer offset:**
 
@@ -267,7 +267,7 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   reads 10 - 12 (the rest is teardrop). Between (~5 - 7 raw): thin when neighbours of the same kind are thin, else
   say so in the report. (Orchestrator, 2026-11-23, after the first F.Cu drafts.)
 
-**Width classes, board D** (orchestrator, 2026-11-24, from D's own survey `D/reviews/step5a_width_survey.md`; for
+**Width classes, board D** (orchestrator, 2026-11-24, from D's own survey `Nano/reviews/step5a_width_survey.md`; for
 board D they **replace** board A's table and numbers above; the rules on local spots, necks, flares / teardrops and
 very short links apply with D's numbers). Offsets from the via artwork: the outer rings read the decided 15.82 on both
 faces; In3 reads copper 0.3 wider than In2 (same via artwork); inner vs outer from the trace classes. One reading
@@ -295,7 +295,7 @@ scatters +-0.2 along a run. **Design width = raw reading + layer offset** (gaps:
   via's hole: within drill / 2 + w / 2 = 4.6 mil (thin) of the via centre (the "Ends" rule). On the inner photos the
   drilled holes sit ~3 mil right (+x) of the artwork; the drawing follows the artwork (pad / anti-pad centres).
 
-**Width classes, board C** (orchestrator, 2026-11-27, from C's own surveys `C/reviews/step5a_width_survey_outer.md`
+**Width classes, board C** (orchestrator, 2026-11-27, from C's own surveys `Compact_Pro/reviews/step5a_width_survey_outer.md`
 (`wso`) and `_inner.md` (`wsi`); for board C they **replace** board A's and board D's tables above; the rules on local
 spots, necks, flares / teardrops and very short links apply with C's numbers). Offsets from the via artwork: the
 decided ring 16.25 is the mean of the two faces (F.Cu reads 16.05, B.Cu 16.33); the inner pads are the same artwork
@@ -334,7 +334,7 @@ scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (
   bottom-edge strip 2.6 at x 353-390) and the F.Cu bands / strips (g44 band, the N3 band, the g24 strip, the VE029
   strip).
 
-**Width classes, board B** (orchestrator, 2026-12-01, from B's own surveys `B/reviews/step5a_width_survey_outer.md`
+**Width classes, board B** (orchestrator, 2026-12-01, from B's own surveys `Compact/reviews/step5a_width_survey_outer.md`
 (`wso`) and `_inner.md` (`wsi`); for board B they **replace** the tables of boards A, D and C above; the rules on local
 spots, necks, flares / teardrops and very short links apply with B's numbers). B's original is metric: round metric
 widths where they fit the readings (the user's choice). Offsets: the outer rings (decided 15.5 N / 17.6 L = the mean of
@@ -451,11 +451,11 @@ middle of the highlight pairs), not of the rim.
 
 The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill
 around other-net copper by the measured pour rules. Those rules are already decided (orchestrator, from the
-step 6a surveys `A/reviews/step6a_pour_survey_outer.md` / `_inner.md`) in `A/decisions/rules.yaml`: pour to
+step 6a surveys `Mosaic/reviews/step6a_pour_survey_outer.md` / `_inner.md`) in `Mosaic/decisions/rules.yaml`: pour to
 other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnected via holes 12.6 on In2 / In3
 (= the same anti-pad d 31.5 as with a pad), 10.2 on In1, 10.4 on In4. Do not write clearance values into zones.
 
-- **Files:** `A/decisions/zones/<your file>.yaml` (zones) and `A/decisions/joins/<your file>.yaml` (joins), names
+- **Files:** `Mosaic/decisions/zones/<your file>.yaml` (zones) and `Mosaic/decisions/joins/<your file>.yaml` (joins), names
   and id prefixes from your brief. Entry formats: README "Decision file fields" (zones.yaml, joins.yaml).
 - **Zone entry:** `- {id: .., layer: L, net: NET, pts: [...], holes: [...], min_width: .., note: ".."}`; also
   `connect` / `thermal_gap` / `thermal_spoke` for pads where your brief says. One zone per connected pour piece
@@ -511,17 +511,17 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
 - **Visual drafting only:** outlines are traced by you from measurements at points you chose; no scripts that
   extract the copper outline from the photo (thresholding + contours etc.). Scripts that only do arithmetic on
   your own measured points (e.g. offsetting a slot centreline by half its width, arc points) are fine.
-- **Self-check before reporting:** `draw.py A --work <your-id> --drc` (no PROBLEM line for your files; the zones
-  are filled by kicad-cli; `NOTE: zone .. has no fill` means your outline is wrong); `zonecheck.py A LAYER --work
-  <your-id> [--box ...] --png work\A\views\<your-id>\zc_<layer>.png`: look at every MISSING / EXTRA blob larger
+- **Self-check before reporting:** `draw.py Mosaic --work <your-id> --drc` (no PROBLEM line for your files; the zones
+  are filled by kicad-cli; `NOTE: zone .. has no fill` means your outline is wrong); `zonecheck.py Mosaic LAYER --work
+  <your-id> [--box ...] --png work\Mosaic\views\<your-id>\zc_<layer>.png`: look at every MISSING / EXTRA blob larger
   than a few mil^2 and either fix the outline / joins or say why it stays (teardrop slivers at lands and vias,
-  scratches, stains, the rounded clearance corners at lands); `trackcheck.py A LAYER --work <your-id>`: every
+  scratches, stains, the rounded clearance corners at lands); `trackcheck.py Mosaic LAYER --work <your-id>`: every
   group of your layer `joined`, no `EXTRA JOIN`, no `loose`; DRC: no new error involving your zones; then look
   over every zone with `view.py --work <your-id> --overlay auto --fill`.
 
 ## Drafting mask and silkscreen (step 7; the user's choices 2026-11-23)
 
-Decided already (orchestrator, from the surveys `A/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
+Decided already (orchestrator, from the surveys `Mosaic/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
 - **Land openings**: each land type's mask expansion (`mask:` in `footprints/*.yaml`; 2.0 for every type, U2 2.57,
   J2 signal lands 2.5, U4's EP 0; L3 1.4 in step 7c, back to 2.0 in step 8a; U1's diamond 0 in step 9), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
 - **Fab registration** (measured; not drawn): the mask sits (+0.1, -1.4) from the copper on the top, (+1.0, -0.6)
@@ -546,19 +546,19 @@ characters advance 0.952 w; a string of n characters is about (n - 1) x 0.952 w 
 on board A.
 
 - **Files** (names and id prefixes from your brief):
-  - `A/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
+  - `Mosaic/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
     `- {ref: C21, at: [x, y], size: [13.5, 13.5], thick: 4, note: "ink box x .. / y .. (command); ..."}`;
     no printed designator: `- {ref: H1, hide: true, note: "..."}`.
-  - `A/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
+  - `Mosaic/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
     `B.SilkS`, `kind: text`, `justify: left` where the line starts at a measured left edge.
-  - `A/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
+  - `Mosaic/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
     F.Mask / B.Mask, `fill: true`), e.g. an opening running from a land over a neck onto a via. A window with
     masked islands inside it (the sensor boards): one `poly` with `holes: [[...], ...]` (each hole a point list as a
     zone hole: points, pad / via names, `{arc: [cx, cy, r, a0, a1]}`); KiCad stores it fractured (one outline joined
     to its holes by zero-width bridges), which every tool reads as the window minus the islands.
   - Part marks (body outlines, pin-1 dots) go into **the part's footprint file** (`graphics:` list, layer
     **F.SilkS** even for bottom parts: footprints are defined in top / component view and KiCad flips them), in
-    footprint-local coordinates: `tools\fplocal.py A REF X Y` converts a board point (it prints a round-trip
+    footprint-local coordinates: `tools\fplocal.py Mosaic REF X Y` converts a board point (it prints a round-trip
     check). Only the footprints named in your brief; add entries, change nothing else there.
 - **Positions**: measure the printed ink box (left / right / top / bottom edges of the whole string: `edges`,
   `cut`, `--thr` ~190-200 on the grey photo, confirm on a crop with `--mark`); on the **top** side subtract the
@@ -566,8 +566,8 @@ on board A.
   mask registration the same way.
 - **Worn / illegible designators**: place them on the ink blob where the user's notes photo puts that part's
   label (F.Notes / B.Notes show the user's red labels; texts only). Say in the note which ones are doubtful.
-- **Self-check**: `draw.py A --work <your-id>` (no PROBLEM line for your files, readback 0 differences),
-  `maskcheck.py A F|B --work <your-id>` (whole side and `--box` around each text: little WHITE / SILK+ left
+- **Self-check**: `draw.py Mosaic --work <your-id>` (no PROBLEM line for your files, readback 0 differences),
+  `maskcheck.py Mosaic F|B --work <your-id>` (whole side and `--box` around each text: little WHITE / SILK+ left
   beyond ink spread; the listed spots looked at with `view.py --work <your-id> --overlay auto`), `view.py` crops of
   every text / mark with the overlay.
 
@@ -580,10 +580,10 @@ temporary file in a subfolder named after your id (the same id as your view fold
 ## Do not
 
 - touch anything outside `pcb_faithful\` (other projects in `uploads\` belong to other sessions);
-- write into `A/decisions/` files other than your own, `README.md`, `DRAFTING.md`, `tools/`;
+- write into `Mosaic/decisions/` files other than your own, `README.md`, `DRAFTING.md`, `tools/`;
 - run git, `draw.py` (unless the brief says so, and then only with `--work <your-id>`), or anything that changes
   the input photos;
-- copy images anywhere outside `work\A\views\<your-id>\`.
+- copy images anywhere outside `work\Mosaic\views\<your-id>\`.
 
 ## Schematic decision files (`tools/sch.py`; agent tw, 2026-12-04)
 
@@ -856,8 +856,8 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 .venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
 .venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
-.venv\Scripts\python.exe tools\sch.py --pair S304_half+A          combined pair project in work/pairs/S304_half_A/
-                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_half_A/)
+.venv\Scripts\python.exe tools\sch.py --pair S304_half+Mosaic     combined pair project in work/pairs/S304_half_Mosaic/
+                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_half_Mosaic/)
 ```
 Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`). Checks of a drawn schematic:
 `tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
@@ -870,7 +870,7 @@ A global name on both boards that is not joined through a mated P3 / J3 pin pair
 P3 SPI pins put A's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_full_27's P3.12 vs D's J3.14, no net);
 an unlisted mated pair not joined by name is a problem. The sensor board's PWR_FLAGs on nets the pair joins with the
 main board are left out of the pair (one flag per net). Role-map format: the header of
-`schematic_common/pairs/S304_half+A.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
+`schematic_common/pairs/S304_half+Mosaic.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
 the complete board B / C; ERC minus both boards' accepted lists and the map's `erc` list).
 
 ## Schematic style (agent sg, 2026-12-04)

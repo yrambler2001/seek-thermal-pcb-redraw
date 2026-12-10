@@ -138,7 +138,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
   hole-to-hole 12.0, text 18.5 / 4.2, MW1; EXF01-03 the no-net islands ZB06-ZB08.
 - **8b**: **ring flats exactly as D** (the user's 5b) on 49 via layers: `dia_layers` + a pad zone (d 15.8) per via
   layer (`zones/rings_w.yaml` / `rings_e.yaml`) with its own clearance rule at the photo's gap (`rules/rings_w.yaml`
-  / `rings_e.yaml`); the array lands at their photo size (`ARRAY0804_8P_D` 10.0 x 21.55; `mask_expansion` 1.82 ->
+  / `rings_e.yaml`); the array lands at their photo size (`ARRAY0804_8P_Nano` 10.0 x 21.55; `mask_expansion` 1.82 ->
   2.0 keeps the openings); C4's own land type (roundrect r 3.2); P3-field B.Cu tracks onto the photo (<= 0.65); the
   In1 FLAG+ run moved (>= 7.6 from holes); supposed inner pads smaller (V029 / V030 / V035 / V037 In2, V047 / V049
   In1); TH1 / TH2 In1 pads; P3.9's mask items gone (V035's flat). The orchestrator: min via 9.9 / annular 1.9 (V011's
