@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__BOARD__ boardview</title>
+<!-- template of tools/boardview.py: the board data replaces the DATA placeholder; no external files -->
+<style>
+:root{--bg:#111418;--panel:#1b1f26;--line:#000;--fg:#d9dee6;--mut:#8b94a3;--acc:#ffd24a;
+--board:#0f3321;--edge:#9fd8ae;--padT:#d1a84b;--padB:#5d9be0;--gnd:#7d828c;--nc:#4a4e55;--sel:#ff47d6;--via:#a7b0ba}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#top{position:fixed;left:0;right:0;top:0;height:42px;display:flex;gap:10px;align-items:center;padding:0 10px;
+background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap}
+#top b{font-size:15px;margin-right:6px}
+button{background:#2a303a;color:var(--fg);border:1px solid #3a414d;border-radius:4px;padding:4px 10px;cursor:pointer;font:inherit}
+button.on{background:#4b3d10;border-color:var(--acc);color:var(--acc)}
+input[type=search]{background:#0d1014;color:var(--fg);border:1px solid #3a414d;border-radius:4px;padding:4px 8px;width:190px;font:inherit}
+label{color:var(--mut);cursor:pointer;user-select:none}
+#stat{color:var(--mut);margin-left:auto}
+#cv{position:fixed;left:0;top:43px;width:calc(100vw - 320px);height:calc(100vh - 43px);cursor:crosshair;display:block}
+#side{position:fixed;right:0;top:43px;bottom:0;width:320px;overflow:auto;background:var(--panel);
+border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
+#side h3{margin:0 0 6px;font-size:15px}
+#side table{border-collapse:collapse;width:100%}
+#side td{padding:1px 4px;vertical-align:top}
+#side td:first-child{color:var(--mut);white-space:nowrap}
+.lnk{color:#8cc4ff;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.muted{color:var(--mut)}
+#tip{position:fixed;pointer-events:none;background:#000c;color:#fff;padding:3px 7px;border-radius:3px;display:none;font-size:12px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="top">
+  <b id="title"></b>
+  <button id="bT">Top</button><button id="bB">Bottom</button>
+  <label><input type="checkbox" id="cV" checked> vias</label>
+  <label><input type="checkbox" id="cG" checked> other side</label>
+  <label><input type="checkbox" id="cL" checked> labels</label>
+  <input type="search" id="q" list="dl" placeholder="part or net, Enter"><datalist id="dl"></datalist>
+  <button id="bF">Fit</button>
+  <span id="stat"></span>
+</div>
+<canvas id="cv"></canvas>
+<div id="side"><div id="info"></div></div>
+<div id="tip"></div>
+<script>
+const D = /*DATA*/null;
+// pads: [part, num, x, y, side, shape, w, h, angle, rratio, poly, net, tht]; vias: [x, y, d, drill, net, side]
+const P = D.pads, V = D.vias, PT = D.parts, N = D.nets;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
+const info = document.getElementById('info');
+let side = 'T', view = {s: 1, tx: 0, ty: 0}, selNet = -1, selPart = -1, hov = null, dpr = 1;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {}; ['--board','--edge','--padT','--padB','--gnd','--nc','--sel','--via','--acc','--fg','--mut'].forEach(k => C[k.slice(2)] = css(k));
+const GND = N.indexOf('GND');
+const netPads = N.map(() => []); P.forEach((p, i) => { if (p[11] >= 0) netPads[p[11]].push(i); });
+const netVias = N.map(() => []); V.forEach((v, i) => { if (v[4] >= 0) netVias[v[4]].push(i); });
+const partPads = PT.map(() => []); P.forEach((p, i) => partPads[p[0]].push(i));
+let bb = [1e9, 1e9, -1e9, -1e9];
+D.loops.forEach(l => l.forEach(([x, y]) => { bb[0] = Math.min(bb[0], x); bb[1] = Math.min(bb[1], y); bb[2] = Math.max(bb[2], x); bb[3] = Math.max(bb[3], y); }));
+const vis = s => s === '*' || s === side;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const netName = n => n < 0 ? '(no net)' : N[n];
+
+let auto = true; // the view follows the window (fit) until the user pans, zooms or jumps to a part
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  if (auto) fitBox(bb, 30);
+  draw();
+}
+function fitBox(b, pad) {
+  const r = cv.getBoundingClientRect(), w = b[2] - b[0], h = b[3] - b[1];
+  view.s = Math.min((r.width - 2 * pad) / Math.max(w, 1e-3), (r.height - 2 * pad) / Math.max(h, 1e-3));
+  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+  view.tx = r.width / 2 - (side === 'T' ? cx : -cx) * view.s;
+  view.ty = r.height / 2 - cy * view.s;
+}
+function fit() { auto = true; fitBox(bb, 30); draw(); }
+const sx = x => (side === 'T' ? x : -x) * view.s + view.tx, sy = y => y * view.s + view.ty;
+function toWorld(X, Y) { const x = (X - view.tx) / view.s; return [side === 'T' ? x : -x, (Y - view.ty) / view.s]; }
+function worldXf() { const m = side === 'T' ? 1 : -1; ctx.setTransform(m * view.s * dpr, 0, 0, view.s * dpr, view.tx * dpr, view.ty * dpr); }
+
+function padPath(p) {
+  const [, , x, y, , shape, w, h, a, rr, poly] = p;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-a * Math.PI / 180);
+  ctx.beginPath();
+  const anchor = shape.startsWith('custom') ? shape.slice(7) : shape;
+  if (anchor === 'circle') ctx.arc(0, 0, w / 2, 0, 2 * Math.PI);
+  else if (anchor === 'oval' || anchor === 'roundrect') {
+    const r = anchor === 'oval' ? Math.min(w, h) / 2 : rr * Math.min(w, h);
+    if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, r); else ctx.rect(-w / 2, -h / 2, w, h);
+  } else ctx.rect(-w / 2, -h / 2, w, h);
+  if (poly) poly.forEach(pl => { ctx.moveTo(pl[0][0], pl[0][1]); for (let i = 1; i < pl.length; i++) ctx.lineTo(pl[i][0], pl[i][1]); ctx.closePath(); });
+  ctx.restore();
+}
+function padColor(p) {
+  if (p[11] === selNet && selNet >= 0) return C.sel;
+  if (p[11] < 0) return C.nc;
+  if (p[11] === GND) return C.gnd;
+  return side === 'T' ? C.padT : C.padB;
+}
+function draw() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  worldXf();
+  const px = 1 / view.s;
+  // board
+  ctx.beginPath(); D.loops.forEach(l => { ctx.moveTo(l[0][0], l[0][1]); l.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath(); });
+  ctx.fillStyle = C.board; ctx.fill('evenodd'); ctx.lineWidth = 1.5 * px; ctx.strokeStyle = C.edge; ctx.stroke();
+  const ghost = document.getElementById('cG').checked, showV = document.getElementById('cV').checked;
+  // the other side, faint
+  if (ghost) {
+    ctx.globalAlpha = 0.22;
+    PT.forEach((pt, i) => { if (pt.side !== side) body(pt, C.mut, px); });
+    P.forEach(p => { if (!vis(p[4])) { padPath(p); ctx.fillStyle = p[11] === selNet && selNet >= 0 ? C.sel : C.mut; ctx.fill(); } });
+    ctx.globalAlpha = 1;
+    // the selected net's pads on the other side: rings, so they are not missed
+    if (selNet >= 0) netPads[selNet].forEach(i => { const p = P[i]; if (!vis(p[4])) { padPath(p); ctx.lineWidth = 2 * px; ctx.strokeStyle = C.sel; ctx.setLineDash([3 * px, 2 * px]); ctx.stroke(); ctx.setLineDash([]); } });
+  }
+  // vias
+  if (showV) V.forEach(v => {
+    if (!vis(v[5]) && v[5] !== '*') return;
+    const on = v[4] === selNet && selNet >= 0;
+    ctx.beginPath(); ctx.arc(v[0], v[1], v[2] / 2, 0, 2 * Math.PI);
+    ctx.fillStyle = on ? C.sel : C.via; ctx.globalAlpha = on ? 1 : 0.45; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(v[0], v[1], v[3] / 2, 0, 2 * Math.PI); ctx.fillStyle = '#000'; ctx.fill();
+  });
+  // this side: bodies, pads
+  PT.forEach((pt, i) => { if (pt.side === side) body(pt, i === selPart ? C.acc : '#c9ced6', px * (i === selPart ? 2.2 : 1)); });
+  P.forEach(p => {
+    if (!vis(p[4])) return;
+    padPath(p); ctx.fillStyle = padColor(p); ctx.fill();
+    if (p[12]) { ctx.beginPath(); ctx.arc(p[2], p[3], Math.min(p[6], p[7]) * 0.22, 0, 2 * Math.PI); ctx.fillStyle = '#000'; ctx.fill(); }
+    if (p[0] === selPart) { padPath(p); ctx.lineWidth = 1.5 * px; ctx.strokeStyle = C.acc; ctx.stroke(); }
+  });
+  if (hov && hov.k === 'pad') { padPath(P[hov.i]); ctx.lineWidth = 2 * px; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+  // text in screen space (never mirrored)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (document.getElementById('cL').checked) {
+    PT.forEach((pt, i) => {
+      if (pt.side !== side) return;
+      const [x0, y0, x1, y1] = pt.bb, w = (x1 - x0) * view.s, h = (y1 - y0) * view.s;
+      const vert = h > w * 1.4, len = Math.max(pt.ref.length, 2);
+      const fs = Math.min(26, (vert ? h : w) / len * 1.25, (vert ? w : h) * 0.55);
+      if (fs < 7) return;
+      ctx.save(); ctx.translate(sx((x0 + x1) / 2), sy((y0 + y1) / 2)); if (vert) ctx.rotate(-Math.PI / 2);
+      ctx.font = `600 ${fs}px system-ui,sans-serif`; ctx.lineWidth = 3; ctx.strokeStyle = '#000a'; ctx.strokeText(pt.ref, 0, 0);
+      ctx.fillStyle = i === selPart ? C.acc : '#fff'; ctx.fillText(pt.ref, 0, 0); ctx.restore();
+    });
+    // pin numbers once the pads are big enough
+    P.forEach(p => {
+      if (!vis(p[4])) return;
+      const d = Math.min(p[6], p[7]) * view.s;
+      if (d < 16) return;
+      const fs = Math.min(d * 0.42, 14 + d * 0.05);
+      ctx.font = `${fs}px system-ui,sans-serif`; ctx.fillStyle = '#000';
+      ctx.fillText(p[1], sx(p[2]), sy(p[3]));
+    });
+  }
+}
+function body(pt, col, lw) {
+  ctx.beginPath();
+  if (pt.body.length) pt.body.forEach(pl => { ctx.moveTo(pl[0][0], pl[0][1]); pl.forEach(([x, y]) => ctx.lineTo(x, y)); });
+  else { const [x0, y0, x1, y1] = pt.bb; ctx.rect(x0, y0, x1 - x0, y1 - y0); }
+  ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.stroke();
+}
+// ---- hit tests
+function inPad(p, x, y) {
+  const a = p[8] * Math.PI / 180, dx = x - p[2], dy = y - p[3];
+  const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+  if (p[5].startsWith('custom') && p[10] && p[10].length) {
+    if (p[10].some(pl => inPoly(pl, lx, ly))) return true;
+  }
+  if (p[5] === 'circle' || p[5] === 'custom:circle') return Math.hypot(lx, ly) <= p[6] / 2;
+  return Math.abs(lx) <= p[6] / 2 && Math.abs(ly) <= p[7] / 2;
+}
+function inPoly(pl, x, y) {
+  let c = false;
+  for (let i = 0, j = pl.length - 1; i < pl.length; j = i++) {
+    const [xi, yi] = pl[i], [xj, yj] = pl[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function hit(X, Y) {
+  const [x, y] = toWorld(X, Y), slop = 3 / view.s;
+  for (let i = P.length - 1; i >= 0; i--) if (vis(P[i][4]) && inPad(P[i], x, y)) return {k: 'pad', i};
+  if (document.getElementById('cV').checked)
+    for (let i = V.length - 1; i >= 0; i--) if ((vis(V[i][5]) || V[i][5] === '*') && Math.hypot(x - V[i][0], y - V[i][1]) <= V[i][2] / 2 + slop) return {k: 'via', i};
+  let best = -1, ba = 1e18;
+  PT.forEach((pt, i) => {
+    if (pt.side !== side) return;
+    const [x0, y0, x1, y1] = pt.bb;
+    if (x >= x0 && x <= x1 && y >= y0 && y <= y1) { const a = (x1 - x0) * (y1 - y0); if (a < ba) { ba = a; best = i; } }
+  });
+  return best >= 0 ? {k: 'part', i: best} : null;
+}
+// ---- info panel
+function lnkPart(i, txt) { return `<span class="lnk" data-part="${i}">${esc(txt)}</span>`; }
+function lnkNet(n) { return n < 0 ? '<span class="muted">(no net)</span>' : `<span class="lnk" data-net="${n}">${esc(N[n])}</span>`; }
+function showPart(i) {
+  const pt = PT[i];
+  let h = `<h3>${esc(pt.ref)}${pt.dnp ? ' <span class="muted">(not fitted)</span>' : ''}</h3><table>`;
+  const row = (k, v) => { if (v) h += `<tr><td>${k}</td><td>${esc(v)}</td></tr>`; };
+  row('value', pt.value); row('order code', pt.mpn && (pt.mfr ? pt.mfr + ' ' : '') + pt.mpn);
+  row('replacement', pt.rmpn && (pt.rmfr ? pt.rmfr + ' ' : '') + pt.rmpn); row('description', pt.desc);
+  row('footprint', pt.fp); row('side', pt.side === 'T' ? 'top' : 'bottom');
+  h += '</table><h3 style="margin-top:10px">pins</h3><table>';
+  partPads[i].forEach(k => { const p = P[k]; h += `<tr><td>${esc(p[1])}</td><td>${lnkNet(p[11])}</td></tr>`; });
+  info.innerHTML = h + '</table>';
+}
+function showNet(n, from) {
+  const pads = netPads[n] || [];
+  let h = `<h3>${esc(N[n])}</h3>`;
+  if (from) h += `<div class="muted">clicked: ${esc(from)}</div>`;
+  h += `<div class="muted">${pads.length} pad(s), ${(netVias[n] || []).length} via(s)</div><table>`;
+  const groups = {};
+  pads.forEach(k => { const p = P[k]; (groups[p[0]] = groups[p[0]] || []).push(p[1]); });
+  Object.keys(groups).map(Number).sort((a, b) => PT[a].ref.localeCompare(PT[b].ref, undefined, {numeric: true})).forEach(pi => {
+    const pins = groups[pi];
+    h += `<tr><td>${lnkPart(pi, PT[pi].ref)} <span class="muted">${PT[pi].side === 'T' ? 'top' : 'bot'}</span></td><td>${esc(pins.slice(0, 40).join(', '))}${pins.length > 40 ? ' …' : ''}</td></tr>`;
+  });
+  info.innerHTML = h + '</table>';
+}
+function help() {
+  info.innerHTML = `<h3>${esc(D.board)}</h3><div class="muted">Click a pad or via: its net (pads on the other side show as dashed rings).
+  Click a part body: its data and pins. Drag to pan, wheel to zoom; Space flips the side, F fits, Esc clears.
+  The bottom view is seen from below (mirrored left-right).</div>
+  <p><span class="key" style="background:${C.padT}"></span>pad (top) <span class="key" style="background:${C.padB}"></span>pad (bottom)
+  <span class="key" style="background:${C.gnd}"></span>GND <span class="key" style="background:${C.nc}"></span>no net
+  <span class="key" style="background:${C.sel}"></span>selected net</p>
+  <div class="muted">${PT.length} parts, ${P.length} pads, ${N.length} nets, ${V.length} vias.</div>`;
+}
+info.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.net !== undefined) { selNet = +t.dataset.net; selPart = -1; showNet(selNet); draw(); }
+  else if (t.dataset.part !== undefined) { goPart(+t.dataset.part); }
+});
+function goPart(i) {
+  auto = false; selPart = i; selNet = -1; if (PT[i].side !== side) setSide(PT[i].side, false);
+  const [x0, y0, x1, y1] = PT[i].bb, m = Math.max(x1 - x0, y1 - y0) * 1.5 + 1;
+  fitBox([x0 - m, y0 - m, x1 + m, y1 + m], 30); showPart(i); draw();
+}
+function setSide(s, keep = true) {
+  if (keep) { // keep the board centre on screen when flipping
+    const r = cv.getBoundingClientRect(), [cx] = toWorld(r.width / 2, 0); side = s; view.tx = r.width / 2 - (side === 'T' ? cx : -cx) * view.s;
+  } else side = s;
+  document.getElementById('bT').className = side === 'T' ? 'on' : ''; document.getElementById('bB').className = side === 'B' ? 'on' : '';
+  draw();
+}
+// ---- events
+let drag = null;
+cv.addEventListener('mousedown', e => { drag = {x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false}; });
+window.addEventListener('mouseup', e => {
+  if (drag && !drag.moved) {
+    const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top);
+    if (!h) { selNet = -1; selPart = -1; help(); }
+    else if (h.k === 'pad') { const p = P[h.i]; selPart = -1; selNet = p[11]; if (selNet >= 0) showNet(selNet, PT[p[0]].ref + '.' + p[1]); else { showPart(p[0]); selPart = p[0]; } }
+    else if (h.k === 'via') { selPart = -1; selNet = V[h.i][4]; if (selNet >= 0) showNet(selNet, 'via'); }
+    else { selNet = -1; selPart = h.i; showPart(h.i); }
+    draw();
+  }
+  drag = null;
+});
+cv.addEventListener('mousemove', e => {
+  const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+  if (drag) {
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 3) drag.moved = true;
+    if (drag.moved) { auto = false; view.tx = drag.tx + e.clientX - drag.x; view.ty = drag.ty + e.clientY - drag.y; draw(); }
+    return;
+  }
+  const h = hit(X, Y);
+  const same = (h && hov && h.k === hov.k && h.i === hov.i) || (!h && !hov);
+  hov = h && h.k !== 'part' ? h : null;
+  if (h) {
+    let t = '';
+    if (h.k === 'pad') { const p = P[h.i]; t = `${PT[p[0]].ref}.${p[1]}  ${netName(p[11])}`; }
+    else if (h.k === 'via') t = `via  ${netName(V[h.i][4])}`;
+    else { const pt = PT[h.i]; t = `${pt.ref}  ${pt.value || ''}`; }
+    tip.textContent = t; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+  } else tip.style.display = 'none';
+  if (!same) draw();
+});
+cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; hov = null; draw(); });
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); auto = false;
+  const r = cv.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, k = Math.exp(-e.deltaY * 0.0015);
+  view.tx = X - (X - view.tx) * k; view.ty = Y - (Y - view.ty) * k; view.s *= k; draw();
+}, {passive: false});
+document.getElementById('bT').onclick = () => setSide('T');
+document.getElementById('bB').onclick = () => setSide('B');
+document.getElementById('bF').onclick = fit;
+['cV', 'cG', 'cL'].forEach(id => document.getElementById(id).onchange = draw);
+const q = document.getElementById('q'), dl = document.getElementById('dl');
+dl.innerHTML = PT.map(p => `<option value="${esc(p.ref)}">`).join('') + N.map(n => `<option value="${esc(n)}">`).join('');
+q.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const s = q.value.trim(); if (!s) return;
+  const lo = s.toLowerCase();
+  let i = PT.findIndex(p => p.ref.toLowerCase() === lo);
+  if (i >= 0) return goPart(i);
+  let n = N.findIndex(x => x.toLowerCase() === lo);
+  if (n < 0) { const m = N.filter(x => x.toLowerCase().includes(lo)); if (m.length === 1) n = N.indexOf(m[0]); else if (m.length) {
+    info.innerHTML = `<h3>nets matching “${esc(s)}”</h3>` + m.map(x => lnkNet(N.indexOf(x))).join('<br>'); return; } }
+  if (n >= 0) { selNet = n; selPart = -1; showNet(n); draw(); }
+  else info.innerHTML = `<h3>not found</h3><div class="muted">${esc(s)}</div>`;
+});
+window.addEventListener('keydown', e => {
+  if (e.target === q) return;
+  if (e.key === ' ') { e.preventDefault(); setSide(side === 'T' ? 'B' : 'T'); }
+  else if (e.key === 'f' || e.key === 'F') fit();
+  else if (e.key === 'Escape') { selNet = -1; selPart = -1; help(); draw(); }
+});
+window.addEventListener('resize', resize);
+window.addEventListener('load', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+document.getElementById('title').textContent = D.board;
+document.getElementById('stat').textContent = 'boardview of the KiCad redraw';
+help(); setSide('T', false); resize(); fit();
+</script>
+</body>
+</html>
