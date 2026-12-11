@@ -8,6 +8,8 @@ import json
 import math
 import os
 import sys
+import uuid
+from collections import Counter
 
 import pcbnew as p
 
@@ -39,6 +41,37 @@ def set_teardrops(item, c):
 def nm(mm):
     """mm -> KiCad nm, rounded (pcbnew.FromMM truncates: 3 mil would become 76199 nm)."""
     return int(round(mm * 1e6))
+
+
+# Zone UUIDs (2026-12-11, fx3). KiCad breaks a tie between two zones of EQUAL priority by their UUIDs
+# (ZONE::HigherPriority: the larger UUID wins the shared gap / the overlap), and a new ZONE() gets a random one, so a
+# tie flipped from build to build (S304_full_27's PZB_V005 / PZB_V009, review rv-rn F1). Every zone the build makes
+# therefore gets a fixed UUID: uuid5 of the board name and the zone's id (a decided zone: "zone/<id>"; a relief
+# keep-out: "relief/<join id>/<layer>/<piece>"; a repeated key gets "#<n>" in plan order). Rebuilds fill alike; WHICH
+# zone wins a tie is still a hash, so the decisions give every interacting equal-priority pair its own priority
+# (DRAFTING.md). The variants use the main board's name: the same UUIDs as the faithful build.
+# plan zone_uuid.invert (draw.py --uuid-invert, private builds only): every zone UUID bit-inverted, i.e. every tie
+# decided the other way round; samecopper against a normal build lists any fill that still depends on a tie.
+ZONE_NS = uuid.UUID("1507eb8b-73a3-479e-ad70-b5334e30c0ef")  # never change (the zone ids of every saved board)
+_zone_keys = Counter()
+
+
+def zone_kiid(key):
+    _zone_keys[key] += 1
+    if _zone_keys[key] > 1:
+        key = f"{key}#{_zone_keys[key]}"
+    zu = plan.get("zone_uuid") or {}
+    u = uuid.uuid5(ZONE_NS, f"{zu.get('board', '')}/{key}")
+    if zu.get("invert"):
+        u = uuid.UUID(int=u.int ^ ((1 << 128) - 1))
+    return p.KIID(str(u)), str(u)
+
+
+def set_zone_uuid(zn, key):
+    k, s = zone_kiid(key)
+    zn.SetUuid(k)  # before BOARD.Add (the board's item cache takes the id then)
+    if zn.m_Uuid.AsString() != s:
+        errors.append(f"zone {key}: UUID {zn.m_Uuid.AsString()} instead of {s}")
 
 
 b = p.BOARD()
@@ -440,6 +473,7 @@ for v in plan["vias"]:
 # ---- zones ------------------------------------------------------------------------------
 for z in plan["zones"]:
     zn = p.ZONE(b)
+    set_zone_uuid(zn, f"zone/{z['id']}")
     ls = p.LSET()
     for ln in z["layers"]:
         ls.AddLayer(layer_id(ln))
@@ -610,6 +644,7 @@ def relief_zones(jid, layer, ring):
     ring.Simplify()
     for i in range(ring.OutlineCount()):
         zn = p.ZONE(b)
+        set_zone_uuid(zn, f"relief/{jid}/{layer}/{i}")
         # (ZONE.SetOutline takes ownership of a raw pointer: Python would free it -> crash; fill Outline() instead)
         zn.Outline().AddOutline(ring.Outline(i))
         for h in range(ring.HoleCount(i)):

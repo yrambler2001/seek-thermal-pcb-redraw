@@ -4,7 +4,9 @@
   1. load and check the decision files (tools/decisions.py) -> problems are listed, never fixed
   2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml; the
      other top-level keys of an existing project file are kept, e.g. the schematic settings of tools/sch.py)
-  3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py)
+  3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py; every zone gets a fixed UUID,
+     uuid5 of the board name + zone id, so KiCad's equal-priority tie-break fills alike on every rebuild;
+     --uuid-invert, a test with --work only: every zone UUID inverted = every tie the other way)
   4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
      and every pad / track end / via is compared with the plan (any difference is reported)
   5. zones (if any): kicad-cli fills them with the project's rules (incl. <B>.kicad_dru from rules.yaml) and saves
@@ -49,7 +51,12 @@ def main():
                     help="fab variant (step 9): decisions/variants/NAME.yaml applied to the decisions; the build goes "
                          "to out/<B>-NAME (work files in work/<B>/variants/NAME); photos / presets as out/<B>; "
                          "with --work NAME2 a private build of the variant in work/<B>/drafts/NAME2")
+    ap.add_argument("--uuid-invert", action="store_true",
+                    help="test aid, with --work only: every zone UUID bit-inverted, so every equal-priority tie goes "
+                         "the other way; samecopper against a normal build lists any fill that depends on a tie")
     a = ap.parse_args()
+    if a.uuid_invert and not a.work:
+        fa.die("--uuid-invert is a test build: use it with --work NAME only")
     D = decisions.Design(a.board)
     if a.variant:
         import variants
@@ -134,7 +141,9 @@ def main():
                       # original's shared windows join lands / traces of different nets)
                       "mask_windows_allow_bridges": bool(BD.get("mask_windows_allow_bridges"))},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
-            "vias": [], "zones": [], "fill_zones": not a.no_fill}
+            "vias": [], "zones": [], "fill_zones": not a.no_fill,
+            # fixed zone UUIDs (kicad_build.py zone_kiid): uuid5 of the board name (a variant: the main board's) + id
+            "zone_uuid": {"board": a.board, "invert": a.uuid_invert}}
     plan["nets"] = [n["net"] for n in D.nets]
     for e in D.outline:
         e = dict(e, layer="Edge.Cuts", w=e.get("w", BD.get("outline_width", 2)))

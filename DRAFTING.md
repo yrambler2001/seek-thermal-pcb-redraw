@@ -505,6 +505,13 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   the other one (by the zone-to-zone clearance), so the band comes out off-centre by half its width. Run each zone's
   outline on its own band edge (centreline +- half the band width): where the band is the zone-to-zone rule's width,
   the two outlines are exactly that rule apart and the result does not depend on priority.
+  **Two zones of different nets with the SAME priority that come within the clearance of each other** (or two
+  same-net zones of the same priority that overlap): KiCad gives the gap / overlap to the zone with the larger
+  UUID. The build fixes every zone's UUID (uuid5 of board + zone id, 2026-12-11), so the result repeats, but the
+  winner is a hash, not a decision: give the zone that should win one priority more than its partner (check that
+  it does not then tie with a neighbour at that priority). Check: `draw.py <B> --work <id>` and
+  `draw.py <B> --work <id>2 --uuid-invert` (every tie the other way), then `samecopper.py` of the two: every fill
+  that differs depends on a tie and needs a priority (fx3, `schematic/reviews/fill_determinism_fx3.md`).
 - **Channels along a pour's own-net tracks** (board Compact's B.Cu, the user's choice C4a-2a): where the photo's pour
   keeps a gap from a track of its own net (bare channels on both sides), give the track `pour_gap: G` (all segments)
   or `pour_gap: [G1, G2, null, ...]` (one value or null per segment): draw.py writes one same-net zone-to-track

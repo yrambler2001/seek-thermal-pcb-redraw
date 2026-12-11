@@ -171,6 +171,12 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   (always | never), smoothing (chamfer | fillet), smooth_r, keepout: [tracks, vias, pads, copper, footprints],
   name, note}`. `pts` / each of `holes` (bare pockets inside the outline): points `[x, y]`, pad / via names, or
   `{arc: [cx, cy, r, a0, a1]}` (degrees, 0 = +x, 90 = +y down; drawn as straight pieces, sagitta <= 0.05 mil).
+  `priority` (default 0): KiCad's zone priority: where two zones meet, the higher one fills up to its outline and
+  the lower one keeps its clearance from it (same net: gives up the overlap). Two zones of EQUAL priority that meet
+  are decided by KiCad's tie-break, the larger zone UUID; the build gives every zone a fixed UUID (uuid5 of the
+  board name and the zone id; 2026-12-11, `schematic/reviews/fill_determinism_fx3.md`), so rebuilds fill alike, but
+  which zone wins is then a hash: every pair whose fill depends on it gets its own priority (the winner one higher;
+  DRAFTING.md "KiCad quirks"; `draw.py --uuid-invert` finds such pairs).
 - **joins.yaml** (and `joins/<area>.yaml`): how a pad or via joins the pours of a layer: `{id, at (via id or
   REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w (one width, or a list with
   one width per spoke for join: spokes), spokes, angle, disc, note}`. `disc` (vias, board Nano's plane reliefs):
@@ -259,6 +265,12 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   (KiCad's Python) -> readback (`work/Mosaic/readback.json`) -> zones: kicad-cli fills them with the project's rules
   and saves the board, the fills are read back from the file -> plan-vs-board check (pads, vias, track ends,
   zone outlines; the parts' value, fields and symbol links) -> optional DRC (`kicad-cli`, report `work/Mosaic/drc.json`).
+  Zone UUIDs are fixed (`kicad_build.py` `zone_kiid`: uuid5 of the board name and `zone/<id>`, relief keep-outs
+  `relief/<join>/<layer>/<piece>`; a variant uses its main board's name), so KiCad's equal-priority tie-break
+  (larger UUID wins) and the fill come out the same on every rebuild; the other items' UUIDs stay random (they only
+  set the order of the saved file / the plot: rv-rn F3). `--uuid-invert` (test aid, with `--work` only): every zone
+  UUID bit-inverted, so every equal-priority tie goes the other way; `samecopper.py` of a normal and an inverted
+  private build lists every fill that depends on a tie (none, since fx3 2026-12-11: such pairs get a priority).
 - `zonecheck.py Mosaic LAYER [--work NAME] [--box ...] [--png FILE]` (zones step, report-only; the user's choice):
   where the drawn copper and the photo's copper differ (MISSING / EXTRA blobs with place and size).
   `--work NAME` builds privately into `work/Mosaic/drafts/NAME` (for parallel drafters; `view.py` / `items.py` take the
