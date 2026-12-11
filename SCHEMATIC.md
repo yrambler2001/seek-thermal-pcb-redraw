@@ -549,6 +549,9 @@ The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (S
 
 **Resume here (2026-12-10)**: X1, die model, Compact's U3 and the spokes done. Open, only on the user's word: boardview.
 
+Boardview (2026-12-11, the user: "create a boardview"): `tools/boardview.py` (README, Tools) writes a `.brd` and an
+HTML viewer per board into `out/<B>/boardview/`; the J1 pad maps on the sheets stay (a boardview is the PCB-side view).
+
 ## After the stage: the firmware pin check, fixes fx1 / fx2 (2026-12-10)
 
 The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, round 2, reviews rv1-rv3,

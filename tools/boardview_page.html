@@ -88,7 +88,8 @@ function padPath(p) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(-a * Math.PI / 180);
   ctx.beginPath();
   const anchor = shape.startsWith('custom') ? shape.slice(7) : shape;
-  if (anchor === 'circle') ctx.arc(0, 0, w / 2, 0, 2 * Math.PI);
+  if (anchor === 'poly') { /* chamfered pads: the outline is the polygon below */ }
+  else if (anchor === 'circle') ctx.arc(0, 0, w / 2, 0, 2 * Math.PI);
   else if (anchor === 'oval' || anchor === 'roundrect') {
     const r = anchor === 'oval' ? Math.min(w, h) / 2 : rr * Math.min(w, h);
     if (ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, r); else ctx.rect(-w / 2, -h / 2, w, h);
@@ -116,9 +117,9 @@ function draw() {
     PT.forEach((pt, i) => { if (pt.side !== side) body(pt, C.mut, px); });
     P.forEach(p => { if (!vis(p[4])) { padPath(p); ctx.fillStyle = p[11] === selNet && selNet >= 0 ? C.sel : C.mut; ctx.fill(); } });
     ctx.globalAlpha = 1;
-    // the selected net's pads on the other side: rings, so they are not missed
-    if (selNet >= 0) netPads[selNet].forEach(i => { const p = P[i]; if (!vis(p[4])) { padPath(p); ctx.lineWidth = 2 * px; ctx.strokeStyle = C.sel; ctx.setLineDash([3 * px, 2 * px]); ctx.stroke(); ctx.setLineDash([]); } });
   }
+  // the selected net's pads on the other side: rings, so they are not missed (also with "other side" off)
+  if (selNet >= 0) netPads[selNet].forEach(i => { const p = P[i]; if (!vis(p[4])) { padPath(p); ctx.lineWidth = 2 * px; ctx.strokeStyle = C.sel; ctx.setLineDash([3 * px, 2 * px]); ctx.stroke(); ctx.setLineDash([]); } });
   // vias
   if (showV) V.forEach(v => {
     if (!vis(v[5]) && v[5] !== '*') return;
@@ -171,8 +172,9 @@ function body(pt, col, lw) {
 function inPad(p, x, y) {
   const a = p[8] * Math.PI / 180, dx = x - p[2], dy = y - p[3];
   const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
-  if (p[5].startsWith('custom') && p[10] && p[10].length) {
+  if (p[10] && p[10].length) {
     if (p[10].some(pl => inPoly(pl, lx, ly))) return true;
+    if (p[5] === 'poly') return false;
   }
   if (p[5] === 'circle' || p[5] === 'custom:circle') return Math.hypot(lx, ly) <= p[6] / 2;
   return Math.abs(lx) <= p[6] / 2 && Math.abs(ly) <= p[7] / 2;

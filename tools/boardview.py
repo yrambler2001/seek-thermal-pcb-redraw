@@ -95,6 +95,33 @@ def circle_pts(c, r, n=32):
     return [(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
 
 
+def as_ccw(pl):
+    """The polyline with a positive shoelace area in file numbers (the turning sense of canvas rect / arc), so the
+    viewer's nonzero fill unites a custom pad's primitives with its anchor instead of cutting the overlap out."""
+    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pl, pl[1:] + pl[:1]))
+    return pl[::-1] if a < 0 else pl
+
+
+def chamfered(w, h, rr, cr, corners):
+    """KiCad's chamfered (round)rect pad as a polygon in pad coordinates (y down): a cut of cr * min(w, h) on the
+    named corners, a radius of rr * min(w, h) on the others; positive turning sense like canvas rect."""
+    c, r = cr * min(w, h), rr * min(w, h)
+    pts = []
+    for name, sx, sy, a0 in (("top_left", -1, -1, 180), ("top_right", 1, -1, 270), ("bottom_right", 1, 1, 0),
+                             ("bottom_left", -1, 1, 90)):
+        cx, cy = sx * w / 2, sy * h / 2
+        if name in corners and c > 0:
+            A, B = (cx, cy - sy * c), (cx - sx * c, cy)  # the cut's ends on the vertical / the horizontal side
+            pts += [A, B] if sx * sy > 0 else [B, A]
+        elif r > 0:
+            ox, oy = cx - sx * r, cy - sy * r
+            pts += [(ox + r * math.cos(math.radians(a0 + 90 * i / 8)), oy + r * math.sin(math.radians(a0 + 90 * i / 8)))
+                    for i in range(9)]
+        else:
+            pts.append((cx, cy))
+    return [[round(x, 5), round(y, 5)] for x, y in pts + pts[:1]]
+
+
 def xy(item, key):
     v = first(item, key)
     return (f(v[1]), f(v[2])) if v else None
@@ -200,7 +227,11 @@ def load(board):
             if prim:
                 for q in prim[1:]:
                     if isinstance(q, list) and q and q[0] in ("gr_poly", "gr_rect", "gr_circle", "gr_line", "gr_arc"):
-                        poly += [[[round(a, 5), round(b, 5)] for a, b in pl] for pl in graphic_lines(q)]
+                        poly += [[[round(a, 5), round(b, 5)] for a, b in as_ccw(pl)] for pl in graphic_lines(q)]
+            ch, cr = first(p, "chamfer"), first(p, "chamfer_ratio")
+            if shape == "roundrect" and ch and len(ch) > 1 and cr and f(cr[1]) > 0:
+                poly = [chamfered(f(sz[1]), f(sz[2]), f(rr[1]) if rr else 0.0, f(cr[1]), {str(c) for c in ch[1:]})]
+                shape = "poly"  # the viewer draws the polygon only
             anchor = first(first(p, "options") or ["options"], "anchor")
             pads.append({"num": str(p[1]), "x": px, "y": py, "a": pa, "side": side, "type": ptype,
                          "shape": shape if shape != "custom" else "custom:" + (str(anchor[1]) if anchor else "circle"),
@@ -326,7 +357,7 @@ def write_html(B, path):
         ls = v["layers"]
         side = "*" if ("F.Cu" in ls and "B.Cu" in ls) else "T" if "F.Cu" in ls else "B" if "B.Cu" in ls else "-"
         data["vias"].append([R(v["x"]), R(v["y"]), R(v["d"]), R(v["drill"]), netix.get(v["net"], -1), side])
-    js = json.dumps(data, separators=(",", ":"))
+    js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")  # never ends the script block early
     html = tpl.replace("/*DATA*/null", js).replace("__BOARD__", B["board"])
     path.write_text(html, encoding="utf-8", newline="\n")
 

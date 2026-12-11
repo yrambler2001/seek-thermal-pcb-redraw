@@ -297,6 +297,16 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   the fab file in place of the drawn layer; pictures and blob lists in `work/Mosaic/views/gerbcheck/<set>/`).
   `tools/gerber.py` is the shared reader / rasteriser.
 - `zonecheck.py` / `maskcheck.py` also take `--variant NAME` (a variant's build) and `--gerber DIR` (above).
+- `boardview.py [BOARD ...] [--check] [--out DIR]` (2026-12-11, the user: "create a boardview"; default: all nine
+  boards): a boardview of each built board for repair work, in `out/<B>/boardview/`: `<B>.brd` (the classic plain-text
+  boardview format, "str_length / var_data / Format / Parts / Pins / Nails", mils, Y up, origin at the board's lower
+  left corner: OpenBoardView, FlexBV ...; parts = footprints with copper pads except fiducials, pins in pad-number
+  order, nails = the TP<n> test points with probe n, a pad with no net = `UNCONNECTED_NC`, which OpenBoardView shows as
+  not connected) and `<B>_boardview.html` (self-contained viewer, template `tools/boardview_page.html`: top / bottom
+  seen from below, the real pad shapes, part bodies (Fab, else courtyard), vias; click a pad or via -> its net on both
+  sides, a part -> value, order code, replacement, pins; search by part or net). `--check` reads the .brd back by
+  OpenBoardView's rules and compares every pin with KiCad's IPC-D-356 export of the same board (same pins and nets,
+  position within 1 mil = the format's grid). Report-only: nothing is decided here; run it after a rebuild.
 - `reshape.py Mosaic [--apply]` (2026-11-26): carries out `decisions/reshape.yaml` (the measured move to another photo
   geometry) on every decision file's coordinates (`at`, `c`, `path`, `pts`, `holes`, outside quoted strings; byte for
   byte elsewhere; not the outline, footprints, variant `pads`, rules). Parts rigid, nearby points blended to them,
