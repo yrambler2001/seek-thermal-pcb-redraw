@@ -84,5 +84,7 @@ power:
   - {net: VDD, at: [7300, 800], dir: up}
 
 texts:
-  - {at: [200, 2400], text: "R1 holds MODE low (power save) until U2 drives BUCK_MODE high (forced PWM)"}
+  # MODE (review rsn1 F6, 2026-12-11): U2's MODE ball keeps its reset pull-up (~62 uA) until a firmware drives it;
+  # that pull-up wins over R1 (237k; Compact_Pro 100k) -> MODE high = forced PWM. R1 alone decides only when it floats.
+  - {at: [200, 2400], text: "R1 pulls MODE low (power save) if BUCK_MODE floats; U2 high or its pull-up: forced PWM"}
   - {at: [200, 2600], text: "VDD = 0.6 V x (1 + R19 / R24) = 0.6 x (1 + 665k / 237k) = 2.28 V"}

@@ -26,7 +26,8 @@ templates:
     omit: [T_U5, u5_gnd]
 
 frames:
-  - {at: [700, 4000], size: [4800, 4200], title: "Straps and unused pins: U2 unit G (GPIO)"}
+  # sn1 (2026-12-11): 5600 tall (was 4200) for the seven firmware-check note lines at y 8200-9400
+  - {at: [700, 4000], size: [4800, 5600], title: "Straps and unused pins: U2 unit G (GPIO)"}
 
 symbols:
   - {ref: U5, at: [8800, 5400], field_at: {Reference: [9250, 5500], Value: [9250, 5600]}}   # as the template's U5
@@ -60,3 +61,16 @@ texts:
   - {at: [900, 7600], text: "Unused, tied to GND as built: P1_10"}
   - {at: [900, 7800], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to the die"}
   - {at: [900, 8000], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
+  # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
+  # schematic/reviews/fw_pins/: CLK2 = CLKOUT in 0.7.0.7-1.3.0.0 (fw_pins_1300, r2_compact_0b / 0c), 1.3.0.8 8 Hz / FF
+  # and FF 4.16.1.7 (r2_compact_13x_ff), 4.8.1.x (r2_compact_48x), XR 4.8.2.1 (fw_pins_B, rv1 1); never written by
+  # 0.3.0.1-0.6.0.4 (r2_compact_0a). U6 reset: G1 pulsed up to 1.3.0.0 (1300, 0a-0c), P1_7 from 1.3.0.8 on (13x, 48x,
+  # rv1 3, rv3 3). H6: 4.18.2.0 / 4.9.x (rv1 5.4, r2_pro_49x) and 1.0.3.x (r2_pro_103x Q1: before its reboot) drive
+  # P1_10 high on every model; the Mosaic 304-sensor firmwares drive their MODE on P1_10 (fw_pins_A1 / A2 / A3).
+  - {at: [900, 8200], text: "As built: CLK2 (K6) tied to GND. Compact 0.7.0.7 to 1.3.0.8, 4.8.1.x, XR 4.8.2.1, FF 4.16.1.7 set it"}
+  - {at: [900, 8400], text: "to CLKOUT: while streaming they drive a copy of the sensor clock (CLK0) into this tie; 0.3.0.1 to"}
+  - {at: [900, 8600], text: "0.6.0.4 leave it unused."}
+  - {at: [900, 8800], text: "As built: U6 RST on P0_1 (G1, unit E), pulsed by the firmwares up to 1.3.0.0; from 1.3.0.8 on they"}
+  - {at: [900, 9000], text: "pulse P1_7 (G4, open here): U6 gets no warm reset but still answers on I2C."}
+  - {at: [900, 9200], text: "As built: P1_10 (H6) on GND. The Compact Pro and Mosaic 304-sensor firmwares drive it high, so they"}
+  - {at: [900, 9400], text: "should not be loaded on this board."}

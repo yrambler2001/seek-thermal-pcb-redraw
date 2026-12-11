@@ -37,7 +37,7 @@ Briefs: `pcb_faithful/work/fw_pins/BRIEF.md`, `BRIEF_others.md`. Read-only on bo
 - **Nano 200 on D: 63 balls: AGREE 23, NAME 8, CONFLICT 3, CODE-ONLY 4, PCB-ONLY 25.** Conflicts (all LIVE, all known
   from the 32K firmwares on A / B, none damaging):
   1. K7 (P1_12, D's FRAME): driven as the buck MODE output (B's wiring); harmless with a 206 board (FRAME open there).
-  2. H6 (P1_10, D's BUCK_MODE): never driven, so U4 stays in power-save mode through R1.
+  2. H6 (P1_10, D's BUCK_MODE): never driven, so U4 stays in power-save mode through R1. [Corrected 2026-12-11, review rsn1 / rv2 item 1: H6's reset pull-up wins over R1, so MODE is high = forced PWM, not power save.]
   3. K6 (CLK2): set to CLKOUT (the 60 MHz MCLK while capturing) into D's GND tie (the user: the original design).
 - **What Nano 200 tells about D's PCB:** the B10-H1 link is the SCT-made SSP0 slave select (CTOUT_3 on P2_9 ->
   SSP0_SSEL on P1_0), LIVE on D for the first time: this supports the name **`SSP0_SSEL`** for D's link (open choice
@@ -309,7 +309,7 @@ table).
 | K3 | CLK0 | MCLK CLKOUT `0xD1` (NAME) | `0x19` at boot (`app_init` 0x10005FAE), then `0xF1` = FUNC1 **CLKOUT**, fast slew (`sgpio_clock_enable` 0x1000481C, `src/gpio.c:226`); BASE_OUT on PLL0AUDIO with rate word **60,000,000** while capturing (`clk_setup_sgpio_48mhz` 0x10004840), powered down otherwise. LIVE | `Net-(U2E-CLK0)` -> R4 100R -> `MCLK` J3.18 -> P3.8 -> die MCLK | NAME | `MCLK` (MCU side `CLK0`) | 60 MHz like XR / 3.8.1.24 (Nano 300: its own PLL setting) |
 | D8, D9, H10, D10 | P2_3, P2_4, P1_17, P2_5 | shutter pairs (NAME) | `sensor_gpio_control` (0x10004434, `src/gpio.c:682`): the same two pairs, same polarity rule. LIVE | `FLAG+` / `FLAG-` (direct and via R8 / R9) J3.6 / J3.8 -> TH2 / TH1 | NAME | `FLAG+` / `FLAG-` (MCU sides `P1_17`, `P2_5`) | unchanged |
 | K7 | P1_12 | FRAME, SGPIO8 qualifier (AGREE) | **`gpio_p1_10_set` drives P1_12**: `0x10` output, GPIO1[5], HIGH in the full-speed power mode, LOW in the others (image 0x100004BC, `src/gpio.c:206`; called at 0x10000604 and 0x100006C4 from `set_clock_power_mode`, with 1 on the full-speed path 0x10000568 and 0 on the others) = B's BUCK_MODE ball. LIVE | `FRAME` J3.19 (+ J4, J7) -> P3.5, open on a 206 board | **CONFLICT** (function) | `FRAME` | electrically harmless with a 206 board (J4 is a no-pull input, J7 keeps its reset pull-up); with a 304 board it would fight the die's FRAME output. Same as 3.8.1.24 / 8.108.1.19 on A |
-| H6 | P1_10 | BUCK_MODE output (AGREE) | **never touched** | `BUCK_MODE` -> U4.2 MODE, R1 237k to GND | **CONFLICT** (function) | `BUCK_MODE` | D's buck is never forced to PWM: R1 holds power-save mode. Same pair as fwA1 / fwA3 conflict 1 |
+| H6 | P1_10 | BUCK_MODE output (AGREE) | **never touched** | `BUCK_MODE` -> U4.2 MODE, R1 237k to GND | **CONFLICT** (function) | `BUCK_MODE` | D's buck is never forced to PWM: R1 holds power-save mode. [Corrected 2026-12-11, review rsn1 / rv2 item 1: H6's reset pull-up wins over R1, so MODE is high = forced PWM, not power save.] Same pair as fwA1 / fwA3 conflict 1 |
 | K6 | CLK2 | never written (tie) | `0x19` = **FUNC1 CLKOUT** + pull-down (`app_init` 0x10005FB6, `src/app_init.c:254`); CLKOUT = BASE_OUT = MCLK runs while capturing. LIVE | GND | **CONFLICT** (level) | - | the family trait of XR / 8.108 / 3.8 (fwB Q4); the user noted the tie as the original design |
 | G4 | P1_7 | CP reset pulse (CODE-ONLY) | the same `sensor_reset_pulse` (0x10001B94, `src/i2c.c:175`), from `i2c_init` at boot. LIVE | no net (MFI343 has no reset) | CODE-ONLY | `CP_RST` | harmless |
 | D6, E6 | I2C0_SCL / SDA | AGREE | `SFSI2C0 = 0x808`, 400 kHz, address 0x10 (`i2c_init` 0x10001BE8, `src/i2c.c:288`). LIVE | `I2C0_SCL` / `I2C0_SDA` -> U6, R6 / R7 2.2k to +2V8 | AGREE | as PCB | fwD Q1 (the 2.0C id check, `cmp.w r2, #0x20000` at 0x10003946) applies here too |
@@ -338,7 +338,7 @@ balls).
 
 **Conflicts, all known family traits of the 32K firmwares and none damaging to D:**
 1. K7 / H6: the buck MODE output is on B's ball P1_12 (K7, D's FRAME), D's own MODE ball H6 is never driven, so U4
-   stays in power-save mode; K7 drives a FRAME stub that is open on a 206 board.
+   stays in power-save mode [Corrected 2026-12-11, review rsn1 / rv2 item 1: H6's reset pull-up wins over R1, so MODE is high = forced PWM, not power save.]; K7 drives a FRAME stub that is open on a 206 board.
 2. K6: CLK2 = CLKOUT (the 60 MHz MCLK while capturing) into D's GND tie (the user: original design).
 
 ### 5.4 Nano 200 vs Nano 300 in one line per function

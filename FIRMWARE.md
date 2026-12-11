@@ -255,9 +255,11 @@ Pro, the SGPIO Mosaic builds, Nano 300) and the 2014 builds 0.3.0.1 - 0.6.0.4 ne
 Sources: fwB conflict 1, rv1 item 1, rv2 item 2, fwA3 6.1.
 
 **b2, buck MODE on the wrong ball.** The 32K code was written for Compact (MODE on K7). On Mosaic and Nano, K7 is
-`FRAME` and MODE is on H6. So the code drives `FRAME` (open on the 206 boards: harmless on the wire) and leaves the
-TPS62590's MODE to its resistors (not controlled). rv2 item 1: K7 goes high at boot, before the strap read.
-Sources: fwA1 7.2, rv2 item 1, rv3 item 4, fwA3 6.2, r2 13x / 48x / 49x.
+`FRAME` and MODE is on H6. So the code drives `FRAME` (open on the 206 boards: harmless on the wire) and leaves H6
+alone: its reset pull-up (~62 uA) wins over R1 (237k to GND), MODE sits at ~1.6 - 1.9 V (high from 1.0 V), so the
+TPS62590 runs in forced PWM, not power save (rv2 item 1; review rsn1 2026-12-11 corrected the n200 report, which
+missed the pull-up). rv2 item 1: K7 goes high at boot, before the strap read.
+Sources: fwA1 7.2, rv2 item 1, rv3 item 4, fwA3 6.2, r2 13x / 48x / 49x, notes_sn1_review.md.
 
 **b3, MFi reset.** On Compact, U6.RST is on G1 (P0_1), confirmed on the photos (rv3 item 3). 1.3.0.0 and every earlier
 image pulse G1. From 1.3.0.8 on, every image pulses P1_7 (G4), which is open on Compact (Compact_Pro's CP_RST ball).
