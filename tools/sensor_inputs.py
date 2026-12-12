@@ -38,6 +38,7 @@ BOARD/inputs.yaml's photos lie in; the board names of 2026-12-01). The user's so
 the aligned photos and boards.json are found by that name, so a renamed board still finds them (photo_set()).
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -48,7 +49,9 @@ import numpy as np
 
 import fa
 
-SRC_ROOT = fa.ROOT.parent.parent.parent / "Desktop" / "uploads" / "sensors" / "sensors"
+# the user's source folders (X-rays, HEIC phone photos; read-only); environment PCB_SENSOR_SRC on another machine
+SRC_ROOT = Path(os.environ["PCB_SENSOR_SRC"]) if os.environ.get("PCB_SENSOR_SRC") else \
+    fa.ROOT.parent.parent.parent / "Desktop" / "uploads" / "sensors" / "sensors"
 
 
 def photo_set(board: str) -> str:
