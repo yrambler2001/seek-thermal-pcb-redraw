@@ -391,7 +391,10 @@ Every other folder name was found right.
 | C | `Compact_Pro` |
 | D | `Nano` |
 
-The sensor boards keep their names.
+The sensor boards kept their names in this rename. Later, on 2026-12-12, the sensor boards were renamed
+(S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS, S304_Nano_27FPS) and the four camera boards got their full
+silkscreen names (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8);
+see the notes at the top of `README.md`.
 
 - Commits: moves c8b7a0b, tools / maps / texts 14cfc03, docs ffc4a07 + 0d0ea61, verified 04a03eb
   (`schematic/reviews/fw_pins/rename_plan.md` section 9).

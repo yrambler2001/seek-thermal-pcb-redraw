@@ -1134,14 +1134,15 @@ class Checker:
         return word_hunks(tb, ta, self.N.tokens)
 
     def blob_noise(self, b, a):
-        """Two gerbcheck summary lines that differ only by one photo blob more / less per kind (zonecheck's
+        """Two gerbcheck summary lines that differ only by a few photo blobs more / less per kind (zonecheck's
         MISSING / EXTRA, GERBER equal): the blobs at the 4 mil^2 listing threshold come and go with kicad-cli's
-        run-to-run fill noise (review rv-rn F4)."""
+        run-to-run fill noise (review rv-rn F4). Up to 3 per kind: one plane-fill variant flip moved 3 blobs at
+        once (review rv-rn3 C1); the caller also requires the set's copper Gerbers raster-equal."""
         rx = r"summary: (\d+) MISSING, (\d+) EXTRA(?:, (\d+) GERBER)?"
         qb, qa = re.search(rx, b), re.search(rx, a)
         if not qb or not qa or re.sub(rx, "", b) != re.sub(rx, "", a) or qb.group(3) != qa.group(3):
             return False
-        return abs(int(qb.group(1)) - int(qa.group(1))) <= 1 and abs(int(qb.group(2)) - int(qa.group(2))) <= 1
+        return abs(int(qb.group(1)) - int(qa.group(1))) <= 3 and abs(int(qb.group(2)) - int(qa.group(2))) <= 3
 
     def v9(self):
         for old, new in board_filter(self.a, self.N.fab_boards()):
@@ -1157,7 +1158,7 @@ class Checker:
                 if gb and ga and gbm != ga and len(gbm) == len(ga) and cu_bad is False and \
                         all(x == y or self.blob_noise(x, y) for x, y in zip(gbm, ga)):
                     d = [f"{x.strip()[:48]} -> {y.strip()[9:48]}" for x, y in zip(gbm, ga) if x != y]
-                    self.R.exp("V9", f"{new} {st} gerbcheck: photo-blob counts +-1 ({'; '.join(d)}): blobs at "
+                    self.R.exp("V9", f"{new} {st} gerbcheck: photo-blob counts +-3 ({'; '.join(d)}): blobs at "
                                f"zonecheck's 4 mil^2 threshold, kicad-cli fill noise; the set's copper Gerbers equal "
                                f"at 5 um (review rv-rn F4)")
                 else:
