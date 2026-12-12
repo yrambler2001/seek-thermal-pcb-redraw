@@ -7,6 +7,13 @@
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
 
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
+
 The original cameras' firmware was reconstructed in a separate repository (`s-f` below). This file records the
 check of that firmware against our redrawn PCBs: which firmware runs on which board and sensor board, what the
 board straps read, every conflict found and what was decided and done about it.
@@ -248,7 +255,7 @@ design: note only) sets the pattern; agent sn1 is adding the notes to the schema
 | b1 | CLK2 (K6) set to CLKOUT into its GND tie | the 32K (206-die) code: Compact 0.7.0.7 - 1.3.0.0, 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1; Mosaic 8.108.1.19, 3.8.1.24; Nano 200 | every board those run on, while streaming (60 MHz) | original design, note only (answer 2). The sensor's clock is CLK0 (K3) |
 | b2 | Buck MODE driven on K7 (P1_12, Compact's ball); the real MODE ball H6 never driven | the 32K code when run on Mosaic (8.108.1.19, 3.8.1.24, 1.3.0.8 x 2, FF 4.16.1.7, 4.8.1.x, XR) or Nano (Nano 200) | Mosaic, Nano | original design, note only (answer 2) |
 | b3 | MFi reset pulsed on P1_7 (G4, Compact_Pro's ball); Compact's U6 reset is on G1 | every image from 1.3.0.8 on (earlier ones pulse G1) | Compact: 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1 | none asked; drawn as the copper (open item 4) |
-| b4 | H6 (P1_10) driven high into Compact's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact (none of Compact's own firmwares drives H6) | do not load them on Compact (`Compact/README.md`) |
+| b4 | H6 (P1_10) driven high into Compact's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact (none of Compact's own firmwares drives H6) | do not load them on Compact (`Compact_PN_297_REV_2/README.md`) |
 | b5 | Sensor-board flash probe vs S304_18FPS's grounded SPI pins | 2.27.1.33, 10.9.1.31, 10.109.1.15 (and 8.108.1.19, a 206 build) | Mosaic + S304_18FPS. With a 206 board the three 304 builds also leave A10 / K1 / A8 driving against the die (they cannot image it anyway) | **resolved**: S304_18FPS runs 3.10.1.25, which has no SSP code; S206_32FPS runs 3.8.1.24, no probe (the user). 2.27.1.33's board: not sure (answer 5) |
 | b6 | The XR bootloader drives A10 (`CAM_SCT_NSS`, die land 8) low while the die is out of reset | XR bootloader (also in 4.8.1.20's dump) | Compact, from boot until app_init | note (no MCLK in that window: a real fight is unproven, rv1 item 2) |
 | b7 | Nano 200 needs a 206 sensor board that is not among ours | Nano 200 | Nano | open (open item 3) |

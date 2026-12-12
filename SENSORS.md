@@ -18,10 +18,17 @@
 > `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
+
 Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the
 top-level `README.md` (principle, conventions, decision-file fields, tools, the process checklist) and `DRAFTING.md`.
 This file holds what the five boards share: their inputs, the user's facts and decisions, the method, the status and
-the checkpoints. Each board's own folder (`S206_32FPS/` ... `S304_Nano_27FPS/`, the same layout as `Compact/`) gets its
+the checkpoints. Each board's own folder (`S206_32FPS/` ... `S304_Nano_27FPS/`, the same layout as `Compact_PN_297_REV_2/`) gets its
 own README from step 1 for its measurements and results. Started 2026-12-01 (the user: "i need to also make 5 PCBs
 for these 5 sensor boards").
 

@@ -18,6 +18,13 @@
 > `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
+
 Boards Mosaic, Compact, Compact_Pro, Nano and the five sensor boards (S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS,
 S304_Nano_27FPS) are drawn (steps 1-9 done; `README.md`, `<board>/README.md`, `SENSORS.md`). This stage draws their
 schematics from the PCBs (PCB -> schematic), with the same principle: agents decide every element in YAML decision
@@ -160,7 +167,7 @@ otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB
 
 ### Phase 1: the pilot board C (started 2026-12-04)
 
-Setup (commit 98c0056): `Compact_Pro/decisions/schematic/schematic.yaml` (title block from the silk "PN 714 / Rev D / 17 Apr
+Setup (commit 98c0056): `Compact_Pro_PN_714_REV_D/decisions/schematic/schematic.yaml` (title block from the silk "PN 714 / Rev D / 17 Apr
 2017", Overview + Power / MCU / USB / Camera on A3), `symbols.yaml` (all 80 parts); `sch.py`: a pin-less symbol
 (hole, fiducial) fits a land whose pads have no net. Wave 1: four sheet drafters, each on a private copy of the
 decisions, each block drawn as a template in `schematic_common/templates/` and proved on one other board:
@@ -181,7 +188,7 @@ the templates' omit + re-place workarounds become `turn:` lists in phase 2. tx: 
 every global label (project setting merged by `sch.py`; `draw.py` now keeps the project's schematic settings).
 `usb_fpc` was split into `usb_fpc` + `usb_phy` (D reuses the PHY block).
 
-Integration (`sch.py Compact_Pro --work int`): 0 errors / 0 warnings; schcheck: netlist 68 / 68 same pads, 0 split, 0 joined;
+Integration (`sch.py Compact_Pro_PN_714_REV_D --work int`): 0 errors / 0 warnings; schcheck: netlist 68 / 68 same pads, 0 split, 0 joined;
 lint 0; parity only names; ERC 13. Orchestrator decisions (13a "as a designer would"): local labels on the camera
 bus die side, the SPIFI lines, USB0_DP / DM, USB0_ID (else KiCad names them `Net-(U2C-P3_8/SPIFI_CS)`); FLAG+ /
 FLAG- global labels on every board (the user's q1 names, the shutter template shared with A / D); series-part MCU
@@ -197,18 +204,18 @@ U2B's debug pins with straight wires). Tool (tx): symbol `graphics:` / `body: no
 nets in the GND style. Fix round by the four drafters (sections "Fix round" in their reports); verification rv3
 (`review_rv3.md`): all 22 findings + the decisions resolved, 0 new error / major; the style guide updated.
 
-Final checks (`work/Compact_Pro/schematic/int2`): tool 0 / 0; ERC 8, all accepted (`Compact_Pro/decisions/schematic/erc_accepted.yaml`:
+Final checks (`work/Compact_Pro_PN_714_REV_D/schematic/int2`): tool 0 / 0; ERC 8, all accepted (`Compact_Pro_PN_714_REV_D/decisions/schematic/erc_accepted.yaml`:
 U2 balls tied to VDD / GND as built); netlist 68 / 68 same pads, 0 split, 0 joined; lint 0; parity only names.
-**PCB sync (13a)**: `sch.py --names` -> `schematic/rename/Compact_Pro_sync.yaml` (47 nets: 28 `/<sheet>/NAME`, 19
+**PCB sync (13a)**: `sch.py --names` -> `schematic/rename/Compact_Pro_PN_714_REV_D_sync.yaml` (47 nets: 28 `/<sheet>/NAME`, 19
 `Net-(REF-PIN)`) -> `rename.py` (255 values in 20 files); samecopper IDENTICAL on the three builds (faithful,
 jlcpcb, pcbway), DRC 0 / 0 (commit 3c98130).
 
 Shared build (logs `work/schematic/orch/sc1_*.log`): `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3
-decided exclusions); `sch.py Compact_Pro` -> `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/Compact_Pro.kicad_sch` (+ 4 sub-sheets): 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left
+decided exclusions); `sch.py Compact_Pro_PN_714_REV_D` -> `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/Compact_Pro_PN_714_REV_D.kicad_sch` (+ 4 sub-sheets): 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left
 (8 accepted), parity 0 left (36 known unconnected pads filtered), netlist 68 / 68, names 0 of 68 differ, lint 0**;
 fab sets regenerated (`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/fab/`: faithful / jlcpcb / pcbway x 4 finishes, BOM with MPN / Manufacturer /
 Description), gerbcheck equal on all three sets (copper 0 after slivers, drills 144 / 144). Review page
-`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` (+ `Compact_Pro_schematic.pdf`).
+`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` (+ `Compact_Pro_PN_714_REV_D_schematic.pdf`).
 
 | Stop | What | State |
 |---|---|---|
@@ -266,9 +273,9 @@ fixed by the drafters (commits 470fa5c .. 09e439a). The user also asked about th
 connector??"): oc4 found it (commit 44dea88).
 
 Shared build (logs `work/schematic/orch/sc1b_*.log`): `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3 decided
-exclusions); `sch.py Compact_Pro`: 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left (8 accepted), parity 0 left, netlist 68 / 68, names
+exclusions); `sch.py Compact_Pro_PN_714_REV_D`: 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left (8 accepted), parity 0 left, netlist 68 / 68, names
 0 differ, lint 0**; fab sets regenerated (the BOMs carry the order codes), gerbcheck equal on all three sets (copper 0
-after slivers, drills 144 / 144). Review page `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` + `Compact_Pro_schematic.pdf` rebuilt.
+after slivers, drills 144 / 144). Review page `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` + `Compact_Pro_PN_714_REV_D_schematic.pdf` rebuilt.
 
 | Stop | What | State |
 |---|---|---|
@@ -322,7 +329,7 @@ symbol shield pin spaced; B's TP9 on a short stub; D's overview J3 line. Every b
 unchanged, ERC 0 left. No separate verification review (all fixes were notes / small moves, each re-checked whole-board
 by its drafter).
 
-PCB sync (13a): maps `schematic/rename/Mosaic_sync.yaml` (34 nets), `Compact_sync.yaml` (31), `Nano_sync.yaml` (36; P1's shell stays
+PCB sync (13a): maps `schematic/rename/Mosaic_PCB604_REV_B_sync.yaml` (34 nets), `Compact_PN_297_REV_2_sync.yaml` (31), `Nano_PCB5070_REV_8_sync.yaml` (36; P1's shell stays
 without a net: noted in the map); no J3 net renamed; dry runs clean (156 / 181 / 211 values). Script
 `work/schematic/orch/sc2_sync.sh` (private builds before / after x 3, samecopper), then `sc2_shared.sh` (shared builds,
 C's schematic again, fab sets, gerbcheck, review pages with B's question pin on its GND lands).
@@ -331,7 +338,7 @@ Sync results (`work/schematic/orch/sc2_sync.out`, commit 8788603): rename.py cle
 on all nine builds**, DRC 0 / 0 with the decided exclusions. The first shared parity check found one name form: KiCad
 stores the "/" of a pin name escaped in an automatic net name (`Net-(U2E-P1_1{slash}BOOT0)`, A / D's MOSI / MISO
 series stub on the boot pin P1_1), while its netlist export shows "/": `sch.py --names` and schcheck's names map now
-give the stored form (orchestrator); `Mosaic|Nano_sync2.yaml` renamed that one net; A / D rebuilt, samecopper IDENTICAL again
+give the stored form (orchestrator); `Mosaic_PCB604_REV_B|Nano_PCB5070_REV_8_sync2.yaml` renamed that one net; A / D rebuilt, samecopper IDENTICAL again
 (x 6).
 
 Shared builds (logs `work/schematic/orch/sc2_*.log`, `sc2b_*.log`; scripts `sc2_shared.sh`, `sc2_shared2.sh`):
@@ -453,9 +460,9 @@ slightly from run to run"); tracks, pads, vias, zone outlines identical.
 | S304_Nano_27FPS + D (vs C) | 1 known (the open contact) | 84 same, 13 known | 0 left | 0 |
 
 Review pages: `output/<board folder>/schematic review/index.html` + `<B>_schematic.pdf` for the five sensor boards and the five pairs
-(`output/pairs/S206 32FPS + Mosaic/schematic review` ... `output/pairs/S304 Nano 27FPS + Nano/schematic review`); question pins: X1's frequency on S206_8FPS / S304_9FPS (Sensor
-sheet, with the photo crop `<B>_X1_parts.png` beside the page), the GND contacts on S304_18FPS_Mosaic's root, the open contact
-on S304_Nano_27FPS_Nano's root.
+(`output/pairs/S206 32FPS + Mosaic PCB604 REV B/schematic review` ... `output/pairs/S304 Nano 27FPS + Nano PCB5070 REV 8/schematic review`); question pins: X1's frequency on S206_8FPS / S304_9FPS (Sensor
+sheet, with the photo crop `<B>_X1_parts.png` beside the page), the GND contacts on S304_18FPS_Mosaic_PCB604_REV_B's root, the open contact
+on S304_Nano_27FPS_Nano_PCB5070_REV_8's root.
 
 | Stop | What | State |
 |---|---|---|
@@ -590,7 +597,7 @@ The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, 
 
 - **`SSP0_SSEL`** (fx1): the B10 - H1 link (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL, the SCT-made slave select;
   `fw_pins_names.md` F24) carries the global label `SSP0_SSEL` (template `mcu_gpio`) on A, B, D (C has no link); the
-  PCB net `Net-(U2G-P1_0)` renamed by `schematic/rename/Mosaic|Compact|Nano_ssel.yaml` (copper identical, samecopper x 9).
+  PCB net `Net-(U2G-P1_0)` renamed by `schematic/rename/Mosaic_PCB604_REV_B|Compact_PN_297_REV_2|Nano_PCB5070_REV_8_ssel.yaml` (copper identical, samecopper x 9).
 - Published sheet texts cite the firmware check, not the user. Reports: `fix_fx1.md` (shared rebuild
   `work/schematic/orch/fx_shared.sh`), review `fix_fx1_review_rfx.md` (all OK but D's view -> fx2), `fix_fx2.md`
   (D's six label shapes + comment, DRAFTING.md template rows; D's schematic and the S304_Nano_27FPS + D pair to rebuild).

@@ -16,9 +16,16 @@
 > `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
+
 Shared inputs, the user's facts and decisions, the method and the stops of the five sensor boards: `SENSORS.md`. The
 principle, conventions, decision-file fields, tools and the process checklist: the top-level `README.md`; the agent
-rules: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S206_32FPS`). Main board Mosaic; a
+rules: `DRAFTING.md` (for this board every `Mosaic_PCB604_REV_B` in its commands and paths reads `S206_32FPS`). Main board Mosaic; a
 split of board Compact (SENSORS.md). This file holds the board's own inputs, measurements, results and status.
 
 ## Inputs

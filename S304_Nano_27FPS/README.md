@@ -16,9 +16,16 @@
 > `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
+
 One of the five sensor boards: the shared inputs, the user's facts and decisions, the method and the stops are in
 `SENSORS.md`; the principle, conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in
-`DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
+`DRAFTING.md` (for this board every `Mosaic_PCB604_REV_B` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
 own inputs, measurements, results and status. Main board **Nano**, a split of board **Compact_Pro** (the user,
 SENSORS.md).
 
@@ -155,7 +162,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
   hole-to-hole 12.0, text 18.5 / 4.2, MW1; EXF01-03 the no-net islands ZB06-ZB08.
 - **8b**: **ring flats exactly as D** (the user's 5b) on 49 via layers: `dia_layers` + a pad zone (d 15.8) per via
   layer (`zones/rings_w.yaml` / `rings_e.yaml`) with its own clearance rule at the photo's gap (`rules/rings_w.yaml`
-  / `rings_e.yaml`); the array lands at their photo size (`ARRAY0804_8P_Nano` 10.0 x 21.55; `mask_expansion` 1.82 ->
+  / `rings_e.yaml`); the array lands at their photo size (`ARRAY0804_8P_Nano_PCB5070_REV_8` 10.0 x 21.55; `mask_expansion` 1.82 ->
   2.0 keeps the openings); C4's own land type (roundrect r 3.2); P3-field B.Cu tracks onto the photo (<= 0.65); the
   In1 FLAG+ run moved (>= 7.6 from holes); supposed inner pads smaller (V029 / V030 / V035 / V037 In2, V047 / V049
   In1); TH1 / TH2 In1 pads; P3.9's mask items gone (V035's flat). The orchestrator: min via 9.9 / annular 1.9 (V011's

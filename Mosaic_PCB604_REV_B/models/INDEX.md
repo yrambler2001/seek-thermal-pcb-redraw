@@ -1,7 +1,14 @@
-# Board Mosaic: manufacturers' and adapted 3D models
+# Board Mosaic_PCB604_REV_B: manufacturers' and adapted 3D models
 
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
+
+> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
+> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
+> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
+> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
+> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
+> the review reports.
 
 The model files in this folder are not in git (each source's own terms); this index is. `draw.py` copies the files
 named by the decision files (`model: {file: "models/<name>.step", ...}`) next to the built board as `3dmodels/`.
@@ -26,7 +33,7 @@ stand-in), deleted when the user's Taiyo Yuden model replaced it.
 |---|---|---|---|---|
 | `DF40C-24DS-0.4V_51_.stp` from the user's `LIB_DF40C-24DS-0.4V_51_.zip` (1846591 bytes; SamacSys: `part_info.txt` Manufacturer Hirose, PartNumber DF40C-24DS-0.4V(51), Version 3.2, Released 2016-01-05, Downloaded 2026-11-23 16:33:11; STEP header: TraceParts S.A., Spatial InterOp 3D, 2023-10-07; one grey solid) | the user's download | 946769, 30b732209e41b4f2beb7fd8d2e02385b34b5265f8ae48a5521962a6868102cf6 | the same SamacSys `license.txt` as for J2 | another variant: DF40C-24DS-0.4V(51) is the receptacle for 1.5 mm stacking height, 1.45 mm high; J3 is DF40C(2.0)-24DS-0.4V(51) (parts list), the 2.0 mm stacking receptacle, 1.95 mm high (Hirose's own model). Same outline (7.4 x 3.38 mm) and lands; also uncoloured. Not copied into this folder. |
 
-## Not available (KiCad's closest model used instead; see `Mosaic/reviews/step8_3d_models.md`)
+## Not available (KiCad's closest model used instead; see `Mosaic_PCB604_REV_B/reviews/step8_3d_models.md`)
 
 | Part(s) | Manufacturer's model | Why not downloaded |
 |---|---|---|
