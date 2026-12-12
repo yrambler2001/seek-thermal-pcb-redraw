@@ -143,7 +143,7 @@ pro_gui_keys); E6 STEP size within 1 %; E7 .kicad_prl (not compared). Anything e
 counterpart MISSING / NEW.
 
 ## Path lengths (step 6) -- work/output_layout/lengths.txt
-Project root C:\Users\yrambler2001\Downloads\uploads\pcb_faithful\ (52 + 1). Every file of today's out/ mapped to the
+Project root <project root>\ (52 + 1). Every file of today's out/ mapped to the
 new layout, and again with step 2's names (layout keys renamed, folders kept, every board name in files / .pretty /
 finish folders long); every file of work/<board>/ (92 391, incl. private drafts, schematic builds and their check/proj
 copies with .pretty files) with the long board folder / file names; the board folders (models, decisions).
@@ -162,7 +162,7 @@ folder without the board name ("faithful HASL leadfree": the board is already na
 one-line change of `fab_finish` in the yaml.
 
 ## Tests (step 7)
-Private copy of the project: C:\Users\yrambler2001\Downloads\uploads\pcb_faithful_ol1\ (56 characters, same depth as
+Private copy of the project: <project root>_ol1\ (56 characters, same depth as
 the project so the photo paths ../../aligned_* resolve; `git archive HEAD` + my changed files + */models +
 work/<B>/photos caches + work/S206_8FPS/inputs + its review_questions.json; run with the project's .venv). Its own
 work/ and output/: the shared tree untouched.
@@ -201,6 +201,6 @@ work/ and output/: the shared tree untouched.
   (work/S206_full/...) are fixed with --sensor-names (the targets exist under the new names); the 5 links to the old
   generated PCB review pages stay broken. OK?
 - Q5 compare_html.py's default page folder output/compare (not in the user's list; only on request).
-- Q6 the scratch copy C:\Users\yrambler2001\Downloads\uploads\pcb_faithful_ol1\ (my test copy, 1.8 GB) and
+- Q6 the scratch copy <project root>_ol1\ (my test copy, 1.8 GB) and
   work/output_layout/t_out/ (fix-links test copies; already removed by me): the copy to the Recycle Bin when the
   orchestrator has looked.

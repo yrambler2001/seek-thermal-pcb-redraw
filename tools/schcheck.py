@@ -62,7 +62,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import paths  # noqa: E402
-KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
+KCLI = paths.KICAD_CLI
 GRID = 1.27
 EPS = 1e-4          # mm: KiCad's schematic unit is 100 nm
 TOL = 0.1           # mm: overlaps smaller than this are not reported

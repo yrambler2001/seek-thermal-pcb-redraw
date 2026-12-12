@@ -92,6 +92,30 @@ def drop_blocks(text: str, uids) -> str:
     return text
 
 
+def drop_all_images(text: str) -> str:
+    """Remove EVERY top-level (image ...) block, whatever its id: the layer photos and the extra (X-ray) renders.
+    For copies that must hold no photo (fab.py's Gerber copies, anything published)."""
+    out, i = [], 0
+    while True:
+        s = text.find("\n\t(image", max(i - 1, 0))      # i - 1: the newline that ends the block just dropped
+        if s < 0:
+            out.append(text[i:])
+            return "".join(out)
+        s += 1
+        depth, j = 0, s + 1
+        while True:
+            c = text[j]
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        out.append(text[i:s])
+        i = text.find("\n", j) + 1
+
+
 def set_user_layers(text: str, names: dict) -> str:
     """The board's (layers ...) table: User.n lines with the photo names (added where missing)."""
     m = re.search(r"\n\t\(layers\n(.*?)\n\t\)\n", text, re.S)

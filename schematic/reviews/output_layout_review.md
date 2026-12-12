@@ -122,7 +122,7 @@ The class code, and what each could hide in principle (then what the real files 
   review_sch_* + selftest); no answered page, no user file is left in it. The check found 0 MISSING /
   0 NO PLACE (every generated file of out/ has its counterpart; only the 24 spare *.kicad_prl.generated not carried).
 - output/user/: the 10 draw folders (file counts 20-33 each, with their .history/.git where they had one) and
-  "aligned canon-v3-repaired b" = still a JUNCTION (`dir`: `<JUNCTION> ... [C:\Users\yrambler2001\Downloads\uploads\
+  "aligned canon-v3-repaired b" = still a JUNCTION (`dir`: `<JUNCTION> ... [<uploads folder>\
   aligned_canon-v3-repaired b]`, reparse tag Mount Point), target listing A B C D boards.json ... OK.
 - **F1 (to the orchestrator / the user, not a defect of the move)**: the two user zips listed in output_layout.yaml
   (`S304_full_draw.zip`, `C2.zip`) are in neither out/ nor output/user/: the Windows Recycle Bin holds both, deleted

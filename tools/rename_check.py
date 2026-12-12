@@ -99,7 +99,7 @@ sys.path.insert(0, str(HERE))
 import board_rename as BR  # noqa: E402
 import paths  # noqa: E402
 
-KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
+KCLI = paths.KICAD_CLI
 BUILDS = {"shared": "", "jlcpcb": "variants/jlcpcb", "pcbway": "variants/pcbway"}
 SETS = ("faithful", "jlcpcb", "pcbway")
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")

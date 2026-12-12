@@ -16,11 +16,13 @@ import cv2
 import numpy as np
 import yaml
 
+import paths  # noqa: E402  (tools/ is on sys.path: every tool runs from there)
+
 ROOT = Path(__file__).resolve().parents[1]
 MM_PER = {"mm": 1.0, "mil": 0.0254, "um": 0.001, "in": 25.4}
 # KiCad's own 3D model library (footprint `model: {file: "${KICAD10_3DMODEL_DIR}/..."}`) and its path variable
 KICAD_3D_VAR = "${KICAD10_3DMODEL_DIR}"
-KICAD_3D_DIR = Path(r"C:\Program Files\KiCad\10.0\share\kicad\3dmodels")
+KICAD_3D_DIR = paths.KICAD_DIR / "share" / "kicad" / "3dmodels"
 
 
 def model_path(board_dir: Path, file: str) -> Path:

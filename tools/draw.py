@@ -33,7 +33,7 @@ import decisions
 import fa
 import paths
 
-KICAD_BIN = Path(r"C:\Program Files\KiCad\10.0\bin")
+KICAD_BIN = paths.KICAD_DIR / "bin"
 KPY = KICAD_BIN / "python.exe"
 KCLI = KICAD_BIN / "kicad-cli.exe"
 TOOLS = Path(__file__).resolve().parent
@@ -349,11 +349,23 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if (out / "3dmodels").is_dir():  # only the models in use (no copies left from earlier builds)
         shutil.rmtree(out / "3dmodels")
+    missing = set()
     for f in plan["footprints"]:  # the board folder's own models go next to the built board (3dmodels/)
         md = f.get("model")
         if md and md.get("src"):
+            if not Path(md["src"]).is_file():  # manufacturer models are not in git (<board>/models/INDEX.md)
+                missing.add(Path(md["src"]).name)
+                continue
             (out / "3dmodels").mkdir(exist_ok=True)
             shutil.copyfile(md["src"], out / "3dmodels" / Path(md["src"]).name)
+    for n in sorted(missing):
+        print(f"NOTE: 3D model {n} not found: the board is built without it (see the board's models/INDEX.md)")
+    # KiCad fails without a message when a footprint file's path passes Windows' 260 characters
+    longest = max([len(str((out / f"{plan['fp_lib']}.pretty").resolve())) + 1 + len(f.get("lib_name") or f["fp"]) + 10
+                   for f in plan["footprints"]] + [0])
+    if longest > 250:
+        fa.die(f"the output folder is too deep for KiCad on Windows: footprint paths reach {longest} characters "
+               f"(limit ~255): use a shorter project folder or set PCB_OUTPUT_ROOT")
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")
     write_project(out / f"{a.board}.kicad_pro", BD, mm)
     write_rules(out / f"{a.board}.kicad_dru", D.rules + gap_rules(plan), mm)

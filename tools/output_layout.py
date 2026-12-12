@@ -287,7 +287,7 @@ def cmd_fix_links(a):
 # =========================================================================================== lengths
 STEP2 = {"Mosaic": "Mosaic_PCB604_REV_B", "Compact": "Compact_PN_297_REV_2", "Compact_Pro": "Compact_Pro_PN_714_REV_D",
          "Nano": "Nano_PCB5070_REV_8"}
-REAL_ROOT = r"C:\Users\yrambler2001\Downloads\uploads\pcb_faithful"     # 52 characters
+REAL_ROOT = str(ROOT)     # the project root as on this machine (52 characters when the lengths were checked)
 
 
 def step2_name(s: str) -> str:

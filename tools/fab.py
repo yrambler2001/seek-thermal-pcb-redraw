@@ -34,7 +34,7 @@ import fa
 import kicad_photos
 import paths
 
-KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
+KCLI = paths.KICAD_CLI
 NS = uuid.UUID("0b9d3c1e-5f2a-4c8e-9d7b-2e6f1a4c8b30")  # ids of the drawing items (uuid5: same on re-runs)
 
 
@@ -46,8 +46,12 @@ def run(args, what):
 
 
 def strip_photos(text, board):
-    uids = [str(uuid.uuid5(kicad_photos.NS, f"{board}/{layer}")) for layer, _ in kicad_photos.PHOTOS]
-    return kicad_photos.drop_blocks(text, uids)
+    """The fab copy holds no photo: every (image ...) block goes, the layer photos and the sensor boards' extra
+    X-ray renders alike (the GitHub audit's M2; before 2026-12-12 only the 11 layer-photo ids were dropped)."""
+    text = kicad_photos.drop_all_images(text)
+    if "\n\t(image" in text:
+        fa.die(f"{board}: an (image ...) block survived the photo strip")
+    return text
 
 
 def sx(s):

@@ -36,6 +36,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_FILE = ROOT / "schematic" / "output_layout.yaml"
 ENV = "PCB_OUTPUT_ROOT"
+# KiCad 10: the install folder (environment KICAD_DIR on another machine / install place), its command-line tool
+KICAD_DIR = Path(os.environ.get("KICAD_DIR") or r"C:\Program Files\KiCad\10.0")
+KICAD_CLI = KICAD_DIR / "bin" / "kicad-cli.exe"
 
 
 def die(msg: str):

@@ -48,7 +48,7 @@ import sch_ids  # noqa: E402
 from sexpr import S, Sym, dump, find, find_all, parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-KICAD = Path(r"C:\Program Files\KiCad\10.0")
+KICAD = paths.KICAD_DIR
 STOCK = KICAD / "share" / "kicad" / "symbols"
 CLI = str(KICAD / "bin" / "kicad-cli.exe")
 SCH_VERSION = 20260306        # what eeschema 10.0 writes
