@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 MIL = 0.0254  # mm
 NC_NET = "UNCONNECTED_NC"
-BOARDS = ["Mosaic", "Compact", "Compact_Pro", "Nano", "S206_32FPS", "S206_8FPS", "S304_18FPS", "S304_Nano_27FPS",
+BOARDS = ["Mosaic_PCB604_REV_B", "Compact_PN_297_REV_2", "Compact_Pro_PN_714_REV_D", "Nano_PCB5070_REV_8", "S206_32FPS", "S206_8FPS", "S304_18FPS", "S304_Nano_27FPS",
           "S304_9FPS"]
 
 

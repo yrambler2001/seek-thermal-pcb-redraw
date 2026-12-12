@@ -66,6 +66,6 @@ labels:
   - {net: U3_4, at: [7500, 5000], dir: right, kind: local}
 nc: [U3.3, U3.17, R2.5]
 texts:
-  - {at: [1200, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on board Compact) has no trace on this board: open"}
+  - {at: [1200, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on Compact_PN_297_REV_2) has no trace here: open"}
   - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
   - {at: [1200, 6250], text: "As built: land 4 (U3_4) goes only to vias, no part on it"}

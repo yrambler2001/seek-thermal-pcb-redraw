@@ -2546,8 +2546,8 @@ def cmd_names(a):
 
 
 def pair_folder(pair, work=None, publish=False):
-    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_9FPS+Mosaic -> S304_9FPS_Mosaic:
-    S304_9FPS_Mosaic.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
+    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_9FPS+Mosaic_PCB604_REV_B -> S304_9FPS_Mosaic_PCB604_REV_B:
+    S304_9FPS_Mosaic_PCB604_REV_B.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
     the pair folder, tools/paths.py pair_out: output/pairs/<S> + <M>/). tools/schcheck.py --pair finds the project by
     the same rule (agent tq, phase 3)."""
     stem = pair.replace("+", "_")
@@ -2684,7 +2684,7 @@ def cmd_pair(a):
     pair, as the copper does, or listed as open), the overview's notes and the known differences it lists."""
     boards = a.pair.split("+")
     if len(boards) != 2:
-        sys.exit("--pair SENSOR+MAIN, e.g. S304_9FPS+Mosaic")
+        sys.exit("--pair SENSOR+MAIN, e.g. S304_9FPS+Mosaic_PCB604_REV_B")
     P = Problems()
     lib = Library(P, a.symbol_dir or ())
     dirs = dict(x.split("=", 1) for x in (a.sch_dirs or []))

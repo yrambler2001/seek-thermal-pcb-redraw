@@ -17,7 +17,7 @@ flat; NO underscore in a folder name under output/; file names keep theirs). Not
   out_root(), is_output(p), rel(p)
 
 For shell scripts:  paths.py get FUNC [ARG ...]  prints that path (relative to the project root when inside it), e.g.
-  d="$(.venv/Scripts/python.exe tools/paths.py get board_out Compact)"   (quote it: the folder names have spaces)
+  d="$(.venv/Scripts/python.exe tools/paths.py get board_out Compact_PN_297_REV_2)"   (quote it: the folder names have spaces)
   paths.py            lists the layout
 
 PCB_OUTPUT_ROOT=<dir> (environment) puts the whole output tree there instead of <project>/output (a private run of
@@ -239,10 +239,10 @@ if __name__ == "__main__":
     for b in boards():
         print(f"  {b:16} {rel(board_out(b))}")
     for v in ("jlcpcb", "pcbway"):
-        print(f"  variant {v}: {rel(variant_out('Mosaic', v))}")
-    print(f"  fab: {rel(fab_finish_dir('Compact_Pro', 'faithful', 'HASL_leadfree'))}")
-    print(f"  boardview: {rel(boardview_out('Nano'))}; review: {rel(review_sch_out('Nano'))}, "
-          f"{rel(review_pcb_out('Nano'))}, {rel(review_pcb_out('Nano', 'jlcpcb'))}")
+        print(f"  variant {v}: {rel(variant_out('Mosaic_PCB604_REV_B', v))}")
+    print(f"  fab: {rel(fab_finish_dir('Compact_Pro_PN_714_REV_D', 'faithful', 'HASL_leadfree'))}")
+    print(f"  boardview: {rel(boardview_out('Nano_PCB5070_REV_8'))}; review: {rel(review_sch_out('Nano_PCB5070_REV_8'))}, "
+          f"{rel(review_pcb_out('Nano_PCB5070_REV_8'))}, {rel(review_pcb_out('Nano_PCB5070_REV_8', 'jlcpcb'))}")
     for f in sorted((ROOT / "schematic_common" / "pairs").glob("*.yaml")):
         print(f"  pair {f.stem}: {rel(pair_out(f.stem))} | review {rel(review_sch_out(f.stem.replace('+', '_')))}")
     print(f"  answered: {rel(answered_dir())}, user: {rel(user_dir())}, draw copy: {rel(user_draw_dir('S206_8FPS'))}, "

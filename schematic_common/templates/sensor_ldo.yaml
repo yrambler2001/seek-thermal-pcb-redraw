@@ -65,5 +65,5 @@ labels:
   - {net: FPA_EN, at: [900, 1500], dir: left, kind: global, shape: input}
 
 texts:
-  - {at: [200, 2400], text: "U2 is off until the main board drives FPA_EN high (Mosaic: LPC4330 P2_10 via J3.14); R5 holds EN low"}
+  - {at: [200, 2400], text: "U2 is off until the main board drives FPA_EN high (Mosaic_PCB604_REV_B: LPC4330 P2_10 via J3.14); R5 holds EN low"}
   - {at: [200, 2600], text: "U2: fixed 2.8 V; PAD (thermal pad) tied to GND"}

@@ -29,7 +29,7 @@ finish_text:
   OSP: "OSP (organic solderability preservative; limited shelf life, solder within its window)"
 notes:
   faithful:
-    - "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; board Nano, from the same fab, is 0.8 mm)."
+    - "Material FR-4, Tg 150 or higher (lead-free reflow, then the die's attach and wire bonding on the board), 4 copper layers, finished thickness 1.0 mm +-0.1 mm (no input measures the original's thickness; board Nano_PCB5070_REV_8, from the same fab, is 0.8 mm)."
     - "Stack-up: nominal, symmetric (job file / drawing): F.Cu 0.035, prepreg 0.21, In1 0.0175, core 0.475, In2 0.0175, prepreg 0.21, B.Cu 0.035 mm; the fab's standard 4-layer 1.0 mm stack-up is acceptable. No impedance control."
     - "Copper: outer layers 0.5 oz base plated to ~1 oz finished (for the fine lines), inner layers 0.5 oz."
     - "Inner layers: In1 (a GND plane with a few signal runs) and In2 (the routes) are reconstructed ('supposed'): drawn from the via numbering and the X-rays so that every net joins, not read from the original (its inner copper is not photographed). F.Cu and B.Cu follow the original."
@@ -47,13 +47,13 @@ notes:
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
   pcbway:
     - "Material FR-4, Tg 150 or higher, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; PCBWay's 4-layer 1.0 mm stack-up is acceptable; no impedance control."
-    - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round, medium (Compact_Pro's 9a); the 30 via layers whose original ring flats leave less than 4 mil grown to round pads of 0.356-0.357 mm (14.0-14.05 mil, ring 4.0-4.025 mil: the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; Compact's q5a)."
+    - "PCBWay classes: outer layers 4 / 4 mil (medium on 0.5 oz base copper); via holes 0.152 mm at 1.0 mm (thickness : hole 6.6: normal); via rings 0.124 mm (4.9 mil) round, medium (Compact_Pro_PN_714_REV_D's 9a); the 30 via layers whose original ring flats leave less than 4 mil grown to round pads of 0.356-0.357 mm (14.0-14.05 mil, ring 4.0-4.025 mil: the user's G5 answer 4a); plated-hole rings of TH1 / TH2 0.240 mm (9.45 mil: medium, 8 mil at 1 oz; Compact_PN_297_REV_2's q5a)."
     - "Copper: outer layers 0.5 oz base plated to ~1 oz (for the 4 / 4 mil class), inner layers 0.5 oz."
     - "Tracks 0.1016 mm (4 mil) minimum (the original's 0.090 mm widened); copper spacing 4 mil minimum (tracks in the die fans and the P3 field nudged by 0.02-1.91 mil, V023 moved 0.99 mil and V058 0.12 mil, P3.7 / P3.9 / P3.12 / P3.16 / P3.19 cut back 0.51-1.11 mil, for the 4-mil gaps and rings; the sensor-side fan enters U3's lands with 22.5-degree chamfers, not only 45); copper connections 4 mil minimum."
     - "Copper to the board edge >= 0.25 mm (the pour strips along the sides clipped from the original's 0.20-0.27 mm)."
     - "Vias: 62 through vias, hole 0.152 mm, pad 0.401 mm (at the original's ring flats round pads 0.356 mm or more, ring >= 4 mil); tented both sides. No blind / buried / micro vias. Plated holes TH1 / TH2 1.072 mm; unplated H3 1.539 / H4 1.626 / H5 1.727 mm with copper lands 2.197 / 2.487 / 2.398 mm on both outer faces (joined to the GND pour; drill after plating; no inner copper within the lands' radius); copper >= 7 mil from every hole on every layer."
     - "Outline: routed all round; four corners r 1.980 mm."
-    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact's q1a): no solder paste."
+    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact_PN_297_REV_2's q1a): no solder paste."
     - "Solder mask: blue LPI both sides, openings as in the Gerbers (expansion included); every web between openings >= 4.5 mil (PCBWay's minimum for coloured mask: P3's opening expansion 0.037 -> 0.034 mm, webs 4.37 -> 4.55 mil)."
     - "Silkscreen: white, component side only (texts only); texts 0.48-0.86 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
@@ -66,7 +66,7 @@ notes:
     - "Copper to the board edge 0.200 mm or more (>= 0.2 mm)."
     - "Vias: 62 through vias, hole 0.152 mm / pad 0.401 mm (JLCPCB's 0.15 mm via class); the original's ring flats kept (43 outer via layers, ring at the flats 0.051 mm at the least: pad >= hole + 0.1 mm met); tented both sides. No blind / buried / micro vias. Plated holes TH1 / TH2 1.072 mm; unplated H3 1.539 / H4 1.626 / H5 1.727 mm with copper lands 2.197 / 2.487 / 2.398 mm on both outer faces (joined to the GND pour; drill after plating; no inner copper within the lands' radius); via holes >= 0.2 mm from other copper on every layer (the original's 0.156-0.199 mm: tracks nudged up to 1.75 mil, V023 moved 0.85 mil, P3.7 / P3.9 / P3.12 / P3.16 / P3.19 cut back 0.30-0.93 mil), inner-layer copper >= 0.3 mm from every plated hole."
     - "Outline: routed all round; four corners r 1.980 mm."
-    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact's q1a): no solder paste."
+    - "U3's 23 lands are the wire-bond lands of a chip-on-board image sensor, narrowed to 0.138 mm (5.43 mil; the original's 0.143 mm) for 0.102 mm gaps at 0.24 mm pitch (Compact_PN_297_REV_2's q1a): no solder paste."
     - "Solder mask: blue both sides; every web between openings >= 0.10 mm (4 mil; the smallest 4.37 mil, P3's, as the original); land openings >= 0.09 mm from copper of other nets (39 openings shrunk locally where the original's were closer: P3, L1, L2, L3, C4, C5)."
     - "Silkscreen: white, component side only (texts only); texts 0.48-0.86 mm high as the original (below JLCPCB's 1.0 mm: may print unidentifiable, accepted)."
     - "Surface finish: {finish}."

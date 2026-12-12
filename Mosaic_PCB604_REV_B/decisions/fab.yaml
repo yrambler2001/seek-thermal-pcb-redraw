@@ -34,7 +34,7 @@ notes:
     - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); thin webs (0.08 mm at R3, 0.09 mm at U1 and at the 0.4 mm-pitch J3): keep where the process allows."
     - "Silkscreen: white, both sides; texts 0.36-0.43 mm high, strokes 0.09-0.11 mm (as the original); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (Mosaic.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (Mosaic_PCB604_REV_B.d356)."
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bottom-left corner."
   pcbway:
     - "Material FR-4, Tg 150 or higher, 6 copper layers, finished thickness 1.2 mm +-10 %; PCBWay's standard 6-layer 1.2 mm stack-up (no impedance control)."
@@ -45,7 +45,7 @@ notes:
     - "Solder mask: green LPI both sides; every web between openings >= 4 mil."
     - "Silkscreen: white, both sides; outlines 0.15 mm; texts 0.36-0.43 mm high as the original (below PCBWay's 0.8 mm: may print unreadable, accepted)."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (Mosaic.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (Mosaic_PCB604_REV_B.d356)."
     - "Coordinates in mm from the outline's bottom-left corner."
   jlcpcb:
     - "Material FR-4, 6 copper layers, finished thickness 1.2 mm; JLCPCB standard 6-layer 1.2 mm stack-up (no impedance requirement)."

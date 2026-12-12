@@ -80,6 +80,6 @@ nc: [U5.3, U5.17]
 texts:
   - {at: [1200, 6050], text: "As built: the sensor is a bare die bonded to the board, part unknown (UNK = function unknown)"}
   - {at: [1200, 6250], text: "Inferred: land 15 to GND and X1 / C11 on CAM_VCC2 (joins under the potting, not visible)"}
-  - {at: [5300, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on board Compact) has no trace on this board: open"}
+  - {at: [5300, 5850], text: "As built: land 17 (VBIAS; biased by Q1 on Compact_PN_297_REV_2) has no trace here: open"}
   - {at: [5300, 6050], text: "As built: R1 not fitted: X1 clocks the die; the main board's MCLK is not used"}
   - {at: [5300, 6250], text: "X1 = 16 MHz: the sensor runs at 8 FPS"}

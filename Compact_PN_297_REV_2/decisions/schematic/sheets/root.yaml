@@ -59,7 +59,7 @@ texts:
   - {at: [8500, 3000], text: "Sensor die U3, camera bus, shutter"}
   # Board
   - {at: [1000, 4100], text: "Camera main board, complete: LPC4330 (U2), 18-land sensor die U3 on board, USB (J2, J6), MFi (U6)."}
-  - {at: [1000, 4300], text: "Split variant: board Mosaic + S206_32FPS or S206_8FPS (die on the sensor board)."}
+  - {at: [1000, 4300], text: "Split variant: board Mosaic_PCB604_REV_B + S206_32FPS or S206_8FPS (die on the sensor board)."}
   - {at: [1000, 4600], text: "Power tree, one line per rail:"}
   - {at: [1000, 4800], text: "VBUS: USB J2.1 / J6.1 (and J1.7) -> L1; L3 (ESD); U2 USB0_VBUS (sense)"}
   - {at: [1000, 5000], text: "VIN: VBUS -> L1 -> U4 buck (VIN + EN), L27, TP8"}

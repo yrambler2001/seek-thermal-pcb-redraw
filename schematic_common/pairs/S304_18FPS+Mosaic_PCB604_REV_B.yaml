@@ -3,23 +3,23 @@
 # drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2" (7a), S304_18FPS/reviews/
 # step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (the grounded SPI pins).
 # The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header) and tools/schcheck.py (PAIR_DOC).
-pair: S304_18FPS+Mosaic
-complete: Compact_Pro
-split: "S304_18FPS + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+pair: S304_18FPS+Mosaic_PCB604_REV_B
+complete: Compact_Pro_PN_714_REV_D
+split: "S304_18FPS + Mosaic_PCB604_REV_B = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."
 notes:
-  - "S304_18FPS grounds P3.4 / 6 / 10 / 14: with it, Mosaic's SSP0 lines MOSI, SCLK, SCT_NSS, MISO sit on GND."
+  - "S304_18FPS grounds P3.4 / 6 / 10 / 14: with it, Mosaic_PCB604_REV_B's SSP0 lines MOSI, SCLK, SCT_NSS, MISO sit on GND."
 boards:
   S304_18FPS: {prefix: "S_"}
-  Mosaic: {prefix: "Mosaic_"}
+  Mosaic_PCB604_REV_B: {prefix: "Mosaic_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S304_18FPS.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S304_18FPS.P3, b: Mosaic_PCB604_REV_B.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
   # S304_18FPS ties these four P3 pins to its GND (as built, the user's S2 answer 7a); A's J3 brings its SSP0 lines
-  - {pins: [P3.4, J3.22], join: true, note: "S304_18FPS's GND meets Mosaic's MOSI (U2 K1): held low while mated"}
-  - {pins: [P3.6, J3.20], join: true, note: "S304_18FPS's GND meets Mosaic's SCLK (U2 A8 + J1): held low"}
-  - {pins: [P3.10, J3.16], join: true, note: "S304_18FPS's GND meets Mosaic's SCT_NSS (U2 A10 + J2): held low"}
-  - {pins: [P3.14, J3.12], join: true, note: "S304_18FPS's GND meets Mosaic's MISO (via R2 to U2 K2, BOOT0): held low"}
+  - {pins: [P3.4, J3.22], join: true, note: "S304_18FPS's GND meets Mosaic_PCB604_REV_B's MOSI (U2 K1): held low while mated"}
+  - {pins: [P3.6, J3.20], join: true, note: "S304_18FPS's GND meets Mosaic_PCB604_REV_B's SCLK (U2 A8 + J1): held low"}
+  - {pins: [P3.10, J3.16], join: true, note: "S304_18FPS's GND meets Mosaic_PCB604_REV_B's SCT_NSS (U2 A10 + J2): held low"}
+  - {pins: [P3.14, J3.12], join: true, note: "S304_18FPS's GND meets Mosaic_PCB604_REV_B's MISO (via R2 to U2 K2, BOOT0): held low"}
 roles:
   S304_18FPS:
     U3: U3                                                      # the 23-land die (same land numbers)
@@ -32,7 +32,7 @@ roles:
     C7: {ref: C17, pins: swap}                                  # CAM_VCC2: 1n
     TH1: TH1                                                    # shutter FLAG-
     TH2: TH2                                                    # shutter FLAG+
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     U2: U2
     U1: U1
     U4: U4
@@ -85,7 +85,7 @@ through:
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
     R1: [[1, 2]]                                                # MCLK series 51R (fitted), before A's R4
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
     R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_18FPS's L1)
@@ -95,25 +95,25 @@ extra:
     - {refs: [TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9, TP10, TP11, TP12, TP13, TP14, TP15, TP16, TP17, TP18],
        note: "test points on P3's lines"}
     - {refs: [H1, H2, H3], note: "holes"}
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     - {refs: [H1], note: "hole"}
 absent:
-  Compact_Pro:
+  Compact_Pro_PN_714_REV_D:
     - {refs: [TP1, TP2, TP3, TP4, TP5, TP8, TP9], note: "rail test points, die land 4 test land (S304_18FPS: a probe via)"}
     - {refs: [C7], note: "22 uF on +2V8"}
-    - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic has none)"}
+    - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic_PCB604_REV_B has none)"}
     - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
 known:
-  - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro feeds R2 from U1's +2V8."}
+  - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro_PN_714_REV_D feeds R2 from U1's +2V8."}
   - {nets: [GND], pads: [U2.K1, U2.A8, U2.J1, U2.A10, U2.J2, U2.K2],
-     note: "S304_18FPS grounds P3.4 / 6 / 10 / 14: Mosaic's MOSI K1, SCLK A8 + J1, nSS A10 + J2, MISO K2 on GND; Compact_Pro: open."}
-  - {nets: [GND], pads: [U2.F8, U2.F9], note: "Mosaic ties U2 F8 to GND, Compact_Pro ties F9 (inventory 3)."}
-  - {pads: [U2.B10, U2.H1], note: "Mosaic joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."}
+     note: "S304_18FPS grounds P3.4 / 6 / 10 / 14: Mosaic_PCB604_REV_B's MOSI K1, SCLK A8 + J1, nSS A10 + J2, MISO K2 on GND; Compact_Pro_PN_714_REV_D: open."}
+  - {nets: [GND], pads: [U2.F8, U2.F9], note: "Mosaic_PCB604_REV_B ties U2 F8 to GND, Compact_Pro_PN_714_REV_D ties F9 (inventory 3)."}
+  - {pads: [U2.B10, U2.H1], note: "Mosaic_PCB604_REV_B joins U2 B10 + H1 (P1_0); Compact_Pro_PN_714_REV_D leaves both open."}
 erc:
   # new in the pair: the contacts drawn on the root join A's SSP0 lines into GND, as the mated copper does
   - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'MOSI'"], note: "contact P3.4 <-> J3.22: GND and MOSI are one net while mated (S304_18FPS grounds P3.4)"}
-  - {type: pin_to_pin, where: ["/Mosaic/Camera/", "Symbol Mosaic_U2 Pin K1 ["], note: "A's MOSI ball on GND through S304_18FPS's P3.4 (as built, S2 7a); meets A's GND PWR_FLAG"}
-  - {type: pin_to_pin, where: ["/Mosaic/Camera/", "Symbol Mosaic_U2 Pin A8 ["], note: "A's SCLK ball on GND through S304_18FPS's P3.6 (as built)"}
-  - {type: pin_to_pin, where: ["/Mosaic/Camera/", "Symbol Mosaic_U2 Pin J1 ["], note: "A's SCLK ball on GND through S304_18FPS's P3.6 (as built)"}
-  - {type: pin_to_pin, where: ["/Mosaic/Camera/", "Symbol Mosaic_U2 Pin A10 ["], note: "A's nSS ball on GND through S304_18FPS's P3.10 (as built)"}
-  - {type: pin_to_pin, where: ["/Mosaic/Camera/", "Symbol Mosaic_U2 Pin J2 ["], note: "A's nSS ball on GND through S304_18FPS's P3.10 (as built)"}
+  - {type: pin_to_pin, where: ["/Mosaic_PCB604_REV_B/Camera/", "Symbol Mosaic_U2 Pin K1 ["], note: "A's MOSI ball on GND through S304_18FPS's P3.4 (as built, S2 7a); meets A's GND PWR_FLAG"}
+  - {type: pin_to_pin, where: ["/Mosaic_PCB604_REV_B/Camera/", "Symbol Mosaic_U2 Pin A8 ["], note: "A's SCLK ball on GND through S304_18FPS's P3.6 (as built)"}
+  - {type: pin_to_pin, where: ["/Mosaic_PCB604_REV_B/Camera/", "Symbol Mosaic_U2 Pin J1 ["], note: "A's SCLK ball on GND through S304_18FPS's P3.6 (as built)"}
+  - {type: pin_to_pin, where: ["/Mosaic_PCB604_REV_B/Camera/", "Symbol Mosaic_U2 Pin A10 ["], note: "A's nSS ball on GND through S304_18FPS's P3.10 (as built)"}
+  - {type: pin_to_pin, where: ["/Mosaic_PCB604_REV_B/Camera/", "Symbol Mosaic_U2 Pin J2 ["], note: "A's nSS ball on GND through S304_18FPS's P3.10 (as built)"}

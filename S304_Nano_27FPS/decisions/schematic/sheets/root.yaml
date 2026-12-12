@@ -17,14 +17,14 @@ symbols:
   - {ref: H5, at: [9300, 4000]}
 texts:
   # under the sheet symbols
-  - {at: [1000, 2900], text: "P3 (to Nano's J3), TH1 / TH2, ERC flags"}
+  - {at: [1000, 2900], text: "P3 (to Nano_PCB5070_REV_8 J3), TH1 / TH2, ERC flags"}
   - {at: [3300, 2900], text: "Die U3, rail array R2, filter arrays L1-L3, R1"}
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U3 (wire-bonded, part unknown), shutter TH1 / TH2."}
-  - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from board Nano."}
-  - {at: [1000, 4200], text: "Plugs into board Nano's J3 by P3 (DF40C plug); S304_Nano_27FPS + Nano = a split variant of board Compact_Pro."}
+  - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from board Nano_PCB5070_REV_8."}
+  - {at: [1000, 4200], text: "Plugs into Nano_PCB5070_REV_8 J3 by P3 (DF40C); S304_Nano_27FPS + Nano_PCB5070_REV_8 = split variant of Compact_Pro_PN_714_REV_D."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
-  - {at: [1000, 4700], text: "+2V8: Nano's U1 LDO -> J3.4 -> P3.22: R2"}
+  - {at: [1000, 4700], text: "+2V8: Nano_PCB5070_REV_8's U1 LDO -> J3.4 -> P3.22: R2"}
   - {at: [1000, 4900], text: "CAM_VCC2 / 19 / 21: +2V8 -> R2 (10R array) -> die U3 lands 2 / 19 / 21"}
   - {at: [1000, 5200], text: "Nets: supplies by power symbols; between sheets by global labels; in a sheet wires + local labels."}
   - {at: [1000, 5400], text: "P3: every pin a global label or power symbol with the family name (the pair joins P3 / J3 by name)."}

@@ -15,7 +15,7 @@ texts:
   - {at: [8500, 3000], text: "Sensor board J3, camera bus, shutter"}
   # Board
   - {at: [1000, 4100], text: "Camera main board: LPC4330 (U2), USB-C plug P1 + switch U7, MFi chip U6, sensor board on J3 (DF40C)."}
-  - {at: [1000, 4300], text: "Pairs with S304_Nano_27FPS on J3 (Nano + S304_Nano_27FPS = a split variant of board Compact_Pro)."}
+  - {at: [1000, 4300], text: "Pairs with S304_Nano_27FPS on J3 (Nano_PCB5070_REV_8 + S304_Nano_27FPS = a split variant of board Compact_Pro_PN_714_REV_D)."}
   - {at: [1000, 4600], text: "Power tree, one line per rail:"}
   - {at: [1000, 4800], text: "VBUS: USB-C P1 A4 / A9 / B4 / B9 (and J1.7) -> FB1; U3 (ESD); U7 VCC + SEL; U2 USB0_VBUS (sense)"}
   - {at: [1000, 5000], text: "VIN: VBUS -> FB1 -> U4 buck (VIN + EN), FB3"}

@@ -180,7 +180,7 @@ def main():
     ap.add_argument("--tol", type=float, default=1e-6, help="board units (default 1e-6)")
     ap.add_argument("--fill-tol", type=float, default=0.005,
                     help="zone fills: largest edge distance accepted, mm (default 0.005: kicad-cli's fill of the very "
-                         "same board differs from run to run by up to 0.0033 mm, board Mosaic's ZP03 on In4.Cu, and by "
+                         "same board differs from run to run by up to 0.0033 mm, board Mosaic_PCB604_REV_B's ZP03 on In4.Cu, and by "
                          "~0.002 mm on teardrops)")
     ap.add_argument("--limit", type=int, default=30, help="differences listed per kind (default 30)")
     a = ap.parse_args()

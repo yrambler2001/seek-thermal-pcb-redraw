@@ -24,15 +24,15 @@
 #   absent               complete-board parts the pair lacks (refs, or {refs, note} groups)
 #   known                known differences: {nets: [complete-board net names], pads: [complete pads], note}
 #   erc                  ERC items of the pair project accepted beyond the two boards' own lists {type, where, note}
-pair: S304_9FPS+Mosaic
-complete: Compact_Pro
-split: "S304_9FPS + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+pair: S304_9FPS+Mosaic_PCB604_REV_B
+complete: Compact_Pro_PN_714_REV_D
+split: "S304_9FPS + Mosaic_PCB604_REV_B = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."
 boards:
   S304_9FPS: {prefix: "S_"}
-  Mosaic: {prefix: "Mosaic_"}
+  Mosaic_PCB604_REV_B: {prefix: "Mosaic_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S304_9FPS.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S304_9FPS.P3, b: Mosaic_PCB604_REV_B.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts: []                                                    # all 24 mated pin pairs carry one name on both boards
 roles:
   S304_9FPS:
@@ -44,7 +44,7 @@ roles:
     TP1: TP5                                                    # test land on die land 4
     TH1: TH1                                                    # shutter FLAG-
     TH2: TH2                                                    # shutter FLAG+
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     U2: U2
     U1: U1
     U4: U4
@@ -96,30 +96,30 @@ through:
     L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on ARESET_N / FRAME / RW / PCLK
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
     R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_9FPS's L1)
 extra:
   S304_9FPS:
     - {refs: [U2, C3, C8, C2, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}
-    - {refs: [X1, C11, R1], note: "own die clock X1; R1 (MCLK from Mosaic) not fitted"}
+    - {refs: [X1, C11, R1], note: "own die clock X1; R1 (MCLK from Mosaic_PCB604_REV_B) not fitted"}
     - {refs: [U3, U4, R6, R7, C10, C13], note: "SPI flash U3 on MOSI / MISO / SCLK, CS = OR of nSS and reset (U4)"}
     - {refs: [H1, H2], note: "holes"}
-  Mosaic:
+  Mosaic_PCB604_REV_B:
     - {refs: [H1], note: "hole"}
 absent:
-  Compact_Pro:
+  Compact_Pro_PN_714_REV_D:
     - {refs: [C15, C16, C17], note: "1n per die rail (S304_9FPS: one 2u2 each)"}
     - {refs: [TP1, TP2, TP3, TP4, TP8, TP9], note: "rail test points"}
     - {refs: [C7], note: "22 uF on +2V8"}
-    - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic has none)"}
+    - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic_PCB604_REV_B has none)"}
     - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
 known:
-  - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro feeds R2 from U1's +2V8."}
-  - {pads: [U3.17, R4.1], note: "Die clock from S304_9FPS's X1 (R1 not fitted); Compact_Pro clocks it from U2 CLK0 via R4."}
-  - {nets: [GND], pads: [U2.F8, U2.F9], note: "Mosaic ties U2 F8 to GND, Compact_Pro ties F9 (inventory 3)."}
-  - {pads: [U2.A10, U2.J2], note: "Mosaic joins U2 A10 + J2 (nSS, J3.16); Compact_Pro leaves both open."}
-  - {pads: [U2.A8, U2.J1], note: "Mosaic joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro leaves both open."}
-  - {pads: [U2.B10, U2.H1], note: "Mosaic joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."}
+  - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro_PN_714_REV_D feeds R2 from U1's +2V8."}
+  - {pads: [U3.17, R4.1], note: "Die clock from S304_9FPS's X1 (R1 not fitted); Compact_Pro_PN_714_REV_D clocks it from U2 CLK0 via R4."}
+  - {nets: [GND], pads: [U2.F8, U2.F9], note: "Mosaic_PCB604_REV_B ties U2 F8 to GND, Compact_Pro_PN_714_REV_D ties F9 (inventory 3)."}
+  - {pads: [U2.A10, U2.J2], note: "Mosaic_PCB604_REV_B joins U2 A10 + J2 (nSS, J3.16); Compact_Pro_PN_714_REV_D leaves both open."}
+  - {pads: [U2.A8, U2.J1], note: "Mosaic_PCB604_REV_B joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro_PN_714_REV_D leaves both open."}
+  - {pads: [U2.B10, U2.H1], note: "Mosaic_PCB604_REV_B joins U2 B10 + H1 (P1_0); Compact_Pro_PN_714_REV_D leaves both open."}
 erc: []

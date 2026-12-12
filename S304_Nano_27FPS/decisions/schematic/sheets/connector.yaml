@@ -22,4 +22,4 @@ flags:
   - {at: [1800, 6700], dir: up}
 texts:
   - {at: [1000, 3800], text: "Not used on this board: P3.4 / 6 / 10 / 12 / 14 (MOSI, SCLK, SCT_NSS, FPA_EN, MISO), open"}
-  - {at: [1000, 4000], text: "Mates with Nano's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"}
+  - {at: [1000, 4000], text: "Mates with Nano_PCB5070_REV_8's J3 (DF40C(2.0)-24DS-0.4V): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n"}

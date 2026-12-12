@@ -3,19 +3,19 @@
 # drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S304_Nano_27FPS/reviews/
 # step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
 # D's own blocks (DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_9FPS+A.yaml (header).
-pair: S304_Nano_27FPS+Nano
-complete: Compact_Pro
-split: "S304_Nano_27FPS + Nano = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+pair: S304_Nano_27FPS+Nano_PCB5070_REV_8
+complete: Compact_Pro_PN_714_REV_D
+split: "S304_Nano_27FPS + Nano_PCB5070_REV_8 = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."
 notes:
-  - "No LDO on S304_Nano_27FPS: P3.22 carries Nano's +2V8 (J3.4) straight to the die rails (R2)."
+  - "No LDO on S304_Nano_27FPS: P3.22 carries Nano_PCB5070_REV_8's +2V8 (J3.4) straight to the die rails (R2)."
 boards:
   S304_Nano_27FPS: {prefix: "S_"}
-  Nano: {prefix: "Nano_"}
+  Nano_PCB5070_REV_8: {prefix: "Nano_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S304_Nano_27FPS.P3, b: Nano.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S304_Nano_27FPS.P3, b: Nano_PCB5070_REV_8.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
-  - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_Nano_27FPS (no LDO), no net on Nano's J3.14"}
+  - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_Nano_27FPS (no LDO), no net on Nano_PCB5070_REV_8's J3.14"}
 roles:
   S304_Nano_27FPS:
     U3: U3                                                      # the 23-land die (same land numbers)
@@ -28,7 +28,7 @@ roles:
     C7: C17                                                     # CAM_VCC2: 1n
     TH1: TH1                                                    # shutter FLAG-
     TH2: TH2                                                    # shutter FLAG+
-  Nano:
+  Nano_PCB5070_REV_8:
     U2: U2
     U1: U1
     U4: U4
@@ -84,29 +84,29 @@ through:
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3 (printed U2 until 2026-12-07)
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
     R1: [[1, 2]]                                                # MCLK series 51R, before D's R4
-  Nano:
+  Nano_PCB5070_REV_8:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
     R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter L1)
 extra:
   S304_Nano_27FPS:
     - {refs: [H3, H4, H5], note: "holes"}
-  Nano:
+  Nano_PCB5070_REV_8:
     - {refs: [U7, R5], note: "USB switch FSUSB42 between P1 and the ESD array; CC pull-down 5.1k (USB-C)"}
     - {refs: [C13], note: "4.7 uF on USB0_VDDA3V3 (beside C4 100n)"}
 absent:
-  Compact_Pro:
-    - {refs: [TP1, TP2, TP3, TP4, TP5, TP7, TP8, TP9], note: "test points (Nano has none)"}
+  Compact_Pro_PN_714_REV_D:
+    - {refs: [TP1, TP2, TP3, TP4, TP5, TP7, TP8, TP9], note: "test points (Nano_PCB5070_REV_8 has none)"}
     - {refs: [C7], note: "22 uF on +2V8"}
     - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
 known:
-  - {pads: [U2.A10, U2.J2], note: "Nano joins U2 A10 + J2 (nSS, J3.16); Compact_Pro leaves both open."}
-  - {pads: [U2.A8, U2.J1], note: "Nano joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro leaves both open."}
-  - {pads: [U2.B10, U2.H1], note: "Nano joins U2 B10 + H1 (P1_0); Compact_Pro leaves both open."}
-  - {nets: [VDD, GND], pads: [U2.F6, U2.F8], note: "Nano ties U2 F6 / F8 (P6_4 / P6_9, unused) to VDD; Compact_Pro: F6 on GND, F8 open."}
-  - {nets: [GND], pads: [U2.H7], note: "Nano ties U2 H7 (P6_0, unused) to GND; Compact_Pro leaves it open."}
+  - {pads: [U2.A10, U2.J2], note: "Nano_PCB5070_REV_8 joins U2 A10 + J2 (nSS, J3.16); Compact_Pro_PN_714_REV_D leaves both open."}
+  - {pads: [U2.A8, U2.J1], note: "Nano_PCB5070_REV_8 joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro_PN_714_REV_D leaves both open."}
+  - {pads: [U2.B10, U2.H1], note: "Nano_PCB5070_REV_8 joins U2 B10 + H1 (P1_0); Compact_Pro_PN_714_REV_D leaves both open."}
+  - {nets: [VDD, GND], pads: [U2.F6, U2.F8], note: "Nano_PCB5070_REV_8 ties U2 F6 / F8 (P6_4 / P6_9, unused) to VDD; Compact_Pro_PN_714_REV_D: F6 on GND, F8 open."}
+  - {nets: [GND], pads: [U2.H7], note: "Nano_PCB5070_REV_8 ties U2 H7 (P6_0, unused) to GND; Compact_Pro_PN_714_REV_D leaves it open."}
   - {nets: [+2V8], pads: [C18.2, R10.2, R11.2, U6.8],
-     note: "Nano's authentication chip U6 (MFI343), its pull-ups R6 / R7, bypass C5 on +2V8; Compact_Pro's (MFI337) on VDD."}
-  - {pads: [L3.2, L3.3], note: "Nano's USB passes the switch U7 (FSUSB42) before the ESD array U3; Compact_Pro: J2 straight to L3."}
-  - {nets: [GND], pads: [U2.F1, L3.4], note: "No USB ID line on Nano (USB-C): the ESD array's ID line on GND, U2 F1 open."}
+     note: "Nano_PCB5070_REV_8's authentication chip U6 (MFI343), its pull-ups R6 / R7, bypass C5 on +2V8; Compact_Pro_PN_714_REV_D's (MFI337) on VDD."}
+  - {pads: [L3.2, L3.3], note: "Nano_PCB5070_REV_8's USB passes the switch U7 (FSUSB42) before the ESD array U3; Compact_Pro_PN_714_REV_D: J2 straight to L3."}
+  - {nets: [GND], pads: [U2.F1, L3.4], note: "No USB ID line on Nano_PCB5070_REV_8 (USB-C): the ESD array's ID line on GND, U2 F1 open."}
 erc: []

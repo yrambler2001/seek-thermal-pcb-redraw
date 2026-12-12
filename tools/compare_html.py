@@ -1,6 +1,6 @@
 """compare_html.py -- a local HTML page comparing two versions of the drawings over their own photos (report-only).
 
-  compare_html.py --prev PREV_TREE [--out DIR] [--res 4] [--boards Mosaic Nano]   (default DIR: output/compare,
+  compare_html.py --prev PREV_TREE [--out DIR] [--res 4] [--boards Mosaic_PCB604_REV_B Nano_PCB5070_REV_8]   (default DIR: output/compare,
                                                                                 tools/paths.py compare_out)
 
 For every board and photo layer, both trees (the previous one, e.g. a `git archive` of an older commit built in its own
@@ -145,7 +145,7 @@ def main():
     ap.add_argument("--prev", help="root of the previous tree (built: its work/<B>/readback.json exists)")
     ap.add_argument("--out", help="the page's folder (default output/compare: tools/paths.py compare_out)")
     ap.add_argument("--res", type=float, default=4.0)
-    ap.add_argument("--boards", nargs="+", default=["Mosaic", "Nano"])
+    ap.add_argument("--boards", nargs="+", default=["Mosaic_PCB604_REV_B", "Nano_PCB5070_REV_8"])
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json (no rendering)")
     ap.add_argument("--render", nargs=8, metavar=("ROOT", "BOARD", "X0", "Y0", "X1", "Y1", "OUTDIR", "TAG"),
                     help=argparse.SUPPRESS)

@@ -10,10 +10,10 @@ root: output                     # under the project root; PCB_OUTPUT_ROOT=<dir>
 
 # board name -> its folder under output/ (a list = nested folders). pair_name: the board's part of a pair folder name.
 boards:
-  Mosaic:          {group: camera, folders: ["Mosaic PCB604", "Mosaic PCB604 REV B"], pair_name: "Mosaic"}
-  Compact:         {group: camera, folders: ["Compact PN 297", "Compact PN 297 REV 2"], pair_name: "Compact"}
-  Compact_Pro:     {group: camera, folders: ["Compact Pro PN 714", "Compact Pro PN 714 REV D"], pair_name: "Compact Pro"}
-  Nano:            {group: camera, folders: ["Nano PCB5070", "Nano PCB5070 REV 8"], pair_name: "Nano"}
+  Mosaic_PCB604_REV_B:          {group: camera, folders: ["Mosaic PCB604", "Mosaic PCB604 REV B"], pair_name: "Mosaic PCB604 REV B"}
+  Compact_PN_297_REV_2:         {group: camera, folders: ["Compact PN 297", "Compact PN 297 REV 2"], pair_name: "Compact PN 297 REV 2"}
+  Compact_Pro_PN_714_REV_D:     {group: camera, folders: ["Compact Pro PN 714", "Compact Pro PN 714 REV D"], pair_name: "Compact Pro PN 714 REV D"}
+  Nano_PCB5070_REV_8:            {group: camera, folders: ["Nano PCB5070", "Nano PCB5070 REV 8"], pair_name: "Nano PCB5070 REV 8"}
   S206_32FPS:      {group: sensor, folders: ["S206 32FPS"], pair_name: "S206 32FPS"}
   S206_8FPS:       {group: sensor, folders: ["S206 8FPS"], pair_name: "S206 8FPS"}
   S304_18FPS:      {group: sensor, folders: ["S304 18FPS"], pair_name: "S304 18FPS"}
@@ -34,7 +34,7 @@ fab_finish: "{set} {finish}"          # the board is already the parent folder (
 
 pairs:
   folder: pairs                   # output/pairs/<pair folder>/ (the pair project; its review in schematic review/)
-  name: "{sensor} + {main}"       # from the boards' pair_name: "S206 32FPS + Mosaic"
+  name: "{sensor} + {main}"       # from the boards' pair_name: "S206 32FPS + Mosaic PCB604 REV B"
 
 answered:                         # the answered question / choice pages (moved once, hand-made; never regenerated)
   folder: answered
