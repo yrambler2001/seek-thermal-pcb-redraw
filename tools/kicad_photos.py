@@ -92,9 +92,14 @@ def drop_blocks(text: str, uids) -> str:
     return text
 
 
+# an s-expression token for bracket counting: a "..." string (with \" and \\ escapes; skipped whole) or a bracket
+SX_TOKEN = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|[()]', re.S)
+
+
 def drop_all_images(text: str) -> str:
     """Remove EVERY top-level (image ...) block, whatever its id: the layer photos and the extra (X-ray) renders.
-    For copies that must hold no photo (fab.py's Gerber copies, anything published)."""
+    For copies that must hold no photo (fab.py's Gerber copies, anything published). Brackets inside "..." strings
+    do not count (a "(" in a string would move the block's end and drop the rest of the board with it)."""
     out, i = [], 0
     while True:
         s = text.find("\n\t(image", max(i - 1, 0))      # i - 1: the newline that ends the block just dropped
@@ -102,18 +107,21 @@ def drop_all_images(text: str) -> str:
             out.append(text[i:])
             return "".join(out)
         s += 1
-        depth, j = 0, s + 1
-        while True:
-            c = text[j]
-            if c == "(":
+        depth, j = 0, -1
+        for m in SX_TOKEN.finditer(text, s + 1):
+            t = m.group(0)
+            if t == "(":
                 depth += 1
-            elif c == ")":
+            elif t == ")":
                 depth -= 1
                 if depth == 0:
+                    j = m.start()
                     break
-            j += 1
+        if j < 0:
+            raise ValueError(f"an (image ...) block at character {s} is not closed")
         out.append(text[i:s])
-        i = text.find("\n", j) + 1
+        e = text.find("\n", j)
+        i = e + 1 if e >= 0 else len(text)
 
 
 def set_user_layers(text: str, names: dict) -> str:

@@ -46,3 +46,7 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .claude/
+# tools/publish_export.py: its staging / previous folders; if the export is committed as kicad/, its PDFs belong in git
+*.partial/
+*.old/
+!kicad/**/*.pdf
