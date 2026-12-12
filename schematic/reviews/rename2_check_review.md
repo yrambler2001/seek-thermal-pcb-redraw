@@ -211,3 +211,5 @@ the two mapping notes.
   and S304_18FPS (the words of the old names).`
 - D2 (trivial, optional): FIRMWARE.md:127 (row 29) "Mosaic + S206_32FPS (8 FPS)" now reads like a contradiction;
   the 8 is the firmware's output rate (row 9 says it: 1 frame in 4). If wanted: "(the firmware's 8 FPS)".
+
+**Old out/ folders (2026-12-12, the user's OK: "Recycle Bin, all")**: the sensor rename's 30 old build / pair / schematic-review folders and 15 old PCB review folders (sensors.yaml out_after_ok, out_after_review_ok) moved to the Windows Recycle Bin from an explicit list (work/rename2/recycle_list.txt); the user's own out/<old>_draw* folders, S304_full_draw.zip and sc3_questions stay.

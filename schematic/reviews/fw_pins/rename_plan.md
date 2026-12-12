@@ -519,3 +519,5 @@ Estimated: S1 ~40 min, S8 ~40 min, S9 ~15 min of scripts; agents ~1-2 h (emitted
   the generated ones are kept as `.kicad_prl.generated`.
 - **S11 waits for the user's OK:** delete the old `out/A*`..`out/D*`, `out/pairs/*_A|_D` and old review folders
   from an explicit list. Keep the hand-made `step*_choices.html` pages (see the addendum).
+
+**S11 done (2026-12-12, the user's OK: "Recycle Bin, all")**: the old A-D-era folders (out/A..D x3, out/pairs/*_A|_D, out/review_sch_A..D, out/review_sch_*_A|_D, out/review_A..D x3) moved to the Windows Recycle Bin from an explicit list (work/rename2/recycle_list.txt, together with the sensor rename's old folders); the 12 hand-made `step*_choices.html` pages copied first to `out/review_Compact/` and `out/review_Compact_Pro/` with their image links fixed to work/Compact|Compact_Pro/ (161 links, all resolve).
