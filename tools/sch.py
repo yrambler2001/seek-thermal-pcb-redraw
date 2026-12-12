@@ -2595,6 +2595,30 @@ def pair_wrap(head, words, width=100):
     return lines
 
 
+PAIR_DIFF_COL = 5300           # mil: the overview's "Differences" columns (pair_root: x 900 and 900 + 5300)
+PAIR_DIFF_WRAP = 5150          # mil: a known note wider than this is wrapped (the column less a gap)
+
+
+def pair_wrap_width(s, limit=PAIR_DIFF_WRAP, indent="    "):
+    """A note as lines no wider than `limit` mil (KiCad 10 stroke font, kicad_text_w), words kept whole, continuation
+    lines indented (pair_root keeps them in the note's column). A note that fits stays one line (agent cr1, 2026-12-12:
+    the camera rename's long board names; every note fitted before, so the overview of the old names is unchanged)."""
+    def w(x):
+        return kicad_text_w(x) / 0.0254
+    if w(s) <= limit:
+        return [s]
+    lines, cur = [], ""
+    for word in s.split(" "):
+        cand = f"{cur} {word}" if cur else word
+        if cur.strip() and w(cand) > limit:
+            lines.append(cur)
+            cur = indent + word
+        else:
+            cur = cand
+    lines.append(cur)
+    return lines
+
+
 def pair_drop_flags(dr, joined, net_map):
     """In the pair project only (the board's Drawing in memory; its own project is not touched): leave out the
     sensor board's PWR_FLAGs on nets the pair joins with the main board through P3 / J3 (GND, VIN_A, D's +2V8): the
@@ -2803,7 +2827,8 @@ def pair_root(info, ctx: Ctx, ruuid, drs, pages):
     is, which complete board it splits, how nets join; the map's notes), 'Board-to-board connector' (the mating rule
     and the 24 mated pin pairs with the net each board puts on them), 'Contacts between different nets' (a global
     label pair per contact joined as the copper is; open ones listed) and 'Differences from <complete>' (the map's
-    known entries, extra and absent parts). -> the root's items."""
+    known entries, extra and absent parts; a known note wider than its column is wrapped, pair_wrap_width). -> the
+    root's items."""
     spec, stem, sensor, main = info["spec"], info["stem"], info["sensor"], info["main"]
     pre = info["prefixes"]
     comp = str(spec.get("complete") or "?")
@@ -2910,7 +2935,8 @@ def pair_root(info, ctx: Ctx, ruuid, drs, pages):
             text(10300, y + 25, f"{pre[sensor]}{px} {nm[nx]} <-> {pre[main]}{py} {nm[ny]}: open, not joined")
         text(10300, y + 250, note)
     # ---- Differences from the complete board
-    dl = [str(k.get("note") or "") for k in spec.get("known") or [] if k.get("note")]
+    # known notes wrapped to the column's width (pair_wrap_width); the extra / absent lists below wrap by characters
+    dl = [ln for k in spec.get("known") or [] if k.get("note") for ln in pair_wrap_width(str(k["note"]))]
     for b in (sensor, main):
         for refs, note in pair_ref_groups((spec.get("extra") or {}).get(b)):
             dl += pair_wrap(f"Not on {comp}:", [pre[b] + r for r in refs])
@@ -2934,7 +2960,7 @@ def pair_root(info, ctx: Ctx, ruuid, drs, pages):
         frame(700, 7600, 10800, 500 + 200 * rows, f"Differences from board {comp} (role map schematic_common/pairs/"
                                                   f"{info['pair']}.yaml; tools/schcheck.py --pair)")
         for i, s in enumerate(dl):
-            text(900 + 5300 * (i // rows), 8100 + 200 * (i % rows), s)
+            text(900 + PAIR_DIFF_COL * (i // rows), 8100 + 200 * (i % rows), s)
     return items
 
 

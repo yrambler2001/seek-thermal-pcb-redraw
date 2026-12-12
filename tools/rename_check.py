@@ -62,6 +62,18 @@ a new name), all nine boards' PCB builds x3 (V4: the main boards are redrawn onl
 covers their edited sheet YAMLs; copper must be IDENTICAL; zone UUIDs are uuid5 of the board name, fx3: no fill
 depends on a tie), all nine schematics (V5-V7), the five pairs (V8), the sensor boards' fab sets (V9) and review pages
 of all nine + the pairs and the sensor boards' boardviews (.brd, --check line; V10).
+
+--map schematic/rename/camera.yaml: the camera-board rename of 2026-12-12 (Mosaic -> Mosaic_PCB604_REV_B ...;
+tools/camera_rename.py; report schematic/reviews/rename3_tooling_cr1.md). Defaults work/rename3/before, plan.yaml,
+logs, tags cr0 / cr1, report schematic/reviews/rename3_check.md. The names are also product / firmware names: the
+before side is mapped with camera_rename.py's DATA rule (keep spans: product / firmware / model names, S304_Nano_27FPS,
+the pair ref prefixes Mosaic_ / Nano_; the spaced pair-folder form spaced), as every generated text comes from a data
+place. Covered: the manifest of the four camera folders + the moved rename maps / pair maps / land types (V1), the plan
+with its mapping notes (V2), camera_rename.py's residual scan (V3), all nine boards x3 (V4; the sensor boards' texts
+name the camera boards), all nine schematics (V5-V7), the five pairs (V8), all nine boards' fab sets (V9) and
+boardviews + every review page (V10). A snapshot may be taken from another run's output (e.g. the output/ rebuild:
+--snapshot DIR --logs work/output_layout/logs --tag ol1): the checks then read the snapshot's tag from its meta.json.
+--boards B1,B2 restricts V4-V10 (and the pairs) to some boards: a test of a partial private build.
 """
 from __future__ import annotations
 
@@ -280,9 +292,85 @@ class SensorNames:
         return list(self.R.M.items())
 
 
+class CameraNames(SensorNames):
+    """The camera-board rename (2026-12-12, schematic/rename/camera.yaml; --map): the same interface. The short names
+    are also product / firmware names, so the before side is mapped with tools/camera_rename.py's DATA rule (every
+    token outside the keep spans: product / firmware / model names, S304_Nano_27FPS, the pair ref prefixes Mosaic_ /
+    Nano_; the spaced pair-folder form spaced): every generated text comes from a data place (YAML scalars, emitted
+    texts, file / project / library names), never from the prose the rule keeps. The sensor boards keep their names
+    but their emitted texts name the camera boards (sheet texts, fab notes, parts descriptions): all nine boards are
+    compared (PCB, schematic, fab sets, boardviews)."""
+
+    def __init__(self, identity=False, path=None):
+        import camera_rename as CR
+        if path:
+            CR.DEC = Path(path).as_posix() if not Path(path).is_absolute() else Path(path).relative_to(ROOT).as_posix()
+        self.SR = CR                                         # V2 / V3 use .apply_entry / the scan through this
+        self.CR = CR
+        self.R = CR.Rules(identity=identity)
+        self.dec = self.R.dec
+        self.sensors = list(self.R.sensors)
+        self.mains = list(self.R.M)
+        self.B = {**{s: s for s in self.sensors}, **self.R.M}
+        self.land = dict(self.R.lands)
+        self.pprefix = {}
+        self.texts = []
+        self.identity = identity
+
+    def boards(self):
+        return list(self.R.M.items()) + [(s, s) for s in self.sensors]
+
+    # camera.yaml `texts` entries marked `emitted: true` (an agent's shorter wording of an emitted text, e.g. to fit
+    # its frame) replace the rule there: the before side takes the override first (whole text, KiCad-escaped too),
+    # then the rule. Entries without the mark (pair_name: folder names only) never touch a generated text.
+    def _ovr(self, s, esc=None):
+        for e in self.dec.get("texts") or []:
+            if not e.get("emitted") or self.identity:
+                continue
+            o, n = str(e["old"]), str(e["new"])
+            for f in ((lambda x: x), BR.kesc) + ((esc,) if esc else ()):
+                if f(o) in s:
+                    s = s.replace(f(o), f(n))
+        return s
+
+    def tokens(self, s):
+        return self.R.sub(self._ovr(s))
+
+    def emitted(self, s, esc=None):
+        return self.R.sub(self._ovr(s, esc))
+
+    def files(self, s, old=None, new=None):
+        return self.R.sub(self._ovr(s))
+
+    def pair(self, s, pair=None, old_prefix=None):
+        return self.R.sub(self._ovr(s))
+
+    def manifest_files(self):
+        r0 = self.CR.Rules()
+        return [f for f in BR.tracked() if f.split("/")[0] not in r0.M0 and not r0.keep_file(f) and r0.sub_path(f) != f]
+
+    def fab_boards(self):
+        return self.boards()
+
+    def bv_boards(self):
+        return self.boards()
+
+
 # =========================================================================================== snapshot
 def make_names(a):
-    return SensorNames(identity=a.identity, path=a.map) if getattr(a, "map", None) else Names(identity=a.identity)
+    if not getattr(a, "map", None):
+        return Names(identity=a.identity)
+    if Path(a.map).name.startswith("camera"):
+        return CameraNames(identity=a.identity, path=a.map)
+    return SensorNames(identity=a.identity, path=a.map)
+
+
+def board_filter(a, items):
+    """--boards B1,B2 (old or new names): only those boards (a test of a partial private build)."""
+    if not getattr(a, "boards", None):
+        return items
+    keep = {x.strip() for x in a.boards.split(",") if x.strip()}
+    return [(o, n) for o, n in items if o in keep or n in keep]
 
 
 def snapshot(a):
@@ -443,6 +531,8 @@ class Checker:
         if not (self.before / "meta.json").is_file():
             die(f"no snapshot {self.before} (rn0_baseline.sh makes it)")
         self.meta = json.loads(rtext(self.before / "meta.json"))
+        if not a.before_tag:                       # the snapshot's own log tag (a snapshot of another run's logs)
+            a.before_tag = self.meta.get("tag") or "rn0"
         self.plan = None
         pp = Path(a.plan) if Path(a.plan).is_absolute() else ROOT / a.plan
         if pp.is_file():
@@ -452,6 +542,19 @@ class Checker:
         self.tmp = Path(tempfile.mkdtemp(prefix="rename_check_"))
 
     # ---------------------------------------------------------------- helpers
+    def rule_based(self):
+        """The sensor / camera renames map every name with their tool's rule (pair stems included): no extra stem
+        replacement (the camera stems S_<new> hold the old stem S_<old> as a prefix: it would apply twice)."""
+        return isinstance(self.N, SensorNames)
+
+    def pairs(self):
+        """The snapshot's pairs (--boards: those whose two boards are both selected)."""
+        if not getattr(self.a, "boards", None):
+            return self.meta["pairs"]
+        keep = {x.strip() for x in self.a.boards.split(",") if x.strip()}
+        new = {o: n for o, n in self.N.boards()}
+        return [p for p in self.meta["pairs"] if all(b in keep or new.get(b) in keep for b in p.split("+"))]
+
     def log(self, tag, name):
         """A log of the run `tag` (rn0 logs from the snapshot, others from --logs)."""
         p = (self.before / "logs" / f"{tag}_{name}.log") if tag == self.a.before_tag else (self.logs / f"{tag}_{name}.log")
@@ -603,6 +706,8 @@ class Checker:
 
     # ---------------------------------------------------------------- V3
     def v3(self):
+        if isinstance(self.N, CameraNames):
+            return self.v3_camera()
         if isinstance(self.N, SensorNames):
             return self.v3_sensors()
         dec, texts = BR.load_decisions()
@@ -636,6 +741,22 @@ class Checker:
             self.R.bad("V3", f"... {len(sc.listed) - 60} more hits (tools/sensor_rename.py --scan)")
         for h in sc.renamed_kept[:30]:
             self.R.bad("V3", f"{h['file']}:{h['line']}: a kept reference ({h['span']}) holds a new name: {h['text']}")
+
+    def v3_camera(self):
+        """tools/camera_rename.py's residual scan of the working tree: no token the rule would still rename (data
+        places, instruction patterns), no kept form (product / firmware / record) holding a new name."""
+        CR = self.N.CR
+        tree = [(p, BR.read(p), p) for p in CR.text_files(BR.tracked())]
+        sc = CR.run_scan(self.N.R, tree, CR.overrides_of(self.N.dec))
+        self.R.ok("V3", "kept: " + "; ".join(f"{k} {n}" for k, n in sorted(sc.kept.items(), key=lambda q: -q[1])))
+        if not sc.listed and not sc.renamed_kept:
+            self.R.ok("V3", "no token the rule would still rename; no kept form holding a new name")
+        for h in sc.listed[:60]:
+            self.R.bad("V3", f"{h['file']}:{h['line']} [{h['rule']} {h['token']}] {h['text'][:150]}")
+        if len(sc.listed) > 60:
+            self.R.bad("V3", f"... {len(sc.listed) - 60} more hits (tools/camera_rename.py --scan)")
+        for h in sc.renamed_kept[:30]:
+            self.R.bad("V3", f"{h['file']}:{h['line']}: a kept form ({h['span']}) holds a new name: {h['text']}")
 
     def old_tree_note(self, files, h):
         """A README.md hit inside a bullet / paragraph that names the old tree `out/prev_73d4fe7` (rd1 kept its board
@@ -683,7 +804,7 @@ class Checker:
 
     def v4(self):
         py = sys.executable
-        for old, new in self.N.boards():
+        for old, new in board_filter(self.a, self.N.boards()):
             for build, sub in BUILDS.items():
                 tag = "" if build == "shared" else f"_{build}"
                 lb = self.log(self.a.before_tag, f"draw_{old}{tag}")
@@ -704,6 +825,8 @@ class Checker:
                 else:
                     det = [ln.strip() for ln in r.stdout.split("\n") if "DIFFER" in ln or ln.startswith("    ")][:6]
                     self.R.bad("V4", f"{new} {build}: samecopper {last}: " + " | ".join(det))
+        if getattr(self.a, "boards", None):
+            return                                                     # a partial test: no self-test
         lb, la = self.log(self.a.before_tag, "draw_selftest"), self.log(self.a.tag, "draw_selftest")
         self.compare_lines("V4", "selftest draw log", self.draw_lines(lb), self.draw_lines(la), "selftest", "selftest")
         if la is not None and not re.search(r"^readback check: 0 differences", la, re.M):
@@ -717,7 +840,7 @@ class Checker:
 
     # ---------------------------------------------------------------- V5
     def v5(self):
-        for old, new in self.N.boards():
+        for old, new in board_filter(self.a, self.N.boards()):
             for kind, rx in (("sch", r"error\(s\), \d+ warning"), ("schcheck", r"^ERC|^Parity|^Netlist|^Drawing|^  names")):
                 lb, la = self.log(self.a.before_tag, f"{kind}_{old}"), self.log(self.a.tag, f"{kind}_{new}")
                 self.compare_lines("V5", f"{new} {kind}", self.lines(lb, rx) if lb is not None else None,
@@ -731,7 +854,7 @@ class Checker:
         for fb in files_b:
             name = self.N.files(fb.name, old, new) if not pair else self.N.pair(self.N.files(fb.name, old, new),
                                                                                  pair, old_prefix)
-            if pair:
+            if pair and not self.rule_based():
                 name = name.replace(old_stem, new_stem)
             fa_ = adir / name
             if not fa_.is_file():
@@ -761,7 +884,7 @@ class Checker:
                 self.R.bad(check, f"{label}: {name} differs: " + " | ".join(diff_lines(tb, ta, 6)))
         extra = sorted({p.name for p in adir.iterdir() if p.suffix in (".kicad_sch",)} -
                        {(self.N.pair(self.N.files(p.name, old, new), pair, old_prefix).replace(old_stem, new_stem)
-                         if pair else self.N.files(p.name, old, new)) for p in files_b})
+                         if pair and not self.rule_based() else self.N.files(p.name, old, new)) for p in files_b})
         for x in extra:
             self.R.bad(check, f"{label}: {x} after has no counterpart before")
         self.R.ok(check, f"{label}: {nb} of {len(files_b)} files equal after mapping")
@@ -820,7 +943,7 @@ class Checker:
                 f"sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal")
 
     def v6(self):
-        for old, new in self.N.boards():
+        for old, new in board_filter(self.a, self.N.boards()):
             bdir, adir = self.before / "boards" / old / "sch", paths.board_out(new)
             if not bdir.is_dir() or not adir.is_dir():
                 self.R.missing("V6", f"{new}: schematic folder missing")
@@ -878,7 +1001,7 @@ class Checker:
             self.R.bad(check, f"{label}: {x}")
 
     def v7(self):
-        for old, new in self.N.boards():
+        for old, new in board_filter(self.a, self.N.boards()):
             fb = self.before / "boards" / old / "sch" / "netlist.xml"
             fa_ = self.tmp / f"{new}.xml"
             if not fb.is_file() or not export_netlist(paths.board_out(new) / f"{new}.kicad_sch", fa_):
@@ -888,7 +1011,7 @@ class Checker:
 
     # ---------------------------------------------------------------- V8 pairs
     def v8(self):
-        for pair in self.meta["pairs"]:
+        for pair in self.pairs():
             stem = pair.replace("+", "_")
             npair = self.N.pair_new(pair)
             nstem = npair.replace("+", "_")
@@ -1021,7 +1144,7 @@ class Checker:
         return abs(int(qb.group(1)) - int(qa.group(1))) <= 1 and abs(int(qb.group(2)) - int(qa.group(2))) <= 1
 
     def v9(self):
-        for old, new in self.N.fab_boards():
+        for old, new in board_filter(self.a, self.N.fab_boards()):
             for st in SETS:
                 bd = self.before / "boards" / old / "fab" / st
                 ad = paths.fab_out(new, st)
@@ -1166,8 +1289,8 @@ class Checker:
     # ---------------------------------------------------------------- V10
     def v10(self):
         items = [(o, n, f"review_{o}", f"review_{n}", paths.review_sch_out(n) / f"{n}_schematic.pdf")
-                 for o, n in self.N.boards()]
-        for pair in self.meta["pairs"]:
+                 for o, n in board_filter(self.a, self.N.boards())]
+        for pair in self.pairs():
             s, ns = pair.replace("+", "_"), self.N.pair_new(pair).replace("+", "_")
             items.append((s, ns, f"preview_{s}", f"preview_{ns}", paths.review_sch_out(ns) / f"{ns}_schematic.pdf"))
         for o, n, lbn, lan, pdf in items:
@@ -1187,7 +1310,7 @@ class Checker:
     def v10_boardview(self):
         """The boardview (tools/boardview.py, the sensor rename only): the .brd of the snapshot, names mapped, vs the
         new one (equal, or the same lines in another order); the --check line of the logs (bv_<board>)."""
-        for o, n in self.N.bv_boards():
+        for o, n in board_filter(self.a, self.N.bv_boards()):
             fb = self.before / "boards" / o / "boardview" / f"{o}.brd"
             fa_ = paths.boardview_out(n) / f"{n}.brd"
             if not fb.is_file() or not fa_.is_file():
@@ -1349,7 +1472,8 @@ def word_hunks(before, after, mapper):
 
 def write_report(C, only, path):
     R = C.R
-    kind = "Sensor-board" if isinstance(C.N, SensorNames) else "Board"
+    kind = "Camera-board" if isinstance(C.N, CameraNames) else "Sensor-board" if isinstance(C.N, SensorNames) \
+        else "Board"
     o = [f"# {kind} rename: verification (tools/rename_check.py)\n",
          f"Run {datetime.datetime.now().isoformat(timespec='seconds')}; snapshot "
          f"`{C.before.relative_to(ROOT).as_posix() if C.before.is_relative_to(ROOT) else C.before}` (BASE "
@@ -1378,28 +1502,38 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--map", metavar="YAML", help="the sensor-board rename: schematic/rename/sensors.yaml (defaults "
                     "below become work/rename2/before, work/rename2/plan.yaml, work/rename2/logs, sr0 / sr1, "
-                    "schematic/reviews/rename2_check.md)")
+                    "schematic/reviews/rename2_check.md); the camera-board rename: schematic/rename/camera.yaml "
+                    "(work/rename3/..., cr0 / cr1, schematic/reviews/rename3_check.md)")
     ap.add_argument("--snapshot", metavar="DIR", help="make the snapshot (S2) into DIR")
     ap.add_argument("--before", default=None, help="default work/rename_before (--map: work/rename2/before)")
     ap.add_argument("--plan", default=None, help="default work/rename/plan.yaml (--map: work/rename2/plan.yaml)")
     ap.add_argument("--logs", default=None, help="default work/rename/logs (--map: work/rename2/logs)")
     ap.add_argument("--tag", default=None, help="the run's log prefix (snapshot: rn0 / sr0, checks: rn1 / sr1)")
-    ap.add_argument("--before-tag", default=None, help="default rn0 (--map: sr0)")
+    ap.add_argument("--before-tag", default=None, help="default: the snapshot's own tag (meta.json; rn0 / sr0 / cr0, "
+                                                        "or ol1 for a snapshot of the output/ rebuild's logs)")
     ap.add_argument("--report", default=None, help="default schematic/reviews/rename_check.md (--map: "
                                                    "schematic/reviews/rename2_check.md)")
     ap.add_argument("--only", help="e.g. V1,V4")
     ap.add_argument("--identity", action="store_true", help="map every board to itself (a test on an unrenamed tree)")
+    ap.add_argument("--boards", help="only these boards (old or new names, comma-separated) in V4-V10 and their "
+                                     "pairs: a test of a partial private build")
     a = ap.parse_args()
     s = bool(a.map)
-    a.before = a.before or ("work/rename2/before" if s else "work/rename_before")
-    a.plan = a.plan or ("work/rename2/plan.yaml" if s else "work/rename/plan.yaml")
-    a.logs = a.logs or ("work/rename2/logs" if s else "work/rename/logs")
-    a.before_tag = a.before_tag or ("sr0" if s else "rn0")
-    a.report = a.report or ("schematic/reviews/rename2_check.md" if s else "schematic/reviews/rename_check.md")
+    cam = s and Path(a.map).name.startswith("camera")
+    d = ({"before": "work/rename3/before", "plan": "work/rename3/plan.yaml", "logs": "work/rename3/logs",
+          "t0": "cr0", "t1": "cr1", "report": "schematic/reviews/rename3_check.md"} if cam else
+         {"before": "work/rename2/before", "plan": "work/rename2/plan.yaml", "logs": "work/rename2/logs",
+          "t0": "sr0", "t1": "sr1", "report": "schematic/reviews/rename2_check.md"} if s else
+         {"before": "work/rename_before", "plan": "work/rename/plan.yaml", "logs": "work/rename/logs",
+          "t0": "rn0", "t1": "rn1", "report": "schematic/reviews/rename_check.md"})
+    a.before = a.before or d["before"]
+    a.plan = a.plan or d["plan"]
+    a.logs = a.logs or d["logs"]
+    a.report = a.report or d["report"]
     if a.snapshot:
-        a.tag = a.tag or ("sr0" if s else "rn0")
+        a.tag = a.tag or d["t0"]
         sys.exit(snapshot(a))
-    a.tag = a.tag or ("sr1" if s else "rn1")
+    a.tag = a.tag or d["t1"]
     C = Checker(a)
     only = C.run()
     text = write_report(C, only, a.report)
