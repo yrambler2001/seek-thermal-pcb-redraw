@@ -4,6 +4,8 @@
 > S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+> "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
+> S304_18FPS.
 
 The original cameras' firmware was reconstructed in a separate repository (`s-f` below). This file records the
 check of that firmware against our redrawn PCBs: which firmware runs on which board and sensor board, what the
@@ -124,7 +126,7 @@ I2C 0x11. Builds 12-28 are hard-wired to Compact's pins (they fit no other board
 | 26 | `compact_8hz_1_2_0_0` | Compact 1.2.0.0 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
 | 27 | `compact_8hz_1_3_0_0` | Seek Compact 1.3.0.0 (Oct 21 2014, PIR206) | Compact | own die | hard-wired; revision 7 on request | b1, c1 | 1300 |
 | 28 | `compact_8hz_1_3_0_0_bootloader` | its bootloader (layout only) | Compact | - | none | c3 (SPIFI pins only) | 1300 |
-| 29 | `compact_8hz_1_3_0_8` | Compact 1.3.0.8 (Jan 2017, "32k Compact") | Compact; Mosaic | own die; Mosaic + S206_32FPS (8 FPS) | P6_9: Compact 297 rev 7, Mosaic 603 rev 0 (first image with straps) | Compact: b1, b3. Mosaic: b1, b2 | r2_compact_13x_ff |
+| 29 | `compact_8hz_1_3_0_8` | Compact 1.3.0.8 (Jan 2017, "32k Compact") | Compact; Mosaic | own die; Mosaic + S206_32FPS (the firmware's 8 FPS) | P6_9: Compact 297 rev 7, Mosaic 603 rev 0 (first image with straps) | Compact: b1, b3. Mosaic: b1, b2 | r2_compact_13x_ff |
 | 30 | `compact_ff_16hz_1_3_0_8` | Compact FF 1.3.0.8 (16 Hz) | as #29 | as #29 (16 FPS) | as #29 | as #29 | r2_compact_13x_ff |
 | 31 | `compact_ff_16hz_4_16_1_7` | Compact FF 4.16.1.7 (Sep 2018; pins = 4.8.1.7) | as #29 | as #29 (16 FPS) | as #29 | as #29 | r2_compact_13x_ff |
 | 32 | `compact_8hz_4_8_1_7` | Compact 4.8.1.7 (`32K_43X0_COMPACT-8HZ`) | Compact; Mosaic with a 206 board | own die; Mosaic + S206_32FPS | P6_9: 297 rev 7 / 603 rev 0; Compact_Pro and Nano misread as 297 (cannot image) | Compact: b1, b3 (b6 with XR's bootloader). Mosaic: b1, b2 | r2_compact_48x |

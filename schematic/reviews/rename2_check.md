@@ -1,0 +1,710 @@
+# Sensor-board rename: verification (tools/rename_check.py)
+
+Run 2026-12-12T01:42:54; snapshot `work/rename2/before` (BASE 6b8c070, logs sr0); after: the working tree, logs sr1.
+
+| Check | OK | EXPECTED | UNEXPECTED | MISSING |
+|---|---|---|---|---|
+| V1 | 2 | 0 | 0 | 0 |
+| V2 | 417 | 0 | 0 | 0 |
+| V3 | 2 | 0 | 0 | 0 |
+| V4 | 55 | 0 | 0 | 0 |
+| V5 | 18 | 0 | 0 | 0 |
+| V6 | 9 | 5 | 0 | 0 |
+| V7 | 9 | 0 | 0 | 0 |
+| V8 | 35 | 0 | 0 | 0 |
+| V9 | 27 | 58 | 0 | 0 |
+| V10 | 24 | 0 | 0 | 0 |
+
+**Result: PASS**
+
+## V1
+
+- OK: manifest: 132 files at their new place with the same sha256, 364 edited as planned
+- OK: commit 652db2a (first after BASE): 496 planned renames, every blob the same, nothing else; git: {'R100': 496}
+
+## V2
+
+- OK: Compact/decisions/schematic/sheets/root.yaml: 2 planned changes, nothing else
+- OK: Compact_Pro/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: Mosaic/decisions/schematic/sheets/root.yaml: 4 planned changes, nothing else
+- OK: Nano/decisions/schematic/sheets/camera.yaml: 1 planned changes, nothing else
+- OK: Nano/decisions/schematic/sheets/root.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/board.yaml: 5 planned changes, nothing else
+- OK: S206_32FPS/decisions/exclusions.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/fab.yaml: 9 planned changes, nothing else
+- OK: S206_32FPS/decisions/footprints/MH_PTH_41_61.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/footprints/MH_PTH_91_147.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/footprints/MH_PTH_OV62x68_90.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/frame.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/graphics/fab_bottom.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/graphics/mask_top.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/graphics/silk_bottom.yaml: 4 planned changes, nothing else
+- OK: S206_32FPS/decisions/joins/bcu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/joins/fcu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/joins/in1.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/labels/bottom.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/nets.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/outline.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/parts/bottom.yaml: 40 planned changes, nothing else
+- OK: S206_32FPS/decisions/parts/holes.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/parts/top.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/rules.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/erc_accepted.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/schematic.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/sheets/connector.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/sheets/power.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/sheets/sensor.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/schematic/symbols.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/teardrops/main.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/B.Cu/main.yaml: 4 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/F.Cu/main.yaml: 4 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/In1.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/In1.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/In2.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/tracks/In2.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/jlcpcb.mask.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/jlcpcb.tracks.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/jlcpcb.yaml: 15 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/jlcpcb.zones.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/pcbway.mask.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/pcbway.tracks.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/pcbway.yaml: 14 planned changes, nothing else
+- OK: S206_32FPS/decisions/variants/pcbway.zones.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/decisions/vias.yaml: 7 planned changes, nothing else
+- OK: S206_32FPS/decisions/zones/bcu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/zones/fcu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/decisions/zones/in1.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/frame_points.yaml: 4 planned changes, nothing else
+- OK: S206_32FPS/inputs.yaml: 14 planned changes, nothing else
+- OK: S206_32FPS/netlist/agreed/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/netlist/agreed/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/netlist/agreed/Numbers.yaml: 4 planned changes, nothing else
+- OK: S206_32FPS/netlist/names_sc206.yaml: 12 planned changes, nothing else
+- OK: S206_32FPS/netlist/team1/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/netlist/team1/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/netlist/team1/Numbers.yaml: 2 planned changes, nothing else
+- OK: S206_32FPS/netlist/team2/B.Cu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/netlist/team2/F.Cu.yaml: 1 planned changes, nothing else
+- OK: S206_32FPS/netlist/team2/Numbers.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/netlist/team3/spots_n3a.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/netlist/xray/Inner.yaml: 3 planned changes, nothing else
+- OK: S206_32FPS/registration.yaml: 4 planned changes, nothing else
+- OK: S206_8FPS/decisions/board.yaml: 5 planned changes, nothing else
+- OK: S206_8FPS/decisions/exclusions.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/fab.yaml: 11 planned changes, nothing else
+- OK: S206_8FPS/decisions/footprints/MH_PTH_42_61.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/footprints/MH_PTH_59_64.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/footprints/RARRAY4_0804_END_L18.3.yaml: 4 planned changes, nothing else
+- OK: S206_8FPS/decisions/frame.yaml: 5 planned changes, nothing else
+- OK: S206_8FPS/decisions/graphics/fab_bottom.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/graphics/mask_bottom.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/graphics/mask_top.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/graphics/silk_bottom.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/joins/bcu.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/joins/fcu.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/joins/in1.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/labels/bottom.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/labels/top.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/nets.yaml: 6 planned changes, nothing else
+- OK: S206_8FPS/decisions/outline.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/parts/bottom.yaml: 22 planned changes, nothing else
+- OK: S206_8FPS/decisions/parts/holes.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/parts/top.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/rules.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/erc_accepted.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/schematic.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/sheets/connector.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/sheets/flash.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/sheets/power.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/sheets/sensor.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/schematic/symbols.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/teardrops/main.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/B.Cu/main.yaml: 6 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/F.Cu/main.yaml: 4 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/In1.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/In1.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/In2.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/tracks/In2.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/jlcpcb.mask.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/jlcpcb.tracks.yaml: 19 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/jlcpcb.yaml: 15 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/jlcpcb.zones.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/pcbway.mask.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/pcbway.tracks.yaml: 19 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/pcbway.yaml: 14 planned changes, nothing else
+- OK: S206_8FPS/decisions/variants/pcbway.zones.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/decisions/vias.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/zones/bcu.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/zones/fcu.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/decisions/zones/in1.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/frame_points.yaml: 5 planned changes, nothing else
+- OK: S206_8FPS/inputs.yaml: 14 planned changes, nothing else
+- OK: S206_8FPS/netlist/agreed/B.Cu.yaml: 5 planned changes, nothing else
+- OK: S206_8FPS/netlist/agreed/F.Cu.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/netlist/agreed/Numbers.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/netlist/names_sc206.yaml: 15 planned changes, nothing else
+- OK: S206_8FPS/netlist/team1/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/netlist/team1/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/netlist/team1/Numbers.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/netlist/team2/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S206_8FPS/netlist/team2/F.Cu.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/netlist/team2/Numbers.yaml: 3 planned changes, nothing else
+- OK: S206_8FPS/netlist/team3/spots_n3a.yaml: 4 planned changes, nothing else
+- OK: S206_8FPS/netlist/xray/Inner.yaml: 1 planned changes, nothing else
+- OK: S206_8FPS/registration.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/board.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/exclusions.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/fab.yaml: 9 planned changes, nothing else
+- OK: S304_18FPS/decisions/footprints/MH_PTH_43_61.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/footprints/MH_PTH_66_80.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/footprints/MH_PTH_94_146.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/frame.yaml: 7 planned changes, nothing else
+- OK: S304_18FPS/decisions/graphics/fab_bottom.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/graphics/mask_bottom.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/graphics/mask_top.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/graphics/silk_bottom.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/joins/bcu.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/joins/fcu.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/joins/in1.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/labels/bottom.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/labels/top.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/nets.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/outline.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/parts/bottom.yaml: 14 planned changes, nothing else
+- OK: S304_18FPS/decisions/parts/holes.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/parts/top.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/rules.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/erc_accepted.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/schematic.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/sheets/connector.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/sheets/power.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/sheets/sensor.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/schematic/symbols.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/teardrops/main.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/B.Cu/main.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/F.Cu/main.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/In1.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/In1.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/In2.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/tracks/In2.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/jlcpcb.mask.yaml: 4 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/jlcpcb.tracks.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/jlcpcb.yaml: 14 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/jlcpcb.zones.yaml: 4 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/pcbway.mask.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/pcbway.tracks.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/pcbway.yaml: 13 planned changes, nothing else
+- OK: S304_18FPS/decisions/variants/pcbway.zones.yaml: 4 planned changes, nothing else
+- OK: S304_18FPS/decisions/vias.yaml: 4 planned changes, nothing else
+- OK: S304_18FPS/decisions/zones/bcu.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/zones/bcu_links.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/decisions/zones/fcu.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/decisions/zones/in1.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/frame_points.yaml: 4 planned changes, nothing else
+- OK: S304_18FPS/inputs.yaml: 14 planned changes, nothing else
+- OK: S304_18FPS/netlist/agreed/B.Cu.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/netlist/agreed/F.Cu.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/netlist/agreed/Numbers.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/netlist/names_sc304.yaml: 11 planned changes, nothing else
+- OK: S304_18FPS/netlist/team1/B.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/netlist/team1/F.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/netlist/team1/Numbers.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/netlist/team2/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/netlist/team2/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/netlist/team2/Numbers.yaml: 1 planned changes, nothing else
+- OK: S304_18FPS/netlist/team3/spots_n3a.yaml: 3 planned changes, nothing else
+- OK: S304_18FPS/netlist/xray/Inner.yaml: 2 planned changes, nothing else
+- OK: S304_18FPS/registration.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/board.yaml: 5 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/exclusions.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/fab.yaml: 9 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/MH_NPTH_61_87.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/MH_NPTH_64_98.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/MH_NPTH_68_94.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/MH_PTH_42_61.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/SMD0402_P36_C4.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/footprints/SMD0402_P36_N.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/frame.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/graphics/fab_bottom.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/graphics/mask_top.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/graphics/silk_bottom.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/joins/bcu.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/joins/fcu.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/labels/bottom.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/labels/top.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/nets.yaml: 4 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/outline.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/parts/bottom.yaml: 6 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/parts/holes.yaml: 4 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/parts/top.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/rules.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/rules/rings_e.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/rules/rings_w.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/erc_accepted.yaml: 5 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/schematic.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/sheets/connector.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/sheets/sensor.yaml: 4 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/schematic/symbols.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/teardrops/main.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/B.Cu/main.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/F.Cu/main.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/In1.Cu/main.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/In1.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/In2.Cu/main.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/tracks/In2.Cu/user.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/jlcpcb.mask.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/jlcpcb.tracks_e.yaml: 6 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/jlcpcb.tracks_w.yaml: 24 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/jlcpcb.yaml: 9 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/jlcpcb.zones.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/pcbway.mask.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/pcbway.tracks_e.yaml: 6 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/pcbway.tracks_w.yaml: 24 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/pcbway.yaml: 7 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/variants/pcbway.zones.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/vias.yaml: 5 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/zones/bcu.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/zones/fcu.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/zones/in1.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/zones/rings_e.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/decisions/zones/rings_w.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/frame_points.yaml: 4 planned changes, nothing else
+- OK: S304_Nano_27FPS/inputs.yaml: 15 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/agreed/B.Cu.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/agreed/F.Cu.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/agreed/Numbers.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/names_sc27.yaml: 13 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team1/B.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team1/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team1/Numbers.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team2/B.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team2/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team2/Numbers.yaml: 2 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/team3/spots_n3a.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/netlist/xray/Inner.yaml: 3 planned changes, nothing else
+- OK: S304_Nano_27FPS/registration.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/board.yaml: 5 planned changes, nothing else
+- OK: S304_9FPS/decisions/fab.yaml: 9 planned changes, nothing else
+- OK: S304_9FPS/decisions/footprints/MH_PTH_42.6_60.9.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/footprints/MH_PTH_42.6_60.9_IN1.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/frame.yaml: 5 planned changes, nothing else
+- OK: S304_9FPS/decisions/graphics/fab_bottom.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/graphics/mask_bottom.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/graphics/mask_top.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/graphics/silk_bottom.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/joins/bcu.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/joins/fcu.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/labels/bottom.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/labels/top.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/nets.yaml: 6 planned changes, nothing else
+- OK: S304_9FPS/decisions/outline.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/parts/bottom.yaml: 20 planned changes, nothing else
+- OK: S304_9FPS/decisions/parts/holes.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/parts/top.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/rules.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/erc_accepted.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/schematic.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/sheets/connector.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/sheets/flash.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/sheets/power.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/sheets/root.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/sheets/sensor.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/schematic/symbols.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/teardrops/main.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/B.Cu/main.yaml: 4 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/F.Cu/main.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/In1.Cu/main.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/In1.Cu/user.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/In2.Cu/main.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/tracks/In2.Cu/user.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/jlcpcb.mask.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/jlcpcb.tracks.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/jlcpcb.yaml: 13 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/jlcpcb.zones.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/pcbway.mask.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/pcbway.tracks.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/pcbway.yaml: 12 planned changes, nothing else
+- OK: S304_9FPS/decisions/variants/pcbway.zones.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/vias.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/decisions/zones/bcu.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/zones/fcu.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/decisions/zones/in1.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/frame_points.yaml: 4 planned changes, nothing else
+- OK: S304_9FPS/inputs.yaml: 14 planned changes, nothing else
+- OK: S304_9FPS/netlist/agreed/B.Cu.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/netlist/agreed/F.Cu.yaml: 4 planned changes, nothing else
+- OK: S304_9FPS/netlist/agreed/Numbers.yaml: 4 planned changes, nothing else
+- OK: S304_9FPS/netlist/names_sc304.yaml: 16 planned changes, nothing else
+- OK: S304_9FPS/netlist/team1/B.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/netlist/team1/F.Cu.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/netlist/team1/Numbers.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/netlist/team2/B.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/netlist/team2/F.Cu.yaml: 1 planned changes, nothing else
+- OK: S304_9FPS/netlist/team2/Numbers.yaml: 3 planned changes, nothing else
+- OK: S304_9FPS/netlist/team3/spots_n3b.yaml: 5 planned changes, nothing else
+- OK: S304_9FPS/netlist/xray/Inner.yaml: 2 planned changes, nothing else
+- OK: S304_9FPS/registration.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/Nano_nets.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/S206_32FPS_cat.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_32FPS_cat2.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_32FPS_nets.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_32FPS_parts.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_32FPS_sync.yaml: 3 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_cat.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_codes.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_nets.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_parts.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_sync.yaml: 3 planned changes, nothing else
+- OK: schematic/rename/S206_8FPS_x1.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_cat.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_nets.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_parts.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_rp.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_rp_refs.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_Nano_27FPS_sync.yaml: 3 planned changes, nothing else
+- OK: schematic/rename/S304_18FPS_cat.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_18FPS_nets.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_18FPS_parts.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_18FPS_rp.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_18FPS_sync.yaml: 3 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_cat.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_codes.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_nets.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_parts.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_rp.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_sync.yaml: 3 planned changes, nothing else
+- OK: schematic/rename/S304_9FPS_x1.yaml: 1 planned changes, nothing else
+- OK: schematic/rename/catalogue_oc2.yaml: 43 planned changes, nothing else
+- OK: schematic/rename/catalogue_oc3.yaml: 37 planned changes, nothing else
+- OK: schematic/rename/catalogue_oc4.yaml: 2 planned changes, nothing else
+- OK: schematic/rename/order_codes.yaml: 33 planned changes, nothing else
+- OK: schematic_common/pairs/S206_32FPS+Mosaic.yaml: 14 planned changes, nothing else
+- OK: schematic_common/pairs/S206_8FPS+Mosaic.yaml: 17 planned changes, nothing else
+- OK: schematic_common/pairs/S304_18FPS+Mosaic.yaml: 25 planned changes, nothing else
+- OK: schematic_common/pairs/S304_Nano_27FPS+Nano.yaml: 12 planned changes, nothing else
+- OK: schematic_common/pairs/S304_9FPS+Mosaic.yaml: 12 planned changes, nothing else
+- OK: schematic_common/symbols/LP5907SNX-2.8.yaml: 4 planned changes, nothing else
+- OK: schematic_common/symbols/Sensor_Die_18L.yaml: 6 planned changes, nothing else
+- OK: schematic_common/symbols/Sensor_Die_23L.yaml: 13 planned changes, nothing else
+- OK: schematic_common/templates/die18.yaml: 9 planned changes, nothing else
+- OK: schematic_common/templates/die23.yaml: 9 planned changes, nothing else
+- OK: schematic_common/templates/filt304.yaml: 6 planned changes, nothing else
+- OK: schematic_common/templates/mclk_osc.yaml: 11 planned changes, nothing else
+- OK: schematic_common/templates/p3_plug.yaml: 17 planned changes, nothing else
+- OK: schematic_common/templates/sensor_flash.yaml: 9 planned changes, nothing else
+- OK: schematic_common/templates/sensor_ldo.yaml: 11 planned changes, nothing else
+- OK: sensors_common/footprints/ARRAY0804_8P_L23.yaml: 23 planned changes, nothing else
+- OK: sensors_common/footprints/ARRAY0804_8P_Mosaic.yaml: 8 planned changes, nothing else
+- OK: sensors_common/footprints/ARRAY0804_8P_Nano.yaml: 5 planned changes, nothing else
+- OK: sensors_common/footprints/DF40C_24DP_P0.4.yaml: 35 planned changes, nothing else
+- OK: sensors_common/footprints/DF40C_24DP_P0.4_S304_Nano_27FPS.yaml: 19 planned changes, nothing else
+- OK: sensors_common/footprints/FPC12_P0.5_TABS.yaml: 6 planned changes, nothing else
+- OK: sensors_common/footprints/RARRAY4_0804_END_L17.9.yaml: 16 planned changes, nothing else
+- OK: sensors_common/footprints/SC70-5_S.yaml: 12 planned changes, nothing else
+- OK: sensors_common/footprints/SENSOR_18P_P0.229_S206_32FPS.yaml: 8 planned changes, nothing else
+- OK: sensors_common/footprints/SENSOR_18P_P0.233_S206_8FPS.yaml: 14 planned changes, nothing else
+- OK: sensors_common/footprints/SENSOR_23P_P0.24_S304_Nano_27FPS.yaml: 8 planned changes, nothing else
+- OK: sensors_common/footprints/SENSOR_23P_P0.24_S304_18FPS.yaml: 9 planned changes, nothing else
+- OK: sensors_common/footprints/SENSOR_23P_P0.24_S304_9FPS.yaml: 15 planned changes, nothing else
+- OK: sensors_common/footprints/SMD0402_19x19_P1.0mm.yaml: 24 planned changes, nothing else
+- OK: sensors_common/footprints/SMD0402_P36.yaml: 4 planned changes, nothing else
+- OK: sensors_common/footprints/SMD0402_P39.yaml: 4 planned changes, nothing else
+- OK: sensors_common/footprints/TP_D17.3.yaml: 2 planned changes, nothing else
+- OK: sensors_common/footprints/TP_D18.3.yaml: 5 planned changes, nothing else
+- OK: sensors_common/footprints/TP_PourMask_D25.2.yaml: 2 planned changes, nothing else
+- OK: sensors_common/footprints/USON8_4x3_P0.8.yaml: 10 planned changes, nothing else
+- OK: sensors_common/footprints/X2SON4_DQN_EP.yaml: 12 planned changes, nothing else
+- OK: sensors_common/footprints/X2SON4_DQN_W10.3.yaml: 17 planned changes, nothing else
+- OK: sensors_common/footprints/XO_4P_2.5x2.0_S.yaml: 12 planned changes, nothing else
+- OK: tools/boardview.py: 5 planned changes, nothing else
+- OK: tools/draw.py: 1 planned changes, nothing else
+- OK: tools/innercheck.py: 1 planned changes, nothing else
+- OK: tools/kicad_build.py: 3 planned changes, nothing else
+- OK: tools/maskcheck.py: 1 planned changes, nothing else
+- OK: tools/samecopper.py: 1 planned changes, nothing else
+- OK: tools/sch.py: 5 planned changes, nothing else
+- OK: tools/schcheck.py: 7 planned changes, nothing else
+- OK: DRAFTING.md: 64 planned changes, nothing else
+- OK: FIRMWARE.md: 44 planned changes, nothing else
+- OK: Nano/README.md: 2 planned changes, nothing else
+- OK: README.md: 24 planned changes, nothing else
+- OK: S206_32FPS/README.md: 28 planned changes, nothing else
+- OK: S206_8FPS/README.md: 19 planned changes, nothing else
+- OK: S304_18FPS/README.md: 18 planned changes, nothing else
+- OK: S304_Nano_27FPS/README.md: 15 planned changes, nothing else
+- OK: S304_9FPS/README.md: 18 planned changes, nothing else
+- OK: SCHEMATIC.md: 116 planned changes, nothing else
+- OK: SENSORS.md: 442 planned changes, nothing else
+- OK: datasheets/INDEX.md: 2 planned changes, nothing else
+- OK: sensors_common/models/INDEX.md: 28 planned changes, nothing else
+
+## V3
+
+- OK: kept: file: review report (dated record; N5) 3890; file: the A-D rename's decisions (the record of that rename; read only by board_rename.py / rename_check.py in A-D mode) 190; span: mapping note 130; file: this rename's decisions 106; span: photo set 77; span: work files outside work/<board> 14; span: user's KiCad drawing folder 8; span: user's source folder 5; span: pipeline stacks 2; span: question page files 2; span: the user's words 1
+- OK: no old name outside the kept classes; no kept reference renamed
+
+## V4
+
+- OK: Mosaic shared draw log: 2 line(s) equal
+- OK: Mosaic shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Mosaic jlcpcb draw log: 2 line(s) equal
+- OK: Mosaic jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Mosaic pcbway draw log: 2 line(s) equal
+- OK: Mosaic pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact shared draw log: 2 line(s) equal
+- OK: Compact shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact jlcpcb draw log: 2 line(s) equal
+- OK: Compact jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact pcbway draw log: 2 line(s) equal
+- OK: Compact pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact_Pro shared draw log: 2 line(s) equal
+- OK: Compact_Pro shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact_Pro jlcpcb draw log: 2 line(s) equal
+- OK: Compact_Pro jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Compact_Pro pcbway draw log: 2 line(s) equal
+- OK: Compact_Pro pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Nano shared draw log: 2 line(s) equal
+- OK: Nano shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Nano jlcpcb draw log: 2 line(s) equal
+- OK: Nano jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: Nano pcbway draw log: 2 line(s) equal
+- OK: Nano pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_32FPS shared draw log: 2 line(s) equal
+- OK: S206_32FPS shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_32FPS jlcpcb draw log: 2 line(s) equal
+- OK: S206_32FPS jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_32FPS pcbway draw log: 2 line(s) equal
+- OK: S206_32FPS pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_8FPS shared draw log: 2 line(s) equal
+- OK: S206_8FPS shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_8FPS jlcpcb draw log: 2 line(s) equal
+- OK: S206_8FPS jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S206_8FPS pcbway draw log: 2 line(s) equal
+- OK: S206_8FPS pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_18FPS shared draw log: 2 line(s) equal
+- OK: S304_18FPS shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_18FPS jlcpcb draw log: 2 line(s) equal
+- OK: S304_18FPS jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_18FPS pcbway draw log: 2 line(s) equal
+- OK: S304_18FPS pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_9FPS shared draw log: 2 line(s) equal
+- OK: S304_9FPS shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_9FPS jlcpcb draw log: 2 line(s) equal
+- OK: S304_9FPS jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_9FPS pcbway draw log: 2 line(s) equal
+- OK: S304_9FPS pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_Nano_27FPS shared draw log: 2 line(s) equal
+- OK: S304_Nano_27FPS shared: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_Nano_27FPS jlcpcb draw log: 2 line(s) equal
+- OK: S304_Nano_27FPS jlcpcb: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: S304_Nano_27FPS pcbway draw log: 2 line(s) equal
+- OK: S304_Nano_27FPS pcbway: samecopper RESULT: IDENTICAL (largest number difference 0 board units)
+- OK: selftest draw log: 2 line(s) equal
+
+## V5
+
+- OK: Mosaic sch: 1 line(s) equal
+- OK: Mosaic schcheck: 5 line(s) equal
+- OK: Compact sch: 1 line(s) equal
+- OK: Compact schcheck: 5 line(s) equal
+- OK: Compact_Pro sch: 1 line(s) equal
+- OK: Compact_Pro schcheck: 5 line(s) equal
+- OK: Nano sch: 1 line(s) equal
+- OK: Nano schcheck: 5 line(s) equal
+- OK: S206_32FPS sch: 1 line(s) equal
+- OK: S206_32FPS schcheck: 5 line(s) equal
+- OK: S206_8FPS sch: 1 line(s) equal
+- OK: S206_8FPS schcheck: 5 line(s) equal
+- OK: S304_18FPS sch: 1 line(s) equal
+- OK: S304_18FPS schcheck: 5 line(s) equal
+- OK: S304_9FPS sch: 1 line(s) equal
+- OK: S304_9FPS schcheck: 5 line(s) equal
+- OK: S304_Nano_27FPS sch: 1 line(s) equal
+- OK: S304_Nano_27FPS schcheck: 5 line(s) equal
+
+## V6
+
+- OK: Mosaic: 9 of 9 files equal after mapping
+- OK: Compact: 9 of 9 files equal after mapping
+- OK: Compact_Pro: 9 of 9 files equal after mapping
+- OK: Nano: 9 of 9 files equal after mapping
+- EXPECTED: S206_32FPS: S206_32FPS.kicad_pro: only KiCad-save keys differ (boards, component_class_settings, cvpcb, libraries, pcbnew, sheets, text_variables, tuning_profiles, schematic.bus_aliases, schematic.legacy_lib_dir, schematic.legacy_lib_list, schematic.top_level_sheets: before only, KiCad's empty defaults / the root sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal
+- OK: S206_32FPS: 7 of 8 files equal after mapping
+- EXPECTED: S206_8FPS: S206_8FPS.kicad_pro: only KiCad-save keys differ (boards, component_class_settings, cvpcb, libraries, pcbnew, sheets, text_variables, tuning_profiles, schematic.bus_aliases, schematic.legacy_lib_dir, schematic.legacy_lib_list, schematic.top_level_sheets: before only, KiCad's empty defaults / the root sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal
+- OK: S206_8FPS: 8 of 9 files equal after mapping
+- EXPECTED: S304_18FPS: S304_18FPS.kicad_pro: only KiCad-save keys differ (boards, component_class_settings, cvpcb, libraries, pcbnew, sheets, text_variables, tuning_profiles, schematic.bus_aliases, schematic.legacy_lib_dir, schematic.legacy_lib_list, schematic.top_level_sheets: before only, KiCad's empty defaults / the root sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal
+- OK: S304_18FPS: 7 of 8 files equal after mapping
+- EXPECTED: S304_9FPS: S304_9FPS.kicad_pro: only KiCad-save keys differ (boards, component_class_settings, cvpcb, libraries, pcbnew, sheets, text_variables, tuning_profiles, schematic.bus_aliases, schematic.legacy_lib_dir, schematic.legacy_lib_list, schematic.top_level_sheets: before only, KiCad's empty defaults / the root sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal
+- OK: S304_9FPS: 8 of 9 files equal after mapping
+- EXPECTED: S304_Nano_27FPS: S304_Nano_27FPS.kicad_pro: only KiCad-save keys differ (boards, component_class_settings, cvpcb, libraries, pcbnew, sheets, text_variables, tuning_profiles, schematic.bus_aliases, schematic.legacy_lib_dir, schematic.legacy_lib_list, schematic.top_level_sheets: before only, KiCad's empty defaults / the root sheet entry; a fresh build writes none of them; review rv-rn F2), the rest equal
+- OK: S304_Nano_27FPS: 6 of 7 files equal after mapping
+
+## V7
+
+- OK: Mosaic: netlist equal (49 components, 89 nets)
+- OK: Compact: netlist equal (92 components, 98 nets)
+- OK: Compact_Pro: netlist equal (80 components, 103 nets)
+- OK: Nano: netlist equal (54 components, 106 nets)
+- OK: S206_32FPS: netlist equal (20 components, 39 nets)
+- OK: S206_8FPS: netlist equal (29 components, 40 nets)
+- OK: S304_18FPS: netlist equal (40 components, 40 nets)
+- OK: S304_9FPS: netlist equal (28 components, 45 nets)
+- OK: S304_Nano_27FPS: netlist equal (18 components, 43 nets)
+
+## V8
+
+- OK: S206_32FPS_Mosaic psch: 2 line(s) equal
+- OK: S206_32FPS_Mosaic pcheck: 5 line(s) equal
+- OK: S206_32FPS_Mosaic preview: 1 line(s) equal
+- OK: S206_32FPS_Mosaic: 13 of 14 files equal after mapping
+- OK: S206_32FPS_Mosaic: overview texts equal (as a set)
+- OK: S206_32FPS_Mosaic plint: 1 line(s) equal
+- OK: S206_32FPS_Mosaic: netlist equal (69 components, 105 nets)
+- OK: S206_8FPS_Mosaic psch: 2 line(s) equal
+- OK: S206_8FPS_Mosaic pcheck: 5 line(s) equal
+- OK: S206_8FPS_Mosaic preview: 1 line(s) equal
+- OK: S206_8FPS_Mosaic: 14 of 15 files equal after mapping
+- OK: S206_8FPS_Mosaic: overview texts equal (as a set)
+- OK: S206_8FPS_Mosaic plint: 1 line(s) equal
+- OK: S206_8FPS_Mosaic: netlist equal (78 components, 106 nets)
+- OK: S304_18FPS_Mosaic psch: 5 line(s) equal
+- OK: S304_18FPS_Mosaic pcheck: 5 line(s) equal
+- OK: S304_18FPS_Mosaic preview: 1 line(s) equal
+- OK: S304_18FPS_Mosaic: 13 of 14 files equal after mapping
+- OK: S304_18FPS_Mosaic: overview texts equal (as a set)
+- OK: S304_18FPS_Mosaic plint: 1 line(s) equal
+- OK: S304_18FPS_Mosaic: netlist equal (89 components, 107 nets)
+- OK: S304_Nano_27FPS_Nano psch: 2 line(s) equal
+- OK: S304_Nano_27FPS_Nano pcheck: 5 line(s) equal
+- OK: S304_Nano_27FPS_Nano preview: 1 line(s) equal
+- OK: S304_Nano_27FPS_Nano: 12 of 13 files equal after mapping
+- OK: S304_Nano_27FPS_Nano: overview texts equal (as a set)
+- OK: S304_Nano_27FPS_Nano plint: 1 line(s) equal
+- OK: S304_Nano_27FPS_Nano: netlist equal (72 components, 128 nets)
+- OK: S304_9FPS_Mosaic psch: 1 line(s) equal
+- OK: S304_9FPS_Mosaic pcheck: 5 line(s) equal
+- OK: S304_9FPS_Mosaic preview: 1 line(s) equal
+- OK: S304_9FPS_Mosaic: 14 of 15 files equal after mapping
+- OK: S304_9FPS_Mosaic: overview texts equal (as a set)
+- OK: S304_9FPS_Mosaic plint: 1 line(s) equal
+- OK: S304_9FPS_Mosaic: netlist equal (77 components, 112 nets)
+
+## V9
+
+- OK: S206_32FPS faithful S206_32FPS_faithful_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S206_32FPS faithful: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_32FPS faithful: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_32FPS-B_Mask.gbs (86 objects), S206_32FPS-B_Paste.gbp (81 objects), S206_32FPS-B_Silkscreen.gbo (534 objects), S206_32FPS-F_Mask.gts (24 objects), S206_32FPS-F_Silkscreen.gto (24 objects), S206_32FPS-In1_Cu.g1 (59 objects), S206_32FPS-In2_Cu.g2 (107 objects)
+- EXPECTED: S206_32FPS faithful: S206_32FPS.d356 (175 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S206_32FPS faithful: S206_32FPS_faithful_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S206_32FPS faithful gerbcheck: 8 line(s) equal
+- OK: S206_32FPS jlcpcb S206_32FPS_jlcpcb_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S206_32FPS jlcpcb: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_32FPS jlcpcb: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_32FPS-B_Mask.gbs (86 objects), S206_32FPS-B_Paste.gbp (81 objects), S206_32FPS-B_Silkscreen.gbo (534 objects), S206_32FPS-F_Cu.gtl (141 objects), S206_32FPS-F_Mask.gts (24 objects), S206_32FPS-F_Silkscreen.gto (24 objects), S206_32FPS-In1_Cu.g1 (59 objects)
+- EXPECTED: S206_32FPS jlcpcb: S206_32FPS.d356 (175 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S206_32FPS jlcpcb: S206_32FPS_jlcpcb_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S206_32FPS jlcpcb gerbcheck: 8 line(s) equal
+- OK: S206_32FPS pcbway S206_32FPS_pcbway_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S206_32FPS pcbway: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_32FPS pcbway: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_32FPS-B_Mask.gbs (86 objects), S206_32FPS-B_Paste.gbp (81 objects), S206_32FPS-B_Silkscreen.gbo (534 objects), S206_32FPS-F_Cu.gtl (141 objects), S206_32FPS-F_Mask.gts (24 objects), S206_32FPS-F_Silkscreen.gto (24 objects), S206_32FPS-In1_Cu.g1 (59 objects)
+- EXPECTED: S206_32FPS pcbway: S206_32FPS.d356 (175 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S206_32FPS pcbway: S206_32FPS_pcbway_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S206_32FPS pcbway gerbcheck: 8 line(s) equal
+- OK: S206_8FPS faithful S206_8FPS_faithful_ENIG: 9 files equal after mapping, 1 copper layers equal as rasters (fill)
+- EXPECTED: S206_8FPS faithful: 1 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_8FPS faithful: 8 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_8FPS-B_Mask.gbs (106 objects), S206_8FPS-B_Paste.gbp (98 objects), S206_8FPS-B_Silkscreen.gbo (854 objects), S206_8FPS-F_Cu.gtl (127 objects), S206_8FPS-F_Mask.gts (23 objects), S206_8FPS-F_Silkscreen.gto (23 objects), S206_8FPS-In1_Cu.g1 (58 objects), S206_8FPS-In2_Cu.g2 (85 objects)
+- EXPECTED: S206_8FPS faithful: S206_8FPS.d356 (178 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- OK: S206_8FPS faithful gerbcheck: 8 line(s) equal
+- OK: S206_8FPS jlcpcb S206_8FPS_jlcpcb_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S206_8FPS jlcpcb: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_8FPS jlcpcb: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_8FPS-B_Mask.gbs (106 objects), S206_8FPS-B_Paste.gbp (98 objects), S206_8FPS-B_Silkscreen.gbo (854 objects), S206_8FPS-F_Cu.gtl (127 objects), S206_8FPS-F_Mask.gts (23 objects), S206_8FPS-F_Silkscreen.gto (23 objects), S206_8FPS-In1_Cu.g1 (58 objects)
+- EXPECTED: S206_8FPS jlcpcb: S206_8FPS.d356 (178 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S206_8FPS jlcpcb: S206_8FPS_jlcpcb_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S206_8FPS jlcpcb gerbcheck: 8 line(s) equal
+- OK: S206_8FPS pcbway S206_8FPS_pcbway_ENIG: 8 files equal after mapping, 1 copper layers equal as rasters (fill)
+- EXPECTED: S206_8FPS pcbway: 1 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S206_8FPS pcbway: 8 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S206_8FPS-B_Mask.gbs (106 objects), S206_8FPS-B_Paste.gbp (98 objects), S206_8FPS-B_Silkscreen.gbo (854 objects), S206_8FPS-F_Cu.gtl (127 objects), S206_8FPS-F_Mask.gts (23 objects), S206_8FPS-F_Silkscreen.gto (23 objects), S206_8FPS-In1_Cu.g1 (58 objects), S206_8FPS-In2_Cu.g2 (85 objects)
+- EXPECTED: S206_8FPS pcbway: S206_8FPS.d356 (178 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S206_8FPS pcbway: S206_8FPS_pcbway_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S206_8FPS pcbway gerbcheck: 8 line(s) equal
+- OK: S304_18FPS faithful S304_18FPS_faithful_ENIG: 9 files equal after mapping, 3 copper layers equal as rasters (fill)
+- EXPECTED: S304_18FPS faithful: 3 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_18FPS faithful: 6 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_18FPS-B_Mask.gbs (110 objects), S304_18FPS-B_Paste.gbp (85 objects), S304_18FPS-B_Silkscreen.gbo (580 objects), S304_18FPS-F_Mask.gts (29 objects), S304_18FPS-F_Silkscreen.gto (29 objects), S304_18FPS-In1_Cu.g1 (64 objects)
+- EXPECTED: S304_18FPS faithful: S304_18FPS.d356 (217 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- OK: S304_18FPS faithful gerbcheck: 8 line(s) equal
+- OK: S304_18FPS jlcpcb S304_18FPS_jlcpcb_ENIG: 8 files equal after mapping, 3 copper layers equal as rasters (fill)
+- EXPECTED: S304_18FPS jlcpcb: 3 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_18FPS jlcpcb: 6 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_18FPS-B_Mask.gbs (112 objects), S304_18FPS-B_Paste.gbp (85 objects), S304_18FPS-B_Silkscreen.gbo (582 objects), S304_18FPS-F_Mask.gts (29 objects), S304_18FPS-F_Silkscreen.gto (29 objects), S304_18FPS-In1_Cu.g1 (65 objects)
+- EXPECTED: S304_18FPS jlcpcb: S304_18FPS.d356 (217 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_18FPS jlcpcb: S304_18FPS_jlcpcb_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S304_18FPS jlcpcb gerbcheck: 8 line(s) equal
+- OK: S304_18FPS pcbway S304_18FPS_pcbway_ENIG: 8 files equal after mapping, 4 copper layers equal as rasters (fill)
+- EXPECTED: S304_18FPS pcbway: 4 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_18FPS pcbway: 5 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_18FPS-B_Mask.gbs (112 objects), S304_18FPS-B_Paste.gbp (85 objects), S304_18FPS-B_Silkscreen.gbo (582 objects), S304_18FPS-F_Mask.gts (29 objects), S304_18FPS-F_Silkscreen.gto (29 objects)
+- EXPECTED: S304_18FPS pcbway: S304_18FPS.d356 (217 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_18FPS pcbway: S304_18FPS_pcbway_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S304_18FPS pcbway gerbcheck: 8 line(s) equal
+- OK: S304_9FPS faithful S304_9FPS_faithful_ENIG: 8 files equal after mapping
+- EXPECTED: S304_9FPS faithful: 9 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_9FPS-B_Cu.gbl (533 objects), S304_9FPS-B_Mask.gbs (116 objects), S304_9FPS-B_Paste.gbp (108 objects), S304_9FPS-B_Silkscreen.gbo (761 objects), S304_9FPS-F_Cu.gtl (180 objects), S304_9FPS-F_Mask.gts (28 objects), S304_9FPS-F_Silkscreen.gto (28 objects), S304_9FPS-In1_Cu.g1 (63 objects), S304_9FPS-In2_Cu.g2 (131 objects)
+- EXPECTED: S304_9FPS faithful: S304_9FPS.d356 (222 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_9FPS faithful: S304_9FPS_faithful_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S304_9FPS faithful gerbcheck: 8 line(s) equal
+- OK: S304_9FPS jlcpcb S304_9FPS_jlcpcb_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S304_9FPS jlcpcb: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_9FPS jlcpcb: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_9FPS-B_Mask.gbs (120 objects), S304_9FPS-B_Paste.gbp (108 objects), S304_9FPS-B_Silkscreen.gbo (765 objects), S304_9FPS-F_Cu.gtl (180 objects), S304_9FPS-F_Mask.gts (28 objects), S304_9FPS-F_Silkscreen.gto (28 objects), S304_9FPS-In1_Cu.g1 (63 objects)
+- EXPECTED: S304_9FPS jlcpcb: S304_9FPS.d356 (222 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_9FPS jlcpcb: S304_9FPS_jlcpcb_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- EXPECTED: S304_9FPS jlcpcb gerbcheck: photo-blob counts +-1 (summary: 51 MISSING, 797 EXTRA, 0 GERBER (fab fi -> 51 MISSING, 796 EXTRA, 0 GERBER (fab fi): blobs at zonecheck's 4 mil^2 threshold, kicad-cli fill noise; the set's copper Gerbers equal at 5 um (review rv-rn F4)
+- OK: S304_9FPS pcbway S304_9FPS_pcbway_ENIG: 8 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S304_9FPS pcbway: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_9FPS pcbway: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_9FPS-B_Mask.gbs (120 objects), S304_9FPS-B_Paste.gbp (108 objects), S304_9FPS-B_Silkscreen.gbo (765 objects), S304_9FPS-F_Cu.gtl (180 objects), S304_9FPS-F_Mask.gts (28 objects), S304_9FPS-F_Silkscreen.gto (28 objects), S304_9FPS-In1_Cu.g1 (63 objects)
+- EXPECTED: S304_9FPS pcbway: S304_9FPS.d356 (222 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_9FPS pcbway: S304_9FPS_pcbway_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- EXPECTED: S304_9FPS pcbway gerbcheck: photo-blob counts +-1 (summary: 51 MISSING, 797 EXTRA, 0 GERBER (fab fi -> 51 MISSING, 796 EXTRA, 0 GERBER (fab fi): blobs at zonecheck's 4 mil^2 threshold, kicad-cli fill noise; the set's copper Gerbers equal at 5 um (review rv-rn F4)
+- OK: S304_Nano_27FPS faithful S304_Nano_27FPS_faithful_ENIG: 9 files equal after mapping, 1 copper layers equal as rasters (fill)
+- EXPECTED: S304_Nano_27FPS faithful: 1 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_Nano_27FPS faithful: 8 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_Nano_27FPS-B_Mask.gbs (82 objects), S304_Nano_27FPS-B_Paste.gbp (74 objects), S304_Nano_27FPS-B_Silkscreen.gbo (482 objects), S304_Nano_27FPS-F_Cu.gtl (207 objects), S304_Nano_27FPS-F_Mask.gts (32 objects), S304_Nano_27FPS-F_Silkscreen.gto (32 objects), S304_Nano_27FPS-In1_Cu.g1 (57 objects), S304_Nano_27FPS-In2_Cu.g2 (60 objects)
+- EXPECTED: S304_Nano_27FPS faithful: S304_Nano_27FPS.d356 (186 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_Nano_27FPS faithful gerbcheck: photo-blob counts +-1 (summary: 12 MISSING, 225 EXTRA, 0 GERBER (fab fi -> 12 MISSING, 224 EXTRA, 0 GERBER (fab fi): blobs at zonecheck's 4 mil^2 threshold, kicad-cli fill noise; the set's copper Gerbers equal at 5 um (review rv-rn F4)
+- OK: S304_Nano_27FPS jlcpcb S304_Nano_27FPS_jlcpcb_ENIG: 8 files equal after mapping, 1 copper layers equal as rasters (fill)
+- EXPECTED: S304_Nano_27FPS jlcpcb: 1 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_Nano_27FPS jlcpcb: 8 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_Nano_27FPS-B_Mask.gbs (82 objects), S304_Nano_27FPS-B_Paste.gbp (74 objects), S304_Nano_27FPS-B_Silkscreen.gbo (482 objects), S304_Nano_27FPS-F_Cu.gtl (215 objects), S304_Nano_27FPS-F_Mask.gts (32 objects), S304_Nano_27FPS-F_Silkscreen.gto (32 objects), S304_Nano_27FPS-In1_Cu.g1 (57 objects), S304_Nano_27FPS-In2_Cu.g2 (60 objects)
+- EXPECTED: S304_Nano_27FPS jlcpcb: S304_Nano_27FPS.d356 (186 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- EXPECTED: S304_Nano_27FPS jlcpcb: S304_Nano_27FPS_jlcpcb_ENIG_drawing.pdf (0 word hunks): the same words in the same order once board letters read as their new names (pdftotext -raw); the longer names re-flow the wrapped notes (review rv-rn F5)
+- OK: S304_Nano_27FPS jlcpcb gerbcheck: 8 line(s) equal
+- OK: S304_Nano_27FPS pcbway S304_Nano_27FPS_pcbway_ENIG: 9 files equal after mapping, 2 copper layers equal as rasters (fill)
+- EXPECTED: S304_Nano_27FPS pcbway: 2 copper Gerbers differ as text only in kicad-cli's fill (equal at 5 um after one edge pixel)
+- EXPECTED: S304_Nano_27FPS pcbway: 7 Gerbers hold the same objects (aperture by definition, attributes, polarity, coordinates) in another order / aperture numbering: KiCad saves the footprints in UUID order and draw.py's footprint UUIDs are new on every build (review rv-rn F3): S304_Nano_27FPS-B_Mask.gbs (82 objects), S304_Nano_27FPS-B_Paste.gbp (74 objects), S304_Nano_27FPS-B_Silkscreen.gbo (482 objects), S304_Nano_27FPS-F_Cu.gtl (218 objects), S304_Nano_27FPS-F_Mask.gts (32 objects), S304_Nano_27FPS-F_Silkscreen.gto (32 objects), S304_Nano_27FPS-In2_Cu.g2 (60 objects)
+- EXPECTED: S304_Nano_27FPS pcbway: S304_Nano_27FPS.d356 (186 lines): the same IPC-D-356 records in another order (footprint order, review rv-rn F3)
+- OK: S304_Nano_27FPS pcbway gerbcheck: 8 line(s) equal
+
+## V10
+
+- OK: Mosaic: review page, 5 sheet(s)
+- OK: Compact: review page, 5 sheet(s)
+- OK: Compact_Pro: review page, 5 sheet(s)
+- OK: Nano: review page, 5 sheet(s)
+- OK: S206_32FPS: review page, 4 sheet(s)
+- OK: S206_8FPS: review page, 5 sheet(s)
+- OK: S304_18FPS: review page, 4 sheet(s)
+- OK: S304_9FPS: review page, 5 sheet(s)
+- OK: S304_Nano_27FPS: review page, 3 sheet(s)
+- OK: S206_32FPS_Mosaic: review page, 10 sheet(s)
+- OK: S206_8FPS_Mosaic: review page, 11 sheet(s)
+- OK: S304_18FPS_Mosaic: review page, 10 sheet(s)
+- OK: S304_Nano_27FPS_Nano: review page, 9 sheet(s)
+- OK: S304_9FPS_Mosaic: review page, 11 sheet(s)
+- OK: S206_32FPS: boardview S206_32FPS.brd equal after mapping (200 lines)
+- OK: S206_32FPS boardview --check: 1 line(s) equal
+- OK: S206_8FPS: boardview S206_8FPS.brd equal after mapping (221 lines)
+- OK: S206_8FPS boardview --check: 1 line(s) equal
+- OK: S304_18FPS: boardview S304_18FPS.brd equal after mapping (261 lines)
+- OK: S304_18FPS boardview --check: 1 line(s) equal
+- OK: S304_9FPS: boardview S304_9FPS.brd equal after mapping (239 lines)
+- OK: S304_9FPS boardview --check: 1 line(s) equal
+- OK: S304_Nano_27FPS: boardview S304_Nano_27FPS.brd equal after mapping (195 lines)
+- OK: S304_Nano_27FPS boardview --check: 1 line(s) equal
+

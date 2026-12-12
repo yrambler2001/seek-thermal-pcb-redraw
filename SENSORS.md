@@ -7,6 +7,8 @@
 > S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+> "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
+> S304_18FPS.
 
 Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the
 top-level `README.md` (principle, conventions, decision-file fields, tools, the process checklist) and `DRAFTING.md`.

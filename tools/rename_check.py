@@ -963,6 +963,9 @@ class Checker:
                     for k in ("y", "y1", "y2", "cy"):
                         if hasattr(p, k):
                             ys.append(getattr(p, k))
+                    for q in (getattr(p, "outline", None) or []):  # zone fills (ArcPoly): their whole outline
+                        xs.append(q[0])
+                        ys.append(q[1])
             r = 0.005
             x0, x1, y0, y1 = min(xs) - 1, max(xs) + 1, min(ys) - 1, max(ys) + 1
             cv = G.Canvas.__new__(G.Canvas)
