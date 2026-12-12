@@ -36,7 +36,9 @@ Staging: the export is built in <DIR>.partial (beside DIR: the same git-ignored 
 .publish_export (tool + creation time) and EXPORT_FAILED.txt from the start; only when every check passes is
 EXPORT_FAILED.txt removed, MANIFEST.sha256 written and the folder renamed to DIR (an earlier DIR is replaced only
 then, and only with --clean). A run that stops or fails leaves DIR as it was and <DIR>.partial marked failed (removed
-by the next run). Keep "*.partial/" and "*.old/" git-ignored if DIR is ever a tracked folder.
+by the next run). Each final rename is retried (5 x 1 s: a virus scanner / indexer holds new files for a moment); if
+it still fails (an Explorer window, a shell or a program inside DIR), DIR stays as it was and the run says so. Keep
+"*.partial/" and "*.old/" git-ignored if DIR is ever a tracked folder. A DIR inside a .git folder is refused.
 A folder is deleted (--clean, a leftover .partial / .old) only if this tool made it: it holds .publish_export, no
 .git and no README anywhere, and every file in it is listed in its MANIFEST.sha256 (a staging folder: its
 EXPORT_FAILED.txt instead). Links inside are removed, never entered.
@@ -57,9 +59,10 @@ Options:
                     without one is not a finished export): exit 1 on a problem
 
 Final checks (any problem fails the export: exit 1, EXPORT_FAILED.txt lists the problems, no manifest, no rename):
-  - identity: the user name, home folder name, machine name and the git user.name / user.email (and their parts) of
-    whoever runs this, found at run time (never written in this file), in ASCII / UTF-8, UTF-16LE / BE and PDF-hex
-    (UTF-16BE) forms; path forms: X:\\Users, /c/Users, /Users/<n>, /home/<n>, Desktop / Downloads / AppData /
+  - identity: the user name, home folder name, machine name and the git user.name / user.email of whoever runs this,
+    found at run time (never written in this file), as substrings, and the parts of the git name / e-mail as whole
+    words only; in ASCII / UTF-8, UTF-16LE / BE and PDF-hex (UTF-16BE) forms; path forms (also at the very start of
+    a buffer): X:\\Users, /c/Users, /Users/<n>, /home/<n>, Desktop / Downloads / AppData /
     OneDrive; in text files also any drive path (X:\\..., X:/...), UNC paths (\\\\server\\share) and e-mail addresses;
     in PDF content streams a drive path only with two or more folders (KiCad's glyph strings such as "(E:\\025) Tj"
     are not paths). Scanned: every file, zip members and names, and in a PDF: every stream (inflated tolerantly:
@@ -209,41 +212,70 @@ def git_identity() -> list:
 
 
 @lru_cache(maxsize=None)
-def identity_strings() -> tuple:
-    """Who runs this, found now (this file holds no personal value): the user / home folder name, the machine name,
-    git user.name / user.email, each whole and in parts; generic and short values left out."""
-    vals = {os.environ.get(k, "") for k in ("USERNAME", "USER", "LOGNAME")}
-    vals.add(Path.home().name)
+def identity_values() -> tuple:
+    """Who runs this, found now (this file holds no personal value): (whole, parts). whole: the user / home folder
+    name, the machine name, the full git user.name and user.email (searched as substrings); parts: the words of the git
+    name and the pieces of the e-mail's local part (searched as whole words only: a part like "Mark" must not hit
+    "remarkable"). Generic and short values left out."""
+    whole = {os.environ.get(k, "") for k in ("USERNAME", "USER", "LOGNAME")}
+    whole.add(Path.home().name)
     for h in (os.environ.get("COMPUTERNAME", ""), socket.gethostname()):
-        vals.update((h, h.split(".")[0]))
+        whole.update((h, h.split(".")[0]))
+    parts = set()
     for key, v in git_identity():
-        vals.add(v)
+        whole.add(v)
         if key == "user.email":
-            local, _, _domain = v.partition("@")
-            vals.add(local)
-            vals.update(re.split(r"[._+-]+", local))
+            local = v.partition("@")[0]
+            parts.add(local)
+            parts.update(re.split(r"[._+-]+", local))
         else:
-            vals.update(v.split())
-    keep = {v.strip() for v in vals if len(v.strip()) >= MIN_ID and v.strip().lower() not in GENERIC_NAMES}
-    return tuple(sorted(keep, key=len, reverse=True))
+            parts.update(v.split())
+
+    def keep(vals):
+        return {v.strip() for v in vals if len(v.strip()) >= MIN_ID and v.strip().lower() not in GENERIC_NAMES}
+    whole = keep(whole)
+    low_whole = {w.lower() for w in whole}
+    parts = {x for x in keep(parts) if x.lower() not in low_whole}
+    order = lambda vals: tuple(sorted(vals, key=len, reverse=True))  # noqa: E731
+    return order(whole), order(parts)
+
+
+def identity_strings() -> tuple:
+    """Every identity value (whole ones and parts), longest first."""
+    whole, parts = identity_values()
+    return tuple(sorted(whole + parts, key=len, reverse=True))
+
+
+# a letter / digit before / after a word, in each form: 1 byte, UTF-16LE, UTF-16BE, hex of UTF-16BE (on lowercased data)
+_W1 = rb"[a-z0-9]"
+_W16LE = rb"[a-z0-9]\x00"
+_W16BE = rb"\x00[a-z0-9]"
+_WHEX = rb"00(?:3[0-9]|4[1-9a-f]|5[0-9a]|6[1-9a-f]|7[0-9a])"
 
 
 @lru_cache(maxsize=None)
 def identity_rx(binary: bool):
-    """One bytes regex over every form of the identity strings, matched against the ASCII-lowercased data (None when
-    there is none): UTF-8, UTF-16LE, UTF-16BE, and the hex of UTF-16BE (PDF hex strings <FEFF...>)."""
-    alts = set()
-    for v in identity_strings():
+    """One bytes regex over every form of the identity values, matched against the ASCII-lowercased data (None when
+    there is none): UTF-8, UTF-16LE, UTF-16BE, and the hex of UTF-16BE (PDF hex strings <FEFF...>); the parts only
+    as whole words (no letter / digit right before or after, in the same form)."""
+    whole, parts = identity_values()
+    alts = []                                             # (sort key, pattern)
+    for v in whole + parts:
+        word = v in parts
         low = v.lower()
+        forms = []
         if not binary or len(v) >= MIN_ID_BINARY:
-            alts.add(low.encode("utf-8"))
-        alts.add(low.encode("utf-16-le"))
-        alts.add(low.encode("utf-16-be"))
-        for w in {v, low, v.upper(), v.title()}:
-            alts.add(w.encode("utf-16-be").hex().encode())
+            forms.append((low.encode("utf-8"), _W1))
+        forms += [(low.encode("utf-16-le"), _W16LE), (low.encode("utf-16-be"), _W16BE)]
+        forms += [(w.encode("utf-16-be").hex().encode(), _WHEX) for w in {v, low, v.upper(), v.title()}]
+        for lit, w in forms:
+            pat = re.escape(lit)
+            if word:                                      # the lookbehind after the literal: the regex keeps its
+                pat = pat + b"(?<!" + w + pat + b")(?!" + w + b")"   # fast literal-prefix search (10x)
+            alts.append((len(lit), pat))
     if not alts:
         return None
-    return re.compile(b"|".join(re.escape(x) for x in sorted(alts, key=len, reverse=True)))
+    return re.compile(b"|".join(pat for _, pat in sorted(set(alts), key=lambda a: -a[0])))
 
 
 def _before(data: bytes, i: int, k: int = 1) -> bytes:
@@ -278,7 +310,7 @@ def leak_hits(data: bytes, mode: str):
             break
     for m in LEAK_HOME.finditer(data):
         b = _before(data, m.start())
-        if not (b.isalnum() or b in b"._"):
+        if not b or not (b.isalnum() or b in (b".", b"_")):    # at the very start of the buffer: a hit too
             yield "home path", m
             break
     if mode == "text":
@@ -290,7 +322,7 @@ def leak_hits(data: bytes, mode: str):
             yield "UNC path", m
         for m in EMAIL.finditer(data):
             b = _before(data, m.start())
-            if b.isalnum() or b in b"._+-":
+            if b and (b.isalnum() or b in (b".", b"_", b"+", b"-")):   # a local part right before the "@"
                 yield "e-mail address", m
                 break
     else:
@@ -707,13 +739,26 @@ def pdf_names(v) -> list:
     return [str(x) for x in v] if isinstance(v, (list, pypdf.generic.ArrayObject)) else [str(v)]
 
 
+def pdf_object_number(data: bytes, pos: int):
+    """The number of the object whose "N G obj" header comes last before pos (its stream keyword); None if none."""
+    k = data.rfind(b"obj", max(0, pos - 8192), pos)
+    if k >= 0:
+        m = re.search(rb"(\d+)\s+\d+\s+$", data[max(0, k - 32):k])
+        if m:
+            return int(m.group(1))
+    hdr = None
+    for hdr in PDF_OBJ.finditer(data, max(0, pos - 8192), pos):
+        pass
+    return int(hdr.group(1)) if hdr else None
+
+
 def scan_pdf(label: str, data: bytes, problems: list, depth: int) -> bytes:
     """A PDF's streams (raw pass: every stream ... endstream, inflated tolerantly), then pypdf: every stream object
     with other filters / predictors decoded, image objects, the document info, each page's text and images.
     Returns the PDF bytes outside the streams (scanned by the caller)."""
     S = PDF_STATS
     S["PDF files"] += 1
-    rest, last, partial = [], 0, set()
+    rest, last, covered = [], 0, set()                    # covered: objects whose stream the raw pass inflated fully
     for i, sm in enumerate(PDF_STREAM.finditer(data)):
         rest.append(data[last:sm.start(1)])
         last = sm.end(1)
@@ -724,13 +769,14 @@ def scan_pdf(label: str, data: bytes, problems: list, depth: int) -> bytes:
             out = o.decompress(body)
             if o.eof:
                 S["  inflated completely"] += 1
+                num = pdf_object_number(data, sm.start())
+                if num is not None:
+                    covered.add(num)
+                if o.unused_data.strip():                 # a capture running past its stream (no EOL before
+                    scan_bytes(f"{label} [stream {i}, after its end]", o.unused_data, ".pdfstream", problems,
+                               depth + 1)                 # endstream): the bytes after it, raw
             else:                                         # short capture / truncated: pypdf decodes it again by /Length
                 S["  inflated, partial output kept (decoded again by pypdf)"] += 1
-                hdr = None
-                for hdr in PDF_OBJ.finditer(data, max(0, sm.start() - 8192), sm.start()):
-                    pass
-                if hdr:
-                    partial.add(int(hdr.group(1)))
             body = out
         except zlib.error:
             S["  not deflate data (stored, or another filter: pypdf decodes those)"] += 1
@@ -760,15 +806,16 @@ def scan_pdf(label: str, data: bytes, problems: list, depth: int) -> bytes:
             if str(ob.get("/Subtype")) == "/Image" or set(filters) & PDF_IMAGE_FILTERS:
                 images += 1
             plain = filters in ([], ["/FlateDecode"]) and "/DecodeParms" not in ob and "/DP" not in ob
-            if plain and num not in partial:
-                continue                                  # the raw pass scanned it completely
+            if plain and num in covered:
+                continue                                  # the raw pass inflated it completely
             try:
                 dec = ob.get_data()
             except Exception as ex:                       # noqa: BLE001
                 problems.append(f"{label}: stream object {num} ({filters}) not decodable ({type(ex).__name__}): "
                                 f"not scanned")
                 continue
-            S["  decoded by pypdf (" + ("partial in the raw pass" if plain else "other filters / predictors") + ")"] += 1
+            S["  decoded by pypdf (" + ("not inflated fully by the raw pass" if plain else "other filters / predictors")
+              + ")"] += 1
             scan_bytes(f"{label} [object {num}]", dec, ".pdfstream", problems, depth + 1)
     info = r.metadata or {}
     for k, v in info.items():
@@ -961,6 +1008,8 @@ def safe_dest(dest: Path):
         fa.die(f"--dest {dest}: inside / around the output tree (output/ is never written)")
     if dest == paths.ROOT or dest in paths.ROOT.parents:
         fa.die(f"--dest {dest}: the project folder or above it")
+    if any(q.name.lower() == ".git" for q in (dest, *dest.parents)):
+        fa.die(f"--dest {dest}: inside a .git folder")
 
 
 def write_marker(d: Path):
@@ -1044,23 +1093,44 @@ def clear_leftover(d: Path, what: str):
         remove_tree(d)
 
 
+RENAME_TRIES, RENAME_PAUSE = 5, 1.0    # a virus scanner / indexer holds a new file for a moment
+
+
+def rename_retry(a: Path, b: Path):
+    """os.rename, retried RENAME_TRIES times RENAME_PAUSE s apart while Windows refuses it (a handle inside a)."""
+    for k in range(1, RENAME_TRIES + 1):
+        try:
+            os.rename(a, b)
+            return
+        except OSError as ex:
+            if k == RENAME_TRIES:
+                raise
+            print(f"  rename {a.name} -> {b.name} refused ({ex.strerror or ex}); try {k + 1} of {RENAME_TRIES} in "
+                  f"{RENAME_PAUSE:g} s")
+            time.sleep(RENAME_PAUSE)
+
+
 def finish(staging: Path, dest: Path):
-    """The checked staging folder becomes dest (an earlier dest goes to <dest>.old first, then away)."""
+    """The checked staging folder becomes dest (an earlier dest goes to <dest>.old first, then away); each rename is
+    retried; if it still fails, dest is put back as it was and the checked export stays in staging."""
     old = dest.with_name(dest.name + OLD_SUFFIX)
     clear_leftover(old, "an earlier export being replaced")
     moved = False
     try:
         if dest.exists():
-            os.rename(dest, old)
+            rename_retry(dest, old)
             moved = True
-        os.rename(staging, dest)
+        rename_retry(staging, dest)
     except OSError as ex:
         if moved and not dest.exists():
             try:
-                os.rename(old, dest)
+                rename_retry(old, dest)
             except OSError:
                 pass
-        fa.die(f"could not move the checked export into place ({ex}); it is complete in {staging}")
+        fa.die(f"could not move the checked export into place ({ex.strerror or ex}): close Explorer windows, shells, "
+               f"KiCad or files open inside {dest} (or a folder in it), then run again. {dest} is "
+               f"{'unchanged' if dest.exists() else 'MISSING: the earlier export is in ' + str(old)}; the complete "
+               f"checked export is in {staging} (the next run replaces it)")
     if moved:
         remove_tree(old)
 
