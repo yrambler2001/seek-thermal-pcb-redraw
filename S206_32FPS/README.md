@@ -1,16 +1,21 @@
-# Board S206_full (PCB2433 REV3; read "PCB2435" until the G4 survey g4m206) -- redrawn from its photos, every element decided by the agent
+# Board S206_32FPS (PCB2433 REV3; read "PCB2435" until the G4 survey g4m206) -- redrawn from its photos, every element decided by the agent
 
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 Shared inputs, the user's facts and decisions, the method and the stops of the five sensor boards: `SENSORS.md`. The
 principle, conventions, decision-file fields, tools and the process checklist: the top-level `README.md`; the agent
-rules: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S206_full`). Main board Mosaic; a
+rules: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S206_32FPS`). Main board Mosaic; a
 split of board Compact (SENSORS.md). This file holds the board's own inputs, measurements, results and status.
 
 ## Inputs
 
-`S206_full/inputs.yaml`. The aligned microscope set `..\aligned_sensors\S206_full\` (6848 x 5760 px, every layer
+`S206_32FPS/inputs.yaml`. The aligned microscope set `..\aligned_sensors\S206_full\` (6848 x 5760 px, every layer
 registered to the sensor side's no-shutter photo = the canvas; the component side from `bottom_flipped\`, top view).
 
 | Layer | Photo |
@@ -21,15 +26,15 @@ registered to the sensor side's no-shutter photo = the canvas; the component sid
 | B.Mask / B.Mask@Parts | 4_Bottom_No_Components / 1_Bottom (parts on) |
 | B.Numbers | the user's numbers photo IMG_9523, warped (`registration.yaml`; homography, ~26 um mean left: the phone lens) |
 | XRay / XRay@2 | X-ray 8dbe161e... (seen from the component side, the sharper) / 499deeb4... (from the sensor side, the other oblique view: a depth cue for G2), warped (~7 um mean) |
-| *@Unmasked (5) | the pipeline's unmasked stacks (`out_sensors/work/*_straight.jpg`) mapped onto the canvas by `tools/sensor_inputs.py S206_full unmasked` (`registration.yaml` `unmasked:`): the true board edge with the mat / tape beyond it (the aligned photos end in the pipeline's convex cut, which runs inside the board at the corners). Edge.Cuts photo: B.Mask@Unmasked |
+| *@Unmasked (5) | the pipeline's unmasked stacks (`out_sensors/work/*_straight.jpg`) mapped onto the canvas by `tools/sensor_inputs.py S206_32FPS unmasked` (`registration.yaml` `unmasked:`): the true board edge with the mat / tape beyond it (the aligned photos end in the pipeline's convex cut, which runs inside the board at the corners). Edge.Cuts photo: B.Mask@Unmasked |
 
-Every photo layer borrows the frame's linear registration field `canvas` (`registration: canvas`): the canvas reads x 0.33 % larger than y. The user's values photo IMG_9518 (red labels) is read by eye (`work/S206_full/inputs/src/`).
+Every photo layer borrows the frame's linear registration field `canvas` (`registration: canvas`): the canvas reads x 0.33 % larger than y. The user's values photo IMG_9518 (red labels) is read by eye (`work/S206_32FPS/inputs/src/`).
 
 ## Measurements and decisions so far
 
 ### Steps 1-2 draft: frame, registrations, outline, holes (agent r12s206f, 2026-12-01; review pending)
 
-Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\r12s206f\`, crops `work\S206_full\views\r12s206f\`.
+Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_32FPS\r12s206f\`, crops `work\S206_32FPS\views\r12s206f\`.
 - **P3 has 2 x 14 lands at 0.4 mm** (28 contacts on the fitted part, B.Mask@Parts), not the 2 x 12 of the user's
   DF40C-24 reference: for step 3 / the user. Rows 790 px = 96.8 mil apart (centres).
 - **Scale 321.22 px/mm from P3's pitch** (inner 24 lands: B.Cu 321.16 +- 0.12, B.Mask 321.28 +- 0.10); the scan's
@@ -69,21 +74,21 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_full\
   545.01) / (559.97, 544.75) d 60.2 / 60.8, TH2 / TH1 B.Cu hole d 40.9 / 40.8, ring d 60.5 / 60.4.
 - The orchestrator's decisions (2026-12-01): sides straight, one radius, H2 oval, P3's 28 lands -> step 3 and the
   user, the scale field now, TH2 / TH1 kept. Open for the user (step 3): P3 = 28 lands, not the DF40C-24 reference.
-  Crops: `work\S206_full\views\r12s206f\` (q_*, ov_corners, check_field_*, reg_*).
+  Crops: `work\S206_32FPS\views\r12s206f\` (q_*, ov_corners, check_field_*, reg_*).
 
 ### Step 3 draft: parts (agent p3s206f, 2026-12-02; review pending)
 
 Private build `--work p3s206f`: readback 0, DRC 0 / 0; 4 PROBLEM lines from the shared land type `X2SON4_DQN_W10.3`
 (chamfer 5.5 > half the 10.3 land width; KiCad draws 5.15): a fix in the shared file, not this board's. Files
 `decisions/parts/bottom.yaml` (13 parts) and `decisions/parts/top.yaml` (the die); no board-own land types. Crops
-`work\S206_full\views\p3s206f\` (chk_* = the drawing over B.Cu / B.Mask@Parts / F.Cu; label_caps.png).
-- **No designators are printed** on S206_full: every name is by role, provisional until step 4 (B's designator for the
+`work\S206_32FPS\views\p3s206f\` (chk_* = the drawing over B.Cu / B.Mask@Parts / F.Cu; label_caps.png).
+- **No designators are printed** on S206_32FPS: every name is by role, provisional until step 4 (B's designator for the
   same part in the same role, else the next number after B's highest): U1 (LP5907SNX-2.8 "CI", B's U1; fp3b /
-  SENSORS.md call it U2, the sister S206_half prints U2), C7 / C14 (its output / input 2u2; B's C7 2u2, C14 1u), the
+  SENSORS.md call it U2, the sister S206_8FPS prints U2), C7 / C14 (its output / input 2u2; B's C7 2u2, C14 1u), the
   left column's three parallel 2u2 || 1n pairs C5 / C17, C16 / C4, C15 / C3 (B's CAM_VCC2 / 14 / 16 pairs; which rail
-  is which: step 4), R2 (10r array, B's R2), R29 (100r array: no B counterpart; S206_half prints R3), R30 (22k
+  is which: step 4), R2 (10r array, B's R2), R29 (100r array: no B counterpart; S206_8FPS prints R3), R30 (22k
   pull-down: B's 22k R28 is the VBIAS resistor of sensor land 17, which has no trace here), J10 (the unfitted FPC
-  lands), U3 (the die), P3 (as SENSORS.md; S206_half prints P3).
+  lands), U3 (the die), P3 (as SENSORS.md; S206_8FPS prints P3).
 - **Values** (IMG_9518, 11 labels for 11 fitted passives): the left column 2u2 / 1n / 1n / 2u2 / 1n / 2u2 from the top;
   the labels sit alternately above and below the row, two between caps: settled by the body colours (grey 2u2, beige
   1n on B.Mask@Parts) and the copper (the caps pair up by their left lands, one of each per pair, as on B).
@@ -97,11 +102,11 @@ Private build `--work p3s206f`: readback 0, DRC 0 / 0; 4 PROBLEM lines from the 
 
 ### Step 3 fixes (fixer fx3a, 2026-12-02; review rv3s206f)
 
-Private build `--work fx3a`: no PROBLEM lines, readback 0, DRC 0 / 0. Check crops `work\S206_full\views\fx3a\chk_*.png`;
-scripts `work\S206_full\fx3a\`.
+Private build `--work fx3a`: no PROBLEM lines, readback 0, DRC 0 / 0. Check crops `work\S206_32FPS\views\fx3a\chk_*.png`;
+scripts `work\S206_32FPS\fx3a\`.
 - **U2 (the LDO; the shared `X2SON4_DQN_W10.3`)**: the four corner lands are custom polygons with 5.4 chamfer legs (was
   a 5.5 chamfered rectangle: KiCad allows 5.15, 4 PROBLEM lines). Measured on B.Cu (edgeline): legs 5.55 / 5.58 / 5.50
-  / 5.63 from the drawn corners here, 5.14 / 5.05 on S304_full -> one value 5.4; S304_full's board-own copy deleted.
+  / 5.63 from the drawn corners here, 5.14 / 5.05 on S304_18FPS -> one value 5.4; S304_18FPS's board-own copy deleted.
 - **The left cap column** on `SMD0402_19x19_P1.0mm` (finding 1): x re-measured from every free land side (B.Cu cuts and
   edgelines): C1 135.65, C2 135.47, C5 135.88, C4 135.74, C7 135.85, C6 135.64 (were 133.02-133.65 on
   `SMD0402_P34.6`, now deleted); y kept.
@@ -110,10 +115,10 @@ scripts `work\S206_full\fx3a\`.
 - **J1 (unfitted FPC)**: the shared `FPC12_P0.5_TABS` contacts 38.4 long, 492.05 -> 530.45 (were to 533.45: the via
   holes / trace tapers; finding 3, reviewer ~530.7); tabs, outer ends and paste unchanged.
 - **Names by the cross-board rule** (SENSORS.md; all provisional until step 4): C5 -> C1, C17 -> C2, C16 -> C5, C4 -> C4,
-  C15 -> C7, C3 -> C6 (the sister S304_full's left column, same values and pairs), U1 -> U2, C7 -> C9 (output cap),
-  C14 -> C3 (input cap), R30 -> R5 (the 22k on EN: its via carries the user's number 9, as U2.3's EN via; S304_full's
-  R5 sits beside U2), R29 -> R3 (S206_half's printed 100r array), J10 -> J1 (next free: no such part on S304_full,
-  S206_half or B); P3, R2, U3 kept.
+  C15 -> C7, C3 -> C6 (the sister S304_18FPS's left column, same values and pairs), U1 -> U2, C7 -> C9 (output cap),
+  C14 -> C3 (input cap), R30 -> R5 (the 22k on EN: its via carries the user's number 9, as U2.3's EN via; S304_18FPS's
+  R5 sits beside U2), R29 -> R3 (S206_8FPS's printed 100r array), J10 -> J1 (next free: no such part on S304_18FPS,
+  S206_8FPS or B); P3, R2, U3 kept.
 
 ### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
 
@@ -124,8 +129,8 @@ scripts `work\S206_full\fx3a\`.
 - **Layer trial**: lt206: 4 layers (In1 ground plane + 3 traces in channels: SHUTTER_A, FPA_EN, SHUTTER_B as the X-ray shows; In2 11 routes).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N, MCLK at P3 (were SHUTTER_B / SHUTTER_A, VIN_LDO, CAM_*); 2b: die lands 8-11 keep B's names; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.25 mm (U2 strip) and 0.09 mm (F.Cu V010 - U3.16, CAM_VCC16: found by the drafter, confirmed by the review); outer F.Cu 13 / B.Cu 41 tracks (drafter t3a206f; review r3a206f: 2 wrong -- C9.2 - V004 and the cap column's GND links -- fixed by f3a206); inner In1 4 / In2 12 (t3b206f, supposed: the X-ray's paths x01-x08 followed, innercheck: every number joined); left for step 6: the pours, R2's +2V8 comb (an area), the GND strips by the cap columns and between R2's / R3's columns; review page `out/review_S206_full/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206f, review r3c206f (4 wrong: J1.1's S spoke, the cap-column pockets traced as one cell per row, P3's centre band edge fixed by f3c206f; C3.2 / V008 and J1.14 gaps tighter than the rules: the user's S3c question 1); teardrops via 8 x 11, lands 4 x 9, the cap links 6 x 18, none at the bond lands; 19 pour rules (per via type); F pour + bond-cavity keep-out (stepped for U3.1's tail), B pour + R2's +2V8 comb + the GND strips at the photo width, In1 plane (H1-H3 cleared); V014 joins the F pour (a neck the S2 reading missed); DRC 0 unconnected, 4 via_dangling (V023 / V044 / V054 / V056: step 8); review page `out/review_S206_full/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.25 mm (U2 strip) and 0.09 mm (F.Cu V010 - U3.16, CAM_VCC16: found by the drafter, confirmed by the review); outer F.Cu 13 / B.Cu 41 tracks (drafter t3a206f; review r3a206f: 2 wrong -- C9.2 - V004 and the cap column's GND links -- fixed by f3a206); inner In1 4 / In2 12 (t3b206f, supposed: the X-ray's paths x01-x08 followed, innercheck: every number joined); left for step 6: the pours, R2's +2V8 comb (an area), the GND strips by the cap columns and between R2's / R3's columns; review page `out/review_S206_32FPS/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206f, review r3c206f (4 wrong: J1.1's S spoke, the cap-column pockets traced as one cell per row, P3's centre band edge fixed by f3c206f; C3.2 / V008 and J1.14 gaps tighter than the rules: the user's S3c question 1); teardrops via 8 x 11, lands 4 x 9, the cap links 6 x 18, none at the bond lands; 19 pour rules (per via type); F pour + bond-cavity keep-out (stepped for U3.1's tail), B pour + R2's +2V8 comb + the GND strips at the photo width, In1 plane (H1-H3 cleared); V014 joins the F pour (a neck the S2 reading missed); DRC 0 unconnected, 4 via_dangling (V023 / V044 / V054 / V056: step 8); review page `out/review_S206_32FPS/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a206f, reviewer r4a206f, fixer f4a206f (`reviews/step7_draft_*.md`, `step7_review1_r4a206f.md`, `step7_fix_f4a206f.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -156,7 +161,7 @@ Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step
   run; its teardrops had been detached), applied.
 - **3D**: U3 the user's 18-wire 0.233 mm die placed as on B (drift +-1.26; B's planned variant fits here too), the
   shutter on TH1, P3 Hirose's STEP, U2 / R2 / R3 / the 0402s; J1 none (unfitted).
-- Shared build `out/S206_full`: readback 0; DRC 0 violations, 0 unconnected, 4 excluded.
+- Shared build `out/S206_32FPS`: readback 0; DRC 0 violations, 0 unconnected, 4 excluded.
 
 ## Status
 
@@ -164,10 +169,10 @@ Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step
 |---|---|
 | 1 inputs, frame, registrations | drafted (r12s206f), review pending |
 | 2 outline, holes | drafted (r12s206f), review pending |
-| 3 parts | drafted (p3s206f), reviewed (rv3s206f), fixed (fx3a: cap column, R3, J1, names from S304_full); stop S1b 2026-12-02 |
+| 3 parts | drafted (p3s206f), reviewed (rv3s206f), fixed (fx3a: cap column, R3, J1, names from S304_18FPS); stop S1b 2026-12-02 |
 | 4 netlist (G2) | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
 | 5 routing (G3) | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; SENSORS.md "After S5") |
 | 6 pours (G3) | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask (G4) | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D (G4) | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files (G5) | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm 4-layer, green / white, ENIG; faithful + JLCPCB + PCBWay x 4 finishes (`out/S206_full/fab/`), drafters v9sft / v9sfz (`reviews/step9_variants_*.md`); DRC 0 / 0 all sets, gerbcheck equal; review pages `out/review_S206_full*`; **redone 2026-12-04** after the user's inner tracks: 2 new nudges in both fab copies (FPA_EN TK008, FLAG- TK010 on In2: 3.42 / 3.57 -> 4.03 at 4 mil wide); DRC 0 / 0 all three sets |
+| 9 fab files (G5) | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm 4-layer, green / white, ENIG; faithful + JLCPCB + PCBWay x 4 finishes (`out/S206_32FPS/fab/`), drafters v9sft / v9sfz (`reviews/step9_variants_*.md`); DRC 0 / 0 all sets, gerbcheck equal; review pages `out/review_S206_32FPS*`; **redone 2026-12-04** after the user's inner tracks: 2 new nudges in both fab copies (FPA_EN TK008, FLAG- TK010 on In2: 3.42 / 3.57 -> 4.03 at 4 mil wide); DRC 0 / 0 all three sets |

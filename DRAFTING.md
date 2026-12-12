@@ -3,6 +3,11 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 You are helping redraw PCB **board Mosaic** in KiCad 10 from photos of its ground-down layers. Read this file
 completely before you start. **Board Nano** uses the same rules: when your brief names board Nano, every `Mosaic` in
 the commands and paths below reads `Nano` (`tools\view.py Nano ...`, `Nano/decisions/...`, `work\Nano\views\<your-id>\`),
@@ -401,11 +406,11 @@ offset** (gaps: raw - offset):
   them in the report.
 
 **Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on `out/review_sensors/g3_widths.html`,
-all as recommended; surveys `sensors_common/reviews/g3_width_survey_ws1.md` (S206_full, S304_full), `_ws2.md`
-(S206_half, S304_half), `_ws3.md` (S304_full_27)). For each of the five sensor boards they **replace** the tables of
+all as recommended; surveys `sensors_common/reviews/g3_width_survey_ws1.md` (S206_32FPS, S304_18FPS), `_ws2.md`
+(S206_8FPS, S304_9FPS), `_ws3.md` (S304_Nano_27FPS)). For each of the five sensor boards they **replace** the tables of
 boards Mosaic, Nano, Compact_Pro and Compact above; the rules on local spots, necks, flares / teardrops and very short
 links apply with the board's numbers; every `Mosaic` in a command reads the board's folder name. Three sets, none the
-main boards': the sisters S206_full / S304_full share one, S206_half / S304_half another, S304_full_27 has its own
+main boards': the sisters S206_32FPS / S304_18FPS share one, S206_8FPS / S304_9FPS another, S304_Nano_27FPS has its own
 (closest to its main board Nano).
 
 **Reading the photos.** B.Cu is the sanded component side. F.Cu is the sensor side **seen through its mask** on every
@@ -416,13 +421,13 @@ offset):
 
 | board | B.Cu (sanded) | F.Cu masked traces | F.Cu bare | masked pour edges |
 |---|---|---|---|---|
-| S206_full (green mask) | +0.09 | Otsu (`measure.py` default) -0.85 | 0 | read ~1.1 into the gap |
-| S304_full (blue mask) | 0 | `--thr 95` envelope -2.33 (Otsu finds one highlight only: unusable) | 0 | read ~1.4 into the gap |
-| S206_half (green) | +0.25 | the copper core (yellowness r - b at its mid level, the rim excluded) +0.5 | +0.5 | - |
-| S304_half (blue) | +0.1 | the midpoint of the two highlight lines at each edge ("pair-mid") -0.2 | 0 | - |
-| S304_full_27 (blue) | 0 | the highlight lines: vertical runs inner pair +0.4 (outer pair -1.3), horizontal runs the pair -0.6 | 0 | - |
+| S206_32FPS (green mask) | +0.09 | Otsu (`measure.py` default) -0.85 | 0 | read ~1.1 into the gap |
+| S304_18FPS (blue mask) | 0 | `--thr 95` envelope -2.33 (Otsu finds one highlight only: unusable) | 0 | read ~1.4 into the gap |
+| S206_8FPS (green) | +0.25 | the copper core (yellowness r - b at its mid level, the rim excluded) +0.5 | +0.5 | - |
+| S304_9FPS (blue) | +0.1 | the midpoint of the two highlight lines at each edge ("pair-mid") -0.2 | 0 | - |
+| S304_Nano_27FPS (blue) | 0 | the highlight lines: vertical runs inner pair +0.4 (outer pair -1.3), horizontal runs the pair -0.6 | 0 | - |
 
-The colour-profile methods (S206_half core, S304_half pair-mid, S304_full_27 lines) are the surveyors' scripts
+The colour-profile methods (S206_8FPS core, S304_9FPS pair-mid, S304_Nano_27FPS lines) are the surveyors' scripts
 `work/sensors/g3w/ws2/pw.py` (one profile with a chosen colour expression; see its docstring) and
 `work/sensors/g3w/ws3/fmeas.py`; on the masked faces the class of a trace is usually plain from its neighbours (most F
 traces are thin): measure where the class is in doubt. Centrelines: the middle of the copper (the two edges, or the
@@ -430,27 +435,27 @@ middle of the highlight pairs), not of the rim.
 
 | board | thin | mid | wide / supply | own widths (the user's answers) |
 |---|---|---|---|---|
-| S206_full | **2.76 (0.07 mm)**, both faces: every signal (B 2.59 raw, F bare 2.85) | - | **8.66 (0.22 mm)** B.Cu: U2's U-trace (B3), the CAM_VCC21 / CAM_VCC2 rails (B5, B7) | the U2 strip C9.1 - V003 - U2.1 (B2) **9.84 (0.25 mm)** |
-| S304_full | **2.76 (0.07 mm)**, both faces (B 2.60 raw, F bare 2.96; the fan to L1-L3 reads 0.27 narrower: same class) | - | **8.66 (0.22 mm)** B.Cu: R2.8 -> V058 (B43), U2.4 -> TP6 (B5) | B41 V034 -> R2.6 **6.69 (0.17 mm)**; the U2 strip C9.1 - V005 - U2.1 (B3) **9.84 (0.25 mm)** |
-| S206_half | **3 (0.0762 mm)**, both faces (B 2.75 raw, F core 2.49) | **7** (B 6.84 raw: V046 -> R6.2's loop, C9.1 - C10.1 - V045, R2.8's run; F: V036's trace to the die-attach pad) | **9** (B 8.72 raw: U2.4 -> V007's loop, R2.6 - C4.1, R2.7 - C7.1, the B8 strip) | F.Cu supply traces V011 - U5.16 (F2), V012 - U5.14 (F3), V031 - U5.2 (F12) **3.94 (0.1 mm)** (core 3.29 raw) |
-| S304_half | **3**, both faces (B 2.95 raw, F pair-mid 3.37, incl. its F supplies) | **7** (R2.8's run x ~65.6) | **9** (V032 - R2.5, V044 - C4.1, U2.4's loop) | CAM_VCC2 X1.1 -> V050 (y 105, the diagonal, x 182.3) **4.72 (0.12 mm)** |
-| S304_full_27 | **3.54 (0.09 mm)**, both faces: every signal incl. FLAG+ / FLAG- (B 3.62 raw) | **4.33 (0.11 mm)**: F.Cu U3.2 - V015 (F2), U3.19 - V019 (F16), U3.21 - V017 (F17); B.Cu CAM_VCC2 C6.2 - C7.2 - V015 | **supply 5.51 (0.14 mm)** B.Cu: R2.5 - C2.1, R2.6 - C5.2 - C4.2 - V019, R2.7 - C6.2 | the +2V8 link V049 - P3.22 **7.48 (0.19 mm)** |
+| S206_32FPS | **2.76 (0.07 mm)**, both faces: every signal (B 2.59 raw, F bare 2.85) | - | **8.66 (0.22 mm)** B.Cu: U2's U-trace (B3), the CAM_VCC21 / CAM_VCC2 rails (B5, B7) | the U2 strip C9.1 - V003 - U2.1 (B2) **9.84 (0.25 mm)** |
+| S304_18FPS | **2.76 (0.07 mm)**, both faces (B 2.60 raw, F bare 2.96; the fan to L1-L3 reads 0.27 narrower: same class) | - | **8.66 (0.22 mm)** B.Cu: R2.8 -> V058 (B43), U2.4 -> TP6 (B5) | B41 V034 -> R2.6 **6.69 (0.17 mm)**; the U2 strip C9.1 - V005 - U2.1 (B3) **9.84 (0.25 mm)** |
+| S206_8FPS | **3 (0.0762 mm)**, both faces (B 2.75 raw, F core 2.49) | **7** (B 6.84 raw: V046 -> R6.2's loop, C9.1 - C10.1 - V045, R2.8's run; F: V036's trace to the die-attach pad) | **9** (B 8.72 raw: U2.4 -> V007's loop, R2.6 - C4.1, R2.7 - C7.1, the B8 strip) | F.Cu supply traces V011 - U5.16 (F2), V012 - U5.14 (F3), V031 - U5.2 (F12) **3.94 (0.1 mm)** (core 3.29 raw) |
+| S304_9FPS | **3**, both faces (B 2.95 raw, F pair-mid 3.37, incl. its F supplies) | **7** (R2.8's run x ~65.6) | **9** (V032 - R2.5, V044 - C4.1, U2.4's loop) | CAM_VCC2 X1.1 -> V050 (y 105, the diagonal, x 182.3) **4.72 (0.12 mm)** |
+| S304_Nano_27FPS | **3.54 (0.09 mm)**, both faces: every signal incl. FLAG+ / FLAG- (B 3.62 raw) | **4.33 (0.11 mm)**: F.Cu U3.2 - V015 (F2), U3.19 - V019 (F16), U3.21 - V017 (F17); B.Cu CAM_VCC2 C6.2 - C7.2 - V015 | **supply 5.51 (0.14 mm)** B.Cu: R2.5 - C2.1, R2.6 - C5.2 - C4.2 - V019, R2.7 - C6.2 | the +2V8 link V049 - P3.22 **7.48 (0.19 mm)** |
 
 - **No neck-down at any die**: the fans keep their width to the bond lands and widen only in the last few mil into the
   lands (land / teardrop shape: step 6).
 - **Short links and dogbones** take the class of their narrowest design reading (as Compact); a ring-height bar or a link
   that is a broad odd shape is an area for step 6.
-- **Areas, not tracks** (the user's answers; step 6): S304_full_27's +2V8 comb at R2 (bar y ~47-61 + land-width stubs
+- **Areas, not tracks** (the user's answers; step 6): S304_Nano_27FPS's +2V8 comb at R2 (bar y ~47-61 + land-width stubs
   to R2.1-R2.4 + V001) and its GND piece C5.1 - V002 - V003 - C4.1; the halves' bars / links joining GND lands to the
-  pour and P3's corner-tab T-bars; the full pair's GND strips beside the cap columns (S206_full x ~134.5, 1.5-2.2;
-  S304_full x ~130, ~3.2); every pour neck / sliver of the surveys (kept at the photo width, the user's 6a).
-- **Track clearance** in each board's `board.yaml` (the drafters' DRC): S206_full 5.0 (the original's smallest track
-  gap 6.2; the fan ends 5.7 from the next bond land), S206_half 4.9 (F trace-trace 5.1), S304_full 4.5 (the P3 field
-  4.7 / 4.8), S304_half 5.0 (trace - ring 5.7; bond lands 5.3 apart), S304_full_27 3.8 (trace-trace 3.94, bond lands
+  pour and P3's corner-tab T-bars; the full pair's GND strips beside the cap columns (S206_32FPS x ~134.5, 1.5-2.2;
+  S304_18FPS x ~130, ~3.2); every pour neck / sliver of the surveys (kept at the photo width, the user's 6a).
+- **Track clearance** in each board's `board.yaml` (the drafters' DRC): S206_32FPS 5.0 (the original's smallest track
+  gap 6.2; the fan ends 5.7 from the next bond land), S206_8FPS 4.9 (F trace-trace 5.1), S304_18FPS 4.5 (the P3 field
+  4.7 / 4.8), S304_9FPS 5.0 (trace - ring 5.7; bond lands 5.3 apart), S304_Nano_27FPS 3.8 (trace-trace 3.94, bond lands
   3.82). A tighter gap is the original's only if the photo shows it: measure and give it (DRAFTING's 0.2-mil rule).
-- **Vias**: S206_half's ring is 17.9 since the widths answers (the sister calibration; was 17.4); the others as
+- **Vias**: S206_8FPS's ring is 17.9 since the widths answers (the sister calibration; was 17.4); the others as
   `vias.yaml`. Aim at the ring centre; on F.Cu / B.Cu a track end only has to lie inside the ring or land.
-- **Inner layers (In1, In2; supposed)**: the board's thin class unless the X-ray shows another width (S304_full_27's
+- **Inner layers (In1, In2; supposed)**: the board's thin class unless the X-ray shows another width (S304_Nano_27FPS's
   In1 strips 6 / 14: their X-ray widths); the step-S3b brief gives the rest.
 
 ## Drafting zones (step 6; the user's choices 2026-11-23)
@@ -869,8 +874,8 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 .venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
 .venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
-.venv\Scripts\python.exe tools\sch.py --pair S304_half+Mosaic     combined pair project in work/pairs/S304_half_Mosaic/
-                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_half_Mosaic/)
+.venv\Scripts\python.exe tools\sch.py --pair S304_9FPS+Mosaic     combined pair project in work/pairs/S304_9FPS_Mosaic/
+                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_9FPS_Mosaic/)
 ```
 Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`). Checks of a drawn schematic:
 `tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
@@ -880,11 +885,11 @@ and `Mosaic_` / `Nano_` (the role map's `prefix`); nets cross P3 <-> J3 by equal
 power symbol on both boards). A global name on both boards that is not joined through a mated P3 / J3 pin pair is
 prefixed per board (`S_VIN`, `Mosaic_VIN`). Mated pins whose two sides carry different nets are listed in the role
 map's `contacts` (phase 3, agent tq): joined on the pair root by a global label pair (the copper joins them: e.g.
-S304_full's grounded P3 SPI pins put Mosaic's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_full_27's
+S304_18FPS's grounded P3 SPI pins put Mosaic's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_Nano_27FPS's
 P3.12 vs Nano's J3.14, no net);
 an unlisted mated pair not joined by name is a problem. The sensor board's PWR_FLAGs on nets the pair joins with the
 main board are left out of the pair (one flag per net). Role-map format: the header of
-`schematic_common/pairs/S304_half+Mosaic.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
+`schematic_common/pairs/S304_9FPS+Mosaic.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
 the complete board Compact / Compact_Pro; ERC minus both boards' accepted lists and the map's `erc` list).
 
 ## Schematic style (agent sg, 2026-12-04)
@@ -1007,7 +1012,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    inductor or resistor (VIN, VIN_A, VDD, VDDA, VSSA, USB0_VDDA3V3, USB0_VSSA, CAM_VCC<n>) and GND; never one on
    a net with a power-output pin (+2V8 of U1 OUT, the buck's SW: KiCad reports an error). The flags of the rails
    that live on the frame's sheet sit in one frame "ERC power flags" (main boards: Power sheet, at the bottom of the page;
-   sensor boards: Power, S304_full_27: Connector): per net a 200 mil vertical wire, supply symbol on top pointing
+   sensor boards: Power, S304_Nano_27FPS: Connector): per net a 200 mil vertical wire, supply symbol on top pointing
    up with the flag below pointing down, or for a ground the flag on top and the GND symbol below; 700 mil apart,
    in power-tree order. A rail made on ANOTHER sheet (Compact_Pro: USB0_VDDA3V3 / USB0_VSSA after L6 / L7 in `usb_phy`,
    CAM_VCC<n> after R2 in `die23`) takes its flag where it is made, on a 200 mil stub pointing away from the
@@ -1121,12 +1126,12 @@ deltas are `omit` + its own items beside the placement. The plan implies:
 | `auth_mfi337` | U6, R10 / R11, C18 (U6's bypass), CP_RST (USB) | Compact, Compact_Pro | C18 DNP on Compact_Pro |
 | `shutter` | U2 unit F, R8 / R9, the cap across FLAG+ / FLAG-, TH1 / TH2 (Camera) | Mosaic, Compact, Compact_Pro, Nano | Mosaic / Nano: TH1 / TH2 omitted, FLAG+ / FLAG- global labels as at J3 |
 | `b2b_main` | U2 unit E, L2 / L5 arrays, R2 / R4, J3 with its labels (Camera) | Mosaic, Nano | J3.4 VIN_A (Mosaic) / +2V8 (Nano); J3.14 FPA_EN only on Mosaic |
-| `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | Compact, S206_full, S206_half | Compact: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
-| `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | Compact_Pro, S304_full, S304_half, S304_full_27 | 304: L1-L3 (27: U1, U2, L3) + R1; S304_half one cap per rail; 27 no TP |
-| `sensor_ldo` | U2 LP5907, C3 in, out cap, R5 EN pull-down on FPA_EN (Power) | S206_full, S206_half, S304_full, S304_half | out cap C9 / C8 |
-| `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | the SPI shapes (MOSI / SCLK input, MISO output) are the flash view (S304_half); 206: odd row open, and p4 / p6 / p14 omitted and redrawn on the same points with the die-master shapes (S206_full MOSI / SCLK output, MISO input; S206_half bidirectional: die and flash; fix fx1, 2026-12-10); S304_full: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22, SPI pins open (template shapes) |
-| `sensor_flash` | U3 flash, U4 OR gate, R6 / R7, FLASH_VCC caps (Flash) | S206_half, S304_half | R6's net differs |
-| `mclk_osc` | X1 oscillator, C11, R1 (DNP) (Sensor) | S206_half, S304_half | - |
+| `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | Compact, S206_32FPS, S206_8FPS | Compact: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
+| `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | Compact_Pro, S304_18FPS, S304_9FPS, S304_Nano_27FPS | 304: L1-L3 (27: U1, U2, L3) + R1; S304_9FPS one cap per rail; 27 no TP |
+| `sensor_ldo` | U2 LP5907, C3 in, out cap, R5 EN pull-down on FPA_EN (Power) | S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS | out cap C9 / C8 |
+| `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | the SPI shapes (MOSI / SCLK input, MISO output) are the flash view (S304_9FPS); 206: odd row open, and p4 / p6 / p14 omitted and redrawn on the same points with the die-master shapes (S206_32FPS MOSI / SCLK output, MISO input; S206_8FPS bidirectional: die and flash; fix fx1, 2026-12-10); S304_18FPS: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22, SPI pins open (template shapes) |
+| `sensor_flash` | U3 flash, U4 OR gate, R6 / R7, FLASH_VCC caps (Flash) | S206_8FPS, S304_9FPS | R6's net differs |
+| `mclk_osc` | X1 oscillator, C11, R1 (DNP) (Sensor) | S206_8FPS, S304_9FPS | - |
 
 Nano's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and Nano's U6 (MFI343, R6 / R7, C5) are Nano's own
 blocks.
@@ -1150,9 +1155,9 @@ as one column
 | 4 | USB | Connector + ESD; USB PHY (U2 D, L6, L7, C13, R22); Authentication | J2, L3, L4 (no auth) | + J6; U6, R10, R11, C18 | U6, R10, R11, C18 (DNP) | P1, U7, U3, R5, FB2, FB4, FB5, C4, C13; U6 MFI343, R6, R7, C5 |
 | 5 | Camera | Camera bus (U2 E + J3 or the die); Shutter (U2 F) | J3, L2, L5, R2, R4; R8, R9, C3 | die U3, R2, C3-C5, C15-C17, TP1-TP4, Q1, R28, C28; R8, R9, C11, TH1, TH2 | L2, L5, R4, R5, die U3, R2, C3-C5, C15-C17, TP1-TP5; R8, R9, C11, TH1, TH2 | as Mosaic |
 
-**Sensor boards** (A4; four or five pages, S304_full_27 three):
+**Sensor boards** (A4; four or five pages, S304_Nano_27FPS three):
 
-| Page | Sheet | S206_full | S206_half | S304_full | S304_half | S304_full_27 |
+| Page | Sheet | S206_32FPS | S206_8FPS | S304_18FPS | S304_9FPS | S304_Nano_27FPS |
 |---|---|---|---|---|---|---|
 | 1 | Overview | H1-H3 | H1, H2 | H1-H3 | H1, H2 | H3-H5 |
 | 2 | Connector | P3, TH1, TH2, J1 (DNP FPC) | P3, TH1, TH2 | P3, TH1, TH2, TP1-TP18 | P3, TH1, TH2 | P3, TH1, TH2, ERC flags |

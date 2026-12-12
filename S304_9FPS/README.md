@@ -1,17 +1,22 @@
-# Board S304_half (PCB1887 REV3) -- redrawn from its photos, every element decided by the agent
+# Board S304_9FPS (PCB1887 REV3) -- redrawn from its photos, every element decided by the agent
 
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 The five sensor boards share their inputs, the user's facts and decisions, the method and the stops: `SENSORS.md`. The
 principle, conventions, decision-file fields and tools: the top-level `README.md`; the rules for drafter / reader /
-reviewer agents: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_half`). This file
-holds board S304_half's inputs, measurements, decisions and status. Main board Mosaic; a split of board Compact_Pro
+reviewer agents: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_9FPS`). This file
+holds board S304_9FPS's inputs, measurements, decisions and status. Main board Mosaic; a split of board Compact_Pro
 (SENSORS.md). Marked "QVGA".
 
 ## Inputs
 
-`S304_half/inputs.yaml`; the photo layers borrow the frame's `canvas` field (the x scale), the component-side artwork photos
+`S304_9FPS/inputs.yaml`; the photo layers borrow the frame's `canvas` field (the x scale), the component-side artwork photos
 (B.Cu, B.Mask, B.Mask@Parts, B.Numbers) `canvas_B` (= canvas + the faces' artwork offset).
 
 | KiCad / tool layer | Photo |
@@ -24,7 +29,7 @@ holds board S304_half's inputs, measurements, decisions and status. Main board M
 | XRay | X-ray b6b336b3 (the sharpest of 3, whole board, square to the axes), warped (58 via barrels, 17 / 53 um, not mirrored: seen from the sensor side) |
 | *@Unmasked (5) | the pipeline's unmasked stacks on the canvas (`tools/sensor_inputs.py unmasked`): the board-edge evidence |
 
-The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in step 3): `work/S304_half/inputs/src/`.
+The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in step 3): `work/S304_9FPS/inputs/src/`.
 
 ## Measurements and decisions so far
 
@@ -47,9 +52,9 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   gold ring on the parts photo = the post's eyelet flange, not design); H2 (BR) NPTH ~67 (66.9; rough wall), at its hole
   centre, no net; TH2 / TH1 the shutter coil's terminal pins, plated 42.6 / pad 60.9, **the user's numbers 14 / 15**. The
   shutter's two posts sit in H1 / H2 (heat-staked heads on the parts photo).
-- Review rv12s304h (`S304_half/reviews/step12_review_rv12s304h.md`): outline, one radius, TH2 / TH1, y scale, rotation,
+- Review rv12s304h (`S304_9FPS/reviews/step12_review_rv12s304h.md`): outline, one radius, TH2 / TH1, y scale, rotation,
   X-ray ok; fixed 2026-12-02: the x field, H1 / H2, the X-ray label, canvas_B.
-- Private build `--work r12s304h`: readback 0, DRC 1 / 0 (H1's annular ring 2.45 mil < KiCad's default 4: the original's, step 8). Report `S304_half/reviews/step12_draft_r12s304h.md`.
+- Private build `--work r12s304h`: readback 0, DRC 1 / 0 (H1's annular ring 2.45 mil < KiCad's default 4: the original's, step 8). Report `S304_9FPS/reviews/step12_draft_r12s304h.md`.
 
 ### Step 3 draft: parts (placement drafter p3s304h, 2026-12-02)
 
@@ -65,7 +70,7 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - **Provisional names (until step 4)**: U5 (the die; the board prints U3 on the flash), X1 (the can, no designator visible
   under the potting), C14 (2u2 left of U2: its silk is an unreadable ink blob), C15 (the 100n under the potting), C16 (an
   empty 0402 site under the potting, `dnp`), TP1. Doubtful readings: C5 (smudged: 5, maybe 6 / 8), R6 (smudged: 6 or 8;
-  S206_half prints R6 there).
+  S206_8FPS prints R6 there).
 - **X1 since 2026-12-10** (the user's word): 24 MHz, the sensor runs at 9 FPS; order code
   ECS-2520MV-240-BN-TR (ECS Inc., the designer's choice; schematic/reviews/x1_data.md).
 - **Labels**: the "100n" beside the can names the 0402 C15 (the label covers it), not the can; the 13th 0402 (C16) is not
@@ -74,18 +79,18 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
   B.Mask) against ~19 elsewhere on this board; doubtful (stained area: could be the shared 19 x 19 with residue).
 - Moved from the type agents' starting lists by more than 0.5: R5 (+1.7 in x), U2 (-1.1 in x), C3 (-0.9 in y), C1 (+0.55 in x).
 - Private build `--work p3s304h`: readback 0, DRC 1 / 0 (H1's annular ring, step 8). Report
-  `S304_half/reviews/step3_draft_p3s304h.md`; check PNGs `work/S304_half/views/p3s304h/chk_*.png`, `labels_check.png`.
+  `S304_9FPS/reviews/step3_draft_p3s304h.md`; check PNGs `work/S304_9FPS/views/p3s304h/chk_*.png`, `labels_check.png`.
 - **Step 3 fix (fx3b), names** (review rv3s304h findings 1 / 2 / 7, SENSORS.md's cross-board naming rule 2): C16 ->
-  **R1** (dnp: the sister S206_half prints R1 at the same land pair, a resistor site on the clock line), C14 -> **C8**
-  (S206_half's printed C8; the ink blob beside the via fits its 2-glyph label), C15 -> **C11** (S206_half's name for the
+  **R1** (dnp: the sister S206_8FPS prints R1 at the same land pair, a resistor site on the clock line), C14 -> **C8**
+  (S206_8FPS's printed C8; the ink blob beside the via fits its 2-glyph label), C15 -> **C11** (S206_8FPS's name for the
   same fitted 0402 under the potting); C8 / C11 / R1 printed nowhere else here (B.Mask read whole,
-  `work/S304_half/views/fx3b/silk_all_r.png`); provisional until step 4.
+  `work/S304_9FPS/views/fx3b/silk_all_r.png`); provisional until step 4.
 - **Step 3 fix (fx3b), the potting lands** (finding 3): C11 / R1 back on the shared `SMD0402_19x19_P1.0mm` at their
   centres; measure.py rect: 17.4-17.9 on B.Cu / B.Mask against 18.2-19.4 on the free 0402s, ~0.4 per side like for like
   on B.Mask (the potting film over the unsanded land edges, edge noise); `SMD0402_19x19_P1.0mm_POT` deleted.
 - **Step 3 fix (fx3b), TH2 / TH1** `value: TH` (B / C's value, on all five boards; was "shutter coil terminal").
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring); check PNGs
-  `work/S304_half/views/fx3b/chk_C11_R1_BCu.png`, `chk_C8_BCu.png`.
+  `work/S304_9FPS/views/fx3b/chk_C11_R1_BCu.png`, `chk_C8_BCu.png`.
 
 ### Step 4 results: the netlist (G2, 2026-12-02, stop S2)
 
@@ -96,8 +101,8 @@ The user's values photo IMG_9519 (red labels) stays unmapped (read by eye in ste
 - **Layer trial**: lt304: routes on 4 layers; the X-ray (two unbroken inner pours) favours 6 (question 8).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 3a: the die pad on GND (as drawn); 5a: X1.4 / C11.1 on CAM_VCC2 by copper as designed (the hand-made wire in the notes); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.12 mm (CAM_VCC2); outer F.Cu 22 / B.Cu 75 (t3a304h, incl. the supposed X1 copper (S2 5a) and the die-pad joins (S2 3a); review r3a304h: 10 wrong on B.Cu, fixed by f3a304h1 / f3a304h2); inner In1 3 / In2 17 (step 8: In1 4 / In2 16, FLAG- moved to In1 by f8s304h on the raw X-ray) (t3b304h: In1 only 263 mil outside the X-ray's blind areas; the X-ray's second inner pour not drawn); left for step 6: the pours, the die pad, the +2V8 area, the round keep-out; review page `out/review_S304_half/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304h, review r3c304h (5 wrong; fixed by f3c304h: H2 rule 11.55, C8.2's corner, the 12 GND land-via bars at the photo width; U2.5's bar not drawn (known difference); V009 stays joined on In1 (the user's number 1) against the X-ray's ring); teardrops via 8 x 12, lands 6 x 11, none at L1-L3 / U5; 17 pour rules; F pour + the round keep-out + supposed die pad, B pour + potting circle (cuts the top band, as the photo), +2V8 comb, T-bars, In1 whole; DRC 0 unconnected, H1 annular + 6 land clearances (step 8); review page `out/review_S304_half/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.12 mm (CAM_VCC2); outer F.Cu 22 / B.Cu 75 (t3a304h, incl. the supposed X1 copper (S2 5a) and the die-pad joins (S2 3a); review r3a304h: 10 wrong on B.Cu, fixed by f3a304h1 / f3a304h2); inner In1 3 / In2 17 (step 8: In1 4 / In2 16, FLAG- moved to In1 by f8s304h on the raw X-ray) (t3b304h: In1 only 263 mil outside the X-ray's blind areas; the X-ray's second inner pour not drawn); left for step 6: the pours, the die pad, the +2V8 area, the round keep-out; review page `out/review_S304_9FPS/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304h, review r3c304h (5 wrong; fixed by f3c304h: H2 rule 11.55, C8.2's corner, the 12 GND land-via bars at the photo width; U2.5's bar not drawn (known difference); V009 stays joined on In1 (the user's number 1) against the X-ray's ring); teardrops via 8 x 12, lands 6 x 11, none at L1-L3 / U5; 17 pour rules; F pour + the round keep-out + supposed die pad, B pour + potting circle (cuts the top band, as the photo), +2V8 comb, T-bars, In1 whole; DRC 0 unconnected, H1 annular + 6 land clearances (step 8); review page `out/review_S304_9FPS/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a304h, reviewer r4a304h, fixer f4a304h (`reviews/step7_draft_*.md`, `step7_review1_r4a304h.md`, `step7_fix_f4a304h.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -125,7 +130,7 @@ Drafter d8s304h, reviewer r8s304h, fixer f8s304h (D1), re-review rr8 (`reviews/s
   it as **In1 TJ004** (TK013 on In2 gone; TH1 / TH2 both `MH_PTH_42.6_60.9_IN1`); re-review rr8: the exit
   confirmed to the jog at x ~190, the rest supposed (it stacks over In2's U3_VCC run; the notes say so).
 - **3D**: U5 C's 23-wire 0.24 mm die, the shutter, P3, the arrays, U2 / U3 / U4 / X1, the 0402s; R1 unfitted.
-- Shared build `out/S304_half`: readback 0; DRC 0 / 0.
+- Shared build `out/S304_9FPS`: readback 0; DRC 0 / 0.
 
 ## Status
 

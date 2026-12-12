@@ -3,6 +3,11 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 Same principle, conventions, tools and agent rules as board Mosaic: the top-level `README.md` (principle, conventions,
 decision-file fields, tools) and `DRAFTING.md` (rules for drafter / reader / reviewer agents; for board Nano every
 `Mosaic` in its commands and paths reads `Nano`). This file holds board Nano's inputs, user decisions, measurements,
@@ -1016,7 +1021,7 @@ Method and both boards' numbers: top README "The v3 photos and the reshape". D's
 The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
 
 **What runs on Nano** (repository `s-f`):
-- **Nano 300** 44.27.3.10 (27 Hz) and `nano_300_bootloader`, with S304_full_27: the 304 die on the parallel bus
+- **Nano 300** 44.27.3.10 (27 Hz) and `nano_300_bootloader`, with S304_Nano_27FPS: the 304 die on the parallel bus
   (SGPIO).
 - **Nano 200** 42.32.3.10 and `nano_200_bootloader` (was `nano200_bootloader`), with a 206-die sensor board that is
   not one of our five (b7).
@@ -1028,7 +1033,7 @@ The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b1
   3-bit field cannot hold 8. The revision is only reported (b9).
 - Nano 200 reads no model strap: its model is fixed at 603, and P6_1 / P6_11 give revision 0.
 - Boot: the boot pins give no Table 5 mode, so Nano boots from OTP = SPIFI. K1 / K2 (BOOT1 / BOOT0) run to J3 pins
-  that have no copper on S304_full_27.
+  that have no copper on S304_Nano_27FPS.
 
 **Nano 300: no conflict.**
 - The SPI lines (A10 / J2, A8 / J1, K1, K2) and the B10 - H1 link stay idle.

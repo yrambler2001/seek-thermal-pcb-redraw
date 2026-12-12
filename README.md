@@ -3,6 +3,11 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 Goal: a production-ready, faithful KiCad 10 design of PCB **board Mosaic** (6 copper layers, outline, holes, mask,
 silkscreen, footprints; KiCad project + Gerber and drill files), redrawn from the photos of its ground-down layers.
 **Board Mosaic is complete** (steps 1-9). **Board Nano** follows with the same method and tools (started 2026-11-23):
@@ -53,7 +58,7 @@ Nano/                    board Nano, same layout as Mosaic/ (Nano/README.md: its
 Compact_Pro/             board Compact_Pro, same layout (Compact_Pro/README.md; started 2026-11-26)
 Compact/                 board Compact, same layout (Compact/README.md; started 2026-11-30)
 SENSORS.md               the five sensor boards (started 2026-12-01): shared inputs, the user's decisions, method, status,
-                         checkpoints S1a-S5; one folder each, same layout: S206_full/ S206_half/ S304_full/ S304_half/ S304_full_27/
+                         checkpoints S1a-S5; one folder each, same layout: S206_32FPS/ S206_8FPS/ S304_18FPS/ S304_9FPS/ S304_Nano_27FPS/
 SCHEMATIC.md             the schematic for all nine boards (started 2026-12-04): method research, the user's
                          answers, status; agent reports in schematic/reviews/
 Mosaic/inputs.yaml       photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
@@ -192,7 +197,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   spoke crossing it whole (board.yaml `relief_spokes_cross` does this for every join of a board; `cross` for one
   join's named spokes; a keep-out the spoke does not overlap is left exactly as drawn). With `round` the spoke's
   rounded roots go with it (the gap corners the rounding gives back within `round` of the spoke, away from the
-  relief's outer edge; round 2 of the same day: S304_full's cap column).
+  relief's outer edge; round 2 of the same day: S304_18FPS's cap column).
 - **rules.yaml**: custom rules -> `<board>.kicad_dru`: `{id, constraint (KiCad name, e.g. hole_clearance,
   clearance, silk_clearance), min, opt, max, layer (copper, outer / inner, F.SilkS / B.SilkS, F.Mask / B.Mask),
   condition (KiCad expression), severity (error | warning | ignore: KiCad's severity for what the rule matches; a
@@ -204,7 +209,7 @@ work/Mosaic/             generated plan / readback / views / DRC report (git-ign
   `check` / `item`: `via_dangling` / a via id, `track_dangling` / a track segment `ID/N`, `isolated_copper` / a zone
   id, `starved_thermal` / a pad `REF.NUM` with `zone` (the zone id), `unconnected_items` / a pad `REF.NUM` (or a
   track / via id) that KiCad pairs in its "missing connection" (the track segments ending on the pad's centre
-  count; S206_half's land 15). `draw.py` writes it into the project as KiCad's
+  count; S206_8FPS's land 15). `draw.py` writes it into the project as KiCad's
   exclusion of that one marker (the id and note as its comment). The key holds the item's KiCad id and the marker's
   position, so it is made from the saved, filled board each build (`tools/kicad_markers.py`); `draw.py --drc`
   lists excluded findings apart.
@@ -1164,16 +1169,16 @@ The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b1
 
 | Firmware | Sensor board | Sensor, clock | Quirks |
 |---|---|---|---|
-| 8.108.1.19 (+ bootloader) | S206_half (or S206_full) | 206 die over SPI, 60 MHz | b1, b2 |
-| 3.8.1.24 | S206_full (the user) | 206 die over SPI, 60 MHz, 8 Hz | b1, b2 |
-| FF 2.27.1.33 (+ bootloader) | S304_full? 27 Hz needs the die on Mosaic's MCLK; the user is not sure | 304 die, parallel bus, 72 MHz | b5 if S304_full |
-| 10.9.1.31 (+ bootloader) | S304_half (or S304_full) | 304 die, 48 MHz | b5 if S304_full |
-| 4.218.1.15 | S304_full (~18 Hz) or S304_half (~9) | 304 die, 48 MHz | none |
-| 10.109.1.15 | S304_half | 304 die, 48 MHz | b5 if S304_full |
-| 3.10.1.25 (+ bootloader) | S304_full (the user) | 304 die, 48 MHz, 8.84 Hz | none |
+| 8.108.1.19 (+ bootloader) | S206_8FPS (or S206_32FPS) | 206 die over SPI, 60 MHz | b1, b2 |
+| 3.8.1.24 | S206_32FPS (the user) | 206 die over SPI, 60 MHz, 8 Hz | b1, b2 |
+| FF 2.27.1.33 (+ bootloader) | S304_18FPS? 27 Hz needs the die on Mosaic's MCLK; the user is not sure | 304 die, parallel bus, 72 MHz | b5 if S304_18FPS |
+| 10.9.1.31 (+ bootloader) | S304_9FPS (or S304_18FPS) | 304 die, 48 MHz | b5 if S304_18FPS |
+| 4.218.1.15 | S304_18FPS (~18 Hz) or S304_9FPS (~9) | 304 die, 48 MHz | none |
+| 10.109.1.15 | S304_9FPS | 304 die, 48 MHz | b5 if S304_18FPS |
+| 3.10.1.25 (+ bootloader) | S304_18FPS (the user) | 304 die, 48 MHz, 8.84 Hz | none |
 
 Through the 603 branch Mosaic also runs the later Compact builds (1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1) with
-S206_full, and the Compact Pro builds with an S304 board.
+S206_32FPS, and the Compact Pro builds with an S304 board.
 
 **Straps.**
 - P6_5 is open, P6_9 is on GND, and P1_0 - P2_9 are linked (`SSP0_SSEL`): model **603**.
@@ -1181,15 +1186,15 @@ S206_full, and the Compact Pro builds with an S304 board.
 - The silk says "PCB604 Rev B". The firmware knows no 604 and has its own revision numbers (b8, b9).
 - 603 selects plain USB; Mosaic has no MFi chip.
 - Boot: the boot pins give no Table 5 mode, so Mosaic boots from OTP = SPIFI. K1 / K2 (BOOT1 / BOOT0) run to J3, and
-  S304_full grounds them: harmless once the OTP is set.
+  S304_18FPS grounds them: harmless once the OTP is set.
 - Sensor detection: only the 8.108.1.19 bootloader reads the sensor board (its flash and DATA0 pick the boot image).
 
 **Quirks** (original design, no copper change):
 - The 206 builds drive the buck MODE on K7, which is Mosaic's FRAME (open on the 206 boards), and never drive H6, the
   real MODE ball (b2). They also set CLK2 (K6) to CLKOUT into its GND tie (b1). Both are notes only (the user's
   answer 2).
-- S304_full grounds P3.4 / 6 / 10 / 14. The flash-probing builds (2.27.1.33, 10.9.1.31, 10.109.1.15) would drive A10
-  high into that ground at every boot. S304_full runs 3.10.1.25, which never touches those pins: resolved (b5).
+- S304_18FPS grounds P3.4 / 6 / 10 / 14. The flash-probing builds (2.27.1.33, 10.9.1.31, 10.109.1.15) would drive A10
+  high into that ground at every boot. S304_18FPS runs 3.10.1.25, which never touches those pins: resolved (b5).
 - After the 603 loop test, P1_0 stays an output driving low until reset (harmless).
 - 1.3.0.8's SPIFI driver knows only Spansion flash; U5 is a Winbond W25Q32JV.
 

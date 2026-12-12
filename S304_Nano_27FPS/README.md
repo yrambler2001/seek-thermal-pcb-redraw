@@ -1,17 +1,22 @@
-# Board S304_full_27 (PCB5103 REV1) -- redrawn from its photos, every element decided by the agent
+# Board S304_Nano_27FPS (PCB5103 REV1) -- redrawn from its photos, every element decided by the agent
 
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 One of the five sensor boards: the shared inputs, the user's facts and decisions, the method and the stops are in
 `SENSORS.md`; the principle, conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in
-`DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_full_27`). This file holds the board's
+`DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
 own inputs, measurements, results and status. Main board **Nano**, a split of board **Compact_Pro** (the user,
 SENSORS.md).
 
 ## Inputs
 
-`S304_full_27/inputs.yaml`. The aligned set `..\aligned_sensors\S304_full_27\` (5632 x 6464 px, every layer registered to
+`S304_Nano_27FPS/inputs.yaml`. The aligned set `..\aligned_sensors\S304_full_27\` (5632 x 6464 px, every layer registered to
 4_Top_No_Shutter; the component side from `bottom_flipped\`, top view). No inner-layer photo, no sanded sensor-side photo.
 
 | KiCad layer / photo layer | Photo |
@@ -24,7 +29,7 @@ SENSORS.md).
 | B.Numbers | the user's numbers photo IMG_9529 (sanded component side seen from below), warped (`registration.yaml`) |
 | XRay | X-ray b9307b17 (pose C), warped on the board's mid-plane (holes + via barrels) |
 | XRay@A | X-ray 67d59d47 (pose A), warped the same way: a second oblique direction (depth from parallax in G2) |
-| F.Mask@Unmasked, F.Mask@ShutterUnmasked, B.Mask@Unmasked, B.Mask@PartsUnmasked / @NoPlasticUnmasked / @DirtyUnmasked, B.Cu@Unmasked | the pipeline's unmasked stacks (tape / mat round the board), mapped by `tools\sensor_inputs.py S304_full_27 unmasked`: the edge layers |
+| F.Mask@Unmasked, F.Mask@ShutterUnmasked, B.Mask@Unmasked, B.Mask@PartsUnmasked / @NoPlasticUnmasked / @DirtyUnmasked, B.Cu@Unmasked | the pipeline's unmasked stacks (tape / mat round the board), mapped by `tools\sensor_inputs.py S304_Nano_27FPS unmasked`: the edge layers |
 | Edge.Cuts | B.Mask@Unmasked (background all round) |
 
 Registration fields (`frame.yaml layers:`): `canvas` (the photos' x / y anisotropy) for the sensor-side photos, the X-rays
@@ -39,8 +44,8 @@ oblique: pose C the least (faces 0.11 mm from the mid-plane), A the most (0.19 m
 
 ### Steps 1-2 draft: frame, registrations, outline, holes (agent r12s27, 2026-12-01; review rv12s27, fixes 2026-12-02)
 
-Report `S304_full_27/reviews/step12_draft_r12s27.md` (saved by the orchestrator). Private build `--work r12s27`: readback 0,
-DRC 0 / 0. Scripts `work\S304_full_27\r12s27\`, crops `work\S304_full_27\views\r12s27\`. The orchestrator's decisions on
+Report `S304_Nano_27FPS/reviews/step12_draft_r12s27.md` (saved by the orchestrator). Private build `--work r12s27`: readback 0,
+DRC 0 / 0. Scripts `work\S304_Nano_27FPS\r12s27\`, crops `work\S304_Nano_27FPS\views\r12s27\`. The orchestrator's decisions on
 the six questions (2026-12-01) are applied.
 - **Scale (decision 1, all five boards): px_per_mm = P3's pitch axis, the other axis as a linear field.** P3's 0.4 mm
   pitch along y: 320.77 px/mm (B.Cu / B.Mask, +-0.09; the scan's y 320.59). Along x the 0.5 mm arrays R2 / L3 read
@@ -72,7 +77,7 @@ the six questions (2026-12-01) are applied.
   (-0.85, +1.67), biased by the B pads' teardrops) while the drills agree: frame.yaml `canvas_B` = canvas + that constant,
   borrowed by the component-side artwork photos; checked with view.py: the B.Cu / B.Mask rings sit on the drawn pads
   (`chk_holes_B.png`); the outline on the unmasked stacks `chk_outline_unmasked.png`.
-- **Registrations** (`registration.yaml`, `tools\sensor_inputs.py S304_full_27 warp`): B.Numbers 26 points, mean / max 42
+- **Registrations** (`registration.yaml`, `tools\sensor_inputs.py S304_Nano_27FPS warp`): B.Numbers 26 points, mean / max 42
   / 96 um (the phone lens's barrel distortion; a radial term would give 9 / 24 um, no tool change now: decision 7);
   XRay 54 points, 9 / 25 um; XRay@A 54 points, 18 / 47 um. Overlays `ovl_numbers.jpg`, `ovl_xray_bcu.jpg`,
   `ovl_xray_fcu.jpg`, `ovl_xrayA_bcu.jpg`; drawing checks `chk_holes.png`, `chk_outline.png` (view.py, both faces).
@@ -80,10 +85,10 @@ the six questions (2026-12-01) are applied.
 
 ### Step 3 draft: parts (drafter p3s27, 2026-12-02)
 
-Report `S304_full_27/reviews/step3_draft_p3s27.md` (saved by the orchestrator). Private build `--work p3s27`: no PROBLEM line,
+Report `S304_Nano_27FPS/reviews/step3_draft_p3s27.md` (saved by the orchestrator). Private build `--work p3s27`: no PROBLEM line,
 readback 0; DRC 22 = clearance between U3's neighbouring bond lands (gap 3.82 mil = the type's 0.24 mm pitch minus its 5.63
-width: the original's lands; rules in step 8), no courtyard / hole finding. Scripts `work\S304_full_27\p3s27\`, crops
-`work\S304_full_27\views\p3s27\` (`chk_*.png`: every part on B.Cu / B.Mask@Parts, P3 also on B.Mask / B.Mask@Dirty, U3 on
+width: the original's lands; rules in step 8), no courtyard / hole finding. Scripts `work\S304_Nano_27FPS\p3s27\`, crops
+`work\S304_Nano_27FPS\views\p3s27\` (`chk_*.png`: every part on B.Cu / B.Mask@Parts, P3 also on B.Mask / B.Mask@Dirty, U3 on
 F.Cu).
 - **Files**: `decisions/parts/bottom.yaml` (12 parts) and `decisions/parts/top.yaml` (U3); all on the shared land types
   (`sensors_common/footprints/`), no board-own type. Centres from `measure.py rect` on B.Cu (clean edges; an unclean edge
@@ -91,7 +96,7 @@ F.Cu).
   brief: B.Cu's right row reads ~0.4 low there): (545.17, 402.81), rows 94.6 apart on the mask photos (type 94.96).
 - **Names**: printed (B.Mask silk, readable on the values photo IMG_9510): R1, R2, C1, C2, C4, C5, C6, C7, U1, U2, L3, P3
   -- **no C3** is printed and no land is left for one (a gap in the original's numbering). **U1 / U2 are not ICs**: 0804
-  8-terminal chip arrays (grey, half-round terminations, unmarked), the same bodies as S304_full's L1 / L2 / L4 and C's L2 /
+  8-terminal chip arrays (grey, half-round terminations, unmarked), the same bodies as S304_18FPS's L1 / L2 / L4 and C's L2 /
   L5 (BK20104M121-T bead arrays on DATA0-7): 4-line filters; L3 the same kind (its 4 lines from P3 to the die's fan-out).
   **Named by role (provisional until step 4): U3** = the sensor die (no designator printed; C's U3).
 - **Since 2026-12-07** (the user's order): U1 / U2 are **L1 / L2**, refs and silk text (SCHEMATIC.md RP).
@@ -117,8 +122,8 @@ F.Cu).
 - **Layer trial**: lt304: 4 layers (the X-ray's plane holding two strips from TH1 and V001 = In1 as drawn).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `out/review_S304_full_27/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `out/review_S304_full_27/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `out/review_S304_Nano_27FPS/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `out/review_S304_Nano_27FPS/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_review1_r4a27.md`, `step7_fix_f4a27.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -154,7 +159,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
   within the mask's noise (kept); D1 the die model (a question for the user; the user 2026-12-10: "use as is": kept as placed, no variant).
 - **3D**: U3 C's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
   shutter, P3, U1 / U2 / L3 Taiyo Yuden arrays, R2 KiCad's array, the 0402s.
-- Shared build `out/S304_full_27`: readback 0; DRC 0 / 0, 3 islands excluded.
+- Shared build `out/S304_Nano_27FPS`: readback 0; DRC 0 / 0, 3 islands excluded.
 
 ## Status
 

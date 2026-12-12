@@ -3,6 +3,11 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
+> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
+> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
+> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
+
 All files were downloaded from the manufacturer's own site on 2026-11-22. Page numbers are PDF page numbers (1-based), followed by the printed page or figure label where it differs.
 
 | Part | Document (title / revision) | Source URL | Local file | Size (bytes) | Pinout | Land pattern / package |
@@ -46,4 +51,4 @@ Fetched with curl; each checked with `file` (PDF). Where the manufacturer's serv
 ## Sensor boards (the user, 2026-12-01)
 
 | Hirose DF40C-24DP-0.4V(51) (processor side, P1) / DF40C-24DS-0.4V(51) (sensor side, J1): the sensor's board-to-board connector "supposedly" (the user) | three screenshots the user gave (a camera core's connector table and schematic symbols; source document not named) | the user's files `Desktop/uploads/Screenshot 2026-12-01 at 22.36.10 / 22.36.17 / 22.37.12.png` (copied) | DF40-sensor-connector/sensor_connector_22.36.10.png, _22.36.17.png, _22.37.12.png | 401920 / 369271 / 431227 | 22.36.10 + 22.36.17: pin table (pin, name, type, level, description); 22.37.12: both symbols with pin numbers (transcribed in `SENSORS.md`) | none |
-| Macronix MX25L3233F (the half boards' SPI flash U3: S304_half marked "MX25 / L3233F", S206_half the same package, top blank; 8-USON 4 x 3 mm, ordering code ZB) | MX25L3233F, 3V, 32Mb, datasheet P/N PM2113 Rev. 1.7 (19 Feb 2021), 86 pages; downloaded 2026-12-02 with the user's OK | https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F,%203V,%2032Mb,%20v1.7.pdf (product page https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25L3233F) | MX25L3233F/MX25L3233F_3V_32Mb_v1.7.pdf | 1875001 (sha256 c34badd3...2822d) | p.7 section 3 "8-LAND USON (4x3mm)": 1 CS#, 2 SO/SIO1, 3 WP#/SIO2, 4 GND, 5 SI/SIO0, 6 SCLK, 7 HOLD#/SIO3, 8 VCC (as the 8-SOP) | p.80 section 20-3 "8-land USON (4x3mm)" outline (drawing only); p.76-77 ordering information (ZB = 4x3mm 8-USON); no land pattern |
+| Macronix MX25L3233F (the half boards' SPI flash U3: S304_9FPS marked "MX25 / L3233F", S206_8FPS the same package, top blank; 8-USON 4 x 3 mm, ordering code ZB) | MX25L3233F, 3V, 32Mb, datasheet P/N PM2113 Rev. 1.7 (19 Feb 2021), 86 pages; downloaded 2026-12-02 with the user's OK | https://www.macronix.com/Lists/Datasheet/Attachments/8933/MX25L3233F,%203V,%2032Mb,%20v1.7.pdf (product page https://www.macronix.com/en-us/products/NOR-Flash/Serial-NOR-Flash/Pages/spec.aspx?p=MX25L3233F) | MX25L3233F/MX25L3233F_3V_32Mb_v1.7.pdf | 1875001 (sha256 c34badd3...2822d) | p.7 section 3 "8-LAND USON (4x3mm)": 1 CS#, 2 SO/SIO1, 3 WP#/SIO2, 4 GND, 5 SI/SIO0, 6 SCLK, 7 HOLD#/SIO3, 8 VCC (as the 8-SOP) | p.80 section 20-3 "8-land USON (4x3mm)" outline (drawing only); p.76-77 ordering information (ZB = 4x3mm 8-USON); no land pattern |
