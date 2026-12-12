@@ -26,18 +26,24 @@ Changed on the way:
                kicad_photos.drop_all_images, string-aware); the "Photo ..." / "X-ray ..." user-layer names go back to
                plain User.n; then verified: brackets balance, no image / data / embedded block left, and the counts of
                footprints, pads, tracks, vias, zones, graphics, properties, models are the same as before
-  .kicad_pro   layer presets named "Photo ..." are dropped; any "last_paths" value is blanked
+  .kicad_pro   layer presets named "Photo ..." / "X-ray ..." are dropped (PHOTO_NAME: the one name rule for these
+               presets and the user layers above); any "last_paths" value is blanked
   line ends    the files git stores as text (.gitattributes: KiCad files, lib tables, .csv, .html) are written with LF
                (the tools write CRLF on Windows), so MANIFEST.sha256 matches a git checkout; .brd / .d356 / .pdf /
                .zip stay byte-exact
 
-Staging: the export is built in <DIR>.partial (beside DIR: the same git-ignored parent) with EXPORT_FAILED.txt in it
-from the start; only when every check passes is the marker removed, MANIFEST.sha256 written and the folder renamed
-to DIR (an earlier DIR is replaced only then, and only with --clean). A run that stops or fails leaves DIR as it was
-and <DIR>.partial marked failed (removed by the next run). Keep "*.partial/" git-ignored if DIR is ever a tracked folder.
+Staging: the export is built in <DIR>.partial (beside DIR: the same git-ignored parent) holding this tool's own mark
+.publish_export (tool + creation time) and EXPORT_FAILED.txt from the start; only when every check passes is
+EXPORT_FAILED.txt removed, MANIFEST.sha256 written and the folder renamed to DIR (an earlier DIR is replaced only
+then, and only with --clean). A run that stops or fails leaves DIR as it was and <DIR>.partial marked failed (removed
+by the next run). Keep "*.partial/" and "*.old/" git-ignored if DIR is ever a tracked folder.
+A folder is deleted (--clean, a leftover .partial / .old) only if this tool made it: it holds .publish_export, no
+.git and no README anywhere, and every file in it is listed in its MANIFEST.sha256 (a staging folder: its
+EXPORT_FAILED.txt instead). Links inside are removed, never entered.
 
 Options:
-  --dest DIR        where the export goes (default work/github/export); absent or empty, or --clean
+  --dest DIR        where the export goes (default work/github/export); absent or empty, or --clean; a folder holding
+                    git-tracked files is refused (git ls-files) unless --allow-tracked
   --boards LIST     comma list of boards (paths.py names) and pairs ("S+M" or the stem "S_M"); default every
                     camera / sensor board and every pair. A pair brings its two boards (its footprint libraries).
   --with-zips       also the fab zips (default off: they belong on GitHub Releases)
@@ -45,7 +51,8 @@ Options:
                     temp folder (the manufacturer models are missing there and left out; KiCad's stock models stay),
                     the STEP is checked for manufacturer names and written beside the board as <B>.step
   --step none       no STEP (default)
-  --clean           replace an existing DIR (only a folder this tool made: it holds MANIFEST.sha256 or EXPORT_FAILED.txt)
+  --clean           replace an existing DIR (only a folder this tool made, see above)
+  --allow-tracked   accept a --dest with git-tracked files (a committed export being refreshed)
   --check-only DIR  only the final checks on an existing folder, which must hold a matching MANIFEST.sha256 (a folder
                     without one is not a finished export): exit 1 on a problem
 
@@ -55,10 +62,16 @@ Final checks (any problem fails the export: exit 1, EXPORT_FAILED.txt lists the 
     (UTF-16BE) forms; path forms: X:\\Users, /c/Users, /Users/<n>, /home/<n>, Desktop / Downloads / AppData /
     OneDrive; in text files also any drive path (X:\\..., X:/...), UNC paths (\\\\server\\share) and e-mail addresses;
     in PDF content streams a drive path only with two or more folders (KiCad's glyph strings such as "(E:\\025) Tj"
-    are not paths). Scanned: every file, PDF streams (inflated) and the PDF text outside them, zip members and names
-  - no JPEG / PNG / GIF / TIFF / WEBP / HEIC data (file magic, embedded signatures, base64 starts), no "data:image/",
-    no raster image object in a PDF, no KiCad (image ...) / (data ...) / (embedded_files ...) block, no
-    kicad-embed:// link, no zstd-base64 data ("KLUv/")
+    are not paths). Scanned: every file, zip members and names, and in a PDF: every stream (inflated tolerantly:
+    a truncated one keeps its output; other filters / predictors decoded by pypdf), the PDF text outside the streams,
+    the document info, and each page's text as pypdf extracts it
+  - images: JPEG / PNG / GIF / TIFF / WEBP / BMP / HEIC-HEIF-AVIF signatures at the start of every file, zip member
+    and PDF stream; the long signatures (PNG, GIF87a/89a, RIFF....WEBP, ftyp brands, JPEG JFIF / Exif) anywhere; the
+    short ones (JPEG FFD8FF + marker, TIFF II*\\0 / MM\\0*) anywhere in non-PDF binary data; in text files base64
+    image starts (/9j/, iVBORw0KGgo, R0lGOD, UklGR, SUkqA, TU0AK) and every long base64 run decoded and tested;
+    "data:image/"; in a PDF any image (pypdf: an /Image XObject or an image filter, inline or page images; none is
+    allowed: PDF_IMAGE_ALLOW is empty); a KiCad (image ...) / (data ...) / (embedded_files ...) block, a
+    kicad-embed:// link, zstd-base64 data ("KLUv/")
   - no file over 50 MB, no relative path over 180 characters, no link / junction / reparse point
   - no 3dmodels/ (or other never-copied) folder, no never-copied file kind, nothing outside the allow-list's kinds
   - a STEP only if it names no manufacturer model (MAKER below); no .stp / .wrl / .igs at all
@@ -68,9 +81,13 @@ stripped and what was left out).
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import datetime
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import shutil
@@ -86,14 +103,19 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+import pypdf
+
 import fa
 import kicad_photos
 import paths
 
+logging.getLogger("pypdf").setLevel(logging.ERROR)      # its warnings about odd PDFs are not ours to print
 KCLI = paths.KICAD_CLI
 DEFAULT_DEST = paths.ROOT / "work" / "github" / "export"
 MANIFEST = "MANIFEST.sha256"
 FAILED = "EXPORT_FAILED.txt"
+MARKER = ".publish_export"     # this tool's own mark in every folder it makes (deleting one needs it)
+CONTROL = {MANIFEST, FAILED, MARKER}
 STAGING_SUFFIX = ".partial"
 OLD_SUFFIX = ".old"
 MB = 1e6
@@ -114,7 +136,9 @@ DENY_DIR_NAMES = {"3dmodels", "check", ".history"}            # + *-backups and 
 DENY_FILE = re.compile(r"\.kicad_prl|\.generated$|fp-info-cache|_autosave-|\.lck$|\.xml$|\.bak$|~$|^~", re.I)
 MODEL_FILE = re.compile(r"\.(step|stp|wrl|wrz|igs|iges|x_t|stl)$", re.I)
 MAKER = re.compile(r"DF40|CX60|Hirose|59453|Amphenol|ECMF02|BK20104|Taiyo[ _-]?Yuden|SamacSys", re.I)
-PHOTO_LAYER_NAME = re.compile(r"photo|x-?ray", re.I)
+# ONE name rule for what the photos add: the "Photo ..." layer presets (.kicad_pro) and the "Photo ..." / "X-ray ..."
+# user-layer names (.kicad_pcb); "Board, no photos" (a kept preset) does not match
+PHOTO_NAME = re.compile(r"^(?:Photo|X-?ray)\b", re.I)
 USER_LAYER = re.compile(r'(\(\d+ "User\.\d+" user) "([^"]*)"\)')
 
 # --- personal paths (generic; the identity strings themselves are added at run time: identity_rx()) ---
@@ -136,16 +160,27 @@ MIN_ID = 4             # identity strings shorter than this are not searched (fa
 MIN_ID_BINARY = 6      # in binary / PDF data the plain 1-byte form only from this length (chance hits)
 
 # --- images, embedded files ---
-# signatures anywhere (specific enough not to occur by chance), base64 starts of PNG / JPEG, zstd in base64
-IMG_ANYWHERE = re.compile(rb"\x89PNG\r\n\x1a\n|ftyp(?:heic|heix|hevc|heim|heis|mif1|msf1|avif)|"
-                          rb"\xff\xd8\xff[\xe0-\xef]..(?:JFIF|Exif)|iVBORw0KGgo|/9j/4|KLUv/", re.S)
+# long signatures: anywhere in any buffer (PDF data too: too specific to occur by chance)
+IMG_SIG = re.compile(rb"\x89PNG\r\n\x1a\n|GIF8[79]a|RIFF.{4}WEBP|ftyp(?:heic|heix|hevc|hevx|heim|heis|mif1|msf1|avif|avis)|"
+                     rb"\xff\xd8\xff[\xe0-\xef]..(?:JFIF|Exif)", re.S)
+# short signatures: anywhere in non-PDF binary data only (in compressed PDF data they would occur by chance)
+IMG_SIG_BINARY = re.compile(rb"\xff\xd8\xff[\xe0-\xef\xdb\xc0\xc4\xfe]|II\*\x00|MM\x00\*")
+# text files: base64 starts of JPEG, PNG, GIF, RIFF (WEBP), TIFF (II / MM), zstd; and every long base64 run's start
+B64_IMG = re.compile(rb"/9j/|iVBORw0KGgo|R0lGOD|UklGR|SUkqA|TU0AK|KLUv/")
+B64_RUN = re.compile(rb"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{16,}")
 DATA_URL = re.compile(rb"data:image/", re.I)
+# PDF: image filters, and the PDFs (relative path -> number of images) allowed to hold images: none. KiCad plots
+# vector graphics only and fab.py's drawings are KiCad plots, so an image in an exported PDF can only be a leak.
+PDF_IMAGE_FILTERS = {"/DCTDecode", "/JPXDecode", "/JBIG2Decode", "/CCITTFaxDecode"}
+PDF_IMAGE_ALLOW: dict = {}
 # KiCad image / embedded-file blocks (KiCad 9/10: (embedded_files (file (name ..) (type ..) (data |KLUv/...|))))
 KICAD_BLOCK = re.compile(rb"\(image\s*[\r\n]|\(image\s+\((?:at|scale|layer|uuid|data)\b|\(data\s*[\r\n\"|]|"
                          rb"\(embedded_files\s*\(|kicad-embed://")
 EMBEDDED = re.compile(rb"\(embedded_files\s*\(|kicad-embed://|\(data\s*\||KLUv/")
 PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
-PDF_IMAGE = re.compile(rb"/Subtype\s*/Image|/DCTDecode|/JPXDecode")
+PDF_IMAGE = re.compile(rb"/Subtype\s*/Image|/DCTDecode|/JPXDecode|/JBIG2Decode|/CCITTFaxDecode")   # raw (pypdf: decoded names)
+PDF_OBJ = re.compile(rb"(\d+)\s+(\d+)\s+obj\b")
+PDF_STATS: Counter = Counter()  # how the PDFs were scanned (streams inflated / decoded, pages, text, images)
 # s-expressions: a "..." string (skipped) | an opening bracket with its head | a closing bracket
 SX = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|\(([A-Za-z_][\w.]*)?|\)', re.S)
 # the board items whose number must not change when the images go (plain count: prose hits are equal on both sides)
@@ -493,7 +528,7 @@ def strip_pcb(text: str, what: str):
 
     def ren(m):
         nonlocal renamed
-        if PHOTO_LAYER_NAME.search(m.group(2)):
+        if PHOTO_NAME.search(m.group(2)):
             renamed += 1
             return m.group(1) + ")"
         return m.group(0)
@@ -512,12 +547,13 @@ def strip_pcb(text: str, what: str):
 
 
 def clean_pro(raw: bytes):
-    """Drop the "Photo ..." layer presets, blank "last_paths"; unchanged bytes when there is nothing to do."""
+    """Drop the "Photo ..." / "X-ray ..." layer presets (PHOTO_NAME), blank "last_paths"; unchanged bytes when there
+    is nothing to do."""
     d = json.loads(raw.decode("utf-8"))
     dropped = blanked = 0
     b = d.get("board")
     if isinstance(b, dict) and isinstance(b.get("layer_presets"), list):
-        keep = [p for p in b["layer_presets"] if not str((p or {}).get("name", "")).startswith("Photo")]
+        keep = [p for p in b["layer_presets"] if not PHOTO_NAME.search(str((p or {}).get("name", "")))]
         dropped = len(b["layer_presets"]) - len(keep)
         b["layer_presets"] = keep
 
@@ -619,19 +655,20 @@ def clean_step(B: str, dest: Path, problems: list):
 
 # ------------------------------------------------------------------------------------------------- checks
 def image_magic(b: bytes):
+    """The image format whose file signature b starts with (None if none)."""
     if b[:3] == b"\xff\xd8\xff":
         return "JPEG"
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         return "PNG"
-    if b[:4] == b"GIF8":
+    if b[:6] in (b"GIF87a", b"GIF89a"):
         return "GIF"
     if b[:4] in (b"II*\x00", b"MM\x00*"):
         return "TIFF"
     if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
         return "WEBP"
     if b[4:8] == b"ftyp":
-        return "HEIC / MP4-family (" + b[8:12].decode("latin-1") + ")"
-    if b[:2] == b"BM" and len(b) > 14 and int.from_bytes(b[2:6], "little") == len(b):
+        return "HEIC / HEIF / AVIF / MP4 (ftyp " + b[8:12].decode("latin-1") + ")"
+    if b[:2] == b"BM" and len(b) >= 10 and b[6:10] == b"\x00\x00\x00\x00":      # BMP: "BM", size, 4 reserved zeros
         return "BMP"
     return None
 
@@ -649,30 +686,133 @@ def buffer_mode(data: bytes, suffix: str) -> str:
         return "binary"
 
 
+def b64_image(data: bytes):
+    """(format, match) of the first base64 run (16+ characters) whose start decodes to an image signature."""
+    for m in B64_RUN.finditer(data):
+        try:
+            head = base64.b64decode(m.group(0)[:16])
+        except (binascii.Error, ValueError):
+            continue
+        k = image_magic(head)
+        if k:
+            return k, m
+    return None
+
+
+def pdf_names(v) -> list:
+    """A PDF /Filter value (a name or an array of names) as a list of strings."""
+    if v is None:
+        return []
+    v = v.get_object() if hasattr(v, "get_object") else v
+    return [str(x) for x in v] if isinstance(v, (list, pypdf.generic.ArrayObject)) else [str(v)]
+
+
+def scan_pdf(label: str, data: bytes, problems: list, depth: int) -> bytes:
+    """A PDF's streams (raw pass: every stream ... endstream, inflated tolerantly), then pypdf: every stream object
+    with other filters / predictors decoded, image objects, the document info, each page's text and images.
+    Returns the PDF bytes outside the streams (scanned by the caller)."""
+    S = PDF_STATS
+    S["PDF files"] += 1
+    rest, last, partial = [], 0, set()
+    for i, sm in enumerate(PDF_STREAM.finditer(data)):
+        rest.append(data[last:sm.start(1)])
+        last = sm.end(1)
+        body = sm.group(1)
+        S["streams found (raw pass)"] += 1
+        o = zlib.decompressobj()
+        try:
+            out = o.decompress(body)
+            if o.eof:
+                S["  inflated completely"] += 1
+            else:                                         # short capture / truncated: pypdf decodes it again by /Length
+                S["  inflated, partial output kept (decoded again by pypdf)"] += 1
+                hdr = None
+                for hdr in PDF_OBJ.finditer(data, max(0, sm.start() - 8192), sm.start()):
+                    pass
+                if hdr:
+                    partial.add(int(hdr.group(1)))
+            body = out
+        except zlib.error:
+            S["  not deflate data (stored, or another filter: pypdf decodes those)"] += 1
+        scan_bytes(f"{label} [stream {i}]", body, ".pdfstream", problems, depth + 1)
+    rest.append(data[last:])
+    if PDF_IMAGE.search(data):
+        problems.append(f"{label}: an image object / image filter in the PDF (raw bytes)")
+    allowed = PDF_IMAGE_ALLOW.get(label, 0)
+    try:
+        r = pypdf.PdfReader(io.BytesIO(data), strict=False)
+        pages = list(r.pages)
+    except Exception as ex:                               # noqa: BLE001 (any parser failure: not fully checked)
+        problems.append(f"{label}: pypdf cannot read the PDF ({type(ex).__name__}: {ex}): not fully checked")
+        return b"".join(rest)
+    images = page_images = 0
+    for gen, objs in r.xref.items():
+        for num in objs:
+            try:
+                ob = r.get_object(pypdf.generic.IndirectObject(num, gen, r))
+            except Exception as ex:                       # noqa: BLE001
+                problems.append(f"{label}: object {num} {gen} not readable ({type(ex).__name__}): not checked")
+                continue
+            if not isinstance(ob, pypdf.generic.StreamObject):
+                continue
+            S["stream objects (pypdf)"] += 1
+            filters = pdf_names(ob.get("/Filter"))
+            if str(ob.get("/Subtype")) == "/Image" or set(filters) & PDF_IMAGE_FILTERS:
+                images += 1
+            plain = filters in ([], ["/FlateDecode"]) and "/DecodeParms" not in ob and "/DP" not in ob
+            if plain and num not in partial:
+                continue                                  # the raw pass scanned it completely
+            try:
+                dec = ob.get_data()
+            except Exception as ex:                       # noqa: BLE001
+                problems.append(f"{label}: stream object {num} ({filters}) not decodable ({type(ex).__name__}): "
+                                f"not scanned")
+                continue
+            S["  decoded by pypdf (" + ("partial in the raw pass" if plain else "other filters / predictors") + ")"] += 1
+            scan_bytes(f"{label} [object {num}]", dec, ".pdfstream", problems, depth + 1)
+    info = r.metadata or {}
+    for k, v in info.items():
+        scan_text(f"{label} [info {k}]", str(v), problems)
+    for n, pg in enumerate(pages):
+        S["pages"] += 1
+        try:
+            page_images += len(pg.images)
+        except Exception as ex:                           # noqa: BLE001
+            problems.append(f"{label}: page {n + 1}: images not listable ({type(ex).__name__}): not checked")
+        try:
+            tx = pg.extract_text() or ""
+        except Exception as ex:                           # noqa: BLE001
+            problems.append(f"{label}: page {n + 1}: text not extractable ({type(ex).__name__}): not checked")
+            continue
+        S["page text characters"] += len(tx)
+        scan_text(f"{label} [page {n + 1} text]", tx, problems)
+    S["image objects"] += images
+    S["page images (incl. inline)"] += page_images
+    if max(images, page_images) > allowed:
+        problems.append(f"{label}: image(s) in the PDF: {images} image object(s), {page_images} page image(s) "
+                        f"(inline ones included; allowed: {allowed})")
+    return b"".join(rest)
+
+
+def scan_text(label: str, text: str, problems: list):
+    """Personal data in a decoded text (PDF page text, document info)."""
+    data = text.encode("utf-8")
+    for what, m in leak_hits(data, "text"):
+        s = data[max(0, m.start() - 25):m.end() + 25].decode("utf-8", errors="replace")
+        problems.append(f"{label}: {what} near {s!r}")
+
+
 def scan_bytes(label: str, data: bytes, suffix: str, problems: list, depth: int = 0):
     """Every content rule on one buffer (a file, a zip member, a PDF stream, the PDF outside its streams)."""
     m = image_magic(data)
     if m:
-        problems.append(f"{label}: {m} image data")
-    for rx in (IMG_ANYWHERE, DATA_URL):
+        problems.append(f"{label}: {m} image data (signature at the start)")
+    for rx in (IMG_SIG, DATA_URL):
         m = rx.search(data)
         if m:
-            problems.append(f"{label}: image signature / data URL / embedded data {m.group(0)[:12]!r} at byte {m.start()}")
+            problems.append(f"{label}: image signature / data URL {m.group(0)[:12]!r} at byte {m.start()}")
     if suffix == ".pdf" and depth < 2:
-        if PDF_IMAGE.search(data):
-            problems.append(f"{label}: a raster image object in the PDF")
-        rest, last = [], 0
-        for i, sm in enumerate(PDF_STREAM.finditer(data)):
-            rest.append(data[last:sm.start(1)])
-            last = sm.end(1)
-            body = sm.group(1)
-            try:
-                body = zlib.decompressobj().decompress(body)
-            except zlib.error:
-                pass                                      # scanned as it is (binary rules)
-            scan_bytes(f"{label} [stream {i}]", body, ".pdfstream", problems, depth + 1)
-        rest.append(data[last:])
-        data = b"".join(rest)                             # the PDF's own text (objects, Info) without the streams
+        data = scan_pdf(label, data, problems, depth)     # the PDF's own bytes (objects, Info) without the streams
     if suffix == ".zip" and depth < 2:
         try:
             with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -688,6 +828,17 @@ def scan_bytes(label: str, data: bytes, suffix: str, problems: list, depth: int 
             problems.append(f"{label}: not a readable zip")
         return                                            # the compressed bytes themselves: only through the members
     mode = buffer_mode(data, suffix)
+    if mode == "binary":
+        m = IMG_SIG_BINARY.search(data)
+        if m:
+            problems.append(f"{label}: image signature {m.group(0)!r} at byte {m.start()} (binary data)")
+    elif mode == "text":
+        m = B64_IMG.search(data)
+        if m:
+            problems.append(f"{label}: base64 image / embedded data start {m.group(0)!r} at byte {m.start()}")
+        hit = b64_image(data)
+        if hit:
+            problems.append(f"{label}: a base64 run decoding to {hit[0]} at byte {hit[1].start()}")
     for what, m in leak_hits(data, mode):
         s = data[max(0, m.start() - 25):m.end() + 25].decode("latin-1")
         problems.append(f"{label}: {what} near {s!r}")
@@ -734,12 +885,16 @@ def check(dest: Path, finished: bool) -> list:
         fa.die(f"{dest}: no such folder")
     if path_is_link(dest):
         problems.append(f"{dest.name}: the folder itself is a link / junction / reparse point")
+    PDF_STATS.clear()
     walk_dest(dest, dest, problems, files, deny_dir_names())
     for p, rel, size in files:
         name, suf = p.name, p.suffix.lower()
         if rel == FAILED:
             if finished:
                 problems.append(f"{rel}: this export did not finish or failed")
+            continue
+        if rel == MARKER:
+            scan_bytes(rel, p.read_bytes(), ".txt", problems)
             continue
         if size > MAX_FILE:
             problems.append(f"{rel}: {mb(size)} MB (over {mb(MAX_FILE)} MB)")
@@ -762,7 +917,7 @@ def check(dest: Path, finished: bool) -> list:
                 if line.strip():
                     h, _, r = line.partition("  ")
                     listed[r] = h
-            have = {rel: p for p, rel, _ in files if rel not in (MANIFEST, FAILED)}
+            have = {rel: p for p, rel, _ in files if rel not in CONTROL}
             for r in sorted(set(listed) - set(have)):
                 problems.append(f"{MANIFEST}: lists {r}, which is missing")
             for r in sorted(set(have) - set(listed)):
@@ -770,6 +925,8 @@ def check(dest: Path, finished: bool) -> list:
             for r in sorted(set(have) & set(listed)):
                 if sha256(have[r]) != listed[r]:
                     problems.append(f"{r}: its sha256 differs from {MANIFEST}")
+    if PDF_STATS:
+        print("  PDF scan: " + "; ".join(f"{k.strip()} {v}" for k, v in PDF_STATS.items()))
     return problems
 
 
@@ -784,7 +941,7 @@ def sha256(p: Path) -> str:
 def write_manifest(dest: Path):
     files = []
     walk_dest(dest, dest, [], files, set())
-    lines = [f"{sha256(p)}  {rel}" for p, rel, _ in sorted(files, key=lambda f: f[1]) if rel not in (MANIFEST, FAILED)]
+    lines = [f"{sha256(p)}  {rel}" for p, rel, _ in sorted(files, key=lambda f: f[1]) if rel not in CONTROL]
     (dest / MANIFEST).write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     return len(lines)
 
@@ -806,9 +963,55 @@ def safe_dest(dest: Path):
         fa.die(f"--dest {dest}: the project folder or above it")
 
 
-def ours(d: Path) -> bool:
-    """A folder this tool made (a finished or a failed export / staging folder)."""
-    return (d / MANIFEST).is_file() or (d / FAILED).is_file()
+def write_marker(d: Path):
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
+    (d / MARKER).write_bytes(f"made by tools/publish_export.py\ncreated {stamp}\n".encode("utf-8"))
+
+
+def not_removable(d: Path):
+    """Why the folder d must not be deleted by this tool (None: this tool made it and it holds nothing else): it
+    needs this tool's mark, no .git and no README anywhere, no link inside, and every file listed in its
+    MANIFEST.sha256 (a staging folder without a manifest: its EXPORT_FAILED.txt instead)."""
+    if not (d / MARKER).is_file():
+        return f"no {MARKER}: not made by this tool"
+    problems, files = [], []
+    walk_dest(d, d, problems, files, set())
+    if any("link" in q for q in problems):
+        return "it holds a link / junction"
+    names = [rel for _, rel, _ in files]
+    dirs = {part for rel in names for part in rel.split("/")[:-1]}
+    if ".git" in dirs or any(rel.split("/")[-1] == ".git" for rel in names):
+        return "it holds .git"
+    readme = [rel for rel in names if rel.split("/")[-1].lower().startswith("readme")]
+    if readme:
+        return f"it holds {readme[0]}"
+    if (d / MANIFEST).is_file():
+        listed = {line.partition("  ")[2] for line in (d / MANIFEST).read_text(encoding="utf-8").splitlines() if line}
+        foreign = [rel for rel in names if rel not in CONTROL and rel not in listed]
+        if foreign:
+            return f"{len(foreign)} file(s) not in its {MANIFEST}, e.g. {foreign[0]}"
+    elif not (d / FAILED).is_file():
+        return f"neither {MANIFEST} nor {FAILED}"
+    return None
+
+
+def tracked_files(d: Path) -> list:
+    """The files git tracks under d, in whatever work tree d lies in ([] when none, or no git / no work tree)."""
+    anc = d
+    while not anc.exists() and anc != anc.parent:
+        anc = anc.parent
+    try:
+        r = subprocess.run(["git", "-C", str(anc), "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                           timeout=60)
+        if r.returncode or not r.stdout.strip():
+            return []
+        top = Path(r.stdout.strip()).resolve()
+        rel = d.resolve().relative_to(top).as_posix()
+        r = subprocess.run(["git", "-C", str(top), "ls-files", "-z", "--", rel or "."], capture_output=True,
+                           timeout=120)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return []
+    return [x for x in r.stdout.decode("utf-8", errors="replace").split("\0") if x]
 
 
 def non_empty(d: Path) -> bool:
@@ -833,10 +1036,11 @@ def remove_tree(d: Path):
 
 
 def clear_leftover(d: Path, what: str):
-    """Remove a staging / old folder of an earlier run (only if this tool made it)."""
+    """Remove a staging / old folder of an earlier run (only if this tool made it and nothing else is in it)."""
     if d.exists():
-        if non_empty(d) and not ours(d):
-            fa.die(f"{d} ({what}) exists and was not made by this tool: remove it yourself")
+        why = not_removable(d) if non_empty(d) else None
+        if why:
+            fa.die(f"{d} ({what}) is not deleted: {why}; remove it yourself")
         remove_tree(d)
 
 
@@ -869,6 +1073,7 @@ def main():
     ap.add_argument("--with-zips", action="store_true", help="also the fab zips")
     ap.add_argument("--step", choices=("clean", "none"), default="none")
     ap.add_argument("--clean", action="store_true", help="replace an existing --dest (only an earlier export)")
+    ap.add_argument("--allow-tracked", action="store_true", help="accept a --dest holding git-tracked files")
     ap.add_argument("--check-only", type=Path, metavar="DIR", help="only the final checks on DIR")
     a = ap.parse_args()
     print(f"identity patterns: {len(identity_strings())} strings (user, machine, git), found at run time")
@@ -888,15 +1093,23 @@ def main():
     staging = dest.with_name(dest.name + STAGING_SUFFIX)
     for d in (dest, staging, dest.with_name(dest.name + OLD_SUFFIX)):
         safe_dest(d)
+    tracked = tracked_files(dest)
+    if tracked:
+        if not a.allow_tracked:
+            fa.die(f"--dest {paths.rel(dest)} holds {len(tracked)} git-tracked file(s) (e.g. {tracked[0]}): not "
+                   f"written; pass --allow-tracked to refresh a committed export")
+        print(f"note: --dest holds {len(tracked)} git-tracked file(s) (--allow-tracked)")
     if non_empty(dest):
         if not a.clean:
             fa.die(f"{paths.rel(dest)} is not empty: delete it or pass --clean")
-        if not ours(dest):
-            fa.die(f"--clean: {paths.rel(dest)} holds no {MANIFEST} / {FAILED}: not made by this tool, not replaced")
+        why = not_removable(dest)
+        if why:
+            fa.die(f"--clean: {paths.rel(dest)} is not replaced: {why}")
     for d, what in ((staging, "the staging folder of an earlier run"), (dest.with_name(dest.name + OLD_SUFFIX),
                                                                        "an earlier export being replaced")):
-        if non_empty(d) and not ours(d):
-            fa.die(f"{d} ({what}) exists and was not made by this tool: remove it yourself")
+        why = not_removable(d) if non_empty(d) else None
+        if why:
+            fa.die(f"{d} ({what}) is in the way and is not deleted: {why}; remove it yourself")
     boards, pairs, notes = select(a.boards)
     out_root = paths.out_root()
     for top in [paths.board_out(B) for B in boards] + [paths.pair_out(P) for P in pairs]:
@@ -922,6 +1135,7 @@ def main():
 
     clear_leftover(staging, "the staging folder of an earlier run")
     staging.mkdir(parents=True)
+    write_marker(staging)
     (staging / FAILED).write_text("export started, not finished\n", encoding="utf-8")
 
     t0 = time.time()

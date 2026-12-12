@@ -70,30 +70,39 @@ def image_block(jpg: bytes, layer_name: str, centre_mm, scale: float, uid: str) 
             f'\t\t(scale {scale:.9f})\n\t\t(locked yes)\n\t\t(uuid "{uid}")\n\t\t(data\n{lines}\n\t\t)\n\t)\n')
 
 
+# an s-expression token for bracket counting: a "..." string (with \" and \\ escapes; skipped whole) or a bracket
+SX_TOKEN = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|[()]', re.S)
+
+
+def block_end(text: str, start: int) -> int:
+    """The index of the ")" that closes the s-expression opening at text[start]; brackets inside "..." strings do
+    not count (a "(" in a string would move the end and take the rest of the board with the block). -1: not closed."""
+    depth = 0
+    for m in SX_TOKEN.finditer(text, start):
+        t = m.group(0)
+        if t == "(":
+            depth += 1
+        elif t == ")":
+            depth -= 1
+            if depth == 0:
+                return m.start()
+    return -1
+
+
 def drop_blocks(text: str, uids) -> str:
-    """Remove top-level (image ...) blocks carrying one of our ids (a re-run replaces them)."""
+    """Remove top-level (image ...) blocks carrying one of our ids (a re-run replaces them); string-aware (block_end)."""
     for uid in uids:
         k = text.find(f'(uuid "{uid}")')
         if k < 0:
             continue
         s = text.rfind("\t(image", 0, k)
-        depth, i = 0, s + 1
-        while True:
-            c = text[i]
-            if c == "(":
-                depth += 1
-            elif c == ")":
-                depth -= 1
-                if depth == 0:
-                    break
-            i += 1
-        e = text.find("\n", i) + 1
+        j = block_end(text, s + 1)
+        if j < 0:
+            raise ValueError(f"the (image ...) block with the id {uid} is not closed")
+        e = text.find("\n", j)
+        e = e + 1 if e >= 0 else len(text)
         text = text[:s] + text[e:]
     return text
-
-
-# an s-expression token for bracket counting: a "..." string (with \" and \\ escapes; skipped whole) or a bracket
-SX_TOKEN = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|[()]', re.S)
 
 
 def drop_all_images(text: str) -> str:
@@ -107,16 +116,7 @@ def drop_all_images(text: str) -> str:
             out.append(text[i:])
             return "".join(out)
         s += 1
-        depth, j = 0, -1
-        for m in SX_TOKEN.finditer(text, s + 1):
-            t = m.group(0)
-            if t == "(":
-                depth += 1
-            elif t == ")":
-                depth -= 1
-                if depth == 0:
-                    j = m.start()
-                    break
+        j = block_end(text, s + 1)
         if j < 0:
             raise ValueError(f"an (image ...) block at character {s} is not closed")
         out.append(text[i:s])
