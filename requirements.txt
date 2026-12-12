@@ -1,0 +1,10 @@
+# Python 3.11+ (tested with 3.13). KiCad 10.0.x must be installed too: tools/paths.py KICAD_DIR
+# (default C:\Program Files\KiCad\10.0; set the environment variable KICAD_DIR elsewhere).
+# Optional, for the rename / layout checks only: pdftotext (poppler).
+PyYAML==6.0.4
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+shapely==2.2.0
+gerbonara==1.6.3
+pypdf==7.1.1
+pillow==13.0.0

@@ -16,3 +16,33 @@ fp-info-cache
 # manufacturers' 3D models (their licences): not in git, listed in <board>/models/INDEX.md
 */models/*
 !*/models/INDEX.md
+*.JPG
+*.JPEG
+*.PNG
+*.heic
+*.HEIC
+*.webp
+*.gif
+# the user's drawing / model zips and fab zips (fab zips go to releases, not git)
+*.zip
+# 3D models anywhere (manufacturers' licences); the boards' models/ folders are listed in models/INDEX.md
+*.step
+*.stp
+*.wrl
+*.igs
+*.kicad_prl*
+# KiCad local history, autosaves, locks
+.history/
+_autosave-*
+*.lck
+~*
+*.bak
+*.orig
+*.log
+# editors / OS / agent settings
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/

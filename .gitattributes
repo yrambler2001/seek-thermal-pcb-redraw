@@ -1,0 +1,26 @@
+# Text files are stored with LF (the tools write LF on every OS)
+* text=auto eol=lf
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_sym text eol=lf
+*.kicad_mod text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_dru text eol=lf
+fp-lib-table text eol=lf
+sym-lib-table text eol=lf
+*.sh text eol=lf
+# fab outputs byte-exact (kicad-cli writes CRLF on Windows; the zips must match the loose files)
+*.gbr -text
+*.g[0-9] -text
+*.g[tb][lospm] -text
+*.gm1 -text
+*.gbrjob -text
+*.drl -text
+*.d356 -text
+*.brd -text
+# binary
+*.zip binary
+*.pdf binary
+*.step binary
+*.png binary
+*.jpg binary
