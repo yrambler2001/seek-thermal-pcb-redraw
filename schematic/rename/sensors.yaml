@@ -1,0 +1,200 @@
+# Sensor-board rename: the mapping, the orchestrator's decisions N1-N9 and what keeps its old spelling (the user,
+# 2026-12-12). tools/sensor_rename.py executes this file (dry run -> work/rename2/plan.yaml + plan.md; then
+# --apply-moves / --apply-edits / --apply-docs), tools/rename_check.py --map schematic/rename/sensors.yaml verifies
+# the rebuild; both decide nothing. Written by tooling agent sr1 (report schematic/reviews/rename2_tooling_sr1.md);
+# precedent: the A-D rename (schematic/rename/boards.yaml, schematic/reviews/fw_pins/rename_plan.md). This file and
+# the review reports keep the old names by design.
+
+# N1: old -> new. The user typed "304_18FPS"; read as S304_18FPS like the other four. No new name holds an old one,
+# none is a prefix of another; S304_full IS a prefix of S304_full_27 (the token rule guards it: S304_full(?!_27)).
+mapping:
+  S206_full: S206_32FPS
+  S206_half: S206_8FPS
+  S304_full: S304_18FPS
+  S304_half: S304_9FPS
+  S304_full_27: S304_Nano_27FPS
+main_boards: [Mosaic, Compact, Compact_Pro, Nano]          # keep their names (and selftest)
+pairs: {S206_full: Mosaic, S206_half: Mosaic, S304_full: Mosaic, S304_half: Mosaic, S304_full_27: Nano}
+
+# N3: land-type names carrying a board abbreviation (as a `_<abbr>` suffix) take the full new board name in its place
+# (precedent O3: ARRAY0804_8P_A -> ARRAY0804_8P_Mosaic). The tool checks that every land name it changes is listed
+# here (anything else is a problem). X2SON4_DQN_W10.3_S304F is a DELETED type (S304_full README "fx3a", notes only):
+# renamed with the others for one spelling everywhere (open question Q2 in the sr1 report).
+land_abbreviations: {S206F: S206_full, S206H: S206_half, S304F: S304_full, S304H: S304_half, S27: S304_full_27}
+land_types:
+  SENSOR_18P_P0.229_S206F: SENSOR_18P_P0.229_S206_32FPS
+  SENSOR_18P_P0.233_S206H: SENSOR_18P_P0.233_S206_8FPS
+  SENSOR_23P_P0.24_S304F: SENSOR_23P_P0.24_S304_18FPS
+  SENSOR_23P_P0.24_S304H: SENSOR_23P_P0.24_S304_9FPS
+  SENSOR_23P_P0.24_S27: SENSOR_23P_P0.24_S304_Nano_27FPS
+  DF40C_24DP_P0.4_S27: DF40C_24DP_P0.4_S304_Nano_27FPS
+  X2SON4_DQN_W10.3_S304F: X2SON4_DQN_W10.3_S304_18FPS      # deleted type, named in notes only
+
+decisions:
+  N1: "names as in `mapping`"
+  N2: "git mv: the five board folders, the rename maps schematic/rename/<old>_*.yaml, the pair maps
+    schematic_common/pairs/<old>+<M>.yaml, the six land-type files of sensors_common/footprints (N3) and every other
+    tracked path with an old name (none today) except review reports (their names keep what they say)"
+  N3: "land types: `land_types` above; review report names (p3s206f ...) stay"
+  N4: "emitted texts (sheet texts, title blocks, fields, fab notes, BOM, silk): every old name -> new name (the token
+    rule). Texts that name a sensor board by the words full / half: listed by --text-candidates, not changed (none
+    found in emitted places on 2026-12-12)"
+  N5: "content edits in every live file (tools, decision YAML values / keys / comments, templates, pair maps, rename
+    maps, sensors_common, docs incl. their dated sections) + a mapping note near the top of each edited doc
+    (`mapping_note`). Kept as written: `keep_files` (review reports ...) and `keep_spans` (references that must keep
+    the old spelling: read-only inputs, the user's own folders, git-ignored files that are not renamed)"
+  N6: "work/<old> renamed in place before the rebuild (`work_rename`); out/<old>* kept until the user OKs deletion
+    (`out_after_ok`, explicit); the user's own out/ files never moved or deleted (`out_user`); each .kicad_prl copied
+    to the new project name (`prl_copies`; the rebuilt one kept as .kicad_prl.generated)"
+  N7: "PCB review pages (out/review_<old>*) not regenerated; references to them in docs take the new names (as the
+    A-D rename, O8: they are made under the new names when the user reviews again)"
+  N8: "four commits by the orchestrator: moves / tools + maps + texts / docs / verified"
+  N9: "UUIDs derived from board names (sch_ids schematic UUIDs, kicad_photos / fab image UUIDs, kicad_build zone UUIDs
+    = uuid5 of board name + zone id, pair stems) change consistently; fx3: no fill depends on an equal-priority tie,
+    so the copper must come out IDENTICAL (rename_check V4 samecopper, V9 Gerbers)"
+
+# Whole files kept as written (path regex): counted, never edited or moved.
+keep_files:
+  - {re: '(^|/)reviews/', why: "review report (dated record; N5)"}
+  - {re: '^schematic/rename/boards(_text)?\.yaml$', why: "the A-D rename's decisions (the record of that rename; read only by board_rename.py / rename_check.py in A-D mode)"}
+  - {re: '^schematic/rename/sensors\.yaml$', why: "this rename's decisions"}
+  - {re: '^tools/(sensor_rename|rename_check|board_rename)\.py$', why: "the rename tools (may name old names by design)"}
+
+# Spans kept as written inside live files ({OLD} = the old names; regexes searched per file, a token inside a span
+# is kept). Each names the code that reads the path (why it must keep the old spelling).
+keep_spans:
+  - name: photo set
+    re: 'aligned_sensors[/\\]+(?:{OLD})(?![A-Za-z0-9])(?:[/\\]+[^\s"''`)\]|,;]*)?'
+    why: "the photo pipeline's aligned photo sets uploads/aligned_sensors/<old>/ and their file names (read-only
+      inputs made under the old names): <board>/inputs.yaml layer files (fa.Board.photo_path = board folder + file;
+      the board folder moves at the same depth, so the relative paths stay valid), tools/sensor_inputs.py photo_set()
+      / ALIGNED / boards.json keys"
+  - name: pipeline stacks
+    re: 'out_sensors[/\\]+work[/\\]+(?:{OLD})(?![A-Za-z0-9])[^\s"''`)\]|,;]*'
+    why: "the photo pipeline's unmasked stacks uploads/out_sensors/work/<old>_<stem>_straight.jpg (read-only;
+      tools/sensor_inputs.py STACKS + photo_set())"
+  - name: user's source folder
+    re: '(?<![A-Za-z0-9])(?:{OLD})[/\\]+X(?![A-Za-z0-9])(?:[/\\]+[^\s"''`)\]|,;]*)?'
+    why: "the user's source folders Desktop/uploads/sensors/sensors/<old>/X/ (X-rays, HEIC; read-only;
+      tools/sensor_inputs.py SRC_ROOT + photo_set())"
+  - name: user's KiCad drawing folder
+    re: '(?<![A-Za-z0-9])(?:{OLD})_draw(?![A-Za-z0-9])[A-Za-z0-9_.-]*'
+    why: "the user's hand-made KiCad copies out/<old>_draw/, out/<old>_draw_used_2026-12-03/, out/S304_full_draw.zip
+      (user files: never moved or deleted). tools/kicad_import.py read them once (the track files' headers name
+      them); its default out/<B>_draw/ is used only by --make-copy / an import run, not at build time"
+  - name: work files outside work/<board>
+    re: '\bwork[/\\]+(?:sensors|schematic)[/\\]+[^\s"''`)\]|,;]*'
+    why: "git-ignored files outside the renamed work/<board>/ (work/sensors/n4/<old>_nets.txt,
+      work/sensors/g3m/..., work/sensors/views/g3m/..., work/schematic/ys1/<old>_sch): N6 renames only work/<old>/"
+  - name: question page files
+    re: '\bout[/\\]+sc3_questions[/\\]+[^\s"''`)\]|,;]*|(?<![A-Za-z0-9])(?:{OLD})_X\d_parts\.png'
+    why: "files of out/sc3_questions/ (a hand-made question page, not regenerated; SCHEMATIC.md names two of them)"
+  - name: old tree
+    re: '\bprev_[0-9a-f]{7}[/\\]+[^\s"''`)\]|,;]*'
+    why: "old trees out/prev_<commit>/ keep their folders"
+  - name: the user's words
+    re: '"S304_full_27''s In1 strips 6 / 14: their X-ray widths"'
+    why: "a quotation of the user's answer 4a (S304_full_27/decisions/tracks/In1.Cu/main.yaml): kept verbatim
+      (the orchestrator, 2026-12-12)"
+  - name: mapping note
+    re: '(?m)^> 2026-12-12: the sensor boards were renamed[^\n]*(?:\n> [^\n]*)*'
+    why: "this rename's mapping note (names both spellings on purpose)"
+    new_ok: true
+
+# N5: the note inserted near the top of every edited .md (after the A-D note block `after`, else after the title
+# line), wrapped at `width` columns as a blockquote, with a blank line before it.
+mapping_note:
+  after: '^> 2026-12-10: the boards were renamed'
+  width: 118
+  text: "2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full ->
+    S304_18FPS, S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H ->
+    _S206_8FPS, _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the
+    new names, dated sections included; paths into the photo sets and the user's own folders keep the old ones, as do
+    the review reports."
+
+# C-code: extra line edits the token rule does not make ({file, line, old, new}); none needed (tools/sensor_inputs.py
+# was changed BEFORE the rename: it finds the read-only inputs by the photo set's name, photo_set()).
+code: []
+
+# N6: git-ignored trees (for the scripts work/rename2/sr0_baseline.sh / sr1_rebuild.sh and the orchestrator).
+work_rename:                                   # renamed in place before the rebuild (sr1_rebuild.sh)
+  - {from: work/S206_full, to: work/S206_32FPS}
+  - {from: work/S206_half, to: work/S206_8FPS}
+  - {from: work/S304_full, to: work/S304_18FPS}
+  - {from: work/S304_half, to: work/S304_9FPS}
+  - {from: work/S304_full_27, to: work/S304_Nano_27FPS}
+work_untouched:                                # git-ignored leftovers / records with old names: not renamed
+  - "work/S304_full_A, work/S304_full_27_D, work/pairs/S206_full_A, S206_half_A, S304_full_A, S304_half_A,
+    S304_full_27_D (A-D era leftovers: already on the A-D rename's S11 deletion list)"
+  - "work/pairs/rp2_*, rp4_*, ys1_pair_*, x1a_* (old --work pair builds of agents: records)"
+  - "work/sensors/**, work/schematic/** (files named after the old boards: keep_spans 'work files outside work/<board>')"
+  - "work/rename_before (the A-D snapshot), work/rename2/before (this rename's snapshot, made by sr0)"
+  - "tools/S304_full_27/ (untracked leftover of a view run from inside tools/; not the project's)"
+prl_copies:                                    # after the rebuild: the user's view settings to the new project name
+  - "out/<old>/<old>.kicad_prl -> out/<new>/<new>.kicad_prl (also out/<old>-jlcpcb, out/<old>-pcbway): 15"
+  - "out/pairs/<old>_<M>/<old>_<M>.kicad_prl -> out/pairs/<new>_<M>/<new>_<M>.kicad_prl: 5"
+  - "copied byte for byte (as the A-D rename: KiCad rewrites the meta filename on its next save); the rebuilt file is
+    kept beside it as <new>.kicad_prl.generated"
+out_after_ok:                                  # deletable only after the user's OK (explicit list, never a glob)
+  - out/S206_full
+  - out/S206_full-jlcpcb
+  - out/S206_full-pcbway
+  - out/S206_half
+  - out/S206_half-jlcpcb
+  - out/S206_half-pcbway
+  - out/S304_full
+  - out/S304_full-jlcpcb
+  - out/S304_full-pcbway
+  - out/S304_half
+  - out/S304_half-jlcpcb
+  - out/S304_half-pcbway
+  - out/S304_full_27
+  - out/S304_full_27-jlcpcb
+  - out/S304_full_27-pcbway
+  - out/review_sch_S206_full
+  - out/review_sch_S206_half
+  - out/review_sch_S304_full
+  - out/review_sch_S304_half
+  - out/review_sch_S304_full_27
+  - out/pairs/S206_full_Mosaic
+  - out/pairs/S206_half_Mosaic
+  - out/pairs/S304_full_Mosaic
+  - out/pairs/S304_half_Mosaic
+  - out/pairs/S304_full_27_Nano
+  - out/review_sch_S206_full_Mosaic
+  - out/review_sch_S206_half_Mosaic
+  - out/review_sch_S304_full_Mosaic
+  - out/review_sch_S304_half_Mosaic
+  - out/review_sch_S304_full_27_Nano
+out_after_review_ok:                           # PCB review pages (N7): the user's comments live in the browser under
+  - out/review_S206_full                       # the old names; delete only after the user has regenerated / copied
+  - out/review_S206_full-jlcpcb                # them (no hand-made pages inside: generated files only)
+  - out/review_S206_full-pcbway
+  - out/review_S206_half
+  - out/review_S206_half-jlcpcb
+  - out/review_S206_half-pcbway
+  - out/review_S304_full
+  - out/review_S304_full-jlcpcb
+  - out/review_S304_full-pcbway
+  - out/review_S304_half
+  - out/review_S304_half-jlcpcb
+  - out/review_S304_half-pcbway
+  - out/review_S304_full_27
+  - out/review_S304_full_27-jlcpcb
+  - out/review_S304_full_27-pcbway
+out_user:                                      # the user's own files: never moved, renamed or deleted
+  - out/S206_full_draw
+  - out/S206_full_draw_used_2026-12-03
+  - out/S206_half_draw
+  - out/S206_half_draw_used_2026-12-03
+  - out/S304_full_draw
+  - out/S304_full_draw.zip
+  - out/S304_full_draw_used_2026-12-03
+  - out/S304_half_draw
+  - out/S304_half_draw_used_2026-12-03
+  - out/S304_full_27_draw
+  - out/S304_full_27_draw_used_2026-12-03
+  - out/sc3_questions
+out_ad_era:                                    # already on the A-D rename's S11 list (old main-board letters)
+  - "out/pairs/S206_full_A, S206_half_A, S304_full_A, S304_half_A, S304_full_27_D; out/review_sch_S206_full_A,
+    S206_half_A, S304_full_A, S304_half_A, S304_full_27_D"
