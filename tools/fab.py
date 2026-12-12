@@ -1,10 +1,12 @@
 """fab.py BOARD [--set NAME] [--no-step] -- the fab outputs (step 9) from the built boards, as decisions/fab.yaml says.
 
-For each set in fab.yaml (the faithful build out/<B>, or a variant's out/<B>-<variant>; build them first with
-draw.py, fab.py refuses a board older than its decision files) it writes out/<B>/fab/<set>/:
-  <B>_<set>_<finish>/      Gerber X2 (fab.yaml layers only: never the User photo layers) + job file, Excellon
+For each set in fab.yaml (the faithful build in the board folder, or a variant's build <board folder>/<variant>/;
+tools/paths.py; build them first with draw.py, fab.py refuses a board older than its decision files) it writes
+<board folder>/fab/<set>/:
+  <set> <finish>/          Gerber X2 (fab.yaml layers only: never the User photo layers) + job file, Excellon
                            drill files + drill map, IPC-D-356 netlist, fab_notes.txt, <B>_<set>_<finish>_drawing.pdf
-                           (outline with dimensions, notes, stack-up, then the drill map)
+                           (outline with dimensions, notes, stack-up, then the drill map); the folder's name has
+                           spaces for underscores (schematic/output_layout.yaml fab_finish), the files keep theirs
   <B>_<set>_<finish>.zip   that folder's fab files (what is uploaded to the fab)
   assembly/                position file and BOM (fab.yaml assembly; JLCPCB's CPL / BOM columns for assembly: jlcpcb)
   <B>_<set>.step           the board with its 3D models
@@ -30,6 +32,7 @@ from pathlib import Path
 import decisions
 import fa
 import kicad_photos
+import paths
 
 KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 NS = uuid.UUID("0b9d3c1e-5f2a-4c8e-9d7b-2e6f1a4c8b30")  # ids of the drawing items (uuid5: same on re-runs)
@@ -193,7 +196,7 @@ def main():
     cr = corner_radius(D)
     for s in sets:
         name, var = s["name"], s.get("variant")
-        src = fa.ROOT / "out" / (f"{B}-{var}" if var else B)
+        src = paths.build_out(B, var)
         plan_p = fa.work_dir(B) / ("variants/" + var if var else "") / "plan.json"
         pcb = src / f"{B}.kicad_pcb"
         newest = max(q.stat().st_mtime for q in base_files + ([ddir / "variants" / f"{var}.yaml"] + list((ddir / "variants").glob(f"{var}.*.yaml")) if var else []))
@@ -201,7 +204,7 @@ def main():
             fa.die(f"{pcb} is missing or older than the decision files: run draw.py {B}"
                    f"{' --variant ' + var if var else ''} --drc first")
         plan = json.loads(plan_p.read_text(encoding="utf-8"))
-        dst = fa.ROOT / "out" / B / "fab" / name
+        dst = paths.fab_out(B, name)
         tmp = fa.work_dir(B) / "fab" / name
         for d in (dst, tmp):
             if d.exists():
@@ -229,7 +232,7 @@ def main():
             text = set_finish(set_setup(base, aux, title), kname)
             board = tmp / f"{B}.kicad_pcb"
             board.write_text(text, encoding="utf-8")
-            fd = dst / tag
+            fd = paths.fab_finish_dir(B, name, fin)
             fd.mkdir()
             ga = ["pcb", "export", "gerbers", "-o", fd, "--layers", ",".join(F["layers"]), "--use-drill-file-origin",
                   "--precision", str(F["gerber"]["precision"])]
@@ -301,7 +304,7 @@ def main():
             with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
                 for p in sorted(fd.iterdir()):
                     z.write(p, p.name)
-            print(f"{name} / {fin}: {len(list(fd.iterdir()))} files in {fd.relative_to(fa.ROOT)}, zip "
+            print(f"{name} / {fin}: {len(list(fd.iterdir()))} files in {paths.rel(fd)}, zip "
                   f"{zp.stat().st_size / 1e3:.0f} kB")
         # assembly (one per set: the finish does not change it); the last finish's board copy is in tmp
         board = tmp / f"{B}.kicad_pcb"
@@ -328,7 +331,7 @@ def main():
                     w.writerow([r["Ref"], parts[r["Ref"]].get("value", ""), r["Package"], r["PosX"], r["PosY"],
                                 r["Rot"], r["Side"]])
         groups = write_bom(D.parts, skip, asm / f"{B}_{name}_BOM.csv", s.get("assembly") == "jlcpcb")
-        print(f"{name}: assembly {len(rows)} placements, {len(groups)} BOM lines in {asm.relative_to(fa.ROOT)}")
+        print(f"{name}: assembly {len(rows)} placements, {len(groups)} BOM lines in {paths.rel(asm)}")
         if not a.no_step:
             st = dst / f"{B}_{name}.step"
             run(["pcb", "export", "step", "-o", st, "--drill-origin", "--subst-models", "-f", board], "step")

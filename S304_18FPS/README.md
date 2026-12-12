@@ -8,6 +8,14 @@
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the shared
 inputs, the user's decisions for the sensor boards, the method and the stops are in `SENSORS.md`; the principle,
 conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in `DRAFTING.md` (for this
@@ -109,8 +117,8 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 - **Layer trial**: lt304: 4 layers (In1 ground pour with the shutter joins as islands; the X-ray's TH1 / V062 traces fit).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 7a: the table's SPI pins on GND as read; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as C; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `out/review_S304_18FPS/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304f, review r3c304f (8 wrong, fixed by f3c304f1 / f3c304f2: U2 land rule 8.84 with the GND band between U2.1 / U2.4 kept as zone ZB04 with its own rule (the user's S3c question 1), H2 rule 7.58, the strip's straight edge, the die strip's relief pockets, the three via-cap links as zones, R2's column flares); teardrops via 6.5 x 10.5, lands 4 x 7.5, none at L1-L3 / bond lands / keyholes; F pour + bond-window keep-out + supposed copper under the die, B pour (min width 1.0), In1 plane; DRC 0 unconnected, V057 via_dangling (step 8); review page `out/review_S304_18FPS/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as C; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `output/sensor/S304 18FPS/pcb review/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c304f, review r3c304f (8 wrong, fixed by f3c304f1 / f3c304f2: U2 land rule 8.84 with the GND band between U2.1 / U2.4 kept as zone ZB04 with its own rule (the user's S3c question 1), H2 rule 7.58, the strip's straight edge, the die strip's relief pockets, the three via-cap links as zones, R2's column flares); teardrops via 6.5 x 10.5, lands 4 x 7.5, none at L1-L3 / bond lands / keyholes; F pour + bond-window keep-out + supposed copper under the die, B pour (min width 1.0), In1 plane; DRC 0 unconnected, V057 via_dangling (step 8); review page `output/sensor/S304 18FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a304f, reviewer r4a304f, fixer f4a304f (`reviews/step7_draft_*.md`, `step7_review1_r4a304f.md`, `step7_fix_f4a304f.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -136,7 +144,7 @@ Drafter d8s304f, reviewer r8s304f, no fixer (`reviews/step8_*.md`); the 3D model
 - **Review** r8s304f: 0 wrong, 0 doubtful.
 - **3D**: U3 C's 23-wire 0.24 mm die (stitches on the lands), the shutter, P3, L1-L3 (Taiyo Yuden BK20104), U2,
   R1 / R2, the 0402s.
-- Shared build `out/S304_18FPS`: readback 0; DRC 0 / 0, V057 excluded.
+- Shared build `output/sensor/S304 18FPS`: readback 0; DRC 0 / 0, V057 excluded.
 
 ## Status
 

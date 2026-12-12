@@ -3,6 +3,14 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 Same principle, conventions, tools and agent rules as boards Mosaic and Nano: the top-level `README.md` (principle,
 conventions, decision-file fields, tools) and `DRAFTING.md` (rules for drafter / reader / reviewer agents; for board
 Compact_Pro every `Mosaic` in its commands and paths reads `Compact_Pro`). This file holds board Compact_Pro's
@@ -572,7 +580,7 @@ drafter ~460k tokens, reviewer ~290k, fixers ~260k / ~230k, re-reviewers ~240k /
   (small corner slivers at every relief); VCW016's sliver below min_width.
 - **Build** (`--work fp2`, all decision files): readback 0; DRC 55 clearances (the routed copper's tight spots, step
   8), H5's edge, 2 annular + 2 via_diameter (VE012 / VE013); zonecheck In1 MISSING 3116 / EXTRA 425 mil^2, In4 1053 /
-  255 (mostly the light via barrels, slivers below min_width, the relief corners). Shared build `out/Compact_Pro` rebuilt after
+  255 (mostly the light via barrels, slivers below min_width, the relief corners). Shared build `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` rebuilt after
   the user closed KiCad (2026-11-27): readback 0, the same DRC, trackcheck In1 1 / In4 2 joined.
 
 ### Step 6c batch 1 results: the In2 / In3 pours (2026-11-27, checkpoint C4)
@@ -621,7 +629,7 @@ Drafters `z2` (In2) / `z3` (In3), reviewers `rz2` / `rz3`, fixers `fz3a` / `fz3b
   (8.0) and P_E1's E edge vs g05 8.0-8.3 (7.3); VCW006's relief ~1 smaller; KiCad's sharp concave clearance corners
   (the smaller spikes, 14-33 mil^2, thick < ~3.8); P_33's finger fill 3.16 (3.7); VE036 S 5.36 (mid-gap 6.2); VE037 N
   6.35; the BUCK_MODE copper round VE016 bigger on the photo (29 mil^2: a flare, step 8).
-- **Build** (shared `out/Compact_Pro`, 2026-11-27, KiCad closed): readback 0; DRC 55 clearances (the routed copper's tight
+- **Build** (shared `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`, 2026-11-27, KiCad closed): readback 0; DRC 55 clearances (the routed copper's tight
   spots, step 8), H5's edge, 2 annular + 2 via_diameter (VE012 / VE013 on In1), 2 isolated_copper (the no-net zones
   Z304 / Z305: kept, the user's choice), 2 dangling tracks (the U3 bridges into the F.Cu west pour), 1 dangling via
   (VCW023, CAM_RW, joined on B.Cu only: step-5 routing); 11 unconnected (the F.Cu / B.Cu pours, next); trackcheck In1
@@ -686,7 +694,7 @@ them.
   ~1-1.4 wide near the strip; trace flares (teardrops, step 8); the font's 7 / W shapes and the 2 ~0.6-0.8 short at
   top / bottom; ZFE01's west tip beside TFC013 ~2 too far west (6.3 mil^2); TFC013's sharp corner where the photo's
   bend is rounded (<= 0.7).
-- **Build** (shared `out/Compact_Pro`, 2026-11-27, KiCad closed; 19 zones, 5 graphics): readback 0; DRC 63 (55 routed-copper
+- **Build** (shared `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`, 2026-11-27, KiCad closed; 19 zones, 5 graphics): readback 0; DRC 63 (55 routed-copper
   clearances, H5's edge, 2 annular + 2 via_diameter at VE012 / VE013, 2 isolated copper (In3's no-net zones), VCW023
   dangling); the U3 bridges no longer dangle; 4 unconnected (all B.Cu, next); trackcheck F.Cu 48 groups joined, 0 open
   / extra / loose, B.Cu 112 joined / 5 open (its pours); zonecheck F.Cu west box MISSING 387 / EXTRA 937 mil^2 before
@@ -738,7 +746,7 @@ D's 8d (teardrops fitted to C's own flares). Drafter `tdc`, reviewer `rtdc`, fix
   flare at L3.8's end of its link (8 mil^2); R19.2 / U5.1 0.6-1.4 narrow; KiCad limits (no one-sided fillet at an
   off-centre track end: X1.3, VE034 / VE038 on F.Cu; U3's 3.9-wide lands get none; a land's square corner under a
   flank). VE016 on In3: the photo's copper round sits ~1.3 west of the via (registration, not a teardrop).
-- **Build** (shared `out/Compact_Pro`, 2026-11-28, KiCad closed): 552 teardrop fill pieces; readback 0; DRC 63 + 4 unconnected
+- **Build** (shared `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`, 2026-11-28, KiCad closed): 552 teardrop fill pieces; readback 0; DRC 63 + 4 unconnected
   (unchanged: no item involves a teardrop); trackcheck F.Cu 48, In2 13, In3 14, B.Cu 112 joined / 5 open (its pours),
   no EXTRA JOIN; zonecheck MISSING per layer down by ~250-300 mil^2 (F.Cu 437 -> ~400, In2 1231 -> 940, In3 1762 ->
   1516; B.Cu 75 -> 37 blobs).
@@ -799,7 +807,7 @@ reviewers ~300-320k, fixer ~320k, re-reviewer ~150k).
   corners where two clearances meet (8-25 mil^2 each); TP7.1's teardrop ~1 into ZBE06's top; C18.1's one-sided flare
   (8.4 mil^2); the VDD X-band's filled inner corners at U2.E5-E4-F4 (27 mil^2, step-5 tracks); U4.7's square land
   corner over the photo's chamfer (107 mil^2) and H5's land past the chipped cut (83 mil^2) (step 8).
-- **Build** (shared `out/Compact_Pro`, 2026-11-28, KiCad closed; 35 zones, 551 teardrop pieces): readback 0; DRC 63 (55
+- **Build** (shared `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`, 2026-11-28, KiCad closed; 35 zones, 551 teardrop pieces): readback 0; DRC 63 (55
   routed-copper clearances, H5's edge, 2 annular + 2 via_diameter at VE012 / VE013 on In1, 2 isolated copper (In3's
   no-net zones), VCW023 dangling), **0 unconnected**; trackcheck F.Cu 48, In1 1, In2 13, In3 14 (2 loose: the no-net
   zones), In4 2, **B.Cu 119 groups joined**, 0 open, 0 extra joins on every layer; zonecheck B.Cu (whole board)
@@ -944,7 +952,7 @@ per Edit; `f7bm`), the combined build `rr7x`, three re-reviewers (`rr7a` / `rr7b
   C17.2's untouched sides 0.5-1), window corners drawn square (r 1-2 on the photo), the U3 window's slightly rounded
   top-right, X1's window top 0.6-1.0, the VCW009 circle's line 3.95 (ink ~4.4-5.2), the original's silk clipped round
   openings and tented vias (step 9: KiCad's "subtract mask from silk" plot option).
-- **Build** (shared `out/Compact_Pro`, rebuilt 2026-11-29, KiCad closed): readback 0; DRC 406, 0 unconnected = the known 63 +
+- **Build** (shared `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`, rebuilt 2026-11-29, KiCad closed): readback 0; DRC 406, 0 unconnected = the known 63 +
   199 `solder_mask_bridge` (the original's shared windows join lands / traces of different nets: 11 windows; KiCad
   caps the count) + 70 `text_height` / 68 `text_thickness` (KiCad's default minimums: step 8 sets C's) + 5
   `silk_overlap` (merged on the print: U2's outline / label, U6 / U4 / U1 marks) + 1 `silk_over_copper` (U3's label
@@ -1057,7 +1065,7 @@ fixers `f8a`, `f8b`; all Opus (drafters ~390-470k tokens, reviewers ~270-330k, f
 
 ### Your review in KiCad (step 8, board Compact_Pro)
 
-- **Opening it:** open `out/Compact_Pro/Compact_Pro.kicad_pro` in KiCad 10 (PCB Editor). Close KiCad before the agent rebuilds: `out/` is
+- **Opening it:** open `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/Compact_Pro.kicad_pro` in KiCad 10 (PCB Editor). Close KiCad before the agent rebuilds: `output/` is
   regenerated by every `draw.py` run, and a KiCad left open writes its old project settings over the new ones. Tell
   the agent what to change, or which edits you made in KiCad, so they move into the decision files.
 - **Photos to compare with:** every layer photo is a locked image on its own user layer, in board coordinates with the
@@ -1113,7 +1121,7 @@ models and generators for the sensor dies and the coil shutter).
 
 ### The user's review, batch 1: no hand cuts, straight sides (2026-11-30)
 
-The user reviews the drawing on the new review page (`tools/review_html.py Compact_Pro` -> `out/review_Compact_Pro/index.html`: every
+The user reviews the drawing on the new review page (`tools/review_html.py Compact_Pro` -> `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcb review/index.html`: every
 layer as KiCad draws it, its photo, the outline over the photo; middle-click comments with board mil and KiCad mm;
 question pins). Batch 1: the user's first KiCad finding ("artificial cuts" in the In2 pour) and 43 page comments
 (`Compact_Pro/reviews/step8_user_review_comments_1.md`), then the rule "all 4 sides of In1/2/3/4/F/B should be straight line
@@ -1197,7 +1205,7 @@ finish (gold) instead of grey paste, and the paste layers (the stencil) leave th
 - **No paste on the bare lands** (the user's review: "make test points, programming pins, small circles like near c26,
   sensor pads golden"): section "The user's review: gold contacts, no paste".
 - **Probe p9** (`Compact_Pro/reviews/step9_probe_p9.md`): both fabs' limits for a 6-layer 1.6 mm board read 2026-11-30; DRC 78 /
-  79 on the probe variants; 13 choices with crops on a choices page (`out/review_Compact_Pro/step9_choices.html`).
+  79 on the probe variants; 13 choices with crops on a choices page (`output/answered/review Compact Pro/step9_choices.html`).
 - **The user's choices** (all as recommended, 2026-11-30): 1a nudge every gap (52); 2a widen pour necks to 4 by easing
   the pinching neighbour (no piece lost); 3a widen the dead-end fingers; 4a / 5a accept the taper tips and the corner
   pull-back; 6a trim H5's ring at the fab's edge distance, **with the note "pcb has to be a little bit wider so that
@@ -1230,9 +1238,9 @@ finish (gold) instead of grey paste, and the paste layers (the stencil) leave th
     files, `review_html.py --variant` (comments kept per build).
 - **Builds** (2026-11-30): faithful / jlcpcb / pcbway each readback 0, **DRC 0 / 0** (3 excluded); `fab.py Compact_Pro`: 12
   zips (3 sets x 4 finishes, 21 files each), assembly 56 placements / 42 BOM lines, STEP 6.6 MB per set
-  (`out/Compact_Pro/fab/<set>/`); **gerbcheck** (gerbonara) per set: every copper layer, both masks / silks and the outline
+  (`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/fab/<set>/`); **gerbcheck** (gerbonara) per set: every copper layer, both masks / silks and the outline
   equal their design (0.0 mil^2 after edge slivers < 0.75), 144 / 144 drill hits (largest offset 0.028), no paste on
-  the 47 bare lands. Review pages: `out/review_Compact_Pro/`, `out/review_Compact_Pro-jlcpcb/`, `out/review_Compact_Pro-pcbway/`.
+  the 47 bare lands. Review pages: `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcb review/`, `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/jlcpcb/pcb review/`, `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcbway/pcb review/`.
 
 ## Firmware (the firmware-vs-PCB check, 2026-12-10 / 11)
 
@@ -1299,7 +1307,7 @@ Also on demand when a session gets long, only right after a committed sub-step.
 ## Next steps
 
 **Resume here (2026-11-30, checkpoint C7): board Compact_Pro done through step 9** (sections "Step 9 method" / "Step 9
-results"; fab files `out/Compact_Pro/fab/<set>/`, review pages `out/review_Compact_Pro/`, `out/review_Compact_Pro-jlcpcb/`, `out/review_Compact_Pro-pcbway/`;
-`out/Compact_Pro` / `out/Compact_Pro-jlcpcb` / `out/Compact_Pro-pcbway` current, KiCad closed). Next: **board Compact** (pours by the user's rules: no hand
+results"; fab files `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/fab/<set>/`, review pages `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcb review/`, `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/jlcpcb/pcb review/`, `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcbway/pcb review/`;
+`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` / `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/jlcpcb` / `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/pcbway` current, KiCad closed). Next: **board Compact** (pours by the user's rules: no hand
 cuts, straight sides, tracks not hand-drawn copper; bare test / programming / bond lands without paste), then the
 schematic.

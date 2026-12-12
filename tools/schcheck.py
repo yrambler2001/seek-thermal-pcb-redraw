@@ -4,8 +4,8 @@
   schcheck.py --pair <S>+<M> [--work NAME | --dir PATH | --netlist XML | --from-decisions] [--map FILE]
               [--report DIR]
 
-Finds <B>.kicad_sch: out/<B>/ (default), work/<B>/schematic/<NAME>/ (--work, the writer's private build), or PATH
-(--dir: a folder or a .kicad_sch file). KiCad's own tools run on a scratch COPY of the project in the report folder
+Finds <B>.kicad_sch: the board folder (default; tools/paths.py board_out), work/<B>/schematic/<NAME>/ (--work, the
+writer's private build), or PATH (--dir: a folder or a .kicad_sch file; one inside output/ reports like the default). KiCad's own tools run on a scratch COPY of the project in the report folder
 (<report>/proj), so nothing is ever written beside the schematic. Report folder: work/<B>/schematic/check/ (default),
 work/<B>/schematic/<NAME>/check/ (--work), <PATH>/check/ (--dir), or --report DIR.
 
@@ -60,6 +60,8 @@ import yaml
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
+sys.path.insert(0, str(TOOLS))
+import paths  # noqa: E402
 KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 GRID = 1.27
 EPS = 1e-4          # mm: KiCad's schematic unit is 100 nm
@@ -128,7 +130,6 @@ def yes(node):
 # ======================================================================== locating the files
 def locate(a):
     B = a.board
-    out_dir = ROOT / "out"
     if a.dir:
         p = Path(a.dir).resolve()
         if p.is_file():
@@ -139,7 +140,7 @@ def locate(a):
             if len(cands) != 1:
                 die(f"{p}: no single root schematic ({B}.kicad_sch, or one .kicad_sch with a .kicad_pro): {cands}")
             sch = cands[0]
-        inside_out = out_dir in sch.parents
+        inside_out = paths.is_output(sch)
         rep = Path(a.report).resolve() if a.report else \
             (ROOT / "work" / B / "schematic" / "check" if inside_out else sch.parent / "check")
         names = (ROOT / "work" / B / "schematic" / "names_map.yaml") if inside_out else rep / "names_map.yaml"
@@ -151,7 +152,7 @@ def locate(a):
         rep = Path(a.report).resolve() if a.report else d / "check"
         names = d / "names_map.yaml"
     else:
-        sch = out_dir / B / f"{B}.kicad_sch"
+        sch = paths.board_out(B) / f"{B}.kicad_sch"
         rep = Path(a.report).resolve() if a.report else ROOT / "work" / B / "schematic" / "check"
         names = ROOT / "work" / B / "schematic" / "names_map.yaml"
     if not sch.exists():
@@ -1479,7 +1480,7 @@ def check_pair(a):
             rep = Path(a.report).resolve() if a.report else sch.parent / "check"
             rep.mkdir(parents=True, exist_ok=True)
             copy = scratch_copy(sch, [s.path for s in load_hierarchy(sch)], rep)
-            # the pair's fp-lib-table points at out/<B>/<B>.pretty relative to the project: absolute in the copy
+            # the pair's fp-lib-table points at <board folder>/<B>.pretty relative to the project: absolute in the copy
             fpt = copy.parent / "fp-lib-table"
             if fpt.exists():
                 fpt.write_text(re.sub(r"\$\{KIPRJMOD\}/([^\")]*)", lambda m_: (sch.parent / m_.group(1)).resolve()

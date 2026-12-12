@@ -8,6 +8,14 @@
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 One of the five sensor boards: the shared inputs, the user's facts and decisions, the method and the stops are in
 `SENSORS.md`; the principle, conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in
 `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
@@ -122,8 +130,8 @@ F.Cu).
 - **Layer trial**: lt304: 4 layers (the X-ray's plane holding two strips from TH1 and V001 = In1 as drawn).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `out/review_S304_Nano_27FPS/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `out/review_S304_Nano_27FPS/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_review1_r4a27.md`, `step7_fix_f4a27.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -159,7 +167,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
   within the mask's noise (kept); D1 the die model (a question for the user; the user 2026-12-10: "use as is": kept as placed, no variant).
 - **3D**: U3 C's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
   shutter, P3, U1 / U2 / L3 Taiyo Yuden arrays, R2 KiCad's array, the 0402s.
-- Shared build `out/S304_Nano_27FPS`: readback 0; DRC 0 / 0, 3 islands excluded.
+- Shared build `output/sensor/S304 Nano 27FPS`: readback 0; DRC 0 / 0, 3 islands excluded.
 
 ## Status
 

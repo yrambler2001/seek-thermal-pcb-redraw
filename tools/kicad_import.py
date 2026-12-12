@@ -1,11 +1,13 @@
 """kicad_import.py BOARD [--from PCB] [--layers In1.Cu,In2.Cu] [--write] -- the user's tracks drawn in KiCad -> decisions.
 
-The user draws (re-routes) tracks in a COPY of the shared KiCad project, out/<B>_draw/ (made by --make-copy; draw.py
+The user draws (re-routes) tracks in a COPY of the shared KiCad project, output/user/<B> draw/ (tools/paths.py
+user_draw_dir; made by --make-copy; draw.py
 rebuilds never touch it), saves, and this tool takes the tracks of the named copper layers (default: the inner ones)
 back into the decision files. Nothing else is read from the copy (vias, zones, parts: a difference there is reported,
 not taken).
 
-  --make-copy   copy out/<B>/ (without fab/) to out/<B>_draw/ for drawing (refuses if it exists)
+  --make-copy   copy the board folder's KiCad project (not its fab/, boardview/, review / variant folders) to the
+                drawing copy (refuses if it exists)
   (default)     compare: the copy's tracks per layer with the decisions' (the board as drawn by draw.py), and list
                   unchanged   decision tracks found in the copy as drawn (same net, width, points within 0.01)
                   re-routed   a decision track gone and a new track with the same two ends: keeps the decision's id
@@ -36,6 +38,7 @@ from pathlib import Path
 
 import fa
 import decisions
+import paths
 
 TOL = 0.01  # board units: same point
 
@@ -166,20 +169,25 @@ def fmt(v):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
-    ap.add_argument("--from", dest="src", help="the edited board (default out/<B>_draw/<B>.kicad_pcb)")
+    ap.add_argument("--from", dest="src", help="the edited board (default <drawing copy>/<B>.kicad_pcb)")
     ap.add_argument("--layers", default="In1.Cu,In2.Cu")
     ap.add_argument("--make-copy", action="store_true")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
     b = fa.Board(a.board)
-    shared = fa.ROOT / "out" / a.board
-    draw_dir = fa.ROOT / "out" / f"{a.board}_draw"
+    shared = paths.board_out(a.board)
+    draw_dir = paths.user_draw_dir(a.board)
     if a.make_copy:
         if draw_dir.exists():
             fa.die(f"{draw_dir} exists (it may hold the user's drawing): not overwritten")
-        shutil.copytree(shared, draw_dir, ignore=shutil.ignore_patterns("fab", "*.lck", "*-backups", "fp-info-cache"))
-        print(f"copied {shared.relative_to(fa.ROOT)} -> {draw_dir.relative_to(fa.ROOT)} (open "
-              f"{draw_dir.relative_to(fa.ROOT)}/{a.board}.kicad_pro, draw, save)")
+        inner = paths.inner_folders()  # fab/, boardview/, the review pages, the variant builds: not the project
+
+        def skip(d, names):
+            top = Path(d).resolve() == shared.resolve()
+            return {n for n in names if (top and n in inner) or n.endswith(("-backups", ".lck")) or n == "fp-info-cache"}
+        shutil.copytree(shared, draw_dir, ignore=skip)
+        print(f"copied {paths.rel(shared)} -> {paths.rel(draw_dir)} (open "
+              f"{paths.rel(draw_dir)}/{a.board}.kicad_pro, draw, save)")
         return
     pcb = Path(a.src) if a.src else draw_dir / f"{a.board}.kicad_pcb"
     if not pcb.exists():
@@ -325,7 +333,7 @@ def main():
         if not v["add"]:
             continue
         p = b.dir / "decisions" / "tracks" / L / "user.yaml"
-        head = "" if p.exists() else (f"# {a.board} {L} -- tracks drawn by the user in KiCad (out/{a.board}_draw), taken "
+        head = "" if p.exists() else (f"# {a.board} {L} -- tracks drawn by the user in KiCad ({paths.rel(draw_dir)}), taken "
                                       f"by tools/kicad_import.py. They are the user's decisions: drafters keep them.\n")
         old = p.read_text(encoding="utf-8") if p.exists() else ""
         if old and not old.endswith("\n"):

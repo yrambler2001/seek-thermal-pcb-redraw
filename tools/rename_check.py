@@ -7,13 +7,14 @@ nothing in the project and decides nothing; it writes only its snapshot folder a
         meta.json                       BASE commit, boards, pairs, date
         manifest.json                   sha256 of every file in the board folders A/ B/ C/ D/ (tracked and ignored)
         boards/<B>/pcb/<build>/         readback.json, drc.json (build: shared, jlcpcb, pcbway)
-        boards/<B>/sch/                 out/<B>/: *.kicad_sch, <B>.kicad_pro, fp-lib-table, sym-lib-table,
+        boards/<B>/sch/                 <board folder>/ (tools/paths.py): *.kicad_sch, <B>.kicad_pro, fp-lib-table, sym-lib-table,
                                         family.kicad_sym; netlist.xml (a fresh kicad-cli kicadxml export);
                                         schcheck.json (work/<B>/schematic/check/)
         boards/<B>/fab/<set>/           first/ (the first finish's folder: Gerbers, drill + maps, job file, d356,
-                                        fab_notes.txt, drawing), notes/<finish>.txt (every finish), assembly/,
+                                        fab_notes.txt, drawing), first_name.txt, first_finish.txt (its finish key),
+                                        notes/<finish key>.txt (every finish; older snapshots: <folder name>.txt), assembly/,
                                         zips.json (every zip's file list), step.json (size)
-        pairs/<stem>/                   out/pairs/<stem>/ the same files + netlist.xml + check/schcheck.json
+        pairs/<stem>/                   the pair folder (tools/paths.py pair_out) the same files + netlist.xml + check/schcheck.json
         logs/                           the baseline run's logs (<tag>_*)
   rename_check.py [--before work/rename_before] [--plan work/rename/plan.yaml] [--logs work/rename/logs]
                   [--tag rn1] [--before-tag rn0] [--report FILE] [--only V4,V6] [--identity]
@@ -84,6 +85,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import board_rename as BR  # noqa: E402
+import paths  # noqa: E402
 
 KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 BUILDS = {"shared": "", "jlcpcb": "variants/jlcpcb", "pcbway": "variants/pcbway"}
@@ -114,6 +116,15 @@ def git(*a, check=True):
     if check and r.returncode:
         die(f"git {' '.join(a)}: {r.stderr.strip()}")
     return r.stdout
+
+
+def finish_dirs(b, st, existing=True):
+    """[(finish key, fab.py's finish folder)] of board b's fab set st in fab.yaml's order (tools/paths.py names the
+    folder); existing=True: only the folders that are there."""
+    F = yaml.safe_load((ROOT / b / "decisions" / "fab.yaml").read_text(encoding="utf-8")) or {}
+    s = next((x for x in F.get("sets") or [] if x.get("name") == st), None) or {}
+    out = [(str(f), paths.fab_finish_dir(b, st, str(f))) for f in s.get("finishes") or []]
+    return [x for x in out if x[1].is_dir()] if existing else out
 
 
 def export_netlist(sch, out):
@@ -298,12 +309,12 @@ def snapshot(a):
     (dst / "manifest.json").write_text(json.dumps(man, indent=0, sort_keys=True), encoding="utf-8")
     fab_set = {b for b, _ in N.fab_boards()}
     for b, _n in N.bv_boards():
-        brd = ROOT / "out" / b / "boardview" / f"{b}.brd"
+        brd = paths.boardview_out(b) / f"{b}.brd"
         if brd.is_file():
             (dst / "boards" / b / "boardview").mkdir(parents=True, exist_ok=True)
             shutil.copy2(brd, dst / "boards" / b / "boardview" / brd.name)
         else:
-            problems.append(f"{b}: no {brd.relative_to(ROOT)}")
+            problems.append(f"{b}: no {paths.rel(brd)}")
     for b, _n in N.boards():
         d = dst / "boards" / b
         for build, sub in BUILDS.items():
@@ -314,7 +325,7 @@ def snapshot(a):
                     shutil.copy2(src / f, d / "pcb" / build / f)
                 else:
                     problems.append(f"{b} {build}: no {src / f}")
-        o = ROOT / "out" / b
+        o = paths.board_out(b)
         (d / "sch").mkdir(parents=True)
         for f in list(o.glob("*.kicad_sch")) + [o / f"{b}.kicad_pro"] + [o / t for t in SCH_TABLES]:
             if f.is_file():
@@ -325,19 +336,20 @@ def snapshot(a):
         if sj.is_file():
             shutil.copy2(sj, d / "sch" / "schcheck.json")
         for st in (SETS if b in fab_set else ()):
-            fd = o / "fab" / st
+            fd = paths.fab_out(b, st)
             if not fd.is_dir():
                 problems.append(f"{b}: no {fd}")
                 continue
             t = d / "fab" / st
-            fins = sorted(p for p in fd.iterdir() if p.is_dir() and p.name.startswith(f"{b}_{st}_"))
+            fins = finish_dirs(b, st)                       # [(finish key, folder)] in fab.yaml's order
             if fins:
-                shutil.copytree(fins[0], t / "first")
-                (t / "first_name.txt").write_text(fins[0].name, encoding="utf-8")
+                shutil.copytree(fins[0][1], t / "first")
+                (t / "first_name.txt").write_text(fins[0][1].name, encoding="utf-8")
+                (t / "first_finish.txt").write_text(fins[0][0], encoding="utf-8")
             (t / "notes").mkdir(parents=True, exist_ok=True)
-            for fin in fins:
+            for fk, fin in fins:
                 if (fin / "fab_notes.txt").is_file():
-                    shutil.copy2(fin / "fab_notes.txt", t / "notes" / f"{fin.name}.txt")
+                    shutil.copy2(fin / "fab_notes.txt", t / "notes" / f"{fk}.txt")
             if (fd / "assembly").is_dir():
                 shutil.copytree(fd / "assembly", t / "assembly")
             zips = {}
@@ -350,7 +362,7 @@ def snapshot(a):
                                          encoding="utf-8")
     for pair in pairs:
         stem = pair.replace("+", "_")
-        o = ROOT / "out" / "pairs" / stem
+        o = paths.pair_out(stem)
         d = dst / "pairs" / stem
         d.mkdir(parents=True)
         for f in list(o.glob("*.kicad_sch")) + [o / f"{stem}.kicad_pro"] + [o / t for t in SCH_TABLES]:
@@ -809,7 +821,7 @@ class Checker:
 
     def v6(self):
         for old, new in self.N.boards():
-            bdir, adir = self.before / "boards" / old / "sch", ROOT / "out" / new
+            bdir, adir = self.before / "boards" / old / "sch", paths.board_out(new)
             if not bdir.is_dir() or not adir.is_dir():
                 self.R.missing("V6", f"{new}: schematic folder missing")
                 continue
@@ -869,7 +881,7 @@ class Checker:
         for old, new in self.N.boards():
             fb = self.before / "boards" / old / "sch" / "netlist.xml"
             fa_ = self.tmp / f"{new}.xml"
-            if not fb.is_file() or not export_netlist(ROOT / "out" / new / f"{new}.kicad_sch", fa_):
+            if not fb.is_file() or not export_netlist(paths.board_out(new) / f"{new}.kicad_sch", fa_):
                 self.R.missing("V7", f"{new}: netlist missing (before {fb.is_file()})")
                 continue
             self.net_compare("V7", new, fb, fa_, old, new)
@@ -895,7 +907,7 @@ class Checker:
                     continue
                 self.compare_lines("V8", f"{nstem} {kind}", b, self.lines(la, rx) if la is not None else None,
                                    main, newm)
-            bdir, adir = self.before / "pairs" / stem, ROOT / "out" / "pairs" / nstem
+            bdir, adir = self.before / "pairs" / stem, paths.pair_out(nstem)
             if not bdir.is_dir() or not adir.is_dir():
                 self.R.missing("V8", f"{nstem}: pair folder missing")
                 self.compare_lines("V8", f"{nstem} plint", *plint, main, newm)
@@ -1012,7 +1024,7 @@ class Checker:
         for old, new in self.N.fab_boards():
             for st in SETS:
                 bd = self.before / "boards" / old / "fab" / st
-                ad = ROOT / "out" / new / "fab" / st
+                ad = paths.fab_out(new, st)
                 lb, la = self.log(self.a.before_tag, f"gerbcheck_{old}_{st}"), self.log(self.a.tag, f"gerbcheck_{new}_{st}")
                 grx = r"summary:|^drills|Paste:|^Edge"
                 gcheck = (self.lines(lb, grx) if lb is not None else None, self.lines(la, grx) if la is not None else None)
@@ -1038,7 +1050,8 @@ class Checker:
         if not first:
             self.R.missing("V9", f"{new} {st}: no finish folder in the snapshot")
             return None
-        nfirst = self.N.files(first, old, new)
+        ffin = rtext(bd / "first_finish.txt").strip() if (bd / "first_finish.txt").is_file() else None
+        nfirst = paths.fab_finish_name(new, st, ffin) if ffin else self.N.files(first, old, new)
         fb_dir, fa_dir = bd / "first", ad / nfirst
         if not fa_dir.is_dir():
             self.R.bad("V9", f"{new} {st}: {nfirst} missing")
@@ -1111,8 +1124,9 @@ class Checker:
         for x in bad:
             self.R.bad("V9", f"{new} {st}: {x}")
         # every finish's notes, assembly, zip lists, STEP
+        fks = {fk for fk, _ in finish_dirs(new, st, existing=False)}
         for f in sorted((bd / "notes").glob("*.txt")):
-            nf = self.N.files(f.stem, old, new)
+            nf = paths.fab_finish_name(new, st, f.stem) if f.stem in fks else self.N.files(f.stem, old, new)
             pa = ad / nf / "fab_notes.txt"
             if not pa.is_file():
                 self.R.bad("V9", f"{new} {st}: {nf}/fab_notes.txt missing")
@@ -1151,11 +1165,11 @@ class Checker:
 
     # ---------------------------------------------------------------- V10
     def v10(self):
-        items = [(o, n, f"review_{o}", f"review_{n}", ROOT / "out" / f"review_sch_{n}" / f"{n}_schematic.pdf")
+        items = [(o, n, f"review_{o}", f"review_{n}", paths.review_sch_out(n) / f"{n}_schematic.pdf")
                  for o, n in self.N.boards()]
         for pair in self.meta["pairs"]:
             s, ns = pair.replace("+", "_"), self.N.pair_new(pair).replace("+", "_")
-            items.append((s, ns, f"preview_{s}", f"preview_{ns}", ROOT / "out" / f"review_sch_{ns}" / f"{ns}_schematic.pdf"))
+            items.append((s, ns, f"preview_{s}", f"preview_{ns}", paths.review_sch_out(ns) / f"{ns}_schematic.pdf"))
         for o, n, lbn, lan, pdf in items:
             lb, la = self.log(self.a.before_tag, lbn), self.log(self.a.tag, lan)
             cb = re.findall(r"(\d+) sheet\(s\)", lb or "")
@@ -1167,7 +1181,7 @@ class Checker:
             else:
                 self.R.ok("V10", f"{n}: review page, {ca[-1]} sheet(s)")
             if not pdf.is_file():
-                self.R.missing("V10", f"{n}: {pdf.relative_to(ROOT)} not written")
+                self.R.missing("V10", f"{n}: {paths.rel(pdf)} not written")
         self.v10_boardview()
 
     def v10_boardview(self):
@@ -1175,7 +1189,7 @@ class Checker:
         new one (equal, or the same lines in another order); the --check line of the logs (bv_<board>)."""
         for o, n in self.N.bv_boards():
             fb = self.before / "boards" / o / "boardview" / f"{o}.brd"
-            fa_ = ROOT / "out" / n / "boardview" / f"{n}.brd"
+            fa_ = paths.boardview_out(n) / f"{n}.brd"
             if not fb.is_file() or not fa_.is_file():
                 self.R.missing("V10", f"{n}: boardview .brd missing (before {fb.is_file()}, after {fa_.is_file()})")
             else:

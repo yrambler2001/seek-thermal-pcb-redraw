@@ -1,6 +1,7 @@
-"""boardview.py BOARD [BOARD ...] [--check] -- a boardview of a built board (out/<B>/<B>.kicad_pcb), for repair work.
+"""boardview.py BOARD [BOARD ...] [--check] -- a boardview of a built board (<board folder>/<B>.kicad_pcb, tools/paths.py),
+for repair work.
 
-Writes out/<B>/boardview/:
+Writes <board folder>/boardview/:
   <B>.brd             the classic boardview text format ("str_length / var_data / Format / Parts / Pins / Nails", plain
                       text, mils, Y up, origin at the board's lower left corner): opens in OpenBoardView, FlexBV and
                       other boardview viewers. Parts: every footprint with copper pads except fiducials; pins: their
@@ -8,7 +9,7 @@ Writes out/<B>/boardview/:
                       gets the net name "UNCONNECTED_NC" (OpenBoardView shows it as not connected).
   <B>_boardview.html  a self-contained viewer (any browser, no install): top / bottom, real pad shapes, part bodies,
                       vias; click a pad or via -> its net on both sides; click a part -> its value, order code, pins.
---out DIR  write into DIR/<B>/ instead (private runs; the built board is still read from out/<B>/).
+--out DIR  write into DIR/<B>/ instead (private runs; the built board is still read from the board folder).
 --check  reads each .brd back by OpenBoardView's rules for this format (headers, counts, part side / type codes,
          end_of_pins, pin -> part) and compares every pin with KiCad's own IPC-D-356 export of the same board
          (<B>.d356 beside the .brd): same pins, same nets, positions within 1 mil. The independent check of the geometry.
@@ -24,6 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import paths
 import sexpr
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -181,9 +183,9 @@ def cu_side(layers):
 
 
 def load(board):
-    pcb = ROOT / "out" / board / f"{board}.kicad_pcb"
+    pcb = paths.board_out(board) / f"{board}.kicad_pcb"
     if not pcb.exists():
-        die(f"{pcb.relative_to(ROOT)} not found (build the board first)")
+        die(f"{paths.rel(pcb)} not found (build the board first)")
     x = sexpr.parse(pcb.read_text(encoding="utf-8"))
     # board outline (Edge.Cuts, board level and inside footprints)
     segs = []
@@ -452,7 +454,7 @@ def check(board, B, brd_path):
     d356 = brd_path.parent / f"{board}.d356"
     d356.parent.mkdir(parents=True, exist_ok=True)
     r = subprocess.run([str(KCLI), "pcb", "export", "ipcd356", "-o", str(d356),
-                        str(ROOT / "out" / board / f"{board}.kicad_pcb")], capture_output=True, text=True)
+                        str(paths.board_out(board) / f"{board}.kicad_pcb")], capture_output=True, text=True)
     if r.returncode:
         die(f"kicad-cli ipcd356 failed: {r.stderr}")
     ipc = read_d356(d356)
@@ -496,12 +498,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("boards", nargs="*", help="board names (default: all nine)")
     ap.add_argument("--check", action="store_true", help="read the .brd back and compare with KiCad's IPC-D-356")
-    ap.add_argument("--out", metavar="DIR", help="write into DIR/<B>/ instead of out/<B>/boardview/ (private runs)")
+    ap.add_argument("--out", metavar="DIR", help="write into DIR/<B>/ instead of <board folder>/boardview/ (private runs)")
     a = ap.parse_args()
     bad = 0
     for board in a.boards or BOARDS:
         B = load(board)
-        d = (Path(a.out).resolve() / board) if a.out else ROOT / "out" / board / "boardview"
+        d = (Path(a.out).resolve() / board) if a.out else paths.boardview_out(board)
         d.mkdir(parents=True, exist_ok=True)
         st = write_brd(B, d / f"{board}.brd")
         write_html(B, d / f"{board}_boardview.html")

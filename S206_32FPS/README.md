@@ -8,6 +8,14 @@
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 Shared inputs, the user's facts and decisions, the method and the stops of the five sensor boards: `SENSORS.md`. The
 principle, conventions, decision-file fields, tools and the process checklist: the top-level `README.md`; the agent
 rules: `DRAFTING.md` (for this board every `Mosaic` in its commands and paths reads `S206_32FPS`). Main board Mosaic; a
@@ -129,8 +137,8 @@ scripts `work\S206_32FPS\fx3a\`.
 - **Layer trial**: lt206: 4 layers (In1 ground plane + 3 traces in channels: SHUTTER_A, FPA_EN, SHUTTER_B as the X-ray shows; In2 11 routes).
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N, MCLK at P3 (were SHUTTER_B / SHUTTER_A, VIN_LDO, CAM_*); 2b: die lands 8-11 keep B's names; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.25 mm (U2 strip) and 0.09 mm (F.Cu V010 - U3.16, CAM_VCC16: found by the drafter, confirmed by the review); outer F.Cu 13 / B.Cu 41 tracks (drafter t3a206f; review r3a206f: 2 wrong -- C9.2 - V004 and the cap column's GND links -- fixed by f3a206); inner In1 4 / In2 12 (t3b206f, supposed: the X-ray's paths x01-x08 followed, innercheck: every number joined); left for step 6: the pours, R2's +2V8 comb (an area), the GND strips by the cap columns and between R2's / R3's columns; review page `out/review_S206_32FPS/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206f, review r3c206f (4 wrong: J1.1's S spoke, the cap-column pockets traced as one cell per row, P3's centre band edge fixed by f3c206f; C3.2 / V008 and J1.14 gaps tighter than the rules: the user's S3c question 1); teardrops via 8 x 11, lands 4 x 9, the cap links 6 x 18, none at the bond lands; 19 pour rules (per via type); F pour + bond-cavity keep-out (stepped for U3.1's tail), B pour + R2's +2V8 comb + the GND strips at the photo width, In1 plane (H1-H3 cleared); V014 joins the F pour (a neck the S2 reading missed); DRC 0 unconnected, 4 via_dangling (V023 / V044 / V054 / V056: step 8); review page `out/review_S206_32FPS/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.25 mm (U2 strip) and 0.09 mm (F.Cu V010 - U3.16, CAM_VCC16: found by the drafter, confirmed by the review); outer F.Cu 13 / B.Cu 41 tracks (drafter t3a206f; review r3a206f: 2 wrong -- C9.2 - V004 and the cap column's GND links -- fixed by f3a206); inner In1 4 / In2 12 (t3b206f, supposed: the X-ray's paths x01-x08 followed, innercheck: every number joined); left for step 6: the pours, R2's +2V8 comb (an area), the GND strips by the cap columns and between R2's / R3's columns; review page `output/sensor/S206 32FPS/pcb review/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206f, review r3c206f (4 wrong: J1.1's S spoke, the cap-column pockets traced as one cell per row, P3's centre band edge fixed by f3c206f; C3.2 / V008 and J1.14 gaps tighter than the rules: the user's S3c question 1); teardrops via 8 x 11, lands 4 x 9, the cap links 6 x 18, none at the bond lands; 19 pour rules (per via type); F pour + bond-cavity keep-out (stepped for U3.1's tail), B pour + R2's +2V8 comb + the GND strips at the photo width, In1 plane (H1-H3 cleared); V014 joins the F pour (a neck the S2 reading missed); DRC 0 unconnected, 4 via_dangling (V023 / V044 / V054 / V056: step 8); review page `output/sensor/S206 32FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a206f, reviewer r4a206f, fixer f4a206f (`reviews/step7_draft_*.md`, `step7_review1_r4a206f.md`, `step7_fix_f4a206f.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -161,7 +169,7 @@ Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step
   run; its teardrops had been detached), applied.
 - **3D**: U3 the user's 18-wire 0.233 mm die placed as on B (drift +-1.26; B's planned variant fits here too), the
   shutter on TH1, P3 Hirose's STEP, U2 / R2 / R3 / the 0402s; J1 none (unfitted).
-- Shared build `out/S206_32FPS`: readback 0; DRC 0 violations, 0 unconnected, 4 excluded.
+- Shared build `output/sensor/S206 32FPS`: readback 0; DRC 0 violations, 0 unconnected, 4 excluded.
 
 ## Status
 
@@ -175,4 +183,4 @@ Drafter d8s206f, reviewer r8s206f, W1 applied by the orchestrator (`reviews/step
 | 6 pours (G3) | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask (G4) | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D (G4) | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files (G5) | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm 4-layer, green / white, ENIG; faithful + JLCPCB + PCBWay x 4 finishes (`out/S206_32FPS/fab/`), drafters v9sft / v9sfz (`reviews/step9_variants_*.md`); DRC 0 / 0 all sets, gerbcheck equal; review pages `out/review_S206_32FPS*`; **redone 2026-12-04** after the user's inner tracks: 2 new nudges in both fab copies (FPA_EN TK008, FLAG- TK010 on In2: 3.42 / 3.57 -> 4.03 at 4 mil wide); DRC 0 / 0 all three sets |
+| 9 fab files (G5) | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm 4-layer, green / white, ENIG; faithful + JLCPCB + PCBWay x 4 finishes (`output/sensor/S206 32FPS/fab/`), drafters v9sft / v9sfz (`reviews/step9_variants_*.md`); DRC 0 / 0 all sets, gerbcheck equal; review pages `output/sensor/S206 32FPS/**/pcb review`; **redone 2026-12-04** after the user's inner tracks: 2 new nudges in both fab copies (FPA_EN TK008, FLAG- TK010 on In2: 3.42 / 3.57 -> 4.03 at 4 mil wide); DRC 0 / 0 all three sets |

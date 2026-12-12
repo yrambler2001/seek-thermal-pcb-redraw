@@ -12,9 +12,9 @@ photos, and renders every layer into the board frame (mil, the outline box + 15 
 `<out>/index.html` (the page is tools/review_page.html): pick a layer (PgUp / PgDn), drawing by default, hold LEFT =
 photo, hold RIGHT = outline over the photo, keys 1-4 = drawing / outline / photo / blend; drag, wheel, double-click
 = fit; MIDDLE click = a comment at that point (board, layer, x / y in mil and in KiCad mm, view, text; kept in the
-browser's localStorage, per page: the user's page out/review_<B> keeps them when it is rebuilt from any build, e.g.
-`--work NAME --out out/review_<B>`; "Copy all comments (JSON)"). Open it from disk. Images are not for git (out/ and work/ are
-ignored). `--page-only` rewrites index.html from <out>/data.json (after a change to the page or the questions).
+browser's localStorage, per page: the user's page <board folder>/pcb review/ (tools/paths.py review_pcb_out) keeps them
+when it is rebuilt from any build, e.g. `--work NAME --out "<board folder>/pcb review"`; "Copy all comments (JSON)").
+Open it from disk. Images are not for git (output/ and work/ are ignored). `--page-only` rewrites index.html from <out>/data.json (after a change to the page or the questions).
 Questions (`--questions`, default work/<B>/review_questions.json): blue pins Q1a.. on their layer and a list; a
 click opens a reply (a comment tied to that question)."""
 from __future__ import annotations
@@ -28,6 +28,7 @@ import cv2
 import numpy as np
 
 import fa
+import paths
 
 HERE = Path(__file__).resolve()
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
@@ -45,8 +46,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
     ap.add_argument("--work", metavar="NAME", help="private build of draw.py --work NAME")
-    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME): out/review_<B>-NAME")
-    ap.add_argument("--out", help="output folder (default out/review_<B>, or <work>/review with --work)")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build (draw.py --variant NAME): page in "
+                    "<board folder>/NAME/pcb review/")
+    ap.add_argument("--out", help="output folder (default <board folder>/pcb review/, or <work>/review with --work)")
     ap.add_argument("--res", type=float, default=5.0, help="px per board unit (default 5)")
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json")
     ap.add_argument("--questions", help="JSON list of questions shown as pins: [{id, layer, text, pts: [{x, y, "
@@ -56,13 +58,12 @@ def main():
     if a.variant and a.work:
         fa.die("--variant and --work cannot be combined")
     wd = fa.work_dir(B) / "variants" / a.variant if a.variant else fa.work_dir(B, a.work)
-    out = Path(a.out) if a.out else (wd / "review" if a.work else
-                                     HERE.parents[1] / "out" / (f"review_{B}-{a.variant}" if a.variant else f"review_{B}"))
+    out = Path(a.out) if a.out else (wd / "review" if a.work else paths.review_pcb_out(B, a.variant))
     out = out.resolve(); out.mkdir(parents=True, exist_ok=True)
-    # the comments' storage key follows the page (its folder), not the build: the user's page out/review_<B> keeps its
+    # the comments' storage key follows the page (its folder), not the build: the user's page (pcb review) keeps its
     # comments when it is rebuilt from a private build (the user, 2026-12-01: "can you keep them this time"); the
     # page also merges comments stored under the build's key (an earlier page of this folder built with --work)
-    std = (HERE.parents[1] / "out" / f"review_{B}").resolve()
+    std = paths.review_pcb_out(B).resolve()
     build = a.work or (f"variant {a.variant}" if a.variant else "shared")
     store = "shared" if out == std else build
     page = PAGE.read_text(encoding="utf-8")

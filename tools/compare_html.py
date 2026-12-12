@@ -1,6 +1,7 @@
 """compare_html.py -- a local HTML page comparing two versions of the drawings over their own photos (report-only).
 
-  compare_html.py --prev out/prev_73d4fe7 [--out out/compare] [--res 4] [--boards Mosaic Nano]
+  compare_html.py --prev PREV_TREE [--out DIR] [--res 4] [--boards Mosaic Nano]   (default DIR: output/compare,
+                                                                                tools/paths.py compare_out)
 
 For every board and photo layer, both trees (the previous one, e.g. a `git archive` of an older commit built in its own
 folder, and this project) are rendered into the same board frame (mil, the outline box + 15 mil, `--res` px per mil):
@@ -8,11 +9,11 @@ folder, and this project) are rendered into the same board frame (mil, the outli
                 (copper: the drawn copper's outline, cyan; mask photos: openings orange, silk light blue; outline yellow)
   diff drawings: the drawings filled, prev red, curr cyan, both grey, over the dimmed current photo
   diff photos  : prev photo in red, curr photo in cyan (grey where they agree): how the photo content moved in the frame
-`out/compare/index.html` shows them like the photo-repair transfer page: the diff by default, hold LEFT = prev, hold
+`<DIR>/index.html` shows them like the photo-repair transfer page: the diff by default, hold LEFT = prev, hold
 RIGHT = curr (keys P / C), drag, wheel, double-click = fit; MIDDLE click = a comment at that point (pins, a list,
 "Copy all comments (JSON)": board, layer, x / y in mil, view, text; kept in the browser's localStorage; "comment mode"
 for a touchpad: a left click adds one). The page is tools/compare_page.html. Open it from disk. Images are not for git.
-`--page-only` rewrites only index.html from out/compare/data.json (after a change to the page).
+`--page-only` rewrites only index.html from <DIR>/data.json (after a change to the page).
 Each tree is rendered by a subprocess that imports that tree's own tools (its fa.py reads its own frame / inputs)."""
 from __future__ import annotations
 
@@ -142,7 +143,7 @@ PAGE = (HERE.parent / "compare_page.html").read_text(encoding="utf-8")  # the pa
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prev", help="root of the previous tree (built: its work/<B>/readback.json exists)")
-    ap.add_argument("--out", default=str(HERE.parents[1] / "out" / "compare"))
+    ap.add_argument("--out", help="the page's folder (default output/compare: tools/paths.py compare_out)")
     ap.add_argument("--res", type=float, default=4.0)
     ap.add_argument("--boards", nargs="+", default=["Mosaic", "Nano"])
     ap.add_argument("--page-only", action="store_true", help="only rewrite index.html from OUT/data.json (no rendering)")
@@ -154,6 +155,9 @@ def main():
         render_tree(Path(root), board, (float(x0), float(y0), float(x1), float(y1)), a.res, Path(outdir), tag)
         return
     proj = HERE.parents[1]
+    if not a.out:
+        import paths
+        a.out = str(paths.compare_out())
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     if a.page_only:
         data = json.loads((out / "data.json").read_text(encoding="utf-8"))

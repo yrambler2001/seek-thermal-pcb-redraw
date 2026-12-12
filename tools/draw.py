@@ -2,9 +2,10 @@
 (--work NAME: a private build in work/<B>/drafts/NAME, so parallel drafters do not overwrite each other.)
 
   1. load and check the decision files (tools/decisions.py) -> problems are listed, never fixed
-  2. write work/<B>/plan.json (mm, KiCad page coordinates) and out/<B>/<B>.kicad_pro (rules from board.yaml; the
-     other top-level keys of an existing project file are kept, e.g. the schematic settings of tools/sch.py)
-  3. KiCad's Python builds out/<B>/<B>.kicad_pcb from the plan (tools/kicad_build.py; every zone gets a fixed UUID,
+  2. write work/<B>/plan.json (mm, KiCad page coordinates) and <board folder>/<B>.kicad_pro (the board folder:
+     tools/paths.py board_out, e.g. output/camera/<model>/<revision>/ or output/sensor/<name>/; rules from board.yaml;
+     the other top-level keys of an existing project file are kept, e.g. the schematic settings of tools/sch.py)
+  3. KiCad's Python builds <board folder>/<B>.kicad_pcb from the plan (tools/kicad_build.py; every zone gets a fixed UUID,
      uuid5 of the board name + zone id, so KiCad's equal-priority tie-break fills alike on every rebuild;
      --uuid-invert, a test with --work only: every zone UUID inverted = every tie the other way)
   4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
@@ -30,6 +31,7 @@ from pathlib import Path
 
 import decisions
 import fa
+import paths
 
 KICAD_BIN = Path(r"C:\Program Files\KiCad\10.0\bin")
 KPY = KICAD_BIN / "python.exe"
@@ -43,13 +45,15 @@ def main():
     ap.add_argument("--drc", action="store_true")
     ap.add_argument("--no-fill", action="store_true", help="do not fill zones while building")
     ap.add_argument("--no-photos", action="store_true",
-                    help="do not put the layer photos (user layers, viewing aid) and layer presets into out/<B>")
+                    help="do not put the layer photos (user layers, viewing aid) and layer presets into the build")
     ap.add_argument("--work", metavar="NAME",
                     help="private build: everything (plan, board, readback, DRC) goes to work/<B>/drafts/NAME "
-                         "instead of work/<B> and out/<B>; view.py / items.py take the same --work NAME")
+                         "instead of work/<B> and the board folder (tools/paths.py board_out); view.py / items.py "
+                         "take the same --work NAME")
     ap.add_argument("--variant", metavar="NAME",
                     help="fab variant (step 9): decisions/variants/NAME.yaml applied to the decisions; the build goes "
-                         "to out/<B>-NAME (work files in work/<B>/variants/NAME); photos / presets as out/<B>; "
+                         "to <board folder>/NAME/ (tools/paths.py variant_out; work files in work/<B>/variants/NAME); "
+                         "photos / presets as the faithful build; "
                          "with --work NAME2 a private build of the variant in work/<B>/drafts/NAME2")
     ap.add_argument("--uuid-invert", action="store_true",
                     help="test aid, with --work only: every zone UUID bit-inverted, so every equal-priority tie goes "
@@ -336,11 +340,11 @@ def main():
         plan["joins"].append(q)
 
     work = fa.work_dir(a.board, a.work)
-    out = work if a.work else fa.ROOT / "out" / a.board
+    out = work if a.work else paths.board_out(a.board)
     if a.variant and not a.work:  # with --work: a drafter's private build of the variant
         fa.work_dir(a.board, a.variant)  # name check
         work = fa.work_dir(a.board) / "variants" / a.variant
-        out = fa.ROOT / "out" / f"{a.board}-{a.variant}"
+        out = paths.variant_out(a.board, a.variant)
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "3dmodels").is_dir():  # only the models in use (no copies left from earlier builds)

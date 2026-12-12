@@ -1292,7 +1292,8 @@ def kesc(s):
 
 
 def lint_preview(args):
-    """Report only: the published schematics (out/<B>/, out/pairs/<stem>/) copied to a temporary folder, the planned
+    """Report only: the published schematics (the board folders, the pair folders: tools/paths.py; the old A-D letters
+    have no place there any more) copied to a temporary folder, the planned
     emitted texts and (pairs) the new ref prefixes / names written into the copy, then tools/schcheck.py's Drawing
     lint on the copy before / after: new findings = places that may need re-spacing or rewording. The pair overview's
     Differences frame is also laid out again from the renamed role map (tools/sch.py's wrap rules) and every line is
@@ -1313,7 +1314,8 @@ def lint_preview(args):
     tsubs = [(e["old"], e["new"]) for e in texts if isinstance(e, dict) and e.get("old") != e.get("new")]
     out = []
     w = out.append
-    projects = [(b, ROOT / "out" / b / f"{b}.kicad_sch", None) for b in list(P.B) + P.sensors]
+    import paths                                                             # noqa: E402
+    projects = [(b, paths.board_out(b) / f"{b}.kicad_sch", None) for b in list(P.B) + P.sensors]
     pair_maps = {}
     for f in P.files:
         b0 = P._base_of(f)
@@ -1323,7 +1325,7 @@ def lint_preview(args):
             spec_new = yaml.safe_load(built[b0]["_new"]) if b0 in built else spec_old
             pair_maps[m.group(1)] = (spec_old, spec_new)
             stem = m.group(1).replace("+", "_")
-            projects.append((stem, ROOT / "out" / "pairs" / stem / f"{stem}.kicad_sch", m.group(1)))
+            projects.append((stem, paths.pair_out(stem) / f"{stem}.kicad_sch", m.group(1)))
 
     def tokens_new(s, mp):
         spans = [(q.start(), q.end()) for rx in fps for q in rx.finditer(s)]

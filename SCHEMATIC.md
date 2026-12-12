@@ -10,6 +10,14 @@
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 Boards Mosaic, Compact, Compact_Pro, Nano and the five sensor boards (S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS,
 S304_Nano_27FPS) are drawn (steps 1-9 done; `README.md`, `<board>/README.md`, `SENSORS.md`). This stage draws their
 schematics from the PCBs (PCB -> schematic), with the same principle: agents decide every element in YAML decision
@@ -144,7 +152,7 @@ a report. Open for wave 2: X1 (A-D) family crystal with pins 2 / 4 no-connect; S
 | Renames applied (ra1-ra4) | all nine boards through `tools/rename.py` (106 net renames, every part line), dry runs clean; private builds before / after of every board AND both fab variants: **samecopper IDENTICAL on all 27 pairs**, DRC 0 / 0 with the same decided exclusions, readback 0, the fields on every footprint; reports `apply_ra1..4.md` |
 | By hand (orchestrator) | S206_32FPS J1 tabs 13 / 14 -> MP (ra3, shared footprint FPC12_P0.5_TABS: S206_32FPS its only user; `Conn_01x12_Tabs` deleted); S304_18FPS fab note `+2V8_CAM`; B's EXB04 note; a dated header line in every nets.yaml |
 | Order codes (oc, the user's 10a "search order codes in the internet") | `schematic/reviews/order_codes.md`, `schematic/rename/order_codes.yaml`: TPS62590DRVR (A-D U4; R / T reel letter open), DF40C(2.0)-24DS-0.4V(51) (A / D J3), S25FL032P0XNFI011 (B U5; packing digit open), MX25L3233FZBI-08G (half boards' U3; site letter G / Q open), 74AHC1G32GW,125 (half boards' U4); LP5907SNX-2.8/NOPB and the P3 code confirmed. B's Q1 keeps no mpn (maker unknown: Diodes / onsemi / MCC all make an MMBT3906T; never guessed). Merged by the orchestrator via `schematic/rename/<B>_codes.yaml` + `rename.py --parts`; A, B, C, D, S206_8FPS, S304_9FPS rebuilt: DRC 0 / 0, readback 0 |
-| Shared builds | the nine `out/<B>/` rebuilt with `draw.py <B> --drc` (logs `work/schematic/orch/rebuild_<B>.log`). The fab sets in `out/<B>/fab/` are NOT regenerated: they keep the old net names / fields until each board's schematic sync (the user's 13a) |
+| Shared builds | the nine `output/<board folder>/` rebuilt with `draw.py <B> --drc` (logs `work/schematic/orch/rebuild_<B>.log`). The fab sets in `output/<board folder>/fab/` are NOT regenerated: they keep the old net names / fields until each board's schematic sync (the user's 13a) |
 
 Notes for the drafters (from the reviews): draw the 206 boards' R3 as `Device:R_Pack04_Split` (MISO crosses
 otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB42 D+ / D- crossed on both sides
@@ -195,12 +203,12 @@ U2 balls tied to VDD / GND as built); netlist 68 / 68 same pads, 0 split, 0 join
 `Net-(REF-PIN)`) -> `rename.py` (255 values in 20 files); samecopper IDENTICAL on the three builds (faithful,
 jlcpcb, pcbway), DRC 0 / 0 (commit 3c98130).
 
-Shared build (logs `work/schematic/orch/sc1_*.log`): `out/Compact_Pro` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3
-decided exclusions); `sch.py Compact_Pro` -> `out/Compact_Pro/Compact_Pro.kicad_sch` (+ 4 sub-sheets): 0 / 0; **schcheck on `out/Compact_Pro`: ERC 0 left
+Shared build (logs `work/schematic/orch/sc1_*.log`): `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3
+decided exclusions); `sch.py Compact_Pro` -> `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/Compact_Pro.kicad_sch` (+ 4 sub-sheets): 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left
 (8 accepted), parity 0 left (36 known unconnected pads filtered), netlist 68 / 68, names 0 of 68 differ, lint 0**;
-fab sets regenerated (`out/Compact_Pro/fab/`: faithful / jlcpcb / pcbway x 4 finishes, BOM with MPN / Manufacturer /
+fab sets regenerated (`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/fab/`: faithful / jlcpcb / pcbway x 4 finishes, BOM with MPN / Manufacturer /
 Description), gerbcheck equal on all three sets (copper 0 after slivers, drills 144 / 144). Review page
-`out/review_sch_Compact_Pro/index.html` (+ `Compact_Pro_schematic.pdf`).
+`output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` (+ `Compact_Pro_schematic.pdf`).
 
 | Stop | What | State |
 |---|---|---|
@@ -257,10 +265,10 @@ all correct), every code shown, the pad map matches the PCB, nothing earlier bro
 fixed by the drafters (commits 470fa5c .. 09e439a). The user also asked about the S206_32FPS FPC connector ("fpc
 connector??"): oc4 found it (commit 44dea88).
 
-Shared build (logs `work/schematic/orch/sc1b_*.log`): `out/Compact_Pro` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3 decided
-exclusions); `sch.py Compact_Pro`: 0 / 0; **schcheck on `out/Compact_Pro`: ERC 0 left (8 accepted), parity 0 left, netlist 68 / 68, names
+Shared build (logs `work/schematic/orch/sc1b_*.log`): `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D` PCB + jlcpcb + pcbway readback 0, DRC 0 / 0 (3 decided
+exclusions); `sch.py Compact_Pro`: 0 / 0; **schcheck on `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D`: ERC 0 left (8 accepted), parity 0 left, netlist 68 / 68, names
 0 differ, lint 0**; fab sets regenerated (the BOMs carry the order codes), gerbcheck equal on all three sets (copper 0
-after slivers, drills 144 / 144). Review page `out/review_sch_Compact_Pro/index.html` + `Compact_Pro_schematic.pdf` rebuilt.
+after slivers, drills 144 / 144). Review page `output/camera/Compact Pro PN 714/Compact Pro PN 714 REV D/schematic review/index.html` + `Compact_Pro_schematic.pdf` rebuilt.
 
 | Stop | What | State |
 |---|---|---|
@@ -328,21 +336,21 @@ give the stored form (orchestrator); `Mosaic|Nano_sync2.yaml` renamed that one n
 
 Shared builds (logs `work/schematic/orch/sc2_*.log`, `sc2b_*.log`; scripts `sc2_shared.sh`, `sc2_shared2.sh`):
 
-| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `out/<B>/<B>.kicad_sch` | Fab sets + gerbcheck |
+| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `output/<board folder>/<B>.kicad_sch` | Fab sets + gerbcheck |
 |---|---|---|---|
 | A | readback 0, DRC 0 / 0 (2 decided) x 3 | ERC 0 left (8 accepted), parity 0 left, netlist 67 / 67, names 0 differ, lint 0 | regenerated; equal x 3 (copper 0 after slivers, drills 152 / 152) |
 | B | DRC 0 / 0 (5-6 decided) x 3 | ERC 0 left (5), parity 0 left, netlist 53 / 53, names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
 | C | unchanged (PCB not touched) | rebuilt for its port-6 note: ERC 0 left (8), parity 0 left, 68 / 68, names 0, lint 0 | unchanged (SC1b) |
 | D | DRC 0 / 0 (12 decided) x 3 | ERC 0 left (10), parity 0 left, netlist 70 / 70 (P1 shell noted), names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
 
-Review pages `out/review_sch_Mosaic|Compact|Compact_Pro|Nano/index.html` + `<B>_schematic.pdf` (B's page carries a question pin on its GND
+Review pages `output/camera/<model>/<revision>/schematic review/index.html` + `<B>_schematic.pdf` (B's page carries a question pin on its GND
 contact lands).
 
 | Stop | What | State |
 |---|---|---|
 | SC2 | B / A / D schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema ok" |
 
-The user's SC2 answers (2026-12-04): B's GND contact lands: "nothing touches those bare ground contacts on a final assembled device, maybe they are used for testing etc" -> B's Overview note "Inferred: test contacts; nothing touches them in the assembled device." (out/Compact schematic + review page rebuilt: all checks 0); "schema ok"; asked what PWR_FLAG is (answered in chat: KiCad's ERC marker for a supplied net, no part).
+The user's SC2 answers (2026-12-04): B's GND contact lands: "nothing touches those bare ground contacts on a final assembled device, maybe they are used for testing etc" -> B's Overview note "Inferred: test contacts; nothing touches them in the assembled device." (output/camera/Compact PN 297/Compact PN 297 REV 2 schematic + review page rebuilt: all checks 0); "schema ok"; asked what PWR_FLAG is (answered in chat: KiCad's ERC marker for a supplied net, no part).
 
 Open for the user at SC2: B's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on B's page); for their
 information: A's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
@@ -387,7 +395,7 @@ board (13 / 14 / 1 / 2 / 5: the one-pad P3 nets kept named for the pair join, U3
 flash WP# / HOLD# on FLASH_VCC): ERC 0 left; parity only names (13a). Reviews rv8 (206 boards), rv9 (S304_18FPS /
 S304_9FPS), rv10 (S304_Nano_27FPS + family consistency) and the pair agent tq (five pair projects, role maps, pair
 checks; it owns the pair functions of sch.py / schcheck.py) running. X1 frequency question: crops
-`out/sc3_questions/S206_half_X1_parts.png`, `S304_half_X1_parts.png` (not in git).
+`output/answered/sc3 questions/S206_half_X1_parts.png`, `S304_half_X1_parts.png` (not in git).
 
 Reviews (`review_rv8.md` S206_8FPS / S206_32FPS: 0 error / 1 major / 4 minor; `review_rv9.md` S304_9FPS / S304_18FPS:
 0 / 2 / 6; `review_rv10.md` S304_Nano_27FPS + family: 0 / 0 / 9). Every connection matches nets.yaml, every IC's pins
@@ -424,7 +432,7 @@ D ties F6 / F8 to VDD and H7 to GND.
 
 Shared builds (script `work/schematic/orch/sc3_shared.sh`, `sc3_shared.out`; pairs `sc3_pairs.sh`):
 
-| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `out/<B>/<B>.kicad_sch` | Fab sets + gerbcheck |
+| Board | PCB (faithful / jlcpcb / pcbway) | Schematic `output/<board folder>/<B>.kicad_sch` | Fab sets + gerbcheck |
 |---|---|---|---|
 | S206_32FPS | DRC 0 / 0 (3 decided) x 3, samecopper vs the sync's after builds identical x 3 | ERC 0 left (13 accepted), parity 0 left, netlist 32 / 32, names 0, lint 0 | regenerated; copper 0 after slivers, drills 65 / 65 x 3 |
 | S206_8FPS | DRC 0 / 0 (1) x 3, identical x 3 | ERC 0 left (14), parity 0, 35 / 35, names 0, lint 0 | regenerated; copper 0, drills 53 / 53 x 3 |
@@ -436,7 +444,7 @@ KiCad's zone fill is not deterministic on S304_Nano_27FPS's small ring-flat zone
 decisions differs from both others in other PZB zones (edges <= 1 mil, 1-6 mil^2; README: "kicad-cli's fill differs
 slightly from run to run"); tracks, pads, vias, zone outlines identical.
 
-| Pair (`out/pairs/<stem>/`) | vs its own boards | vs the complete board | ERC | lint |
+| Pair (`output/pairs/<S> + <M>/`) | vs its own boards | vs the complete board | ERC | lint |
 |---|---|---|---|---|
 | S206_32FPS + A (vs B) | 0 differences | 81 nets same, 15 differences all known | 0 left (1 new, accepted: P3_7 contact) | 0 |
 | S206_8FPS + A (vs B) | 0 | 78 same, 18 known | 0 left (1 new, accepted) | 0 |
@@ -444,8 +452,8 @@ slightly from run to run"); tracks, pads, vias, zone outlines identical.
 | S304_9FPS + A (vs C) | 0 | 89 same, 7 known | 0 left | 0 |
 | S304_Nano_27FPS + D (vs C) | 1 known (the open contact) | 84 same, 13 known | 0 left | 0 |
 
-Review pages: `out/review_sch_<B>/index.html` + `<B>_schematic.pdf` for the five sensor boards and the five pairs
-(`out/review_sch_S206_32FPS_Mosaic` ... `S304_Nano_27FPS_Nano`); question pins: X1's frequency on S206_8FPS / S304_9FPS (Sensor
+Review pages: `output/<board folder>/schematic review/index.html` + `<B>_schematic.pdf` for the five sensor boards and the five pairs
+(`output/pairs/S206 32FPS + Mosaic/schematic review` ... `output/pairs/S304 Nano 27FPS + Nano/schematic review`); question pins: X1's frequency on S206_8FPS / S304_9FPS (Sensor
 sheet, with the photo crop `<B>_X1_parts.png` beside the page), the GND contacts on S304_18FPS_Mosaic's root, the open contact
 on S304_Nano_27FPS_Nano's root.
 
@@ -462,7 +470,7 @@ The user's SC3 answers (2026-12-04): (1) X1's frequency: "leave as is for now" (
 "To be supplied: X1 frequency" note); (2) "S304_18FPS grounds joined" (the pair keeps the four GND contacts drawn as joins);
 (3) "ok" (S304_Nano_27FPS's P3.12 / J3.14 listed open); "schema is ok" (no comments on the ten pages). The question pins
 are cleared from the four pages. **Phase 4 has nothing to apply: the schematic stage is done** (nine board projects with
-schematic + PCB + fab sets in `out/<B>/`, five pair projects in `out/pairs/`, review pages `out/review_sch_*`).
+schematic + PCB + fab sets in `output/<board folder>/`, five pair projects in `output/pairs/`, review pages `output/**/schematic review`).
 
 Phase 3 ended (2026-12-04): the schematic stage is finished (stops SC0-SC3 answered, the user: "schema is ok").
 Open, outside the stage and only on the user's word: X1's frequency on the half boards (when known: a code + value),
@@ -511,7 +519,7 @@ RP work (2026-12-07; reports in schematic/reviews/):
   - F2: the S304 sensor sheets' field blocks sat midway between arrays. Fixed (`rp_fix_f2.md`): the arrays now stand
     1100 mil apart and the filter frame is 300 mil taller. Republished with `work/schematic/orch/rp_f2.sh`: the three
     boards and three pairs give ERC / parity / names / lint 0 and 0 unexplained.
-- **Crops for the user:** `out/rp_review/`.
+- **Crops for the user:** `output/answered/rp review/`.
 
 RP ended (2026-12-07). Open then, only on the user's word: X1's frequency on the half boards, boardview, the faithful
 design's pinched spokes, the S304_Nano_27FPS die model, B's U3 variant.
@@ -542,7 +550,7 @@ generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 
   (stale since 2026-12-07). Shared rebuild (`work/schematic/orch/x1_shared.sh`, then `x1_text.sh` for the reworded
   sheet notes): both boards x 3 builds DRC 0 / 0, samecopper IDENTICAL x 6; ERC / parity / netlist (35 / 42 same
   pads) / names / lint 0; fab sets + gerbcheck; both pairs 0 unexplained, ERC 0 left, lint 0. Review x1r:
-  `schematic/reviews/x1_review.md`; crops `out/x1_review/`.
+  `schematic/reviews/x1_review.md`; crops `output/answered/x1 review/`.
 
 The S304_Nano_27FPS die model (U3's 3D model on the photo's die, its wires then ending on the neighbouring land): the
 user (2026-12-10): "use as is" -> closed, no model variant.
@@ -557,7 +565,7 @@ The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (S
 **Resume here (2026-12-10)**: X1, die model, Compact's U3 and the spokes done. Open, only on the user's word: boardview.
 
 Boardview (2026-12-11, the user: "create a boardview"): `tools/boardview.py` (README, Tools) writes a `.brd` and an
-HTML viewer per board into `out/<B>/boardview/`; the J1 pad maps on the sheets stay (a boardview is the PCB-side view).
+HTML viewer per board into `output/<board folder>/boardview/`; the J1 pad maps on the sheets stay (a boardview is the PCB-side view).
 
 ## After the stage: the firmware pin check, fixes fx1 / fx2 (2026-12-10)
 

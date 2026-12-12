@@ -103,7 +103,7 @@ const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('st
 const pinsEl = $('pins'), editor = $('editor');
 const img = { photo: $('img-photo'), draw: $('img-draw'), line: $('img-line') };
 let L = null, s = 1, tx = 0, ty = 0, base = 'draw', shown = 'draw', drag = null, keyMode = null, cmode = false, editing = null;
-// comments are kept per PAGE (DATA.store, from the output folder), not per build: the user's page out/review_<B> keeps
+// comments are kept per PAGE (DATA.store, from the output folder), not per build: the user's page (pcb review) keeps
 // its comments when it is rebuilt from a private build (the user, 2026-12-01); a variant's page keeps its own
 const keyOf = n => `review-${DATA.board}${n && n !== 'shared' ? '-' + n.replace(/\s+/g, '_') : ''}-comments`;
 const KEY = keyOf(DATA.store || DATA.build);
@@ -356,7 +356,7 @@ window.addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k ===
 window.addEventListener('blur', () => { keyMode = null; drag = null; show(heldMode(0)); });
 window.addEventListener('resize', () => L && fit());
 $('layer').onchange = e => loadLayer(+e.target.value);
-if (!LAYERS.length) { loading.textContent = 'This is the page template (tools/review_page.html). Open out/review_<board>/index.html instead: tools/review_html.py writes it with the layers.'; }
+if (!LAYERS.length) { loading.textContent = 'This is the page template (tools/review_page.html). Open <board folder>/pcb review/index.html instead: tools/review_html.py writes it with the layers.'; }
 else {
   document.title = `Board ${DATA.board} review`;
   $('title').textContent = `Board ${DATA.board} review` + (DATA.build !== 'shared' ? ` (build ${DATA.build})` : '');

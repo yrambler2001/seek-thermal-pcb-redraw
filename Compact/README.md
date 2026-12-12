@@ -3,6 +3,14 @@
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 Same principle, conventions, tools and agent rules as boards Mosaic, Nano and Compact_Pro: the top-level `README.md`
 (principle, conventions, decision-file fields, tools, "Process checklist for every board") and `DRAFTING.md` (rules
 for drafter / reader / reviewer agents; for board Compact every `Mosaic` in its commands and paths reads `Compact`).
@@ -58,7 +66,7 @@ trace-repair records in `..\aligned_canon-v3-repaired b\repair\` (not inputs).
     notes' part numbers against `datasheets/` and **downloads the missing datasheets without asking** (the user's
     words: "download without asking"; manufacturer / distributor PDFs only, no sign-ins or terms accepted); **U3's
     nets named from the wiring** (U2's side: SGPIO bits, clocks, reset; C's CAM_ names), the user checks the list.
-  - **Step 4a choice (2026-11-30, `out/review_Compact/step4a_choices.html`)**: 1a **keep one scale** (as A, C, D; r4s: U2's
+  - **Step 4a choice (2026-11-30, `output/answered/review Compact/step4a_choices.html`)**: 1a **keep one scale** (as A, C, D; r4s: U2's
     x / y 0.3 % is local, the photos disagree by as much; `Compact/reviews/step4a_research_r4s.md`).
   - **C's final rules apply from the start** (the user's rules from C's reviews): pour edges by clearance rules, no
     hand cuts; straight outer pour sides; plain traces as tracks (+ teardrops), not hand-drawn copper; bare test /
@@ -131,7 +139,7 @@ Report `Compact/reviews/step12_frame_outline_r12b.md`. Private build `--work r12
 - **Review rv12b** (`Compact/reviews/step12_frame_outline_review_rv12b.md`): frame, the four edges, both left corners, H1-H3
   ok; right corners and the photos' misalignment near the board ends (up to ~3.6 mil, inner layers) doubtful; the
   photos read x ~0.32 % larger than y (one uniform scale kept, as on C; step 4a measures again).
-- **The user's choices (2026-11-30, choices page `out/review_Compact/step2_choices.html`, all as recommended)**: 1a left
+- **The user's choices (2026-11-30, choices page `output/answered/review Compact/step2_choices.html`, all as recommended)**: 1a left
   corners as measured (TL R 158.9, BL R 125.05); **2a one R 9.7 on both right corners, re-read after step 4a's
   per-layer registration**; 3a the left-end holes drawn now as mechanical holes: H4 / H5 (plated, no net) + H6-H13
   (NPTH d ~29.5, M1 = H13), positions on F.Cu (agent h2b); **4a TP3 / TP4 settled by the net in step 4** (the land
@@ -159,13 +167,13 @@ Report `Compact/reviews/step12_frame_outline_r12b.md`. Private build `--work r12
   / C15 / C16 / C5 / C17 (C's 2u2 / 1n roles), Q1 (MMBT3906, SOT-523 class), J1 (2 x 5 oval field = C's J1), J2 (FPC),
   J3-J5 / J7 / J9 (bare oval contact lands with a via inside), J6 (5 soldered lands at 1.25 mm), J8 (soldered oval),
   TP7-TP9, FID1-FID6, TH1 / TH2 (C's shutter-coil terminals; TH1's ring oval, TH2's inner pad on In3).
-- **The user's step-3 choices (2026-11-30, `out/review_Compact/step3_choices.html`, all as recommended)**: 1a TP8, TP9 and
+- **The user's step-3 choices (2026-11-30, `output/answered/review Compact/step3_choices.html`, all as recommended)**: 1a TP8, TP9 and
   FID3 (soldered on the original, siblings bare gold) stay bare, by the user's rule for test lands / small circles; 2a
   the unplated holes H6-H13 drilled **0.75 mm** (the inner-layer bore; `NPTH_0.75mm`).
 - Found for later steps: C18 fitted on B (C's was N/A); Q1's base joined to its collector (a diode-connected PNP); vias
   inside J3 / J4 / J5 / J7 / J8 / J9 (step 4a); U3's die copper = pour, its corner voids (step 6); mask windows for
   X1 / L3 / R2 / R3 / U4, silk pin-1 marks at U5 / J6 / L3 / J1 / U4 (step 7).
-- Shared build (`out/Compact`): 92 footprints, readback 0, DRC 17 (U3's bond-finger gaps 4.94 vs the default 5: step 8).
+- Shared build (`output/camera/Compact PN 297/Compact PN 297 REV 2`): 92 footprints, readback 0, DRC 17 (U3's bond-finger gaps 4.94 vs the default 5: step 8).
 
 ### Step 4a results: research, vias and photo registration (2026-11-30)
 
@@ -243,7 +251,7 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   `vias/*.yaml` (all 138 join a net).
 - Build with nets: readback 0; DRC 17 clearances (U3's finger gaps: step 8), 138 dangling vias + 335 unconnected (no
   tracks / zones yet); the hole-clearance / mask-bridge items of 4a are gone (same nets).
-- **The user's step-4 choices (2026-12-01, `out/review_Compact/step4_choices.html`, all as recommended)**: 1a **R27 renamed
+- **The user's step-4 choices (2026-12-01, `output/answered/review Compact/step4_choices.html`, all as recommended)**: 1a **R27 renamed
   R1** (the BUCK_MODE pull-down = C's R1 role; parts, nets.yaml and the readings' pad names R27.x -> R1.x); 2a U3.7's
   net stays **CAM_CTRL**; 3a **the names given by role confirmed** (R28, C28, Q1, C27, C3-C5 / C15-C17, J1, J2, J3-J5 /
   J7 / J9, J8, J6, TP3 / TP4 / TP7-TP9, FID1-FID6, TH1 / TH2; no longer provisional); 4a **the two left arcs re-read
@@ -295,7 +303,7 @@ saved by the orchestrator, the agent could not write it --; ~286k / ~329k tokens
   239.8) (VE017 / VE018), N4 F.Cu dead-end sliver from R1.1 (2.28), N5 F.Cu sliver in VCW024's island (2.52), N6 F.Cu
   sliver 1.95 over 100+ mil (VCW027's island), N7 F.Cu hairline 0.75 (the big pour to an empty island), N8 F.Cu strip
   ~3.7 at x ~813 (R26.1 / L7.1 / C13.1). The big F.Cu pour's necks N3 read >= 4.55. None is a track in step 5.
-  **The user's step-5a choices (2026-12-01, `out/review_Compact/step5a_choices.html`, all as recommended)**: 1a the F.Cu
+  **The user's step-5a choices (2026-12-01, `output/answered/review Compact/step5a_choices.html`, all as recommended)**: 1a the F.Cu
   hairlines / slivers N2, N4-N7 faithful (step 6 draws them at the photo width, the pours' minimum width below the
   narrowest; widening or removal for the fab decided in step 8, as C); 2a N1 a pour strip of the west pour at the photo
   width (step 6); 3a N8 a pour strip of g06's copper at the photo width (step 6).
@@ -532,11 +540,11 @@ All agents Opus; reports in `Compact/reviews/step6_*` (drafters ~300-480k tokens
   channels round TBA024, TBE017, VE011, TBA025 / TBA027 / Q1, ~4-5 thousand mil^2). KiCad's fill honours a same-net
   `physical_clearance` rule (TBA024's channels 1237 -> 39 mil^2 in a test build), but one rule for all GND tracks breaks 8
   joins: it needs a per-track rule (a question for the user, C4a choice 2).
-- **Shared build after C4a** (`out/Compact`, KiCad closed): readback 0; 467 teardrop pieces; **every group joined on every layer,
+- **Shared build after C4a** (`output/camera/Compact PN 297/Compact PN 297 REV 2`, KiCad closed): readback 0; 467 teardrop pieces; **every group joined on every layer,
   0 extra joins, 0 unconnected** (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106); DRC 116 = the 111
   routed-copper clearances of the original (step 8), 2 isolated copper (In4's tongues), 2 dangling tracks (the N8 stubs: real
   dead ends), 1 dangling via. Review page `out/compare_B_c4a/index.html` (C3b -> C4a); **the user's choices page
-  `out/review_Compact/step6_c4a_choices.html`** (6 questions with crops: F.Cu pockets, B.Cu same-net channels, In1's slots,
+  `output/answered/review Compact/step6_c4a_choices.html`** (6 questions with crops: F.Cu pockets, B.Cu same-net channels, In1's slots,
   In4's tongues, TH1's In1 bulge, In4's torn edges).
 
 - **The user's C4a answers (2026-12-01, all as recommended):** 1a F.Cu pockets traced as on the photo (the g10 extension,
@@ -568,7 +576,7 @@ All agents Opus; reports in `Compact/reviews/step6_*` (drafters ~300-480k tokens
   teardrop limit, 50 mil^2), L3.5 / L3.8's square pocket corners; pockets that stay filled (no track / via in them, the
   user's 2a): K_U4BAR, K_XTAL, K3's rest, Q1W, P2ARC, VW012W, K1NW, G08, TBA009's lobe, the GND fill W of VW012 above the
   band (91), the 13.3-wide part E of TBA025's diagonal.
-- **Shared build at C4b** (`out/Compact`, KiCad closed): readback 0; 472 teardrop pieces; **every group joined on every layer, 0
+- **Shared build at C4b** (`output/camera/Compact PN 297/Compact PN 297 REV 2`, KiCad closed): readback 0; 472 teardrop pieces; **every group joined on every layer, 0
   extra joins, 0 unconnected** (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106); DRC 117 = the original's
   111 routed-copper clearances (step 8), 2 isolated copper (In4's tongues), 3 dangling tracks (the N8 stubs, TFC026: real
   dead ends), 1 dangling via. zonecheck C4a -> C4b (mil^2): F.Cu EXTRA 3110 -> 804; In1 EXTRA 6852 -> 1066 (the slots);
@@ -577,7 +585,7 @@ All agents Opus; reports in `Compact/reviews/step6_*` (drafters ~300-480k tokens
 
 ### Step 7 method (silkscreen and mask; the user's choices 2026-12-01)
 
-The user looked at crops of the mask photos first (choices page `out/review_Compact/step7_choices.html`, crops
+The user looked at crops of the mask photos first (choices page `output/answered/review Compact/step7_choices.html`, crops
 `work/Compact/views/m7/`: overviews, U3's window, the bottom windows, vias, the board text, the logos, the date code, the board
 ends) and chose (1a 2a 3a **4b** 5a 6a 7a):
 
@@ -667,7 +675,7 @@ Registration `rgmb` (`Compact/reviews/step7a_mask_registration_rgmb.md`), survey
 
 ### The user's review comments on C4b (2026-12-01; `Compact/reviews/step6_user_comments_c4b.json`)
 
-The user commented 12 spots on the review page (`out/review_Compact/index.html`, the shared build at C4b); fixers `fu1` (F.Cu 1-2:
+The user commented 12 spots on the review page (`output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/index.html`, the shared build at C4b); fixers `fu1` (F.Cu 1-2:
 GND tracks TFC024 / TFC026 / TFC025 as pour copper, "a field instead of a wire"; B.Cu 9: U4's pour at 90 / 45 degrees),
 `fu2` (B.Cu 3-8: the pocket by Q1.1 bare, VW007's gaps and VW030 as on the photo, ZBW05's stub into U1.1 as a track, the
 corner by VW012), `fu3` (In4 10-12: band 1's step at 45 degrees, the hook leg's side straight; done,
@@ -711,7 +719,7 @@ tokens, reviewers ~230-300k, fixers ~120-240k, re-reviewers ~170-190k).
   + J2 65 on the top, X1 / R2 / U1 / R3 / U4 / U6 / L3 on the bottom: the original's; step 8 as C's
   `mask_windows_allow_bridges`), 73 text_height + 71 text_thickness (KiCad's default minimums; step 8: `min_text_height` /
   `min_text_thick` as C), 2 isolated copper (In4's tongues), 2 dangling tracks (the N8 stubs), 1 dangling via (VCW025).
-- **Shared build at C5**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106), 0 extra joins, 0 unconnected; DRC 459 = 111 clearances + 199 mask bridges + 73 text_height + 71 text_thickness + 2 isolated copper + 2 dangling tracks + 1 dangling via (all known); zonecheck (mil^2) F.Cu MISSING 515 / EXTRA 804, B.Cu 727 / 3361 (C4b 759 / 5585: the user's comments), In4 1603 / 959. Review pages: `out/review_Compact/index.html` (every layer; the user's comments now kept per
+- **Shared build at C5**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 tongues, B.Cu 106), 0 extra joins, 0 unconnected; DRC 459 = 111 clearances + 199 mask bridges + 73 text_height + 71 text_thickness + 2 isolated copper + 2 dangling tracks + 1 dangling via (all known); zonecheck (mil^2) F.Cu MISSING 515 / EXTRA 804, B.Cu 727 / 3361 (C4b 759 / 5585: the user's comments), In4 1603 / 959. Review pages: `output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/index.html` (every layer; the user's comments now kept per
   page) and `out/compare_B_c5/index.html` (C4b -> C5; prev tree `out/prev_f7e9597`).
 - **For step 8** (besides q8cb / q8lb's lists): the mask-bridge exclusions, the text minimums, U4's label at the edge, C14 /
   R10 / X1's cramped labels, H4 / H5's top openings (1.7-2.55 vs 2.65), the H6-H13 chipped mask rims (not drawn), J3's
@@ -723,7 +731,7 @@ Start (shared build at C5): DRC 459, 0 unconnected = 111 clearance (against KiCa
 solder_mask_bridge (the shared windows), 73 text_height + 71 text_thickness (no minimum set), 2 isolated copper (In4's
 +2V8 islands), 2 dangling tracks (the N8 stubs), 1 dangling via (VCW025). Research: `Compact/reviews/step8_research_q8cb.md`
 (clearances, edge) and `_q8lb.md` (necks, lands, pads, reliefs, the other items); choices page
-`out/review_Compact/step8_choices.html`, crops `work/Compact/views/q8ask/` (photo | drawing pairs). The user chose **1a-10a**, with
+`output/answered/review Compact/step8_choices.html`, crops `work/Compact/views/q8ask/` (photo | drawing pairs). The user chose **1a-10a**, with
 one correction to 5:
 
 - **1a, as C**: 8a rules and exceptions (orchestrator, each tested on a copy to remove only its own items) beside two
@@ -805,17 +813,17 @@ models `m3b`; independent reviews on the frozen builds `r8x` / `r8y`: `r8l` (pad
   row) but 5.7 mil east of the real stitches (at the fingers' outer tips); the wire loops 3.6 mil past the six free
   fingers' tips (zoom-level). The alternative (stitches centred) moves the die 4.5 mil west, over the west marks. A
   model variant for B (18 wires at 0.2292 mm, stitches 0.556 mm out, die ~3.85 x 4.50 mm) would fit both: the user's
-  generator, as for C. **The user (2026-12-01, `out/review_Compact/step8_u3_choices.html`): "1: b (later)"**: the user makes
+  generator, as for C. **The user (2026-12-01, `output/answered/review Compact/step8_u3_choices.html`): "1: b (later)"**: the user makes
   that B variant later; until then the current model stays as placed (step 9's STEP files use it; when the variant
   arrives it is placed as on C and only the STEP files are exported again).
-- **Shared build at C6**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 excluded islands, B.Cu 106), 0 extra joins; **DRC 0 violations, 0 unconnected, 5 excluded as decided** (EXB01-EXB04). Review page `out/review_Compact/index.html` (comments kept per page).
+- **Shared build at C6**: readback 0; every group joined on every layer (F.Cu 42, In1 1, In2 11, In3 13, In4 3 + the 2 excluded islands, B.Cu 106), 0 extra joins; **DRC 0 violations, 0 unconnected, 5 excluded as decided** (EXB01-EXB04). Review page `output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/index.html` (comments kept per page).
 
 ### Your review in KiCad (step 8, board Compact)
 
-- **Opening it:** open `out/Compact/Compact.kicad_pro` in KiCad 10 (PCB Editor). Close KiCad before the agent rebuilds: `out/` is
+- **Opening it:** open `output/camera/Compact PN 297/Compact PN 297 REV 2/Compact.kicad_pro` in KiCad 10 (PCB Editor). Close KiCad before the agent rebuilds: `output/` is
   regenerated by every `draw.py` run, and a KiCad left open writes its old project settings over the new ones. Tell
   the agent what to change, or which edits you made in KiCad, so they move into the decision files. The review page
-  `out/review_Compact/index.html` takes comments at points (copy them into the chat).
+  `output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/index.html` takes comments at points (copy them into the chat).
 - **Photos to compare with:** every layer photo is a locked image on its own user layer, in board coordinates with the
   tools' registration: "Photo F.Cu" (User.1), "Photo In1.Cu" .. "Photo B.Cu" (User.2-6), "Photo F.Mask" / "Photo
   B.Mask" (User.7-8), "Photo F.Notes" / "Photo B.Notes" (User.9-10), "Photo F.Silk" (User.11).
@@ -837,7 +845,7 @@ models `m3b`; independent reviews on the frozen builds `r8x` / `r8y`: `r8l` (pad
 
 ### Step 9 method (fab outputs; the user's choices 2026-12-01, all as recommended)
 
-Choices page `out/review_Compact/step9_choices.html` (crops `work/Compact/views/s9/`); the user said "continue" on the step-8
+Choices page `output/answered/review Compact/step9_choices.html` (crops `work/Compact/views/s9/`); the user said "continue" on the step-8
 review (no comments) and answered the U3 model question "b (later)" (section "Step 8b / 8c results").
 
 - **1a, as C, reusing C's answers**: in parallel the probe `p9b` (B's build against JLCPCB / PCBWay's limits as read for C
@@ -862,7 +870,7 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
   the fab marks (F.Fab, not printed); the thin features (faithful set; widened in the fab sets); the 46 one-spoke
   reliefs and 6 closed pockets; H6-H13 0.34-0.41 mm from the edge; U4's silk label at the edge; U3's fingers
   wire-bond lands, no paste (test / programming lands and fiducials no paste either).
-- **The probe's new kinds** (`Compact/reviews/step9_probe_p9b.md`; page `out/review_Compact/step9_fab_choices.html`; the user
+- **The probe's new kinds** (`Compact/reviews/step9_probe_p9b.md`; page `output/answered/review Compact/step9_fab_choices.html`; the user
   2026-12-01, all as recommended, fab sets only): **q1a** VCW005's In2 pad 19.2 -> ~18.3 (the 4-mil spacing; the
   step-8 exception left out of the fab sets); **q2a** VW031 / VW021 / VW014's In1 pads shrunk to each fab's hole-to-copper
   minimum (7.53-7.77 from the NPTH H12 / H8 / H7); **q3a** silk widened only where too thin (J6's pin-1 bar away from
@@ -884,7 +892,7 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
 - **Probe** (`p9b`, `step9_probe_p9b.md`): the probe variant files (C's limits read 2026-11-30, C's answers applied);
   JLCPCB = PCBWay: 19 DRC items (1 clearance VCW005, 3 hole clearance, 14 connection width, 1 silk clipped by mask),
   pour lost at the 4-mil minimum -8,298 mil^2; every kind mapped to C's answers; 5 new kinds to the user
-  (`out/review_Compact/step9_fab_choices.html`, all as recommended: "Step 9 method"); the faithful spec sheet's numbers.
+  (`output/answered/review Compact/step9_fab_choices.html`, all as recommended: "Step 9 method"); the faithful spec sheet's numbers.
 - **Variants** (drafters in parallel on their own part files, private variant builds):
   - `v9tb` tracks / vias (`step9_variants_tracks_v9tb.md`): VCW005's In2 pad 18.24 (gap 4.03; `clear_VCW005_In2` left
     out of the fab sets); VW031 / VW021 / VW014's In1 pads JLCPCB d 18.45 / 18.67 / 18.92 (7.905-7.908 from the NPTH),
@@ -908,10 +916,10 @@ review (no comments) and answered the U3 model question "b (later)" (section "St
 - **Builds** (2026-12-01): faithful readback 0, **DRC 0 / 0** (5 excluded); JLCPCB readback 0, **DRC 0 / 0** (6 excluded:
   + In4's third island, not rejoinable at the 0.3 mm plated-hole distance); PCBWay readback 0, **DRC 0 / 0** (5
   excluded). `fab.py Compact`: **12 zips** (3 sets x 4 finishes, 21 files each), assembly 55 placements / 32 BOM lines (JLCPCB's
-  CPL / BOM in its set), STEP 5.8 MB per set (`out/Compact/fab/<set>/`). **gerbcheck** (gerbonara) per set: every copper
+  CPL / BOM in its set), STEP 5.8 MB per set (`output/camera/Compact PN 297/Compact PN 297 REV 2/fab/<set>/`). **gerbcheck** (gerbonara) per set: every copper
   layer, both masks / silks and the outline equal their design (0.0 mil^2 after edge slivers < 0.75), 153 / 153 drill
   hits (largest offset 0.026), no paste on the 46 bare lands (U3's 18 fingers, FID1-FID6, J1, J3-J5 / J7 / J9, TP*).
-  Review pages `out/review_Compact/`, `out/review_Compact-jlcpcb/`, `out/review_Compact-pcbway/` (comments kept per page).
+  Review pages `output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/`, `output/camera/Compact PN 297/Compact PN 297 REV 2/jlcpcb/pcb review/`, `output/camera/Compact PN 297/Compact PN 297 REV 2/pcbway/pcb review/` (comments kept per page).
 - **U3's 3D model**: the STEP files use the user's P0.233 model as placed in step 8 (the user's "b (later)"); when the
   user's B variant arrives it is placed as on C and only the STEP files are exported again (`fab.py Compact` without
   `--no-step`).
@@ -988,7 +996,7 @@ Also on demand when a session gets long, only right after a committed sub-step.
 ## Next steps
 
 **Resume here (2026-12-01, checkpoint C7): board Compact done through step 9** (sections "Step 9 method" / "Step 9
-results"; fab files `out/Compact/fab/<set>/`, review pages `out/review_Compact/`, `out/review_Compact-jlcpcb/`, `out/review_Compact-pcbway/`;
-`out/Compact` / `out/Compact-jlcpcb` / `out/Compact-pcbway` current, KiCad closed). Open: the user's look at the fab sets' review pages;
+results"; fab files `output/camera/Compact PN 297/Compact PN 297 REV 2/fab/<set>/`, review pages `output/camera/Compact PN 297/Compact PN 297 REV 2/pcb review/`, `output/camera/Compact PN 297/Compact PN 297 REV 2/jlcpcb/pcb review/`, `output/camera/Compact PN 297/Compact PN 297 REV 2/pcbway/pcb review/`;
+`output/camera/Compact PN 297/Compact PN 297 REV 2` / `output/camera/Compact PN 297/Compact PN 297 REV 2/jlcpcb` / `output/camera/Compact PN 297/Compact PN 297 REV 2/pcbway` current, KiCad closed). Open: the user's look at the fab sets' review pages;
 **U3's model**: the user makes a model variant for Compact later (then place it as on Compact_Pro and re-export the STEP files only). The user (2026-12-10): "use as is": no variant, the model stays as placed. Next: **the
 schematic** (PCB -> schematic for the boards, its method discussed with the user first).

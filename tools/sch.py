@@ -1,8 +1,9 @@
 """Schematic writer: draws a board's KiCad 10 schematic EXACTLY as its schematic decision files say.
 
-    sch.py <B> [--work NAME] [--force]     draw <B>: out/<B>/ (orchestrator only) or work/<B>/schematic/<NAME>/ (with a
-           [--pcb-dir DIR]                 copy of the PCB project, so ERC / parity / netlist checks run there; from
-                                           out/<B>, or --pcb-dir: a private PCB build, work/<B>/drafts/<NAME>)
+    sch.py <B> [--work NAME] [--force]     draw <B>: the board folder (tools/paths.py board_out; orchestrator only) or
+           [--pcb-dir DIR]                 work/<B>/schematic/<NAME>/ (with a copy of the PCB project, so ERC / parity /
+                                           netlist checks run there; from the board folder, or --pcb-dir: a private PCB
+                                           build, work/<B>/drafts/<NAME>)
     sch.py <B> --pins REF[,REF] [--work]   print the placed pins of REF (sheet, unit, pin, x / y in mil, direction, net)
     sch.py --names <B> [--work NAME]       KiCad's net names of the drawn schematic vs nets.yaml -> rename map
     sch.py --pair <S>+<M> [--work NAME] a combined pair project in work/pairs/<S>_<M>/ (--work: work/pairs/NAME/;
@@ -42,6 +43,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
 import sch_ids  # noqa: E402
 from sexpr import S, Sym, dump, find, find_all, parse  # noqa: E402
 
@@ -802,7 +804,7 @@ class BoardData:
         self.pad_net = dict(D.pad_net)
         self.nets = {n["net"]: [str(x) for x in n.get("pads") or []] for n in D.nets}
         self.fpid = {}
-        pcb = pcb or ROOT / "out" / board / f"{board}.kicad_pcb"
+        pcb = pcb or paths.board_out(board) / f"{board}.kicad_pcb"
         if pcb.is_file():
             txt = pcb.read_text(encoding="utf-8")
             for m in re.finditer(r'\(footprint "([^"]+)"(.*?)\(property "Reference" "([^"]+)"', txt, re.S):
@@ -2409,12 +2411,12 @@ def out_dir(board, work):
         if not re.fullmatch(r"[A-Za-z0-9_\-]+", work):
             sys.exit("--work NAME: letters, digits, _ or - only")
         return ROOT / "work" / board / "schematic" / work
-    return ROOT / "out" / board
+    return paths.board_out(board)
 
 
 def copy_pcb_project(board, d: Path, src: Path | None = None):
-    """The PCB project beside a --work schematic (parity / netlist checks run there): out/<B> or --pcb-dir."""
-    src = src or ROOT / "out" / board
+    """The PCB project beside a --work schematic (parity / netlist checks run there): the board folder or --pcb-dir."""
+    src = src or paths.board_out(board)
     for nm in (f"{board}.kicad_pcb", f"{board}.kicad_pro", f"{board}.kicad_dru", "fp-lib-table"):
         if (src / nm).is_file():
             shutil.copy2(src / nm, d / nm)
@@ -2432,7 +2434,7 @@ def cmd_board(a):
     pcb_src = Path(a.pcb_dir) if a.pcb_dir else None
     if pcb_src is not None and (not a.work or not (pcb_src / f"{a.board}.kicad_pcb").is_file()):
         sys.exit(f"--pcb-dir: a --work build only, and a folder holding {a.board}.kicad_pcb (e.g. work/{a.board}/drafts/NAME)")
-    pcb = (pcb_src or ROOT / "out" / a.board) / f"{a.board}.kicad_pcb"
+    pcb = (pcb_src or paths.board_out(a.board)) / f"{a.board}.kicad_pcb"
     dr = Drawing(a.board, P, lib, sch_dir, pcb)
     if a.pins:
         for sh in dr.sheets:
@@ -2488,7 +2490,7 @@ def cmd_names(a):
     sch = d / f"{board}.kicad_sch"
     if not sch.is_file():
         sys.exit(f"{rel(sch)} not found (draw it first)")
-    wd = d if a.work else ROOT / "work" / board / "schematic"     # never write into out/
+    wd = d if a.work else ROOT / "work" / board / "schematic"     # never write into output/
     wd.mkdir(parents=True, exist_ok=True)
     nets = kicad_netlist(sch, wd / f"{board}_names.xml")
     B = BoardData(board, Problems())
@@ -2546,10 +2548,11 @@ def cmd_names(a):
 def pair_folder(pair, work=None, publish=False):
     """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_9FPS+Mosaic -> S304_9FPS_Mosaic:
     S304_9FPS_Mosaic.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
-    out/pairs/<stem>/). tools/schcheck.py --pair finds the project by the same rule (agent tq, phase 3)."""
+    the pair folder, tools/paths.py pair_out: output/pairs/<S> + <M>/). tools/schcheck.py --pair finds the project by
+    the same rule (agent tq, phase 3)."""
     stem = pair.replace("+", "_")
     if publish:
-        return ROOT / "out" / "pairs" / stem, stem
+        return paths.pair_out(pair), stem
     if work:
         if not re.fullmatch(r"[A-Za-z0-9_\-]+", work):
             sys.exit("--work NAME: letters, digits, _ or - only")
@@ -2977,7 +2980,7 @@ def write_pair(d: Path, stem: str, drs, prefixes, net_maps, lib: Library, info=N
     (d / "sym-lib-table").write_text(sym_lib_table(), encoding="utf-8")
     fp = "(fp_lib_table\n  (version 7)\n" + "".join(
         f'  (lib (name "{dr.board}")(type "KiCad")(uri "${{KIPRJMOD}}/'
-        f'{Path(os.path.relpath(ROOT / "out" / dr.board / (dr.board + ".pretty"), d)).as_posix()}")'
+        f'{Path(os.path.relpath(paths.board_out(dr.board) / (dr.board + ".pretty"), d)).as_posix()}")'
         '(options "")(descr ""))\n' for dr in drs) + ")\n"
     (d / "fp-lib-table").write_text(fp, encoding="utf-8")
     write_project(d / f"{stem}.kicad_pro")
@@ -3060,12 +3063,14 @@ def main():
     ap.add_argument("--force", action="store_true", help="--work only: write even with errors (to look at them)")
     ap.add_argument("--pcb-dir", dest="pcb_dir", metavar="DIR",
                     help="--work only: copy the PCB project from this build folder (e.g. work/<B>/drafts/NAME, a "
-                         "private draw.py --work build) instead of out/<B>, so parity sees part fields changed since")
+                         "private draw.py --work build) instead of the board folder, so parity sees part fields "
+                         "changed since")
     ap.add_argument("--pins", metavar="REF[,REF]", help="print the placed pins of these refs (mil) and stop")
     ap.add_argument("--names", action="store_true", help="KiCad's net names vs nets.yaml -> net_names.yaml")
     ap.add_argument("--pair", metavar="SENSOR+MAIN", help="combined pair project in work/pairs/<S>_<M>/ (--work NAME: "
                     "work/pairs/NAME/)")
-    ap.add_argument("--publish", action="store_true", help="--pair: write to out/pairs/ (orchestrator only)")
+    ap.add_argument("--publish", action="store_true", help="--pair: write to the pair folder in output/pairs/ "
+                    "(tools/paths.py pair_out; orchestrator only)")
     ap.add_argument("--lib", action="store_true", help="only build and check the family symbol library")
     ap.add_argument("--out", help="--lib: folder for family.kicad_sym (and the gallery)")
     ap.add_argument("--gallery", action="store_true",

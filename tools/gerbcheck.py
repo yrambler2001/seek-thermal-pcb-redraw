@@ -26,6 +26,7 @@ from shapely.ops import polygonize, unary_union
 
 import fa
 import gerber
+import paths
 
 TOOLS = Path(__file__).resolve().parent
 COPPER = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
@@ -44,7 +45,7 @@ def main():
     if s is None:
         fa.die(f"no set {a.set!r} in fab.yaml")
     fin = a.finish or s["finishes"][0]
-    gdir = fa.ROOT / "out" / a.board / "fab" / a.set / f"{a.board}_{a.set}_{fin}"
+    gdir = paths.fab_finish_dir(a.board, a.set, fin)
     if not gdir.is_dir():
         fa.die(f"no fab folder {gdir}: run fab.py first")
     var = s.get("variant")
@@ -52,7 +53,7 @@ def main():
     views = fa.work_dir(a.board) / "views" / "gerbcheck" / a.set
     views.mkdir(parents=True, exist_ok=True)
     vargs = ["--variant", var] if var else []
-    print(f"fab files {gdir.relative_to(fa.ROOT)} (read with gerbonara) vs the design ({rbdir.relative_to(fa.ROOT)}"
+    print(f"fab files {paths.rel(gdir)} (read with gerbonara) vs the design ({rbdir.relative_to(fa.ROOT)}"
           f"/readback.json) and the photos; pictures in {views.relative_to(fa.ROOT)}")
     summary = []
     n_cu = int((fa.load_yaml(b.dir / "decisions" / "board.yaml") or {}).get("copper_layers", 6))

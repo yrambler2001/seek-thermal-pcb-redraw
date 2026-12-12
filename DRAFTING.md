@@ -10,6 +10,14 @@
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 You are helping redraw PCB **board Mosaic** in KiCad 10 from photos of its ground-down layers. Read this file
 completely before you start. **Board Nano** uses the same rules: when your brief names board Nano, every `Mosaic` in
 the commands and paths below reads `Nano` (`tools\view.py Nano ...`, `Nano/decisions/...`, `work\Nano\views\<your-id>\`),
@@ -35,7 +43,7 @@ and never round a value to make it look nice.
 
 The orchestrator (the main session) writes the briefs, checks drafts, resolves disagreements, redraws, runs DRC
 and commits. **Agents never run git, never run `draw.py` unless the brief says so, and then only as
-`draw.py Mosaic --work <your-id>`** (a private build; plain runs would overwrite the shared `out/` and `work/` files),
+`draw.py Mosaic --work <your-id>`** (a private build; plain runs would overwrite the shared `output/` and `work/` files),
 and never edit files other than their own.
 
 ## Board, units, coordinates
@@ -170,7 +178,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 - Per-drafter files: `Mosaic/decisions/vias/<area>.yaml`, `Mosaic/decisions/tracks/<layer>/<area>.yaml`,
   `Mosaic/decisions/zones/<area>.yaml`, `Mosaic/decisions/graphics/<area>.yaml` are all loaded together with the plain
   `vias.yaml` / `tracks/<layer>.yaml` / ... files. Write only the file named in your brief.
-- Generated folders `out/` and `work/` are overwritten by every redraw: never put decisions there.
+- Generated folders `output/` and `work/` are overwritten by every redraw: never put decisions there.
 
 ## Reviews
 
@@ -407,7 +415,7 @@ offset** (gaps: raw - offset):
   strips N1 B.Cu x ~186, y 302-372 (~3.6, with side spokes) and N8 F.Cu x ~813, y 60-145 (~3.7)): leave them and list
   them in the report.
 
-**Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on `out/review_sensors/g3_widths.html`,
+**Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on `output/answered/review sensors/g3_widths.html`,
 all as recommended; surveys `sensors_common/reviews/g3_width_survey_ws1.md` (S206_32FPS, S304_18FPS), `_ws2.md`
 (S206_8FPS, S304_9FPS), `_ws3.md` (S304_Nano_27FPS)). For each of the five sensor boards they **replace** the tables of
 boards Mosaic, Nano, Compact_Pro and Compact above; the rules on local spots, necks, flares / teardrops and very short
@@ -628,7 +636,7 @@ second source, RP 2026-12-07: optional, written like MPN / Manufacturer onto the
 F.Fab; the part's properties in the PCB editor), so parity finds the same fields (KiCad flags a symbol field the
 footprint lacks: `footprint_symbol_field_mismatch`; rebuild the PCB with the parts change, and check a `--work`
 schematic against that PCB: `sch.py <B> --work N --pcb-dir work/<B>/drafts/N`); in the standard BOM as two columns,
-not in the JLCPCB BOM); the Footprint field is the built PCB's footprint ID (`out/<B>/<B>.kicad_pcb`). Every part
+not in the JLCPCB BOM); the Footprint field is the built PCB's footprint ID (`output/<board folder>/<B>.kicad_pcb`). Every part
 needs a `value` (for an empty one KiCad's netlist takes the ref, and parity then flags the footprint).
 
 ### Symbol files (`schematic_common/symbols/<Name>.yaml`, mm)
@@ -872,14 +880,14 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 .venv\Scripts\python.exe tools\sch.py <B> --work <id>            draw into work/<B>/schematic/<id>/ (+ a PCB project copy)
 .venv\Scripts\python.exe tools\sch.py <B> --work <id> --pcb-dir work\<B>\drafts\<id>
                                                                 the PCB project copied from a private draw.py --work
-                                                                build (part fields changed since out/<B>: parity)
+                                                                build (part fields changed since output/<board folder>: parity)
 .venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
 .venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
 .venv\Scripts\python.exe tools\sch.py --pair S304_9FPS+Mosaic     combined pair project in work/pairs/S304_9FPS_Mosaic/
-                                                                (--work NAME: work/pairs/NAME/; --publish: out/pairs/S304_9FPS_Mosaic/)
+                                                                (--work NAME: work/pairs/NAME/; --publish: output/pairs/S304 9FPS + Mosaic/)
 ```
-Only the orchestrator runs `sch.py <B>` without `--work` (it writes `out/<B>/`). Checks of a drawn schematic:
+Only the orchestrator runs `sch.py <B>` without `--work` (it writes `output/<board folder>/`). Checks of a drawn schematic:
 `tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
 
 **Pair projects**: both boards' sheets under one root (board root = a sub-sheet), refs prefixed `S_` (sensor board)

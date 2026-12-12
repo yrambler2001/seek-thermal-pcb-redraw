@@ -8,6 +8,14 @@
 > _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
 > sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 
+> 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
+> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
+> inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
+> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
+
 One of the five sensor boards: shared inputs, the user's decisions, the method and the stops are in `../SENSORS.md`;
 the principle, conventions, decision-file fields and tools in `../README.md`, the agents' rules in `../DRAFTING.md`.
 Main board Mosaic; a split of board Compact (SENSORS.md).
@@ -125,8 +133,8 @@ Main board Mosaic; a split of board Compact (SENSORS.md).
 - **Layer trial**: lt206: 4 layers; an X-ray band V006 -> V034 (the flash supply) closes X1's supply.
 - **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N at P3; 2b: die lands 8-11 keep B's names; 3a: U5.15 on GND (inferred, under the die); 4b: X1 (X1.1 / X1.4 / C11.1, V006) on CAM_VCC2 by an inner join V006 -> V031 / V039 (inferred; not the X-ray band to V034); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.1 mm (F.Cu V011 - U5.16, V012 - U5.14; V031 - U5.2 is thin: the review's measurement, against the survey); outer F.Cu 15 / B.Cu 55 (t3a206h, incl. the supposed copper under the potting from the user's screenshot and the land 13 / 15 stubs; review r3a206h: 1 wrong, fixed by f3a206); inner In1 4 / In2 11 (t3b206h: FPA_EN on x02 measured through the F window, E1 V006 -> V039 for the S2 4b join); left for step 6: the pours, the die-attach pad, the keep-outs; review page `out/review_S206_8FPS/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206h, review r3c206h (14 wrong, fixed by f3c206h1 / f3c206h2 / f3c206h3; W7 / W8 thin necks and W11 P3's gap known differences); teardrops via 8.5 x 13, lands 4 x 11, none at the bond lands; 10 pour rules; F ring pour + die-window keep-out + supposed die-attach pad, B pour + potting-circle keep-out, H2 keep-out, In1 plane (every GND via by an orthogonal relief: the X-ray's equalised image reads one thin layer black); EX01 the user's 6a (U5.15 unconnected, the new exclusion kind); **U4.2 on CAM_FRAME** (the user's S3c answer 2a, 2026-12-03: nets.yaml and the agreed B.Cu reading changed; fixer f3c206h4: TB056 R6.1 -> U4.2 thin, JB28 removed, ZB01's strip removed; `reviews/step6_fix_f3c206h4.md`); DRC 0 unconnected, H1 annular, land 13 / 15 stubs (step 8); review page `out/review_S206_8FPS/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.1 mm (F.Cu V011 - U5.16, V012 - U5.14; V031 - U5.2 is thin: the review's measurement, against the survey); outer F.Cu 15 / B.Cu 55 (t3a206h, incl. the supposed copper under the potting from the user's screenshot and the land 13 / 15 stubs; review r3a206h: 1 wrong, fixed by f3a206); inner In1 4 / In2 11 (t3b206h: FPA_EN on x02 measured through the F window, E1 V006 -> V039 for the S2 4b join); left for step 6: the pours, the die-attach pad, the keep-outs; review page `output/sensor/S206 8FPS/pcb review/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c206h, review r3c206h (14 wrong, fixed by f3c206h1 / f3c206h2 / f3c206h3; W7 / W8 thin necks and W11 P3's gap known differences); teardrops via 8.5 x 13, lands 4 x 11, none at the bond lands; 10 pour rules; F ring pour + die-window keep-out + supposed die-attach pad, B pour + potting-circle keep-out, H2 keep-out, In1 plane (every GND via by an orthogonal relief: the X-ray's equalised image reads one thin layer black); EX01 the user's 6a (U5.15 unconnected, the new exclusion kind); **U4.2 on CAM_FRAME** (the user's S3c answer 2a, 2026-12-03: nets.yaml and the agreed B.Cu reading changed; fixer f3c206h4: TB056 R6.1 -> U4.2 thin, JB28 removed, ZB01's strip removed; `reviews/step6_fix_f3c206h4.md`); DRC 0 unconnected, H1 annular, land 13 / 15 stubs (step 8); review page `output/sensor/S206 8FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
 Drafter d4a206hm (mask), d4a206hs (silk), reviewer r4a206h, fixer f4a206h (`reviews/step7_draft_*.md`, `step7_review1_r4a206h.md`, `step7_fix_f4a206h.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
@@ -159,7 +167,7 @@ Drafter d8s206h, reviewer r8s206h, no fixer (`reviews/step8_*.md`); the 3D model
 - **Review** r8s206h: 0 wrong, 0 doubtful.
 - **3D**: U5 the user's 18-wire 0.233 mm die as is (stitches on the lands), the shutter, P3, U2, U3 (KiCad's WSON-8
   scaled 4 x 3), U4, X1, the arrays, the 0402s.
-- Shared build `out/S206_8FPS`: readback 0; DRC 0 / 0, EX01 excluded.
+- Shared build `output/sensor/S206 8FPS`: readback 0; DRC 0 / 0, EX01 excluded.
 
 ## Status
 

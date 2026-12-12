@@ -5,7 +5,7 @@ view, with its registration field from frame.yaml, exactly as view.py / measure.
 KiCad reference image on its own user layer ("Photo F.Cu" on User.1, ...). The project file gets layer presets that
 show one copper / mask / notes layer with its photo. inputs.yaml `kicad_extra_photos` (photo layer: {label, with:
 [copper layers]}) adds more photos on User.12 on (lossless PNG), each with a preset "Photo <layer>, <label>" per copper
-layer in `with` (the sensor boards: the X-ray renders 2-4). The images live only in the generated board (out/, git-ignored);
+layer in `with` (the sensor boards: the X-ray renders 2-4). The images live only in the generated board (output/, git-ignored);
 Gerbers plot only the layers they name, so the photos never reach the fab.
 
   --res R   pixels per board unit (default 3 px/mil; the photos have ~8)
@@ -21,6 +21,7 @@ import cv2
 import numpy as np
 
 import fa
+import paths
 
 # photo -> KiCad user layer (User.n; KiCad 9+ ids). "F.Silk" is the F.Mask photo moved by the fab's top silk
 # registration (frame.yaml fab_shift, step 7), so the printed silk sits on the drawn silk (the user's choice 2026-11-23: silk
@@ -137,7 +138,7 @@ def main():
     ap.add_argument("board")
     ap.add_argument("--res", type=float, default=3.0)
     ap.add_argument("--work", metavar="NAME")
-    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build: out/<B>-NAME (draw.py --variant)")
+    ap.add_argument("--variant", metavar="NAME", help="a fab variant's build: <board folder>/NAME/ (draw.py --variant)")
     a = ap.parse_args()
     b = fa.Board(a.board)
     # photo name -> (photo layer, shift of the print)
@@ -148,8 +149,7 @@ def main():
         pl = (b.inputs.get("kicad_layer_photo") or {}).get(kl)
         if pl and pl != kl and kl not in b.layer_names():
             source[kl] = (pl, (0.0, 0.0))
-    out_dir = (fa.work_dir(a.board, a.work) if a.work else
-               fa.ROOT / "out" / (f"{a.board}-{a.variant}" if a.variant else a.board))
+    out_dir = fa.work_dir(a.board, a.work) if a.work else paths.build_out(a.board, a.variant)
     pcb = out_dir / f"{a.board}.kicad_pcb"
     pro = out_dir / f"{a.board}.kicad_pro"
     if not pcb.exists():

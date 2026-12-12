@@ -3,17 +3,18 @@
   sch_review_html.py <B> [--work NAME | --dir PATH] [--out DIR] [--questions FILE] [--findings FILE | --no-findings]
                      [--inline]
 
-Finds <B>.kicad_sch like tools/schcheck.py (out/<B>/, work/<B>/schematic/<NAME>/ with --work, or PATH with --dir),
+Finds <B>.kicad_sch like tools/schcheck.py (the board folder, work/<B>/schematic/<NAME>/ with --work, PATH with --dir),
 exports every sheet with `kicad-cli sch export svg` (on a scratch copy: nothing is written beside the schematic) and
 writes <out>/index.html + one sheet_<n>.js per sheet (the SVG; loaded when its tab is first opened). Default out:
-out/review_sch_<B>/ (the user's page), <work folder>/review/ with --work, <PATH>/review/ with --dir. The page opens
+<board folder>/schematic review/ (the user's page; a pair's: <pair folder>/schematic review/; tools/paths.py
+review_sch_out), <work folder>/review/ with --work, <PATH>/review/ with --dir (outside output/). The page opens
 from disk (relative paths only). --inline puts the sheets into index.html itself (one file to pass on; slower to open).
 
 On the page: a tab per sheet (or PgUp / PgDn, [ / ]); drag = pan, wheel = zoom, double-click / 0 = fit;
 MIDDLE click = a comment pinned at that point (sheet, x / y in KiCad's sheet mm, text); "comment mode" + left click
 does the same on a touchpad; the list on the right, "Copy all comments (JSON)" ({build, comments: [{n, sheet, x, y,
 units: mm, text}]}). Comments are kept in the browser's localStorage PER PAGE: the key is the board + the page's
-store ("shared" for out/review_sch_<B>, else the build name), so a rebuild of the same page keeps them.
+store ("shared" for the user's page, else the build name), so a rebuild of the same page keeps them.
 Question pins: --questions FILE, default work/<B>/schematic/review_questions.json if it exists:
 [{id, sheet, text, pts: [{x, y, label}]}] (sheet = the sheet path, "/" for the root; x / y in mm); a click opens a
 reply (a comment tied to that question). Check findings: schcheck.py's lint findings (schcheck.json of the same
@@ -25,10 +26,12 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
+import paths  # noqa: E402
 import schcheck as sc  # noqa: E402
 
 ROOT = TOOLS.parent
@@ -56,18 +59,17 @@ def main():
     elif a.work:
         out = sch.parent / "review"
     elif a.dir:
-        out = (ROOT / "out" / f"review_sch_{B}") if (ROOT / "out") in sch.parents else sch.parent / "review"
+        out = paths.review_sch_out(B) if paths.is_output(sch) else sch.parent / "review"
     else:
-        out = ROOT / "out" / f"review_sch_{B}"
-    std = (ROOT / "out" / f"review_sch_{B}").resolve()
+        out = paths.review_sch_out(B)
+    std = paths.review_sch_out(B).resolve() if (B in paths.boards() or paths.is_pair(B)) else None
     build = a.work or ("dir " + sc.rel(sch.parent) if a.dir else "shared")
     store = "shared" if out == std else (a.work or re.sub(r"[^A-Za-z0-9_-]+", "_", sc.rel(sch.parent)))
     sheets = sc.load_hierarchy(sch)
-    # ---- SVG export on a scratch copy
-    tmp = out / "_export"
-    if tmp.exists():
-        shutil.rmtree(tmp)
-    tmp.mkdir(parents=True)
+    # ---- SVG export on a scratch copy, in the system's temp folder (2026-12-12: no longer <out>/_export: a short path
+    # for KiCad's footprint files, MAX_PATH with the long board names of step 2, and no '_' folder in output/)
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=f"schrev_{B}_"))
     copy = sc.scratch_copy(sch, [s.path for s in sheets], tmp)
     svgdir = tmp / "svg"
     rc, msg = sc.kcli(["sch", "export", "svg", "-o", svgdir, copy])

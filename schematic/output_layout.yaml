@@ -1,0 +1,69 @@
+# The output tree (the user's layout, 2026-12-12): where every generated file goes. git-ignored folder `output/`
+# (was `out/`). tools/paths.py reads this file; no tool hard-codes a folder name. The user's rules: boards grouped
+# camera / sensor (camera: a model folder, then a revision folder; sensor boards flat); NO underscore in a FOLDER name
+# under output/ (spaces instead); file names keep theirs (<B>.kicad_pro, Gerbers, zips, PDFs). Step 2 of the camera
+# rename (Mosaic -> Mosaic_PCB604_REV_B ...) only edits this file: the keys become the new board names, the folders
+# stay as they are written here.
+# Agent ol1 (report schematic/reviews/output_layout_ol1.md).
+
+root: output                     # under the project root; PCB_OUTPUT_ROOT=<dir> (environment) replaces it (private runs)
+
+# board name -> its folder under output/ (a list = nested folders). pair_name: the board's part of a pair folder name.
+boards:
+  Mosaic:          {group: camera, folders: ["Mosaic PCB604", "Mosaic PCB604 REV B"], pair_name: "Mosaic"}
+  Compact:         {group: camera, folders: ["Compact PN 297", "Compact PN 297 REV 2"], pair_name: "Compact"}
+  Compact_Pro:     {group: camera, folders: ["Compact Pro PN 714", "Compact Pro PN 714 REV D"], pair_name: "Compact Pro"}
+  Nano:            {group: camera, folders: ["Nano PCB5070", "Nano PCB5070 REV 8"], pair_name: "Nano"}
+  S206_32FPS:      {group: sensor, folders: ["S206 32FPS"], pair_name: "S206 32FPS"}
+  S206_8FPS:       {group: sensor, folders: ["S206 8FPS"], pair_name: "S206 8FPS"}
+  S304_18FPS:      {group: sensor, folders: ["S304 18FPS"], pair_name: "S304 18FPS"}
+  S304_9FPS:       {group: sensor, folders: ["S304 9FPS"], pair_name: "S304 9FPS"}
+  S304_Nano_27FPS: {group: sensor, folders: ["S304 Nano 27FPS"], pair_name: "S304 Nano 27FPS"}
+  selftest:        {group: "", folders: ["selftest"]}          # the tools' self-test board: output/selftest/
+
+# inside a board folder (the faithful build's KiCad project sits in the board folder itself)
+inner:
+  fab: fab                        # fab/<set>/ (fab.py): the set's name as the folder
+  boardview: boardview
+  review_sch: "schematic review"  # sch_review_html.py page + the schematic PDF
+  review_pcb: "pcb review"        # review_html.py page (on request); a variant's in <variant>/pcb review/
+  variant: "{variant}"            # a fab variant's build (draw.py --variant): <board folder>/jlcpcb/, pcbway/
+# fab.py's folder per finish inside fab/<set>/ (its zip / Gerbers / drawing keep the file names <B>_<set>_<finish>...):
+# every '_' of the board / set / finish becomes a space
+fab_finish: "{set} {finish}"          # the board is already the parent folder (the orchestrator, 2026-12-12: shorter paths)
+
+pairs:
+  folder: pairs                   # output/pairs/<pair folder>/ (the pair project; its review in schematic review/)
+  name: "{sensor} + {main}"       # from the boards' pair_name: "S206 32FPS + Mosaic"
+
+answered:                         # the answered question / choice pages (moved once, hand-made; never regenerated)
+  folder: answered
+  items:
+    review_sensors: "review sensors"
+    review_schematic: "review schematic"
+    rp_review: "rp review"
+    spokes_review: "spokes review"
+    x1_review: "x1 review"
+    sc3_questions: "sc3 questions"
+    review_Compact: "review Compact"
+    review_Compact_Pro: "review Compact Pro"
+
+user:                             # the user's own files (moved once; never regenerated)
+  folder: user
+  draw: "{board} draw"            # kicad_import.py --make-copy: the user's drawing copy of a board project
+  items:
+    S206_full_draw: "S206 full draw"
+    S206_full_draw_used_2026-12-03: "S206 full draw used 2026-12-03"
+    S206_half_draw: "S206 half draw"
+    S206_half_draw_used_2026-12-03: "S206 half draw used 2026-12-03"
+    S304_full_27_draw: "S304 full 27 draw"
+    S304_full_27_draw_used_2026-12-03: "S304 full 27 draw used 2026-12-03"
+    S304_full_draw: "S304 full draw"
+    S304_full_draw_used_2026-12-03: "S304 full draw used 2026-12-03"
+    S304_half_draw: "S304 half draw"
+    S304_half_draw_used_2026-12-03: "S304 half draw used 2026-12-03"
+    "aligned_canon-v3-repaired b": "aligned canon-v3-repaired b"    # a junction to ..\..\aligned_canon-v3-repaired b
+    S304_full_draw.zip: S304_full_draw.zip                          # files keep their names (if present)
+    C2.zip: C2.zip
+
+compare: compare                  # compare_html.py's default page folder

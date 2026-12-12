@@ -2,8 +2,8 @@
 fab's limits (step 9).
 
 The faithful design stays as decided; `draw.py BOARD --variant NAME` loads the decisions, applies the variant's
-entries to them in memory (nothing is written back) and builds the variant into out/<B>-<NAME>/. Each entry is a
-decision with its note; this module only applies them as written and lists problems (unknown fields, names that
+entries to them in memory (nothing is written back) and builds the variant into <board folder>/<NAME>/
+(tools/paths.py variant_out). Each entry is a decision with its note; this module only applies them as written and lists problems (unknown fields, names that
 do not exist), like decisions.py.
 
 Fields of a variant file (lengths in board units, or "0.09mm"):
