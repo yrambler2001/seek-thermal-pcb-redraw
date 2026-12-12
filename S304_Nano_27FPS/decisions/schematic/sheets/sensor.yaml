@@ -1,11 +1,11 @@
-# S304_full_27, sheet "Sensor" (page 3, A4; drafter ys2, 2026-12-04, phase 3).
-# Two blocks, joined by local-label pairs CAM_* (style 1.4 / 5.1), the same drawing as S304_full / S304_half:
+# S304_Nano_27FPS, sheet "Sensor" (page 3, A4; drafter ys2, 2026-12-04, phase 3).
+# Two blocks, joined by local-label pairs CAM_* (style 1.4 / 5.1), the same drawing as S304_18FPS / S304_9FPS:
 # "Camera bus filters" (template filt304, frame included) on the left, the die with its supply (template die23, the
 # board's frame) on the right; both templates placed at the die's origin [9200, 4800].
 # A4 deltas of die23: the three rail names on 100 mil stubs (omit `vcc_sym`), the GND comb 100 mil under the die's
 # pins (omit `gnd`).
 # Board deltas: the filter arrays L1 (control lines) and L2 (DATA0-3) run the other way (P3 side on pads 1-4): own
-# L1 / L2 on the template's pin points; L3, R1 and the filters' frame as S304_full. (Printed U1 / U2 on the original;
+# L1 / L2 on the template's pin points; L3, R1 and the filters' frame as S304_18FPS. (Printed U1 / U2 on the original;
 # L1 / L2 since 2026-12-07, silk text too, the user's order: until then own U1 / U2 and an own frame titled with
 # them.) R2 lines 4-5 CAM_VCC21, 3-6 CAM_VCC19, 2-7 CAM_VCC2, 1-8 unused: own R2 rot 270 + mirror x on the template's
 # points (die23 header), the template's comb and fan-out; +2V8 straight from P3.22 (D's J3.4, no LDO on this board);

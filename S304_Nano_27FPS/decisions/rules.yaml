@@ -1,4 +1,4 @@
-# S304_full_27 pour rules (step 6, S3c drafter d3c27, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'), design
+# S304_Nano_27FPS pour rules (step 6, S3c drafter d3c27, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'), design
 # values, so the routed copper keeps the board's own clearance (board.yaml 3.8); kicad-cli fills the zones with them. The
 # user's G3 widths answer 5a: pour clearances one rule per layer and object type, one value where the types agree. This
 # board has one via type (drill 6.0, ring 15.8): no rule per via type. Model: C/decisions/rules.yaml.

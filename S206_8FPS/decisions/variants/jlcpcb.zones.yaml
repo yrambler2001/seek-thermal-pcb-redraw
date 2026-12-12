@@ -1,9 +1,9 @@
-# Variant "jlcpcb", part file of the drafter v9shz (pours and planes; board S206_half step 9, 2026-12-03): the earlier
-# answers the G5 survey (sensors_common/reviews/g5_method_survey_g5m206.md, S206_half sec. 4-5) mapped this board's
+# Variant "jlcpcb", part file of the drafter v9shz (pours and planes; board S206_8FPS step 9, 2026-12-03): the earlier
+# answers the G5 survey (sensors_common/reviews/g5_method_survey_g5m206.md, S206_8FPS sec. 4-5) mapped this board's
 # pour kinds to: 2a (pour / plane necks widened to 4 mil by easing the pour's clearance to the pinching neighbour, as
 # B's jlc_neck_* / zones entries), 3a (dead-end fingers widened to 4), the pull-back along the tracks min_track widens
 # kept at the faithful edge (as B's jlc_pour_w4_*); 4a / 5a (tapers, edge slivers, crumbs accepted: in the report).
-# Necks measured on a private faithful build (work/S206_half/drafts/v9shzf) with shapely on the readback fills (helper
+# Necks measured on a private faithful build (work/S206_8FPS/drafts/v9shzf) with shapely on the readback fills (helper
 # work/sensors/g5v/v9shz/chord.py: the narrowest chord and its two pinching neighbours); results on the private
 # variant builds v9shzj / v9shzp. Every eased pour-to-item value stays >= 4.97 from other-net copper (the fabs' 4-mil
 # spacing); ZB01's straight bottom side moves 0.5 outward, copper to edge stays 14.25 (F) / 14.51 (B) (JLCPCB 0.2 mm = 7.87). The same

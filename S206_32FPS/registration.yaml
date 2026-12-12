@@ -1,10 +1,10 @@
-# Board S206_full: registrations of the photos the pipeline did not align (tools/sensor_inputs.py; step 1, agent
+# Board S206_32FPS: registrations of the photos the pipeline did not align (tools/sensor_inputs.py; step 1, agent
 # r12s206f, 2026-12-01). Points: [source x, source y, canvas x, canvas y] px; canvas = F.Cu (the aligned sensor set's
 # 6848 x 5760 px frame, top view; the B.Cu photo (bottom_flipped, sanded) shares it). Scratch scripts and checks in
-# work/S206_full/r12s206f/ (reg_numbers_pts.py, reg_xray.py, holefit.py, dense_check.py).
+# work/S206_32FPS/r12s206f/ (reg_numbers_pts.py, reg_xray.py, holefit.py, dense_check.py).
 canvas: F.Cu
 # The pipeline's UNMASKED stacks (the board with the mat / tape round it) mapped onto the canvas by
-# tools/sensor_inputs.py unmasked -> work/S206_full/inputs/unmasked_<name>.jpg (inputs.yaml *@Unmasked layers).
+# tools/sensor_inputs.py unmasked -> work/S206_32FPS/inputs/unmasked_<name>.jpg (inputs.yaml *@Unmasked layers).
 unmasked:
   Fns: 3_Top_No_Shutter
   Fsh: 2_Top
@@ -22,7 +22,7 @@ photos:
       into the phone photo by a dense homography). Most vias carry the user's dots, so lands fill in. The phone lens
       distorts: a homography leaves 8.3 px mean / 17.4 px max on these points (26 / 54 um); on 874 dense 2-D matches
       over the whole board a homography leaves 9.6 px mean (30 um), a homography + cubic 2.0 px (6 um), the cubic part
-      reaching +-25 px at the board's ends (work/S206_full/r12s206f/dense_check.py). Good enough to read which via a
+      reaching +-25 px at the board's ends (work/S206_32FPS/r12s206f/dense_check.py). Good enough to read which via a
       number sits on (vias are >= ~60 mil apart); a polynomial warp in tools/sensor_inputs.py would remove it.
     points:
       - [658.25, 2674.90, 4212.30, 1002.89]   # H_big_top: hole edge circle fits: canvas d 747 rms 1.6 px, phone d 368 rms 1.9 px

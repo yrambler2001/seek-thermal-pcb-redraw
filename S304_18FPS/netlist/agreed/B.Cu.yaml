@@ -1,10 +1,10 @@
-# AGREED reading of S304_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
-# S304_full B.Cu (component side, sanded, mirrored into top view) -- netlist reader n2s304f, team 2, G2 step 4b.
+# AGREED reading of S304_18FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
+# S304_18FPS B.Cu (component side, sanded, mirrored into top view) -- netlist reader n2s304f, team 2, G2 step 4b.
 # How: read by eye on view.py crops of B.Cu (--work v4; overview 1.6x, labelled tiles at zoom 5-9, bare fine crops at
 # zoom 10-30); measure.py cuts only to locate trace edges / gaps at chosen points (vertical cuts across the trace band at
 # x 268 / 290 / 340 / 430 / 470 / 512 / 538, across the P3 column gap at every pin row, around TP14-TP16, U2, R1/TP3, R2).
 # Traces on one face cannot cross, so the order of the 13 fan traces (and of the 4 bottom U-traces) was checked at both
-# ends. Crops in work\S304_full\views\n2s304f\ (B*.png). Light = copper, dark blue = laminate.
+# ends. Crops in work\S304_18FPS\views\n2s304f\ (B*.png). Light = copper, dark blue = laminate.
 # Overall doubts: few. Narrow joins (read as joined): R1.2-TP3 neck 2.7 mil (cut x 425.5 y 166.4-169.1); U2.5 (diamond)
 # to the left pour at its left corner only (cut y 93 continuous, y 88 / 98 split); the ground comb's thin link P3.4 -> P3.6
 # (x 571-576, y 250-257, crop Bv5); U2.2 to the band below it through a 2-3 mil neck at (619, 84) (Bq3) -- U2.2 is joined

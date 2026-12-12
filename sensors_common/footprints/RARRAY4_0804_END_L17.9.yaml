@@ -1,21 +1,21 @@
 name: RARRAY4_0804_END_L17.9
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): the 4-resistor 0804 arrays on this type (S206_full R2 10r / R3 100r, S206_half R2 10r, S304_full R2 10R; no MPNs): 0804 convex array 2.0 x 1.0 x 0.35 mm, pitch 0.5 (this type's enlarged end terminals = the convex type; D's R3 precedent: Bourns CAY10 example 2.0 x 1.0 x 0.35). KiCad's R_Array_Convex_4x0402 is 1.0 x 2.0 x 0.35 mm, pitch 0.5, convex: exact, unscaled (A / B / C scaled it only for their 1.4 x 0.6 arrays). Pins 1-4 down the -x column as KiCad's footprint (pads (-0.5, -0.75) .. (-0.5, 0.75)): no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
-description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: the 10R arrays of S206_full, S206_half, S304_full; lands 17.9 long, inner gap 21.35; end lands 13.8 tall, middle 8.7; 1-4 down the -x column, 5-8 up the +x column"
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): the 4-resistor 0804 arrays on this type (S206_32FPS R2 10r / R3 100r, S206_8FPS R2 10r, S304_18FPS R2 10R; no MPNs): 0804 convex array 2.0 x 1.0 x 0.35 mm, pitch 0.5 (this type's enlarged end terminals = the convex type; D's R3 precedent: Bourns CAY10 example 2.0 x 1.0 x 0.35). KiCad's R_Array_Convex_4x0402 is 1.0 x 2.0 x 0.35 mm, pitch 0.5, convex: exact, unscaled (A / B / C scaled it only for their 1.4 x 0.6 arrays). Pins 1-4 down the -x column as KiCad's footprint (pads (-0.5, -0.75) .. (-0.5, 0.75)): no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
+description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: the 10R arrays of S206_32FPS, S206_8FPS, S304_18FPS; lands 17.9 long, inner gap 21.35; end lands 13.8 tall, middle 8.7; 1-4 down the -x column, 5-8 up the +x column"
 note: >-
   fp3a (step 3, 2026-12-02), own measured type (no A-D type fits: board D's RARRAY4_0804 has 19.9-long lands and end
   lands reaching +-39.8; A's / B's / C's arrays have plain lands). The user's '10r' / '10R' (IMG_9518 / IMG_9517 /
   IMG_9516) on the array left of the caps (top view, ~(52, 392) / (48, 415) / (54.5, 395)); black body, white terminals,
   the outer terminals wider (a convex 4-element 0804 array, Bourns CAY10 class). B.Cu, work/sensors/fp3a/arrmeas.py:
-  LENGTH (free ends) S304_full -x 25.84 / 25.47 .. 43.91 / 44.23 (18.07 / 18.76), +x B1 64.89-83.43, B4 64.93-82.87
-  (18.55 / 17.94); S206_half -x 17.0 (4 lands), +x 18.53 / 17.02; S206_full A1 17.06, B1 18.54 -> 17.9 (spread 1.7).
-  INNER GAP S304_full 44.05 -> 64.9 (20.85), S206_half 36.6 -> 58.6 (22.0), S206_full 40.6 -> 61.8 (21.2) -> 21.35.
-  ROWS (the free +x column): S304_full middle lands 380.55-389.68 / 400.62-409.16 (centres +-9.9 about 395.0, 8.85 tall),
-  end lands 356.35-369.79 / 419.75-433.68 (+-24.98 .. +-38.66); S206_half middle +-9.65, 8.58 tall, end land -38.94 ..
+  LENGTH (free ends) S304_18FPS -x 25.84 / 25.47 .. 43.91 / 44.23 (18.07 / 18.76), +x B1 64.89-83.43, B4 64.93-82.87
+  (18.55 / 17.94); S206_8FPS -x 17.0 (4 lands), +x 18.53 / 17.02; S206_32FPS A1 17.06, B1 18.54 -> 17.9 (spread 1.7).
+  INNER GAP S304_18FPS 44.05 -> 64.9 (20.85), S206_8FPS 36.6 -> 58.6 (22.0), S206_32FPS 40.6 -> 61.8 (21.2) -> 21.35.
+  ROWS (the free +x column): S304_18FPS middle lands 380.55-389.68 / 400.62-409.16 (centres +-9.9 about 395.0, 8.85 tall),
+  end lands 356.35-369.79 / 419.75-433.68 (+-24.98 .. +-38.66); S206_8FPS middle +-9.65, 8.58 tall, end land -38.94 ..
   -24.99 -> middle lands at +-0.25 mm, 8.7 tall; end lands +-25.0 .. +-38.8 (13.8 tall). The -x column's lands are joined
-  into one bus by board copper (not part of the land type). DOUBTFUL: S206_full's array (traces on most ends; 2
+  into one bus by board copper (not part of the land type). DOUBTFUL: S206_32FPS's array (traces on most ends; 2
   readings). Isolated array, no polarity: element k between pad k and pad 9 - k. Mask / paste / 3D: later steps.
-  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 2): also S206_full's 100r array R3 (was R29 on END_L21.1) at
+  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 2): also S206_32FPS's 100r array R3 (was R29 on END_L21.1) at
   (384.90, 280.0): lands 18.2 / 17.8 long, inner gap 21.4, outer span 57.4 (B.Cu cuts on 12 rows).
 pads:
   - {num: 1, shape: rect, at: [-19.625, -31.9], size: [17.9, 13.8]}

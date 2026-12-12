@@ -1,7 +1,7 @@
-# Vias of the sensor board S304_full_27 (PCB5103 REV1), step 4a -- via drafter vs27, 2026-12-02. 62 vias, all drawn
+# Vias of the sensor board S304_Nano_27FPS (PCB5103 REV1), step 4a -- via drafter vs27, 2026-12-02. 62 vias, all drawn
 # THROUGH (F.Cu - B.Cu, no span: the layer count is G2's), no net field (nets come from the readings in 4b). Ids in reading
 # order (rows top to bottom, a new row when y is > 4 mil below the row's first via; each row left to right).
-# FOUND: by eye on F.Cu / B.Cu tiles 175 x 175 at zoom 4.5 over x 97-613, y 27-543 (work/S304_full_27/views/vs27/t11..t33),
+# FOUND: by eye on F.Cu / B.Cu tiles 175 x 175 at zoom 4.5 over x 97-613, y 27-543 (work/S304_Nano_27FPS/views/vs27/t11..t33),
 # the dense places at zoom 6-9 (fan1_v, fan2_v, rt1, rt2, dieedge), the border bands at zoom 2.4 (borders.png, bot_v.png:
 # no via), the X-ray (XRay, XRay@A) and the numbers photo. Groups: 1 above R2's bus arch; 2 above the fan-out (in the
 # pours); 17 in the fan-out row above the die (incl. V014 at the end of the long F trace, on R1.1's neck on B); 7 in the
@@ -43,7 +43,7 @@
 # 389.99) by the draft, V013 by eye; a single B
 # ring is not the F ring at the 1-mil level: B - F ring sd ~0.45 on the draft's 7 vias, canvas_B sd (0.44, 0.37)).
 # Shift from the draft: median (+0.25, +0.90), |shift| median 0.92, max 1.39 (V021). Scripts / readings:
-# work/S304_full_27/fx4a/ (meas.py, collect.py, final.py, write.py).
+# work/S304_Nano_27FPS/fx4a/ (meas.py, collect.py, final.py, write.py).
 # F - B AGREEMENT (canvas_B holds the faces' artwork offset): on the 7 vias whose ring reads on both faces, B ring - F ring
 # = (-0.17, +0.55) mean, sd (0.46, 0.26): V004 (-0.20, +0.51), V012 (+0.04, +0.11), V023 (-0.68, +0.35), V035 (-0.19,
 # +0.97), V036 (-0.94, +0.52), V041 (+0.46, +0.66), V048 (+0.30, +0.75) (B rings from measure.py circle B.Cu, rms 1.3-3.6
@@ -67,10 +67,10 @@
 # THROUGH: every via shows its hole on F (the dimple; V028 / V031 / V036 / V043 / V050 partly under the die's edge) and on
 # B.Cu, and a barrel on XRay (V056 / V057 faint: merged with the bright copper above them). No blind / buried candidate.
 # NOT VIAS: three bright X-ray blobs under the die on XRay (pose C) at (229.6, 331.9), (227.8, 471.5), (393.7, 473.0)
-# (work/S304_full_27/views/vs27/ud1..ud3): no hole on B.Cu there, and no blob at the same place on XRay@A (a barrel would
+# (work/S304_Nano_27FPS/views/vs27/ud1..ud3): no hole on B.Cu there, and no blob at the same place on XRay@A (a barrel would
 # show on both): something off the board's depth (on / in the die). The numbers dots: 23, on TH1 / TH2 and 21 vias (V001,
 # V002, V003, V023, V028, V031, V036, V043, V050, V059 and the 11 of the right group); none elsewhere.
-# Scripts (batches of measure.py at my points, collation, view tiling): work/S304_full_27/vs27/; crops views/vs27/.
+# Scripts (batches of measure.py at my points, collation, view tiling): work/S304_Nano_27FPS/vs27/; crops views/vs27/.
 - {id: V001, at: [297.0, 50.3], net: +2V8, drill: 6.0, dia: 15.8, note: "type A; above R2's bus arch; F: isolated pad in a clearance; B: in the arch's copper (hole only); a numbers dot on it; at = F dimple; F dimple (296.62, 49.44) d 7.68 72/72 rays rms 0.6 px; B: no ring (pour); B hole (297.99, 48.76) d 6.37; X-ray barrel yes; step 4a fix (fx4a): ring convention: drill (F dimple 296.62, 49.44 / B hole + canvas_B 296.81, 49.50 -> mean 296.71, 49.47) + ring offset (+0.32, +0.81) = (297.0, 50.3); was (296.6, 49.4)"}
 - {id: V002, at: [300.6, 194.8], net: GND, drill: 6.0, dia: 15.8, note: "type A; above the fan-out, in the F pour and the B pour (no clearance on either face); a numbers dot on it; at = F dimple; F dimple (300.44, 193.60) d 8.36 54/72 rays rms 0.8 px; B: no ring (pour); B hole (301.39, 193.55) d 5.79; X-ray barrel yes; step 4a fix (fx4a): ring convention: drill (F dimple 300.45, 193.59 / B hole + canvas_B 300.21, 194.30 -> mean 300.33, 193.94) + ring offset (+0.32, +0.81) = (300.6, 194.8); was (300.4, 193.6)"}
 - {id: V003, at: [333.4, 196.1], net: GND, drill: 6.0, dia: 15.8, note: "type A; above the fan-out, in the F pour and the B pour (no clearance on either face); a numbers dot on it; at = F dimple; F dimple (333.30, 195.11) d 8.07 72/72 rays rms 0.9 px; B: no ring (pour); B hole (334.02, 194.69) d 5.56; X-ray barrel yes; step 4a fix (fx4a): ring convention: drill (F dimple 333.31, 195.11 / B hole + canvas_B 332.82, 195.43 -> mean 333.06, 195.27) + ring offset (+0.32, +0.81) = (333.4, 196.1); was (333.3, 195.1)"}

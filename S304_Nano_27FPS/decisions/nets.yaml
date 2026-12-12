@@ -1,5 +1,5 @@
-# Netlist of sensor board S304_full_27 (step 4c, orchestrator, 2026-12-02). One line per net: the pads it joins.
-# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S304_full_27_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# Netlist of sensor board S304_Nano_27FPS (step 4c, orchestrator, 2026-12-02). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S304_Nano_27FPS_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
 # joins. Names: the sense checker's names file netlist/names_sc27.yaml (the user's 2a: B's / C's names where the signal is the
@@ -7,7 +7,7 @@
 # Generated from that file and work/sensors/n4/S304_full_27_nets.txt by the orchestrator's script (scratchpad
 # sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
 # sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
-- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], note: 'table: GND (P1 2, 7, 24, 0 shell); ref: GND; INFERRED JOIN (3 connected sets): S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_full (inferred); P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_full''s GND lands, alone in the reading: their land copper runs on under the die) belong here'}
+- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], note: 'table: GND (P1 2, 7, 24, 0 shell); ref: GND; INFERRED JOIN (3 connected sets): S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_18FPS (inferred); P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_18FPS''s GND lands, alone in the reading: their land copper runs on under the die) belong here'}
 - {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], note: 'table: VIN (VIN_A); ref: +2V8; R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> D''s J3.4 = +2V8 (D''s LP5907 OUT); C''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with D (it does with A: A''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
 - {net: CAM_VCC21, pads: [C1.1, C2.1, R2.5, U3.21], note: 'ref: CAM_VCC21; die VCC land 21 via R2 line 4-5, 2u2 + 1n (C: R2 line 1-8, C3 + C15)'}
 - {net: CAM_VCC19, pads: [C4.2, C5.2, R2.6, U3.19], note: 'ref: CAM_VCC19; die VCC land 19 via R2 line 3-6, 2u2 + 1n (C: R2 line 2-7, C4 + C16)'}

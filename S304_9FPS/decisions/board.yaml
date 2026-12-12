@@ -1,15 +1,15 @@
-# Board-level decisions for S304_half (units: see frame.yaml -> mil). Steps 1-2: only what the build needs; the rest (rules,
+# Board-level decisions for S304_9FPS (units: see frame.yaml -> mil). Steps 1-2: only what the build needs; the rest (rules,
 # net class, stack-up, finish, teardrops) is decided in its step, as for boards A-D.
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 footprint_dirs: [sensors_common/footprints]   # the five sensor boards' shared land types (step 3); a board's own file of the same name wins
 copper_layers: 4             # stop S2 (the user's 8a, 2026-12-02): one 4-layer stack for all five sensor boards: F.Cu
                              #   and B.Cu faithful; In1 a ground plane / pour carrying a few joins as islands in cleared
                              #   channels, In2 the routes (both "supposed": the user's numbers, the X-ray where it shows
-                             #   copper); the layer trials SENSORS.md "G2 results" (S304_half's X-ray hinted at 6)
+                             #   copper); the layer trials SENSORS.md "G2 results" (S304_9FPS's X-ray hinted at 6)
 thickness: 1.0mm             # G5 (the user's answer 2b, 2026-12-03, out/review_sensors/g5_choices.html): 1.0 mm on all five sensor
                              #   boards. No input measures it (no edge view; the X-ray parallax needs the unknown beam angle); the
                              #   via holes (0.152-0.218 mm) are ordinary at 1.0 mm (every via in PCBWay's normal class, thickness :
-                             #   hole <= 6.6); D (S304_full_27's fab) is 0.8 mm. Before: 1.6mm provisional (steps 1-8)
+                             #   hole <= 6.6); D (S304_Nano_27FPS's fab) is 0.8 mm. Before: 1.6mm provisional (steps 1-8)
 # G5 stack-up (orchestrator, 2026-12-03): a nominal symmetric 4-layer 1.0 mm FR-4 stack (the layer thicknesses cannot be read: no
 # cross-section); outer 0.5 oz base plated to ~1 oz, inner 0.5 oz; copper + dielectric = 0.105 + 0.895 = 1.000 mm; the fab's own
 # 4-layer 1.0 mm stack is acceptable (fab notes); no impedance control (as A-D)
@@ -39,7 +39,7 @@ rules:
   min_text_thick: 3.9           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
 netclass_default: {clearance: 3.94, track: 3, via_dia: 15.7, via_drill: 6.1}   # G3 widths: thin class, the via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
 via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
-teardrops:                   # step 6 (S3c drafter d3c304h, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to the photo's flares by 13 private builds (S304_half/reviews/step6_draft_d3c304h.md); per-pad classes in decisions/teardrops/main.yaml
+teardrops:                   # step 6 (S3c drafter d3c304h, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to the photo's flares by 13 private builds (S304_9FPS/reviews/step6_draft_d3c304h.md); per-pad classes in decisions/teardrops/main.yaml
   via: {length_ratio: 1.0, width_ratio: 1.0, max_length: 8, max_width: 12, curved: true, prefer_zone: false, note: "every via (ring 15.7), F.Cu and B.Cu (the method survey g3m304: flares at the fan vias on both faces; F read through the mask only by eye, so fitted on B.Cu). Photo (width cuts across the track every 0.5 mil from the drawn ring edge on the track axis, measure.py's profile, one Otsu threshold per junction, B.Cu design = raw + 0.1): 26 thin (3) junctions 7.9 / 7.4 / 7.2 / 6.0 / 5.6 / 4.4 / 3.6 at s 0 / 0.5 / 1 / 2 / 3 / 4 / 5 (back to the track at ~5-6), 9 mid (7) 8.5 / 8.1 / 8.0 / 7.6, 11 wide (9) 10.8 / 10.7 / 10.8 / 10.9. Drawn 8.2 / 7.3 / 6.5 / 5.0 / 4.9 / 4.2 / 3.5. rms drawn - photo over s -1..6: thin 0.82, mid 0.70, wide 1.08; no teardrops 2.62 / 1.16 / 1.69; B's set (7 x 12) 0.92 / 0.65 / 1.39; 6 x 11 1.10; 9 x 13 0.85 (+0.04) / 0.78: flat over 7-9 x 12-13, 8 x 12 taken"}
   round: {length_ratio: 1.0, width_ratio: 1.0, max_length: 6, max_width: 11, curved: true, prefer_zone: false, note: "circle pads: TP1 (d 18.2), the only round land with a track (TH1 / TH2 / H1 have none on the outer faces). Photo 7.1 / 7.0 / 6.5 / 4.8 / 3.5 at s 0 / 0.5 / 1 / 2 / 3; drawn 7.3 / 6.4 / 5.7 / 4.7 / 4.0, rms 0.40 (none 2.21); as rect"}
   rect: {length_ratio: 1.0, width_ratio: 1.0, max_length: 6, max_width: 11, curved: true, prefer_zone: false, note: "every other land with a track (P3, U2, U3, U4, X1, R2, the 0402s) unless it has its own entry (teardrops/main.yaml: no teardrop at the L1-L3 array lands and U5's bond lands, as the photo; 6 x 16 at the 17 mid / wide link lands). Photo: 23 thin junctions 7.5 / 6.5 / 5.7 / 4.7 / 3.7 / 3.4 at s 0 / 0.5 / 1 / 2 / 3 / 4 (P3's 7.25-high lands and U3 / U4 / R6 / R7, back to the track at ~4-5); drawn 9.5 (land corner) / 6.3 / 5.5 / 4.5 / 3.9 / 3.5, rms 1.13 (none 1.98, 5 x 10 1.14, 4 x 9 1.25, 6 x 12 1.15)"}
@@ -60,6 +60,6 @@ mask_expansion: 1.9            # step 7 (drafter d4a304h, 2026-12-03): the board
                                #   2.15 / 2.0; TH1 / TH2 circle fits F 1.92 / 1.63, B 1.82 / 1.96 (r 32.37 / 32.08 /
                                #   32.27 / 32.41 on pad r 30.45; rms 0.22-0.27). The y openings read ~0.5 smaller than
                                #   the x ones on most types (one KiCad margin cannot follow it): 1.9 = the middle,
-                               #   ~1 mil under the sister S304_full's 3.0 as the survey g4m304 found. Own values
+                               #   ~1 mil under the sister S304_18FPS's 3.0 as the survey g4m304 found. Own values
                                #   (parts/bottom.yaml `mask`): P3 1.0, TP1 2.4; 0 for U2 / X1 / C11 / R1 (in windows).
                                #   Vias: tented (via_tent), so this value only sets the land openings.

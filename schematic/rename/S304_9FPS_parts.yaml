@@ -1,4 +1,4 @@
-# S304_half: part fields to the family convention (agent nc, 2026-12-04; schematic/reviews/naming_parts.md).
+# S304_9FPS: part fields to the family convention (agent nc, 2026-12-04; schematic/reviews/naming_parts.md).
 # One line per part, only the keys that change. null = remove the key (mpn that is not an order code).
 # value = the electrical value / generic part name; mpn = full order code where known; manufacturer;
 # datasheet = the maker's URL (datasheets/INDEX.md); description = plain text with ratings / package.

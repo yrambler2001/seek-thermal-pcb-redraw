@@ -1,5 +1,5 @@
-# S206_half B.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02): how the GND vias and lands join the pour ZB01 (agreed
-# B.Cu B1 and its notes; my contact sheets work\S206_half\views\d3c206h\sh_b_vias1/2.png, sh_b_lands1/2.png). Vias: 4
+# S206_8FPS B.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02): how the GND vias and lands join the pour ZB01 (agreed
+# B.Cu B1 and its notes; my contact sheets work\S206_8FPS\views\d3c206h\sh_b_vias1/2.png, sh_b_lands1/2.png). Vias: 4
 # orthogonal spokes where the photo has copper between the gap petals, spoke 7.0 / gap 9.7 (width survey ws2 sec. 4, set
 # (b): spoke 6.71 raw n 23, gap ring edge -> pour edge 9.94 raw n 15). Lands (no KiCad reliefs on this board: GND lands sit
 # in pockets of the pour clearance and join by bars / links, the survey's "lands by bars / links", the T-bars at P3): a

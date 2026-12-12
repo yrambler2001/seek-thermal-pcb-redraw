@@ -94,7 +94,7 @@ def fills(rb):
 def flashing(rb, rmap):
     """Where vias / plated pads keep their pad on inner layers, as read back. The build reads it right after KiCad
     Python's own zone fill (before kicad-cli's refill, which the Gerbers use), and that fill is not deterministic: in
-    1 of 5 identical S304_half builds 19 GND vias came back without their In1.Cu pad. So it is listed apart; a real
+    1 of 5 identical S304_9FPS builds 19 GND vias came back without their In1.Cu pad. So it is listed apart; a real
     change there also changes the fills (compared above)."""
     R = lambda r: rmap.get(r, r)
     out = {}

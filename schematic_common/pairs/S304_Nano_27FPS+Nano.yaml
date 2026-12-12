@@ -1,23 +1,23 @@
-# Role map of the pair project S304_full_27 + D vs the complete board C (tools/sch.py --pair draws the pair project
+# Role map of the pair project S304_Nano_27FPS + D vs the complete board C (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
-# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S304_full_27/reviews/
+# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S304_Nano_27FPS/reviews/
 # step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
-# D's own blocks (DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_half+A.yaml (header).
-pair: S304_full_27+Nano
+# D's own blocks (DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_9FPS+A.yaml (header).
+pair: S304_Nano_27FPS+Nano
 complete: Compact_Pro
-split: "S304_full_27 + Nano = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+split: "S304_Nano_27FPS + Nano = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
 notes:
-  - "No LDO on S304_full_27: P3.22 carries Nano's +2V8 (J3.4) straight to the die rails (R2)."
+  - "No LDO on S304_Nano_27FPS: P3.22 carries Nano's +2V8 (J3.4) straight to the die rails (R2)."
 boards:
-  S304_full_27: {prefix: "S_"}
+  S304_Nano_27FPS: {prefix: "S_"}
   Nano: {prefix: "Nano_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S304_full_27.P3, b: Nano.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S304_Nano_27FPS.P3, b: Nano.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
-  - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_full_27 (no LDO), no net on Nano's J3.14"}
+  - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_Nano_27FPS (no LDO), no net on Nano's J3.14"}
 roles:
-  S304_full_27:
+  S304_Nano_27FPS:
     U3: U3                                                      # the 23-land die (same land numbers)
     R2: {ref: R2, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # rail array (lines in the other order)
     C1: C3                                                      # CAM_VCC21: 2u2
@@ -79,7 +79,7 @@ roles:
     R26: {ref: R26, pins: swap}
     R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
 through:
-  S304_full_27:
+  S304_Nano_27FPS:
     L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on PCLK / RW / FRAME / ARESET_N (printed U1 until 2026-12-07)
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3 (printed U2 until 2026-12-07)
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
@@ -89,7 +89,7 @@ through:
   complete:
     R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter L1)
 extra:
-  S304_full_27:
+  S304_Nano_27FPS:
     - {refs: [H3, H4, H5], note: "holes"}
   Nano:
     - {refs: [U7, R5], note: "USB switch FSUSB42 between P1 and the ESD array; CC pull-down 5.1k (USB-C)"}

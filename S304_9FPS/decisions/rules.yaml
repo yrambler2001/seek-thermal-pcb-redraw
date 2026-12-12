@@ -1,8 +1,8 @@
-# Board S304_half pour / plane rules, step 6 (S3c drafter d3c304h, 2026-12-02). Design values (the reading offsets of
+# Board S304_9FPS pour / plane rules, step 6 (S3c drafter d3c304h, 2026-12-02). Design values (the reading offsets of
 # DRAFTING.md "Width classes, sensor boards": B.Cu +0.1, F.Cu masked pair-mid -0.2, F.Cu bare 0; gaps = raw - offset).
 # Zone-only rules (condition A.Type == 'Zone'): the routed copper keeps the board's own clearance (board.yaml 5.0);
 # kicad-cli fills the zones with these rules. One rule per layer and object type (the user's G3 widths answer 5a), one
-# value where the types agree. Sources: the width survey sensors_common/reviews/g3_width_survey_ws2.md (S304_half
+# value where the types agree. Sources: the width survey sensors_common/reviews/g3_width_survey_ws2.md (S304_9FPS
 # sections 3 / 4: B.Cu), my own measurements on F.Cu (the pair-mid rule, the surveyor's work/sensors/g3w/ws2/pw.py
 # peaks batched at points I chose: scratchpad d3c304h fgap.py) and on the X-ray (In1: tools/measure.py edges along rays
 # from the via / hole centres, scratchpad d3c304h rays.py).
@@ -14,7 +14,7 @@
 - {id: pour_track_F, constraint: clearance, min: 6.1, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Track'", note: "pour to other-net tracks: the left pour's top finger along TF003 (x 228.63): pour edge pair-mid to trace edge pair-mid at y 188 / 189 / 189.5 / 191 / 192 / 192.5 / 194 / 195.5: raw 6.31 / 6.14 / 6.02 / 5.83 / 5.77 / 5.79 / 5.81 / 5.81 (n 8, mean 5.93) -> 6.13 design; the other F traces meet the pour only at its rounded finger tips between the fan vias (no clean parallel edge)"}
 - {id: pour_via_F, constraint: clearance, min: 6.6, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Via'", note: "pour to other-net via rings: V032 / V040 / V044 / V055 / V056 (left pour), V004 / V007 (top-right teal), 8 directions each: ring edge pair-mid r 7.93 raw (ring d 15.86 = the decided 15.7 + 0.16, the face's offset), pour edge pair-mid r 14.35 raw, gap 6.43 raw (n 54, 6.17-6.67; 2 readings 3.7 / 3.9 at a scratch left out) -> 6.6 design (pour edge r 14.45 about the via centre). Wider than B.Cu's 6.0 (the two faces' artworks differ: ws2's F bare relief gap 9.0 vs B 9.4 too)"}
 - {id: pour_zone_F, constraint: clearance, min: 6.0, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Zone'", note: "zone to zone of another net: no other-net zone on F.Cu (the pour and the die pad are both GND); the lands value as a floor, also against other nets' teardrops"}
-# ---- B.Cu (sanded, design = raw + 0.1 for copper, gaps raw - 0.1): ws2 S304_half section 3
+# ---- B.Cu (sanded, design = raw + 0.1 for copper, gaps raw - 0.1): ws2 S304_9FPS section 3
 - {id: pour_pad_B, constraint: clearance, min: 5.9, layer: B.Cu, condition: "A.Type == 'Zone' && B.Type == 'Pad'", note: "pour to other-net lands: ws2 land - pour (U3.5 / U3.6 / U3.7, C13.1) 6.0 raw (5.49-6.68) -> 5.9; TH1 / TH2 - pour 5.95 / 6.32 raw (-> 6.0): one value 5.9 (the types agree within the noise). TP1 has its own (below)"}
 - {id: pour_track_B, constraint: clearance, min: 6.0, layer: B.Cu, condition: "A.Type == 'Zone' && B.Type == 'Track'", note: "pour to other-net tracks: ws2 trace - pour 6.07 raw (5.82-6.48, n 12) -> 5.97 design"}
 - {id: pour_via_B, constraint: clearance, min: 6.0, layer: B.Cu, condition: "A.Type == 'Zone' && B.Type == 'Via'", note: "pour to other-net via rings: ws2 6.09 raw (5.67-6.50, n 10) -> 6.0 design"}

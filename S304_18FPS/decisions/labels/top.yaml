@@ -1,4 +1,4 @@
-# Board S304_full, sensor-side (top) designators (step 7, drafter d4a304f, 2026-12-03): the sensor side prints NO silk at
+# Board S304_18FPS, sensor-side (top) designators (step 7, drafter d4a304f, 2026-12-03): the sensor side prints NO silk at
 # all (F.Mask = the F.Cu photo: no ink anywhere; survey g4m304 "F (sensor side): nothing printed"), so every part of
 # this side keeps its reference on the Fab layer only (the user's G4 answer 3a: designators as printed).
 - {ref: U3, hide: true, note: "the wire-bonded die: no designator printed (F.Mask; the die sits in the window)"}

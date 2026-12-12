@@ -1,4 +1,4 @@
-# S304_half: X1's frequency and order code. The user, 2026-12-10: "206 half sensor has a 16MHz crystal generator
+# S304_9FPS: X1's frequency and order code. The user, 2026-12-10: "206 half sensor has a 16MHz crystal generator
 # clock, 304 sensor has a 24MHz, can you update etc, i assume generator is similar to one used elsewhere on these pcbs";
 # and: "also add info/note to them (on that generator) that 16MHz is 8FPS, 24MHz is 9FPS". So X1 = 24 MHz, the sensor
 # runs at 9 FPS (in the description: it reaches the PCB footprint and the BOM). The order code is the designer's choice

@@ -1,12 +1,12 @@
 name: RARRAY4_0804_END_L18.3
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): S206_half's R3 (100r x 4, no MPN): 0804 convex 4-resistor array 2.0 x 1.0 x 0.35 mm, pitch 0.5 (the same part class as RARRAY4_0804_END_L17.9; D's R3 precedent). KiCad's R_Array_Convex_4x0402 (1.0 x 2.0 x 0.35 mm, pitch 0.5) is exact, unscaled; pins 1-4 down the -x column as KiCad's footprint: no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/S206_half/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
-description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: S206_half's 100r array R3; lands 18.3 long at a 40.9 pitch across the columns (inner gap 22.6, span 59.2); end lands 12.85 tall, middle 8.2 (the rows of RARRAY4_0804_END_L21.1); 1-4 down the -x column, 5-8 up the +x column"
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): S206_8FPS's R3 (100r x 4, no MPN): 0804 convex 4-resistor array 2.0 x 1.0 x 0.35 mm, pitch 0.5 (the same part class as RARRAY4_0804_END_L17.9; D's R3 precedent). KiCad's R_Array_Convex_4x0402 (1.0 x 2.0 x 0.35 mm, pitch 0.5) is exact, unscaled; pins 1-4 down the -x column as KiCad's footprint: no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/S206_8FPS/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
+description: "0804 4-resistor array with enlarged end terminals (convex type), 0.5 mm pitch: S206_8FPS's 100r array R3; lands 18.3 long at a 40.9 pitch across the columns (inner gap 22.6, span 59.2); end lands 12.85 tall, middle 8.2 (the rows of RARRAY4_0804_END_L21.1); 1-4 down the -x column, 5-8 up the +x column"
 note: >-
   Board-own variant, step 3 fixer fx3b (2026-12-02), after review rv3s206h finding 1: R3's lands are ~18.3 long, not
   END_L21.1's 21.1, and the shared RARRAY4_0804_END_L17.9 (lands 17.9 long, inner gap 21.35, 39.25 pitch) misses R3's
   outer ends by 1.0-1.9, so neither shared type fits every end within ~0.7. MEASURED on B.Cu (measure.py edges along x,
-  0.5 mil row steps, work/S206_half/fx3b/r3ends.py, outputs r3ends.txt / r3outer2.txt; Otsu 152-160, levels 82-86 /
+  0.5 mil row steps, work/S206_8FPS/fx3b/r3ends.py, outputs r3ends.txt / r3outer2.txt; Otsu 152-160, levels 82-86 /
   223-232), in the frame of the part centre (493.10, 293.45). INNER ends (free on all 8 lands, 9-19 rows each, medians):
   -x column 482.31 / 481.71 / 481.83 / 481.78 (mean 481.91 = -11.19), +x column 504.29 / 504.31 / 504.62 / 504.14
   (504.34 = +11.24) -> inner gap 22.43. OUTER ends: a trace joins the middle of every outer end (the middle lands' ends

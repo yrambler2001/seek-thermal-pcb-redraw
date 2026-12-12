@@ -1,4 +1,4 @@
-# S304_full F.Cu (sensor side, copper seen through the blue mask, top view) -- netlist reader n1s304f, team 1 (step 4b).
+# S304_18FPS F.Cu (sensor side, copper seen through the blue mask, top view) -- netlist reader n1s304f, team 1 (step 4b).
 # How: by eye on view.py crops of F.Cu (overlay + --labels, zoom 5-20), every via looked at for spokes vs a closed
 # clearance ring; the bond lands U3.* at zoom 13 (the gold bond wires crossing the bar are not copper and were not
 # read as joins). measure.py ray scans were tried on F but the mask's bright rims make them ambiguous, so F joins rest on

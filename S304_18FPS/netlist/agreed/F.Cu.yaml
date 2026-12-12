@@ -1,8 +1,8 @@
-# AGREED reading of S304_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
-# S304_full F.Cu (sensor side) -- netlist reader n2s304f, team 2, G2 step 4b.
+# AGREED reading of S304_18FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (F.Cu: V049 joined to the pour by a solid neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
+# S304_18FPS F.Cu (sensor side) -- netlist reader n2s304f, team 2, G2 step 4b.
 # How: read by eye on view.py crops of F.Cu (--work v4; overview 1.6x, tiles and fine crops at zoom 6-24, bare and with
 # labels); measure.py cuts only to locate trace edges across the fan (x 215 / 230 / 245 / 258) and along the lands' right
-# ends (y = each land, +-1.2). Crops in work\S304_full\views\n2s304f\ (Ff*.png, Fb*.png, F_*.png).
+# ends (y = each land, +-1.2). Crops in work\S304_18FPS\views\n2s304f\ (Ff*.png, Fb*.png, F_*.png).
 # Reading the photo (mask on): teal = copper under the blue mask, dark blue = laminate under the mask, cream / gold =
 # copper in the mask opening (gold finish), olive = laminate in the mask opening (the edge strips). The cream field is
 # copper: it meets the olive edge strip at the same level as the teal pour meets the dark-blue one, and every teal-cream

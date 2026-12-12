@@ -1,8 +1,8 @@
 # Net renames, board D (agent nn, 2026-12-04; the user's SC0a answers applied; schematic/reviews/naming_nets.md).
 # OLD: NEW, exactly the renames to apply. D keeps A's names where the signal is the same (D's step 4 rule): A's map
-# without J3_14 (J3.14 has no net on D). J3.4 is +2V8 on D (= S304_full_27's P3.22): kept.
+# without J3_14 (J3.14 has no net on D). J3.4 is +2V8 on D (= S304_Nano_27FPS's P3.22): kept.
 # J3 (board-to-board connector): the connector table's names (the user's S2 1a), so a pair schematic joins D and
-# S304_full_27 by name. Mate map: J3 even n <-> P3 26 - n, odd n <-> P3 24 - n.
+# S304_Nano_27FPS by name. Mate map: J3 even n <-> P3 26 - n, odd n <-> P3 24 - n.
 J3_1: DATA7
 J3_3: DATA6
 J3_5: DATA5

@@ -2,7 +2,7 @@ name: MH_PTH_42_61
 type: tht
 description: "plated through hole, finished hole 42.2 mil (1.07 mm); round pad d 61.1 on F.Cu and B.Cu; the shutter coil's terminals (H1 / H2, the user's numbers 4 / 3: netted)"
 note: >-
-  Step 2, drafter r12s27 (2026-12-01). Measured on H1 / H2 with work/S304_full_27/r12s27/holes.py (ray circle fits,
+  Step 2, drafter r12s27 (2026-12-01). Measured on H1 / H2 with work/S304_Nano_27FPS/r12s27/holes.py (ray circle fits,
   180 rays, 0.25 px steps, robust; px -> mil with frame.yaml). Hole = the plated wall read as the ring's INNER edge:
   F.Cu 42.52 / 42.73 (rms 5-6 px: burrs at the rim), B.Cu 41.70 / 41.99 (rms 2.5-2.9 px) -> 42.2 (mean of the two copper
   faces, B's rule; B.Mask 41.70 / 42.12, 5_Dirty 42.23 (H2)). Pad = the ring's outer edge: F.Cu (the white finished

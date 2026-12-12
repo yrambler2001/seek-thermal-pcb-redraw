@@ -1,6 +1,6 @@
-# Sensor board S304_full_27: the extra photos mapped onto the aligned canvas (tools/sensor_inputs.py warp). Step 1,
+# Sensor board S304_Nano_27FPS: the extra photos mapped onto the aligned canvas (tools/sensor_inputs.py warp). Step 1,
 # agent r12s27 (2026-12-01). Units px: points [sx, sy, cx, cy] = source photo px -> canvas px (the canvas = F.Cu's
-# photo, 5632 x 6464, top view; every aligned photo shares it). Matching scripts: work/S304_full_27/r12s27/.
+# photo, 5632 x 6464, top view; every aligned photo shares it). Matching scripts: work/S304_Nano_27FPS/r12s27/.
 canvas: F.Cu
 # The photo pipeline's UNMASKED stacks (the board with the mat / tape round it; the aligned photos end in the pipeline's
 # cut, which runs inside the board at the bottom and the rounded corners), mapped onto the canvas by

@@ -2,7 +2,7 @@ name: MH_NPTH_61_87
 type: tht
 description: "non-plated mounting hole, drill 60.6 mil (1.54 mm), with a round copper land d 86.5 on F.Cu and B.Cu (H3)"
 note: >-
-  Step 2, drafter r12s27 (2026-12-01), measured on H3 (top-right corner) with work/S304_full_27/r12s27/holes.py.
+  Step 2, drafter r12s27 (2026-12-01), measured on H3 (top-right corner) with work/S304_Nano_27FPS/r12s27/holes.py.
   Unplated: the wall is bare laminate (no metal rim on F.Cu / B.Mask, the background seen through; the X-ray shows no
   barrel ring), the hole carries no number on the user's numbers photo. Drill = the dark hole's edge: F.Cu 60.15, B.Cu
   61.13 -> 60.6 (mean of the copper faces; B.Mask 60.33, 5_Dirty 59.87). LAND: a white finished annulus in a mask

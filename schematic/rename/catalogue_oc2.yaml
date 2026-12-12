@@ -60,10 +60,10 @@
   - D:C25
   - D:C26
   - D:C27
-  - S206_half:C11
-  - S206_half:C13
-  - S304_half:C11
-  - S304_half:C13
+  - S206_8FPS:C11
+  - S206_8FPS:C13
+  - S304_9FPS:C11
+  - S304_9FPS:C13
 - line: C10n
   kind: capacitor
   value: 10nF
@@ -152,20 +152,20 @@
   - C:C16
   - C:C17
   - D:C10
-  - S206_full:C2
-  - S206_full:C5
-  - S206_full:C7
-  - S206_half:C2
-  - S206_half:C5
-  - S206_half:C7
-  - S206_half:C9
-  - S304_full:C2
-  - S304_full:C5
-  - S304_full:C7
-  - S304_half:C2
-  - S304_full_27:C2
-  - S304_full_27:C5
-  - S304_full_27:C7
+  - S206_32FPS:C2
+  - S206_32FPS:C5
+  - S206_32FPS:C7
+  - S206_8FPS:C2
+  - S206_8FPS:C5
+  - S206_8FPS:C7
+  - S206_8FPS:C9
+  - S304_18FPS:C2
+  - S304_18FPS:C5
+  - S304_18FPS:C7
+  - S304_9FPS:C2
+  - S304_Nano_27FPS:C2
+  - S304_Nano_27FPS:C5
+  - S304_Nano_27FPS:C7
 - line: C1u
   kind: capacitor
   value: 1uF
@@ -204,31 +204,31 @@
   - C:C3
   - C:C4
   - C:C5
-  - S206_full:C1
-  - S206_full:C3
-  - S206_full:C4
-  - S206_full:C6
-  - S206_full:C9
-  - S206_half:C1
-  - S206_half:C3
-  - S206_half:C4
-  - S206_half:C6
-  - S206_half:C8
-  - S206_half:C10
-  - S304_full:C1
-  - S304_full:C3
-  - S304_full:C4
-  - S304_full:C6
-  - S304_full:C9
-  - S304_half:C1
-  - S304_half:C3
-  - S304_half:C4
-  - S304_half:C5
-  - S304_half:C8
-  - S304_half:C10
-  - S304_full_27:C1
-  - S304_full_27:C4
-  - S304_full_27:C6
+  - S206_32FPS:C1
+  - S206_32FPS:C3
+  - S206_32FPS:C4
+  - S206_32FPS:C6
+  - S206_32FPS:C9
+  - S206_8FPS:C1
+  - S206_8FPS:C3
+  - S206_8FPS:C4
+  - S206_8FPS:C6
+  - S206_8FPS:C8
+  - S206_8FPS:C10
+  - S304_18FPS:C1
+  - S304_18FPS:C3
+  - S304_18FPS:C4
+  - S304_18FPS:C6
+  - S304_18FPS:C9
+  - S304_9FPS:C1
+  - S304_9FPS:C3
+  - S304_9FPS:C4
+  - S304_9FPS:C5
+  - S304_9FPS:C8
+  - S304_9FPS:C10
+  - S304_Nano_27FPS:C1
+  - S304_Nano_27FPS:C4
+  - S304_Nano_27FPS:C6
 - line: C4u7
   kind: capacitor
   value: 4.7uF

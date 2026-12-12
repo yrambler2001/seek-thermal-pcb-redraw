@@ -1,7 +1,7 @@
-# S304_half -- the user's numbers (IMG_9526), read by n1s304h (team 1), step 4b, 2026-12-02.
+# S304_9FPS -- the user's numbers (IMG_9526), read by n1s304h (team 1), step 4b, 2026-12-02.
 # How: B.Numbers (registered, mirrored) tiled with the drawn vias (--overlay B.Cu --labels) to see which dot sits on which
 #   via (every dot sits on a via or on TH2 / TH1; no dot on a land; the "16" dot sits ~12 mil left of V042); digits read
-#   on the ORIGINAL photo: work/S304_half/views/n1s304h/numcrops.py crops IMG_9526 round each object (drawn position ->
+#   on the ORIGINAL photo: work/S304_9FPS/views/n1s304h/numcrops.py crops IMG_9526 round each object (drawn position ->
 #   B.Numbers canvas -> source px by the inverse of a homography fitted on registration.yaml's 36 point pairs) into
 #   contact sheets NC1-NC4.png in the same folder. Digits are clean print (6 vs 9, 1 vs 7 unambiguous on the crops).
 # 70 dots: all 68 vias carry a number, plus TH2 (14) and TH1 (15). H1 and TP1 carry none.

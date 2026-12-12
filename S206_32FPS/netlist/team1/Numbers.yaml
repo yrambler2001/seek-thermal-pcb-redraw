@@ -1,4 +1,4 @@
-# S206_full: the user's numbers (IMG_9523, the sanded component side with green numbered dots) -- netlist reader
+# S206_32FPS: the user's numbers (IMG_9523, the sanded component side with green numbered dots) -- netlist reader
 # n1s206f, team 1, step 4b, 2026-12-02.
 # How: WHERE each dot sits from B.Numbers (registered, --work v4: ovn2, nl_*, nz_fan, nz_u2) against the drawn vias;
 # each dot's centre also picked by eye on the original photo and mapped with an affine fit on the 5 holes
@@ -6,7 +6,7 @@
 # via >= 21 mil away); the DIGITS read on the original photo, not mirrored (dc_A, dc_B, dc_D, dc_E, dc_F: crops
 # with my dot marks). 53 dots: 51 on vias, 2 on the shutter terminals TH2 / TH1; none on H1 H2 H3 or on lands.
 # Digits are written upright in the photo frame (two-digit numbers read left to right), so 6 / 9 are read as written.
-# Crops in work\S206_full\views\n1s206f\.
+# Crops in work\S206_32FPS\views\n1s206f\.
 
 - {number: 1, members: [V002, V004, V005, V006, V009, V011, V014, V017, V019, V020, V028, V035, V041, V042, V045, V049, V050, V051, V052, V058], note: "20 dots '1': left side V017 V050 V019 V058 (dc_A), the cap column V020 V028 V035 V041 V045 V049 and V014 (fan-out) (dc_B), V051 V052 (dc_D), V042 V011 (dc_E), V004 V002 V005 V006 V009 (dc_F)", doubt: "the '1' read as V002 sits ~10 mil up-right of V002's centre, over the edge of its ring (nz_u2; map 12 mil); no other via within 25 mil"}
 - {number: 2, members: [V040, V012], note: "dc_A (V040), dc_B (V012)"}

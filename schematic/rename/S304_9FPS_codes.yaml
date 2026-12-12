@@ -1,4 +1,4 @@
-# S304_half: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
+# S304_9FPS: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
 # B Q1 left out: its maker is not known (an mpn is never guessed).
 - {ref: P3, mpn: "DF40C-24DP-0.4V(51)", manufacturer: "Hirose", datasheet: "https://www.hirose.com/api/v1/series/DF40/documents/product_series_catalog/content?lang=EN"}
 - {ref: U2, mpn: "LP5907SNX-2.8/NOPB", manufacturer: "Texas Instruments", datasheet: "https://www.ti.com/lit/ds/symlink/lp5907.pdf"}

@@ -1,4 +1,4 @@
-# S304_half B.Cu (component side, sanded) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# S304_9FPS B.Cu (component side, sanded) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
 # How: visual reading of view.py crops of the sanded photo (copper bright, laminate dark), cross-checked on B.Mask /
 #   B.Mask@Parts where potting or stains hide the copper; batched point samples only (ring.py: brightness on a ring
 #   just outside each via / pad; ivl.py / grid.py: brightness along chosen lines / at a grid of points, printed as text);

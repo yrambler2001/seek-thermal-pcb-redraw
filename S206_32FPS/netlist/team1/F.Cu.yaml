@@ -1,8 +1,8 @@
-# S206_full F.Cu (sensor side, photographed with its mask on) -- netlist reader n1s206f, team 1, step 4b, 2026-12-02.
+# S206_32FPS F.Cu (sensor side, photographed with its mask on) -- netlist reader n1s206f, team 1, step 4b, 2026-12-02.
 # How: by eye on view.py crops of F.Cu (--work v4; overview, ~100-150 mil tiles at zoom 5-9, fine places at zoom
 # 12-20), every via / land / hole checked for spokes vs clearance ring, every fan-out trace followed from the bond
 # land to its via, plus measure.py cut profiles across the fan-out (x 220-276) to order the traces. Crops in
-# work\S206_full\views\n1s206f\ (f*, fz*, fb*, fl*); working notes notes.txt there.
+# work\S206_32FPS\views\n1s206f\ (f*, fz*, fb*, fl*); working notes notes.txt there.
 # Colours: olive = copper under mask, dark teal = laminate under mask, cream = copper without mask (the window
 # around / under the die and the right / bottom part of the board), dark brown speckled = die-attach glue window.
 # Overall doubts: none decisive. The die hides nothing listed here (no via or land lies under it); copper under the

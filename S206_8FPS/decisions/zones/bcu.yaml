@@ -1,4 +1,4 @@
-# S206_half B.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). The component side, sanded: copper cream, bare laminate
+# S206_8FPS B.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). The component side, sanded: copper cream, bare laminate
 # dark green. Method (DRAFTING "Drafting zones"; the user's 5a / 7a): one GND pour hugging every trace / land / via by the
 # rules (rules.yaml pour_*_B), outer outline at the measured pull-back per side with tangent corner arcs, the potting
 # circle and H2 as copper keep-out rule areas, the GND lands / vias joined as the photo shows (joins/bcu.yaml); bare

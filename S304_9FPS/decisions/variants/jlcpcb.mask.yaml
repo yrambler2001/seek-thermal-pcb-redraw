@@ -1,4 +1,4 @@
-# Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_half step 9, 2026-12-03). Joined with jlcpcb.yaml
+# Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_9FPS step 9, 2026-12-03). Joined with jlcpcb.yaml
 # by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 13a
 # (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as little as needed: opening distance
 # = land distance - expansion, the value rounded down to 0.01; where one axis can keep its value, an [x, y] pair = draw.py's
@@ -7,7 +7,7 @@
 # the end). H1's land grown by the tracks drafter keeps its faithful opening (the orchestrator, 2026-12-03). Measured on the
 # readback of the private builds v9pmhj / v9pmhp (with the tracks drafter's and the pour drafter's part files) with
 # shapely (helpers work/sensors/g5v/v9pm/: mask9.py, solve.py / opt.py, merge.py); report
-# S304_half/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 /
+# S304_9FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 /
 # C4 (rot 0) [x, y] = [along, across]. The board's land opening is 1.9 (board.yaml mask_expansion; P3 [1.0, 2.3]).
 mask:
   # 13a: the filter arrays' lands next to the DATA / control tracks that run past their outer ends (x 492.7) or along
@@ -23,7 +23,7 @@ mask:
   - {ref: C5, pads: [1], mask: 1.67, note: "13a: C5.1 [CAM_VCC2] 3.320 from the eased ZB01 GND pour at (117.8, 466.5) -> 3.550 (1.9 -> 1.67)"}
   - {ref: U4, pads: [5], mask: 1.87, note: "13a: U4.5 [U3_VCC] 3.520 from the eased ZB01 GND pour at (397.2, 568.1) -> 3.550 (1.9 -> 1.87)"}
   # H1's land grown by the tracks drafter (jlcpcb.tracks.yaml: d 64.0 -> 70.97, JLCPCB's 0.15 mm plated ring)
-  - {ref: H1, pads: [1], mask: -1.585, note: "H1's openings kept at the faithful d 67.8 (64.0 + 2 x 1.9) with the land grown to 70.97: 1.9 - 3.485 = -1.585 (the opening inside the land: the mask covers the land's new outer ring, as S206_half's H1; F side in the window GMT01)"}
+  - {ref: H1, pads: [1], mask: -1.585, note: "H1's openings kept at the faithful d 67.8 (64.0 + 2 x 1.9) with the land grown to 70.97: 1.9 - 3.485 = -1.585 (the opening inside the land: the mask covers the land's new outer ring, as S206_8FPS's H1; F side in the window GMT01)"}
 # 5a (the user's G5 answer; the photo prints one opening at each): C4.1 | R2.6 (CAM_VCC19 both, joined by a 9-mil track;
 # web 2.56) and the potting circle GMB02 | L1.3 / L1.4 (the circle's edge crosses L1.4's opening and passes L1.3's corner
 # at ~33 deg: an acute mask tip 2.2 wide / 8.6 mil^2 and 1.3 / 2.9 mil^2 at L1.3, corner wedges 0.5 / 0.5 and 0.1 / 0.05 at

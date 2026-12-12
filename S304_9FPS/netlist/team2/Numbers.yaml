@@ -1,7 +1,7 @@
-# S304_half the user's numbers (IMG_9526) -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
+# S304_9FPS the user's numbers (IMG_9526) -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
 # How: each dot's position from B.Numbers (view.py tiles, mirrored) and from crops of the ORIGINAL photo
-# work/S304_half/inputs/src/IMG_9526.jpg with every drawn via marked at its predicted spot (the 36-point homography of
-# registration.yaml, residual 3.4 / 6.3 px mean / max ~1 mil; crops work/S304_half/views/n2s304h/num_*.jpg); digits
+# work/S304_9FPS/inputs/src/IMG_9526.jpg with every drawn via marked at its predicted spot (the 36-point homography of
+# registration.yaml, residual 3.4 / 6.3 px mean / max ~1 mil; crops work/S304_9FPS/views/n2s304h/num_*.jpg); digits
 # read on the original (upright there, so 6 / 9 are safe). 70 dots = 68 vias + TH2 + TH1; no dot on H1 / H2 or a land.
 # Every via has a dot: no unnumbered via. Doubtful: the dots that sit beside their via (V042 "16", V041 "24").
 - {number: 1, members: [V001, V002, V003, V005, V009, V011, V012, V022, V023, V033, V046, V051, V052, V054, V057, V060, V062, V067, V068], note: "19 dots reading 1"}

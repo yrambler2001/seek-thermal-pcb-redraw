@@ -1,6 +1,6 @@
-# S206_half F.Cu reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
+# S206_8FPS F.Cu reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
 # How: by eye on view.py crops of F.Cu (the sensor side with its mask on; 3x3 tiles at zoom 4, fan / lands / vias at
-# zoom 8-16, --overlay none and --labels), plus measure.py-style point profiles (my scripts work\S206_half\views\n1s206h\
+# zoom 8-16, --overlay none and --labels), plus measure.py-style point profiles (my scripts work\S206_8FPS\views\n1s206h\
 # rays.py = edge along 17 rays around a via, vscan.py = light intervals along chosen lines; no region finding).
 # Colours: yellow / light green = copper under mask; teal = laminate under mask; white = bare copper (no mask: the outer
 # pour ring); olive = bare laminate (no mask, no copper: the die window and the reliefs). Bond wires (gold) are not joins.

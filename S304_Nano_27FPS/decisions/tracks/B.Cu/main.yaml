@@ -1,11 +1,11 @@
-# B.Cu plain traces of the sensor board S304_full_27 (PCB5103 REV1), step S3a -- outer-layer drafter t3a27, 2026-12-02.
+# B.Cu plain traces of the sensor board S304_Nano_27FPS (PCB5103 REV1), step S3a -- outer-layer drafter t3a27, 2026-12-02.
 # Groups owned: every group of netlist/agreed/B.Cu.yaml. Drawn here: B3, B4, B5 (R2.5 - C2.1, C2.1 - V017), B7, B8, B9-B42 (the
 # 12-trace fan bundle, the U1 / U2 / L3 traces, the P3 links). Not tracks (step 6, zones): B1 (the GND pour with its
 # solid grid vias, V054-V057, the one-spoke pad reliefs C6.1 / C7.1 / C1.2 / C2.2, the solid P3 GND lands and the island
 # P3.24 / P3.MP / V058), B2 (the +2V8 comb at R2: bar + V001 + land-width stubs), B6 (the GND piece C5.1 - V002 - V003 -
 # C4.1), B5's V017 - C1.1 ring / land merge, the three no-net islands. B37 / B38 (V037 / V041 on P3.11 / P3.13's
 # inner ends): the drawn rings already overlap the lands (no track needed).
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_full_27; B.Cu raw = design, offset 0): thin w 3.54 (0.09 mm)
+# Classes (DRAFTING.md "Width classes, sensor boards", S304_Nano_27FPS; B.Cu raw = design, offset 0): thin w 3.54 (0.09 mm)
 # = every signal incl. FLAG+ / FLAG-; mid w 4.33 (0.11 mm) = CAM_VCC2 C6.2 - C7.2 - V015; supply w 5.51 (0.14 mm) =
 # R2.5 - C2.1, R2.6 - C5.2 - C4.2 - V019, R2.7 - C6.2; own w 7.48 (0.19 mm) = the +2V8 link V049 - P3.22.
 # Reading rule: B.Cu = 7_Bottom_No_Components_Sanded (canvas_B), Otsu plateaus of tools/measure.py cut B.Cu at points

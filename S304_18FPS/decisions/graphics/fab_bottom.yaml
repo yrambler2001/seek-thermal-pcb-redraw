@@ -1,8 +1,8 @@
-# Board S304_full, component side: the fab's marks (step 7, drafter d4a304f, 2026-12-03), drawn on B.Fab (the user's G4
+# Board S304_18FPS, component side: the fab's marks (step 7, drafter d4a304f, 2026-12-03), drawn on B.Fab (the user's G4
 # answers: documentation, not printed; a new fab prints its own UL mark and date code). The same fab as board C ("JK1",
 # the triangle, "94V-0"); here on the component side. Top view, letter tops toward -x, read in +y (rot 90, mirrored, as
 # the designators). Measured on B.Mask (registered; silk shift 0: design = photo) with measure.py cut, gray thr 152 (the
-# 50 % point between ink ~233 and mask ~72) and edgeline; outlines read on a 13x crop (work/S304_full/views/d4a304f/
+# 50 % point between ink ~233 and mask ~72) and edgeline; outlines read on a 13x crop (work/S304_18FPS/views/d4a304f/
 # fab_ul.png) at the measured edges. Texts in KiCad's stroke font at the printed box: h + thick = printed cap ink - 0.5,
 # thick = printed stroke - 0.5 within KiCad's 25 % cap, w so the drawn string has the printed length - 0.5, at from the
 # build's readback (scratchpad d4a304f/gbox.py; drawn ink boxes on the printed ones within ~0.3). The UL mark and the

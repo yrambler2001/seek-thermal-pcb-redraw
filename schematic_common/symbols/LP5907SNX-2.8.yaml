@@ -1,4 +1,4 @@
-# TI LP5907SNX-2.8 in X2SON-4 (DQN) (U1 on A, B, C, D; U2 on S206_full, S206_half, S304_full, S304_half),
+# TI LP5907SNX-2.8 in X2SON-4 (DQN) (U1 on A, B, C, D; U2 on S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS),
 # agent sy1, 2026-12-04. KiCad's LP5907MFX-2.8 is the SOT-23-5 numbering (1 IN, 2 GND, 3 EN, 4 NC, 5 OUT) and does
 # not fit; this is the X2SON numbering. The thermal pad (5) is its own pin: the datasheet allows "GND or leave
 # floating"; all eight boards tie it to GND, so the sheet shows that choice with a wire.

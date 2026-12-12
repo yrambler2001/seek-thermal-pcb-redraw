@@ -1,4 +1,4 @@
-# S206_half, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# S206_8FPS, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
 # Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]).
 # Delta: the odd row is open on this board (one-pad nets PCLK, RW, FRAME, P3_7, DATA0-7: the 304 camera bus, unused by
 # the 18-land die); every one keeps its stub and global label (the pair project joins them with A's J3 by name),

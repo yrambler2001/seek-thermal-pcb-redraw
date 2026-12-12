@@ -1,4 +1,4 @@
-# S304_full B.Cu (component side, sanded photo, top view) -- netlist reader n1s304f, team 1 (step 4b).
+# S304_18FPS B.Cu (component side, sanded photo, top view) -- netlist reader n1s304f, team 1 (step 4b).
 # How: by eye on view.py crops (B.Cu, overlay + --labels, bare --overlay none at zoom 14-30), the mask photo B.Mask where
 # the sanded copper was unclear, measure.py cut / edges at chosen points (and a small batch of 8-ray `edges` scans
 # around vias: clearance ring vs solid / spokes). No region tools.

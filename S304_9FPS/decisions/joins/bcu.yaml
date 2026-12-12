@@ -1,7 +1,7 @@
-# S304_half B.Cu joins, step 6 (S3c drafter d3c304h, 2026-12-02): how the GND vias / lands join the B pour ZB01 and the
-# GND areas. Via reliefs (ws2 S304_half section 4): 4 orthogonal spokes (3 / 2 where a side is open or a spoke merges
+# S304_9FPS B.Cu joins, step 6 (S3c drafter d3c304h, 2026-12-02): how the GND vias / lands join the B pour ZB01 and the
+# GND areas. Via reliefs (ws2 S304_9FPS section 4): 4 orthogonal spokes (3 / 2 where a side is open or a spoke merges
 # with a land / link), spoke 7.02 +- 0.25 raw (n 30) -> 7.1, gap 9.48 +- 0.34 (n 22) -> 9.4. The pockets sit on the
-# diagonals, so the spokes run N / E / S / W; per via as the photo shows (crops work\S304_half\views\d3c304h\
+# diagonals, so the spokes run N / E / S / W; per via as the photo shows (crops work\S304_9FPS\views\d3c304h\
 # jb_sheet1.png, jb_p3.png, fx_v54.png, fx_u34.png). Vias without an entry join solid (the T-bar vias V011 / V051 in
 # their own bar zones).
 # Lands follow ZB01's thermal (4 spokes 7.1, gap 9.0) unless listed. Corrected after the first zonecheck: V054 / V062 /

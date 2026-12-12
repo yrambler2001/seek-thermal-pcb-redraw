@@ -4,7 +4,7 @@ mask: 0   # step 7 (drafter d4a206f, 2026-12-03): H1 is mask-defined: its pad IS
 description: "plated mounting hole in the pour, finished hole 91.1 mil (2.31 mm); round pad d 147.0 on F.Cu and B.Cu (H1)"
 note: >-
   Step 2, drafter r12s206f (2026-12-01). The largest of the five holes (H1, top right, beside P3's top end). Measured
-  with work/S206_full/r12s206f/holefit.py (rays every 2 deg, robust circle fits; px -> mil at 8.15899 px/mil). Hole =
+  with work/S206_32FPS/r12s206f/holefit.py (rays every 2 deg, robust circle fits; px -> mil at 8.15899 px/mil). Hole =
   the drilled edge (outside-in): F.Cu 90.98 (742.3 px, rms 1.3), B.Cu 91.54 (746.9 px, rms 1.6) -> 91.3 (mean 91.26);
   B.Mask reads 92.56 (the gold edge in the opening). Round (ellipse fits 740.9 x 743.5 / 746.1 x 747.8 px). Plated:
   copper runs up to the hole edge on both faces (F.Cu: the sensor side's bare gold area; B.Cu: the pour) with no

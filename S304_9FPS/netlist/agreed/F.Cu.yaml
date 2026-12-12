@@ -1,7 +1,7 @@
-# AGREED reading of S304_half (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_half/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/F.Cu.yaml.
-# S304_half F.Cu (sensor side) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# AGREED reading of S304_9FPS (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_9FPS/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/F.Cu.yaml.
+# S304_9FPS F.Cu (sensor side) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
 # How: visual reading of view.py crops of the F.Cu photo (3_Top_No_Shutter, mask on, --work v4), plain and with a
-#   green-minus-blue copy of the same crop (work/S304_half/views/n1s304h/enh.py: copper under the blue mask shows light,
+#   green-minus-blue copy of the same crop (work/S304_9FPS/views/n1s304h/enh.py: copper under the blue mask shows light,
 #   bare laminate under the mask dark; an image for the eye, no thresholding); measure.py level / single-line profiles
 #   (prof.py, ivl.py, ring.py: point samples along lines and on a ring just outside each via, batched) at chosen points;
 #   XRay only where the die hides the copper.

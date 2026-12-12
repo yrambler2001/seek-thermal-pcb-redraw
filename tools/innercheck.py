@@ -15,7 +15,7 @@ joined when their shapes touch. Then, per number:
   single        a number with one member (nothing to join)
   skipped       a number named with --skip (e.g. the ground plane's number, drawn as a plane in step 6)
   EXTRA JOIN    drawn inner copper joins members of different numbers, or an unnumbered via / pad, unless the pair is
-                allowed with --extra (an inferred join the user decided, e.g. S206_half's V006 to CAM_VCC2: --extra
+                allowed with --extra (an inferred join the user decided, e.g. S206_8FPS's V006 to CAM_VCC2: --extra
                 V006+V031)
   loose         inner tracks that touch no via and no pad (copper on its own)
   same-net      unnumbered vias / pads of the same net as the piece's numbered members (e.g. the GND plane on the

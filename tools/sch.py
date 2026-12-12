@@ -2544,8 +2544,8 @@ def cmd_names(a):
 
 
 def pair_folder(pair, work=None, publish=False):
-    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_half+Mosaic -> S304_half_Mosaic:
-    S304_half_Mosaic.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
+    """The pair project's folder and file stem. Stem = the pair name with '+' -> '_' (S304_9FPS+Mosaic -> S304_9FPS_Mosaic:
+    S304_9FPS_Mosaic.kicad_pro / .kicad_sch); folder work/pairs/<stem>/ (--work NAME: work/pairs/<NAME>/; --publish:
     out/pairs/<stem>/). tools/schcheck.py --pair finds the project by the same rule (agent tq, phase 3)."""
     stem = pair.replace("+", "_")
     if publish:
@@ -2657,7 +2657,7 @@ def cmd_pair(a):
     pair, as the copper does, or listed as open), the overview's notes and the known differences it lists."""
     boards = a.pair.split("+")
     if len(boards) != 2:
-        sys.exit("--pair SENSOR+MAIN, e.g. S304_half+Mosaic")
+        sys.exit("--pair SENSOR+MAIN, e.g. S304_9FPS+Mosaic")
     P = Problems()
     lib = Library(P, a.symbol_dir or ())
     dirs = dict(x.split("=", 1) for x in (a.sch_dirs or []))
@@ -2710,7 +2710,7 @@ def cmd_pair(a):
     d, stem = pair_folder(a.pair, a.work, a.publish)
     d.mkdir(parents=True, exist_ok=True)
 
-    def pref(pin):              # "S304_half.P3.4" -> "S_P3.4"
+    def pref(pin):              # "S304_9FPS.P3.4" -> "S_P3.4"
         b, ref, n = pin.split(".", 2)
         return f"{prefixes[b]}{ref}.{n}"
     info = {"pair": a.pair, "stem": stem, "sensor": sensor, "main": main, "spec": spec, "prefixes": prefixes,

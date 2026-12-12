@@ -1,4 +1,4 @@
-# S206_full: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
+# S206_32FPS: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
 # schematic/reviews/sc3_ya.md, sc3_ys1.md, sc3_ys2.md).
 - {type: isolated_pin_label, where: "Global Label 'PCLK'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
 - {type: isolated_pin_label, where: "Global Label 'RW'", note: "P3 odd row not used on the 206 boards: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}

@@ -1,7 +1,7 @@
 name: SMD0402_P36_C4
 type: smd
 model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 d8w27 (2026-12-03): copied from SMD0402_P36 (m8s's model for C1, C2, C4-C7: KiCad's C_0402_1005Metric, exact), so C4 keeps it on its own land type"}
-description: "C4's own 0402 land (S304_full_27 only; C1, C2, C5-C7: SMD0402_P36_N, the same size with square corners, re-review rr8 W1): the shared SMD0402_P36 (19.8 x 22.4 at 35.58 pitch) with this part's measured size across and its rounded corners"
+description: "C4's own 0402 land (S304_Nano_27FPS only; C1, C2, C5-C7: SMD0402_P36_N, the same size with square corners, re-review rr8 W1): the shared SMD0402_P36 (19.8 x 22.4 at 35.58 pitch) with this part's measured size across and its rounded corners"
 note: >-
   STEP 8 d8w27 (2026-12-03): a part-level fix (the shared SMD0402_P36 is used by C and D and stays). The DRC spots C4.2 /
   CAM_VCC21 TB007/3 (3.17, the land's top-right corner against the diagonal supply track) and C4.1 / CAM_VCC19 TB005/1

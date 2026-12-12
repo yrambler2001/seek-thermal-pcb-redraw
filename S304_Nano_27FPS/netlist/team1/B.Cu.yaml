@@ -1,4 +1,4 @@
-# S304_full_27 B.Cu (component side, sanded: copper bright, laminate dark) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# S304_Nano_27FPS B.Cu (component side, sanded: copper bright, laminate dark) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
 # How: by eye on view.py crops of B.Cu (--work v4, zoom 6-10 with labels), and character grids of grey point samples at a
 # 1-mil pitch (grid.py) / radial samples (radial.py) to settle every gap; each trace followed from end to end.
 # The face: one large ground pour (left 7 x 3 via grid, the top, round TH2, the right edge strip, the bottom); inside it

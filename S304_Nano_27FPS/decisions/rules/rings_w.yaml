@@ -1,4 +1,4 @@
-# S304_full_27 step 8b, drafter d8w27 (2026-12-03): the rules of the west half's ring-flat pad zones (zones/rings_w.yaml
+# S304_Nano_27FPS step 8b, drafter d8w27 (2026-12-03): the rules of the west half's ring-flat pad zones (zones/rings_w.yaml
 # PZB_ / PZF_<via>), the user's G4 answer 5b exactly as D (D/decisions/rules/fcu.yaml / bcu.yaml RF / RB). A later rule
 # wins in KiCad; rules/*.yaml load after rules.yaml in name order (this file after rings_e.yaml, before step8.yaml, whose
 # clear_U3_lands excludes zones: no overlap with these). Per pad zone: a catch-all (A.Name == zone && B.Type != 'Zone')

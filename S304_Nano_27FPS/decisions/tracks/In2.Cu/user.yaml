@@ -1,4 +1,4 @@
-# S304_full_27 In2.Cu -- tracks drawn by the user in KiCad (out/S304_full_27_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
+# S304_Nano_27FPS In2.Cu -- tracks drawn by the user in KiCad (out/S304_full_27_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
 - {id: TK005, net: "DATA0", w: 3.54, path: [V035, [518.9965, 373.9], [504.7413, 388.1552], [469.6448, 388.1552], V036], note: "re-routed by the user in KiCad (2026-12-04; was TK005: the agent's route is in git history)"}
 - {id: TK008, net: "DATA3", w: 3.54, path: [V059, [463.1633, 501.6], [491.6569, 473.1064], [495.5626, 473.1064], [495.7579, 472.9111], [555.3214, 472.9111], [560.6, 467.6326], V048], note: "re-routed by the user in KiCad (2026-12-04; was TK008: the agent's route is in git history)"}
 - {id: TK002, net: "PCLK", w: 3.54, path: [V023, [473.6863, 286.2137], [539.0137, 286.2137], V024], note: "re-routed by the user in KiCad (2026-12-04; was TK002: the agent's route is in git history)"}

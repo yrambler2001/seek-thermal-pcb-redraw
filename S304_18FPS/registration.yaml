@@ -1,6 +1,6 @@
-# Board S304_full: registration of the photos the pipeline did not align (tools/sensor_inputs.py warp). Units: px.
+# Board S304_18FPS: registration of the photos the pipeline did not align (tools/sensor_inputs.py warp). Units: px.
 # Step 1, drafter r12s304f (2026-12-01). canvas = the aligned photos' frame (6848 x 5952, top view; the component side
-# from bottom_flipped). Each point: [source x, source y, canvas x, canvas y]. Scratch scripts: work/S304_full/r12s304f/.
+# from bottom_flipped). Each point: [source x, source y, canvas x, canvas y]. Scratch scripts: work/S304_18FPS/r12s304f/.
 canvas: F.Cu
 photos:
   # B.Numbers: the user's numbers photo IMG_9528 (phone, the sanded component side seen from below: the map mirrors).

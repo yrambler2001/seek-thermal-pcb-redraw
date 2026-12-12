@@ -1,7 +1,7 @@
-# Board S206_half: registration of the photos the pipeline did not align (tools/sensor_inputs.py; agent r12s206h, step 1,
+# Board S206_8FPS: registration of the photos the pipeline did not align (tools/sensor_inputs.py; agent r12s206h, step 1,
 # 2026-12-01). Points are [source px, source py, canvas px, canvas py]; the canvas is the aligned photos' pixel frame
 # (6720 x 5888; the component-side photos are used bottom_flipped = top view). The tool fits ONE homography per photo
-# (least squares, all points) and warps the photo into work/S206_half/inputs/<layer>.jpg.
+# (least squares, all points) and warps the photo into work/S206_8FPS/inputs/<layer>.jpg.
 canvas: F.Cu
 # the pipeline's UNMASKED stacks (the board with the mat around it, no convex cut) mapped onto the canvas for the true
 # board edge and corners (sensor_inputs.py unmasked; orchestrator's rule 5, 2026-12-01)
@@ -20,7 +20,7 @@ photos:
       plain patches (std < 8) and any patch touching a green number dot skipped; NCC >= 0.6). The patches hold land
       edges, trace edges, via rings and hole rims of the sanded copper (every via carries a number dot, so via centres
       themselves cannot be used). Start: SIFT on the transposed canvas (290 RANSAC inliers), then 4 rounds of matching
-      with search +-40 / 15 / 8 / 6 px (work/S206_half/r12s206h/sift.py, match.py). Canvas features from B.Cu (the sanded
+      with search +-40 / 15 / 8 / 6 px (work/S206_8FPS/r12s206h/sift.py, match.py). Canvas features from B.Cu (the sanded
       photo). Residuals of the tool's homography: mean 21 um, max 68 um (canvas px / 320.705 px/mm); by 3 x 3 regions
       the mean residual vector is <= 2 canvas px (6 um) except the top-left ninth (4 points, 5 px): no lens distortion the
       homography cannot take.

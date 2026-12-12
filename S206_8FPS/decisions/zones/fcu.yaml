@@ -1,4 +1,4 @@
-# S206_half F.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). The sensor side, seen through its thin green mask:
+# S206_8FPS F.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). The sensor side, seen through its thin green mask:
 # copper = cream (bare gold, no mask) or light green (under the mask); bare laminate = teal (under the mask) or olive
 # (the die window: no copper, no mask). Edges read with the board's rule (DRAFTING "Width classes, sensor boards":
 # copper core r - b or bare gold in gray, + 0.5 -> every copper edge 0.25 outward of the raw reading) by my scratchpad

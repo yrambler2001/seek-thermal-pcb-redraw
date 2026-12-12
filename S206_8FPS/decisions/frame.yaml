@@ -1,4 +1,4 @@
-# Photo pixel <-> board coordinate mapping (one for all layer photos: the aligned_sensors set for S206_half, 6720 x 5888 px,
+# Photo pixel <-> board coordinate mapping (one for all layer photos: the aligned_sensors set for S206_8FPS, 6720 x 5888 px,
 # pre-aligned to 3_Top_No_Shutter = F.Cu by the photo pipeline).
 # board (x right, y down, in `units`) -> photo px:  px = origin_px + px_per_mm * mm_per_unit * R(rotation_deg) * (x, y)
 units: mil
@@ -9,7 +9,7 @@ note: >-
   Step 1 (agent r12s206h, 2026-12-01). SCALE from P3's 0.4 mm pitch (the board-to-board connector on the component
   side; the photo shows 2 x 14 lands, not 2 x 12: step 3): 28 land centres measured on B.Mask (the tin bars in the
   openings, sharp) and B.Cu (the sanded copper lands), top / bottom edge midpoints at 9 profiles per land, ends at 5
-  (work/S206_half/r12s206h/p3fit2.py; S206_half/frame_points.yaml). Pitch = line fit of the y centres per column over
+  (work/S206_8FPS/r12s206h/p3fit2.py; S206_8FPS/frame_points.yaml). Pitch = line fit of the y centres per column over
   the 12 inner lands of each column (the end lands are wider / merged, not used): B.Mask left 128.289 +- 0.086 px
   (res sd 1.03), right 128.273 +- 0.038 (sd 0.45) -> 128.276 +- 0.035 px = 320.69 +- 0.09 px/mm; B.Cu 128.316 +- 0.139 /
   128.323 +- 0.113 -> 128.320 +- 0.087 px = 320.80 +- 0.22 px/mm; weighted 128.282 +- 0.033 px = 320.705 +- 0.08 px/mm
@@ -64,7 +64,7 @@ layers:
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:
-  F.Mask: {mask: [0.00, 0.00], silk: [0.00, 0.00], note: "g4m206 (sensors_common/reviews/g4_method_survey_g4m206.md sec. 1): as S206_full: 0; silk taken as printed"}
+  F.Mask: {mask: [0.00, 0.00], silk: [0.00, 0.00], note: "g4m206 (sensors_common/reviews/g4_method_survey_g4m206.md sec. 1): as S206_32FPS: 0; silk taken as printed"}
   B.Mask: {mask: [-0.25, -0.25], silk: [0.00, 0.00], note: "g4m206 (sensors_common/reviews/g4_method_survey_g4m206.md sec. 1): landopen.py, 64 / 70 land pairs, median; IQR x -0.52..+0.12, y -0.59..+0.12 (0402 (-0.25, -0.31), P3 (-0.38, -0.25), USON8 (+0.06, -0.38), SC70-5 (-0.25, 0.0)); silk taken as printed"}
 # maskcheck.py's colour classes (orchestrator, samples 2026-12-03, scratchpad hsv_boxes.py; g4m206 sec. 6-7): F
 # mask over copper (light green) h 46-58 S 79-105 V 203-238, over laminate (teal) h ~80 S 150-190 V 130-160, finish
@@ -73,7 +73,7 @@ fab_shift:
 # after drafter d4a206hm (the olive within ~5 of each mask edge reads h 46-54): h <= 58, S <= 135, V <= 160 -- on
 # their build OPEN+ 10174 -> 3112 mil^2, WHITE 8685 -> 8706 (no masked area caught). Their B proposal (h <= 50,
 # S <= 100, V <= 150) was NOT taken: OPEN+ -1746 but WHITE +2291 mil^2 (it calls masked areas open).
-# B as S206_full.
+# B as S206_32FPS.
 maskcheck:
   F.Mask: {smax: 60, slam: 130, hlam: 90, dark: {hmax: 58, smax: 135, vmax: 160}}
   B.Mask: {smax: 60, slam: 130, hlam: 90}

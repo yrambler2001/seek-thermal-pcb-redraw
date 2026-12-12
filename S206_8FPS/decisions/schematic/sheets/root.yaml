@@ -1,7 +1,7 @@
-# S206_half, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
+# S206_8FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
 # Frame "Sheets": the four sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900) + one
 # line of contents under each. Frame "Board": what the board is (bare 18-land die with its own clock X1 and a flash,
-# main board A, the split of B), the power tree (one line per rail, from S206_half/decisions/nets.yaml), the net legend
+# main board A, the split of B), the power tree (one line per rail, from S206_8FPS/decisions/nets.yaml), the net legend
 # (+ the P3 naming lines for the pair project), the parts legend (order codes). Frame "Mechanical": H1 (MountingHole_Pad:
 # plated, pad on GND; pin down to a GND symbol on a 200 mil stub), H2 (MountingHole: not plated, no net) + the board's
 # build notes. A4 (same grid on all five sensor boards): Sheets full width on top; Board below on the left (right edge
@@ -26,7 +26,7 @@ texts:
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 18-land sensor die U5 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
   - {at: [1000, 4000], text: "Also on board: the die's own clock oscillator X1; SPI flash U3 with OR gate U4."}
-  - {at: [1000, 4200], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_half + Mosaic = a split variant of board Compact."}
+  - {at: [1000, 4200], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_8FPS + Mosaic = a split variant of board Compact."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
   - {at: [1000, 4700], text: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22: U2 LDO IN"}
   - {at: [1000, 4900], text: "+2V8_CAM: U2 LDO, on while FPA_EN (Mosaic's J3.14 -> P3.12) is high: die rails and FLASH_VCC (R2)"}

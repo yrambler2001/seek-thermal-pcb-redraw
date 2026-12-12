@@ -20,20 +20,20 @@
 # draws its own global labels; at 100 mil pitch a global label's flag would touch the local text under it),
 # `frame_a` (the filters' frame).
 # Boards (checked against each nets.yaml):
-#   S304_full:     refs {T_R1: R1, T_L1: L1, T_L2: L2, T_L3: L3}: identity (L1 1-4 die side CAM_ARESET_N / FRAME /
+#   S304_18FPS:     refs {T_R1: R1, T_L1: L1, T_L2: L2, T_L3: L3}: identity (L1 1-4 die side CAM_ARESET_N / FRAME /
 #                  RW / PCLK, 8-5 P3 side; L2 / L3 5-8 P3 side DATA0-3 / DATA4-7, 4-1 die side).
-#   S304_full_27:  refs {T_R1: R1, T_L3: L3}; omit [T_L1, T_L2]; own L1 rot 270 mirror x at [-6900, -3100]
+#   S304_Nano_27FPS:  refs {T_R1: R1, T_L3: L3}; omit [T_L1, T_L2]; own L1 rot 270 mirror x at [-6900, -3100]
 #                  (L1 4-1 P3 side ARESET_N / FRAME / RW / PCLK, 5-8 die side), own L2 rot 270 at [-6900, -1900]
 #                  (L2 1-4 P3 side DATA0-3, 8-5 die side), each with field_at Reference / Value as T_L1 / T_L2 here
 #                  (printed U1 / U2 until 2026-12-07, with an own frame titled U1, U2, L3, R1; L1 / L2 since, the
 #                  user's order: frame_a used).
-#   S304_half:     refs {T_L1: L1, T_L2: L2, T_L3: L3}; omit [T_R1, mclk, lbl_areset]; MCLK / R1 (not fitted) / X1
+#   S304_9FPS:     refs {T_L1: L1, T_L2: L2, T_L3: L3}; omit [T_R1, mclk, lbl_areset]; MCLK / R1 (not fitted) / X1
 #                  by `mclk_osc` in the die block (its `out_end` omitted), X1's OUT wired up to the die's MCLK stub;
 #                  CAM_ARESET_N reaches R7 / U4 on the Flash sheet: omit `frame_a` too (own frame, frame_a's place
 #                  and size, title without R1) and draw two global labels: L1's pin 1 up into the free R1 row
 #                  ([-6600, -3200] -> [-6600, -3500], label pointing left), the die's land 13 on a stub out to x -1200
 #                  (left of the local-label column).
-description: "304 sensor boards' camera bus filters: P3 global labels -> R1 (MCLK) / L1 (control) / L2, L3 (data) ferrite arrays -> CAM_* local labels, and the die-side stubs with the same labels (placed at die23's origin). Boards: S304_full (identity), S304_full_27 (own L1 / L2), S304_half (no R1: mclk_osc)"
+description: "304 sensor boards' camera bus filters: P3 global labels -> R1 (MCLK) / L1 (control) / L2, L3 (data) ferrite arrays -> CAM_* local labels, and the die-side stubs with the same labels (placed at die23's origin). Boards: S304_18FPS (identity), S304_Nano_27FPS (own L1 / L2), S304_9FPS (no R1: mclk_osc)"
 uses:
   T_R1: "Device:R"
   T_L1: "Device:L_Pack04"

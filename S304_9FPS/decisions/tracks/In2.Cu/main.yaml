@@ -1,12 +1,12 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# S304_half In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b304h, 2026-12-02). SUPPOSED copper: no photo of
+# S304_9FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b304h, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a / 8a; the method survey g3m304
-# "S304_half / 3. Inner layers"): In2 = every numbered join that In1 does not carry, as plain traces, NO pour (the X-ray's
+# "S304_9FPS / 3. Inner layers"): In2 = every numbered join that In1 does not carry, as plain traces, NO pour (the X-ray's
 # second inner pour is not drawn: a listed deviation; its weak rings at V007 / V032 / V040 / V044 / V055 fit the traces
 # of numbers 13 / 5 / 2 / 4 leaving here). The X-ray shows no inner trace on this board (xs304h): every route is the
-# shortest clean route, with the layer trial lt304's sketch (work/S304_half/views/lt304/routes_lt304.yaml) as the plan,
+# shortest clean route, with the layer trial lt304's sketch (work/S304_9FPS/views/lt304/routes_lt304.yaml) as the plan,
 # refined to exact 0 / 45 / 90 and ending on the via / pad centres. Width: the thin class w 3 (DRAFTING.md "Width
 # classes, sensor boards"). Kept >= clearance 5 + ~1 off other-number vias -- the pad r 7.85 where a track joins that via
 # on In2, else its hole r 3.05 (KiCad clears an unjoined via by its drill on an inner layer) -- and off other routes

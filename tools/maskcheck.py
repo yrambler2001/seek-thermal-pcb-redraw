@@ -10,7 +10,7 @@ The mask photo (registration applied, as view.py / measure.py) is split into WHI
 WHITE = S <= --smax (55), or S <= --slam (130) with h >= --hlam (75) (bare laminate inside an opening).
 A board's own values (another mask colour) come from frame.yaml `maskcheck:` (per mask photo); an optional dark
 laminate class there, `dark: {hmax, smax, vmax}` (or --dark HMAX SMAX VMAX), also counts as WHITE: h <= hmax and
-S <= smax and V <= vmax (the sensor boards: S206_half's olive bare laminate in its die window, h ~37, S ~105, V ~115).
+S <= smax and V <= vmax (the sensor boards: S206_8FPS's olive bare laminate in its die window, h ~37, S ~105, V ~115).
 Drawn (the board read back by draw.py, or --work NAME):
   OPEN = the side's mask openings: lands grown by their mask expansion, untented vias (ring + expansion),
          mask graphics (filled shapes, lines with their width)

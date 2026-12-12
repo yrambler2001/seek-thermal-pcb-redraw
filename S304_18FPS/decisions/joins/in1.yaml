@@ -1,4 +1,4 @@
-# S304_full In1.Cu joins, step 6 (S3c), drafter d3c304f, 2026-12-02: SUPPOSED (inner plane). The X-ray reader's p04: the
+# S304_18FPS In1.Cu joins, step 6 (S3c), drafter d3c304f, 2026-12-02: SUPPOSED (inner plane). The X-ray reader's p04: the
 # thermal-relief vias show bright spokes on the X-ray at the outer faces' angles (the inner pour joins them with reliefs);
 # the ring vias are cleared (rules); every other GND via joins solid (no entry; the field vias V001-V003 / V060 / V063 /
 # V065 / V066 show no ring at all, p02 / p03). Spokes: the directions where the X-ray (XRay layer, clipped: copper on every

@@ -1,4 +1,4 @@
-# S304_full In1.Cu zones, step 6 (S3c), drafter d3c304f, 2026-12-02. In1 = the GND plane (the user's G3 answer 4a):
+# S304_18FPS In1.Cu zones, step 6 (S3c), drafter d3c304f, 2026-12-02. In1 = the GND plane (the user's G3 answer 4a):
 # SUPPOSED copper (no photo of In1): one GND zone at the X-ray's plane edge, anti-pads and the island tracks' channels by
 # rules.yaml (plane_*), the GND vias joined as the X-ray shows (joins/in1.yaml), the X-ray's unexplained splits filled
 # by the rules (4a). In2: no pour.

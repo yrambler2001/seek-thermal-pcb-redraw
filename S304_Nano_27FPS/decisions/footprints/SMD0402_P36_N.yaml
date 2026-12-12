@@ -1,7 +1,7 @@
 name: SMD0402_P36_N
 type: smd
 model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 d8w27 (2026-12-03): copied from SMD0402_P36 (m8s's model for C1, C2, C4-C7: KiCad's C_0402_1005Metric, exact), so C4 keeps it on its own land type; copied again for C1, C2, C5-C7 (orchestrator, 2026-12-03)"}
-description: "This board's own 0402 land for C1, C2, C5, C6, C7 (S304_full_27 only): the shared SMD0402_P36 (19.8 x 22.4 at 35.58 pitch) with the measured 21.9 across, square corners"
+description: "This board's own 0402 land for C1, C2, C5, C6, C7 (S304_Nano_27FPS only): the shared SMD0402_P36 (19.8 x 22.4 at 35.58 pitch) with the measured 21.9 across, square corners"
 note: >-
   STEP 8 (orchestrator, 2026-12-03): review r8s27 W1 measured C1 / C2 / C5 / C6 / C7 21.65-22.09 across (mean ~21.85;
   re-review rr8: 21.9 fits C2-C7, C1 ~0.3 per side narrower, zoom-level), corner r 2.8-4.5 (median ~3.5), as C4 (its own

@@ -1,19 +1,19 @@
-# S304_full_27 (PCB5103, a split of C with D's J3) -- net names, step 4c sense checker sc27, 2026-12-02.
+# S304_Nano_27FPS (PCB5103, a split of C with D's J3) -- net names, step 4c sense checker sc27, 2026-12-02.
 # Rule (the user's 2a): C's name where the signal is the same, else the connector table's plug-column (P1) name, else
 # part-pin names. Every P3 pin also carries the table's name (`table`). Pads = the connected sets of
 # work/sensors/n4/S304_full_27_nets.txt (the agreed reading with the user's numbers). Report:
-# S304_full_27/reviews/step4c_sense_sc27.md. Naming scheme for a filtered line: the die side keeps C's CAM_* name (the
+# S304_Nano_27FPS/reviews/step4c_sense_sc27.md. Naming scheme for a filtered line: the die side keeps C's CAM_* name (the
 # set holds the die land, as C's CAM_* net does); the P3 side of the sensor's own filter has no separate net on C (C has
 # one filter, D's L2 / L5 = C's L2 / L5), so it takes the table's name. provisional: true = the name rests on the open
 # S2 choice (table name vs C name) or on a pin with no load on this board.
 # Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
-# table's names on every net that reaches P3 (kept: S304_full_27's P3.22 = +2V8, S304_full's grounded SPI pins =
+# table's names on every net that reaches P3 (kept: S304_Nano_27FPS's P3.22 = +2V8, S304_18FPS's grounded SPI pins =
 # GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
-# under the die (inferred); 4b S206_half's X1 on CAM_VCC2; 5a S304_half's X1.4 / C11.1 on CAM_VCC2 (the design);
-# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_full / S206_half / S304_full /
-# S304_half); 7a S304_full's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
+# under the die (inferred); 4b S206_8FPS's X1 on CAM_VCC2; 5a S304_9FPS's X1.4 / C11.1 on CAM_VCC2 (the design);
+# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_32FPS / S206_8FPS / S304_18FPS /
+# S304_9FPS); 7a S304_18FPS's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
 # pads of two or more connected sets in one net). Lines above about open questions are the step-4c record.
-- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], table: 'GND (P1 2, 7, 24, 0 shell)', ref: GND, provisional: false, note: 'P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_full''s GND lands, alone in the reading: their land copper runs on under the die) belong here', joins: 'S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_full (inferred)'}
+- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], table: 'GND (P1 2, 7, 24, 0 shell)', ref: GND, provisional: false, note: 'P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_18FPS''s GND lands, alone in the reading: their land copper runs on under the die) belong here', joins: 'S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_18FPS (inferred)'}
 - {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], table: VIN (VIN_A), ref: +2V8, provisional: false, note: 'R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> D''s J3.4 = +2V8 (D''s LP5907 OUT); C''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with D (it does with A: A''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
 - {net: CAM_VCC21, pads: [C1.1, C2.1, R2.5, U3.21], table: '-', ref: CAM_VCC21, provisional: false, note: 'die VCC land 21 via R2 line 4-5, 2u2 + 1n (C: R2 line 1-8, C3 + C15)'}
 - {net: CAM_VCC19, pads: [C4.2, C5.2, R2.6, U3.19], table: '-', ref: CAM_VCC19, provisional: false, note: 'die VCC land 19 via R2 line 3-6, 2u2 + 1n (C: R2 line 2-7, C4 + C16)'}

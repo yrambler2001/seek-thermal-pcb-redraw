@@ -1,4 +1,4 @@
-# S304_full, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
+# S304_18FPS, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
 # Two blocks, joined by local-label pairs CAM_* (style 1.4 / 5.1): "Camera bus filters" (template filt304: R1 on
 # MCLK, L1 / L2 / L3 ferrite arrays, frame included) on the left, and the die with its supply (template die23, the
 # board's frame) on the right; both templates are placed at the die's origin [9200, 4800].

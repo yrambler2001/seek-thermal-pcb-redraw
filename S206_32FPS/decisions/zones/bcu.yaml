@@ -1,4 +1,4 @@
-# B.Cu zones of sensor board S206_full (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02 (the user's step-6
+# B.Cu zones of sensor board S206_32FPS (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02 (the user's step-6
 # method: outline + measured rules; reliefs as the photo shows them: joins/bcu.yaml). B.Cu = the sanded component side
 # (design = raw + 0.09). Rules: rules.yaml. The areas (the user's widths 6a, DRAFTING 'Areas, not tracks'): R2's +2V8
 # comb (ZB02) traced; the split between it and the GND pour traced on both band edges (DRAFTING: never two zones of

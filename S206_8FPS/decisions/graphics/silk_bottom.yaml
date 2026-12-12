@@ -1,4 +1,4 @@
-# S206_half component-side silkscreen that belongs to no part (step 7, S4a drafter d4a206hs, 2026-12-03): the
+# S206_8FPS component-side silkscreen that belongs to no part (step 7, S4a drafter d4a206hs, 2026-12-03): the
 # designer's texts "PCB1830" / "REV 2" and "206", U3's pin-1 dot and a small dot below R7's label. Texts: KiCad's
 # stroke font, rot 90 mirrored (they read from below along +y, as printed), at the printed ink box (B.Mask, b channel thr
 # 165, profiles / measure.py edges as in labels/bottom.yaml); drawn = printed - 0.25 per side; at / w from the private

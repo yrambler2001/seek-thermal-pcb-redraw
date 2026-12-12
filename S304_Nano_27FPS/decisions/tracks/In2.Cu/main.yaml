@@ -1,11 +1,11 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# S304_full_27 In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b27, 2026-12-02). SUPPOSED copper: no photo of
+# S304_Nano_27FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b27, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
 # on In1 as plain traces, no pour: #3 TH2 -> V047 and the seven U1 / U2 -> P3 pairs (#5-#11). The X-ray shows no path on
 # In2 (an unpoured layer's traces do not show between the poured faces; P3's field is the reader's blind area n03): the
-# shortest clean routes, from the layer trial lt304's sketch (work/S304_full_27/views/lt304/routes_lt304.yaml), every one
+# shortest clean routes, from the layer trial lt304's sketch (work/S304_Nano_27FPS/views/lt304/routes_lt304.yaml), every one
 # re-checked and refined to exact 0 / 45 / 90. Width: the board's thin class w 3.54 (0.09 mm; DRAFTING "Width classes,
 # sensor boards"). Every route ends on its vias' / plated hole's centres (TH2 has no inner pad: the track ends on the
 # plated hole's centre).

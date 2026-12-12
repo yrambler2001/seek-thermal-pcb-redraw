@@ -1,5 +1,5 @@
-# Board S304_half sensor-side parts' designators (step 7, drafter d4a304h, 2026-12-03): the sensor side prints no silk at
-# all (F.Mask = 3_Top_No_Shutter read whole: work/S304_half/views/d4a304h/F_all.png; survey g4m304 sec. 3 "F: nothing
+# Board S304_9FPS sensor-side parts' designators (step 7, drafter d4a304h, 2026-12-03): the sensor side prints no silk at
+# all (F.Mask = 3_Top_No_Shutter read whole: work/S304_9FPS/views/d4a304h/F_all.png; survey g4m304 sec. 3 "F: nothing
 # printed"): every part hidden (the reference stays on F.Fab).
 - {ref: U5, hide: true, note: "the sensor die: no printed designator on the sensor side"}
 - {ref: H1, hide: true, note: "no printed designator (burnt round the hole on both faces)"}

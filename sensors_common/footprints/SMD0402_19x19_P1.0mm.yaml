@@ -1,25 +1,25 @@
 name: SMD0402_19x19_P1.0mm
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 m8s (2026-12-03): the capacitors on this land type (S206_full C1-C7, C9; S206_half C1-C11, C13; S304_full C1-C7, C9; S304_half C1-C5, C8, C10, C11, C13): 0402 / 1005-metric MLCC 1.0 x 0.5 x 0.5 mm (values only, no MPNs: the standard 0402 MLCC, as A-D). KiCad's C_0402_1005Metric is 1.0 x 0.5 x 0.5: exact. The resistors on this type (S206_full R5; S206_half R1, R5-R7; S304_full R1, R5; S304_half R1, R5-R7) carry their own R_0402 model in the parts files (each kind its own model, as A-D). Pad 1 at -x as KiCad's 0402: no offset / rotation. Checked in private build m8s (kicad-cli GLB export per part; renders work/<board>/views/m8s): every capacitor 1.000 x 0.500 x 0.500 mm, centred 0.00 mil on its lands, seated on its side's face (bottom), both terminals on their lands."}
+model: {file: "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Capacitor_SMD)", note: "STEP 8 m8s (2026-12-03): the capacitors on this land type (S206_32FPS C1-C7, C9; S206_8FPS C1-C11, C13; S304_18FPS C1-C7, C9; S304_9FPS C1-C5, C8, C10, C11, C13): 0402 / 1005-metric MLCC 1.0 x 0.5 x 0.5 mm (values only, no MPNs: the standard 0402 MLCC, as A-D). KiCad's C_0402_1005Metric is 1.0 x 0.5 x 0.5: exact. The resistors on this type (S206_32FPS R5; S206_8FPS R1, R5-R7; S304_18FPS R1, R5; S304_9FPS R1, R5-R7) carry their own R_0402 model in the parts files (each kind its own model, as A-D). Pad 1 at -x as KiCad's 0402: no offset / rotation. Checked in private build m8s (kicad-cli GLB export per part; renders work/<board>/views/m8s): every capacitor 1.000 x 0.500 x 0.500 mm, centred 0.00 mil on its lands, seated on its side's face (bottom), both terminals on their lands."}
 description: "0402 two-terminal land (C, R) of the four A-family sensor boards: 19 x 19 mil lands, 1.0 mm centre pitch; pad 1 at -x (board A's land type)"
 note: >-
   Board A's values (A/decisions/footprints/SMD0402_19x19_P1.0mm.yaml, geometry and numbering only), verified on the sensor
-  boards S206_full, S206_half, S304_full, S304_half by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/passmeas.py
-  (measure.py's profile / Otsu code, 9 profiles per side, 7 per end), parts with free lands: S304_full R4 (393.5, 167.9)
-  lands 19.40 x 19.09 / 18.98 x 18.58, pitch 39.63, gap 20.44; S206_full the vertical 22k at (301.3, 381.7) 20.64 x 18.98 /
-  18.56 x 17.63, pitch 39.33; S206_half (441.0, 421.0) 19.30 x 19.25 / 20.09 x 18.19, pitch 40.35 and (441.2, 458.4) 18.98 x
-  19.38 / 20.37 x 19.83, pitch 40.35; S304_half (363.2, 57.2) 17.63 x 17.92 / 17.46 x (19.8, a neck), pitch 39.28 and (362.3,
+  boards S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/passmeas.py
+  (measure.py's profile / Otsu code, 9 profiles per side, 7 per end), parts with free lands: S304_18FPS R4 (393.5, 167.9)
+  lands 19.40 x 19.09 / 18.98 x 18.58, pitch 39.63, gap 20.44; S206_32FPS the vertical 22k at (301.3, 381.7) 20.64 x 18.98 /
+  18.56 x 17.63, pitch 39.33; S206_8FPS (441.0, 421.0) 19.30 x 19.25 / 20.09 x 18.19, pitch 40.35 and (441.2, 458.4) 18.98 x
+  19.38 / 20.37 x 19.83, pitch 40.35; S304_9FPS (363.2, 57.2) 17.63 x 17.92 / 17.46 x (19.8, a neck), pitch 39.28 and (362.3,
   201.2) 17.60 x 18.00 / 18.38 x 17.52, pitch 39.45. Means: along the axis 18.95, across 18.7 (each within 0.3 of A's 19),
-  pitch 39.73 (6 parts, 39.28-40.35; A's 1.0 mm = 39.37 within 0.36). Each board reads about +-0.8 apart (S304_half
-  smallest, S206_half largest): the photos' thresholds, not separate types. ALSO used (provisional, doubtful) for the
+  pitch 39.73 (6 parts, 39.28-40.35; A's 1.0 mm = 39.37 within 0.36). Each board reads about +-0.8 apart (S304_9FPS
+  smallest, S206_8FPS largest): the photos' thresholds, not separate types. ALSO used (provisional, doubtful) for the
   caps whose pad 2 lies in a GND pour with relief slots (the left column of six / three caps, values 2u2 / 1n): pad 1
-  free (S304_full 102.2-120.6 = 18.4, S206_half 96.7-116.3 = 19.6, S304_half 96.5-116.2 = 19.7) and pad 2's inner edge
+  free (S304_18FPS 102.2-120.6 = 18.4, S206_8FPS 96.7-116.3 = 19.6, S304_9FPS 96.5-116.2 = 19.7) and pad 2's inner edge
   (gaps 19.6 / 19.0 / 19.5 vs the type's 20.37, i.e. 0.4-0.7 per side); pad 2's outer end is the relief slot (~23 long
-  copper with the pour), drawn as the type. S206_full's left caps differ (gap 16.3): SMD0402_P34.6. No polarity; axis
+  copper with the pour), drawn as the type. S206_32FPS's left caps differ (gap 16.3): SMD0402_P34.6. No polarity; axis
   along x, pad 1 at -x. Mask / paste / 3D model: later steps.
-  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 1): S206_full's six left-column caps are on this type now (x
+  step 3 fix (fx3a, 2026-12-02; rv3s206f finding 1): S206_32FPS's six left-column caps are on this type now (x
   135.47-135.88): their gap reads 19.8-21.7 between pad 1's right side and pad 2's inner side (B.Cu cuts /
-  edgelines, work/S206_full/fx3a/caps_*.py; pad 2's inner side at 145.0-146.3 on the rows off its neck), not 16.3
+  edgelines, work/S206_32FPS/fx3a/caps_*.py; pad 2's inner side at 145.0-146.3 on the rows off its neck), not 16.3
   (fp3a's pad-2 side at 141.2-141.9 was the copper beside the land, the reviewer's "pour"); SMD0402_P34.6 deleted
   (no board uses it).
 pads:

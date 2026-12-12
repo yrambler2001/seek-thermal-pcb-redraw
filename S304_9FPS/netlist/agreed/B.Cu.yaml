@@ -1,5 +1,5 @@
-# AGREED reading of S304_half (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_half/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/B.Cu.yaml.
-# S304_half B.Cu (component side, sanded) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# AGREED reading of S304_9FPS (orchestrator, 2026-12-02): = team 1's reading; the differences settled by third reader n3b (S304_9FPS/reviews/step4b_spots_n3b.md): C11.1 isolated on B, H1 joined on B (team 1); the die pad joining U5.1 / U5.18 / U5.20 / V009 / V054 on F inferred, low certainty (team 1). Copied unchanged from netlist/team1/B.Cu.yaml.
+# S304_9FPS B.Cu (component side, sanded) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
 # How: visual reading of view.py crops of the sanded photo (copper bright, laminate dark), cross-checked on B.Mask /
 #   B.Mask@Parts where potting or stains hide the copper; batched point samples only (ring.py: brightness on a ring
 #   just outside each via / pad; ivl.py / grid.py: brightness along chosen lines / at a grid of points, printed as text);

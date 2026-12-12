@@ -2,7 +2,7 @@ name: MH_PTH_94_146
 type: tht
 description: "plated mounting hole, finished hole 93.67 mil (2.379 mm); land d 146.3 (the gold-finished ring in the component-side mask opening, joined to the B pour); no net decided (G2) (H1)"
 note: >-
-  Step 2, drafter r12s304f (2026-12-01). Hole (the hole edge, gradient circle fits, 240 rays, work/S304_full/r12s304f/
+  Step 2, drafter r12s304f (2026-12-01). Hole (the hole edge, gradient circle fits, 240 rays, work/S304_18FPS/r12s304f/
   holes_meas.py): F.Cu 766.97 px (rms 1.24), B.Cu 763.90 (2.76), B.Mask 766.98 (1.36) -> 765.95 px = 93.67 mil (mean
   scale 8.17754 px/mil). Land: no copper ring of its own on either face: on the component side the hole sits in the B
   pour inside a round gold-finished mask opening d 1195.6 / 1197.1 px (B.Mask, gray / hue edge, rms 0.92 / 0.95) = the

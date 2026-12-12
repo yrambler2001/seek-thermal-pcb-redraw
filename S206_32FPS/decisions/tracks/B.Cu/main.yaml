@@ -1,12 +1,12 @@
-# B.Cu plain traces of sensor board S206_full (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
-# Groups owned: S206_full/netlist/agreed/B.Cu.yaml B1-B23 (B1 the GND pour: only its plain traces / short links are
+# B.Cu plain traces of sensor board S206_32FPS (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
+# Groups owned: S206_32FPS/netlist/agreed/B.Cu.yaml B1-B23 (B1 the GND pour: only its plain traces / short links are
 # drawn here; B8 R2's left column is a +2V8 pour strip: none).
-# Classes (DRAFTING.md "Width classes, sensor boards", S206_full): thin w 2.76 (0.07 mm) every signal; wide w 8.66
+# Classes (DRAFTING.md "Width classes, sensor boards", S206_32FPS): thin w 2.76 (0.07 mm) every signal; wide w 8.66
 # (0.22 mm): U2's U-trace (B3) and the cap rails of B5 / B6 / B7 (their necks, bars and the R2 legs read 8.2-9.0 raw);
 # own width w 9.84 (0.25 mm): the strip C9.1 - V003 - U2.1 (B2, the user's answer).
 # Reading rule (B.Cu = the sanded component side, placed by the constant canvas_B): design = raw + 0.09 (Otsu,
 # measure.py default); centrelines = the middle of the copper. Track ends aim at the drawn via / land centres.
-# Centrelines: measure.py S206_full cut B.Cu at points chosen by eye (vertical profiles every 2 mil across the R3 fan
+# Centrelines: measure.py S206_32FPS cut B.Cu at points chosen by eye (vertical profiles every 2 mil across the R3 fan
 # x 214-360 and the J1 / P3 field x 412-494 / 530-576, --len 25-120; local cuts --len 5-14; perpendicular cuts on
 # diagonals); constants: y for horizontal runs, x for vertical, x+y for NE/SW, x-y for SE/NW diagonals. Widths:
 # measure.py width --len 10 (raw values in the notes).

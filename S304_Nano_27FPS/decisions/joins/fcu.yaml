@@ -1,4 +1,4 @@
-# S304_full_27 F.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the F pour where it is not
+# S304_Nano_27FPS F.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the F pour where it is not
 # KiCad's default (vias: no entry = solid; lands: the zones' connect, solid). Survey ws3 sec. 4: vias solid on both faces
 # (the 3 x 7 grid, V054-V058, V002 / V003: plain dimples in the pour), H3-H5's lands solid; small SMD pads one spoke toward
 # the pour, spoke 0.16 mm (6.30), relief gap 0.22 mm (8.66), both faces.

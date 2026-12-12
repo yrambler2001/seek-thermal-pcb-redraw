@@ -1,7 +1,7 @@
-# S206_half B.Cu (component side, sanded: copper light, laminate dark; mirrored to top view) -- netlist reading by
+# S206_8FPS B.Cu (component side, sanded: copper light, laminate dark; mirrored to top view) -- netlist reading by
 # n2s206h (team 2), step 4b, 2026-12-02.
 # How: by eye on view.py crops of B.Cu over the v4 drawing (zoom 4 tiles, zoom 8-16 at junctions), B.Mask where the
-# sanding left doubt, measure.py edges / cut at chosen lines (batched by work\S206_half\views\n2s206h\vscan.py, which
+# sanding left doubt, measure.py edges / cut at chosen lines (batched by work\S206_8FPS\views\n2s206h\vscan.py, which
 # only lists measure.py's own edge crossings as light segments). No connected-region script.
 # Under the grey potting (X1 / C11 / R1, top middle) the sanded photo shows nothing: those groups come from the user's
 # screenshot of ANOTHER unit without potting (reviews\step3_fix_fx3c.md section 2) checked against the X-ray (x_8055).

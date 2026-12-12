@@ -1,5 +1,5 @@
-# AGREED reading of S206_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
-# S206_full B.Cu reading -- reader n2s206f (team 2), step 4b, 2026-12-02.
+# AGREED reading of S206_32FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
+# S206_32FPS B.Cu reading -- reader n2s206f (team 2), step 4b, 2026-12-02.
 # Photo: B.Cu = the component side sanded (copper light, laminate dark), registered in top view; drawing = build --work v4.
 # How: by eye on view.py crops (whole board in 250 x 330 tiles at zoom 4, then every land / via / trace at 40-110 mil,
 # zoom 7-22, bare photo and --labels), each join or gap checked with measure.py cut at chosen points (cuts named in the

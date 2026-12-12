@@ -1,4 +1,4 @@
-# S304_half -- inner copper read from the X-ray (G2 step 4b). Reader: xs304h (Opus), 2026-12-02.
+# S304_9FPS -- inner copper read from the X-ray (G2 step 4b). Reader: xs304h (Opus), 2026-12-02.
 # Blind to the user's numbers: B.Numbers, IMG_9526, netlist/ (other than this folder), decisions/, reviews/ not opened.
 #
 # X-rays used
@@ -36,7 +36,7 @@
 #   the ray, and on vignetting (+-300); the three tiers below are a ranking, not a measurement of each layer. Tier 0 / 2
 #   are clear on both X-rays; tier 1 (weak / broken rings) is low certainty.
 # Ring numbers per via (both X-rays): my scratch measurements, summarised in the notes; crops in
-# work/S304_half/views/xs304h/ (p01_*, p02_*, n0*_*, x2_*, overview_xray_minus_B.png, va_*.png).
+# work/S304_9FPS/views/xs304h/ (p01_*, p02_*, n0*_*, x2_*, overview_xray_minus_B.png, va_*.png).
 
 # ---- paths ----
 # none: no via-to-via or via-to-pad inner path is visible on either X-ray (see header).

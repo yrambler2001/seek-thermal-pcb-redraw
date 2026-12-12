@@ -1,4 +1,4 @@
-# S304_full Numbers -- the user's numbers photo IMG_9528, transcribed by netlist reader n2s304f, team 2, G2 step 4b.
+# S304_18FPS Numbers -- the user's numbers photo IMG_9528, transcribed by netlist reader n2s304f, team 2, G2 step 4b.
 # How: WHERE each dot sits from view.py tiles of B.Numbers with the drawn vias (--labels, --work v4; N_tl / N_tr / N_bl /
 # N_br.png, 300 x 300 mil at zoom 4); the DIGITS read on the original photo (not mirrored; crops o_all / o_c1-o_c5.png
 # made with a crop-only script). The original shows the component side transposed against the top view (top-view x runs

@@ -1,9 +1,9 @@
-# S206_full B.Cu (component side, sanded: copper bright / cream, laminate dark green; mirrored into top view) --
+# S206_32FPS B.Cu (component side, sanded: copper bright / cream, laminate dark green; mirrored into top view) --
 # netlist reader n1s206f, team 1, step 4b, 2026-12-02.
 # How: by eye on view.py crops of B.Cu (--work v4; overview ovl_B2, tiles 60-110 mil at zoom 7-11, necks and
 # spokes at zoom 13-22), plus measure.py cut profiles across trace bundles (R3 -> J1 at x 420-485, the fan-out at
 # x 222-305, J1 -> P3 at x 532-568, the U2 corner) to check continuity and order. Crops in
-# work\S206_full\views\n1s206f\ (b*, bz*, bl*, bt*); working notes notes.txt there.
+# work\S206_32FPS\views\n1s206f\ (b*, bz*, bl*, bt*); working notes notes.txt there.
 # Overall doubts: (1) P3's odd row (P3.1 ... P3.23) shows no copper join at all on this face (see the isolated
 #   entry); they must connect by something not visible here (filled vias in the lands?). (2) R2.5 likewise.
 # Scratches (thin straight lines at random angles) ignored throughout.

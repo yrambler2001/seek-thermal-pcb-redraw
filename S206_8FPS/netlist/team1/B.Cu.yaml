@@ -1,7 +1,7 @@
-# S206_half B.Cu reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
+# S206_8FPS B.Cu reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
 # How: by eye on view.py crops of B.Cu (the component side sanded, mirrored into top view): 3x3 / 4x4 / 5x5 tiles at
 # zoom 4-6, every cluster at zoom 7-12, fine junctions at zoom 14-24, --overlay none and --labels; plus measure.py-style
-# point profiles (my scripts work\S206_half\views\n1s206h\rays.py = edge along rays around a via / land, vscan.py = light
+# point profiles (my scripts work\S206_8FPS\views\n1s206h\rays.py = edge along rays around a via / land, vscan.py = light
 # intervals along chosen lines; no region finding). Sanded copper is bright, laminate dark green: on this board the
 # traces show as thin bright lines (2.5-4 mil tops) inside ~6 mil dark channels and most of the rest is the ground pour
 # (colour check: thin lines 242/241/221 = pour 251/250/245 = land 215/236/218; channels 52/94/82).

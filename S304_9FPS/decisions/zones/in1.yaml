@@ -1,5 +1,5 @@
-# S304_half In1.Cu zone, step 6 (S3c drafter d3c304h, 2026-12-02). SUPPOSED copper: no photo of the inner layers. The
-# user's 4a (SENSORS.md "G3 method"): In1 = the X-ray's GND plane drawn WHOLE (S304_half: In1 whole, its second inner
+# S304_9FPS In1.Cu zone, step 6 (S3c drafter d3c304h, 2026-12-02). SUPPOSED copper: no photo of the inner layers. The
+# user's 4a (SENSORS.md "G3 method"): In1 = the X-ray's GND plane drawn WHOLE (S304_9FPS: In1 whole, its second inner
 # pour (X-ray p02) not drawn: In2 has no pour), round the three In1 islands (tracks/In1.Cu: TJ001 FLAG+ TH2 -> V043,
 # TJ002 CAM_ARESET_N V019 -> V061, TJ003 FPA_EN V006 -> V028); anti-pads, island channels and hole clearances by
 # rules.yaml (plane_*_In1); every GND via (the user's number 1) joins solid (the X-ray shows no relief).

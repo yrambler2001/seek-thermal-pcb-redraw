@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 KCLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 MIL = 0.0254  # mm
 NC_NET = "UNCONNECTED_NC"
-BOARDS = ["Mosaic", "Compact", "Compact_Pro", "Nano", "S206_full", "S206_half", "S304_full", "S304_full_27",
-          "S304_half"]
+BOARDS = ["Mosaic", "Compact", "Compact_Pro", "Nano", "S206_32FPS", "S206_8FPS", "S304_18FPS", "S304_Nano_27FPS",
+          "S304_9FPS"]
 
 
 def die(msg):

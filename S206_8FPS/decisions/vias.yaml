@@ -1,4 +1,4 @@
-# Board S206_half (PCB1830 REV2), step 4a: the VIAS -- via drafter vs206h, 2026-12-02. No net field (nets: step 4b).
+# Board S206_8FPS (PCB1830 REV2), step 4a: the VIAS -- via drafter vs206h, 2026-12-02. No net field (nets: step 4b).
 # 49 vias, all drawn THROUGH (no span; copper_layers is provisional). Every one shows a hole and ring on F.Cu, a barrel
 # on the X-ray and (except the 3 under the potting) a hole and ring on B.Cu: no blind / buried candidate.
 # COUNT BY TYPE: one type, V = 49 (ring artwork ~17.4 x finished hole ~7.9). No via differs: the 5 on the sensor side's

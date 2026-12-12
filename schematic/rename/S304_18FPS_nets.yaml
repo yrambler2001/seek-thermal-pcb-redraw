@@ -1,4 +1,4 @@
-# Net renames, board S304_full (agent nn, 2026-12-04; the user's SC0a answers applied; schematic/reviews/naming_nets.md).
+# Net renames, board S304_18FPS (agent nn, 2026-12-04; the user's SC0a answers applied; schematic/reviews/naming_nets.md).
 # OLD: NEW, exactly the renames to apply.
 # Supplies: this board's own LP5907 output is not A's +2V8
 "+2V8": "+2V8_CAM"    # q6 a

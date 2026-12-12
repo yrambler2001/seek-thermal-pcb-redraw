@@ -1,5 +1,5 @@
-# AGREED reading of S206_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
-# S206_full F.Cu reading -- reader n2s206f (team 2), step 4b, 2026-12-02.
+# AGREED reading of S206_32FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
+# S206_32FPS F.Cu reading -- reader n2s206f (team 2), step 4b, 2026-12-02.
 # Photo: F.Cu = the sensor side with its mask on (copper = yellow-green under the mask with white rims at its edges,
 # laminate = dark blue-green); large bare areas with no mask (white / gold = copper; the die cavity beside the bond lands is
 # bare laminate, dark olive). Drawing = build --work v4.

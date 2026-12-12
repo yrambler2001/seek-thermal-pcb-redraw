@@ -1,8 +1,8 @@
-# S304_full (PCB2436, a split of C with A's J3) -- net names, step 4c sense checker sc304, 2026-12-02.
+# S304_18FPS (PCB2436, a split of C with A's J3) -- net names, step 4c sense checker sc304, 2026-12-02.
 # Rule (the user's 2a): C's name where the signal is the same, else the connector table's plug-column (P1) name, else
 # part-pin names. Every P3 pin also carries the table's name (`table`). Pads = the connected sets of
 # work/sensors/n4/S304_full_nets.txt (the agreed reading with the user's numbers; vias not listed). Report:
-# S304_full/reviews/step4c_sense_sc304.md. Scheme for a filtered line (as sc27): the die side keeps C's CAM_* name (the set
+# S304_18FPS/reviews/step4c_sense_sc304.md. Scheme for a filtered line (as sc27): the die side keeps C's CAM_* name (the set
 # holds the die land, as C's CAM_* net does); the P3 side of the sensor's own filter has no separate net on C, so it takes
 # the table's name. provisional: true = the name rests on the open S2 choice (table name vs C name on one net) or is new.
 # Not named (single pads, not P3 pins): U3.3, U3.22, U3.23 (open bond
@@ -10,11 +10,11 @@
 # S3a (orchestrator, 2026-12-02): U3.4 + V057 named U3_4 (C's name, rule 2a) -- its F.Cu trace F17 is drawn, so
 # the set needs a net; V057's inner join (number 3) has no partner on this board.
 # Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
-# table's names on every net that reaches P3 (kept: S304_full_27's P3.22 = +2V8, S304_full's grounded SPI pins =
+# table's names on every net that reaches P3 (kept: S304_Nano_27FPS's P3.22 = +2V8, S304_18FPS's grounded SPI pins =
 # GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
-# under the die (inferred); 4b S206_half's X1 on CAM_VCC2; 5a S304_half's X1.4 / C11.1 on CAM_VCC2 (the design);
-# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_full / S206_half / S304_full /
-# S304_half); 7a S304_full's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
+# under the die (inferred); 4b S206_8FPS's X1 on CAM_VCC2; 5a S304_9FPS's X1.4 / C11.1 on CAM_VCC2 (the design);
+# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_32FPS / S206_8FPS / S304_18FPS /
+# S304_9FPS); 7a S304_18FPS's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
 # pads of two or more connected sets in one net). Lines above about open questions are the step-4c record.
 - {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H3.1, P3.10, P3.14, P3.2, P3.24, P3.4, P3.6, P3.7, P3.MP, R5.1, TP18.1, U2.2, U2.5, U3.1, U3.18, U3.20], table: 'GND (P1 2, 7, 24, 0 shell); P3.4 MOSI, P3.6 SCLK, P3.10 nSS, P3.14 MISO are tied to GND here', ref: GND, provisional: false, note: 'P3.2 / 7 / 24 <-> A''s J3.24 / 17 / 2 (A''s GND pins); die lands 1 / 18 / 20 (the bar beside the die, as C); U2 GND + EP; R5 = EN pull-down; the comb V018 - P3.2 / 4 / 6 / 10 / 14 grounds A''s K1, K2 (via R2), A8 + J1, A10 + J2 in the composite (C leaves them open): question 1'}
 - {net: +2V8, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], table: '-', ref: '+2V8 (C: U1 OUT -> R2''s bus)', provisional: false, note: 'this board''s own LP5907-2.8 OUT (U2.1, C9 2u2) -> number 2 (V005 / V033 / V056) -> R2''s bus (10R x 4); not A''s +2V8 (A''s U1): a separate rail in the composite'}

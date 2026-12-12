@@ -1,4 +1,4 @@
-# Board S304_full_27, sensor-side designators (step 7, drafter d4a27, 2026-12-03): one entry per part placed on the
+# Board S304_Nano_27FPS, sensor-side designators (step 7, drafter d4a27, 2026-12-03): one entry per part placed on the
 # sensor side (parts/top.yaml, parts/holes.yaml). The sensor side prints NOTHING (F.Mask = the F.Cu photo
 # 4_Top_No_Shutter and F.Mask@Shutter: no silk ink anywhere; the survey g4m27 sec. 3), and the component side prints
 # no designator for these parts either (B.Mask: the 12 printed designators are the bottom parts'): all hidden (the

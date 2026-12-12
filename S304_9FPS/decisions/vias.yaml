@@ -1,6 +1,6 @@
 # ORCHESTRATOR (2026-12-02, after review rvv304h): ring size = the sanded component side's copper ring: 15.8 -> 15.7
 #   (B medians 15.66 drafter / 15.7 reviewer). Drill kept (the mean of the faces).
-# Board S304_half (PCB1887 REV3), step 4a: the vias -- via drafter vs304h, 2026-12-02. 68 vias, all drawn THROUGH
+# Board S304_9FPS (PCB1887 REV3), step 4a: the vias -- via drafter vs304h, 2026-12-02. 68 vias, all drawn THROUGH
 # (no span: copper_layers is provisional), no net field (nets come from the two readings in 4b).
 # COUNT BY TYPE: V 68 -- one type (one ring artwork x one drill); no via is clearly different (V009's B ring reads
 #   small, see its note).
@@ -10,7 +10,7 @@
 #   these 68 vias + TH2 / TH1). Not listed: H1 / H2 / TH2 / TH1 (holes.yaml), TP1 and the lands (no hole), the small
 #   dark pits / irregular pockets in the U2 relief area on B.Cu (~(604, 42), (613, 54), (620, 68): no hole on F.Cu, no
 #   barrel).
-# TYPE V STATISTICS (ray fits, 72 rays, scratch scripts work/S304_half/vs304h/ringfit.py / whiteline.py that batch
+# TYPE V STATISTICS (ray fits, 72 rays, scratch scripts work/S304_9FPS/vs304h/ringfit.py / whiteline.py that batch
 #   measure.py's ray casting + robust_circle at my points):
 #   B.Cu (sanded copper): ring outer d median 15.66, range 14.70-16.25, n 53 free rings; hole d median 5.21, range
 #     3.95-6.61, n 61 (rough sanded hole edge).

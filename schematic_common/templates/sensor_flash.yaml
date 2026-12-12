@@ -1,4 +1,4 @@
-# Template sensor_flash (agent yf, 2026-12-04; schematic phase 3, made on S206_half, proved on S304_half): the one
+# Template sensor_flash (agent yf, 2026-12-04; schematic phase 3, made on S206_8FPS, proved on S304_9FPS): the one
 # block of the half boards' Flash sheet: the SPI flash U3 (MX25L3233F, USON-8) with its supply caps, and its chip-select
 # gate U4 (74AHC1G32, CS# = ARESET_N OR nSS: the flash can be selected only while the die is held in reset), R7 22k
 # pull-down on the die's reset, R6 22k pull-up on the SPI select. Local coordinates, mil; the frame's top-left = [0, 0].
@@ -10,11 +10,11 @@
 # with the 1nF / 2.2uF pair on 150 mil stubs (beside U3 / R2 on the PCB; smallest nearest the pin), WP# / HOLD# tied
 # to FLASH_VCC by a hook down-left (the stock symbol has every signal pin on the left: a stub up would cross the SPI
 # lines).
-# Two-pin parts as S206_half numbers them: R6 rot 180 (pin 2 = FLASH_VCC on top), R7 / C9 / C10 / C13 pin 1 on top.
+# Two-pin parts as S206_8FPS numbers them: R6 rot 180 (pin 2 = FLASH_VCC on top), R7 / C9 / C10 / C13 pin 1 on top.
 #
-# Boards (refs = S206_half's, nets = S206_half's names):
-#   S206_half: refs identity; nets as drawn (the die-side SPI nets CAM_*: the die on the Sensor sheet shares them).
-#   S304_half: its one rail cap C10 takes the near place: refs {T_C9: C10} (C10.1 = FLASH_VCC as T_C9.1: no turn),
+# Boards (refs = S206_8FPS's, nets = S206_8FPS's names):
+#   S206_8FPS: refs identity; nets as drawn (the die-side SPI nets CAM_*: the die on the Sensor sheet shares them).
+#   S304_9FPS: its one rail cap C10 takes the near place: refs {T_C9: C10} (C10.1 = FLASH_VCC as T_C9.1: no turn),
 #              omit [T_C10, rail_c10, note_cs, note_pull, note_spi] (the far cap and its rail stretch; the three notes
 #              name the board's nets: its own three lines at the same places), turn [T_R6] (R6.1 = FLASH_VCC there;
 #              "R6's net differs": P3's SCT_NSS, not the die side), nets {ARESET_N: CAM_ARESET_N, CAM_SCT_NSS:
@@ -23,7 +23,7 @@
 # the select line 200 mil lower (y 2800); the far rail stretch has the id rail_c10; the "Inferred: calibration data"
 # line dropped (a guess about firmware, not shown by copper or datasheet: kept in `note:` below).
 note: "Not drawn (rv9-8): U3 probably holds the sensor's calibration data, read by the main board while the die is held in reset; a guess about the firmware, neither the copper nor a datasheet shows it"
-description: "SPI flash of the half sensor boards: U3 MX25L3233F + C9 / C10, CS# gate U4 74AHC1G32 (ARESET_N OR nSS) + C13, R7 reset pull-down, R6 select pull-up; FLASH_VCC by power symbols; S206_half (made), S304_half (C10 at C9's place, turn R6, P3's SPI names)"
+description: "SPI flash of the half sensor boards: U3 MX25L3233F + C9 / C10, CS# gate U4 74AHC1G32 (ARESET_N OR nSS) + C13, R7 reset pull-down, R6 select pull-up; FLASH_VCC by power symbols; S206_8FPS (made), S304_9FPS (C10 at C9's place, turn R6, P3's SPI names)"
 uses:
   T_U3: "Memory_Flash:MX25L3233FM2"
   T_U4: "74xGxx:74AHC1G32"

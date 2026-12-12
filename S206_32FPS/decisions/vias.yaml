@@ -1,18 +1,18 @@
 # ORCHESTRATOR (2026-12-02, after review rvv206f): ring sizes = the sanded component side's copper ring (the sensor side
 #   is read through the mask, whose rim reads larger): S 15.3 -> 15.1 (B medians 15.00 drafter / 15.18 reviewer), L 18.7
 #   -> 18.6 (18.56 / 18.62). Drills kept (the mean of the faces; the sanded holes smear, the masked ones blur).
-# Vias of board S206_full (PCB2435 REV3) -- step 4a, via drafter vs206f, 2026-12-02. 60 vias, all drawn THROUGH (no span:
+# Vias of board S206_32FPS (PCB2435 REV3) -- step 4a, via drafter vs206f, 2026-12-02. 60 vias, all drawn THROUGH (no span:
 # copper_layers is provisional). No net field (nets come from the two readings in 4b).
 # COUNT BY TYPE: S (small drill) 49, L (large drill) 11 (6 with a visible ring: V006 V009 V017 V050 V057 V058; 5 solid
 #   in the pours on both faces, typed L by their drill: V001 V047 V053 V059 V060).
 # FOUND: a by-eye scan of the whole board on F.Cu | B.Cu side by side (12 tiles 185 x 220 at zoom 4, overlay none,
-#   work/S206_full/views/vs206f/tile_FCu_BCu_*.png), checked against the X-ray overviews (XRay / XRay@2) and the B.Numbers
+#   work/S206_32FPS/views/vs206f/tile_FCu_BCu_*.png), checked against the X-ray overviews (XRay / XRay@2) and the B.Numbers
 #   overview: every candidate has a hole on F.Cu (V032 half under the die's right edge) and on B.Cu, and an X-ray barrel (V038's faint).
 #   B.Numbers: 53 dots = 51 on vias + TH2 / TH1; the 9 vias without a dot are the ones solid in the B pour (V001 V013
 #   V032 V038 V039 V047 V053 V059 V060). Not vias: a pit on B.Cu at (211.7, 377.5) (no F hole, no barrel); a debris blob
 #   on F.Cu at (530, 141) (no B hole, no barrel); the X-ray's light blobs at (305, 403) (R5's lower land) and
 #   (500-530, 400-435) (J1's tinned contacts / tab); R3's lands under the die on the X-ray.
-# POSITION (at) = the centre of the via ring on F.Cu (measure.py S206_full circle F.Cu --rmax 14, Otsu, the 2nd edge;
+# POSITION (at) = the centre of the via ring on F.Cu (measure.py S206_32FPS circle F.Cu --rmax 14, Otsu, the 2nd edge;
 #   re-run from a better start or with --thr 135 where the F hole is plugged (teal fill) or its white rim fooled Otsu:
 #   named in the note) for 52 vias. 8 vias have NO ring on either face (solid in the pours, F gold area / B pour): at =
 #   the F.Cu drilled hole centre (V001 V032 V038 V039 V047 V053 V059 V060; V038's hole is plugged: the centre of its
@@ -37,12 +37,12 @@
 #   V023 / V031 / V037 (P3.14 / 18 / 22: -0.2 / -1.2 / -1.0); V040 on R2.7 (-0.7); V003 / V004 under C9.1 / C9.2 (+0.4 /
 #   +0.2, necks on the photo). Close (1-3 mil): V011 - P3.2 1.1; the column V020 V028 V035 V041 V045 V049 - the caps'
 #   right lands C1.2 C2.2 C5.2 C4.2 C7.2 C6.2 1.9-2.3; V008 - C3.2 2.4; V002 - C9.2 2.6. No via in a land on F.Cu.
-# BUILD (draw.py S206_full --work vs206f --drc): no PROBLEM line; readback 0. DRC 134: drill_out_of_range 60 and
+# BUILD (draw.py S206_32FPS --work vs206f --drc): no PROBLEM line; readback 0. DRC 134: drill_out_of_range 60 and
 #   via_diameter 49 (the board setup's provisional minima 8 mil hole / 16 mil via: S 6.0 / 15.3 and L 7.9 are below
 #   them -- the original's vias; a rule for step 8), hole_clearance 9 and solder_mask_bridge 8 (the touching lands
 #   above, no nets yet), via_dangling 8 (the pour vias, no zones yet).
-# Scripts / crops: work/S206_full/vs206f/ (meas.py batches measure.py circle at my candidates; circ_*.json), views
-#   work/S206_full/views/vs206f/ (tile_*, quad_*, zF_*, chk_*).
+# Scripts / crops: work/S206_32FPS/vs206f/ (meas.py batches measure.py circle at my candidates; circ_*.json), views
+#   work/S206_32FPS/views/vs206f/ (tile_*, quad_*, zF_*, chk_*).
 - {id: V001, at: [401.3, 39.8], net: GND, drill: 7.9, dia: 18.6, note: "type L; no ring on either face (solid in the pours): AT = the F.Cu drilled hole (401.32, 39.79) d 7.65, 69/72 rays; B: solid in the pour, no ring; hole F 7.65 / B 7.88; B hole centre (401.17, 39.55) (canvas_B); X-ray barrel yes; numbers dot no"}
 - {id: V002, at: [640.8, 37.7], net: GND, drill: 6.0, dia: 15.1, note: "type S; F ring (640.81, 37.72) d 15.65, 60/65 rays; B ring (641.07, 37.93) d 15.08, 44/54 rays; hole F 6.22 / B 5.65; F hole centre (641.80, 38.58); B hole centre (640.60, 38.02) (canvas_B); X-ray barrel yes; numbers dot yes"}
 - {id: V003, at: [581.9, 57.3], net: +2V8_CAM, drill: 6.0, dia: 15.1, note: "type S; F ring (581.88, 57.25) d 15.46, 72/72 rays (--thr 135); B ring (581.62, 57.47) d 15.08, 38/49 rays; hole F 5.97 / B 5.77; F hole centre (581.58, 58.26); B hole centre (580.94, 57.88) (canvas_B); F hole plugged (teal fill); X-ray barrel yes; numbers dot yes; B: 0.4 below C9.1 (neck to the land on the photo)"}
@@ -80,7 +80,7 @@
 - {id: V035, at: [174.7, 377.0], net: GND, drill: 6.0, dia: 15.1, note: "type S; F ring (174.69, 377.03) d 15.44, 45/63 rays; B ring (174.51, 376.84) d 15.20, 45/56 rays; hole F 6.08 / B 5.63; F hole centre (175.42, 376.80); B hole centre (174.29, 376.50) (canvas_B); F: joined to the pour E / W, ring edge only in the X-shaped clearance lenses; B: ring free in its clearance; F hole plugged (teal fill); X-ray barrel yes; numbers dot yes"}
 - {id: V036, at: [537.3, 387.3], net: FLAG+, drill: 6.0, dia: 15.1, note: "type S; F ring (537.31, 387.31) d 15.07, 72/72 rays; B ring (537.32, 387.15) d 15.17, 38/61 rays; hole F 6.14 / B 5.69; F hole centre (537.24, 387.72); B hole centre (536.30, 387.40) (canvas_B); X-ray barrel yes; numbers dot yes; B: the ring overlaps the end of J1.3 by 0.8 (the contact runs into the via)"}
 - {id: V037, at: [565.7, 389.2], net: VIN_A, drill: 6.0, dia: 15.1, note: "type S; F ring (565.68, 389.20) d 15.56, 72/72 rays; B ring (565.52, 389.30) d 15.37, 47/65 rays; hole F 6.17 / B 6.11; F hole centre (565.47, 389.94); B hole centre (565.15, 389.70) (canvas_B); X-ray barrel yes; numbers dot yes; B: the ring overlaps P3.22's inner end by 1.0 (short neck on the photo)"}
-- {id: V038, at: [261.1, 396.4], net: GND, drill: 6.0, dia: 15.1, note: "type S; no ring on either face (solid in the F and B pours): AT = the F.Cu drilled hole, centre of its white rim (261.08, 396.41) (circle --thr 200: rim edges d 8.43 / 10.76; the hole is plugged); B: solid in the pour, no ring; hole F plugged (not measured) / B 5.75; B hole centre (259.50, 396.18) (canvas_B); X-ray barrel faint (a light patch without a clear outline on XRay / XRay@2, work/S206_full/views/vs206f/xb_pourvias.png); drilled hole on both faces: through; numbers dot no"}
+- {id: V038, at: [261.1, 396.4], net: GND, drill: 6.0, dia: 15.1, note: "type S; no ring on either face (solid in the F and B pours): AT = the F.Cu drilled hole, centre of its white rim (261.08, 396.41) (circle --thr 200: rim edges d 8.43 / 10.76; the hole is plugged); B: solid in the pour, no ring; hole F plugged (not measured) / B 5.75; B hole centre (259.50, 396.18) (canvas_B); X-ray barrel faint (a light patch without a clear outline on XRay / XRay@2, work/S206_32FPS/views/vs206f/xb_pourvias.png); drilled hole on both faces: through; numbers dot no"}
 - {id: V039, at: [399.7, 400.2], net: GND, drill: 6.0, dia: 15.1, note: "type S; no ring on either face (solid in the pours): AT = the F.Cu drilled hole (399.71, 400.24) d 6.00, 67/69 rays; B: solid in the pour, no ring; hole F 6.00 / B 5.89; B hole centre (399.35, 399.73) (canvas_B); X-ray barrel yes; numbers dot no"}
 - {id: V040, at: [87.2, 407.1], net: CAM_VCC14, drill: 6.0, dia: 15.1, note: "type S; F ring (87.22, 407.09) d 15.32, 72/72 rays; B ring (86.95, 408.70) d 16.99, 35/58 rays; hole F 6.33 / B 5.98; F hole centre (87.45, 408.33); B hole centre (86.84, 407.75) (canvas_B); X-ray barrel yes; numbers dot yes; B: the ring overlaps R2.7's outer end by 0.7"}
 - {id: V041, at: [174.7, 413.2], net: GND, drill: 6.0, dia: 15.1, note: "type S; F ring (174.68, 413.19) d 15.67, 51/62 rays; B ring (174.58, 413.34) d 14.88, 35/56 rays; hole F 6.10 / B 5.94; F hole centre (175.43, 413.70); B hole centre (174.23, 413.39) (canvas_B); F: joined to the pour E / W, ring edge only in the X-shaped clearance lenses; B: ring free in its clearance; X-ray barrel yes; numbers dot yes"}

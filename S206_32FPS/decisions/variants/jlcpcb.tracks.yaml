@@ -1,4 +1,4 @@
-# Variant "jlcpcb", part file of the drafter v9sft (tracks / vias / pads; board S206_full step 9, 2026-12-03). Joined
+# Variant "jlcpcb", part file of the drafter v9sft (tracks / vias / pads; board S206_32FPS step 9, 2026-12-03). Joined
 # with jlcpcb.yaml by tools/variants.py (lists joined, rules merged). Units mil, board frame (y down). The user's answers
 # applied (fab sets only; the faithful design keeps its paths): C's 1a / D's "nudge all" (gaps closed by the 4-mil
 # widening nudged back to >= 4, runs moved perpendicular to themselves, corners slid along the unchanged legs), D's

@@ -1,11 +1,11 @@
-# S206_full -- step 4b X-ray reading of the INNER copper. Reader: xs206f (2026-12-02). Blind to the user's numbers
+# S206_32FPS -- step 4b X-ray reading of the INNER copper. Reader: xs206f (2026-12-02). Blind to the user's numbers
 # (never opened B.Numbers, IMG_9523, netlist/team*, decisions/, reviews/, A..D). Visual reading only: crops, contrast
 # stretch, Gaussian blur for display, the two X-rays averaged, F.Cu / B.Cu side by side; levels / profiles measured at
-# points I chose (scripts in work/S206_full/views/xs206f/: xr.py crops, prof.py profiles, lv.py / ring.py levels).
+# points I chose (scripts in work/S206_32FPS/views/xs206f/: xr.py crops, prof.py profiles, lv.py / ring.py levels).
 #
 # X-rays used: both raw shots, resampled from their 16-bit PNGs (and the unclipped *_origin.raw for levels) through the
 # registration.yaml homographies into board mil: XRay = 8dbe (from the component side), XRay@2 = 499d (from the sensor
-# side). Both registered on the via barrels at the mid-plane. Crops = work/S206_full/views/xs206f/<finding id>*.png
+# side). Both registered on the via barrels at the mid-plane. Crops = work/S206_32FPS/views/xs206f/<finding id>*.png
 # (panel "avg" = the mean of the two X-rays; F.Cu / B.Cu panels at the same place).
 #
 # How to read this X-ray (calibrated on known features): brightness = absorption. Raw levels: air / drill holes ~51.5k,

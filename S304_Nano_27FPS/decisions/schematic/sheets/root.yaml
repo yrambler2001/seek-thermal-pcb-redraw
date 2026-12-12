@@ -1,8 +1,8 @@
-# S304_full_27, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's /
+# S304_Nano_27FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's /
 # C's). Frame "Sheets": the two sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900; no
 # Power sheet: no LDO on this board) + one line of contents under each. Frame "Board": what the board is (bare 23-land
 # die behind filter arrays, main board D, the split of C, the supply from D), the power tree (one line per rail, from
-# S304_full_27/decisions/nets.yaml), the net legend (+ the P3 naming lines for the pair project), the parts legend
+# S304_Nano_27FPS/decisions/nets.yaml), the net legend (+ the P3 naming lines for the pair project), the parts legend
 # (order codes, the arrays' replacement part; L1 / L2 printed U1 / U2 on the original, L1 / L2 since 2026-12-07).
 # Frame "Mechanical": H3-H5 (MountingHole: not plated, no pad net; their copper lands belong to the GND pour) + the
 # board's build notes. A4 (same grid on all five sensor boards): Sheets full width on top; Board below on the left
@@ -22,7 +22,7 @@ texts:
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 23-land sensor die U3 (wire-bonded, part unknown), shutter TH1 / TH2."}
   - {at: [1000, 4000], text: "Camera bus through the filter arrays L1-L3. No LDO: the die's supply comes from board Nano."}
-  - {at: [1000, 4200], text: "Plugs into board Nano's J3 by P3 (DF40C plug); S304_full_27 + Nano = a split variant of board Compact_Pro."}
+  - {at: [1000, 4200], text: "Plugs into board Nano's J3 by P3 (DF40C plug); S304_Nano_27FPS + Nano = a split variant of board Compact_Pro."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
   - {at: [1000, 4700], text: "+2V8: Nano's U1 LDO -> J3.4 -> P3.22: R2"}
   - {at: [1000, 4900], text: "CAM_VCC2 / 19 / 21: +2V8 -> R2 (10R array) -> die U3 lands 2 / 19 / 21"}

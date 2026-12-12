@@ -1,7 +1,7 @@
-# S206_half -- the user's numbers (inner-layer joins) transcribed by n2s206h (team 2), step 4b, 2026-12-02.
+# S206_8FPS -- the user's numbers (inner-layer joins) transcribed by n2s206h (team 2), step 4b, 2026-12-02.
 # How: WHERE each green dot sits from B.Numbers (registered, mirrored) tiled with --labels --overlay B.Cu; the DIGITS
-# read on the original photo work\S206_half\inputs\src\IMG_9527.jpg (EXIF-upright; crops by
-# work\S206_half\views\n2s206h\crop_orig.py), each dot matched by the copper around it and by a rough
+# read on the original photo work\S206_8FPS\inputs\src\IMG_9527.jpg (EXIF-upright; crops by
+# work\S206_8FPS\views\n2s206h\crop_orig.py), each dot matched by the copper around it and by a rough
 # original -> board map (orig_grid.png). 45 dots on the photo: 43 vias + TH2 + TH1; no dot on a land.
 # The digits are upright in the original's orientation (two-digit 10 / 11 / 12 / 13 read left to right), so 6 / 9 are
 # read there: TH2 and V027 carry 9 (loop on top), V031 and V039 carry 6 (loop at the bottom).

@@ -1,5 +1,5 @@
-# S304_half, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
-# The same two blocks as S304_full / S304_full_27, joined by local-label pairs CAM_*: "Camera bus filters" (template
+# S304_9FPS, sheet "Sensor" (page 4, A4; drafter ys2, 2026-12-04, phase 3).
+# The same two blocks as S304_18FPS / S304_Nano_27FPS, joined by local-label pairs CAM_*: "Camera bus filters" (template
 # filt304, frame included; no R1 there) on the left, the die with its supply and its clock (templates die23 and
 # mclk_osc, the board's frame) on the right; filt304 and die23 placed at the die's origin [9200, 4800].
 # A4 deltas of die23: the three rail names on 100 mil stubs (omit `vcc_sym`), the GND comb 100 mil under the die's

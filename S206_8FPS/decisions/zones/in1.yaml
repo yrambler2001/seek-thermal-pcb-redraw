@@ -1,5 +1,5 @@
-# S206_half In1.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). SUPPOSED copper: no photo of the inner layers; the
-# X-ray (reader xs206h, S206_half/netlist/xray/Inner.yaml) and the method survey g3m206 sec. 3. The user's 4a: In1 = the
+# S206_8FPS In1.Cu zones (step 6, S3c drafter d3c206h, 2026-12-02). SUPPOSED copper: no photo of the inner layers; the
+# X-ray (reader xs206h, S206_8FPS/netlist/xray/Inner.yaml) and the method survey g3m206 sec. 3. The user's 4a: In1 = the
 # GND plane, one zone; anti-pads by rules.yaml (plane_via_hole_In1 d 34, plane_TH_In1), the In1 island tracks (FPA_EN,
 # ARESET_N, U3_VCC, CAM_VCC2's E1) cleared by plane_track_In1; the X-ray's unexplained splits filled by the rules; the
 # GND vias joined as the X-ray shows: solid where it shows inner copper reaching them or cannot tell (V001 V002 V004 V009

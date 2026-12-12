@@ -1,4 +1,4 @@
-# Board S304_half outline (Edge.Cuts), step 2: drafter r12s304h (2026-12-01). Coordinates in the FINAL frame (origin = the
+# Board S304_9FPS outline (Edge.Cuts), step 2: drafter r12s304h (2026-12-01). Coordinates in the FINAL frame (origin = the
 # outline's bounding-box top-left, frame.yaml); numbers in the notes are in the step-1 PROVISIONAL frame (origin = P3's
 # land L1): final = provisional + (593.77, 213.92), read BEFORE the frame's x field (2026-12-02, review rv12s304h: s_x 322.37
 # from the flash's 0.8 mm land row); with it a final x becomes x / 1.003611: the right edge 727.35 -> 724.73 (y unchanged).
@@ -9,7 +9,7 @@
 # layers F.Mask@Unmasked (3_Top_No_Shutter), F.Mask@ShutterUnmasked (2_Top), B.Mask@Unmasked (4_Bottom_No_Components),
 # B.Mask@PartsUnmasked (1_Bottom), B.Cu@Unmasked (sanded). The plain aligned photos end in the pipeline's black convex cut
 # and are no evidence of the edge. (The readings were made on my own scratch mapping of the same stacks,
-# work/S304_half/r12s304h/straight2canvas.py; against the tool's maps it agrees within 0.01 mil on the sensor-side photos
+# work/S304_9FPS/r12s304h/straight2canvas.py; against the tool's maps it agrees within 0.01 mil on the sensor-side photos
 # and is offset by a constant (+0.08, +0.25) mil (1_Bottom) / (0, -0.19) mil (4_Bottom) on the component side (phase
 # correlation at 6 spots); the numbers below are corrected to the tool's maps.)
 # Board end per profile (every 10 canvas px, 5 px band): edge5.py = Lab colour classes (background = the median 45-90

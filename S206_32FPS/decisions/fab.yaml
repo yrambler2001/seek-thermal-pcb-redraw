@@ -1,9 +1,9 @@
-# Fab outputs of sensor board S206_full (step 9, 2026-12-03; the user's G5 answers 1a-8a, out/review_sensors/g5_choices.html:
-# as B / C, reusing their answers). tools/fab.py S206_full writes them from the built boards (out/S206_full,
-# out/S206_full-<variant>) into out/S206_full/fab/<set>/. Every value here is a decision; fab.py only exports as written.
+# Fab outputs of sensor board S206_32FPS (step 9, 2026-12-03; the user's G5 answers 1a-8a, out/review_sensors/g5_choices.html:
+# as B / C, reusing their answers). tools/fab.py S206_32FPS writes them from the built boards (out/S206_32FPS,
+# out/S206_32FPS-<variant>) into out/S206_32FPS/fab/<set>/. Every value here is a decision; fab.py only exports as written.
 # Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe g5m206
 # (sensors_common/reviews/g5_method_survey_g5m206.md), B's / C's answers and the user's G5 answers; writer f9s.
-# The fab sets' numbers are the variant drafters' final ones (S206_full/reviews/step9_variants_v9sft.md / _v9sfz.md); the
+# The fab sets' numbers are the variant drafters' final ones (S206_32FPS/reviews/step9_variants_v9sft.md / _v9sfz.md); the
 # 3D models as m9s left them (sensors_common/reviews/step9_3d_models_m9s.md).
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-03, G5 answer 1a, as B / C): the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the sensor side's bare pour, bond lands and rings pale gold; board.yaml finish)"}
@@ -17,7 +17,7 @@ marking: {text: "PCB2433 REV3", rev: "3", note: "the original's own print on the
 layers: [F.Cu, In1.Cu, In2.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
 origin: {at: [0, 646.73], note: "the outline's bounding-box bottom-left corner (left edge x 0, bottom edge y 646.73: outline.yaml E_left / E_bottom): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A-D; the board's own origin (top-left, y down) stays for the design"}
 gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A-D: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do; 6 decimals"}
-drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A-D: Excellon in mm with decimal points; plated / unplated in separate files (board S206_full has only plated holes: the 60 vias, H1-H3 (H2 oval: routed), TH1 / TH2); drill map in the drawing PDF"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A-D: Excellon in mm with decimal points; plated / unplated in separate files (board S206_32FPS has only plated holes: the 60 vias, H1-H3 (H2 oval: routed), TH1 / TH2); drill map in the drawing PDF"}
 assembly: {units: mm, not_placed: [H1, H2, H3, TH1, TH2, U3, J1], note: "as B / C (G5 survey g5m206 section 7): position file and BOM leave out the holes H1-H3, the shutter coil's terminals TH1 / TH2 (the shutter is fitted by hand), U3 (the image sensor: a bare die glued and wire bonded on its 18 lands, chip on board: not a pick-and-place part) and J1 (the unfitted FPC lands, parts `dnp: true`: KiCad's DNP flag keeps it out of the position file; fab.py's BOM leaves out only what is listed here, so it is listed, as C's C18); the board-only mask-window footprint MW1 is never placed (not a part). No fiducials, no test lands. 13 placements, all on the component side (P3, U2, R2, R3, R5, C1-C7, C9); bottom parts in KiCad's convention (seen from the top)"}
 step: {note: "the board with its 3D models, drill origin as above: KiCad's library, the manufacturers' models and the user's own (local copies in sensors_common/models, not in git; INDEX.md): U3 the user's Sensor_COB_4.5x3.8mm_WireBond_18_P0.233mm die, checked against the photo's die and kept where it was (off by <= 0.35 mil; the user's G5 answer 8a); P3 the coloured local copy Hirose_DF40C-24DP-0.4V_coloured.step (G5 answer 7b: black housing, gold tails, as A's J3; Hirose's terms: not redistributed); the user's shutter model on TH1 (pin 1 FLAG-)"}
 
@@ -44,7 +44,7 @@ notes:
     - "Silkscreen: white, on the component side only (none on the sensor side); the board text 0.84 mm high / 0.20 mm stroke, 14 added designators 0.33 / 0.079 mm (not on the original), a 0.141 mm bar and U2's dot d 0.229 mm; clipped at the mask openings in the files."
     - "Markings: the original fab's marks (UL, 'JK1', a triangle, '94V-0', date code '0820') are not in the files (the fab adds its own as ordered)."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (S206_full.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (S206_32FPS.d356)."
     - "Workmanship IPC-6012 class 2. Coordinates in mm from the outline's bounding-box bottom-left corner."
   pcbway:
     - "Material FR-4, Tg 150 or higher, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; PCBWay's 4-layer 1.0 mm stack-up is acceptable; no impedance control."
@@ -58,7 +58,7 @@ notes:
     - "Solder mask: green LPI both sides, openings as in the Gerbers (expansion included); every web between openings >= 4 mil."
     - "Silkscreen: white, component side only; lines 0.15 mm (the bar beside P3 widened from 0.141 mm); texts 0.33-0.84 mm high as the original and the added designators (below PCBWay's 0.8 mm: may print unreadable, accepted); clipped at the mask openings in the files."
     - "Surface finish: {finish}."
-    - "Electrical test: 100 % against the IPC-D-356 netlist (S206_full.d356)."
+    - "Electrical test: 100 % against the IPC-D-356 netlist (S206_32FPS.d356)."
     - "Coordinates in mm from the outline's bounding-box bottom-left corner."
   jlcpcb:
     - "Material FR-4, 4 copper layers, finished thickness 1.0 mm +-0.1 mm; JLCPCB's standard 4-layer 1.0 mm stack-up (no impedance requirement)."

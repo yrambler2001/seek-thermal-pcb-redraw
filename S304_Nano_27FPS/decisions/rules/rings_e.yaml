@@ -1,4 +1,4 @@
-# S304_full_27 ring-flat rules, east half (x >= 450: the P3 field). Step 8b, drafter d8e27, 2026-12-03. The user's G4
+# S304_Nano_27FPS ring-flat rules, east half (x >= 450: the P3 field). Step 8b, drafter d8e27, 2026-12-03. The user's G4
 # answer 5b: ring flats exactly as board D (D/decisions/rules/fcu.yaml RF*, bcu.yaml RB*): each pad zone of
 # zones/rings_e.yaml has its own clearance = the photo's gap at its flat (B.Cu sanded, offset 0: raw = design; F.Cu
 # through the mask, see the zones file), so KiCad's fill cuts the flat as the fab did. A later rule wins in KiCad

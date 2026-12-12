@@ -10,7 +10,7 @@ note: >-
   Step 1 (agent r12s304f, 2026-12-01). SCALE ALONG Y (P3's axis; px_per_mm is the y scale) from designed pitches, all of
   which run along the canvas y axis on this board: P3 (Hirose DF40-class board-to-board connector on the component side,
   0.4 mm pitch; 2 rows x 14 lands = 28, not 2 x 12) lands 2-13 of both rows (24 lands; the row-end lands read off by
-  their via necks), y centres = median of 25 vertical profiles across each land body (work/S304_full/r12s304f/
+  their via necks), y centres = median of 25 vertical profiles across each land body (work/S304_18FPS/r12s304f/
   p3lands.py), one common pitch per photo with each row's own offset: B.Cu (sanded) 128.748 +- 0.044 px -> 321.87 +-
   0.11 px/mm (rms 0.74 px), B.Mask (lands in their openings) 128.676 +- 0.036 -> 321.69 +- 0.09 (rms 0.61); the three
   8-pin filters' 0.5 mm land pitch (L1 / L2 / L4, 6 columns of 4 lands, pitch_y.py) B.Cu 160.35 +- 0.24 px -> 320.69 +-
@@ -24,8 +24,8 @@ note: >-
   8-land part all stack along y; P3's row spacing 771.0 px = 2.397 mm is a land-pattern dimension, not a pitch: the
   catalog's recommended patterns give 2.38 / 3.78 mm figures whose meaning per variant step 3 reads, so it is no scale
   reference); the only x evidence is the scan's canvas aspect x / y = 321.92 / 321.40 = 1.00162 (+0.16 %,
-  pages agree to 0.08 %: 2 sigma; the other boards' scan aspects were confirmed by their pitches, S206_full +0.33 %,
-  S304_full_27 -0.36 %): applied as the linear field `canvas` below, i.e. x scale 321.69 x 1.00162 = 322.21 px/mm
+  pages agree to 0.08 %: 2 sigma; the other boards' scan aspects were confirmed by their pitches, S206_32FPS +0.33 %,
+  S304_Nano_27FPS -0.36 %): applied as the linear field `canvas` below, i.e. x scale 321.69 x 1.00162 = 322.21 px/mm
   (8.18417 px/mil). ROTATION 0.0: P3's similarity fit (frame_points.yaml, 20 lands) +0.017 deg, its rows' y offsets
   right - left -0.045 (B.Cu) / +0.026 deg (B.Mask), its right row's free land ends +0.08 / +0.10 deg, the top edge's two
   straight parts +0.04 deg: all within +-0.1 deg and below the board edge's own irregularity (steps of 15-50 px, see
@@ -39,18 +39,18 @@ note: >-
 # centre [0, 0] = the origin (the origin px does not move), scale 1000; dx = 1.62 * x / 1000 (x stretched by +0.162 %),
 # dy = 0. Every photo layer of inputs.yaml borrows it (`registration: canvas`).
 layers:
-  canvas: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.0, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], note: "x scale / y scale = 1.00162 from the scan's canvas aspect (scale_from_scan.json S304_full: canvas x 321.92 / y 321.40 px/mm); no designed pitch along x on this board to confirm it (frame note)"}
+  canvas: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.0, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], note: "x scale / y scale = 1.00162 from the scan's canvas aspect (scale_from_scan.json S304_18FPS: canvas x 321.92 / y 321.40 px/mm); no designed pitch along x on this board to confirm it (frame note)"}
 # The faces' artwork offset (orchestrator's rule for the sensor boards, SENSORS.md "G1 wave 1: the orchestrator's rules";
 # agent r12s304f, 2026-12-02): the design is the sensor-side (F) artwork frame; the component-side ARTWORK photos (B.Cu,
 # B.Mask, B.Mask@*, B.Numbers) borrow `canvas_B` = `canvas` + the constant offset of the B artwork from the F artwork;
 # the edge layers (*@Unmasked) and the X-ray stay on `canvas` (the physical / drill frame).
-  canvas_B: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.01, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.19, 0.0, 0.0, 0.0, 0.0, 0.0], note: "canvas + (+0.01, +0.19) mil: B ring centre - F ring centre over 16 via rings fitted on both faces (outer ring edge, windowed gradient circle fits r 48-92 px, 180 rays, rms <= 2.2 px on both faces; 1 of 17 dropped at 3.5 sigma; work/S304_full/r12s304f/faceoffset.py) mean (-0.04, +1.52) px, sd (1.41, 0.94), se (0.35, 0.23) px, and the plated holes' rings H2 (+2.12, +3.39), TH2 (+0.45, +2.21), TH1 (-0.85, -0.33) px: all 19 (+0.06, +1.56) px = (+0.007, +0.191) mil. The drills agree F to B: via drills B - F (+0.03, -0.07) mil (7 clean pairs), H2 / TH2 / TH1 within 0.1-0.4 mil. A linear term is not needed (dx per 1000 px x +0.46 +- 0.18, y +0.33 +- 0.42; dy -0.04 +- 0.13 / +0.60 +- 0.30 px: <= ~0.3 mil over the board). Smaller than on the other sensor boards (0.8-1.4 mil)."}
+  canvas_B: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.01, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.19, 0.0, 0.0, 0.0, 0.0, 0.0], note: "canvas + (+0.01, +0.19) mil: B ring centre - F ring centre over 16 via rings fitted on both faces (outer ring edge, windowed gradient circle fits r 48-92 px, 180 rays, rms <= 2.2 px on both faces; 1 of 17 dropped at 3.5 sigma; work/S304_18FPS/r12s304f/faceoffset.py) mean (-0.04, +1.52) px, sd (1.41, 0.94), se (0.35, 0.23) px, and the plated holes' rings H2 (+2.12, +3.39), TH2 (+0.45, +2.21), TH1 (-0.85, -0.33) px: all 19 (+0.06, +1.56) px = (+0.007, +0.191) mil. The drills agree F to B: via drills B - F (+0.03, -0.07) mil (7 clean pairs), H2 / TH2 / TH1 within 0.1-0.4 mil. A linear term is not needed (dx per 1000 px x +0.46 +- 0.18, y +0.33 +- 0.42; dy -0.04 +- 0.13 / +0.60 +- 0.30 px: <= ~0.3 mil over the board). Smaller than on the other sensor boards (0.8-1.4 mil)."}
 # The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:
-  F.Mask: {mask: [0.00, -1.60], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_full 1): TH2 (+0.18, -1.63), TH1 (-0.25, -1.56): two openings, the same sense and size as B; silk taken as printed"}
-  B.Mask: {mask: [-0.26, -2.09], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_full 1): circle fits of the 17 round test-land openings TP1-TP17 (S channel, thr 120), medians dx -0.26 (-0.45..+0.23), dy -2.09 (-2.43..-1.75); L1-L3 dy -1.95 / -1.96 / -1.60, 0402 dx -0.39, R2 dx -0.15. P3's own openings sit at dy -1.16 (0.9 lower than every land type round it): the fab artwork's own construct, not registration (the drafter's part value); silk taken as printed"}
+  F.Mask: {mask: [0.00, -1.60], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_18FPS 1): TH2 (+0.18, -1.63), TH1 (-0.25, -1.56): two openings, the same sense and size as B; silk taken as printed"}
+  B.Mask: {mask: [-0.26, -2.09], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_18FPS 1): circle fits of the 17 round test-land openings TP1-TP17 (S channel, thr 120), medians dx -0.26 (-0.45..+0.23), dy -2.09 (-2.43..-1.75); L1-L3 dy -1.95 / -1.96 / -1.60, 0402 dx -0.39, R2 dx -0.15. P3's own openings sit at dy -1.16 (0.9 lower than every land type round it): the fab artwork's own construct, not registration (the drafter's part value); silk taken as printed"}
 # maskcheck.py's colour classes (g4m304 sec. 7): WHITE = S <= 120 on both photos. F also the dark class for the olive
 # bare edge bands inside the window (S 100-128; drafter d4a304f): h <= 50, S <= 135, V <= 165 -- on their build OPEN+
 # 6238 -> 451 mil^2, WHITE 22323 -> 22431 (orchestrator, 2026-12-03).

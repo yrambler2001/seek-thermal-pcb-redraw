@@ -1,7 +1,7 @@
-# Role map of the pair project S304_half + A vs the complete board C (tools/sch.py --pair draws the pair project
+# Role map of the pair project S304_9FPS + A vs the complete board C (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04): reviewed and rewritten from agent tc's
 # test map against the real pair project and both boards' nets.yaml; sources of the reasons: SENSORS.md "4c sense
-# checks" + "Stop S2", S304_half/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
+# checks" + "Stop S2", S304_9FPS/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
 # Changes against the test map: A's L2 / L5 take C's filter roles (same refs, same template cam_mcu as C) and the
 # sensor's L2 / L3 pass through; R1 (DNP) is not passed through (not fitted = no copper path: X1 clocks the die);
 # TP1 takes C's TP5 (the test land on die land 4 on both); extra / absent in groups with reasons.
@@ -24,18 +24,18 @@
 #   absent               complete-board parts the pair lacks (refs, or {refs, note} groups)
 #   known                known differences: {nets: [complete-board net names], pads: [complete pads], note}
 #   erc                  ERC items of the pair project accepted beyond the two boards' own lists {type, where, note}
-pair: S304_half+Mosaic
+pair: S304_9FPS+Mosaic
 complete: Compact_Pro
-split: "S304_half + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
+split: "S304_9FPS + Mosaic = a split variant of board Compact_Pro: Compact_Pro's 23-land die block moves onto the sensor board."
 boards:
-  S304_half: {prefix: "S_"}
+  S304_9FPS: {prefix: "S_"}
   Mosaic: {prefix: "Mosaic_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S304_half.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S304_9FPS.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts: []                                                    # all 24 mated pin pairs carry one name on both boards
 roles:
-  S304_half:
+  S304_9FPS:
     U5: U3                                                      # the 23-land die (same land numbers)
     R2: {ref: R2, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # rail array (lines in the other order)
     C1: C3                                                      # CAM_VCC21: 2u2
@@ -92,16 +92,16 @@ roles:
     R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
     C3: {ref: C11, pins: swap}                                  # cap across the shutter lines
 through:
-  S304_half:
+  S304_9FPS:
     L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on ARESET_N / FRAME / RW / PCLK
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
   Mosaic:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
-    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_half's L1)
+    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_9FPS's L1)
 extra:
-  S304_half:
+  S304_9FPS:
     - {refs: [U2, C3, C8, C2, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}
     - {refs: [X1, C11, R1], note: "own die clock X1; R1 (MCLK from Mosaic) not fitted"}
     - {refs: [U3, U4, R6, R7, C10, C13], note: "SPI flash U3 on MOSI / MISO / SCLK, CS = OR of nSS and reset (U4)"}
@@ -110,14 +110,14 @@ extra:
     - {refs: [H1], note: "hole"}
 absent:
   Compact_Pro:
-    - {refs: [C15, C16, C17], note: "1n per die rail (S304_half: one 2u2 each)"}
+    - {refs: [C15, C16, C17], note: "1n per die rail (S304_9FPS: one 2u2 each)"}
     - {refs: [TP1, TP2, TP3, TP4, TP8, TP9], note: "rail test points"}
     - {refs: [C7], note: "22 uF on +2V8"}
     - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic has none)"}
     - {refs: [H1, H2, H3, H4, H5, FID1, FID2, FID3, FID4, FID5, FID6], note: "holes, fiducials"}
 known:
   - {nets: [+2V8], pads: [R2.1, R2.2, R2.3, R2.4], note: "Die rails from the sensor's own LDO U2 (+2V8_CAM); Compact_Pro feeds R2 from U1's +2V8."}
-  - {pads: [U3.17, R4.1], note: "Die clock from S304_half's X1 (R1 not fitted); Compact_Pro clocks it from U2 CLK0 via R4."}
+  - {pads: [U3.17, R4.1], note: "Die clock from S304_9FPS's X1 (R1 not fitted); Compact_Pro clocks it from U2 CLK0 via R4."}
   - {nets: [GND], pads: [U2.F8, U2.F9], note: "Mosaic ties U2 F8 to GND, Compact_Pro ties F9 (inventory 3)."}
   - {pads: [U2.A10, U2.J2], note: "Mosaic joins U2 A10 + J2 (nSS, J3.16); Compact_Pro leaves both open."}
   - {pads: [U2.A8, U2.J1], note: "Mosaic joins U2 A8 + J1 (SCLK, J3.20); Compact_Pro leaves both open."}

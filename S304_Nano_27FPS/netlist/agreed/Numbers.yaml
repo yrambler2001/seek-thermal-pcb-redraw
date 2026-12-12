@@ -1,8 +1,8 @@
-# AGREED reading of S304_full_27 (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
-# S304_full_27 Numbers -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# AGREED reading of S304_Nano_27FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
+# S304_Nano_27FPS Numbers -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
 # How: B.Numbers (the user's numbers photo IMG_9529, warped onto the sanded component side) tiled with view.py and the
 # drawn vias / holes (--labels, --overlay B.Cu) to see which object each green dot covers (crops N_all2, N_p3, N_tl);
-# every digit read on the original, unmirrored photo work\S304_full_27\inputs\src\IMG_9529.jpg (crops o_a, o_b, o_c,
+# every digit read on the original, unmirrored photo work\S304_Nano_27FPS\inputs\src\IMG_9529.jpg (crops o_a, o_b, o_c,
 # o_d, orig_s2), matching each dot by the copper round it (the photo is the component side seen from below, so its
 # left / right are swapped against the top view). 25 dots, 11 numbers; 21 of the 62 vias carry a number.
 # The digits are clean and upright on the original: 6 and 9 are told apart by their place in the two columns of seven

@@ -1,7 +1,7 @@
-# Board S304_full, component-side (bottom) designators (step 7, drafter d4a304f, 2026-12-03). One entry per bottom part:
+# Board S304_18FPS, component-side (bottom) designators (step 7, drafter d4a304f, 2026-12-03). One entry per bottom part:
 # 16 printed (as printed: the user's G4 answer 3a) + 18 hidden (TP1-TP18 print none). All texts run along y, letter tops
 # toward -x (top view), read in +y: rot 90, mirrored (B.SilkS default), as checked on the build's overlay
-# (work/S304_full/views/d4a304f/ov_lab_*.png, ov_B.png).
+# (work/S304_18FPS/views/d4a304f/ov_lab_*.png, ov_B.png).
 # Ink boxes measured on B.Mask (registered; silk shift 0: design = photo) with measure.py cut, gray thr 152 = the 50 %
 # point between the ink (~233) and the mask (~72), batched by scratchpad d4a304f/labcuts.py (x-cuts across full-height
 # strokes for the cap line / baseline, y-cuts along the string for its two ends at x chosen on view.py crops); the thin

@@ -1,4 +1,4 @@
-# Board S304_full_27, component side: the original fab's marks (step 7, drafter d4a27, 2026-12-03), drawn on B.Fab (the
+# Board S304_Nano_27FPS, component side: the original fab's marks (step 7, drafter d4a27, 2026-12-03), drawn on B.Fab (the
 # user's G4 answers, as D: documentation, not printed; a new fab adds its own UL mark and date code, step 9's notes say
 # where). The same fab as main board D (D's bottom: "XY-M4" + triangle + dot, "94V-0" + the UL logo, date "2433"; here
 # "2432"). They read correctly from the component side: mirrored, rot 0. Measured on B.Mask (6_Bottom_No_Components):

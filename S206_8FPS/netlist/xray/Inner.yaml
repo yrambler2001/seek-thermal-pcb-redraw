@@ -1,4 +1,4 @@
-# S206_half -- inner copper read from the X-rays (step 4b). Reader: xs206h (X-ray reader), 2026-12-02.
+# S206_8FPS -- inner copper read from the X-rays (step 4b). Reader: xs206h (X-ray reader), 2026-12-02.
 # Blind to the user's numbers (B.Numbers, IMG_9527, netlist/, decisions/, reviews/ not opened). Visual reading only.
 #
 # X-rays used

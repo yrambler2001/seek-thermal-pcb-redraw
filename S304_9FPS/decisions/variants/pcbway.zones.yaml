@@ -1,11 +1,11 @@
-# Variant "pcbway", part file of the drafter v9pzh (pours and planes; board S304_half step 9, 2026-12-03): the user's answers
+# Variant "pcbway", part file of the drafter v9pzh (pours and planes; board S304_9FPS step 9, 2026-12-03): the user's answers
 # reused for the sensor boards (SENSORS.md "G5 method: the user's answers"; the survey sensors_common/reviews/
 # g5_method_survey_g5m304.md maps each kind): 2a (pour / plane necks widened to 4 mil by easing the pour's clearance to the
 # pinching neighbour; the tracks min_track widens keep the faithful pour edge, as B's pw_pour_w4), 3a (dead-end fingers
 # widened to 4), 4a (tapers and crumbs at the 4-mil zone minimum accepted), 5a (PCBWay's 0.25 mm copper-to-edge pull-back
 # accepted: the F pour's top-left corner arc by H1 (faithful 9.63 from the edge) pulls back 0.21, 2.9 mil^2 at (31.6, 28.5);
 # no entry). The same entries as jlcpcb.zones.yaml (the copper findings of the two fabs are the same on this board).
-# Measured on a private faithful build (work/S304_half/drafts/v9pzhf) against the variant build v9pzhp (shapely chords on
+# Measured on a private faithful build (work/S304_9FPS/drafts/v9pzhf) against the variant build v9pzhp (shapely chords on
 # the readback fills, the photo with measure.py; helpers in work/sensors/g5v/v9pzh/: neck.py, spots.py). Rule positions in
 # conditions are KiCad page mm (board mil 0 = 101.6 mm). Every eased value stays >= the 4-mil spacing (pour to item) and >=
 # PCBWay's hole-to-inner-copper 7 mil. KiCad takes the LAST matching rule: these load after rules.yaml / rules/*.yaml, the

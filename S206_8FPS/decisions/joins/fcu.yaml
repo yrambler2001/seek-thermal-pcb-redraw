@@ -1,5 +1,5 @@
-# S206_half F.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02): how the GND vias join the ring pour ZF01. Every GND via
-# in the pour has spokes at 0 / 90 deg (agreed F.Cu F1; my contact sheet work\S206_half\views\d3c206h\sh_f_vias.png, bare
+# S206_8FPS F.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02): how the GND vias join the ring pour ZF01. Every GND via
+# in the pour has spokes at 0 / 90 deg (agreed F.Cu F1; my contact sheet work\S206_8FPS\views\d3c206h\sh_f_vias.png, bare
 # crops): spokes where the photo has copper between the gap petals. Values: spoke 7.0 (width survey ws2 sec. 4: F bare
 # 6.97 raw, n 14; the x 165 column 6.07-6.95 under the mask; the proposal's relief spoke 7 = the mid class); gap (ring
 # edge -> pour edge): my rays.py at the petals (30-60 / 120-150 deg, 7 rays each): bare band V010 18.82 / 18.45, V038

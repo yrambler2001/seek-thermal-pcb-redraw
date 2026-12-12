@@ -76,7 +76,7 @@ labels:
   # SPI shapes (fix fx1, corrected by fix fx2, 2026-12-10; schematic/reviews/fw_pins/fix_fx2.md): no D firmware is
   # the SPI master. Nano 200 runs U2's SSP0 as the SLAVE of an 18-land 206 die (a sensor board not among ours: SCLK /
   # MOSI in, MISO out, SSEL from the SCT over the B10-H1 link; fw_pins_r2_pro_49x_nano200.md 5.1 / 5.3); Nano 300
-  # leaves the lines idle (fw_pins_D.md 3; S304_full_27 leaves P3.4 / 6 / 14 open). So D shows the slave view, as
+  # leaves the lines idle (fw_pins_D.md 3; S304_Nano_27FPS leaves P3.4 / 6 / 14 open). So D shows the slave view, as
   # seen from U2: SCLK / MOSI input, MISO output (A stays bidirectional: master in some firmwares, slave in others).
   # SCT_NSS stays output (the connector table)
   # U2 unit E side: one column at the far column (x 4700)

@@ -1,4 +1,4 @@
-# S206_full net names -- sense checker sc206, step 4c (2026-12-02). Report: S206_full/reviews/step4c_sense_sc206.md.
+# S206_32FPS net names -- sense checker sc206, step 4c (2026-12-02). Report: S206_32FPS/reviews/step4c_sense_sc206.md.
 # Rule (the user's 2a): B's / C's name where the signal is the same; the connector table's (plug column P1) for the rest;
 # else part-pin names. Every P3 pin also carries the table's name (`table`) beside B's / C's (`ref`): the user's
 # "connector net names are priority" is open, so every name on a P3 pin whose table name differs is provisional.
@@ -6,11 +6,11 @@
 # Not named (single pads, not P3 pins): J1.13, J1.14 (FPC tabs), R2.5 (the array's spare line), U3.3, U3.5, U3.6,
 # U3.17, U3.18 (open bond lands); V057 (a via alone).
 # Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
-# table's names on every net that reaches P3 (kept: S304_full_27's P3.22 = +2V8, S304_full's grounded SPI pins =
+# table's names on every net that reaches P3 (kept: S304_Nano_27FPS's P3.22 = +2V8, S304_18FPS's grounded SPI pins =
 # GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
-# under the die (inferred); 4b S206_half's X1 on CAM_VCC2; 5a S304_half's X1.4 / C11.1 on CAM_VCC2 (the design);
-# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_full / S206_half / S304_full /
-# S304_half); 7a S304_full's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
+# under the die (inferred); 4b S206_8FPS's X1 on CAM_VCC2; 5a S304_9FPS's X1.4 / C11.1 on CAM_VCC2 (the design);
+# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_32FPS / S206_8FPS / S304_18FPS /
+# S304_9FPS); 7a S304_18FPS's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
 # pads of two or more connected sets in one net). Lines above about open questions are the step-4c record.
 - {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], table: 'GND (P1 2, 24; shell = MP)', ref: B GND, provisional: false, note: die lands 1 / 13 / 15 as B; mates A's J3.24 / J3.2 GND}
 - {net: +2V8, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], table: '-', ref: B +2V8 (U1 OUT -> R2's common side), provisional: false, note: 'this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not A''s +2V8 (a separate rail on the other board)'}
@@ -35,7 +35,7 @@
 - {net: P3_1, pads: [P3.1], table: PCLK, ref: '- (C CAM_PCLK; A J3.23 -> J8)', provisional: false, note: 'open: the 304 bus, unused by the 206 die'}
 - {net: P3_3, pads: [P3.3], table: RW, ref: '- (C CAM_RW; A J3.21)', provisional: false, note: open}
 - {net: P3_5, pads: [P3.5], table: FRAME, ref: '- (C CAM_FRAME; A J3.19 -> J4 + J7 + K7)', provisional: false, note: open}
-- {net: P3_7, pads: [P3.7], table: GND, ref: '- (A J3.17 GND)', provisional: false, note: open here although the table says GND (S304_half grounds its P3.7)}
+- {net: P3_7, pads: [P3.7], table: GND, ref: '- (A J3.17 GND)', provisional: false, note: open here although the table says GND (S304_9FPS grounds its P3.7)}
 - {net: P3_9, pads: [P3.9], table: DATA0, ref: '- (C CAM_DATA0; A J3.15)', provisional: false, note: open}
 - {net: P3_11, pads: [P3.11], table: DATA1, ref: '- (C CAM_DATA1; A J3.13)', provisional: false, note: open}
 - {net: P3_13, pads: [P3.13], table: DATA2, ref: '- (C CAM_DATA2; A J3.11)', provisional: false, note: open}

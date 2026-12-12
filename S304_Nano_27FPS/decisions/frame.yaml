@@ -9,7 +9,7 @@ note: >-
   Step 1 (agent r12s27, 2026-12-01; scale scheme per the orchestrator's decision 1, the same for all five sensor
   boards). SCALE = P3's pitch axis (y here), the other axis as the linear registration field `canvas` (below), which
   every photo layer borrows (inputs.yaml `registration: canvas`). Y: P3's 0.4 mm pitch (DF40, exact; 2 rows of 14
-  lands) measured on B.Cu (the sanded photo) and B.Mask (silver in the openings): work/S304_full_27/r12s27/p3fit2.py,
+  lands) measured on B.Cu (the sanded photo) and B.Mask (silver in the openings): work/S304_Nano_27FPS/r12s27/p3fit2.py,
   land y-centre = mean of the top / bottom edge midpoints on up to 37 profiles per land, per-row linear fit: B.Cu L
   128.297 +- 0.033 / R 128.355 +- 0.053 px (rms 0.50 / 0.80), B.Mask 128.281 +- 0.038 / 128.294 +- 0.031 (rms 0.58 /
   0.47) (5_Dirty 128.394 / 128.355, not used) -> 128.307 px per 0.4 mm = 320.77 px/mm (+- 0.09 from the photo spread;
@@ -23,7 +23,7 @@ note: >-
   (1.0 mm class, rms 5.9 / 6.6 px per via on B.Cu / F.Cu, the same per-via offsets on both faces): not used.
   ROTATION -0.073 deg = the mean of nine readings of long straight features (scatter -0.24 .. +0.04 deg; the photos
   have a small shear): F.Cu's copper-pour edge lines along the board edges (the light line under the mask:
-  work/S304_full_27/r12s27/pourline.py, ~400 profiles each, rms 0.9-3.3 px) left -0.036 / right -0.030 / top -0.136;
+  work/S304_Nano_27FPS/r12s27/pourline.py, ~400 profiles each, rms 0.9-3.3 px) left -0.036 / right -0.030 / top -0.136;
   B.Cu's copper pull-back edges left -0.052 / right -0.081 / top -0.237; P3 on B.Mask: rows (left vs right land
   y-centres, 14 pairs) +0.036, columns (free outer ends) -0.021 (mean of -0.093 / +0.051); P3 columns on B.Cu -0.097.
   Not used: P3's rows on B.Cu (+0.244: the right row sits 3.3 px lower than the left on this photo only, B.Mask 0.5 px)
@@ -40,7 +40,7 @@ layers:
   canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, -3.8969, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x scale of the aligned photos: s_x 319.52 px/mm (R2 / L3 0.5 mm land pitch, 8 readings on B.Cu / B.Mask, spread 318.96-320.04; bond fingers at 0.24 mm 319.45; the scan's x 319.63) vs px_per_mm 320.77 (P3's 0.4 mm pitch along y): c1 = (319.52 / 320.77 - 1) x 1000; board x lengths read 0.39 % longer than with one scale"}
   # The faces' artwork offset (review rv12s27; SENSORS.md "G1 wave 1: the orchestrator's rules"): the component-side rings /
   # lands sit (-1.18, +0.75) mil from the sensor-side ones while the drills agree; the design = the F artwork frame.
-  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [-1.18, -3.8969, 0, 0, 0, 0], dy: [0.75, 0, 0, 0, 0, 0], note: "= canvas + the constant B - F artwork offset, borrowed by the component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers); the edge layers *@Unmasked and the X-rays stay on canvas. Offset = the mean of B ring / land centre minus F ring / land centre at the 5 holes on 3 component-side photos (agent r12s27, work/S304_full_27/r12s27/frame3.py, canvas field applied): H1 B.Cu (-0.82, +1.42) / B.Mask (-0.84, +1.06) / @Dirty (-0.83, +1.07), H2 (-2.02, +0.17) / (-1.79, +0.50) / (-1.66, +0.36), H3 (-0.80, +0.97) / (-1.14, +0.94) / (-1.19, +0.57), H4 (-1.07, +0.18) / (-1.41, +1.20) / (-1.75, +0.92), H5 (-0.37, +0.93) / (-1.07, +0.56) / (-0.96, +0.46) -> (-1.181, +0.754), sd (0.44, 0.37), n 15; no trend with x or y (top vs bottom holes alike: a constant). The review read (-1.1, +0.9). Cross-check on 12 vias with clean pad fits on both faces (B.Cu copper pad vs F.Cu pad edge under the mask; viaoff.py): (-0.85, +1.67) sd 0.5, biased in +y by the B pads' teardrops / traces (most leave downwards): not used."}
+  canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [-1.18, -3.8969, 0, 0, 0, 0], dy: [0.75, 0, 0, 0, 0, 0], note: "= canvas + the constant B - F artwork offset, borrowed by the component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers); the edge layers *@Unmasked and the X-rays stay on canvas. Offset = the mean of B ring / land centre minus F ring / land centre at the 5 holes on 3 component-side photos (agent r12s27, work/S304_Nano_27FPS/r12s27/frame3.py, canvas field applied): H1 B.Cu (-0.82, +1.42) / B.Mask (-0.84, +1.06) / @Dirty (-0.83, +1.07), H2 (-2.02, +0.17) / (-1.79, +0.50) / (-1.66, +0.36), H3 (-0.80, +0.97) / (-1.14, +0.94) / (-1.19, +0.57), H4 (-1.07, +0.18) / (-1.41, +1.20) / (-1.75, +0.92), H5 (-0.37, +0.93) / (-1.07, +0.56) / (-0.96, +0.46) -> (-1.181, +0.754), sd (0.44, 0.37), n 15; no trend with x or y (top vs bottom holes alike: a constant). The review read (-1.1, +0.9). Cross-check on 12 vias with clean pad fits on both faces (B.Cu copper pad vs F.Cu pad edge under the mask; viaoff.py): (-0.85, +1.67) sd 0.5, biased in +y by the B pads' teardrops / traces (most leave downwards): not used."}
 # The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).

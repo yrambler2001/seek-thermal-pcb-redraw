@@ -1,7 +1,7 @@
-# Variant "jlcpcb", part file of the drafter v9sft (solder mask; board S206_full step 9, 2026-12-03). Joined with
+# Variant "jlcpcb", part file of the drafter v9sft (solder mask; board S206_32FPS step 9, 2026-12-03). Joined with
 # jlcpcb.yaml by tools/variants.py (lists joined). Units mil. Measured on the private builds' readback (opening polygons
 # and copper, shapely; helper work/sensors/g5v/v9sft/check.py).
-# 12a (both fabs: mask webs >= 4 mil on green, stubs to 4): nothing to draw on S206_full: the smallest web between two
+# 12a (both fabs: mask webs >= 4 mil on green, stubs to 4): nothing to draw on S206_32FPS: the smallest web between two
 # separate openings is 4.18 (B.Mask, between R2's openings), F.Mask none below 7; no stub; the sensor-side window GMT01
 # runs to the outline (no edge strip). The tracks part's nudges move no opening.
 # 13a (JLCPCB only): land openings nearer than 0.09 mm (3.5433 mil) to copper of another net shrunk per pad to >= 3.5433

@@ -1,12 +1,12 @@
-# F.Cu plain traces of sensor board S206_full (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
-# Groups owned: S206_full/netlist/agreed/F.Cu.yaml F1 (U3.1's trace only; the rest of F1 is the pour) and F2-F13 (the
+# F.Cu plain traces of sensor board S206_32FPS (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
+# Groups owned: S206_32FPS/netlist/agreed/F.Cu.yaml F1 (U3.1's trace only; the rest of F1 is the pour) and F2-F13 (the
 # die fan: via -> bond land).
-# Classes (DRAFTING.md "Width classes, sensor boards", S206_full): thin w 2.76 (0.07 mm) for every fan trace;
+# Classes (DRAFTING.md "Width classes, sensor boards", S206_32FPS): thin w 2.76 (0.07 mm) for every fan trace;
 # F2 (CAM_VCC16, V010 -> U3.16) reads clearly wider along its whole run (bare 3.52-3.60, masked corrected 3.4-4.1):
 # own width 3.54 (0.09 mm), see its note. No neck-down at the die.
 # Reading rule (F.Cu = the sensor side through the green mask): masked traces at Otsu (measure.py default) design =
 # raw - 0.85 (the mask's rim); the bare tails in the bond lands' window (x ~270.5-281) read true (raw = design).
-# Centrelines: measure.py S206_full cut F.Cu at points chosen by eye (vertical profiles every 1 mil at x 214-280
+# Centrelines: measure.py S206_32FPS cut F.Cu at points chosen by eye (vertical profiles every 1 mil at x 214-280
 # across the whole fan, --len 90, plus local --len 4-6 cuts and perpendicular cuts on the diagonals); constants: y for
 # horizontal runs, x for vertical, x+y for NE/SW diagonals, x-y for SE/NW diagonals. The masked runs read their
 # centres ~0.1-0.5 lower (larger y) than the same trace's bare tail (the rim is brighter on one side): where the two

@@ -1,9 +1,9 @@
-# Template mclk_osc (drafter ys1, 2026-12-04, phase 3; pilot board S206_half): the die's clock oscillator on the half
+# Template mclk_osc (drafter ys1, 2026-12-04, phase 3; pilot board S206_8FPS): the die's clock oscillator on the half
 # sensor boards. X1 (Oscillator:ECS-2520MV-xxx-xx, 2.5 x 2.0 mm XO: 1 OE, 2 GND, 3 OUT, 4 VDD) runs from the die rail
 # CAM_VCC2 (behind R2; flagged in the die template, not here) with OE tied to VDD (always on), C11 100nF its bypass;
 # its OUT drives CAM_MCLK, the die's MCLK land. R1 (DNP) is the not-fitted alternative: the main board's MCLK (P3.8)
 # onto CAM_MCLK instead of X1. X1's Value, order code and frequency come from each board's parts files (the user,
-# 2026-12-10: S206_half 16 MHz, S304_half 24 MHz; until then `?MHz` with a note `note_freq`, now dropped): each board's
+# 2026-12-10: S206_8FPS 16 MHz, S304_9FPS 24 MHz; until then `?MHz` with a note `note_freq`, now dropped): each board's
 # Sensor sheet writes its own X1 frequency / FPS note.
 # No frame: the board's sensor frame holds it (as die18 / die23).
 # Local coordinates (mil): origin = X1. X1's pins: OE [-400, 0], VDD [0, -300], GND [0, 300], OUT [400, 0]; X1's
@@ -16,7 +16,7 @@
 #     continues this wire to the die's MCLK pin (a funnel / staircase as its bus needs) and, if it names its die
 #     lines, puts a local label CAM_MCLK on it (CAM_MCLK stays on the Sensor sheet).
 #     The output-end stub [700, 1000] -> [1000, 1000] carries the id `out_end` (fix round rv9-1): a board that takes
-#     the clock to its die from X1's OUT corner [700, 0] instead (S304_half) omits it; the clock line then ends at
+#     the clock to its die from X1's OUT corner [700, 0] instead (S304_9FPS) omits it; the clock line then ends at
 #     the T, which becomes a corner (R1's line up into X1's OUT).
 #   - Note (id note_r1) at [-2000, 1600], under the block: a board whose bus runs under the clock line omits it and
 #     writes the same text along its frame's bottom (both boards do).
@@ -24,18 +24,18 @@
 #   puts other lines >= 200 mil under the clock line and keeps x < -2200 / > 1000 free above it.
 # Boards (checked against each nets.yaml: X1.1 / X1.4 / C11.1 on CAM_VCC2, X1.2 / C11.2 on GND, X1.3 + R1.1 on
 # CAM_MCLK with the die's MCLK land, R1.2 on MCLK = P3.8):
-#   S206_half (proved, pilot): refs {T_X1: X1, T_C11: C11, T_R1: R1}; placed at [3400, 3100] (the clock line = the
+#   S206_8FPS (proved, pilot): refs {T_X1: X1, T_C11: C11, T_R1: R1}; placed at [3400, 3100] (the clock line = the
 #     bus's top line, y 4100; the MCLK label in the column of the board's P3 labels, x 2000; R1 in the column of R3's
 #     first units, x 2500); omit [note_r1] (the same text along the Sensor frame's bottom, under it the board's
 #     X1 frequency / FPS note); its wire from the output end [4400, 4100] runs into the die U5's land 12 (MCLK)
 #     through the bus funnel; a local label CAM_MCLK on it at x 4600 (the column of the die-side SPI labels).
-#   S304_half (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_half_sch): refs {T_X1: X1,
+#   S304_9FPS (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_half_sch): refs {T_X1: X1,
 #     T_C11: C11, T_R1: R1} (the same refs, pins and nets: no turn); a wire to U5's MCLK_P (land 17; die23 local
-#     [-400, -700], the die's top left pin), either from the output end or (S304_half's sheet, fix round rv9-1:
-#     omit `out_end`) from X1's OUT corner [700, 0] up and right to the die's stub. S304_half's own note on the
-#     CAM_VCC2 join differs from S206_half's (nets.yaml: X1.4 / C11.1 to X1.1 as designed, inferred; the unit has
+#     [-400, -700], the die's top left pin), either from the output end or (S304_9FPS's sheet, fix round rv9-1:
+#     omit `out_end`) from X1's OUT corner [700, 0] up and right to the die's stub. S304_9FPS's own note on the
+#     CAM_VCC2 join differs from S206_8FPS's (nets.yaml: X1.4 / C11.1 to X1.1 as designed, inferred; the unit has
 #     a hand-made wire).
-description: "Die clock oscillator: X1 ECS-2520MV-type XO on CAM_VCC2 (OE tied to VDD), C11 100nF bypass, OUT -> CAM_MCLK; R1 (DNP) the not-fitted alternative MCLK (P3) -> CAM_MCLK; X1's frequency per board (parts files). Boards: S206_half (pilot, identity), S304_half (phase 3)"
+description: "Die clock oscillator: X1 ECS-2520MV-type XO on CAM_VCC2 (OE tied to VDD), C11 100nF bypass, OUT -> CAM_MCLK; R1 (DNP) the not-fitted alternative MCLK (P3) -> CAM_MCLK; X1's frequency per board (parts files). Boards: S206_8FPS (pilot, identity), S304_9FPS (phase 3)"
 uses:
   T_X1: "Oscillator:ECS-2520MV-xxx-xx"
   T_C11: "Device:C"

@@ -1,11 +1,11 @@
-# S206_half pour / plane rules (step 6, S3c drafter d3c206h, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'),
+# S206_8FPS pour / plane rules (step 6, S3c drafter d3c206h, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'),
 # so the routed copper keeps the board's own clearance (board.yaml rules.clearance 4.9); kicad-cli fills the zones with
 # them. One rule per layer and object type (SENSORS.md "G3 widths: the user's answers" 5a), design values.
-# Sources: the width survey sensors_common/reviews/g3_width_survey_ws2.md (S206_half sections 3-4, set (b): B.Cu reads
+# Sources: the width survey sensors_common/reviews/g3_width_survey_ws2.md (S206_8FPS sections 3-4, set (b): B.Cu reads
 # +0.25, F.Cu copper core (r - b) +0.5: gaps design = raw - offset), my own ray readings (scratchpad d3c206h rays.py: an
 # edge along rays from a point, one threshold per batch; reported below as raw), the X-ray reader xs206h and the method
 # survey g3m206 (In1).
-# Not rules (drawn per element, S206_half/decisions/zones/*.yaml, joins/*.yaml): the pour outlines (pull-back per side,
+# Not rules (drawn per element, S206_8FPS/decisions/zones/*.yaml, joins/*.yaml): the pour outlines (pull-back per side,
 # tangent corner arcs), the F.Cu die window / B.Cu potting circle / H2 keep-outs, the via reliefs (4 orthogonal spokes
 # ~7, gap ~9.6-9.7) and the land pockets / bars.
 # ---- F.Cu (the sensor side seen through its mask: copper core r - b, design = raw + 0.5; bare gold read in gray, + 0.5)

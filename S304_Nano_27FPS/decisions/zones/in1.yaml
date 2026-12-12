@@ -1,4 +1,4 @@
-# S304_full_27 In1.Cu zones (step 6, S3c drafter d3c27, 2026-12-02). SUPPOSED copper: no photo of the inner layers; the
+# S304_Nano_27FPS In1.Cu zones (step 6, S3c drafter d3c27, 2026-12-02). SUPPOSED copper: no photo of the inner layers; the
 # X-rays (XRay = pose C, XRay@A) and the X-ray reader xs27 (netlist/xray/Inner.yaml: plane p01). The user's G3 answer 4a:
 # In1 = the X-ray's GND plane; its anti-pads, the cleared field round P3's middle / right via columns and the channels round
 # the In1 strips (tracks/In1.Cu: x01 FLAG-, x02 +2V8, TH2's FLAG+ strip) come from rules.yaml (In1: other-net vias 12.0 from

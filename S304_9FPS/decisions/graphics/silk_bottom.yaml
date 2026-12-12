@@ -1,5 +1,5 @@
-# Board S304_half component-side silkscreen that belongs to no part (step 7, drafter d4a304h, 2026-12-03): the designer's
-# board texts "PCB1887" / "REV 3" (two lines) and "QVGA", and U3's pin-1 dot (crops work/S304_half/views/d4a304h/
+# Board S304_9FPS component-side silkscreen that belongs to no part (step 7, drafter d4a304h, 2026-12-03): the designer's
+# board texts "PCB1887" / "REV 3" (two lines) and "QVGA", and U3's pin-1 dot (crops work/S304_9FPS/views/d4a304h/
 # B_pcb_T.png, B_qvga_parts_r.png, B_u3_T.png, readable orientation). Like the designators, the texts are turned 90 deg
 # (reading top to bottom in top view, caps' tops toward -x): rot 90, mirror true (checked on the build's overlay).
 # Printed ink boxes as labels/bottom.yaml (scratchpad d4a304h/inkbox.py: grey >= 185, S <= 95, lands / via discs (r 8)

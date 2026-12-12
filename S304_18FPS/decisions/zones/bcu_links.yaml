@@ -1,4 +1,4 @@
-# S304_full B.Cu small zones, step 6 (S3c), fixer f3c304f2, 2026-12-02 (review r3c304f W5): the three short via-to-cap
+# S304_18FPS B.Cu small zones, step 6 (S3c), fixer f3c304f2, 2026-12-02 (review r3c304f W5): the three short via-to-cap
 # links V034 -> C2.1, V048 -> C4.1, V058 -> C6.1 (2.3-2.4 mil from the ring to the land: the whole link is flare). The
 # photo's waist is ~11 wide and flares into the land; the 8.66 track + the via / cap teardrop classes draw 9.3-10.6 there.
 # Drawn as small zones of each link's net at the photo shape (DRAFTING "Necks and bridges ... small zones of their net

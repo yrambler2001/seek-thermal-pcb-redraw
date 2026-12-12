@@ -11,18 +11,18 @@
 # 1 = +2V8_CAM / 2 = GND, R5 1 = GND / 2 = FPA_EN; U2 is the X2SON numbering (1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal
 # pad: tied to GND on every board). The passives are wired by REF.PIN, so a board numbered the other way round would
 # list them in `turn:` (none does).
-# The refs are S206_full's (the pilot; S304_full the same): T_U2 U2, T_C3 C3, T_C9 C9 (the output cap), T_R5 R5.
+# The refs are S206_32FPS's (the pilot; S304_18FPS the same): T_U2 U2, T_C3 C3, T_C9 C9 (the output cap), T_R5 R5.
 #
 # Boards (no omit, no turn, no own items):
-#   S206_full:  identity.
-#   S304_full:  identity.
-#   S206_half:  refs T_C9: C8 (the half boards' output cap).
-#   S304_half:  refs T_C9: C8. (C2, 1nF on +2V8_CAM at the die's R2, is the Sensor sheet's: die23's board-own part.)
-#   S304_full_27 has no LDO (+2V8 from D's J3.4): not placed there.
+#   S206_32FPS:  identity.
+#   S304_18FPS:  identity.
+#   S206_8FPS:  refs T_C9: C8 (the half boards' output cap).
+#   S304_9FPS:  refs T_C9: C8. (C2, 1nF on +2V8_CAM at the die's R2, is the Sensor sheet's: die23's board-own part.)
+#   S304_Nano_27FPS has no LDO (+2V8 from D's J3.4): not placed there.
 # The PWR_FLAGs of VIN_A and GND are not in the template: each Power sheet has its own frame "ERC power flags"
 # (style 4.5); +2V8_CAM needs none (U2 OUT is a power output).
 # A4 (sensor boards' Power sheet): placed at [700, 900]; the frame is 5400 x 2800.
-description: "Sensor-board LDO VIN_A -> +2V8_CAM 2.8 V (LP5907 X2SON U2, input cap C3, output cap C9 / C8, EN = FPA_EN from the main board with R5 22k pull-down); boards S206_full, S206_half, S304_full, S304_half"
+description: "Sensor-board LDO VIN_A -> +2V8_CAM 2.8 V (LP5907 X2SON U2, input cap C3, output cap C9 / C8, EN = FPA_EN from the main board with R5 22k pull-down); boards S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS"
 uses:
   T_U2: "family:LP5907SNX-2.8"
   T_C3: "Device:C"

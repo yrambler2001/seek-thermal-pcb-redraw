@@ -1,6 +1,6 @@
-# S304_half F.Cu (sensor side) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
+# S304_9FPS F.Cu (sensor side) -- netlist reading by n1s304h (team 1), step 4b, 2026-12-02.
 # How: visual reading of view.py crops of the F.Cu photo (3_Top_No_Shutter, mask on, --work v4), plain and with a
-#   green-minus-blue copy of the same crop (work/S304_half/views/n1s304h/enh.py: copper under the blue mask shows light,
+#   green-minus-blue copy of the same crop (work/S304_9FPS/views/n1s304h/enh.py: copper under the blue mask shows light,
 #   bare laminate under the mask dark; an image for the eye, no thresholding); measure.py level / single-line profiles
 #   (prof.py, ivl.py, ring.py: point samples along lines and on a ring just outside each via, batched) at chosen points;
 #   XRay only where the die hides the copper.

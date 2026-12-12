@@ -1,6 +1,6 @@
-# Sensor board S304_half: the extra photos mapped onto the aligned canvas (tools/sensor_inputs.py warp / unmasked). Step 1,
+# Sensor board S304_9FPS: the extra photos mapped onto the aligned canvas (tools/sensor_inputs.py warp / unmasked). Step 1,
 # agent r12s304h (2026-12-01). Units px: points [sx, sy, cx, cy] = source photo px -> canvas px (the canvas = F.Cu's photo
-# 3_Top_No_Shutter, 6400 x 5888, top view; every aligned photo shares it). Matching scripts: work/S304_half/r12s304h/.
+# 3_Top_No_Shutter, 6400 x 5888, top view; every aligned photo shares it). Matching scripts: work/S304_9FPS/r12s304h/.
 canvas: F.Cu
 photos:
   B.Numbers:

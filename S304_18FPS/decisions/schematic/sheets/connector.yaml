@@ -1,4 +1,4 @@
-# S304_full, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# S304_18FPS, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
 # Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]);
 # the test points TP1-TP18 (board-own frame below the TH frame).
 # Delta on P3: the table's SPI positions P3.4 / 6 / 10 / 14 are on GND on this board (as read, S2 7a): omit their

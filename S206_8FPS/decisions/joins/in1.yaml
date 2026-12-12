@@ -1,4 +1,4 @@
-# S206_half In1.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02). SUPPOSED (no inner photo). The X-ray reader xs206h
+# S206_8FPS In1.Cu joins (step 6, S3c drafter d3c206h, 2026-12-02). SUPPOSED (no inner photo). The X-ray reader xs206h
 # (netlist/xray/Inner.yaml p01 / p02) reads every via only at r 12 N and S (the oblique beam smears each via +-6 mil in x):
 # nine GND vias read CLEARED there (a black ring of outer r 15-17, all layers bare at N / S). A plane relief with thin
 # diagonal spokes reads exactly so (the reader: 'one copper layer of thermal spoke ... reads the same' ~20-38k, and spokes

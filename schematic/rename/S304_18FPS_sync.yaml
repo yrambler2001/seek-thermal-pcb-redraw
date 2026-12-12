@@ -1,4 +1,4 @@
-# S304_full: PCB net name -> KiCad's name in the drawn schematic (work/S304_full/schematic/int/S304_full.kicad_sch, after the
+# S304_18FPS: PCB net name -> KiCad's name in the drawn schematic (work/S304_18FPS/schematic/int/S304_18FPS.kicad_sch, after the
 # phase 3 fix round); written from schcheck's names_map.yaml. KiCad's rules: global label / power symbol = NAME;
 # local label = /<sheet path>/NAME; no label = Net-(REF-PadN). No P3 net is renamed (all global / power).
 "CAM_ARESET_N": "/Sensor/CAM_ARESET_N"

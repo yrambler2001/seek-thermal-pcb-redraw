@@ -1,4 +1,4 @@
-# Variant "jlcpcb", part file of the drafter v9zz (solder mask; board S304_full_27 step 9, G5, 2026-12-03). Units mil.
+# Variant "jlcpcb", part file of the drafter v9zz (solder mask; board S304_Nano_27FPS step 9, G5, 2026-12-03). Units mil.
 # C's 13a (JLCPCB only; the user's answer on C, reused on B / D): a land's mask opening at least 0.09 mm (3.5433 mil) from
 # copper of another net on its side, shrunk locally just enough: per pad, expansion = floor(the build's expansion -
 # (3.5443 - the opening distance measured on that build), 0.01), iterated on the private builds (last: v9zzj) until every

@@ -1,4 +1,4 @@
-# S304_full B.Cu joins, step 6 (S3c), drafter d3c304f, 2026-12-02: the GND vias' reliefs in the B.Cu pour ZB01 as the
+# S304_18FPS B.Cu joins, step 6 (S3c), drafter d3c304f, 2026-12-02: the GND vias' reliefs in the B.Cu pour ZB01 as the
 # photo shows them (ws1 sec. 4; the same relief artwork as F.Cu). Vias without an entry join solid (field vias, the vias
 # merged into lands / bands by their own tracks). Evidence: photo read at 8 directions on an arc at r = ring / 2 + 5.5 (the middle of the relief gap; scratchpad d3c304f/vclass.py, batch of measure.py-style samples: F.Cu copper under the blue mask by colour g - b > -30, bare laminate under it reads g - b ~ -50; B.Cu grey > 150) and on crops (sh_gnd*.png).
 - {id: JB01, at: V007, layer: B.Cu, join: spokes, gap: 11.1, spoke_w: 4.33, spokes: [N, E, S], round: 3.0, note: "S via, GND, in ZB01: copper N / E / S (S = the link TB083 to C3.1), W bare; relief gap from the ring S 11.1 / L 10.5 (ws1: relief outer d S 37.7 / L 39.5), spokes 4.33 (0.11 mm, ws1), petal corners rounded 3"}

@@ -1,6 +1,6 @@
-# S304_full_27 -- the user's numbers (numbers photo IMG_9529) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# S304_Nano_27FPS -- the user's numbers (numbers photo IMG_9529) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
 # How: each green dot located on B.Numbers (registered, top view, view NN_all) against the drawn vias; every digit read on
-# the original photo (work\S304_full_27\inputs\src\IMG_9529.jpg, crops orig_cols / orig_top in views\n1s27): 23 dots,
+# the original photo (work\S304_Nano_27FPS\inputs\src\IMG_9529.jpg, crops orig_cols / orig_top in views\n1s27): 23 dots,
 # all digits clear (no 6/9 or 1/7 doubt). The photo's left column is the top view's right column (mirror); the dots' order
 # down each column is the same in both. 21 vias and the two coil terminals TH1 / TH2 carry numbers; 41 vias have none.
 - {number: 1, members: [V002, V003, V058], note: "two dots on V002 / V003 (above the fan-out, under C5 / C4) and one on V058 (beside P3.24)"}

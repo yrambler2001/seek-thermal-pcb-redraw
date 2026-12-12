@@ -1,4 +1,4 @@
-# Variant "jlcpcb", part file of the drafter v9zz (pours and planes; board S304_full_27 step 9, G5, 2026-12-03): the
+# Variant "jlcpcb", part file of the drafter v9zz (pours and planes; board S304_Nano_27FPS step 9, G5, 2026-12-03): the
 # user's earlier step-9 answers reused (C's 2a: pour / plane necks widened to 4 mil by easing the pour's clearance to the
 # pinching neighbour; D's: a pour neck that is an island's only joint widened to 4; C's 4a: crumbs between anti-pads
 # accepted). Necks measured with shapely on the readback fills of the private builds v9zzf (faithful) / v9zzj (this

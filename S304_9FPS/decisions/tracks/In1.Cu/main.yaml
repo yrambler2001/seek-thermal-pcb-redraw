@@ -1,9 +1,9 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# S304_half In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b304h, 2026-12-02). SUPPOSED copper: no photo of
+# S304_9FPS In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b304h, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a / 8a; the method survey g3m304
-# "S304_half / 3. Inner layers"): In1 = the X-ray's GND plane drawn WHOLE (number 1, drawn in step 6 with the anti-pads;
+# "S304_9FPS / 3. Inner layers"): In1 = the X-ray's GND plane drawn WHOLE (number 1, drawn in step 6 with the anti-pads;
 # not here). These three tracks (step 8: four, with FLAG-'s TJ004 below, re-traced on the raw X-ray) are the only joins
 # In2 has no room for -- on In2 FLAG+ would cross the fan joins 4 / 5
 # and the P3 -> U3 bus, ARESET_N the bus's descents into U3's lower row and MISO's wrap round U3, FPA_EN the DATA pairs

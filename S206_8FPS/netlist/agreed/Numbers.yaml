@@ -1,7 +1,7 @@
-# AGREED reading of S206_half (orchestrator, 2026-12-02): = team 1's reading; the differences (F.Cu: V004 joined by one spoke; B.Cu: V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1) settled by third reader n3a as team 1 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team1/Numbers.yaml.
-# S206_half Numbers reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
+# AGREED reading of S206_8FPS (orchestrator, 2026-12-02): = team 1's reading; the differences (F.Cu: V004 joined by one spoke; B.Cu: V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1) settled by third reader n3a as team 1 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team1/Numbers.yaml.
+# S206_8FPS Numbers reading -- netlist reader n1s206h, team 1 (G2 step 4b), 2026-12-02. Build --work v4.
 # How: B.Numbers (the registered numbers photo) at whole-board zoom with --labels to place each dot on a drawn via;
-# the digits read on the original photo work\S206_half\inputs\src\IMG_9527.jpg (component side, turned 90 deg: photo
+# the digits read on the original photo work\S206_8FPS\inputs\src\IMG_9527.jpg (component side, turned 90 deg: photo
 # x ~ 73 + 1.391*y, photo y ~ 207.5 + 1.369*x on a 1050 px wide copy, fitted on H1 / TH2 / TH1 / H2) and checked in
 # 3x zoom crops of every multi-stroke digit (num_digits.png: 6 / 9, 2 / 5, 1 / 7 and the two-digit 10-13 all clear).
 # 45 dots: 43 vias + TH2 + TH1; every dot maps to one object and every object to one dot. No doubtful digit.

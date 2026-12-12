@@ -1,4 +1,4 @@
-# S304_half: order codes from the family catalogues (agents oc2 / oc3, schematic/rename/catalogue_*.yaml;
+# S304_9FPS: order codes from the family catalogues (agents oc2 / oc3, schematic/rename/catalogue_*.yaml;
 # the user's 2026-12-04 'order codes on the schematic for all parts'), merged by the orchestrator.
 - {ref: "C11", mpn: "GRM155R71C104KA88D", manufacturer: "Murata", datasheet: "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104KA88-01A-EN_PDF_CERAMICCAPACITORSMD", description: "Capacitor 100 nF 16 V X7R 10% 0402"}
 - {ref: "C13", mpn: "GRM155R71C104KA88D", manufacturer: "Murata", datasheet: "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104KA88-01A-EN_PDF_CERAMICCAPACITORSMD", description: "Capacitor 100 nF 16 V X7R 10% 0402"}

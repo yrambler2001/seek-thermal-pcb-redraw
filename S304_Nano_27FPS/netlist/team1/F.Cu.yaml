@@ -1,7 +1,7 @@
-# S304_full_27 F.Cu (sensor side, read through its mask) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
+# S304_Nano_27FPS F.Cu (sensor side, read through its mask) -- netlist reader n1s27, team 1, step 4b, 2026-12-02.
 # How: by eye on view.py crops of F.Cu (--work v4), bare photo and a G-B contrast copy of the same crops (copper under the
 # blue mask reads greener: traces / pour ~ -10..-30, laminate in gaps ~ -45..-55); measure.py level and point profiles
-# (prof.py / radial.py / grid.py in work\S304_full_27\views\n1s27\: they only print point samples) to check gaps, rings
+# (prof.py / radial.py / grid.py in work\S304_Nano_27FPS\views\n1s27\: they only print point samples) to check gaps, rings
 # and which land each fan-out trace leaves from. No thresholding, no region growing.
 # The face: one large pour (copper under the mask) over the whole board; round the die's bond lands a cut-out (bare of
 # pour) holds the 16 fan-out traces from the lands up to their vias; the P3-side vias and the die's right-edge vias sit in

@@ -1,4 +1,4 @@
-# S304_full_27 B.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the B pour where it is not
+# S304_Nano_27FPS B.Cu joins (step 6, S3c drafter d3c27, 2026-12-02): how the GND items join the B pour where it is not
 # KiCad's default (vias: no entry = solid; lands: the zones' connect, solid). Survey ws3 sec. 4: every via solid (the grid,
 # V054-V058, V002 / V003), H3-H5's lands solid; the 0402 GND pads by spokes, spoke 0.16 mm (6.30: survey 6.40 / 6.18 /
 # 6.28 / 6.27 across the middle of the gap; my N / S spokes 6.46-6.55 at mid gap, within the class), relief gap 0.22 mm

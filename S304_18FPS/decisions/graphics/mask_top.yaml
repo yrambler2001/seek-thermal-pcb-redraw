@@ -1,8 +1,8 @@
-# Board S304_full, sensor-side (F) mask openings that are not a land's own (step 7, drafter d4a304f, 2026-12-03).
+# Board S304_18FPS, sensor-side (F) mask openings that are not a land's own (step 7, drafter d4a304f, 2026-12-03).
 # F.Mask = the F.Cu photo (3_Top_No_Shutter, canvas): blue mask S 150-210 (h ~102), every open surface S <= ~130
 # (cream copper / gold S ~20-30; the olive bare laminate of the edge bands h ~40, S 100-128). Edges measured with
 # measure.py edgeline F.Mask --ch s --thr 120 (maskcheck's class edge; 2.5-mil steps, line fits, rms 0.05-0.45), the
-# segments chosen on view.py crops (work/S304_full/views/d4a304f/f_*.png); vertices = the intersections of the fitted
+# segments chosen on view.py crops (work/S304_18FPS/views/d4a304f/f_*.png); vertices = the intersections of the fitted
 # lines (scratchpad d4a304f/fedges.py, window.py). design = photo - the fab's F mask shift (0.0, -1.6) (frame.yaml
 # fab_shift: measured, not drawn): y + 1.6, vertical sides unchanged. Straight sides and sharp 45-degree corners (the
 # photo's corners round off by ~1-2 mil: not drawn). Where the photo shows the window running out to the board edge

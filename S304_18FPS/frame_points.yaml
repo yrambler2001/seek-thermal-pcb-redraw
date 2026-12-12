@@ -1,13 +1,13 @@
-# Step 1 (board S304_full, agent r12s304f, 2026-12-01): P3's land centres on B.Cu (7_Bottom_No_Components_Sanded,
+# Step 1 (board S304_18FPS, agent r12s304f, 2026-12-01): P3's land centres on B.Cu (7_Bottom_No_Components_Sanded,
 # bottom_flipped = top view), the DF40-class board-to-board connector on the component side: 2 rows x 14 lands at 0.4 mm
-# (the brief expected 2 x 12: the photo shows 14 per row, step 3 names the part). Measured with work/S304_full/r12s304f/
+# (the brief expected 2 x 12: the photo shows 14 per row, step 3 names the part). Measured with work/S304_18FPS/r12s304f/
 # p3lands.py: y = median of 25 vertical profiles across the land body (50 % level of the local 5 / 95 % percentiles);
 # x = the land's FREE end (left row: its inner end, right row: its outer end; median of 6 profiles along the axis)
 # minus half the land length 349.2 px (median of 8 lands free at both ends). End lands 1 / 14 not used (their via necks
 # pull the y centres); left lands 4 / 6 / 8 / 9 not used (a trace leaves their inner end).
 # Nominal (mil, provisional origin = land L2 of the left row): x 0 (left row) / 94.37 (right row: the measured row
 # spacing 771.0 px at the scan scale; NOT a design value, it carries no scale information), y = (row - 2) x 15.7480
-# (0.4 mm, Hirose DF40 pitch). Re-fit: tools/measure.py S304_full fit S304_full/frame_points.yaml (nominal unit = mil)
+# (0.4 mm, Hirose DF40 pitch). Re-fit: tools/measure.py S304_18FPS fit S304_18FPS/frame_points.yaml (nominal unit = mil)
 - {name: L02, px: [5077.9, 2170.84], nom: [0.0000, 0.0000]}
 - {name: L03, px: [5079.0, 2299.20], nom: [0.0000, 15.7480]}
 - {name: L05, px: [5083.1, 2556.88], nom: [0.0000, 47.2441]}

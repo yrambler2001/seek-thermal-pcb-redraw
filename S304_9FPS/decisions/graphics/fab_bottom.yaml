@@ -1,8 +1,8 @@
-# Board S304_half component side: the fab's marks (step 7, drafter d4a304h, 2026-12-03), traced on B.Fab (the user's G4
+# Board S304_9FPS component side: the fab's marks (step 7, drafter d4a304h, 2026-12-03), traced on B.Fab (the user's G4
 # answer: documentation, not printed; a new fab prints its own UL mark and date code; as B / C / D). Two rows at x ~178-248,
 # y ~13-198, turned 90 deg like the designer's texts (rot 90, mirror true): row 1 the UL logo, "JK1", the triangle; row 2
 # "94V-0" and the date code "1519". Read on B.Mask@Parts (1_Bottom: the UL logo there is whole; on 4_Bottom it lies in
-# the scorched patch round H1) in the readable orientation (crops work/S304_half/views/d4a304h/B_fab_r6p.png,
+# the scorched patch round H1) in the readable orientation (crops work/S304_9FPS/views/d4a304h/B_fab_r6p.png,
 # scratchpad d4a304h/ink_fab.png). Ink boxes as the designators (scratchpad d4a304h/inkbox.py on B.Mask@Parts: grey
 # >= 185, S <= 95, via discs r 8 left out); texts in KiCad's stroke font at the printed box (h + t = cap - 0.5, w so the
 # string has the printed length - 0.5, thick within KiCad's 25 % cap), `at` from the trial build's readback; the UL

@@ -1,4 +1,4 @@
-# S304_full_27, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# S304_Nano_27FPS, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
 # Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]);
 # the ERC power flags of +2V8 and GND (board-own frame at the page's bottom-left, as on the Power sheets: this board
 # has no Power sheet).

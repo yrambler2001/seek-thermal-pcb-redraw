@@ -1,4 +1,4 @@
-# F.Cu zones of sensor board S206_full (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02 (the user's step-6
+# F.Cu zones of sensor board S206_32FPS (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02 (the user's step-6
 # method: outline + measured rules; reliefs as the photo shows them: joins/fcu.yaml). The sensor side is read through its
 # green mask; the bare gold areas (round H1 / H2 / V001, the die, H3's field) are the same pour (the reader: no gap at
 # the mask / gold borders). Rules: rules.yaml. Keep-out (the user's G3 7a): the bond-land cavity.

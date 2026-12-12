@@ -1,9 +1,9 @@
-# Board S304_full outline (Edge.Cuts), step 2: drafter r12s304f (2026-12-01), REDRAWN 2026-12-02 to the user's answer at
+# Board S304_18FPS outline (Edge.Cuts), step 2: drafter r12s304f (2026-12-01), REDRAWN 2026-12-02 to the user's answer at
 # stop S1a ("1: a"): ONE CLEAN ROUNDED RECTANGLE, EACH SIDE AT ITS OUTERMOST INTACT (ROUTED) LEVEL = the board's physical
 # edge; inward steps count as filing / breakout; panel-tab remnants are left out (judged by their breakaway signs: a
 # mid-side section sticking out, notches, a rough edge, both faces); ONE corner radius fitted to the visible corners, the
 # arcs tangent to the sides (a filed corner may end up a few mil inside the arc).
-# The sides as decided by the orchestrator (2026-12-02) after the third reader rr12c (S304_full/reviews/
+# The sides as decided by the orchestrator (2026-12-02) after the third reader rr12c (S304_18FPS/reviews/
 # step12_third_reader_rr12c.md): the drafter (top at the sanded photo's outer hue edge) and the re-reviewer rr12a (the
 # mask start) disagreed at the top and the left; rr12c read the physical edge (the air -> laminate 50 % point = the
 # mid-depth wall) on the UNCLIPPED X-ray shots 84a9 / d517 / e69a (+ 79b9 mirrored; the step-1 XRay ff103f11 clips bare
@@ -12,7 +12,7 @@
 # Final frame: origin = this outline's bounding-box top-left (frame.yaml); x 8.18417 / y 8.17093 px/mil.
 # Shape: 732.66 x 646.42 mil (18.610 x 16.419 mm), four corners R 76.7, edges parallel to the axes.
 # Photo readings named below: the pipeline's UNMASKED stacks (inputs.yaml *@Unmasked, on `canvas`); scripts in
-# work/S304_full/r12s304f/ (lamedge.py, run_unmasked.py, bcu_hue_all.py, xray_corners.py, corner_fit3.py). Numbers in
+# work/S304_18FPS/r12s304f/ (lamedge.py, run_unmasked.py, bcu_hue_all.py, xray_corners.py, corner_fit3.py). Numbers in
 # this frame.
 - {id: E_top, kind: line, pts: [[76.7, 0.00], [655.96, 0.00]], note: "top edge at the ROUTED sections x 64-260 / 490-650 on the X-ray (rr12c: mid-depth edge +0.20 / -0.10, poses 3.3 / 3.7 and 2.8 / 3.2 in its frame, +-1.0; decided +3.3 there = 0 here). The band outside it (to -3.3) seen on the component-side photos (B.Cu@Unmasked hue edge -2.8 / -2.7, the mask photos' tape start -3.5..-3.9) is side wall / shadow: no board on the X-ray, smooth without sanding scratches on the sanded photo; the component-side mask starts at -0.1..0, the sensor-side at +1.1..+1.4; the sensor face's laminate edge reads -0.2..+0.9. LEFT OUT: the PANEL-TAB REMNANT x ~269-484 (mid-side, sticking out ~2.2-2.5 on the X-ray (-2.3 here), 3-4 on the photos, a small notch at its right end, both faces). Earlier: the first draft -3.54 here, the S1a redraws -3.42 / -3.30."}
 - {id: E_tr, kind: arc, c: [655.96, 76.7], r: 76.7, a0: 270, a1: 360, note: "R 76.7 = the one radius (see E_tl). Next to the right side's upper part (y 67-447, 2.5-5 mil inside the right edge on the sensor side: filing / breakout) and under epoxy residue on the component side: at the diagonal (readings within +-20 deg) the drawn arc lies 1.2-1.7 mil outside the X-ray corner (84a9 / d517 / e69a, which also sees the epoxy), 4.1 outside the sensor side's mask-edge reading (an upper bound) and 1.1 inside the component-side mask photos' tape start (epoxy). Crop corner_check_new.png."}

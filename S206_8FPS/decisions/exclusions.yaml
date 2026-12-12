@@ -1,4 +1,4 @@
-# S206_half DRC exclusions (step 6, S3c drafter d3c206h, 2026-12-02). The only one allowed (brief): the user's 6a.
+# S206_8FPS DRC exclusions (step 6, S3c drafter d3c206h, 2026-12-02). The only one allowed (brief): the user's 6a.
 # draw.py names KiCad's 'unconnected_items' marker from the fill run's report (the orchestrator added the check,
 # 2026-12-02): the pair was U5.15's stub TF015/1 and U5.13's stub TF014/1; since step 8b (d8s206h, 2026-12-03: lands 13 /
 # 15 drawn at their photo length in the die type, the stubs gone) it is the pads U5.15 / U5.13; the build lists it as excluded.

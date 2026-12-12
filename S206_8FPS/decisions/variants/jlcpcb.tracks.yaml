@@ -1,5 +1,5 @@
 # 2026-12-04: track_paths TK001, TK009, TK010 taken out: the user re-routed these tracks in KiCad (tracks/<layer>/user.yaml), and a track_paths entry replaces the whole path (it put the old route back in this fab set). New nudges for the user's routes, if any, are below with their own notes.
-# Variant "jlcpcb", part file of the drafter v9sht (tracks, vias, pads; board S206_half step 9, 2026-12-03).
+# Variant "jlcpcb", part file of the drafter v9sht (tracks, vias, pads; board S206_8FPS step 9, 2026-12-03).
 # Joined with jlcpcb.yaml by tools/variants.py (lists joined). Units mil. Both fab sets: U5's 18 bond lands
 # widened to 4 (the user's G5 answer 3a), the three F.Cu fan pairs nudged to 4.03 after min_track's 4-mil widening
 # (the user's 1a on C, D's "nudge all"), H1's burnt ring grown to a 10-mil ring (the user's S1a 2a: the fab sets
@@ -12,24 +12,24 @@ track_paths:
   - {track: TF007, path: [V022, [239.79, 329.15], [244.76, 329.15], [265.623, 308.287], U5.9], note: "v9sht nudge (the user's 1a, both fabs). CAM_DATA0: the NE diagonal x+y 573.80 -> 573.91 (0.08 perpendicular, away from TF006's x+y 562.55: 3.951 -> 4.031) and the short run y 329.1 -> 329.15 (0.05 down, away from TF006's run y 321.12, whose end at (241.43, 321.12) lies over it: 3.98 -> 4.030; the photo reads this run at y 329.02-329.32, mean 329.16); the stub out of V022 keeps its 45-degree line (x+y 568.94) and the run into U5.9 its y 308.287"}
   - {track: TF008, path: [V021, [205.57, 337.57], [221.49, 353.49], [237.62, 353.49], [247.4, 343.71], [247.4, 340.1], [270.04, 317.46], U5.8], note: "v9sht nudge (the user's 1a, both fabs). CAM_FRAME: the first NE leg (x+y 591.26 -> 591.11, 0.106 perpendicular, away from ARESET_N's TF009 x+y 602.47, which stays on V026's centre): 3.927 -> 4.033; the corners slide along the unchanged run y 353.49 and the jog x 247.4; V022 (CAM_DATA0) 4.73 (was 4.83) from the moved leg"}
 pads:
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 1, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.1 12.47 x 3.46 -> 12.47 x 4.0. The fab sets' bond lands: 18 lands 3.46 -> 4.0 wide (0.088 -> 0.1016 mm; 3.46 is below JLCPCB's own 0.09 mm), centred on the drawn land (at unchanged, 0.27 per side), length kept; land-to-land gap 5.71 -> 5.17 (pitch 9.173); the stitches do not move (the die model is placed on the row); the fan tracks (4 wide since min_track) now run into lands of their own width (before they stood 0.27 past each land side); nearest other-net copper 5.17 (land 12 to the GND run TF003 4.77: that run lies 0.41 off land 13's centre, as in the faithful set; was 5.04); the land type has no teardrops; the lands lie in the sensor-side window (U5 mask 0: the openings follow the lands)"}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 2, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.2 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 3, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.3 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 4, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.4 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 5, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.5 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 6, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.6 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 7, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.7 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 8, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.8 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 9, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.9 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 10, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.10 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 11, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.11 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 12, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.12 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 13, size: [30.345, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.13 30.345 x 3.46 -> 30.345 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 14, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.14 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 15, size: [29.545, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.15 29.545 x 3.46 -> 29.545 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 16, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.16 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 17, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.17 12.47 x 3.46 -> 12.47 x 4.0."}
-  - {fp: SENSOR_18P_P0.233_S206H, pad: 18, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.18 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 1, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.1 12.47 x 3.46 -> 12.47 x 4.0. The fab sets' bond lands: 18 lands 3.46 -> 4.0 wide (0.088 -> 0.1016 mm; 3.46 is below JLCPCB's own 0.09 mm), centred on the drawn land (at unchanged, 0.27 per side), length kept; land-to-land gap 5.71 -> 5.17 (pitch 9.173); the stitches do not move (the die model is placed on the row); the fan tracks (4 wide since min_track) now run into lands of their own width (before they stood 0.27 past each land side); nearest other-net copper 5.17 (land 12 to the GND run TF003 4.77: that run lies 0.41 off land 13's centre, as in the faithful set; was 5.04); the land type has no teardrops; the lands lie in the sensor-side window (U5 mask 0: the openings follow the lands)"}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 2, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.2 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 3, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.3 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 4, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.4 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 5, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.5 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 6, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.6 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 7, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.7 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 8, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.8 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 9, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.9 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 10, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.10 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 11, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.11 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 12, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.12 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 13, size: [30.345, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.13 30.345 x 3.46 -> 30.345 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 14, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.14 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 15, size: [29.545, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.15 29.545 x 3.46 -> 29.545 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 16, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.16 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 17, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.17 12.47 x 3.46 -> 12.47 x 4.0."}
+  - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 18, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.18 12.47 x 3.46 -> 12.47 x 4.0."}
   - {fp: MH_PTH_59_64, pad: 1, size: 78.9, note: "v9sht (the user's S1a 2a: the fab sets widen H1's ring; both fabs). H1 (GND, the burnt plated hole, drill 58.9): pad d 64.1 (ring 2.6, as measured) -> 78.9 = a 10-mil ring (PCBWay's normal plated ring; JLCPCB 0.15 mm = 5.91 needs 70.7). No copper changes: the F / B pours and the In1 plane already cover r 29.45-39.45 round the hole solid (survey g5m206; readback pad d 78.9 on F.Cu / B.Cu only, no inner pad; the F / In1 / B fills there equal the probe build's); its B.Mask opening is kept at the faithful d 68.9 by the mask part file"}
 drop_rules:
   - {rule: ring_H1, note: "v9sht (the user's S1a 2a with B's q1a): the faithful set's H1-only ring exception (rules/step8.yaml, min 2.5 for the burnt 2.6 ring) left out of the jlcpcb set: H1's pad is 78.9 here (ring 10.0), so jlc_pth_ring (0.15 mm) applies to it as to TH1 / TH2"}

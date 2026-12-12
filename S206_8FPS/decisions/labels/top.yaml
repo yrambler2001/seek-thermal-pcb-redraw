@@ -1,4 +1,4 @@
-# S206_half sensor-side parts and holes (step 7, S4a drafter d4a206hs, 2026-12-03): none has a printed designator.
+# S206_8FPS sensor-side parts and holes (step 7, S4a drafter d4a206hs, 2026-12-03): none has a printed designator.
 # The sensor side prints no silk at all (F.Mask: the gold windows, the olive die window, mask; survey g4m206's ink scan
 # and my F overview), and the holes / TH carry no designator on the component side either (B.Mask).
 - {ref: U5, hide: true, note: "the sensor die on the sensor side: the sensor side prints no silk (F.Mask: the gold / olive windows and the mask only; survey g4m206; my F overview)"}

@@ -1,7 +1,7 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# In1.Cu tracks of sensor board S304_full (PCB2436 REV3), step S3b (G3), drafter t3b304f, 2026-12-02. SUPPOSED copper:
+# In1.Cu tracks of sensor board S304_18FPS (PCB2436 REV3), step S3b (G3), drafter t3b304f, 2026-12-02. SUPPOSED copper:
 # no photo of the inner layers. In1 = the X-ray's GND plane (number 1; drawn in step 6, not here); these are only the
 # joins that run inside the plane as islands (the user's G3 answer 4a; the orchestrator's S3b brief): FLAG- (number 8,
 # x01 TH1 -> V042), FLAG+ (number 5, x02 V062 -> V045; TH2 -> V062 is on In2), CAM_VCC2 (number 7, V051 -> V058) and

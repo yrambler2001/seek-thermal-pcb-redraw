@@ -1,8 +1,8 @@
-# Board S304_half sensor side (F.Mask): the mask opening that is not a land's own (step 7, drafter d4a304h, 2026-12-03).
+# Board S304_9FPS sensor side (F.Mask): the mask opening that is not a land's own (step 7, drafter d4a304h, 2026-12-03).
 # The sensor side is mostly OPEN (no mask): the cream bare-copper pour (the top band with the round burnt H1, the right
 # band, the bottom band), the olive copper-free circle (the F keep-out) with the die and the 23 bond lands, and the bare
 # laminate strips along the top / right / bottom edges. The MASKED parts (survey g4m304's islands 1-5) are, on the photo
-# (crops work/S304_half/views/d4a304h/F_all.png, F_right.png, F_lowmid.png): (1) the left block with TH2 / TH1 and the
+# (crops work/S304_9FPS/views/d4a304h/F_all.png, F_right.png, F_lowmid.png): (1) the left block with TH2 / TH1 and the
 # bond-land fan, its top strip over the die (to x 371.9) and its stepped lower part under the die, joined (the band
 # x 427-449, y 496-508, blue on the photo) to the V054 block (survey island 5); (2) the top-right block, joined through
 # the neck x ~600-618.5, y 150-213 (mask over laminate, blue; the thin light line at (625-645, 130-155) is a copper edge

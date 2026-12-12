@@ -1,10 +1,10 @@
-# Board S304_half component-side designators (step 7, drafter d4a304h, 2026-12-03). One entry per bottom part (23): 20
+# Board S304_9FPS component-side designators (step 7, drafter d4a304h, 2026-12-03). One entry per bottom part (23): 20
 # printed (as the original: the user's G4 answer 3a), 3 hidden (X1, C11, R1: under the potting, nothing printed there).
 # The survey g4m304 counted 19 printed; the 20th is TP1's: the smeared 3-glyph blob left of the round test land
 # (x 169-197, y 419-467), read T-bar, P, 1 on the readable crops (scratchpad d4a304h/inkr_cmp.png; it is as long as C13's
 # 3 glyphs); doubtful reading, reported.
 # All printed texts are turned 90 deg (reading top to bottom in top view, the caps' tops toward -x): KiCad rot 90,
-# mirrored (B.SilkS default); checked on the build's overlay turned to the readable view (work/S304_half/views/
+# mirrored (B.SilkS default); checked on the build's overlay turned to the readable view (work/S304_9FPS/views/
 # d4a304h/T_U3r.png: the drawn "U3" sits on the printed one).
 # Printed ink boxes: batched row / column profiles in boxes chosen on view.py crops (scratchpad d4a304h/inkbox.py): ink =
 # grey >= 185 and HSV S <= 95 on B.Mask (4_Bottom_No_Components; B.Mask@Parts = 1_Bottom where noted), the drawn land
@@ -18,7 +18,7 @@
 # the ink's centre 0.046 h toward the caps' top, -x here: at_x = ink centre + ~0.83); where a via ring hides one end of
 # the printed text (C3, C10, R7: the start; P3: the end), the drawn text's other end is put on the printed end - 0.25.
 - {ref: U2, at: [560.45, 99.24], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 549.00 .. 570.25 / y 84.75 .. 114.50 (B.Mask@Parts; on 4_Bottom the same box, its right side meets U2's window at x 572); centred; 1.6 clear of the window (design 571.9)"}
-- {ref: C8, at: [646.95, 37.38], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "DOUBTFUL: an ink blob printed round the via V003 (640.17, 35.11), x ~634.25 .. 658.00 / y 21.75 .. 53.00 (the via disc not read; x start from the crop L_gh.png), unreadable since step 3 (name: S206_half's C8); centred on the blob"}
+- {ref: C8, at: [646.95, 37.38], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "DOUBTFUL: an ink blob printed round the via V003 (640.17, 35.11), x ~634.25 .. 658.00 / y 21.75 .. 53.00 (the via disc not read; x start from the crop L_gh.png), unreadable since step 3 (name: S206_8FPS's C8); centred on the blob"}
 - {ref: R5, at: [646.45, 149.24], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 634.50 .. 656.75 / y 134.50 .. 164.75; centred"}
 - {ref: C3, at: [681.83, 151.43], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 669.50 .. 692.50 / y (138.75) .. 166.25: the C's start lies on the via V007's ring (679.25, 134.10), not read; the drawn end on 166.0"}
 - {ref: P3, at: [586.45, 178.06], rot: 90, size: [16.75, 16.0], thick: 4.0, note: "ink x 574.50 .. 596.75 / y 164.00 .. (192.00): the 3's end runs onto the via V011 (591.07, 198.81); the drawn start on 164.25"}

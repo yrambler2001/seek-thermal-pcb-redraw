@@ -1,4 +1,4 @@
-# Board S206_half, sensor-side (F.Mask) openings that are not a land's own (step 7, drafter d4a206hm, 2026-12-03).
+# Board S206_8FPS, sensor-side (F.Mask) openings that are not a land's own (step 7, drafter d4a206hm, 2026-12-03).
 # The F.Mask photo is the F.Cu photo (3_Top_No_Shutter); the fab's F mask shift is (0, 0) (frame.yaml fab_shift), so
 # design = photo. Colours (HSV, OpenCV): bare gold in the window S ~0-30; the die window's OLIVE bare laminate h 35-54,
 # S ~100, V ~110; mask over laminate (teal) h ~78-80, S 150-180; mask over copper (light green) h 46-58, S 80-105.

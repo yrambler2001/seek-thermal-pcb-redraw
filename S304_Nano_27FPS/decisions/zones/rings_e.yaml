@@ -1,4 +1,4 @@
-# S304_full_27 ring-flat pad zones, east half (x >= 450: the P3 field). Step 8b, drafter d8e27, 2026-12-03.
+# S304_Nano_27FPS ring-flat pad zones, east half (x >= 450: the P3 field). Step 8b, drafter d8e27, 2026-12-03.
 # The user's G4 answer 5b (SENSORS.md "G4 method: the user's answers"): ring flats exactly as board D. A via whose B.Cu
 # (or F.Cu) ring the original cuts back flat beside other-net copper gets, on that layer, a smaller round ring
 # (vias.yaml dia_layers) and here a pad zone of its net: the board's round ring d 15.8 on the via centre, priority 3+ for

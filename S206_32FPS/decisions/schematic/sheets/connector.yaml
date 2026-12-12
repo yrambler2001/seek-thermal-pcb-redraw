@@ -1,4 +1,4 @@
-# S206_full, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
+# S206_32FPS, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
 # Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]);
 # J1, the not-fitted 12-way FPC footprint (board-own frame below the TH frame): every J1 pin is on a P3 net, so it is
 # drawn with the same global labels / power symbols as P3 (J1 turned with mirror y: its pins face right, the source

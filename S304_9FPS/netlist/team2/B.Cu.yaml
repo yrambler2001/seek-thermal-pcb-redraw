@@ -1,4 +1,4 @@
-# S304_half B.Cu reading -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
+# S304_9FPS B.Cu reading -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
 # How: by eye on view.py crops of B.Cu (5_Bottom_No_Components_Sanded: copper cream, laminate dark blue / olive), the
 # whole board in 160-mil tiles at zoom 5, every trace followed at 40-120 mil, zoom 6-30; measure.py cut / level at
 # chosen points for the narrow gaps; B.Mask / B.Mask@Parts and the user's numbers photo only to look past dirt and at X1.

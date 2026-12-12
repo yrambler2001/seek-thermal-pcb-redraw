@@ -1,12 +1,12 @@
-# Step 1 (board S304_half, agent r12s304h, 2026-12-01): P3's land centres (the board-to-board connector on the component
+# Step 1 (board S304_9FPS, agent r12s304h, 2026-12-01): P3's land centres (the board-to-board connector on the component
 # side: TWO ROWS OF 14 lands at 0.4 mm, not 2 x 12) on B.Cu (the sanded photo, bottom_flipped = top view), canvas px.
 # y = the midpoint of the land's two long edges (50 % between land and laminate, median of 18 profiles over the land's
 # trace-free middle part, x 5150-5235 (left row) / 5730-5800 (right row)); x = the land's trace-free end (left row: the
 # inner end; right row: the outer end) minus half the length of the trace-free lands (left 312.1, right 307.4 px); L9 / L10
-# (a trace leaves the inner end) take the left row's median x. Scripts work/S304_half/r12s304h/p3fit.py, p3pitch.py.
+# (a trace leaves the inner end) take the left row's median x. Scripts work/S304_9FPS/r12s304h/p3fit.py, p3pitch.py.
 # Nominal (mil, top view): left row x 0 (L1 = the top land), right row x 94.488 (2.4 mm: the measured row spacing is
 # 2.395 / 2.397 mm on B.Cu / B.Mask, i.e. 2.4 mm is an assumption for this fit only), y = k x 0.4 mm (k = 0 .. 13).
-# Re-fit: tools/measure.py S304_half fit S304_half/frame_points.yaml (nominal unit = mil)
+# Re-fit: tools/measure.py S304_9FPS fit S304_9FPS/frame_points.yaml (nominal unit = mil)
 - {name: L1, px: [5091.84, 2167.81], nom: [0.0000, 0.0000]}
 - {name: L2, px: [5092.04, 2295.64], nom: [0.0000, 15.7480]}
 - {name: L3, px: [5092.74, 2424.90], nom: [0.0000, 31.4961]}

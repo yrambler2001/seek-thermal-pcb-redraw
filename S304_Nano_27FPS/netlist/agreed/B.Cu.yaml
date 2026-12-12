@@ -1,9 +1,9 @@
-# AGREED reading of S304_full_27 (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
-# S304_full_27 B.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# AGREED reading of S304_Nano_27FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/B.Cu.yaml.
+# S304_Nano_27FPS B.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
 # How: visual reading of view.py crops of B.Cu (7_Bottom_No_Components_Sanded, mirrored into top view: copper bright,
 # laminate dark), 120-150 mil tiles at zoom 6-9 and every junction at 16-30 mil, zoom 12-30, with --labels; every trace
 # followed end to end. Checks with measure.py `edges` / `level` at points and along lines I chose (my line.py /
-# gb.py helpers in work\S304_full_27\views\n2s27\ only batch measure.py level at chosen points: gray >= 160 copper,
+# gb.py helpers in work\S304_Nano_27FPS\views\n2s27\ only batch measure.py level at chosen points: gray >= 160 copper,
 # < 120 laminate). Rings: level at 24 points on a circle r 9.5 round each via.
 # What B.Cu is: one large pour round the board (left half with the 21-via grid, the top, the right edge round P3, the
 # band between the L3 rows); the component lands with traces; three floating copper islands that touch no pad or via

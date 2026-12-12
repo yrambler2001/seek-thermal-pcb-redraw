@@ -1,4 +1,4 @@
-# S206_full pour / plane rules (step 6, drafter d3c206f, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'), so
+# S206_32FPS pour / plane rules (step 6, drafter d3c206f, 2026-12-02). Zone-only rules (condition A.Type == 'Zone'), so
 # the routed copper keeps the board's own clearance (board.yaml rules.clearance 5.0); kicad-cli fills the zones with
 # them. Design values = the photo's raw gap minus the layer's reading offset (DRAFTING 'Width classes, sensor boards'):
 # B.Cu sanded +0.09 on a width (a gap reads 0.09 wider: design = raw - 0.09); F.Cu is read through the green mask: a

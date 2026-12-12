@@ -1315,16 +1315,16 @@ def lint(sheets):
 
 # ======================================================================== pairs
 PAIR_DOC = """Role map of a combined pair project (sensor board + main board) vs the complete board.
-  pair: S304_half+Mosaic     complete: Compact_Pro
+  pair: S304_9FPS+Mosaic     complete: Compact_Pro
   title / split / notes      the pair root's title, its split line and note lines (tools/sch.py --pair draws them)
-  boards: {S304_half: {prefix: "S_"}, Mosaic: {prefix: "Mosaic_"}} # how the pair project names each board's refs
-  mate: [{a: S304_half.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, ...}}] # the mated connector (a pin -> b pin)
+  boards: {S304_9FPS: {prefix: "S_"}, Mosaic: {prefix: "Mosaic_"}} # how the pair project names each board's refs
+  mate: [{a: S304_9FPS.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, ...}}] # the mated connector (a pin -> b pin)
   contacts: [{pins: [P3.4, J3.22], join: true, note: "..."}]    # mated pins whose sides carry different nets on
                                          # the boards: join (drawn on the pair root, as the copper is) or open
-  roles: {S304_half: {U5: U3, R2: {ref: R2, pins: {1: 4, ...}}, C1: {ref: C3, pins: swap}}, Mosaic: {...}}
-  through: {S304_half: {L1: [[1, 8], [2, 7]]}, Mosaic: {R4: [[1, 2]]}, complete: {R5: [[1, 2]]}} # series parts
+  roles: {S304_9FPS: {U5: U3, R2: {ref: R2, pins: {1: 4, ...}}, C1: {ref: C3, pins: swap}}, Mosaic: {...}}
+  through: {S304_9FPS: {L1: [[1, 8], [2, 7]]}, Mosaic: {R4: [[1, 2]]}, complete: {R5: [[1, 2]]}} # series parts
   absent: {Compact_Pro: [U6, R10, ...]}  # complete-board parts the pair lacks (refs, or {refs: [...], note})
-  extra: {S304_half: [U3, U4], Mosaic: [H1]}  # pair parts with no role (refs, or {refs: [...], note})
+  extra: {S304_9FPS: [U3, U4], Mosaic: [H1]}  # pair parts with no role (refs, or {refs: [...], note})
   known: [{nets: [+2V8], pads: [U2.K1], note: "..."}]   # known differences: complete-board nets / pads
   erc: [{type, where, note}]             # ERC items of the pair project accepted beyond the boards' own lists"""
 PAIR_KEYS = {"pair", "complete", "title", "split", "notes", "boards", "mate", "contacts", "roles", "through",
@@ -1432,7 +1432,7 @@ def pair_erc(sch_copy, rep, boards, M, prefix):
 def check_pair(a):
     pair = a.pair
     if "+" not in pair:
-        die("--pair: name it <sensor>+<main>, e.g. S304_half+Mosaic")
+        die("--pair: name it <sensor>+<main>, e.g. S304_9FPS+Mosaic")
     mp, M, probs = load_pair_map(pair, a.map)
     comp = str(M.get("complete", ""))
     boards = M.get("boards") or {}

@@ -1,4 +1,4 @@
-# In1.Cu zones of sensor board S206_full (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02. SUPPOSED copper (no
+# In1.Cu zones of sensor board S206_32FPS (PCB2435 REV3), step 6 / S3c, drafter d3c206f, 2026-12-02. SUPPOSED copper (no
 # photo of the inner layers): In1 = the X-ray's GND plane (the user's G3 answer 4a): one GND zone; anti-pads, the channels
 # round the In1 island tracks (tracks/In1.Cu/main.yaml) and the cleared holes by rules.yaml; joins/in1.yaml: the vias of
 # the user's number 1 by reliefs (the X-ray's relief pattern at them), the 9 unnumbered vias solid (no anti-pad on the

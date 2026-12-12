@@ -1,10 +1,10 @@
-# AGREED reading of S206_full (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
-# S206_full the user's numbers -- reader n2s206f (team 2), step 4b, 2026-12-02.
+# AGREED reading of S206_32FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: V014 joined to the pour by a 4.4-mil neck) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/Numbers.yaml.
+# S206_32FPS the user's numbers -- reader n2s206f (team 2), step 4b, 2026-12-02.
 # Where: B.Numbers (the numbers photo registered onto the sanded component side) with --labels: which via each green dot
-# covers. Digits: read on the ORIGINAL photo work\S206_full\inputs\src\IMG_9523.jpg (not mirrored; the digits stand
+# covers. Digits: read on the ORIGINAL photo work\S206_32FPS\inputs\src\IMG_9523.jpg (not mirrored; the digits stand
 # upright there: 2 / 3 / 4 / 5 / 7 / 15 / 18 read normally, so 6 and 9 are as they look). To find each dot in the original
 # I made crops of it with the drawn vias' ids printed beside their predicted places (registration.yaml's 22 B.Numbers
-# points, a homography canvas -> photo; crops only, nothing read by script): work\S206_full\views\n2s206f\Norig_*.png.
+# points, a homography canvas -> photo; crops only, nothing read by script): work\S206_32FPS\views\n2s206f\Norig_*.png.
 # 53 dots: 51 vias + TH2 / TH1 (black digits on those two). The 9 vias without a dot are exactly the 9 that sit solid in
 # the component-side pour. Every dot read clearly; the only offset is at the top-right corner (V002's dot sits ~11 mil
 # off its via, the phone lens at the board's end; no other via near).

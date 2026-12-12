@@ -1,23 +1,23 @@
-# Role map of the pair project S206_full + A vs the complete board B (tools/sch.py --pair draws the pair project
+# Role map of the pair project S206_32FPS + A vs the complete board B (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
-# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S206_full/reviews/
+# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S206_32FPS/reviews/
 # step4c_sense_sc206.md ("Odd" 1-8, the composite vs B (a)-(e)), schematic/reviews/inventory.md 4 / 6,
-# schematic/reviews/sc3_ya.md (P3.7). The map's keys: schematic_common/pairs/S304_half+A.yaml (header).
-pair: S206_full+Mosaic
+# schematic/reviews/sc3_ya.md (P3.7). The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header).
+pair: S206_32FPS+Mosaic
 complete: Compact
-split: "S206_full + Mosaic = a split variant of board Compact: Compact's 18-land die block moves onto the sensor board."
+split: "S206_32FPS + Mosaic = a split variant of board Compact: Compact's 18-land die block moves onto the sensor board."
 notes:
-  - "The 18-land die talks SPI (P3's even row); P3's odd row (the 304 camera bus) is open on S206_full."
+  - "The 18-land die talks SPI (P3's even row); P3's odd row (the 304 camera bus) is open on S206_32FPS."
 boards:
-  S206_full: {prefix: "S_"}
+  S206_32FPS: {prefix: "S_"}
   Mosaic: {prefix: "Mosaic_"}
 mate:
   # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
-  - {a: S206_full.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
+  - {a: S206_32FPS.P3, b: Mosaic.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
-  - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_full (its one-pad net P3_7); Mosaic's J3.17 is GND"}
+  - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_32FPS (its one-pad net P3_7); Mosaic's J3.17 is GND"}
 roles:
-  S206_full:
+  S206_32FPS:
     U3: U3                                                      # the 18-land die (same land numbers as B's)
     R2: {ref: R2, pins: {1: 6, 2: 7, 3: 8, 4: 5, 5: 4, 6: 1, 7: 2, 8: 3}}   # rail array (lines in another order)
     C1: {ref: C3, pins: swap}                                   # CAM_VCC16: 2u2
@@ -73,7 +73,7 @@ roles:
     R3: {ref: R3, pins: {1: 8, 2: 5, 3: 6, 4: 7, 5: 2, 6: 3, 7: 4, 8: 1}}   # pull-up array, the other line order
     C3: {ref: C11, pins: swap}                                  # cap across the shutter lines
 through:
-  S206_full:
+  S206_32FPS:
     R3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # 100r in the die's four SPI lines
   Mosaic:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
@@ -81,7 +81,7 @@ through:
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # the 304 bus filters: to P3's open odd row here
     L5: [[1, 8], [2, 7], [3, 6], [4, 5]]
 extra:
-  S206_full:
+  S206_32FPS:
     - {refs: [U2, C3, C9, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}
     - {refs: [J1], note: "12-way FPC footprint on P3's lines, not fitted (a cable option)"}
     - {refs: [H1, H2, H3], note: "holes (pads on GND)"}
@@ -89,7 +89,7 @@ extra:
     - {refs: [H1], note: "hole"}
 absent:
   Compact:
-    - {refs: [Q1, R28, C28], note: "bias of die land 17 (CAM_VBIAS); land 17 open on S206_full"}
+    - {refs: [Q1, R28, C28], note: "bias of die land 17 (CAM_VBIAS); land 17 open on S206_32FPS"}
     - {refs: [TP1, TP2, TP3, TP4, TP8, TP9], note: "rail test points, die land 3 test land"}
     - {refs: [U6, R10, R11, C18], note: "authentication block (Mosaic has none)"}
     - {refs: [J6], note: "USB solder lands beside J2"}
@@ -107,4 +107,4 @@ known:
   - {pads: [U2.J4, U2.J7, U2.K7, U2.H8, U2.J9, U2.K10],
      note: "Mosaic joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); Compact: J4 select, K7 MODE, rest open."}
 erc:
-  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_full's open P3.7 (net P3_7) on A's GND while mated"}
+  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_32FPS's open P3.7 (net P3_7) on A's GND while mated"}

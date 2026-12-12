@@ -1,4 +1,4 @@
-# S304_full -- inner copper read from the X-rays. X-ray reader xs304f (G2 step 4b), 2026-12-02. Blind to the user's
+# S304_18FPS -- inner copper read from the X-rays. X-ray reader xs304f (G2 step 4b), 2026-12-02. Blind to the user's
 # numbers (B.Numbers, IMG_9528, the netlist / decisions / reviews folders not opened).
 #
 # X-RAYS USED (the user's S304_full\X\, 16-bit PNG + _origin.raw):
@@ -30,7 +30,7 @@
 #  the bottom half of the board (y > ~425) and the top band (y < ~140). Two inner traces are clear end to end over
 #  ~400 mil and then run into the P3 field (B traces everywhere), where they are lost. Depth: not decided (see the second
 #  pose note at the end). Which inner layer a line is on, and whether there are 2 or 4 inner layers, the X-ray cannot say.
-# Crops: work\S304_full\views\xs304f\ (named after the findings; xfb = X-ray | F.Cu | B.Cu, xy = the two poses,
+# Crops: work\S304_18FPS\views\xs304f\ (named after the findings; xfb = X-ray | F.Cu | B.Cu, xy = the two poses,
 #  xc = X-ray | X-ray with B (blue) / F (red) copper edges).
 
 # ---------------------------------------------------------------- inner paths

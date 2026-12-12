@@ -5,7 +5,7 @@ description: "netted plated hole for a shutter-coil terminal pin, finished hole 
 note: >-
   Step 2, drafter r12s206f (2026-12-01). The two holes where the coil shutter's terminal pins go (F.Mask@Shutter: the
   coil's two copper leads end on the frame's two terminal posts right above them; B.Mask@Parts: the square pin ends
-  show inside both holes). Measured on TH2 / TH1 with work/S206_full/r12s206f/holefit.py (rays every 2 deg, Gaussian
+  show inside both holes). Measured on TH2 / TH1 with work/S206_32FPS/r12s206f/holefit.py (rays every 2 deg, Gaussian
   1.5 px, robust circle fits; px -> mil at 8.15899 px/mil). Hole = the drilled edge (outside-in, first fall below the
   ring / hole mid-level): B.Cu 40.80 / 40.56, B.Mask 40.81 / 40.97 (rms 0.9-1.3 px) -> 40.8 (mean 40.79; the F.Cu
   edge inside the saturated gold ring is rough, 42.3 / 42.6 at rms ~10 px: not used). Pad = the ring's outer edge

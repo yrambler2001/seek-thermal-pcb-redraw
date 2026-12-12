@@ -1,8 +1,8 @@
-# S206_half F.Cu (sensor side) -- netlist reading by n2s206h (team 2), step 4b, 2026-12-02.
+# S206_8FPS F.Cu (sensor side) -- netlist reading by n2s206h (team 2), step 4b, 2026-12-02.
 # How: by eye on view.py crops of F.Cu (the no-shutter sensor-side photo, copper seen through the thin mask) over the
 # v4 drawing (--work v4), whole board at zoom 2 then ~200 mil tiles at zoom 4 and fine crops at zoom 8-16; measure.py
-# cut / edges / level at chosen points (batched by work\S206_half\views\n2s206h\vscan.py, which only re-prints
-# measure.py's own edge crossings). No connected-region script. Crops in work\S206_half\views\n2s206h\.
+# cut / edges / level at chosen points (batched by work\S206_8FPS\views\n2s206h\vscan.py, which only re-prints
+# measure.py's own edge crossings). No connected-region script. Crops in work\S206_8FPS\views\n2s206h\.
 # Colour key on this photo (read against known copper): under the mask light green = copper, teal = laminate; in the big
 # mask opening (top / right band, around H1, die area) white-saturated = bare copper, olive = bare laminate (the thermal
 # gaps around V001 / V010 are olive, so the olive polygon right of the die is NOT copper; X-ray at x 500 agrees).

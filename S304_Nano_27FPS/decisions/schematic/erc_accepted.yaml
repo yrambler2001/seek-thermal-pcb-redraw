@@ -1,7 +1,7 @@
-# S304_full_27: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
+# S304_Nano_27FPS: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
 # schematic/reviews/sc3_ya.md, sc3_ys1.md, sc3_ys2.md).
-- {type: isolated_pin_label, where: "Global Label 'MOSI'", note: "P3 even pin not used on S304_full_27: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
-- {type: isolated_pin_label, where: "Global Label 'SCLK'", note: "P3 even pin not used on S304_full_27: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
-- {type: isolated_pin_label, where: "Global Label 'SCT_NSS'", note: "P3 even pin not used on S304_full_27: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'MOSI'", note: "P3 even pin not used on S304_Nano_27FPS: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'SCLK'", note: "P3 even pin not used on S304_Nano_27FPS: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'SCT_NSS'", note: "P3 even pin not used on S304_Nano_27FPS: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
 - {type: isolated_pin_label, where: "Global Label 'FPA_EN'", note: "P3.12 open on this board (no LDO; D's J3.14 has no net): the one-pad net keeps the connector table's name (SC0a 5a)"}
-- {type: isolated_pin_label, where: "Global Label 'MISO'", note: "P3 even pin not used on S304_full_27: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}
+- {type: isolated_pin_label, where: "Global Label 'MISO'", note: "P3 even pin not used on S304_Nano_27FPS: the one-pad net keeps the connector table's name (SC0a 5a) for the pair join"}

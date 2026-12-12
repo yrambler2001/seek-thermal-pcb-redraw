@@ -1,7 +1,7 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# S304_full_27 In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b27, 2026-12-02). SUPPOSED copper: no photo of
+# S304_Nano_27FPS In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b27, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a): In1 = the X-ray's GND plane (number 1,
 # drawn in step 6 with anti-pads ~d 30 at the cleared vias; not here); these tracks are the X-ray's two strips that run
 # inside the plane as isolated islands in channels: x01 (TH1, FLAG-, number 4) and x02 (V001, +2V8, number 2).

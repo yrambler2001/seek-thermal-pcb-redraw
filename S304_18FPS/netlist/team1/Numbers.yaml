@@ -1,9 +1,9 @@
-# S304_full Numbers (the user's numbers photo IMG_9528) -- netlist reader n1s304f, team 1 (step 4b).
+# S304_18FPS Numbers (the user's numbers photo IMG_9528) -- netlist reader n1s304f, team 1 (step 4b).
 # How: WHERE: B.Numbers (the registered photo) tiled with the drawn vias over it (--overlay B.Cu --labels), each dot
-# against the drawn vias. DIGITS: read on the ORIGINAL photo work\S304_full\inputs\src\IMG_9528.jpg, from crops centred
+# against the drawn vias. DIGITS: read on the ORIGINAL photo work\S304_18FPS\inputs\src\IMG_9528.jpg, from crops centred
 # on each via (a small crop-only script: the via's design position -> the canvas by the four hole centres -> the photo by
 # a homography of registration.yaml's 25 B.Numbers point pairs; a magenta circle marks the via in each crop; sheets
-# work\S304_full\views\n1s304f\O_left.png, O_s1.png, O_s2.png). Every one of the 67 vias was looked at that way.
+# work\S304_18FPS\views\n1s304f\O_left.png, O_s1.png, O_s2.png). Every one of the 67 vias was looked at that way.
 # 49 green dots on the photo: 47 on vias, 2 on the shutter terminals TH2 / TH1. No dot sits on a land, a test pad or
 # another hole. Where a dot is off-centre (V021, V025, V032, V045, V061: centre 8-12 mil from the via) it still covers its
 # via, and the neighbouring vias carry their own dots.

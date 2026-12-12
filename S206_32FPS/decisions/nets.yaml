@@ -1,5 +1,5 @@
-# Netlist of sensor board S206_full (step 4c, orchestrator, 2026-12-02). One line per net: the pads it joins.
-# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S206_full_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# Netlist of sensor board S206_32FPS (step 4c, orchestrator, 2026-12-02). One line per net: the pads it joins.
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S206_32FPS_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
 # joins. Names: the sense checker's names file netlist/names_sc206.yaml (the user's 2a: B's / C's names where the signal is the
@@ -30,7 +30,7 @@
 - {net: PCLK, pads: [P3.1], note: 'table: PCLK; ref: - (C CAM_PCLK; A J3.23 -> J8); open: the 304 bus, unused by the 206 die'}
 - {net: RW, pads: [P3.3], note: 'table: RW; ref: - (C CAM_RW; A J3.21); open'}
 - {net: FRAME, pads: [P3.5], note: 'table: FRAME; ref: - (C CAM_FRAME; A J3.19 -> J4 + J7 + K7); open'}
-- {net: P3_7, pads: [P3.7], note: 'table: GND; ref: - (A J3.17 GND); open here although the table says GND (S304_half grounds its P3.7)'}
+- {net: P3_7, pads: [P3.7], note: 'table: GND; ref: - (A J3.17 GND); open here although the table says GND (S304_9FPS grounds its P3.7)'}
 - {net: DATA0, pads: [P3.9], note: 'table: DATA0; ref: - (C CAM_DATA0; A J3.15); open'}
 - {net: DATA1, pads: [P3.11], note: 'table: DATA1; ref: - (C CAM_DATA1; A J3.13); open'}
 - {net: DATA2, pads: [P3.13], note: 'table: DATA2; ref: - (C CAM_DATA2; A J3.11); open'}

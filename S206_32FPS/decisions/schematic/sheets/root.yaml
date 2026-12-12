@@ -1,7 +1,7 @@
-# S206_full, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
+# S206_32FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
 # Frame "Sheets": the three sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900) + one
 # line of contents under each. Frame "Board": what the board is (bare 18-land die, main board A, the split of B), the
-# power tree (one line per rail, from S206_full/decisions/nets.yaml), the net legend (+ the P3 naming lines for the
+# power tree (one line per rail, from S206_32FPS/decisions/nets.yaml), the net legend (+ the P3 naming lines for the
 # pair project), the parts legend (order codes). Frame "Mechanical": H1-H3 (MountingHole_Pad: plated, pads in the GND
 # pour; pin down to a GND symbol on a 200 mil stub) + the board's build notes. A4 (same grid on all five sensor
 # boards): Sheets full width on top; Board below on the left (right edge 6650, left of the title block); Mechanical to
@@ -29,7 +29,7 @@ texts:
   - {at: [5600, 2900], text: "Die U3, rail array R2, series array R3"}
   # Board
   - {at: [1000, 3800], text: "Sensor board: bare 18-land sensor die U3 (wire-bonded, part unknown), LDO U2, shutter TH1 / TH2."}
-  - {at: [1000, 4000], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_full + Mosaic = a split variant of board Compact."}
+  - {at: [1000, 4000], text: "Plugs into board Mosaic's J3 by P3 (DF40C plug); S206_32FPS + Mosaic = a split variant of board Compact."}
   - {at: [1000, 4200], text: "J1 (12-way FPC, not fitted): an alternative cable connection on P3's nets."}
   - {at: [1000, 4500], text: "Power tree, one line per rail:"}
   - {at: [1000, 4700], text: "VIN_A: Mosaic's VIN_A (J3.4) -> P3.22 (and J1.2): U2 LDO IN"}

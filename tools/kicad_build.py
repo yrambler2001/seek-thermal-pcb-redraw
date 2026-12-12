@@ -45,7 +45,7 @@ def nm(mm):
 
 # Zone UUIDs (2026-12-11, fx3). KiCad breaks a tie between two zones of EQUAL priority by their UUIDs
 # (ZONE::HigherPriority: the larger UUID wins the shared gap / the overlap), and a new ZONE() gets a random one, so a
-# tie flipped from build to build (S304_full_27's PZB_V005 / PZB_V009, review rv-rn F1). Every zone the build makes
+# tie flipped from build to build (S304_Nano_27FPS's PZB_V005 / PZB_V009, review rv-rn F1). Every zone the build makes
 # therefore gets a fixed UUID: uuid5 of the board name and the zone's id (a decided zone: "zone/<id>"; a relief
 # keep-out: "relief/<join id>/<layer>/<piece>"; a repeated key gets "#<n>" in plan order). Rebuilds fill alike; WHICH
 # zone wins a tie is still a hash, so the decisions give every interacting equal-priority pair its own priority
@@ -299,7 +299,7 @@ for f in plan["footprints"]:
             # (saved as "*.Cu"; "remove unused layers" is saved for plated pads only, and a custom padstack NPTH pad
             # is not plotted at all, tested): an unplated pad's copper would come out on the inner layers too. Such
             # lands are drawn as KiCad's library does (MountingHole_*_Pad_TopOnly): the hole as an unplated pad of
-            # the drill's size, the lands as SMD pads of the same number on their own layers (S304_full_27 H3-H5)
+            # the drill's size, the lands as SMD pads of the same number on their own layers (S304_Nano_27FPS H3-H5)
             raise SystemExit(f"{f['ref']} pad {pd['num']}: an unplated pad with copper on some layers only: draw the "
                              f"hole (size = drill, no copper layer) and the lands as SMD pads of the same number")
         if pd.get("sizes"):  # per-copper-layer sizes: KiCad custom padstack, every copper layer set explicitly
@@ -568,7 +568,7 @@ PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z
 SPOKE_MASKS = {}  # layer -> [(join id, spoke strip clipped to its relief)]
 PENDING_RELIEFS = []  # (join id, layer, keep-out polygon set) when relief_spokes_cross is on (or a join's cross)
 # a join's own `cross` (sensor boards, 2026-12-10, the user's "fix it"): relief_spokes_cross for the listed spokes of
-# that one join (e.g. S304_full C6.2's S spoke through V059's relief): those spokes, clipped to their own relief, are
+# that one join (e.g. S304_18FPS C6.2's S spoke through V059's relief): those spokes, clipped to their own relief, are
 # taken out of the other joins' keep-outs on that layer; keep-outs they do not overlap are left exactly as drawn
 JOIN_CROSS = any(j.get("cross") for j in plan.get("joins", []))
 

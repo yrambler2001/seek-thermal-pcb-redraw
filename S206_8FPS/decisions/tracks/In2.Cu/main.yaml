@@ -1,7 +1,7 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# S206_half In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b206h, 2026-12-02). SUPPOSED copper: no photo of
+# S206_8FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b206h, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
 # on In1 as plain traces, no pour; where the X-ray shows a path it is followed (x01 for FLAG+), elsewhere the shortest
 # clean route. Start: the layer trial lt206's sketch after S2 (work/sensors/g3m/g3m206/routes_S206_half_s2.yaml, D1-D9,

@@ -1,7 +1,7 @@
 # 2026-12-03: the user re-drew the inner tracks in KiCad (tools/kicad_import.py): re-routed and new tracks are in
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
-# In2.Cu tracks of sensor board S304_full (PCB2436 REV3), step S3b (G3), drafter t3b304f, 2026-12-02. SUPPOSED copper:
+# In2.Cu tracks of sensor board S304_18FPS (PCB2436 REV3), step S3b (G3), drafter t3b304f, 2026-12-02. SUPPOSED copper:
 # no photo of the inner layers. In2 = the routes (the user's G3 answer 4a): every numbered join not on In1 as plain
 # traces, no pour (the X-ray shows no inner line where these run: an unpoured layer's thin trace does not show).
 # Numbers here: 2 (+2V8, V005 -> V033 -> V056), 4 (CAM_VCC21, V010 -> V034; moved off the X-ray's x03 band, which has no

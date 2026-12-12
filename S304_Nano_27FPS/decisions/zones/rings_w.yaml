@@ -1,4 +1,4 @@
-# S304_full_27 ring-flat pad zones, west half (x < 450): step 8b drafter d8w27, 2026-12-03. The user's G4 answer 5b,
+# S304_Nano_27FPS ring-flat pad zones, west half (x < 450): step 8b drafter d8w27, 2026-12-03. The user's G4 answer 5b,
 # exactly as board D (D/decisions/zones/fcu.yaml / bcu.yaml PZF_ / PZB_): a via whose F.Cu or B.Cu ring the original cuts
 # back flat beside other-net copper gets a smaller round ring on that layer (vias.yaml dia_layers = 2 x its deepest
 # photo flat, rounded down to 0.05) plus this round zone of its net, d 15.8 (the board's ring) on the via centre, with

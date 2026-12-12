@@ -1,11 +1,11 @@
-# AGREED reading of S304_full_27 (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
-# S304_full_27 F.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
+# AGREED reading of S304_Nano_27FPS (orchestrator, 2026-12-02): = team 2's reading; the one difference (B.Cu: C5.1 / V002 / V003 / C4.1 one piece) settled by third reader n3a as team 2 (sensors_common/reviews/step4b_spots_n3a.md). Copied unchanged from netlist/team2/F.Cu.yaml.
+# S304_Nano_27FPS F.Cu -- netlist reader n2s27, team 2 (G2 step 4b), 2026-12-02.
 # How: visual reading of view.py crops of F.Cu (4_Top_No_Shutter: the sensor side WITH its mask; copper shows through the
 # mask as a teal, grainy area; bare laminate under the mask reads darker blue ("cloud"); every copper edge under the mask
 # carries a thin white highlight, so a trace reads as a "tube" of two white lines inside a blue clearance channel), at
 # 3x-24x, with --labels and --mark for the 23 bond lands and the vias; spot checks with measure.py `level` (g / b ratio:
 # pour copper ~0.77-0.89, laminate gaps 0.60-0.73, white edges ~1.0) batched along chosen lines (my scripts gb.py /
-# prof.py / ringgb.py in work\S304_full_27\views\n2s27\ only run measure.py level at points I chose; no thresholding,
+# prof.py / ringgb.py in work\S304_Nano_27FPS\views\n2s27\ only run measure.py level at points I chose; no thresholding,
 # no regions). XRay / XRay@A looked at for the die area and TH2.
 # What F.Cu is: one pour over the whole sensor side (likely the ground pour: the 21-via grid and the bottom vias sit in it
 # without a clearance ring, i.e. as a plain dimple); a fan of 16 traces from the bond lands U3.* to 16 vias above the die;

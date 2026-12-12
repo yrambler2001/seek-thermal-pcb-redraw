@@ -1,4 +1,4 @@
-# S206_half component-side designators (step 7, S4a drafter d4a206hs, 2026-12-03). One entry per component-side part
+# S206_8FPS component-side designators (step 7, S4a drafter d4a206hs, 2026-12-03). One entry per component-side part
 # (24): 22 printed (as printed: the user's G4 answer 3a) + X1 / C11 hidden (under the potting dome, nothing printed).
 # All 22 are printed at one angle, reading from below along +y (rot 90, mirrored = B.SilkS default) and one size.
 # Printed ink boxes measured on B.Mask (registered on B.Cu within 0.1 mil; silk taken as printed, fab_shift silk 0) in

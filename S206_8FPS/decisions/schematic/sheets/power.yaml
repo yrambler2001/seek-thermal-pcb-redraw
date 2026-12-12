@@ -1,8 +1,8 @@
-# S206_half, sheet "Power" (page 3, A4), drafter yp (phase 3, 2026-12-04). Flow left -> right, supplies up, ground
+# S206_8FPS, sheet "Power" (page 3, A4), drafter yp (phase 3, 2026-12-04). Flow left -> right, supplies up, ground
 # down. Blocks: the board's own LDO (template sensor_ldo: VIN_A from P3.22 -> U2 LP5907 -> +2V8_CAM for the die's
 # rails on the Sensor sheet; EN = FPA_EN from the main board, R5 22k pull-down) at the top left, the ERC power flags
 # (style 4.5: VIN_A and GND, the rails fed from P3 with no power output on them) at the bottom of the page.
-# S206_half's pads run as the template's; its output cap is C8 (refs T_C9: C8). +2V8_CAM takes no flag (U2 OUT
+# S206_8FPS's pads run as the template's; its output cap is C8 (refs T_C9: C8). +2V8_CAM takes no flag (U2 OUT
 # is a power output); the die rails CAM_VCC2 / 14 / 16 and FLASH_VCC take theirs on the Sensor sheet where R2 makes
 # them.
 

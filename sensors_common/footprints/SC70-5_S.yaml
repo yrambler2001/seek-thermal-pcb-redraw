@@ -1,7 +1,7 @@
 name: SC70-5_S
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-353_SC-70-5.step", offset: [0, 0, 0], rotate: [0, 0, -90], scale: [1, 1, 1], source: "KiCad 10 library (Package_TO_SOT_SMD)", note: "STEP 8 m8s (2026-12-03): U4 of S206_half and S304_half, an SC-70-5 marked 'AG' (part not identified). KiCad's SOT-353_SC-70-5 (JEDEC MO-203 AA: 2.0 x 2.1 mm over the leads, 1.1 high) is the package exactly. KiCad's footprint has pin 1 top-left with 1-3 down the left, 4-5 up the right; this type pin 1 bottom-left with 1-3 to +x on the +y row: rotate z -90. Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 2.000 x 2.100 x 1.100 mm, centred 0.00 mil, seated on the bottom face, the five leads on the five lands, the pin-1 mark at local (-18.1, -8.3) mil, nearest land 1."}
-description: "SC-70-5 / SOT-353 (U4 of S206_half and S304_half, marked 'AG'): 3 + 2 lands, the corner lands 21.9 x 22.5 pulled outward (centres +-29.45 mil, the leads at 0.65 mm), middle land 13.9 x 22.5, rows 70.54 mil apart; component view, pin 1 bottom-left"
+model: {file: "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-353_SC-70-5.step", offset: [0, 0, 0], rotate: [0, 0, -90], scale: [1, 1, 1], source: "KiCad 10 library (Package_TO_SOT_SMD)", note: "STEP 8 m8s (2026-12-03): U4 of S206_8FPS and S304_9FPS, an SC-70-5 marked 'AG' (part not identified). KiCad's SOT-353_SC-70-5 (JEDEC MO-203 AA: 2.0 x 2.1 mm over the leads, 1.1 high) is the package exactly. KiCad's footprint has pin 1 top-left with 1-3 down the left, 4-5 up the right; this type pin 1 bottom-left with 1-3 to +x on the +y row: rotate z -90. Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 2.000 x 2.100 x 1.100 mm, centred 0.00 mil, seated on the bottom face, the five leads on the five lands, the pin-1 mark at local (-18.1, -8.3) mil, nearest land 1."}
+description: "SC-70-5 / SOT-353 (U4 of S206_8FPS and S304_9FPS, marked 'AG'): 3 + 2 lands, the corner lands 21.9 x 22.5 pulled outward (centres +-29.45 mil, the leads at 0.65 mm), middle land 13.9 x 22.5, rows 70.54 mil apart; component view, pin 1 bottom-left"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (A-D have no SC-70; B's SOT523_3P is a 3-lead part).
   PART: U4 (silk "U4" on both half boards, the user's values photos IMG_9517 / IMG_9519 label it U4 beside C13 100n
@@ -12,23 +12,23 @@ note: >-
   step 4 reads its wiring; the orchestrator may ask the user for the part).
   MEASURED on B.Cu (work/sensors/fp3b: vertical profiles every 1 mil across each land, horizontal ones at 5 y per
   row, Otsu 144-164; the lands have a dark etch rim ~1 mil wide, the 50 % edge taken):
-  S304_half: corner lands x 399.6-421.0 / 457.5-480.5 (top row) and 398.6-421.5 / 457.2-480.2 (bottom), middle
+  S304_9FPS: corner lands x 399.6-421.0 / 457.5-480.5 (top row) and 398.6-421.5 / 457.2-480.2 (bottom), middle
   432.0-446.5; rows y 481.5-504.1 / 552.0-574.7 (middle land 480.5-504.2) -> centre (439.65, 528.05).
-  S206_half: corner lands 400.1-421.8 / 459.4-481.0 (top) and 399.8-421.8 / 459.3-481.0 (bottom), middle 434.0-447.3;
+  S206_8FPS: corner lands 400.1-421.8 / 459.4-481.0 (top) and 399.8-421.8 / 459.3-481.0 (bottom), middle 434.0-447.3;
   rows 484.4-507.1 / 555.3-577.4 (middle 484.0-506.9) -> centre (440.6, 531.05).
-  Relative to each centre: outer ends +-40.45 on both boards; inner sides +-18.25 (S304_half) / +-18.8 (S206_half);
+  Relative to each centre: outer ends +-40.45 on both boards; inner sides +-18.25 (S304_9FPS) / +-18.8 (S206_8FPS);
   middle land 14.5 / 13.3 wide; rows 70.5 / 70.6 apart; land heights 22.0-22.8. The boards differ by <= 0.6 per
   edge (the inner sides and the middle land's sides only; the outer ends and rows agree within 0.1): one type with
   the means (corner lands +-18.5 .. +-40.45 = 21.95 wide, centres +-29.475; middle 13.9; height 22.55; rows
-  +-35.27). DOUBTFUL (orchestrator): if ~0.6 per edge counts as a variant, split S304_half (inner sides +-18.25,
-  middle 14.5) / S206_half (+-18.8, 13.3).
+  +-35.27). DOUBTFUL (orchestrator): if ~0.6 per edge counts as a variant, split S304_9FPS (inner sides +-18.25,
+  middle 14.5) / S206_8FPS (+-18.8, 13.3).
   The corner lands' centres (+-29.5) lie ~3.9 mil outside the leads (+-25.6, 0.65 mm): the original's own land
   pattern, not a standard SOT-353 land; drawn as measured.
   PINS (SOT-353 standard, component view: 1-2-3 bottom left to right on the 3-lead side, 4-5 top right to left):
   pin 1 = the 3-lead side's end beside the moulded dot = board TOP-LEFT land on both boards (side bottom, rot 0).
 pads:
   - {num: 1, shape: rect, at: [-29.475, 35.27], size: [21.95, 22.55], note: "board top-left (the 3-land row is the board's top row on both half boards)"}
-  - {num: 2, shape: rect, at: [0, 35.27], size: [13.9, 22.55], note: "middle land (S304_half 14.5 / S206_half 13.3 wide)"}
+  - {num: 2, shape: rect, at: [0, 35.27], size: [13.9, 22.55], note: "middle land (S304_9FPS 14.5 / S206_8FPS 13.3 wide)"}
   - {num: 3, shape: rect, at: [29.475, 35.27], size: [21.95, 22.55]}
   - {num: 4, shape: rect, at: [29.475, -35.27], size: [21.95, 22.55]}
   - {num: 5, shape: rect, at: [-29.475, -35.27], size: [21.95, 22.55]}

@@ -1,9 +1,9 @@
 name: TP_D17.3
 type: smd
-description: "round test land d 17.3, bare (no paste): TP1 of S206_half (board B's TP_D17.3)"
+description: "round test land d 17.3, bare (no paste): TP1 of S206_8FPS (board B's TP_D17.3)"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). B's VALUES (B/decisions/footprints/TP_D17.3.yaml, geometry
-  only), verified on S206_half: TP1 (silk "TP1" beside it on B.Mask; gold land, nothing fitted) at (419.72, 373.71)
+  only), verified on S206_8FPS: TP1 (silk "TP1" beside it on B.Mask; gold land, nothing fitted) at (419.72, 373.71)
   on the component side, a round land with a trace to its left in a round clearance d ~31.4. measure.py circle
   (rays -150..150 deg, away from the trace): B.Cu d 17.67 (71/72 rays, rms 3.2 px: the land's dark etch rim), B.Mask
   (gold disc inside the opening) d 17.39 (rms 0.5 px) -> 17.5, within 0.4 of B's 17.3 (B: B.Cu 17.1-17.66, B.Mask

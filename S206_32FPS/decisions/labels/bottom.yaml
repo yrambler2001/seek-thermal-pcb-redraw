@@ -1,5 +1,5 @@
 # Component-side designators (step 7, drafter d4a206f, 2026-12-03). One entry per bottom part (14), all printed.
-# ADDED, not faithful: S206_full prints no designator (survey g4m206 sec. 3; the user's G4 answer 3a: "S206_full's added
+# ADDED, not faithful: S206_32FPS prints no designator (survey g4m206 sec. 3; the user's G4 answer 3a: "S206_32FPS's added
 # as on B"; this board splits B's circuit). KiCad's stroke font in ONE class, board B's bottom class size [13.0, 12.5],
 # thick 3.1 (ink 16.1 tall, a two-character name ~22.1 long), mirrored (B.SilkS default), rot 0, or 90 where the free
 # room is vertical (the cap column: 21 between R2's openings and the caps', 15 between the rows). Placed by me next to

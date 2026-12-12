@@ -1,4 +1,4 @@
-# Board S304_full_27, sensor-side (F) mask openings that are not a land's own (step 7, drafter d4a27, 2026-12-03).
+# Board S304_Nano_27FPS, sensor-side (F) mask openings that are not a land's own (step 7, drafter d4a27, 2026-12-03).
 # The sensor side's mask photo F.Mask is the F.Cu photo itself (4_Top_No_Shutter: the thin blue mask over the copper;
 # no individual land opening on this face, so the fab's F mask shift is taken as (0, 0), frame.yaml fab_shift):
 # design = photo. The die is still mounted on the only sensor-side photo: the mask runs up to the die's edges on all

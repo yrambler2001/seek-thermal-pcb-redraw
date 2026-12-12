@@ -1,5 +1,5 @@
-# F.Cu tracks of board S304_full (sensor side), drafter t3a304f, step S3a (2026-12-02).
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_full): thin w 2.76 (0.07 mm) on every fan trace; own widths
+# F.Cu tracks of board S304_18FPS (sensor side), drafter t3a304f, step S3a (2026-12-02).
+# Classes (DRAFTING.md "Width classes, sensor boards", S304_18FPS): thin w 2.76 (0.07 mm) on every fan trace; own widths
 # here: the die-strip run-ons of U3.20 / U3.18 / U3.1 w 3.94 (0.1 mm), U3.1's run-down to the band w 4.33 (0.11 mm).
 # Reading rule on this photo (blue mask): masked traces with measure.py cut --thr 95 (the envelope = copper + both mask
 # rims, design = raw - 2.33; centreline = the envelope's middle); the bare tails / bars in the bond window (cream /
@@ -7,7 +7,7 @@
 # profiles (--angle 90) whose centres give x-y / x+y. Every corner is chosen so each segment is exactly 0 / 45 / 90 deg on
 # the measured centreline. Where the axis passes within ~0.5 of a via / land centre over a long run it is put through the
 # centre (the shift is given); otherwise the run stays on its axis and a short stub inside the ring joins the centre.
-# Crops work\S304_full\views\t3a304f\F_*.png; batch helper (measure.py cut at chosen points only) in the scratchpad.
+# Crops work\S304_18FPS\views\t3a304f\F_*.png; batch helper (measure.py cut at chosen points only) in the scratchpad.
 # Not tracks here (step 6): the F1 pour (teal + cream), its necks to the x 166 via column, the relief spokes, the die
 # strip x ~292.6-298.6 and the band under the die (y ~415-420), the pour neck at (559.5, 322).
 - {id: TF001, net: CAM_VCC21, w: 2.76, path: [V010, [262.94, 182.64], [262.94, 209.84], [267.331, 214.231], U3.21], note: "group F2. Vertical run x 262.94 (cut --angle 0 thr 95 at y 190 / 196 / 202: 262.88 / 262.93 / 263.00, env 4.29 / 4.60 / 4.76 -> 2.0-2.4 design); it passes 7.0 right of V010's centre (on the ring's rim), so a 45-deg stub from V010's centre joins it at (262.94, 182.64), where the vertical's copper starts (profile x 262: plateau y 182.3-211.7). Bend into the land: 45-deg x-y 53.1 (cuts --angle 135 at (264.5, 211) / (266, 212.5): 53.02 / 53.14; bare-tail cuts at x 266 / 267.5 lie on it: 53.15 / 53.64), then horizontal into U3.21 (y 214.231). Tail widths in the window (vertical cuts on the diagonal) 3.50 / 3.64 -> ~2.5 across: thin."}

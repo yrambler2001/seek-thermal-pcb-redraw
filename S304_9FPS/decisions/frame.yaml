@@ -7,7 +7,7 @@ rotation_deg: -0.05
 origin_px: [248.167, 426.722]
 note: >-
   Step 1 (agent r12s304h, 2026-12-01). SCALE from P3's 0.4 mm pitch (the board-to-board connector on the component side;
-  it has 2 rows of 14 lands, not 2 x 12: 28 lands, S304_half/frame_points.yaml). Land centres on B.Cu (sanded, 28 lands:
+  it has 2 rows of 14 lands, not 2 x 12: 28 lands, S304_9FPS/frame_points.yaml). Land centres on B.Cu (sanded, 28 lands:
   50 % edges of the two long sides, median of 18 profiles each) and on B.Mask (the 28 openings, same method): a joint
   fit (one pitch, own offset per row) gives 128.495 +- 0.038 px per land (B.Cu, rms 0.77 px) and 128.476 +- 0.036
   (B.Mask, rms 0.73) -> 321.24 +- 0.10 / 321.19 +- 0.09 px/mm; both photos together 321.21 +- 0.07 px/mm (the pitch runs
@@ -51,9 +51,9 @@ layers:
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:
-  F.Mask: {mask: [-0.24, 0.42], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): TH2 (-0.31, +0.36), TH1 (-0.16, +0.47) (two openings); silk taken as printed"}
-  B.Mask: {mask: [0.40, 1.10], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_half 1): L1-L3 dy +0.94 / +1.19 / +1.00 (n 15 pairs), R2 (+0.46, +1.26), 0402 (+0.28, +1.48), U4 (+0.41, +1.59), P3 dy +0.98 (n 17), U3 (+0.73, +0.56); the opposite sense to the sister S304_full; silk taken as printed"}
-# maskcheck.py's colour classes (g4m304 sec. 7): as S304_full, WHITE = S <= 120 on both photos. F also the dark class
+  F.Mask: {mask: [-0.24, 0.42], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_9FPS 1): TH2 (-0.31, +0.36), TH1 (-0.16, +0.47) (two openings); silk taken as printed"}
+  B.Mask: {mask: [0.40, 1.10], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_9FPS 1): L1-L3 dy +0.94 / +1.19 / +1.00 (n 15 pairs), R2 (+0.46, +1.26), 0402 (+0.28, +1.48), U4 (+0.41, +1.59), P3 dy +0.98 (n 17), U3 (+0.73, +0.56); the opposite sense to the sister S304_18FPS; silk taken as printed"}
+# maskcheck.py's colour classes (g4m304 sec. 7): as S304_18FPS, WHITE = S <= 120 on both photos. F also the dark class
 # for the window's olive bare laminate (drafter d4a304h): h <= 45, S <= 170, V <= 160 -- on their build OPEN+ 6866 ->
 # 476 mil^2, WHITE unchanged 4841 (orchestrator, 2026-12-03).
 maskcheck:

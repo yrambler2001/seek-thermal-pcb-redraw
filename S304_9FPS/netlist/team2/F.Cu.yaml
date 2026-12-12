@@ -1,4 +1,4 @@
-# S304_half F.Cu reading -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
+# S304_9FPS F.Cu reading -- reader n2s304h, team 2 (G2 step 4b), 2026-12-02.
 # How: by eye on view.py crops of F.Cu (3_Top_No_Shutter: copper seen through the thin mask; teal = masked copper,
 # blue = masked laminate, cream/gold = bare copper (no mask), olive = the shutter's glue ring), whole board in 160-mil
 # tiles at zoom 5, the fan-out to the die at 40-90 mil, zoom 10-28; measure.py cut / level (green channel) at chosen

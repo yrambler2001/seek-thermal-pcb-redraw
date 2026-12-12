@@ -1,5 +1,5 @@
-# S206_full, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U3 with its supply (template
-# die18) and the die's bus from P3 (global labels, the column at x 2000), drawn as S206_half's (same columns, same
+# S206_32FPS, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U3 with its supply (template
+# die18) and the die's bus from P3 (global labels, the column at x 2000), drawn as S206_8FPS's (same columns, same
 # line levels) without the oscillator: the die sits 2400 mil further left, the frame ends at x 8000.
 # Die U3 at [6800, 4900]: R2 line order 3-6 VCC16 / 2-7 VCC14 / 1-8 VCC2 / 4-5 unused (own R2 rot 270 + mirror x,
 # 200 mil above the template's: its outputs on the rail points, pin 5 on [-4400, -2800] with a no-connect; its inputs
@@ -8,7 +8,7 @@
 # The bus: MCLK (straight to land 12) y 4100, ARESET_N 4300, the SPI lines through R3 (Device:R_Pack04_Split, one unit
 # per line, P3 side left; columns x 2500 / 3500) SCT_NSS 4600, SCLK 4900, MOSI 5200 (straight), MISO 5500; then the
 # funnel into the die's pins (MCLK 4700 ... MISO 5300). The die-side SPI nets stay on this sheet: local labels CAM_*
-# on their lines at x 4600 (S206_half: global labels on drops there, its flash shares them).
+# on their lines at x 4600 (S206_8FPS: global labels on drops there, its flash shares them).
 frames:
   - {at: [1000, 700], size: [7000, 5750], title: "Image sensor: +2V8_CAM -> die (U3), SPI via R3 to P3"}
 templates:

@@ -1,6 +1,6 @@
 name: MH_PTH_43_61
 type: tht
-teardrops: false   # step 8a (orchestrator, 2026-12-03): moved here from the per-pad `teardrop: false` entries (S304_full TH1, S304_full TH2; teardrops/main.yaml): none of this type's lands shows a flare on the photo (S3c)
+teardrops: false   # step 8a (orchestrator, 2026-12-03): moved here from the per-pad `teardrop: false` entries (S304_18FPS TH1, S304_18FPS TH2; teardrops/main.yaml): none of this type's lands shows a flare on the photo (S3c)
 description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu, In1.Cu and B.Cu: the shutter coil's terminal TH1 (FLAG-, the user's number 8; step 8 d8s304f: In1.Cu added, where FLAG-'s inner track leaves; TH2 (number 5) is MH_PTH_43_61_IN2, the same land with In2.Cu)"
 note: >-
   Step 2, drafter r12s304f (2026-12-01). Gradient circle fits (240 rays): hole (ring inner edge) TH2 F.Cu 351.73 px (rms

@@ -1,18 +1,18 @@
-# Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_full step 9, 2026-12-03). Joined with jlcpcb.yaml
+# Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_18FPS step 9, 2026-12-03). Joined with jlcpcb.yaml
 # by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a / D's
 # webs answer (every web between two separate openings >= 4 mil = JLCPCB's 0.10 mm bridge on blue mask, the openings shrunk
 # just enough: a 4.05 web), 13a (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as
 # little as needed: opening distance = land distance - expansion, the expansion rounded down to 0.01) and 5a (R5.2 | TP1.1
 # merged into one opening: drawn as new mask graphics, see the end). Measured on the readback of the private
 # builds v9pmfj (JLCPCB) / v9pmfp (PCBWay) with shapely (helpers work/sensors/g5v/v9pm/: mask9.py webs / 13a, solve.py /
-# opt.py the candidate openings, merge.py the 5a fills); report S304_full/reviews/step9_variants_v9pm.md.
+# opt.py the candidate openings, merge.py the 5a fills); report S304_18FPS/reviews/step9_variants_v9pm.md.
 # Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 / R2 (rot 0) [x, y] = [along, across].
 # The tracks drafter (v9pt) and the pour drafter (v9pzf) move copper near some of these lands: 13a is measured again on
 # the builds with their final files (the report says on which).
 mask:
   # 12a: P3's 28 webs (0.4 mm pitch, lands 7.25 wide, gap 8.50; the step-7 opening 2.6 leaves 3.30 between every two
   # neighbours of a row and at the four MP tabs) -> 4.06: the openings narrowed ACROSS the lands only (2.6 -> 2.22 per
-  # side), the land ends keep 2.6 (draw.py's `mask xy` polygon per land, as S304_half's P3)
+  # side), the land ends keep 2.6 (draw.py's `mask xy` polygon per land, as S304_9FPS's P3)
   - {ref: P3, mask: [2.22, 2.6], note: "12a (D's webs answer, 4.05 at JLCPCB): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.058 (8.498 - 2 x 2.22); across the lands only, the ends keep the step-7 2.6; the photo's webs read 3.3 (the original's own, below the fab's bridge)"}
   # 13a on P3: the GND strip TB025 past the inner ends of P3.8 / P3.12 (x 617), MCLK TB028 below P3.6's outer end
   - {ref: P3, pads: [8, 12], mask: [2.22, 1.69], note: "13a: P3.8 [MCLK] / P3.12 [FPA_EN] inner ends 2.639 from TB025 GND (x 617.2; the land 5.239 from it) -> 3.549: the ends 2.6 -> 1.69, across 2.22 as the rest of P3"}
@@ -26,7 +26,7 @@ mask:
   - {ref: TP15, mask: 2.12, note: "13a: TP15.1 [DATA6] 2.578 from TB039 DATA5 at (580.2, 456.4) -> 3.548 (3.1 -> 2.12)"}
   - {ref: TP7, mask: 2.36, note: "13a: TP7.1 [RW] 2.822 from TB018 FRAME at (528.3, 223.6) -> 3.553 (3.1 -> 2.36); its web to L1.6 4.12 -> 4.86"}
   # 12a: the three TP webs below 4 (each TP's opening shrunk: the test land's opening is no solder fillet; the photo's
-  # TP9 / TP12 rings read ~1 smaller than drawn there, TP3 / R1.2 both as drawn, crops work/S304_full/views/v9pm/)
+  # TP9 / TP12 rings read ~1 smaller than drawn there, TP3 / R1.2 both as drawn, crops work/S304_18FPS/views/v9pm/)
   - {ref: TP9, mask: 1.60, note: "12a: TP9.1 | L1.1 web 2.565 -> 4.06 (TP9's opening 3.1 -> 1.60; the photo's TP9 ring edge ~1 inside the drawn one, its web ~3.6)"}
   - {ref: TP3, mask: 1.64, note: "12a: TP3.1 | R1.2 web 2.603 -> 4.05 (TP3's opening 3.1 -> 1.64; the photo's web ~2.7, both openings as drawn)"}
   - {ref: TP12, mask: 2.02, note: "12a: TP12.1 | L3.5 web 2.985 -> 4.06 (TP12's opening 3.1 -> 2.02; the photo's TP12 ring edge ~1.3 inside the drawn one, L3.5's ~1.4: its web ~3.8)"}

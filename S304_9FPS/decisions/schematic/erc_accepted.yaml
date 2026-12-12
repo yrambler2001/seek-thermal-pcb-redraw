@@ -1,4 +1,4 @@
-# S304_half: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
+# S304_9FPS: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 3; the drafters' lists in
 # schematic/reviews/sc3_ya.md, sc3_ys1.md, sc3_ys2.md).
 - {type: pin_to_pin, where: "Symbol U3 Pin 3 [", note: "flash WP#/SIO2 tied to FLASH_VCC as built (the rail carries its PWR_FLAG)"}
 - {type: pin_to_pin, where: "Symbol U3 Pin 7 [", note: "flash HOLD#/SIO3 tied to FLASH_VCC as built (the rail carries its PWR_FLAG)"}

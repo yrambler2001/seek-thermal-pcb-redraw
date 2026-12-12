@@ -1,5 +1,5 @@
-# Board S304_full_27, component-side silk that belongs to no part (step 7, drafter d4a27, 2026-12-03): the designer's
-# texts "QVGA" (the sensor's resolution, as on S304_half) and the board number "PCB5103" / "REV1" (two lines, centred on
+# Board S304_Nano_27FPS, component-side silk that belongs to no part (step 7, drafter d4a27, 2026-12-03): the designer's
+# texts "QVGA" (the sensor's resolution, as on S304_9FPS) and the board number "PCB5103" / "REV1" (two lines, centred on
 # one another). Measured on B.Mask like the designators (labels/bottom.yaml header: scratchpad d4a27/inkbox.py row /
 # column profiles, gray >= 150 and S 22-100, runs >= 2 mil; per-glyph boxes where trace shine touches the text); silk
 # taken as printed (frame.yaml fab_shift silk (0, 0)): design = photo. KiCad's stroke font, mirrored (they read from the

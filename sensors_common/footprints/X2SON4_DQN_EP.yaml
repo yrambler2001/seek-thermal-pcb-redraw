@@ -1,7 +1,7 @@
 name: X2SON4_DQN_EP
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm.step", offset: [0, 0, 0], rotate: [0, 0, -90], scale: [1, 1, 1], source: "KiCad 10 library (Package_DFN_QFN), closest model", note: "STEP 8 m8s (2026-12-03): U2 TI LP5907SNX-2.8/NOPB of S206_half and S304_half, X2SON-4 DQN0004A: 1.0 x 1.0 mm, 0.4 max high, pitch 0.65 (datasheets/LP5907 p.49). Board A's land type and A's model: KiCad's closest OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm (TI's model only via Ultra Librarian, a portal with login), unscaled (1.0 x 1.0 x 0.385 mm); its pin 1 top-left with 1-2 down the left, this type's 1 bottom-left, 2 bottom-right: rotate z -90 (A's transform). Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 1.000 x 1.002 x 0.385 mm, centred 0.00 mil, seated on the bottom face, terminals on lands 1-4 and the pad on the diamond, the pin-1 dimple at local (-12.8, -12.7) mil, nearest land 1."}
-description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_half and S304_half): board A's land type -- 4 lands 12.5 x 17.5 mil, 0.65 mm pitch along x, rows 38.5 mil apart, 45-deg chamfer 6.25 at the corner facing the 22 mil diamond (5); component view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
+model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm.step", offset: [0, 0, 0], rotate: [0, 0, -90], scale: [1, 1, 1], source: "KiCad 10 library (Package_DFN_QFN), closest model", note: "STEP 8 m8s (2026-12-03): U2 TI LP5907SNX-2.8/NOPB of S206_8FPS and S304_9FPS, X2SON-4 DQN0004A: 1.0 x 1.0 mm, 0.4 max high, pitch 0.65 (datasheets/LP5907 p.49). Board A's land type and A's model: KiCad's closest OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm (TI's model only via Ultra Librarian, a portal with login), unscaled (1.0 x 1.0 x 0.385 mm); its pin 1 top-left with 1-2 down the left, this type's 1 bottom-left, 2 bottom-right: rotate z -90 (A's transform). Checked in private build m8s (kicad-cli GLB export; renders work/<board>/views/m8s): 1.000 x 1.002 x 0.385 mm, centred 0.00 mil, seated on the bottom face, terminals on lands 1-4 and the pad on the diamond, the pin-1 dimple at local (-12.8, -12.7) mil, nearest land 1."}
+description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_8FPS and S304_9FPS): board A's land type -- 4 lands 12.5 x 17.5 mil, 0.65 mm pitch along x, rows 38.5 mil apart, 45-deg chamfer 6.25 at the corner facing the 22 mil diamond (5); component view: 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). A's VALUES (A/decisions/footprints/X2SON4_DQN_EP.yaml:
   geometry and pad numbering only; A's mask, model and silk are not copied), VERIFIED on the two HALF boards, where the
@@ -11,16 +11,16 @@ note: >-
   two rows, read by its groups of three), the same LDO as A / B / C / D's U1. Pinout (datasheet p.3): 1 OUT, 2 GND,
   3 EN, 4 IN, 5 thermal pad.
   MEASURED on B.Cu (work/sensors/fp3b rowscan.py / vends.py, horizontal profiles at y 66-126, vertical ones every 1
-  mil, Otsu 150-170): S206_half left column x 577.0-588.6 (top and bottom lands, 11.1-11.6 wide), right column
+  mil, Otsu 150-170): S206_8FPS left column x 577.0-588.6 (top and bottom lands, 11.1-11.6 wide), right column
   602.1-614.7 (bottom-right 602.8-614.0) -> columns centred 595.7, inner sides +-6.75, outer sides +-18.85, column
   centres +-12.8 (A: +-12.8 = 0.65 mm), width ~11.6-12.0 (A 12.5); inner ends (towards the diamond) 86.5 / 107.2-107.3
   -> +-10.35 about y 96.85 (A +-10.5); the chamfer cut 1.8 at 4.6 mil from the inner side (A's 6.25 leg gives 1.65).
-  S304_half: left column 574.9-587.3 (12.1-12.4 wide), right 601.1-615.2 (its right side merges into copper) -> inner
+  S304_9FPS: left column 574.9-587.3 (12.1-12.4 wide), right 601.1-615.2 (its right side merges into copper) -> inner
   sides +-6.95 about x 595.1; inner ends 83.5 (top-left) / ~104 (bottom-right) -> +-10.25 about y ~93.8. Diamond
-  (45-deg profiles across its free edges) 20.4-21.7 (S206_half) / 21.5-22.4 (S304_half), A 22. Outer ends: not
+  (45-deg profiles across its free edges) 20.4-21.7 (S206_8FPS) / 21.5-22.4 (S304_9FPS), A 22. Outer ends: not
   visible on either board (every land runs on into a pour or trace): A's 17.5 length kept.
-  Verdict: A's values (columns, inner ends, chamfer within ~0.3; the width reads 0.5-0.9 narrower on S206_half,
-  0.1-0.4 on S304_half, within the noise of these pour-joined edges). The two FULL boards (S206_full, S304_full) have
+  Verdict: A's values (columns, inner ends, chamfer within ~0.3; the width reads 0.5-0.9 narrower on S206_8FPS,
+  0.1-0.4 on S304_9FPS, within the noise of these pour-joined edges). The two FULL boards (S206_32FPS, S304_18FPS) have
   their own narrower lands (X2SON4_DQN_W10.3).
 pads:
   - {num: 1, shape: chamfrect, at: ["-0.325mm", 19.25], size: [12.5, 17.5], chamfer: 6.25, corners: [tr], note: "OUT"}

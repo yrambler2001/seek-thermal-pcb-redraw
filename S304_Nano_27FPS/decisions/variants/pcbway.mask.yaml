@@ -1,4 +1,4 @@
-# Variant "pcbway", part file of the drafter v9zz (solder mask; board S304_full_27 step 9, G5, 2026-12-03). Units mil.
+# Variant "pcbway", part file of the drafter v9zz (solder mask; board S304_Nano_27FPS step 9, G5, 2026-12-03). Units mil.
 # The mask webs (C's 12a; D's answer for this fab on blue: webs >= 4.5, "the openings shrunk just enough", D's sets
 # >= 4.55): PCBWay's mask bridge on a coloured (blue) mask is 4.5 mil in its normal class (4 medium). Measured on the
 # readback of the private build v9zzp (opening polygons incl. the 'mask trim' openings round tented vias; script

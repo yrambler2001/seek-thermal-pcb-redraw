@@ -1,4 +1,4 @@
-# Board S206_full, sensor side (F.Mask): mask openings that are not a land's own (step 7, drafter d4a206f, 2026-12-03).
+# Board S206_32FPS, sensor side (F.Mask): mask openings that are not a land's own (step 7, drafter d4a206f, 2026-12-03).
 # One window (the user's G4 answers; survey sensors_common/reviews/g4_method_survey_g4m206.md sec. 2): the big bare-gold
 # window over the GND pour with the die, its bond-land cavity, the 18 bond lands, H1 / H2 / H3 and 7 vias (V001, V032,
 # V039, V047, V053, V059, V060: they open with it; via_tent both tents the rest). It runs through the pour's 22-mil

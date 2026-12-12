@@ -1,4 +1,4 @@
-# S206_half, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U5 with its supply (template
+# S206_8FPS, sheet "Sensor" (page 4; drafter ys1, phase 3). One block: the 18-land die U5 with its supply (template
 # die18), the die's bus from P3 (global labels, the column at x 2000) and its clock (template mclk_osc).
 # Die U5 at [9200, 4900]: R2 line order 4-5 VCC16 / 3-6 VCC14 / 2-7 VCC2 / 1-8 FLASH_VCC (own R2 rot 270 + mirror x,
 # 100 mil above the template's, on the same eight points); every cap pin 1 on its rail (turn); no rail test points,

@@ -1,11 +1,11 @@
-# Board S304_full_27, component-side designators (step 7, drafter d4a27, 2026-12-03): one entry per bottom part (12), all
+# Board S304_Nano_27FPS, component-side designators (step 7, drafter d4a27, 2026-12-03): one entry per bottom part (12), all
 # printed on B.Mask (6_Bottom_No_Components; white-cyan ink, gray ~175-235, S ~40-60, on the blue mask gray ~75-90).
 # No C3 (a gap in the original's numbering), no outlines, no pin-1 marks.
 # Ink boxes: scratchpad d4a27/inkbox.py = profiles along rows / columns every 0.5 mil (sampled every 0.1, measure.py's
 # sampling): ink = gray >= 150 (the 50 % point ink / mask) and S 22-100 in a run >= 2 mil; each box edge = the median of
 # the 3 outermost lines, after leaving out lines that run into trace shine (the copper edges under the mask print as thin
 # bright lines of the same colour), via rims and land openings (named in the notes); where the text is cluttered (C1, C2,
-# C4, C5, L3, P3, U1, U2), edges read on zoom-16..18 crops (work/S304_full_27/views/d4a27/s_*.png), +-0.5. The original
+# C4, C5, L3, P3, U1, U2), edges read on zoom-16..18 crops (work/S304_Nano_27FPS/views/d4a27/s_*.png), +-0.5. The original
 # clips its silk round some tented vias (bubbles round V004 in C5, V008 / V010 in C2, V019 in C1): the fab's CAM, not
 # drawn (as C; step 9's notes).
 # Class (one for all twelve): KiCad's stroke font, size [21.0, w], thick 5.25, mirrored (B.SilkS default): the printed
