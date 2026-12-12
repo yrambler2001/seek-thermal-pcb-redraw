@@ -228,7 +228,7 @@ const $ = id => document.getElementById(id);
 const view = $('view'), stage = $('stage'), badge = $('badge'), statusEl = $('status'), loading = $('loading');
 const pinsEl = $('pins'), editor = $('editor');
 let S = null, s = 1, tx = 0, ty = 0, drag = null, cmode = false, editing = null;
-// comments are kept per PAGE (DATA.store: "shared" for out/review_sch_<B>, else the build): a rebuild keeps them
+// comments are kept per PAGE (DATA.store: "shared" for the board's "schematic review" page, else the build): a rebuild keeps them
 const KEY = `schreview-${DATA.board}-${(DATA.store || 'shared').replace(/\s+/g, '_')}-comments`;
 let comments = [];
 try { comments = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { comments = []; }

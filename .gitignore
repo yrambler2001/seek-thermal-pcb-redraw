@@ -2,8 +2,6 @@
 __pycache__/
 # generated files (schematic/output_layout.yaml, tools/paths.py; was out/ until 2026-12-12)
 output/
-# the old output folder: ignored until it has gone to the Recycle Bin (the user's OK after the output/ rebuild)
-out/
 work/
 *.jpg
 *.jpeg
