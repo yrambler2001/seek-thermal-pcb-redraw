@@ -12,8 +12,8 @@
 > `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
-> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
-> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
+> `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
 > 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
@@ -23,15 +23,22 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
 One of the five sensor boards: the shared inputs, the user's facts and decisions, the method and the stops are in
-`SENSORS.md`; the principle, conventions, decision-file fields and tools in the top-level `README.md`; the agent rules in
-`DRAFTING.md` (for this board every `Mosaic_PCB604_REV_B` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
+`docs/SENSORS.md`; the principle, conventions, decision-file fields and tools in `docs/METHOD.md`; the agent rules in
+`docs/DRAFTING.md` (for this board every `Mosaic_PCB604_REV_B` in its commands and paths reads `S304_Nano_27FPS`). This file holds the board's
 own inputs, measurements, results and status. Main board **Nano**, a split of board **Compact_Pro** (the user,
-SENSORS.md).
+docs/SENSORS.md).
 
 ## Inputs
 
-`S304_Nano_27FPS/inputs.yaml`. The aligned set `..\aligned_sensors\S304_full_27\` (5632 x 6464 px, every layer registered to
+`pcb/S304_Nano_27FPS/inputs.yaml`. The aligned set `..\aligned_sensors\S304_full_27\` (5632 x 6464 px, every layer registered to
 4_Top_No_Shutter; the component side from `bottom_flipped\`, top view). No inner-layer photo, no sanded sensor-side photo.
 
 | KiCad layer / photo layer | Photo |
@@ -59,7 +66,7 @@ oblique: pose C the least (faces 0.11 mm from the mid-plane), A the most (0.19 m
 
 ### Steps 1-2 draft: frame, registrations, outline, holes (agent r12s27, 2026-12-01; review rv12s27, fixes 2026-12-02)
 
-Report `S304_Nano_27FPS/reviews/step12_draft_r12s27.md` (saved by the orchestrator). Private build `--work r12s27`: readback 0,
+Report `pcb/S304_Nano_27FPS/reviews/step12_draft_r12s27.md` (saved by the orchestrator). Private build `--work r12s27`: readback 0,
 DRC 0 / 0. Scripts `work\S304_Nano_27FPS\r12s27\`, crops `work\S304_Nano_27FPS\views\r12s27\`. The orchestrator's decisions on
 the six questions (2026-12-01) are applied.
 - **Scale (decision 1, all five boards): px_per_mm = P3's pitch axis, the other axis as a linear field.** P3's 0.4 mm
@@ -87,7 +94,7 @@ the six questions (2026-12-01) are applied.
   H4 (76.67, 651.15) `MH_NPTH_64_98`, H5 (572.05, 651.69) `MH_NPTH_68_94`: non-plated corner holes with finished copper
   lands joined to the pour, each its own measured footprint (decision 6); H4's bore is not round, drawn round d 64 on the
   land centre (decision 5).
-- **The faces' artwork offset** (review rv12s27; SENSORS.md rule): the component-side rings / lands sit (-1.18, +0.75) mil
+- **The faces' artwork offset** (review rv12s27; docs/SENSORS.md rule): the component-side rings / lands sit (-1.18, +0.75) mil
   from the sensor-side ones (5 holes x B.Cu / B.Mask / B.Mask@Dirty, sd 0.44 / 0.37; the review (-1.1, +0.9); 12 vias
   (-0.85, +1.67), biased by the B pads' teardrops) while the drills agree: frame.yaml `canvas_B` = canvas + that constant,
   borrowed by the component-side artwork photos; checked with view.py: the B.Cu / B.Mask rings sit on the drawn pads
@@ -100,13 +107,13 @@ the six questions (2026-12-01) are applied.
 
 ### Step 3 draft: parts (drafter p3s27, 2026-12-02)
 
-Report `S304_Nano_27FPS/reviews/step3_draft_p3s27.md` (saved by the orchestrator). Private build `--work p3s27`: no PROBLEM line,
+Report `pcb/S304_Nano_27FPS/reviews/step3_draft_p3s27.md` (saved by the orchestrator). Private build `--work p3s27`: no PROBLEM line,
 readback 0; DRC 22 = clearance between U3's neighbouring bond lands (gap 3.82 mil = the type's 0.24 mm pitch minus its 5.63
 width: the original's lands; rules in step 8), no courtyard / hole finding. Scripts `work\S304_Nano_27FPS\p3s27\`, crops
 `work\S304_Nano_27FPS\views\p3s27\` (`chk_*.png`: every part on B.Cu / B.Mask@Parts, P3 also on B.Mask / B.Mask@Dirty, U3 on
 F.Cu).
 - **Files**: `decisions/parts/bottom.yaml` (12 parts) and `decisions/parts/top.yaml` (U3); all on the shared land types
-  (`sensors_common/footprints/`), no board-own type. Centres from `measure.py rect` on B.Cu (clean edges; an unclean edge
+  (`pcb/sensors_common/footprints/`), no board-own type. Centres from `measure.py rect` on B.Cu (clean edges; an unclean edge
   replaced by the land's other edge +- half the land length), P3 from `measure.py pads` on **B.Mask and B.Mask@Dirty** (the
   brief: B.Cu's right row reads ~0.4 low there): (545.17, 402.81), rows 94.6 apart on the mask photos (type 94.96).
 - **Names**: printed (B.Mask silk, readable on the values photo IMG_9510): R1, R2, C1, C2, C4, C5, C6, C7, U1, U2, L3, P3
@@ -114,7 +121,7 @@ F.Cu).
   8-terminal chip arrays (grey, half-round terminations, unmarked), the same bodies as S304_18FPS's L1 / L2 / L4 and C's L2 /
   L5 (BK20104M121-T bead arrays on DATA0-7): 4-line filters; L3 the same kind (its 4 lines from P3 to the die's fan-out).
   **Named by role (provisional until step 4): U3** = the sensor die (no designator printed; C's U3).
-- **Since 2026-12-07** (the user's order): U1 / U2 are **L1 / L2**, refs and silk text (SCHEMATIC.md RP).
+- **Since 2026-12-07** (the user's order): U1 / U2 are **L1 / L2**, refs and silk text (docs/SCHEMATIC.md RP).
 - **Values** (the user's red labels on IMG_9510, matched by position): R1 51R, R2 10r (body '100'), C1 2u2, C2 1n, C4 2u2,
   C5 1n, C6 2u2, C7 1n; U1 / U2 / L3 no label ('4-line filter array 0804'); P3 DF40C-24DP-0.4V(51). The three 2u2 + 1n pairs
   and R2 are C's sensor-supply circuit (U3's VCC pins 2 / 19 / 21 each through one line of R2 with 2.2 uF + 1 nF; C's R2 is
@@ -135,13 +142,13 @@ F.Cu).
 - **Sense check (4c)**: sc27: + D = C; all 11 numbers supported; mating map = the table's columns; lands 18 / 20 run on under the die (question 3); P3.22 = D's +2V8; MCLK used (R1 51R).
 - **Nets**: `decisions/nets.yaml` 38 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt304: 4 layers (the X-ray's plane holding two strips from TH1 and V001 = In1 as drawn).
-- **S2 answers** (2026-12-02; SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
+- **S2 answers** (2026-12-02; docs/SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+ at P3 (P3.22 stays +2V8, D's rail); 3a: U3.18 / U3.20 on GND under the die (inferred); TH1 / TH2 already as C; 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3b).
-- **Pours (G3, stop S3c, 2026-12-02; SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3c).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; docs/SENSORS.md "G3 S3a / S3b results")**: classes 0.09 / 0.11 / 0.14 mm, own 0.19 mm (+2V8 link); outer F.Cu 19 / B.Cu 42 (t3a27, incl. the supposed joins from lands 1 / 18 / 20 under the die; review r3a27: 2 wrong, fixed by f3a27); inner In1 3 (x01 FLAG- w 6, x02 +2V8 w 14, FLAG+ on the X-ray's third strip) / In2 7 (t3b27); the original's via rings are trimmed beside other copper (the fab's) -- drawn round, the DRC spots for step 8; left for step 6: the pours, the +2V8 comb, the GND piece, the islands; review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3b).
+- **Pours (G3, stop S3c, 2026-12-02; docs/SENSORS.md "G3 S3c results")**: drafter d3c27 (also the user's S3b comment: the L3 -> P3 bus turns chamfered 45 deg), review r3c27 (2 wrong, fixed by f3c27: TB003's straight leg at C7.2, the wide-track lands' teardrops; the In1 P3-left column not cleared: the raw X-ray shows plane between the rings); teardrops via 3 x 9, lands 2.5 x 7, none at P3; 13 pour rules; F pour + supposed pour under the die, B pour, +2V8 comb, GND piece, 3 no-net islands, In1 plane + the P3 via-column keep-out; DRC 0 unconnected, 71 clearance (trimmed via rings, land corners) + 3 isolated no-net islands (step 8); review page `output/sensor/S304 Nano 27FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 
-Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_review1_r4a27.md`, `step7_fix_f4a27.md`); SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
+Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_review1_r4a27.md`, `step7_fix_f4a27.md`); docs/SENSORS.md "G4 S4a results". The fab's mask shift (`frame.yaml fab_shift`) is measured, not drawn; vias tented on both faces (`via_tent: both`).
 
 - **Mask** (edge at the 50 % saturation point, D's rule for this fab): board default 1.82 (arrays); 0402 2.28, R1
   2.19, P3 1.44, TH1 / TH2 2.35, H3-H5 / U3 0; **openings trimmed round tented vias as on D** (`board.yaml
@@ -156,7 +163,7 @@ Drafter d4a27, reviewer r4a27, fixer f4a27 (`reviews/step7_draft_*.md`, `step7_r
 
 ### Step 8 results: DRC to zero, 3D models (G4 S4b, 2026-12-03, stop S4b)
 
-Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator; re-review rr8 W1 applied (`reviews/step8_*.md`); the 3D models by m8s (`sensors_common/reviews/step8_3d_models_draft_m8s.md`); SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
+Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator; re-review rr8 W1 applied (`reviews/step8_*.md`); the 3D models by m8s (`pcb/sensors_common/reviews/step8_3d_models_draft_m8s.md`); docs/SENSORS.md "G4 S4b, step 8a" and "G4 S4b results". The raw X-ray is the inner layers' photo (`inputs.yaml XRayRaw`, the user's request).
 
 - **8a**: clearance 0.1 mm + `rules/step8.yaml clear_U3_lands` 3.8 (U3's lands and fan traces), edge 7.8,
   hole-to-hole 12.0, text 18.5 / 4.2, MW1; EXF01-03 the no-net islands ZB06-ZB08.
@@ -184,8 +191,8 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
 | 2 outline, holes | drafted (r12s27), reviewed (rv12s27), fixed |
 | 3 parts | drafted (p3s27), reviewed (rv3s27), fixed (fx3b: TH value); stop S1b 2026-12-02 |
 | 4 netlist | vias (4a), readings (4b), sense check, nets.yaml, layer trial (4c); stop S2 2026-12-02; S2 answers applied (names, joins, 4 layers) |
-| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; SENSORS.md "After S5") |
+| 5 routing | **outer done** (S3a: drafted, reviewed, fixed), **inner drafted** (S3b, no review by the user's choice); stop S3a / S3b 2026-12-02; **inner re-drawn by the user in KiCad 2026-12-03 / imported 2026-12-04** (`tracks/In1.Cu|In2.Cu/user.yaml`, power nets kept thin as placeholders: the user's a; innercheck: every number joined, 0 extra; docs/SENSORS.md "After S5") |
 | 6 pours | **done** (S3c: drafted, reviewed, fixed; DRC unconnected 0); stop S3c 2026-12-02, the user's S3c questions open |
 | 7 silk, mask | **done** (S4a: drafted, reviewed, fixed); stop S4a 2026-12-03 |
 | 8 DRC, 3D | **done** (S4b: 8a rules, drafted, reviewed, fixed; DRC 0 / 0; 3D models); stop S4b 2026-12-03, the user's review in KiCad |
-| 9 fab files | **done** (2026-12-03, stop S5; SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9zw / v9ze / v9zz (PCBWay 4-mil rings at the flats, bond lands 5.43); H3-H5 as hole + SMD lands (G5 tool fix); DRC 0 / 0, gerbcheck equal; die model on the photo's die; **redone 2026-12-04** after the user's inner tracks: FLAG+ TJ003 (In1, w 6) jogged west past the via column in both copies (holes 6.30 -> 7.92 JLCPCB / 7.05 PCBWay; V042 pad 3.94 -> 4.03); the old JLCPCB TJ003 entry replaced; DRC 0 / 0 all three sets |
+| 9 fab files | **done** (2026-12-03, stop S5; docs/SENSORS.md "G5 results"): 1.0 mm, blue / white, ENIG; three sets x 4 finishes; drafters v9zw / v9ze / v9zz (PCBWay 4-mil rings at the flats, bond lands 5.43); H3-H5 as hole + SMD lands (G5 tool fix); DRC 0 / 0, gerbcheck equal; die model on the photo's die; **redone 2026-12-04** after the user's inner tracks: FLAG+ TJ003 (In1, w 6) jogged west past the via column in both copies (holes 6.30 -> 7.92 JLCPCB / 7.05 PCBWay; V042 pad 3.94 -> 4.03); the old JLCPCB TJ003 entry replaced; DRC 0 / 0 all three sets |

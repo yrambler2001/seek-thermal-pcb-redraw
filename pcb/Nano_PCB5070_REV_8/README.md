@@ -12,8 +12,8 @@
 > `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
-> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
-> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
+> `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
 > 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
@@ -23,8 +23,15 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
-Same principle, conventions, tools and agent rules as board Mosaic: the top-level `README.md` (principle, conventions,
-decision-file fields, tools) and `DRAFTING.md` (rules for drafter / reader / reviewer agents; for board Nano every
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
+Same principle, conventions, tools and agent rules as board Mosaic: `docs/METHOD.md` (principle, conventions,
+decision-file fields, tools) and `docs/DRAFTING.md` (rules for drafter / reader / reviewer agents; for board Nano every
 `Mosaic_PCB604_REV_B` in its commands and paths reads `Nano_PCB5070_REV_8`). This file holds board Nano's inputs, user decisions, measurements,
 results, status and next steps.
 
@@ -32,7 +39,7 @@ results, status and next steps.
 
 Photos: `..\aligned_canon-v2-repaired\D\` (the user's final repaired set, written 2026-11-22 by the photo-repair
 project from its confirmed fixes; same set as board Mosaic's). All 5696 x 8256 px, aligned to D_1Top; the bottom-side
-files are used from `bottom_flipped\`. Copper looks light, laminate dark. `Nano_PCB5070_REV_8/inputs.yaml` lists them.
+files are used from `bottom_flipped\`. Copper looks light, laminate dark. `pcb/Nano_PCB5070_REV_8/inputs.yaml` lists them.
 
 | KiCad layer | Photo |
 |---|---|
@@ -80,8 +87,8 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
   (UMLP10), L8 LQM21PN2R2 (0805), FB1-FB6, P1's fingers.
 - P1 = Hirose CX60-24S-UNIT (a USB-C plug that straddles the paddle card's end; the PCB enters the plug's rear by
   1.5 mm). hirose.com refuses automated fetches; the user downloaded its drawing and 3D model (2026-11-23):
-  `datasheets/CX60-24S-UNIT/` (index: `datasheets/INDEX.md`) and `Nano_PCB5070_REV_8/models/Hirose_CX60-24S-UNIT.step` (index:
-  `Nano_PCB5070_REV_8/models/INDEX.md`; not in git). Its "recommended PCB lay out" (mm, +-0.05): paddle 8.70 wide, tip corners
+  `datasheets/CX60-24S-UNIT/` (index: `datasheets/INDEX.md`) and `pcb/Nano_PCB5070_REV_8/models/Hirose_CX60-24S-UNIT.step` (index:
+  `pcb/Nano_PCB5070_REV_8/models/INDEX.md`; not in git). Its "recommended PCB lay out" (mm, +-0.05): paddle 8.70 wide, tip corners
   C0.15 x 0.30, 24 pads 0.30 wide at 0.50 pitch + 4 end pads 0.89, **PCB thickness 0.80** (the user chose it for board
   D, 2026-11-23, over the earlier 0.6 mm). A recommendation only: the outline and lands are measured on the photos
   and compared with it.
@@ -102,7 +109,7 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
 - **Frame** (`decisions/frame.yaml`): 80 of U2's 100 ball centres (each measured with `measure.py circle`) fit a
   0.8 mm grid with a similarity: **319.059 px/mm (8.104 px/mil), rotation 0.020 deg**, rms 2.18 px (0.27 mil), max
   7.5 px; an affine fit is hardly better (rms 2.01, x/y ratio 1.0015). Cross-check 650 mil away: the 11 narrow
-  edge fingers repeat at 0.5004 mm (USB-C: 0.5 mm). The fit points are kept in `Nano_PCB5070_REV_8/frame_points.yaml`.
+  edge fingers repeat at 0.5004 mm (USB-C: 0.5 mm). The fit points are kept in `pcb/Nano_PCB5070_REV_8/frame_points.yaml`.
   **Origin provisional**: U2's top-left ball on the photo; step 2 moves it to the outline's top-left corner.
 - U2's ball lands look larger than A's (circle radius median 8.45 mil, d ~16.9, vs A's 13.78): measured properly in
   step 3.
@@ -112,8 +119,8 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
 
 ### Step 2 results: outline and holes (2026-11-23)
 
-Drafter o2 (`Nano_PCB5070_REV_8/reviews/step2_outline_draft_o2.md`), independent reviewer r2 (`Nano_PCB5070_REV_8/reviews/step2_outline_review_r2.md`,
-with the orchestrator's decisions), `Nano_PCB5070_REV_8/decisions/outline.yaml` (26 elements), `Nano_PCB5070_REV_8/decisions/frame.yaml` (origin).
+Drafter o2 (`pcb/Nano_PCB5070_REV_8/reviews/step2_outline_draft_o2.md`), independent reviewer r2 (`pcb/Nano_PCB5070_REV_8/reviews/step2_outline_review_r2.md`,
+with the orchestrator's decisions), `pcb/Nano_PCB5070_REV_8/decisions/outline.yaml` (26 elements), `pcb/Nano_PCB5070_REV_8/decisions/frame.yaml` (origin).
 
 - **Outline: 638.5 x 957.9 mil (16.22 x 24.33 mm)**, every edge routed: 45-degree chamfer top-left (legs 104.2;
   lower end r 20, upper end blended r 42), rounded top-right corner r 72, body bottom corners r 68.6 / 63.7 (mostly
@@ -160,10 +167,10 @@ with the orchestrator's decisions), `Nano_PCB5070_REV_8/decisions/outline.yaml` 
 
 ### Step 3 results: parts (2026-11-23)
 
-Drafters p3t (top, `Nano_PCB5070_REV_8/reviews/step3_top_draft_p3t.md`) and p3b (bottom, `..._bottom_draft_p3b.md`), independent
+Drafters p3t (top, `pcb/Nano_PCB5070_REV_8/reviews/step3_top_draft_p3t.md`) and p3b (bottom, `..._bottom_draft_p3b.md`), independent
 reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each with the orchestrator's decisions).
-`Nano_PCB5070_REV_8/decisions/parts/top.yaml` (27: the 25 listed top parts, P1, J1), `parts/bottom.yaml` (27), 17 land types in
-`Nano_PCB5070_REV_8/decisions/footprints/`.
+`pcb/Nano_PCB5070_REV_8/decisions/parts/top.yaml` (27: the 25 listed top parts, P1, J1), `parts/bottom.yaml` (27), 17 land types in
+`pcb/Nano_PCB5070_REV_8/decisions/footprints/`.
 
 - **54 parts** (53 listed + J1) on **17 land types**, all measured fresh on D's photos (top on F.Cu, bottom on the
   not-yet-registered B.Cu). Three distinct 0402 land types, used on both sides: `SMD0402_P39` (C type, pitch 39.5,
@@ -187,14 +194,14 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
 
 ### Step 4 method (netlist; user's choices 2026-11-23, all as recommended)
 
-- **4a Via inventory:** two via drafters by halves, `vu` (drill centre y < 350; `Nano_PCB5070_REV_8/decisions/vias/upper.yaml`, ids
+- **4a Via inventory:** two via drafters by halves, `vu` (drill centre y < 350; `pcb/Nano_PCB5070_REV_8/decisions/vias/upper.yaml`, ids
   VU...) and `vl` (y >= 350; `lower.yaml`, VL...): every via with its measured ring centre (F.Cu; B.Cu with a local
   correction where the F.Cu ring is hidden), drill, ring size and span, no nets; then one independent reviewer
   (photos and drawing only) checks completeness and positions.
 - **4a Registration:** the copper photos (B.Cu, In1-In4) registered to F.Cu now, a 2nd-order displacement field per
   layer fitted on the via artwork (as on A); F.Mask / B.Mask in step 7 (with the fab's mask shift). With it the
   bottom parts are re-placed and P1's row A, J3's end lands and C2 / C14 / R5 re-checked.
-- **4b Readings:** two teams, strictly visual (no connectivity-extraction scripts, DRAFTING.md), **5 readers per
+- **4b Readings:** two teams, strictly visual (no connectivity-extraction scripts, docs/DRAFTING.md), **5 readers per
   team**: F.Cu, In2, In3, B.Cu, and one for both planes In1 + In4. `netcheck.py` compares them; a third reader, then
   the orchestrator, re-checks every difference and every spot a reader marks as doubtful.
 - **Sense check** against the datasheets, then `nets.yaml` with board A's net names where the signal is the same.
@@ -202,10 +209,10 @@ reviewers r3t / r3b (`..._top_review_r3t.md`, `..._bottom_review_r3b.md`, each w
 
 ### Step 4a results: vias and photo registration (2026-11-24)
 
-Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl.md`), independent reviewer r4v
+Drafters vu / vl (`pcb/Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `..._lower_draft_vl.md`), independent reviewer r4v
 (`..._review_r4v.md`, with the orchestrator's decisions).
 
-- **153 vias** (`Nano_PCB5070_REV_8/decisions/vias/upper.yaml` VU001-VU074, `lower.yaml` VL001-VL079), all through, **one type: ring d
+- **153 vias** (`pcb/Nano_PCB5070_REV_8/decisions/vias/upper.yaml` VU001-VU074, `lower.yaml` VL001-VL079), all through, **one type: ring d
   15.82, finished hole 5.77** (pooled over all vias: F.Cu ring 15.83 / B.Cu 15.78; hole 5.56 / 5.97; drilled hole ~9.0,
   the barrel's outer edge on the inner layers). Unlike A, F.Cu does not read the rings smaller than B.Cu. Position =
   the F.Cu ring centre (128 vias; 25 with the ring hidden on both faces from the F.Cu drill minus the local drill-vs-
@@ -239,17 +246,17 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 4b results: the netlist (2026-11-24)
 
-- **Readings** (`Nano_PCB5070_REV_8/netlist/`): team 1 and team 2 (five strictly visual readers each: F.Cu, In2, In3, B.Cu, planes
+- **Readings** (`pcb/Nano_PCB5070_REV_8/netlist/`): team 1 and team 2 (five strictly visual readers each: F.Cu, In2, In3, B.Cu, planes
   In1 + In4) agree on F.Cu and all four inner layers; **one difference on B.Cu**: which of VL033 / VL034 / VL036 joins
   J3.8 / J3.6. A third visual reader (`team3/spots.yaml`, seeing neither team's files) and the orchestrator (zoom 11
   crops) read VL033 -> J3.8, VL034 -> J3.6, VL036 only to J3.15: team 1 (team 2 had shifted the three vias by one).
   The third reader also re-read every spot a reader had marked as doubtful (36 answers): all agree with both teams
-  (`Nano_PCB5070_REV_8/reviews/step4_doubt_spots.md`). The user's In2 fact (D7-c023 not joined to GND) is what every In2 reader saw: a
+  (`pcb/Nano_PCB5070_REV_8/reviews/step4_doubt_spots.md`). The user's In2 fact (D7-c023 not joined to GND) is what every In2 reader saw: a
   clean 6-7 mil gap.
 - **Structure:** In1 one unbroken plane (GND: 39 vias through 4-spoke reliefs, none solid); In4 split into three
   regions (VDD 15 vias, +2V8 5, VIN_LDO 2) by ~7.5-8 mil gaps; In2 / In3 signal layers with a GND pour, traces between
   vias, small islands; no via-only net.
-- **Sense check** (`Nano_PCB5070_REV_8/reviews/step4_netlist_sense_check.md`, datasheets only): **no reading error, no part mirrored
+- **Sense check** (`pcb/Nano_PCB5070_REV_8/reviews/step4_netlist_sense_check.md`, datasheets only): **no reading error, no part mirrored
   or rotated.** The USB path is right: plug D+ (A6) -> U7 pin 2 -> HSD2- (6) -> U3 3 -> 6 -> U2.E1 USB0_DP, D- the
   same way to E2 USB0_DM (U7's own D+ / D- labels used crossed on both sides: harmless). **The step 3 worry was a
   ball misnamed** (E3 is USB0_VBUS, on VBUS; USB0_DM is E2). U7: SEL on VBUS (HSD2 selected), /OE on GND, HSD1 open.
@@ -261,7 +268,7 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
   F9 / H7 differ from A: a board-ID strap?); the plug shell not grounded. **Unlike A: J3.14 and U2.E8 (P2_10) are
   unconnected** (orchestrator, photos: J3.14 cut off from the pour above it, U2.E8 a free land) and there is no
   USB0_ID net.
-- **`Nano_PCB5070_REV_8/decisions/nets.yaml`: 70 nets** (team 1's merged reading; pad sets checked equal to the sense check's table),
+- **`pcb/Nano_PCB5070_REV_8/decisions/nets.yaml`: 70 nets** (team 1's merged reading; pad sets checked equal to the sense check's table),
   **65 with board A's names** (GND, VDD, +2V8, VBUS, VIN, VIN_LDO, USB0_*, XTAL1 / 2, SPIFI_*, JTAG, J3_n, ...), 5 new:
   USB_DP_SW, USB_DM_SW (between U7 and U3), USB_CC, I2C0_SCL, I2C0_SDA (U6, the authentication chip). 39 pads join
   nothing (P1's 14 bare fingers / end pads, J3.14, X1.2 / X1.4, U7.4 / U7.5, 20 U2 balls). Every via has its net in
@@ -293,11 +300,11 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
   findings, adopts misreads and shifts of ~0.7 mil or more. A commit and a check-in with the user after each batch.
 - **Geometry as on A:** exact 0 / 45 / 90 corners on the measured centreline, another angle only where the photo
   clearly shows one (noted); only plain constant-width traces are tracks; pours, wide areas and odd-shaped necks are
-  listed for step 6 (zones). Rules: DRAFTING.md "Drafting tracks" (D's width table added after step 5a).
+  listed for step 6 (zones). Rules: docs/DRAFTING.md "Drafting tracks" (D's width table added after step 5a).
 
 ### Step 5a results: width survey, width classes, inner via pads (2026-11-24)
 
-- Survey (`Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`, agent `wsd`): ~270 width spots (49-52 thin per routed layer), 18
+- Survey (`pcb/Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`, agent `wsd`): ~270 width spots (49-52 thin per routed layer), 18
   dogbones / links, 20 noise spots, 49 gaps, circle fits at all 153 vias on all six layers. Orchestrator re-measured 5
   spots and one In3 pad: the same within 0.2 (F.Cu 3.26, B.Cu 9.57, In2 3.69 / 5.38, In3 9.96; VU013 pad 19.09).
 - **Offsets** (design = raw + offset): F.Cu 0, B.Cu 0 (rings 15.83 / 15.80 vs the decided 15.82), In2 -0.4, In3 -0.7
@@ -306,7 +313,7 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 - **Decided (orchestrator): thin 3.5, mid 7.4, wide 9.4 mil** (corrected means thin 3.52 / 3.47 / 3.52 / 3.55, mid
   7.44 / 7.33 on F / B only, wide 9.34 / 9.49 / 9.40 / 9.28); own width only In2's VBUS leg VL073-VL078 (raw 5.3-5.6 ->
   5.1, to be confirmed by the drafter). Board A's 3 / 8.5 does not fit D (thin 0.5 below on every layer, no wide reading
-  below 8.7 raw); A's method (raw + layer offset) does. Table and neck / link rules in DRAFTING.md "Width classes, board
+  below 8.7 raw); A's method (raw + layer offset) does. Table and neck / link rules in docs/DRAFTING.md "Width classes, board
   D". `board.yaml`: min_track 3.5, net class track 3.5.
 - **Inner via pads: `dia_inner: 18.2` on all 153 vias** (raw medians In2 18.62, In3 18.95 -> 18.22 / 18.25; with the
   hole-based offsets 17.9 / 18.05): a real larger pad, not a reading effect (that would need the inner layers to read
@@ -320,11 +327,11 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 5 batch 1 results: In2.Cu and In3.Cu (2026-11-24)
 
-- Drafters t2 / t3 (reports `Nano_PCB5070_REV_8/reviews/step5_In2.Cu_all_draft_t2.md`, `..._In3.Cu_all_draft_t3.md`):
-  `Nano_PCB5070_REV_8/decisions/tracks/In2.Cu/all.yaml` 18 entries (16 trace groups; VBUS leg VL073-VL078 own width 5.2, the wide part
+- Drafters t2 / t3 (reports `pcb/Nano_PCB5070_REV_8/reviews/step5_In2.Cu_all_draft_t2.md`, `..._In3.Cu_all_draft_t3.md`):
+  `pcb/Nano_PCB5070_REV_8/decisions/tracks/In2.Cu/all.yaml` 18 entries (16 trace groups; VBUS leg VL073-VL078 own width 5.2, the wide part
   9.4; a GND trace T2018 at x ~566 inside the pour group, loose until the zones), `In3.Cu/all.yaml` 15 entries (15
   groups; USB_GND_CONN VL075-VL074 wide 9.4).
-- Reviews r2 / r3 (`Nano_PCB5070_REV_8/reviews/step5_In2.Cu_all_review1.md`, `..._In3.Cu_all_review1.md`, photos and drawing only; ~3100
+- Reviews r2 / r3 (`pcb/Nano_PCB5070_REV_8/reviews/step5_In2.Cu_all_review1.md`, `..._In3.Cu_all_review1.md`, photos and drawing only; ~3100
   cuts): no missing or extra trace, every width class right, paths within +-0.2 (median); adopted after re-measuring:
   In3 W1 (T3002's last leg into VL001 at x 104.5, was 1.2-1.6 off). In2's four jogs (x 210 / 320-325 / VBUS 480) are real
   copper, not stitching seams (neighbours do not step). The survey's "2.35 gap" at VL073 was a light speck: 7.8 design.
@@ -339,19 +346,19 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 5 batch 2 results: F.Cu (2026-11-24)
 
-- Five area drafters in parallel (reports `Nano_PCB5070_REV_8/reviews/step5_F.Cu_<area>_draft_<id>.md`), each owning an explicit list of
-  reading groups plus the plain-trace parts of the g01 pour in its area: `Nano_PCB5070_REV_8/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 37
+- Five area drafters in parallel (reports `pcb/Nano_PCB5070_REV_8/reviews/step5_F.Cu_<area>_draft_<id>.md`), each owning an explicit list of
+  reading groups plus the plain-trace parts of the g01 pour in its area: `pcb/Nano_PCB5070_REV_8/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 37
   entries), `bga_e.yaml` (fbe, 42), `ne.yaml` (fne, 21), `mid.yaml` (fm, 16), `s.yaml` (fs, 19). Dogbones and land-to-via
   links are one segment centre to centre (off 45 where the via is not on a 45-degree line from the ball; the neck axis
   lies on it). Own width: U2's two VDD links E5-E4 / E4-F4 5.2. Island links (C8.2-VU011 etc., J1's lands to their vias,
   C22.1 / C9.1 / C10.1) and the GND cap links (C8.1 / C6.1 / C26.1 / C27.1 / C20.1 to their vias) are solid 10-16 raw:
   wide tracks, so no island zones are needed there.
-- Five independent area reviews (`Nano_PCB5070_REV_8/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~2900 cuts): no
+- Five independent area reviews (`pcb/Nano_PCB5070_REV_8/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~2900 cuts): no
   missing or extra trace, every width class right, paths within +-0.5 except: adopted after re-measuring ne W1
   (TFN003's tail into L5.8 turns vertical at x 534.2), mid W1 (TFN004 steps 1.9 mil at (446, 434.7): real, its neighbour
   does not step), bga_w W3 (TFW015's diagonal at VU005 ~1.1 SW); adopted bga_w W1 / W2 / W4 (three ends on round balls
   met far off-centre overhung the photo copper by 0.4-1.7: end where the trace meets the ball + a centre stub;
-  DRAFTING.md "Ends" now says so) and bga_e O1 (VDD links one width 5.2). Not changed (at or below noise, or step 8 /
+  docs/DRAFTING.md "Ends" now says so) and bga_e O1 (VDD links one width 5.2). Not changed (at or below noise, or step 8 /
   step 6 matters): listed under "Orchestrator's decisions" in each review.
 - **Outer rings cut back** (like the inner pads, smaller): VU008 ~1 mil flat facing P2_6 (photo gap 5.9 vs 4.46 drawn),
   VL068 ~0.6-0.7 facing VIN (5.55 vs 4.79), VL019 0.4-0.6 toward the XTAL traces; most rings read 0.3-0.6 small toward
@@ -370,15 +377,15 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 5 batch 3 results: B.Cu (2026-11-24)
 
-- Four area drafters in parallel (reports `Nano_PCB5070_REV_8/reviews/step5_B.Cu_<area>_draft_<id>.md`), each owning an explicit list of
-  reading groups plus the plain-trace parts of the pours in its area: `Nano_PCB5070_REV_8/decisions/tracks/B.Cu/north.yaml` (bbn, 16
+- Four area drafters in parallel (reports `pcb/Nano_PCB5070_REV_8/reviews/step5_B.Cu_<area>_draft_<id>.md`), each owning an explicit list of
+  reading groups plus the plain-trace parts of the pours in its area: `pcb/Nano_PCB5070_REV_8/decisions/tracks/B.Cu/north.yaml` (bbn, 16
   entries), `west.yaml` (bbw, 41), `mid.yaml` (bbm, 21), `south.yaml` (bbs, 27). Land-to-via links centre to centre (wide
   where solid 9-16 raw: C24.2 / R9.1 / R9.2 / C25.1 / R8.1 / U5.8 to their vias, VU056-R25.1, FB3.1-VL072, C2.2-VL063,
   U1.3-VL070-C14.1, U1.2-VL066-C14.2; mid 7-8: VL053-U4.1, J3.2-VL043, VL064-J3.13, VL065-J3.5, the R3 necks). Own width:
   +2V8 (R7 / R6 / C5 / U6.A2 / VL028) 5.2, the same as F.Cu's VDD links. GND pieces that read as plain traces (thin,
   tighter to their neighbours than pour fill could be) are tracks ending ~3 mil inside the pour: TBW031 / 033-039,
   TBM021 (`loose` until the zones).
-- Four independent area reviews (`Nano_PCB5070_REV_8/reviews/step5_B.Cu_<area>_review1.md`, photos and drawing only, ~3500 cuts): no
+- Four independent area reviews (`pcb/Nano_PCB5070_REV_8/reviews/step5_B.Cu_<area>_review1.md`, photos and drawing only, ~3500 cuts): no
   missing or extra trace, every width class right; median offsets 0.09-0.3. Adopted after re-measuring: TBM001 (RESET_N)
   bulges round VU059's ring and has a real hump at x ~244 (found by two reviewers; drawn 25.7 / 37.7 deg as on the
   photo); TBM019 leaves VL036 at ~30 deg; TBW016 horizontal at U4.1's height; TBS014's corner is a 45-deg chamfer;
@@ -407,14 +414,14 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 - **Order (as recommended): survey, pilot, pours.** 6a: two surveyors measure D's own pour rules (outer F.Cu / B.Cu,
   inner In1-In4: clearance per object type, anti-pads, reliefs, edge pull-back, narrowest necks, free edges, islands,
-  places one rule cannot reproduce; board A's values are not used) -> `Nano_PCB5070_REV_8/reviews/step6a_pour_survey_{outer,inner}.md`;
-  the orchestrator decides `Nano_PCB5070_REV_8/decisions/rules.yaml`. 6b: pilot on the In1 / In4 planes. It settles two build
+  places one rule cannot reproduce; board A's values are not used) -> `pcb/Nano_PCB5070_REV_8/reviews/step6a_pour_survey_{outer,inner}.md`;
+  the orchestrator decides `pcb/Nano_PCB5070_REV_8/decisions/rules.yaml`. 6b: pilot on the In1 / In4 planes. It settles two build
   questions new on D: the plane reliefs (a joined via has a copper disc d ~24 inside a relief ring to d ~40 with four
   diagonal spokes ~7.8, step 5a; A's plane vias joined solid), and the pad zones' own clearance against the zone-only
   pour rules. 6c: the F.Cu / B.Cu / In2 / In3 pours in parallel, one drafter per layer (the In2 / In3 drafters also
   draw the 20 pad zones), then one independent reviewer per layer. A commit and a check-in after the pilot and after
   the pours.
-- **Method as on A** (DRAFTING.md "Drafting zones"): outline + measured rules, joins as on the photo, report-only
+- **Method as on A** (docs/DRAFTING.md "Drafting zones"): outline + measured rules, joins as on the photo, report-only
   `zonecheck.py`.
 - **Floating copper islands (user): no-net zones** outlined to the photo, kept although unconnected (island removal
   off): F.Cu / B.Cu x 222-258 and x 333-356 (y ~770-884, between the P1 feeds), the In3 strip between the J3_20 /
@@ -436,10 +443,10 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 6a results: D's pour rules (2026-11-24)
 
-- Two surveyors (`Nano_PCB5070_REV_8/reviews/step6a_pour_survey_outer.md` `dzo`, `_inner.md` `dzi`; ~700 measurements at chosen points,
+- Two surveyors (`pcb/Nano_PCB5070_REV_8/reviews/step6a_pour_survey_outer.md` `dzo`, `_inner.md` `dzi`; ~700 measurements at chosen points,
   board A's files not opened). Orchestrator re-measured 3 spots (TBW036 gaps 5.49 / 6.33, TFE041 neck 5.69 / 5.59,
   TBW032 7.66 / 7.43: identical).
-- **Decided (orchestrator), `Nano_PCB5070_REV_8/decisions/rules.yaml`** (custom rules, zones only): F.Cu / B.Cu pour to lands / balls /
+- **Decided (orchestrator), `pcb/Nano_PCB5070_REV_8/decisions/rules.yaml`** (custom rules, zones only): F.Cu / B.Cu pour to lands / balls /
   fingers / tracks **7.7**, to via rings **8.8**; In2 / In3 pour to via pads **7.45**, to tracks **7.3**, un-padded vias
   anti-pad d 25.45 (hole clearance **9.85**); In1 / In4 anti-pads d 24.4 (hole clearance **9.3**). Drawn per element
   (not rules): F.Cu / B.Cu pad reliefs gap **9.0**, spokes **6.0** at 0 / 90 deg (1-4 per pad, missing where blocked:
@@ -475,7 +482,7 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
 
 ### Step 6b results: the plane pilot In1 / In4 (2026-11-24)
 
-- Drafter `dzp` (`Nano_PCB5070_REV_8/reviews/step6_planes_draft_dzp.md`): `Nano_PCB5070_REV_8/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD /
+- Drafter `dzp` (`pcb/Nano_PCB5070_REV_8/reviews/step6_planes_draft_dzp.md`): `pcb/Nano_PCB5070_REV_8/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD /
   +2V8 / VIN_LDO, `min_width` 2.5), `joins/planes.yaml` (JP001-JP061: In1 39, In4 22 joined vias; all `spokes`, disc 23.5,
   gap 8.45; 51 standard (4 diagonal spokes 7.35), exceptions as on the photo: VU038 / VU061 / VU073 / VU052 a spoke
   missing, VU074 two spokes, VL007 three narrower spokes, VU057 / VU058 and VL059 / VL061 solid copper between the pair
@@ -483,7 +490,7 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
   own arc (In1 / In4 top-right r 56.9 / 60.5 about their own centres; In1's tongue dent its own ~4-deep arc; In4's right
   tongue side no dent). In4 split: 21 straight pieces (0 / 45 / 90) + the 45-degree chamfer (legs 9.06), gap 7.93 raw
   (n 119) -> 8.5 drawn. In1's left column reads +0.68 in x (local photo registration): applied to its left edge.
-- Independent review `rdp` (`Nano_PCB5070_REV_8/reviews/step6_planes_review1.md`, photos and drawing only): **every via joined / isolated
+- Independent review `rdp` (`pcb/Nano_PCB5070_REV_8/reviews/step6_planes_review1.md`, photos and drawing only): **every via joined / isolated
   as on the photo on both layers**; edges within ~0.5 except the findings. Adopted after re-measuring (the drafter
   re-measured and applied each): W1 In4's left edge bends in (up to ~4 at y 228-366, a round r 77.75 into the chamfer:
   traced), W2 In1's left edge top (y < 235) traced, W3 VU061's In1 relief, W4 the VL066 / VL070 neck (a zone hole on each
@@ -495,12 +502,12 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
   (clearance 467 as before, edge 4 = P1's end pads, track_dangling 16, via_dangling 54 -> 13), nothing on a zone; zonecheck
   In4 rest <= 19 mil^2 (~1.5 thick), In1's largest blobs are the light band along the board edge inside the pull-back (the
   review: photo effect, no copper texture).
-- For 6c: rules can also live in `Nano_PCB5070_REV_8/decisions/rules/<file>.yaml`, loaded after `rules.yaml` in file-name order (later
+- For 6c: rules can also live in `pcb/Nano_PCB5070_REV_8/decisions/rules/<file>.yaml`, loaded after `rules.yaml` in file-name order (later
   rules win in KiCad): the In2 / In3 drafters own `rules/in2.yaml` / `rules/in3.yaml` for their pad zones.
 
 ### Step 6c results: the pours on F.Cu / B.Cu / In2 / In3 (drafts, 2026-11-24)
 
-- Four drafters in parallel (reports `Nano_PCB5070_REV_8/reviews/step6_<layer>_pours_draft_<id>.md`): F.Cu `dzf` (zones/fcu.yaml 3, joins 39,
+- Four drafters in parallel (reports `pcb/Nano_PCB5070_REV_8/reviews/step6_<layer>_pours_draft_<id>.md`): F.Cu `dzf` (zones/fcu.yaml 3, joins 39,
   tracks/F.Cu/gnd6.yaml 14, rules/fcu.yaml 1), B.Cu `dzb` (zones 6, joins 11, gnd6 20, rules 2; TBW032 / TBW040 / TBW041
   deleted: TBW032 now pour fill, the other two U4.6 / R1.1 spoke joins), In2 `dz2` (zones 19: the pour, the floating
   island, 17 pad zones; rules 20; gnd6 6), In3 `dz3` (zones 20: the pour, 2 floating islands (one new: x 328-372, y
@@ -518,7 +525,7 @@ Drafters vu / vl (`Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`, `.
   In4 3, B.Cu 72 groups joined, 0 open, 0 extra joins (loose = the floating islands only); no DRC error on a zone; clearance
   467 -> 494 (the GND vias' inner pads now present, the new GND strips: the original's tight spacing, step 8);
   starved_thermal 2 (J3.17 / J3.24: one spoke each, as on the photo); isolated_copper 6 (the no-net islands).
-- **Four independent reviews** (`Nano_PCB5070_REV_8/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity right on
+- **Four independent reviews** (`pcb/Nano_PCB5070_REV_8/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity right on
   every layer**; edges within ~0.5 everywhere. Adopted after re-measuring (the drafters re-measured and applied each):
   F.Cu W1-W3 (U3.8's relief pockets box-shaped (outer edge 262.4 / 261.0, drawn 258.7): U3.8 / U3.4 solid with traced holes;
   the A4 notch line); B.Cu W1 (U5.4's relief pocket closes at y ~151, drawn 156.35), W2 (U1.5 has no spoke: a 9.6 gap on
@@ -578,7 +585,7 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
     does not enter): F.Mask 169 lands at median (+0.02, -0.06) from the drawn lands, rms 0.52. B.Mask 107 lands at
     median (-0.10, +0.02), rms 0.62 (2.46 without the field). P1's fingers in the tongue, where no via is, are within
     0.5. A free hole offset fits the vias slightly better but puts the lands (-0.25, -0.55) off, so it was not taken.
-- **Surveys** (`Nano_PCB5070_REV_8/reviews/step7a_survey_top.md` by `dmt`, `step7a_survey_bottom.md` by `dmb`, photos only). Every
+- **Surveys** (`pcb/Nano_PCB5070_REV_8/reviews/step7a_survey_top.md` by `dmt`, `step7a_survey_bottom.md` by `dmb`, photos only). Every
   land has its own opening; no shared openings, no mask-defined lands except U1; the mask runs to the board edge.
   - **P1's fingers have separate openings** with webs of 2.3-3.6 between them, not one shared window (corrects the
     method's first impression). The openings run ~3.1 above and ~3.3-3.7 below the short fingers, and a mask strip
@@ -632,7 +639,7 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
     + the UL logo (filled outline), mirrored, measured by the survey.
   - `maskcheck.py` colour classes per mask photo from `frame.yaml maskcheck:` (new; D: white = S <= 75, or S <= 98
     with h >= 75; A keeps 55 / 130 / 75).
-- **Step 7b drafts** (2026-11-25; reports `Nano_PCB5070_REV_8/reviews/step7_top_draft_d7t.md` / `step7_bottom_draft_d7b.md`):
+- **Step 7b drafts** (2026-11-25; reports `pcb/Nano_PCB5070_REV_8/reviews/step7_top_draft_d7t.md` / `step7_bottom_draft_d7b.md`):
   - Top (`d7t`): `labels/top.yaml` 26 (J1 hidden; C26 / C27 / C13 rot 270, C4 / C1 / C22 / C9 / C10 rot 90, read on pcb4);
     `graphics/silk_top.yaml` "PCB5070" / "REV8" (h 26.5, t 6: the printed height is 33.0-33.5, not the survey's 35)
     and a short vertical line below C13 (printed on both samples; maybe U3's pin-1 bar); `graphics/mask_top.yaml`
@@ -645,7 +652,7 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
   - Shared build: readback 0 differences, DRC 0 unconnected; new: text_height 55 (KiCad's 0.8 mm default vs the
     original's ~0.55-0.69 mm: step 8, as on A), silk_overlap 2. maskcheck top WHITE 27.6k / OPEN+ 1.7k / SILK+ 4.6k mil^2,
     bottom 39.6k (7.8k of it the B.Fab marks) / 1.0k / 3.1k.
-- **Step 7c reviews** (`Nano_PCB5070_REV_8/reviews/step7_top_review1.md` by `r7t`, `step7_bottom_review1.md` by `r7b`, photos and drawing
+- **Step 7c reviews** (`pcb/Nano_PCB5070_REV_8/reviews/step7_top_review1.md` by `r7t`, `step7_bottom_review1.md` by `r7b`, photos and drawing
   only): every designator present with the right string, side, direction and mirroring; the land openings within ~0.5
   of their types; **the trims right everywhere** (40+ places on the top, 22 trimmed lands and 5 near-misses on the
   bottom: the photo trims where the drawing does and nowhere else); P1's finger openings right. Adopted after
@@ -723,7 +730,7 @@ The user looked at crops of the two mask photos first (top vias, bottom fab mark
 
 ### Step 8b drafts: lands, ring flats, thin strips (2026-11-25)
 
-Three drafters in parallel, each on its own files (reports `Nano_PCB5070_REV_8/reviews/step8b_lands_draft_la8.md`,
+Three drafters in parallel, each on its own files (reports `pcb/Nano_PCB5070_REV_8/reviews/step8b_lands_draft_la8.md`,
 `step8b_rings_draft_rf8.md`, `step8b_strips_draft_sg8.md`, with addenda after the orchestrator's follow-ups).
 
 - **Lands (`la8`):**
@@ -758,7 +765,7 @@ Three drafters in parallel, each on its own files (reports `Nano_PCB5070_REV_8/r
 
 ### Step 8b reviews and step 8c results (2026-11-25): DRC at zero
 
-- **Reviews** (`Nano_PCB5070_REV_8/reviews/step8b_lands_review_r8l.md`, `step8b_rings_review_r8r.md`, photos and drawing only; each with
+- **Reviews** (`pcb/Nano_PCB5070_REV_8/reviews/step8b_lands_review_r8l.md`, `step8b_rings_review_r8r.md`, photos and drawing only; each with
   the orchestrator's decisions). The reviewers' etch baseline (r ~2.8) and the changed lands were confirmed; across 77
   flat sectors the rings' edges are off by 0.15 on average (median 0.01), the gaps by 0.18 (median 0.04); the strips
   were confirmed. Adopted after the drafters re-measured:
@@ -794,7 +801,7 @@ Three drafters in parallel, each on its own files (reports `Nano_PCB5070_REV_8/r
 
 ### Step 8d results: teardrops and 3D models (2026-11-25)
 
-- **Teardrops** (drafter `td8`, report `Nano_PCB5070_REV_8/reviews/step8d_teardrops_draft_td8.md`; the user's choice: fitted to D's own
+- **Teardrops** (drafter `td8`, report `pcb/Nano_PCB5070_REV_8/reviews/step8d_teardrops_draft_td8.md`; the user's choice: fitted to D's own
   flares, as A's step 9). 449 junctions measured (vias on all four signal layers, U2's balls, lands), 54 private builds.
   - D's flares are small: a thin track is ~2 mil wider half a mil from the edge, back to the track ~2.5-3 mil out.
   - `board.yaml teardrops:` mil caps, curved, `prefer_zone: false`: via 8 x 3.5, round 10.5 x 3.5, rect 9 x 3.5.
@@ -803,7 +810,7 @@ Three drafters in parallel, each on its own files (reports `Nano_PCB5070_REV_8/r
     ring wide).
   - Compromises: KiCad anchors a teardrop on a trimmed via's smaller pad, not on its pad zone; off-centre track ends get
     no one-sided fillet; short 9.4 links are ~1-1.5 narrower. All are zoom-level, listed in the report.
-- **3D models** (drafter `m38`, report `Nano_PCB5070_REV_8/reviews/step8d_3d_models_draft_m38.md`; the user's rule from A: KiCad's exact,
+- **3D models** (drafter `m38`, report `pcb/Nano_PCB5070_REV_8/reviews/step8d_3d_models_draft_m38.md`; the user's rule from A: KiCad's exact,
   else the manufacturer's, else KiCad's closest). 53 of 54 parts (J1: bare pads, none).
   - KiCad exact: the 0402 C / R / ferrites, each kind its own model; the five capacitors on the resistors' land type
     `SMD0402_P36` (C4, C13, C22, C5, C12) carry a part-own C_0402. Also U2, U5, U4, R3.
@@ -872,7 +879,7 @@ The user's findings in KiCad (verbatim where quoted), and the decisions:
    there the mask stops short of the routed edge and leaves a band of bare laminate (2-6 mil). The outline is re-read
    at the board's end (laminate -> background) on both mask photos, mirror-symmetric below the top corners (drafter o9).
 
-Drafts (2026-11-25; reports Nano_PCB5070_REV_8/reviews/step8r_outline_draft_o9.md, step8r_pours_draft_p9.md; merged build: readback 0
+Drafts (2026-11-25; reports pcb/Nano_PCB5070_REV_8/reviews/step8r_outline_draft_o9.md, step8r_pours_draft_p9.md; merged build: readback 0
 differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as before):
 - **Outline (o9):** the edge taken where the board's shadow band on the background starts (F.Mask + B.Mask, F.Cu / B.Cu
   as checks); below the body's sides one mirror shape about x 320.27 (notch / tongue pairs; P1's fingers 319.6). The
@@ -888,7 +895,7 @@ differences, DRC 0 / 0 unconnected (12 excluded), every layer's groups joined as
   in), In4's left tongue below the dent, the ragged left sides of In2-In4 (3.5-5.5 at worst), In4's upper-left round.
   Pockets / free edges straightened on line fits of their measured points; the small neck zones ZF03 / ZB04-06 kept.
 
-Review r9 (independent, Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the orchestrator's decisions) and the user's choices:
+Review r9 (independent, pcb/Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the orchestrator's decisions) and the user's choices:
 - **Adopted:** W1, the tongue dents in the outline r 20.5, 3.20 deep, chord y 886-908 (o9 had 1.94 deep); W8, the tip
   at y 959.1 (+1.2, B.Mask). Not adopted: W5 (In3 alone at the two bottom body corners, opposite signs), W6 (the
   layers disagree at the lower chamfer blend; the fitted radius is the compromise).
@@ -922,7 +929,7 @@ Review r9 (independent, Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the
 ### Step 9 method (fab outputs; the user's choices 2026-11-25, all as recommended unless said)
 
 - **Sets, finishes, outputs, check: as A** (user): three sets, the **faithful** one (the design as decided, with a
-  spec sheet) and two adapted to **JLCPCB** / **PCBWay** (`Nano_PCB5070_REV_8/decisions/variants/jlcpcb.yaml`, `pcbway.yaml`); each in
+  spec sheet) and two adapted to **JLCPCB** / **PCBWay** (`pcb/Nano_PCB5070_REV_8/decisions/variants/jlcpcb.yaml`, `pcbway.yaml`); each in
   ENIG, leaded HASL, lead-free HASL and OSP (one zip each; the Gerbers are the same, the finish is in the job file,
   the notes and the drawing); Gerber X2 + job file, Excellon + drill map, IPC-D-356, position file + BOM (J1 not
   placed; P1 listed), drawing PDF, STEP; fab origin the outline's bounding-box bottom-left (0, 959.1); the original
@@ -961,7 +968,7 @@ Review r9 (independent, Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the
   drill hits (one tool, 0.147 mm) and the paste (none on J1 / P1); B.Mask 6.9 mil^2 in pieces below 4 mil^2. Fixed
   on the way: `gerbcheck.py` took the outline's extents from a polygon (D's arc pieces do not close one); `fab.py`'s
   corner-radius note only for one-radius outlines, "no part holes" wording.
-- **Three independent reviews against the photos** (`Nano_PCB5070_REV_8/reviews/step9_gerber_g9o.md` outer copper, `_g9i.md` inner
+- **Three independent reviews against the photos** (`pcb/Nano_PCB5070_REV_8/reviews/step9_gerber_g9o.md` outer copper, `_g9i.md` inner
   copper, `_g9m.md` mask / silk / outline / drills / paste, with the orchestrator's decisions):
   - nothing lost in plotting (teardrops, ring flats, reliefs, pours, P1's lands, via pads per layer (612 checks),
     anti-pads, In4's split, the fab marks absent from the silk); differences 2-4.5 mil, cosmetic: relief / clearance
@@ -975,8 +982,8 @@ Review r9 (independent, Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the
     whose disc lacks ink (the sample's mask-defect vias, user step 7); no paste on P1 (the fab notes say it is
     soldered by hand / hot bar after reflow); fab note on the thin webs corrected (P1 end pad - finger 0.043 mm,
     U7 0.051, P1 fingers 0.066, J3 0.081).
-- **JLCPCB / PCBWay sets** (drafter v9, two rounds, `Nano_PCB5070_REV_8/reviews/step9_variants_draft_v9.md` / `_v9b.md`; the variant
-  files `Nano_PCB5070_REV_8/decisions/variants/jlcpcb.yaml` / `pcbway.yaml`): both **DRC 0 / 0** against their fab's limits (12
+- **JLCPCB / PCBWay sets** (drafter v9, two rounds, `pcb/Nano_PCB5070_REV_8/reviews/step9_variants_draft_v9.md` / `_v9b.md`; the variant
+  files `pcb/Nano_PCB5070_REV_8/decisions/variants/jlcpcb.yaml` / `pcbway.yaml`): both **DRC 0 / 0** against their fab's limits (12
   decided exclusions), readback 0 differences, fab files = their builds (gerbcheck).
   - 4 / 4 mil: 210 tracks widened; **42 track pairs nudged** (0.04-0.38 mil; TBM001's run 0.62 in a corridor 0.56
     short, VU067's B.Cu ring 15.6); every gap >= 4.00.
@@ -1005,7 +1012,7 @@ Review r9 (independent, Nano_PCB5070_REV_8/reviews/step8r_review_r9.md, with the
 
 ### The v3 photos and the reshape (2026-11-26)
 
-Method and both boards' numbers: top README "The v3 photos and the reshape". D's photos are now the v3 set
+Method and both boards' numbers: docs/METHOD.md "The v3 photos and the reshape". D's photos are now the v3 set
 (`aligned_canon-v3-repaired a d\D\`, 5632 x 8320 px); the drawing was moved to it (`decisions/reshape.yaml`):
 - Before: our drawing vs v3 after the best similarity F.Cu rms 0.55, max 1.11 mil (v3 0.38 % wider relative to its
   height); inner / bottom layers up to 2.2. v3's BGA grid 320.35 px/mm (circle fits, 77 balls); P1's 0.5 mm fingers
@@ -1033,7 +1040,7 @@ Method and both boards' numbers: top README "The v3 photos and the reshape". D's
 
 ## Firmware (the firmware-vs-PCB check, 2026-12-10 / 11)
 
-The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
+The full record, with every firmware and every finding: `docs/FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
 
 **What runs on Nano** (repository `s-f`):
 - **Nano 300** 44.27.3.10 (27 Hz) and `nano_300_bootloader`, with S304_Nano_27FPS: the 304 die on the parallel bus
@@ -1086,4 +1093,4 @@ The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b1
 
 ## Next steps
 
-**Resume here (board Nano reshaped to v3, 2026-11-26):** see the top README's resume line (the user's follow-ups done: edge pours uniform, loop necks "widen 2, keep 2"). Then: a schematic for Mosaic and Nano together: discuss the method with the user first.
+**Resume here (board Nano reshaped to v3, 2026-11-26):** see docs/METHOD.md's resume line (the user's follow-ups done: edge pours uniform, loop necks "widen 2, keep 2"). Then: a schematic for Mosaic and Nano together: discuss the method with the user first.

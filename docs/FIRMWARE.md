@@ -14,6 +14,13 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
 The original cameras' firmware was reconstructed in a separate repository (`s-f` below). This file records the
 check of that firmware against our redrawn PCBs: which firmware runs on which board and sensor board, what the
 board straps read, every conflict found and what was decided and done about it.
@@ -44,7 +51,7 @@ one factory image (an application or a bootloader) with:
 The agents listed every access to the pin hardware (SCU pin mux, GPIO, PIN_INT, SGPIO, SSP, SCT, I2C, USB0, SPIFI,
 CLKn) and followed each one to a ball of U2 (LPC4330, TFBGA100) and on through the copper.
 
-**The PCB side.** `<board>/decisions/nets.yaml` and the parts files; for Mosaic and Nano also the connector into
+**The PCB side.** `pcb/<board>/decisions/nets.yaml` and the parts files; for Mosaic and Nano also the connector into
 each sensor board (`schematic_common/pairs/`). Review rv3 checked the facts that the conflicts rest on against the
 layer photos.
 
@@ -238,7 +245,7 @@ skip P3_3, c3). No firmware reads or writes the OTP or a boot pin. The OTP was n
 
 | What was wrong | Found by | Fixed | Commit |
 |---|---|---|---|
-| The 18-land die's SPI pin types were drawn with the processor as SPI master (lands 10 MOSI / 11 SCLK `input`, 9 MISO `tri_state`). Every 206 firmware makes SSP0 the slave: the die drives SCLK and MOSI | fwB (conflict 4), rv1 item 4, rv3 item 5 | fx1: `Sensor_Die_18L` lands 10 / 11 `output`, 9 `input`; label shapes per board (table in `SCHEMATIC.md`, "After the stage") | c22b1a7 |
+| The 18-land die's SPI pin types were drawn with the processor as SPI master (lands 10 MOSI / 11 SCLK `input`, 9 MISO `tri_state`). Every 206 firmware makes SSP0 the slave: the die drives SCLK and MOSI | fwB (conflict 4), rv1 item 4, rv3 item 5 | fx1: `Sensor_Die_18L` lands 10 / 11 `output`, 9 `input`; label shapes per board (table in `docs/SCHEMATIC.md`, "After the stage") | c22b1a7 |
 | The B10-H1 link had KiCad's automatic name `Net-(U2G-P1_0)`. It is the SCT-made SSP0 slave select (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL) | fwB Q5, fwA1 Q4, `fw_pins_names.md` F24 | fx1: net and global label `SSP0_SSEL` on Mosaic, Compact, Nano (copper identical) | c22b1a7 |
 | fx1 drew Nano's six SPI labels `bidirectional`, on the premise that no Nano firmware uses SSP0. Nano 200 runs SSP0 as the die's slave | review rfx item 2.5 (2fa36bd) | fx2: Nano's SCLK / MOSI `input`, MISO `output` | b078117 |
 
@@ -255,7 +262,7 @@ design: note only) sets the pattern; agent sn1 is adding the notes to the schema
 | b1 | CLK2 (K6) set to CLKOUT into its GND tie | the 32K (206-die) code: Compact 0.7.0.7 - 1.3.0.0, 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1; Mosaic 8.108.1.19, 3.8.1.24; Nano 200 | every board those run on, while streaming (60 MHz) | original design, note only (answer 2). The sensor's clock is CLK0 (K3) |
 | b2 | Buck MODE driven on K7 (P1_12, Compact's ball); the real MODE ball H6 never driven | the 32K code when run on Mosaic (8.108.1.19, 3.8.1.24, 1.3.0.8 x 2, FF 4.16.1.7, 4.8.1.x, XR) or Nano (Nano 200) | Mosaic, Nano | original design, note only (answer 2) |
 | b3 | MFi reset pulsed on P1_7 (G4, Compact_Pro's ball); Compact's U6 reset is on G1 | every image from 1.3.0.8 on (earlier ones pulse G1) | Compact: 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1 | none asked; drawn as the copper (open item 4) |
-| b4 | H6 (P1_10) driven high into Compact's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact (none of Compact's own firmwares drives H6) | do not load them on Compact (`Compact_PN_297_REV_2/README.md`) |
+| b4 | H6 (P1_10) driven high into Compact's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact (none of Compact's own firmwares drives H6) | do not load them on Compact (`pcb/Compact_PN_297_REV_2/README.md`) |
 | b5 | Sensor-board flash probe vs S304_18FPS's grounded SPI pins | 2.27.1.33, 10.9.1.31, 10.109.1.15 (and 8.108.1.19, a 206 build) | Mosaic + S304_18FPS. With a 206 board the three 304 builds also leave A10 / K1 / A8 driving against the die (they cannot image it anyway) | **resolved**: S304_18FPS runs 3.10.1.25, which has no SSP code; S206_32FPS runs 3.8.1.24, no probe (the user). 2.27.1.33's board: not sure (answer 5) |
 | b6 | The XR bootloader drives A10 (`CAM_SCT_NSS`, die land 8) low while the die is out of reset | XR bootloader (also in 4.8.1.20's dump) | Compact, from boot until app_init | note (no MCLK in that window: a real fight is unproven, rv1 item 2) |
 | b7 | Nano 200 needs a 206 sensor board that is not among ours | Nano 200 | Nano | open (open item 3) |
@@ -394,7 +401,7 @@ Every other folder name was found right.
 The sensor boards kept their names in this rename. Later, on 2026-12-12, the sensor boards were renamed
 (S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS, S304_Nano_27FPS) and the four camera boards got their full
 silkscreen names (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8);
-see the notes at the top of `README.md`.
+see the notes at the top of `docs/METHOD.md`.
 
 - Commits: moves c8b7a0b, tools / maps / texts 14cfc03, docs ffc4a07 + 0d0ea61, verified 04a03eb
   (`schematic/reviews/fw_pins/rename_plan.md` section 9).

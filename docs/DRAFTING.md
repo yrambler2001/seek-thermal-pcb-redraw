@@ -1,4 +1,4 @@
-# DRAFTING.md -- rules for drafter, reader and reviewer agents
+# docs/DRAFTING.md -- rules for drafter, reader and reviewer agents
 
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
@@ -14,8 +14,8 @@
 > `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
-> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
-> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
+> `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
 > 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
@@ -25,17 +25,24 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
 You are helping redraw PCB **board Mosaic** in KiCad 10 from photos of its ground-down layers. Read this file
 completely before you start. **Board Nano** uses the same rules: when your brief names board Nano, every `Mosaic_PCB604_REV_B` in
-the commands and paths below reads `Nano_PCB5070_REV_8` (`tools\view.py Nano_PCB5070_REV_8 ...`, `Nano_PCB5070_REV_8/decisions/...`, `work\Nano_PCB5070_REV_8\views\<your-id>\`),
-and `Nano_PCB5070_REV_8/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
-which single file you write. `README.md` has the background, the measurements so far and the decision-file field
+the commands and paths below reads `Nano_PCB5070_REV_8` (`tools\view.py Nano_PCB5070_REV_8 ...`, `pcb/Nano_PCB5070_REV_8/decisions/...`, `work\Nano_PCB5070_REV_8\views\<your-id>\`),
+and `pcb/Nano_PCB5070_REV_8/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
+which single file you write. `docs/METHOD.md` has the background, the measurements so far and the decision-file field
 reference ("Decision file fields").
 
 ## The principle
 
 Every element of the design is a decision made by an agent from photo evidence and written into a decision file
-(`Mosaic_PCB604_REV_B/decisions/...`), one entry per element, with a `note:` that gives the evidence. Scripts only draw
+(`pcb/Mosaic_PCB604_REV_B/decisions/...`), one entry per element, with a `note:` that gives the evidence. Scripts only draw
 (`draw.py`), show (`view.py`, `items.py`) and measure (`measure.py`); they never decide or correct anything.
 So: **you decide, and you write down why.** When you cannot decide, say so in your report. Never guess silently,
 and never round a value to make it look nice.
@@ -46,7 +53,7 @@ and never round a value to make it look nice.
 |---|---|---|
 | Drafter | photos, tools, the decision files | only the file named in the brief, plus a short report |
 | Reader (netlist) | photos, tools, the drawing (parts, vias); not the other readers' files | only its own reading file |
-| Reviewer | photos and the drawing only (`view.py`, `items.py`, `measure.py`); **not** the decision files' notes, not the drafter's report | only its review in `Mosaic_PCB604_REV_B/reviews/` |
+| Reviewer | photos and the drawing only (`view.py`, `items.py`, `measure.py`); **not** the decision files' notes, not the drafter's report | only its review in `pcb/Mosaic_PCB604_REV_B/reviews/` |
 
 The orchestrator (the main session) writes the briefs, checks drafts, resolves disagreements, redraws, runs DRC
 and commits. **Agents never run git, never run `draw.py` unless the brief says so, and then only as
@@ -61,7 +68,7 @@ and never edit files other than their own.
   in top view: one (x, y) is the same place on every layer.
 - KiCad shows the same numbers relative to its grid origin (page (4000, 4000) mil).
 - 6 copper layers, top to bottom: F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu. Board 1.2 mm thick.
-- Parts: 49 placed (`Mosaic_PCB604_REV_B/decisions/parts.yaml`); a pad is named `REF.NUM` (e.g. `U2.C3`, `J1.4`, `C8.1`).
+- Parts: 49 placed (`pcb/Mosaic_PCB604_REV_B/decisions/parts.yaml`); a pad is named `REF.NUM` (e.g. `U2.C3`, `J1.4`, `C8.1`).
   BGA U2 balls are named by row letter + column (A1 .. K10, no I).
 
 ## Photos (read-only inputs)
@@ -92,7 +99,7 @@ the mask, residual 0.4 / 0.65 mil), so a mask opening and its land are compared 
 them is the fab's own mask registration. The notes photos (F.Notes, B.Notes) are not corrected (~1-3 mil off):
 use them only to read texts and marks, never for positions or sizes.
 
-The photos are the user's **final** repaired set. `Mosaic_PCB604_REV_B/inputs.yaml` also lists `LAYER@preview` (the older preview
+The photos are the user's **final** repaired set. `pcb/Mosaic_PCB604_REV_B/inputs.yaml` also lists `LAYER@preview` (the older preview
 photos, same geometry): use those only when a brief asks for a before / after comparison; otherwise always use
 the plain layer names of the table above.
 
@@ -118,7 +125,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
   from all decision files (yours included) into `work\Mosaic_PCB604_REV_B\drafts\<your-id>\` only; then pass `--work <your-id>` to
   `view.py` and `items.py` to see your own drawing. Never run `draw.py` without `--work`.
 - **trackcheck** (report-only): `tools\trackcheck.py Mosaic_PCB604_REV_B LAYER --work <your-id> [--box X0 Y0 X1 Y1]` -> which
-  groups of the agreed netlist reading (`Mosaic_PCB604_REV_B\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
+  groups of the agreed netlist reading (`pcb\Mosaic_PCB604_REV_B\netlist\team1\<LAYER>.yaml`) the drawn copper of that layer joins:
   `joined`, `open` (in several pieces), `not drawn yet`, `EXTRA JOIN` (drawn copper joins different groups:
   a mistake) and `loose` (copper touching no pad / via).
 - **zonecheck** (report-only, zones step): `tools\zonecheck.py Mosaic_PCB604_REV_B LAYER [--work <your-id>] [--box X0 Y0 X1 Y1]
@@ -178,12 +185,12 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 
 ## Writing decision / reading files
 
-- YAML, **one line per element** (flow mapping), comments with `#` allowed. Field names: README "Decision file
+- YAML, **one line per element** (flow mapping), comments with `#` allowed. Field names: docs/METHOD.md "Decision file
   fields". Coordinates in mil, `[x, y]`. Track ends may name a pad (`U2.C3`) or a via id.
 - Ids are unique across the whole board: use the id prefix your brief gives you.
 - Every entry has a `note:` with the evidence (command, layer, numbers), unless the brief says otherwise.
-- Per-drafter files: `Mosaic_PCB604_REV_B/decisions/vias/<area>.yaml`, `Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml`,
-  `Mosaic_PCB604_REV_B/decisions/zones/<area>.yaml`, `Mosaic_PCB604_REV_B/decisions/graphics/<area>.yaml` are all loaded together with the plain
+- Per-drafter files: `pcb/Mosaic_PCB604_REV_B/decisions/vias/<area>.yaml`, `pcb/Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml`,
+  `pcb/Mosaic_PCB604_REV_B/decisions/zones/<area>.yaml`, `pcb/Mosaic_PCB604_REV_B/decisions/graphics/<area>.yaml` are all loaded together with the plain
   `vias.yaml` / `tracks/<layer>.yaml` / ... files. Write only the file named in your brief.
 - Generated folders `output/` and `work/` are overwritten by every redraw: never put decisions there.
 
@@ -193,7 +200,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 - Each finding: place (x, y, layer), what the photo shows, the measured numbers (command), what the drawing has,
   and a suggested change; classify as **wrong** (measured difference above noise or a misread connection),
   **doubtful** (cannot be decided from the photos) or **ok**. Also list what you checked and found right.
-- Write the review to `Mosaic_PCB604_REV_B/reviews/<name given in the brief>.md`.
+- Write the review to `pcb/Mosaic_PCB604_REV_B/reviews/<name given in the brief>.md`.
 
 ## Your final report (your last message)
 
@@ -214,11 +221,11 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
 5: list each one in your report (place, which pads / vias it joins) for the zones step.
 
 - **Entry:** `- {id: <PREFIX>001, net: NET, w: W, path: [END, CORNER, ..., END], note: "..."}` in the file your
-  brief names (`Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
+  brief names (`pcb/Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml`; the layer comes from the folder). One entry per
   continuous trace between two ends; a branch is its own entry ending on the trunk.
 - **`tracks/<layer>/user.yaml`** holds tracks the user drew in KiCad (`tools/kicad_import.py`): they are the user's
   decisions. Keep them as they are; if one cannot stay (a DRC error, a net clash), report it, do not re-route it.
-- **Net:** the net of the pads / vias it joins (`items.py` shows them; `Mosaic_PCB604_REV_B/decisions/nets.yaml`). `draw.py` reports
+- **Net:** the net of the pads / vias it joins (`items.py` shows them; `pcb/Mosaic_PCB604_REV_B/decisions/nets.yaml`). `draw.py` reports
   a track whose end names a pad or via of another net.
 - **Ends:** a trace that ends in a pad or via names it (`U2.C3`, `VU017`: exactly its centre) when the trace's
   axis passes within ~1 mil of that centre (the last segment then aims at the centre; the measured axis is not
@@ -261,12 +268,12 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   groups left are pours / areas for the zones step (list them). Check your drawing over the photo with
   `view.py --work <your-id> --overlay auto` along every trace.
 - **Ownership:** your brief lists the reading groups you own (ids and members from
-  `Mosaic_PCB604_REV_B/netlist/team1/<layer>.yaml`, whose notes describe each copper path). Draw every plain trace of those groups
+  `pcb/Mosaic_PCB604_REV_B/netlist/team1/<layer>.yaml`, whose notes describe each copper path). Draw every plain trace of those groups
   completely, also where it runs outside your area; draw nothing of other groups (other drafters work at the same
   time, so their tracks may appear in your build, or a half-written file of theirs may be reported: ignore it).
   `trackcheck.py ... --groups G1,G2,...` reports just your groups.
 
-**Width classes** (orchestrator, 2026-11-23, from the width survey `Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`). Each
+**Width classes** (orchestrator, 2026-11-23, from the width survey `pcb/Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`). Each
 layer's photo reads all copper a little wider or narrower (etch, grinding, photo): the same offset shows on the via
 rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width = raw reading + layer offset:**
 
@@ -292,7 +299,7 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   reads 10 - 12 (the rest is teardrop). Between (~5 - 7 raw): thin when neighbours of the same kind are thin, else
   say so in the report. (Orchestrator, 2026-11-23, after the first F.Cu drafts.)
 
-**Width classes, board Nano** (orchestrator, 2026-11-24, from Nano's own survey `Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`;
+**Width classes, board Nano** (orchestrator, 2026-11-24, from Nano's own survey `pcb/Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`;
 for board Nano they **replace** board Mosaic's table and numbers above; the rules on local spots, necks, flares /
 teardrops and very short links apply with Nano's numbers). Offsets from the via artwork: the outer rings read the decided 15.82 on both
 faces; In3 reads copper 0.3 wider than In2 (same via artwork); inner vs outer from the trace classes. One reading
@@ -321,7 +328,7 @@ scatters +-0.2 along a run. **Design width = raw reading + layer offset** (gaps:
   drilled holes sit ~3 mil right (+x) of the artwork; the drawing follows the artwork (pad / anti-pad centres).
 
 **Width classes, board Compact_Pro** (orchestrator, 2026-11-27, from Compact_Pro's own surveys
-`Compact_Pro_PN_714_REV_D/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact_Pro they
+`pcb/Compact_Pro_PN_714_REV_D/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact_Pro they
 **replace** board Mosaic's and board Nano's tables above; the rules on local spots, necks, flares / teardrops and very
 short links apply with Compact_Pro's numbers). Offsets from the via artwork: the
 decided ring 16.25 is the mean of the two faces (F.Cu reads 16.05, B.Cu 16.33); the inner pads are the same artwork
@@ -361,7 +368,7 @@ scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (
   strip).
 
 **Width classes, board Compact** (orchestrator, 2026-12-01, from Compact's own surveys
-`Compact_PN_297_REV_2/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact they **replace** the
+`pcb/Compact_PN_297_REV_2/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact they **replace** the
 tables of boards Mosaic, Nano and Compact_Pro above; the rules on local spots, necks, flares / teardrops and very short
 links apply with Compact's numbers). Compact's original is metric: round metric widths where they fit the readings
 (the user's choice). Offsets: the outer rings (decided 15.5 N / 17.6 L = the mean of
@@ -422,8 +429,8 @@ offset** (gaps: raw - offset):
   strips N1 B.Cu x ~186, y 302-372 (~3.6, with side spokes) and N8 F.Cu x ~813, y 60-145 (~3.7)): leave them and list
   them in the report.
 
-**Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on `output/answered/review sensors/g3_widths.html`,
-all as recommended; surveys `sensors_common/reviews/g3_width_survey_ws1.md` (S206_32FPS, S304_18FPS), `_ws2.md`
+**Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on the answered page, removed 2026-12-13,
+all as recommended; surveys `pcb/sensors_common/reviews/g3_width_survey_ws1.md` (S206_32FPS, S304_18FPS), `_ws2.md`
 (S206_8FPS, S304_9FPS), `_ws3.md` (S304_Nano_27FPS)). For each of the five sensor boards they **replace** the tables of
 boards Mosaic, Nano, Compact_Pro and Compact above; the rules on local spots, necks, flares / teardrops and very short
 links apply with the board's numbers; every `Mosaic_PCB604_REV_B` in a command reads the board's folder name. Three sets, none the
@@ -479,12 +486,12 @@ middle of the highlight pairs), not of the rim.
 
 The user chose **outline + measured rules**: you draw each pour's / plane's *outer* outline; KiCad cuts the fill
 around other-net copper by the measured pour rules. Those rules are already decided (orchestrator, from the
-step 6a surveys `Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md` / `_inner.md`) in `Mosaic_PCB604_REV_B/decisions/rules.yaml`: pour to
+step 6a surveys `pcb/Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md` / `_inner.md`) in `pcb/Mosaic_PCB604_REV_B/decisions/rules.yaml`: pour to
 other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnected via holes 12.6 on In2 / In3
 (= the same anti-pad d 31.5 as with a pad), 10.2 on In1, 10.4 on In4. Do not write clearance values into zones.
 
-- **Files:** `Mosaic_PCB604_REV_B/decisions/zones/<your file>.yaml` (zones) and `Mosaic_PCB604_REV_B/decisions/joins/<your file>.yaml` (joins), names
-  and id prefixes from your brief. Entry formats: README "Decision file fields" (zones.yaml, joins.yaml).
+- **Files:** `pcb/Mosaic_PCB604_REV_B/decisions/zones/<your file>.yaml` (zones) and `pcb/Mosaic_PCB604_REV_B/decisions/joins/<your file>.yaml` (joins), names
+  and id prefixes from your brief. Entry formats: docs/METHOD.md "Decision file fields" (zones.yaml, joins.yaml).
 - **Zone entry:** `- {id: .., layer: L, net: NET, pts: [...], holes: [...], min_width: .., note: ".."}`; also
   `connect` / `thermal_gap` / `thermal_spoke` for pads where your brief says. One zone per connected pour piece
   (or per pour, if its pieces are joined only through the fill); the note lists the pads / vias it is meant to
@@ -556,7 +563,7 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
 
 ## Drafting mask and silkscreen (step 7; the user's choices 2026-11-23)
 
-Decided already (orchestrator, from the surveys `Mosaic_PCB604_REV_B/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
+Decided already (orchestrator, from the surveys `pcb/Mosaic_PCB604_REV_B/reviews/step7a_survey_top.md` / `_bottom.md`; do not change):
 - **Land openings**: each land type's mask expansion (`mask:` in `footprints/*.yaml`; 2.0 for every type, U2 2.57,
   J2 signal lands 2.5, U4's EP 0; L3 1.4 in step 7c, back to 2.0 in step 8a; U1's diamond 0 in step 9), centred on the lands. **Vias tented** on both sides (`board.yaml via_tent`).
 - **Fab registration** (measured; not drawn): the mask sits (+0.1, -1.4) from the copper on the top, (+1.0, -0.6)
@@ -581,12 +588,12 @@ characters advance 0.952 w; a string of n characters is about (n - 1) x 0.952 w 
 on board Mosaic.
 
 - **Files** (names and id prefixes from your brief):
-  - `Mosaic_PCB604_REV_B/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
+  - `pcb/Mosaic_PCB604_REV_B/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
     `- {ref: C21, at: [x, y], size: [13.5, 13.5], thick: 4, note: "ink box x .. / y .. (command); ..."}`;
     no printed designator: `- {ref: H1, hide: true, note: "..."}`.
-  - `Mosaic_PCB604_REV_B/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
+  - `pcb/Mosaic_PCB604_REV_B/decisions/graphics/silk_<side>.yaml`: silk that belongs to no part (board text), `layer: F.SilkS` /
     `B.SilkS`, `kind: text`, `justify: left` where the line starts at a measured left edge.
-  - `Mosaic_PCB604_REV_B/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
+  - `pcb/Mosaic_PCB604_REV_B/decisions/graphics/mask_<side>.yaml`: openings that are not land openings (filled `poly` / `circle` on
     F.Mask / B.Mask, `fill: true`), e.g. an opening running from a land over a neck onto a via. A window with
     masked islands inside it (the sensor boards): one `poly` with `holes: [[...], ...]` (each hole a point list as a
     zone hole: points, pad / via names, `{arc: [cx, cy, r, a0, a1]}`); KiCad stores it fractured (one outline joined
@@ -615,7 +622,7 @@ temporary file in a subfolder named after your id (the same id as your view fold
 ## Do not
 
 - touch anything outside `pcb_faithful\` (other projects in `uploads\` belong to other sessions);
-- write into `Mosaic_PCB604_REV_B/decisions/` files other than your own, `README.md`, `DRAFTING.md`, `tools/`;
+- write into `pcb/Mosaic_PCB604_REV_B/decisions/` files other than your own, `docs/METHOD.md`, `docs/DRAFTING.md`, `tools/`;
 - run git, `draw.py` (unless the brief says so, and then only with `--work <your-id>`), or anything that changes
   the input photos;
 - copy images anywhere outside `work\Mosaic_PCB604_REV_B\views\<your-id>\`.
@@ -623,7 +630,7 @@ temporary file in a subfolder named after your id (the same id as your view fold
 ## Schematic decision files (`tools/sch.py`; agent tw, 2026-12-04)
 
 The schematic follows the same principle as the PCB: **agents decide every element** in YAML, `tools/sch.py` draws
-exactly that (it never moves anything), checks and reviewers verify. Background: `SCHEMATIC.md`; KiCad facts:
+exactly that (it never moves anything), checks and reviewers verify. Background: `docs/SCHEMATIC.md`; KiCad facts:
 `schematic/reviews/probe.md`, `schematic/reviews/tool_tw.md`.
 
 ### Where the decisions live
@@ -632,9 +639,9 @@ exactly that (it never moves anything), checks and reviewers verify. Background:
 |---|---|---|
 | `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: "Symbol files" below; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
 | `schematic_common/templates/<name>.yaml` | template agents | a circuit drawn once in local coordinates with generic refs (`T_C1`), placed by sheets |
-| `<B>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
-| `<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
-| `<B>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
+| `pcb/<B>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
+| `pcb/<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
+| `pcb/<B>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
 
 Part fields are NOT written here: Value, MPN, Manufacturer, Replacement MPN, Replacement Manufacturer, Datasheet,
 Description and DNP come from the board's `parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`,
@@ -812,7 +819,7 @@ templates:
   nearer. A template's ref cannot take another `field_at` per board: omit it and place the part on the template's
   point with its own (Mosaic's camera sheet: T_L2).
 - **Pad maps** (`padmaps:`; also in a template, its `ref` mapped like the template's refs, dropped with an omitted
-  ref or by `id`): the part's lands drawn from the board's own footprint (`<B>/decisions/footprints/` or the shared
+  ref or by `id`): the part's lands drawn from the board's own footprint (`pcb/<B>/decisions/footprints/` or the shared
   folder) with the part's `at` / `rot` / `side` (the PCB build's geometry, `decisions.Design.place`), as seen from
   `view` (default the part's side; `bottom` = the board turned over, the top view mirrored left <-> right, as a
   pogo fixture sees the lands): every pad's outline (circle, oval, rect, roundrect, chamfrect, custom) at its true

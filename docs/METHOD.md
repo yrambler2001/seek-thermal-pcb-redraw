@@ -12,8 +12,8 @@
 > `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
-> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
-> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
+> `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
 > 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
@@ -23,20 +23,27 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
 Goal: a production-ready, faithful KiCad 10 design of PCB **board Mosaic** (6 copper layers, outline, holes, mask,
 silkscreen, footprints; KiCad project + Gerber and drill files), redrawn from the photos of its ground-down layers.
 **Board Mosaic is complete** (steps 1-9). **Board Nano** follows with the same method and tools (started 2026-11-23):
-its inputs, user decisions, measurements, status and next steps are in **`Nano_PCB5070_REV_8/README.md`**; this file keeps the
+its inputs, user decisions, measurements, status and next steps are in **`pcb/Nano_PCB5070_REV_8/README.md`**; this file keeps the
 principle, conventions, decision-file fields and tools (shared by both boards) and board Mosaic's own record. Every
 tool takes the board as its first argument (`draw.py Nano_PCB5070_REV_8`, `view.py Nano_PCB5070_REV_8 ...`). **Board Compact_Pro** (started
-2026-11-26, same method; the user's order: Compact_Pro, then Compact, then the schematic): **`Compact_Pro_PN_714_REV_D/README.md`**.
+2026-11-26, same method; the user's order: Compact_Pro, then Compact, then the schematic): **`pcb/Compact_Pro_PN_714_REV_D/README.md`**.
 
 ## The principle (the user's, non-negotiable)
 
 **The agent decides every element of the design**: outline, holes, each part's position and rotation, the
 netlist, every track path and width, vias, zone outlines, silkscreen, mask. **Scripts make no decisions.**
 
-- **Decision files** (`Mosaic_PCB604_REV_B/decisions/`): every decision is written down, one entry per element, with a short
+- **Decision files** (`pcb/Mosaic_PCB604_REV_B/decisions/`): every decision is written down, one entry per element, with a short
   `note:` giving the photo evidence. Fine-tuning a place = editing its entry.
 - **Draw script** (`tools/draw.py`): turns the decision files into KiCad exactly as written -- no snapping, no
   auto-fixing. It reports anything odd (unknown names, a pad in two nets, off-45-degree segments, a track
@@ -69,35 +76,41 @@ measurements, outputs); everything here comes from the photos and the user's own
 ## Layout
 
 ```
-Nano_PCB5070_REV_8/      board Nano, same layout as Mosaic_PCB604_REV_B/ (Nano_PCB5070_REV_8/README.md: its inputs, decisions, results, status)
-Compact_Pro_PN_714_REV_D/ board Compact_Pro, same layout (Compact_Pro_PN_714_REV_D/README.md; started 2026-11-26)
-Compact_PN_297_REV_2/    board Compact, same layout (Compact_PN_297_REV_2/README.md; started 2026-11-30)
-SENSORS.md               the five sensor boards (started 2026-12-01): shared inputs, the user's decisions, method, status,
-                         checkpoints S1a-S5; one folder each, same layout: S206_32FPS/ S206_8FPS/ S304_18FPS/ S304_9FPS/ S304_Nano_27FPS/
-SCHEMATIC.md             the schematic for all nine boards (started 2026-12-04): method research, the user's
+pcb/                     the boards' source folders (since 2026-12-13): pcb/<board>/ (inputs, decisions, netlist,
+                         reviews, models; one per board) and pcb/sensors_common/; generated files go to output/
+                         and work/<board>/ (tools/paths.py: board_dir, board_out)
+docs/                    the docs: docs/METHOD.md (this file), docs/DRAFTING.md, docs/SCHEMATIC.md,
+                         docs/SENSORS.md, docs/FIRMWARE.md; the root's own README: the short public overview
+pcb/Nano_PCB5070_REV_8/      board Nano, same layout as pcb/Mosaic_PCB604_REV_B/ (pcb/Nano_PCB5070_REV_8/README.md: its inputs, decisions, results, status)
+pcb/Compact_Pro_PN_714_REV_D/ board Compact_Pro, same layout (pcb/Compact_Pro_PN_714_REV_D/README.md; started 2026-11-26)
+pcb/Compact_PN_297_REV_2/    board Compact, same layout (pcb/Compact_PN_297_REV_2/README.md; started 2026-11-30)
+docs/SENSORS.md               the five sensor boards (started 2026-12-01): shared inputs, the user's decisions, method, status,
+                         checkpoints S1a-S5; one folder each, same layout: pcb/S206_32FPS/ pcb/S206_8FPS/ pcb/S304_18FPS/ pcb/S304_9FPS/ pcb/S304_Nano_27FPS/
+docs/SCHEMATIC.md             the schematic for all nine boards (started 2026-12-04): method research, the user's
                          answers, status; agent reports in schematic/reviews/
-Mosaic_PCB604_REV_B/inputs.yaml photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
-Mosaic_PCB604_REV_B/decisions/frame.yaml photo pixel <-> board mapping (units, scale, rotation, origin)
-Mosaic_PCB604_REV_B/decisions/board.yaml stackup, thickness, rules, net class, KiCad origin
-Mosaic_PCB604_REV_B/decisions/outline.yaml Edge.Cuts: lines / arcs / circles
-Mosaic_PCB604_REV_B/decisions/footprints/<name>.yaml land patterns (pads, courtyard, fab, silk)
-                         (board.yaml `footprint_dirs: [<folder>]` adds shared folders, paths from the project root:
-                         the sensor boards' `sensors_common/footprints/`; a board's own file of the same name wins)
-Mosaic_PCB604_REV_B/decisions/parts.yaml placed parts (also parts/<area>.yaml, one file per drafter)
-Mosaic_PCB604_REV_B/decisions/nets.yaml netlist (net -> pads)
-Mosaic_PCB604_REV_B/decisions/tracks/<layer>.yaml tracks per copper layer (F.Cu, In1.Cu .. In4.Cu, B.Cu);
+pcb/Mosaic_PCB604_REV_B/inputs.yaml photos per layer (read-only inputs; relative paths into ..\aligned_canon-v2-repaired-preview)
+pcb/Mosaic_PCB604_REV_B/decisions/frame.yaml photo pixel <-> board mapping (units, scale, rotation, origin)
+pcb/Mosaic_PCB604_REV_B/decisions/board.yaml stackup, thickness, rules, net class, KiCad origin
+pcb/Mosaic_PCB604_REV_B/decisions/outline.yaml Edge.Cuts: lines / arcs / circles
+pcb/Mosaic_PCB604_REV_B/decisions/footprints/<name>.yaml land patterns (pads, courtyard, fab, silk)
+                         (board.yaml `footprint_dirs: [<folder>]` adds shared folders, paths from pcb/ (tools/paths.py
+                         PCB_ROOT): the sensor boards' `footprint_dirs: [sensors_common/footprints]` = the folder
+                         pcb/sensors_common/footprints/; a board's own file of the same name wins)
+pcb/Mosaic_PCB604_REV_B/decisions/parts.yaml placed parts (also parts/<area>.yaml, one file per drafter)
+pcb/Mosaic_PCB604_REV_B/decisions/nets.yaml netlist (net -> pads)
+pcb/Mosaic_PCB604_REV_B/decisions/tracks/<layer>.yaml tracks per copper layer (F.Cu, In1.Cu .. In4.Cu, B.Cu);
                          also tracks/<layer>/<area>.yaml (one file per drafter; layer = folder name)
-Mosaic_PCB604_REV_B/decisions/vias.yaml vias (also vias/<area>.yaml)
-Mosaic_PCB604_REV_B/decisions/zones.yaml copper zones and keep-outs (also zones/<area>.yaml)
-Mosaic_PCB604_REV_B/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
-Mosaic_PCB604_REV_B/decisions/labels/<area>.yaml designators: where each part's reference text is printed (step 7)
-Mosaic_PCB604_REV_B/decisions/exclusions.yaml DRC findings accepted as the original has them (step 8)
-Mosaic_PCB604_REV_B/decisions/fab.yaml fab output sets, finishes, Gerber / drill / assembly options, fab notes (step 9)
-Mosaic_PCB604_REV_B/decisions/variants/<name>.yaml a fab variant: the decisions adapted to one fab's limits (step 9)
+pcb/Mosaic_PCB604_REV_B/decisions/vias.yaml vias (also vias/<area>.yaml)
+pcb/Mosaic_PCB604_REV_B/decisions/zones.yaml copper zones and keep-outs (also zones/<area>.yaml)
+pcb/Mosaic_PCB604_REV_B/decisions/graphics.yaml silkscreen / mask / other drawings and texts (also graphics/<area>.yaml)
+pcb/Mosaic_PCB604_REV_B/decisions/labels/<area>.yaml designators: where each part's reference text is printed (step 7)
+pcb/Mosaic_PCB604_REV_B/decisions/exclusions.yaml DRC findings accepted as the original has them (step 8)
+pcb/Mosaic_PCB604_REV_B/decisions/fab.yaml fab output sets, finishes, Gerber / drill / assembly options, fab notes (step 9)
+pcb/Mosaic_PCB604_REV_B/decisions/variants/<name>.yaml a fab variant: the decisions adapted to one fab's limits (step 9)
 output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/<set>/  fab outputs (fab.py): one folder + zip per finish, assembly/, STEP (git-ignored)
 output/camera/Mosaic PCB604/Mosaic PCB604 REV B/<variant>/  a variant's KiCad project (draw.py --variant; git-ignored)
-Mosaic_PCB604_REV_B/reviews/ reviewer reports (text)
-DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
+pcb/Mosaic_PCB604_REV_B/reviews/ reviewer reports (text)
+docs/DRAFTING.md              rules for drafter / reader / reviewer agents (tools, evidence rules, file rules)
 selftest/                a small fake board exercising every decision kind (tool test; photos only as background)
 tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py, decisions.py, kicad_build.py, kicad_readback.py,
                          netcheck.py, trackcheck.py, zonecheck.py, maskcheck.py (report-only checks),
@@ -196,7 +209,7 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   are decided by KiCad's tie-break, the larger zone UUID; the build gives every zone a fixed UUID (uuid5 of the
   board name and the zone id; 2026-12-11, `schematic/reviews/fill_determinism_fx3.md`), so rebuilds fill alike, but
   which zone wins is then a hash: every pair whose fill depends on it gets its own priority (the winner one higher;
-  DRAFTING.md "KiCad quirks"; `draw.py --uuid-invert` finds such pairs).
+  docs/DRAFTING.md "KiCad quirks"; `draw.py --uuid-invert` finds such pairs).
 - **joins.yaml** (and `joins/<area>.yaml`): how a pad or via joins the pours of a layer: `{id, at (via id or
   REF.NUM), layer (or layers), join (solid | thermal | spokes | none), gap, spoke_w (one width, or a list with
   one width per spoke for join: spokes), spokes, angle, disc, note}`. `disc` (vias, board Nano's plane reliefs):
@@ -280,7 +293,7 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   A layer may be read in parts (board Compact_Pro's B.Cu: `B.Cu.west.yaml` + `B.Cu.east.yaml`, groups crossing the part
   line name the other part's objects under `ext:`); `--layer L --part NAME --x X0 X1` checks one part.
 - `trackcheck.py Mosaic_PCB604_REV_B LAYER [--work NAME] [--box X0 Y0 X1 Y1]`: what the drawn copper of a layer joins, compared with
-  the agreed reading (`Mosaic_PCB604_REV_B/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
+  the agreed reading (`pcb/Mosaic_PCB604_REV_B/netlist/team1`): joined / open groups, extra joins, loose copper. Report-only.
 - `draw.py Mosaic_PCB604_REV_B [--drc]`: decisions -> `work/Mosaic_PCB604_REV_B/plan.json` -> `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/Mosaic_PCB604_REV_B.kicad_pro` + `Mosaic_PCB604_REV_B.kicad_dru` + `Mosaic_PCB604_REV_B.kicad_pcb`
   (KiCad's Python) -> readback (`work/Mosaic_PCB604_REV_B/readback.json`) -> zones: kicad-cli fills them with the project's rules
   and saves the board, the fills are read back from the file -> plan-vs-board check (pads, vias, track ends,
@@ -384,7 +397,7 @@ the board graphic GMT08; step 9's gerbcheck found it).
 (section "The v3 photos and the reshape").** Steps 1-9 used:
 Photos: `..\aligned_canon-v2-repaired\A\` = the user's **final** repaired set (2026-11-22). Steps 1-4a were measured
 on the preview set `..\aligned_canon-v2-repaired-preview\A\`: identical geometry (zero shift on every layer); the
-content differs only in small repaired spots on F.Cu, B.Cu, In1, In3, In4 (audit: `Mosaic_PCB604_REV_B/reviews/step4_final_photos_audit.md`);
+content differs only in small repaired spots on F.Cu, B.Cu, In1, In3, In4 (audit: `pcb/Mosaic_PCB604_REV_B/reviews/step4_final_photos_audit.md`);
 the preview files stay viewable as `LAYER@preview`. All 5632 x 6272 px, aligned to 1Top; the bottom-side files are used from `bottom_flipped\`
 (checked: exact mirror of `bottom\`, mirrored silk text confirms top view). Copper looks light, laminate dark.
 
@@ -405,7 +418,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ## User facts and decisions
 
-- Board Mosaic 1.2 mm thick (board Nano: 0.8 mm, user 2026-11-23, see Nano_PCB5070_REV_8/README.md). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
+- Board Mosaic 1.2 mm thick (board Nano: 0.8 mm, user 2026-11-23, see pcb/Nano_PCB5070_REV_8/README.md). CPU U2 = LPC4330FET100, 10 x 10 BGA, 0.8 mm pitch.
 - U1 = LP5907SNX-2.8/NOPB. J1 = the user's own non-standard pad layout (JTAG/USB); no library part.
 - Clearance 5 mil (approved). Teardrops on. Ground pours follow the original's areas. Vias and pads join pours
   as on the photo: thermal spokes where the photo shows them, solid where it is solid (user, 2026-11-23; this
@@ -503,7 +516,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 4a results: vias and photo registration (2026-11-22)
 
-- **Vias** (`Mosaic_PCB604_REV_B/decisions/vias/upper.yaml` VU001-VU083, `lower.yaml` VL001-VL068): 151, all through, one type.
+- **Vias** (`pcb/Mosaic_PCB604_REV_B/decisions/vias/upper.yaml` VU001-VU083, `lower.yaml` VL001-VL068): 151, all through, one type.
   Position = ring centre on F.Cu (18 lower vias whose F.Cu ring is hidden: B.Cu ring with a local photo
   correction; re-measured with the registration below, all within 0.5 mil -> kept). Ten sit inside the J1 pads.
   - Ring: F.Cu median 16.0 / B.Cu 16.9-17.0 (F.Cu reads every edge ~0.5 smaller; also the 0402 lands) ->
@@ -526,7 +539,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     (which step 3 had blamed); sample lands (C3, L27, TP7, U4) re-measure within 0.1-0.4 mil of the drawing.
   - The step-3 top parts and H1 came from F.Cu: unchanged.
 
-- **Via review** (`Mosaic_PCB604_REV_B/reviews/step4a_vias_upper_review1.md`, `..._lower_review1.md`, independent, photos + drawing
+- **Via review** (`pcb/Mosaic_PCB604_REV_B/reviews/step4a_vias_upper_review1.md`, `..._lower_review1.md`, independent, photos + drawing
   only): 0 missing, 0 extra, no blind / buried; F.Cu rings within 0.15-0.2 mil of the drawing, B.Cu within 0.6
   (two at 0.6-0.7: noise); 16.5 / 6.3 fair as one value (both: F.Cu 15.9-16.1 vs B.Cu 16.9 is etch / photo).
   Adopted after re-measuring: VL009 -> (31.2, 410.45) (F.Cu copper ground away; B.Cu ring + In4 anti-pad),
@@ -534,7 +547,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   For the tracks step: on B.Cu VU003 / VU007 / VU008 join the 0402 land above them by a broad copper neck (short
   stubs needed); VU064 (U2.E4), VL014 (L3.8), VL067 (C2.2) rings overlap their pads (same net).
 
-- **Final photo set audit** (`Mosaic_PCB604_REV_B/reviews/step4_final_photos_audit.md`, 20 changed boxes): no decision changes; drawn
+- **Final photo set audit** (`pcb/Mosaic_PCB604_REV_B/reviews/step4_final_photos_audit.md`, 20 changed boxes): no decision changes; drawn
   items within 0.27 mil on both sets; no copper connected or cut by the repairs; edge pull-back unchanged (In3
   right edge 16.7-17.0, top-left 16.3-18.3, B.Cu bottom 16.1-16.8). Notes for later: In3 pour at (63-97, 31-47) has
   a brown stain that is copper (not a gap); In1 anti-pads of VU047 / VL040 have stains beside them -> measure them
@@ -543,11 +556,11 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 ### Step 4 method (netlist; user's choices 2026-11-22)
 
 - **4a Via inventory** first: two via drafters (y < 362.5 / y >= 362.5) list every via with its measured ring
-  centre, drill, ring size and span, without a net (`Mosaic_PCB604_REV_B/decisions/vias/upper.yaml`, `lower.yaml`; ids VU... /
+  centre, drill, ring size and span, without a net (`pcb/Mosaic_PCB604_REV_B/decisions/vias/upper.yaml`, `lower.yaml`; ids VU... /
   VL...); vias are then drawn and labelled, an independent reviewer checks completeness and positions.
 - **4b Two independent readings, both visual** (the user chose plain visual reading over a flood-fill aid). Each
   team has one reader per copper layer; a reader lists which pads and vias the copper of its layer joins
-  (`Mosaic_PCB604_REV_B/netlist/team<N>/<layer>.yaml`: `{group, members, note, doubt}` and `{isolated: [...]}` entries) and never
+  (`pcb/Mosaic_PCB604_REV_B/netlist/team<N>/<layer>.yaml`: `{group, members, note, doubt}` and `{isolated: [...]}` entries) and never
   sees the other team's files.
 - `tools/netcheck.py Mosaic_PCB604_REV_B DIR [DIR2]` (report-only bookkeeping): every pad and via with copper on a layer must be
   listed exactly once on that layer; groups sharing a via / plated hole are merged into nets (the only rule
@@ -556,18 +569,18 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 4b results: the netlist (2026-11-22)
 
-- **Readings** (`Mosaic_PCB604_REV_B/netlist/`): team 1 and team 2 (one reader per layer each) agree on every layer and every merged
+- **Readings** (`pcb/Mosaic_PCB604_REV_B/netlist/`): team 1 and team 2 (one reader per layer each) agree on every layer and every merged
   net: 67 nets of 2+ pads, 22 unconnected pads, no via without a pad. Most of those readers used region-extraction
-  scripts as a draft or check (against the user's visual-only choice; now forbidden in DRAFTING.md), so the user
+  scripts as a draft or check (against the user's visual-only choice; now forbidden in docs/DRAFTING.md), so the user
   chose a **third, strictly visual reading** of F.Cu / In2 / In3 / B.Cu (team 3): identical on F.Cu, In2, In3; on
   B.Cu one difference -- the end of R9.2's top-edge trace at (518-524, 26-33): it bends into C3.2, 6.8 mil clear
   of the top-right pour (orchestrator, view + `measure.py width --dark`); team 3 had read it into the pour.
-- **Checks**: 16 doubtful spots re-checked by eye (`Mosaic_PCB604_REV_B/reviews/step4_doubt_spots.md`): all agree. Datasheet sense
-  check (`Mosaic_PCB604_REV_B/reviews/step4_netlist_sense_check.md`): no reading error, no part mirrored / rotated; ~40 independent
+- **Checks**: 16 doubtful spots re-checked by eye (`pcb/Mosaic_PCB604_REV_B/reviews/step4_doubt_spots.md`): all agree. Datasheet sense
+  check (`pcb/Mosaic_PCB604_REV_B/reviews/step4_netlist_sense_check.md`): no reading error, no part mirrored / rotated; ~40 independent
   pin-function matches; 8 odd items that are the original's design (USB0 supply pins on 2.8 V; boot pins P2_8 high
   and P2_9 high -> needs OTP boot source; CLK2 K6 on GND; C3 across J3_6 / J3_8; P2_9-P1_0 joined; 4 unused GPIOs
   on GND; J3 pins shared by 2-3 balls).
-- **`Mosaic_PCB604_REV_B/decisions/nets.yaml`**: 67 nets named after the sense check (GND, VDD = buck output 2.28 V, +2V8, VBUS, VIN,
+- **`pcb/Mosaic_PCB604_REV_B/decisions/nets.yaml`**: 67 nets named after the sense check (GND, VDD = buck output 2.28 V, +2V8, VBUS, VIN,
   VIN_LDO, XTAL1/2, USB0_*, SPIFI_*, JTAG, J3_n, ...); every via has its net in `vias/*.yaml`.
 - Pin numbering confirmed by connectivity: X1 crystal on 1 / 3; L3 flow-through (2 <-> 7, 3 <-> 6, VBUS on the dot
   pin); J2 micro-USB order; U1 / U4 / U5 pins as their datasheets.
@@ -580,7 +593,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 - **Widths: width classes.** Drafters measure every track (`measure.py width`, at least 2 spots on straight runs;
   the values go in the note). The orchestrator groups the measurements board-wide into the few widths the original
-  used (first a width survey, step 5a: `Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`), as was done for the one via size. Each
+  used (first a width survey, step 5a: `pcb/Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`), as was done for the one via size. Each
   track gets its class width; a real outlier (clearly above the measurement noise, the same along its run) keeps
   its own measured width, with a note.
 - **Corners: exact 0 / 45 / 90 degrees** wherever the photo shows that, with the corner points on the measured
@@ -593,25 +606,25 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - **Tracks vs zones: only plain traces in step 5.** Step 5 draws only traces of constant width. Pours, wide areas
   and odd-shaped necks (such as the B.Cu necks joining VU003 / VU007 / VU008 to their lands) are left for step 6 as
   zone polygons outlined to their photo shape; the drafters list each one they leave.
-- **Flow per area:** a drafter writes `Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml` (rules in `DRAFTING.md`, "Drafting
+- **Flow per area:** a drafter writes `pcb/Mosaic_PCB604_REV_B/decisions/tracks/<layer>/<area>.yaml` (rules in `docs/DRAFTING.md`, "Drafting
   tracks"), builds privately (`draw.py Mosaic_PCB604_REV_B --work <id>`) and checks itself with `trackcheck.py` (every traced group of
   its area joined, no extra joins, no loose copper). The orchestrator redraws the whole board, checks the draw
   problems, readback, DRC (no new clearance errors or shorts) and `trackcheck.py` for the layer, then an
   independent reviewer (photos and drawing only) checks the area; findings are re-measured before adopting.
 - **Tools:** `draw.py Mosaic_PCB604_REV_B --work NAME` (private build in `work/Mosaic_PCB604_REV_B/drafts/NAME`; `view.py` / `items.py --work NAME`
   show it); `trackcheck.py Mosaic_PCB604_REV_B LAYER [--work NAME] [--box X0 Y0 X1 Y1]` (report-only: which reading groups the drawn
-  copper joins, open ones, extra joins, loose copper; the agreed reading `Mosaic_PCB604_REV_B/netlist/team1` is the reference).
+  copper joins, open ones, extra joins, loose copper; the agreed reading `pcb/Mosaic_PCB604_REV_B/netlist/team1` is the reference).
 
 ### Step 5a results: width survey and width classes (2026-11-23)
 
-- Survey (`Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`, agent `ws`): 29-48 spots per routed layer, noise runs, smallest
+- Survey (`pcb/Mosaic_PCB604_REV_B/reviews/step5a_width_survey.md`, agent `ws`): 29-48 spots per routed layer, noise runs, smallest
   gaps. Orchestrator re-measured 4 spots: identical (2.44 / 8.25 / 3.26 / 2.97).
 - Two groups only: thin (raw F.Cu 2.46 +- 0.22, B.Cu 3.25 +- 0.31, In2 3.15 +- 0.37, In3 3.58 +- 0.48) and wide (F.Cu
   8.15 +- 0.22; B.Cu 7.2-9.6), nothing between 4.6 and 5.9. The per-layer difference of the thin group equals the
   via rings' (F.Cu 16.0 / B.Cu 16.9 / inner ~17 for the decided 16.5): a reading offset per layer, not a design
   width. Fixed vs Otsu threshold: <= 0.06 mil; one reading scatters +-0.2-0.3 (outer) / +-0.4 (inner).
 - **Decided (orchestrator): thin 3 mil, wide 8.5 mil; design width = raw reading + layer offset (F.Cu +0.5, B.Cu
-  -0.4, inner -0.5); traces clearly outside both keep their own design width** (rules and table in DRAFTING.md).
+  -0.4, inner -0.5); traces clearly outside both keep their own design width** (rules and table in docs/DRAFTING.md).
   Corrected thin means 2.96 / 2.85 / 2.65 / 3.08; F.Cu wide - thin = 5.69 (offset-free) fits 3 / 8.5 (5.5) or
   0.075 / 0.22 mm (5.7); 4 / 8 mil (the old hypothesis) does not. Mil vs metric cannot be told; the board's
   other sizes are round mils (645 x 725, r 80), so mils. `board.yaml`: min_track 3, net class track 3.
@@ -624,11 +637,11 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 5 pilot results: In3.Cu (2026-11-23)
 
-- Drafter `t3`: `Mosaic_PCB604_REV_B/decisions/tracks/In3.Cu/all.yaml`, 16 traces T3001-T3016 (reading groups g07-g22), all thin
+- Drafter `t3`: `pcb/Mosaic_PCB604_REV_B/decisions/tracks/In3.Cu/all.yaml`, 16 traces T3001-T3016 (reading groups g07-g22), all thin
   (`w: 3`; raw 2.3-4.5), every segment exactly 0 / 45 / 90 degrees, centrelines from measured cuts. Six ends sit
   inside the via land off its centre (1.3-5.9 mil, as on the photo). Left for zones: pours P1 / P3-P7 (g01-g06),
   islands at VU006, VU045, VU059, VU073, VL030, VL042, the VU081 piece and the right-edge pour finger (x ~621-628).
-- Review 1 (`Mosaic_PCB604_REV_B/reviews/step5_In3_review1.md`, agent `r3`, photos and drawing only; 593 cuts over all 129
+- Review 1 (`pcb/Mosaic_PCB604_REV_B/reviews/step5_In3_review1.md`, agent `r3`, photos and drawing only; 593 cuts over all 129
   segments): no missing or extra trace, every width class right, 2 wrong, 2 doubtful. Adopted: **W1** (T3008 gets a
   last 45-degree segment to VU037's centre, inside the land: KiCad joins an inner-layer end only where it touches
   the via hole). Not adopted: **W2** (J3_8 run at y 603: the east 25 mil read 0.5-0.9 south; zoom-only, the
@@ -636,24 +649,24 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   alignment, as the reviewer suggested). The photo band at y ~447-470 (centres shift <= 0.7 mil) is not corrected.
 - Build fixes found by the pilot: mm -> nm rounding (3 mil had become 76199 nm); vias have inner-layer pads only
   where something joins them (`board.yaml via_unconnected_layers: remove_except_start_end`, as on the photos).
-  Tools: `measure.py cut`; DRAFTING.md lessons (ends, `--len 10`, `--mark`, 0.1 mil, <= 0.2 mil clearance shifts).
+  Tools: `measure.py cut`; docs/DRAFTING.md lessons (ends, `--len 10`, `--mark`, 0.1 mil, <= 0.2 mil clearance shifts).
 - Result: `trackcheck` In3 16 of 16 traced groups joined, 0 extra joins, 0 loose; DRC 6 clearance errors (the 5
   known tight spots + T3007 SPIFI_MOSI vs VU028 4.95 mil, photo gap ~4.7: faithful, for step 8), 0 dangling tracks.
 
 ### Step 5 results: F.Cu (2026-11-23)
 
 - Five area drafters in parallel (user's choice), each owning an explicit list of reading groups (ownership = the
-  area holding most of the group's pads / vias): `Mosaic_PCB604_REV_B/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 28 entries),
+  area holding most of the group's pads / vias): `pcb/Mosaic_PCB604_REV_B/decisions/tracks/F.Cu/bga_w.yaml` (fbw, 28 entries),
   `bga_e.yaml` (fbe, 29), `nw.yaml` (fnw, 25 + 4), `e.yaml` (fe, 12 + 2), `s.yaml` (fs, 29). Own widths: VIN
   F10 L1.2-VL068 6.4, BUCK_SW F25 strip 6.9 (raw means + 0.5). BGA dogbones: thin + teardrops, wide where they read
-  ~8.5; very short pad-to-via links classed by their narrowest reading (DRAFTING.md).
-- Five independent area reviews (`Mosaic_PCB604_REV_B/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~1600 cuts in
+  ~8.5; very short pad-to-via links classed by their narrowest reading (docs/DRAFTING.md).
+- Five independent area reviews (`pcb/Mosaic_PCB604_REV_B/reviews/step5_F.Cu_<area>_review1.md`, photos and drawing only, ~1600 cuts in
   all): no missing or extra trace anywhere, every width class right. Adopted after re-measuring:
   - e W1 / W2 and nw D1: six GND pad-to-via links inside pour groups F01 / F02 (C9.2-VU070, C10.2-VU077,
     VU012-C8.1, VU020-C6.1, VU031-C26.1, VU048-C27.1) are solid 13-14.5 raw links on the photo, not only pour
     spokes: added as wide tracks TFR013-014, TFN026-029 (orchestrator entries).
   - bga_w W1: TFS015's D3 diagonal moved onto the measured axis (was ~0.8-1 mil off to pass the ball centre), with a
-    1-mil stub inside the land; DRAFTING.md now says never to shift a run > ~10 mil by more than ~0.5 to hit a centre.
+    1-mil stub inside the land; docs/DRAFTING.md now says never to shift a run > ~10 mil by more than ~0.5 to hit a centre.
   - s W1: the USB pair's jogs into J2.2 / J2.3 start at y 561.0 (photo ~560; were 563.7, up to 1.8 mil off).
   - Not adopted (zoom-only, 0.52-0.63 mil, at the noise limit): bga_e W1-W4, s W2 / W3. Doubtful and ok notes kept
     in the reviews (pour shapes for the zones step; photo tilt of the long top run).
@@ -665,10 +678,10 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 5 results: B.Cu and In2 (2026-11-23)
 
-- Drafted at the same time (user's choice): B.Cu in four areas (`Mosaic_PCB604_REV_B/decisions/tracks/B.Cu/north.yaml` fbn 8 entries,
-  `middle.yaml` fbm 29, `sw.yaml` fbs 23, `se.yaml` fbr 18) and In2 (`Mosaic_PCB604_REV_B/decisions/tracks/In2.Cu/all.yaml` fi2, 15).
+- Drafted at the same time (user's choice): B.Cu in four areas (`pcb/Mosaic_PCB604_REV_B/decisions/tracks/B.Cu/north.yaml` fbn 8 entries,
+  `middle.yaml` fbm 29, `sw.yaml` fbs 23, `se.yaml` fbr 18) and In2 (`pcb/Mosaic_PCB604_REV_B/decisions/tracks/In2.Cu/all.yaml` fi2, 15).
   Own widths on B.Cu: VIN U4.5-U4.4-L27.2 and VIN_LDO L27.1-VL058 6.6, VSSA (g14) 6.6, VDDA link R25.2-C12.2 6.2.
-- Five independent reviews (`Mosaic_PCB604_REV_B/reviews/step5_B.Cu_<area>_review1.md`, `step5_In2.Cu_all_review1.md`; ~1700 cuts):
+- Five independent reviews (`pcb/Mosaic_PCB604_REV_B/reviews/step5_B.Cu_<area>_review1.md`, `step5_In2.Cu_all_review1.md`; ~1700 cuts):
   no missing or extra trace, every width class right. Adopted after re-measuring:
   - B.Cu sw W1 = se W1 (found by both): TBR002's short diagonal out of VL032 moved onto the measured axis x+y 865.2
     (was 2.5-3.5 off), starting inside the ring 2.5 mil off the via centre.
@@ -699,7 +712,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   would make gets its connection set explicitly (noted); a 1-spoke join is a "starved thermal" note for step 8.
 - **Order: survey, pilot, parallel.** 6a: two surveyors (outer F.Cu / B.Cu, inner In1-In4) measure the original's
   pour rules (clearance per object type, anti-pads, thermal gap / spokes, edge pull-back, narrowest necks, corner
-  style, places one rule cannot reproduce) -> `Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_{outer,inner}.md`; the orchestrator
+  style, places one rule cannot reproduce) -> `pcb/Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_{outer,inner}.md`; the orchestrator
   decides the values. 6b: pilot on the In1 / In4 planes (settles the zone build and the review). 6c: the F.Cu,
   B.Cu, In2, In3 pours in parallel, then independent reviewers.
 - **Fill check (report-only):** `tools/zonecheck.py` lists the spots where KiCad's fill and the photo's copper
@@ -708,10 +721,10 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 6a results: the original's pour rules (2026-11-23)
 
-- Two surveyors (`Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md`, `_inner.md`; ~350 measurements at chosen points, values
+- Two surveyors (`pcb/Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md`, `_inner.md`; ~350 measurements at chosen points, values
   corrected by the layer reading offsets; orchestrator re-measured 2 spots: identical). Every pour on F.Cu / B.Cu
   / In2 / In3 is GND, all fills solid, no islands.
-- **Decided (orchestrator), `Mosaic_PCB604_REV_B/decisions/rules.yaml`** (custom rules, zones only, so the routed copper keeps its
+- **Decided (orchestrator), `pcb/Mosaic_PCB604_REV_B/decisions/rules.yaml`** (custom rules, zones only, so the routed copper keeps its
   5-mil clearance; the fill is done by kicad-cli with them -- tested):
   - pour to other-net lands **6.9** (F.Cu 6.83, B.Cu 6.96; J1 ovals 7.24), to tracks **7.3** (7.2-7.4 on all four
     signal layers), to via rings **7.5** (anti-pad d 31.6 on F.Cu / B.Cu);
@@ -737,7 +750,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 6b results: the plane pilot In1 / In4 (2026-11-23)
 
-- Drafter `zp`: `Mosaic_PCB604_REV_B/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD / +2V8 / VIN_LDO, slots 6.35 from
+- Drafter `zp`: `pcb/Mosaic_PCB604_REV_B/decisions/zones/planes.yaml` (ZP01 In1 GND; ZP02-ZP04 In4 VDD / +2V8 / VIN_LDO, slots 6.35 from
   105 cuts with exact 0 / 45 / 90-degree centrelines; ZP02 hole d 114.8 around H1), `joins/planes.yaml` (JP01: H1
   on In1, 4 spokes at 45 deg, gap 9.47, spoke 9.37). Pull-back per side 18.6-22.1, corner arcs 57.4-61.7.
 - Build problems found by the pilot (fixed in the tools): KiCad's `ZONE()` starts with a 0.5 mm clearance (the In4
@@ -746,7 +759,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   now has its copper removed where unconnected (`NOTE: pad ...` lists where it has copper). Custom rules win over
   a zone's own clearance (tested), so the pour rules were never affected.
 - H1 In1 pad 106 -> **104** (pilot 104.1, inner survey ~104: independent).
-- Review (`Mosaic_PCB604_REV_B/reviews/step6_planes_review1.md`, `rzp`, photos and drawing only): all 151 vias on both layers joined /
+- Review (`pcb/Mosaic_PCB604_REV_B/reviews/step6_planes_review1.md`, `rzp`, photos and drawing only): all 151 vias on both layers joined /
   isolated as on the photo, In4 vias in the right regions; slots 6.38 (90 cuts) vs 6.35, centreline -0.04;
   anti-pads 26.73 (55) / 27.04 (64) vs 26.7 / 27.1; H1 In4 cut-out r 57.37 vs 57.35; edges within ~0.4 apart from
   the accepted tilt. Adopted: **W1** In4 +2V8 tongue between VU070 / VU077 ends at x 621.3, not at the pull-back
@@ -758,7 +771,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 6c results: the pours on F.Cu / B.Cu / In2 / In3 (2026-11-23)
 
-- Four drafters in parallel, one per layer (`Mosaic_PCB604_REV_B/decisions/zones/{fcu,bcu,in2,in3}.yaml`, `joins/...`): F.Cu `zf` 7
+- Four drafters in parallel, one per layer (`pcb/Mosaic_PCB604_REV_B/decisions/zones/{fcu,bcu,in2,in3}.yaml`, `joins/...`): F.Cu `zf` 7
   zones / 35 joins, B.Cu `zb` 16 / 41 (incl. the U1.4-U1.3 bridge and six land-to-via necks as small solid zones),
   In2 `z2` 6 / 32, In3 `z3` 13 / 34; plus `zx` (`zones/fcu_extra.yaml`): the GND area at L1 / J2 (ZX01, read as
   VBUS in the brief: measured as GND, gaps to L1.1 and the VBUS track) and the GND piece on VL009 that grinding
@@ -768,7 +781,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   45 deg); `spoke_w` may list one width per spoke; same-net zones that touch need different priorities (or ~1 mil
   apart inside a clearance); H1 has inner-layer copper only where a zone outline covers its centre; readback
   written atomically. Pours with photo necks of 2.85-3.4: `min_width` 2.5 (ZF01, ZF05, Z3N03, Z3N05).
-- Four independent reviews (`Mosaic_PCB604_REV_B/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity
+- Four independent reviews (`pcb/Mosaic_PCB604_REV_B/reviews/step6_<layer>_pours_review1.md`, photos and drawing only): **connectivity
   right on every layer** (every GND via / pad joined or isolated as on the photo, every spoke set the photo's, all
   other-net items isolated); gaps match the rules (e.g. In2: tracks 7.29 vs 7.3, anti-pads 31.62 vs 31.5).
   Adopted after re-measuring:
@@ -811,7 +824,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 7a results: mask and silk surveys, decisions (2026-11-23)
 
-- Surveys (`Mosaic_PCB604_REV_B/reviews/step7a_survey_top.md` / `_bottom.md`, photos only): every land opening has the land's
+- Surveys (`pcb/Mosaic_PCB604_REV_B/reviews/step7a_survey_top.md` / `_bottom.md`, photos only): every land opening has the land's
   shape; no mask-defined lands, no shared openings; narrowest webs 3.5 (J2) / 2.8 (J3, worn area); mask to the
   board edge (no pull-back); no other openings, fiducials or bare copper areas.
 - **Mask expansion per land type** (orchestrator; footprint-level `mask:`, the user's choice "per land type,
@@ -860,7 +873,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 - The user looked at crops of the odd mask spots (U2.E4 / VU064, VL066 / VL067) and chose **all vias tented**.
 - Tool fixes on the way: texts read back as glyph outlines (they were boxes); maskcheck drew closed outlines
   filled; view.py moves the mask / silk overlay by the fab shift (`fa.FAB_SHIFT`, `--no-fab-shift`).
-- Reviews (`Mosaic_PCB604_REV_B/reviews/step7_top_review1.md`, `step7_bottom_review1.md`, photos and drawing only): every
+- Reviews (`pcb/Mosaic_PCB604_REV_B/reviews/step7_top_review1.md`, `step7_bottom_review1.md`, photos and drawing only): every
   designator present with the right string and side, all within ~1 mil of the print except smeared ones; marks,
   board text placement, land openings by type within +-0.7 mil. Adopted after re-measuring:
   - **KiCad caps a text stroke at 25 % of its size** (top W1): the decided 4 / 4.5 / 5.5 strokes were drawn as
@@ -899,7 +912,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 8a results: lands re-measured (2026-11-23)
 
-- Drafter `la` (`Mosaic_PCB604_REV_B/reviews/step8a_land_remeasure.md`). **Etch baseline**: square-drawn lands read r ~3 along the
+- Drafter `la` (`pcb/Mosaic_PCB604_REV_B/reviews/step8a_land_remeasure.md`). **Etch baseline**: square-drawn lands read r ~3 along the
   45-degree diagonal (B.Cu 0402 2.92, 32 corners; F.Cu 3.16, 64 corners), so a land type is rounded by design
   only when clearly rounder than that.
 - Changed: **U5** pins 2-8 `roundrect` r 5.5 (24 corners mean 5.27-5.49), pin 1 square (r ~2.3: the original marks
@@ -913,7 +926,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   C2.2 / C23.1. Doubtful (for the review): C14 ~0.7 right of its drawn place, C2's lands 0.7-1.1 taller.
 - Not applied: the B.Cu reading offset (raw copper ~0.4 wider, step 5a) on bottom-only lands (~0.2 per side, below
   the noise per land; the 0402 type is shared by both sides).
-- Independent review (`Mosaic_PCB604_REV_B/reviews/step8a_land_review1.md`, `rl`, photos and drawing only): U5 (sizes, columns
+- Independent review (`pcb/Mosaic_PCB604_REV_B/reviews/step8a_land_review1.md`, `rl`, photos and drawing only): U5 (sizes, columns
   216.4, r ~5.4, U5.1 square), J3, U4, L2 / L5, J1, the U1 diamond and the etch-only corners confirmed. Adopted after
   re-measuring:
   - **U2.A1 d 16.6** (W1; the drafter had read a bulge): F.Cu cuts through A1 16.63 / 15.83 raw vs B1 13.37 / 13.33;
@@ -952,7 +965,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
 
 ### Step 8c results: copper clearance (2026-11-23), DRC at zero
 
-- Drafter `cl` (`Mosaic_PCB604_REV_B/reviews/step8c_clearance.md`): 9 of the 12 spots to >= 5.05 mil by moves of 0.1-0.72 mil, each
+- Drafter `cl` (`pcb/Mosaic_PCB604_REV_B/reviews/step8c_clearance.md`): 9 of the 12 spots to >= 5.05 mil by moves of 0.1-0.72 mil, each
   in its entry's note with the photo numbers: vias VL031 (0.42), VL014 (0.72; orchestrator re-measured: 0.54 from
   the mean of its F.Cu / B.Cu / In3 ring centres), VL063 (0.21); runs T3006, TBM013 (TDI), TFW019, TBM001,
   TBN005, T2007, TBM018 (0.1-0.57). No new pair below 5.05 anywhere.
@@ -988,10 +1001,10 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   17.08, r 62.92; planes (In1, In4) d 20.40, r 59.60** (layer means 16.74-17.34 / 20.35-20.44 agree within 0.6,
   so one design value each). The per-side differences of step 6 (~18.5 / 20.5 / 22) are the photo's distortion
   near the edges; the sides now differ from the photo by 1.5-3 mil (4-5 at known ragged / chipped spots).
-  Drafter `zc`, `Mosaic_PCB604_REV_B/reviews/step8_zone_corners.md`; no connection changed.
-- **3D models** (user's choice: KiCad's exact models, else the manufacturer's; `Mosaic_PCB604_REV_B/reviews/step8_3d_models.md`,
+  Drafter `zc`, `pcb/Mosaic_PCB604_REV_B/reviews/step8_zone_corners.md`; no connection changed.
+- **3D models** (user's choice: KiCad's exact models, else the manufacturer's; `pcb/Mosaic_PCB604_REV_B/reviews/step8_3d_models.md`,
   drafter `m3`): 45 of 49 parts. KiCad exact: the 0402 C / R / L parts (each kind its own model), L8, U2, U5, U4;
-  manufacturer: J3 (Hirose DF40C, `Mosaic_PCB604_REV_B/models/`, not in git: Hirose allows personal, non-commercial use only);
+  manufacturer: J3 (Hirose DF40C, `pcb/Mosaic_PCB604_REV_B/models/`, not in git: Hirose allows personal, non-commercial use only);
   KiCad's closest where the maker offers its model only through login portals or not at all: U1, X1 / L1 / L4 /
   R3 (scaled to the datasheet sizes). None: J1, TP7, H1 (no component). Then (the user's downloads, SamacSys
   packages of the makers' models): **J2** Amphenol 59453 (coloured copy: black housing, gold contacts, as
@@ -1063,7 +1076,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   ignores the mask margin of a custom-padstack pad when plotting; tested on a one-pad board): the decided
   openings (d 143 / 145) are now drawn as mask shapes in H1's footprint; C13's designator grazes that opening by
   0.4 mil (`silk_C13_H1`, a documented silk exception).
-- **Three independent reviews of the fab files against the photos** (`Mosaic_PCB604_REV_B/reviews/step9_gerber_g9o.md` outer copper,
+- **Three independent reviews of the fab files against the photos** (`pcb/Mosaic_PCB604_REV_B/reviews/step9_gerber_g9o.md` outer copper,
   `..._g9i.md` inner copper, `..._g9m.md` mask / silk / outline / drill map):
   - copper: no real finding on any layer; one doubtful In2 track (J3_1 at (621.3, 530.5), 2.0-2.9 on the photo,
     kept at 3 = the fab minimum); the pour edges at the top / bottom board edges sit 2-3.5 mil off the original's
@@ -1072,7 +1085,7 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
     flares to KiCad): the build never enabled them on the pads / vias. Now it does (`board.yaml teardrops`), and
     kicad-cli's fill makes them. Drafter `td` measured the original's flares at 156 junctions (vias, U2's balls,
     rect lands; F.Cu, B.Cu, In2, In3) and fitted KiCad's settings over ~100 private builds
-    (`Mosaic_PCB604_REV_B/reviews/step9_teardrops.md`): via 0.45 / 0.7 curved (11.55 wide at the ring, 7.4 long), round 0.4 / 0.95
+    (`pcb/Mosaic_PCB604_REV_B/reviews/step9_teardrops.md`): via 0.45 / 0.7 curved (11.55 wide at the ring, 7.4 long), round 0.4 / 0.95
     curved, rect max 8 wide / 4 long curved, own classes for the 0402 lands (0.3 / 1.0), U4 (straight), L1 / L4,
     L8; rms drawn - photo 0.5-0.9 mil per group (KiCad's defaults: 3-8 too large). Known compromise: 14 thin-track
     0402 junctions get the 0402 class's larger flare (5-8 mil wider near the land; 31 of 47 0402 junctions carry
@@ -1120,7 +1133,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 - **User's choices** (question dialogs): reshape the drawing to v3; the BGA's 0.8 mm grid sets the scale (step 1's
   principle: A's copper grows 0.15 %, D's shrinks 0.08 %); the designed outlines stay (v3's routed edges agree: A height
   724.9 vs 725, D width 638.4 vs 638.5); checks = scripts + DRC + one independent reviewer per board.
-- **Method** (`<B>/decisions/reshape.yaml`, carried out by `tools/reshape.py`): the content move d_W = v2 -> v3 (cubic
+- **Method** (`pcb/<B>/decisions/reshape.yaml`, carried out by `tools/reshape.py`): the content move d_W = v2 -> v3 (cubic
   fit of the dense pairs, rms 0.02 mil) -> the v3 BGA frame -> minus the outline's best rigid placement. Parts move as
   rigid bodies (mean of d_W over their pads; exact land patterns); points inside a part's land area move with it,
   others blend from nearby parts to d_W by inverse-square distance (40 mil); zone vertices within 22 mil of the
@@ -1137,19 +1150,19 @@ D 5632 x 8320). Both boards' inputs now point there.
 - **The previous version** (for comparison, the user 2026-11-26): git tag `pre-v3-reshape` (= 73d4fe7, step 9 done,
   v2 photos). Built into `out/prev_73d4fe7/` (git-ignored): `git archive pre-v3-reshape | tar -x -C out/prev_73d4fe7`,
   photo paths in its `A|D/inputs.yaml` made absolute (the copy sits deeper), `A|D/models` copied in (since the
-  rename from `Mosaic_PCB604_REV_B|Nano_PCB5070_REV_8/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py A --drc`
+  rename from `Mosaic_PCB604_REV_B|pcb/Nano_PCB5070_REV_8/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py A --drc`
   (D likewise) -> `out/prev_73d4fe7/out/A/A.kicad_pro` (the old tree keeps the old names).
 - **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): A vias F.Cu rms 0.49
   (140 rings; 3 vias-in-J1-pads read the oval land, not the ring), B.Cu rms 0.43 (max 0.93), U2 balls rms 0.40
   (max 0.87); D vias F.Cu rms 0.23 (max 0.61), B.Cu rms 0.39 (max 0.89), U2 balls rms 0.31 (max 0.67).
-- **Independent reviews** (`Mosaic_PCB604_REV_B/reviews/step10_v3_review_rv3a.md`, `Nano_PCB5070_REV_8/reviews/step10_v3_review_rv3d.md`, photos +
+- **Independent reviews** (`pcb/Mosaic_PCB604_REV_B/reviews/step10_v3_review_rv3a.md`, `pcb/Nano_PCB5070_REV_8/reviews/step10_v3_review_rv3d.md`, photos +
   drawing only): both boards sit on v3 within ~0.3 mil rms on every layer. Groups of vias near U2 / J1 / J3 at
   0.45-0.95 (the rigid parts: v3's BGA grid is 0.22 % wider than tall; D's P1 row reads 0.3-0.5 % wider than its exact
   0.5 mm pitch); A's inner via features in the left part 0.5-1.8 (In2 / In3 off in opposite x: the inner photos'
   registration, as in v2). The pour edges kept with the outline read 1-2.7 mil off the photo along the TOP edge on both
   boards (the copper moved up ~1.5-2 there), up to 1.6 at D's right edge: the consequence of keeping the outline. The user
   (with crops): keep them uniform.
-- **Fab variants** (drafter v10, `Nano_PCB5070_REV_8/reviews/step10_variants_v10.md`): the step-9 tuning (to ~0.03 mil) re-done: D ~10
+- **Fab variants** (drafter v10, `pcb/Nano_PCB5070_REV_8/reviews/step10_variants_v10.md`): the step-9 tuning (to ~0.03 mil) re-done: D ~10
   nudges of 0.07-0.30, P1's end pads re-trimmed (P1 moved (-0.20, -0.38) against the kept tongue), one In3 hole
   clearance eased 9.85 -> 9.4, PCBWay's right-edge tracks back to 9.873 from the edge (VL022 0.739 left, its pad zones
   with it); four loop necks kept as exceptions (D In1 GND 2.87, D In4 +2V8 3.11, D In4 VDD 3.31 PCBWay, A F.Cu GND
@@ -1166,7 +1179,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 - **The user's comments on the compare page** (2026-11-26): D In1 "humps" at x ~51, y 143 / 181 / 219 (and five
   more on D In4): where two vias' plane reliefs merge, the fill between the two spokes ended in a rounded tip inside
   the hole, where the photo shows the gap -> fill keep-outs over the tips, traced from the photo's dark part
-  (`Nano_PCB5070_REV_8/decisions/zones/relief_humps.yaml`; the copper wedges between the spokes stay). A B.Cu (18.8, 555.3): the pour's
+  (`pcb/Nano_PCB5070_REV_8/decisions/zones/relief_humps.yaml`; the copper wedges between the spokes stay). A B.Cu (18.8, 555.3): the pour's
   gap round TP7.1 is 6.6 on the photo (six rays) against pour_pad's 6.9 -> rule `pour_TP7` 6.7; the GND tip there
   fills from y ~560.5 as the photo's copper.
 - **Edge pours** (drafter es, measured on v3 per layer and side; the user chose its recommendation): A's top edge
@@ -1178,7 +1191,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 
 ## Firmware (board Mosaic; the firmware-vs-PCB check, 2026-12-10 / 11)
 
-The full record, with every firmware and every finding: `FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
+The full record, with every firmware and every finding: `docs/FIRMWARE.md`. Ids b1-b10 / c1-c3 below are its section 4.
 
 **What runs on Mosaic.** Its own builds (repository `s-f`):
 
@@ -1220,13 +1233,13 @@ S206_32FPS, and the Compact Pro builds with an S304 board.
 
 ## Status
 
-Board Mosaic below; board Nano: `Nano_PCB5070_REV_8/README.md`; board Compact_Pro: `Compact_Pro_PN_714_REV_D/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board Compact: `Compact_PN_297_REV_2/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards; **steps 1-9 done 2026-12-03, stop S5**: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the schematic for all nine boards**: `SCHEMATIC.md` (started 2026-12-04: method research done, the method page waits for the user).
+Board Mosaic below; board Nano: `pcb/Nano_PCB5070_REV_8/README.md`; board Compact_Pro: `pcb/Compact_Pro_PN_714_REV_D/README.md` (steps 1-9 done 2026-11-30, checkpoint C7: fab sets faithful / JLCPCB / PCBWay); board Compact: `pcb/Compact_PN_297_REV_2/README.md` (steps 1-9 done 2026-12-01, checkpoint C7: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the five sensor boards**: `docs/SENSORS.md` (started 2026-12-01, the user's order: the sensor boards first, all five together, then the schematic for all nine boards; **steps 1-9 done 2026-12-03, stop S5**: fab sets faithful / JLCPCB / PCBWay x 4 finishes, DRC 0 / 0, gerbcheck equal); **the schematic for all nine boards**: `docs/SCHEMATIC.md` (started 2026-12-04: method research done, the method page waits for the user).
 
 | Step | State |
 |---|---|
 | 1. Setup: README, conventions, draw / view / measure tools | done (conventions OK'd by the user 2026-11-22) |
-| 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (Mosaic_PCB604_REV_B/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
-| 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (Mosaic_PCB604_REV_B/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
+| 2. Outline and holes | done: 645 x 725, r 80 (width: user's choice from the evidence); H1 per-layer pads; reviewed (pcb/Mosaic_PCB604_REV_B/reviews/step2_outline_holes_review1.md, findings verified and adopted); DRC 0 |
+| 3. Parts placed on their pads | **done**: 49 parts, 16 land types; 4 independent area reviews (pcb/Mosaic_PCB604_REV_B/reviews/step3_*), every finding re-measured before adopting; DRC 0 |
 | 4. Netlist (two independent readings) | **done**: 151 vias (reviewed), photo registration, final photo set audited; netlist from 2 teams + a third visual reading of 4 layers + spot and datasheet checks; nets.yaml 67 nets |
 | 5. Routing, layer by layer, area by area | **done**: In3 (pilot), F.Cu (5 areas), B.Cu (4 areas), In2; 15 independent reviews; widths 3 / 8.5 mil classes + 5 own widths; all traced groups joined, 0 extra joins |
 | 6. Zones | **done**: method (outline + measured rules, joins as on the photo, survey / pilot / parallel); pour rules surveyed and decided; planes (pilot) + pours on 4 layers drafted, 5 independent reviews processed; all groups joined, 0 unconnected, no zone DRC error |
@@ -1259,7 +1272,7 @@ measuring and write decision entries with evidence notes. Each drafter writes it
 never collide. Independent reviewer agents check every area. The orchestrator writes the briefs, verifies drafts
 (mostly text checks: draw problems, readback, DRC, comparing the two netlist readings), resolves disagreements and
 stays accountable for every accepted decision.
-- First task after C1: `DRAFTING.md` (conventions, tools, file formats, evidence rules for every agent) and
+- First task after C1: `docs/DRAFTING.md` (conventions, tools, file formats, evidence rules for every agent) and
   per-drafter track files in `draw.py`.
 - Order: netlist, then vias for the whole board, then tracks layer by layer.
 - C2-C7 become on-demand: at each one the orchestrator reports roughly how full its context is, and the user
@@ -1277,7 +1290,7 @@ Read this at a board's start and again before each step. Board Compact_Pro began
 missed the compaction plan and the agent-size rule below; this list is the fix.
 
 1. **At the board's start**, re-read: this README's "The principle", "Conventions", "Layout", "Decision file fields",
-   "Compaction checkpoints", this checklist; `DRAFTING.md`; the previous board's README ("User decisions", the step
+   "Compaction checkpoints", this checklist; `docs/DRAFTING.md`; the previous board's README ("User decisions", the step
    methods and lessons); the user's feedback notes (agent decides / scripts draw, small agent batches, review pages
    with comments and crops, marks are hints, no over-polishing, compaction checkpoints, always commit).
 2. **The board's README** gets, from the start: inputs, the user's decisions, a **C1-C7 compaction checkpoint table**,
@@ -1295,7 +1308,7 @@ missed the compaction plan and the agent-size rule below; this list is the fix.
 6. **Builds**: agents only `draw.py <B> --work <id>`; a plain `draw.py <B>` only when no agent drafts or reviews on the
    shared build, and with KiCad closed.
 7. **Commit at every working state**; at each checkpoint: commit, README current (status, open questions, "Resume
-   here"), memory note, then ask the user to compact. Agent reports are saved in `<B>/reviews/` before anything
+   here"), memory note, then ask the user to compact. Agent reports are saved in `pcb/<B>/reviews/` before anything
    else.
 8. **No downloads, terms or accounts** without the user's OK; datasheets the user supplies go into `datasheets/`
    with an `INDEX.md` line.

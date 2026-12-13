@@ -14,8 +14,8 @@
 > `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
-> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the answered pages in
-> `output/answered/`, the user's files in `output/user/`. Folder names have spaces (quote them in commands), file names
+> the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
+> `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
 > 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
@@ -25,15 +25,22 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
+> Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
+> models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
+> tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
+> files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
+
 Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the
-top-level `README.md` (principle, conventions, decision-file fields, tools, the process checklist) and `DRAFTING.md`.
+`docs/METHOD.md` (principle, conventions, decision-file fields, tools, the process checklist) and `docs/DRAFTING.md`.
 This file holds what the five boards share: their inputs, the user's facts and decisions, the method, the status and
-the checkpoints. Each board's own folder (`S206_32FPS/` ... `S304_Nano_27FPS/`, the same layout as `Compact_PN_297_REV_2/`) gets its
+the checkpoints. Each board's own folder (`pcb/S206_32FPS/` ... `pcb/S304_Nano_27FPS/`, the same layout as `pcb/Compact_PN_297_REV_2/`) gets its
 own README from step 1 for its measurements and results. Started 2026-12-01 (the user: "i need to also make 5 PCBs
 for these 5 sensor boards").
 
 Which firmware runs with which sensor board, and the firmware-vs-PCB findings (e.g. S304_18FPS's grounded SPI pins):
-`FIRMWARE.md`.
+`docs/FIRMWARE.md`.
 
 ## The boards
 
@@ -73,7 +80,7 @@ G1 page, in the old letters): "S304_Nano_27FPS pairs with D and the other four w
 
 ## The user's facts and decisions
 
-### Method choices (2026-12-01, `output/answered/review sensors/method_choices.html`)
+### Method choices (2026-12-01, answered page, removed 2026-12-13)
 
 1. **a**: the sensor boards first, all five through step 9; then the schematic for all nine boards with one method.
 2. **a**: all five together, the steps in five groups: **G1** = steps 1-3 (inputs, outline, holes, parts), **G2** =
@@ -179,7 +186,7 @@ recommendations stand (1a, 3a).
   radius per board, holes as measured; the numbers photo's lens distortion (25-40 um mean) is fine for reading
   numbers (no tool change).
 
-### Stop S1a: the user's answers (2026-12-02, `output/answered/review sensors/s1a_choices.html`)
+### Stop S1a: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 1. **a** -- the outline rule for all five: **one clean rounded rectangle, each side at its outermost intact (routed)
    level**; inward steps count as filing / breakout, tab remnants are left out; **one corner radius** (~78 mil on
@@ -205,7 +212,7 @@ recommendations stand (1a, 3a).
 
 Each board: a drafter (r12s206f / r12s206h / r12s304f / r12s304h / r12s27), an independent reviewer (rv12s*), fixes by
 the drafter, re-reviews rr12a / rr12b, and on S304_18FPS a third reader (rr12c); every report and the orchestrator's
-routing in `<board>/reviews/step12_*.md`; each board's README has its section. Private builds `--work r12s...`:
+routing in `pcb/<board>/reviews/step12_*.md`; each board's README has its section. Private builds `--work r12s...`:
 readback 0; DRC 0 / 0, except the two half boards' H1 (the user's 2a: the burnt pad as measured, a step-8 exception).
 
 | Board | Scale (px/mm, P3 along y) | Other axis / field | `canvas_B` (mil) | Outline (mil), one R | Holes |
@@ -233,7 +240,7 @@ Lessons (for the next waves and boards):
 
 ## G1 wave 2: the land types (step 3; type agents fp3a / fp3b, 2026-12-02)
 
-25 shared land types in `sensors_common/footprints/` (reports `sensors_common/reviews/step3_types_fp3a.md` /
+25 shared land types in `pcb/sensors_common/footprints/` (reports `pcb/sensors_common/reviews/step3_types_fp3a.md` /
 `_fp3b.md`, each with a starting list of instances per board); all load on all five boards.
 - **P3 = Hirose DF40C-24DP-0.4V(51), the plug (header), on all five boards** (fp3a): body 1.74 x ~6.2 mm (the
   catalog's 24-contact plug, 6.32 mm; the receptacles are 2.9 x 7.4), "HRS" moulded on one end; 2 x 14 lands = 24
@@ -266,10 +273,10 @@ Lessons (for the next waves and boards):
 
 Per board: a placement drafter (p3s206f / p3s206h / p3s304f / p3s304h / p3s27), an independent reviewer (rv3s*), the
 findings routed by the orchestrator and fixed by two cross-board fixers (fx3a: the shared LP5907 land, S206_32FPS; fx3b:
-the half boards, the shutter terminals' value). Reports: `<board>/reviews/step3_draft_*.md`, `step3_review_*.md`;
-`sensors_common/reviews/step3_types_*.md`, `step3_fix_*.md`. Orchestrator builds `--work s1b`: readback 0, no PROBLEM
+the half boards, the shutter terminals' value). Reports: `pcb/<board>/reviews/step3_draft_*.md`, `step3_review_*.md`;
+`pcb/sensors_common/reviews/step3_types_*.md`, `step3_fix_*.md`. Orchestrator builds `--work s1b`: readback 0, no PROBLEM
 lines; DRC 0 / 0 except the known (the half boards' H1 ring, the user's 2a; S304_Nano_27FPS's 22 bond-land clearances at
-0.24 mm, step 8). Review pages `output/<board folder>/pcb review/index.html`; the user's page `output/answered/review sensors/s1b_choices.html`.
+0.24 mm, step 8). Review pages `output/<board folder>/pcb review/index.html`; the user's page (removed 2026-12-13).
 
 | Board | Parts (+ holes) | Names | Board-own land types | Notes |
 |---|---|---|---|---|
@@ -291,7 +298,7 @@ Lessons:
 - **Unsanded areas** (potting) show lands ~0.5 mil per side smaller: compare like for like (mask photo with mask photo).
 - `tools/review_html.py` now falls back to the nearest photo layer where a board has no notes / inner-layer photos.
 
-### Stop S1b: the user's answers (2026-12-02, `output/answered/review sensors/s1b_choices.html`)
+### Stop S1b: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 1. **a** -- P3 is the Hirose **DF40C-24DP-0.4V(51) plug** on all five boards, numbered as the reference table's plug
    column (P1), the 4 corner retention tabs on GND (as drawn; the table's sides are the other way round).
@@ -302,13 +309,13 @@ The user then gave a screenshot of a 206 half board's component side without the
 256 x 258 px, not mirrored, a flex cable over the middle band; probably another unit): a fitted 0402 at C11's place,
 the oscillator's four lands **bare** (no can), traces from the 0402's ends to the two upper lands; R1's place under the
 flex. The user then: "screenshot is same as xray, except on screenshot there is no components, but on xray there is
-cap and crystal oscillator" (our unit: C11 and X1 fitted). **Fixer fx3c done** (`S206_8FPS/reviews/step3_fix_fx3c.md`):
+cap and crystal oscillator" (our unit: C11 and X1 fitted). **Fixer fx3c done** (`pcb/S206_8FPS/reviews/step3_fix_fx3c.md`):
 C11 = 100n; the screenshot registered (affine on 9 vias, rms 0.65 mil): X1's four lands within ~1 px of the drawing,
 the three vias under the potting within 0.2-2.3 mil of our X-ray's barrels, and the traces there listed for step 4
 (C11 to X1.1 / X1.2, C11.2 to a via, X1.1 to X1.4 (OE to VDD), X1.4 and X1.3 to vias, X1.3's via on toward R1.1).
 X1 and C11 stay fitted; R1 not fitted (2a).
 
-### G2 method: the user's answers (2026-12-02, `output/answered/review sensors/g2_choices.html`)
+### G2 method: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 1. **a** -- two independent readings per board and a third reader on the differences, as on A-D: **4a** the vias (one
    drafter and one reviewer per board, no nets), **4b** the readings (each reader: the sensor-side copper, the sanded
@@ -336,7 +343,7 @@ vias are drawn without nets; blind / buried vias go to the user; A's and D's fil
 map P3 <-> J3 comes from the nets and is checked against the table's two columns); the bond wires are not drawn;
 `netcheck.py` learns a numbers file.
 
-**Step 4 plan (orchestrator):** 4a via drafters vs206f / vs206h / vs304f / vs304h / vs27 (`<board>/decisions/vias.yaml`,
+**Step 4 plan (orchestrator):** 4a via drafters vs206f / vs206h / vs304f / vs304h / vs27 (`pcb/<board>/decisions/vias.yaml`,
 ids V001 ...), S206_8FPS after fx3c; then one via reviewer per board. 4b per board readers n1 / n2 and an X-ray reader x
 (15 agents, waves of five), the third readers on the differences. 4c: the sense checks for the 206 boards (B + A) and
 the 304 boards (C + A / D), the layer-count trial, the names. Stop S2.
@@ -344,7 +351,7 @@ the 304 boards (C + A / D), the layer-count trial, the names. Stop S2.
 ## G2 step 4a results: the vias (2026-12-02)
 
 Drafters vs206f / vs206h / vs304f / vs304h / vs27, reviewers rvv*, fixer fx4a (S304_Nano_27FPS); reports in each board's
-`reviews/step4a_*.md`; all Opus. `<board>/decisions/vias.yaml`, ids V001 ..., no nets, all **through** (every via a
+`reviews/step4a_*.md`; all Opus. `pcb/<board>/decisions/vias.yaml`, ids V001 ..., no nets, all **through** (every via a
 hole or ring on both faces and an X-ray barrel; no blind / buried candidate; no via under any die).
 
 | Board | Vias | Types (drill / ring, mil) | Numbered by the user | Review |
@@ -370,14 +377,14 @@ hole or ring on both faces and an X-ray barrel; no blind / buried candidate; no 
 
 ## G2 results: step 4 on all five boards (2026-12-02, stop S2)
 
-All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sensors_common/reviews/step4b_spots_n3a.md`.
+All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `pcb/sensors_common/reviews/step4b_spots_n3a.md`.
 
-- **4b readings** (`<board>/netlist/team1|2/`: F.Cu, B.Cu, Numbers.yaml; `netcheck.py` learned `Numbers.yaml` and
+- **4b readings** (`pcb/<board>/netlist/team1|2/`: F.Cu, B.Cu, Numbers.yaml; `netcheck.py` learned `Numbers.yaml` and
   `--work`): on every board **both teams read the user's numbers identically**; copper differences 1 (S206_32FPS,
   S304_18FPS, S304_Nano_27FPS), 3 (S304_9FPS), 4 (S206_8FPS), settled by third readers n3a / n3b ->
-  `<board>/netlist/agreed/` (team 2 on S206_32FPS / S304_18FPS / S304_Nano_27FPS, team 1 on S206_8FPS / S304_9FPS).
+  `pcb/<board>/netlist/agreed/` (team 2 on S206_32FPS / S304_18FPS / S304_Nano_27FPS, team 1 on S206_8FPS / S304_9FPS).
   Comparisons `work/sensors/n4/<board>_compare.txt`; merged nets `_nets.txt` (with the numbers) / `_nets_outer.txt`.
-- **X-ray readers** (blind to the numbers; `<board>/netlist/xray/Inner.yaml`): the X-rays show inner **planes and
+- **X-ray readers** (blind to the numbers; `pcb/<board>/netlist/xray/Inner.yaml`): the X-rays show inner **planes and
   clearances** on every board, a few partial inner traces (the shutter leads toward P3 on the 304 boards, nine paths on
   S206_32FPS), none on S304_9FPS; where comparable they agree with the numbers. Inputs' polarity wording fixed (copper
   light) on S206_32FPS / S304_18FPS.
@@ -387,20 +394,20 @@ All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sens
   U3. MCLK used on S206_32FPS / S304_18FPS / S304_Nano_27FPS, not on the half boards (R1 not fitted, X1 clocks the die). The
   206 boards use the die's SPI (lands 8-11 -> R3 -> P3.10 / 14 / 4 / 6 -> A's SSP0), P3's odd row and P3.7 open.
   S304_18FPS's table SPI pins on GND. P3.22 = VIN with A, +2V8 with D.
-- **Names / nets**: names files `<board>/netlist/names_sc*.yaml` -> `<board>/decisions/nets.yaml` (32-42 nets) and every
+- **Names / nets**: names files `pcb/<board>/netlist/names_sc*.yaml` -> `pcb/<board>/decisions/nets.yaml` (32-42 nets) and every
   via's `net` (scratchpad `sensors/write_nets.py`); names on P3 pins provisional (S2 question 1). Builds `--work n4`:
   readback 0, no PROBLEM lines (DRC unconnected = the inner joins, not drawn until G3).
 - **Layer trials** lt206 / lt304 (`step4c_layers_*.md`, sketches `work/<board>/views/lt*/`): every inner join routes on 2
   inner layers on all five (F / In1 ground plane or pour with a few joins as islands in channels / In2 routes / B); one
   stack fits all; S304_9FPS's X-ray (two unbroken inner pours) favours 6. S206_8FPS: an X-ray band V006 -> V034 closes
   X1's supply.
-- **Stop S2 page** `output/answered/review sensors/s2_choices.html` (scratchpad `sensors/choices_s2.py`): 1 names at P3 (a: the
+- **Stop S2 page** (removed 2026-12-13) (scratchpad `sensors/choices_s2.py`): 1 names at P3 (a: the
   table's names on every P3 net), 2 the 206 dies' SPI lands 8-11 (a: CAM_nSS / MISO / MOSI / SCLK), 3 die lands under
   the die (a: GND: S304_Nano_27FPS 18 / 20, S304_9FPS's pad, S206_8FPS 15), 4 S206_8FPS X1's supply (a: V006 -> V034 inner),
   5 S304_9FPS X1.4 / C11.1 under the wire (a: draw the design, joined to X1.1), 6 TH1 / TH2 swapped on four boards to
   match B / C (a), 7 S304_18FPS SPI pins on GND (a: as read), 8 the layer count (a: 4 on all five).
 
-### Stop S2: the user's answers (2026-12-02, `output/answered/review sensors/s2_choices.html`)
+### Stop S2: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 "1: a, 2: b, 3: a, 4: b, 5: a, 6: a, 7: a, 8: a". Applied by the orchestrator (scratchpad `sensors/swap_th.py`,
 `sensors/apply_s2_names.py`, then `sensors/write_nets.py` per board; builds `--work s2`: readback 0 on all five):
@@ -426,10 +433,10 @@ All Opus; reports in each board's `reviews/step4b_*.md`, `step4c_*.md` and `sens
   (`names_sc*.yaml` field `joins`). With 4 layers, `netcheck.py` now prints "In1.Cu / In2.Cu: file missing" for
   every reading: expected, because the inner layers have no photo readings (the numbers stand in for them).
 
-### G3 method: the user's answers (2026-12-02, `output/answered/review sensors/g3_choices.html`)
+### G3 method: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 "1: b -- skip internal layers, do less review; 2: a -- measure on all then discuss; 3: a; 4: a; 5: a; 6: a; 7: a; 8: a"
-(surveys `sensors_common/reviews/g3_method_survey_g3m206.md`, `_g3m304.md`):
+(surveys `pcb/sensors_common/reviews/g3_method_survey_g3m206.md`, `_g3m304.md`):
 
 1. **b, leaner** -- one drafter per board per stop (all its layers), one reviewer per board, fixers as needed (~45
    agents, not ~90). The user's note: "skip internal layers, do less review". Read with 4a (left as recommended) it
@@ -459,24 +466,24 @@ they are; S304_Nano_27FPS's masked side read on its highlights; S206_8FPS lands 
 trial sketches as S3b's start; a review page per stop.
 
 **G3 plan (orchestrator, after the answers):** 5a width surveyors `ws1` (S206_32FPS + S304_18FPS), `ws2` (S206_8FPS +
-S304_9FPS), `ws3` (S304_Nano_27FPS), report only, into `sensors_common/reviews/g3_width_survey_ws*.md`; the orchestrator
+S304_9FPS), `ws3` (S304_Nano_27FPS), report only, into `pcb/sensors_common/reviews/g3_width_survey_ws*.md`; the orchestrator
 proposes classes and rules per board on a discussion page (with the inner-layer question); then S3a: one outer drafter
 per board, one reviewer per board, fixers ~5 findings each.
 
-### G3 step 5a: the width surveys (2026-12-02; to the user on `output/answered/review sensors/g3_widths.html`)
+### G3 step 5a: the width surveys (2026-12-02; to the user on the answered page, removed 2026-12-13)
 
 Surveyors ws1 (S206_32FPS + S304_18FPS), ws2 (S206_8FPS + S304_9FPS), ws3 (S304_Nano_27FPS), Opus, report only
-(`sensors_common/reviews/g3_width_survey_ws1.md` / `_ws2.md` / `_ws3.md`, crops `work/sensors/views/g3w/`). Three
+(`pcb/sensors_common/reviews/g3_width_survey_ws1.md` / `_ws2.md` / `_ws3.md`, crops `work/sensors/views/g3w/`). Three
 sets, none the main boards': the full pair 0.07 / 0.22 mm (spokes 0.11 mm), the halves 3 / 7 / 9 mil (S206_8FPS read
 with the sister's calibration), S304_Nano_27FPS 0.09 / 0.11 / 0.14 mm (closest to D). The "~1 mil wider through the
 mask" is the mask's rim: each masked photo has its own reading rule (section 1 of each report). Pull-backs per side;
 the full pair clears by drill size (two via types). The page's proposal table and six questions (the inner layers
 from the user's note on 1, the three width sets, pour edges / clearances, necks) wait for the user.
 
-### G3 widths: the user's answers (2026-12-02, `output/answered/review sensors/g3_widths.html`)
+### G3 widths: the user's answers (2026-12-02, answered page, removed 2026-12-13)
 
 "1: a, 2: a, 3: a, 4: a, 5: a, 6: a" (all as recommended). Applied by the orchestrator (scratchpad
-`sensors/apply_g3w.py`): DRAFTING.md "Width classes, sensor boards" (reading rules per photo, the classes, own widths,
+`sensors/apply_g3w.py`): docs/DRAFTING.md "Width classes, sensor boards" (reading rules per photo, the classes, own widths,
 areas, track clearances), each `board.yaml` (`rules`: min hole / via / track, the drafters' clearance; `netclass_default`),
 S206_8FPS's via ring 17.4 -> 17.9.
 
@@ -501,7 +508,7 @@ per board, one reviewer per board, fixers ~5 findings each.
 
 Lean method (the user's 1b): one outer drafter per board (both faces), one reviewer per board, fixers ~5 findings
 each; inner layers one drafter per board without a review (the user's widths 1a), checked with `tools/innercheck.py`
-(new: the drawn inner copper vs the user's numbers) and DRC. Reports: `<board>/reviews/step5_outer_review1_*.md`;
+(new: the drawn inner copper vs the user's numbers) and DRC. Reports: `pcb/<board>/reviews/step5_outer_review1_*.md`;
 builds `--work s3b`; review pages `output/<board folder>/pcb review/index.html` (every layer; In1 / In2 over the X-ray).
 
 | Board | Outer tracks F / B | Review: wrong (fixed) | Inner In1 / In2 | innercheck |
@@ -551,8 +558,8 @@ The user's S3b page comment (S304_Nano_27FPS B.Cu (554.6, 541) "should be 45 deg
 TB030-TB033 turns chamfered 45 deg on all four (the photo shows all four). Lean method (1b): one drafter per board (all
 layers: teardrops first, then the pour rules, the outer pours and areas, the keep-outs, the supposed In1 plane), one
 reviewer per board, fixers ~5 findings each (split by file where two ran at once). Reports
-`<board>/reviews/step6_draft_*.md`, `step6_review1_*.md`; builds `--work s3c`; review pages
-`output/<board folder>/pcb review/index.html`; the questions page `output/answered/review sensors/s3c_choices.html`.
+`pcb/<board>/reviews/step6_draft_*.md`, `step6_review1_*.md`; builds `--work s3c`; review pages
+`output/<board folder>/pcb review/index.html`; the questions page (removed 2026-12-13).
 
 | Board | Teardrops via / lands | Pour rules | Review wrong (fixed) | DRC (step 8 items) |
 |---|---|---|---|---|
@@ -583,7 +590,7 @@ reviewer per board, fixers ~5 findings each (split by file where two ran at once
 - **For step 8**: the DRC items in the table (exclusions or fixes), the land types' teardrops, S304_Nano_27FPS's trimmed
   rings and land corners, S206_8FPS's H1 annular ring.
 
-### Stop S3c: the user's answers (2026-12-03, `output/answered/review sensors/s3c_choices.html`)
+### Stop S3c: the user's answers (2026-12-03, answered page, removed 2026-12-13)
 
 "1: a, 2: a" (both as recommended):
 
@@ -599,10 +606,10 @@ reviewer per board, fixers ~5 findings each (split by file where two ran at once
    by fixer `f3c206h4`: the strip a thin CAM_FRAME track R6.1 -> U4.2, U4.2's GND join and the pour's strip removed,
    region E's GND band a free pour edge.
 
-### G4 method surveys (2026-12-03; to the user on `output/answered/review sensors/g4_choices.html`)
+### G4 method surveys (2026-12-03; to the user on the answered page, removed 2026-12-13)
 
 Survey agents g4m206 (S206_32FPS + S206_8FPS), g4m304 (S304_18FPS + S304_9FPS), g4m27 (S304_Nano_27FPS), Opus, report only
-(`sensors_common/reviews/g4_method_survey_g4m206.md` / `_g4m304.md` / `_g4m27.md`, crops `work/sensors/views/g4m/`):
+(`pcb/sensors_common/reviews/g4_method_survey_g4m206.md` / `_g4m304.md` / `_g4m27.md`, crops `work/sensors/views/g4m/`):
 
 - **Mask photos**: they already sit on the drawing (B.Mask within ~0.1-0.3 mil; F.Mask is the F.Cu photo): no
   registration step. The fab's mask shift per board, measured, not drawn: S206_32FPS B (-0.6, -0.1); S206_8FPS B (-0.25,
@@ -629,7 +636,7 @@ Survey agents g4m206 (S206_32FPS + S206_8FPS), g4m304 (S304_18FPS + S304_9FPS), 
   die-side, on the lands) the 304 pair; the 0.233 mm model fits S206_8FPS; S206_32FPS waits for B's variant. **P3
   (DF40C-24DP plug) has no model** here (A / D carry the receptacle).
 
-### G4 method: the user's answers (2026-12-03, `output/answered/review sensors/g4_choices.html`)
+### G4 method: the user's answers (2026-12-03, answered page, removed 2026-12-13)
 
 "1: a, 2: a, 3: a, 4: a, 5: b, 6: a -- plated hole 58.9 should be connected to front and back planes at least, 7: b --
 you download":
@@ -667,14 +674,14 @@ you download":
   0); `maskcheck.py` optional dark-laminate class (`dark: {hmax, smax, vmax}` / `--dark`, off by default).
 - P3's model: Hirose's own STEP (CL0684-4011-1-51, zip 189351 bytes, the "Read me" terms as A's DF40C(2.0)-24DS:
   personal, non-commercial, no redistribution or modification without Hirose's permission) in
-  `sensors_common/models/Hirose_DF40C-24DP-0.4V.step` (not in git; `sensors_common/models/INDEX.md`). Placed in S4b.
+  `pcb/sensors_common/models/Hirose_DF40C-24DP-0.4V.step` (not in git; `pcb/sensors_common/models/INDEX.md`). Placed in S4b.
 - Baselines `--work g4` on all five: readback 0; DRC as at S3c (S206_32FPS 4 dangling vias, S206_8FPS 3, S304_18FPS 1,
   S304_9FPS 7, S304_Nano_27FPS 74).
 
 ## G4 S4a results: mask and silk on all five boards (2026-12-03, stop S4a)
 
 Lean method (the user's 1a): six drafters (S206_8FPS split mask / silk), one reviewer per board, fixers; all Opus.
-Reports `<board>/reviews/step7_draft_*.md`, `step7_review1_*.md`, `step7_fix_*.md`; builds `--work s4a`; review pages
+Reports `pcb/<board>/reviews/step7_draft_*.md`, `step7_review1_*.md`, `step7_fix_*.md`; builds `--work s4a`; review pages
 `output/<board folder>/pcb review/index.html` (the layers "F.Mask + F.SilkS", "B.Mask + B.SilkS", "B side"; drawn openings / silk moved
 by the fab's shift in the outline view).
 
@@ -757,8 +764,8 @@ edge line's centre); values rounded down (edge 0.1, hole-to-hole 0.5, text 0.5 /
 
 Lean method (the user's 1a): 8a by the orchestrator ("G4 S4b, step 8a"), then one small drafter per board (S304_Nano_27FPS
 two, split at x 450) and one 3D-model drafter for all five, one reviewer per board, fixers; all Opus. Reports
-`<board>/reviews/step8_draft_*.md`, `step8_review1_*.md`, `step8_fix_*.md`, `S304_9FPS/reviews/step8_review2_rr8.md`
-(re-review of two fixes), `sensors_common/reviews/step8_3d_models_draft_m8s.md`. **Every board: DRC 0 violations, 0
+`pcb/<board>/reviews/step8_draft_*.md`, `step8_review1_*.md`, `step8_fix_*.md`, `pcb/S304_9FPS/reviews/step8_review2_rr8.md`
+(re-review of two fixes), `pcb/sensors_common/reviews/step8_3d_models_draft_m8s.md`. **Every board: DRC 0 violations, 0
 unconnected**, only the decided exclusions (shared builds `output/<board folder>/`, 2026-12-03).
 
 | Board | 8b (drafter) | Review (wrong / doubtful -> done) | Excluded |
@@ -781,7 +788,7 @@ unconnected**, only the decided exclusions (shared builds `output/<board folder>
   die sits ~8 mil left of the photo's: the user's question); the user's shutter on TH1 (pin 1 FLAG-) on all five; P3
   **Hirose's DF40C-24DP STEP unchanged** (its internal part name says "30DP"; 24 contacts, the catalog size; one grey
   solid: a coloured copy as A's needs the user's say, Hirose's terms); the arrays A's Taiyo Yuden BK20104 (C / D's part
-  in the same role) or KiCad's scaled array, the rest KiCad's exact / closest. Copies in `sensors_common/models/`
+  in the same role) or KiCad's scaled array, the rest KiCad's exact / closest. Copies in `pcb/sensors_common/models/`
   (not in git; `INDEX.md`).
 - **Inputs, the user's request (2026-12-03)**: the X-ray's **raw detector frame** (`X/<id>_origin.raw`, not the
   scanner's processed PNG) as a photo layer `XRayRaw` on every board (`tools/sensor_inputs.py <board> raw`: one global
@@ -819,15 +826,15 @@ unconnected**, only the decided exclusions (shared builds `output/<board folder>
   S304_Nano_27FPS's B.Cu / F.Cu ring flats (the pad zones `PZB_*` / `PZF_*`) in the die fan and the P3 field; S206_8FPS's
   lands 13 / 15; F.Mask / B.Mask and the silk (step 7); View -> 3D Viewer (the dies, the shutter, P3).
 
-### G5 method surveys (2026-12-03; to the user on `output/answered/review sensors/g5_choices.html`)
+### G5 method surveys (2026-12-03; to the user on the answered page, removed 2026-12-13)
 
 The user said "continue" after stop S4b (no KiCad comments; the two S4b questions carried to the G5 page as 7 and 8).
 The fabs' 4-layer limits were read 2026-12-03 (`jlcpcb.com/capabilities/pcb-capabilities`,
 `pcbway.com/capabilities.html`; the table in each probe file's `source`): as C's 6-layer reading except JLCPCB's HASL is
 allowed on 4 layers, JLCPCB's 0.1 / 0.2 mm via only on boards <= 1.0 mm with ENIG / OSP, PCBWay's inner hole-to-copper
 7 mil on 4 layers (8 on 6), PCBWay 4-layer boards >= 0.6 mm normal. Survey / probe agents g5m206 (S206_32FPS + S206_8FPS),
-g5m304 (S304_18FPS + S304_9FPS), g5m27 (S304_Nano_27FPS), Opus: reports `sensors_common/reviews/g5_method_survey_*.md`,
-probe variant files `<board>/decisions/variants/jlcpcb.yaml` / `pcbway.yaml` (global entries with the earlier answers
+g5m304 (S304_18FPS + S304_9FPS), g5m27 (S304_Nano_27FPS), Opus: reports `pcb/sensors_common/reviews/g5_method_survey_*.md`,
+probe variant files `pcb/<board>/decisions/variants/jlcpcb.yaml` / `pcbway.yaml` (global entries with the earlier answers
 applied; no per-item fixes), crops `work/<board>/views/g5m/`.
 
 - **Materials**: the S206 pair green mask both faces, the three 304 boards blue; white silk on the component side only;
@@ -866,7 +873,7 @@ applied; no per-item fixes), crops `work/<board>/views/g5m/`.
   `gerber.py` needs `fab.yaml`'s origin (the surveys used a wrapper with KiCad's page origin); S304_18FPS's V067 has no
   net (IPC-D-356 lists it so).
 
-### G5 method: the user's answers (2026-12-03, `output/answered/review sensors/g5_choices.html`)
+### G5 method: the user's answers (2026-12-03, answered page, removed 2026-12-13)
 
 "1: a, 2: b, 3: a, 4: a, 5: a, 6: a -- u4 74AHC1G32GW. for s206 lets use same parts as s304 for now, 7: b, 8: a --
 place current model(sensor) as on real photos":
@@ -901,7 +908,7 @@ The user's method 1a (as B / C): three sets per board, **faithful** (the design 
 IPC-D-356, fab notes, drawing PDF), assembly files (position + BOM; JLCPCB's CPL / BOM in its set) and a STEP per set
 in `output/<board folder>/fab/<set>/`. Stack-up 1.0 mm (the user's 2b) on all five. Eleven variant drafters (Opus, own part
 files, both fabs each, no reviewer agents), the 3D agent m9s, the fab.yaml writer f9s; reports
-`<board>/reviews/step9_variants_*.md`, `sensors_common/reviews/step9_3d_models_m9s.md`, `step9_fab_yaml_f9s.md`.
+`pcb/<board>/reviews/step9_variants_*.md`, `pcb/sensors_common/reviews/step9_3d_models_m9s.md`, `step9_fab_yaml_f9s.md`.
 
 | Board | Drafters | The fab sets' main changes | Builds (shared) | Fab files |
 |---|---|---|---|---|
@@ -927,14 +934,14 @@ files, both fabs each, no reviewer agents), the 3D agent m9s, the fab.yaml write
   the photo shows wider: S206_32FPS V002's F.Cu spoke 1.6 (photo ~7), S304_18FPS C6.2's S spoke 3.2 (photo ~6; C1.2's N
   similar). `board.yaml relief_spokes_cross` (B's option) was tested on the S206 pair and not adopted (it adds more
   copper off the photo than it restores). **Fixed 2026-12-10** (the user: "fix it"; agent sp1, report
-  `sensors_common/reviews/spokes_fix_sp1.md`): a per-join `cross` field (listed spokes, with their rounded roots, are
+  `pcb/sensors_common/reviews/spokes_fix_sp1.md`): a per-join `cross` field (listed spokes, with their rounded roots, are
   exempt from the other reliefs' keep-outs on that layer): V002 E 3.4 -> 5.5, C6.2 S 3.2 -> 5.3, C1.2 N 3.4 -> 5.6
   (the "1.6" was the piece the fab sets had lost; there the joints are back at full width, S304_18FPS's jlc_cw_C62 /
   pw_cw_C62 exceptions retired). Round 2 after the user's crop review ("vias cut in half", "pad has to be
   symmetrical"): view.py `--fill` painted pour / pads in different colours and never filled via pads (the rings were
   whole in the Gerbers); now one colour for all copper; the real difference was the cap column's pocket corners and
   spoke roots, round (r ~3) on the photo and drawn square: `round: 3` on S304_18FPS JB14-JB19, `cross` on the three
-  hourglass links. Review spr: `sensors_common/reviews/spokes_review_spr.md`.
+  hourglass links. Review spr: `pcb/sensors_common/reviews/spokes_review_spr.md`.
 - **Known**: S304_18FPS V067 has no net (the IPC-D-356 lists it so); the drafters' fab-set judgement calls are in their
   reports (S206_8FPS's per-type 13a shrink, S304_18FPS's right-side move, S206_8FPS's eased pours).
 
@@ -961,7 +968,7 @@ copper (but there is a trace) are very dark on raw renderers, how can we render 
   writes there). The user routes In1 / In2 tracks in KiCad and saves; `tools/kicad_import.py <board>` compares the
   copy's inner tracks with the decisions (chains between via / pad centres; unchanged, re-routed with the same ends =
   same id, removed, new = TU001 ...) and `--write` puts them in `decisions/tracks/<layer>/user.yaml` (the user's
-  decisions: DRAFTING.md "Drafting tracks"). Vias, zones and outer layers are not taken from the copy (differences
+  decisions: docs/DRAFTING.md "Drafting tracks"). Vias, zones and outer layers are not taken from the copy (differences
   reported). Tested: the untouched copies of all five give "no track changes"; a synthetic re-route + split + new
   track on S304_9FPS gave exactly the re-route and the new track, and the written files rebuilt with readback 0.
   After an import: rebuild, innercheck, DRC; step 9 (the fab sets) is redone for that board.
@@ -976,7 +983,7 @@ wires correctly"; power nets **a** (kept thin: placeholders that join the right 
 joins); "do".
 
 - **Kept**: the drawings in `work/<board>/user_drawing_2026-12-03/` (the board, project, local settings); the used copies
-  renamed `output/user/<B> draw used 2026-12-03/`; fresh `output/user/<B> draw/` made from the rebuilt boards (images at 100 %
+  renamed (removed 2026-12-13); fresh `output/user/<B> draw/` made from the rebuilt boards (images at 100 %
   opacity: the user found the X-ray dark at KiCad's 60 %).
 - **Imported** (`kicad_import.py --write`): S206_32FPS 5 + 6, S206_8FPS 5 + 5, S304_18FPS 3 + 1, S304_9FPS 5 + 8,
   S304_Nano_27FPS 3 + 7 entries in `tracks/In1.Cu|In2.Cu/user.yaml` (re-routed tracks keep their ids; new ones TU001 ...;
@@ -1005,8 +1012,8 @@ joins); "do".
 |---|---|---|
 | G1 | 1-3: inputs and frame, outline and holes, parts | method decided (pairs, 1a, 3a); steps 1-2 done (stop S1a); **step 3 done on all five (stop S1b, 2026-12-02)**: shared land types, placed, reviewed, fixed ("G1 wave 2 results"); the user's S1b answers 1a / 2a ("Stop S1b: the user's answers"); fx3c done (S206_8FPS under the potting) |
 | G2 | 4: netlist (photos, the user's numbers, X-ray; layer count) | method decided (1a, 2a, 3a with notes); **step 4 done on all five (stop S2, 2026-12-02)**: vias, readings, X-ray, sense checks, nets.yaml, layer trials ("G2 results"); **the user's S2 answers applied** ("Stop S2: the user's answers") |
-| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
-| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); **S4b reached 2026-12-03** (step 8: 8a rules, 8b drafts, reviews, fixes; DRC 0 / 0 on all five; 3D models; "G4 S4b results"); the user's review in KiCad |
+| G3 | 5-6: routing (outer faithful, inner supposed), pours | surveys g3m206 / g3m304 done (`pcb/sensors_common/reviews/g3_method_survey_*.md`); **method decided** ("G3 method: the user's answers": 1b leaner, 2a measure on all then discuss, 3a-8a); 5a width surveys ws1-ws3 done (`pcb/sensors_common/reviews/g3_width_survey_ws*.md`); the user's widths answers applied ("G3 widths: the user's answers"); **S3a / S3b reached 2026-12-02**; **S3c reached 2026-12-02** ("G3 S3c results": pours, planes, teardrops drafted, reviewed, fixed; DRC unconnected 0 on all five); the user's S3c answers 1a / 2a applied 2026-12-03 ("Stop S3c: the user's answers") |
+| G4 | 7-8: silkscreen and mask, DRC to zero, the user's review | surveys g4m206 / g4m304 / g4m27 done (`pcb/sensors_common/reviews/g4_method_survey_*.md`, "G4 method surveys"); **method decided 2026-12-03** ("G4 method: the user's answers": 1a-4a, 5b, 6a + H1 joined on B.Cu, 7b P3 model downloaded); setup applied (fab shifts, maskcheck classes, via_tent, mask polygons with holes); **S4a reached 2026-12-03** (step 7 on all five: drafted, reviewed, fixed; "G4 S4a results"); **S4b reached 2026-12-03** (step 8: 8a rules, 8b drafts, reviews, fixes; DRC 0 / 0 on all five; 3D models; "G4 S4b results"); the user's review in KiCad |
 | G5 | 9: Gerbers, drill, assembly files | surveys g5m206 / g5m304 / g5m27 ("G5 method surveys"); method decided 2026-12-03 ("G5 method: the user's answers"); **S5 reached 2026-12-03** ("G5 results": three sets x four finishes on all five boards, DRC 0 / 0, gerbcheck equal, review pages) |
 
 ## Compaction checkpoints (the user's rule; planned 2026-12-01 after the user: "we still should plan compactions etc")
@@ -1027,7 +1034,7 @@ smaller ones). A stop is taken only when no agent is running.
 | S4b | G4 | Step 8: DRC 0 / 0, 3D models | your review in KiCad -- **reached 2026-12-03** |
 | S5 | G5 | Step 9: fab files per board, gerbcheck | the fab sets' review pages -- **reached 2026-12-03** |
 
-At each stop: agent reports saved in `<board>/reviews/`, commit, this file current ("Resume here"; the status
+At each stop: agent reports saved in `pcb/<board>/reviews/`, commit, this file current ("Resume here"; the status
 table), each board's README current, memory note, then stop and ask the user to compact. Method pages come before
 G1, G2, G3, G4 and G5 (the user's 2a); a stop inside a group needs no new method page unless something new turns
 up.
