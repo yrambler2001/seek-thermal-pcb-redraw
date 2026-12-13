@@ -43,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("board")
     ap.add_argument("--drc", action="store_true")
+    ap.add_argument("--keep", action="store_true", help="selftest: keep its build (removed once the readback passes)")
     ap.add_argument("--no-fill", action="store_true", help="do not fill zones while building")
     ap.add_argument("--no-photos", action="store_true",
                     help="do not put the layer photos (user layers, viewing aid) and layer presets into the build")
@@ -409,7 +410,7 @@ def main():
             print(f"teardrops: {ntd} teardrop fill pieces (kicad-cli, from the pads' / vias' teardrop settings)")
     if excl:  # after the fill: an island's marker sits on its fill outline
         write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl, work)
-    compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")), links)
+    nbad = compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")), links)
     if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
         got = read_stackup(pcb)
         want = [(l, round(t, 6)) for l, t, *_ in stackup_items(BD, mm)]
@@ -427,6 +428,14 @@ def main():
         r = subprocess.run([sys.executable, str(TOOLS / "kicad_photos.py"), a.board] +
                            (["--variant", a.variant] if a.variant else []), capture_output=True, text=True)
         print((r.stdout.strip() or r.stderr.strip()).splitlines()[-1])
+    if a.board == "selftest" and not a.work and not a.keep:
+        # the self-test only checks the tools: its build is removed once it passes (the user, 2026-12-13); the
+        # plan / readback / DRC stay in work/selftest; a failing build stays for inspection
+        if nbad == 0:
+            shutil.rmtree(out)
+            print(f"selftest passed (readback 0 differences): its build {out.name}/ removed (--keep keeps it)")
+        else:
+            print(f"selftest FAILED ({nbad} readback differences): the build stays in {out} for inspection")
 
 
 def model_plan(D, fp, mm):
@@ -642,6 +651,7 @@ def compare(D, rb, links=None):
     print(f"readback check: {len(bad)} differences (largest position difference {worst:.6f} {D.b.units})")
     for m in bad:
         print("READBACK:", m)
+    return len(bad)
 
 
 def drc(pcb, work, org_mm=(0.0, 0.0), mpu=1.0):
