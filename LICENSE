@@ -1,0 +1,27 @@
+seek-thermal-pcb-redraw -- licences
+
+Copyright 2026 yrambler2001
+
+The original board designs are Seek Thermal's. The licences below cover only the author's own work in this
+repository: the design decision files, the schematics, the tools, the documentation, the photographs and the 3D
+models. Seek Thermal and the product names are trademarks of their owners; no trademark licence is granted.
+
+Hardware: CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0), full text in
+LICENSES/CERN-OHL-S-2.0.txt
+  - pcb/ (each board's design decisions, inputs list and 3D models)
+  - schematic/ and schematic_common/ (schematic decisions, maps, templates)
+  - selftest/
+  - the KiCad projects, fab files and boardview files published in this repository's releases
+  Source Location: https://github.com/yrambler2001/seek-thermal-pcb-redraw
+
+Documentation and photographs: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0), full text
+in LICENSES/CC-BY-SA-4.0.txt
+  - docs/
+  - photo/ (and the photo copies in the releases)
+  - the README files and the review reports (pcb/*/reviews/, schematic/reviews/)
+  - datasheets/INDEX.md
+
+Tools: MIT License (MIT), full text in LICENSES/MIT.txt
+  - tools/
+
+Files not listed above (e.g. .gitignore, requirements.txt) are under the MIT License.
