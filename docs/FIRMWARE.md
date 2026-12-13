@@ -1,32 +1,21 @@
 # Firmware vs PCB: what runs on which board, and what the check found (2026-12-10 / 11)
 
-> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
-> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
-> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
-> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
-
-> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
-> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
-> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
-> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
-> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
-> the review reports.
 
 > Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
 > models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
 > tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
 > files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
-> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths and board names of
 > their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
 
 The original cameras' firmware was reconstructed in a separate repository (`s-f` below). This file records the
 check of that firmware against our redrawn PCBs: which firmware runs on which board and sensor board, what the
 board straps read, every conflict found and what was decided and done about it.
 
-Board names: A = **Mosaic**, B = **Compact**, C = **Compact_Pro**, D = **Nano** (renamed 2026-12-10). The reports in
-`schematic/reviews/fw_pins/` were written before the rename and keep the letters.
+The reports in `schematic/reviews/fw_pins/` were written before the boards' renames and use the board names of
+their day.
 
 Contents:
 1. What was checked and how
@@ -51,13 +40,13 @@ one factory image (an application or a bootloader) with:
 The agents listed every access to the pin hardware (SCU pin mux, GPIO, PIN_INT, SGPIO, SSP, SCT, I2C, USB0, SPIFI,
 CLKn) and followed each one to a ball of U2 (LPC4330, TFBGA100) and on through the copper.
 
-**The PCB side.** `pcb/<board>/decisions/nets.yaml` and the parts files; for Mosaic and Nano also the connector into
+**The PCB side.** `pcb/<board>/decisions/nets.yaml` and the parts files; for Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8 also the connector into
 each sensor board (`schematic_common/pairs/`). Review rv3 checked the facts that the conflicts rest on against the
 layer photos.
 
 **Rounds.**
-- Round 1: one report per board (Mosaic in three, plus Compact 1.3.0.0), then three independent reviews: rv1
-  (Compact / Compact_Pro / Nano claims, in the images), rv2 (Mosaic claims, in the images), rv3 (the copper, on the
+- Round 1: one report per board (Mosaic_PCB604_REV_B in three, plus Compact 1.3.0.0), then three independent reviews: rv1
+  (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8 claims, in the images), rv2 (Mosaic_PCB604_REV_B claims, in the images), rv3 (the copper, on the
   photos).
 - Round 2: the other 28 applications and 4 bootloaders, each diffed against its closest checked sibling.
 - `fw_pins_names.md`: one shared name per signal function (28 functions) and the firmware rename list.
@@ -82,8 +71,8 @@ layer photos.
 | CODE-ONLY | the code drives or reads it; the PCB leaves it unconnected |
 | PCB-ONLY | the PCB connects it; the code never uses it |
 
-**Model codes.** The firmware's board-model codes are the boards' part numbers: **297** = Compact (silk "PN 297"),
-**714** = Compact_Pro (silk "PN 714") and Nano, **603** = Mosaic (silk "PCB604"; the 2016 images' log calls PN603
+**Model codes.** The firmware's board-model codes are the boards' part numbers: **297** = Compact_PN_297_REV_2 (silk "PN 297"),
+**714** = Compact_Pro_PN_714_REV_D (silk "PN 714") and Nano_PCB5070_REV_8, **603** = Mosaic_PCB604_REV_B (silk "PCB604"; the 2016 images' log calls PN603
 the "NXP Universal Processor Board"). 368 and 715 appear in tables but no strap produces them (UNREACHED).
 
 ## 2. The board <-> firmware map
@@ -100,89 +89,89 @@ Key to the columns:
   die land 8's direction, kept) showed in every 206-die build and are not repeated in the rows.
 - **Report**: in `schematic/reviews/fw_pins/`; `r2_` = `fw_pins_r2_`.
 
-### Mosaic builds (board Mosaic)
+### Mosaic builds (board Mosaic_PCB604_REV_B)
 
 | # | Folder | Version, product | Board(s) | Sensor board, sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 1 | `mosaic_ff_27hz_2_27_1_33` | Mosaic FF 2.27.1.33 ("Mosaic 320x240 FF") | Mosaic | 304 die, parallel bus (SGPIO), MCLK 72 MHz. 27 Hz needs the die on Mosaic's MCLK: S304_18FPS (fwA1 also named Nano's S304_Nano_27FPS). Which one: the user is not sure | P6_5 + P6_9 + loop -> 603 rev 0 | b5 with S304_18FPS | A1, rv2 |
-| 2 | `mosaic_ff_bootloader` | its bootloader (Jan 2019) | Mosaic | - | none | 0 (SPIFI pins only) | A1 |
-| 3 | `mosaic_18hz_10_9_1_31` -> `mosaic_9hz_10_9_1_31` | Mosaic 10.9.1.31 ("Mosaic 320x240", build `80K_4330_J30-9HZ`) | Mosaic | 304 die, SGPIO, 48 MHz: S304_9FPS (~9 FPS from its X1; flash used) or S304_18FPS | 603 rev 0 | b5 with S304_18FPS or a 206 board | A1, A2 9.1, rv2 |
-| 4 | `mosaic_9hz_bootloader` | its bootloader (May 2018) | Mosaic | - | none | 0 (SPIFI only) | A1 |
-| 5 | `mosaic_8hz_8_108_1_19` | Mosaic 8.108.1.19 ("32k Starter Kit", PIR206) | Mosaic | 206 die over SPI (die master, SSP0 slave + SCT), 60 MHz: S206_8FPS (8.6 FPS from X1) or S206_32FPS | P6_9 -> 603 rev 0 | b1, b2; flash probe leaves A10 high until the first capture | A1, rv2 |
-| 6 | `mosaic_8hz_8_108_1_19_bootloader` | its bootloader | Mosaic | reads the sensor board: flash JEDEC id + DATA0 -> boot mode 0-3 | none | 0 | A1 2.3, rv2 6 |
-| 7 | `mosaic_18hz_4_218_1_15` | Mosaic 4.218.1.15 ("Mosaic 320x240", PIR324) | Mosaic | 304 die, SGPIO, 48 MHz: S304_18FPS (~18 Hz) or S304_9FPS (~9) | 603 rev 0 | 0 | A2 |
-| 8 | `mosaic_18hz_10_109_1_15` | Mosaic 10.109.1.15 (file name says "206x156 Flex Cable"; the code is 320x240) | Mosaic | 304 die, SGPIO, 48 MHz: S304_9FPS (flash found and used) | 603 rev 0 | b5 with S304_18FPS or a 206 board | A2, rv2 |
-| 9 | `compact_8hz_3_8_1_24` -> `mosaic_8hz_3_8_1_24` | Mosaic 3.8.1.24 (Starter Kit, PIR206) | Mosaic | 206 die, SPI, 60 MHz, 1 frame in 4 = 8 Hz: **S206_32FPS** (the user) | P6_9 -> 603 rev 0 | b1, b2 | A3 |
-| 10 | `compact_pro_3_10_1_25` -> `mosaic_9hz_3_10_1_25` | Mosaic 3.10.1.25 (Starter Kit, PIR324) | Mosaic | 304 die, SGPIO, 48 MHz, 1 frame in 2 = 8.84 Hz: **S304_18FPS** (the user) | 603 rev 0 | 0 (no SSP code at all) | A3 |
-| 11 | `compact_pro_3_10_1_25_bootloader` -> `mosaic_9hz_3_10_1_25_bootloader` | its bootloader | Mosaic | - | none | 0 (SPIFI only) | A3 |
+| 1 | `mosaic_ff_27hz_2_27_1_33` | Mosaic FF 2.27.1.33 ("Mosaic 320x240 FF") | Mosaic_PCB604_REV_B | 304 die, parallel bus (SGPIO), MCLK 72 MHz. 27 Hz needs the die on Mosaic_PCB604_REV_B's MCLK: S304_18FPS (fwA1 also named Nano_PCB5070_REV_8's S304_Nano_27FPS). Which one: the user is not sure | P6_5 + P6_9 + loop -> 603 rev 0 | b5 with S304_18FPS | A1, rv2 |
+| 2 | `mosaic_ff_bootloader` | its bootloader (Jan 2019) | Mosaic_PCB604_REV_B | - | none | 0 (SPIFI pins only) | A1 |
+| 3 | `mosaic_18hz_10_9_1_31` -> `mosaic_9hz_10_9_1_31` | Mosaic 10.9.1.31 ("Mosaic 320x240", build `80K_4330_J30-9HZ`) | Mosaic_PCB604_REV_B | 304 die, SGPIO, 48 MHz: S304_9FPS (~9 FPS from its X1; flash used) or S304_18FPS | 603 rev 0 | b5 with S304_18FPS or a 206 board | A1, A2 9.1, rv2 |
+| 4 | `mosaic_9hz_bootloader` | its bootloader (May 2018) | Mosaic_PCB604_REV_B | - | none | 0 (SPIFI only) | A1 |
+| 5 | `mosaic_8hz_8_108_1_19` | Mosaic 8.108.1.19 ("32k Starter Kit", PIR206) | Mosaic_PCB604_REV_B | 206 die over SPI (die master, SSP0 slave + SCT), 60 MHz: S206_8FPS (8.6 FPS from X1) or S206_32FPS | P6_9 -> 603 rev 0 | b1, b2; flash probe leaves A10 high until the first capture | A1, rv2 |
+| 6 | `mosaic_8hz_8_108_1_19_bootloader` | its bootloader | Mosaic_PCB604_REV_B | reads the sensor board: flash JEDEC id + DATA0 -> boot mode 0-3 | none | 0 | A1 2.3, rv2 6 |
+| 7 | `mosaic_18hz_4_218_1_15` | Mosaic 4.218.1.15 ("Mosaic 320x240", PIR324) | Mosaic_PCB604_REV_B | 304 die, SGPIO, 48 MHz: S304_18FPS (~18 Hz) or S304_9FPS (~9) | 603 rev 0 | 0 | A2 |
+| 8 | `mosaic_18hz_10_109_1_15` | Mosaic 10.109.1.15 (file name says "206x156 Flex Cable"; the code is 320x240) | Mosaic_PCB604_REV_B | 304 die, SGPIO, 48 MHz: S304_9FPS (flash found and used) | 603 rev 0 | b5 with S304_18FPS or a 206 board | A2, rv2 |
+| 9 | `compact_8hz_3_8_1_24` -> `mosaic_8hz_3_8_1_24` | Mosaic 3.8.1.24 (Starter Kit, PIR206) | Mosaic_PCB604_REV_B | 206 die, SPI, 60 MHz, 1 frame in 4 = 8 Hz: **S206_32FPS** (the user) | P6_9 -> 603 rev 0 | b1, b2 | A3 |
+| 10 | `compact_pro_3_10_1_25` -> `mosaic_9hz_3_10_1_25` | Mosaic 3.10.1.25 (Starter Kit, PIR324) | Mosaic_PCB604_REV_B | 304 die, SGPIO, 48 MHz, 1 frame in 2 = 8.84 Hz: **S304_18FPS** (the user) | 603 rev 0 | 0 (no SSP code at all) | A3 |
+| 11 | `compact_pro_3_10_1_25_bootloader` -> `mosaic_9hz_3_10_1_25_bootloader` | its bootloader | Mosaic_PCB604_REV_B | - | none | 0 (SPIFI only) | A3 |
 
-### Compact builds (board Compact; the later ones also run on Mosaic)
+### Compact builds (board Compact_PN_297_REV_2; the later ones also run on Mosaic_PCB604_REV_B)
 
-All use Compact's own 18-land 206 die over SPI (die master, SSP0 slave + SCT), MCLK 60 MHz, and the MFi chip at
-I2C 0x11. Builds 12-28 are hard-wired to Compact's pins (they fit no other board).
+All use Compact_PN_297_REV_2's own 18-land 206 die over SPI (die master, SSP0 slave + SCT), MCLK 60 MHz, and the MFi chip at
+I2C 0x11. Builds 12-28 are hard-wired to Compact_PN_297_REV_2's pins (they fit no other board).
 
 | # | Folder | Version, product | Board(s) | Sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 12 | `compact_8hz_0_3_0_1` | Compact 0.3.0.1 (May 2014, DEBUG; own code base) | Compact | own die | hard-wired; no revision read | 0 (CLK2 never set; MODE never driven) | r2_compact_0a |
-| 13 | `compact_8hz_0_5_0_2` | Compact 0.5.0.2 (Jun 2014, DEBUG) | Compact | own die | hard-wired | 0 (as 0.3.0.1) | r2_compact_0a |
-| 14 | `compact_8hz_0_5_1_0` | Compact 0.5.1.0 (Jul 2014, DEBUG) | Compact | own die | hard-wired | 0 (MODE on K7 back, never released) | r2_compact_0a |
-| 15 | `compact_8hz_0_5_1_3` | Compact 0.5.1.3 (Jul 2014, DEBUG) | Compact | own die | hard-wired | 0 (= 0.5.1.0) | r2_compact_0a |
-| 16 | `compact_8hz_0_6_0_4` | Compact 0.6.0.4 (Aug 2014) | Compact | own die | hard-wired | 0 | r2_compact_0a |
-| 17 | `compact_8hz_0_7_0_7` | Compact 0.7.0.7 (Sep 2014) | Compact | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
-| 18 | `compact_8hz_0_7_0_8` | Compact 0.7.0.8 (Sep 2014) | Compact | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
-| 19 | `compact_8hz_0_8_0_0` | Compact 0.8.0.0 (Sep 2014) | Compact | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
-| 20 | `compact_8hz_0_9_0_2` | Compact 0.9.0.2 (Sep 2014) | Compact | own die | hard-wired; revision 7 on request | b1, c1 | r2_compact_0b |
-| 21 | `compact_8hz_0_9_0_6` | Compact 0.9.0.6 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0b |
-| 22 | `compact_8hz_0_9_0_7` | Compact 0.9.0.7 (Oct 2014; same code as 1.0.0.0) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
-| 23 | `compact_8hz_0_9_1_0` | Compact 0.9.1.0 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
-| 24 | `compact_8hz_0_10_0_0` | Compact 0.10.0.0 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
-| 25 | `compact_8hz_1_0_0_0` | Compact 1.0.0.0 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
-| 26 | `compact_8hz_1_2_0_0` | Compact 1.2.0.0 (Oct 2014) | Compact | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
-| 27 | `compact_8hz_1_3_0_0` | Seek Compact 1.3.0.0 (Oct 21 2014, PIR206) | Compact | own die | hard-wired; revision 7 on request | b1, c1 | 1300 |
-| 28 | `compact_8hz_1_3_0_0_bootloader` | its bootloader (layout only) | Compact | - | none | c3 (SPIFI pins only) | 1300 |
-| 29 | `compact_8hz_1_3_0_8` | Compact 1.3.0.8 (Jan 2017, "32k Compact") | Compact; Mosaic | own die; Mosaic + S206_32FPS (the firmware's 8 FPS) | P6_9: Compact 297 rev 7, Mosaic 603 rev 0 (first image with straps) | Compact: b1, b3. Mosaic: b1, b2 | r2_compact_13x_ff |
+| 12 | `compact_8hz_0_3_0_1` | Compact 0.3.0.1 (May 2014, DEBUG; own code base) | Compact_PN_297_REV_2 | own die | hard-wired; no revision read | 0 (CLK2 never set; MODE never driven) | r2_compact_0a |
+| 13 | `compact_8hz_0_5_0_2` | Compact 0.5.0.2 (Jun 2014, DEBUG) | Compact_PN_297_REV_2 | own die | hard-wired | 0 (as 0.3.0.1) | r2_compact_0a |
+| 14 | `compact_8hz_0_5_1_0` | Compact 0.5.1.0 (Jul 2014, DEBUG) | Compact_PN_297_REV_2 | own die | hard-wired | 0 (MODE on K7 back, never released) | r2_compact_0a |
+| 15 | `compact_8hz_0_5_1_3` | Compact 0.5.1.3 (Jul 2014, DEBUG) | Compact_PN_297_REV_2 | own die | hard-wired | 0 (= 0.5.1.0) | r2_compact_0a |
+| 16 | `compact_8hz_0_6_0_4` | Compact 0.6.0.4 (Aug 2014) | Compact_PN_297_REV_2 | own die | hard-wired | 0 | r2_compact_0a |
+| 17 | `compact_8hz_0_7_0_7` | Compact 0.7.0.7 (Sep 2014) | Compact_PN_297_REV_2 | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
+| 18 | `compact_8hz_0_7_0_8` | Compact 0.7.0.8 (Sep 2014) | Compact_PN_297_REV_2 | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
+| 19 | `compact_8hz_0_8_0_0` | Compact 0.8.0.0 (Sep 2014) | Compact_PN_297_REV_2 | own die | hard-wired; no revision read | b1, c1 | r2_compact_0b |
+| 20 | `compact_8hz_0_9_0_2` | Compact 0.9.0.2 (Sep 2014) | Compact_PN_297_REV_2 | own die | hard-wired; revision 7 on request | b1, c1 | r2_compact_0b |
+| 21 | `compact_8hz_0_9_0_6` | Compact 0.9.0.6 (Oct 2014) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0b |
+| 22 | `compact_8hz_0_9_0_7` | Compact 0.9.0.7 (Oct 2014; same code as 1.0.0.0) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
+| 23 | `compact_8hz_0_9_1_0` | Compact 0.9.1.0 (Oct 2014) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
+| 24 | `compact_8hz_0_10_0_0` | Compact 0.10.0.0 (Oct 2014) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
+| 25 | `compact_8hz_1_0_0_0` | Compact 1.0.0.0 (Oct 2014) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
+| 26 | `compact_8hz_1_2_0_0` | Compact 1.2.0.0 (Oct 2014) | Compact_PN_297_REV_2 | own die | as 0.9.0.2 | b1, c1 | r2_compact_0c |
+| 27 | `compact_8hz_1_3_0_0` | Seek Compact 1.3.0.0 (Oct 21 2014, PIR206) | Compact_PN_297_REV_2 | own die | hard-wired; revision 7 on request | b1, c1 | 1300 |
+| 28 | `compact_8hz_1_3_0_0_bootloader` | its bootloader (layout only) | Compact_PN_297_REV_2 | - | none | c3 (SPIFI pins only) | 1300 |
+| 29 | `compact_8hz_1_3_0_8` | Compact 1.3.0.8 (Jan 2017, "32k Compact") | Compact_PN_297_REV_2; Mosaic_PCB604_REV_B | own die; Mosaic_PCB604_REV_B + S206_32FPS (the firmware's 8 FPS) | P6_9: Compact 297 rev 7, Mosaic 603 rev 0 (first image with straps) | Compact_PN_297_REV_2: b1, b3. Mosaic_PCB604_REV_B: b1, b2 | r2_compact_13x_ff |
 | 30 | `compact_ff_16hz_1_3_0_8` | Compact FF 1.3.0.8 (16 Hz) | as #29 | as #29 (16 FPS) | as #29 | as #29 | r2_compact_13x_ff |
 | 31 | `compact_ff_16hz_4_16_1_7` | Compact FF 4.16.1.7 (Sep 2018; pins = 4.8.1.7) | as #29 | as #29 (16 FPS) | as #29 | as #29 | r2_compact_13x_ff |
-| 32 | `compact_8hz_4_8_1_7` | Compact 4.8.1.7 (`32K_43X0_COMPACT-8HZ`) | Compact; Mosaic with a 206 board | own die; Mosaic + S206_32FPS | P6_9: 297 rev 7 / 603 rev 0; Compact_Pro and Nano misread as 297 (cannot image) | Compact: b1, b3 (b6 with XR's bootloader). Mosaic: b1, b2 | r2_compact_48x |
+| 32 | `compact_8hz_4_8_1_7` | Compact 4.8.1.7 (`32K_43X0_COMPACT-8HZ`) | Compact_PN_297_REV_2; Mosaic_PCB604_REV_B with a 206 board | own die; Mosaic_PCB604_REV_B + S206_32FPS | P6_9: 297 rev 7 / 603 rev 0; Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8 misread as 297 (cannot image) | Compact_PN_297_REV_2: b1, b3 (b6 with XR's bootloader). Mosaic_PCB604_REV_B: b1, b2 | r2_compact_48x |
 | 33 | `compact_8hz_4_8_1_9` | Compact 4.8.1.9 | as #32 | as #32 | as #32 | as #32 | r2_compact_48x |
-| 34 | `compact_8hz_4_8_1_20` | Compact 4.8.1.20 (its dump's bootloader = XR's) | as #32 | as #32 | as #32 | Compact: b1, b3, b6. Mosaic: b1, b2 | r2_compact_48x |
-| 35 | `compact_xr_8hz_4_8_2_1` | Compact XR 4.8.2.1 | Compact (also Mosaic, 603) | own die | P6_9 -> 297 rev 7 | b1, b3, b6 | B, rv1 |
-| 36 | `compact_xr_bootloader` | the XR bootloader | Compact | - | none | b6 | B, rv1 2 |
+| 34 | `compact_8hz_4_8_1_20` | Compact 4.8.1.20 (its dump's bootloader = XR's) | as #32 | as #32 | as #32 | Compact_PN_297_REV_2: b1, b3, b6. Mosaic_PCB604_REV_B: b1, b2 | r2_compact_48x |
+| 35 | `compact_xr_8hz_4_8_2_1` | Compact XR 4.8.2.1 | Compact_PN_297_REV_2 (also Mosaic_PCB604_REV_B, 603) | own die | P6_9 -> 297 rev 7 | b1, b3, b6 | Compact_PN_297_REV_2, rv1 |
+| 36 | `compact_xr_bootloader` | the XR bootloader | Compact_PN_297_REV_2 | - | none | b6 | Compact_PN_297_REV_2, rv1 2 |
 
-### Compact Pro builds (board Compact_Pro)
+### Compact Pro builds (board Compact_Pro_PN_714_REV_D)
 
 All drive the 23-land 304 die on the parallel bus (SGPIO), MFi chip at I2C 0x11, buck MODE on H6.
 
 | # | Folder | Version, product | Board(s) | Sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 37 | `compact_pro_ff_18hz_4_18_2_0` | Compact PRO FF 4.18.2.0 | Compact_Pro (also Nano as 714 rev 4, Mosaic as 603) | own 304 die | P6_5 + P6_9 -> 714 rev 0 | 0 on Compact_Pro; b4 if loaded on Compact (runs on) | C, rv1 5 |
-| 38 | `compact_pro_ff_bootloader` | its bootloader (Jan 2019) | Compact_Pro | - | none | 0 (SPIFI only) | C |
+| 37 | `compact_pro_ff_18hz_4_18_2_0` | Compact PRO FF 4.18.2.0 | Compact_Pro_PN_714_REV_D (also Nano_PCB5070_REV_8 as 714 rev 4, Mosaic_PCB604_REV_B as 603) | own 304 die | P6_5 + P6_9 -> 714 rev 0 | 0 on Compact_Pro_PN_714_REV_D; b4 if loaded on Compact_PN_297_REV_2 (runs on) | Compact_Pro_PN_714_REV_D, rv1 5 |
+| 38 | `compact_pro_ff_bootloader` | its bootloader (Jan 2019) | Compact_Pro_PN_714_REV_D | - | none | 0 (SPIFI only) | Compact_Pro_PN_714_REV_D |
 | 39 | `compact_pro_9hz_4_9_1_15` | Compact PRO 9 Hz 4.9.1.15 | as #37 | own 304 die | 714 rev 0 | 0 (pins = 4.18.2.0) | r2_pro_49x_nano200 |
 | 40 | `compact_pro_9hz_4_9_2_0` | Compact PRO 9 Hz 4.9.2.0 | as #37 | own 304 die | 714 rev 0 | 0 | r2_pro_49x_nano200 |
-| 41 | `compact_pro_bootloader` -> `compact_pro_9hz_bootloader` | bootloader of both 9 Hz apps (= #38's code) | Compact_Pro | - | none | 0 | r2_pro_49x_nano200 |
-| 42 | `compact_pro_9hz_1_0_3_0` | Compact PRO 9 Hz 1.0.3.0 (2016) | Compact_Pro (also Nano, and Mosaic with an S304 board); **refuses Compact: reboot loop** | own 304 die | 714 rev 0 | 0 on Compact_Pro; b4 on Compact (every reboot) | r2_pro_103x |
-| 43 | `compact_pro_9hz_1_0_3_0_bootloader` | its bootloader | Compact_Pro | - | none | c3 | r2_pro_103x |
+| 41 | `compact_pro_bootloader` -> `compact_pro_9hz_bootloader` | bootloader of both 9 Hz apps (= #38's code) | Compact_Pro_PN_714_REV_D | - | none | 0 | r2_pro_49x_nano200 |
+| 42 | `compact_pro_9hz_1_0_3_0` | Compact PRO 9 Hz 1.0.3.0 (2016) | Compact_Pro_PN_714_REV_D (also Nano_PCB5070_REV_8, and Mosaic_PCB604_REV_B with an S304 board); **refuses Compact_PN_297_REV_2: reboot loop** | own 304 die | 714 rev 0 | 0 on Compact_Pro_PN_714_REV_D; b4 on Compact_PN_297_REV_2 (every reboot) | r2_pro_103x |
+| 43 | `compact_pro_9hz_1_0_3_0_bootloader` | its bootloader | Compact_Pro_PN_714_REV_D | - | none | c3 | r2_pro_103x |
 | 44 | `compact_pro_ff_18hz_1_0_3_0` | Compact PRO FF 1.0.3.0 (pins = #42) | as #42 | own 304 die | 714 rev 0 | as #42 | r2_pro_103x |
-| 45 | `compact_pro_ff_18hz_1_0_3_0_bootloader` | its bootloader | Compact_Pro | - | none | c3 | r2_pro_103x |
+| 45 | `compact_pro_ff_18hz_1_0_3_0_bootloader` | its bootloader | Compact_Pro_PN_714_REV_D | - | none | c3 | r2_pro_103x |
 | 46 | `compact_pro_9hz_1_0_3_2` | Compact PRO 9 Hz 1.0.3.2 | as #42 | own 304 die | 714 rev 0 | as #42 | r2_pro_103x |
 | 47 | `compact_pro_ff_18hz_1_0_3_2` | Compact PRO FF 1.0.3.2 (pins = #46) | as #42 | own 304 die | 714 rev 0 | as #42 | r2_pro_103x |
 
-### Nano builds (board Nano)
+### Nano builds (board Nano_PCB5070_REV_8)
 
 | # | Folder | Version, product | Board(s) | Sensor board, sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 48 | `nano_300_27hz_44_27_3_10` | Nano 300 44.27.3.10 (27 Hz) | Nano | S304_Nano_27FPS (304 die, SGPIO) | P6_5 + P6_9 -> 714 rev 4 | 0; b10 | D, rv1 6 |
-| 49 | `nano_300_bootloader` | its bootloader | Nano | - | none | 0 (SPIFI only) | D |
-| 50 | `nano_200_32hz_42_32_3_10` | Nano 200 42.32.3.10 ("Seek Nano 200", 32 Hz) | Nano | **a 206-die board without LDO, not one of our five** (SPI, SSP0 slave + SCT) | model fixed at 603; revision P6_1 / P6_11 -> 0 | b1, b2, b7, b10 | r2_pro_49x_nano200 |
-| 51 | `nano200_bootloader` -> `nano_200_bootloader` | its bootloader (= #49's code) | Nano | - | none | 0 (SPIFI only) | r2_pro_49x_nano200 |
+| 48 | `nano_300_27hz_44_27_3_10` | Nano 300 44.27.3.10 (27 Hz) | Nano_PCB5070_REV_8 | S304_Nano_27FPS (304 die, SGPIO) | P6_5 + P6_9 -> 714 rev 4 | 0; b10 | Nano_PCB5070_REV_8, rv1 6 |
+| 49 | `nano_300_bootloader` | its bootloader | Nano_PCB5070_REV_8 | - | none | 0 (SPIFI only) | Nano_PCB5070_REV_8 |
+| 50 | `nano_200_32hz_42_32_3_10` | Nano 200 42.32.3.10 ("Seek Nano 200", 32 Hz) | Nano_PCB5070_REV_8 | **a 206-die board without LDO, not one of our five** (SPI, SSP0 slave + SCT) | model fixed at 603; revision P6_1 / P6_11 -> 0 | b1, b2, b7, b10 | r2_pro_49x_nano200 |
+| 51 | `nano200_bootloader` -> `nano_200_bootloader` | its bootloader (= #49's code) | Nano_PCB5070_REV_8 | - | none | 0 (SPIFI only) | r2_pro_49x_nano200 |
 
 **Per board, in short:**
-- **Mosaic**: its own seven builds (#1-#11). Through the 603 branch it also runs the later Compact builds (#29-#35)
+- **Mosaic_PCB604_REV_B**: its own seven builds (#1-#11). Through the 603 branch it also runs the later Compact builds (#29-#35)
   with a 206 board, and the Compact Pro builds (#37-#47) with a 304 board.
-- **Compact**: #12-#36. The Compact Pro and Mosaic SGPIO builds must not be loaded on it (b4).
-- **Compact_Pro**: #37-#47, no conflict.
-- **Nano**: Nano 300 (#48) with S304_Nano_27FPS, no conflict. Nano 200 (#50) needs a sensor board we do not have.
-  The Compact Pro builds would also run on Nano (714).
+- **Compact_PN_297_REV_2**: #12-#36. The Compact Pro and Mosaic SGPIO builds must not be loaded on it (b4).
+- **Compact_Pro_PN_714_REV_D**: #37-#47, no conflict.
+- **Nano_PCB5070_REV_8**: Nano 300 (#48) with S304_Nano_27FPS, no conflict. Nano 200 (#50) needs a sensor board we do not have.
+  The Compact Pro builds would also run on Nano_PCB5070_REV_8 (714).
 
 ## 3. Straps and boot, per board
 
@@ -200,7 +189,7 @@ on it.
 
 **What each board's ties give** (all direct ties, no resistors; rv3 item 6 checked them on the photos):
 
-| | Mosaic | Compact | Compact_Pro | Nano |
+| | Mosaic_PCB604_REV_B | Compact_PN_297_REV_2 | Compact_Pro_PN_714_REV_D | Nano_PCB5070_REV_8 |
 |---|---|---|---|---|
 | P6_5 (F9) / P6_9 (F8) | open / GND | open / open | GND / open | GND / VDD |
 | P1_0 (H1) - P2_9 (B10) link | yes (`SSP0_SSEL`) | yes (`SSP0_SSEL`) | no (both open) | yes (`SSP0_SSEL`) |
@@ -210,11 +199,11 @@ on it.
 | Nano 200's rule | 603 rev 0 | 603 rev 3 (wrong) | 603 rev 0 | 603 rev 0 |
 | Silk | "PCB604 Rev B" (2016) | "PN 297, Rev 2" (2014) | "PN 714 Rev D" (2017) | "PCB5070 REV8" |
 | Model vs silk | 603 vs 604 (b8) | agrees | agrees | no number on the silk |
-| Revision vs silk | 0 vs B (b9) | 7 vs 2 (b9) | 0 vs D (b9) | 4 vs 8 (b9) |
+| Revision vs silk | 0 vs Compact_PN_297_REV_2 (b9) | 7 vs 2 (b9) | 0 vs Nano_PCB5070_REV_8 (b9) | 4 vs 8 (b9) |
 
 **Boot.** The LPC4330 boot pins (datasheet Table 5) on every board:
 
-| Pin | Mosaic | Compact | Compact_Pro | Nano |
+| Pin | Mosaic_PCB604_REV_B | Compact_PN_297_REV_2 | Compact_Pro_PN_714_REV_D | Nano_PCB5070_REV_8 |
 |---|---|---|---|---|
 | P2_9 BOOT3 (B10) | high (link to P1_0, pull-ups) | high (link) | high (open, pull-up) | high (link) |
 | P2_8 BOOT2 (C6) | VDD | VDD | VDD | VDD |
@@ -246,50 +235,50 @@ skip P3_3, c3). No firmware reads or writes the OTP or a boot pin. The OTP was n
 | What was wrong | Found by | Fixed | Commit |
 |---|---|---|---|
 | The 18-land die's SPI pin types were drawn with the processor as SPI master (lands 10 MOSI / 11 SCLK `input`, 9 MISO `tri_state`). Every 206 firmware makes SSP0 the slave: the die drives SCLK and MOSI | fwB (conflict 4), rv1 item 4, rv3 item 5 | fx1: `Sensor_Die_18L` lands 10 / 11 `output`, 9 `input`; label shapes per board (table in `docs/SCHEMATIC.md`, "After the stage") | c22b1a7 |
-| The B10-H1 link had KiCad's automatic name `Net-(U2G-P1_0)`. It is the SCT-made SSP0 slave select (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL) | fwB Q5, fwA1 Q4, `fw_pins_names.md` F24 | fx1: net and global label `SSP0_SSEL` on Mosaic, Compact, Nano (copper identical) | c22b1a7 |
-| fx1 drew Nano's six SPI labels `bidirectional`, on the premise that no Nano firmware uses SSP0. Nano 200 runs SSP0 as the die's slave | review rfx item 2.5 (2fa36bd) | fx2: Nano's SCLK / MOSI `input`, MISO `output` | b078117 |
+| The B10-H1 link had KiCad's automatic name `Net-(U2G-P1_0)`. It is the SCT-made SSP0 slave select (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL) | fwB Q5, fwA1 Q4, `fw_pins_names.md` F24 | fx1: net and global label `SSP0_SSEL` on Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Nano_PCB5070_REV_8 (copper identical) | c22b1a7 |
+| fx1 drew Nano_PCB5070_REV_8's six SPI labels `bidirectional`, on the premise that no Nano firmware uses SSP0. Nano 200 runs SSP0 as the die's slave | review rfx item 2.5 (2fa36bd) | fx2: Nano_PCB5070_REV_8's SCLK / MOSI `input`, MISO `output` | b078117 |
 
 Kept on purpose: die land 8 (nSS, `SCT_NSS` / `CAM_SCT_NSS`) stays as the connector table gives it (die input,
 processor output), although every firmware only reads A10 (SCT input CTIN_4). Documentation only (open item 5).
 
 ### (b) Quirks of the original design and firmware
 
-None of these is a copper change. The user's answer 2 (the CLK2 tie and Mosaic's buck-mode pin are the original
+None of these is a copper change. The user's answer 2 (the CLK2 tie and Mosaic_PCB604_REV_B's buck-mode pin are the original
 design: note only) sets the pattern; agent sn1 is adding the notes to the schematic sheets.
 
 | Id | Quirk | Firmwares | LIVE where | Decision |
 |---|---|---|---|---|
 | b1 | CLK2 (K6) set to CLKOUT into its GND tie | the 32K (206-die) code: Compact 0.7.0.7 - 1.3.0.0, 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1; Mosaic 8.108.1.19, 3.8.1.24; Nano 200 | every board those run on, while streaming (60 MHz) | original design, note only (answer 2). The sensor's clock is CLK0 (K3) |
-| b2 | Buck MODE driven on K7 (P1_12, Compact's ball); the real MODE ball H6 never driven | the 32K code when run on Mosaic (8.108.1.19, 3.8.1.24, 1.3.0.8 x 2, FF 4.16.1.7, 4.8.1.x, XR) or Nano (Nano 200) | Mosaic, Nano | original design, note only (answer 2) |
-| b3 | MFi reset pulsed on P1_7 (G4, Compact_Pro's ball); Compact's U6 reset is on G1 | every image from 1.3.0.8 on (earlier ones pulse G1) | Compact: 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1 | none asked; drawn as the copper (open item 4) |
-| b4 | H6 (P1_10) driven high into Compact's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact (none of Compact's own firmwares drives H6) | do not load them on Compact (`pcb/Compact_PN_297_REV_2/README.md`) |
-| b5 | Sensor-board flash probe vs S304_18FPS's grounded SPI pins | 2.27.1.33, 10.9.1.31, 10.109.1.15 (and 8.108.1.19, a 206 build) | Mosaic + S304_18FPS. With a 206 board the three 304 builds also leave A10 / K1 / A8 driving against the die (they cannot image it anyway) | **resolved**: S304_18FPS runs 3.10.1.25, which has no SSP code; S206_32FPS runs 3.8.1.24, no probe (the user). 2.27.1.33's board: not sure (answer 5) |
-| b6 | The XR bootloader drives A10 (`CAM_SCT_NSS`, die land 8) low while the die is out of reset | XR bootloader (also in 4.8.1.20's dump) | Compact, from boot until app_init | note (no MCLK in that window: a real fight is unproven, rv1 item 2) |
-| b7 | Nano 200 needs a 206 sensor board that is not among ours | Nano 200 | Nano | open (open item 3) |
-| b8 | Model 603 vs silk "PCB604" | every firmware on Mosaic | Mosaic | note only: the firmware knows no 604 |
+| b2 | Buck MODE driven on K7 (P1_12, Compact_PN_297_REV_2's ball); the real MODE ball H6 never driven | the 32K code when run on Mosaic_PCB604_REV_B (8.108.1.19, 3.8.1.24, 1.3.0.8 x 2, FF 4.16.1.7, 4.8.1.x, XR) or Nano_PCB5070_REV_8 (Nano 200) | Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 | original design, note only (answer 2) |
+| b3 | MFi reset pulsed on P1_7 (G4, Compact_Pro_PN_714_REV_D's ball); Compact_PN_297_REV_2's U6 reset is on G1 | every image from 1.3.0.8 on (earlier ones pulse G1) | Compact_PN_297_REV_2: 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7, 4.8.1.x, XR 4.8.2.1 | none asked; drawn as the copper (open item 4) |
+| b4 | H6 (P1_10) driven high into Compact_PN_297_REV_2's GND tie | the H6 = BUCK_MODE firmwares: Compact Pro (4.18.2.0, 4.9.x, 1.0.3.x), the SGPIO Mosaic builds | only if loaded on Compact_PN_297_REV_2 (none of Compact_PN_297_REV_2's own firmwares drives H6) | do not load them on Compact_PN_297_REV_2 (`pcb/Compact_PN_297_REV_2/README.md`) |
+| b5 | Sensor-board flash probe vs S304_18FPS's grounded SPI pins | 2.27.1.33, 10.9.1.31, 10.109.1.15 (and 8.108.1.19, a 206 build) | Mosaic_PCB604_REV_B + S304_18FPS. With a 206 board the three 304 builds also leave A10 / K1 / A8 driving against the die (they cannot image it anyway) | **resolved**: S304_18FPS runs 3.10.1.25, which has no SSP code; S206_32FPS runs 3.8.1.24, no probe (the user). 2.27.1.33's board: not sure (answer 5) |
+| b6 | The XR bootloader drives A10 (`CAM_SCT_NSS`, die land 8) low while the die is out of reset | XR bootloader (also in 4.8.1.20's dump) | Compact_PN_297_REV_2, from boot until app_init | note (no MCLK in that window: a real fight is unproven, rv1 item 2) |
+| b7 | Nano 200 needs a 206 sensor board that is not among ours | Nano 200 | Nano_PCB5070_REV_8 | open (open item 3) |
+| b8 | Model 603 vs silk "PCB604" | every firmware on Mosaic_PCB604_REV_B | Mosaic_PCB604_REV_B | note only: the firmware knows no 604 |
 | b9 | Revision bits vs silk revision | all | all four | note only: two different numbers; nothing branches on it |
-| b10 | Nano's MFi presence check unknown | Nano 300, Nano 200 | Nano | skipped (answer 6) |
+| b10 | Nano_PCB5070_REV_8's MFi presence check unknown | Nano 300, Nano 200 | Nano_PCB5070_REV_8 | skipped (answer 6) |
 
 **b1, CLK2 into GND.** app_init writes SFSCLK_2 = 0x19 (CLKOUT) and never changes it. K6 then carries the sensor
-clock (60 MHz) whenever streaming runs, into the GND tie on all four boards (rv3 item 1). The SGPIO firmwares (Compact
+clock (60 MHz) whenever streaming runs, into the GND tie on all four boards (rv3 item 1). The SGPIO firmwares (Compact_PN_297_REV_2
 Pro, the SGPIO Mosaic builds, Nano 300) and the 2014 builds 0.3.0.1 - 0.6.0.4 never write SFSCLK_2.
 Sources: fwB conflict 1, rv1 item 1, rv2 item 2, fwA3 6.1.
 
-**b2, buck MODE on the wrong ball.** The 32K code was written for Compact (MODE on K7). On Mosaic and Nano, K7 is
+**b2, buck MODE on the wrong ball.** The 32K code was written for Compact_PN_297_REV_2 (MODE on K7). On Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8, K7 is
 `FRAME` and MODE is on H6. So the code drives `FRAME` (open on the 206 boards: harmless on the wire) and leaves H6
 alone: its reset pull-up (~62 uA) wins over R1 (237k to GND), MODE sits at ~1.6 - 1.9 V (high from 1.0 V), so the
 TPS62590 runs in forced PWM, not power save (rv2 item 1; review rsn1 2026-12-11 corrected the n200 report, which
 missed the pull-up). rv2 item 1: K7 goes high at boot, before the strap read.
 Sources: fwA1 7.2, rv2 item 1, rv3 item 4, fwA3 6.2, r2 13x / 48x / 49x, notes_sn1_review.md.
 
-**b3, MFi reset.** On Compact, U6.RST is on G1 (P0_1), confirmed on the photos (rv3 item 3). 1.3.0.0 and every earlier
-image pulse G1. From 1.3.0.8 on, every image pulses P1_7 (G4), which is open on Compact (Compact_Pro's CP_RST ball).
+**b3, MFi reset.** On Compact_PN_297_REV_2, U6.RST is on G1 (P0_1), confirmed on the photos (rv3 item 3). 1.3.0.0 and every earlier
+image pulse G1. From 1.3.0.8 on, every image pulses P1_7 (G4), which is open on Compact_PN_297_REV_2 (Compact_Pro_PN_714_REV_D's CP_RST ball).
 RST then stays high on P0_1's reset pull-up: U6 still answers at 0x11; only the warm reset is lost.
 Sources: fwB conflict 3, rv1 item 3, fw13 6, r2 13x Q1.
 
-**b4, H6 into Compact's GND tie.** These firmwares drive H6 as the buck MODE output at boot and at every power-mode
-change, with no model test (in 4.18.2.0 and 1.0.3.x the first drive comes before the strap read). On Compact, H6 is
-tied to GND (it is a revision strap there), so H6 is driven high into ground. 4.18.2.0 then runs on. 1.0.3.x refuse Compact and reboot, driving H6
+**b4, H6 into Compact_PN_297_REV_2's GND tie.** These firmwares drive H6 as the buck MODE output at boot and at every power-mode
+change, with no model test (in 4.18.2.0 and 1.0.3.x the first drive comes before the strap read). On Compact_PN_297_REV_2, H6 is
+tied to GND (it is a revision strap there), so H6 is driven high into ground. 4.18.2.0 then runs on. 1.0.3.x refuse Compact_PN_297_REV_2 and reboot, driving H6
 high again on every pass. Sources: rv1 item 5.4, fwC (cross-board hint), fwB 8, r2_pro_103x 1.3 / Q1, fwA2 3.
 
 **b5, the sensor-board flash probe and S304_18FPS.** 2.27.1.33, 10.9.1.31 and 10.109.1.15 read the sensor board's SPI
@@ -305,21 +294,21 @@ Sources: fwA1 conflict 3, fwA2 9.2, rv2 items 3 / 4, fwA3 5.
 land 8) is driven low from the bootloader into the application until app_init. The die is out of reset meanwhile,
 but has no MCLK. Sources: fwB conflict 2, rv1 item 2, r2 48x 5.
 
-**b7, Nano 200's sensor board.** Nano 200 drives an 18-land 206 die over SPI through Nano's J3: the first LIVE use of
-Nano's `SSP0_SSEL` link and of K4 as the SCT's view of ARESET_N. None of our sensor boards fits:
-- S206_32FPS / S206_8FPS need FPA_EN on J3.14 to switch on their LDO, and Nano leaves J3.14 open;
+**b7, Nano 200's sensor board.** Nano 200 drives an 18-land 206 die over SPI through Nano_PCB5070_REV_8's J3: the first LIVE use of
+Nano_PCB5070_REV_8's `SSP0_SSEL` link and of K4 as the SCT's view of ARESET_N. None of our sensor boards fits:
+- S206_32FPS / S206_8FPS need FPA_EN on J3.14 to switch on their LDO, and Nano_PCB5070_REV_8 leaves J3.14 open;
 - S304_Nano_27FPS has the 304 die on the parallel bus.
 
 So the Nano 200 board must be a 206 counterpart of S304_Nano_27FPS, powered from J3.4 without an LDO.
 Source: r2_pro_49x_nano200 5.1, Q1.
 
-**b8 / b9, model and revision vs silk.** The model codes are part numbers (Compact 297 = "PN 297", Compact_Pro 714 =
-"PN 714"). Mosaic reads 603, but its silk says "PCB604"; no image holds a 604 (rv2 item 5). The revision straps give
-Mosaic 0, Compact 7, Compact_Pro 0 and Nano 4, against silk revisions B, 2, D and 8. Nano's 3-bit field cannot hold
+**b8 / b9, model and revision vs silk.** The model codes are part numbers (Compact 297 = "PN 297", Compact_Pro_PN_714_REV_D 714 =
+"PN 714"). Mosaic_PCB604_REV_B reads 603, but its silk says "PCB604"; no image holds a 604 (rv2 item 5). The revision straps give
+Mosaic_PCB604_REV_B 0, Compact_PN_297_REV_2 7, Compact_Pro_PN_714_REV_D 0 and Nano_PCB5070_REV_8 4, against silk revisions B, 2, D and 8. Nano_PCB5070_REV_8's 3-bit field cannot hold
 8. The revision is only reported. Sources: fwA2 5.1, fwB Q1, fwC Q1, fwD Q2.
 
-**b10, Nano's MFi chip.** Nano carries MFI343S00176 (4 balls, no reset; address 0x10), not the 2.0C chip of
-Compact / Compact_Pro (rv3 item 7; the part number is from the user's part list). The firmware sets `i2c_present` in
+**b10, Nano_PCB5070_REV_8's MFi chip.** Nano_PCB5070_REV_8 carries MFI343S00176 (4 balls, no reset; address 0x10), not the 2.0C chip of
+Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D (rv3 item 7; the part number is from the user's part list). The firmware sets `i2c_present` in
 its info reply only when the chip reports Device ID 00 00 02 00, protocol major 2 and a non-zero certificate
 length. Whether MFI343S00176 passes cannot be told from disk. It changes one byte of a reply. The USB personality
 depends only on the chip's ACK. Skipped (answer 6). Sources: fwD Q1, rv1 item 6.
@@ -327,16 +316,16 @@ depends only on the chip's ACK. Skipped (answer 6). Sources: fwD Q1, rv1 item 6.
 Smaller notes (no action):
 - After the 603 loop test, P1_0 stays an output driving low against P2_9's pull-up (~60 uA) until reset
   (fwA2 5.1).
-- Several balls are left with an on-chip pull against a direct tie (tens of uA each), e.g. Nano's P6_5 / P6_4
+- Several balls are left with an on-chip pull against a direct tie (tens of uA each), e.g. Nano_PCB5070_REV_8's P6_5 / P6_4
   (fwD 2.1).
-- Compact_Pro: E8 (P2_10, Mosaic's FPA_EN) is driven high into an open ball (fwC).
-- 1.3.0.8's SPIFI driver knows only Spansion flash; Mosaic's U5 is a Winbond W25Q32JV (r2 13x Q3).
+- Compact_Pro_PN_714_REV_D: E8 (P2_10, Mosaic_PCB604_REV_B's FPA_EN) is driven high into an open ball (fwC).
+- 1.3.0.8's SPIFI driver knows only Spansion flash; Mosaic_PCB604_REV_B's U5 is a Winbond W25Q32JV (r2 13x Q3).
 
 ### (c) Firmware bugs
 
 | Id | Bug | Firmwares | Effect on our boards |
 |---|---|---|---|
-| c1 | The capture-pin release clears GPIO direction bits by port-pin number instead of GPIO number. The one bonded pin it really hits is K7, the buck MODE output, released at every capture stop | 1.3.0.0 and its forks 0.7.0.7 - 1.2.0.0; **fixed in 1.3.0.8**. An early form in 0.3.0.1 - 0.6.0.4 hits only open balls | Compact: after a capture stop, U4 falls from forced PWM to R1's pull-down until the next power-mode change |
+| c1 | The capture-pin release clears GPIO direction bits by port-pin number instead of GPIO number. The one bonded pin it really hits is K7, the buck MODE output, released at every capture stop | 1.3.0.0 and its forks 0.7.0.7 - 1.2.0.0; **fixed in 1.3.0.8**. An early form in 0.3.0.1 - 0.6.0.4 hits only open balls | Compact_PN_297_REV_2: after a capture stop, U4 falls from forced PWM to R1's pull-down until the next power-mode change |
 | c2 | The same slip once more: app_init sets P3_2 (G6, open) to GPIO5[9], then clears the DIR bit of GPIO3[2] (P6_3, not bonded) | 3.8.1.24, Nano 200 | none |
 | c3 | The bootloader never writes P3_3 (SPIFI SCK; the pin set-up landed one pin late). It works because the boot ROM already set it for the SPIFI boot | 1.3.0.0 bootloader, Compact PRO 1.0.3.0 bootloaders (9 Hz, FF) | none (relies on the OTP SPIFI boot) |
 
@@ -377,12 +366,12 @@ Every other folder name was found right.
 | Date | # | Decision | Done |
 |---|---|---|---|
 | 2026-12-10 | - | U2 stays LPC4330 (the dumps' "43S30" strings are build-target names) | recorded in fwA3 (cf5c8eb) |
-| 2026-12-10 | 1 | The 18-land die is the SPI master | fx1 (c22b1a7); Nano's view fx2 (b078117) |
-| 2026-12-10 | 2 | The CLK2 GND tie and Mosaic's buck-mode pin are the original design: note only. The sensor's clock is CLK0 | schematic notes: sn1, in progress |
+| 2026-12-10 | 1 | The 18-land die is the SPI master | fx1 (c22b1a7); Nano_PCB5070_REV_8's view fx2 (b078117) |
+| 2026-12-10 | 2 | The CLK2 GND tie and Mosaic_PCB604_REV_B's buck-mode pin are the original design: note only. The sensor's clock is CLK0 | schematic notes: sn1, in progress |
 | 2026-12-10 | 3 | The B10-H1 link is `SSP0_SSEL` | fx1 (c22b1a7) |
 | 2026-12-10 | 4 | Rename the code and the PCBs | PCB renamed (section 6); firmware on branch `pcb-names` |
 | 2026-12-10 / 11 | 5 | Which sensor board goes with 2.27.1.33: not sure | stays open |
-| 2026-12-10 / 11 | 6 | Skip Nano's MFi chip ID check | closed |
+| 2026-12-10 / 11 | 6 | Skip Nano_PCB5070_REV_8's MFi chip ID check | closed |
 | 2026-12-10 | - | The "full" sensor boards ran Mosaic 3.8.1.24 (S206_32FPS) and 3.10.1.25 (S304_18FPS), which `s-f` misnamed compact / pro | confirmed by fwA3 (692a793); folders renamed on `pcb-names` |
 | 2026-12-10 | - | `mosaic_18hz_10_9_1_31` -> `mosaic_9hz_10_9_1_31` | `pcb-names` (d3c45d693) |
 | 2026-12-10 | - | The board rename's choices O1-O10 (e.g. `Mosaic_` / `Nano_` ref prefixes in the pair projects) | `rename_plan.md` section 8 (05ec1c1) |
@@ -391,28 +380,21 @@ Every other folder name was found right.
 
 ### PCB boards: done and verified
 
-| Old | New |
-|---|---|
-| A | `Mosaic` |
-| B | `Compact` |
-| C | `Compact_Pro` |
-| D | `Nano` |
-
-The sensor boards kept their names in this rename. Later, on 2026-12-12, the sensor boards were renamed
-(S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS, S304_Nano_27FPS) and the four camera boards got their full
-silkscreen names (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8);
-see the notes at the top of `docs/METHOD.md`.
+The nine boards were renamed in three steps: the camera boards on 2026-12-10, then on 2026-12-12 the sensor boards
+(S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS, S304_Nano_27FPS) and the camera boards again, after their
+silkscreens (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8). Only the
+review reports and the git history keep the earlier names.
 
 - Commits: moves c8b7a0b, tools / maps / texts 14cfc03, docs ffc4a07 + 0d0ea61, verified 04a03eb
   (`schematic/reviews/fw_pins/rename_plan.md` section 9).
-- Check: the baseline (581dc15) was rebuilt with the new names and compared with `tools/rename_check.py`. It
+- Check: the baseline (581dc15) was rebuilt with the new names and compared with `tools/rename_check.py` (removed since: git history). It
   flagged 132 differences. Review `rename_check_review.md` classified all 132: 0 real changes, 102 name / order
   only, 7 intended, 23 tool artefacts.
 - 2 items remain, both S304_Nano_27FPS's fill tie-break: two zones of equal priority with random UUIDs, so a ~1 mil gap
   goes to either zone. It existed before the rename; DRC is 0 either way. Agent fx3 is making the zone fill
   repeatable now (`schematic/reviews/fill_determinism_fx3.md`).
-- Dated records keep the old letters (the mapping note under each doc's title).
-- Waiting for the user's OK: S11, deleting the old `out/A*` .. `out/D*` trees.
+- The review reports keep the board names of their day.
+- Waiting for the user's OK: S11, deleting the old `out/` board trees.
 
 ### Firmware: on a branch, waiting for the Mac run
 
@@ -439,7 +421,7 @@ see the notes at the top of `docs/METHOD.md`.
 1. **Firmware rename**: run `verify_on_mac.sh` on the Mac. Until it passes, the `pcb-names` commits stay "unverified".
 2. **2.27.1.33**: which sensor board it ran with (the user: not sure). If S304_18FPS, b5 applies.
 3. **Nano 200's sensor board** (206 die, no LDO): not among ours. Does the user have it? (r2_pro_49x_nano200 Q1)
-4. **Compact's MFi reset** (b3): from 1.3.0.8 on, the firmware pulses G4; Compact's copper has G1. Drawn as the
+4. **Compact_PN_297_REV_2's MFi reset** (b3): from 1.3.0.8 on, the firmware pulses G4; Compact_PN_297_REV_2's copper has G1. Drawn as the
    copper; `fw_pins_names.md` O6.
 5. **Die land 8 direction** (section 4a): kept as the connector table; the firmware only reads it.
 6. **Firmware-quirk notes on the schematic sheets** (answer 2): agent sn1, in progress.
@@ -452,41 +434,41 @@ see the notes at the top of `docs/METHOD.md`.
 
 ## 8. Index of the reports
 
-All in `schematic/reviews/fw_pins/` unless a path is given. Board letters there: A = Mosaic, B = Compact,
-C = Compact_Pro, D = Nano.
+All in `schematic/reviews/fw_pins/` unless a path is given. The reports use the board names of
+their day.
 
 **Round 1** (commit 9c60929; A3 692a793, 1.3.0.0 2e0e26d). Verdict counts per ball are AGREE / NAME / CONFLICT /
 CODE-ONLY / PCB-ONLY. The CONFLICT counts include the die-symbol types that fx1 fixed.
 
 | Report | Targets | Board | Verdict counts |
 |---|---|---|---|
-| `fw_pins_A1.md` | Mosaic FF 2.27.1.33, 10.9.1.31, 8.108.1.19 + their three bootloaders | Mosaic + 4 sensor boards | 40 / 6 / 3 / 5 / 10 (all three together) |
-| `fw_pins_A2.md` | Mosaic 4.218.1.15, 10.109.1.15 | Mosaic + 4 sensor boards | 27 / 8 / 0 / 2 / 9; 29 / 8 / 3 / 2 / 4 |
-| `fw_pins_A3.md` | Mosaic 3.8.1.24, 3.10.1.25 + bootloader | Mosaic + S206_32FPS / S304_18FPS | 24 / 7 / 3 / 5 / 24; 37 / 8 / 0 / 3 / 15 |
-| `fw_pins_B.md` | Compact XR 4.8.2.1 + bootloader | Compact | 34 / 4 / 6 / 3 / 12 |
-| `fw_pins_1300.md` | Compact 1.3.0.0 + bootloader | Compact | 36 / 5 / 5 / 2 / 12 |
-| `fw_pins_C.md` | Compact PRO FF 4.18.2.0 + bootloader | Compact_Pro | 32 / 7 / 0 / 4 / 20 |
-| `fw_pins_D.md` | Nano 300 44.27.3.10 + bootloader | Nano + S304_Nano_27FPS | 38 / 6 / 0 / 2 / 15 |
+| `fw_pins_A1.md` | Mosaic FF 2.27.1.33, 10.9.1.31, 8.108.1.19 + their three bootloaders | Mosaic_PCB604_REV_B + 4 sensor boards | 40 / 6 / 3 / 5 / 10 (all three together) |
+| `fw_pins_A2.md` | Mosaic 4.218.1.15, 10.109.1.15 | Mosaic_PCB604_REV_B + 4 sensor boards | 27 / 8 / 0 / 2 / 9; 29 / 8 / 3 / 2 / 4 |
+| `fw_pins_A3.md` | Mosaic 3.8.1.24, 3.10.1.25 + bootloader | Mosaic_PCB604_REV_B + S206_32FPS / S304_18FPS | 24 / 7 / 3 / 5 / 24; 37 / 8 / 0 / 3 / 15 |
+| `fw_pins_B.md` | Compact XR 4.8.2.1 + bootloader | Compact_PN_297_REV_2 | 34 / 4 / 6 / 3 / 12 |
+| `fw_pins_1300.md` | Compact 1.3.0.0 + bootloader | Compact_PN_297_REV_2 | 36 / 5 / 5 / 2 / 12 |
+| `fw_pins_C.md` | Compact PRO FF 4.18.2.0 + bootloader | Compact_Pro_PN_714_REV_D | 32 / 7 / 0 / 4 / 20 |
+| `fw_pins_D.md` | Nano 300 44.27.3.10 + bootloader | Nano_PCB5070_REV_8 + S304_Nano_27FPS | 38 / 6 / 0 / 2 / 15 |
 
 **Reviews** (95c7ada).
 
 | Report | Result |
 |---|---|
-| `fw_pins_review_rv1.md` | Compact / Compact_Pro / Nano claims, in the images: 4 confirmed, 2 partly, 0 wrong |
-| `fw_pins_review_rv2.md` | Mosaic claims, in the images: 7 of 7 confirmed |
+| `fw_pins_review_rv1.md` | Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8 claims, in the images: 4 confirmed, 2 partly, 0 wrong |
+| `fw_pins_review_rv2.md` | Mosaic_PCB604_REV_B claims, in the images: 7 of 7 confirmed |
 | `fw_pins_review_rv3.md` | the copper facts, on the photos: 7 of 7 confirmed |
 
 **Round 2** (commits fa0eac3, fbbfa34, dd1be6e, 6801536, f1e7510).
 
 | Report | Targets | Result |
 |---|---|---|
-| `fw_pins_r2_compact_0a.md` | Compact 0.3.0.1 - 0.6.0.4 | Compact only, hard-wired; no new conflict |
+| `fw_pins_r2_compact_0a.md` | Compact 0.3.0.1 - 0.6.0.4 | Compact_PN_297_REV_2 only, hard-wired; no new conflict |
 | `fw_pins_r2_compact_0b.md` | Compact 0.7.0.7 - 0.9.0.6 | as 1.3.0.0 |
 | `fw_pins_r2_compact_0c.md` | Compact 0.9.0.7 - 1.2.0.0 | as 1.3.0.0 |
-| `fw_pins_r2_compact_13x_ff.md` | Compact 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7 | first straps; Compact and Mosaic + S206_32FPS |
-| `fw_pins_r2_compact_48x.md` | Compact 4.8.1.7 / 4.8.1.9 / 4.8.1.20 | = XR; Compact and Mosaic |
-| `fw_pins_r2_pro_103x.md` | Compact PRO 1.0.3.0 / 1.0.3.2 (9 Hz, FF) + 2 bootloaders | Compact_Pro, 0 conflicts; refuse Compact |
-| `fw_pins_r2_pro_49x_nano200.md` | Compact PRO 4.9.1.15 / 4.9.2.0 + bootloader; Nano 200 + bootloader | Compact_Pro 0 conflicts; Nano 200 on Nano with a board not among ours |
+| `fw_pins_r2_compact_13x_ff.md` | Compact 1.3.0.8, FF 1.3.0.8, FF 4.16.1.7 | first straps; Compact_PN_297_REV_2 and Mosaic_PCB604_REV_B + S206_32FPS |
+| `fw_pins_r2_compact_48x.md` | Compact 4.8.1.7 / 4.8.1.9 / 4.8.1.20 | = XR; Compact_PN_297_REV_2 and Mosaic_PCB604_REV_B |
+| `fw_pins_r2_pro_103x.md` | Compact PRO 1.0.3.0 / 1.0.3.2 (9 Hz, FF) + 2 bootloaders | Compact_Pro_PN_714_REV_D, 0 conflicts; refuse Compact_PN_297_REV_2 |
+| `fw_pins_r2_pro_49x_nano200.md` | Compact PRO 4.9.1.15 / 4.9.2.0 + bootloader; Nano 200 + bootloader | Compact_Pro_PN_714_REV_D 0 conflicts; Nano 200 on Nano_PCB5070_REV_8 with a board not among ours |
 
 **Names** (467c271, 3487ea4): `fw_pins_names.md`. The shared names F1-F28, the wrong / misleading firmware names, and
 the firmware rename list (section 11).
@@ -496,8 +478,8 @@ the firmware rename list (section 11).
 | Report | What | Commit |
 |---|---|---|
 | `fix_fx1.md` | die = SPI master; `SSP0_SSEL` | c22b1a7 |
-| `fix_fx1_review_rfx.md` | review of fx1: all OK except Nano's view | 2fa36bd |
-| `fix_fx2.md` | Nano's SPI labels as the die's slave | b078117 |
+| `fix_fx1_review_rfx.md` | review of fx1: all OK except Nano_PCB5070_REV_8's view | 2fa36bd |
+| `fix_fx2.md` | Nano_PCB5070_REV_8's SPI labels as the die's slave | b078117 |
 
 **Board rename:**
 - `rename_plan.md`: plan, the user's choices (section 8), result (section 9).

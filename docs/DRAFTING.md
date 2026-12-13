@@ -1,39 +1,25 @@
 # docs/DRAFTING.md -- rules for drafter, reader and reviewer agents
 
-> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
-> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
-
-> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
-> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
-> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
-> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
 
 > 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
-> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `<board folder>` = `output/camera/<model>/<revision>/` for the four camera boards (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
 > the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
 > `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
-> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
-> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
-> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
-> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
-> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
-> the review reports.
-
 > Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
 > models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
 > tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
 > files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
-> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths and board names of
 > their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
 
-You are helping redraw PCB **board Mosaic** in KiCad 10 from photos of its ground-down layers. Read this file
-completely before you start. **Board Nano** uses the same rules: when your brief names board Nano, every `Mosaic_PCB604_REV_B` in
+You are helping redraw PCB **board Mosaic_PCB604_REV_B** in KiCad 10 from photos of its ground-down layers. Read this file
+completely before you start. **Board Nano_PCB5070_REV_8** uses the same rules: when your brief names board Nano_PCB5070_REV_8, every `Mosaic_PCB604_REV_B` in
 the commands and paths below reads `Nano_PCB5070_REV_8` (`tools\view.py Nano_PCB5070_REV_8 ...`, `pcb/Nano_PCB5070_REV_8/decisions/...`, `work\Nano_PCB5070_REV_8\views\<your-id>\`),
 and `pcb/Nano_PCB5070_REV_8/README.md` has that board's background and measurements. Your brief (the task message) says what your job is, which area or layer, and
 which single file you write. `docs/METHOD.md` has the background, the measurements so far and the decision-file field
@@ -180,7 +166,7 @@ Python: `.venv\Scripts\python.exe` (PowerShell) or `.venv/Scripts/python.exe` (B
 8. Note doubtful places (scratch over a junction, possible bridge, broken-looking trace) with coordinates in your
    report, even if you made a decision. The orchestrator and the reviewer look at them again.
 9. **A cut must reach both edges.** A `measure.py` reading flagged "runs past the end of the cut" is not a width: it is
-   the cut's length minus where it started (board Compact's step-6a relief survey read 11.08 for a gap of 10.2 this way, 15 of
+   the cut's length minus where it started (board Compact_PN_297_REV_2's step-6a relief survey read 11.08 for a gap of 10.2 this way, 15 of
    16 readings flagged). Lengthen the cut until both edges are inside it, or measure radially (`edges` along rays).
 
 ## Writing decision / reading files
@@ -235,7 +221,7 @@ Only plain traces of constant width are tracks. Pours, wide areas and odd-shaped
   the centre. On a **round land** (BGA ball, via ring) whose centre the axis passes far off (more than ~1/3 of its
   radius), that point lies near the rim and the track's round end overhangs the land: end the run where it meets the
   land (its flare on the photo) and join the centre with a short stub, at 0 / 45 / 90 degrees where possible
-  (orchestrator, board Nano F.Cu reviews). **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
+  (orchestrator, board Nano_PCB5070_REV_8 F.Cu reviews). **On inner layers KiCad joins a track to a via only where the track end touches the via's hole**
   (the via has a pad there only because a track joins it): the end must lie within drill / 2 + w / 2 (= 4.6 mil
   for a thin track) of the via centre. If the axis passes farther off, add a short last segment, inside the
   land, to the via (name it). On F.Cu / B.Cu and SMD lands the end only has to lie inside the land.
@@ -299,9 +285,9 @@ rings (decided 16.5; F.Cu reads 16.0, B.Cu 16.9, inner pads ~17). **Design width
   reads 10 - 12 (the rest is teardrop). Between (~5 - 7 raw): thin when neighbours of the same kind are thin, else
   say so in the report. (Orchestrator, 2026-11-23, after the first F.Cu drafts.)
 
-**Width classes, board Nano** (orchestrator, 2026-11-24, from Nano's own survey `pcb/Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`;
-for board Nano they **replace** board Mosaic's table and numbers above; the rules on local spots, necks, flares /
-teardrops and very short links apply with Nano's numbers). Offsets from the via artwork: the outer rings read the decided 15.82 on both
+**Width classes, board Nano_PCB5070_REV_8** (orchestrator, 2026-11-24, from Nano_PCB5070_REV_8's own survey `pcb/Nano_PCB5070_REV_8/reviews/step5a_width_survey.md`;
+for board Nano_PCB5070_REV_8 they **replace** board Mosaic_PCB604_REV_B's table and numbers above; the rules on local spots, necks, flares /
+teardrops and very short links apply with Nano_PCB5070_REV_8's numbers). Offsets from the via artwork: the outer rings read the decided 15.82 on both
 faces; In3 reads copper 0.3 wider than In2 (same via artwork); inner vs outer from the trace classes. One reading
 scatters +-0.2 along a run. **Design width = raw reading + layer offset** (gaps: raw - offset):
 
@@ -322,15 +308,15 @@ scatters +-0.2 along a run. **Design width = raw reading + layer offset** (gaps:
   kind are thin, else say so in the report. Survey: most dogbones thin (3.2 - 5.2); U2.B2-VL010 and U2.G8-VU027 8.8 ->
   wide; U2.B6-VU041 6.0 (ball-to-ring gap 1.6: all flare) -> thin; B.Cu U5.8-VU064 9.2 -> wide, J3.2-VL043 8.1 and
   VL053-U4.1 7.2 -> mid.
-- **Inner-layer via pads on Nano:** d 18.2 (`dia_inner`, the orchestrator's; the outer rings stay 15.82); a via has a pad
+- **Inner-layer via pads on Nano_PCB5070_REV_8:** d 18.2 (`dia_inner`, the orchestrator's; the outer rings stay 15.82); a via has a pad
   on In2 / In3 only where a track or zone joins it. A track end joins an inner-layer via only where it touches the
   via's hole: within drill / 2 + w / 2 = 4.6 mil (thin) of the via centre (the "Ends" rule). On the inner photos the
   drilled holes sit ~3 mil right (+x) of the artwork; the drawing follows the artwork (pad / anti-pad centres).
 
-**Width classes, board Compact_Pro** (orchestrator, 2026-11-27, from Compact_Pro's own surveys
-`pcb/Compact_Pro_PN_714_REV_D/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact_Pro they
-**replace** board Mosaic's and board Nano's tables above; the rules on local spots, necks, flares / teardrops and very
-short links apply with Compact_Pro's numbers). Offsets from the via artwork: the
+**Width classes, board Compact_Pro_PN_714_REV_D** (orchestrator, 2026-11-27, from Compact_Pro_PN_714_REV_D's own surveys
+`pcb/Compact_Pro_PN_714_REV_D/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact_Pro_PN_714_REV_D they
+**replace** board Mosaic_PCB604_REV_B's and board Nano_PCB5070_REV_8's tables above; the rules on local spots, necks, flares / teardrops and very
+short links apply with Compact_Pro_PN_714_REV_D's numbers). Offsets from the via artwork: the
 decided ring 16.25 is the mean of the two faces (F.Cu reads 16.05, B.Cu 16.33); the inner pads are the same artwork
 (they read 16.75 In2 / 16.97 In3), so the inner offsets also make the inner thin traces agree (2.93 / 2.93). One reading
 scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (gaps: raw - offset):
@@ -357,23 +343,23 @@ scatters +-0.1-0.35 along a run. **Design width = raw reading + layer offset** (
   and whose narrowest reading is <= ~6.5 design is thin (teardrops widen it later): C22.2-VCW016 (5.8 design),
   C27.1-VCE001 (5.8); the wide links read >= ~8.7 design all along. A bar of pour clearance-width (centred between
   lands, stopping at a via's pour clearance, e.g. F.Cu (1158-1180, 279.5)) is pour, not a track.
-- **Vias on Compact_Pro:** one pad artwork on every layer: d 16.25 (S, L) / 18.5 (R) on F.Cu / B.Cu and, where joined, on In2 /
+- **Vias on Compact_Pro_PN_714_REV_D:** one pad artwork on every layer: d 16.25 (S, L) / 18.5 (R) on F.Cu / B.Cu and, where joined, on In2 /
   In3 (no `dia_inner`). A via has a pad on In2 / In3 only where a track or zone joins it (the bare barrel elsewhere).
-  Board Compact_Pro has **no trimmed inner pads and no cut-back rings** (both surveys: round within +-0.3). A track end joins an
+  Board Compact_Pro_PN_714_REV_D has **no trimmed inner pads and no cut-back rings** (both surveys: round within +-0.3). A track end joins an
   inner-layer via only within drill / 2 + w / 2 of its centre (thin): **L / R 5.5, S 4.6** (the "Ends" rule). The
   drilled hole sits ~(-0.8, -0.2) from the artwork: aim at the pad / ring centre.
-- **Not tracks on Compact_Pro (step 6):** In3's wide dead-end run "H2" ((773, 133) - (836, 73.5) - (1046, 73), joins no pad or
+- **Not tracks on Compact_Pro_PN_714_REV_D (step 6):** In3's wide dead-end run "H2" ((773, 133) - (836, 73.5) - (1046, 73), joins no pad or
   via, no net); the F.Cu / B.Cu pour necks (F.Cu 1.5-2.3 at x ~1158 / (932, 288) / above VE023-VE025, the B.Cu
   bottom-edge strip 2.6 at x 353-390) and the F.Cu bands / strips (g44 band, the N3 band, the g24 strip, the VE029
   strip).
 
-**Width classes, board Compact** (orchestrator, 2026-12-01, from Compact's own surveys
-`pcb/Compact_PN_297_REV_2/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact they **replace** the
-tables of boards Mosaic, Nano and Compact_Pro above; the rules on local spots, necks, flares / teardrops and very short
-links apply with Compact's numbers). Compact's original is metric: round metric widths where they fit the readings
+**Width classes, board Compact_PN_297_REV_2** (orchestrator, 2026-12-01, from Compact_PN_297_REV_2's own surveys
+`pcb/Compact_PN_297_REV_2/reviews/step5a_width_survey_outer.md` (`wso`) and `_inner.md` (`wsi`); for board Compact_PN_297_REV_2 they **replace** the
+tables of boards Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 and Compact_Pro_PN_714_REV_D above; the rules on local spots, necks, flares / teardrops and very short
+links apply with Compact_PN_297_REV_2's numbers). Compact_PN_297_REV_2's original is metric: round metric widths where they fit the readings
 (the user's choice). Offsets: the outer rings (decided 15.5 N / 17.6 L = the mean of
 the faces) read F.Cu 15.65 / 18.05, B.Cu 15.25 / 17.49 -> F.Cu -0.2, B.Cu +0.2; the four inner layers read one physical
-size alike (barrels 8.9-9.4, In2 / In3 pads 19.2, plane anti-pads 24.3 / 24.4) -> 0. **Unlike board Compact_Pro, Compact's
+size alike (barrels 8.9-9.4, In2 / In3 pads 19.2, plane anti-pads 24.3 / 24.4) -> 0. **Unlike board Compact_Pro_PN_714_REV_D, Compact_PN_297_REV_2's
 inner traces are wider than its outer ones** (thin 5.0 vs ~4.2, wide ~10.9 vs ~9.7) and its inner via pads larger than the outer
 rings (19.2 vs 15.5: the barrels rule out a reading offset): one class set per layer type. One reading scatters
 +-0.1-0.35 along a run (inner layers: grinding streaks across almost every trace: take the median of ~5 cuts 1 mil apart
@@ -405,7 +391,7 @@ offset** (gaps: raw - offset):
   (design <= ~4.1 as the mean of many cuts) is `w: 3.94` all along: B.Cu VCE020 -> U2.J2 (3.4-3.8 raw), the USB pieces
   J1.9 -> VE033 / J1.10 -> VE034 (mean 3.82 raw = 4.02 design; the photo gap 4.7-4.9 design only fits with 3.94)
   (orchestrator, after the B.Cu reviews).
-- **Compact's own widths so far** (orchestrator, after the B.Cu reviews; round metric where it fits): F.Cu SIO3 leg 3.15; F.Cu
+- **Compact_PN_297_REV_2's own widths so far** (orchestrator, after the B.Cu reviews; round metric where it fits): F.Cu SIO3 leg 3.15; F.Cu
   TFC025 island stub 5.5 (pour copper since the user's review 2026-12-01: "a field instead of a wire"); B.Cu VBUS L3.1-VE008 **5.51** (0.14 mm; 25 + 30 cuts, means 5.57 / 5.50 design); B.Cu VIN_LDO
   links U1.3-C14.1 / U1.4-L27.1 / C14.1-L27.1 **6.5** (0.165 mm; straight middles of parallel edges, 23 + 12 cuts, mean
   6.45 design: not a taper, so not thin by the narrowest-reading rule).
@@ -418,12 +404,12 @@ offset** (gaps: raw - offset):
   that tapers from ~6 at one land to ~9 at the other (B.Cu U1.3-C14.1, U1.4-L27.1, C14.1-L27.1) is thin by its narrowest
   reading if its edges are straight flares, else an area for the zones step: say which (B.Cu reviews: those three have
   straight middles of a constant ~6.45 design: own width 6.5, above).
-- **Vias on Compact:** outer rings d 15.5 (N) / 17.6 (L), round (no cut-back rings). **Inner pads `dia_inner` 19.2 (N) / 20.6
+- **Vias on Compact_PN_297_REV_2:** outer rings d 15.5 (N) / 17.6 (L), round (no cut-back rings). **Inner pads `dia_inner` 19.2 (N) / 20.6
   (L)** (In2 / In3; L read on VE016 only), round, no trimmed pads; a via has a pad on In2 / In3 only where a track or
   zone joins it (the bare barrel d ~9 elsewhere; `via_unconnected_layers: remove_except_start_end`). A track end joins
   an inner-layer via only within drill / 2 + w / 2 of its centre: **6.05 (thin 5) / 9.0 (wide)**. The registered photo
   puts the pads on the drawn via centres; aim at the pad / ring centre.
-- **Not tracks on Compact (step 6; the user's step-5a choices: all faithful pour copper at the photo width, widening in step
+- **Not tracks on Compact_PN_297_REV_2 (step 6; the user's step-5a choices: all faithful pour copper at the photo width, widening in step
   8):** the pour necks and slivers of the surveys
   (F.Cu N2 hairline 1.33 at (1114.4, 239.8), N4-N7 slivers 0.75-2.5, the N3 necks of the big pour; the trace-like
   strips N1 B.Cu x ~186, y 302-372 (~3.6, with side spokes) and N8 F.Cu x ~813, y 60-145 (~3.7)): leave them and list
@@ -432,10 +418,10 @@ offset** (gaps: raw - offset):
 **Width classes, sensor boards** (orchestrator, 2026-12-02; the user's answers on the answered page, removed 2026-12-13,
 all as recommended; surveys `pcb/sensors_common/reviews/g3_width_survey_ws1.md` (S206_32FPS, S304_18FPS), `_ws2.md`
 (S206_8FPS, S304_9FPS), `_ws3.md` (S304_Nano_27FPS)). For each of the five sensor boards they **replace** the tables of
-boards Mosaic, Nano, Compact_Pro and Compact above; the rules on local spots, necks, flares / teardrops and very short
+boards Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8, Compact_Pro_PN_714_REV_D and Compact_PN_297_REV_2 above; the rules on local spots, necks, flares / teardrops and very short
 links apply with the board's numbers; every `Mosaic_PCB604_REV_B` in a command reads the board's folder name. Three sets, none the
 main boards': the sisters S206_32FPS / S304_18FPS share one, S206_8FPS / S304_9FPS another, S304_Nano_27FPS has its own
-(closest to its main board Nano).
+(closest to its main board Nano_PCB5070_REV_8).
 
 **Reading the photos.** B.Cu is the sanded component side. F.Cu is the sensor side **seen through its mask** on every
 board; its bare gold / cream areas (mask openings, the bond lands' window) read like a sanded face. The mask's white rim
@@ -467,7 +453,7 @@ middle of the highlight pairs), not of the rim.
 
 - **No neck-down at any die**: the fans keep their width to the bond lands and widen only in the last few mil into the
   lands (land / teardrop shape: step 6).
-- **Short links and dogbones** take the class of their narrowest design reading (as Compact); a ring-height bar or a link
+- **Short links and dogbones** take the class of their narrowest design reading (as Compact_PN_297_REV_2); a ring-height bar or a link
   that is a broad odd shape is an area for step 6.
 - **Areas, not tracks** (the user's answers; step 6): S304_Nano_27FPS's +2V8 comb at R2 (bar y ~47-61 + land-width stubs
   to R2.1-R2.4 + V001) and its GND piece C5.1 - V002 - V003 - C4.1; the halves' bars / links joining GND lands to the
@@ -529,7 +515,7 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   (`zones_intersect`) unless their `priority` differs; give them different priorities or keep ~1 mil apart where
   the gap lies inside a clearance anyway. H1 has copper on an inner layer only where a zone outline contains
   its centre (its pad's unconnected copper is removed): run the outline over the pad's centre.
-  **A split band between two zones of different nets** (board Compact's In4, step 6b, drafter zp4): do not run both
+  **A split band between two zones of different nets** (board Compact_PN_297_REV_2's In4, step 6b, drafter zp4): do not run both
   outlines on the band's centreline: KiCad fills the higher-priority zone up to its own outline and cuts back only
   the other one (by the zone-to-zone clearance), so the band comes out off-centre by half its width. Run each zone's
   outline on its own band edge (centreline +- half the band width): where the band is the zone-to-zone rule's width,
@@ -541,7 +527,7 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   it does not then tie with a neighbour at that priority). Check: `draw.py <B> --work <id>` and
   `draw.py <B> --work <id>2 --uuid-invert` (every tie the other way), then `samecopper.py` of the two: every fill
   that differs depends on a tie and needs a priority (fx3, `schematic/reviews/fill_determinism_fx3.md`).
-- **Channels along a pour's own-net tracks** (board Compact's B.Cu, the user's choice C4a-2a): where the photo's pour
+- **Channels along a pour's own-net tracks** (board Compact_PN_297_REV_2's B.Cu, the user's choice C4a-2a): where the photo's pour
   keeps a gap from a track of its own net (bare channels on both sides), give the track `pour_gap: G` (all segments)
   or `pour_gap: [G1, G2, null, ...]` (one value or null per segment): draw.py writes one same-net zone-to-track
   `physical_clearance` rule per segment, which KiCad's fill keeps. Measure G across the channel (design = raw -
@@ -585,7 +571,7 @@ Decided already (orchestrator, from the surveys `pcb/Mosaic_PCB604_REV_B/reviews
 characters advance 0.952 w; a string of n characters is about (n - 1) x 0.952 w + 0.571 w + t long; with
 `justify: center` (default) the ink is centred on `at` horizontally (within ~0.6) and its centre sits 0.046 h
 **above** `at` (so `at` = printed ink-box centre + (0, 0.046 h) for unrotated text). `rot` = 0 for all texts
-on board Mosaic.
+on board Mosaic_PCB604_REV_B.
 
 - **Files** (names and id prefixes from your brief):
   - `pcb/Mosaic_PCB604_REV_B/decisions/labels/<side>.yaml`: **one entry per part of your side**, printed or not:
@@ -667,7 +653,7 @@ pin_length: 2.54             # optional, mm, a multiple of 2.54 (default 2.54); 
                              # characters (BGA balls G10, A10 ...), so they clear the body outline
 pin_names: hide              # optional: hide all pin names (also automatic when no pin has a name)
 pin_numbers: hide            # optional
-units:                       # one entry = one KiCad unit (A, B, C ...)
+units:                       # one entry = one KiCad unit (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D ...)
   - name: "Power"            # optional: drawn as a text in the body's top-left corner
     width: 15.24             # optional, a multiple of 2.54 (else sized from the pin names)
     pins:                    # left / right: top to bottom; top / bottom: left to right
@@ -728,7 +714,7 @@ units:
 ### `schematic.yaml`
 
 ```yaml
-title: "Board Compact_Pro: thermal camera core"   # title block title (sub-sheets: "<title>: <sheet name>", or their own title)
+title: "Board Compact_Pro_PN_714_REV_D: thermal camera core"   # title block title (sub-sheets: "<title>: <sheet name>", or their own title)
 original: {name: "XYZ-C", rev: "1.2", date: "2019"}   # what the original prints (a comment line in the title block)
 date: "2026-12-04"
 rev: "1"
@@ -764,7 +750,7 @@ symbols:
   - {ref: L8, at: [6000, 3000], rot: 270, field_at: {Reference: [5900, 2800], Value: [5900, 2900, left]}}
                                                         # MPN not given: one line (100 mil) under the Value
   - {ref: L2, at: [3800, 3100], rot: 90, mirror: x, field_at: {Reference: [3600, 2450], Value: [3600, 2550],
-     MPN: [3600, 2650], "Replacement MPN": [3600, 2750]}}  # a second source: 4th line (Mosaic's camera sheet, left-aligned)
+     MPN: [3600, 2650], "Replacement MPN": [3600, 2750]}}  # a second source: 4th line (Mosaic_PCB604_REV_B's camera sheet, left-aligned)
 wires:                                                  # polylines, orthogonal segments only
   - [U4.1, L8.2]
   - [U4.3, [5700, 3200], [5700, 3600], [6600, 3600]]
@@ -796,7 +782,7 @@ templates:
      turn: [T_C1, T_R2]}                                # 2-pin parts whose pads run the other way on this board
 ```
 - **Fields**: Reference, Value and **MPN** (the order code, from the parts files) are shown, the rest hidden (agent
-  tx2, the user's review of Compact_Pro 2026-12-04: "order codes on the schematic for all parts"). MPN only for a part that
+  tx2, the user's review of Compact_Pro_PN_714_REV_D 2026-12-04: "order codes on the schematic for all parts"). MPN only for a part that
   has an `mpn` differing from its `value` (equal texts print once; `show: [MPN]` prints both); `hide: [MPN]` opts a
   symbol out; a field the part does not have (MPN, Manufacturer) is never shown. A multi-unit part (U2) shows its
   MPN on ONE unit: the unit with `show: [MPN]`, else its lowest placed unit (KiCad keeps each unit's field
@@ -817,7 +803,7 @@ templates:
   line is long (17 characters of name + the code: 1410 mil for a 14-character code, centred: 705 mil each side): a
   drafter checks the room (lint) and moves the block by `field_at` where a wire, label, pin number or body is
   nearer. A template's ref cannot take another `field_at` per board: omit it and place the part on the template's
-  point with its own (Mosaic's camera sheet: T_L2).
+  point with its own (Mosaic_PCB604_REV_B's camera sheet: T_L2).
 - **Pad maps** (`padmaps:`; also in a template, its `ref` mapped like the template's refs, dropped with an omitted
   ref or by `id`): the part's lands drawn from the board's own footprint (`pcb/<B>/decisions/footprints/` or the shared
   folder) with the part's `at` / `rot` / `side` (the PCB build's geometry, `decisions.Design.place`), as seen from
@@ -909,12 +895,12 @@ and `Mosaic_` / `Nano_` (the role map's `prefix`); nets cross P3 <-> J3 by equal
 power symbol on both boards). A global name on both boards that is not joined through a mated P3 / J3 pin pair is
 prefixed per board (`S_VIN`, `Mosaic_VIN`). Mated pins whose two sides carry different nets are listed in the role
 map's `contacts` (phase 3, agent tq): joined on the pair root by a global label pair (the copper joins them: e.g.
-S304_18FPS's grounded P3 SPI pins put Mosaic's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_Nano_27FPS's
-P3.12 vs Nano's J3.14, no net);
+S304_18FPS's grounded P3 SPI pins put Mosaic_PCB604_REV_B's MOSI / SCLK / SCT_NSS / MISO on GND) or listed as open (S304_Nano_27FPS's
+P3.12 vs Nano_PCB5070_REV_8's J3.14, no net);
 an unlisted mated pair not joined by name is a problem. The sensor board's PWR_FLAGs on nets the pair joins with the
 main board are left out of the pair (one flag per net). Role-map format: the header of
 `schematic_common/pairs/S304_9FPS+Mosaic_PCB604_REV_B.yaml`; checks: `tools/schcheck.py --pair <pair>` (vs its own two boards and vs
-the complete board Compact / Compact_Pro; ERC minus both boards' accepted lists and the map's `erc` list).
+the complete board Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D; ERC minus both boards' accepted lists and the map's `erc` list).
 
 ## Schematic style (agent sg, 2026-12-04)
 
@@ -923,15 +909,15 @@ sheet by sheet, reviewers check against the rule numbers, `tools/schcheck.py` en
 **[lint]** = its drawing lint, **[tool]** = `tools/sch.py` refuses or warns, **[ERC]** / **[parity]** = KiCad's
 checks; everything else is checked by reviewers on the 150 dpi PNG at 100 % (only what shows at 1x).
 Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files"). The rules were tried on a sample
-(board Mosaic's overview + Power sheet, 26 parts: lint 0, its 11 nets pad for pad equal to the PCB): decisions in
+(board Mosaic_PCB604_REV_B's overview + Power sheet, 26 parts: lint 0, its 11 nets pad for pad equal to the PCB): decisions in
 `work/schematic/sg/A_sch/`, pictures `work/schematic/sg/A_power_sample-1.png` / `-2.png`.
 
 ### 1. Pages, blocks, sheets
 
-1. **Paper**: A3 landscape for every sheet of Mosaic, Compact, Compact_Pro, Nano; A4 landscape for every sheet of the five sensor boards
+1. **Paper**: A3 landscape for every sheet of Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8; A4 landscape for every sheet of the five sensor boards
    (the user's 4a). No sheet of one board on another size. If blocks do not fit at the spacing of section 2, a
    block moves to another sheet (1.6); spacing is never squeezed.
-2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / A-D on A4; reviewers point at places
+2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / the camera boards on A4; reviewers point at places
    as "Power B3"). Everything stays 300 mil inside the inner border (x, y >= 700 mil) and off the title block: A3
    x > 11800 and y > 9950, A4 x > 6950 and y > 6500 **[tool warns]**. Title block: `schematic.yaml` (title
    "Board <B>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"); sub-sheets
@@ -954,7 +940,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 
 1. **Flow**: signals and power run left -> right (source left, load right). A regulator stands on one horizontal
    "rail line": input rail, part, output rail. Connectors at the sheet side their signals come from (the USB
-   connector left on USB; J3 right on Mosaic / Nano's Camera sheet; P3 left on a sensor board).
+   connector left on USB; J3 right on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's Camera sheet; P3 left on a sensor board).
 2. **Supplies up, ground down**: supply rails above the parts, ground below; supply symbols point up, GND / VSS
    symbols point down, never sideways.
 3. **Grid**: symbol origins on the 100 mil grid (the stock and family pins are on 100 mil, so pin ends are too);
@@ -963,7 +949,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 
    | Between | Minimum |
    |---|---|
-   | shunt parts in a row (caps to GND, pull-ups) | 1000-1300 mil when the parts print order codes (2.7; Compact_Pro's rows: 1300); 500 mil only for parts without a code |
+   | shunt parts in a row (caps to GND, pull-ups) | 1000-1300 mil when the parts print order codes (2.7; Compact_Pro_PN_714_REV_D's rows: 1300); 500 mil only for parts without a code |
    | a series part and the next tap or pin | 200 mil of wire on each side |
    | two T-joins on one wire | 200 mil (100 only inside a comb, 3.8) |
    | parallel wires | 100 mil (a bus), 200 mil between wires of different blocks |
@@ -977,22 +963,22 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    numbers are the PCB's (parity checks every pad), the drawing turns the symbol, it never swaps nets. No mirror on
    2-pin parts and ICs; a connector may take `mirror: y` so its pins face the circuit.
 6. **Polarized parts** (none of 2 pins on these boards so far): anode / + toward the higher potential (top or
-   left). Transistors: emitter / source toward its rail (Compact's Q1: emitter up to CAM_VBIAS, base + collector down to
+   left). Transistors: emitter / source toward its rail (Compact_PN_297_REV_2's Q1: emitter up to CAM_VBIAS, base + collector down to
    GND).
 7. **Fields**: Reference, Value and MPN (the order code) shown, the rest hidden (the tool's default, the user's
-   review of Compact_Pro 2026-12-04; MPN only where the part has one that differs from its Value, on one unit of U2; TP:
+   review of Compact_Pro_PN_714_REV_D 2026-12-04; MPN only where the part has one that differs from its Value, on one unit of U2; TP:
    Value hidden too, `hide: [Value]`). Vertical 2-pin part: right of the body, Reference over Value over MPN
    (`fields: left` if the right is busy); horizontal 2-pin part: Reference above, Value and MPN below, centred
    (default `split`; `fields: above` when a wire runs within 250 mil below); IC / connector: above the body,
    left-aligned, MPN nearest the body (the default picks the side with no pins). A `field_at` for Reference / Value
    takes the MPN one line under the Value. A part with a replacement (second source) prints a fourth line under
    the MPN, `Replacement MPN: <code>` ("Replacement part" under `sheets/<id>.yaml`; about 1400 mil: where a
-   centred line meets a wire, the block goes left-aligned on the part's pin ends, Mosaic's L2 / L5). Never on a body,
+   centred line meets a wire, the block goes left-aligned on the part's pin ends, Mosaic_PCB604_REV_B's L2 / L5). Never on a body,
    wire or text **[lint]**, never turned (all horizontal)
    **[lint]**, 50 mil like every text (7.1). Values are the field convention's (`100nF`, `237k`, `2.2uH`,
    `LPC4330`), the codes the maker's (`GRM155R71C104KA88D`, 18 characters = 880 mil): leave room for 20 characters
    (about 1000 mil) beside every passive. A 500 mil shunt row does not hold a code (hence 2.4's 1000-1300 mil): the codes of
-   neighbours overlap (Compact_Pro's decoupling rows, lint `text_overlap`, tool_tx2.md).
+   neighbours overlap (Compact_Pro_PN_714_REV_D's decoupling rows, lint `text_overlap`, tool_tx2.md).
 
 ### 3. Wires
 
@@ -1029,7 +1015,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 3. **GND under every part that needs it**: one GND symbol directly under each shunt part's lower pin and under
    each IC ground pin (on a stub, 3.6). No shared ground wire between separate parts (each part reads alone, fewer
    dots); a comb (3.8) only for adjacent pins of one part.
-4. **Connector supply pins** (GND, `VIN_A` at J3.4 / P3.22, Nano's `+2V8` there, the mounting tabs on GND) take
+4. **Connector supply pins** (GND, `VIN_A` at J3.4 / P3.22, Nano_PCB5070_REV_8's `+2V8` there, the mounting tabs on GND) take
    power symbols, not global labels (a power symbol is global too: pair projects join by it).
 5. **PWR_FLAG** **[ERC]**: one on every power net that no power-output pin drives. KiCad's power symbols are power
    inputs, so this includes nets fed from a connector (VBUS: the sample's ERC error) and nets behind a bead,
@@ -1038,19 +1024,19 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    that live on the frame's sheet sit in one frame "ERC power flags" (main boards: Power sheet, at the bottom of the page;
    sensor boards: Power, S304_Nano_27FPS: Connector): per net a 200 mil vertical wire, supply symbol on top pointing
    up with the flag below pointing down, or for a ground the flag on top and the GND symbol below; 700 mil apart,
-   in power-tree order. A rail made on ANOTHER sheet (Compact_Pro: USB0_VDDA3V3 / USB0_VSSA after L6 / L7 in `usb_phy`,
+   in power-tree order. A rail made on ANOTHER sheet (Compact_Pro_PN_714_REV_D: USB0_VDDA3V3 / USB0_VSSA after L6 / L7 in `usb_phy`,
    CAM_VCC<n> after R2 in `die23`) takes its flag where it is made, on a 200 mil stub pointing away from the
    circuit: KiCad's ERC reports a frame power symbol whose sheet has nothing else on that net as "pin not
-   connected" (pilot Compact_Pro, 2026-12-04). Reason: the flags are an ERC device, not circuit.
+   connected" (pilot Compact_Pro_PN_714_REV_D, 2026-12-04). Reason: the flags are an ERC device, not circuit.
 
 ### 5. Labels and net names (the label policy: the user's question 13, written for **a**)
 
 1. **[13b changes this paragraph]** **Which nets get a label.** Power symbols for supplies (4.1). **Global label**:
    a signal that leaves the sheet (one per sheet where the net enters a block), and every used signal pin of the
-   board-to-board connector (J3 on Mosaic / Nano, P3 on the sensor boards: the pair projects join the two boards by these
+   board-to-board connector (J3 on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8, P3 on the sensor boards: the pair projects join the two boards by these
    names). **Local label**: inside one sheet only where a name helps: a label pair between two blocks that are not
    side by side (2.4 / 1.4), a net a note or test refers to by name, a fan-out where wires would cross. Also
-   every bus or interface line a reader looks for by name (pilot Compact_Pro: the SPIFI lines, the camera bus at the die,
+   every bus or interface line a reader looks for by name (pilot Compact_Pro_PN_714_REV_D: the SPIFI lines, the camera bus at the die,
    USB0_DP / DM / ID), so KiCad does not name them after a long pin name (`Net-(U2C-P3_8/SPIFI_CS)`). **No label**
    on short obvious nets drawn as one wire inside a block (a switch node, a feedback node, crystal pins, the middle
    of a series part). With KiCad 10, local labels name the net `/<sheet>/NAME` and unlabelled nets `Net-(REF-PIN)`;
@@ -1081,8 +1067,8 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 5. **U2 (LPC4330, 7 units)**: A Power -> Power sheet (block "MCU supply pins"); B System -> MCU (clock, reset,
    debug); C SPIFI -> MCU (block "SPI flash", face to face with U5); D USB -> USB; E Sensor -> Camera; F Shutter ->
    Camera; G GPIO -> MCU (straps, unused balls). Each unit once, `rot` 0, beside its circuit. A board signal that
-   lands in another unit (Compact: CP_RST and BUCK_MODE in unit E; Compact_Pro: CP_RST in unit G) leaves with a
-   global label. Balls of one net in one unit (Compact_Pro's FRAME on J4 / J7 / K7) are joined by short wires at the unit, one label.
+   lands in another unit (Compact_PN_297_REV_2: CP_RST and BUCK_MODE in unit E; Compact_Pro_PN_714_REV_D: CP_RST in unit G) leaves with a
+   global label. Balls of one net in one unit (Compact_Pro_PN_714_REV_D's FRAME on J4 / J7 / K7) are joined by short wires at the unit, one label.
 6. **Connectors**: the symbol's pin order is the part's (`Conn_02x12_Odd_Even`: odd left, even right, 1 at the
    top); the signal name at each pin by a label on a 200 mil stub, labels in one column; supply pins by power
    symbols (4.4); unused pins (no PCB net) a no-connect flag.
@@ -1095,16 +1081,16 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 9. **Test points** (`Connector:TestPoint`): on a 200 mil stub from the net they test, near the source (TP7 at the
    buck output), the circle away from the circuit; Reference shown, Value hidden.
 10. **Mechanical**: holes and fiducials in the overview's "Mechanical" frame (a hole with a GND pad: GND symbol
-    under it); Compact's single GND contact lands J3-J5, J7-J9 there too, each with GND. TH1 / TH2 (shutter terminals)
+    under it); Compact_PN_297_REV_2's single GND contact lands J3-J5, J7-J9 there too, each with GND. TH1 / TH2 (shutter terminals)
     are circuit: on the shutter block with the note "Off board: shutter coil between TH1 (FLAG-) and TH2 (FLAG+)".
     MW1 (mask windows) has no symbol (`symbol: none`).
-11. **Pad fields: a pad map beside the symbol** (agent tx2; the user's review of Compact_Pro: "the jtag/usb pads ...
+11. **Pad fields: a pad map beside the symbol** (agent tx2; the user's review of Compact_Pro_PN_714_REV_D: "the jtag/usb pads ...
     maybe a correct way is to have a boardview"). A field of bare lands for pogo pins or a programming clip (J1 on the
     four main boards:
     debug TCK / TMS / TDI / TDO / RESET and USB VBUS / D+ / D- / GND, no fitted part) keeps its electrical symbol
     (`Conn_01x10`, wired like a connector, 6.6) and gets a **pad map** beside it (`padmaps:`, the decision files
-    section): the lands as the board has them, seen from the side the fixture touches (J1 on Compact / Compact_Pro: bottom
-    view; on Mosaic / Nano: top view, J1 sits on the top side there), each pad numbered, the signal name outside the field, a
+    section): the lands as the board has them, seen from the side the fixture touches (J1 on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D: bottom
+    view; on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: top view, J1 sits on the top side there), each pad numbered, the signal name outside the field, a
     pin-1 dot, the title "J1 pads, bottom view, 1.27 mm pitch". It is drawn by the tool from the footprint (never
     by hand) and is not a symbol (no BOM line, nothing in the netlist). Place: in the block of its symbol (J1's
     "Reset and debug" frame), right of or below the symbol, 200 mil from the frame line and 300 mil from the
@@ -1133,35 +1119,35 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 
 ### 8. Templates (`schematic_common/templates/`)
 
-A template is one block, frame included, drawn once by the pilot board (Compact_Pro; the 18-land die from Compact) in
+A template is one block, frame included, drawn once by the pilot board (Compact_Pro_PN_714_REV_D; the 18-land die from Compact_PN_297_REV_2) in
 local coordinates and placed on every board that has the block (`templates:` with `refs`, `nets`, `omit`); a board's
 deltas are `omit` + its own items beside the placement. The plan implies:
 
 | Template | Block (sheet) | Boards | Deltas to expect |
 |---|---|---|---|
-| `buck_tps62590` | L1 / FB1, C1, U4, L8, C6, R1, R19, R24, C23, TP on VDD / VIN (Power) | Mosaic, Compact, Compact_Pro, Nano | Nano: FB1; TP7 Mosaic / Compact / Compact_Pro, TP8 Compact / Compact_Pro (omit) |
-| `ldo_main` | L27 / FB3, C14, U1 (EN = IN), output cap(s), TP on +2V8 (Power) | Mosaic, Compact, Compact_Pro, Nano | out cap C2 / C7 (Compact); Compact_Pro adds C7 22uF; TP9 Compact / Compact_Pro |
-| `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | Mosaic, Compact, Compact_Pro, Nano | - (C18 is U6's bypass cap: `auth_mfi337`, rv2-2) |
-| `mcu_system` | U2 unit B, X1 + C20 / C21, C19, R3 pull-ups, J1 pad field (MCU) | Mosaic, Compact, Compact_Pro, Nano | R3's supply side on pins 1-4 (Mosaic, Nano) or 5-8 (Compact, Compact_Pro): two R3 places |
-| `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects; the B10 - H1 link (P2_9 / CTOUT_3 -> P1_0) with the global label `SSP0_SSEL`, shape passive (MCU) | Mosaic, Compact, Compact_Pro, Nano | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones; Compact_Pro omits the link (id `boot3_p1_0`: no-connects on B10 / H1); the label since fix fx1 (2026-12-10) |
-| `spi_flash` | U2 unit C, U5, C22 (MCU) | Mosaic, Compact_Pro, Nano (Compact: same layout with `S25FL032P`) | a template fixes the symbol: Compact copies the layout |
-| `usb_fpc` | J2, L3, L4 (USB) | Mosaic, Compact, Compact_Pro | Compact adds J6 beside J2; `usb_phy` sits at + [4900, 0] (the wires end on U2's pins) |
-| `usb_phy` | U2 unit D, L6 / L7 / C13, R22, the USB0_VDDA3V3 / USB0_VSSA flags (USB) | Mosaic, Compact, Compact_Pro, Nano | Nano: FB4 / FB5 for L6 / L7 |
-| `auth_mfi337` | U6, R10 / R11, C18 (U6's bypass), CP_RST (USB) | Compact, Compact_Pro | C18 DNP on Compact_Pro |
-| `shutter` | U2 unit F, R8 / R9, the cap across FLAG+ / FLAG-, TH1 / TH2 (Camera) | Mosaic, Compact, Compact_Pro, Nano | Mosaic / Nano: TH1 / TH2 omitted, FLAG+ / FLAG- global labels as at J3 |
-| `b2b_main` | U2 unit E, L2 / L5 arrays, R2 / R4, J3 with its labels (Camera) | Mosaic, Nano | J3.4 VIN_A (Mosaic) / +2V8 (Nano); J3.14 FPA_EN only on Mosaic |
-| `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | Compact, S206_32FPS, S206_8FPS | Compact: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
-| `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | Compact_Pro, S304_18FPS, S304_9FPS, S304_Nano_27FPS | 304: L1-L3 (27: U1, U2, L3) + R1; S304_9FPS one cap per rail; 27 no TP |
+| `buck_tps62590` | L1 / FB1, C1, U4, L8, C6, R1, R19, R24, C23, TP on VDD / VIN (Power) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | Nano_PCB5070_REV_8: FB1; TP7 Mosaic_PCB604_REV_B / Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D, TP8 Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D (omit) |
+| `ldo_main` | L27 / FB3, C14, U1 (EN = IN), output cap(s), TP on +2V8 (Power) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | out cap C2 / C7 (Compact_PN_297_REV_2); Compact_Pro_PN_714_REV_D adds C7 22uF; TP9 Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D |
+| `mcu_power` | U2 unit A, VDD comb, the decoupling row, R25 / C12 / R26, VBAT no-connect (Power) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | - (C18 is U6's bypass cap: `auth_mfi337`, rv2-2) |
+| `mcu_system` | U2 unit B, X1 + C20 / C21, C19, R3 pull-ups, J1 pad field (MCU) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | R3's supply side on pins 1-4 (Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8) or 5-8 (Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D): two R3 places |
+| `mcu_gpio` | U2 unit G: boot / ISP straps to VDD, unused balls to GND, no-connects; the B10 - H1 link (P2_9 / CTOUT_3 -> P1_0) with the global label `SSP0_SSEL`, shape passive (MCU) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | the tie-offs differ per board (`symbols_sy1.md` 4): the template holds the common ones; Compact_Pro_PN_714_REV_D omits the link (id `boot3_p1_0`: no-connects on B10 / H1); the label since fix fx1 (2026-12-10) |
+| `spi_flash` | U2 unit C, U5, C22 (MCU) | Mosaic_PCB604_REV_B, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 (Compact_PN_297_REV_2: same layout with `S25FL032P`) | a template fixes the symbol: Compact_PN_297_REV_2 copies the layout |
+| `usb_fpc` | J2, L3, L4 (USB) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D | Compact_PN_297_REV_2 adds J6 beside J2; `usb_phy` sits at + [4900, 0] (the wires end on U2's pins) |
+| `usb_phy` | U2 unit D, L6 / L7 / C13, R22, the USB0_VDDA3V3 / USB0_VSSA flags (USB) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | Nano_PCB5070_REV_8: FB4 / FB5 for L6 / L7 |
+| `auth_mfi337` | U6, R10 / R11, C18 (U6's bypass), CP_RST (USB) | Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D | C18 DNP on Compact_Pro_PN_714_REV_D |
+| `shutter` | U2 unit F, R8 / R9, the cap across FLAG+ / FLAG-, TH1 / TH2 (Camera) | Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 | Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: TH1 / TH2 omitted, FLAG+ / FLAG- global labels as at J3 |
+| `b2b_main` | U2 unit E, L2 / L5 arrays, R2 / R4, J3 with its labels (Camera) | Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 | J3.4 VIN_A (Mosaic_PCB604_REV_B) / +2V8 (Nano_PCB5070_REV_8); J3.14 FPA_EN only on Mosaic_PCB604_REV_B |
+| `die18` | 18-land die, R2 rail array, 2u2 + 1n per rail, test-land TP (Camera / Sensor) | Compact_PN_297_REV_2, S206_32FPS, S206_8FPS | Compact_PN_297_REV_2: Q1 / R28 / C28 bias, rail TPs; 206: R3 series array; half: X1, inferred GND |
+| `die23` | 23-land die, R2, rail caps, TP on land 4 (Camera / Sensor) | Compact_Pro_PN_714_REV_D, S304_18FPS, S304_9FPS, S304_Nano_27FPS | 304: L1-L3 (27: U1, U2, L3) + R1; S304_9FPS one cap per rail; 27 no TP |
 | `sensor_ldo` | U2 LP5907, C3 in, out cap, R5 EN pull-down on FPA_EN (Power) | S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS | out cap C9 / C8 |
 | `p3_plug` | P3 with a label per used pin, TH1 / TH2 (Connector) | all five | the SPI shapes (MOSI / SCLK input, MISO output) are the flash view (S304_9FPS); 206: odd row open, and p4 / p6 / p14 omitted and redrawn on the same points with the die-master shapes (S206_32FPS MOSI / SCLK output, MISO input; S206_8FPS bidirectional: die and flash; fix fx1, 2026-12-10); S304_18FPS: GND on 4 / 6 / 10 / 14 + TP1-TP18; 27: +2V8 on 22, SPI pins open (template shapes) |
 | `sensor_flash` | U3 flash, U4 OR gate, R6 / R7, FLASH_VCC caps (Flash) | S206_8FPS, S304_9FPS | R6's net differs |
 | `mclk_osc` | X1 oscillator, C11, R1 (DNP) (Sensor) | S206_8FPS, S304_9FPS | - |
 
-Nano's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and Nano's U6 (MFI343, R6 / R7, C5) are Nano's own
+Nano_PCB5070_REV_8's USB (P1 USB-C, U7, U3, R5, FB2, FB4 / FB5, C4 / C13) and Nano_PCB5070_REV_8's U6 (MFI343, R6 / R7, C5) are Nano_PCB5070_REV_8's own
 blocks.
 
-Pilot Compact_Pro (2026-12-04) made these templates (`schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`, `c_dc.md`):
-Mosaic / Nano's camera block = `cam_mcu` (U2 unit E, L2 / L5, the series resistors) + J3 as the board's own items (no
+Pilot Compact_Pro_PN_714_REV_D (2026-12-04) made these templates (`schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`, `c_dc.md`):
+Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's camera block = `cam_mcu` (U2 unit E, L2 / L5, the series resistors) + J3 as the board's own items (no
 `b2b_main`); `die23` and `cam_mcu` carry no frame (the board's frame holds both); J1 on the four main boards is drawn
 as one column
 (`Connector_Generic:Conn_01x10`, a pad field) with its pad map beside it (6.11); a part numbered the other way round on a board takes the placement's
@@ -1169,15 +1155,15 @@ as one column
 
 ### 9. The family sheet plan
 
-**Mosaic, Compact, Compact_Pro, Nano** (A3, five pages):
+**Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8** (A3, five pages):
 
-| Page | Sheet | Blocks | Mosaic | Compact | Compact_Pro | Nano |
+| Page | Sheet | Blocks | Mosaic_PCB604_REV_B | Compact_PN_297_REV_2 | Compact_Pro_PN_714_REV_D | Nano_PCB5070_REV_8 |
 |---|---|---|---|---|---|---|
 | 1 | Overview | Sheets; Board (notes); Mechanical | H1 | H1-H13, FID1-6, J3-J5, J7-J9 | H1-H5, FID1-6 | notes only |
 | 2 | Power | Buck; LDO; MCU supply pins (U2 A); ERC power flags | L1, C1, U4, L8, C6, R1, R19, R24, C23, TP7; L27, C14, U1, C2; C8-C10, C24-C27, R25, R26, C12 | + TP8; C7 for C2; TP9 | + TP8; C2 + C7; TP9 | FB1, FB3; no TPs |
-| 3 | MCU | Clock; Reset and debug (U2 B, C19, R3, J1); Straps and unused (U2 G); SPI flash (U2 C, U5, C22) | X1, C20, C21, C19, R3, J1, U5, C22 | as Mosaic (U5 = S25FL032P) | as Mosaic; CP_RST label at G4 | as Mosaic |
+| 3 | MCU | Clock; Reset and debug (U2 B, C19, R3, J1); Straps and unused (U2 G); SPI flash (U2 C, U5, C22) | X1, C20, C21, C19, R3, J1, U5, C22 | as Mosaic_PCB604_REV_B (U5 = S25FL032P) | as Mosaic_PCB604_REV_B; CP_RST label at G4 | as Mosaic_PCB604_REV_B |
 | 4 | USB | Connector + ESD; USB PHY (U2 D, L6, L7, C13, R22); Authentication | J2, L3, L4 (no auth) | + J6; U6, R10, R11, C18 | U6, R10, R11, C18 (DNP) | P1, U7, U3, R5, FB2, FB4, FB5, C4, C13; U6 MFI343, R6, R7, C5 |
-| 5 | Camera | Camera bus (U2 E + J3 or the die); Shutter (U2 F) | J3, L2, L5, R2, R4; R8, R9, C3 | die U3, R2, C3-C5, C15-C17, TP1-TP4, Q1, R28, C28; R8, R9, C11, TH1, TH2 | L2, L5, R4, R5, die U3, R2, C3-C5, C15-C17, TP1-TP5; R8, R9, C11, TH1, TH2 | as Mosaic |
+| 5 | Camera | Camera bus (U2 E + J3 or the die); Shutter (U2 F) | J3, L2, L5, R2, R4; R8, R9, C3 | die U3, R2, C3-C5, C15-C17, TP1-TP4, Q1, R28, C28; R8, R9, C11, TH1, TH2 | L2, L5, R4, R5, die U3, R2, C3-C5, C15-C17, TP1-TP5; R8, R9, C11, TH1, TH2 | as Mosaic_PCB604_REV_B |
 
 **Sensor boards** (A4; four or five pages, S304_Nano_27FPS three):
 

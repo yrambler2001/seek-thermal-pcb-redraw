@@ -1,46 +1,32 @@
 # The schematic for all nine boards (started 2026-12-04)
 
-> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
-> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
-
-> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
-> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
-> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
-> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
 > "The half boards" / "the halves" = S206_8FPS and S304_9FPS; "the full boards" / "the full pair" = S206_32FPS and
 > S304_18FPS.
 
 > 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
-> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `<board folder>` = `output/camera/<model>/<revision>/` for the four camera boards (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
 > the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
 > `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
-> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
-> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
-> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
-> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
-> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
-> the review reports.
-
 > Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
 > models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
 > tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
 > files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
-> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths and board names of
 > their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
 
-Boards Mosaic, Compact, Compact_Pro, Nano and the five sensor boards (S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS,
+Boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 and the five sensor boards (S206_32FPS, S206_8FPS, S304_18FPS, S304_9FPS,
 S304_Nano_27FPS) are drawn (steps 1-9 done; `docs/METHOD.md`, `pcb/<board>/README.md`, `docs/SENSORS.md`). This stage draws their
 schematics from the PCBs (PCB -> schematic), with the same principle: agents decide every element in YAML decision
 files, scripts draw, checks and independent reviewers verify.
 
 The user's order (2026-12-01, docs/SENSORS.md 1a): the sensor boards first, then the schematic for all nine boards with
-one method. The split relation (docs/SENSORS.md): a sensor board + Mosaic (or + Nano) is a split variant of the complete
-board Compact or Compact_Pro (206 = split of Compact, 304 = split of Compact_Pro; S304_Nano_27FPS pairs with Nano, the
-other four with Mosaic).
+one method. The split relation (docs/SENSORS.md): a sensor board + Mosaic_PCB604_REV_B (or + Nano_PCB5070_REV_8) is a split variant of the complete
+board Compact_PN_297_REV_2 or Compact_Pro_PN_714_REV_D (206 = split of Compact_PN_297_REV_2, 304 = split of Compact_Pro_PN_714_REV_D; S304_Nano_27FPS pairs with Nano_PCB5070_REV_8, the
+other four with Mosaic_PCB604_REV_B).
 
 ## Method research (2026-12-04)
 
@@ -71,8 +57,8 @@ Two agents ran before the method page:
   LP5907 X2SON, MFI337, MFI343, FSUSB42 UMLP, ECMF02-4CMX8, the 4-line arrays, the 18- and 23-land dies, CX60,
   the 14-pad FPC. Stock symbols need a pin-number check against our lands (W25Q32JVZP has a 9th EP pin, LP5907MFX
   is SOT-23 numbering).
-- **Repeated circuits**: processor + supply + flash + debug on A-D; the 18-land die block on B + 206; the 23-land
-  die block on C + 304; the sensor LDO on four sensor boards. Composites clash on 10-16 refs per pair.
+- **Repeated circuits**: processor + supply + flash + debug on the camera boards; the 18-land die block on Compact_PN_297_REV_2 + 206; the 23-land
+  die block on Compact_Pro_PN_714_REV_D + 304; the sensor LDO on four sensor boards. Composites clash on 10-16 refs per pair.
 - **Cost** (probe's estimate): labels style ~1.5-3 h agent time per main board, ~1 h per sensor board; wires
   everywhere ~35-50 h for all nine; mixed about half of that.
 
@@ -84,10 +70,10 @@ Two agents ran before the method page:
 | 2 | U2 (LPC4330) | **a**: an own symbol in units by function, ball names from the datasheet (KiCad's as the cross-check) |
 | 3 | Other symbols | **a**: stock where the numbers match, one shared library for the other 11 |
 | 4 | Sheets, repeated circuits | **a**, templates; "if something is different across pcbs (e.g. naming) we likely need to refactor pcbs" |
-| 5 | Split relation | **b**: nine projects + one combined camera schematic per pair (sensor + A / D, refs prefixed) |
+| 5 | Split relation | **b**: nine projects + one combined camera schematic per pair (sensor + Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8, refs prefixed) |
 | 6 | Net names and refs | **b**: "we need to refactor pcbs to have same/similar net names if they differ by accident or there is no point of having a difference etc." |
 | 7 | Part fields | **a**: "we need to unify pcbs conventions etc, e.g. we need to write part numbers into same field across pcbs." |
-| 8 | Order, agents, stops | **a**: tools, symbols, pilot C (SC1), B / A / D (SC2), sensor boards + pairs (SC3) |
+| 8 | Order, agents, stops | **a**: tools, symbols, pilot Compact_Pro_PN_714_REV_D (SC1), Compact_PN_297_REV_2 / Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (SC2), sensor boards + pairs (SC3) |
 | - | Compactions | "compactions also need to be planned" (table below) |
 
 What follows from 4 / 6 / 7: **the PCBs are refactored first** (phase 0): one net name per signal across the
@@ -105,11 +91,11 @@ DRC 0 / 0, fab sets regenerated, gerbcheck equal.
 | **SC0a** (question stop) | the naming / conventions page for the user (renames per board, conflicts with earlier answers); symbols reviewed (rsy) | rsy |
 | 0, wave 2 | apply the renames / fields / refs on all nine boards, rebuild (identical copper), DRC, fab sets, gerbcheck; the schematic style guide (`docs/DRAFTING.md` "Schematic") | ra (+ fab rebuild) |
 | **SC0** (compaction) | phase 0 committed: PCBs refactored, tools, symbol library, style guide | |
-| 1 | pilot Compact_Pro: sheet drafters (supply, MCU + memory, USB + auth, sensor + shutter), templates cut from Compact_Pro (processor block, 23-land die block), "senior designer" reviewers, fixers; checks parity 0 / netlist 0 / ERC 0 | ~4 drafters, 2 reviewers, fixers |
-| **SC1** (compaction) | Compact_Pro's schematic + review page for the user | |
-| 2 | Compact (own 18-land die template), Mosaic, Nano from Compact_Pro's templates; reviews | ~4-6 drafters, reviewers |
-| **SC2** (compaction) | Compact / Mosaic / Nano + review page | |
-| 3 | five sensor boards from Compact's / Compact_Pro's sensor templates; five combined pair projects; pair check vs Compact / Compact_Pro | ~5 drafters, reviewers |
+| 1 | pilot Compact_Pro_PN_714_REV_D: sheet drafters (supply, MCU + memory, USB + auth, sensor + shutter), templates cut from Compact_Pro_PN_714_REV_D (processor block, 23-land die block), "senior designer" reviewers, fixers; checks parity 0 / netlist 0 / ERC 0 | ~4 drafters, 2 reviewers, fixers |
+| **SC1** (compaction) | Compact_Pro_PN_714_REV_D's schematic + review page for the user | |
+| 2 | Compact_PN_297_REV_2 (own 18-land die template), Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 from Compact_Pro_PN_714_REV_D's templates; reviews | ~4-6 drafters, reviewers |
+| **SC2** (compaction) | Compact_PN_297_REV_2 / Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 + review page | |
+| 3 | five sensor boards from Compact_PN_297_REV_2's / Compact_Pro_PN_714_REV_D's sensor templates; five combined pair projects; pair check vs Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D | ~5 drafters, reviewers |
 | **SC3** (compaction) | sensor boards + pairs + review page | |
 | 4 | the user's comments applied | fixers |
 
@@ -121,14 +107,14 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 | q | Answer (the user's notes verbatim) |
 |---|---|
 | 1 shutter nets | **a** `FLAG+` / `FLAG-` on all nine |
-| 2 connector supply pin | **a** `VIN_A`; the user asked "why and where to use vin_a? why vin_ldo in a-d?" (answered in chat: VIN_A = the net after L27, U1's input + EN + C14 on A-D and A / D's J3.4 -> the sensor boards' P3.22 = their own LDO's input; VIN_LDO was our step-4 name after its load; VIN_A is the connector table's name for that pin); asked "so what is "A" in vin_a" (the table never says); then **"ok with vin_a"** (2026-12-04): VIN_A stays |
-| 3 active-low | **b** the table's pin name `SCT_NSS` (nSS -> SCT_NSS); other active-low nets keep `_N`; on B / the 206 die side `CAM_SCT_NSS` (rule CAM_ + table name, with 8a) |
-| 4 B's die land 7 | **a** `CAM_ARESET_N` |
+| 2 connector supply pin | **a** `VIN_A`; the user asked "why and where to use vin_a? why vin_ldo in a-d?" (answered in chat: VIN_A = the net after L27, U1's input + EN + C14 on the camera boards and Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's J3.4 -> the sensor boards' P3.22 = their own LDO's input; VIN_LDO was our step-4 name after its load; VIN_A is the connector table's name for that pin); asked "so what is "A" in vin_a" (the table never says); then **"ok with vin_a"** (2026-12-04): VIN_A stays |
+| 3 active-low | **b** the table's pin name `SCT_NSS` (nSS -> SCT_NSS); other active-low nets keep `_N`; on Compact_PN_297_REV_2 / the 206 die side `CAM_SCT_NSS` (rule CAM_ + table name, with 8a) |
+| 4 Compact_PN_297_REV_2's die land 7 | **a** `CAM_ARESET_N` |
 | 5 206 unused row | **a** the table's names, `P3_7` stays |
 | 6 sensor LDO output | **a** `+2V8_CAM` |
 | 7 series parts | **a** each side named after its end (U0_TXD / U0_RXD -> P2_0 / P2_1, P1_1_BOOT0 -> P1_1) |
 | 8 206 die SPI lines | **a** SPI names: `CAM_SCT_NSS` / `CAM_MISO` / `CAM_MOSI` / `CAM_SCLK` (replaces S2 2b) |
-| 9 passives' part numbers | **b** A's three common parts on the same role on B, C, D |
+| 9 passives' part numbers | **b** Mosaic_PCB604_REV_B's three common parts on the same role on Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 |
 | 10 full order codes only | **a**, "search order codes in the internet": a research agent searches the full order codes of every part with a known type / marking |
 | 11 value style | **a** `100nF` / `4.7uF` / `2.2k` |
 | 12 distributor datasheet links | **b** use the distributor's link where only that copy was saved |
@@ -154,25 +140,25 @@ checkpoint whenever a session gets long mid-phase, only right after a committed 
 | nc | part-field convention (`schematic/rename/<B>_parts.yaml`), no ref changes, 4 questions; `naming_parts.md` |
 
 Two name maps exist (tw's `--names` -> `net_names.yaml`, tc's -> `names_map.yaml`): tw's feeds the PCB sync, tc's is
-a report. Open for wave 2: X1 (A-D) family crystal with pins 2 / 4 no-connect; S206_32FPS J1 tabs 13 / 14 -> MP.
+a report. Open for wave 2: X1 (the camera boards) family crystal with pins 2 / 4 no-connect; S206_32FPS J1 tabs 13 / 14 -> MP.
 
 ### Phase 0 wave 2 results (2026-12-04)
 
 | Work | Result |
 |---|---|
-| Symbol reviews rsy1 / rsy2 | no wrong pin in any symbol; layout fixes applied by sy1-sy3: U2's sensor unit in the dies' order, compact USB unit, `pin_length: 5.08` on U2; CX60 gaps; Sensor_Die_18L wider and MCLK above ARESET_N; Sensor_Die_23L left side in the filter array's order; new `XRCGB24M` (X1 on A-D: pins 2 / 4 no-connect) |
+| Symbol reviews rsy1 / rsy2 | no wrong pin in any symbol; layout fixes applied by sy1-sy3: U2's sensor unit in the dies' order, compact USB unit, `pin_length: 5.08` on U2; CX60 gaps; Sensor_Die_18L wider and MCLK above ARESET_N; Sensor_Die_23L left side in the filter array's order; new `XRCGB24M` (X1 on the camera boards: pins 2 / 4 no-connect) |
 | Tool fixes (tw) | body sizing by real overlaps (S25FL032P 33 -> 23 mm), per-symbol `pin_length`, multi-unit symbols locked (`ki_locked`; unit names stay a corner text: KiCad would show `U2PWR` instead of `U2A`) |
-| Style guide (sg) | `docs/DRAFTING.md` "Schematic style": ~60 numbered rules (13a label policy), the family sheet plan (A-D A3: Overview / Power / MCU / USB / Camera; sensor boards A4: Overview / Connector / Power / Sensor (+ Flash on the half boards); S304_Nano_27FPS no Power sheet), 16 templates; sample = A's Power sheet (lint 0; `work/schematic/sg/A_power_sample-2.png`); `style_sg.md` |
+| Style guide (sg) | `docs/DRAFTING.md` "Schematic style": ~60 numbered rules (13a label policy), the family sheet plan (the camera boards A3: Overview / Power / MCU / USB / Camera; sensor boards A4: Overview / Connector / Power / Sensor (+ Flash on the half boards); S304_Nano_27FPS no Power sheet), 16 templates; sample = Mosaic_PCB604_REV_B's Power sheet (lint 0; `work/schematic/sg/A_power_sample-2.png`); `style_sg.md` |
 | Renames applied (ra1-ra4) | all nine boards through `tools/rename.py` (106 net renames, every part line), dry runs clean; private builds before / after of every board AND both fab variants: **samecopper IDENTICAL on all 27 pairs**, DRC 0 / 0 with the same decided exclusions, readback 0, the fields on every footprint; reports `apply_ra1..4.md` |
-| By hand (orchestrator) | S206_32FPS J1 tabs 13 / 14 -> MP (ra3, shared footprint FPC12_P0.5_TABS: S206_32FPS its only user; `Conn_01x12_Tabs` deleted); S304_18FPS fab note `+2V8_CAM`; B's EXB04 note; a dated header line in every nets.yaml |
-| Order codes (oc, the user's 10a "search order codes in the internet") | `schematic/reviews/order_codes.md`, `schematic/rename/order_codes.yaml`: TPS62590DRVR (A-D U4; R / T reel letter open), DF40C(2.0)-24DS-0.4V(51) (A / D J3), S25FL032P0XNFI011 (B U5; packing digit open), MX25L3233FZBI-08G (half boards' U3; site letter G / Q open), 74AHC1G32GW,125 (half boards' U4); LP5907SNX-2.8/NOPB and the P3 code confirmed. B's Q1 keeps no mpn (maker unknown: Diodes / onsemi / MCC all make an MMBT3906T; never guessed). Merged by the orchestrator via `schematic/rename/<B>_codes.yaml` + `rename.py --parts`; A, B, C, D, S206_8FPS, S304_9FPS rebuilt: DRC 0 / 0, readback 0 |
+| By hand (orchestrator) | S206_32FPS J1 tabs 13 / 14 -> MP (ra3, shared footprint FPC12_P0.5_TABS: S206_32FPS its only user; `Conn_01x12_Tabs` deleted); S304_18FPS fab note `+2V8_CAM`; Compact_PN_297_REV_2's EXB04 note; a dated header line in every nets.yaml |
+| Order codes (oc, the user's 10a "search order codes in the internet") | `schematic/reviews/order_codes.md`, `schematic/rename/order_codes.yaml`: TPS62590DRVR (the camera boards U4; R / T reel letter open), DF40C(2.0)-24DS-0.4V(51) (Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 J3), S25FL032P0XNFI011 (Compact_PN_297_REV_2 U5; packing digit open), MX25L3233FZBI-08G (half boards' U3; site letter G / Q open), 74AHC1G32GW,125 (half boards' U4); LP5907SNX-2.8/NOPB and the P3 code confirmed. Compact_PN_297_REV_2's Q1 keeps no mpn (maker unknown: Diodes / onsemi / MCC all make an MMBT3906T; never guessed). Merged by the orchestrator via `schematic/rename/<B>_codes.yaml` + `rename.py --parts`; Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8, S206_8FPS, S304_9FPS rebuilt: DRC 0 / 0, readback 0 |
 | Shared builds | the nine `output/<board folder>/` rebuilt with `draw.py <B> --drc` (logs `work/schematic/orch/rebuild_<B>.log`). The fab sets in `output/<board folder>/fab/` are NOT regenerated: they keep the old net names / fields until each board's schematic sync (the user's 13a) |
 
 Notes for the drafters (from the reviews): draw the 206 boards' R3 as `Device:R_Pack04_Split` (MISO crosses
-otherwise); filtered rails with only power-input pins need a PWR_FLAG; D's FSUSB42 D+ / D- crossed on both sides
-(note); A / D's J3 Value is the order code `DF40C(2.0)-24DS-0.4V` (as the maps say).
+otherwise); filtered rails with only power-input pins need a PWR_FLAG; Nano_PCB5070_REV_8's FSUSB42 D+ / D- crossed on both sides
+(note); Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's J3 Value is the order code `DF40C(2.0)-24DS-0.4V` (as the maps say).
 
-### Phase 1: the pilot board C (started 2026-12-04)
+### Phase 1: the pilot board Compact_Pro_PN_714_REV_D (started 2026-12-04)
 
 Setup (commit 98c0056): `pcb/Compact_Pro_PN_714_REV_D/decisions/schematic/schematic.yaml` (title block from the silk "PN 714 / Rev D / 17 Apr
 2017", Overview + Power / MCU / USB / Camera on A3), `symbols.yaml` (all 80 parts); `sch.py`: a pin-less symbol
@@ -188,17 +174,17 @@ decisions, each block drawn as a template in `schematic_common/templates/` and p
 | tx | (tool) | intersheet references beside global labels (style guide open point 1) |
 
 Wave 1 results (commits 4b85e7b, 353a9d7, 4964892; reports `schematic/reviews/c_dp.md`, `c_dm.md`, `c_du.md`,
-`c_dc.md`, `tool_tx.md`): every sheet 0 tool errors / lint 0, each template proved on other boards (dp on A, B, D;
-dm on A, B, D; du on B, D, A; dc on A, D, S304_9FPS). Found: two-pin parts are numbered the other way round on other
-boards (most passives on A vs C): tx added a template `turn:` option (drawn turned 180 degrees in place, wires stay);
+`c_dc.md`, `tool_tx.md`): every sheet 0 tool errors / lint 0, each template proved on other boards (dp on Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Nano_PCB5070_REV_8;
+dm on Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Nano_PCB5070_REV_8; du on Compact_PN_297_REV_2, Nano_PCB5070_REV_8, Mosaic_PCB604_REV_B; dc on Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8, S304_9FPS). Found: two-pin parts are numbered the other way round on other
+boards (most passives on Mosaic_PCB604_REV_B vs Compact_Pro_PN_714_REV_D): tx added a template `turn:` option (drawn turned 180 degrees in place, wires stay);
 the templates' omit + re-place workarounds become `turn:` lists in phase 2. tx: intersheet references `[2,5]` beside
 every global label (project setting merged by `sch.py`; `draw.py` now keeps the project's schematic settings).
-`usb_fpc` was split into `usb_fpc` + `usb_phy` (D reuses the PHY block).
+`usb_fpc` was split into `usb_fpc` + `usb_phy` (Nano_PCB5070_REV_8 reuses the PHY block).
 
 Integration (`sch.py Compact_Pro_PN_714_REV_D --work int`): 0 errors / 0 warnings; schcheck: netlist 68 / 68 same pads, 0 split, 0 joined;
 lint 0; parity only names; ERC 13. Orchestrator decisions (13a "as a designer would"): local labels on the camera
 bus die side, the SPIFI lines, USB0_DP / DM, USB0_ID (else KiCad names them `Net-(U2C-P3_8/SPIFI_CS)`); FLAG+ /
-FLAG- global labels on every board (the user's q1 names, the shutter template shared with A / D); series-part MCU
+FLAG- global labels on every board (the user's q1 names, the shutter template shared with Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8); series-part MCU
 stubs, BUCK_SW / FB, XTAL, RREF stay unnamed. ERC: the 5 flags on rails made on other sheets move to those rails;
 8 pin_to_pin (U2 balls tied to rails as built) -> `erc_accepted.yaml`. Reviewers rv1 (Power, MCU), rv2 (USB, Camera,
 Overview) running.
@@ -226,9 +212,9 @@ Description), gerbcheck equal on all three sets (copper 0 after slivers, drills 
 
 | Stop | What | State |
 |---|---|---|
-| SC1 | C's schematic, templates, PCB synced, fab sets | **reached 2026-12-04**: waits for the user's review |
+| SC1 | Compact_Pro_PN_714_REV_D's schematic, templates, PCB synced, fab sets | **reached 2026-12-04**: waits for the user's review |
 
-### Phase 1b: the user's comments on C (2026-12-04)
+### Phase 1b: the user's comments on Compact_Pro_PN_714_REV_D (2026-12-04)
 
 The user, verbatim: "I would like to have order codes on the schematic for all parts. also i would like to have the
 jtag/usb pads pads drawing schematic i am not sure if thats the correct way to have it in the schema, maybe a correct
@@ -237,12 +223,12 @@ way is to have a boardview idk".
 Orchestrator's reading (agent decides):
 - **Order codes for all orderable parts** (this replaces the SC0a 9b / 10a limit for passives): unmarked passives
   get a designer's choice that fits value / rating / package / rail, one family catalogue (Murata GRM, Panasonic
-  ERJ / EXB as A's common parts); identified parts keep theirs. Not orderable, never coded: test points, holes,
+  ERJ / EXB as Mosaic_PCB604_REV_B's common parts); identified parts keep theirs. Not orderable, never coded: test points, holes,
   fiducials, TH, contact lands / pad fields, the sensor dies; DNP parts of unknown value. Research agents oc2
-  (capacitors) and oc3 (resistors, arrays, filter arrays, B's Q1, the half boards' oscillators, S206_32FPS J1) write
+  (capacitors) and oc3 (resistors, arrays, filter arrays, Compact_PN_297_REV_2's Q1, the half boards' oscillators, S206_32FPS J1) write
   `schematic/rename/catalogue_oc2|oc3.yaml`; merged into all nine boards' parts with `rename.py --parts`.
 - **Shown on the schematic**: Reference, Value and MPN under each part (tool agent tx2; style rule 2.7 changes); the
-  drafters re-space C's sheets / templates where the longer text needs room.
+  drafters re-space Compact_Pro_PN_714_REV_D's sheets / templates where the longer text needs room.
 - **J1 pad drawing**: the symbol stays electrical (`Conn_01x10` wired to U2); beside it a **pad map** (the pads'
   physical arrangement, bottom view, pin numbers + signal names) drawn by the tool from the board's footprint (tx2:
   sheet item `padmaps:`), the common practice for a pogo / programming pad field. A boardview (click a pad, see its
@@ -254,26 +240,26 @@ reused as they are, no web check; searches only for lines with no code anywhere.
 
 Order codes (oc2 `order_codes_oc2.md`, oc3 `order_codes_oc3.md`; catalogues `schematic/rename/catalogue_oc2|oc3.yaml`,
 27 lines): capacitors Murata GRM155 (100 nF `GRM155R71C104KA88D`, 10 nF, 18 / 22 pF C0G, 4.7 uF, 22 uF
-`GRM155R60J226ME11D` 0.5 mm high, A's 2.2 uF / 1 uF codes reused), 1 nF 25 V C0G Yageo `CC0402JRNPO8BN102` (Murata /
+`GRM155R60J226ME11D` 0.5 mm high, Mosaic_PCB604_REV_B's 2.2 uF / 1 uF codes reused), 1 nF 25 V C0G Yageo `CC0402JRNPO8BN102` (Murata /
 TDK 25 V are NRND); resistors Panasonic ERJ-2GE (5 %) / ERJ-2RKF (1 %: 12k, 100k, 237k, 665k), arrays EXB-18V /
-EXB-28V; the S304 filter arrays = BK20104M121-T (C's L2 / L5 role; value -> `120R@100MHz`, one form); B Q1 = Diodes
+EXB-28V; the S304 filter arrays = BK20104M121-T (Compact_Pro_PN_714_REV_D's L2 / L5 role; value -> `120R@100MHz`, one form); Compact_PN_297_REV_2 Q1 = Diodes
 `MMBT3906T-7-F` (chosen equivalent, maker unknown). Merged by `work/schematic/sc1b/cat_merge.py` ->
 `schematic/rename/<B>_cat.yaml` -> `rename.py --parts` on all nine (204 parts, 0 problems). Orchestrator decisions on
-the agents' questions: C1 on VIN keeps the user's list rating (6.3 V, as built); A's 2.2 uF code stays (the user's
+the agents' questions: C1 on VIN keeps the user's list rating (6.3 V, as built); Mosaic_PCB604_REV_B's 2.2 uF code stays (the user's
 choice; Digi-Key no longer stocks it: noted); 1 nF stays 25 V (the lists' rating); resistor descriptions carry the
 code's rating (1/10 W, jumper 1 A: higher than the lists' 1/16 W, same body); BK20104M121-T is "phaseout" at Taiyo
-Yuden (the user's own part on A / C / D, kept: noted). Without a code: the half boards' X1 (frequency unknown: needs a
-measurement of CAM_MCLK; a question for the user at SC3), S206_32FPS J1 now coded by oc4 (`order_codes_oc4.md`: Amphenol FCI `59453-121110EDHLF`, the 12-way of A / B / C's J2 family, long tail; tabs within 0.08 mm; not fitted, an alternative to P3; the user's "fpc connector??"), the
+Yuden (the user's own part on Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8, kept: noted). Without a code: the half boards' X1 (frequency unknown: needs a
+measurement of CAM_MCLK; a question for the user at SC3), S206_32FPS J1 now coded by oc4 (`order_codes_oc4.md`: Amphenol FCI `59453-121110EDHLF`, the 12-way of Mosaic_PCB604_REV_B / Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D's J2 family, long tail; tabs within 0.08 mm; not fitted, an alternative to P3; the user's "fpc connector??"), the
 DNP parts of unknown value, and the non-parts (TP, H, FID, TH, pad fields, dies).
 
 Tool (tx2, `tool_tx2.md`, commit 3764202): Reference / Value / **MPN** shown under every coded part (once on a
 multi-unit part: U2A; `hide: [MPN]` opts out, never used); `padmaps:` (sheet / template item: a pad field drawn from
 the board's footprint, bottom / top view by the part's side, pad numbers, net names, pin-1 dot, frame; grouped graphics,
-nothing in BOM / netlist / parity; schcheck lint sees it). C's lint went 0 -> 24 with the codes (500 mil decoupling
+nothing in BOM / netlist / parity; schcheck lint sees it). Compact_Pro_PN_714_REV_D's lint went 0 -> 24 with the codes (500 mil decoupling
 rows). PCBs rebuilt with the codes: all nine DRC 0 / 0, readback 0. Drafters dp2 / dm2 / du2 / dc2 (sections "Round
 1b" in `c_dp|dm|du|dc.md`) re-spaced the sheets and the 11 templates with codes (decoupling rows 1300 mil, wider
 blocks; style 2.4 / 2.7 / 4.5 updated), every template re-proved on its boards (lint 0), J1's pad map in `mcu_system`
-beside J1 (bottom view on B / C, top view on A / D) with a caption from the footprint; the Overview legend explains the
+beside J1 (bottom view on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D, top view on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8) with a caption from the footprint; the Overview legend explains the
 code line. Review rv4 (`review_rv4.md`): every catalogue code decoded against its value / rating / package (220 parts,
 all correct), every code shown, the pad map matches the PCB, nothing earlier broke: 0 error / 0 major / 7 minor, all
 fixed by the drafters (commits 470fa5c .. 09e439a). The user also asked about the S206_32FPS FPC connector ("fpc
@@ -286,89 +272,89 @@ after slivers, drills 144 / 144). Review page `output/camera/Compact Pro PN 714/
 
 | Stop | What | State |
 |---|---|---|
-| SC1b | the user's review of C applied (order codes on every part, J1's pad map) | **reached 2026-12-04**; the user: "Continue, ignore boardview for now" |
+| SC1b | the user's review of Compact_Pro_PN_714_REV_D applied (order codes on every part, J1's pad map) | **reached 2026-12-04**; the user: "Continue, ignore boardview for now" |
 
 After SC1b the user said (2026-12-04): "Continue, ignore boardview for now" (the boardview question is parked; no
-comments on C's page).
+comments on Compact_Pro_PN_714_REV_D's page).
 
-### Phase 2: boards B, A, D (started 2026-12-04)
+### Phase 2: boards Compact_PN_297_REV_2, Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 (started 2026-12-04)
 
-Setup (orchestrator): `pcb/<B>/decisions/schematic/schematic.yaml` (title blocks from the printed silk: A "PCB604 Rev B
-15 Mar 2016", B "PN 297, Rev 2 30 Sept 2014", D "PCB5070 REV8"; Overview + Power / MCU / USB / Camera on A3, as C)
-and `symbols.yaml` (every part, from the sy reports and C's choices; J1 one column `Conn_01x10` on all three); a
+Setup (orchestrator): `pcb/<B>/decisions/schematic/schematic.yaml` (title blocks from the printed silk: Mosaic_PCB604_REV_B "PCB604 Rev B
+15 Mar 2016", Compact_PN_297_REV_2 "PN 297, Rev 2 30 Sept 2014", Nano_PCB5070_REV_8 "PCB5070 REV8"; Overview + Power / MCU / USB / Camera on A3, as Compact_Pro_PN_714_REV_D)
+and `symbols.yaml` (every part, from the sy reports and Compact_Pro_PN_714_REV_D's choices; J1 one column `Conn_01x10` on all three); a
 setup build of each: 0 errors, every part has a symbol. Six drafters at once, each owning one kind of sheet and its
 templates (reports `schematic/reviews/sc2_<id>.md`):
 
 | Agent | Sheets | Templates owned |
 |---|---|---|
-| xp | Power on B, A, D | `buck_tps62590`, `ldo_main`, `mcu_power` |
-| xm | MCU on B, A, D (D's port 6, B's S25FL032P, pad maps) | `mcu_system`, `mcu_gpio`, `spi_flash` |
-| xu | USB on A, B; Overview of A, B, D | `usb_fpc`, `auth_mfi337` |
-| xd | USB on D (P1 USB-C, U7, U3, U6 MFI343, the PHY) | `usb_phy` |
-| xb | Camera on B | new `die18` (proved on S206_8FPS) |
-| xa | Camera on A, D (J3: every pin a global label for the pairs) | `cam_mcu`, `shutter` |
+| xp | Power on Compact_PN_297_REV_2, Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 | `buck_tps62590`, `ldo_main`, `mcu_power` |
+| xm | MCU on Compact_PN_297_REV_2, Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 (Nano_PCB5070_REV_8's port 6, Compact_PN_297_REV_2's S25FL032P, pad maps) | `mcu_system`, `mcu_gpio`, `spi_flash` |
+| xu | USB on Mosaic_PCB604_REV_B, Compact_PN_297_REV_2; Overview of Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Nano_PCB5070_REV_8 | `usb_fpc`, `auth_mfi337` |
+| xd | USB on Nano_PCB5070_REV_8 (P1 USB-C, U7, U3, U6 MFI343, the PHY) | `usb_phy` |
+| xb | Camera on Compact_PN_297_REV_2 | new `die18` (proved on S206_8FPS) |
+| xa | Camera on Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 (J3: every pin a global label for the pairs) | `cam_mcu`, `shutter` |
 
-Any template edit is re-checked on C (lint 0, netlist 68 / 68, ERC 8 accepted). Then: integration per board,
+Any template edit is re-checked on Compact_Pro_PN_714_REV_D (lint 0, netlist 68 / 68, ERC 8 accepted). Then: integration per board,
 reviews, fixes, PCB sync per board (13a), shared builds, fab sets, review pages, stop SC2.
 
 Drafting results (commits d7f51fb .. 67574db; reports `sc2_xp|xm|xu|xd|xb|xa.md`): every sheet 0 tool errors / lint 0,
-every pad of its parts on its PCB net. Template changes: `mcu_gpio` two ids (`gnd_adc`, `straps_frame`; C
-byte-identical), new `die18` (die23's layout + B's land-17 bias; proved on S206_8FPS and S206_32FPS); the rest only
-header comments. Board-own drawings: D's port 6 (one GND comb, VDD hops: 2 crossings, rule 3.5 bent), D's USB page
-(P1 -> U7 -> U3 -> PHY, U6 MFI343), A / D's J3 with a global label / power symbol per pin (J3 numbers the bus the
-other way round: joined by label pairs in one frame). Orchestrator: B / D titles shortened (title block);
-`erc_accepted.yaml` for A (8) / B (5) / D (10) (U2 balls tied to rails as built); `schcheck.py`: a stacked pin tying
-one part's no-net pads (D's P1 shell S1-S4, one SHIELD pin with a no-connect) is a note, not a join. Question for the
-user (xu): what B's GND contact lands J3-J5 / J7-J9 touch (drawn as plain GND lands).
+every pad of its parts on its PCB net. Template changes: `mcu_gpio` two ids (`gnd_adc`, `straps_frame`; Compact_Pro_PN_714_REV_D
+byte-identical), new `die18` (die23's layout + Compact_PN_297_REV_2's land-17 bias; proved on S206_8FPS and S206_32FPS); the rest only
+header comments. Board-own drawings: Nano_PCB5070_REV_8's port 6 (one GND comb, VDD hops: 2 crossings, rule 3.5 bent), Nano_PCB5070_REV_8's USB page
+(P1 -> U7 -> U3 -> PHY, U6 MFI343), Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's J3 with a global label / power symbol per pin (J3 numbers the bus the
+other way round: joined by label pairs in one frame). Orchestrator: Compact_PN_297_REV_2 / Nano_PCB5070_REV_8 titles shortened (title block);
+`erc_accepted.yaml` for Mosaic_PCB604_REV_B (8) / Compact_PN_297_REV_2 (5) / Nano_PCB5070_REV_8 (10) (U2 balls tied to rails as built); `schcheck.py`: a stacked pin tying
+one part's no-net pads (Nano_PCB5070_REV_8's P1 shell S1-S4, one SHIELD pin with a no-connect) is a note, not a join. Question for the
+user (xu): what Compact_PN_297_REV_2's GND contact lands J3-J5 / J7-J9 touch (drawn as plain GND lands).
 
-Integrated (`work/<B>/schematic/int`, logs `work/schematic/orch/sc2_check_<B>.log`): A ERC 8 / 8 accepted, netlist
-67 / 67, lint 0; D ERC 10 / 10, netlist 70 / 70 (P1 shell noted), lint 0; B ERC 5 / 5, netlist 53 / 53, lint 0;
-parity only names (13a). No J3 net is renamed by the sync. Reviews rv5 (A), rv6 (D), rv7 (B) running.
+Integrated (`work/<B>/schematic/int`, logs `work/schematic/orch/sc2_check_<B>.log`): Mosaic_PCB604_REV_B ERC 8 / 8 accepted, netlist
+67 / 67, lint 0; Nano_PCB5070_REV_8 ERC 10 / 10, netlist 70 / 70 (P1 shell noted), lint 0; Compact_PN_297_REV_2 ERC 5 / 5, netlist 53 / 53, lint 0;
+parity only names (13a). No J3 net is renamed by the sync. Reviews rv5 (Mosaic_PCB604_REV_B), rv6 (Nano_PCB5070_REV_8), rv7 (Compact_PN_297_REV_2) running.
 
-Reviews (`review_rv5.md` A: 0 error / 0 major / 3 minor; `review_rv6.md` D: 0 / 0 / 6; `review_rv7.md` B: 0 / 1 / 1).
-Orchestrator's decisions on their questions: A's L27 gets an "As built:" note (TDK MLF1005 rated 30 mA, feeds U1 and
-the sensor board's LDO through J3.4; drawn as built, not changed); D's cable ground labelled `USB_GND_CONN` (else the
-sync names it `Net-(P1-GND)`); the port-6 ties (a different pattern on each of A-D) noted "Inferred: board-version
-strap" on all four boards incl. C. Fixes by the same drafters (commits 3c3c35d .. a860d8b; "Fix round" sections in
-their reports): B's SPI note names the SSP0 pins and the balls tied in parallel (rv7-1, the major); A / D boot-pin
-note; one boot note per board; J1 captions name pad 1's shape; D's U7 / I2C0 notes with datasheet figures, CX60
-symbol shield pin spaced; B's TP9 on a short stub; D's overview J3 line. Every board after the fixes: lint 0, netlist
+Reviews (`review_rv5.md` Mosaic_PCB604_REV_B: 0 error / 0 major / 3 minor; `review_rv6.md` Nano_PCB5070_REV_8: 0 / 0 / 6; `review_rv7.md` Compact_PN_297_REV_2: 0 / 1 / 1).
+Orchestrator's decisions on their questions: Mosaic_PCB604_REV_B's L27 gets an "As built:" note (TDK MLF1005 rated 30 mA, feeds U1 and
+the sensor board's LDO through J3.4; drawn as built, not changed); Nano_PCB5070_REV_8's cable ground labelled `USB_GND_CONN` (else the
+sync names it `Net-(P1-GND)`); the port-6 ties (a different pattern on each of the camera boards) noted "Inferred: board-version
+strap" on all four boards incl. Compact_Pro_PN_714_REV_D. Fixes by the same drafters (commits 3c3c35d .. a860d8b; "Fix round" sections in
+their reports): Compact_PN_297_REV_2's SPI note names the SSP0 pins and the balls tied in parallel (rv7-1, the major); Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 boot-pin
+note; one boot note per board; J1 captions name pad 1's shape; Nano_PCB5070_REV_8's U7 / I2C0 notes with datasheet figures, CX60
+symbol shield pin spaced; Compact_PN_297_REV_2's TP9 on a short stub; Nano_PCB5070_REV_8's overview J3 line. Every board after the fixes: lint 0, netlist
 unchanged, ERC 0 left. No separate verification review (all fixes were notes / small moves, each re-checked whole-board
 by its drafter).
 
 PCB sync (13a): maps `schematic/rename/Mosaic_PCB604_REV_B_sync.yaml` (34 nets), `Compact_PN_297_REV_2_sync.yaml` (31), `Nano_PCB5070_REV_8_sync.yaml` (36; P1's shell stays
 without a net: noted in the map); no J3 net renamed; dry runs clean (156 / 181 / 211 values). Script
 `work/schematic/orch/sc2_sync.sh` (private builds before / after x 3, samecopper), then `sc2_shared.sh` (shared builds,
-C's schematic again, fab sets, gerbcheck, review pages with B's question pin on its GND lands).
+Compact_Pro_PN_714_REV_D's schematic again, fab sets, gerbcheck, review pages with Compact_PN_297_REV_2's question pin on its GND lands).
 
 Sync results (`work/schematic/orch/sc2_sync.out`, commit 8788603): rename.py clean on all three, **samecopper IDENTICAL
 on all nine builds**, DRC 0 / 0 with the decided exclusions. The first shared parity check found one name form: KiCad
-stores the "/" of a pin name escaped in an automatic net name (`Net-(U2E-P1_1{slash}BOOT0)`, A / D's MOSI / MISO
+stores the "/" of a pin name escaped in an automatic net name (`Net-(U2E-P1_1{slash}BOOT0)`, Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's MOSI / MISO
 series stub on the boot pin P1_1), while its netlist export shows "/": `sch.py --names` and schcheck's names map now
-give the stored form (orchestrator); `Mosaic_PCB604_REV_B|Nano_PCB5070_REV_8_sync2.yaml` renamed that one net; A / D rebuilt, samecopper IDENTICAL again
+give the stored form (orchestrator); `Mosaic_PCB604_REV_B|Nano_PCB5070_REV_8_sync2.yaml` renamed that one net; Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 rebuilt, samecopper IDENTICAL again
 (x 6).
 
 Shared builds (logs `work/schematic/orch/sc2_*.log`, `sc2b_*.log`; scripts `sc2_shared.sh`, `sc2_shared2.sh`):
 
 | Board | PCB (faithful / jlcpcb / pcbway) | Schematic `output/<board folder>/<B>.kicad_sch` | Fab sets + gerbcheck |
 |---|---|---|---|
-| A | readback 0, DRC 0 / 0 (2 decided) x 3 | ERC 0 left (8 accepted), parity 0 left, netlist 67 / 67, names 0 differ, lint 0 | regenerated; equal x 3 (copper 0 after slivers, drills 152 / 152) |
-| B | DRC 0 / 0 (5-6 decided) x 3 | ERC 0 left (5), parity 0 left, netlist 53 / 53, names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
-| C | unchanged (PCB not touched) | rebuilt for its port-6 note: ERC 0 left (8), parity 0 left, 68 / 68, names 0, lint 0 | unchanged (SC1b) |
-| D | DRC 0 / 0 (12 decided) x 3 | ERC 0 left (10), parity 0 left, netlist 70 / 70 (P1 shell noted), names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
+| Mosaic_PCB604_REV_B | readback 0, DRC 0 / 0 (2 decided) x 3 | ERC 0 left (8 accepted), parity 0 left, netlist 67 / 67, names 0 differ, lint 0 | regenerated; equal x 3 (copper 0 after slivers, drills 152 / 152) |
+| Compact_PN_297_REV_2 | DRC 0 / 0 (5-6 decided) x 3 | ERC 0 left (5), parity 0 left, netlist 53 / 53, names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
+| Compact_Pro_PN_714_REV_D | unchanged (PCB not touched) | rebuilt for its port-6 note: ERC 0 left (8), parity 0 left, 68 / 68, names 0, lint 0 | unchanged (SC1b) |
+| Nano_PCB5070_REV_8 | DRC 0 / 0 (12 decided) x 3 | ERC 0 left (10), parity 0 left, netlist 70 / 70 (P1 shell noted), names 0, lint 0 | regenerated; equal x 3 (drills 153 / 153) |
 
-Review pages `output/camera/<model>/<revision>/schematic review/index.html` + `<B>_schematic.pdf` (B's page carries a question pin on its GND
+Review pages `output/camera/<model>/<revision>/schematic review/index.html` + `<B>_schematic.pdf` (Compact_PN_297_REV_2's page carries a question pin on its GND
 contact lands).
 
 | Stop | What | State |
 |---|---|---|
-| SC2 | B / A / D schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema ok" |
+| SC2 | Compact_PN_297_REV_2 / Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 schematics, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema ok" |
 
-The user's SC2 answers (2026-12-04): B's GND contact lands: "nothing touches those bare ground contacts on a final assembled device, maybe they are used for testing etc" -> B's Overview note "Inferred: test contacts; nothing touches them in the assembled device." (output/camera/Compact PN 297/Compact PN 297 REV 2 schematic + review page rebuilt: all checks 0); "schema ok"; asked what PWR_FLAG is (answered in chat: KiCad's ERC marker for a supplied net, no part).
+The user's SC2 answers (2026-12-04): Compact_PN_297_REV_2's GND contact lands: "nothing touches those bare ground contacts on a final assembled device, maybe they are used for testing etc" -> Compact_PN_297_REV_2's Overview note "Inferred: test contacts; nothing touches them in the assembled device." (output/camera/Compact PN 297/Compact PN 297 REV 2 schematic + review page rebuilt: all checks 0); "schema ok"; asked what PWR_FLAG is (answered in chat: KiCad's ERC marker for a supplied net, no part).
 
-Open for the user at SC2: B's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on B's page); for their
-information: A's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
-board-version strap ("Inferred:"), D's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
+Open for the user at SC2: Compact_PN_297_REV_2's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on Compact_PN_297_REV_2's page); for their
+information: Mosaic_PCB604_REV_B's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
+board-version strap ("Inferred:"), Nano_PCB5070_REV_8's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
 
 Phase 2 ended (2026-12-04): stop SC2 answered ("schema ok"). Then phase 3 (SC3): the five sensor boards from
 `die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
@@ -400,7 +386,7 @@ one PWR_FLAG per net (yp GND / VIN_A, ya GND / +2V8 on S304_Nano_27FPS, the die 
 Drafting results (commits a488db5 .. cdfa06a; reports `sc3_ya|yp|yf|ys1|ys2.md`): every sheet 0 tool errors / lint 0,
 every pad of its parts on its PCB net. New templates `p3_plug`, `sensor_ldo`, `sensor_flash`, `mclk_osc`, `filt304`
 (the 304 boards' "Camera bus filters": on A4 the 304 Sensor page is two blocks, filters left + die23 right, joined by
-CAM_* label pairs); `die18` header only (B rebuilt identical), `die23` two ids for the A4 boards (C byte-identical).
+CAM_* label pairs); `die18` header only (Compact_PN_297_REV_2 rebuilt identical), `die23` two ids for the A4 boards (Compact_Pro_PN_714_REV_D byte-identical).
 
 Integrated (`work/<B>/schematic/int`, script `work/schematic/orch/sc3_int.sh`, logs `sc3_check_<B>.log`, pages
 `work/schematic/sc3int/`; commit b5fcfc4): 0 tool errors, lint 0, netlists S206_32FPS 32 / 32, S206_8FPS 35 / 35,
@@ -409,7 +395,7 @@ board (13 / 14 / 1 / 2 / 5: the one-pad P3 nets kept named for the pair join, U3
 flash WP# / HOLD# on FLASH_VCC): ERC 0 left; parity only names (13a). Reviews rv8 (206 boards), rv9 (S304_18FPS /
 S304_9FPS), rv10 (S304_Nano_27FPS + family consistency) and the pair agent tq (five pair projects, role maps, pair
 checks; it owns the pair functions of sch.py / schcheck.py) running. X1 frequency question: crops
-(answered-page crops, removed 2026-12-13), `S304_half_X1_parts.png` (not in git).
+(answered-page crops, removed 2026-12-13), `S304_9FPS_X1_parts.png` (not in git).
 
 Reviews (`review_rv8.md` S206_8FPS / S206_32FPS: 0 error / 1 major / 4 minor; `review_rv9.md` S304_9FPS / S304_18FPS:
 0 / 2 / 6; `review_rv10.md` S304_Nano_27FPS + family: 0 / 0 / 9). Every connection matches nets.yaml, every IC's pins
@@ -438,11 +424,11 @@ net renamed; script `work/schematic/orch/sc3_sync.sh`, `sc3_sync.out`; commit 8d
 Pair projects (agent tq, `schematic/reviews/sc3_tq.md`, commit 9da9eb8): role maps `schematic_common/pairs/<pair>.yaml`
 for all five; pair tools (one folder rule, pinless holes, pair ERC minus the boards' accepted lists and the map's `erc`
 list, the sensor's PWR_FLAGs left out on nets joined with the main board (rv10-8), an A3 pair overview with the 24
-mated pin pairs, the contacts and the differences from B / C); board builds byte-identical. Mated pins with different
-nets (`contacts`): the 206 boards' P3.7 (one-pad P3_7) vs A's J3.17 GND and S304_18FPS's GND-tied P3.4 / 6 / 10 / 14 vs
-A's MOSI / SCLK / SCT_NSS / MISO joined on the pair root by a global label pair (the copper joins them); S304_Nano_27FPS's
-P3.12 vs D's J3.14 (no net) listed open. Not noted before (now `known`): B drives the buck's MODE from K7 where A uses H6;
-D ties F6 / F8 to VDD and H7 to GND.
+mated pin pairs, the contacts and the differences from Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D); board builds byte-identical. Mated pins with different
+nets (`contacts`): the 206 boards' P3.7 (one-pad P3_7) vs Mosaic_PCB604_REV_B's J3.17 GND and S304_18FPS's GND-tied P3.4 / 6 / 10 / 14 vs
+Mosaic_PCB604_REV_B's MOSI / SCLK / SCT_NSS / MISO joined on the pair root by a global label pair (the copper joins them); S304_Nano_27FPS's
+P3.12 vs Nano_PCB5070_REV_8's J3.14 (no net) listed open. Not noted before (now `known`): Compact_PN_297_REV_2 drives the buck's MODE from K7 where Mosaic_PCB604_REV_B uses H6;
+Nano_PCB5070_REV_8 ties F6 / F8 to VDD and H7 to GND.
 
 Shared builds (script `work/schematic/orch/sc3_shared.sh`, `sc3_shared.out`; pairs `sc3_pairs.sh`):
 
@@ -460,11 +446,11 @@ slightly from run to run"); tracks, pads, vias, zone outlines identical.
 
 | Pair (`output/pairs/<S> + <M>/`) | vs its own boards | vs the complete board | ERC | lint |
 |---|---|---|---|---|
-| S206_32FPS + A (vs B) | 0 differences | 81 nets same, 15 differences all known | 0 left (1 new, accepted: P3_7 contact) | 0 |
-| S206_8FPS + A (vs B) | 0 | 78 same, 18 known | 0 left (1 new, accepted) | 0 |
-| S304_18FPS + A (vs C) | 0 | 88 same, 10 known | 0 left (6 new, accepted: A's SPI balls on GND) | 0 |
-| S304_9FPS + A (vs C) | 0 | 89 same, 7 known | 0 left | 0 |
-| S304_Nano_27FPS + D (vs C) | 1 known (the open contact) | 84 same, 13 known | 0 left | 0 |
+| S206_32FPS + Mosaic_PCB604_REV_B (vs Compact_PN_297_REV_2) | 0 differences | 81 nets same, 15 differences all known | 0 left (1 new, accepted: P3_7 contact) | 0 |
+| S206_8FPS + Mosaic_PCB604_REV_B (vs Compact_PN_297_REV_2) | 0 | 78 same, 18 known | 0 left (1 new, accepted) | 0 |
+| S304_18FPS + Mosaic_PCB604_REV_B (vs Compact_Pro_PN_714_REV_D) | 0 | 88 same, 10 known | 0 left (6 new, accepted: Mosaic_PCB604_REV_B's SPI balls on GND) | 0 |
+| S304_9FPS + Mosaic_PCB604_REV_B (vs Compact_Pro_PN_714_REV_D) | 0 | 89 same, 7 known | 0 left | 0 |
+| S304_Nano_27FPS + Nano_PCB5070_REV_8 (vs Compact_Pro_PN_714_REV_D) | 1 known (the open contact) | 84 same, 13 known | 0 left | 0 |
 
 Review pages: `output/<board folder>/schematic review/index.html` + `<B>_schematic.pdf` for the five sensor boards and the five pairs
 (`output/pairs/S206 32FPS + Mosaic PCB604 REV B/schematic review` ... `output/pairs/S304 Nano 27FPS + Nano PCB5070 REV 8/schematic review`); question pins: X1's frequency on S206_8FPS / S304_9FPS (Sensor
@@ -475,8 +461,8 @@ on S304_Nano_27FPS_Nano_PCB5070_REV_8's root.
 |---|---|---|
 | SC3 | five sensor boards + five pair projects, PCBs synced, fab sets, review pages | **reached 2026-12-04**; the user: "schema is ok" |
 
-Open for the user at SC3: (1) the half boards' X1 frequency (no code without it; crops); (2) S304_18FPS + A: keep the
-grounded SPI contacts drawn as joins (recommended) or list only; (3) S304_Nano_27FPS + D: P3.12 / J3.14 listed open
+Open for the user at SC3: (1) the half boards' X1 frequency (no code without it; crops); (2) S304_18FPS + Mosaic_PCB604_REV_B: keep the
+grounded SPI contacts drawn as joins (recommended) or list only; (3) S304_Nano_27FPS + Nano_PCB5070_REV_8: P3.12 / J3.14 listed open
 (recommended); comments on the ten review pages. Not counted as findings: the sensor boards' titles without "Board "
 (decided).
 
@@ -488,23 +474,23 @@ schematic + PCB + fab sets in `output/<board folder>/`, five pair projects in `o
 
 Phase 3 ended (2026-12-04): the schematic stage is finished (stops SC0-SC3 answered, the user: "schema is ok").
 Open, outside the stage and only on the user's word: X1's frequency on the half boards (when known: a code + value),
-boardview, the faithful design's pinched spokes, the S304_Nano_27FPS die model, B's U3 variant.
+boardview, the faithful design's pinched spokes, the S304_Nano_27FPS die model, Compact_PN_297_REV_2's U3 variant.
 
 ## After the stage: bead-array order codes and replacement parts (RP, 2026-12-07)
 
-Until now every 4-line bead array was Taiyo Yuden BK20104M121-T (120R @ 100 MHz, 0804). B, S206_32FPS and S206_8FPS
+Until now every 4-line bead array was Taiyo Yuden BK20104M121-T (120R @ 100 MHz, 0804). Compact_PN_297_REV_2, S206_32FPS and S206_8FPS
 have no bead arrays (resistor arrays only): unchanged. The user's order codes (2026-12-07; not to be re-searched):
 
 | Board | Refs | Main part (MPN, manufacturer) | Replacement part |
 |---|---|---|---|
-| A | L2, L5 | BK20104M121-T, Taiyo Yuden (kept, 120R) | BLA2ABD121SN4D, Murata |
-| C | L2, L5 | BK20104W121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
-| D | L2, L5 | BK20104M241-T, Taiyo Yuden (240R) | BLA2ABD221SN4D, Murata (220R) |
+| Mosaic_PCB604_REV_B | L2, L5 | BK20104M121-T, Taiyo Yuden (kept, 120R) | BLA2ABD121SN4D, Murata |
+| Compact_Pro_PN_714_REV_D | L2, L5 | BK20104W121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
+| Nano_PCB5070_REV_8 | L2, L5 | BK20104M241-T, Taiyo Yuden (240R) | BLA2ABD221SN4D, Murata (220R) |
 | S304_Nano_27FPS | U1, U2 -> **L1, L2** (silk text too), L3 | MZA2010Y241C, TDK (240R) | BLA2ABD221SN4D, Murata (220R) |
 | S304_9FPS | L1, L2, L3 | BK20104S121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
 | S304_18FPS | L1, L2, L3 | BK20104S121-T, Taiyo Yuden (120R) | BLA2AAG121SN4D, Murata |
 
-The user's answers to the discussion (2026-12-07): the grade mix (A: M grade + Murata BD; C: W + AG; S304_18FPS / half:
+The user's answers to the discussion (2026-12-07): the grade mix (Mosaic_PCB604_REV_B: M grade + Murata BD; Compact_Pro_PN_714_REV_D: W + AG; S304_18FPS / half:
 S + AG) is intended; the replacement part is **visible on the schematic** and in the part's properties on the PCB
 (footprint fields); 3D model: every array keeps the present BK20104M121-T model (a same-size stand-in for the TDK part,
 said in the model note); the PCB lands stay as drawn (no copper change); the land check of the TDK MZA2010 and Murata
@@ -517,12 +503,12 @@ RP work (2026-12-07; reports in schematic/reviews/):
   main part only. Also `sch.py --pcb-dir`, and docs/DRAFTING.md.
 - **Land check (`rp_lands.md`):** every new part fits the drawn lands. TDK MZA2010 is 0.075 mm short of TDK's land at
   each outer end, leaving 0.325 mm of fillet room. The Taiyo Yuden spec-sheet link form gives a 404 when opened
-  directly, so every array links to the `detail?pn=` page (A too).
+  directly, so every array links to the `detail?pn=` page (Mosaic_PCB604_REV_B too).
   - Lifecycle as the makers show it: BK2010 "Phaseout", BLA2A "NRND", MZA2010 no longer on TDK's site (datasheet via
     DigiKey). No change made because of it.
 - **Data (`rp_data1.md`, `rp_data2.md`):** the six boards' arrays as in the table above, plus the 3D model notes
   (the model stays). S304_Nano_27FPS: U1/U2 -> L1/L2 with `rename.py --refs` (printed), the texts on the sheets and the
-  pair map updated. Placements: the cam_mcu template's L2/L5 blocks are left-aligned; C's data climbs moved 100 mil
+  pair map updated. Placements: the cam_mcu template's L2/L5 blocks are left-aligned; Compact_Pro_PN_714_REV_D's data climbs moved 100 mil
   right.
 - **Shared rebuild (`work/schematic/orch/rp_shared.sh`, KiCad closed):** six boards x 3 builds give DRC 0 / 0 and
   samecopper identical. On S304_Nano_27FPS the only differences are the L1/L2 silk glyphs and the known ring-flat fill
@@ -536,7 +522,7 @@ RP work (2026-12-07; reports in schematic/reviews/):
 - **Crops for the user:** (answered-page crops, removed 2026-12-13).
 
 RP ended (2026-12-07). Open then, only on the user's word: X1's frequency on the half boards, boardview, the faithful
-design's pinched spokes, the S304_Nano_27FPS die model, B's U3 variant.
+design's pinched spokes, the S304_Nano_27FPS die model, Compact_PN_297_REV_2's U3 variant.
 
 ## After the stage: the half boards' oscillator X1 (2026-12-10)
 
@@ -549,7 +535,7 @@ generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 
 | S206_8FPS | 16MHz | ECS Inc. ECS-2520MV-160-BN-TR | 8 FPS |
 | S304_9FPS | 24MHz | ECS Inc. ECS-2520MV-240-BN-TR | 9 FPS |
 
-- "Similar to elsewhere": the only other clock part (A-D's X1, Murata XRCGB24M000F0L00R0) is a passive 2.0 x 1.6 mm
+- "Similar to elsewhere": the only other clock part (the camera boards' X1, Murata XRCGB24M000F0L00R0) is a passive 2.0 x 1.6 mm
   crystal; the half boards' X1 is an active 2.5 x 2.0 mm oscillator (OE / VDD on CAM_VCC2 2.8 V, OUT -> the die's
   MCLK), and Murata has no general 2520 CMOS oscillator (TCXOs only). So the family the symbol already names, ECS-2520MV (quartz, 1.6-3.6 V, CMOS,
   pins 1 OE, 2 GND, 3 OUT, 4 VDD), grade BN (+-50 ppm, -40..+85 C); both codes active at DigiKey. Datasheet
@@ -569,14 +555,14 @@ generator) that 16MHz is 8FPS, 24MHz is 9FPS". This closes the SC3 question (X1 
 The S304_Nano_27FPS die model (U3's 3D model on the photo's die, its wires then ending on the neighbouring land): the
 user (2026-12-10): "use as is" -> closed, no model variant.
 
-B's U3 model variant (the user's 18-wire model, stitches 0.76 mm out vs the photo's 0.556): the user (2026-12-10):
+Compact_PN_297_REV_2's U3 model variant (the user's 18-wire model, stitches 0.76 mm out vs the photo's 0.556): the user (2026-12-10):
 "use as is too" -> closed, the model stays as placed in step 8.
 
 The faithful design's pinched spokes: the user (2026-12-10) "fix it" -> fixed (docs/SENSORS.md "G5 results", the
 "Found, for the user's review" bullet; S206_32FPS / S304_18FPS rebuilt: `work/schematic/orch/sp_shared.sh`, outputs
 `sp_shared.out` / `sp_shared2.out`).
 
-**Resume here (2026-12-10)**: X1, die model, Compact's U3 and the spokes done. Open, only on the user's word: boardview.
+**Resume here (2026-12-10)**: X1, die model, Compact_PN_297_REV_2's U3 and the spokes done. Open, only on the user's word: boardview.
 
 Boardview (2026-12-11, the user: "create a boardview"): `tools/boardview.py` (README, Tools) writes a `.brd` and an
 HTML viewer per board into `output/<board folder>/boardview/`; the J1 pad maps on the sheets stay (a boardview is the PCB-side view).
@@ -594,19 +580,19 @@ The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, 
 
 | Board | SCLK / MOSI | MISO | Why |
 |---|---|---|---|
-| B | local labels | | the SPI note: die master, U2 (SSP0) slave |
-| A | bidirectional | bidirectional | SSP0 slave of the die in some firmwares, master of the half boards' flash in others |
-| D | input | output | fx2: slave only. Nano 200 runs SSP0 as the slave of a 206 die on a sensor board not among ours (`fw_pins_r2_pro_49x_nano200.md` 5.3); Nano 300 leaves the lines idle (`fw_pins_D.md` 3); no D firmware is the master |
+| Compact_PN_297_REV_2 | local labels | | the SPI note: die master, U2 (SSP0) slave |
+| Mosaic_PCB604_REV_B | bidirectional | bidirectional | SSP0 slave of the die in some firmwares, master of the half boards' flash in others |
+| Nano_PCB5070_REV_8 | input | output | fx2: slave only. Nano 200 runs SSP0 as the slave of a 206 die on a sensor board not among ours (`fw_pins_r2_pro_49x_nano200.md` 5.3); Nano 300 leaves the lines idle (`fw_pins_D.md` 3); no Nano_PCB5070_REV_8 firmware is the master |
 | S206_32FPS | output | input | the die only (P3, J1, Sensor sheet) |
 | S206_8FPS | bidirectional | bidirectional | die master in capture; the processor masters the flash while the die is in reset |
 | S304_9FPS, S304_Nano_27FPS | input | output | template `p3_plug` default (the flash view; S304_Nano_27FPS: open pins) |
-| C, S304_18FPS | - | - | no SPI labels (C: balls open; S304_18FPS: P3's SPI pins on GND) |
+| Compact_Pro_PN_714_REV_D, S304_18FPS | - | - | no SPI labels (Compact_Pro_PN_714_REV_D: balls open; S304_18FPS: P3's SPI pins on GND) |
 
 - **`SSP0_SSEL`** (fx1): the B10 - H1 link (P2_9 CTOUT_3 -> P1_0 SSP0_SSEL, the SCT-made slave select;
-  `fw_pins_names.md` F24) carries the global label `SSP0_SSEL` (template `mcu_gpio`) on A, B, D (C has no link); the
+  `fw_pins_names.md` F24) carries the global label `SSP0_SSEL` (template `mcu_gpio`) on Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Nano_PCB5070_REV_8 (Compact_Pro_PN_714_REV_D has no link); the
   PCB net `Net-(U2G-P1_0)` renamed by `schematic/rename/Mosaic_PCB604_REV_B|Compact_PN_297_REV_2|Nano_PCB5070_REV_8_ssel.yaml` (copper identical, samecopper x 9).
 - Published sheet texts cite the firmware check, not the user. Reports: `fix_fx1.md` (shared rebuild
-  `work/schematic/orch/fx_shared.sh`), review `fix_fx1_review_rfx.md` (all OK but D's view -> fx2), `fix_fx2.md`
-  (D's six label shapes + comment, docs/DRAFTING.md template rows; D's schematic and the S304_Nano_27FPS + D pair to rebuild).
+  `work/schematic/orch/fx_shared.sh`), review `fix_fx1_review_rfx.md` (all OK but Nano_PCB5070_REV_8's view -> fx2), `fix_fx2.md`
+  (Nano_PCB5070_REV_8's six label shapes + comment, docs/DRAFTING.md template rows; Nano_PCB5070_REV_8's schematic and the S304_Nano_27FPS + Nano_PCB5070_REV_8 pair to rebuild).
 - The whole firmware check (which firmware runs on which board, straps, every finding, the decisions, the renames):
   `docs/FIRMWARE.md`.

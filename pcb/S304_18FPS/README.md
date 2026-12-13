@@ -1,40 +1,25 @@
 # Board S304_18FPS (PCB2436 REV3) -- redrawn from its photos, every element decided by the agent
 
-> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
-> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
-
-> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
-> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
-> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
-> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
-
 > 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
-> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `<board folder>` = `output/camera/<model>/<revision>/` for the four camera boards (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
 > the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
 > `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
-> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
-> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
-> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
-> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
-> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
-> the review reports.
-
 > Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
 > models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
 > tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
 > files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
-> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths and board names of
 > their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
 
-Same principle, conventions, tools and agent rules as the main boards Mosaic, Compact, Compact_Pro and Nano: the shared
+Same principle, conventions, tools and agent rules as the main boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8: the shared
 inputs, the user's decisions for the sensor boards, the method and the stops are in `docs/SENSORS.md`; the principle,
 conventions, decision-file fields and tools in `docs/METHOD.md`; the agent rules in `docs/DRAFTING.md` (for this
 board every `Mosaic_PCB604_REV_B` in its commands and paths reads `S304_18FPS`). This file holds board S304_18FPS's inputs,
-measurements, results and status. Main board Mosaic; a split of Compact_Pro.
+measurements, results and status. Main board Mosaic_PCB604_REV_B; a split of Compact_Pro_PN_714_REV_D.
 
 ## Inputs
 
@@ -98,16 +83,16 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 - **35 parts** in `decisions/parts/bottom.yaml` (component side, 34) and `top.yaml` (sensor side: the die U3); TH2 / TH1 and
   H1-H3 stay step 2's (40 footprints in the build). P3 = DF40C-24DP-0.4V(51) at (643.11, 316.08) rot 270 (fp3a's plug; pin 1 = the right row's top
   contact under the MP tab); U2 = LP5907 (X2SON4) at (599.10, 93.56) rot 0, pin 1 from the copper (GND = the top-right
-  land, merged with the thermal diamond's pour); L1 / L2 / L3 0804 8-pin filter arrays; R2 10R array (C's R2 role); R1
+  land, merged with the thermal diamond's pour); L1 / L2 / L3 0804 8-pin filter arrays; R2 10R array (Compact_Pro_PN_714_REV_D's R2 role); R1
   51R, R5 22k, C1-C7 + C9 (0402); U3 the die, 23 fingers, rot 180 (die right of the row: pin 1 at the bottom; GND
-  fingers 1 / 18 / 20 joined to the bar as on C); TP1-TP18 the round test lands (17 x `TP_D18.3`, TP18 = the
+  fingers 1 / 18 / 20 joined to the bar as on Compact_Pro_PN_714_REV_D); TP1-TP18 the round test lands (17 x `TP_D18.3`, TP18 = the
   mask-defined contact `TP_PourMask_D25.2`).
 - **Names from the silk** (read in bottom view on B.Mask / @NoEpoxy*): C1 C2 C5 C4 C7 C6 down the left column, C9 (top,
   no C8 on the board), C3, R1, R2, R5 (no R3 / R4), U2, P3, L1, L2, **L3** (not L4: the digit is the 3 of 'P3'; the
-  first look read L4 on the phone photo). **Provisional names**: U3 (by role, C's), TP1-TP18 (by position).
+  first look read L4 on the phone photo). **Provisional names**: U3 (by role, Compact_Pro_PN_714_REV_D's), TP1-TP18 (by position).
 - **Values** (IMG_9516, matched to the parts by an affine fit of the holes): C1 2u2, C2 1n, C5 1n, C4 2u2, C7 1n, C6
-  2u2 (three pairs joined at pad 1, each one 2u2 + one 1n = C's 2.2 uF + 1 nF per sensor VCC pin), C9 2u2 (U2's
-  output), C3 2u2, R5 22k (U2's EN), R1 51R, R2 10R (C's R2 is 0R x 4). No label problems; no value on L1-L3 / U2 / P3.
+  2u2 (three pairs joined at pad 1, each one 2u2 + one 1n = Compact_Pro_PN_714_REV_D's 2.2 uF + 1 nF per sensor VCC pin), C9 2u2 (U2's
+  output), C3 2u2, R5 22k (U2's EN), R1 51R, R2 10R (Compact_Pro_PN_714_REV_D's R2 is 0R x 4). No label problems; no value on L1-L3 / U2 / P3.
 - **Land types**: the shared ones; one board-own type `X2SON4_DQN_W10.3_S304_18FPS` (U2: the shared type's 5.5 chamfer on a
   10.3 land gives draw.py PROBLEM lines; drawn as custom polygons, legs 5.41 measured). Known deviations kept: the
   left-column caps' pad 1 reads 18.25 wide (type 19), their pad 2 sits in the GND pour with relief slots (copper /
@@ -126,12 +111,12 @@ Private build `--work p3s304f`: no PROBLEM lines, readback 0, DRC 0 / 0. Scratch
 
 - **Vias (4a)**: 67 vias (S 56 6.9 / 15.5, L 11 8.6 / 18.5; vs304f, review rvv304f: V067 moved 0.75; ring sizes from the sanded face); `decisions/vias.yaml`, all through, each with its net.
 - **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); one difference (V049 joined to the F pour by a solid neck, n3a) -> agreed = team 2; 15 numbers on 49 objects (TH2 5, TH1 8), 20 vias unnumbered.
-- **Sense check (4c)**: sc304: + A = C; 12 numbered joins supported; MCLK used (R1 51R); the table's SPI pins P3.4 / 6 / 10 / 14 on GND (question 7); R2.5 open.
+- **Sense check (4c)**: sc304: + Mosaic_PCB604_REV_B = Compact_Pro_PN_714_REV_D; 12 numbered joins supported; MCLK used (R1 51R); the table's SPI pins P3.4 / 6 / 10 / 14 on GND (question 7); R2.5 open.
 - **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt304: 4 layers (In1 ground pour with the shutter joins as islands; the X-ray's TH1 / V062 traces fit).
-- **S2 answers** (2026-12-02; docs/SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 7a: the table's SPI pins on GND as read; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as C; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
+- **S2 answers** (2026-12-02; docs/SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN at P3; 7a: the table's SPI pins on GND as read; 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as Compact_Pro_PN_714_REV_D; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
-- **Routing (G3, stops S3a / S3b, 2026-12-02; docs/SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as C; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `output/sensor/S304 18FPS/pcb review/index.html` (build s3b).
+- **Routing (G3, stops S3a / S3b, 2026-12-02; docs/SENSORS.md "G3 S3a / S3b results")**: classes 0.07 / 0.22 mm, own 0.17 mm (B41 and the 6.6-6.9 keyholes / necks), 0.25 mm (U2 strip), 0.1 mm (the die-strip run-ons); outer F.Cu 21 / B.Cu 83 (t3a304f; U3.4 + V057 named U3_4 as Compact_Pro_PN_714_REV_D; review r3a304f: 2 wrong, fixed by f3a304f); inner In1 4 / In2 10 (t3b304f: x01 / x02 followed, #4 on In2 as 4a); left for step 6: the pours, the die strip and band, the GND strip; review page `output/sensor/S304 18FPS/pcb review/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; docs/SENSORS.md "G3 S3c results")**: drafter d3c304f, review r3c304f (8 wrong, fixed by f3c304f1 / f3c304f2: U2 land rule 8.84 with the GND band between U2.1 / U2.4 kept as zone ZB04 with its own rule (the user's S3c question 1), H2 rule 7.58, the strip's straight edge, the die strip's relief pockets, the three via-cap links as zones, R2's column flares); teardrops via 6.5 x 10.5, lands 4 x 7.5, none at L1-L3 / bond lands / keyholes; F pour + bond-window keep-out + supposed copper under the die, B pour (min width 1.0), In1 plane; DRC 0 unconnected, V057 via_dangling (step 8); review page `output/sensor/S304 18FPS/pcb review/index.html` (build s3c).
 ### Step 7 results: mask and silk (G4 S4a, 2026-12-03, stop S4a)
 

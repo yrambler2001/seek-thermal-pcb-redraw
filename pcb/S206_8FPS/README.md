@@ -1,38 +1,23 @@
 # Board S206_8FPS (PCB1830 REV2) -- redrawn from its photos, every element decided by the agent
 
-> 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
-> unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
-
-> 2026-12-12: the sensor boards were renamed S206_full -> S206_32FPS, S206_half -> S206_8FPS, S304_full -> S304_18FPS,
-> S304_half -> S304_9FPS, S304_full_27 -> S304_Nano_27FPS (land types: _S206F -> _S206_32FPS, _S206H -> _S206_8FPS,
-> _S304F -> _S304_18FPS, _S304H -> _S304_9FPS, _S27 -> _S304_Nano_27FPS). Every mention here uses the new names, dated
-> sections included; paths into the photo sets and the user's own folders keep the old ones, as do the review reports.
-
 > 2026-12-12: `out/` became `output/` (the user's layout; schematic/output_layout.yaml, tools/paths.py).
-> `<board folder>` = `output/camera/<model>/<revision>/` for Mosaic, Compact, Compact_Pro, Nano (e.g.
+> `<board folder>` = `output/camera/<model>/<revision>/` for the four camera boards (e.g.
 > `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/`) or `output/sensor/<board>/` (e.g. `output/sensor/S206 32FPS/`);
 > inside it the KiCad project, `fab/<set>/<set> <finish>/`, `boardview/`, `schematic review/`, `pcb review/`, and
 > the variant builds `jlcpcb/`, `pcbway/`; pairs in `output/pairs/<sensor> + <main>/`; the user's drawing copies in
 > `output/user/<board> draw/` (the rest removed 2026-12-13). Folder names have spaces (quote them in commands), file names
 > are unchanged. Folders that no longer exist (old trees, old comparison pages) keep their old out/ paths.
 
-> 2026-12-12: the camera boards were renamed after their silkscreens: Mosaic -> Mosaic_PCB604_REV_B, Compact ->
-> Compact_PN_297_REV_2, Compact_Pro -> Compact_Pro_PN_714_REV_D, Nano -> Nano_PCB5070_REV_8 (land types
-> ARRAY0804_8P_Mosaic / _Nano likewise). Commands, paths, file names, pair names and titles use the full names;
-> 'Mosaic', 'Compact', 'Compact_Pro' and 'Nano' in prose = that board. Product and firmware names (Seek Compact,
-> Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
-> the review reports.
-
 > Layout (2026-12-13): the boards' source folders are `pcb/<board>/` (inputs.yaml, decisions/, netlist/, reviews/,
 > models/, README.md) and `pcb/sensors_common/`; the docs are in `docs/` (METHOD.md: the method, conventions,
 > tools and board Mosaic_PCB604_REV_B's record; DRAFTING.md, SCHEMATIC.md, SENSORS.md, FIRMWARE.md); generated
 > files go to `output/` and `work/<board>/`; `selftest/`, `tools/`, `schematic/`, `schematic_common/`,
-> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths of
+> `datasheets/` and `photo/` are at the root (tools/paths.py `board_dir`). The review reports keep the paths and board names of
 > their day (`<board>/...` there = `pcb/<board>/...`, a root-level doc = `docs/...`, README.md = docs/METHOD.md).
 
 One of the five sensor boards: shared inputs, the user's decisions, the method and the stops are in `../../docs/SENSORS.md`;
 the principle, conventions, decision-file fields and tools in `../../docs/METHOD.md`, the agents' rules in `../../docs/DRAFTING.md`.
-Main board Mosaic; a split of board Compact (docs/SENSORS.md).
+Main board Mosaic_PCB604_REV_B; a split of board Compact_PN_297_REV_2 (docs/SENSORS.md).
 
 ## Inputs
 
@@ -93,16 +78,16 @@ Main board Mosaic; a split of board Compact (docs/SENSORS.md).
   free land sides only, point-symmetric pairs; `ed.py` = measure.py edges where traces / pours leave few free sides).
 - **Names**: the silk designators (B.Mask, read mirrored): P3, U2, U3 (the flash), U4, TP1, R1-R3, R5-R7, C1-C10, C13.
   The left column reads C1, C2, C5, C4, C7, C6 from the top; the top-right group U2, R5, C3 and C8 (its label half under
-  a via). **By role (provisional until step 4)**: U5 = the sensor die (B's / C's U3; U3 is printed on the flash), X1 =
+  a via). **By role (provisional until step 4)**: U5 = the sensor die (Compact_PN_297_REV_2's / Compact_Pro_PN_714_REV_D's U3; U3 is printed on the flash), X1 =
   the oscillator can and C11 = the fitted 0402 above it (both under the potting, no designator visible).
 - **Values** (IMG_9517): C1 / C4 / C6 / C3 / C8 / C10 2u2, C2 / C5 / C7 / C9 1n, C13 100n, R5 / R6 / R7 22k, R3 100r
-  (4-array), R2 10r (4-array, = B's R2); U2 LP5907SNX-2.8 (= B's U1), U3 blank top (MX25L3233F by S304_9FPS's marking),
+  (4-array), R2 10r (4-array, = Compact_PN_297_REV_2's R2); U2 LP5907SNX-2.8 (= Compact_PN_297_REV_2's U1), U3 blank top (MX25L3233F by S304_9FPS's marking),
   U4 SC-70-5 'AG' (unidentified), P3 DF40C-24DP-0.4V(51). The six-cap column's labels alternate above / below the row and
   two sit between parts: decided with the bodies (2u2 darker grey-brown, 1n light beige): pairs C1 / C2, C4 / C5, C6 / C7
-  = B's 2u2 + 1n filter pairs.
+  = Compact_PN_297_REV_2's 2u2 + 1n filter pairs.
 - **Pin 1**: P3 right row top (fp3a); U3 top-left (the silk dot); U4 top-left (fp3b); U2 rot 0 from the copper (the land
   joined to the thermal pad and the pour = GND pin 2, R5 + via = EN pin 3, C8 = OUT pin 1); the die rot 180 (die right of
-  its fingers, B's order turned: land 1 at the bottom); X1 by the type's convention only.
+  its fingers, Compact_PN_297_REV_2's order turned: land 1 at the bottom); X1 by the type's convention only.
 - **Under the potting** (no photo shows the lands; X-ray x_8055 registered on the mid-plane, B-face parallax (-4.25, +0.8)
   measured in it on the flash, R3, C3 and a B trace): **X1 (363.03, 131.83)** +-~0.8 from the lands' outer box (the lid
   hides the inner edges); S304_9FPS's can (363.08, 128.85) plus the boards' offset at U2 / U3 / U4 (+0.2..+0.9, +2.9..+3.1)
@@ -120,7 +105,7 @@ Main board Mosaic; a split of board Compact (docs/SENSORS.md).
   ends 481.91 / 504.34, the free outer ends 463.2 / 522.7 / 522.6 and a 4th ~462.4 on a trace taper); the shared
   END_L17.9 misses the outer ends by 1.0-1.9, END_L21.1 by 1.9-2.5; rows as END_L21.1 (within 0.3); centre unchanged.
   Check PNG `work/S206_8FPS/views/fx3b/chk_R3_BCu.png`.
-- **Step 3 fix (fx3b), TH2 / TH1** `value: TH` (B / C's value, on all five boards; was "shutter coil lead").
+- **Step 3 fix (fx3b), TH2 / TH1** `value: TH` (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D's value, on all five boards; was "shutter coil lead").
 - Fix build `--work fx3b`: readback 0, no PROBLEM lines, DRC 1 / 0 (H1's annular ring).
 - **Step 3 fix (fx3c), C11** `value: 100n` (the user's S1b answer 2a: as S304_9FPS's C11, provisional); R1 stays
   `dnp` (2a; hidden under the flex in the user's screenshot).
@@ -142,10 +127,10 @@ Main board Mosaic; a split of board Compact (docs/SENSORS.md).
 
 - **Vias (4a)**: 49 vias (one type 7.9 / 17.4; vs206h, review rvv206h: nothing wrong; the three under the potting from F rings, matching the user's screenshot); `decisions/vias.yaml`, all through, each with its net.
 - **Readings (4b)**: two independent readers (`netlist/team1|2/`), the X-ray reader (`netlist/xray/`); 4 differences (V004's spoke; V016 -> R3.4 / U3.5, V021 -> R3.2 / R6.1), n3a: team 1 -> agreed = team 1; 13 numbers on 45 objects (TH2 9, TH1 8), 6 vias unnumbered (3 under the potting).
-- **Sense check (4c)**: sc206: + A = B; all 12 numbered joins supported; X1's supply group (C11.1, X1.1, X1.4, V006) reaches nothing (question 4); land 15 open (question 3); the flash selected from reset (U4.2 on GND, odd; the user's S3c 2a, 2026-12-03: U4.2 on CAM_FRAME); R1 unfitted leaves P3.8 (MCLK) at R1 only.
+- **Sense check (4c)**: sc206: + Mosaic_PCB604_REV_B = Compact_PN_297_REV_2; all 12 numbered joins supported; X1's supply group (C11.1, X1.1, X1.4, V006) reaches nothing (question 4); land 15 open (question 3); the flash selected from reset (U4.2 on GND, odd; the user's S3c 2a, 2026-12-03: U4.2 on CAM_FRAME); R1 unfitted leaves P3.8 (MCLK) at R1 only.
 - **Nets**: `decisions/nets.yaml` 35 nets from `netlist/names_*.yaml` (names settled at S2; "INFERRED JOIN" marks a join made by an S2 answer).
 - **Layer trial**: lt206: 4 layers; an X-ray band V006 -> V034 (the flash supply) closes X1's supply.
-- **S2 answers** (2026-12-02; docs/SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N at P3; 2b: die lands 8-11 keep B's names; 3a: U5.15 on GND (inferred, under the die); 4b: X1 (X1.1 / X1.4 / C11.1, V006) on CAM_VCC2 by an inner join V006 -> V031 / V039 (inferred; not the X-ray band to V034); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as B; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
+- **S2 answers** (2026-12-02; docs/SENSORS.md "Stop S2: the user's answers"): 1a: FLAG- / FLAG+, VIN, ARESET_N at P3; 2b: die lands 8-11 keep Compact_PN_297_REV_2's names; 3a: U5.15 on GND (inferred, under the die); 4b: X1 (X1.1 / X1.4 / C11.1, V006) on CAM_VCC2 by an inner join V006 -> V031 / V039 (inferred; not the X-ray band to V034); 6a: TH1 / TH2 swapped (TH1 = FLAG-'s terminal near die land 1, as Compact_PN_297_REV_2; every mention in this board's yaml files and this README swapped with it); 8a: 4 copper layers.
 
 - **Routing (G3, stops S3a / S3b, 2026-12-02; docs/SENSORS.md "G3 S3a / S3b results")**: classes 3 / 7 / 9 mil, own 0.1 mm (F.Cu V011 - U5.16, V012 - U5.14; V031 - U5.2 is thin: the review's measurement, against the survey); outer F.Cu 15 / B.Cu 55 (t3a206h, incl. the supposed copper under the potting from the user's screenshot and the land 13 / 15 stubs; review r3a206h: 1 wrong, fixed by f3a206); inner In1 4 / In2 11 (t3b206h: FPA_EN on x02 measured through the F window, E1 V006 -> V039 for the S2 4b join); left for step 6: the pours, the die-attach pad, the keep-outs; review page `output/sensor/S206 8FPS/pcb review/index.html` (build s3b).
 - **Pours (G3, stop S3c, 2026-12-02; docs/SENSORS.md "G3 S3c results")**: drafter d3c206h, review r3c206h (14 wrong, fixed by f3c206h1 / f3c206h2 / f3c206h3; W7 / W8 thin necks and W11 P3's gap known differences); teardrops via 8.5 x 13, lands 4 x 11, none at the bond lands; 10 pour rules; F ring pour + die-window keep-out + supposed die-attach pad, B pour + potting-circle keep-out, H2 keep-out, In1 plane (every GND via by an orthogonal relief: the X-ray's equalised image reads one thin layer black); EX01 the user's 6a (U5.15 unconnected, the new exclusion kind); **U4.2 on CAM_FRAME** (the user's S3c answer 2a, 2026-12-03: nets.yaml and the agreed B.Cu reading changed; fixer f3c206h4: TB056 R6.1 -> U4.2 thin, JB28 removed, ZB01's strip removed; `reviews/step6_fix_f3c206h4.md`); DRC 0 unconnected, H1 annular, land 13 / 15 stubs (step 8); review page `output/sensor/S206 8FPS/pcb review/index.html` (build s3c).
