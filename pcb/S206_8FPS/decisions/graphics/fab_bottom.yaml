@@ -1,5 +1,5 @@
 # S206_8FPS: the fab's marks on the component side (step 7, S4a drafter d4a206hs, 2026-12-03), traced on B.Fab, NOT
-# printed (the user's G4 answer; as B / C / D's fab marks): "94V-0" and the date code "1220" in one row, "JK1" (J under
+# printed (the user's G4 answer; as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8's fab marks): "94V-0" and the date code "1220" in one row, "JK1" (J under
 # H1's scorch) and a filled triangle in the row above; a UL logo may lie under the scorch (not visible: not drawn; one
 # ink remnant at (187, 14) by the top edge, beside the scorch, of unknown shape: not drawn). Texts in KiCad's stroke font
 # at the printed boxes (B.Mask, b channel thr 165), rot 90 mirrored as printed; drawn = printed - 0.25 per side.

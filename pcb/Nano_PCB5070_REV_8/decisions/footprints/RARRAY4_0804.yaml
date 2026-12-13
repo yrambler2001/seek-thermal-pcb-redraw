@@ -1,8 +1,8 @@
 name: RARRAY4_0804
 type: smd
-mask: 2.2   # step 7a surveys (D/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: R3: 2.20 (n 14 axes)
+mask: 2.2   # step 7a surveys (pcb/Nano_PCB5070_REV_8/reviews/step7a_survey_top.md / _bottom.md), orchestrator 2026-11-25: R3: 2.20 (n 14 axes)
 note: >-
-  Board D bottom, p3b (step 3). R3, 4 x 10k convex array (0804 = 2.0 x 1.0 mm body, isolated: 1-8, 2-7, 3-6,
+  Board Nano_PCB5070_REV_8 bottom, p3b (step 3). R3, 4 x 10k convex array (0804 = 2.0 x 1.0 mm body, isolated: 1-8, 2-7, 3-6,
   4-5; Bourns CAY10 as the example). Defined in top view: pins 1-4 down the left column, 5-8 up the right.
   Measured on B.Cu (3BottomNoMask, not yet registered), Otsu edges, 5 profiles per side, 8 lands (the right
   column free; the left column's 4 lands are joined by necks into one bus, its outer edges agree): land width
@@ -10,7 +10,7 @@ note: >-
   (15.27 / 14.81 / ~14.6), inner lands 10.1 (10.26 / 9.92); all three gaps between lands 9.7 (9.6-9.8), so the
   end lands reach outwards: centres +-32.3 (32.36 / 32.26) and +-9.88 (9.82 / 9.94) from the middle; outer span
   79.6. (CAY10's example: 0.5 pitch, 0.40 / 0.30 lands, 1.0 mm between columns.) No polarity (isolated array).
-model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Resistor_SMD)", note: "R3, 4 x 10k isolated resistor array 0804 with convex terminals (no MPN in parts D.txt; not board A's part, whose R3 is a 4 x 0201 Panasonic EXB-18V). The land note's example, Bourns CAY10-xxxJ4 (type Y = convex): 2.0 +-0.1 x 1.0 +-0.1 x 0.35 +-0.1 mm, pitch 0.5 (datasheet p.2). KiCad's R_Array_Convex_4x0402 is 1.0 x 2.0 x 0.35 mm, pitch 0.5, convex: exact for this package. Pins 1-4 down the left, 5-8 up the right, as KiCad's footprint: no offset / rotation (the model is symmetric). Checked in private build m38 (step 8d): kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/D/views/m38): body 1.000 x 2.000 x 0.350 mm centred, seated on the bottom surface, the 8 terminals on the 8 lands (end terminals y +-26.8..39.4 mil on lands +-24.8..39.8, inner +-6.3..13.4 on +-4.8..14.9; x +-9.8..19.7 on the inner halves of the lands)."}
+model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Resistor_SMD)", note: "R3, 4 x 10k isolated resistor array 0804 with convex terminals (no MPN in parts D.txt; not board Mosaic_PCB604_REV_B's part, whose R3 is a 4 x 0201 Panasonic EXB-18V). The land note's example, Bourns CAY10-xxxJ4 (type Y = convex): 2.0 +-0.1 x 1.0 +-0.1 x 0.35 +-0.1 mm, pitch 0.5 (datasheet p.2). KiCad's R_Array_Convex_4x0402 is 1.0 x 2.0 x 0.35 mm, pitch 0.5, convex: exact for this package. Pins 1-4 down the left, 5-8 up the right, as KiCad's footprint: no offset / rotation (the model is symmetric). Checked in private build m38 (step 8d): kicad-cli GLB export measured in footprint coordinates, and kicad-cli renders top / bottom / angled (work/Nano_PCB5070_REV_8/views/m38): body 1.000 x 2.000 x 0.350 mm centred, seated on the bottom surface, the 8 terminals on the 8 lands (end terminals y +-26.8..39.4 mil on lands +-24.8..39.8, inner +-6.3..13.4 on +-4.8..14.9; x +-9.8..19.7 on the inner halves of the lands)."}
 pads:
   - {num: 1, shape: rect, at: [-19.875, -32.3], size: [19.9, 15.0]}
   - {num: 2, shape: rect, at: [-19.875, -9.88], size: [19.9, 10.1]}

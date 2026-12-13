@@ -1,5 +1,5 @@
-# Board D: the symbol of every part (orchestrator, 2026-12-04, phase 2; from schematic/reviews/symbols_sy1..3.md and
-# board C's choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
+# Board Nano_PCB5070_REV_8: the symbol of every part (orchestrator, 2026-12-04, phase 2; from schematic/reviews/symbols_sy1..3.md and
+# board Compact_Pro_PN_714_REV_D's choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
 - {refs: [R1, R2, R4, R5, R6, R7, R8, R9, R19, R22, R24, R25, R26], symbol: "Device:R"}
 - {ref: R3, symbol: "Device:R_Pack04"}
 - {refs: [C1, C2, C3, C4, C5, C6, C8, C9, C10, C12, C13, C14, C19, C20, C21, C22, C23, C24, C25, C26, C27], symbol: "Device:C"}
@@ -15,5 +15,5 @@
 - {ref: U7, symbol: "family:FSUSB42UMX"}
 - {ref: X1, symbol: "family:XRCGB24M"}
 - {ref: P1, symbol: "family:CX60-24S-UNIT"}
-- {ref: J1, symbol: "Connector_Generic:Conn_01x10"}   # pad field drawn as one column (as C, rv1-q1)
+- {ref: J1, symbol: "Connector_Generic:Conn_01x10"}   # pad field drawn as one column (as Compact_Pro_PN_714_REV_D, rv1-q1)
 - {ref: J3, symbol: "Connector_Generic:Conn_02x12_Odd_Even"}

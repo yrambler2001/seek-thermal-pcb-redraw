@@ -1,8 +1,8 @@
-# Role map of the pair project S304_Nano_27FPS + D vs the complete board C (tools/sch.py --pair draws the pair project
+# Role map of the pair project S304_Nano_27FPS + Nano_PCB5070_REV_8 vs the complete board Compact_Pro_PN_714_REV_D (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
 # drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S304_Nano_27FPS/reviews/
 # step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
-# D's own blocks (docs/DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_9FPS+A.yaml (header).
+# Nano_PCB5070_REV_8's own blocks (docs/DRAFTING.md style 8: Nano_PCB5070_REV_8's USB and U6 are Nano_PCB5070_REV_8's own). The map's keys: S304_9FPS+A.yaml (header).
 pair: S304_Nano_27FPS+Nano_PCB5070_REV_8
 complete: Compact_Pro_PN_714_REV_D
 split: "S304_Nano_27FPS + Nano_PCB5070_REV_8 = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."
@@ -35,20 +35,20 @@ roles:
     U5: U5
     X1: X1
     J1: J1
-    U3: L3                                                      # ESD array ECMF02-4CMX8 (L3 on C)
-    P1: {ref: J2, pins: {A4: 1, A7: 2, A6: 3, A1: 5}}           # USB connector: USB-C (D) for C's micro-B J2
+    U3: L3                                                      # ESD array ECMF02-4CMX8 (L3 on Compact_Pro_PN_714_REV_D)
+    P1: {ref: J2, pins: {A4: 1, A7: 2, A6: 3, A1: 5}}           # USB connector: USB-C (Nano_PCB5070_REV_8) for Compact_Pro_PN_714_REV_D's micro-B J2
     FB1: {ref: L1, pins: swap}                                  # VBUS -> VIN bead
     FB2: {ref: L4, pins: swap}                                  # connector ground bead
-    FB3: L27                                                    # VIN -> VIN_A (bead on D, 2.2uH on C)
+    FB3: L27                                                    # VIN -> VIN_A (bead on Nano_PCB5070_REV_8, 2.2uH on Compact_Pro_PN_714_REV_D)
     FB4: L6
     FB5: L7
-    L2: L2                                                      # camera data filter DATA0-3 (same as C's)
+    L2: L2                                                      # camera data filter DATA0-3 (same as Compact_Pro_PN_714_REV_D's)
     L5: {ref: L5, pins: {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5}}   # DATA4-7
     L8: {ref: L8, pins: swap}
-    U6: {ref: U6, pins: {A1: 6, A2: 8, B1: 2, B2: 1}}           # authentication chip: MFI343 (D) for C's MFI337
+    U6: {ref: U6, pins: {A1: 6, A2: 8, B1: 2, B2: 1}}           # authentication chip: MFI343 (Nano_PCB5070_REV_8) for Compact_Pro_PN_714_REV_D's MFI337
     R6: {ref: R11, pins: swap}                                  # I2C SCL pull-up
     R7: {ref: R10, pins: swap}                                  # I2C SDA pull-up
-    C5: {ref: C18, pins: swap}                                  # the authentication chip's bypass (C18: DNP on C)
+    C5: {ref: C18, pins: swap}                                  # the authentication chip's bypass (C18: DNP on Compact_Pro_PN_714_REV_D)
     C4: C13                                                     # 100n on USB0_VDDA3V3
     C1: C1
     C2: C2
@@ -83,11 +83,11 @@ through:
     L1: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # filter on PCLK / RW / FRAME / ARESET_N (printed U1 until 2026-12-07)
     L2: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA0-3 (printed U2 until 2026-12-07)
     L3: [[1, 8], [2, 7], [3, 6], [4, 5]]                        # second filter in series on DATA4-7
-    R1: [[1, 2]]                                                # MCLK series 51R, before D's R4
+    R1: [[1, 2]]                                                # MCLK series 51R, before Nano_PCB5070_REV_8's R4
   Nano_PCB5070_REV_8:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
-    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: the filter L1)
+    R5: [[1, 2]]                                                # Compact_Pro_PN_714_REV_D's PCLK series 100R (the pair: the filter L1)
 extra:
   S304_Nano_27FPS:
     - {refs: [H3, H4, H5], note: "holes"}

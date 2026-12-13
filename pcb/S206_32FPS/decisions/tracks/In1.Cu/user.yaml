@@ -1,4 +1,4 @@
-# S206_32FPS In1.Cu -- tracks drawn by the user in KiCad (out/S206_full_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
+# S206_32FPS In1.Cu -- tracks drawn by the user in KiCad (out/S206_32FPS_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
 - {id: TU001, net: "FLAG+", w: 2.76, path: [TH2.1, [117.92, 492.6323], [123.0889, 497.8012], [123.3012, 497.8012], [157.2382, 531.7382]], note: "drawn by the user in KiCad (2026-12-04)"}
 - {id: TJ003, net: "FPA_EN", w: 2.76, path: [V007, [607.2, 226.304], [537.4, 296.104], V022], note: "re-routed by the user in KiCad (2026-12-04; was TJ003: the agent's route is in git history)"}
 - {id: TJ004, net: "FLAG-", w: 2.76, path: [TH1.1, [130.9611, 553.76], [162.2011, 585], [324.8, 585], V055], note: "re-routed by the user in KiCad (2026-12-04; was TJ004: the agent's route is in git history)"}

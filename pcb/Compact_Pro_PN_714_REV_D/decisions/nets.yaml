@@ -1,60 +1,60 @@
-# Netlist of board C (step 4, orchestrator, 2026-11-27). One line per net: the pads it joins.
+# Netlist of board Compact_Pro_PN_714_REV_D (step 4, orchestrator, 2026-11-27). One line per net: the pads it joins.
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/C_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
-# 2026-12-04 (schematic sync, the user's 13a): net names synced to KiCad's names in C's schematic (/<sheet>/NAME for local labels, Net-(REF-PIN) for unlabelled nets; schematic/rename/C_sync.yaml, 47 renames by tools/rename.py; copper unchanged, samecopper).
-# Evidence: two independent strictly visual per-layer readings of all 6 copper photos (C/netlist/team1, team2;
+# 2026-12-04 (schematic sync, the user's 13a): net names synced to KiCad's names in Compact_Pro_PN_714_REV_D's schematic (/<sheet>/NAME for local labels, Net-(REF-PIN) for unlabelled nets; schematic/rename/C_sync.yaml, 47 renames by tools/rename.py; copper unchanged, samecopper).
+# Evidence: two independent strictly visual per-layer readings of all 6 copper photos (pcb/Compact_Pro_PN_714_REV_D/netlist/team1, team2;
 # B.Cu read in a west and an east part per team): the same on In1 / In2 / In4; 17 layer differences (F.Cu 8, In3 2,
-# B.Cu 7) and 30 doubtful spots settled by third visual readers (C/netlist/team3, C/reviews/step4b_spots_n3_*.md;
-# F.Cu as team 2, B.Cu spot B4 as team 2, the rest as team 1) -> C/netlist/agreed. Datasheet sense checks
-# (C/reviews/step4_netlist_sense_check_P.md, _S.md): no reading error, no part mirrored / rotated; U3's pin 1 at
-# the top confirmed (DATA0..7 on SGPIO0..7 in order). Names: board A's / D's where the signal is the same; new:
+# B.Cu 7) and 30 doubtful spots settled by third visual readers (pcb/Compact_Pro_PN_714_REV_D/netlist/team3, pcb/Compact_Pro_PN_714_REV_D/reviews/step4b_spots_n3_*.md;
+# F.Cu as team 2, B.Cu spot B4 as team 2, the rest as team 1) -> pcb/Compact_Pro_PN_714_REV_D/netlist/agreed. Datasheet sense checks
+# (pcb/Compact_Pro_PN_714_REV_D/reviews/step4_netlist_sense_check_P.md, _S.md): no reading error, no part mirrored / rotated; U3's pin 1 at
+# the top confirmed (DATA0..7 on SGPIO0..7 in order). Names: board Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's where the signal is the same; new:
 # CAM_* (the sensor, the user's pin list; the orchestrator chose CAM_ for both checkers' SENS_ / CAM_ proposals),
 # SHUTTER_A = TH2 (on the lower U2 ball D8) / SHUTTER_B = TH1 (the user's names; sS's rule), CP_RST, P1_14, U3_4.
-# Vias carry their net in C/decisions/vias/*.yaml.
+# Vias carry their net in pcb/Compact_Pro_PN_714_REV_D/decisions/vias/*.yaml.
 # 46 pads join nothing (no net): FID1.1, FID2.1, FID3.1, FID4.1, FID5.1, FID6.1, H1.1, H2.1, H3.1, H4.1, H5.1, J2.MP, R2.5, U2.A10, U2.A8, U2.A9, U2.B10, U2.B4, U2.B5, U2.B9, U2.C3, U2.C5, U2.E10, U2.E8, U2.E9, U2.F7, U2.F8, U2.G6, U2.H1, U2.H4, U2.H5, U2.H7, U2.J1, U2.J10, U2.J2, U2.K1, U2.K2, U2.K9, U3.22, U3.23, U3.3, U6.3, U6.4, U6.5, X1.2, X1.4.
-- {net: GND, pads: [C1.2, C10.2, C13.1, C14.1, C15.2, C16.1, C17.1, C18.1, C19.2, C2.1, C20.1, C21.2, C22.1, C24.1, C25.1, C26.1, C27.1, C3.2, C4.1, C5.1, C6.2, C7.2, C8.2, C9.2, J1.6, J1.8, L3.5, L3.8, L4.1, L7.1, R1.1, R22.1, R24.1, R26.1, U1.2, U1.5, U2.A1, U2.A2, U2.A3, U2.A4, U2.A5, U2.B3, U2.C8, U2.C9, U2.D4, U2.D5, U2.F6, U2.F9, U2.G5, U2.G8, U2.J3, U2.J6, U2.K6, U3.1, U3.18, U3.20, U4.6, U4.7, U5.4, U6.1], note: "P: A / D name: VSSIO balls, regulator / flash / CP / sensor grounds, decoupling returns, tied ADC / WAKEUP / RTCX1 / CLK2 / port-6 strap balls; vias VCE001 VCE002 VCE006 VCE016 VCE021 VCE026 VCE031 VCE034 VCW001 VCW006 VCW020 VCW022 VCW028 VCW033 VCW035 VE005 VE006 VE010 VE011 VE012 VE013 VE014 VE018 VE019 VE020 VE027 VE029 VE033 VE036 VE037 VW009 VW014 VW025"}
-- {net: VDD, pads: [C10.1, C18.2, C23.1, C24.2, C25.2, C26.2, C27.2, C6.1, C8.1, C9.1, L8.1, R10.2, R11.2, R19.1, R25.1, R3.5, R3.6, R3.7, R3.8, TP7.1, U2.C10, U2.C6, U2.E4, U2.E5, U2.F10, U2.F4, U2.K5, U6.8], note: "P: A / D name: buck output (L8, top of R19), 2.28 V; VDDREG + VDDIO; P2_7 / P2_8 straps; R3 / R10 / R11 pull-ups; U6 VCC; vias VCE005 VCE028 VCE030 VCW002 VCW005 VCW011 VCW017 VCW018 VCW034 VE004 VE007 VE023 VE024 VE025 VE026"}
-- {net: "+2V8", pads: [C2.2, C22.2, C7.1, L6.1, R2.1, R2.2, R2.3, R2.4, TP9.1, U1.1, U5.8], note: "P: A / D name: LP5907-2.8 OUT; flash VCC; L6 to USB0; R2 to the sensor; vias VCW016 VE032 VE035 VW019 VW020"}
+- {net: GND, pads: [C1.2, C10.2, C13.1, C14.1, C15.2, C16.1, C17.1, C18.1, C19.2, C2.1, C20.1, C21.2, C22.1, C24.1, C25.1, C26.1, C27.1, C3.2, C4.1, C5.1, C6.2, C7.2, C8.2, C9.2, J1.6, J1.8, L3.5, L3.8, L4.1, L7.1, R1.1, R22.1, R24.1, R26.1, U1.2, U1.5, U2.A1, U2.A2, U2.A3, U2.A4, U2.A5, U2.B3, U2.C8, U2.C9, U2.D4, U2.D5, U2.F6, U2.F9, U2.G5, U2.G8, U2.J3, U2.J6, U2.K6, U3.1, U3.18, U3.20, U4.6, U4.7, U5.4, U6.1], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: VSSIO balls, regulator / flash / CP / sensor grounds, decoupling returns, tied ADC / WAKEUP / RTCX1 / CLK2 / port-6 strap balls; vias VCE001 VCE002 VCE006 VCE016 VCE021 VCE026 VCE031 VCE034 VCW001 VCW006 VCW020 VCW022 VCW028 VCW033 VCW035 VE005 VE006 VE010 VE011 VE012 VE013 VE014 VE018 VE019 VE020 VE027 VE029 VE033 VE036 VE037 VW009 VW014 VW025"}
+- {net: VDD, pads: [C10.1, C18.2, C23.1, C24.2, C25.2, C26.2, C27.2, C6.1, C8.1, C9.1, L8.1, R10.2, R11.2, R19.1, R25.1, R3.5, R3.6, R3.7, R3.8, TP7.1, U2.C10, U2.C6, U2.E4, U2.E5, U2.F10, U2.F4, U2.K5, U6.8], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: buck output (L8, top of R19), 2.28 V; VDDREG + VDDIO; P2_7 / P2_8 straps; R3 / R10 / R11 pull-ups; U6 VCC; vias VCE005 VCE028 VCE030 VCW002 VCW005 VCW011 VCW017 VCW018 VCW034 VE004 VE007 VE023 VE024 VE025 VE026"}
+- {net: "+2V8", pads: [C2.2, C22.2, C7.1, L6.1, R2.1, R2.2, R2.3, R2.4, TP9.1, U1.1, U5.8], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: LP5907-2.8 OUT; flash VCC; L6 to USB0; R2 to the sensor; vias VCW016 VE032 VE035 VW019 VW020"}
 - {net: VBUS, pads: [J1.7, J2.1, L1.1, L3.1, U2.E3], note: "P: A name: connector VBUS, ECMF VBUS, USB0_VBUS, L1 input; vias VCE010 VCE014 VE008 VE031"}
-- {net: VIN, pads: [C1.1, L1.2, L27.1, TP8.1, U4.4, U4.5], note: "P: A / D name: VBUS after L1; U4 VIN + EN; vias VE009 VE022"}
-- {net: /MCU/RESET_N, pads: [C19.1, J1.5, R3.3, U2.B6], note: "P: A / D name; vias VCE023 VCE033 VCW009 VE030"}
+- {net: VIN, pads: [C1.1, L1.2, L27.1, TP8.1, U4.4, U4.5], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: VBUS after L1; U4 VIN + EN; vias VE009 VE022"}
+- {net: /MCU/RESET_N, pads: [C19.1, J1.5, R3.3, U2.B6], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias VCE023 VCE033 VCW009 VE030"}
 - {net: CAM_VCC2, pads: [C17.2, C5.2, R2.6, TP3.1, TP4.1, U3.2], note: "P: new: +2V8 branch (R2 line 3-6) to sensor VCC pin 2; vias VW010"}
-- {net: BUCK_MODE, pads: [R1.2, U2.H6, U4.2], note: "P: A / D name: U4 MODE, R1 pull-down, P1_10; vias VCW024 VCW032 VE016 VW027"}
+- {net: BUCK_MODE, pads: [R1.2, U2.H6, U4.2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: U4 MODE, R1 pull-down, P1_10; vias VCW024 VCW032 VE016 VW027"}
 - {net: /Camera/CAM_FRAME, pads: [U2.J4, U2.J7, U2.K7, U3.14], note: "S: sensor FRAME_P to P1_5 (SGPIO15) + P1_11 + P1_12 (SGPIO8); vias VCE025 VCW027 VCW031"}
 - {net: CAM_VCC21, pads: [C15.1, C3.1, R2.8, TP1.1, U3.21], note: "P: new: +2V8 branch (R2 line 1-8) to sensor VCC pin 21; vias VW026"}
 - {net: CAM_VCC19, pads: [C16.2, C4.2, R2.7, TP2.1, U3.19], note: "P: new: +2V8 branch (R2 line 2-7) to sensor VCC pin 19; vias VW021"}
-- {net: /MCU/TMS_SWDIO, pads: [J1.2, R3.4, U2.C4], note: "P: A / D name; S: A's name; vias VCE009 VCE022 VCE035"}
+- {net: /MCU/TMS_SWDIO, pads: [J1.2, R3.4, U2.C4], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name; vias VCE009 VCE022 VCE035"}
 - {net: /Camera/CAM_RW, pads: [U2.H8, U2.J9, U2.K10, U3.15], note: "S: sensor RW_P to P1_13 (SGPIO9) + P6_2 + P1_20 (SGPIO13); vias VCW023 VCW029"}
 - {net: FLAG+, pads: [C11.2, R8.2, TH2.1, U2.D8], note: "S: coil terminal TH2: P2_3 direct (lower ball D8), P1_17 via R8, C11; vias VW001"}
-- {net: USB0_VDDA3V3, pads: [C13.2, L6.2, U2.D1, U2.D2], note: "P: A / D name; vias VCE008"}
-- {net: USB_DM_CONN, pads: [J1.10, J2.2, L3.2], note: "S: A's name: connector-side D-; vias VE015 VE038"}
-- {net: USB_DP_CONN, pads: [J1.9, J2.3, L3.3], note: "S: A's name: connector-side D+; vias VE017 VE034"}
-- {net: USB0_VSSA, pads: [L7.2, U2.D3, U2.F2], note: "P: A / D name; vias VCE007 VCE011"}
-- {net: I2C0_SDA, pads: [R10.1, U2.E6, U6.2], note: "S: D's name: I2C0_SDA E6 -> U6 SDA, R10 2k2 pull-up; vias VCW015 VE002"}
-- {net: I2C0_SCL, pads: [R11.1, U2.D6, U6.6], note: "S: D's name: I2C0_SCL D6 -> U6 SCL, R11 2k2 pull-up; vias VCW012 VE001"}
+- {net: USB0_VDDA3V3, pads: [C13.2, L6.2, U2.D1, U2.D2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias VCE008"}
+- {net: USB_DM_CONN, pads: [J1.10, J2.2, L3.2], note: "S: Mosaic_PCB604_REV_B's name: connector-side D-; vias VE015 VE038"}
+- {net: USB_DP_CONN, pads: [J1.9, J2.3, L3.3], note: "S: Mosaic_PCB604_REV_B's name: connector-side D+; vias VE017 VE034"}
+- {net: USB0_VSSA, pads: [L7.2, U2.D3, U2.F2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias VCE007 VCE011"}
+- {net: I2C0_SDA, pads: [R10.1, U2.E6, U6.2], note: "S: Nano_PCB5070_REV_8's name: I2C0_SDA E6 -> U6 SDA, R10 2k2 pull-up; vias VCW015 VE002"}
+- {net: I2C0_SCL, pads: [R11.1, U2.D6, U6.6], note: "S: Nano_PCB5070_REV_8's name: I2C0_SCL D6 -> U6 SCL, R11 2k2 pull-up; vias VCW012 VE001"}
 - {net: /Camera/CAM_ARESET_N, pads: [U2.J5, U2.K4, U3.13], note: "P: new: sensor reset ARESET_N from P1_9 + P1_6; S: sensor ARESET_N from P1_9 + P1_6 (GPIOs); vias VCE024 VCW025"}
 - {net: FLAG-, pads: [C11.1, R9.1, TH1.1, U2.D9], note: "S: coil terminal TH1: P2_4 direct (D9), P2_5 via R9, C11; vias none"}
-- {net: VDDA, pads: [C12.1, R25.2, U2.B2], note: "P: A / D name; vias VCE003"}
-- {net: VSSA, pads: [C12.2, R26.2, U2.C2], note: "P: A / D name; vias VCE004"}
-- {net: VIN_A, pads: [C14.2, L27.2, U1.3, U1.4], note: "P: A / D name: U1 IN + EN after L27; vias none"}
-- {net: Net-(U4-FB), pads: [C23.2, R19.2, R24.2, U4.3], note: "P: A / D name: U4 FB; vias none"}
-- {net: /MCU/TDI, pads: [J1.3, U2.G3], note: "P: A / D name; S: A's name; vias VCE019 VCE029"}
-- {net: /USB/USB0_ID, pads: [J2.4, L3.4, U2.F1], note: "S: A's name: J2.4 ID, ECMF ID, USB0_ID; vias VE021"}
-- {net: Net-(J2-Pin_5), pads: [J2.5, L4.2], note: "P: A name: cable ground before L4; S: A's name: cable ground -> L4 -> GND (shared with sP); vias VCE015 VE028"}
-- {net: Net-(U2E-P1_15), pads: [L2.6, U2.K8], note: "S: A's / D's name: MCU side of L2 line 3-6 (P1_15 = SGPIO2); vias VCW030 VW013"}
-- {net: Net-(U2E-P0_1), pads: [L2.7, U2.G1], note: "S: A's / D's name: MCU side of L2 line 2-7 (P0_1 = SGPIO1); vias VCE013 VW016"}
-- {net: Net-(U2E-P0_0), pads: [L2.8, U2.G2], note: "S: A's / D's name: MCU side of L2 line 1-8 (P0_0 = SGPIO0); vias VCE020 VW018"}
-- {net: Net-(U2E-P2_2), pads: [L5.6, U2.F5], note: "S: A's / D's name: MCU side of L5 (P2_2 = SGPIO6); vias VCW019 VW004"}
-- {net: Net-(U2E-P2_1), pads: [L5.7, U2.G7], note: "S: A's / D's name for ball G7 (P2_1); used here as SGPIO5 = DATA5; vias VCW021 VW007"}
-- {net: /MCU/DBGEN, pads: [R3.2, U2.A6], note: "P: A / D name; S: A's name (shared with sP if it counts DBGEN as a strap); vias VCE027 VCW004"}
-- {net: Net-(U2E-P1_14), pads: [R5.2, U2.J8], note: "P: A / D style for the MCU side of a series resistor (as P1_17, P2_5): P1_14 (J8, SGPIO10 clock input); S: MCU side of R5: P1_14 = SGPIO10 (pixel clock in); named like A's P1_17 / P2_5; vias VCW026 VW024"}
-- {net: /MCU/SPIFI_SIO2, pads: [U2.B7, U5.3], note: "S: A's / D's name: P3_5 -> /WP (IO2); vias VCE032 VCW008"}
-- {net: /MCU/SPIFI_MISO, pads: [U2.C7, U5.2], note: "S: A's / D's name: P3_6 -> DO (IO1); vias VCW010 VCW037"}
-- {net: /MCU/SPIFI_MOSI, pads: [U2.D7, U5.5], note: "S: A's / D's name: P3_7 -> DI (IO0); vias VCE018 VCW014"}
-- {net: /MCU/SPIFI_CS, pads: [U2.E7, U5.1], note: "S: A's / D's name: P3_8 -> /CS; vias VCW013 VCW036"}
+- {net: VDDA, pads: [C12.1, R25.2, U2.B2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias VCE003"}
+- {net: VSSA, pads: [C12.2, R26.2, U2.C2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias VCE004"}
+- {net: VIN_A, pads: [C14.2, L27.2, U1.3, U1.4], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: U1 IN + EN after L27; vias none"}
+- {net: Net-(U4-FB), pads: [C23.2, R19.2, R24.2, U4.3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: U4 FB; vias none"}
+- {net: /MCU/TDI, pads: [J1.3, U2.G3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name; vias VCE019 VCE029"}
+- {net: /USB/USB0_ID, pads: [J2.4, L3.4, U2.F1], note: "S: Mosaic_PCB604_REV_B's name: J2.4 ID, ECMF ID, USB0_ID; vias VE021"}
+- {net: Net-(J2-Pin_5), pads: [J2.5, L4.2], note: "P: A name: cable ground before L4; S: Mosaic_PCB604_REV_B's name: cable ground -> L4 -> GND (shared with sP); vias VCE015 VE028"}
+- {net: Net-(U2E-P1_15), pads: [L2.6, U2.K8], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L2 line 3-6 (P1_15 = SGPIO2); vias VCW030 VW013"}
+- {net: Net-(U2E-P0_1), pads: [L2.7, U2.G1], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L2 line 2-7 (P0_1 = SGPIO1); vias VCE013 VW016"}
+- {net: Net-(U2E-P0_0), pads: [L2.8, U2.G2], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L2 line 1-8 (P0_0 = SGPIO0); vias VCE020 VW018"}
+- {net: Net-(U2E-P2_2), pads: [L5.6, U2.F5], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L5 (P2_2 = SGPIO6); vias VCW019 VW004"}
+- {net: Net-(U2E-P2_1), pads: [L5.7, U2.G7], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name for ball G7 (P2_1); used here as SGPIO5 = DATA5; vias VCW021 VW007"}
+- {net: /MCU/DBGEN, pads: [R3.2, U2.A6], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name (shared with sP if it counts DBGEN as a strap); vias VCE027 VCW004"}
+- {net: Net-(U2E-P1_14), pads: [R5.2, U2.J8], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 style for the MCU side of a series resistor (as P1_17, P2_5): P1_14 (J8, SGPIO10 clock input); S: MCU side of R5: P1_14 = SGPIO10 (pixel clock in); named like Mosaic_PCB604_REV_B's P1_17 / P2_5; vias VCW026 VW024"}
+- {net: /MCU/SPIFI_SIO2, pads: [U2.B7, U5.3], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_5 -> /WP (IO2); vias VCE032 VCW008"}
+- {net: /MCU/SPIFI_MISO, pads: [U2.C7, U5.2], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_6 -> DO (IO1); vias VCW010 VCW037"}
+- {net: /MCU/SPIFI_MOSI, pads: [U2.D7, U5.5], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_7 -> DI (IO0); vias VCE018 VCW014"}
+- {net: /MCU/SPIFI_CS, pads: [U2.E7, U5.1], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_8 -> /CS; vias VCW013 VCW036"}
 - {net: CP_RST, pads: [U2.G4, U6.7], note: "P: new: U6 RST (warm reset / I2C address select), driven by P1_7; S: new: P1_7 -> U6 RST (Apple's 'CP' = authentication coprocessor); vias VCE017 VE003"}
-- {net: Net-(U2B-XTAL1), pads: [C20.2, U2.B1, X1.1], note: "P: A / D name; vias none"}
-- {net: Net-(U2B-XTAL2), pads: [C21.1, U2.C1, X1.3], note: "P: A / D name; vias none"}
-- {net: /MCU/TCK_SWCLK, pads: [J1.1, R3.1, U2.H2], note: "P: A / D name; S: A's name; vias none"}
+- {net: Net-(U2B-XTAL1), pads: [C20.2, U2.B1, X1.1], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias none"}
+- {net: Net-(U2B-XTAL2), pads: [C21.1, U2.C1, X1.3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; vias none"}
+- {net: /MCU/TCK_SWCLK, pads: [J1.1, R3.1, U2.H2], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name; vias none"}
 - {net: /Camera/CAM_DATA0, pads: [L2.1, U3.12], note: "S: sensor DATA0 -> L2 line 1-8 -> SGPIO0; vias VW017"}
 - {net: /Camera/CAM_DATA1, pads: [L2.2, U3.11], note: "S: sensor DATA1 -> L2 line 2-7 -> SGPIO1; vias VW015"}
 - {net: /Camera/CAM_DATA2, pads: [L2.3, U3.10], note: "S: sensor DATA2 -> L2 line 3-6 -> SGPIO2; vias VW012"}
@@ -63,19 +63,19 @@
 - {net: /Camera/CAM_DATA5, pads: [L5.2, U3.7], note: "S: sensor DATA5 -> L5 line 2-7 -> SGPIO5; vias VW006"}
 - {net: /Camera/CAM_DATA6, pads: [L5.3, U3.6], note: "S: sensor DATA6 -> L5 line 3-6 -> SGPIO6; vias VW003"}
 - {net: /Camera/CAM_DATA7, pads: [L5.4, U3.5], note: "S: sensor DATA7 -> L5 line 4-5 -> SGPIO7; vias VW002"}
-- {net: Net-(U2D-USB0_RREF), pads: [R22.2, U2.F3], note: "P: A / D name; S: A's name: USB0_RREF -> R22 12k to GND; vias VCE012"}
+- {net: Net-(U2D-USB0_RREF), pads: [R22.2, U2.F3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name: USB0_RREF -> R22 12k to GND; vias VCE012"}
 - {net: /Camera/CAM_MCLK, pads: [R4.1, U3.17], note: "P: new: sensor MCLK, from CLK0 / CLKOUT through R4 100 R; S: sensor MCLK_P <- R4 100R; vias VW022"}
 - {net: /Camera/CAM_PCLK, pads: [R5.1, U3.16], note: "P: new: sensor pixel clock, into R5 100 R; S: sensor PCLK_P -> R5 100R; vias VW023"}
-- {net: Net-(TP5-Pad1), pads: [TP5.1, U3.4], note: "S: U3 pin 4 (UNK) to TP5; function unknown, so named by the pin like A's J3_n; vias VW005"}
-- {net: /MCU/SPIFI_SCK, pads: [U2.A7, U5.6], note: "S: A's / D's name: P3_3 -> CLK; vias VCW003"}
-- {net: /MCU/SPIFI_SIO3, pads: [U2.B8, U5.7], note: "S: A's / D's name: P3_4 -> /HOLD (IO3); vias VCW007"}
-- {net: /MCU/TDO_SWO, pads: [J1.4, U2.H3], note: "P: A / D name; S: A's name; vias none"}
-- {net: Net-(U2E-P1_16), pads: [L2.5, U2.H9], note: "S: A's / D's name: MCU side of L2 line 4-5 (P1_16 = SGPIO3); vias none"}
-- {net: /USB/USB0_DP, pads: [L3.6, U2.E1], note: "S: A's name: ECMF D+ out -> USB0_DP; vias none"}
-- {net: /USB/USB0_DM, pads: [L3.7, U2.E2], note: "S: A's name: ECMF D- out -> USB0_DM; vias none"}
-- {net: Net-(U2E-P2_6), pads: [L5.5, U2.G9], note: "S: A's / D's name: MCU side of L5 (P2_6 = SGPIO7); vias none"}
-- {net: Net-(U2E-P2_0), pads: [L5.8, U2.G10], note: "S: A's / D's name for ball G10 (P2_0); used here as SGPIO4 = DATA4; vias none"}
-- {net: Net-(U4-SW), pads: [L8.2, U4.1], note: "P: A / D name: U4 SW; vias none"}
-- {net: Net-(U2E-CLK0), pads: [R4.2, U2.K3], note: "P: A / D name: CLK0 (K3) to the series resistor R4; S: A's / D's name: U2 CLK0 (CLKOUT) -> R4; vias none"}
-- {net: Net-(U2F-P1_17), pads: [R8.1, U2.H10], note: "S: A's / D's name: H10 -> R8 100R -> SHUTTER_A; vias none"}
-- {net: Net-(U2F-P2_5), pads: [R9.2, U2.D10], note: "S: A's / D's name: D10 -> R9 100R -> SHUTTER_B; vias none"}
+- {net: Net-(TP5-Pad1), pads: [TP5.1, U3.4], note: "S: U3 pin 4 (UNK) to TP5; function unknown, so named by the pin like Mosaic_PCB604_REV_B's J3_n; vias VW005"}
+- {net: /MCU/SPIFI_SCK, pads: [U2.A7, U5.6], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_3 -> CLK; vias VCW003"}
+- {net: /MCU/SPIFI_SIO3, pads: [U2.B8, U5.7], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: P3_4 -> /HOLD (IO3); vias VCW007"}
+- {net: /MCU/TDO_SWO, pads: [J1.4, U2.H3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name; S: Mosaic_PCB604_REV_B's name; vias none"}
+- {net: Net-(U2E-P1_16), pads: [L2.5, U2.H9], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L2 line 4-5 (P1_16 = SGPIO3); vias none"}
+- {net: /USB/USB0_DP, pads: [L3.6, U2.E1], note: "S: Mosaic_PCB604_REV_B's name: ECMF D+ out -> USB0_DP; vias none"}
+- {net: /USB/USB0_DM, pads: [L3.7, U2.E2], note: "S: Mosaic_PCB604_REV_B's name: ECMF D- out -> USB0_DM; vias none"}
+- {net: Net-(U2E-P2_6), pads: [L5.5, U2.G9], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: MCU side of L5 (P2_6 = SGPIO7); vias none"}
+- {net: Net-(U2E-P2_0), pads: [L5.8, U2.G10], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name for ball G10 (P2_0); used here as SGPIO4 = DATA4; vias none"}
+- {net: Net-(U4-SW), pads: [L8.2, U4.1], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: U4 SW; vias none"}
+- {net: Net-(U2E-CLK0), pads: [R4.2, U2.K3], note: "P: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 name: CLK0 (K3) to the series resistor R4; S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: U2 CLK0 (CLKOUT) -> R4; vias none"}
+- {net: Net-(U2F-P1_17), pads: [R8.1, U2.H10], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: H10 -> R8 100R -> SHUTTER_A; vias none"}
+- {net: Net-(U2F-P2_5), pads: [R9.2, U2.D10], note: "S: Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's name: D10 -> R9 100R -> SHUTTER_B; vias none"}

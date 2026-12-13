@@ -176,7 +176,7 @@ def text_style(t, g):
 
 
 # ---- outline and board graphics --------------------------------------------------
-# board.yaml mask_windows_allow_bridges (board C step 8): the board's mask graphics (the original's shared windows) go
+# board.yaml mask_windows_allow_bridges (board Compact_Pro_PN_714_REV_D step 8): the board's mask graphics (the original's shared windows) go
 # into one board-only footprint MW1 that allows bridged solder mask, so KiCad's mask-bridge check skips exactly those
 # apertures (a custom rule cannot: KiCad does not apply bridged_mask rules to zones / teardrops); the land openings stay
 # checked. The shapes keep their decided ids (the readback reports them as board graphics).
@@ -553,7 +553,7 @@ def nmw(w):
 
 def round_ring(v, ln):
     """A via's round copper on layer ln: its pad there, or, where dia_layers trims the pad, the pad zone of the via's
-    net that restores the round ring (board D: d = dia on F.Cu / B.Cu, dia_inner inside), in mm."""
+    net that restores the round ring (board Nano_PCB5070_REV_8: d = dia on F.Cu / B.Cu, dia_inner inside), in mm."""
     if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None:
         return v["dia"]
     return v["dia_inner"]
@@ -561,10 +561,10 @@ def round_ring(v, ln):
 
 PAD_ZONES = {(ln, str(z["id"]).split("_", 1)[1]) for z in plan["zones"] if str(z["id"]).startswith("PZ") and "_" in str(z["id"])
              for ln in z["layers"]}
-# board.yaml relief_spokes_cross (board B step 6c, drafter zbe: VE029's N / S spokes run through C10.2's / C9.2's square
+# board.yaml relief_spokes_cross (board Compact_PN_297_REV_2 step 6c, drafter zbe: VE029's N / S spokes run through C10.2's / C9.2's square
 # pad pockets): each join's spokes, clipped to its own relief's extent, are taken out of EVERY relief keep-out on that
-# layer, not only its own, so a neighbour's gap piece cannot cut a spoke the photo shows. Off by default (boards A / C /
-# D are built without it).
+# layer, not only its own, so a neighbour's gap piece cannot cut a spoke the photo shows. Off by default (boards Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D /
+# Nano_PCB5070_REV_8 are built without it).
 SPOKE_MASKS = {}  # layer -> [(join id, spoke strip clipped to its relief)]
 PENDING_RELIEFS = []  # (join id, layer, keep-out polygon set) when relief_spokes_cross is on (or a join's cross)
 # a join's own `cross` (sensor boards, 2026-12-10, the user's "fix it"): relief_spokes_cross for the listed spokes of
@@ -577,13 +577,13 @@ def relief(jid, layer, shape, centre, gap, spokes, spoke_w, overlap=nm(0.0127), 
            grow=None, cross=()):
     """Fill keep-outs = (shape grown by gap) - (shape shrunk by `overlap`, default 0.5 mil, so they overlap the land)
     - spoke strips - the round rings of the other vias whose pad on this layer is trimmed (dia_layers) and restored by
-    a pad zone (PZ.._<via id>, board D): a keep-out (which stops every zone's fill) must not cut that ring, as it never
-    cut a via's pad. rnd > 0 (board C step 8, `relief_round` / a join's `round`): every corner of each gap piece rounded
+    a pad zone (PZ.._<via id>, board Nano_PCB5070_REV_8): a keep-out (which stops every zone's fill) must not cut that ring, as it never
+    cut a via's pad. rnd > 0 (board Compact_Pro_PN_714_REV_D step 8, `relief_round` / a join's `round`): every corner of each gap piece rounded
     with that radius (a morphological opening: the gap pieces get round ends instead of KiCad's sharp sector corners;
-    at most 0.48 x the gap, so a piece never vanishes). square (board C step 8, pads: board.yaml relief_pads.corners
+    at most 0.48 x the gap, so a piece never vanishes). square (board Compact_Pro_PN_714_REV_D step 8, pads: board.yaml relief_pads.corners
     square): the shape is grown with square corners (KiCad's own pad relief, and the default here, grow it with round
     corners r = gap; the original's pad pockets are nearly square, their corners then rounded by `rnd`)."""
-    if isinstance(gap, (list, tuple)):  # per side [N, E, S, W] (board C step 8, square pad pockets): the land's
+    if isinstance(gap, (list, tuple)):  # per side [N, E, S, W] (board Compact_Pro_PN_714_REV_D step 8, square pad pockets): the land's
         bb = (grow if grow is not None else shape).BBox()  # (or grow's) bounding rectangle grown side by side
         gn, ge, gs, gw = gap
         ring = p.SHAPE_POLY_SET()
@@ -691,7 +691,7 @@ for j in plan.get("joins", []):
                     grow = None
                     if (rp.get("corners") == "square" and abs(pd.GetOrientationDegrees()) % 90 < 1e-6
                             and pd.GetShape(layer_id(ln)) in (p.PAD_SHAPE_ROUNDRECT, p.PAD_SHAPE_CHAMFERED_RECT)):
-                        # square pockets round a rounded / chamfered land grow from its bounding rectangle (board C
+                        # square pockets round a rounded / chamfered land grow from its bounding rectangle (board Compact_Pro_PN_714_REV_D
                         # step 8, U5.4: the original's pocket corners are square there too; drafter pr8c's suggestion)
                         bb = shp.BBox()  # the pocket grows from it; its inner edge still follows the land
                         grow = p.SHAPE_POLY_SET()
@@ -711,13 +711,13 @@ for j in plan.get("joins", []):
             continue
         c = (nm(j["centre"][0]), nm(j["centre"][1]))
         for ln in j["layers"]:
-            # disc: the relief starts at a copper disc of the zone larger than the via's pad (board D's planes); a
+            # disc: the relief starts at a copper disc of the zone larger than the via's pad (board Nano_PCB5070_REV_8's planes); a
             # pad trimmed by dia_layers has a pad zone restoring its round ring: the relief starts at that ring's
             # edge, without the 0.5-mil overlap (which would cut the pad zone); else at the via's pad, overlapped
             ov = nm(0.0127)
             if j.get("disc"):
                 d = j["disc"]
-                if B.get("relief_disc_overlap") is not None:  # board.yaml relief_disc_overlap (board C: 0)
+                if B.get("relief_disc_overlap") is not None:  # board.yaml relief_disc_overlap (board Compact_Pro_PN_714_REV_D: 0)
                     ov = nm(B["relief_disc_overlap"])
             elif ln in (j.get("dia_layers") or {}):
                 d, ov = round_ring(j, ln), 0
@@ -743,7 +743,7 @@ for jid, ln, ring in PENDING_RELIEFS:  # relief_spokes_cross: the other joins' s
 
 # ---- land openings trimmed round tented vias (board.yaml mask_via_trim: {F: r, B: r}) ---------------------------
 # The original's fab keeps every tented via covered: a land's opening that would reach onto a tented via is cut back
-# by a circle of radius r round the via (board D, step 7). Vias that are not tented on that side trim nothing (e.g.
+# by a circle of radius r round the via (board Nano_PCB5070_REV_8, step 7). Vias that are not tented on that side trim nothing (e.g.
 # a via at its land, opened in vias.yaml), nor does a via whose centre lies on the land (a via in the pad). A
 # trimmed land gets no opening of its own; a filled mask polygon (the trimmed opening, id "mask trim REF.NUM")
 # takes its place.

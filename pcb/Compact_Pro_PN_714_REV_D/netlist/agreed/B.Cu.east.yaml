@@ -1,6 +1,6 @@
 # ORCHESTRATOR (2026-11-27): AGREED READING (step 4b) = team 1's file with spot B4 as team 2 (g43 split, U2.F1 joined to L3.4 / VE021). Every difference between the
-#   two teams was settled by a third, independent visual reader (C/netlist/team3/spots_*.yaml,
-#   C/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
+#   two teams was settled by a third, independent visual reader (pcb/Compact_Pro_PN_714_REV_D/netlist/team3/spots_*.yaml,
+#   pcb/Compact_Pro_PN_714_REV_D/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
 # team 1, B.Cu east part (objects with centre x >= 733), reader n1_BE.
 # Read by eye on view.py crops (overlapping ~120-mil tiles at zoom 6, U2 / X1 / U6 / L3 / R3 / U4 / J1 areas at
 # 30-70 mil, zoom 10-24, with and without overlay); doubtful gaps checked with measure.py cut / edges (light or --dark

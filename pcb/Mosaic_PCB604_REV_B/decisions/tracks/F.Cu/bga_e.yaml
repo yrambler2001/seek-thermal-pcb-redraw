@@ -1,5 +1,5 @@
 # F.Cu plain traces of the BGA east half (step 5, drafter fbe, 2026-11-23). Groups F07, F08, F15, F16, F19, F32,
-# F44-F65 of the agreed reading (A/netlist/team1/F.Cu.yaml).
+# F44-F65 of the agreed reading (pcb/Mosaic_PCB604_REV_B/netlist/team1/F.Cu.yaml).
 # Evidence: measure.py cut on F.Cu (Otsu threshold, levels ~84 / ~229) at points chosen by eye on view.py crops
 # (zoom 10-25); a helper in the fbe scratchpad folder only batches those cuts. "x+y" / "x-y" = centreline constant
 # of a SW-NE / NW-SE diagonal (perpendicular offset = difference / 1.414). Widths are raw readings (F.Cu offset

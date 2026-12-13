@@ -1,6 +1,6 @@
 # Top-side designators (step 7b, drafter d7sb, 2026-12-01). One entry per top part (31): 13 printed, 18 hidden.
-# ADDED, not faithful: board B prints no designator (survey smtb; the user's choice 4b): KiCad's stroke font, one class
-# for the side, size [12.5, 12.0], thick 3.0 (C's top class), rot 0, not mirrored. Placed by me next to each part, on
+# ADDED, not faithful: board Compact_PN_297_REV_2 prints no designator (survey smtb; the user's choice 4b): KiCad's stroke font, one class
+# for the side, size [12.5, 12.0], thick 3.0 (Compact_Pro_PN_714_REV_D's top class), rot 0, not mirrored. Placed by me next to each part, on
 # mask: clear of every opening (land openings and the windows of graphics/mask_top.yaml, >= 3), of the printed silk
 # (board text, the ring, U5's dot, J6's bar), of the fab marks' places (F.Fab, graphics/fab_top.yaml) and of the other
 # designators; candidate places listed by a report-only helper from the build's readback (scratchpad d7sb/place.py:
@@ -19,21 +19,21 @@
 - {ref: J6, at: [1185.85, 111.82], size: [12.5, 12.0], thick: 3.0, note: "above J6.1 (J6's land column runs down to y ~330), centred on J6"}
 - {ref: U3, at: [327.2, 297.9], size: [12.5, 12.0], thick: 3.0, note: "right of U3's finger row (the window's right edge x ~313), at U3's centre height, on the fan-out traces under the mask (no via hole under it)"}
 - {ref: R1, at: [475.86, 409.53], size: [12.5, 12.0], thick: 3.0, note: "above R1, between it and TH2's opening"}
-- {ref: FID1, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
-- {ref: FID2, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
-- {ref: FID3, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
-- {ref: TH1, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as C; the user's 4b)"}
-- {ref: TH2, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as C; the user's 4b)"}
-- {ref: H1, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
-- {ref: H2, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
-- {ref: H3, hide: true, note: "mounting hole: no designator (as C; the user's 4b)"}
-- {ref: H4, hide: true, note: "plated no-net hole: no designator (as C; the user's 4b)"}
-- {ref: H5, hide: true, note: "plated no-net hole: no designator (as C; the user's 4b)"}
-- {ref: H6, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H7, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H8, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H9, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H10, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H11, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H12, hide: true, note: "unplated hole: no designator (as C; the user's 4b)"}
-- {ref: H13, hide: true, note: "unplated hole (U3's M1): no designator (as C; the user's 4b)"}
+- {ref: FID1, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: FID2, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: FID3, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: TH1, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: TH2, hide: true, note: "netted plated through-hole (shutter-coil terminal): no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H1, hide: true, note: "mounting hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H2, hide: true, note: "mounting hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H3, hide: true, note: "mounting hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H4, hide: true, note: "plated no-net hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H5, hide: true, note: "plated no-net hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H6, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H7, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H8, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H9, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H10, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H11, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H12, hide: true, note: "unplated hole: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: H13, hide: true, note: "unplated hole (U3's M1): no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}

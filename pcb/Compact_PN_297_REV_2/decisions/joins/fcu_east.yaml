@@ -1,6 +1,6 @@
-# Board B step 6c batch 1, F.Cu east joins (zones ZFE01-ZFE03): drafter zfe (Opus, 2026-12-01). One entry per GND via
+# Board Compact_PN_297_REV_2 step 6c batch 1, F.Cu east joins (zones ZFE01-ZFE03): drafter zfe (Opus, 2026-12-01). One entry per GND via
 # joined to my pours (vias join solid by default; none of mine is solid) and one for U5.4 (pad pocket; the zones' connect is
-# solid). The decided standards (B/README.md "Step 6a results", survey zsf section 3): via relief gap 10.4 from the ring,
+# solid). The decided standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results", survey zsf section 3): via relief gap 10.4 from the ring,
 # spoke 5.91, spokes at 0 / 90 deg where copper lies beyond (gap pieces rounded by board.yaml relief_round F.Cu 3.3);
 # pad pocket gap 10.4, spoke 5.91 (square, corners relief_pads 3.3). Every via looked at on bare crops against my build
 # (work\B\views\zfe\sh_j1.png, sh_j2.png, sh_j3.png: 46 x 46 mil, photo | build): every spoke set below is the survey's and

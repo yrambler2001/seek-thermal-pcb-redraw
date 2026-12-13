@@ -24,7 +24,7 @@ symbols:
   # its texts centred above it (as on the 304 boards)
   - {ref: R2, at: [4600, 2300], rot: 270, mirror: x,
      field_at: {Reference: [4600, 1800, center], Value: [4600, 1900, center]}}
-  # TP1 on land 4 (as B's TP4 on land 3, one row lower)
+  # TP1 on land 4 (as Compact_PN_297_REV_2's TP4 on land 3, one row lower)
   - {ref: TP1, at: [10000, 5000], rot: 270, hide: [Value]}
   # R3, 4 x 100R, one unit per line: P3 side (pins 5-8) left, die side (pins 1-4) right; Reference 150 mil above
   # the line (clear of the pin numbers also with the pair projects' S_ prefix)

@@ -1,4 +1,4 @@
-# Board C step 6c batch 2, F.Cu east joins: drafter zfe (Opus, 2026-11-27). Every GND via and GND land inside my zones
+# Board Compact_Pro_PN_714_REV_D step 6c batch 2, F.Cu east joins: drafter zfe (Opus, 2026-11-27). Every GND via and GND land inside my zones
 # looked at on bare crops (work\C\views\zfe\sh_v1.png, sh_v2.png, z_u54b.png, z_vce027.png, z_ve027.png, z_j2s.png) and on
 # the build (zonecheck crops zcc*.png); spokes measured with spk.py = measure.py `cut` across the spoke at r 11.5 /
 # 12.8 / 14.0 from the via centre (+-8, --thr 150; values raw, design = raw + 0.2; spokes flare outward, the survey's

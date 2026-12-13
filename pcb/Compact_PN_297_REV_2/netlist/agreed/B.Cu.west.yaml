@@ -1,4 +1,4 @@
-# AGREED reading (orchestrator, 2026-12-01) = team 1 (n1_BW); the only difference (C15.2 / VW030 / VW031 joined to the big west pour through a 3.3-mil strip at x 184-188) settled by the third reader n3_B as team 1 (B/reviews/step4b_spots_n3_B.md).
+# AGREED reading (orchestrator, 2026-12-01) = team 1 (n1_BW); the only difference (C15.2 / VW030 / VW031 joined to the big west pour through a 3.3-mil strip at x 184-188) settled by the third reader n3_B as team 1 (pcb/Compact_PN_297_REV_2/reviews/step4b_spots_n3_B.md).
 # team 1 (reader n1_BW), LAYER B.Cu, WEST part (object centres x < 740), build n4r.
 # How: read by eye on view.py crops (130-mil tiles at zoom 6, 80-mil at zoom 9, U2 field 66-mil at zoom 11, joints at zoom 14-28,
 # labels on and --overlay none); doubtful joints confirmed with measure.py level (single points and small point grids,

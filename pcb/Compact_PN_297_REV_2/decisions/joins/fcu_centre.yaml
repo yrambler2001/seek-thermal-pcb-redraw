@@ -1,7 +1,7 @@
-# Board B step 6c batch 1, F.Cu joins of the centre pieces and islands (zones/fcu_centre.yaml): drafter zfc (Opus,
-# 2026-12-01). Standards (B/README.md "Step 6a results"): via reliefs gap 10.4 / spoke 5.91 (gap pieces rounded by
+# Board Compact_PN_297_REV_2 step 6c batch 1, F.Cu joins of the centre pieces and islands (zones/fcu_centre.yaml): drafter zfc (Opus,
+# 2026-12-01). Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via reliefs gap 10.4 / spoke 5.91 (gap pieces rounded by
 # board.yaml relief_round F.Cu 3.3), pad pockets gap 10.4 / spoke 5.91, square, corners rounded by relief_pads 3.3;
-# spokes as the photo shows. Spokes measured with measure.py B cut F.Cu across the spoke at mid-gap (r 12.95 from a via
+# spokes as the photo shows. Spokes measured with measure.py Compact_PN_297_REV_2 cut F.Cu across the spoke at mid-gap (r 12.95 from a via
 # centre; x 806 for the N8 pads), --len 9, Otsu ~82 / ~231; raw values, design = raw - 0.2. Every one reads the standard
 # within 0.35 (5.55-6.02 design): drawn 5.91. Solid (no entry): VCW022 (g10), U5.8 (zone connect solid).
 - {id: JFC001, at: VCW009, layer: F.Cu, join: none, gap: 10.4, note: "g11: VCW009 sits in a closed dark ring of relief size and is joined to C22.1 only by the neck TFC014 (4.33; photo 4.34 / 4.27 raw at y 116 / 113: the track, not a 5.91 spoke). Ring radius (measure.py edges along rays from the centre at 150 / 165 deg): copper resumes at r 17.73 / 17.81 raw = 17.9 design -> gap 10.15 from the 15.5 ring (relief 10.4: r 18.15); W / NW / N the dark runs on into the SCK track's clearance. With g11's fill all round, the closed ring reproduces the photo's dark ring and (with C22.1's pocket) the hook (619-625, 100-112): edges at x 624: light 111.04-112.09 raw vs the ring r 18.15 (111.4) and the pocket top 112.2"}

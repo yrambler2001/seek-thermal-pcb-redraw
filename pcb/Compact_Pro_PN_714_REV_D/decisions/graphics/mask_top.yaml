@@ -1,6 +1,6 @@
-# Board C, top mask openings that are not a land's own (step 7b, drafter d7tm, 2026-11-29). Measured on F.Mask
+# Board Compact_Pro_PN_714_REV_D, top mask openings that are not a land's own (step 7b, drafter d7tm, 2026-11-29). Measured on F.Mask
 # (5Top3, registered to the copper, frame.yaml) with measure.py (edgeline / edges / level; channel and threshold in each
-# note), confirmed on view.py crops (work/C/views/d7tm/). design = photo + (0.56, 1.18) (the fab's top mask shift,
+# note), confirmed on view.py crops (work/Compact_Pro_PN_714_REV_D/views/d7tm/). design = photo + (0.56, 1.18) (the fab's top mask shift,
 # frame.yaml fab_shift, not drawn). Edges the photo shows within ~0.25 deg of the axes are drawn on the axes (the
 # window's horizontal edges read +0.19..0.23 deg, its sides 90.04 / 90.12: photo / print noise, <= 0.3 mil over the run).
 # The parts whose lands lie in these windows have no land openings of their own (U3, U1: footprints' mask 0).

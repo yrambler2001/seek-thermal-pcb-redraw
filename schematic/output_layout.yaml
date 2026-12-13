@@ -1,9 +1,8 @@
 # The output tree (the user's layout, 2026-12-12): where every generated file goes. git-ignored folder `output/`
 # (was `out/`). tools/paths.py reads this file; no tool hard-codes a folder name. The user's rules: boards grouped
 # camera / sensor (camera: a model folder, then a revision folder; sensor boards flat); NO underscore in a FOLDER name
-# under output/ (spaces instead); file names keep theirs (<B>.kicad_pro, Gerbers, zips, PDFs). Step 2 of the camera
-# rename (Mosaic -> Mosaic_PCB604_REV_B ...) only edits this file: the keys become the new board names, the folders
-# stay as they are written here.
+# under output/ (spaces instead); file names keep theirs (<B>.kicad_pro, Gerbers, zips, PDFs). A board rename
+# only edits this file: the keys become the new board names, the folders stay as they are written here.
 # Agent ol1 (report schematic/reviews/output_layout_ol1.md).
 
 root: output                     # under the project root; PCB_OUTPUT_ROOT=<dir> (environment) replaces it (private runs)

@@ -1,11 +1,11 @@
-# B.Cu plain traces of board D, area "mid" (the middle band y ~310-575, x > ~200: R3, R4, R22, C19 and the long traces
+# B.Cu plain traces of board Nano_PCB5070_REV_8, area "mid" (the middle band y ~310-575, x > ~200: R3, R4, R22, C19 and the long traces
 # between U5 and J3), drafter bbm, step 5 batch 3 (2026-11-24).
-# Groups owned (D/netlist/team1/B.Cu.yaml): g24 g25 g26 g27 g28 g29 g30 g31 g32 g44 g45 g50 g51 g52 g53 g57 g58, plus the
+# Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/B.Cu.yaml): g24 g25 g26 g27 g28 g29 g30 g31 g32 g44 g45 g50 g51 g52 g53 g57 g58, plus the
 # plain-trace parts of the pours g01 / g02 / g03 in this area (one found: TBM021, g02's strip + diagonal, see its note).
 # Not drawn (zones step): g03's pour round VL005 / VL012 with R22.1's E / W / S spokes, the 23-wide band W2 (x+y ~763) and
 # VL042's ring overlapping J3.24 (joined without a track); g02's region below R4 (x 340-475, y 500-530) and its finger
 # x ~445; g01's right frame with its tip at (627, 423). All broad pour fill / spokes, no other constant-width trace in them.
-# Evidence: measure.py D cut B.Cu (--len 4-10; local Otsu, laminate ~70-90 / copper ~230-255) at points chosen by eye on
+# Evidence: measure.py Nano_PCB5070_REV_8 cut B.Cu (--len 4-10; local Otsu, laminate ~70-90 / copper ~230-255) at points chosen by eye on
 # view.py crops (work\D\views\bbm\); a helper in the bbm scratchpad only batches measure.py cut at those points.
 # "c" = centreline constant: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals.
 # Widths are raw readings (B.Cu offset 0): thin 2.9-4.0 -> w 3.5, mid 7.1-7.5 -> w 7.4.

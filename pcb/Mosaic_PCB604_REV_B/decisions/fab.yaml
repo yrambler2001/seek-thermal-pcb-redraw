@@ -1,5 +1,5 @@
-# Fab outputs of board A (step 9, user's choices 2026-11-23): tools/fab.py A writes them from the built boards
-# (out/A, out/A-<variant>) into out/A/fab/<set>/. Every value here is a decision; fab.py only exports as written.
+# Fab outputs of board Mosaic_PCB604_REV_B (step 9, user's choices 2026-11-23): tools/fab.py A writes them from the built boards
+# (out/Mosaic_PCB604_REV_B, out/Mosaic_PCB604_REV_B-<variant>) into out/Mosaic_PCB604_REV_B/fab/<set>/. Every value here is a decision; fab.py only exports as written.
 # Units mil unless written "mm".
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "OSP added (user, 2026-11-23, later); the design as decided (user: faithful geometry + spec sheet); one zip per finish (user: leaded HASL, lead-free HASL and ENIG variants); the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
@@ -12,7 +12,7 @@ marking: {text: "PCB604 Rev B", rev: B, note: "the original's own top print (ste
 layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
 origin: {at: [0, 725], note: "the outline's bottom-left corner: Gerber, drill, position and STEP coordinates all positive (x right, y up), the usual fab convention; the board's own origin (top-left, y down) stays for the design"}
 gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "Gerber X2 with net attributes (fabs that read them can check the copper against the netlist); silk clipped at the mask openings as fabs do anyway (step 7: the original's ink never lies inside a land opening); 6 decimals (mm 4.6)"}
-drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "Excellon in mm with decimal points (no zero-suppression ambiguity); plated and unplated holes in separate files (board A has only plated holes: 151 vias, H1); drill map with its legend table in the drawing PDF"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "Excellon in mm with decimal points (no zero-suppression ambiguity); plated and unplated holes in separate files (board Mosaic_PCB604_REV_B has only plated holes: 151 vias, H1); drill map with its legend table in the drawing PDF"}
 assembly: {units: mm, not_placed: [H1, J1, TP7], note: "position file and BOM leave out the mounting hole H1 and the bare test / programming lands J1 and TP7 (no component); bottom parts in KiCad's convention (seen from the top, rotation as KiCad shows it)"}
 step: {note: "the board with its 3D models (KiCad library and the manufacturers' models of decisions: footprint / part `model`), drill origin as above"}
 

@@ -1,4 +1,4 @@
-# Board-level decisions for A (units: see frame.yaml -> mil).
+# Board-level decisions for the self-test (copied from Mosaic_PCB604_REV_B's; units: see frame.yaml -> mil).
 kicad_origin: [4000, 4000]   # board (0, 0) on the KiCad page = (101.6 mm, 101.6 mm); also KiCad's grid and aux origin
 copper_layers: 6
 thickness: 1.2mm             # user

@@ -1,4 +1,4 @@
-# Board C copper text on F.Cu: "N27WP" (the user's choice, step 6c batch 2: copper text + pocket; the pocket is a traced hole of ZFW01
+# Board Compact_Pro_PN_714_REV_D copper text on F.Cu: "N27WP" (the user's choice, step 6c batch 2: copper text + pocket; the pocket is a traced hole of ZFW01
 # in zones/fcu_west.yaml). History: drafter zfw drew one KiCad stroke-font string; fixer fzf1 (review rzfw D1) five single-letter
 # stroke texts fitted to each letter's ink box; the user (2026-11-29): the letters do not match the photo. Drafter n27 (2026-11-29):
 # no installed font face fits within ~1 mil (158 faces tried, each letter freely scaled; the original's strokes are uneven: the W's
@@ -11,7 +11,7 @@
 # stroke centres on the top line y 47.96 and the baseline y 68.96 (height 21.0; ink 46.96-69.96, 23.0 tall); no net.
 # Width: perpendicular cuts across the full-width parts of every stroke (tapered tips, junction zones and the W's hairline left out;
 # batched like `measure.py cut`, frame-corrected grey, thr 147.5 = zonecheck's Otsu over the box, as n27; spot check measure.py
-# C cut F.Cu 343.3 56 --angle 0: 2.57 at its own Otsu 150.5, 2.60 at 147.5): 262 raw readings, median 1.75 (p10 1.45, p25 1.59,
+# Compact_Pro_PN_714_REV_D cut F.Cu 343.3 56 --angle 0: 2.57 at its own Otsu 150.5, 2.60 at 147.5): 262 raw readings, median 1.75 (p10 1.45, p25 1.59,
 # p75 1.97, p90 2.48; 1.20-3.56); per letter N 2.09 (left stem 1.71, diagonal 2.09, right stem 2.60), 2 1.61, 7 1.53, W 1.74
 # (2nd 1.65, 3rd 1.72, right 1.77; the left hairline 0.75 not counted), P 1.82 (top 1.82, bowl's right side 2.54, bottom 1.59).
 # Design = raw + 0.2 (F.Cu offset): median 1.95 -> w 2 (0.0508 mm), inside p25-p75 (design 1.79-2.17).

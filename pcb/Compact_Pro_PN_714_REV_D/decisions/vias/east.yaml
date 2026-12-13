@@ -1,20 +1,20 @@
-# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, C/reviews/step4a_registration_rg4.md):
+# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, pcb/Compact_Pro_PN_714_REV_D/reviews/step4a_registration_rg4.md):
 #   final sizes, one ring for S and L (the same artwork: ring outer d F.Cu S 16.18 / L 16.14, B.Cu S 16.42 / L 16.33 ->
 #   16.25, the mean of the faces); drill = the finished hole (the mean of the faces' visible holes): S F 6.48 / B 5.95 ->
 #   6.2, L F 8.32 / B 7.79 -> 8.05 (R the same drill: F 8.41 / B 7.57); R ring F 18.42 / B 18.58 -> 18.5. Inner barrels
 #   (the drilled holes) S ~9.0, L ~10.9. Was S 6.15 / 16.3, L 8.1 / 16.3, R 8.1 / 18.45 (provisional).
-# Vias of board C, area E: every via whose F.Cu drill centre has x >= 997 (U6, L3, J1, U1, U4) -- step 4a,
+# Vias of board Compact_Pro_PN_714_REV_D, area E: every via whose F.Cu drill centre has x >= 997 (U6, L3, J1, U1, U4) -- step 4a,
 # via drafter "ve", 2026-11-27. 38 vias, all THROUGH (hole on F.Cu and B.Cu, barrel / pad / relief / anti-pad on
 # the inner layers, survey r4v); none inside a land. No net field (nets come from the two netlist readings).
 # Count by type: L (large drill) 29, S (small drill) 6, R (large ring) 3. Provisional drill / dia per type as the
 # brief: L 8.1 / 16.3, S 6.15 / 16.3, R 8.1 / 18.45 (the orchestrator sets the pooled values).
-# Found: the 38 survey candidates of area E (work/C/views/r4v/candidates.yaml) + a visual scan of the whole strip
+# Found: the 38 survey candidates of area E (work/Compact_Pro_PN_714_REV_D/views/r4v/candidates.yaml) + a visual scan of the whole strip
 # (x 996-1374, y 0-476; 6 tiles 190 x 160 at zoom 4, overlay none) on F.Cu and on B.Cu: no further via; every
 # candidate has its hole on both faces. Not vias: the round land without hole at ~(1210, 80) (F and B; fiducial-like), the
 # relief lenses (d ~12, ~13 from a via), pits beside the mounting-hole ring on B.Cu (~(1265, 395)).
 #
-# Position (at) = centre of the via ring on F.Cu: measure.py C circle F.Cu --rmax 14 (all round where the ring is free),
-# or the same fit (measure.py profile / threshold / robust-fit code, imported by work/C/views/ve/ringfit.py) on rays
+# Position (at) = centre of the via ring on F.Cu: measure.py Compact_Pro_PN_714_REV_D circle F.Cu --rmax 14 (all round where the ring is free),
+# or the same fit (measure.py profile / threshold / robust-fit code, imported by work/Compact_Pro_PN_714_REV_D/views/ve/ringfit.py) on rays
 # only in the angle windows where the ring edge is free (relief lenses, arcs beside traces / copper columns); the
 # windows are named in each note. Relief vias: the ring edge in a lens reads d 16.5-16.8 (the lens inner edge), the
 # centre is checked against the centroids of the relief lenses (measure.py holes --dmin 9 --dmax 20): within 0.15.

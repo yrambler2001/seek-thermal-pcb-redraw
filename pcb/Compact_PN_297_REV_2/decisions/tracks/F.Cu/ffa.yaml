@@ -1,4 +1,4 @@
-# F.Cu GND tracks of board B, fixer ffa, step 6c batch 1 (2026-12-01): the N8 strip of g06 (agreed F.Cu g06: R26.1, L7.1, C13.1)
+# F.Cu GND tracks of board Compact_PN_297_REV_2, fixer ffa, step 6c batch 1 (2026-12-01): the N8 strip of g06 (agreed F.Cu g06: R26.1, L7.1, C13.1)
 # and its two dead-end E stubs, drawn as tracks at the photo width (the user's step-5a choice 3a: N8 at the photo width; the
 # rules draw the strip 2.84-2.87 between the GND lands' pockets and cannot make the stubs at all: review rfc D3 / "N8 stubs";
 # the user's rule: small copper joins as tracks, not hand-drawn zones). ZFC03 (fcu_centre.yaml) stays: it makes the strip's

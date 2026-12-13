@@ -14,9 +14,9 @@ note: >-
   along the canvas y). The ruler scan (`aligned_sensors/scale_from_scan.json`) gives 321.06 (canvas x 321.22, y 320.91):
   the pitch reads +0.15 px/mm (+0.047 %) more than the scan's mean and +0.30 (+0.09 %) more than its y -- more than the
   fit's uncertainty, so the pitch wins (SENSORS.md). No known pitch along x was found to check the scan's x / y anisotropy
-  (+0.10 %): one uniform scale, as on B and C. P3's row spacing 770.6 / 769.5 px (B.Cu / B.Mask) = 2.399 / 2.396 mm.
+  (+0.10 %): one uniform scale, as on Compact_PN_297_REV_2 and Compact_Pro_PN_714_REV_D. P3's row spacing 770.6 / 769.5 px (B.Cu / B.Mask) = 2.399 / 2.396 mm.
   For information: the sensor die's 23 wire-bond fingers on F.Cu (the sensor side) sit at 76.979 +- 0.039 px (20 clean
-  fingers, rms 1.05) = 0.2397 mm = 9.435 mil at this scale (C's 0.24 mm would mean 320.74 px/mm, -0.15 %); they run
+  fingers, rms 1.05) = 0.2397 mm = 9.435 mil at this scale (Compact_Pro_PN_714_REV_D's 0.24 mm would mean 320.74 px/mm, -0.15 %); they run
   along y, as P3 does. The 0.5 mm 4-land columns (x 437 / 481 and 309 / 354, measure.py pads on B.Cu: 6 columns, 19.52 -
   19.71 mil per land -> 318.6 - 321.6 px/mm, mean 320.4) also run along y. X / Y (the orchestrator's rule, 2026-12-01; fixed after review rv12s304h,
   2026-12-02): the designed pitch along x is the SPI flash's land row (MX25, 8-USON 4 x 3 mm, 4 lands at 0.8 mm, y 452-482;
@@ -33,7 +33,7 @@ note: >-
   long edges in the canvas (left -0.13, right 0.00, top -0.06 / -0.10, bottom -0.02 deg; read on the photos' intact
   stretches, see outline.yaml). The edges' residual tilts against this frame (left +0.08..+0.12, right -0.01..-0.07, top
   -0.05..+0.04, bottom +0.02..+0.07 deg) have opposite senses on opposite sides: photo distortion, not a rotation.
-  ORIGIN (step 2, r12s304h): the outline's bounding-box top-left (A / B / C / D convention). The step-1 provisional origin
+  ORIGIN (step 2, r12s304h): the outline's bounding-box top-left (Mosaic_PCB604_REV_B / Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8 convention). The step-1 provisional origin
   was P3's land L1 (the top land of the left row, B.Cu, px (5094.10, 2167.81)); the outline's bounding box runs x -593.77
   .. 133.58, y -213.92 .. 429.76 in that frame, so every provisional coordinate + (593.77, 213.92) = final; L1 now at
   (593.77, 213.92). With the x field (2026-12-02) a final x read before it becomes x / 1.003611 (y unchanged); the origin

@@ -1,35 +1,35 @@
-# Template cam_mcu (drafter dc, 2026-12-04, phase 1 pilot C; fix round after rv2; re-spaced for the order codes by
+# Template cam_mcu (drafter dc, 2026-12-04, phase 1 pilot Compact_Pro_PN_714_REV_D; fix round after rv2; re-spaced for the order codes by
 # dc2, phase 1b): the MCU side of the camera bus.
 # Local coordinates (mil): origin = U2 unit 5 (E, Sensor), its right pins end at x 600; row n of the unit's right
 # side = y -1400 + 100 n (CLK0 row 0, P1_9 / P1_6 rows 2-3, P1_5 / P1_11 / P1_12 rows 4-6, P1_13 / P6_2 / P1_20
 # rows 7-9, P1_14 row 10, data P0_0 ... P2_6 rows 12-19, P2_13 ... P1_1 rows 21-26, P2_10 row 28). Every line ends
-# at the FAR COLUMN x = 3200, where the board continues it: C with wires to the die (die23), A / D with global
+# at the FAR COLUMN x = 3200, where the board continues it: Compact_Pro_PN_714_REV_D with wires to the die (die23), Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 with global
 # labels to J3.
-# Lines at the far column: MCLK row 0 (after R4), ARESET row 2, FRAME row 4, RW row 5, PCLK row 6 (after R5, C),
+# Lines at the far column: MCLK row 0 (after R4), ARESET row 2, FRAME row 4, RW row 5, PCLK row 6 (after R5, Compact_Pro_PN_714_REV_D),
 # DATA0-7 rows 12-19 (after L2 / L5). The control lines climb into the free rows 4-6 right of the ball joins
 # (FRAME leaves from J4 with J7 / K7 joined at x 700, RW climbs at x 1200, PCLK at x 1800), so R5's three texts (Reference / Value / order code)
 # fit above R5 and L2's above L2 (rows 8-10; with the replacement part four lines, rows 7.5-10.5 from x 1900, RP
 # 2026-12-07), clear of the lines and of the arrays' pin numbers.
 # Design for the other boards (style 8). R4 (2-pin) takes `turn:` where its pads run the other way; the bead arrays
 # (8 pins) are wired by COORDINATES, so a board whose array is turned the other way on its PCB omits the T_ ref and
-# places its own array with the pins on the same points. The far side is named by the board (C: local labels CAM_*
-# before the die; A / D: global labels / J3).
-#   A: turn [T_R4] (R4.1 = CLK0 on A); omit [T_R5, T_L5, nc_ssp, nc_e8]; own L5 rot 270 at [2800, 400] (A's L5 has
+# places its own array with the pins on the same points. The far side is named by the board (Compact_Pro_PN_714_REV_D: local labels CAM_*
+# before the die; Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: global labels / J3).
+#   Mosaic_PCB604_REV_B: turn [T_R4] (R4.1 = CLK0 on Mosaic_PCB604_REV_B); omit [T_R5, T_L5, nc_ssp, nc_e8]; own L5 rot 270 at [2800, 400] (Mosaic_PCB604_REV_B's L5 has
 #      the MCU on pins 1-4) with field_at Reference [2800, 675, center], Value [2800, 775, center] (texts below it,
 #      order code on the third line); own PCLK wire U2.J8 -> [1800, -400] -> [1800, -800] -> [3200, -800] (no R5 on
-#      A); own SSP lines: A10 joins J2 at x 700, A8 joins J1 at x 900, R2 rot 90 at [1400, 1200] on K2 (fields
+#      Mosaic_PCB604_REV_B); own SSP lines: A10 joins J2 at x 700, A8 joins J1 at x 900, R2 rot 90 at [1400, 1200] on K2 (fields
 #      below), then the group steps down together under L5's texts (bottom line first: MISO at x 1800 row 26 -> 30,
 #      MOSI x 1900 25 -> 29, SCLK x 2000 24 -> 28, SCT_NSS x 2100 22 -> 27); FPA_EN: E8 down at x 800 to row 31.
 #      Every line ends in a global label at the far column x 3200 (one column, rows 0-6, 12-19, 27-31); J3 (board
 #      own) carries the same names at its pins (a label pair: the data bus reaches J3 in the reverse order).
-#   D: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 300] (D's L5: MCU on 5-8 in the other order; same pin
-#      points), texts as A; own PCLK wire and SSP lines as A (R2 rot 270: R2.2 = P1_1); E8 stays a no-connect (keep
+#   Nano_PCB5070_REV_8: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 300] (Nano_PCB5070_REV_8's L5: MCU on 5-8 in the other order; same pin
+#      points), texts as Mosaic_PCB604_REV_B; own PCLK wire and SSP lines as Mosaic_PCB604_REV_B (R2 rot 270: R2.2 = P1_1); E8 stays a no-connect (keep
 #      nc_e8), no FPA_EN line.
 #   RP (2026-12-07): with the replacement part every array has four text lines, left-aligned: A omits T_L2 too and
-#      places its own L2 on T_L2's point (texts from x 2100); A's and D's own L5 texts from x 2600, local rows
-#      675-975 (= T_L5's field_at); C and D take T_L2's texts from x 1900.
-#   The A / D own items are written out in A/decisions/schematic/sheets/camera.yaml and D/.../camera.yaml (xa, phase 2).
-description: "Camera bus, MCU side: U2 unit E (Sensor) with the ball groups joined at the unit (ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10), R4 on MCLK (CLK0), R5 on PCLK (C only), the bead arrays L2 / L5 on DATA0-7; ends at the far column x = 3200. Boards: C (pilot, identity), A, D (phase 2: far side to J3)"
+#      places its own L2 on T_L2's point (texts from x 2100); Mosaic_PCB604_REV_B's and Nano_PCB5070_REV_8's own L5 texts from x 2600, local rows
+#      675-975 (= T_L5's field_at); Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8 take T_L2's texts from x 1900.
+#   The Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 own items are written out in pcb/Mosaic_PCB604_REV_B/decisions/schematic/sheets/camera.yaml and Nano_PCB5070_REV_8/.../camera.yaml (xa, phase 2).
+description: "Camera bus, MCU side: U2 unit E (Sensor) with the ball groups joined at the unit (ARESET_N J5 / K4, FRAME J4 / J7 / K7, RW H8 / J9 / K10), R4 on MCLK (CLK0), R5 on PCLK (Compact_Pro_PN_714_REV_D only), the bead arrays L2 / L5 on DATA0-7; ends at the far column x = 3200. Boards: Compact_Pro_PN_714_REV_D (pilot, identity), Mosaic_PCB604_REV_B, Nano_PCB5070_REV_8 (phase 2: far side to J3)"
 uses:
   T_U2: "family:LPC4330FET100"
   T_R4: "Device:R"
@@ -38,17 +38,17 @@ uses:
   T_L5: "Device:L_Pack04"
 symbols:
   - {ref: T_U2, unit: 5, at: [0, 0]}
-  # series resistors, pin 2 on the U2 side (C); texts above (rows 7-9 are free over R5: RW climbs at x 1200,
+  # series resistors, pin 2 on the U2 side (Compact_Pro_PN_714_REV_D); texts above (rows 7-9 are free over R5: RW climbs at x 1200,
   # PCLK at x 1800)
   - {ref: T_R4, at: [1400, -1400], rot: 270, fields: above}
   - {ref: T_R5, at: [1400, -400], rot: 270, fields: above}
   # bead arrays: MCU side (pins 8-5) left, far side (pins 1-4) right; staggered so the bodies do not touch;
   # L2's texts above it (under PCLK on row 6), L5's below it; order code on the third line, the replacement part
   # ("Replacement MPN: <code>", about 1400 mil long) on the fourth. RP (agent rp2, 2026-12-07): both blocks
-  # LEFT-aligned, as A's own L2 / L5: centred over L2 the long fourth line lay on L2's pin numbers 1 / 8 (row 11);
-  # L2's four lines on rows 7.5-10.5 from x 1900, 100 right of PCLK's climb at x 1800 (C: R5's wire; A / D: their
-  # own PCLK wire), so they end ~1400 later at x ~3300 (C's data bus climbs from x 3400, C's camera sheet); L5's
-  # four lines below it from x 2600 (its MCU-side pin ends), as A's / D's own L5
+  # LEFT-aligned, as Mosaic_PCB604_REV_B's own L2 / L5: centred over L2 the long fourth line lay on L2's pin numbers 1 / 8 (row 11);
+  # L2's four lines on rows 7.5-10.5 from x 1900, 100 right of PCLK's climb at x 1800 (Compact_Pro_PN_714_REV_D: R5's wire; Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: their
+  # own PCLK wire), so they end ~1400 later at x ~3300 (Compact_Pro_PN_714_REV_D's data bus climbs from x 3400, Compact_Pro_PN_714_REV_D's camera sheet); L5's
+  # four lines below it from x 2600 (its MCU-side pin ends), as Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's own L5
   - {ref: T_L2, at: [2300, 0], rot: 90, mirror: x,
      field_at: {Reference: [1900, -650], Value: [1900, -550], MPN: [1900, -450], "Replacement MPN": [1900, -350]}}
   - {ref: T_L5, at: [2800, 400], rot: 90, mirror: x,
@@ -69,7 +69,7 @@ wires:
   - [T_U2.H8, [1200, -700], [1200, -900], [3200, -900]]
   - [T_U2.K10, [800, -500], [800, -700]]
   - [T_U2.J9, [800, -600]]
-  # PCLK (C): P1_14 -> R5 -> up to row 6 at x 1800 (clear of R5's and L2's texts) -> far column; omitted with T_R5
+  # PCLK (Compact_Pro_PN_714_REV_D): P1_14 -> R5 -> up to row 6 at x 1800 (clear of R5's and L2's texts) -> far column; omitted with T_R5
   - [T_U2.J8, T_R5.2]
   - [T_R5.1, [1800, -400], [1800, -800], [3200, -800]]
   # DATA0-3: U2 -> L2 -> far column
@@ -91,7 +91,7 @@ wires:
   - [[3000, 400], [3200, 400]]
   - [[3000, 500], [3200, 500]]
 nc:
-  # open on C (A / D: the SSP group to J3, A also E8 = FPA_EN)
+  # open on Compact_Pro_PN_714_REV_D (Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: the SSP group to J3, Mosaic_PCB604_REV_B also E8 = FPA_EN)
   - {at: T_U2.A10, id: nc_ssp}
   - {at: T_U2.J2, id: nc_ssp}
   - {at: T_U2.A8, id: nc_ssp}

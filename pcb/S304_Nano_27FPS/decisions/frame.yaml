@@ -16,7 +16,7 @@ note: >-
   the scan's y 320.59: +0.06 %; the scan's mean 320.11: +0.21 %). Row spacing (land centres) 768.8 px = 2.406 mm. X: no
   DF40 pitch runs along x; the 0.5 mm 4-land arrays read R2 160.02 / 159.76 (B.Cu top / bottom row), 159.76 / 159.72
   (B.Mask), L3 159.78 / 159.56 (B.Cu), 160.00 / 159.48 (B.Mask) px -> s_x = 319.52 px/mm (mean of the 8, spread 318.96
-  .. 320.04, sd 0.37, se 0.13); checks: the sensor die's 23 bond fingers on F.Cu 76.667 px = 319.45 at C's 0.24 mm, the
+  .. 320.04, sd 0.37, se 0.13); checks: the sensor die's 23 bond fingers on F.Cu 76.667 px = 319.45 at Compact_Pro_PN_714_REV_D's 0.24 mm, the
   scan's x 319.63. x / y = 0.99610 (-0.39 %; the scan -0.30 %). Field: dx = c1 * x / 1000 with c1 = (319.52 / 320.77 - 1)
   x 1000 = -3.8969 (centre [0, 0] = the origin, which does not move), dy = 0. With it the R2 / L3 pitch reads 0.5000 mm,
   P3 0.4000 mm, the bond fingers 0.2399 mm (9.45 mil). The 3 x 7 small-via field left of the die is NOT an exact grid
@@ -28,7 +28,7 @@ note: >-
   y-centres, 14 pairs) +0.036, columns (free outer ends) -0.021 (mean of -0.093 / +0.051); P3 columns on B.Cu -0.097.
   Not used: P3's rows on B.Cu (+0.244: the right row sits 3.3 px lower than the left on this photo only, B.Mask 0.5 px)
   and the bottom lines (rms 6.7-16 px: interrupted). 0.05 deg = 0.6 mil over the board: below the edges' own wobble.
-  ORIGIN (step 2; review rv12s27 fix 2026-12-02): the outline's bounding-box top-left (A-D convention): px (216.224,
+  ORIGIN (step 2; review rv12s27 fix 2026-12-02): the outline's bounding-box top-left (the camera boards' convention): px (216.224,
   306.479) = the left edge (x 0) and the top edge (y 0) of outline.yaml, read on the pipeline's unmasked stacks
   (outline.yaml); the first draft's (219.378, 306.824) came from the aligned photos (their cut, T 60 crossing): every
   coordinate moved by (+0.39, +0.04) mil. Step 1's provisional origin was P3's land L01 (px (4251.51, 2755.96)), now at

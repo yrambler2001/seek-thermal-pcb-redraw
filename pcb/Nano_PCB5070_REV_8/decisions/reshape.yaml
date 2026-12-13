@@ -1,4 +1,4 @@
-# Board D: the drawing moved to the v3 photo geometry (user 2026-11-26). Carried out by tools/reshape.py (reports
+# Board Nano_PCB5070_REV_8: the drawing moved to the v3 photo geometry (user 2026-11-26). Carried out by tools/reshape.py (reports
 # first, --apply once). Decided by the orchestrator from the measurements below; the user's choices: reshape to v3,
 # the BGA grid sets the scale, the designed outline is kept, checks = scripts + DRC + one independent reviewer.
 #
@@ -11,7 +11,7 @@
 #    our copper 0.08 % too large by v3 (user: the BGA grid sets the scale, as step 1 did on v2).
 #  - v3 is better registered layer to layer (fields <= 3-5 mil, no 6-10 mil warps as v2) and keeps the routed edges
 #    more nearly parallel; its BGA grid is 0.22-0.25 % wider than tall (v2: 0.08-0.14 %).
-#  - Outline kept (user): D's edges on v3 F.Mask in this frame: top +1.6, left +0.8, right 639.2 (width 638.4, drawn 638.5).
+#  - Outline kept (user): Nano_PCB5070_REV_8's edges on v3 F.Mask in this frame: top +1.6, left +0.8, right 639.2 (width 638.4, drawn 638.5).
 #
 # The move of a design point b (board units): b + d_W(b), d_W = the field below (cubic, fa.field_basis order
 # 1, u, v, u^2, uv, v^2, u^3, u^2 v, u v^2, v^3; u = (x - centre_x) / scale_x, v = (y - centre_y) / scale_y):
@@ -27,6 +27,6 @@ field:
 # lands move with it, fading to d_W over `band` (so vias / tracks keep their gaps to the lands). Largest land mismatch
 # this leaves against v3 (d_W across one part): U2 0.59, U5 0.42, P1 0.30, J3 0.23 mil.
 blend: {core: 5, band: 40}
-# Zone vertices within tie_band of the outline stay with it (pour / plane pull-backs: A 17.08 / 20.40, D 8-21).
+# Zone vertices within tie_band of the outline stay with it (pour / plane pull-backs: Mosaic_PCB604_REV_B 17.08 / 20.40, Nano_PCB5070_REV_8 8-21).
 tie_band: 22
 applied: "2026-11-26 (tools/reshape.py --apply; 32 files)"

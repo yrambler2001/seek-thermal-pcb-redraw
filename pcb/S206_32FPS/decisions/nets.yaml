@@ -2,40 +2,40 @@
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/S206_32FPS_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # Evidence: two independent visual readings of both faces and of the user's numbers (netlist/team1, team2; the numbers
 # read identically), the differences settled by a third reader (netlist/agreed); the user's numbers are the inner
-# joins. Names: the sense checker's names file netlist/names_sc206.yaml (the user's 2a: B's / C's names where the signal is the
+# joins. Names: the sense checker's names file netlist/names_sc206.yaml (the user's 2a: Compact_PN_297_REV_2's / Compact_Pro_PN_714_REV_D's names where the signal is the
 # same, the connector table's for the rest), settled at stop S2 (the user's answers, 2026-12-02).
-# Generated from that file and work/sensors/n4/S206_full_nets.txt by the orchestrator's script (scratchpad
+# Generated from that file and work/sensors/n4/S206_32FPS_nets.txt by the orchestrator's script (scratchpad
 # sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
 # sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
-- {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; die lands 1 / 13 / 15 as B; mates A''s J3.24 / J3.2 GND'}
-- {net: +2V8_CAM, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: B +2V8 (U1 OUT -> R2''s common side); this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not A''s +2V8 (a separate rail on the other board)'}
-- {net: FPA_EN, pads: [J1.7, P3.12, R5.2, U2.3], note: 'table: FPA_EN; ref: - (B: U1 EN tied to VIN_LDO, no enable line); LDO enable from A''s J3.14 = E8 P2_10; R5 22k pull-down'}
-- {net: VIN_A, pads: [C3.2, J1.2, P3.22, U2.4], note: 'table: VIN (VIN_A); ref: B VIN_LDO (U1 IN); A J3.4 = VIN_LDO; S2 1a: the table''s name (was VIN_LDO); the LDO''s input, C3 2u2; B calls it VIN_LDO'}
-- {net: CAM_VCC16, pads: [C1.1, C2.1, R2.6, U3.16], note: 'ref: B CAM_VCC16; die land 16 via R2 line 3-6 (10r), C1 2u2 + C2 1n'}
-- {net: CAM_VCC14, pads: [C4.1, C5.1, R2.7, U3.14], note: 'ref: B CAM_VCC14; die land 14 via R2 line 2-7, C4 2u2 + C5 1n'}
-- {net: CAM_VCC2, pads: [C6.1, C7.1, R2.8, U3.2], note: 'ref: B CAM_VCC2 (C CAM_VCC2); die land 2 via R2 line 1-8, C6 2u2 + C7 1n'}
-- {net: FLAG+, pads: [J1.3, P3.20, TH2.1], note: 'table: FLAG+; ref: B SHUTTER_A (B''s TH2 = the same terminal position; A J3.6 = D8 + R8 -> H10); S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH2 here = B''s TH2 by position (die turned 180 deg); polarity as B'}
-- {net: FLAG-, pads: [J1.4, P3.18, TH1.1], note: 'table: FLAG-; ref: B SHUTTER_B (B''s TH1; A J3.8 = D9 + R9 -> D10); S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to B''s / C''s names; TH1 here = B''s TH1 by position'}
-- {net: ARESET_N, pads: [J1.5, P3.16, U3.7], note: 'table: ARESET_N; ref: B CAM_CTRL (open on B; C''s CAM_ARESET_N the alternative); C CAM_ARESET_N = J5 + K4 = A''s J3.10; S2 1a: the table''s name (was CAM_ARESET_N); die land 7; the table and A''s balls name it the sensor reset'}
-- {net: MCLK, pads: [J1.9, P3.8, U3.12], note: 'table: MCLK ("Not Used"); ref: B CAM_MCLK (K3 CLK0); S2 1a: the table''s name (was CAM_MCLK); used: die land 12 direct; A drives it from CLK0 through R4 100R'}
-- {net: MISO, pads: [J1.6, P3.14, R3.8], note: 'table: MISO; ref: B CAM_DATA0 (here the die side U3.9 - R3.1); connector side of R3 line 1-8; A J3.12 -> R2 100R -> K2 P1_1 SSP0_MISO'}
-- {net: SCLK, pads: [J1.10, P3.6, R3.6], note: 'table: SCLK; ref: B CAM_PCLK (here the die side U3.11 - R3.3); connector side of R3 line 3-6; A J3.20 -> A8 P3_0 SSP0_SCK + J1 P1_3'}
-- {net: MOSI, pads: [J1.11, P3.4, R3.5], note: 'table: MOSI; ref: B CAM_DATA1 (here the die side U3.10 - R3.4); connector side of R3 line 4-5; A J3.22 -> K1 P1_2 SSP0_MOSI'}
-- {net: SCT_NSS, pads: [J1.8, P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: B CAM_FRAME (here the die side U3.8 - R3.2); connector side of R3 line 2-7; A J3.16 -> A10 P2_13 (GPIO) + J2 P1_4'}
-- {net: /Sensor/CAM_MISO, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: B CAM_DATA0; die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
-- {net: /Sensor/CAM_SCT_NSS, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: B CAM_FRAME; die land 8 = the sensor''s SPI select'}
-- {net: /Sensor/CAM_SCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: B CAM_PCLK; die land 11 = the SPI clock'}
-- {net: /Sensor/CAM_MOSI, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: B CAM_DATA1; die land 10 = the sensor''s MOSI'}
-- {net: /Sensor/U3_4, pads: [U3.4], note: 'ref: B: land 4 open (B''s test land TP4 on land 3); C U3_4 (TP5); one pad + V033, V044 (number 5): a probe via; part-pin name'}
-- {net: PCLK, pads: [P3.1], note: 'table: PCLK; ref: - (C CAM_PCLK; A J3.23 -> J8); open: the 304 bus, unused by the 206 die'}
-- {net: RW, pads: [P3.3], note: 'table: RW; ref: - (C CAM_RW; A J3.21); open'}
-- {net: FRAME, pads: [P3.5], note: 'table: FRAME; ref: - (C CAM_FRAME; A J3.19 -> J4 + J7 + K7); open'}
-- {net: P3_7, pads: [P3.7], note: 'table: GND; ref: - (A J3.17 GND); open here although the table says GND (S304_9FPS grounds its P3.7)'}
-- {net: DATA0, pads: [P3.9], note: 'table: DATA0; ref: - (C CAM_DATA0; A J3.15); open'}
-- {net: DATA1, pads: [P3.11], note: 'table: DATA1; ref: - (C CAM_DATA1; A J3.13); open'}
-- {net: DATA2, pads: [P3.13], note: 'table: DATA2; ref: - (C CAM_DATA2; A J3.11); open'}
-- {net: DATA3, pads: [P3.15], note: 'table: DATA3; ref: - (C CAM_DATA3; A J3.9); open'}
-- {net: DATA4, pads: [P3.17], note: 'table: DATA4; ref: - (C CAM_DATA4; A J3.7); open'}
-- {net: DATA5, pads: [P3.19], note: 'table: DATA5; ref: - (C CAM_DATA5; A J3.5); open'}
-- {net: DATA6, pads: [P3.21], note: 'table: DATA6; ref: - (C CAM_DATA6; A J3.3 -> F5); open'}
-- {net: DATA7, pads: [P3.23], note: 'table: DATA7; ref: - (C CAM_DATA7; A J3.1); open'}
+- {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; die lands 1 / 13 / 15 as Compact_PN_297_REV_2; mates Mosaic_PCB604_REV_B''s J3.24 / J3.2 GND'}
+- {net: +2V8_CAM, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: Compact_PN_297_REV_2 +2V8 (U1 OUT -> R2''s common side); this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not Mosaic_PCB604_REV_B''s +2V8 (a separate rail on the other board)'}
+- {net: FPA_EN, pads: [J1.7, P3.12, R5.2, U2.3], note: 'table: FPA_EN; ref: - (Compact_PN_297_REV_2: U1 EN tied to VIN_LDO, no enable line); LDO enable from Mosaic_PCB604_REV_B''s J3.14 = E8 P2_10; R5 22k pull-down'}
+- {net: VIN_A, pads: [C3.2, J1.2, P3.22, U2.4], note: 'table: VIN (VIN_A); ref: Compact_PN_297_REV_2 VIN_LDO (U1 IN); Mosaic_PCB604_REV_B J3.4 = VIN_LDO; S2 1a: the table''s name (was VIN_LDO); the LDO''s input, C3 2u2; Compact_PN_297_REV_2 calls it VIN_LDO'}
+- {net: CAM_VCC16, pads: [C1.1, C2.1, R2.6, U3.16], note: 'ref: Compact_PN_297_REV_2 CAM_VCC16; die land 16 via R2 line 3-6 (10r), C1 2u2 + C2 1n'}
+- {net: CAM_VCC14, pads: [C4.1, C5.1, R2.7, U3.14], note: 'ref: Compact_PN_297_REV_2 CAM_VCC14; die land 14 via R2 line 2-7, C4 2u2 + C5 1n'}
+- {net: CAM_VCC2, pads: [C6.1, C7.1, R2.8, U3.2], note: 'ref: Compact_PN_297_REV_2 CAM_VCC2 (Compact_Pro_PN_714_REV_D CAM_VCC2); die land 2 via R2 line 1-8, C6 2u2 + C7 1n'}
+- {net: FLAG+, pads: [J1.3, P3.20, TH2.1], note: 'table: FLAG+; ref: Compact_PN_297_REV_2 SHUTTER_A (Compact_PN_297_REV_2''s TH2 = the same terminal position; Mosaic_PCB604_REV_B J3.6 = D8 + R8 -> H10); S2 1a: the table''s name (was SHUTTER_A); S2 6a: TH1 / TH2 swapped to Compact_PN_297_REV_2''s / Compact_Pro_PN_714_REV_D''s names; TH2 here = Compact_PN_297_REV_2''s TH2 by position (die turned 180 deg); polarity as Compact_PN_297_REV_2'}
+- {net: FLAG-, pads: [J1.4, P3.18, TH1.1], note: 'table: FLAG-; ref: Compact_PN_297_REV_2 SHUTTER_B (Compact_PN_297_REV_2''s TH1; Mosaic_PCB604_REV_B J3.8 = D9 + R9 -> D10); S2 1a: the table''s name (was SHUTTER_B); S2 6a: TH1 / TH2 swapped to Compact_PN_297_REV_2''s / Compact_Pro_PN_714_REV_D''s names; TH1 here = Compact_PN_297_REV_2''s TH1 by position'}
+- {net: ARESET_N, pads: [J1.5, P3.16, U3.7], note: 'table: ARESET_N; ref: Compact_PN_297_REV_2 CAM_CTRL (open on Compact_PN_297_REV_2; Compact_Pro_PN_714_REV_D''s CAM_ARESET_N the alternative); Compact_Pro_PN_714_REV_D CAM_ARESET_N = J5 + K4 = Mosaic_PCB604_REV_B''s J3.10; S2 1a: the table''s name (was CAM_ARESET_N); die land 7; the table and Mosaic_PCB604_REV_B''s balls name it the sensor reset'}
+- {net: MCLK, pads: [J1.9, P3.8, U3.12], note: 'table: MCLK ("Not Used"); ref: Compact_PN_297_REV_2 CAM_MCLK (K3 CLK0); S2 1a: the table''s name (was CAM_MCLK); used: die land 12 direct; A drives it from CLK0 through R4 100R'}
+- {net: MISO, pads: [J1.6, P3.14, R3.8], note: 'table: MISO; ref: Compact_PN_297_REV_2 CAM_DATA0 (here the die side U3.9 - R3.1); connector side of R3 line 1-8; Mosaic_PCB604_REV_B J3.12 -> R2 100R -> K2 P1_1 SSP0_MISO'}
+- {net: SCLK, pads: [J1.10, P3.6, R3.6], note: 'table: SCLK; ref: Compact_PN_297_REV_2 CAM_PCLK (here the die side U3.11 - R3.3); connector side of R3 line 3-6; Mosaic_PCB604_REV_B J3.20 -> A8 P3_0 SSP0_SCK + J1 P1_3'}
+- {net: MOSI, pads: [J1.11, P3.4, R3.5], note: 'table: MOSI; ref: Compact_PN_297_REV_2 CAM_DATA1 (here the die side U3.10 - R3.4); connector side of R3 line 4-5; Mosaic_PCB604_REV_B J3.22 -> K1 P1_2 SSP0_MOSI'}
+- {net: SCT_NSS, pads: [J1.8, P3.10, R3.7], note: 'table: nSS (SCT_NSS); ref: Compact_PN_297_REV_2 CAM_FRAME (here the die side U3.8 - R3.2); connector side of R3 line 2-7; Mosaic_PCB604_REV_B J3.16 -> A10 P2_13 (GPIO) + J2 P1_4'}
+- {net: /Sensor/CAM_MISO, pads: [R3.1, U3.9], note: 'table: - (die side of MISO); ref: Compact_PN_297_REV_2 CAM_DATA0; die land 9 = the sensor''s MISO; the table''s MISO if the user takes the SPI names'}
+- {net: /Sensor/CAM_SCT_NSS, pads: [R3.2, U3.8], note: 'table: - (die side of nSS); ref: Compact_PN_297_REV_2 CAM_FRAME; die land 8 = the sensor''s SPI select'}
+- {net: /Sensor/CAM_SCLK, pads: [R3.3, U3.11], note: 'table: - (die side of SCLK); ref: Compact_PN_297_REV_2 CAM_PCLK; die land 11 = the SPI clock'}
+- {net: /Sensor/CAM_MOSI, pads: [R3.4, U3.10], note: 'table: - (die side of MOSI); ref: Compact_PN_297_REV_2 CAM_DATA1; die land 10 = the sensor''s MOSI'}
+- {net: /Sensor/U3_4, pads: [U3.4], note: 'ref: Compact_PN_297_REV_2: land 4 open (Compact_PN_297_REV_2''s test land TP4 on land 3); Compact_Pro_PN_714_REV_D U3_4 (TP5); one pad + V033, V044 (number 5): a probe via; part-pin name'}
+- {net: PCLK, pads: [P3.1], note: 'table: PCLK; ref: - (Compact_Pro_PN_714_REV_D CAM_PCLK; Mosaic_PCB604_REV_B J3.23 -> J8); open: the 304 bus, unused by the 206 die'}
+- {net: RW, pads: [P3.3], note: 'table: RW; ref: - (Compact_Pro_PN_714_REV_D CAM_RW; Mosaic_PCB604_REV_B J3.21); open'}
+- {net: FRAME, pads: [P3.5], note: 'table: FRAME; ref: - (Compact_Pro_PN_714_REV_D CAM_FRAME; Mosaic_PCB604_REV_B J3.19 -> J4 + J7 + K7); open'}
+- {net: P3_7, pads: [P3.7], note: 'table: GND; ref: - (Mosaic_PCB604_REV_B J3.17 GND); open here although the table says GND (S304_9FPS grounds its P3.7)'}
+- {net: DATA0, pads: [P3.9], note: 'table: DATA0; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA0; Mosaic_PCB604_REV_B J3.15); open'}
+- {net: DATA1, pads: [P3.11], note: 'table: DATA1; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA1; Mosaic_PCB604_REV_B J3.13); open'}
+- {net: DATA2, pads: [P3.13], note: 'table: DATA2; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA2; Mosaic_PCB604_REV_B J3.11); open'}
+- {net: DATA3, pads: [P3.15], note: 'table: DATA3; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA3; Mosaic_PCB604_REV_B J3.9); open'}
+- {net: DATA4, pads: [P3.17], note: 'table: DATA4; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA4; Mosaic_PCB604_REV_B J3.7); open'}
+- {net: DATA5, pads: [P3.19], note: 'table: DATA5; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA5; Mosaic_PCB604_REV_B J3.5); open'}
+- {net: DATA6, pads: [P3.21], note: 'table: DATA6; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA6; Mosaic_PCB604_REV_B J3.3 -> F5); open'}
+- {net: DATA7, pads: [P3.23], note: 'table: DATA7; ref: - (Compact_Pro_PN_714_REV_D CAM_DATA7; Mosaic_PCB604_REV_B J3.1); open'}

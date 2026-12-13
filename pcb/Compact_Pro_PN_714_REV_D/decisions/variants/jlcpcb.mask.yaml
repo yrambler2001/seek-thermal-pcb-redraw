@@ -1,4 +1,4 @@
-# Board C, step 9, variant "jlcpcb": the solder-mask part (drafter v9m, 2026-11-30). Joined with jlcpcb.yaml by
+# Board Compact_Pro_PN_714_REV_D, step 9, variant "jlcpcb": the solder-mask part (drafter v9m, 2026-11-30). Joined with jlcpcb.yaml by
 # variants.py (lists joined). Units mil. Measured on the builds' readback (opening polygons and copper, shapely; scripts
 # v9m/mask.py, v9m/stubs.py in the session scratchpad).
 # 12a (both fabs): R2 / R3's web stubs in their windows GMB10 / GMB11 widened to exactly 4.0 (they were 1.72-2.92 / 2.35-2.59

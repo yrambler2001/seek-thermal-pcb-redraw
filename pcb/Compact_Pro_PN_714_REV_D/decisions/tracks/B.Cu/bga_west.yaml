@@ -1,13 +1,13 @@
 # B.Cu plain traces, area bga_west (U2 columns 9-6, x ~600-735, and the groups joined across x 733 at E4-E5-F4 / F5 /
-# G5), drafter bc, step 5 batch 3 wave 1 (2026-11-27). Groups owned (C/netlist/agreed/B.Cu.west.yaml g37-g60 and
+# G5), drafter bc, step 5 batch 3 wave 1 (2026-11-27). Groups owned (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.west.yaml g37-g60 and
 # B.Cu.east.yaml g10-g12): westg37..westg60, eastg10 (with westg49), eastg11 (with westg50), eastg12 (with westg51).
 # No pour / island / area among them: every group is dogbones, short links or plain traces.
-# Evidence: measure.py C cut B.Cu at points chosen by eye on view.py crops (work/C/views/bc/), --len 5-14, Otsu threshold of
+# Evidence: measure.py Compact_Pro_PN_714_REV_D cut B.Cu at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/bc/), --len 5-14, Otsu threshold of
 # the spot (laminate ~77-80, copper ~221-235); a helper in the bc scratchpad only batches those cuts. Dogbone necks: 6-7
 # cuts every 1 mil across the neck, square to the ball-to-via centre line, from the ball's rim to the ring's rim ("s" =
 # distance from the ball centre); "off" = the plateau centre's distance from the centre-to-centre line (+ = to the
-# left of the direction ball -> via). Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board C").
-# Dogbones: one centre-to-centre segment naming both ends (as on D's BGA): the measured neck axis lies within ~0.5 of that
+# left of the direction ball -> via). Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board Compact_Pro_PN_714_REV_D").
+# Dogbones: one centre-to-centre segment naming both ends (as on Nano_PCB5070_REV_8's BGA): the measured neck axis lies within ~0.5 of that
 # line (G5 / G7 / J6 / J8 up to 0.6-1.0, said in their notes), so where the centre line is 1-3 deg off 45 (balls on the
 # whole-mil grid, vias at their measured F.Cu ring centres) that angle is meant. Class from the narrowest reading of the
 # neck: thin necks read 4.3-4.9 raw (the whole neck is flare: teardrops later) -> w 3; the four wide ones 9.2-9.8 raw -> w 9.

@@ -136,8 +136,8 @@ def facts(plan, BD, stack, cr):
 
 
 def corner_radius(D):
-    """The outline's corner radius in mm when every outline arc has the same radius (board A: 4 rounded corners);
-    None for an outline with several radii (board D: the drawing's Edge.Cuts shows them, the notes give them)."""
+    """The outline's corner radius in mm when every outline arc has the same radius (board Mosaic_PCB604_REV_B: 4 rounded corners);
+    None for an outline with several radii (board Nano_PCB5070_REV_8: the drawing's Edge.Cuts shows them, the notes give them)."""
     rs = {round(D.L(e["r"]) * D.b.mm_per_unit, 4) for e in D.outline if e.get("kind") == "arc" and e.get("r") is not None}
     return rs.pop() if len(rs) == 1 else None
 

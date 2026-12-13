@@ -1,16 +1,16 @@
 name: TP_D17.3
 type: smd
-mask: 2.9   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): test lands 2.9
-description: "round test land d 17.3, bare (no paste): TP1-TP4 of board B"
+mask: 2.9   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): test lands 2.9
+description: "round test land d 17.3, bare (no paste): TP1-TP4 of board Compact_PN_297_REV_2"
 note: >-
   Renamed TP_D17.3_BW -> TP_D17.3 by the orchestrator (2026-11-30): the board's one test-land type (TP1-TP4 p3bw, TP9 p3bm, TP7 / TP8 p3bs2: d 17.1-17.7).
-  Board B, drafter p3bw (step 3, 2026-11-30). B's OWN test-land type: C's candidate TP_D19_BW (d 19.0) does NOT fit
-  (-1.7, like B's 0402 lands against C's). measure.py circle B.Cu (unregistered photo, Otsu): TP3 (298.70, 194.30)
+  Board Compact_PN_297_REV_2, drafter p3bw (step 3, 2026-11-30). Compact_PN_297_REV_2's OWN test-land type: Compact_Pro_PN_714_REV_D's candidate TP_D19_BW (d 19.0) does NOT fit
+  (-1.7, like Compact_PN_297_REV_2's 0402 lands against Compact_Pro_PN_714_REV_D's). measure.py circle B.Cu (unregistered photo, Otsu): TP3 (298.70, 194.30)
   d 17.10 (61/66 rays, rms 1.6 px), TP4 (298.58, 262.38) d 17.46 (rms 1.2 px; x / y cuts 17.55 / 17.29), TP1
   (298.62, 399.99) d 17.08 (57/64 rays), TP2 (298.57, 330.95) d 17.66 (free bottom arc 55-125 deg only, rms 0.85 px:
-  TP2 sits on a trace junction) -> d 17.3 (mean 17.33; 0.44 mm = 17.32 within the noise; the same size as B's 0402
-  lands, as C's TPs matched C's 0402 lands). B.Mask (gold land inside the opening): 17.49 / 17.83 / 17.69. Round,
-  bare contacts: no solder paste (pad layers F.Cu + F.Mask; KiCad flips them for a bottom part), as C's TP_D19_BW
+  TP2 sits on a trace junction) -> d 17.3 (mean 17.33; 0.44 mm = 17.32 within the noise; the same size as Compact_PN_297_REV_2's 0402
+  lands, as Compact_Pro_PN_714_REV_D's TPs matched Compact_Pro_PN_714_REV_D's 0402 lands). B.Mask (gold land inside the opening): 17.49 / 17.83 / 17.69. Round,
+  bare contacts: no solder paste (pad layers F.Cu + F.Mask; KiCad flips them for a bottom part), as Compact_Pro_PN_714_REV_D's TP_D19_BW
   (the user's rule: test / programming lands without paste). Mask: step 7.
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 17.3, layers: [F.Cu, F.Mask]}

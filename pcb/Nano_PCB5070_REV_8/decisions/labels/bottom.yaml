@@ -1,6 +1,6 @@
 # Board D bottom-side designators (step 7b, drafter d7b, 2026-11-25). One entry per bottom part (27) + P1 (a top part
 # whose designator is printed on the bottom): all 28 printed, none hidden.
-# Class (orchestrator, D/README "Step 7a results"): size [21.75, w], thick 5.4 (printed ink height ~27.6, stroke ~5.9;
+# Class (orchestrator, pcb/Nano_PCB5070_REV_8/README "Step 7a results"): size [21.75, w], thick 5.4 (printed ink height ~27.6, stroke ~5.9;
 # KiCad's 25 % cap); where w < 21.6 the stroke is the cap 0.25 w. R9 is printed smaller: h 13.1, thick 3.27 (cap), from
 # its measured ink height 16.8 - 0.5 spread. Mirrored (B.SilkS default); rot 0, except R25 / R7 (rot 90: read down,
 # letter tops toward the board edge) and U4 / FB3 (rot 270: read up, tops toward +x), as on the pcb4 back photo.

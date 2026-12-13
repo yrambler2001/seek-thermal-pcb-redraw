@@ -1,7 +1,7 @@
 # Board S304_9FPS component side (B.Mask): mask openings that are not a land's own (step 7, drafter d4a304h, 2026-12-03).
 # Two windows, as the photo shows (B.Mask = 4_Bottom_No_Components, canvas_B; crops work/S304_9FPS/views/d4a304h/
 # B_U2_raw.png, B_pot_raw.png): U2's window (one rectangle round the LDO's 4 lands + the diamond pad, bare brown
-# laminate between them, as B's U1 window) and the potting circle (mask open inside, under the brown potting film: bare
+# laminate between them, as Compact_PN_297_REV_2's U1 window) and the potting circle (mask open inside, under the brown potting film: bare
 # traces, X1 / C11 / R1's lands, the vias V001 / V008 / V009 open). The parts inside have `mask: 0` (parts/bottom.yaml):
 # their openings are these windows. Every other land keeps its own opening (board.yaml mask_expansion 1.9; P3 1.0, TP1
 # 2.4). Edges measured on the HSV saturation channel at 120 (mask S 150-210; finish / laminate / potting <= ~100), one

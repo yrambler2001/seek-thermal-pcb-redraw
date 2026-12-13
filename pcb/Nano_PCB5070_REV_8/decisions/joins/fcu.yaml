@@ -1,7 +1,7 @@
-# Step 6c, board D: how GND pads / vias join the F.Cu pours (drafter dzf, 2026-11-24). Default (no entry): pads join
+# Step 6c, board Nano_PCB5070_REV_8: how GND pads / vias join the F.Cu pours (drafter dzf, 2026-11-24). Default (no entry): pads join
 # by the zones' thermal relief (connect thermal, gap 9.0, spokes 6.0 at 0 / 90 deg, rules.yaml header; KiCad drops a
 # spoke that meets no fill), GND vias solid. An entry only where the photo differs from that (checked on view.py
-# crops and on my build's fill). Spoke widths: measure.py D cut F.Cu across the middle of the relief gap (4.5 outside
+# crops and on my build's fill). Spoke widths: measure.py Nano_PCB5070_REV_8 cut F.Cu across the middle of the relief gap (4.5 outside
 # the land side), relief gaps: measure.py edges from inside the land outward (helpers dzf/spokes.py, m.py: they only
 # run measure.py at the points I chose). Values = the decided 9.0 / 6.0 unless my readings differ clearly.
 - {id: JF001, at: C8.1, layer: F.Cu, join: spokes, gap: 9.0, spoke_w: 6.0, spokes: [N, E], note: "photo spokes N 6.80 / E 6.35 (cut 4.5 outside the land), relief N 8.15 / E 8.49; no S spoke (its relief merges with C6.1's, dark between the lands), W = the wide link track to VU010 (the via joins the pour on its W side only, its E side faces the relief)"}

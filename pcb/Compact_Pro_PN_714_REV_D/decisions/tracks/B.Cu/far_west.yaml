@@ -1,7 +1,7 @@
-# B.Cu plain traces of board C, far west (step 5 batch 3, wave 1, drafter ba, 2026-11-27): the groups westg01-g14,
-# westg26-28, westg30-31 and eastg29 of the agreed reading (C/netlist/agreed/B.Cu.west.yaml / B.Cu.east.yaml).
+# B.Cu plain traces of board Compact_Pro_PN_714_REV_D, far west (step 5 batch 3, wave 1, drafter ba, 2026-11-27): the groups westg01-g14,
+# westg26-28, westg30-31 and eastg29 of the agreed reading (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.west.yaml / B.Cu.east.yaml).
 # Evidence: profiles across the traces on B.Cu with measure.py cut (--len 6-12, local Otsu threshold ~150-160 between
-# laminate ~80-87 and copper ~228-233) at points chosen by eye on view.py crops (work/C/views/ba/), lands / rings with
+# laminate ~80-87 and copper ~228-233) at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/ba/), lands / rings with
 # measure.py rect / circle. Centreline constants: y for horizontal, x for vertical, x+y for NE/SW diagonals, x-y for
 # SE/NW diagonals; values in path order. Widths are raw readings (B.Cu offset -0.1): thin traces 2.3-3.4 raw -> w 3;
 # the wide GND / +2V8 runs 8.4-9.3 raw -> w 9; the +2V8 strip R2.1-R2.4 and its link from C2.2 7.2-7.7 raw -> own

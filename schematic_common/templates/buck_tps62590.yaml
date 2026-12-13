@@ -6,15 +6,15 @@
 # TI's typical application (input cap left, MODE pull-down, divider + feed-forward cap right of the IC). Local
 # coordinates (mil): the frame's top-left = [0, 0]; a placement's `at` = the frame's place on the page.
 #
-# Pad orientation: drawn with board C's pads (C's map is the identity). The 2-pin parts that every board has (L1, C1,
+# Pad orientation: drawn with board Compact_Pro_PN_714_REV_D's pads (Compact_Pro_PN_714_REV_D's map is the identity). The 2-pin parts that every board has (L1, C1,
 # R1, L8, R19, C23, R24, C6) are wired by COORDINATES, not REF.PIN, because other boards number their pads the other
 # way round: such a board lists the ref in the placement's `turn:` (or omits it and places its own part on the same
 # point turned by 180: the wires stay). A board part of the same symbol under another ref is just mapped (`refs:`).
 # The optional parts (TP7, TP8) are wired by REF.PIN on their own stub, so `omit` drops the stub with the part.
 #
-# Boards: A (omit T_TP8; turn: T_C1, T_R1, T_R19, T_R24, T_C23, T_C6), B (identity, all parts), C (identity),
-# D (refs T_L1: FB1, the same Device:FerriteBead; omit T_TP7, T_TP8; turn: T_L1, T_L8, T_C6).
-description: "Buck converter VBUS -> VIN -> VDD 2.28 V (TPS62590, L8 2.2 uH, divider 665k / 237k, 22 pF feed-forward, MODE pull-down R1, input bead L1, TP7 on VDD, TP8 on VIN); boards A, B, C, D"
+# Boards: Mosaic_PCB604_REV_B (omit T_TP8; turn: T_C1, T_R1, T_R19, T_R24, T_C23, T_C6), Compact_PN_297_REV_2 (identity, all parts), Compact_Pro_PN_714_REV_D (identity),
+# Nano_PCB5070_REV_8 (refs T_L1: FB1, the same Device:FerriteBead; omit T_TP7, T_TP8; turn: T_L1, T_L8, T_C6).
+description: "Buck converter VBUS -> VIN -> VDD 2.28 V (TPS62590, L8 2.2 uH, divider 665k / 237k, 22 pF feed-forward, MODE pull-down R1, input bead L1, TP7 on VDD, TP8 on VIN); boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8"
 uses:
   T_L1: "Device:FerriteBead"
   T_C1: "Device:C"
@@ -32,19 +32,19 @@ frames:
   - {at: [0, 0], size: [8100, 2800], title: "Buck converter: VBUS -> VDD 2.28 V (U4)"}
 
 symbols:
-  - {ref: T_L1, at: [900, 800], rot: 90, fields: above}  # C: 1 = VBUS (left), 2 = VIN; texts above (C1's code below)
-  - {ref: T_C1, at: [1800, 1100], rot: 0, fields: left}  # C: 1 = VIN (top), 2 = GND; texts left (BUCK_MODE's [3])
-  - {ref: T_TP8, at: [2300, 600], hide: [Value]}         # VIN test point (B, C)
+  - {ref: T_L1, at: [900, 800], rot: 90, fields: above}  # Compact_Pro_PN_714_REV_D: 1 = VBUS (left), 2 = VIN; texts above (C1's code below)
+  - {ref: T_C1, at: [1800, 1100], rot: 0, fields: left}  # Compact_Pro_PN_714_REV_D: 1 = VIN (top), 2 = GND; texts left (BUCK_MODE's [3])
+  - {ref: T_TP8, at: [2300, 600], hide: [Value]}         # VIN test point (Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D)
   - {ref: T_U4, at: [3600, 1000]}
-  - {ref: T_R1, at: [3000, 1400], rot: 180, fields: left}  # C: 2 = BUCK_MODE (top), 1 = GND
-  # L8: C: 2 = BUCK_SW (left), 1 = VDD; texts above (R19 below), one line higher than `fields: above` (the L's arcs
-  # rise from the wire on C; rv4-1): Reference / Value placed, the code follows 100 mil under the Value
+  - {ref: T_R1, at: [3000, 1400], rot: 180, fields: left}  # Compact_Pro_PN_714_REV_D: 2 = BUCK_MODE (top), 1 = GND
+  # L8: Compact_Pro_PN_714_REV_D: 2 = BUCK_SW (left), 1 = VDD; texts above (R19 below), one line higher than `fields: above` (the L's arcs
+  # rise from the wire on Compact_Pro_PN_714_REV_D; rv4-1): Reference / Value placed, the code follows 100 mil under the Value
   - {ref: T_L8, at: [4600, 800], rot: 270, field_at: {Reference: [4600, 450, center], Value: [4600, 550, center]}}
-  - {ref: T_R19, at: [5100, 1100], rot: 0, fields: left} # C: 1 = VDD (top), 2 = BUCK_FB
-  - {ref: T_C23, at: [5500, 1100], rot: 0}               # C: 1 = VDD (top), 2 = BUCK_FB
-  - {ref: T_R24, at: [5100, 1900], rot: 180}             # C: 2 = BUCK_FB (top), 1 = GND
-  - {ref: T_TP7, at: [6200, 600], hide: [Value]}         # VDD test point (A, B, C)
-  - {ref: T_C6, at: [6800, 1100], rot: 0}                # C: 1 = VDD (top), 2 = GND
+  - {ref: T_R19, at: [5100, 1100], rot: 0, fields: left} # Compact_Pro_PN_714_REV_D: 1 = VDD (top), 2 = BUCK_FB
+  - {ref: T_C23, at: [5500, 1100], rot: 0}               # Compact_Pro_PN_714_REV_D: 1 = VDD (top), 2 = BUCK_FB
+  - {ref: T_R24, at: [5100, 1900], rot: 180}             # Compact_Pro_PN_714_REV_D: 2 = BUCK_FB (top), 1 = GND
+  - {ref: T_TP7, at: [6200, 600], hide: [Value]}         # VDD test point (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D)
+  - {ref: T_C6, at: [6800, 1100], rot: 0}                # Compact_Pro_PN_714_REV_D: 1 = VDD (top), 2 = GND
 
 wires:
   # VBUS -> L1 -> VIN rail -> U4 VIN; taps: VIN name, C1, TP8, EN tie
@@ -85,6 +85,6 @@ power:
 
 texts:
   # MODE (review rsn1 F6, 2026-12-11): U2's MODE ball keeps its reset pull-up (~62 uA) until a firmware drives it;
-  # that pull-up wins over R1 (237k; Compact_Pro 100k) -> MODE high = forced PWM. R1 alone decides only when it floats.
+  # that pull-up wins over R1 (237k; Compact_Pro_PN_714_REV_D 100k) -> MODE high = forced PWM. R1 alone decides only when it floats.
   - {at: [200, 2400], text: "R1 pulls MODE low (power save) if BUCK_MODE floats; U2 high or its pull-up: forced PWM"}
   - {at: [200, 2600], text: "VDD = 0.6 V x (1 + R19 / R24) = 0.6 x (1 + 665k / 237k) = 2.28 V"}

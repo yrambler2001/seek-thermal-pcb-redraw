@@ -1,7 +1,7 @@
-# S304_9FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
+# S304_9FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as Compact_PN_297_REV_2's / Compact_Pro_PN_714_REV_D's).
 # Frame "Sheets": the four sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900) + one
 # line of contents under each. Frame "Board": what the board is (bare 23-land die behind filter arrays, its own clock
-# X1, a flash, main board A, the split of C), the power tree (one line per rail, from pcb/S304_9FPS/decisions/nets.yaml),
+# X1, a flash, main board Mosaic_PCB604_REV_B, the split of Compact_Pro_PN_714_REV_D), the power tree (one line per rail, from pcb/S304_9FPS/decisions/nets.yaml),
 # the net legend (+ the P3 naming line for the pair project), the parts legend (order codes). Frame "Mechanical": H1
 # (MountingHole_Pad: plated, pad on GND; pin down to a GND symbol on a 200 mil stub), H2 (MountingHole: not plated, no
 # net) + the board's build notes. A4 (same grid on all five sensor boards): Sheets full width on top; Board below on

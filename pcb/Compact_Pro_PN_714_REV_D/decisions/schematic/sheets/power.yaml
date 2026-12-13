@@ -1,9 +1,9 @@
-# Board C, sheet "Power" (page 2, A3), drafter dp (phase 1, 2026-12-04; fix round: C18 to the USB sheet, 7 flags;
+# Board Compact_Pro_PN_714_REV_D, sheet "Power" (page 2, A3), drafter dp (phase 1, 2026-12-04; fix round: C18 to the USB sheet, 7 flags;
 # round 1b (dp2): re-spaced for the order codes, the blocks in three rows).
 # Flow left -> right, supplies up, ground down. Blocks: the buck (template buck_tps62590) and the LDO (template
 # ldo_main) side by side on the top row, the MCU supply pins (template mcu_power, a full-width block: the decoupling
-# row with the order codes) on the second row, the ERC power flags (board C's own frame, style 4.5) at the bottom.
-# C is the pilot: every template is placed with the identity ref map (T_X -> X) and C's family net names.
+# row with the order codes) on the second row, the ERC power flags (board Compact_Pro_PN_714_REV_D's own frame, style 4.5) at the bottom.
+# Compact_Pro_PN_714_REV_D is the pilot: every template is placed with the identity ref map (T_X -> X) and Compact_Pro_PN_714_REV_D's family net names.
 
 templates:
   - template: buck_tps62590
@@ -52,5 +52,5 @@ flags:
   - {at: [5300, 9000], dir: up}
 
 texts:
-  # board C's own note in the LDO frame (the template leaves this line free)
+  # board Compact_Pro_PN_714_REV_D's own note in the LDO frame (the template leaves this line free)
   - {at: [9300, 2700], text: "As built: C2 2.2 uF + C7 22 uF on OUT, above the datasheet's 0.7-10 uF output range"}

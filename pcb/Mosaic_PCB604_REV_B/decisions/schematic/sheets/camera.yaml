@@ -1,7 +1,7 @@
-# Board A, sheet "Camera" (page 5, A3; drafter xa, 2026-12-04, phase 2).
-# Blocks (style 9): Camera bus = template cam_mcu (U2 unit E, R4, L2) + A's own L5 (turned the other way on the PCB),
-# PCLK wire (no R5 on A), the SSP / enable lines (R2 on MISO) and the board-to-board receptacle J3 to the sensor
-# board, all in one frame; Shutter = template shutter (U2 unit F, R8, R9, C3; no TH1 / TH2 on A: the coil sits on the
+# Board Mosaic_PCB604_REV_B, sheet "Camera" (page 5, A3; drafter xa, 2026-12-04, phase 2).
+# Blocks (style 9): Camera bus = template cam_mcu (U2 unit E, R4, L2) + Mosaic_PCB604_REV_B's own L5 (turned the other way on the PCB),
+# PCLK wire (no R5 on Mosaic_PCB604_REV_B), the SSP / enable lines (R2 on MISO) and the board-to-board receptacle J3 to the sensor
+# board, all in one frame; Shutter = template shutter (U2 unit F, R8, R9, C3; no TH1 / TH2 on Mosaic_PCB604_REV_B: the coil sits on the
 # sensor board), its own frame below.
 # Every line of U2 unit E ends in a GLOBAL label in one column (x 4700); every signal pin of J3 carries the same name
 # by a global label in one column per side (x 6400 left, x 7300 right): the data bus arrives at J3 in the reverse
@@ -12,7 +12,7 @@
 frames:
   - {at: [800, 1000], size: [7500, 4400], title: "Camera bus: U2 unit E -> sensor board connector (J3)"}
 templates:
-  # T_L2 omitted (RP 2026-12-07): A's L2 placed below on the template's point with its own texts (four lines with
+  # T_L2 omitted (RP 2026-12-07): Mosaic_PCB604_REV_B's L2 placed below on the template's point with its own texts (four lines with
   # the replacement part)
   - {template: cam_mcu, at: [1500, 3100], refs: {T_U2: U2, T_R4: R4},
      omit: [T_R5, T_L2, T_L5, nc_ssp, nc_e8], turn: [T_R4]}
@@ -27,7 +27,7 @@ symbols:
   # (row 6, y 2300) and L2's pin numbers (y ~2860), from x 3600
   - {ref: L2, at: [3800, 3100], rot: 90, mirror: x,
      field_at: {Reference: [3600, 2450], Value: [3600, 2550], MPN: [3600, 2650], "Replacement MPN": [3600, 2750]}}
-  # cam_mcu delta: A's L5 has the MCU on pins 1-4 (turned the other way on the PCB): own symbol, pins on the
+  # cam_mcu delta: Mosaic_PCB604_REV_B's L5 has the MCU on pins 1-4 (turned the other way on the PCB): own symbol, pins on the
   # template's points; texts below it (order code on the third line, the replacement on the fourth), from x 4100
   - {ref: L5, at: [4300, 3500], rot: 270,
      field_at: {Reference: [4100, 3775], Value: [4100, 3875], MPN: [4100, 3975], "Replacement MPN": [4100, 4075]}}
@@ -36,7 +36,7 @@ symbols:
   # board-to-board receptacle to the sensor board: odd pins (left) face the arrays, pin 1 at the top (6.6)
   - {ref: J3, at: [6800, 3200], field_at: {Reference: [6850, 2100, center], Value: [6850, 2200, center]}}
 wires:
-  # PCLK: P1_14 straight to the far column (no series resistor on A)
+  # PCLK: P1_14 straight to the far column (no series resistor on Mosaic_PCB604_REV_B)
   - [U2.J8, [3300, 2700], [3300, 2300], [4700, 2300]]
   # SSP lines: SCT_NSS = A10 + J2, SCLK = A8 + J1, MOSI = K1, MISO = K2 -> R2; the group steps down together
   # (bottom line first) under L5's texts to rows 27-30 of the far column
@@ -82,7 +82,7 @@ power:
   - {net: GND, at: [5600, 3500], dir: down}
   - {net: GND, at: [7300, 3800], dir: down}
 labels:
-  # SPI shapes (fix fx1, 2026-12-10; schematic/reviews/fw_pins/fix_fx1.md): SCLK / MOSI / MISO run both ways on A:
+  # SPI shapes (fix fx1, 2026-12-10; schematic/reviews/fw_pins/fix_fx1.md): SCLK / MOSI / MISO run both ways on Mosaic_PCB604_REV_B:
   # U2's SSP0 is the slave of the 18-land die in the 206 capture (the die drives SCLK / MOSI, U2 drives MISO) and the
   # master of the half boards' sensor flash in the boot-time probe of four firmwares (U2 drives SCLK / MOSI, reads
   # MISO): bidirectional; SCT_NSS stays output (the connector table: processor out)

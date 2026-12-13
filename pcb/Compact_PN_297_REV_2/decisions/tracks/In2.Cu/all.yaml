@@ -1,12 +1,12 @@
 # In2.Cu plain traces, whole layer, drafter t2, step 5 batch 1 (2026-12-01). Groups owned: g01..g11 of
-# B/netlist/agreed/In2.Cu.yaml. In2 on B has no pour: every owned group is plain via-to-via trace and is drawn here
+# pcb/Compact_PN_297_REV_2/netlist/agreed/In2.Cu.yaml. In2 on Compact_PN_297_REV_2 has no pour: every owned group is plain via-to-via trace and is drawn here
 # (nothing left for the zones step). One entry per continuous trace: g04 split at VCW025 (the trace runs through that
 # via), g10 split at VE008 (the wide trunk runs through it) plus its thin W branch ending on the trunk's centreline.
-# Evidence: measure.py B cut In2.Cu at points chosen by eye on view.py crops (work/B/views/t2/); a helper in the t2
+# Evidence: measure.py Compact_PN_297_REV_2 cut In2.Cu at points chosen by eye on view.py crops (work/Compact_PN_297_REV_2/views/t2/); a helper in the t2
 # scratchpad only batches those cuts: per spot 5 cuts 1 mil apart along the run (3 on short runs), plateaus split by a
 # dark gap < 2 mil joined (grinding streaks), the plateau through the spot kept, median taken. --len 7-10 (thin) /
 # 13 (wide). "c" values: x for vertical runs, y for horizontal, x+y for NE/SW, x-y for SE/NW (medians per spot; spots
-# on bends / pad flares said so and left out). Widths raw (In2 offset 0, docs/DRAFTING.md "Width classes, board B"): thin
+# on bends / pad flares said so and left out). Widths raw (In2 offset 0, docs/DRAFTING.md "Width classes, board Compact_PN_297_REV_2"): thin
 # traces read 4.0-5.6 (median-of-5) -> w 5; g10's trunk and S branch read 10.25-11.8 -> w 10.83; g10's W branch thin.
 # Ends: a via id when the measured axis passes within ~0.5 mil of the via centre (the run then aims at it, shift
 # <= 0.5 mil); otherwise the run stays on its axis and a short 0/45/90 stub inside the land joins the centre.

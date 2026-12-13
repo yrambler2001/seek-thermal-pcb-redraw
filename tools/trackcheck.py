@@ -5,7 +5,7 @@
 The drawn copper is taken from the KiCad board as read back (work/<B>/readback.json, or the private build of
 draw.py --work NAME): pads with copper on LAYER, vias, track segments and filled zones on LAYER. Two pieces are
 joined when their copper shapes touch or overlap. The result is compared with the reading of the same layer
-(default pcb/<B>/netlist/agreed/<LAYER>.yaml where that folder exists (board C: team 1 with the third readers'
+(default pcb/<B>/netlist/agreed/<LAYER>.yaml where that folder exists (board Compact_Pro_PN_714_REV_D: team 1 with the third readers'
 settlements), else pcb/<B>/netlist/team1/<LAYER>.yaml, the agreed netlist reading):
 
   joined       every member of the reading's group is in one piece of drawn copper

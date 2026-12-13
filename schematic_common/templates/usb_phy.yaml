@@ -1,21 +1,21 @@
 # Template usb_phy (drafter du, phase 1, 2026-12-04; fix round after review rv2; round 1b for the order codes, du2):
 # U2's USB0 PHY with its analog supply filter and RREF. Local coordinates (mil), origin = the frame's top-left corner.
-# Refs: T_ + board C's ref. Round 1b: U2 unit D and its supply parts 600 mil right (R22 with its Reference / Value /
+# Refs: T_ + board Compact_Pro_PN_714_REV_D's ref. Round 1b: U2 unit D and its supply parts 600 mil right (R22 with its Reference / Value /
 # code on its left now stands 300 mil from the RREF ball), L6 900 mil right (a 20-character code under it clears U2's
 # Reference / Value), the rail's name stub after the comb, C13 on a 100 mil drop at the rail end (a board that extends
 # the rail past it keeps its texts clear), frame 4000 -> 5300 wide (C13's and L7's codes). Phase 2 (xd, owner): no
-# drawing change; the description records D's placement (frame 3400 high, the note moved with it).
+# drawing change; the description records Nano_PCB5070_REV_8's placement (frame 3400 high, the note moved with it).
 description: >-
   USB PHY (USB sheet): U2 unit D (USB0 + the unused USB1), USB0_VDDA3V3 from +2V8 through bead L6 with C13, USB0_VSSA
   to GND through bead L7, each rail named and PWR_FLAGged where it is made, R22 12k RREF to GND, VBUS sense by a
-  power symbol, USB1 open (no-connect flags). Boards A, B, C, D. The left signal balls USB0_DM / USB0_DP / USB0_ID are
-  not wired here: A / B / C wire them from template usb_fpc (placed at this placement's at - [4900, 0]); the local
-  labels l_dm / l_dp / l_id at local x 200 sit on those wires. D wires them from its own USB-C block (D's wires must
+  power symbol, USB1 open (no-connect flags). Boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8. The left signal balls USB0_DM / USB0_DP / USB0_ID are
+  not wired here: Mosaic_PCB604_REV_B / Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D wire them from template usb_fpc (placed at this placement's at - [4900, 0]); the local
+  labels l_dm / l_dp / l_id at local x 200 sit on those wires. Nano_PCB5070_REV_8 wires them from its own USB-C block (Nano_PCB5070_REV_8's wires must
   pass local [200, 1300] / [200, 1400] for l_dm / l_dp), omits l_id and puts a no-connect flag on U2.F1 (USB0_ID open
-  on D). D maps T_L6 / T_L7 to FB4 / FB5 and T_C13 to C4 (100nF) and adds its C13 (4.7uF) farther out on the rail:
+  on Nano_PCB5070_REV_8). Nano_PCB5070_REV_8 maps T_L6 / T_L7 to FB4 / FB5 and T_C13 to C4 (100nF) and adds its C13 (4.7uF) farther out on the rail:
   a wire from the rail corner local [4000, 600] to [5200, 600], C13 rot 180 at local [5200, 850] (on a 100 mil drop
-  like T_C13), GND under it; frame f_phy omitted and drawn 6600 x 3400 (as high as D's switch frame beside it), so the
-  note n_vdda is omitted and the same text placed at local [200, 3200] (phase 2, xd: D's usb.yaml). A's R22 has its
+  like T_C13), GND under it; frame f_phy omitted and drawn 6600 x 3400 (as high as Nano_PCB5070_REV_8's switch frame beside it), so the
+  note n_vdda is omitted and the same text placed at local [200, 3200] (phase 2, xd: Nano_PCB5070_REV_8's usb.yaml). Mosaic_PCB604_REV_B's R22 has its
   pads the other way round (pad 1 = USB0_RREF): A places this template with turn: [T_R22].
 uses:
   T_U2: "family:LPC4330FET100"
@@ -50,7 +50,7 @@ wires:
   - [T_U2.F2, [3600, 2000]]
   - [[3600, 1900], T_L7.2]
 labels:
-  # the USB pair and ID, named as a designer would (on usb_fpc's wires, or D's own)
+  # the USB pair and ID, named as a designer would (on usb_fpc's wires, or Nano_PCB5070_REV_8's own)
   - {net: USB0_DM, at: [200, 1300], dir: right, kind: local, id: l_dm}
   - {net: USB0_DP, at: [200, 1400], dir: right, kind: local, id: l_dp}
   - {net: USB0_ID, at: [200, 1500], dir: right, kind: local, id: l_id}

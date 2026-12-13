@@ -1,2 +1,2 @@
-# S304_18FPS In2.Cu -- tracks drawn by the user in KiCad (out/S304_full_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
+# S304_18FPS In2.Cu -- tracks drawn by the user in KiCad (out/S304_18FPS_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
 - {id: TK004, net: "FLAG+", w: 2.76, path: [V062, [125.2894, 469.0894], [125.2894, 239.8694], TH2.1], note: "re-routed by the user in KiCad (2026-12-04; was TK004: the agent's route is in git history)"}

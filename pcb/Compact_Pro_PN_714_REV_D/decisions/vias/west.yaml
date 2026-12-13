@@ -1,21 +1,21 @@
-# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, C/reviews/step4a_registration_rg4.md):
+# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, pcb/Compact_Pro_PN_714_REV_D/reviews/step4a_registration_rg4.md):
 #   final sizes, one ring for S and L (the same artwork: ring outer d F.Cu S 16.18 / L 16.14, B.Cu S 16.42 / L 16.33 ->
 #   16.25, the mean of the faces); drill = the finished hole (the mean of the faces' visible holes): S F 6.48 / B 5.95 ->
 #   6.2, L F 8.32 / B 7.79 -> 8.05 (R the same drill: F 8.41 / B 7.57); R ring F 18.42 / B 18.58 -> 18.5. Inner barrels
 #   (the drilled holes) S ~9.0, L ~10.9. Was S 6.15 / 16.3, L 8.1 / 16.3, R 8.1 / 18.45 (provisional).
-# Vias of board C, area W: every via whose F.Cu drill centre has x < 545 (the left end, U3 side, TH1 / TH2).
+# Vias of board Compact_Pro_PN_714_REV_D, area W: every via whose F.Cu drill centre has x < 545 (the left end, U3 side, TH1 / TH2).
 # Step 4a, via drafter "vw", 2026-11-27. 27 vias: 25 type S, 1 type L (VW024), 1 type R (VW027: a large-ring via
 # NOT in the survey's list of three -- see its note). All THROUGH (survey r4v; every via seen on F.Cu and B.Cu here,
 # the six-layer crops of VW002 / VW014 / VW019 / VW020 / VW024 / VW027 show barrel / pad / relief / anti-pad on all
 # four inner layers). No net field. drill / dia = the brief's provisional type values (the orchestrator pools them).
 #
-# Found: the survey's 27 W candidates (work/C/views/r4v/candidates.yaml), each re-measured; visual scan of the whole
-# strip on F.Cu and B.Cu (18 tiles 185 x 160 mil, zoom 4, overlay none, work/C/views/vw/t_*.png): no via missed;
+# Found: the survey's 27 W candidates (work/Compact_Pro_PN_714_REV_D/views/r4v/candidates.yaml), each re-measured; visual scan of the whole
+# strip on F.Cu and B.Cu (18 tiles 185 x 160 mil, zoom 4, overlay none, work/Compact_Pro_PN_714_REV_D/views/vw/t_*.png): no via missed;
 # measure.py holes over x 0-545 (d 4-11) on F.Cu and on B.Cu: 27 blobs each, all on these vias. Not vias: TH1 / TH2,
 # H-holes, FID1 / FID4 (272.8, 42), TP3-TP5 lands (no hole), U3's etched L marks, F relief gaps of VW014, B laminate
 # notches (317.2, 287.6) / (263.7, 294.1).
 #
-# Position (at) = centre of the via's RING ON F.Cu: measure.py C circle F.Cu X Y --rmax 14 (2nd edge; rays into a
+# Position (at) = centre of the via's RING ON F.Cu: measure.py Compact_Pro_PN_714_REV_D circle F.Cu X Y --rmax 14 (2nd edge; rays into a
 # trace / pour find no edge and are dropped), cross-checked by chords (measure.py edges, H and V through the centre,
 # both ring edges free): chord mid - circle centre within 0.2 mil on 40 of 41 chords (VW015 V -0.28). Exceptions: VW002 (mean with an
 # arc fit), VW015 (chords), VW014 (ring arcs inside a thermal relief), VW027 (arc fit off the trace). No via needed

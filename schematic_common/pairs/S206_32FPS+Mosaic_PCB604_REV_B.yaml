@@ -1,7 +1,7 @@
-# Role map of the pair project S206_32FPS + A vs the complete board B (tools/sch.py --pair draws the pair project
+# Role map of the pair project S206_32FPS + Mosaic_PCB604_REV_B vs the complete board Compact_PN_297_REV_2 (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
 # drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S206_32FPS/reviews/
-# step4c_sense_sc206.md ("Odd" 1-8, the composite vs B (a)-(e)), schematic/reviews/inventory.md 4 / 6,
+# step4c_sense_sc206.md ("Odd" 1-8, the composite vs Compact_PN_297_REV_2 (a)-(e)), schematic/reviews/inventory.md 4 / 6,
 # schematic/reviews/sc3_ya.md (P3.7). The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header).
 pair: S206_32FPS+Mosaic_PCB604_REV_B
 complete: Compact_PN_297_REV_2
@@ -18,7 +18,7 @@ contacts:
   - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_32FPS (its one-pad net P3_7); Mosaic_PCB604_REV_B's J3.17 is GND"}
 roles:
   S206_32FPS:
-    U3: U3                                                      # the 18-land die (same land numbers as B's)
+    U3: U3                                                      # the 18-land die (same land numbers as Compact_PN_297_REV_2's)
     R2: {ref: R2, pins: {1: 6, 2: 7, 3: 8, 4: 5, 5: 4, 6: 1, 7: 2, 8: 3}}   # rail array (lines in another order)
     C1: {ref: C3, pins: swap}                                   # CAM_VCC16: 2u2
     C2: C15                                                     # CAM_VCC16: 1n
@@ -32,7 +32,7 @@ roles:
     U2: U2
     U1: U1
     U4: U4
-    U5: U5                                                      # B: S25FL032P, the same pins
+    U5: U5                                                      # Compact_PN_297_REV_2: S25FL032P, the same pins
     X1: X1
     J1: J1
     J2: J2
@@ -47,7 +47,7 @@ roles:
     R8: R8
     R25: R25
     R26: R26
-    C2: C7                                                      # LP5907 output cap (C7 on B)
+    C2: C7                                                      # LP5907 output cap (C7 on Compact_PN_297_REV_2)
     C9: C9
     C10: C10
     C13: C13
@@ -107,4 +107,4 @@ known:
   - {pads: [U2.J4, U2.J7, U2.K7, U2.H8, U2.J9, U2.K10],
      note: "Mosaic_PCB604_REV_B joins U2 J4 + J7 + K7 (FRAME, J3.19), H8 + J9 + K10 (RW, J3.21); Compact_PN_297_REV_2: J4 select, K7 MODE, rest open."}
 erc:
-  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_32FPS's open P3.7 (net P3_7) on A's GND while mated"}
+  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_32FPS's open P3.7 (net P3_7) on Mosaic_PCB604_REV_B's GND while mated"}

@@ -1,12 +1,12 @@
-# B.Cu plain traces of board D, area south (J3's two rows and their vias, U1 with C2 / C14, P1's finger feeds A6-A12),
-# drafter bbs, step 5 batch 3 (2026-11-24). Groups owned (D/netlist/team1/B.Cu.yaml): g46 g47 g48 g49 g54 g55 g56 g59
+# B.Cu plain traces of board Nano_PCB5070_REV_8, area south (J3's two rows and their vias, U1 with C2 / C14, P1's finger feeds A6-A12),
+# drafter bbs, step 5 batch 3 (2026-11-24). Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/B.Cu.yaml): g46 g47 g48 g49 g54 g55 g56 g59
 # g60 g61 g62 g63 g64 g65 g66 g67 g71 g72, plus the plain-trace parts of the g01 / g02 GND pours in this area.
-# Evidence: measure.py D cut B.Cu (photo 3BottomNoMask, mirrored + registered) at points chosen by eye on view.py crops (a
+# Evidence: measure.py Nano_PCB5070_REV_8 cut B.Cu (photo 3BottomNoMask, mirrored + registered) at points chosen by eye on view.py crops (a
 # helper in the bbs scratchpad only batches measure.py's own cut), Otsu threshold of each spot (printed 155-172, levels
 # ~70-93 / 229-255). Cuts: angle 0 across verticals, 90 across horizontals, 45 across SW/NE diagonals (x+y const), 135
 # across SE/NW diagonals (x-y const); --len 4-16. Centreline constants: x (vertical), y (horizontal), x+y, x-y; values
 # in path order. Widths are RAW readings (B.Cu offset 0): thin 2.9-4.0 -> w 3.5, mid 7.1-7.5 -> w 7.4, wide 9.2-10.0
-# -> w 9.4; very short links by their narrowest reading (docs/DRAFTING.md "Width classes, board D").
+# -> w 9.4; very short links by their narrowest reading (docs/DRAFTING.md "Width classes, board Nano_PCB5070_REV_8").
 # Ends: a pad / via is named when the measured axis passes within ~1 mil of its centre (shift given in the note) and the
 # shifted run stays within 0.5 mil; otherwise the end is the axis point nearest the centre, inside the land / ring.
 # Not drawn here (zones step, see the report): the g01 pour under J3's bottom row with J3.17's S spoke, the g02 pour

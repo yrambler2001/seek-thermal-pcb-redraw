@@ -5,18 +5,18 @@
 # application (input cap left, EN tied to IN, output caps right). Local coordinates (mil): the frame's top-left =
 # [0, 0]; a placement's `at` = the frame's place on the page.
 #
-# Pad orientation: drawn with board C's pads (C's map is the identity). L27, C14 and C2 (on every board) are wired by
+# Pad orientation: drawn with board Compact_Pro_PN_714_REV_D's pads (Compact_Pro_PN_714_REV_D's map is the identity). L27, C14 and C2 (on every board) are wired by
 # COORDINATES: a board whose pads run the other way lists the ref in the placement's `turn:`; a board part of the same
-# symbol under another ref is just mapped (`refs:`); a part with another symbol (D's bead FB3 for the inductor L27)
+# symbol under another ref is just mapped (`refs:`); a part with another symbol (Nano_PCB5070_REV_8's bead FB3 for the inductor L27)
 # is omitted and placed by the board on the same point (the wires stay). The optional parts are wired by REF.PIN so
-# `omit` drops their wires: C7 (C's 22 uF bulk cap) on its own tap, TP9 at the end of the rail extension right of the
+# `omit` drops their wires: C7 (Compact_Pro_PN_714_REV_D's 22 uF bulk cap) on its own tap, TP9 at the end of the rail extension right of the
 # +2V8 name (omitting T_TP9 drops the extension; omit T_C7 with it).
 # The frame leaves one free note line (y 1800) for a board's own "As built:" note.
 #
-# Boards: A (omit T_C7, T_TP9; turn: T_L27, T_C2), B (no C2: refs T_C2: C7, its single output cap, the same Device:C;
-# omit T_C7; turn: T_L27, T_C14, T_C2), C (identity), D (omit T_L27 + own FB3 Device:FerriteBead on [1000, 600]
+# Boards: Mosaic_PCB604_REV_B (omit T_C7, T_TP9; turn: T_L27, T_C2), Compact_PN_297_REV_2 (no C2: refs T_C2: C7, its single output cap, the same Device:C;
+# omit T_C7; turn: T_L27, T_C14, T_C2), Compact_Pro_PN_714_REV_D (identity), Nano_PCB5070_REV_8 (omit T_L27 + own FB3 Device:FerriteBead on [1000, 600]
 # rot 90; omit T_C7, T_TP9; turn: T_C14).
-description: "Main LDO VIN -> L27 -> VIN_A -> +2V8 2.8 V (LP5907 X2SON, EN = IN, input cap C14, output cap C2 (+ C7 on C), TP9 on +2V8); boards A, B, C, D"
+description: "Main LDO VIN -> L27 -> VIN_A -> +2V8 2.8 V (LP5907 X2SON, EN = IN, input cap C14, output cap C2 (+ C7 on Compact_Pro_PN_714_REV_D), TP9 on +2V8); boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8"
 uses:
   T_L27: "Device:L"
   T_C14: "Device:C"
@@ -29,14 +29,14 @@ frames:
   - {at: [0, 0], size: [6650, 2000], title: "LDO: VIN -> +2V8 2.8 V (U1)"}
 
 symbols:
-  # L27: C: 1 = VIN (left), 2 = VIN_A; Reference above (the tool's), the Value one line lower than the default (the
-  # L's arcs hang under the wire on C; rv4-1), the code follows 100 mil under it
+  # L27: Compact_Pro_PN_714_REV_D: 1 = VIN (left), 2 = VIN_A; Reference above (the tool's), the Value one line lower than the default (the
+  # L's arcs hang under the wire on Compact_Pro_PN_714_REV_D; rv4-1), the code follows 100 mil under it
   - {ref: T_L27, at: [1000, 600], rot: 90, field_at: {Value: [1000, 750, center]}}
-  - {ref: T_C14, at: [1600, 900], rot: 180}              # C: 2 = VIN_A (top), 1 = GND
+  - {ref: T_C14, at: [1600, 900], rot: 180}              # Compact_Pro_PN_714_REV_D: 2 = VIN_A (top), 1 = GND
   - {ref: T_U1, at: [3400, 700]}
-  - {ref: T_C2, at: [4100, 900], rot: 180}               # C: 2 = +2V8 (top), 1 = GND
-  - {ref: T_C7, at: [5400, 900], rot: 0}                 # C: 1 = +2V8 (top), 2 = GND (C only)
-  - {ref: T_TP9, at: [5900, 400], hide: [Value]}         # +2V8 test point (B, C)
+  - {ref: T_C2, at: [4100, 900], rot: 180}               # Compact_Pro_PN_714_REV_D: 2 = +2V8 (top), 1 = GND
+  - {ref: T_C7, at: [5400, 900], rot: 0}                 # Compact_Pro_PN_714_REV_D: 1 = +2V8 (top), 2 = GND (Compact_Pro_PN_714_REV_D only)
+  - {ref: T_TP9, at: [5900, 400], hide: [Value]}         # +2V8 test point (Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D)
 
 wires:
   # VIN -> L27 -> VIN_A rail -> U1 IN; taps: C14, VIN_A name, EN tie

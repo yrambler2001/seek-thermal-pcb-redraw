@@ -1,9 +1,9 @@
-# Board B inputs (read-only photos). Not design decisions.
-# The user's v3 set for board B ("aligned_canon-v3-repaired b", 2026-11-30): board B = pcb1 of the photo pipeline,
-# layers aligned on the drill holes, the trace-repair project's confirmed fixes applied (B hand-fixed 2026-11-30).
+# Board Compact_PN_297_REV_2 inputs (read-only photos). Not design decisions.
+# The user's v3 set for board Compact_PN_297_REV_2 ("aligned_canon-v3-repaired b", 2026-11-30): board Compact_PN_297_REV_2 = pcb1 of the photo pipeline,
+# layers aligned on the drill holes, the trace-repair project's confirmed fixes applied (Compact_PN_297_REV_2 hand-fixed 2026-11-30).
 # Paths are relative to this folder. All photos are 11968 x 4608 px and pre-aligned to B_1Top (the pipeline's
-# report.json). The bottom photos are used from `bottom_flipped\` (top view), as on C.
-# Stack order (top to bottom), as C: board B was ground from BOTH faces: 8 / 10 = the first / second internal layer
+# report.json). The bottom photos are used from `bottom_flipped\` (top view), as on Compact_Pro_PN_714_REV_D.
+# Stack order (top to bottom), as Compact_Pro_PN_714_REV_D: board Compact_PN_297_REV_2 was ground from BOTH faces: 8 / 10 = the first / second internal layer
 # reached from the top, 9 / 11 = the first / second reached from the bottom.
 layers:
   F.Cu:    {file: "../../../aligned_canon-v3-repaired b/B/top/B_6TopNoMask_top.jpg", copper: light}
@@ -14,7 +14,7 @@ layers:
   B.Cu:    {file: "../../../aligned_canon-v3-repaired b/B/bottom_flipped/B_7BottomNoMask_bottom_flipped.jpg", copper: light}
   # mask + silk: the top was photographed three times (1Top and 3Top2 with the image sensor U3 on, 5Top3 named "no
   # sensor"; step 7 checks which shows the land under U3); the bottom twice. F.Mask / B.Mask = the main photos
-  # (provisional, as C; step 7 picks after a survey), the others under LAYER@name.
+  # (provisional, as Compact_Pro_PN_714_REV_D; step 7 picks after a survey), the others under LAYER@name.
   F.Mask:  {file: "../../../aligned_canon-v3-repaired b/B/top/B_5Top3NoSensorExtend3_top.jpg", copper: mask + silk photo}
   F.Mask@1Top:  {file: "../../../aligned_canon-v3-repaired b/B/top/B_1Top_top.jpg", copper: mask + silk photo (U3 on)}
   F.Mask@3Top2: {file: "../../../aligned_canon-v3-repaired b/B/top/B_3Top2_top.jpg", copper: mask + silk photo (U3 on)}
@@ -22,7 +22,7 @@ layers:
   B.Mask@4Bottom2: {file: "../../../aligned_canon-v3-repaired b/B/bottom_flipped/B_4Bottom2_bottom_flipped.jpg", copper: mask + silk photo}
   # the user's own notes (2026-11-30): designators, values, part numbers and pin-1 marks drawn in red on copies of
   # 3Top2 and 4Bottom2 (the bottom one as seen from the bottom -> mirrored), kept in the user's Downloads folder.
-  # Registration borrowed from 3Top2 / 4Bottom2 (step 1 checks that they sit on their originals, as C's did).
+  # Registration borrowed from 3Top2 / 4Bottom2 (step 1 checks that they sit on their originals, as Compact_Pro_PN_714_REV_D's did).
   F.Notes: {file: "../../../../B_3Top2_top copy.jpg", registration: F.Mask@3Top2}
   B.Notes: {file: "../../../../B_4Bottom2_bottom copy (1).jpg", mirror: true, registration: B.Mask@4Bottom2}
 # Photo layer used for each KiCad layer when nothing else is said.

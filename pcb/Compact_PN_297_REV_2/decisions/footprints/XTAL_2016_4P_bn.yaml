@@ -1,20 +1,20 @@
 name: XTAL_2016_4P_bn
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step", offset: [0, 0, 0], rotate: [0, 0, 90], scale: [1, 1, 0.7], source: "KiCad 10 library (Crystal), height scaled to Murata's spec", note: "STEP 8 m3b (2026-12-01): X1 Murata XRCGB24M000F0L00R0: 2.0 x 1.6 mm (+-0.1), T 0.65 +-0.05 mm (spec datasheets/XRCGB24M, as C read it). KiCad's Crystal_SMD_2016-4Pin_2.0x1.6mm is 2.0 x 1.6 mm but 0.93 high; Murata offers 3D data only through a SnapEDA plugin (a third-party portal, A / C / D): KiCad's model with its height scaled 0.7 (-> 0.651 mm), C's choice for the same MPN. This footprint has the long axis vertical (lands at x +-0.5, y +-0.7 mm; KiCad's model has it along x): rotate z 90 (C's transform, KiCad's sign). The model is symmetric (4 equal terminals; no polarity in the datasheet). Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 1.600 x 2.000 x 0.651 mm centred (0.00 mil), long side along the lands' y, seated on the bottom face, a terminal on each of the 4 lands."}
-mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): X1: all 4 lands inside one window, no necks (mask graphic)
-description: "4-pad crystal land (Murata XRCGB 2.0 x 1.6 mm), pitch 1.0 x 1.4 mm, lands 24.9 x 26.85 rounded r 6: X1 of board B"
+model: {file: "${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step", offset: [0, 0, 0], rotate: [0, 0, 90], scale: [1, 1, 0.7], source: "KiCad 10 library (Crystal), height scaled to Murata's spec", note: "STEP 8 m3b (2026-12-01): X1 Murata XRCGB24M000F0L00R0: 2.0 x 1.6 mm (+-0.1), T 0.65 +-0.05 mm (spec datasheets/XRCGB24M, as Compact_Pro_PN_714_REV_D read it). KiCad's Crystal_SMD_2016-4Pin_2.0x1.6mm is 2.0 x 1.6 mm but 0.93 high; Murata offers 3D data only through a SnapEDA plugin (a third-party portal, Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8): KiCad's model with its height scaled 0.7 (-> 0.651 mm), Compact_Pro_PN_714_REV_D's choice for the same MPN. This footprint has the long axis vertical (lands at x +-0.5, y +-0.7 mm; KiCad's model has it along x): rotate z 90 (Compact_Pro_PN_714_REV_D's transform, KiCad's sign). The model is symmetric (4 equal terminals; no polarity in the datasheet). Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): 1.600 x 2.000 x 0.651 mm centred (0.00 mil), long side along the lands' y, seated on the bottom face, a terminal on each of the 4 lands."}
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): X1: all 4 lands inside one window, no necks (mask graphic)
+description: "4-pad crystal land (Murata XRCGB 2.0 x 1.6 mm), pitch 1.0 x 1.4 mm, lands 24.9 x 26.85 rounded r 6: X1 of board Compact_PN_297_REV_2"
 note: >-
-  Board B, drafter p3bn (step 3, 2026-11-30). C's candidate XTAL_2016_4P_BE (lands 26.5 x 28.75 r 5, pitch 39 x 55)
-  does NOT fit B: B's lands read ~1.6 narrower and ~1.9 shorter -> B's own type. Geometry and pad numbering as C's
+  Board Compact_PN_297_REV_2, drafter p3bn (step 3, 2026-11-30). Compact_Pro_PN_714_REV_D's candidate XTAL_2016_4P_BE (lands 26.5 x 28.75 r 5, pitch 39 x 55)
+  does NOT fit Compact_PN_297_REV_2: Compact_PN_297_REV_2's lands read ~1.6 narrower and ~1.9 shorter -> Compact_PN_297_REV_2's own type. Geometry and pad numbering as Compact_Pro_PN_714_REV_D's
   (component view, long axis vertical: 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right; crystal on the 1-3
   diagonal, 2 / 4 = Murata's two '(2)' no-connect electrodes, SPEC_XRCGB24M000F0L00R0.pdf p.3 Fig 1: 'No polarity in
-  the terminal'); C's mask / model / silk fields not copied (later steps). B.Cu (unregistered photo, Otsu 141-154),
+  the terminal'); Compact_Pro_PN_714_REV_D's mask / model / silk fields not copied (later steps). B.Cu (unregistered photo, Otsu 141-154),
   measure.py edgeline at --step 1 on every free side (15-17 points, rms 0.11-0.23), board top view: TL x 924.10-948.73
   y 56.72-83.69 (24.63 x 26.97); TR x 963.40-988.22, y 56.6 (beside its top neck)-83.63 (24.82 x 27.0); BL right
   948.69, y 112.12-138.82 (bottom beside its neck; left side under a trace) (h 26.70); BR x 963.28-988.55, y
   112.15-138.84 (25.27 x 26.69). Size = means 24.9 x 26.85. Columns 936.42 (TL; BL ~936.3) / 975.81-975.91 -> pitch
   39.46; rows 70.21 / 70.12 and 125.47 / 125.50 -> pitch 55.32. Round metric values: 1.0 mm (39.37, 0.09 off) x
-  1.4 mm (55.12, 0.20 off), both within the noise -> pads at +-0.5 mm / +-0.7 mm (whole-mil remark: C's 39 x 55 are
+  1.4 mm (55.12, 0.20 off), both within the noise -> pads at +-0.5 mm / +-0.7 mm (whole-mil remark: Compact_Pro_PN_714_REV_D's 39 x 55 are
   0.46 / 0.32 off). Murata's recommended land (0.75 x 0.70, pitch 1.35 x 1.0, long axis turned) is not what the
   original used (sense check only). Corners: measure.py edges along the 45-deg diagonal of 7 free corners (TL, BR):
   first edge 2.2-2.9 in from the bounding-box corner -> r 5.2-7.1 (mean 6.4); square etched lands on the same photo
@@ -26,4 +26,4 @@ pads:
   - {num: 4, shape: roundrect, at: ["0.5mm", "-0.7mm"], size: [24.9, 26.85], r: 6}
 graphics:
   # step 7b (drafter d7sb, 2026-12-01): X1's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
-  - {layer: F.SilkS, kind: circle, c: [-37.1, -54.55], r: 2.985, fill: true, w: 0, note: "X1 pin-1 dot by X1.1, above-right of X1's window, right of C20.2 (the user's B.Notes red dot). measure.py circle B.Mask 991 45.5 --thr 150 --rmax 8: centre (991.233, 45.767) photo, d 6.473 (72/72 rays, rms 2.2 px: round) -> design (993.45, 42.33) (+ (2.22, -3.44)), drawn d 6.47 - 0.5 = 5.97; tools/fplocal.py B X1 (round trip ok)"}
+  - {layer: F.SilkS, kind: circle, c: [-37.1, -54.55], r: 2.985, fill: true, w: 0, note: "X1 pin-1 dot by X1.1, above-right of X1's window, right of C20.2 (the user's B.Notes red dot). measure.py circle B.Mask 991 45.5 --thr 150 --rmax 8: centre (991.233, 45.767) photo, d 6.473 (72/72 rays, rms 2.2 px: round) -> design (993.45, 42.33) (+ (2.22, -3.44)), drawn d 6.47 - 0.5 = 5.97; tools/fplocal.py Compact_PN_297_REV_2 X1 (round trip ok)"}

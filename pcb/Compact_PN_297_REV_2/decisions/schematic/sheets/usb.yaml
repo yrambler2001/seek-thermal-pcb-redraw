@@ -1,6 +1,6 @@
-# Board B, sheet "USB" (page 4; drafter xu, phase 2, 2026-12-04). Three blocks as on board C: Connector + ESD
+# Board Compact_PN_297_REV_2, sheet "USB" (page 4; drafter xu, phase 2, 2026-12-04). Three blocks as on board Compact_Pro_PN_714_REV_D: Connector + ESD
 # (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame gap (usb_phy at
-# usb_fpc + [4900, 0]), Authentication (auth_mfi337, C18 fitted 100nF on B) below. B's own item: J6, 5-way solder
+# usb_fpc + [4900, 0]), Authentication (auth_mfi337, C18 fitted 100nF on Compact_PN_297_REV_2) below. Compact_PN_297_REV_2's own item: J6, 5-way solder
 # lands with J2's nets in J2's order, below J2, turned 180 (pins 5 .. 1 top to bottom) so its cable-ground and ID
 # wires nest inside J2's without a crossing; the connector frame is drawn taller for it (f_conn / n_mp omitted).
 templates:

@@ -2,8 +2,8 @@
 # Variant "jlcpcb", part file of the drafter v9sht (tracks, vias, pads; board S206_8FPS step 9, 2026-12-03).
 # Joined with jlcpcb.yaml by tools/variants.py (lists joined). Units mil. Both fab sets: U5's 18 bond lands
 # widened to 4 (the user's G5 answer 3a), the three F.Cu fan pairs nudged to 4.03 after min_track's 4-mil widening
-# (the user's 1a on C, D's "nudge all"), H1's burnt ring grown to a 10-mil ring (the user's S1a 2a: the fab sets
-# widen the ring; ring_H1 left out, B's q1a).
+# (the user's 1a on Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8's "nudge all"), H1's burnt ring grown to a 10-mil ring (the user's S1a 2a: the fab sets
+# widen the ring; ring_H1 left out, Compact_PN_297_REV_2's q1a).
 # JLCPCB only: the three supposed In2 tracks nudged to >= 7.874 (0.2 mm) from the via holes (1a).
 # Geometry from the helper work/sensors/g5v/v9sht/gen.py (runs moved perpendicular to themselves, corners slid along
 # the unchanged legs); gaps on the private build v9shtj's readback (check.py, shapely).
@@ -32,4 +32,4 @@ pads:
   - {fp: SENSOR_18P_P0.233_S206_8FPS, pad: 18, size: [12.47, 4.0], note: "v9sht (the user's G5 answer 3a, both fabs): U5.18 12.47 x 3.46 -> 12.47 x 4.0."}
   - {fp: MH_PTH_59_64, pad: 1, size: 78.9, note: "v9sht (the user's S1a 2a: the fab sets widen H1's ring; both fabs). H1 (GND, the burnt plated hole, drill 58.9): pad d 64.1 (ring 2.6, as measured) -> 78.9 = a 10-mil ring (PCBWay's normal plated ring; JLCPCB 0.15 mm = 5.91 needs 70.7). No copper changes: the F / B pours and the In1 plane already cover r 29.45-39.45 round the hole solid (survey g5m206; readback pad d 78.9 on F.Cu / B.Cu only, no inner pad; the F / In1 / B fills there equal the probe build's); its B.Mask opening is kept at the faithful d 68.9 by the mask part file"}
 drop_rules:
-  - {rule: ring_H1, note: "v9sht (the user's S1a 2a with B's q1a): the faithful set's H1-only ring exception (rules/step8.yaml, min 2.5 for the burnt 2.6 ring) left out of the jlcpcb set: H1's pad is 78.9 here (ring 10.0), so jlc_pth_ring (0.15 mm) applies to it as to TH1 / TH2"}
+  - {rule: ring_H1, note: "v9sht (the user's S1a 2a with Compact_PN_297_REV_2's q1a): the faithful set's H1-only ring exception (rules/step8.yaml, min 2.5 for the burnt 2.6 ring) left out of the jlcpcb set: H1's pad is 78.9 here (ring 10.0), so jlc_pth_ring (0.15 mm) applies to it as to TH1 / TH2"}

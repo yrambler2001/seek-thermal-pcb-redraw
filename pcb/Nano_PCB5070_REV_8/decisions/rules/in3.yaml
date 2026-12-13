@@ -1,4 +1,4 @@
-# Board D step 6c, In3.Cu zone rules (drafter dz3, 2026-11-24), loaded after rules.yaml (a later rule wins in KiCad).
+# Board Nano_PCB5070_REV_8 step 6c, In3.Cu zone rules (drafter dz3, 2026-11-24), loaded after rules.yaml (a later rule wins in KiCad).
 # All on layer In3.Cu and all name zones in their conditions, so routed copper keeps the board's own clearance. Design
 # values (In3: gap = raw + 0.7). RI301 first, then one rule per pad zone (B.Type != 'Zone', so RI301 still governs the
 # pad zone's gap to the pours).

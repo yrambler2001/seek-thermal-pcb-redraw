@@ -1,38 +1,38 @@
-# S304_Nano_27FPS (PCB5103, a split of C with D's J3) -- net names, step 4c sense checker sc27, 2026-12-02.
-# Rule (the user's 2a): C's name where the signal is the same, else the connector table's plug-column (P1) name, else
+# S304_Nano_27FPS (PCB5103, a split of Compact_Pro_PN_714_REV_D with Nano_PCB5070_REV_8's J3) -- net names, step 4c sense checker sc27, 2026-12-02.
+# Rule (the user's 2a): Compact_Pro_PN_714_REV_D's name where the signal is the same, else the connector table's plug-column (P1) name, else
 # part-pin names. Every P3 pin also carries the table's name (`table`). Pads = the connected sets of
-# work/sensors/n4/S304_full_27_nets.txt (the agreed reading with the user's numbers). Report:
-# S304_Nano_27FPS/reviews/step4c_sense_sc27.md. Naming scheme for a filtered line: the die side keeps C's CAM_* name (the
-# set holds the die land, as C's CAM_* net does); the P3 side of the sensor's own filter has no separate net on C (C has
-# one filter, D's L2 / L5 = C's L2 / L5), so it takes the table's name. provisional: true = the name rests on the open
-# S2 choice (table name vs C name) or on a pin with no load on this board.
+# work/sensors/n4/S304_Nano_27FPS_nets.txt (the agreed reading with the user's numbers). Report:
+# S304_Nano_27FPS/reviews/step4c_sense_sc27.md. Naming scheme for a filtered line: the die side keeps Compact_Pro_PN_714_REV_D's CAM_* name (the
+# set holds the die land, as Compact_Pro_PN_714_REV_D's CAM_* net does); the P3 side of the sensor's own filter has no separate net on Compact_Pro_PN_714_REV_D (Compact_Pro_PN_714_REV_D has
+# one filter, Nano_PCB5070_REV_8's L2 / L5 = Compact_Pro_PN_714_REV_D's L2 / L5), so it takes the table's name. provisional: true = the name rests on the open
+# S2 choice (table name vs Compact_Pro_PN_714_REV_D name) or on a pin with no load on this board.
 # Stop S2 (the user's answers, 2026-12-02; applied by the orchestrator, scratchpad sensors/apply_s2_names.py): 1a the
 # table's names on every net that reaches P3 (kept: S304_Nano_27FPS's P3.22 = +2V8, S304_18FPS's grounded SPI pins =
-# GND), B's / C's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep B's names; 3a ground
+# GND), Compact_PN_297_REV_2's / Compact_Pro_PN_714_REV_D's CAM_* names behind the filters and resistors; 2b the 206 dies' lands 8-11 keep Compact_PN_297_REV_2's names; 3a ground
 # under the die (inferred); 4b S206_8FPS's X1 on CAM_VCC2; 5a S304_9FPS's X1.4 / C11.1 on CAM_VCC2 (the design);
-# 6a TH1 / TH2 as B / C (TH1 = FLAG-'s terminal near die land 1; swapped on S206_32FPS / S206_8FPS / S304_18FPS /
+# 6a TH1 / TH2 as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D (TH1 = FLAG-'s terminal near die land 1; swapped on S206_32FPS / S206_8FPS / S304_18FPS /
 # S304_9FPS); 7a S304_18FPS's SPI pins on GND as read. No name is provisional now; `joins` = an inferred join (the
 # pads of two or more connected sets in one net). Lines above about open questions are the step-4c record.
-- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], table: 'GND (P1 2, 7, 24, 0 shell)', ref: GND, provisional: false, note: 'P3.2 / P3.7 / P3.24 <-> D''s J3.24 / J3.17 / J3.2 (D''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (C''s and S304_18FPS''s GND lands, alone in the reading: their land copper runs on under the die) belong here', joins: 'S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as C and S304_18FPS (inferred)'}
-- {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], table: VIN (VIN_A), ref: +2V8, provisional: false, note: 'R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> D''s J3.4 = +2V8 (D''s LP5907 OUT); C''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with D (it does with A: A''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
-- {net: CAM_VCC21, pads: [C1.1, C2.1, R2.5, U3.21], table: '-', ref: CAM_VCC21, provisional: false, note: 'die VCC land 21 via R2 line 4-5, 2u2 + 1n (C: R2 line 1-8, C3 + C15)'}
-- {net: CAM_VCC19, pads: [C4.2, C5.2, R2.6, U3.19], table: '-', ref: CAM_VCC19, provisional: false, note: 'die VCC land 19 via R2 line 3-6, 2u2 + 1n (C: R2 line 2-7, C4 + C16)'}
-- {net: CAM_VCC2, pads: [C6.2, C7.2, R2.7, U3.2], table: '-', ref: CAM_VCC2, provisional: false, note: 'die VCC land 2 via R2 line 2-7, 2u2 + 1n (C: R2 line 3-6, C5 + C17). R2.8 (line 1-8) is the spare'}
-- {net: PCLK, pads: [P3.1, U1.1], table: PCLK, ref: 'CAM_PCLK (beyond U1; C: R5 100R -> P1_14)', provisional: false, note: 'number 11 (V023 / V024); P3.1 <-> D''s J3.23 -> P1_14 (J8) = SGPIO10, as C'}
-- {net: RW, pads: [P3.3, U1.2], table: RW, ref: CAM_RW (beyond U1), provisional: false, note: 'number 10 (V028 / V029); P3.3 <-> D''s J3.21 -> H8 + J9 + K10, as C'}
-- {net: FRAME, pads: [P3.5, U1.3], table: FRAME, ref: CAM_FRAME (beyond U1), provisional: false, note: 'number 9 (V031 / V030); P3.5 <-> D''s J3.19 -> J4 + J7 + K7, as C'}
-- {net: ARESET_N, pads: [P3.16, U1.4], table: ARESET_N, ref: CAM_ARESET_N (beyond U1), provisional: false, note: 'outer copper only; P3.16 <-> D''s J3.10 -> J5 + K4, as C'}
-- {net: DATA0, pads: [P3.9, U2.1], table: DATA0, ref: CAM_DATA0 (beyond U2), provisional: false, note: 'number 8 (V036 / V035); P3.9 <-> D''s J3.15 -> L2 1-8 -> P0_0 (G2) = SGPIO0, as C'}
-- {net: DATA1, pads: [P3.11, U2.2], table: DATA1, ref: CAM_DATA1 (beyond U2), provisional: false, note: 'number 7 (V043 / V037); P3.11 <-> D''s J3.13 -> L2 2-7 -> P0_1 (G1) = SGPIO1, as C'}
-- {net: DATA2, pads: [P3.13, U2.3], table: DATA2, ref: CAM_DATA2 (beyond U2), provisional: false, note: 'number 6 (V050 / V041); P3.13 <-> D''s J3.11 -> L2 3-6 -> P1_15 (K8) = SGPIO2, as C'}
-- {net: DATA3, pads: [P3.15, U2.4], table: DATA3, ref: CAM_DATA3 (beyond U2), provisional: false, note: 'number 5 (V059 / V048); P3.15 <-> D''s J3.9 -> L2 4-5 -> P1_16 (H9) = SGPIO3, as C'}
-- {net: DATA4, pads: [L3.5, P3.17], table: DATA4, ref: CAM_DATA4 (beyond L3), provisional: false, note: 'outer copper; P3.17 <-> D''s J3.7 -> L5 4-5 -> P2_0 (G10) = SGPIO4, as C'}
-- {net: DATA5, pads: [L3.6, P3.19], table: DATA5, ref: CAM_DATA5 (beyond L3), provisional: false, note: 'outer copper; P3.19 <-> D''s J3.5 -> L5 3-6 -> P2_1 (G7) = SGPIO5, as C'}
-- {net: DATA6, pads: [L3.7, P3.21], table: DATA6, ref: CAM_DATA6 (beyond L3), provisional: false, note: 'outer copper; P3.21 <-> D''s J3.3 -> L5 2-7 -> P2_2 (F5) = SGPIO6, as C'}
-- {net: DATA7, pads: [L3.8, P3.23], table: DATA7, ref: CAM_DATA7 (beyond L3), provisional: false, note: 'outer copper; P3.23 <-> D''s J3.1 -> L5 1-8 -> P2_6 (G9) = SGPIO7, as C'}
-- {net: MCLK, pads: [P3.8, R1.2], table: 'MCLK (table: Not Used)', ref: '- (C: CAM_MCLK / CLK0 around its one R4)', provisional: false, note: 'USED: P3.8 <-> D''s J3.18 -> D''s R4 100R -> CLK0 (K3); here a second series R (R1 51R) before the die'}
-- {net: FLAG-, pads: [P3.18, TH1.1], table: FLAG-, ref: SHUTTER_B, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_B); number 4 (TH1 / V042); P3.18 <-> D''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3 = C''s SHUTTER_B (TH1, D9, R9, C11). Name: user''s S2 choice'}
-- {net: FLAG+, pads: [P3.20, TH2.1], table: FLAG+, ref: SHUTTER_A, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_A); number 3 (TH2 / V047); P3.20 <-> D''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3 = C''s SHUTTER_A (TH2, D8, R8, C11). Name: user''s S2 choice'}
+- {net: GND, pads: [C1.2, C2.2, C4.1, C5.1, C6.1, C7.1, P3.2, P3.24, P3.7, P3.MP, U3.1, U3.18, U3.20], table: 'GND (P1 2, 7, 24, 0 shell)', ref: GND, provisional: false, note: 'P3.2 / P3.7 / P3.24 <-> Nano_PCB5070_REV_8''s J3.24 / J3.17 / J3.2 (Nano_PCB5070_REV_8''s GND pins); die land 1; cap returns. Proposed (question 1): U3.18 and U3.20 (Compact_Pro_PN_714_REV_D''s and S304_18FPS''s GND lands, alone in the reading: their land copper runs on under the die) belong here', joins: 'S2 3a: U3.18, U3.20: die lands 18 / 20 (their copper runs on under the die) to ground under the die, as Compact_Pro_PN_714_REV_D and S304_18FPS (inferred)'}
+- {net: +2V8, pads: [P3.22, R2.1, R2.2, R2.3, R2.4], table: VIN (VIN_A), ref: +2V8, provisional: false, note: 'R2''s bus (10 R x 4) <- number 2 (V001 / V049) <- P3.22 <-> Nano_PCB5070_REV_8''s J3.4 = +2V8 (Nano_PCB5070_REV_8''s LP5907 OUT); Compact_Pro_PN_714_REV_D''s R2 bus is +2V8 too. The table''s VIN 3.3-5.0 V does not hold with Nano_PCB5070_REV_8 (it does with Mosaic_PCB604_REV_B: Mosaic_PCB604_REV_B''s J3.4 = VIN_LDO). Name: user''s S2 choice'}
+- {net: CAM_VCC21, pads: [C1.1, C2.1, R2.5, U3.21], table: '-', ref: CAM_VCC21, provisional: false, note: 'die VCC land 21 via R2 line 4-5, 2u2 + 1n (Compact_Pro_PN_714_REV_D: R2 line 1-8, C3 + C15)'}
+- {net: CAM_VCC19, pads: [C4.2, C5.2, R2.6, U3.19], table: '-', ref: CAM_VCC19, provisional: false, note: 'die VCC land 19 via R2 line 3-6, 2u2 + 1n (Compact_Pro_PN_714_REV_D: R2 line 2-7, C4 + C16)'}
+- {net: CAM_VCC2, pads: [C6.2, C7.2, R2.7, U3.2], table: '-', ref: CAM_VCC2, provisional: false, note: 'die VCC land 2 via R2 line 2-7, 2u2 + 1n (Compact_Pro_PN_714_REV_D: R2 line 3-6, C5 + C17). R2.8 (line 1-8) is the spare'}
+- {net: PCLK, pads: [P3.1, U1.1], table: PCLK, ref: 'CAM_PCLK (beyond U1; Compact_Pro_PN_714_REV_D: R5 100R -> P1_14)', provisional: false, note: 'number 11 (V023 / V024); P3.1 <-> Nano_PCB5070_REV_8''s J3.23 -> P1_14 (J8) = SGPIO10, as Compact_Pro_PN_714_REV_D'}
+- {net: RW, pads: [P3.3, U1.2], table: RW, ref: CAM_RW (beyond U1), provisional: false, note: 'number 10 (V028 / V029); P3.3 <-> Nano_PCB5070_REV_8''s J3.21 -> H8 + J9 + K10, as Compact_Pro_PN_714_REV_D'}
+- {net: FRAME, pads: [P3.5, U1.3], table: FRAME, ref: CAM_FRAME (beyond U1), provisional: false, note: 'number 9 (V031 / V030); P3.5 <-> Nano_PCB5070_REV_8''s J3.19 -> J4 + J7 + K7, as Compact_Pro_PN_714_REV_D'}
+- {net: ARESET_N, pads: [P3.16, U1.4], table: ARESET_N, ref: CAM_ARESET_N (beyond U1), provisional: false, note: 'outer copper only; P3.16 <-> Nano_PCB5070_REV_8''s J3.10 -> J5 + K4, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA0, pads: [P3.9, U2.1], table: DATA0, ref: CAM_DATA0 (beyond U2), provisional: false, note: 'number 8 (V036 / V035); P3.9 <-> Nano_PCB5070_REV_8''s J3.15 -> L2 1-8 -> P0_0 (G2) = SGPIO0, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA1, pads: [P3.11, U2.2], table: DATA1, ref: CAM_DATA1 (beyond U2), provisional: false, note: 'number 7 (V043 / V037); P3.11 <-> Nano_PCB5070_REV_8''s J3.13 -> L2 2-7 -> P0_1 (G1) = SGPIO1, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA2, pads: [P3.13, U2.3], table: DATA2, ref: CAM_DATA2 (beyond U2), provisional: false, note: 'number 6 (V050 / V041); P3.13 <-> Nano_PCB5070_REV_8''s J3.11 -> L2 3-6 -> P1_15 (K8) = SGPIO2, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA3, pads: [P3.15, U2.4], table: DATA3, ref: CAM_DATA3 (beyond U2), provisional: false, note: 'number 5 (V059 / V048); P3.15 <-> Nano_PCB5070_REV_8''s J3.9 -> L2 4-5 -> P1_16 (H9) = SGPIO3, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA4, pads: [L3.5, P3.17], table: DATA4, ref: CAM_DATA4 (beyond L3), provisional: false, note: 'outer copper; P3.17 <-> Nano_PCB5070_REV_8''s J3.7 -> L5 4-5 -> P2_0 (G10) = SGPIO4, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA5, pads: [L3.6, P3.19], table: DATA5, ref: CAM_DATA5 (beyond L3), provisional: false, note: 'outer copper; P3.19 <-> Nano_PCB5070_REV_8''s J3.5 -> L5 3-6 -> P2_1 (G7) = SGPIO5, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA6, pads: [L3.7, P3.21], table: DATA6, ref: CAM_DATA6 (beyond L3), provisional: false, note: 'outer copper; P3.21 <-> Nano_PCB5070_REV_8''s J3.3 -> L5 2-7 -> P2_2 (F5) = SGPIO6, as Compact_Pro_PN_714_REV_D'}
+- {net: DATA7, pads: [L3.8, P3.23], table: DATA7, ref: CAM_DATA7 (beyond L3), provisional: false, note: 'outer copper; P3.23 <-> Nano_PCB5070_REV_8''s J3.1 -> L5 1-8 -> P2_6 (G9) = SGPIO7, as Compact_Pro_PN_714_REV_D'}
+- {net: MCLK, pads: [P3.8, R1.2], table: 'MCLK (table: Not Used)', ref: '- (Compact_Pro_PN_714_REV_D: CAM_MCLK / CLK0 around its one R4)', provisional: false, note: 'USED: P3.8 <-> Nano_PCB5070_REV_8''s J3.18 -> Nano_PCB5070_REV_8''s R4 100R -> CLK0 (K3); here a second series R (R1 51R) before the die'}
+- {net: FLAG-, pads: [P3.18, TH1.1], table: FLAG-, ref: SHUTTER_B, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_B); number 4 (TH1 / V042); P3.18 <-> Nano_PCB5070_REV_8''s J3.8 -> P2_4 (D9) + R9 -> P2_5, C3 = Compact_Pro_PN_714_REV_D''s SHUTTER_B (TH1, D9, R9, C11). Name: user''s S2 choice'}
+- {net: FLAG+, pads: [P3.20, TH2.1], table: FLAG+, ref: SHUTTER_A, provisional: false, note: 'S2 1a: the table''s name (was SHUTTER_A); number 3 (TH2 / V047); P3.20 <-> Nano_PCB5070_REV_8''s J3.6 -> P2_3 (D8) + R8 -> P1_17, C3 = Compact_Pro_PN_714_REV_D''s SHUTTER_A (TH2, D8, R8, C11). Name: user''s S2 choice'}
 - {net: CAM_PCLK, pads: [U1.8, U3.16], table: '-', ref: CAM_PCLK, provisional: false, note: die land 16 -> U1 line 8-1}
 - {net: CAM_RW, pads: [U1.7, U3.15], table: '-', ref: CAM_RW, provisional: false, note: die land 15 -> U1 line 7-2}
 - {net: CAM_FRAME, pads: [U1.6, U3.14], table: '-', ref: CAM_FRAME, provisional: false, note: die land 14 -> U1 line 6-3}
@@ -45,9 +45,9 @@
 - {net: CAM_DATA5, pads: [L3.3, U3.7], table: '-', ref: CAM_DATA5, provisional: false, note: die land 7 -> L3 line 3-6}
 - {net: CAM_DATA6, pads: [L3.2, U3.6], table: '-', ref: CAM_DATA6, provisional: false, note: die land 6 -> L3 line 2-7}
 - {net: CAM_DATA7, pads: [L3.1, U3.5], table: '-', ref: CAM_DATA7, provisional: false, note: die land 5 -> L3 line 1-8}
-- {net: CAM_MCLK, pads: [R1.1, U3.17], table: '-', ref: CAM_MCLK, provisional: false, note: 'die land 17 <- R1 51R (C: <- R4 100R)'}
-- {net: MOSI, pads: [P3.4], table: MOSI, ref: '-', provisional: false, note: 'single pad: no copper on this board; P3.4 <-> D''s J3.22 -> P1_2 (K1, BOOT1 / SSP0_MOSI); C leaves K1 open'}
-- {net: SCLK, pads: [P3.6], table: SCLK, ref: '-', provisional: false, note: 'single pad; P3.6 <-> D''s J3.20 -> P3_0 (A8, SSP0_SCK) + P1_3 (J1); C leaves A8 / J1 open'}
-- {net: nSS, pads: [P3.10], table: nSS (SCT_NSS), ref: '-', provisional: false, note: single pad; P3.10 <-> D's J3.16 -> P2_13 (A10) + P1_4 (J2); C leaves A10 / J2 open}
-- {net: FPA_EN, pads: [P3.12], table: FPA_EN, ref: '-', provisional: false, note: 'single pad; P3.12 <-> D''s J3.14, open on D too'}
-- {net: MISO, pads: [P3.14], table: MISO, ref: '-', provisional: false, note: 'single pad; P3.14 <-> D''s J3.12 -> R2 100R -> P1_1 (K2, BOOT0 / SSP0_MISO); C leaves K2 open'}
+- {net: CAM_MCLK, pads: [R1.1, U3.17], table: '-', ref: CAM_MCLK, provisional: false, note: 'die land 17 <- R1 51R (Compact_Pro_PN_714_REV_D: <- R4 100R)'}
+- {net: MOSI, pads: [P3.4], table: MOSI, ref: '-', provisional: false, note: 'single pad: no copper on this board; P3.4 <-> Nano_PCB5070_REV_8''s J3.22 -> P1_2 (K1, BOOT1 / SSP0_MOSI); Compact_Pro_PN_714_REV_D leaves K1 open'}
+- {net: SCLK, pads: [P3.6], table: SCLK, ref: '-', provisional: false, note: 'single pad; P3.6 <-> Nano_PCB5070_REV_8''s J3.20 -> P3_0 (A8, SSP0_SCK) + P1_3 (J1); Compact_Pro_PN_714_REV_D leaves A8 / J1 open'}
+- {net: nSS, pads: [P3.10], table: nSS (SCT_NSS), ref: '-', provisional: false, note: single pad; P3.10 <-> Nano_PCB5070_REV_8's J3.16 -> P2_13 (A10) + P1_4 (J2); Compact_Pro_PN_714_REV_D leaves A10 / J2 open}
+- {net: FPA_EN, pads: [P3.12], table: FPA_EN, ref: '-', provisional: false, note: 'single pad; P3.12 <-> Nano_PCB5070_REV_8''s J3.14, open on Nano_PCB5070_REV_8 too'}
+- {net: MISO, pads: [P3.14], table: MISO, ref: '-', provisional: false, note: 'single pad; P3.14 <-> Nano_PCB5070_REV_8''s J3.12 -> R2 100R -> P1_1 (K2, BOOT0 / SSP0_MISO); Compact_Pro_PN_714_REV_D leaves K2 open'}

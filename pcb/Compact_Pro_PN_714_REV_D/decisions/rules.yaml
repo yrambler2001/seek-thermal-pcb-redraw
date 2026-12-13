@@ -1,12 +1,12 @@
-# Board C pour rules, measured in step 6a (C/reviews/step6a_pour_survey_outer.md (surveyor zso), _inner.md (zsi)).
+# Board Compact_Pro_PN_714_REV_D pour rules, measured in step 6a (pcb/Compact_Pro_PN_714_REV_D/reviews/step6a_pour_survey_outer.md (surveyor zso), _inner.md (zsi)).
 # Design values, i.e. corrected by the layer reading offsets (step 5a: F.Cu +0.2, B.Cu -0.1, In2 -0.5, In3 -0.7,
 # In1 / In4 0). Orchestrator's decisions 2026-11-27. They apply to zone fills only (condition A.Type == 'Zone'), so the
 # routed copper keeps the board's own clearance; kicad-cli fills the zones with them. A later rule wins in KiCad: rules
-# in C/decisions/rules/<file>.yaml load after this file (by file name), and a zone-specific rule (A.Name == '<zone
+# in pcb/Compact_Pro_PN_714_REV_D/decisions/rules/<file>.yaml load after this file (by file name), and a zone-specific rule (A.Name == '<zone
 # id>') there overrides these.
-# User's choice (2026-11-27, after the crops work/C/views/orch6/q6_*.png): ONE RULE PER LAYER AND OBJECT TYPE; a local
+# User's choice (2026-11-27, after the crops work/Compact_Pro_PN_714_REV_D/views/orch6/q6_*.png): ONE RULE PER LAYER AND OBJECT TYPE; a local
 # rule only where the general rule would cut off copper that carries a join (the ~12 places where the photo's gap is
-# 1-2 mil narrower are listed in C/README.md "Step 6a results" as known differences).
+# 1-2 mil narrower are listed in pcb/Compact_Pro_PN_714_REV_D/README.md "Step 6a results" as known differences).
 # Not rules (drawn per element by the drafters, from the same surveys):
 #  - pad reliefs F.Cu gap 8.75 / spoke 6.9, B.Cu 8.95 / 6.8, spokes at 0 / 90 deg only (zone thermal_gap /
 #    thermal_spoke + joins entries where a pad has other spokes);

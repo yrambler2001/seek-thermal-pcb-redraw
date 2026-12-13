@@ -4,8 +4,8 @@ value: ECMF02-4CMX8
 description: "USB 2.0 common-mode filter on D+ / D- with ESD protection on D+, D-, VBUS and ID, micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch; left = connector side, right = transceiver side"
 keywords: "USB common mode filter CMF ESD TVS EMI"
 datasheet: "https://www.st.com/resource/en/datasheet/ecmf02-4cmx8.pdf"
-source: "ST DS8677 Rev 4: p.1 pinout (pins named, not numbered; dot = pin 1 = VBUS; numbered counter-clockwise: 1-4 down the connector-side column VBUS, D-, D+, ID; 5-8 up the other column GND, D+, D-, GND) and p.6 Fig 19 (connector on the VBUS / ID side, 'towards USB transceiver' on the GND side); the numbering agrees with the wiring of A, B, C and D"
-fits: "micro QFN-8L 2.5 x 1.2: A's QFN8_L3_P0.5mm, B's QFN8_2.5x1.2_P0.5_bs1, C's QFN8_2.5x1.2_P0.5_BE, D's QFN8_2.5x1.2_P0.5 (pads 1-8, no centre land)"
+source: "ST DS8677 Rev 4: p.1 pinout (pins named, not numbered; dot = pin 1 = VBUS; numbered counter-clockwise: 1-4 down the connector-side column VBUS, D-, D+, ID; 5-8 up the other column GND, D+, D-, GND) and p.6 Fig 19 (connector on the VBUS / ID side, 'towards USB transceiver' on the GND side); the numbering agrees with the wiring of Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8"
+fits: "micro QFN-8L 2.5 x 1.2: Mosaic_PCB604_REV_B's QFN8_L3_P0.5mm, Compact_PN_297_REV_2's QFN8_2.5x1.2_P0.5_bs1, Compact_Pro_PN_714_REV_D's QFN8_2.5x1.2_P0.5_BE, Nano_PCB5070_REV_8's QFN8_2.5x1.2_P0.5 (pads 1-8, no centre land)"
 units:
   - width: 15.24      # review rv2-5: at 10.16 the D- / D+ names touched the vertical VBUS / GND names
     pins:

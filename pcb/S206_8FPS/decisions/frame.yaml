@@ -19,9 +19,9 @@ note: >-
   are not a perfect similarity (the pour edges along the four board edges, straight in the design, tilt by -2.3 .. +0.5
   e-3 per photo: a shear of ~0.15 deg between the x and y axes and a keystone of ~0.2 %), so a pitch read at x ~5500
   can differ from the board-mean y scale by up to ~0.1 % (~0.3 px/mm, ~0.7 mil over the board): one uniform scale kept,
-  as on B / C. Cross-checks: the SPI flash's 0.8 mm-class land row along x (B.Mask / B.Cu bottom row 256.99 / 256.19 px
+  as on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D. Cross-checks: the SPI flash's 0.8 mm-class land row along x (B.Mask / B.Cu bottom row 256.99 / 256.19 px
   -> 321.2 / 320.2 px/mm if 0.8 mm; top row spoiled by a solder blob): the x scale agrees within ~0.2 %. For
-  information: the sensor die's 18 bond fingers on F.Cu (x ~2680 px) at 74.615 +- 0.035 px = 0.2327 mm (9.16 mil; B's
+  information: the sensor die's 18 bond fingers on F.Cu (x ~2680 px) at 74.615 +- 0.035 px = 0.2327 mm (9.16 mil; Compact_PN_297_REV_2's
   were 0.229 mm). Row spacing of P3 (land centres, right column clean, left column's land ends spoiled by traces):
   778.0 px (B.Mask) / 784.7 (B.Cu) = 2.43 mm.
   ROTATION -0.0264 deg = the mean slope of the 14 long horizontal trace edges on B.Cu (y px 2285-3276, x px 2700-4200,

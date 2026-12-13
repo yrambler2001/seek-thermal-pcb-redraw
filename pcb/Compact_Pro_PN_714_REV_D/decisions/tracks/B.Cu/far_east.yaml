@@ -1,4 +1,4 @@
-# B.Cu plain traces, far east area, drafter bf, step 5 batch 3 wave 2 (2026-11-27). Groups owned (C/netlist/agreed/B.Cu.east.yaml):
+# B.Cu plain traces, far east area, drafter bf, step 5 batch 3 wave 2 (2026-11-27). Groups owned (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.east.yaml):
 # g36, g39, g40, g44, g45, g46, g47, g48, g49, g50, g51, g52, g53, g54, g55, g62, g63.
 # Drawn: g36, g39 (thin links / traces), g40 (VBUS own width 4.5 + the wide VE008-L1.1 link), g44's VE014-R24.1 wide link,
 # g45 (VIN: wide links L1.2-VE009-C1.1, the wide C1.1 -> U4.4 trace, the wide U4.4-U4.5 link: all constant width 8.4-9.9 raw,
@@ -10,7 +10,7 @@
 # U4.7 holding U4.6 / VE019 / VE020); g46's pour piece along the right edge round VE010; g53's pour pieces (below C10.2 with the
 # stem between J1.1 / J1.3; L4.1's 7-mil neck to the strip x ~1164-1178 and the band y ~312-322, both blind); g55 (the
 # bottom-right pour with VE036 / VE033).
-# Evidence: measure.py C cut B.Cu at points chosen by eye on view.py crops (work/C/views/bf/), --len 8-16. "c" values: x for
+# Evidence: measure.py Compact_Pro_PN_714_REV_D cut B.Cu at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/bf/), --len 8-16. "c" values: x for
 # vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs. Widths are raw readings (B.Cu design = raw - 0.1).
 #
 # --- g36: U6.6, VE001, R11.1 (I2C0_SCL) ---

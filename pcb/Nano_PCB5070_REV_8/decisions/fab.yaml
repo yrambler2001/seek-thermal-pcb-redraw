@@ -1,21 +1,21 @@
-# Fab outputs of board D (step 9, the user's choices 2026-11-25: as board A). tools/fab.py D writes them from the
-# built boards (out/D, out/D-<variant>) into out/D/fab/<set>/. Every value here is a decision; fab.py only exports as
+# Fab outputs of board Nano_PCB5070_REV_8 (step 9, the user's choices 2026-11-25: as board Mosaic_PCB604_REV_B). tools/fab.py Nano_PCB5070_REV_8 writes them from the
+# built boards (out/Nano_PCB5070_REV_8, out/D-<variant>) into out/Nano_PCB5070_REV_8/fab/<set>/. Every value here is a decision; fab.py only exports as
 # written. Units mil unless written "mm".
 sets:
-  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-25): the design as decided with a spec sheet, finishes as A (ENIG = the original's, leaded / lead-free HASL, OSP); one zip per finish; the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
+  - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-25): the design as decided with a spec sheet, finishes as Mosaic_PCB604_REV_B (ENIG = the original's, leaded / lead-free HASL, OSP); one zip per finish; the Gerbers are the same, the finish is in the job file, the notes and the drawing"}
   - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-25): a set adapted to PCBWay at 4 / 4 mil and its normal 0.25 mm edge distance (decisions/variants/pcbway.yaml), the same four finishes; position file / BOM in the default columns"}
-  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "user (2026-11-25): a set adapted to JLCPCB at 4 / 4 mil (decisions/variants/jlcpcb.yaml), the same four finishes as A's JLCPCB set (JLCPCB's page says no HASL on 6+ layer boards: check before ordering those); JLCPCB's CPL / BOM columns"}
+  - {name: jlcpcb, variant: jlcpcb, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], assembly: jlcpcb, note: "user (2026-11-25): a set adapted to JLCPCB at 4 / 4 mil (decisions/variants/jlcpcb.yaml), the same four finishes as Mosaic_PCB604_REV_B's JLCPCB set (JLCPCB's page says no HASL on 6+ layer boards: check before ordering those); JLCPCB's CPL / BOM columns"}
 
 marking: {text: "PCB5070 REV8", rev: "8", note: "the original's own top print (step 7 board text); fab.py puts it in the drawing's title block (rev, comment 2)"}
 
 # Gerber layers (never the User.* photo layers: viewing aid only; B.Fab holds the original fab's date code / UL marks:
 # documentation, not printed)
 layers: [F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, Edge.Cuts]
-origin: {at: [0, 959.1], note: "the outline's bounding-box bottom-left corner (left edge x 0, tongue tip y 959.1): Gerber, drill, position and STEP coordinates all positive (x right, y up), as A; the board's own origin (top-left, y down) stays for the design"}
-gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as A: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do (step 7: the original's ink never lies inside a land opening); 6 decimals"}
-drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as A: Excellon in mm with decimal points; plated / unplated in separate files (board D has only plated holes: the 153 vias); drill map in the drawing PDF"}
+origin: {at: [0, 959.1], note: "the outline's bounding-box bottom-left corner (left edge x 0, tongue tip y 959.1): Gerber, drill, position and STEP coordinates all positive (x right, y up), as Mosaic_PCB604_REV_B; the board's own origin (top-left, y down) stays for the design"}
+gerber: {x2: true, netlist_attributes: true, subtract_mask_from_silk: true, precision: 6, note: "as Mosaic_PCB604_REV_B: Gerber X2 with net attributes; silk clipped at the mask openings as fabs do (step 7: the original's ink never lies inside a land opening); 6 decimals"}
+drill: {units: mm, zeros: decimal, oval: route, separate_pth_npth: true, map: pdf, note: "as Mosaic_PCB604_REV_B: Excellon in mm with decimal points; plated / unplated in separate files (board Nano_PCB5070_REV_8 has only plated holes: the 153 vias); drill map in the drawing PDF"}
 assembly: {units: mm, not_placed: [J1], note: "position file and BOM leave out J1 (the bare 2 x 5 test / programming lands: no part); P1 (the USB-C plug that straddles the tongue) is listed (a part, usually soldered by hand); bottom parts in KiCad's convention (seen from the top)"}
-step: {note: "the board with its 3D models (KiCad library and the manufacturers' models: P1's coloured Hirose copy and A's local models are not in git), drill origin as above"}
+step: {note: "the board with its 3D models (KiCad library and the manufacturers' models: P1's coloured Hirose copy and Mosaic_PCB604_REV_B's local models are not in git), drill origin as above"}
 
 finish_text:
   ENIG: "ENIG (electroless nickel / immersion gold, IPC-4552)"

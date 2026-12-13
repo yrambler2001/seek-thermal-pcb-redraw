@@ -1,10 +1,10 @@
-# Board C step 8 teardrop fixes (fixer ftd2, 2026-11-28; review C/reviews/teardrops_review1.md W4): flares that KiCad's
+# Board Compact_Pro_PN_714_REV_D step 8 teardrop fixes (fixer ftd2, 2026-11-28; review pcb/Compact_Pro_PN_714_REV_D/reviews/teardrops_review1.md W4): flares that KiCad's
 # symmetric teardrops cannot draw, as small zones of their net outlined to the photo's flare (docs/DRAFTING.md "Necks and
 # bridges"). Points: my measure.py edges (B.Cu, Otsu) at points I chose, design = photo edge moved 0.05 toward the copper
 # (B.Cu offset -0.1); inside the pad / on the track the outline only overlaps own-net copper. Priority 20: above any B.Cu
 # pour drawn later, so a pour keeps its clearance round the fillet.
 # FIXER u3w (2026-11-30, the user's review: hand-drawn copper -> tracks): ZFL01 (B.Cu, SHUTTER_A: TH2.1's fillet into
 # TBB016, 18 traced points) removed, the user's choice: hand-drawn copper of that kind becomes tracks, the widening where
-# the track enters the pad KiCad's teardrop (as C's other flares). TBB016 (tracks/B.Cu/mid_west.yaml) runs into TH2's
+# the track enters the pad KiCad's teardrop (as Compact_Pro_PN_714_REV_D's other flares). TBB016 (tracks/B.Cu/mid_west.yaml) runs into TH2's
 # land; with no SHUTTER_A zone on B.Cu any more, KiCad adds TH2's land-type teardrop class there (TH_PTH_41_61_IN2).
 # No entries left in this file.

@@ -1,10 +1,10 @@
-# Board C step 6b, In4.Cu: a local rule pair for VCW036 (SPIFI_CS, L via in the slot at (668.3, 425.2)) against the VDD
+# Board Compact_Pro_PN_714_REV_D step 6b, In4.Cu: a local rule pair for VCW036 (SPIFI_CS, L via in the slot at (668.3, 425.2)) against the VDD
 # plane ZP02 (review step6_planes_review1 W4a; orchestrator's decision 2026-11-27; fixer fp1). The photo keeps ZP02's
 # copper down to the slot's VDD edge above VCW036, where the In4 rule anti-pad (rules.yaml plane_via_hole_In4, hole + 9.6,
 # r 13.6) cut ~5 mil into it (zonecheck MISSING (674.6, 415.7) 36.8 mil^2, 5.1 thick). A later rule wins in KiCad, so
 # these override rules.yaml for this one via and zone. The condition names VCW036 only: VCW013 (661.9, 168.9) is the other
 # SPIFI_CS via inside ZP02 (its full anti-pad stays), and only VCW036 reaches into ZP03's outline. Tested on a copy of
-# the fp1 build (kicad-cli refill, work/C/views/fp1/t4a/t4a.py / diff.py): the pair changes ZP02's fill only at
+# the fp1 build (kicad-cli refill, work/Compact_Pro_PN_714_REV_D/views/fp1/t4a/t4a.py / diff.py): the pair changes ZP02's fill only at
 # (674.8, 415.0) (+30.3 mil^2, the fill reaches y 417.90 at x 676-678), VCW013's anti-pad stays r 13.64, DRC counts
 # unchanged; the hole_clearance rule alone stopped the fill at y ~416.2 (anti-pad r 9.04 = hole 4.025 + the 5.0 netclass
 # clearance: KiCad's filler knocks a via hole out by max(clearance, hole_clearance)), so both constraints are needed.

@@ -1,8 +1,8 @@
-# Board B step 6b: how the GND vias join the In1.Cu plane ZP101 (drafter zp1, 2026-12-01). One entry per joined via: the
+# Board Compact_PN_297_REV_2 step 6b: how the GND vias join the In1.Cu plane ZP101 (drafter zp1, 2026-12-01). One entry per joined via: the
 # 50 GND vias of the agreed reading B/netlist/agreed/In1.Cu.yaml g01 minus the six SOLID ones, which have no entry (vias
 # join solid by default): VW007, VW009, VW028, VW029, VW030, VW031 (the U3 / left area; spokes.py finds no gap piece round
 # them: the radial dark cuts at r 15.6 read only specks 0.1-4 wide or other items' anti-pads, e.g. VW031's S = H12's).
-# The decided plane relief (B/README.md "Step 6a results", survey zsp section 1): join spokes, copper disc d 22.5 centred on
+# The decided plane relief (pcb/Compact_PN_297_REV_2/README.md "Step 6a results", survey zsp section 1): join spokes, copper disc d 22.5 centred on
 # the via, gap 8.75 (outer d 40.0), four spokes 7.5 on the exact diagonals NE / SE / SW / NW; the gap pieces' corners are
 # rounded 2.4 by board.yaml relief_round (In1.Cu). Gap pieces merged with a neighbour's anti-pad, a hole's anti-pad or the
 # pull-back, and spokes cut by them, need nothing (the rules / outline make them; the notes name the merges, found by

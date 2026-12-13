@@ -1,7 +1,7 @@
 # F.Cu plain traces, area e (east of the BGA: x > 480, y < 375; L5 and the C9 / C10 / C22 islands), drafter fe,
-# step 5, 2026-11-23. Groups F94..F105 of A/netlist/team1/F.Cu.yaml.
+# step 5, 2026-11-23. Groups F94..F105 of pcb/Mosaic_PCB604_REV_B/netlist/team1/F.Cu.yaml.
 # Evidence: measure.py cut / edges / edgeline / level on F.Cu at points chosen by eye on view.py crops (zoom 14-30;
-# crops in work/A/views/fe). Thresholds are Otsu's (printed ~158-165, laminate ~86-97 / copper ~224-233).
+# crops in work/Mosaic_PCB604_REV_B/views/fe). Thresholds are Otsu's (printed ~158-165, laminate ~86-97 / copper ~224-233).
 # Widths are raw readings (F.Cu offset +0.5). "c" = centreline constant (y for horizontal, x for vertical, x+y for
 # SW/NE diagonals, x-y for SE/NW diagonals).
 # All twelve groups are pad-to-via links only a few mil long: the copper between land and via ring is mostly flare

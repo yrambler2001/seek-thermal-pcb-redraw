@@ -1,10 +1,10 @@
-# Board B step 6b: the In1.Cu GND plane (drafter zp1, 2026-12-01). Method: the user's step-6 rules (B/README.md "Step 6
+# Board Compact_PN_297_REV_2 step 6b: the In1.Cu GND plane (drafter zp1, 2026-12-01). Method: the user's step-6 rules (pcb/Compact_PN_297_REV_2/README.md "Step 6
 # method", "Step 6a results"): one zone, its outer sides one straight line each at the decided pull-backs, the corners one
 # tangent arc each (top-left R 137, bottom-left R 101), the right corners sharp; every anti-pad / hole knockout comes from
-# B/decisions/rules.yaml (vias 8.63 from the drill = d 24.35, TH1 / TH2 9.0, H1-H3 9.45, H4 / H5 9.85, NPTH H6-H13 9.35):
-# no clearance values here, no traced cuts / pockets. Joins: B/decisions/joins/planes_in1.yaml (44 standard plane reliefs,
+# pcb/Compact_PN_297_REV_2/decisions/rules.yaml (vias 8.63 from the drill = d 24.35, TH1 / TH2 9.0, H1-H3 9.45, H4 / H5 9.85, NPTH H6-H13 9.35):
+# no clearance values here, no traced cuts / pockets. Joins: pcb/Compact_PN_297_REV_2/decisions/joins/planes_in1.yaml (44 standard plane reliefs,
 # VW032 without its SW spoke; six solid vias without entry); the two via pairs VE012-VE013 / VE021-VE022 joined by GND
-# tracks B/decisions/tracks/In1.Cu/zp1.yaml (T1001 / T1002).
+# tracks pcb/Compact_PN_297_REV_2/decisions/tracks/In1.Cu/zp1.yaml (T1001 / T1002).
 # Evidence: my own measure.py readings on In1.Cu (offset 0: design = raw), edges with a fixed --thr 168 (the dark board
 # surround breaks Otsu; levels laminate ~95-105 / copper ~235-240); view.py crops in work\B\views\zp1\. Helper scripts in
 # work\B\views\zp1\ (they only batch measure.py at points I chose or do arithmetic on its numbers): arcray.py (`edges`

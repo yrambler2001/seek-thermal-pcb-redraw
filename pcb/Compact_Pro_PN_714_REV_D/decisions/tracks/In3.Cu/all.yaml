@@ -1,8 +1,8 @@
-# In3.Cu plain traces of board C (step 5, drafter t3, 2026-11-27). One entry per trace of the agreed reading's groups
-# g02..g14 (C/netlist/agreed/In3.Cu.yaml); g01 (the large GND pour with its reliefs) is a zone (step 6), as are the
+# In3.Cu plain traces of board Compact_Pro_PN_714_REV_D (step 5, drafter t3, 2026-11-27). One entry per trace of the agreed reading's groups
+# g02..g14 (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/In3.Cu.yaml); g01 (the large GND pour with its reliefs) is a zone (step 6), as are the
 # pour islands P_E1, P_S, P_33 and the wide dead-end run H2 (no net), which are no group of mine.
 # Evidence: profiles across the traces on In3.Cu with measure.py cut (--len 6-14, local Otsu threshold ~170-188
-# between laminate ~110-145 and copper ~215-240) at points chosen by eye on view.py crops (work/C/views/t3/);
+# between laminate ~110-145 and copper ~215-240) at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/t3/);
 # positions confirmed with --mark where the crop was ambiguous. Centreline constants: x for vertical, y for
 # horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals; values in path order. Widths are raw readings
 # (In3 offset -0.7): thin traces read 2.4-4.9 raw (the down-right diagonals scratched, single low readings) -> thin

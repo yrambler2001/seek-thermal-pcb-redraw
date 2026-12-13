@@ -124,7 +124,7 @@ class Reshape:
 
     def _arc(self, a, zone, file):
         cx, cy, r, a0, a1 = [float(x) for x in a]
-        # a full circle is a pad zone round a via / land: it follows its item, never the outline (fixed after D's
+        # a full circle is a pad zone round a via / land: it follows its item, never the outline (fixed after Nano_PCB5070_REV_8's
         # PZB_VL022 / PZ3_VL022 / PZ3_VU029 had been kept by the tie band, 2026-11-26)
         if zone and self.tie > 0 and abs(a1 - a0) < 359.999:
             ends = [(cx + r * math.cos(math.radians(t)), cy + r * math.sin(math.radians(t))) for t in (a0, a1)]

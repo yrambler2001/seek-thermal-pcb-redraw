@@ -1,12 +1,12 @@
-# Step 1 (board B, agent r12b, 2026-11-30): U2's ball-land centres on B.Cu (the bottom_flipped photo, i.e. top view),
-# measured with measure.py B circle B.Cu --px --rmax 75 --quiet (edge 1; kept: fit rms <= 3 px and >= 51 of 72 rays
+# Step 1 (board Compact_PN_297_REV_2, agent r12b, 2026-11-30): U2's ball-land centres on B.Cu (the bottom_flipped photo, i.e. top view),
+# measured with measure.py Compact_PN_297_REV_2 circle B.Cu --px --rmax 75 --quiet (edge 1; kept: fit rms <= 3 px and >= 51 of 72 rays
 # (70 %)); 88 of 100 (rejected: c0r1, c0r2, c0r3, c6r0, c7r0, c8r0 (joined to a pour / wide copper), c5r3, c6r4, c1r6,
 # c8r7, c7r8, c9r9 (dogbones / traces spoil the fit)).
 # Nominal = the original footprint's land positions in MIL from the first column / row in top view (column i left ->
-# right, row j top -> bottom), on an EXACT 0.8 mm grid (i x 31.49606 mil): on board B the exact grid fits best (rms
-# 2.85 px), better than C's 1-mil pattern (0, 31, 63, ..., 283: rms 4.40 px) and every other 1-mil rounding phase
+# right, row j top -> bottom), on an EXACT 0.8 mm grid (i x 31.49606 mil): on board Compact_PN_297_REV_2 the exact grid fits best (rms
+# 2.85 px), better than Compact_Pro_PN_714_REV_D's 1-mil pattern (0, 31, 63, ..., 283: rms 4.40 px) and every other 1-mil rounding phase
 # (best 3.30 px); the same on B.Mask (2.80 / 4.42 / 3.37) and B.Mask@4Bottom2 (2.45 / 3.97 / 3.11).
-# Re-fit: tools/measure.py B fit B/frame_points.yaml (nominal unit = mil)
+# Re-fit: tools/measure.py B fit pcb/Compact_PN_297_REV_2/frame_points.yaml (nominal unit = mil)
 - {name: c0r0, px: [5207.10, 821.30], nom: [0.0000, 0.0000]}
 - {name: c1r0, px: [5464.30, 821.10], nom: [31.4961, 0.0000]}
 - {name: c2r0, px: [5719.70, 818.40], nom: [62.9921, 0.0000]}

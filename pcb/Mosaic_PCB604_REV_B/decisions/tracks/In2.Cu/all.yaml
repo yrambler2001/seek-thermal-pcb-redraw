@@ -1,5 +1,5 @@
 # In2.Cu plain traces, whole layer, drafter fi2, step 5 (2026-11-23). Groups owned: g01..g19 of
-# A/netlist/team1/In2.Cu.yaml. g01 (large pour), g02 (central pour), g03 (VU027/VU059 pour) and g04 (VL030/VL052
+# pcb/Mosaic_PCB604_REV_B/netlist/team1/In2.Cu.yaml. g01 (large pour), g02 (central pour), g03 (VU027/VU059 pour) and g04 (VL030/VL052
 # pour piece) hold no plain trace: they are left to the zones step (see the report). g05..g19 are one trace each.
 # Evidence: measure.py cut on In2.Cu, --len 10 (or --len 6 near bends / pads), Otsu threshold of the spot unless a
 # note says otherwise (laminate ~115-150, copper ~200-235 on this layer); a helper in the fi2 scratchpad only

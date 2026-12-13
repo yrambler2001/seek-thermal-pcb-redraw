@@ -5,7 +5,7 @@ description: "Apple MFi authentication coprocessor 2.0C, I2C slave, PG-USON-8-1 
 keywords: "Apple MFi authentication coprocessor CP 2.0C I2C"
 datasheet: ""
 source: "the user's pinout screenshots of Apple's CP 2.0C spec (Table 2-1 'CP signals' + Figure 2-1 'CP chip pinouts, top view'): datasheets/MFI337S3959/MFI337S3959_pinout.png; pins 3-5 'must not be connected'"
-fits: "PG-USON-8-1: B's USON8_2.5x2.5_P0.5_bn and C's USON8_2.5x2.5_P0.5_BE (pads 1-8, no centre land)"
+fits: "PG-USON-8-1: Compact_PN_297_REV_2's USON8_2.5x2.5_P0.5_bn and Compact_Pro_PN_714_REV_D's USON8_2.5x2.5_P0.5_BE (pads 1-8, no centre land)"
 units:
   - width: 10.16
     pins:

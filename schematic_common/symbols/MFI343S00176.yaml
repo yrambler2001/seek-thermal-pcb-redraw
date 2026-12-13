@@ -4,8 +4,8 @@ value: MFI343S00176
 description: "Apple MFi authentication coprocessor, I2C slave (no reset pin), WLCSP-4 1.45 x 1.15 mm, balls 0.5 mm (A-B) x 0.4 mm (1-2)"
 keywords: "Apple MFi authentication coprocessor CP I2C WLCSP"
 datasheet: ""
-source: "the user's part list for board D (parts D.txt: '1A=SCL 1B=SDA 2A=Vcc 2B=GND'); no datasheet in the project"
-fits: "D's WLCSP4 (balls A1, A2, B1, B2)"
+source: "the user's part list for board Nano_PCB5070_REV_8 (parts D.txt: '1A=SCL 1B=SDA 2A=Vcc 2B=GND'); no datasheet in the project"
+fits: "Nano_PCB5070_REV_8's WLCSP4 (balls A1, A2, B1, B2)"
 units:
   - width: 10.16
     pins:

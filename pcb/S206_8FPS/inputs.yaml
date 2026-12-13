@@ -1,7 +1,7 @@
 # Board S206_8FPS (PCB1830 REV2) inputs (read-only photos). Not design decisions.
 # The photo pipeline's aligned set "aligned_sensors" (2026-12-01): every layer registered to the sensor side's
 # no-shutter photo (report.json there); all photos 6720 x 5888 px. The component-side photos are used from
-# `bottom_flipped\` (top view), as on B / C. Paths are relative to this folder.
+# `bottom_flipped\` (top view), as on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D. Paths are relative to this folder.
 # Two copper sides only: the sensor side (F, the bare die + shutter) and the component side (B, P3 + the parts).
 # There is NO photo of the inner layers (docs/SENSORS.md: inner layers are drawn as "supposed" copper in G2 / G3) and no
 # sanded sensor-side photo: the thin sensor-side mask shows its copper through it, so the no-shutter photo is F.Cu.

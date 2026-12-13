@@ -1,9 +1,9 @@
-# Step 1 (board C): U2's ball-land centres on B.Cu (the bottom_flipped photo, i.e. top view), measured with
-# measure.py C circle B.Cu --px --rmax 75 (edge 1; kept: fit rms < 3 px, >= 70 % of the rays); 95 of 100.
+# Step 1 (board Compact_Pro_PN_714_REV_D): U2's ball-land centres on B.Cu (the bottom_flipped photo, i.e. top view), measured with
+# measure.py Compact_Pro_PN_714_REV_D circle B.Cu --px --rmax 75 (edge 1; kept: fit rms < 3 px, >= 70 % of the rays); 95 of 100.
 # Nominal = the original footprint's land positions in MIL from the first column / row in top view (column i
 # left -> right, row j top -> bottom): 0.8 mm rounded to 1 mil from the corner ball, so the spacing alternates
 # 31 / 32 mil (found in step 1: rms 2.70 px vs 3.78 px for an exact 0.8 mm grid; same on B.Mask).
-# Re-fit: tools/measure.py C fit C/frame_points.yaml (nominal unit = mil)
+# Re-fit: tools/measure.py Compact_Pro_PN_714_REV_D fit pcb/Compact_Pro_PN_714_REV_D/frame_points.yaml (nominal unit = mil)
 - {name: c0r0, px: [5120.60, 1096.10], nom: [0, 0]}
 - {name: c1r0, px: [5376.60, 1095.30], nom: [31, 0]}
 - {name: c2r0, px: [5634.90, 1094.70], nom: [63, 0]}

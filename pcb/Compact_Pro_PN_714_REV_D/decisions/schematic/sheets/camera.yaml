@@ -1,4 +1,4 @@
-# Board C, sheet "Camera" (page 5, A3; drafter dc, 2026-12-04, phase 1 pilot; fix round after review rv2;
+# Board Compact_Pro_PN_714_REV_D, sheet "Camera" (page 5, A3; drafter dc, 2026-12-04, phase 1 pilot; fix round after review rv2;
 # re-spaced for the order codes by dc2, phase 1b).
 # Blocks (style 9): Camera bus and sensor supply = templates cam_mcu (U2 unit E, R4, R5, L2, L5) + die23 (U3, R2,
 # rail caps, PWR_FLAGs, TP1-TP5, the as-built note) in one frame, joined by board-own wires from cam_mcu's far column

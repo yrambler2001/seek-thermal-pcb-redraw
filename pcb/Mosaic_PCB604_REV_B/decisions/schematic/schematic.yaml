@@ -1,4 +1,4 @@
-# Board A schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 2; as board C's).
+# Board A schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 2; as board Compact_Pro_PN_714_REV_D's).
 # Family sheet plan (docs/DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
 # sheet symbols 2000 x 1000 mil at x = 1000 + 2500 k, y = 1700, no sheet pins (sheets join by global labels and
 # power symbols).

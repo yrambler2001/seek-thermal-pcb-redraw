@@ -4,8 +4,8 @@
 # Nothing to draw for PCBWay (the list is empty on purpose; the file records the check):
 # - 12a (mask webs >= 4 mil on green, PCBWay's normal class; stubs to 4): the smallest web between two separate openings
 #   is 4.18 (B.Mask, between R2's openings), F.Mask none below 7; no stub; the sensor-side window GMT01 runs to the
-#   outline (no edge strip). S206_32FPS's mask is green on both faces, so D's 4.5 for blue does not apply.
+#   outline (no edge strip). S206_32FPS's mask is green on both faces, so Nano_PCB5070_REV_8's 4.5 for blue does not apply.
 # - 13a is JLCPCB's rule (PCBWay states no land-opening-to-trace minimum): R2.5's opening (2.475 from TB008) stays as
-#   the original in this set, as C / B.
+#   the original in this set, as Compact_Pro_PN_714_REV_D / Compact_PN_297_REV_2.
 # - 5a (mask slivers merged into one opening): none on S206_32FPS.
 mask: []

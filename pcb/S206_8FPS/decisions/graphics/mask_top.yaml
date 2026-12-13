@@ -16,7 +16,7 @@
 #
 # Looked at and NOT drawn (decisions):
 # - The bare strip between the mask and the outline (the mask stops 1.4-5 short; the fab's routing clearance): not
-#   drawn, the mask runs to the edge (the brief; as B / C 7a). Here the mask covers the pour's pull-back band and its
+#   drawn, the mask runs to the edge (the brief; as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D 7a). Here the mask covers the pour's pull-back band and its
 #   edge is the copper edge (measured below).
 # - H1 (burnt, in the top-left gold block) and H2 (in the bottom-right gold, its d 91 copper-free ring yellowed by the
 #   scorch): inside the window, nothing of their own. The residue / damage at the top edge x ~150-250: on the mask band.

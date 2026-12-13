@@ -1,7 +1,7 @@
-# Board B step 6c batch 2, B.Cu centre joins (zones/bcu_centre.yaml ZBC01-ZBC06): drafter zbc (Opus, 2026-12-01).
-# Standards (B/README.md "Step 6a results"): via reliefs gap 10.24 (was 11.0 until the relief survey srg) / spoke 5.91 (gap pieces rounded by board.yaml
+# Board Compact_PN_297_REV_2 step 6c batch 2, B.Cu centre joins (zones/bcu_centre.yaml ZBC01-ZBC06): drafter zbc (Opus, 2026-12-01).
+# Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via reliefs gap 10.24 (was 11.0 until the relief survey srg) / spoke 5.91 (gap pieces rounded by board.yaml
 # relief_round B.Cu 3.0), pad pockets gap 9.84 / spoke 5.91, square (round on U2's balls), corners rounded by
-# relief_pads 3.0; spokes as the photo shows. Spokes measured with measure.py B cut B.Cu across the spoke at mid-gap
+# relief_pads 3.0; spokes as the photo shows. Spokes measured with measure.py Compact_PN_297_REV_2 cut B.Cu across the spoke at mid-gap
 # (--thr 155, levels ~80 / ~232; raw, design = raw + 0.2); spoke sets from radial `edges` rays every 15-30 deg
 # (work\B\views\zbc\rays.py) and `cut` along each land side 4 / 7 beyond the land (padsides.py). Readings within ~0.4
 # of the standard keep the standard. The relief / pocket outer radius on my vias reads 17.5-18.5 raw (VCE032 17.7-18.3,

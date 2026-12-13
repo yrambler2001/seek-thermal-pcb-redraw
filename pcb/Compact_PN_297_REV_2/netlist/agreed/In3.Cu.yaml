@@ -1,7 +1,7 @@
 # AGREED reading (orchestrator, 2026-12-01) = team 1; team 2 read this layer the same (netcheck).
 # team 1, In3.Cu (reader n1_3): read by eye on view.py crops of build n4r (whole board in 170 / 125-mil tiles at zoom 5-6.5,
 # the U2 via field x 650-940 / y 30-460 in 80-mil tiles at zoom 9, junctions at zoom 9-14); measure.py cut / edges at the close spots.
-# In3 on board B has NO pour or plane: only 13 thin traces (one wide) in open laminate. The large pale-green / whitish patches all over
+# In3 on board Compact_PN_297_REV_2 has NO pour or plane: only 13 thin traces (one wide) in open laminate. The large pale-green / whitish patches all over
 # the board are the exposed glass weave (square weave pattern, dark dots, same streaks as the laminate), not copper; no trace ends in them
 # and every via inside them shows only its barrel. Copper = beige-pink with grinding streaks. A joined via shows a pad d ~19
 # (VCE008: measure circle d 19.4); an unjoined one only its plated barrel (light disc d ~10-12, inside the drawn 15.5 ring).

@@ -1,23 +1,23 @@
-# Variant "pcbway" (step 9 PROBE p9, 2026-11-30; method as boards A / D, 4 / 4 mil, PCBWay's normal class; via holes / rings medium: choices 8a / 9a): board C
+# Variant "pcbway" (step 9 PROBE p9, 2026-11-30; method as boards Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8, 4 / 4 mil, PCBWay's normal class; via holes / rings medium: choices 8a / 9a): board Compact_Pro_PN_714_REV_D
 # adapted to PCBWay's published limits for a 6-layer 1.6 mm FR-4 board, changing only what falls below them; everything
-# else is the faithful design. Built with `tools/draw.py C --variant pcbway --drc` into out/C-pcbway/. Units mil unless
+# else is the faithful design. Built with `tools/draw.py Compact_Pro_PN_714_REV_D --variant pcbway --drc` into out/Compact_Pro_PN_714_REV_D-pcbway/. Units mil unless
 # written "mm". PROBE ONLY: the global limit entries; no per-item fixes yet (they follow the user's choices).
 fab: PCBWay
 source: "https://www.pcbway.com/capabilities.html (read 2026-11-30): standard thickness 0.2-3.2 mm (+-10 % from 1.0 mm; advanced +-0.18 at 1.6), 6 layers >= 0.9 mm = normal class; standard trace / space 4 / 4 mil; advanced inner 18 um 4/4 normal, 35 um 4/5; outer 18 um base 4/5 normal (4/4 medium), 35 um 5/6 (5/5 medium); drill 0.15-6.0 mm standard, advanced NC 0.20-6.5 mm; thickness : hole <= 8 normal (a 0.2 mm hole: board <= 1.6 mm), below 0.2 mm with ratio >= 10 = medium; line to board edge (CNC) 0.25 mm normal, 0.20 medium; inner hole to copper (6 layers) 8 mil normal, 6.5-8 medium; via hole to hole (<= 0.45 mm) 11 mil, component holes 16 normal / 14 medium; via annular ring 18 / 35 um 5 mil normal, 4 medium (component hole 18 um 8 / 6, 35 um 10 / 8); mask bridge green < 2 oz 4 mil normal (3-4 medium), coloured / black 4.5 normal (4 medium); silk character width 0.15 mm, height 0.8 mm (1 : 5); copper text width / height 18 um 8 / 40 mil normal (7 / 35 medium), 35 um 9 / 40 (8 / 35); BGA pad immersion gold >= 11 mil normal (8-11 medium)"
-note: "Probe p9 (2026-11-30): the faithful design with 4 / 4 mil (the user's choice on A / D) and PCBWay's other limits for 1.6 mm (normal class: edge 0.25 mm as the user's choice on D, via hole 0.2 mm for the 1 : 8 aspect ratio) as DRC rules; the step-8 exceptions (edge_H5 (dropped since the user's corner R 138.4), VE012 / VE013 on In1, RP01 / RP02, the silk ones) and the pour rules stay as in the faithful set"
+note: "Probe p9 (2026-11-30): the faithful design with 4 / 4 mil (the user's choice on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8) and PCBWay's other limits for 1.6 mm (normal class: edge 0.25 mm as the user's choice on Nano_PCB5070_REV_8, via hole 0.2 mm for the 1 : 8 aspect ratio) as DRC rules; the step-8 exceptions (edge_H5 (dropped since the user's corner R 138.4), VE012 / VE013 on In1, RP01 / RP02, the silk ones) and the pour rules stay as in the faithful set"
 
-min_track: {value: 4, note: "as A / D (the user: 4 / 4 mil; PCBWay's standard minimum): C's thin class 3 widened to it"}
+min_track: {value: 4, note: "as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (the user: 4 / 4 mil; PCBWay's standard minimum): Compact_Pro_PN_714_REV_D's thin class 3 widened to it"}
 via_drill: {value: 0.15mm, note: "the user (2026-11-30, choice 8a): the S vias keep their 0.157 mm (6.2 mil) hole = PCBWay's medium class at 1.6 mm (thickness : hole 10.2; normal needs 0.2 mm); 0.15 mm is PCBWay's drill minimum, so nothing changes (the probe's 0.2 mm cost ~3,000 mil^2 of In1 / In4 plane and a new In4 neck)"}
-zone_min_width: {value: 4, note: "PCBWay's minimum copper width for the pours / planes (as A / D)"}
-silk_min_line: {value: 0.15mm, note: "as A / D (the user's choice there): outlines and marks to PCBWay's 0.15 mm character width, texts kept as the original"}
+zone_min_width: {value: 4, note: "PCBWay's minimum copper width for the pours / planes (as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8)"}
+silk_min_line: {value: 0.15mm, note: "as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (the user's choice there): outlines and marks to PCBWay's 0.15 mm character width, texts kept as the original"}
 rules:
-  clearance: {value: 4, note: "board minimum = PCBWay's 4 mil (4 / 4, as A / D); the netclass keeps 0.1 mm, pw_clearance below sets 4 for every pair that is not a zone fill"}
+  clearance: {value: 4, note: "board minimum = PCBWay's 4 mil (4 / 4, as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8); the netclass keeps 0.1 mm, pw_clearance below sets 4 for every pair that is not a zone fill"}
   min_track: {value: 4, note: "PCBWay minimum trace"}
   min_connection: {value: 4, note: "PCBWay minimum copper width, checked on every connection"}
   hole_clearance: {value: 8, note: "PCBWay: inner-layer hole to copper 8 mil (normal; 6.5-8 medium); faithful 7.5"}
   hole_to_hole: {value: 11, note: "PCBWay: via hole to hole (<= 0.45 mm) 11 mil (faithful 13.5, the closest drills 13.85)"}
   min_hole: {value: 0.15mm, note: "PCBWay's drill minimum (medium class at 1.6 mm, the user's choice 8a)"}
   min_annular: {value: 4, note: "the user (2026-11-30, choice 9a): PCBWay's medium-class via ring 4 mil accepted (normal 5): every L via has (16.25 - 8.05) / 2 = 4.1"}
-  edge_clearance: {value: 0.25mm, note: "PCBWay line to board edge (CNC) 0.25 mm normal (the user's choice on D; 0.20 is the medium class); the faithful design: 3.75; since the user's corner R 138.4 (2026-11-30) H5's land is 6.48 from the edge, no exception; the fab sets trim H5's ring along the edge to 0.25 mm: pcbway.outline.yaml"}
+  edge_clearance: {value: 0.25mm, note: "PCBWay line to board edge (CNC) 0.25 mm normal (the user's choice on Nano_PCB5070_REV_8; 0.20 is the medium class); the faithful design: 3.75; since the user's corner R 138.4 (2026-11-30) H5's land is 6.48 from the edge, no exception; the fab sets trim H5's ring along the edge to 0.25 mm: pcbway.outline.yaml"}
 add_rules:
-  - {id: pw_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "PCBWay's 4-mil spacing (4 / 4, as A / D) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, plane_*, R3xx, RPxx)"}
+  - {id: pw_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "PCBWay's 4-mil spacing (4 / 4, as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, plane_*, R3xx, RPxx)"}

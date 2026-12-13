@@ -124,25 +124,25 @@ def main():
                       "mask_expansion": mm(BD["mask_expansion"]) if BD.get("mask_expansion") is not None else None,
                       "mask_min_web": mm(BD["mask_min_web"]) if BD.get("mask_min_web") is not None else None,
                       "via_tent": BD.get("via_tent"), "teardrops": teardrop_plan(BD.get("teardrops"), mm),
-                      # land openings trimmed round tented vias: {F: r, B: r} (board D step 7)
+                      # land openings trimmed round tented vias: {F: r, B: r} (board Nano_PCB5070_REV_8 step 7)
                       "mask_via_trim": ({k: mm(v) for k, v in BD["mask_via_trim"].items() if k in ("F", "B")}
                                         if BD.get("mask_via_trim") else None),
                       # plane reliefs with `disc`: how far the relief keep-out overlaps the disc (default 0.5 mil, as
-                      # boards A / D were built; board C: 0, so the copper disc is drawn at its decided diameter)
+                      # boards Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 were built; board Compact_Pro_PN_714_REV_D: 0, so the copper disc is drawn at its decided diameter)
                       "relief_disc_overlap": (mm(BD["relief_disc_overlap"]) if BD.get("relief_disc_overlap") is not None
                                               else None),
                       # via reliefs (joins): every corner of each gap piece rounded with this radius, per copper layer
-                      # (board C step 8: the original's round-ended gaps); a join's own `round` overrides it
+                      # (board Compact_Pro_PN_714_REV_D step 8: the original's round-ended gaps); a join's own `round` overrides it
                       "relief_round": {ln: mm(r) for ln, r in (BD.get("relief_round") or {}).items() if r},
-                      # every join's spokes kept free of the neighbours' relief keep-outs too (board B step 6c: VE029's
+                      # every join's spokes kept free of the neighbours' relief keep-outs too (board Compact_PN_297_REV_2 step 6c: VE029's
                       # spokes through C10.2's / C9.2's pad pockets); off by default
                       "relief_spokes_cross": bool(BD.get("relief_spokes_cross")),
                       # pad reliefs drawn by the tool (joins `spokes` on pads): {corners: square|round, round: {LAYER:
-                      # r}} (board C step 8: the original's pad pockets are nearly square with round ends)
+                      # r}} (board Compact_Pro_PN_714_REV_D step 8: the original's pad pockets are nearly square with round ends)
                       "relief_pads": {"corners": (BD.get("relief_pads") or {}).get("corners", "round"),
                                       "round": {ln: mm(r) for ln, r in
                                                 ((BD.get("relief_pads") or {}).get("round") or {}).items() if r}},
-                      # the board's mask graphics in one footprint allowing bridged mask (board C step 8: the
+                      # the board's mask graphics in one footprint allowing bridged mask (board Compact_Pro_PN_714_REV_D step 8: the
                       # original's shared windows join lands / traces of different nets)
                       "mask_windows_allow_bridges": bool(BD.get("mask_windows_allow_bridges"))},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],

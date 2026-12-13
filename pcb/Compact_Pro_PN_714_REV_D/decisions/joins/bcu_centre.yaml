@@ -1,7 +1,7 @@
-# Board C step 6c batch 3, B.Cu centre joins: drafter zbc (Opus, 2026-11-28). One entry per GND via / land inside my zones
+# Board Compact_Pro_PN_714_REV_D step 6c batch 3, B.Cu centre joins: drafter zbc (Opus, 2026-11-28). One entry per GND via / land inside my zones
 # (zones/bcu_centre.yaml ZBC01-ZBC05) whose join is not KiCad's default (vias: no entry = solid; lands: the zones' connect: thermal
 # = KiCad's 4-spoke relief 8.95 / 6.8). Decided reliefs (rules.yaml notes): lands gap 8.95 / spoke 6.8, vias gap 9.6 / spoke 6.9,
-# spokes at 0 / 90 deg. Method: measure.py C B.Cu --thr 150 at points I chose, via the helpers work\C\views\zbc\ed.py (`cut`
+# spokes at 0 / 90 deg. Method: measure.py Compact_Pro_PN_714_REV_D B.Cu --thr 150 at points I chose, via the helpers work\C\views\zbc\ed.py (`cut`
 # across a spoke at several radii; the narrowest clean cut is the spoke) and rays.py (radial `edges` rays: relief outer radius);
 # raw values, design = raw - 0.1 (widths); crops work\C\views\zbc\ (g01_lobe, g43_vce, g43_right, g34_nw, g34_e, g61_left,
 # g61_right, g53_ov). Readings within ~0.4 of the standard keep the standard (noise). No entry needed (looked at): VE037

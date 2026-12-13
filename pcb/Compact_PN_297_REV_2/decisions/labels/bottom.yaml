@@ -1,6 +1,6 @@
 # Bottom-side designators (step 7b, drafter d7sb, 2026-12-01). One entry per bottom part (61): 58 printed, 3 hidden.
-# ADDED, not faithful: board B prints no designator (survey smbb; the user's choice 4b): KiCad's stroke font, one class
-# for the side, size [13.0, 12.5], thick 3.1 (C's bottom class), mirrored (B.SilkS default), rot 0 (90 only where the
+# ADDED, not faithful: board Compact_PN_297_REV_2 prints no designator (survey smbb; the user's choice 4b): KiCad's stroke font, one class
+# for the side, size [13.0, 12.5], thick 3.1 (Compact_Pro_PN_714_REV_D's bottom class), mirrored (B.SilkS default), rot 0 (90 only where the
 # part's free room is vertical). Placed by me next to each part, on mask: clear of every opening (land openings and the
 # windows of graphics/mask_bottom.yaml, >= 3), of the printed silk (U2's outline, Q1's brackets, the L marks and dots)
 # and of the other designators; candidate places listed by a report-only helper from the build's readback (scratchpad
@@ -65,6 +65,6 @@
 - {ref: J4, at: [427.64, 54.15], size: [13.0, 12.5], thick: 3.1, note: "below J4"}
 - {ref: J5, at: [311.1, 455.8], size: [13.0, 12.5], thick: 3.1, note: "below J5 (9 to the board edge)"}
 - {ref: J7, at: [1276.4, 14.65], size: [13.0, 12.5], thick: 3.1, note: "COMPROMISE: right of J7's right end, by the top edge (6 from it), left of H2's opening: J7 has R10 10 left, FID6 11 below, the board edge above; no other free side"}
-- {ref: FID4, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
-- {ref: FID5, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
-- {ref: FID6, hide: true, note: "fiducial: no designator (as C; the user's 4b)"}
+- {ref: FID4, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: FID5, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}
+- {ref: FID6, hide: true, note: "fiducial: no designator (as Compact_Pro_PN_714_REV_D; the user's 4b)"}

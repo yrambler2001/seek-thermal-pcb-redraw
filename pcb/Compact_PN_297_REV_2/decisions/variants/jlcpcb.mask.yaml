@@ -1,12 +1,12 @@
-# Board B, step 9, variant "jlcpcb": the solder-mask part (drafter v9mb, 2026-12-01). Joined with jlcpcb.yaml by
+# Board Compact_PN_297_REV_2, step 9, variant "jlcpcb": the solder-mask part (drafter v9mb, 2026-12-01). Joined with jlcpcb.yaml by
 # variants.py (lists joined). Units mil. Measured on the private builds' readback (opening polygons and copper, shapely;
 # script v9mb/mask.py in the session scratchpad; build v9mbj = JLCPCB, v9mbp = PCBWay, with the probe's global entries).
-# 12a (both fabs; the user's choice for C, reused on B): every mask web between two separate openings >= 4.0, the openings
+# 12a (both fabs; the user's choice for Compact_Pro_PN_714_REV_D, reused on Compact_PN_297_REV_2): every mask web between two separate openings >= 4.0, the openings
 # shrunk just enough: B.Mask J7.1 | H2.1 3.74 -> J7.1's own opening; F.Mask H12's hole | U3's window scallop GMT05 3.80 ->
 # the scallop's radius. The 31 corner wedges inside the windows (0.10-0.68 thick, <= 0.86 mil^2: U3's window 24, L3's
 # window GMB08 7) are zoom-level: listed in the report, not drawn. The 199 window bridges stay the original's windows.
 # 13a (JLCPCB only): land openings nearer than 0.09 mm (3.5433 mil) to copper of another net shrunk locally per pad to
-# >= 3.5433 from it (C's rule: opening distance = land distance - expansion; here expansion = floor(class expansion -
+# >= 3.5433 from it (Compact_Pro_PN_714_REV_D's rule: opening distance = land distance - expansion; here expansion = floor(class expansion -
 # (3.5433 - measured opening distance), 0.01), so the polygonised arcs of the readback are already in the number).
 # U2's land type is U2's own (per-pad fp entries); the 0402 type is shared by 42 parts (per-pad part entries
 # {ref, pads, mask}: only that land's opening, its partner pad and the land type unchanged). Measured on the JLCPCB build

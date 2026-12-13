@@ -1,5 +1,5 @@
 # S304_Nano_27FPS: the symbol of every part (orchestrator, 2026-12-04, phase 3; from schematic/reviews/symbols_sy1..3.md, section 3
-# of sy3 and the A-D choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
+# of sy3 and the camera-board choices). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
 - {ref: R1, symbol: "Device:R"}
 - {ref: R2, symbol: "Device:R_Pack04"}
 - {refs: [C1, C2, C4, C5, C6, C7], symbol: "Device:C"}

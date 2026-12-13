@@ -3,7 +3,7 @@
 # User, 2026-11-23 (after the PCBWay set): "use 4/4 for jlcpcb too to be safe": tracks / spacing 4 / 4 mil (JLCPCB's
 # own minimum is 0.09 mm = 3.5 mil), so the copper is the PCBWay set's (same widening, same three nudges, same
 # documented joints); JLCPCB's other limits stay (hole clearance 0.2 mm, mask bridge 0.1 mm, ENIG only).
-# Built with `tools/draw.py A --variant jlcpcb` into out/A-jlcpcb/. Units mil unless written "mm".
+# Built with `tools/draw.py Mosaic_PCB604_REV_B --variant jlcpcb` into out/Mosaic_PCB604_REV_B-jlcpcb/. Units mil unless written "mm".
 fab: JLCPCB
 source: "https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-23): multilayer 1 oz min trace / space 0.09 mm (3.5 mil; '3 mil is acceptable in BGA fan-outs'); via hole >= 0.15 mm, via diameter >= 0.25 mm, via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm; copper to routed edge 0.2 mm; mask bridge >= 0.10 mm (green); silk line >= 0.15 mm, text >= 1.0 mm high; 6+ layers: no HASL (ENIG); epoxy filled and capped vias are the 6-layer default"
 note: "Probe on the faithful build (orchestrator, 2026-11-23, JLCPCB limits as DRC rules): 199 track_width errors (all 3-mil tracks, 667 mm on F.Cu, In2, In3, B.Cu), 199 connection_width warnings (pour necks down to 1.97 mil), 51 silk texts below 1 mm / 0.15 mm; no hole-clearance, hole-to-hole or edge findings. First drawn at JLCPCB's 0.09 mm; then 4 / 4 mil (user, for margin): the PCBWay probe's 4 gaps of 3.79-3.91 mil are nudged as there."

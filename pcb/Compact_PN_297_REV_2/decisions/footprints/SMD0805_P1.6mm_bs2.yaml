@@ -1,14 +1,14 @@
 name: SMD0805_P1.6mm_bs2
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_TDK_MLZ2012_h1.25mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Inductor_SMD), TDK's MLZ2012 outline", note: "STEP 8 m3b (2026-12-01): L8 TDK MLZ2012M2R2HT000 (2.2 uH): 2.00 x 1.25 x 1.25 mm +-0.20 (datasheets/inductors-beads MLZ2012 catalog p.1: the 2.2 uH part is 1.25 thick; p.11 shape and dimensions). KiCad 10 ships the part's own outline L_TDK_MLZ2012_h1.25mm (2.02 x 1.25 x 1.25 mm): exact (C's choice for the same MPN). Terminals at both ends along x as the lands (63.0 apart = 1.6 mm), centred: no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 2.020 x 1.250 x 1.250 mm centred (0.00 mil), seated on the bottom face, terminals on both lands."}
-mask: 2.85   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): L8 2.85
-description: "0805 inductor land as on board B (L8 TDK MLZ2012M2R2HT000), pitch 1.6 mm, lands 44.75 x 52.97"
+model: {file: "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_TDK_MLZ2012_h1.25mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Inductor_SMD), TDK's MLZ2012 outline", note: "STEP 8 m3b (2026-12-01): L8 TDK MLZ2012M2R2HT000 (2.2 uH): 2.00 x 1.25 x 1.25 mm +-0.20 (datasheets/inductors-beads MLZ2012 catalog p.1: the 2.2 uH part is 1.25 thick; p.11 shape and dimensions). KiCad 10 ships the part's own outline L_TDK_MLZ2012_h1.25mm (2.02 x 1.25 x 1.25 mm): exact (Compact_Pro_PN_714_REV_D's choice for the same MPN). Terminals at both ends along x as the lands (63.0 apart = 1.6 mm), centred: no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): 2.020 x 1.250 x 1.250 mm centred (0.00 mil), seated on the bottom face, terminals on both lands."}
+mask: 2.85   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): L8 2.85
+description: "0805 inductor land as on board Compact_PN_297_REV_2 (L8 TDK MLZ2012M2R2HT000), pitch 1.6 mm, lands 44.75 x 52.97"
 note: >-
-  Board B, drafter p3bs2 (step 3, 2026-11-30). C's candidate SMD0805_P63_BE (lands 46.35 x 54.3, pitch 63.45) does
-  NOT fit B: B's lands read 1.6 shorter and 1.33 narrower, pitch 0.37 less -> B's own type (geometry only; C's mask /
+  Board Compact_PN_297_REV_2, drafter p3bs2 (step 3, 2026-11-30). Compact_Pro_PN_714_REV_D's candidate SMD0805_P63_BE (lands 46.35 x 54.3, pitch 63.45) does
+  NOT fit Compact_PN_297_REV_2: Compact_PN_297_REV_2's lands read 1.6 shorter and 1.33 narrower, pitch 0.37 less -> Compact_PN_297_REV_2's own type (geometry only; Compact_Pro_PN_714_REV_D's mask /
   teardrop / model fields are later steps). TDK MLZ2012 2.0 x 1.25 mm (datasheets/inductors-beads, the shape only;
   no polarity). B.Cu (unregistered photo), measure.py edgeline --len 3 --step 1 at a fixed threshold 145 (Otsu
-  131-160 gives the same within 0.06), work/B/p3bs2/l8.txt: left land L 1240.54 (20 pts, y 296-324; its top-left
+  131-160 gives the same within 0.06), work/Compact_PN_297_REV_2/p3bs2/l8.txt: left land L 1240.54 (20 pts, y 296-324; its top-left
   corner carries a trace) / R 1285.27 (44 pts), T 275.26 (33) / B 328.21 (36); right land L 1303.61 (39) / R
   1348.37 (42), T 275.16 (34) / B 328.14 (38); all fits rms 0.08-0.13. Lands 44.73 / 44.76 x 52.95 / 52.98 -> 44.75 x
   52.97; centres 1262.91 / 1325.99 -> pitch 63.08 (gap 18.34): 1.6 mm = 62.99 within 0.09 (well below the edge

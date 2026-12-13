@@ -1,15 +1,15 @@
 name: MH_PTH_63_96
 type: tht
-mask: 2.95   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): H1-H3 top 2.8 / bottom 3.1: the mean
+mask: 2.95   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): H1-H3 top 2.8 / bottom 3.1: the mean
 description: "plated mounting hole, finished hole 62.7 mil (1.59 mm); round pad d 95.8 on F.Cu and B.Cu only, no pad on the inner layers; no net (H1-H3)"
 note: >-
-  Step 2, drafter r12b (2026-11-30). Measured on H1-H3 with work/B/r12b/s_ring_big.py (120 rays from the hole centre, V
+  Step 2, drafter r12b (2026-11-30). Measured on H1-H3 with work/Compact_PN_297_REV_2/r12b/s_ring_big.py (120 rays from the hole centre, V
   channel, 0.05-mil steps; hole edge = first rise above the hole/laminate mid-level, ring outer edge = fall below 175,
   robust circle fits). Hole = the plated hole wall read as the copper ring's INNER edge on the outer layers: F.Cu d
   62.28 / 63.73 / 62.77, B.Cu 62.01 / 62.76 / 62.52 (H1 / H2 / H3) -> 62.7 (mean 62.68; F.Mask H1 62.09, B.Mask H1 /
   H2 60.58 / 60.90; the ground barrel on In3 59.9 / 61.9 / 62.8). Pad = the ring's outer edge: F.Cu d 96.21 / 96.10 /
   95.83 (rms 0.20-0.30), B.Cu 95.24 / 95.34 / 96.03 -> 95.8 (F 96.05 / B 95.54: one size within the noise; the rings
-  seen in the mask openings 95.8-96.7). C's MH_PTH_61_97 is 61.4 / 97.0: B's are measured fresh (the user's rule).
+  seen in the mask openings 95.8-96.7). Compact_Pro_PN_714_REV_D's MH_PTH_61_97 is 61.4 / 97.0: Compact_PN_297_REV_2's are measured fresh (the user's rule).
   Inner layers: plated barrel only, no pad: In1 anti-pad d 80.9 / 81.3 / 80.9, In4 81.1 / (H2: merged with a plane cut,
   87.7 partial) / 81.9; In2 / In3 no copper near (barrel only). The ring sits in a closed gap on F.Cu (gap to the pour
   d 112.98 / 112.62 / 112.61, rms 0.16-0.30) and on B.Cu (H1 112.74 closed; H2 / H3 copper only on some sides, none

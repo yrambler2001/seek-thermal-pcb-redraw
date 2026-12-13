@@ -1,13 +1,13 @@
-# Board B, sheet "Camera" (page 5, A3; drafter xb, 2026-12-04, phase 2).
+# Board Compact_PN_297_REV_2, sheet "Camera" (page 5, A3; drafter xb, 2026-12-04, phase 2).
 # Blocks (style 9): Camera bus and sensor supply = U2 unit E (board-own) + template die18 (U3, R2, rail caps, TP1-TP4,
 # PWR_FLAGs, the land-17 bias Q1 / R28 / C28, the notes) in one frame. U2 and the die share the SPI lines straight
 # (no series parts; the die is the SPI master, U2's SSP0 the slave: fix fx1, 2026-12-10): the die sits beside U2's middle (its MCLK row = U2's empty row 11), so CLK0 (K3) steps down
 # (passing 300 mil under rail C, left of C5) and the SPI group (P1_4 + P2_13, P3_0 + P1_3, P1_2, P1_1) climbs in a
 # staircase together with ARESET_N (F5); each line lands on a die row that is an empty / no-connect row of U2. The
 # second balls of ARESET_N (K4) and nSS (J4) sit far from the line: local labels at the unit (a fan-out where wires
-# would cross). The camera nets are named by local labels in one column 200 mil before the die's pin ends (as C).
+# would cross). The camera nets are named by local labels in one column 200 mil before the die's pin ends (as Compact_Pro_PN_714_REV_D).
 # BUCK_MODE (K7) and CP_RST (G1) land in unit E and leave by global labels (style 6.5).
-# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2, global labels FLAG+ / FLAG-), identity as C.
+# Shutter = template shutter (U2 unit F, R8, R9, C11, TH1, TH2, global labels FLAG+ / FLAG-), identity as Compact_Pro_PN_714_REV_D.
 frames:
   - {at: [800, 1000], size: [9800, 7000], title: "Camera bus and sensor supply: U2 unit E (SPI), +2V8 -> die (U3)"}
 symbols:

@@ -1,6 +1,6 @@
-# Board C step 6c batch 1, In3.Cu: the local rules of drafter z3 (2026-11-27). A later rule wins in KiCad: these load
+# Board Compact_Pro_PN_714_REV_D step 6c batch 1, In3.Cu: the local rules of drafter z3 (2026-11-27). A later rule wins in KiCad: these load
 # after rules.yaml (by file name) and override its In3 pour rules for the named zone only. Method and helpers: see the
-# header of C/decisions/zones/in3.yaml (measure.py cut / edges on In3.Cu, --thr 170; design = raw +- the In3 offsets).
+# header of pcb/Compact_Pro_PN_714_REV_D/decisions/zones/in3.yaml (measure.py cut / edges on In3.Cu, --thr 170; design = raw +- the In3 offsets).
 # Z305 = the netless run "H2" (no net, the user's choice: kept as a no-net zone). Its photo edges sit 5.9-6.9 design from
 # the I2C0 traces / VE002's pad, closer than the In3 pour rules (tracks 7.3, via pads 8.0, holes L 11.8), which would cut
 # it ~0.4-2.1 mil narrower per side; with these two rules the traced outline makes every edge.

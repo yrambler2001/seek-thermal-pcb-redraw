@@ -6,7 +6,7 @@ The mask photo (registration applied, as view.py / measure.py) is split into WHI
 (OpenCV HSV, h 0-180), from the step 7 surveys' sample points:
   finish in an opening    S ~5-36 (V ~250)         silk ink               S ~31-47 (V ~250)
   laminate in an opening  h 77-94, S 61-87         mask over copper       h 54-74, S 96-152
-  mask over laminate      h ~84, S 167-200         thin / worn mask (B)   h 16-19, S 65-86
+  mask over laminate      h ~84, S 167-200         thin / worn mask (Compact_PN_297_REV_2)   h 16-19, S 65-86
 WHITE = S <= --smax (55), or S <= --slam (130) with h >= --hlam (75) (bare laminate inside an opening).
 A board's own values (another mask colour) come from frame.yaml `maskcheck:` (per mask photo); an optional dark
 laminate class there, `dark: {hmax, smax, vmax}` (or --dark HMAX SMAX VMAX), also counts as WHITE: h <= hmax and

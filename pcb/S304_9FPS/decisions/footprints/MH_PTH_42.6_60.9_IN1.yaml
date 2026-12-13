@@ -6,7 +6,7 @@ note: >-
   STEP 8 d8s304h (2026-12-03): the variant of MH_PTH_42.6_60.9 (same hole and pad, measured there in step 2 by drafter
   r12s304h: pad = the ring's outer edge 60.9, hole = the plated wall 42.6) with the inner pad on In1.Cu, for TH2: FLAG+'s
   supposed In1 track TJ001 (an island in the GND plane ZJ01) leaves TH2 on In1 and ended in the bare barrel (SENSORS.md
-  "G3 S3a / S3b results": an inner pad as C's TH_PTH_41_61_IN2, the same pad with the inner layer added to its layers).
+  "G3 S3a / S3b results": an inner pad as Compact_Pro_PN_714_REV_D's TH_PTH_41_61_IN2, the same pad with the inner layer added to its layers).
   TH1 (FLAG-) leaves on In2: the base type, which carries In2.Cu. Size = the outer pad 60.9 (this board's inner pads =
   the outer ring size, board.yaml via_unconnected_layers); not smaller: the X-ray's dark ring round TH2 in the In1 plane
   has its outer edge at r 36.8-39.1 (rules.yaml plane_TH_hole_In1: plane edge r 37.4 = hole r 21.3 + 16.1), 6.95 outside

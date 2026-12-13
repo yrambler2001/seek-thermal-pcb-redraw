@@ -1,8 +1,8 @@
-# F.Cu plain traces, area bga_w (U2 columns A-D and the parts west of it: C8 / C6 / C26 / C27, X1, C20, C21), drafter
-# fbw, step 5 batch 2 (2026-11-24). Groups owned (D/netlist/team1/F.Cu.yaml): g08 g09 g33 g34 g35 g37 g38 g40 g41 g42 g43
+# F.Cu plain traces, area bga_w (U2 columns the camera boards and the parts west of it: C8 / C6 / C26 / C27, X1, C20, C21), drafter
+# fbw, step 5 batch 2 (2026-11-24). Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml): g08 g09 g33 g34 g35 g37 g38 g40 g41 g42 g43
 # g48 g49 g53 g54 g55 g56 g57 g58 g68 g73 g74 g79 g80 g81 g82, plus the plain-trace / short-link parts of g01 (GND) in this
 # area. Pours, thermal spokes and broad necks of g01 are zones (step 6; see the report).
-# Evidence: measure.py D cut F.Cu ... --angle DEG --len 4..14 (profiles across the copper at points chosen by eye on
+# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu ... --angle DEG --len 4..14 (profiles across the copper at points chosen by eye on
 # view.py crops; a helper in the fbw scratchpad only batches these cuts across the dogbone necks, perpendicular to the
 # ball-to-via centre line at 7 points spread over the gap), measure.py width (narrowest direction) on g09's stepped run,
 # edges / edgeline at single spots. Otsu threshold of each spot 153-165 (laminate ~75-90, copper ~225-250). "c" values: x
@@ -47,12 +47,12 @@
 - {id: TFW027, net: GND, w: 9.4, path: [U2.A3, VL003], note: "g01 dogbone A3 -> VL003 (SE; gap 5.74, 3.4 deg off 45, meant). off -0.30..+0.22 (+0.72 at the ring edge). w meas 9.86/9.20/9.17/9.64/10.35; narrowest 9.17 -> wide. A3's west neck into the pour (6.1-6.8, a thermal spoke) is left to the zones step."}
 - {id: TFW028, net: GND, w: 9.4, path: [U2.B3, VL003], note: "g01 dogbone B3 -> VL003 (SW; gap 4.71, 0.8 deg off 45). off -0.29..-0.07. w meas 9.46/9.29/9.15/8.99/9.33; narrowest 8.99 -> wide."}
 # ---- VDD islands g79-g82: land + via ring + a solid link inside one dark border; the link is a very short link (land edge to ring 0.7 mil) ----
-- {id: TFW029, net: VDD, w: 9.4, path: [C8.2, VU011], note: "g79 island link C8.2 -> VU011 (E). Vertical cuts x 110.5/111.3/112.0/112.8: y 123.50/123.25/123.06/123.08 (land 122.87, via 123.2: both named; the segment is 1.0 deg off horizontal, meant). w meas 16.02/13.31/11.47/11.21; narrowest 11.2 -> wide (as board A's VDD islands). The island holds nothing but the land, the ring and this link (zoom 18 crop): no zone expected."}
+- {id: TFW029, net: VDD, w: 9.4, path: [C8.2, VU011], note: "g79 island link C8.2 -> VU011 (E). Vertical cuts x 110.5/111.3/112.0/112.8: y 123.50/123.25/123.06/123.08 (land 122.87, via 123.2: both named; the segment is 1.0 deg off horizontal, meant). w meas 16.02/13.31/11.47/11.21; narrowest 11.2 -> wide (as board Mosaic_PCB604_REV_B's VDD islands). The island holds nothing but the land, the ring and this link (zoom 18 crop): no zone expected."}
 - {id: TFW030, net: VDD, w: 9.4, path: [C6.2, VU020], note: "g80 island link C6.2 -> VU020 (E). Cuts x 110.5-112.8: y 160.91/160.36/160.71/160.75 (land 160.82, via 160.8). w meas 17.20/13.61/11.95/11.50; narrowest 11.5 -> wide."}
 - {id: TFW031, net: VDD, w: 9.4, path: [C26.2, VU031], note: "g81 island link C26.2 -> VU031 (E). Cuts x 110.5-112.8: y 197.08/197.35/197.52/197.42 (land 197.56, via 197.5). w meas 16.53/14.10/11.55/11.09; narrowest 11.1 -> wide."}
 - {id: TFW032, net: VDD, w: 9.4, path: [C27.2, VU040], note: "g82 island link C27.2 -> VU040 (E). Cuts x 110.5-112.8: y 236.18/236.64/236.80/236.72 (land 236.96, via 236.9). w meas 15.48/12.41/11.43/10.88; narrowest 10.9 -> wide."}
 # ---- g01 (GND): solid links from the C8.1 / C6.1 / C26.1 / C27.1 / C20.1 lands west to the adjacent via in the pour (land edge to ring 1.4-1.5 mil) ----
-- {id: TFW033, net: GND, w: 9.4, path: [C8.1, VU010], note: "g01 short solid link C8.1 -> VU010 (W). Vertical cuts x 49.5/50.3/51.0: y 123.23/123.05/123.59 (land 122.87, via 123.6: both named, 2.2 deg off horizontal, meant). w meas 11.04/11.82/14.12; narrowest 11.0 -> wide: clearly wider than the land's thermal spokes N / E (6.2-6.5), so a link (as board A's GND links), not a spoke. The N / E spokes and the pour around VU010 are zones."}
+- {id: TFW033, net: GND, w: 9.4, path: [C8.1, VU010], note: "g01 short solid link C8.1 -> VU010 (W). Vertical cuts x 49.5/50.3/51.0: y 123.23/123.05/123.59 (land 122.87, via 123.6: both named, 2.2 deg off horizontal, meant). w meas 11.04/11.82/14.12; narrowest 11.0 -> wide: clearly wider than the land's thermal spokes N / E (6.2-6.5), so a link (as board Mosaic_PCB604_REV_B's GND links), not a spoke. The N / E spokes and the pour around VU010 are zones."}
 - {id: TFW034, net: GND, w: 9.4, path: [C6.1, VU019], note: "g01 short solid link C6.1 -> VU019 (W). Cuts x 49.5-51.0: y 160.84/160.80/161.01 (land 160.82, via 160.8). w meas 11.12/11.40/12.66 (E spoke 5.86) -> wide."}
 - {id: TFW035, net: GND, w: 9.4, path: [C26.1, VU030], note: "g01 short solid link C26.1 -> VU030 (W). Cuts x 49.5-51.0: y 197.60/197.52/198.01 (land 197.56, via 197.8). w meas 11.47/11.77/14.15 (E spoke 5.96) -> wide."}
 - {id: TFW036, net: GND, w: 9.4, path: [C27.1, VU039], note: "g01 short solid link C27.1 -> VU039 (W). Cuts x 49.5-51.0: y 236.80/236.81/237.08 (land 236.96, via 237.3). w meas 10.72/11.28/12.68 (E spoke 5.83) -> wide."}

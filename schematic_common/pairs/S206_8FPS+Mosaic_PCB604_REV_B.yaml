@@ -1,4 +1,4 @@
-# Role map of the pair project S206_8FPS + A vs the complete board B (tools/sch.py --pair draws the pair project
+# Role map of the pair project S206_8FPS + Mosaic_PCB604_REV_B vs the complete board Compact_PN_297_REV_2 (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
 # drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S206_32FPS/reviews/
 # step4c_sense_sc206.md (its "Sister" section, pcb/S206_8FPS/reviews/step4c_sense_sc206.md), inventory.md 4 / 6,
@@ -18,9 +18,9 @@ contacts:
   - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_8FPS (its one-pad net P3_7); Mosaic_PCB604_REV_B's J3.17 is GND"}
 roles:
   S206_8FPS:
-    U5: U3                                                      # the 18-land die (same land numbers as B's)
-    R2: {ref: R2, pins: {1: 5, 2: 6, 3: 7, 4: 8, 5: 1, 6: 2, 7: 3, 8: 4}}   # rail array; line 1-8 FLASH_VCC = B's spare
-    TP1: TP4                                                    # the die's test land (land 4 here, land 3 on B)
+    U5: U3                                                      # the 18-land die (same land numbers as Compact_PN_297_REV_2's)
+    R2: {ref: R2, pins: {1: 5, 2: 6, 3: 7, 4: 8, 5: 1, 6: 2, 7: 3, 8: 4}}   # rail array; line 1-8 FLASH_VCC = Compact_PN_297_REV_2's spare
+    TP1: TP4                                                    # the die's test land (land 4 here, land 3 on Compact_PN_297_REV_2)
     C1: {ref: C3, pins: swap}                                   # CAM_VCC16: 2u2
     C2: C15                                                     # CAM_VCC16: 1n
     C4: {ref: C4, pins: swap}                                   # CAM_VCC14: 2u2
@@ -33,7 +33,7 @@ roles:
     U2: U2
     U1: U1
     U4: U4
-    U5: U5                                                      # B: S25FL032P, the same pins
+    U5: U5                                                      # Compact_PN_297_REV_2: S25FL032P, the same pins
     X1: X1
     J1: J1
     J2: J2
@@ -48,7 +48,7 @@ roles:
     R8: R8
     R25: R25
     R26: R26
-    C2: C7                                                      # LP5907 output cap (C7 on B)
+    C2: C7                                                      # LP5907 output cap (C7 on Compact_PN_297_REV_2)
     C9: C9
     C10: C10
     C13: C13
@@ -111,4 +111,4 @@ known:
   - {pads: [U3.12, U2.K3], note: "Die clock from S206_8FPS's X1 (R1 not fitted); Compact_PN_297_REV_2 clocks it from U2 CLK0 (K3)."}
   - {pads: [U3.3, U3.4, TP4.1], note: "Die test land TP1 on land 4 (as Compact_Pro_PN_714_REV_D's, S304_9FPS's); Compact_PN_297_REV_2's TP4 on land 3 (sc206 odd 5)."}
 erc:
-  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_8FPS's open P3.7 (net P3_7) on A's GND while mated"}
+  - {type: multiple_net_names, where: ["Global Label 'GND'", "Global Label 'P3_7'"], note: "contact P3.7 <-> J3.17: S206_8FPS's open P3.7 (net P3_7) on Mosaic_PCB604_REV_B's GND while mated"}

@@ -1,17 +1,17 @@
-# Board B, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
-# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + B's
-# own ties and boot notes), SPI flash (template spi_flash + B's own U5). Row 1: Clock | Reset and debug; row 2:
-# Straps and unused | SPI flash (C's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
-# Deltas against C (B's nets.yaml / parts, 2026-12-04):
-#   mcu_system: none (R3, C19, C20, C21 the same way round as C); J1 is on B's bottom side: the pad map is a bottom
+# Board Compact_PN_297_REV_2, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
+# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + Compact_PN_297_REV_2's
+# own ties and boot notes), SPI flash (template spi_flash + Compact_PN_297_REV_2's own U5). Row 1: Clock | Reset and debug; row 2:
+# Straps and unused | SPI flash (Compact_Pro_PN_714_REV_D's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
+# Deltas against Compact_Pro_PN_714_REV_D (Compact_PN_297_REV_2's nets.yaml / parts, 2026-12-04):
+#   mcu_system: none (R3, C19, C20, C21 the same way round as Compact_Pro_PN_714_REV_D); J1 is on Compact_PN_297_REV_2's bottom side: the pad map is a bottom
 #     view.
-#   mcu_gpio: B drives its buck MODE from unit E (K7, Camera sheet); P1_10 (H6) is tied to GND as built -> omit
+#   mcu_gpio: Compact_PN_297_REV_2 drives its buck MODE from unit E (K7, Camera sheet); P1_10 (H6) is tied to GND as built -> omit
 #     buck_mode, H6 by a stub to GND; P1_7 (G4) open (nc_g4 kept), P2_9 / P1_0 joined (boot3_p1_0 kept), I2C0 to the
 #     auth chip U6 on USB (i2c kept); port 6 all open; seven note lines: the frame is drawn 4200 tall (omit
 #     straps_frame).
 #   spi_flash: U5 is family:S25FL032P (the template's T_U5 is the stock W25Q32JVSS) -> omit T_U5 and its GND symbol,
-#     B's U5 at the template's spot ([3000, 1400] local = [8800, 5400]) with the same six wires (the SPIFI labels stay
-#     on them), its VCC / GND pins 100 mil right of the origin; fields as the template's U5. C22 as C (no turn).
+#     Compact_PN_297_REV_2's U5 at the template's spot ([3000, 1400] local = [8800, 5400]) with the same six wires (the SPIFI labels stay
+#     on them), its VCC / GND pins 100 mil right of the origin; fields as the template's U5. C22 as Compact_Pro_PN_714_REV_D (no turn).
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -35,7 +35,7 @@ symbols:
 wires:
   # mcu_gpio delta: P1_10 (H6) tied to GND as built
   - [U2.H6, [3600, 5100]]
-  # spi_flash delta: B's own U5 (S25FL032P), the six SPIFI lines straight across
+  # spi_flash delta: Compact_PN_297_REV_2's own U5 (S25FL032P), the six SPIFI lines straight across
   - [U2.E7, U5.1]
   - [U2.A7, U5.6]
   - [U2.D7, U5.5]

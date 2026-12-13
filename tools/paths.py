@@ -46,7 +46,7 @@ ENV = "PCB_OUTPUT_ROOT"
 KICAD_DIR = Path(os.environ.get("KICAD_DIR") or r"C:\Program Files\KiCad\10.0")
 KICAD_CLI = KICAD_DIR / "bin" / "kicad-cli.exe"
 # the boards' source folders (tracked): pcb/<board>/ and pcb/sensors_common/ (the owner, 2026-12-13; moved by
-# tools/pcb_move.py); board_dir() is the only place that joins them, so a later move is this one line
+# the restructure tool, removed since: git history); board_dir() is the only place that joins them, so a later move is this one line
 PCB_DIR = "pcb"
 PCB_ROOT = ROOT / PCB_DIR
 ROOT_BOARDS = ("selftest",)     # boards whose source folder stays at the project root (the tools' self-test)

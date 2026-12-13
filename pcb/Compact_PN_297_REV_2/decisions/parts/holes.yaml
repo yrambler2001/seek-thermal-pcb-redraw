@@ -1,13 +1,13 @@
-# Board B, step 2: the large plated mounting holes H1-H3 (drafter r12b, 2026-11-30). Coordinates in the FINAL frame
+# Board Compact_PN_297_REV_2, step 2: the large plated mounting holes H1-H3 (drafter r12b, 2026-11-30). Coordinates in the FINAL frame
 # (origin = the outline's bounding-box top-left); numbers in the notes are in the step-1 provisional frame (U2's top-left
 # ball = (0, 0)): final = provisional + (590.37, 52.50).
 # Position = the PAD centre: the F.Cu ring's outer-edge circle fit (F.Cu is the reference photo for the per-layer
 # fields, frame.yaml). The drilled holes (ring inner edge) sit (-1.51, +1.47) / (-0.04, +1.17) / (-0.49, +1.35) from
-# the F.Cu rings: the fab's drill registration, not design (as on A / C). The B.Cu rings sit (0.00, +2.14) / (+0.47,
-# +1.07) / (+0.57, +2.06) from the F.Cu rings (front-to-back registration: step 4a; C: (+0.3, -1.5)).
-# Spacings (F.Cu rings): H1-H2 dx 1122.81 mil = 28.519 mm, H2-H3 dy 314.44 = 7.987 mm (C: 28.504 / 8.003 mm: the same
+# the F.Cu rings: the fab's drill registration, not design (as on Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D). The B.Cu rings sit (0.00, +2.14) / (+0.47,
+# +1.07) / (+0.57, +2.06) from the F.Cu rings (front-to-back registration: step 4a; Compact_Pro_PN_714_REV_D: (+0.3, -1.5)).
+# Spacings (F.Cu rings): H1-H2 dx 1122.81 mil = 28.519 mm, H2-H3 dy 314.44 = 7.987 mm (Compact_Pro_PN_714_REV_D: 28.504 / 8.003 mm: the same
 # mechanical pattern). Not here: the 9 holes at the left end (2 plated with rings, 7 non-plated; research only, step 3),
-# the netted through-holes at (-76.5, -4.5) / (-115.9, 310.1) (C's TH1 / TH2, the shutter-coil terminals), the
+# the netted through-holes at (-76.5, -4.5) / (-115.9, 310.1) (Compact_Pro_PN_714_REV_D's TH1 / TH2, the shutter-coil terminals), the
 # non-plated hole at (-291.0, 103.6), the three fiducial-like lands (see the step-2 report).
 - {ref: H1, fp: MH_PTH_63_96, side: top, at: [180.72, 74.11], rot: 0, value: MountingHole, description: "Mounting hole, plated", note: "F.Cu ring centre (-409.65, 21.61) (rms 0.30, d 96.21); F.Cu hole (-411.16, 23.08) d 62.28; B.Cu ring (-409.65, 23.75) d 95.24, hole (-410.70, 23.39) d 62.01; F.Mask hole (-410.80, 23.31), B.Mask hole (-411.17, 23.14); drill - F.Cu ring (-1.51, +1.47)"}
 - {ref: H2, fp: MH_PTH_63_96, side: top, at: [1303.53, 74.88], rot: 0, value: MountingHole, description: "Mounting hole, plated", note: "F.Cu ring centre (713.16, 22.38) (rms 0.20, d 96.10); F.Cu hole (713.12, 23.55) d 63.73; B.Cu ring (713.63, 23.45) d 95.34, hole (712.78, 23.09) d 62.76; B.Mask hole (712.06, 22.61); drill - F.Cu ring (-0.04, +1.17)"}
@@ -17,7 +17,7 @@
 # the F.Cu copper-clearance circle round the hole (d ~46.0: free fit on full arcs, fixed d 46.0 on partial arcs). The
 # drilled holes sit ~(-1.6, +0.45) from the NPTH clearances and (-1.7, +1.5) from the H4 / H5 rings (fab drill
 # registration, not design). Drill centres "F.Mask" = steepest-rise fits on F.Mask (sharp edges; F.Mask sits on F.Cu
-# within (+0.1, -0.1) mean at the holes where both fits are clean). Scripts work/B/h2b/ (hfit, sfit, dfit).
+# within (+0.1, -0.1) mean at the holes where both fits are clean). Scripts work/Compact_PN_297_REV_2/h2b/ (hfit, sfit, dfit).
 - {ref: H4, fp: MH_PTH_40_53, side: top, at: [52.38, 194.04], rot: 0, value: MountingHole, description: "Mounting hole, plated", note: "F.Cu ring centre (outer edge < 175, rms 0.30, d 53.02); F.Cu hole (50.68, 195.49) d 40.81; B.Cu ring (52.08, 195.35) d 52.72, hole (51.50, 195.38) d 39.36; F.Mask hole (50.94, 195.36); In1 anti-pad (51.04, 195.19) d 59.92, In4 (53.25, 195.61) d 59.74 (inner photos unregistered); drill - F.Cu ring (-1.70, +1.46)"}
 - {ref: H5, fp: MH_PTH_40_53, side: top, at: [51.83, 370.82], rot: 0, value: MountingHole, description: "Mounting hole, plated", note: "F.Cu ring centre (outer edge < 175, rms 0.37, d 52.67); F.Cu hole (50.10, 372.32) d 40.72; B.Cu ring (52.31, 372.20) d 52.47, hole (51.62, 372.13) d 39.60; F.Mask hole (50.53, 372.11); In1 anti-pad (51.21, 370.67) d 59.01 (open to the left), In4 (52.91, 372.27) d 59.65; drill - F.Cu ring (-1.73, +1.49)"}
 - {ref: H6, fp: NPTH_0.75mm, side: top, at: [68.47, 137.31], rot: 0, value: MountingHole, description: "Mounting hole, not plated", note: "F.Cu clearance circle, free fit on rays -180..92 deg (253/272 kept, rms 0.11, d 45.84; 95-175 deg left out: the gap to H4's clearance and a bright halo patch); F.Cu drill (67.34, 137.58) d 32.45, F.Mask drill (67.12, 137.91) d 31.75 -> drill - clearance (-1.35, +0.60); In1 clearance (67.30, 138.20) d 47.73, In4 (70.18, 138.69) d 47.73 (unregistered)"}

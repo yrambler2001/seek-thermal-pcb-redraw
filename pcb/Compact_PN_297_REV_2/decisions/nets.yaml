@@ -1,16 +1,16 @@
-# Netlist of board B (step 4, orchestrator, 2026-12-01). One line per net: the pads it joins.
+# Netlist of board Compact_PN_297_REV_2 (step 4, orchestrator, 2026-12-01). One line per net: the pads it joins.
 # 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/B_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
 # 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/B_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
-# Evidence: two independent strictly visual per-layer readings of all 6 copper photos (B/netlist/team1, team2; B.Cu read
+# Evidence: two independent strictly visual per-layer readings of all 6 copper photos (pcb/Compact_PN_297_REV_2/netlist/team1, team2; B.Cu read
 # in a west and an east part per team): the same on In1-In4; 4 layer differences (F.Cu 3, B.Cu 1) settled by third
-# visual readers (B/netlist/team3, B/reviews/step4b_spots_n3_*.md: F1 as team 2, F2 and B1 as team 1) -> B/netlist/agreed.
-# Datasheet sense checks (B/reviews/step4_netlist_sense_check_P.md, _S.md): no reading error, no part mirrored / rotated.
-# Names: board C's where the signal is the same (B is C's earlier sister design), A's / D's otherwise (P2_9_P1_0); new:
-# CAM_VCC14 / CAM_VCC16 (C's CAM_VCC19 / 21 roles, named by B's sensor lands), CAM_VBIAS (Q1 diode-connected from +2V8
+# visual readers (pcb/Compact_PN_297_REV_2/netlist/team3, pcb/Compact_PN_297_REV_2/reviews/step4b_spots_n3_*.md: F1 as team 2, F2 and B1 as team 1) -> pcb/Compact_PN_297_REV_2/netlist/agreed.
+# Datasheet sense checks (pcb/Compact_PN_297_REV_2/reviews/step4_netlist_sense_check_P.md, _S.md): no reading error, no part mirrored / rotated.
+# Names: board Compact_Pro_PN_714_REV_D's where the signal is the same (Compact_PN_297_REV_2 is Compact_Pro_PN_714_REV_D's earlier sister design), Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's otherwise (P2_9_P1_0); new:
+# CAM_VCC14 / CAM_VCC16 (Compact_Pro_PN_714_REV_D's CAM_VCC19 / 21 roles, named by Compact_PN_297_REV_2's sensor lands), CAM_VBIAS (Q1 diode-connected from +2V8
 # through R28 22k, C28: ~0.6 V into sensor land 17; sS's name, sP proposed CAM_VREF), CAM_DATA0 / 1, CAM_CTRL (U3.7 on
-# F5 + K4; neutral, C's CAM_ARESET_N the alternative: open for the user), U3_3 (sensor land 3 to TP4 only). U3's nets are
-# named from the wiring (the user's choice; no pin list for B's 18-land sensor). SHUTTER_A = TH2 (direct ball D8) /
-# SHUTTER_B = TH1 (D9): C's rule. Vias carry their net in B/decisions/vias/*.yaml.
+# F5 + K4; neutral, Compact_Pro_PN_714_REV_D's CAM_ARESET_N the alternative: open for the user), U3_3 (sensor land 3 to TP4 only). U3's nets are
+# named from the wiring (the user's choice; no pin list for Compact_PN_297_REV_2's 18-land sensor). SHUTTER_A = TH2 (direct ball D8) /
+# SHUTTER_B = TH1 (D9): Compact_Pro_PN_714_REV_D's rule. Vias carry their net in pcb/Compact_PN_297_REV_2/decisions/vias/*.yaml.
 # 56 pads join nothing (no net): FID1.1, FID2.1, FID3.1, FID4.1, FID5.1, FID6.1, H1.1, H2.1, H3.1, H4.1, H5.1, J2.MP, R2.4, U2.A9, U2.B4, U2.B5, U2.B9, U2.C3, U2.C5, U2.C9, U2.E10, U2.E8, U2.E9, U2.F6, U2.F7, U2.F8, U2.F9, U2.G10, U2.G2, U2.G4, U2.G5, U2.G6, U2.G7, U2.G9, U2.H4, U2.H5, U2.H7, U2.H8, U2.H9, U2.J10, U2.J5, U2.J7, U2.J8, U2.J9, U2.K10, U2.K8, U2.K9, U3.18, U3.4, U3.5, U3.6, U6.3, U6.4, U6.5, X1.2, X1.4
 - {net: GND, pads: [C1.2, C10.2, C13.1, C14.2, C15.2, C16.1, C17.1, C18.1, C19.2, C20.1, C21.2, C22.1, C24.1, C25.1, C26.1, C27.1, C28.1, C3.1, C4.1, C5.1, C6.2, C7.2, C8.2, C9.2, J1.6, J1.8, J3.1, J4.1, J5.1, J7.1, J8.1, J9.1, L3.5, L3.8, L4.1, L7.1, Q1.1, Q1.3, R22.1, R24.1, R26.1, R1.1, U1.2, U1.5, U2.A1, U2.A2, U2.A3, U2.A4, U2.A5, U2.B3, U2.C8, U2.D4, U2.D5, U2.G8, U2.H6, U2.J3, U2.J6, U2.K6, U3.1, U3.13, U3.15, U4.6, U4.7, U5.4, U6.1]}
 - {net: +2V8, pads: [C22.2, C7.1, L6.1, R2.5, R2.6, R2.7, R2.8, R28.1, TP9.1, U1.1, U5.8]}

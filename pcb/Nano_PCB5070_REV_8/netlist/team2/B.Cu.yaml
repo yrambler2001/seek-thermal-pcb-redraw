@@ -47,7 +47,7 @@
 - {group: g45, members: [P1.A4, VL078], note: "VL078 ring (anti-pad above) -> SE -> down x270 (w9.4) -> P1.A4"}
 - {group: g46, members: [P1.A5, R5.2], note: "R5.2 bottom -> down x273 -> SE -> down x290 (w3.4) -> P1.A5"}
 - {group: g47, members: [P1.A6, VL076, VL051], note: "VL076 ring -> west y762 -> down x304 -> SE -> x315.5 -> P1.A6; VL076 ring bottom -> east -> NE diag corridor (trace A) -> jog at (419,700-708) -> NE -> east y649.5 (x475-539) -> loop up -> VL051 ring"}
-- {group: g48, members: [P1.A7, VL077, VL055], note: "VL077 ring bottom -> band y781-788 -> down x323.3 -> P1.A7; band east -> NE diag corridor (trace B, right of A) -> jog x430 -> NE -> east y657.4 -> up x548.5 -> west y639 -> VL055 ring"}
+- {group: g48, members: [P1.A7, VL077, VL055], note: "VL077 ring bottom -> band y781-788 -> down x323.3 -> P1.A7; band east -> NE diag corridor (trace B, right of Mosaic_PCB604_REV_B) -> jog x430 -> NE -> east y657.4 -> up x548.5 -> west y639 -> VL055 ring"}
 - {group: g49, members: [P1.A9, VL079], note: "VL079 ring (anti-pad on other sides) -> down x368.7 (w9.6) -> P1.A9"}
 - {group: g50, members: [P1.A12, VL074], note: "VL074 ring in a dark U -> down x427.8 (w9.4) -> P1.A12"}
 - {group: g51, members: [C14.1, VL070, U1.3, U1.4], note: "U1.4 and U1.3 joined by a bridge y716-725 under U1.5 (zoom 20); U1.3 right -> VL070 ring -> C14.1 left (y704-713 light 546-600 except hole); dark loop around all four"}

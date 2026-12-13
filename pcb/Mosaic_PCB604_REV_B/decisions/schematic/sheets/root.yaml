@@ -1,7 +1,7 @@
-# Board A, the root sheet = Overview (page 1; drafter xu, phase 2, 2026-12-04; style 1.5 / 7.3; as board C's).
+# Board Mosaic_PCB604_REV_B, the root sheet = Overview (page 1; drafter xu, phase 2, 2026-12-04; style 1.5 / 7.3; as board Compact_Pro_PN_714_REV_D's).
 # Frame "Sheets": the four sheet symbols (placed by schematic.yaml at x = 1000 + 2500 k, y 1700) + one line of
-# contents under each. Frame "Board": what board A is, the sensor boards it pairs with on J3, the power tree (one line
-# per rail, from A/decisions/nets.yaml), the net legend (+ the J3 naming line for the pair projects), the parts
+# contents under each. Frame "Board": what board Mosaic_PCB604_REV_B is, the sensor boards it pairs with on J3, the power tree (one line
+# per rail, from pcb/Mosaic_PCB604_REV_B/decisions/nets.yaml), the net legend (+ the J3 naming line for the pair projects), the parts
 # legend (order codes), U2's unit map. Frame "Mechanical": H1, the plated mounting hole with its pad on GND
 # (MountingHole_Pad, pin down to a GND symbol on a 200 mil stub).
 frames:

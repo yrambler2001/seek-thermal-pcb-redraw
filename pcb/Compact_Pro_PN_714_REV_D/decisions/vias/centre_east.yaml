@@ -1,9 +1,9 @@
-# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, C/reviews/step4a_registration_rg4.md):
+# ORCHESTRATOR (2026-11-27, after the review and rg4's pooled fits on all 137 vias, pcb/Compact_Pro_PN_714_REV_D/reviews/step4a_registration_rg4.md):
 #   final sizes, one ring for S and L (the same artwork: ring outer d F.Cu S 16.18 / L 16.14, B.Cu S 16.42 / L 16.33 ->
 #   16.25, the mean of the faces); drill = the finished hole (the mean of the faces' visible holes): S F 6.48 / B 5.95 ->
 #   6.2, L F 8.32 / B 7.79 -> 8.05 (R the same drill: F 8.41 / B 7.57); R ring F 18.42 / B 18.58 -> 18.5. Inner barrels
 #   (the drilled holes) S ~9.0, L ~10.9. Was S 6.15 / 16.3, L 8.1 / 16.3, R 8.1 / 18.45 (provisional).
-# Vias of board C, area CE: every via whose F.Cu DRILL centre has 740 <= x < 997 (U2's east columns, X1, J2, R3)
+# Vias of board Compact_Pro_PN_714_REV_D, area CE: every via whose F.Cu DRILL centre has 740 <= x < 997 (U2's east columns, X1, J2, R3)
 # (step 4a, via drafter "vce", 2026-11-27). 35 vias: 34 type L (large drill), 1 type S (small drill, VCE005), 0 type R.
 # All THROUGH (r4v's survey; hole + ring on F.Cu and B.Cu at every one, In1-In4 barrels / pads where looked at): no span.
 # No net field (nets come from the two netlist readings).
@@ -15,7 +15,7 @@
 # (876.5, 433.7) / B (876.8, 432.4) of VCE034; F (999.4, 354.7) belongs to E's via (1009.7, 346.8)). No via added, none
 # rejected.
 #
-# Position (at) = centre of the via's ring on F.Cu: measure.py C circle F.Cu --rmax 14 (2nd edge), 0.1 mil as measured.
+# Position (at) = centre of the via's ring on F.Cu: measure.py Compact_Pro_PN_714_REV_D circle F.Cu --rmax 14 (2nd edge), 0.1 mil as measured.
 # Where a trace / neck leaves the ring, the fit uses the arc without that neck (--a0/--a1, a 270-deg arc excluding the
 # 90-deg wedge of the neck; note "arc excl. <dir> neck"); the 8 possible 270-deg arcs all agree with the full fit within
 # 0.25 mil on 20 of 35 vias, 7 of 8 on 25; the rest are the necked rings (arc chosen) and the specials.

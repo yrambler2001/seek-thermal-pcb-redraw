@@ -1,12 +1,12 @@
-# F.Cu plain traces of board D, area s (south: FB1, U3's bottom pins, U7, C1, L8, R24, FB2, P1's finger feeds), drafter
-# fs, step 5 batch 2 (2026-11-24). Groups owned (D/netlist/team1/F.Cu.yaml): g04 g05 g06 g15 g16 g20 g21 g22 g23 g24
+# F.Cu plain traces of board Nano_PCB5070_REV_8, area s (south: FB1, U3's bottom pins, U7, C1, L8, R24, FB2, P1's finger feeds), drafter
+# fs, step 5 batch 2 (2026-11-24). Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml): g04 g05 g06 g15 g16 g20 g21 g22 g23 g24
 # g86 g87 g88, plus the plain-trace parts of g01 (GND pour) in this area.
-# Evidence: measure.py D cut F.Cu (photo 4TopNoMask) at points chosen by eye on view.py crops (a helper in the fs
+# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu (photo 4TopNoMask) at points chosen by eye on view.py crops (a helper in the fs
 # scratchpad only batches measure.py's own cut), Otsu threshold of each spot (printed 157-167, levels ~76-92 /
 # 228-253). Cuts: angle 0 across verticals, 90 across horizontals, 45 across SW/NE diagonals, 135 across SE/NW
 # diagonals; --len 4-14 (short near bends and lands). Centreline constants: x (vertical), y (horizontal), x+y (SW/NE),
 # x-y (SE/NW); values in path order. Widths are RAW readings (F.Cu offset 0): thin 3.0-4.0 -> w 3.5, mid 7.2-7.6
-# -> w 7.4, wide 8.7-9.95 -> w 9.4 (docs/DRAFTING.md "Width classes, board D").
+# -> w 7.4, wide 8.7-9.95 -> w 9.4 (docs/DRAFTING.md "Width classes, board Nano_PCB5070_REV_8").
 # Ends: a pad / via is named when the measured axis passes within ~1 mil of its centre (shift given in the note);
 # otherwise the end is the axis point nearest the centre, inside the land / ring. Teardrops / flares are not drawn.
 # Not drawn here (zones step, see the report): g05 (island area round VL057 with its neck to U7.8), g87 (VL045's ring

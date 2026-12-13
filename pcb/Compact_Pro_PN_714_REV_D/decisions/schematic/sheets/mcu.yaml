@@ -1,11 +1,11 @@
-# Board C, sheet "MCU" (page 3, A3), agent dm, 2026-12-04 (schematic phase 1, pilot; fix round after rv1).
-# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + C's
+# Board Compact_Pro_PN_714_REV_D, sheet "MCU" (page 3, A3), agent dm, 2026-12-04 (schematic phase 1, pilot; fix round after rv1).
+# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + Compact_Pro_PN_714_REV_D's
 # own port-6 ties, CP_RST, boot note), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2:
 # Straps and unused | SPI flash. U2 units here: B System, G GPIO, C SPIFI (style 6.5).
 # Round 1b (dm2, order codes + J1's pad map): the re-spacing is in the templates (Clock 3200 wide with the crystal
 # drops 1200 apart, Reset and debug 10600 wide with J1's staircase moved right of C19's code, J1's pad map beside J1,
 # R3 right of the map; SPI flash 4900 wide); this file's own items are unchanged. Review rv4: R3 back beside J1, the
-# map at the block's right end (rv4-4), U5's fields lower (rv4-2), and C's caption under J1's map (rv4-5, below).
+# map at the block's right end (rv4-4), U5's fields lower (rv4-2), and Compact_Pro_PN_714_REV_D's caption under J1's map (rv4-5, below).
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -13,12 +13,12 @@ templates:
   - template: mcu_gpio
     at: [700, 4000]
     refs: {T_U2: U2}
-    omit: [boot3_p1_0, nc_g4, straps_frame]   # C: P2_9 / P1_0 open; P1_7 = CP_RST; frame: 4000 tall below (sn1)
+    omit: [boot3_p1_0, nc_g4, straps_frame]   # Compact_Pro_PN_714_REV_D: P2_9 / P1_0 open; P1_7 = CP_RST; frame: 4000 tall below (sn1)
   - template: spi_flash
     at: [5800, 4000]
     refs: {T_U2: U2, T_U5: U5, T_C22: C22}
 
-# ---- C's own items in the Straps block (template at [700, 4000]: U2 unit G at [2300, 5500], left pins x 1400,
+# ---- Compact_Pro_PN_714_REV_D's own items in the Straps block (template at [700, 4000]: U2 unit G at [2300, 5500], left pins x 1400,
 #      right pins x 3200)
 frames:
   # sn1 (2026-12-11): the template's frame (straps_frame, 3800 tall) drawn 4000 tall for the firmware-check line at 7800
@@ -45,10 +45,10 @@ texts:
   - {at: [900, 7200], text: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs per main board)"}
   - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
   - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}
-  # Firmware-check note (sn1, 2026-12-11; the user's answer 2): none of C's firmwares (4.18.2.0, 4.9.1.15, 4.9.2.0,
+  # Firmware-check note (sn1, 2026-12-11; the user's answer 2): none of Compact_Pro_PN_714_REV_D's firmwares (4.18.2.0, 4.9.1.15, 4.9.2.0,
   # 1.0.3.0 / 1.0.3.2 9 Hz + FF) writes SFSCLK2 (rv1 1, r2_pro_103x, r2_pro_49x_nano200)
   - {at: [900, 7800], text: "As built: CLK2 (K6) tied to GND, unused by its firmwares."}
-  # J1's pad map caption (template local [11000, 2600] / [11000, 2800]): where J1 sits on C, its lands (footprint
+  # J1's pad map caption (template local [11000, 2600] / [11000, 2800]): where J1 sits on Compact_Pro_PN_714_REV_D, its lands (footprint
   # PADS2x5_P50_BE: oval 26.25 x 18.7 mil; printed pin-1 dot beside pad 1)
   - {at: [11700, 3300], text: "Bottom side, lower edge, between U2 and H3"}
   - {at: [11700, 3500], text: "Oval lands 0.67 x 0.47 mm, silk dot at pad 1"}

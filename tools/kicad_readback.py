@@ -114,7 +114,7 @@ def readback(b, idmap, ox, oy, mpu, out_path):
                 pts, closed = shape_line(g)
                 ln = p.LSET.Name(g.GetLayer())
                 gid = idmap.get(g.m_Uuid.AsString(), "")
-                if gid:  # a decided board graphic held by a footprint (MW1: the mask windows, board C step 8)
+                if gid:  # a decided board graphic held by a footprint (MW1: the mask windows, board Compact_Pro_PN_714_REV_D step 8)
                     items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": pts, "closed": closed,
                                   "w": L(g.GetWidth()), "filled": bool(g.IsSolidFill())})
                     continue

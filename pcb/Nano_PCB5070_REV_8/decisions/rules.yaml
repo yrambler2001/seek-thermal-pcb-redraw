@@ -1,4 +1,4 @@
-# Board D pour rules, measured in step 6a (D/reviews/step6a_pour_survey_outer.md (surveyor dzo), _inner.md (dzi);
+# Board Nano_PCB5070_REV_8 pour rules, measured in step 6a (pcb/Nano_PCB5070_REV_8/reviews/step6a_pour_survey_outer.md (surveyor dzo), _inner.md (dzi);
 # design values, i.e. corrected by the layer reading offsets: F.Cu / B.Cu 0, In2 -0.4, In3 -0.7, In1 / In4 -0.5).
 # Orchestrator's decisions 2026-11-24. They apply to zone fills only (condition A.Type == 'Zone'), so the routed
 # copper keeps the board's own clearance. The zones are filled by kicad-cli with these rules.
@@ -7,7 +7,7 @@
 # In2 / In3 pours solid (VL059 on F.Cu / B.Cu: spokes); plane reliefs In1 / In4: copper disc d 23.5 centred on the
 # via, relief gap 8.45 (ring d 40.4), four spokes 7.35 at 45 / 135 / 225 / 315 deg (joins); the In4 split gap 8.5
 # (zone outlines); edge pull-back per segment as measured (zone outlines; the user's choice 2026-11-24).
-- {id: pour_pad_outer, constraint: clearance, min: 7.7, layer: outer, condition: "A.Type == 'Zone' && B.Type == 'Pad'", note: "pour to other-net lands, BGA balls, P1 fingers / end pads: F.Cu 7.68 (n 30, sd 0.45), balls 7.70 (n 14), B.Cu 7.86 (n 14), fingers 7.74 / 7.80; J1 8.00 (n 9, within noise of one rule). Cut-outs at large lands are near-square on the photo (KiCad's round corners come ~2 closer: accepted, as on A)"}
+- {id: pour_pad_outer, constraint: clearance, min: 7.7, layer: outer, condition: "A.Type == 'Zone' && B.Type == 'Pad'", note: "pour to other-net lands, BGA balls, P1 fingers / end pads: F.Cu 7.68 (n 30, sd 0.45), balls 7.70 (n 14), B.Cu 7.86 (n 14), fingers 7.74 / 7.80; J1 8.00 (n 9, within noise of one rule). Cut-outs at large lands are near-square on the photo (KiCad's round corners come ~2 closer: accepted, as on Mosaic_PCB604_REV_B)"}
 - {id: pour_track_outer, constraint: clearance, min: 7.7, layer: outer, condition: "A.Type == 'Zone' && B.Type == 'Track'", note: "pour to other-net tracks: F.Cu 7.84 (n 16, sd 0.34), B.Cu 7.61 (n 19, sd 0.28)"}
 - {id: pour_via_outer, constraint: clearance, min: 8.8, layer: outer, condition: "A.Type == 'Zone' && B.Type == 'Via'", note: "pour to other-net via rings: F.Cu 8.81 (n 23, sd 0.21), B.Cu 8.84 (n 12): anti-pad d ~33.4 round the 15.82 ring"}
 - {id: pour_via_In2, constraint: clearance, min: 7.45, layer: In2.Cu, condition: "A.Type == 'Zone' && B.Type == 'Via'", note: "pour to other-net via pads (d 18.2): raw 7.02 -> 7.42"}
@@ -19,7 +19,7 @@
 - {id: plane_hole_In1, constraint: hole_clearance, min: 9.3, layer: In1.Cu, condition: "A.Type == 'Zone'", note: "In1 GND plane anti-pads d 24.2 corrected (23.75 raw without the left column; offset -0.5 provisional) -> one value with In4"}
 - {id: plane_hole_In4, constraint: hole_clearance, min: 9.3, layer: In4.Cu, condition: "A.Type == 'Zone'", note: "In4 split plane anti-pads d 24.55 corrected (24.05 raw, n 108) -> d 24.4 for both planes: 9.3 from the 5.77 hole"}
 # ---- step 8a (orchestrator, 2026-11-25): silkscreen overlaps the original prints (the user's method: documented
-# exceptions, as on A; the items stay as printed). KiCad's silk_clearance checks between exactly these items are off.
+# exceptions, as on Mosaic_PCB604_REV_B; the items stay as printed). KiCad's silk_clearance checks between exactly these items are off.
 - {id: silk_C13_line, constraint: silk_clearance, severity: ignore, layer: F.SilkS, condition: "A.memberOfFootprint('C13') && B.Type == 'Graphic' && !B.memberOfFootprint('*')", note: "the vertical line below C13 (board graphic GST03) hangs from C13's '3' on the print: on 1Top and on the intact pcb4 sample the ink is continuous (step 7 draft d7t); drawn as printed"}
 - {id: silk_U6_box, constraint: silk_clearance, severity: ignore, layer: B.SilkS, condition: "A.memberOfFootprint('U6') && B.memberOfFootprint('U6')", note: "U6's designator: its letters' feet merge with the top line of U6's body box on the print (B.Mask y 350-356, step 7 draft d7b); drawn as printed"}
 # ---- step 8 (user's choice 2026-11-25: keep the board's edge rule at 4 mil, the measured minimum of the pours, and a

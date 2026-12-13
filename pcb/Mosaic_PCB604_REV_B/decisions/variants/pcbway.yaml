@@ -1,6 +1,6 @@
 # Variant "pcbway" (step 9, user's request 2026-11-23): board A adapted to PCBWay's published limits for a 6-layer
 # 1.2 mm board (standard 4 / 4 mil), changing only what falls below them; everything else is the faithful design.
-# Built with `tools/draw.py A --variant pcbway` into out/A-pcbway/. Units mil unless written "mm".
+# Built with `tools/draw.py Mosaic_PCB604_REV_B --variant pcbway` into out/Mosaic_PCB604_REV_B-pcbway/. Units mil unless written "mm".
 fab: PCBWay
 source: "https://www.pcbway.com/capabilities.html and https://www.pcbway.com/advanced-pcb-capabilities.html (read 2026-11-23): standard min trace / space 4 / 4 mil (advanced table: outer 0.5 oz base 4/5 normal, 4/4 medium; inner 0.5 oz 4/4); drill 0.15 mm (below 0.2 mm extra charge); via hole to hole 11 mil; inner hole to copper 8 mil; line to board edge 0.25 mm; mask bridge green 4 mil (3-4 mil at 7-8 mil pad spacing); silk character width 0.15 mm, height 0.8 mm; HASL (leaded / lead-free) and ENIG offered"
 note: "Probe on the faithful build with teardrops (orchestrator, 2026-11-23; 3-mil tracks widened to 4 mil, PCBWay's limits as DRC rules): 4 gaps 3.79-3.91 mil (J3_8 past R8 / C3, TMS_SWDIO past R3.8) and 3 connections 3.2-3.8 mil (U1.4 / ZB10, In1 / In4 plane necks); no hole-clearance, hole-to-hole or edge findings. User: nudge the two tracks, all three finishes."

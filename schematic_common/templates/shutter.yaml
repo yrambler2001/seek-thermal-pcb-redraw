@@ -1,16 +1,16 @@
-# Template shutter (drafter dc, 2026-12-04, phase 1 pilot C; fix round after review rv2): the shutter coil drive,
+# Template shutter (drafter dc, 2026-12-04, phase 1 pilot Compact_Pro_PN_714_REV_D; fix round after review rv2): the shutter coil drive,
 # frame included.
 # Local coordinates (mil): origin = U2 unit 6 (F, Shutter); its pins end at x 500: P2_3 (D8) y -100, P1_17 (H10)
 # y 0, P2_4 (D9) y 200, P2_5 (D10) y 300. Each coil end is driven by one ball directly and one through 100R:
 # FLAG+ = D8 + (H10 -> R8), FLAG- = D9 + (D10 -> R9); the cap across FLAG+ / FLAG-. The lines end in GLOBAL labels
-# FLAG+ / FLAG- at x 3200 on every board (the user's family names; A / D take them to J3.6 / J3.8); the coil
-# terminals TH2 / TH1 (B, C) hang on 200 mil side stubs at x 2900, so A / D omit them cleanly.
+# FLAG+ / FLAG- at x 3200 on every board (the user's family names; Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 take them to J3.6 / J3.8); the coil
+# terminals TH2 / TH1 (Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D) hang on 200 mil side stubs at x 2900, so Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 omit them cleanly.
 # Design for the other boards (style 8; checked against each nets.yaml):
-#   B: identity (same pads as C).
-#   A / D: refs T_C11: C3; omit [T_TH1, T_TH2, note_coil] (the TH stubs go with them); turn [T_R9, T_C11]
-#      (R9.1 = P2_5 and C3.1 = FLAG+ on A / D); their own note at note_coil's place [-400, 1000]: "Off board: shutter
+#   Compact_PN_297_REV_2: identity (same pads as Compact_Pro_PN_714_REV_D).
+#   Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: refs T_C11: C3; omit [T_TH1, T_TH2, note_coil] (the TH stubs go with them); turn [T_R9, T_C11]
+#      (R9.1 = P2_5 and C3.1 = FLAG+ on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8); their own note at note_coil's place [-400, 1000]: "Off board: shutter
 #      coil on the sensor board, via J3.6 (FLAG+) / J3.8 (FLAG-)" (J3 carries FLAG+ / FLAG- by the same global labels).
-description: "Shutter coil drive: U2 unit F (P2_3 / P1_17 / P2_4 / P2_5), R8 / R9 100R, the cap across FLAG+ / FLAG-, global labels FLAG+ / FLAG- at the line ends, coil terminals TH2 (FLAG+) / TH1 (FLAG-) on side stubs. Boards: C (pilot, identity), B (identity), A / D (no TH1 / TH2: the labels go to J3)"
+description: "Shutter coil drive: U2 unit F (P2_3 / P1_17 / P2_4 / P2_5), R8 / R9 100R, the cap across FLAG+ / FLAG-, global labels FLAG+ / FLAG- at the line ends, coil terminals TH2 (FLAG+) / TH1 (FLAG-) on side stubs. Boards: Compact_Pro_PN_714_REV_D (pilot, identity), Compact_PN_297_REV_2 (identity), Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (no TH1 / TH2: the labels go to J3)"
 uses:
   T_U2: "family:LPC4330FET100"
   T_R8: "Device:R"
@@ -40,7 +40,7 @@ wires:
   # the cap across the coil terminals
   - [[2400, -400], [2400, -250]]
   - [[2400, 50], [2400, 200]]
-  # the coil terminals (B, C)
+  # the coil terminals (Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D)
   - [[2900, -400], T_TH2.1]
   - [[2900, 200], T_TH1.1]
 labels:

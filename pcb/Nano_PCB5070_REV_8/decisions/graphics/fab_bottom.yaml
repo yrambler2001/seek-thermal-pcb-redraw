@@ -1,4 +1,4 @@
-# Board D bottom: the fab's marks (step 7b, drafter d7b, 2026-11-25), drawn on B.Fab (the user's choice: documentation,
+# Board Nano_PCB5070_REV_8 bottom: the fab's marks (step 7b, drafter d7b, 2026-11-25), drawn on B.Fab (the user's choice: documentation,
 # not printed; a new fab adds its own UL mark and date code). They read correctly from the bottom: mirrored, rot 0.
 # Measured on B.Mask (registered) with measure.py (edges / circle); the fab's silk registration applies (printed ink):
 # design = photo + (0.36, -0.6). Texts in KiCad's stroke font at the printed size: h + thick = printed ink height - 0.5,

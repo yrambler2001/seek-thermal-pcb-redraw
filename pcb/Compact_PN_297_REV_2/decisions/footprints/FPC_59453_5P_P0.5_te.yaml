@@ -1,33 +1,33 @@
 name: FPC_59453_5P_P0.5_te
 type: smd
-model: {file: "models/Amphenol_59453-051110ECHLF.step", offset: [0, "-2.7508mm", 0], rotate: [-90, 0, 180], source: "the user's download LIB_59453-051110ECHLF.zip (SamacSys library; Amphenol FCI model), board A's coloured copy (C's copy)", note: "STEP 8 m3b (2026-12-01): J2 Amphenol FCI 59453-051110ECHLF (the MPN on the board's parts list; A's / C's J2): 0.50 mm FPC / FFC connector, side entry, ZIF, bottom contact, 5 positions, housing 4.0 x 3.6 x 0.90 mm (datasheets/59453-051110ECHLF). KiCad has no model for it. The manufacturer's model already local: an unchanged copy of board A's coloured copy of Amphenol's STEP (B/models/INDEX.md; geometry = Amphenol's, colours added on A). A's / C's rotation [-90, 0, 180] (pin 1 at -x, hold-down side at +y, as this footprint: signal lands at y -23.59, tab lands at y +23.09, x +-1.74 mm). Offset: A's -3.35 mm put the tail feet on A's signal row at the origin; this footprint's signal row is 23.59 mil (0.5992 mm) above its origin, so y -3.35 + 0.5992 = -2.7508 mm (KiCad's offset y points up the screen; C's -2.7447 for its 23.83). Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): body 4.000 x 3.600 x 0.900 mm, x centred, y -33.4 .. +108.3 mil (C: -33.7 .. +108.1 for a row 0.24 lower), seated on the top face, the 5 tail feet on the 5 signal lands and both hold-down feet on the tab lands (seated vertices in every land); pin 1 at -x as the footprint."}
-mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): J2's five contacts lie in ONE window (x 903.65-999.09, y 175.36-214.75 on the unregistered photo; unlike C): mask graphic by the top mask drafter; the two tabs ~2.45 x / 2.1 y: part level (mask_pads) by the same drafter
-description: "Amphenol FCI 59453 0.5 mm FPC connector, 5 contacts + 2 fixing tabs: J2 of board B"
+model: {file: "models/Amphenol_59453-051110ECHLF.step", offset: [0, "-2.7508mm", 0], rotate: [-90, 0, 180], source: "the user's download LIB_59453-051110ECHLF.zip (SamacSys library; Amphenol FCI model), board Mosaic_PCB604_REV_B's coloured copy (Compact_Pro_PN_714_REV_D's copy)", note: "STEP 8 m3b (2026-12-01): J2 Amphenol FCI 59453-051110ECHLF (the MPN on the board's parts list; Mosaic_PCB604_REV_B's / Compact_Pro_PN_714_REV_D's J2): 0.50 mm FPC / FFC connector, side entry, ZIF, bottom contact, 5 positions, housing 4.0 x 3.6 x 0.90 mm (datasheets/59453-051110ECHLF). KiCad has no model for it. The manufacturer's model already local: an unchanged copy of board Mosaic_PCB604_REV_B's coloured copy of Amphenol's STEP (pcb/Compact_PN_297_REV_2/models/INDEX.md; geometry = Amphenol's, colours added on Mosaic_PCB604_REV_B). Mosaic_PCB604_REV_B's / Compact_Pro_PN_714_REV_D's rotation [-90, 0, 180] (pin 1 at -x, hold-down side at +y, as this footprint: signal lands at y -23.59, tab lands at y +23.09, x +-1.74 mm). Offset: Mosaic_PCB604_REV_B's -3.35 mm put the tail feet on Mosaic_PCB604_REV_B's signal row at the origin; this footprint's signal row is 23.59 mil (0.5992 mm) above its origin, so y -3.35 + 0.5992 = -2.7508 mm (KiCad's offset y points up the screen; Compact_Pro_PN_714_REV_D's -2.7447 for its 23.83). Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): body 4.000 x 3.600 x 0.900 mm, x centred, y -33.4 .. +108.3 mil (Compact_Pro_PN_714_REV_D: -33.7 .. +108.1 for a row 0.24 lower), seated on the top face, the 5 tail feet on the 5 signal lands and both hold-down feet on the tab lands (seated vertices in every land); pin 1 at -x as the footprint."}
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): J2's five contacts lie in ONE window (x 903.65-999.09, y 175.36-214.75 on the unregistered photo; unlike Compact_Pro_PN_714_REV_D): mask graphic by the top mask drafter; the two tabs ~2.45 x / 2.1 y: part level (mask_pads) by the same drafter
+description: "Amphenol FCI 59453 0.5 mm FPC connector, 5 contacts + 2 fixing tabs: J2 of board Compact_PN_297_REV_2"
 note: >-
-  Board B top, drafter p3te (step 3, 2026-11-30). J2 = the user's "59453-051110ECHLF" (Amphenol FCI 0.5 mm FPC / FFC
-  connector, 5 contacts + 2 fixing tabs; C's J2). Defined as the drawing's "Recommended PCB layout (component side)"
+  Board Compact_PN_297_REV_2 top, drafter p3te (step 3, 2026-11-30). J2 = the user's "59453-051110ECHLF" (Amphenol FCI 0.5 mm FPC / FFC
+  connector, 5 contacts + 2 fixing tabs; Compact_Pro_PN_714_REV_D's J2). Defined as the drawing's "Recommended PCB layout (component side)"
   (datasheets/59453-051110ECHLF sheet 5: contacts in a row above, the tabs below and outside, "No.1 Contact Pos." =
-  the LEFT contact), which is the board's top view: rot 0 (B's contacts sit above its tabs, as C's). Origin = the
-  centre of the lands' bounding box. C's candidate FPC_59453_5P_P0.5 (contacts 11.53 x 36.47 on the whole-mil steps
-  20 / 20 / 19 / 20, tabs 19.7 x 39.3 at -29 / +108 from contact 1) NOT kept: B's tabs are 1.7 x 2.0 smaller and B's
-  contacts sit on the exact 0.5 mm grid (below) -> B's own type.
-  Measured on F.Cu (work/B/p3te/sides.py: Otsu edges, thr ~161-163, levels ~85 / ~234; perpendicular profiles every
+  the LEFT contact), which is the board's top view: rot 0 (Compact_PN_297_REV_2's contacts sit above its tabs, as Compact_Pro_PN_714_REV_D's). Origin = the
+  centre of the lands' bounding box. Compact_Pro_PN_714_REV_D's candidate FPC_59453_5P_P0.5 (contacts 11.53 x 36.47 on the whole-mil steps
+  20 / 20 / 19 / 20, tabs 19.7 x 39.3 at -29 / +108 from contact 1) NOT kept: Compact_PN_297_REV_2's tabs are 1.7 x 2.0 smaller and Compact_PN_297_REV_2's
+  contacts sit on the exact 0.5 mm grid (below) -> Compact_PN_297_REV_2's own type.
+  Measured on F.Cu (work/Compact_PN_297_REV_2/p3te/sides.py: Otsu edges, thr ~161-163, levels ~85 / ~234; perpendicular profiles every
   0.5 mil along each side's middle, profiles within 2 mil of a trace / neck dropped). Contacts: sides 906.66-918.00 /
   926.72-937.70 / 946.07-957.20 / 966.01-977.06 / 985.76-996.95 (61-66 profiles each, sd 0.13-0.23) -> centres
   912.33 / 932.21 / 951.63 / 971.54 / 991.36, steps 19.88 / 19.42 / 19.91 / 19.82, span 79.03 (r12b's 79.03);
-  widths 11.34 / 10.98 / 11.13 / 11.06 / 11.19 -> 11.14 (C 11.53: -0.39). EXACT 0.5 mm fits (rms 0.11 after the
-  offset; the photo's x reads +0.15 % long) better than C's whole-mil pattern 0 / 20 / 40 / 59 / 79 (rms 0.31,
+  widths 11.34 / 10.98 / 11.13 / 11.06 / 11.19 -> 11.14 (Compact_Pro_PN_714_REV_D 11.53: -0.39). EXACT 0.5 mm fits (rms 0.11 after the
+  offset; the photo's x reads +0.15 % long) better than Compact_Pro_PN_714_REV_D's whole-mil pattern 0 / 20 / 40 / 59 / 79 (rms 0.31,
   contact 3 off 0.58) -> contacts at -1.0 / -0.5 / 0 / +0.5 / +1.0 mm. Top ends 176.91 / 177.04 / 176.97 (contacts
   1 / 4 / 5; 2 and 3 have traces leaving upward) -> 176.97. Bottom ends: every contact is joined there (contacts 1 / 5
   neck into via links, 2-4 into traces); readings 212.3-213.9 beside the flares (corner profiles 212.34-213.05,
-  medians 213.42-213.86) -> 213.3 +-0.5 -> length 36.33 (C 36.47), centre y 195.13. Fixing tabs (MP): left x
+  medians 213.42-213.86) -> 213.3 +-0.5 -> length 36.33 (Compact_Pro_PN_714_REV_D 36.47), centre y 195.13. Fixing tabs (MP): left x
   874.18-892.24, y 222.95-260.51; right x 1011.62-1029.56, y 223.35-260.44 (23-64 profiles per side, sd <= 0.31) ->
   18.06 x 37.55 / 17.94 x 37.10 -> 18.0 x 37.33, centres (883.21, 241.73) / (1020.59, 241.89): span 137.38 (x
   corrected ~137.2); the drawing's tabs at +-1.74 mm about the contacts' centre (3.48 mm = 137.01) -> "1.74mm" used
-  (C read 137.2 too). Contacts' centre 951.81, tabs' centre 951.90: symmetric within 0.1. Least-squares origin x
+  (Compact_Pro_PN_714_REV_D read 137.2 too). Contacts' centre 951.81, tabs' centre 951.90: symmetric within 0.1. Least-squares origin x
   951.84 (contacts and tabs); y = middle of contact top 176.97 and tab bottom 260.475 = 218.72: contacts at local
   -23.59, tabs at +23.09. Residuals of the drawn lands against the measured centres <= 0.25 (right tab). Land
-  corners square (etch rounding). Pad names: contacts 1-5 (drawing: No.1 left), tabs MP (C's / A's name).
+  corners square (etch rounding). Pad names: contacts 1-5 (drawing: No.1 left), tabs MP (Compact_Pro_PN_714_REV_D's / Mosaic_PCB604_REV_B's name).
 pads:
   - {num: 1, shape: rect, at: ["-1.0mm", -23.59], size: [11.14, 36.33]}
   - {num: 2, shape: rect, at: ["-0.5mm", -23.59], size: [11.14, 36.33]}

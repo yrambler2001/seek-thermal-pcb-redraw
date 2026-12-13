@@ -2,7 +2,7 @@
 # The sensor boards' microscope set (docs/SENSORS.md "Inputs"): `..\aligned_sensors\S206_full\`, made by the photo pipeline
 # (2026-12-01), every layer registered to the sensor side's no-shutter photo (3_Top_No_Shutter = the canvas). Paths are
 # relative to this folder. All aligned photos are 6848 x 5760 px; the component-side photos are used from
-# `bottom_flipped\` (top view; checked: an exact mirror of `bottom\`, mean difference 0.02 grey levels), as on B / C.
+# `bottom_flipped\` (top view; checked: an exact mirror of `bottom\`, mean difference 0.02 grey levels), as on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D.
 # Top = the SENSOR side (bare die, wire bonds, the coil shutter); bottom = the COMPONENT side (P3, 0402s, arrays).
 # Only the two outer copper layers have photos: no inner-layer photos (docs/SENSORS.md: the inner layers are drawn later as
 # "supposed" copper from the user's numbers and the X-ray).

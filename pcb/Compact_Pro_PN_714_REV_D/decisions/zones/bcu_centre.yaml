@@ -1,8 +1,8 @@
-# Board C step 6c batch 3, B.Cu pours, centre part: drafter zbc (Opus, 2026-11-28). Method: outline + measured rules (docs/DRAFTING.md
+# Board Compact_Pro_PN_714_REV_D step 6c batch 3, B.Cu pours, centre part: drafter zbc (Opus, 2026-11-28). Method: outline + measured rules (docs/DRAFTING.md
 # "Drafting zones"; rules.yaml: B.Cu pour to lands 7.3 / tracks 7.1 / via rings 7.5 / other-net zone 7.3): each outline runs over /
 # through the other-net copper (track centrelines, via rings, land interiors) wherever the rule makes the photo's gap, and is traced
 # only along the top pull-back, the free edges (no other-net item causing them; several are the original's ~7-8.6 gaps to GND
-# tracks, which carry no rule here) and the pockets. All numbers mine: measure.py C (B.Cu, fixed --thr 150; laminate ~72-80 / copper
+# tracks, which carry no rule here) and the pockets. All numbers mine: measure.py Compact_Pro_PN_714_REV_D (B.Cu, fixed --thr 150; laminate ~72-80 / copper
 # ~225-233) `edges` / `cut` / `cut --dark` / `edgeline` at points I chose; raw = photo; design copper edge = raw edge moved 0.05
 # toward the copper (B.Cu offset -0.1), gaps +0.1, widths -0.1. Helpers in work\C\views\zbc\ (they only batch measure.py at my
 # points): ed.py (edges along segments / cuts at points), rays.py (radial `edges` rays from a centre: relief and clearance radii);

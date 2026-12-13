@@ -1,24 +1,24 @@
-# Variant "jlcpcb" (step 9 PROBE p9, 2026-11-30; method as boards A / D, 4 / 4 mil): board C adapted to JLCPCB's published
+# Variant "jlcpcb" (step 9 PROBE p9, 2026-11-30; method as boards Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8, 4 / 4 mil): board Compact_Pro_PN_714_REV_D adapted to JLCPCB's published
 # limits for a 6-layer 1.6 mm FR-4 board, changing only what falls below them; everything else is the faithful design.
-# Built with `tools/draw.py C --variant jlcpcb --drc` into out/C-jlcpcb/. Units mil unless written "mm".
+# Built with `tools/draw.py Compact_Pro_PN_714_REV_D --variant jlcpcb --drc` into out/Compact_Pro_PN_714_REV_D-jlcpcb/. Units mil unless written "mm".
 # PROBE ONLY: the global limit entries; no per-item fixes yet (they follow the user's choices).
 fab: JLCPCB
 source: "https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-30): FR-4 thickness 0.4-4.5 mm incl. 1.6 (+-10 % from 1.0 mm); multilayer 1 oz outer track / space 0.09 / 0.09 mm (3 mil in BGA fan-outs; inner no separate value); via hole / diameter 0.15 / 0.25 mm (0.1 / 0.2 only on boards <= 1 mm with ENIG / OSP; preferred hole 0.2 mm; 0.15 mm holes surcharged; no aspect-ratio rule stated); via diameter >= hole + 0.1 mm (0.15 preferred); copper to routed edge 0.2 mm (V-cut 0.4); via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm, PTH to track 0.28 mm, inner-layer PTH hole to copper 0.3 mm, NPTH to track 0.2 mm; via hole to hole 0.2 mm, pad hole to hole 0.45 mm; mask bridge 0.10 mm (green / red / yellow / blue / purple, 1 oz; black / white 0.13); PTH annular ring 0.20 mm recommended, 0.15 mm minimum (multilayer 1 oz); silk line >= 0.15 mm, text >= 1.0 mm, width : height 1 : 6, pad to silk 0.15 mm; copper text: no value stated; HASL not on 6+ layer FR-4 (ENIG / OSP yes)"
-note: "Probe p9 (2026-11-30): the faithful design with 4 / 4 mil (the user's choice on A / D) and JLCPCB's other limits for 1.6 mm as DRC rules; the step-8 exceptions (edge_H5 (dropped since the user's corner R 138.4), VE012 / VE013 on In1, RP01 / RP02, the silk ones) and the pour rules stay as in the faithful set"
+note: "Probe p9 (2026-11-30): the faithful design with 4 / 4 mil (the user's choice on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8) and JLCPCB's other limits for 1.6 mm as DRC rules; the step-8 exceptions (edge_H5 (dropped since the user's corner R 138.4), VE012 / VE013 on In1, RP01 / RP02, the silk ones) and the pour rules stay as in the faithful set"
 
-min_track: {value: 4, note: "as A / D (the user: 4 / 4 mil; JLCPCB's own minimum 0.09 mm = 3.54 mil): C's thin class 3 widened to it"}
-via_drill: {value: 0.15mm, note: "JLCPCB's multilayer via hole minimum, also at 1.6 mm (0.1 mm only <= 1 mm): C's smallest finished via hole is the S type's 6.2 mil = 0.157 mm, so nothing changes"}
-zone_min_width: {value: 4, note: "pour / plane necks 4 mil (as the tracks; A / D)"}
-silk_min_line: {value: 0.15mm, note: "as A / D (the user's choice there): outlines and marks to JLCPCB's 0.15 mm line, texts kept as the original"}
+min_track: {value: 4, note: "as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (the user: 4 / 4 mil; JLCPCB's own minimum 0.09 mm = 3.54 mil): Compact_Pro_PN_714_REV_D's thin class 3 widened to it"}
+via_drill: {value: 0.15mm, note: "JLCPCB's multilayer via hole minimum, also at 1.6 mm (0.1 mm only <= 1 mm): Compact_Pro_PN_714_REV_D's smallest finished via hole is the S type's 6.2 mil = 0.157 mm, so nothing changes"}
+zone_min_width: {value: 4, note: "pour / plane necks 4 mil (as the tracks; Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8)"}
+silk_min_line: {value: 0.15mm, note: "as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 (the user's choice there): outlines and marks to JLCPCB's 0.15 mm line, texts kept as the original"}
 rules:
-  clearance: {value: 4, note: "board minimum 4 mil (the user on A / D: 4 / 4); the netclass keeps 0.1 mm, jlc_clearance below sets 4 for every pair that is not a zone fill"}
+  clearance: {value: 4, note: "board minimum 4 mil (the user on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8: 4 / 4); the netclass keeps 0.1 mm, jlc_clearance below sets 4 for every pair that is not a zone fill"}
   min_track: {value: 4, note: "4 mil (4 / 4)"}
   min_connection: {value: 4, note: "4 mil copper width on every connection (4 / 4)"}
   hole_clearance: {value: 0.2mm, note: "JLCPCB: via hole to track 0.2 mm, inner-layer via hole to copper 0.2 mm (faithful 7.5; PTH to track 0.28 / inner PTH hole to copper 0.3 mm for TH1 / TH2 / H1-H5: measured by the probe, not a rule)"}
   hole_to_hole: {value: 0.2mm, note: "JLCPCB: via hole to hole 0.2 mm (faithful 13.5, the closest drills 13.85)"}
   min_hole: {value: 0.15mm, note: "JLCPCB multilayer via hole minimum"}
-  min_via_dia: {value: 0.25mm, note: "JLCPCB multilayer via diameter minimum (C's vias 16.25 / 18.5 = 0.41 / 0.47 mm)"}
+  min_via_dia: {value: 0.25mm, note: "JLCPCB multilayer via diameter minimum (Compact_Pro_PN_714_REV_D's vias 16.25 / 18.5 = 0.41 / 0.47 mm)"}
   min_annular: {value: 0.05mm, note: "JLCPCB: via diameter at least 0.1 mm over the hole"}
   edge_clearance: {value: 0.2mm, note: "JLCPCB: copper to routed edge 0.2 mm (the faithful design: 3.75; since the user's corner R 138.4 (2026-11-30) H5's land 6.48 from the edge, no exception; the fab sets trim H5's ring along the edge to 0.2 mm: jlcpcb.outline.yaml)"}
 add_rules:
-  - {id: jlc_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "4-mil spacing (4 / 4, as A / D) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, plane_*, R3xx, RPxx)"}
+  - {id: jlc_clearance, constraint: clearance, min: 4, condition: "A.Type != 'Zone' && B.Type != 'Zone'", note: "4-mil spacing (4 / 4, as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8) between every track, pad and via of different nets; zone fills keep their measured rules (pour_*, plane_*, R3xx, RPxx)"}

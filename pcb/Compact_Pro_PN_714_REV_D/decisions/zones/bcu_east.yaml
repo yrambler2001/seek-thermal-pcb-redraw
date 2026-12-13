@@ -1,9 +1,9 @@
-# Board C step 6c batch 3, B.Cu pours, east part (x ~1100-1372): drafter zbe (Opus, 2026-11-28). Method: outline +
+# Board Compact_Pro_PN_714_REV_D step 6c batch 3, B.Cu pours, east part (x ~1100-1372): drafter zbe (Opus, 2026-11-28). Method: outline +
 # measured rules (docs/DRAFTING.md "Drafting zones"; rules.yaml B.Cu: pour to lands 7.3 / tracks 7.1 / via rings 7.5 / other-net
 # zones 7.3; H1-H3 take the land rule): the outlines run over / through other-net copper (land, via and hole centres, track
 # centrelines) wherever the rules make the photo's gap, and are traced only along the board-edge pull-back, free edges and
 # where a rule would leave copper the photo has not (or would make a GND piece run into another one). All numbers are mine:
-# measure.py C on B.Cu, fixed --thr 150 (laminate ~75 / copper ~220-230), raw values unless marked; design edge = raw edge
+# measure.py Compact_Pro_PN_714_REV_D on B.Cu, fixed --thr 150 (laminate ~75 / copper ~220-230), raw values unless marked; design edge = raw edge
 # moved 0.05 toward the copper (B.Cu offset -0.1 on a width), pull-back design = raw + 0.05. Helpers (work\C\views\zbe\, they
 # only batch measure.py at points I chose): rays.py (radial `edges` rays from a point: relief / clearance radii), spk.py
 # (`cut` across a via spoke at r 11.5 / 12.8 / 14.0). Crops: work\C\views\zbe\p*_bare.png / p*_ov.png (photo), b*.png (build).

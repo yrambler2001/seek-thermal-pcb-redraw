@@ -8,13 +8,13 @@
 # Layout: one VDD rail over the unit's five VDDREG / VDDIO pins (a comb, style 3.8), VDD named at the rail's left end,
 # the caps hanging from it, the largest farthest (style 6.1); VDDA made by R25 on a line above the rail; VSSA under the
 # unit through R26 (0R) to GND; the six VSSIO pins on one short comb with one GND symbol.
-# (C18 on B / C is U6's VCC bypass cap, not U2's: it is drawn in `auth_mfi337` on the USB sheet.)
-# Pad orientation: drawn with board C's pads (C's map is the identity). The caps and resistors are wired by
+# (C18 on Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D is U6's VCC bypass cap, not U2's: it is drawn in `auth_mfi337` on the USB sheet.)
+# Pad orientation: drawn with board Compact_Pro_PN_714_REV_D's pads (Compact_Pro_PN_714_REV_D's map is the identity). The caps and resistors are wired by
 # COORDINATES, so a board whose pads run the other way lists the ref in the placement's `turn:` (or omits it and places
 # its own part on the same point turned by 180: the wires stay).
 #
-# Boards: A (turn: T_C8, T_C25, T_C12), B (identity), C (identity), D (turn: T_C8, T_C25, T_R26).
-description: "MCU supply pins: LPC4330 unit 1 (VDDREG / VDDIO / VDDA / VSSIO / VSSA, VBAT open), VDD decoupling C8, C24-C27, C9, C10, VDDA filter R25 10R / C12 / R26 0R; boards A, B, C, D"
+# Boards: Mosaic_PCB604_REV_B (turn: T_C8, T_C25, T_C12), Compact_PN_297_REV_2 (identity), Compact_Pro_PN_714_REV_D (identity), Nano_PCB5070_REV_8 (turn: T_C8, T_C25, T_R26).
+description: "MCU supply pins: LPC4330 unit 1 (VDDREG / VDDIO / VDDA / VSSIO / VSSA, VBAT open), VDD decoupling C8, C24-C27, C9, C10, VDDA filter R25 10R / C12 / R26 0R; boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8"
 uses:
   T_U2: "family:LPC4330FET100"
   T_C8: "Device:C"
@@ -33,16 +33,16 @@ frames:
 
 symbols:
   - {ref: T_U2, unit: 1, at: [10200, 2100], fields: left}
-  - {ref: T_C8, at: [800, 1400], rot: 0}                 # C: 1 = VDD (top)
-  - {ref: T_C24, at: [2100, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C25, at: [3400, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C26, at: [4700, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C27, at: [6000, 1400], rot: 180}             # C: 2 = VDD (top)
-  - {ref: T_C9, at: [7300, 1400], rot: 0}                # C: 1 = VDD (top)
-  - {ref: T_C10, at: [8600, 1400], rot: 0}               # C: 1 = VDD (top)
-  - {ref: T_R25, at: [9400, 900], rot: 90, fields: above}  # C: 1 = VDD (left), 2 = VDDA
-  - {ref: T_C12, at: [11100, 2400], rot: 0}              # C: 1 = VDDA (top), 2 = VSSA
-  - {ref: T_R26, at: [11700, 3400], rot: 180}            # C: 2 = VSSA (top), 1 = GND
+  - {ref: T_C8, at: [800, 1400], rot: 0}                 # Compact_Pro_PN_714_REV_D: 1 = VDD (top)
+  - {ref: T_C24, at: [2100, 1400], rot: 180}             # Compact_Pro_PN_714_REV_D: 2 = VDD (top)
+  - {ref: T_C25, at: [3400, 1400], rot: 180}             # Compact_Pro_PN_714_REV_D: 2 = VDD (top)
+  - {ref: T_C26, at: [4700, 1400], rot: 180}             # Compact_Pro_PN_714_REV_D: 2 = VDD (top)
+  - {ref: T_C27, at: [6000, 1400], rot: 180}             # Compact_Pro_PN_714_REV_D: 2 = VDD (top)
+  - {ref: T_C9, at: [7300, 1400], rot: 0}                # Compact_Pro_PN_714_REV_D: 1 = VDD (top)
+  - {ref: T_C10, at: [8600, 1400], rot: 0}               # Compact_Pro_PN_714_REV_D: 1 = VDD (top)
+  - {ref: T_R25, at: [9400, 900], rot: 90, fields: above}  # Compact_Pro_PN_714_REV_D: 1 = VDD (left), 2 = VDDA
+  - {ref: T_C12, at: [11100, 2400], rot: 0}              # Compact_Pro_PN_714_REV_D: 1 = VDDA (top), 2 = VSSA
+  - {ref: T_R26, at: [11700, 3400], rot: 180}            # Compact_Pro_PN_714_REV_D: 2 = VSSA (top), 1 = GND
 
 wires:
   # VDD rail: named at its left end; the caps hang from it

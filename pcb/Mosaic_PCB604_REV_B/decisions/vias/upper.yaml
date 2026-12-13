@@ -1,6 +1,6 @@
 # ORCHESTRATOR (2026-11-22): one via type for the whole board: dia 16.5 / drill 6.3 (finished hole), as in upper.yaml.
 #   (see lower.yaml for the reasoning)
-# Vias of board A, UPPER half: every via whose drill centre has y < 362.5 (step 4a, via drafter "vu").
+# Vias of board Mosaic_PCB604_REV_B, UPPER half: every via whose drill centre has y < 362.5 (step 4a, via drafter "vu").
 # 83 vias, all of ONE type, all THROUGH (hole / plated barrel seen on all six copper layers; no blind or buried via).
 # No net field (nets come from the two netlist readings).
 #

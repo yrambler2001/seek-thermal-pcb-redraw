@@ -18,7 +18,7 @@ note: >-
   four readings 320.69-321.87. The ruler scan (..\aligned_sensors\scale_from_scan.json) 321.66 (canvas x 321.92, y
   321.40): its y is 0.09 % below the pitches, its mean agrees within 0.01 % (the pitch does not "win" against the mean:
   they agree within the fit's uncertainty; against the scan's own y it is 0.29 px/mm = 3 sigma). Information: the die's
-  22 bond fingers on F.Cu (x ~2510, y 1892-3511) sit at 77.086 +- 0.017 px = 0.2396 mm in this scale (C's 0.24 mm: -0.15 %;
+  22 bond fingers on F.Cu (x ~2510, y 1892-3511) sit at 77.086 +- 0.017 px = 0.2396 mm in this scale (Compact_Pro_PN_714_REV_D's 0.24 mm: -0.15 %;
   the F photo's own scale or a 0.2396 design pitch); the left 8-land part (x 506 / 824) has no regular pitch (lands of
   two sizes). SCALE ALONG X: no designed pitch runs along x on this board (P3, the filters, the bond fingers and the
   8-land part all stack along y; P3's row spacing 771.0 px = 2.397 mm is a land-pattern dimension, not a pitch: the
@@ -49,7 +49,7 @@ layers:
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:
-  F.Mask: {mask: [0.00, -1.60], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_18FPS 1): TH2 (+0.18, -1.63), TH1 (-0.25, -1.56): two openings, the same sense and size as B; silk taken as printed"}
+  F.Mask: {mask: [0.00, -1.60], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_18FPS 1): TH2 (+0.18, -1.63), TH1 (-0.25, -1.56): two openings, the same sense and size as Compact_PN_297_REV_2; silk taken as printed"}
   B.Mask: {mask: [-0.26, -2.09], silk: [0.00, 0.00], note: "g4m304 (sensors_common/reviews/g4_method_survey_g4m304.md sec. S304_18FPS 1): circle fits of the 17 round test-land openings TP1-TP17 (S channel, thr 120), medians dx -0.26 (-0.45..+0.23), dy -2.09 (-2.43..-1.75); L1-L3 dy -1.95 / -1.96 / -1.60, 0402 dx -0.39, R2 dx -0.15. P3's own openings sit at dy -1.16 (0.9 lower than every land type round it): the fab artwork's own construct, not registration (the drafter's part value); silk taken as printed"}
 # maskcheck.py's colour classes (g4m304 sec. 7): WHITE = S <= 120 on both photos. F also the dark class for the olive
 # bare edge bands inside the window (S 100-128; drafter d4a304f): h <= 50, S <= 135, V <= 165 -- on their build OPEN+

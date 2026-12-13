@@ -6,7 +6,7 @@
 # the crossing at 100 lies at its inner foot, as the land openings' rule in board.yaml mask_expansion), profiles every
 # 1-2 mil (--len 2.5-4), line fits / medians; per-point lists where traces leave a window (their copper under the mask
 # disturbs the S crossing). Design = photo + (0.25, 0.25) (frame.yaml fab_shift B.Mask mask (-0.25, -0.25), measured,
-# not drawn). Corners: the photo's r ~2-3 drawn square (not visible at 1x, as B's 7b). Crops b_r3 / b_r2 / b_u2
+# not drawn). Corners: the photo's r ~2-3 drawn square (not visible at 1x, as Compact_PN_297_REV_2's 7b). Crops b_r3 / b_r2 / b_u2
 # (work/S206_8FPS/views/d4a206hm/).
 #
 # Looked at and NOT drawn: U4 and C13 have one opening per land (the land rule, board.yaml); the potting circle

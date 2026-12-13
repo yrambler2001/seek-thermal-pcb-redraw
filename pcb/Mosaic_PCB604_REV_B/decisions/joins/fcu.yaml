@@ -1,7 +1,7 @@
 # Step 6c: joins on F.Cu (pads and vias in the GND pours ZF01-ZF07). Drafter zf. Spokes as on the photo (0 / 90 deg;
 # L7.1 and U2.K6: see their notes). Values: via relief gap 9.6, pad gap 9.1, spoke 6.4 (rules / surveys) unless
 # measured clearly different; spoke widths cut across the middle of the relief gap (measure.py cut --thr 160, raw
-# + 0.5). Every GND pad / via inside a zone has an entry. Survey = A/reviews/step6a_pour_survey_outer.md F3 (raw
+# + 0.5). Every GND pad / via inside a zone has an entry. Survey = pcb/Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md F3 (raw
 # values). Single-spoke joins (starved thermals, for step 8): C9.2 W, C22.2 N, C6.1 E, C26.1 E, H1 E, U2.A3 W, VL028 S,
 # VU012 / VU020 / VU031 / VU048 W, VU078 W.
 - {id: JF01, at: VU001, layer: F.Cu, join: spokes, gap: 9.6, spoke_w: 6.4, spokes: [N, W, E], note: "F02. VU001: spokes N / W / E (survey: N 6.45, W 6.11, E 6.49 raw; relief arcs 9.21-10.97 raw); S faces VU010's anti-pad (no pour)"}

@@ -1,4 +1,4 @@
-# Board D step 6c, In3.Cu: GND strips the pour rules cannot make (drafter dz3, 2026-11-24; brief D_z6_common "Thin GND
+# Board Nano_PCB5070_REV_8 step 6c, In3.Cu: GND strips the pour rules cannot make (drafter dz3, 2026-11-24; brief D_z6_common "Thin GND
 # strips"): constant-width GND pieces 3.1-4.1 design wide with only 4.7-6.7 to their other-net neighbours (the rule 7.3
 # would shrink them below min_width 2.5 and drop them). Thin class w 3.5 (raw 3.8-4.9; In3 offset -0.7). Each runs on the
 # photo's axis (cuts In3.Cu --thr 172 at points I chose; numbers in the notes) and ends ~3 mil inside the pour fill. All

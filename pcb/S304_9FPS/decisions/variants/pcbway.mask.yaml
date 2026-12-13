@@ -1,6 +1,6 @@
 # Variant "pcbway", part file of the drafter v9pm (solder mask; board S304_9FPS step 9, 2026-12-03). Joined with pcbway.yaml
 # by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a /
-# D's webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 (a 4.55 web), the
+# Nano_PCB5070_REV_8's webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 (a 4.55 web), the
 # openings shrunk just enough; 5a (the potting circle GMB02 | L1.3 / L1.4 and C4.1 | R2.6 merged into one opening:
 # drawn as new mask graphics, see the end). PCBWay states no land-to-trace rule: no 13a entries here. H1's land
 # grown by the tracks drafter keeps its faithful opening (the orchestrator, 2026-12-03). Measured on the readback of the

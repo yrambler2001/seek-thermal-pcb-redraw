@@ -2,7 +2,7 @@ name: FPC12_P0.5_TABS
 type: smd
 description: "unpopulated 12-contact 0.5 mm FPC / connector land pattern with two tab lands (S206_32FPS component side): 12 lands 38.4 x 10.7 mil, 2 tabs 37.85 x 19.4 mil; origin = the centre of all lands"
 note: >-
-  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (no A-D candidate: B / C's J2 FPC_59453 is 5 contacts).
+  Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type (no camera-board candidate: Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D's J2 FPC_59453 is 5 contacts).
   S206_32FPS only: left of P3, a column of 12 solder-tinned lands (silver on B.Mask@Parts, nothing fitted: an
   unpopulated footprint) with a large tab land beyond each end, on the right of the column (x 554-593): an FPC
   connector's contacts + its two fitting / hold-down lands (or hot-bar lands for an FPC tail). Part unknown (no
@@ -28,7 +28,7 @@ note: >-
   edges leave their straight line from x ~527-529 (edgeline, j10prof.py); pins 3 / 5 / 7 / 9 run into their via
   pads (535+), pin 12 into the pour. Tabs unchanged. Paste kept (the photo shows solder; the orchestrator).
   Schematic stage (agent ra3, 2026-12-04; the user's SC0a "settled" list): the two tabs renumbered 13 / 14 -> MP, as
-  P3's / A's J2's / C's FPC tabs (KiCad's mounting-pad name; the stock symbol Conn_01x12_MountingPin fits); copper
+  P3's / Mosaic_PCB604_REV_B's J2's / Compact_Pro_PN_714_REV_D's FPC tabs (KiCad's mounting-pad name; the stock symbol Conn_01x12_MountingPin fits); copper
   unchanged. S206_32FPS is the only user (moved into the shared folder by the orchestrator).
 pads:
   - {num: 1, shape: rect, at: [-31.0, "-2.75mm"], size: [38.4, 10.7]}

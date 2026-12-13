@@ -1,23 +1,23 @@
 name: QFN8_2.5x1.2_P0.5_bs1
 type: smd
-model: {file: "models/ST_ECMF02-4CMX8.step", offset: [0, 0, "0.02mm"], rotate: [-90, 0, 90], source: "the user's download LIB_ECMF02-4CMX8.zip (SamacSys library; board A's L3 model, C's copy)", note: "STEP 8 m3b (2026-12-01): L3 ST ECMF02-4CMX8, QFN-8L: 2.50 x 1.20 x 0.50 mm, pitch 0.50, leads 0.20 x 0.40 (datasheets/ECMF02-4CMX8 p.7 Table 3); the same MPN as A's L3 / C's L3 / D's U3. The manufacturer's model already local: an unchanged copy of A's ST_ECMF02-4CMX8.step (B/models/INDEX.md; sha256 = A's / C's): body + 8 leads, pin 1's corner foot square-ended. This footprint is C's / D's orientation (long axis vertical, pin 1 top-left, 1-4 down the left at x -20.39, rows +-9.84 / +-29.53 = 0.5 mm pitch): C's / D's transform, rotate [-90, 0, 90] (x -90 stands the model up, z 90 turns it upright) and offset z +0.02 mm (the leads on the board). Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 1.200 x 2.500 x 0.520 mm (with the leads) centred (0.00 mil), leads seated on the bottom face, body 0.02 above it; the leads on the 8 lands as on C (rows +-9.8 / +-29.5, the corner feet to |y| 41.3, ~3.6 past the corner lands' feet under the body: zoom only)."}
-mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): L3: all lands inside one window (a base rectangle + four tabs; mask graphic)
-description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board B bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends, one width 5.47 for all four (mirrored): pin 1 2.17 beyond the bar (the short foot), pins 4 / 5 / 8 4.25 beyond the bar"
+model: {file: "models/ST_ECMF02-4CMX8.step", offset: [0, 0, "0.02mm"], rotate: [-90, 0, 90], source: "the user's download LIB_ECMF02-4CMX8.zip (SamacSys library; board Mosaic_PCB604_REV_B's L3 model, Compact_Pro_PN_714_REV_D's copy)", note: "STEP 8 m3b (2026-12-01): L3 ST ECMF02-4CMX8, QFN-8L: 2.50 x 1.20 x 0.50 mm, pitch 0.50, leads 0.20 x 0.40 (datasheets/ECMF02-4CMX8 p.7 Table 3); the same MPN as Mosaic_PCB604_REV_B's L3 / Compact_Pro_PN_714_REV_D's L3 / Nano_PCB5070_REV_8's U3. The manufacturer's model already local: an unchanged copy of Mosaic_PCB604_REV_B's ST_ECMF02-4CMX8.step (pcb/Compact_PN_297_REV_2/models/INDEX.md; sha256 = Mosaic_PCB604_REV_B's / Compact_Pro_PN_714_REV_D's): body + 8 leads, pin 1's corner foot square-ended. This footprint is Compact_Pro_PN_714_REV_D's / Nano_PCB5070_REV_8's orientation (long axis vertical, pin 1 top-left, 1-4 down the left at x -20.39, rows +-9.84 / +-29.53 = 0.5 mm pitch): Compact_Pro_PN_714_REV_D's / Nano_PCB5070_REV_8's transform, rotate [-90, 0, 90] (x -90 stands the model up, z 90 turns it upright) and offset z +0.02 mm (the leads on the board). Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): 1.200 x 2.500 x 0.520 mm (with the leads) centred (0.00 mil), leads seated on the bottom face, body 0.02 above it; the leads on the 8 lands as on Compact_Pro_PN_714_REV_D (rows +-9.8 / +-29.5, the corner feet to |y| 41.3, ~3.6 past the corner lands' feet under the body: zoom only)."}
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): L3: all lands inside one window (a base rectangle + four tabs; mask graphic)
+description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board Compact_PN_297_REV_2 bottom): 8 bars 23.52 x 7.65, inner ends 17.27 apart (all rows), outer ends 64.3 apart, rows on an exact 0.5 mm pitch; corner feet at the inner ends, one width 5.47 for all four (mirrored): pin 1 2.17 beyond the bar (the short foot), pins 4 / 5 / 8 4.25 beyond the bar"
 note: >-
-  Board B, drafter p3bs1 (step 3, 2026-11-30). B's OWN type: C's candidate QFN8_2.5x1.2_P0.5_BE differs by more than
-  ~0.5 mil (C: inner gap 16.54 on the corner bars / 18.1 on the middle bars, bars 25.03 / 24.25 long and 7.4 tall, rows
+  Board Compact_PN_297_REV_2, drafter p3bs1 (step 3, 2026-11-30). Compact_PN_297_REV_2's OWN type: Compact_Pro_PN_714_REV_D's candidate QFN8_2.5x1.2_P0.5_BE differs by more than
+  ~0.5 mil (Compact_Pro_PN_714_REV_D: inner gap 16.54 on the corner bars / 18.1 on the middle bars, bars 25.03 / 24.25 long and 7.4 tall, rows
   19 / 20 / 20 whole mils; B: one gap 17.27 for all bars, bars ~23.5 long and 7.65 tall, rows on 0.5 mm). Pin numbering
-  and component view as C's (ST's p.1 drawing: pin-1 dot top-left, long axis vertical; ST names but does not number
+  and component view as Compact_Pro_PN_714_REV_D's (ST's p.1 drawing: pin-1 dot top-left, long axis vertical; ST names but does not number
   the pins: numbered counter-clockwise from the dot, 1 VBUS, 2 D-, 3 D+, 4 ID down the left, 5 GND, 6 D+, 7 D-, 8 GND
-  up the right). Placed with rot 180 on the bottom (as C's L3): board offset = (-x_local, +y_local), pin 1 at the
+  up the right). Placed with rot 180 on the bottom (as Compact_Pro_PN_714_REV_D's L3): board offset = (-x_local, +y_local), pin 1 at the
   board's top-right bar (the user's red dot at ~(1072, 178) on B.Notes). ST's footprint (datasheet p.8 Fig 21): bars
   0.2 x 0.6 mm, inner gap 0.4, feet 0.2 x 0.2 at the inner ends of the corner bars, pointing outward.
   Measured on B.Cu (unregistered photo; tools/measure.py cut, Otsu 147-153 between levels ~70 / ~225; batches
-  work/B/p3bs1/l3_*.txt via cuts.py), board frame, origin (1050.045, 216.87):
+  work/Compact_PN_297_REV_2/p3bs1/l3_*.txt via cuts.py), board frame, origin (1050.045, 216.87):
   ROWS (vertical cuts over the clean middle of each bar, left column x 1020-1036, right x 1061-1080, 35 cuts): bar
   centres 187.29 / 207.05 / 226.65 / 246.48 -> least-squares pitch 19.72; the exact 0.5 mm (19.685) pattern about
-  216.87 leaves -0.05 / +0.02 / -0.06 / +0.08 (rms 0.06) vs C's whole-mil 19 / 20 / 20 rms 0.27 -> rows at
-  +-0.25 / +-0.75 mm (B's metric rule). Bar HEIGHT 7.46-8.61 per cut, means per row 7.78 / 7.75 / 7.38 / 7.84 ->
+  216.87 leaves -0.05 / +0.02 / -0.06 / +0.08 (rms 0.06) vs Compact_Pro_PN_714_REV_D's whole-mil 19 / 20 / 20 rms 0.27 -> rows at
+  +-0.25 / +-0.75 mm (Compact_PN_297_REV_2's metric rule). Bar HEIGHT 7.46-8.61 per cut, means per row 7.78 / 7.75 / 7.38 / 7.84 ->
   7.65 (ST 0.2 mm = 7.87).
   INNER ENDS (horizontal cuts at each row centre +-1.6-1.9, 3 per bar): left column (board) 1041.47 / 1041.31 /
   1041.33 / 1041.54 (rows 1-4), right 1058.75 / 1058.62 / 1058.71 / 1058.66 -> 1041.41 / 1058.68: gap 17.27 (corner
@@ -37,7 +37,7 @@ note: >-
   end 178.56 / 179.28 / 179.60 at x 1036 / 1037.5 / 1039 (slanting into the corner fillets) -> 179.3. The outer sides
   of the pin-5 / pin-8 feet are NOT free: the traces leaving those bars upward / downward (right edges 1033.0-1033.2 /
   1033.4-1033.9, y 175-177 / 256-258) join the feet without a notch (copper continuous from x ~1027 to the inner end
-  at y 179-183 and 251-254) -> drawn from the inner end to x 1033.4 (8.01 wide; ST's foot 0.2 mm = 7.87). As on C,
+  at y 179-183 and 251-254) -> drawn from the inner end to x 1033.4 (8.01 wide; ST's foot 0.2 mm = 7.87). As on Compact_Pro_PN_714_REV_D,
   pin 1's foot is the short one and the left (board) feet the wider ones.
   No centre land: the dark band between the columns (x 1042-1058) is bare laminate (measure.py level 66 vs copper
   ~225), seen through the part's single mask window (B.Mask: one window x ~1015-1090, y ~176-257). Corners drawn
@@ -51,7 +51,7 @@ note: >-
   1058.76 (bar inner end 1058.68: flush); pin 1's hump is too short for a width (3.42 / 4.38 / 5.51 / 7.52 at y 182.0 /
   182.4 / 182.8 / 183.2, centre ~1063.0: its ~1 outward reading is the tip rounding) -> foot 5.47 wide (was 6.02 on
   pins 1 / 4, 8.01 on pins 5 / 8). FOOT LENGTHS beyond the bar edge (+-3.825): pin 1 keeps its short foot (end board y
-  181.35; f3a cuts 181.0-181.3 at x 1062.5-1063.5; short on C too); pins 4 / 5 / 8 one common value: p3bs1 4.48 / 4.04
+  181.35; f3a cuts 181.0-181.3 at x 1062.5-1063.5; short on Compact_Pro_PN_714_REV_D too); pins 4 / 5 / 8 one common value: p3bs1 4.48 / 4.04
   / 4.22, f3a vertical cuts pin 4 ~4.5 (ends 253.7-255.0 across the rounded tip), pin 5 4.03-4.08 (ends 254.25-254.3
   at x 1036 / 1038), pin 8 ~4.25 (179.23 at x 1038) -> 4.25 (each within ~0.25 of it: noise) -> foot ends +-8.075
   (board 254.47 / 179.27; were 8.30 / 7.86 / 8.04).
@@ -66,4 +66,4 @@ pads:
   - {num: 8, shape: custom, at: [20.39, -29.528], size: 6, pts: [[-11.76, -8.075], [-6.29, -8.075], [-6.29, -3.825], [11.76, -3.825], [11.76, 3.825], [-11.76, 3.825]], note: "f3a: mirror of pin 4's foot (5.47 x 4.25): end board y 179.27, outer side x 1035.945 inside the joining trace (not free; was 8.01 wide to 1033.4, end 179.3)"}
 graphics:
   # step 7b (drafter d7sb, 2026-12-01): L3's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
-  - {layer: F.SilkS, kind: circle, c: [-23.17, -42.2], r: 2.075, fill: true, w: 0, note: "L3 pin-1 dot above L3.1, just above L3's window top edge (the user's B.Notes red dot). measure.py circle B.Mask 1070.8 178 --thr 150 --rmax 8: centre (1071.292, 177.309) photo, d 4.647 (72/72 rays, rms 3.9 px; flattened against the window edge: survey cuts 5.88 x 3.42, about the same area) -> design (1073.51, 173.87) (+ (2.22, -3.44)), drawn d 4.65 - 0.5 = 4.15 (a round dot of the printed area); tools/fplocal.py B L3 (round trip ok)"}
+  - {layer: F.SilkS, kind: circle, c: [-23.17, -42.2], r: 2.075, fill: true, w: 0, note: "L3 pin-1 dot above L3.1, just above L3's window top edge (the user's B.Notes red dot). measure.py circle B.Mask 1070.8 178 --thr 150 --rmax 8: centre (1071.292, 177.309) photo, d 4.647 (72/72 rays, rms 3.9 px; flattened against the window edge: survey cuts 5.88 x 3.42, about the same area) -> design (1073.51, 173.87) (+ (2.22, -3.44)), drawn d 4.65 - 0.5 = 4.15 (a round dot of the printed area); tools/fplocal.py Compact_PN_297_REV_2 L3 (round trip ok)"}

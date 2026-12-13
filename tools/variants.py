@@ -14,7 +14,7 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
   silk_min_line: {value, note}       silkscreen lines / arcs / rectangles / unfilled circles narrower than `value`
                                      are drawn at `value`; filled polygons narrower than `value` somewhere get an
                                      outline stroke of `value` (the mark grows by value / 2 all round; one already
-                                     >= `value` wide everywhere stays as drawn: board B, 2026-12-01); filled circles
+                                     >= `value` wide everywhere stays as drawn: board Compact_PN_297_REV_2, 2026-12-01); filled circles
                                      smaller than `value` across grow to `value`; texts are not changed
   rules: {key: {value, note}}        board.yaml `rules` values replaced (min_track, clearance, hole_clearance, ...)
   drop_rules: [{rule, note}]         rules.yaml entries left out
@@ -32,7 +32,7 @@ Fields of a variant file (lengths in board units, or "0.09mm"):
                                      drawn as a graphic, narrowed for the fab's mask bridge); applied after
                                      silk_min_line, so an entry is the shape's final geometry
             [{fp, n, note, <fields>}] the same for a footprint's graphic: the n-th (from 1) of its graphics list
-                                     (e.g. a silk mark widened in one direction; board B, 2026-12-01)
+                                     (e.g. a silk mark widened in one direction; board Compact_PN_297_REV_2, 2026-12-01)
             [{id, layer, kind, note, <fields>}] a NEW board graphic (an id no graphics/*.yaml entry has, with every
                                      field of a graphics entry: e.g. a mask opening merging two land openings
                                      where the original prints one; sensor boards, G5 2026-12-03)
@@ -169,7 +169,7 @@ def apply(D, name: str) -> dict:
         def narrower(g, w):
             """True if the filled polygon (with its stroke w) is narrower than v somewhere: an opening by v (shrunk by
             v / 2, grown back by v / 2, mitred joins, so square and other polygon corners come back) does not give it
-            back whole (board B step 9, the user's q3a: filled marks already >= v wide stay as drawn)."""
+            back whole (board Compact_PN_297_REV_2 step 9, the user's q3a: filled marks already >= v wide stay as drawn)."""
             from shapely.geometry import Polygon
             pts = [D.pt(q, "silk_min_line") for q in g.get("pts") or []]
             if len(pts) < 3:

@@ -79,7 +79,7 @@ def main():
     rb = json.loads((rbdir / "readback.json").read_text(encoding="utf-8"))
     # outline
     edges = [it for it in rb["items"] if it["kind"] == "edge" and len(it["poly"]) >= 2]
-    # the outline's extents from its strokes (board D's arc pieces need not meet exactly, so no polygon is needed)
+    # the outline's extents from its strokes (board Nano_PCB5070_REV_8's arc pieces need not meet exactly, so no polygon is needed)
     board = unary_union([LineString(it["poly"]) for it in edges])
     x0, y0, x1, y1 = board.bounds
     m = 10

@@ -1,7 +1,7 @@
-# Step 6c, board D, B.Cu: named clearance rules for the small GND zones the pour rules (rules.yaml: 7.7 / 8.8) cannot
+# Step 6c, board Nano_PCB5070_REV_8, B.Cu: named clearance rules for the small GND zones the pour rules (rules.yaml: 7.7 / 8.8) cannot
 # make (the user's rule for odd-shaped pieces). A later custom rule wins in KiCad, and A.Name == '<zone id>' targets
 # one zone (README step 6a). Each value = the smallest gap measured between that zone's traced outline and its
-# neighbours (measure.py D cut / cut --dark on B.Cu), so the fill keeps the traced outline. Drafter dzb, 2026-11-24.
+# neighbours (measure.py Nano_PCB5070_REV_8 cut / cut --dark on B.Cu), so the fill keeps the traced outline. Drafter dzb, 2026-11-24.
 - {id: RB01, constraint: clearance, min: 5.0, layer: B.Cu, condition: "A.Name == 'ZB04'", note: "ZB04 (GND piece under R7.2): smallest photo gap 5.1 (to R6.2's top-right corner at x 70; SDA diagonal 5.3, R7.2 5.9)"}
 - {id: RB02, constraint: clearance, min: 4.8, layer: B.Cu, condition: "A.Name == 'ZB05'", note: "ZB05 (GND lobe under U5.3): smallest photo gap 4.92 (bottom edge 207.72 at x 274 to the SPIFI_MISO trace's edge 212.64); U5.3 5.7"}
 # ---- step 8b (drafter rf8, 2026-11-25): rules of the ring-flat pad zones (zones/bcu.yaml PZB_<via>): a later rule wins, so these override rules.yaml's pour rules for the pad zones. Per pad zone: a catch-all rule (A.Name == zone && B.Type != 'Zone') = the photo gap at its main flat, plus a per-net rule where another flat faces another net.

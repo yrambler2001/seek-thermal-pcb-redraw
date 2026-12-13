@@ -29,7 +29,7 @@
 #     first units, x 2500); omit [note_r1] (the same text along the Sensor frame's bottom, under it the board's
 #     X1 frequency / FPS note); its wire from the output end [4400, 4100] runs into the die U5's land 12 (MCLK)
 #     through the bus funnel; a local label CAM_MCLK on it at x 4600 (the column of the die-side SPI labels).
-#   S304_9FPS (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_half_sch): refs {T_X1: X1,
+#   S304_9FPS (proved by ys1 with dc2's die23 placement, work/schematic/ys1/S304_9FPS_sch): refs {T_X1: X1,
 #     T_C11: C11, T_R1: R1} (the same refs, pins and nets: no turn); a wire to U5's MCLK_P (land 17; die23 local
 #     [-400, -700], the die's top left pin), either from the output end or (S304_9FPS's sheet, fix round rv9-1:
 #     omit `out_end`) from X1's OUT corner [700, 0] up and right to the die's stub. S304_9FPS's own note on the

@@ -1,5 +1,5 @@
 # Variant "pcbway", part file of the drafter v9pm (solder mask; board S304_18FPS step 9, 2026-12-03). Joined with pcbway.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / D's
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / Nano_PCB5070_REV_8's
 # webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 mil (PCBWay's normal
 # class for other colours; green would be 4), the openings shrunk just enough (a 4.55 web); 5a (R5.2 | TP1.1 merged into one
 # opening: drawn as new mask graphics, see the end). PCBWay states no land-to-trace rule: no 13a entries here.
@@ -7,7 +7,7 @@
 # pcb/S304_18FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x];
 # L1-L3 (rot 0) [x, y] = [along, across].
 mask:
-  - {ref: P3, mask: [1.97, 2.6], note: "12a (D's webs answer, 4.55 at PCBWay on blue): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.558 (8.498 - 2 x 1.97); across the lands only, the ends keep the step-7 2.6 (draw.py's mask xy polygon per land)"}
+  - {ref: P3, mask: [1.97, 2.6], note: "12a (Nano_PCB5070_REV_8's webs answer, 4.55 at PCBWay on blue): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.558 (8.498 - 2 x 1.97); across the lands only, the ends keep the step-7 2.6 (draw.py's mask xy polygon per land)"}
   - {ref: P3, pads: [6, 8, 12], mask: 1.97, note: "12a, P3's own opening (a number, KiCad's pad margin) instead of the mask xy polygon at these three lands: KiCad's solder_mask_bridge test takes a net-less mask polygon as bridging when other-net copper is within the board's 3.1 expansion of it (build v9pmfp: 24 errors at P3.6 / P3.8 / P3.12 with their ends 2.64-2.96 from TB025 GND / TB028 MCLK, and at L1.8; not excludable); the pad's own margin is checked as the faithful set's: 1.97 all round keeps the 4.558 webs, the ends 2.6 -> 1.97 (0.63, zoom-level)"}
   # the filter arrays: 21 webs 4.235 between the lands of a column (0.5 mm pitch, lands 9.25 wide: gap 10.435 - 2 x 3.1)
   - {ref: L1, mask: [3.1, 2.94], note: "12a: L1's 7 webs 4.235 -> 4.555 (10.435 - 2 x 2.94): across the lands only (3.1 -> 2.94), the ends keep 3.1"}

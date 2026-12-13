@@ -1,4 +1,4 @@
-# Board D step 8b: track-width exceptions for the thin GND strips the zone rules drop (drafter sg8, 2026-11-25).
+# Board Nano_PCB5070_REV_8 step 8b: track-width exceptions for the thin GND strips the zone rules drop (drafter sg8, 2026-11-25).
 # The user's step-8 decision: those strips are drawn as GND tracks of their measured width (tracks/<layer>/gnd6.yaml
 # TGI2009, TGB021) with a documented exception to the board's minimum track width (board.yaml rules
 # min_track 3.5). One rule per layer, loaded after rules.yaml and rules/bcu, fcu, in2, in3 (file-name order; a later

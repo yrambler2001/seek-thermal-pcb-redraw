@@ -103,7 +103,7 @@ class Design:
         self.board = self._map("board.yaml") or {}
         self.outline = self._list("outline.yaml", "outline")
         self.footprints = self._footprints()
-        self.parts = self._multi("parts", "part")  # parts.yaml and/or parts/<area>.yaml (board D step 3: one per drafter)
+        self.parts = self._multi("parts", "part")  # parts.yaml and/or parts/<area>.yaml (board Nano_PCB5070_REV_8 step 3: one per drafter)
         self.nets = self._list("nets.yaml", "net")
         # per-drafter files: KIND.yaml and/or KIND/<area>.yaml (each drafter writes its own file)
         self.vias = self._multi("vias", "via")
@@ -527,14 +527,14 @@ class Design:
                 self.problems.append(f"{where}: a spoke_w list (one width per spoke) only goes with join: spokes")
             if kind != "spokes" and j.get("spokes"):
                 self.problems.append(f"{where}: spokes are only used with join: spokes")
-            # disc (board D's plane reliefs): a copper disc of the zone round the via, larger than its pad; the
+            # disc (board Nano_PCB5070_REV_8's plane reliefs): a copper disc of the zone round the via, larger than its pad; the
             # relief gap starts at the disc's edge instead of the pad's (the disc itself is the zone's solid fill)
             if j.get("disc") is not None:
                 if j["_kind"] != "via" or kind not in ("spokes", "none"):
                     self.problems.append(f"{where}: disc only goes with a via joined by spokes or none")
                 elif not isinstance(j["disc"], (int, float)) or j["disc"] <= 0:
                     self.problems.append(f"{where}: disc must be a positive diameter")
-            # round (board C step 8): the relief gap pieces' corner radius (0 = KiCad's sharp sector corners)
+            # round (board Compact_Pro_PN_714_REV_D step 8): the relief gap pieces' corner radius (0 = KiCad's sharp sector corners)
             if j.get("round") is not None:
                 if kind not in ("spokes", "none") or j["_kind"] != "via" and kind != "spokes":
                     self.problems.append(f"{where}: round only goes with a relief drawn by the tool (join spokes, or none on a via)")

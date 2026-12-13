@@ -1,6 +1,6 @@
 # ORCHESTRATOR (2026-11-27): AGREED READING (step 4b) = team 1's file. Every difference between the
-#   two teams was settled by a third, independent visual reader (C/netlist/team3/spots_*.yaml,
-#   C/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
+#   two teams was settled by a third, independent visual reader (pcb/Compact_Pro_PN_714_REV_D/netlist/team3/spots_*.yaml,
+#   pcb/Compact_Pro_PN_714_REV_D/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
 # team 1, In3.Cu (reader n1_3): read by eye on view.py crops (whole board in 120-160 mil tiles at zoom 5-7, BGA field and
 # every close via pair / junction at 40-60 mil, zoom 11-18, mostly --overlay none), traces followed end to end; doubtful
 # gaps and necks checked with measure.py cut (light / --dark plateaus) at chosen points. No connectivity scripts.

@@ -1,10 +1,10 @@
-# Board B step 6b: how the plane vias join In4.Cu (drafter zp4, 2026-12-01). One entry per joined via: every member of the agreed
+# Board Compact_PN_297_REV_2 step 6b: how the plane vias join In4.Cu (drafter zp4, 2026-12-01). One entry per joined via: every member of the agreed
 # In4 groups g01 (+2V8: VW005, VW018, VCW022), g02 (VDD: 15 vias), g03 (VIN: VW019, VE009, VE019); no other via joins In4 (all
-# others sit in rule anti-pads, no entry). The decided standard plane relief (B/README "Step 6a results"; zsp section 1: In4 N,
+# others sit in rule anti-pads, no entry). The decided standard plane relief (pcb/Compact_PN_297_REV_2/README "Step 6a results"; zsp section 1: In4 N,
 # 15 vias, disc 22.58, gap 8.71, outer d 40.06, spokes 7.59 at r 15.7 on the exact diagonals): join spokes, copper disc d 22.5
 # centred on the via, gap 8.75 (outer d 40.0), four spokes 7.5 NE / SE / SW / NW, the gap pieces' corners rounded by
 # board.yaml relief_round In4.Cu 2.4. Evidence: contact sheets of all 21 vias, photo and my build
-# (work/B/views/zp4/sheet_joins_photo.png / sheet_joins_build.png, 46 x 46 mil each, zoom 4) and zoomed pairs of the special
+# (work/Compact_PN_297_REV_2/views/zp4/sheet_joins_photo.png / sheet_joins_build.png, 46 x 46 mil each, zoom 4) and zoomed pairs of the special
 # ones (m_joins1.png: VE007, VCW030, VCE031, VE019, VW005, VE009); zonecheck In4 on my build: no MISSING / EXTRA blob above
 # ~23 mil^2 at any relief except VCW021's SW side (below). No solid join and no spoke missing without a cause (zsp): where a
 # neighbour's anti-pad, a band or the pull-back takes a gap piece or a spoke, the rules do it in the build too (checked on the

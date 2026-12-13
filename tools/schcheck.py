@@ -370,7 +370,7 @@ def compare_pads(pcb_nets, pcb_pads, sch_nets):
         if len(pn) == 1 and None in pn and len(pn[None]) > 1:
             pads_ = sorted(pn[None], key=pad_key)
             if len({p.split(".", 1)[0] for p in pads_}) == 1 and len(ps) == len(pads_):
-                # one part's own no-net pads on one schematic net and nothing else (a stacked pin, e.g. D's P1 shell
+                # one part's own no-net pads on one schematic net and nothing else (a stacked pin, e.g. Nano_PCB5070_REV_8's P1 shell
                 # S1-S4: the part joins them itself; orchestrator, phase 2): a note, not a join
                 nin_part += 1
                 probs.append({"kind": "in_part", "net": g, "what": f"schematic net {g} ties one part's no-net pads "
@@ -1549,7 +1549,7 @@ def check_pair(a):
             nonet = [v for v in gs.values() if all(cname_of.get(q, "").split("/", 1)[-1].startswith("(no net")
                                                    for q in v)]
             if len(gs) > 1 and len(nonet) == len(gs) and len({q.split(".")[0] for v in nonet for q in v}) == 1:
-                # one part's own no-net pads on one net (a stacked pin, e.g. D's P1 shield S1-S4), as the board's
+                # one part's own no-net pads on one net (a stacked pin, e.g. Nano_PCB5070_REV_8's P1 shield S1-S4), as the board's
                 # own check notes it (compare_pads, in_part)
                 own_notes.append(f"pair net {n} ties one part's no-net pads (stacked pin): "
                                  f"{pads_txt([q for v in nonet for q in v])}")

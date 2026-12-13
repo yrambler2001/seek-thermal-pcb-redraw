@@ -1,18 +1,18 @@
 name: MH_PTH_40_53
 type: tht
-mask: 2.65   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): H4 / H5 bottom 2.65 (top: ~1.9 on the left side, the right side merges into U3's window: the top mask drafter)
+mask: 2.65   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): H4 / H5 bottom 2.65 (top: ~1.9 on the left side, the right side merges into U3's window: the top mask drafter)
 description: "plated mounting hole, finished hole 40.1 mil (1.02 mm); round pad d 52.7 on F.Cu and B.Cu only, no pad on the inner layers; no net (H4, H5)"
 note: >-
   Step 2 (holes at the left end), drafter h2b (2026-11-30; the user's choice 3a: the left-end holes are mechanical,
-  drawn now). Measured on H4 / H5 with work/B/h2b/hfit.py ring mode (rays every 3 deg from the hole centre, median of
+  drawn now). Measured on H4 / H5 with work/Compact_PN_297_REV_2/h2b/hfit.py ring mode (rays every 3 deg from the hole centre, median of
   3 parallel samples, V channel, 0.05-mil steps; hole edge = first rise above the hole / ring mid-level, ring outer
   edge = fall below 175 (r12b's threshold for H1-H3), robust circle fits) -- the method of MH_PTH_63_96. Pad = the
   ring's outer edge: F.Cu d 53.02 / 52.67 (rms 0.30 / 0.37), B.Cu 52.72 / 52.47 (rms 0.15 / 0.12) -> 52.7 (mean
   52.72; Otsu threshold instead of 175: F 53.22 / 52.84, B 52.86 / 52.57; the rings seen in the mask openings 52.06 -
   53.23). Hole = the ring's INNER edge (plated wall): F.Cu 40.81 / 40.72, B.Cu 39.36 / 39.60 -> 40.1 (mean of the two
   copper faces, as H1-H3; steepest-rise edge F 41.07 / 41.07, B 39.64 / 39.86 -> 40.4; inside the mask openings
-  40.41 - 41.18; the barrel's inner wall on In2 36.55 / 37.74, In3 36.78 / 36.10). C's H4 / H5 (MH_PTH_41_57, same
-  places) are larger: B's measured fresh. Inner layers: no pad on any. In1 / In4: the barrel in a dark anti-pad of
+  40.41 - 41.18; the barrel's inner wall on In2 36.55 / 37.74, In3 36.78 / 36.10). Compact_Pro_PN_714_REV_D's H4 / H5 (MH_PTH_41_57, same
+  places) are larger: Compact_PN_297_REV_2's measured fresh. Inner layers: no pad on any. In1 / In4: the barrel in a dark anti-pad of
   the plane, d 59.92 / 59.01 (In1, H5 open to the left) and 59.74 / 59.65 (In4) (first rise above 170 from r 23,
   fits rms 0.18-0.54); In2 / In3: the plated barrel only (bright torn rim, outer d ~43-44.5, no pad, no trace). F.Cu
   and B.Cu: the ring sits in a closed gap (next copper d ~67-69 on H4; H5's gap is open towards the board edge) ->

@@ -1,5 +1,5 @@
 # S304_Nano_27FPS ring-flat rules, east half (x >= 450: the P3 field). Step 8b, drafter d8e27, 2026-12-03. The user's G4
-# answer 5b: ring flats exactly as board D (D/decisions/rules/fcu.yaml RF*, bcu.yaml RB*): each pad zone of
+# answer 5b: ring flats exactly as board Nano_PCB5070_REV_8 (pcb/Nano_PCB5070_REV_8/decisions/rules/fcu.yaml RF*, bcu.yaml RB*): each pad zone of
 # zones/rings_e.yaml has its own clearance = the photo's gap at its flat (B.Cu sanded, offset 0: raw = design; F.Cu
 # through the mask, see the zones file), so KiCad's fill cuts the flat as the fab did. A later rule wins in KiCad
 # (rules/*.yaml load after rules.yaml in name order: this file, then rings_w.yaml, then step8.yaml).
@@ -7,11 +7,11 @@
 # KiCad fills above every zone and which cut a pad zone by this value); (2) per-net / per-type extras where another flat
 # faces another net, and the "via" rules of the facing via pairs (the gap from this flat to the other via's own smaller
 # ring, so the flat sits at the photo's edge whatever KiCad's fill order); (3) the pours (named ZB.. / ZF..) keep their
-# via anti-pad from the pad zones: pour_via_B 7.1 / pour_via_F 6.8 (rules.yaml), as D's RB03 / RF02 but by name, so
+# via anti-pad from the pad zones: pour_via_B 7.1 / pour_via_F 6.8 (rules.yaml), as Nano_PCB5070_REV_8's RB03 / RF02 but by name, so
 # teardrops are not matched; (4) pad zone to pad zone 3.94, then the facing pairs (the lower pad zone round the higher
 # one's outline: d - 7.9 - the photo flat). P3's lands are drawn square: their corners read at this board's etch baseline
 # (B.Cu diagonal inset of the free corners: P3 median 1.25 (n 78) = r ~3.0; the arrays U1 / U2 / L3 / R2 1.10-1.21 =
-# r 2.6-2.9; D's baseline r ~2.7), so a gap to a land corner is taken to the land's photo square corner.
+# r 2.6-2.9; Nano_PCB5070_REV_8's baseline r ~2.7), so a gap to a land corner is taken to the land's photo square corner.
 # ---- (1) catch-alls, B.Cu
 - {id: RE01, constraint: clearance, min: 4.1, layer: B.Cu, condition: "A.Name == 'PZB_V023'", note: "STEP 8 d8e27 (2026-12-03): PZB_V023 to other-net copper: P3.MP's (top left) TL corner, gap 4.09-4.16 to its photo square corner (zones/rings_e.yaml)"}
 - {id: RE02, constraint: clearance, min: 4.2, layer: B.Cu, condition: "A.Name == 'PZB_V024'", note: "STEP 8 d8e27 (2026-12-03): PZB_V024 to other-net copper: TB009 (MCLK) W of it, gap 4.15-4.25 perpendicular"}
@@ -39,9 +39,9 @@
 - {id: RE20, constraint: clearance, min: 4.35, layer: B.Cu, condition: "A.Name == 'PZB_V048' && B.NetName == 'ARESET_N'", note: "STEP 8 d8e27 (2026-12-03): PZB_V048 to ARESET_N: TB025 (x 546.9), gap 4.35 (4.15-4.5)"}
 - {id: RE22, constraint: clearance, min: 6.4, layer: B.Cu, condition: "A.Name == 'PZB_V049' && B.Type == 'Via' && B.NetName == 'FLAG+'", note: "STEP 8 d8e27 (2026-12-03): PZB_V049 to V047's own ring (dia_layers 11.9, hidden under PZB_V047): 19.54 - 5.95 - 7.19 = 6.4, so V049's flat sits at 7.19 (the photo gap 4.45 to V047's round S side)"}
 # ---- (3) the pours keep their via anti-pad from the pad zones
-- {id: RE25, constraint: clearance, min: 7.1, layer: B.Cu, condition: "A.Name == 'ZB*' && B.Name == 'PZB_*'", note: "STEP 8 d8e27 (2026-12-03): any B.Cu pour (ZB01-ZB08) to a ring-flat pad zone: 7.1 = rules.yaml pour_via_B, so the pours keep the anti-pad they had from the round ring (as D's RB03; by name, so other nets' teardrop zones keep the pad zones' own rules); GND pad zones vs the GND pours: same net"}
+- {id: RE25, constraint: clearance, min: 7.1, layer: B.Cu, condition: "A.Name == 'ZB*' && B.Name == 'PZB_*'", note: "STEP 8 d8e27 (2026-12-03): any B.Cu pour (ZB01-ZB08) to a ring-flat pad zone: 7.1 = rules.yaml pour_via_B, so the pours keep the anti-pad they had from the round ring (as Nano_PCB5070_REV_8's RB03; by name, so other nets' teardrop zones keep the pad zones' own rules); GND pad zones vs the GND pours: same net"}
 # ---- (4) pad zone to pad zone
-- {id: RE26, constraint: clearance, min: 3.94, layer: B.Cu, condition: "A.Name == 'PZB_*' && B.Name == 'PZB_*'", note: "STEP 8 d8e27 (2026-12-03): pad zone to pad zone (D's RB04): the board's 0.1 mm; each flat comes from its own rules"}
+- {id: RE26, constraint: clearance, min: 3.94, layer: B.Cu, condition: "A.Name == 'PZB_*' && B.Name == 'PZB_*'", note: "STEP 8 d8e27 (2026-12-03): pad zone to pad zone (Nano_PCB5070_REV_8's RB04): the board's 0.1 mm; each flat comes from its own rules"}
 - {id: RE27, constraint: clearance, min: 4.51, layer: B.Cu, condition: "A.Name == 'PZB_V030' && B.Name == 'PZB_V029'", note: "STEP 8 d8e27 (2026-12-03): the lower PZB_V030 round PZB_V029's outline: 19.61 - 7.9 - 7.2 = 4.51 (V030's photo flat 7.2)"}
 - {id: RE28, constraint: clearance, min: 4.34, layer: B.Cu, condition: "A.Name == 'PZB_V037' && B.Name == 'PZB_V035'", note: "STEP 8 d8e27 (2026-12-03): the lower PZB_V037 round PZB_V035's outline: 18.64 - 7.9 - 6.4 = 4.34 (V037's photo flat 6.4)"}
 - {id: RE29, constraint: clearance, min: 4.67, layer: B.Cu, condition: "A.Name == 'PZB_V041' && B.Name == 'PZB_V037'", note: "STEP 8 d8e27 (2026-12-03): the lower PZB_V041 round PZB_V037's outline: 19.72 - 7.9 - 7.15 = 4.67 (V041's photo flat 7.15)"}
@@ -53,7 +53,7 @@
 - {id: RE34, constraint: clearance, min: 3.9, layer: F.Cu, condition: "A.Name == 'PZF_V037'", note: "STEP 8 d8e27 (2026-12-03): PZF_V037 to other-net copper: <= 3.92 so V041's round F ring (F hue: no flat on either) cuts nothing"}
 - {id: RE35, constraint: clearance, min: 4.84, layer: F.Cu, condition: "A.Name == 'PZF_V037' && B.NetName == 'DATA0'", note: "STEP 8 d8e27 (2026-12-03): PZF_V037 to DATA0: V035's F ring (dia_layers 14.8): 18.64 - 7.4 - 6.4 = 4.84 -> flat 6.4, as on B.Cu"}
 - {id: RE36, constraint: clearance, min: 4.45, layer: F.Cu, condition: "A.Name == 'PZF_V049'", note: "STEP 8 d8e27 (2026-12-03): PZF_V049 to other-net copper: V047's round F ring, the photo gap 4.45 (B.Cu) -> flat 7.19"}
-- {id: RE37, constraint: clearance, min: 6.8, layer: F.Cu, condition: "A.Name == 'ZF*' && B.Name == 'PZF_*'", note: "STEP 8 d8e27 (2026-12-03): the F.Cu pours (ZF01 / ZF02) to a ring-flat pad zone: 6.8 = rules.yaml pour_via_F, the via anti-pad kept (as D's RF02, by name)"}
-- {id: RE40, constraint: clearance, min: 3.94, layer: F.Cu, condition: "A.Name == 'PZF_*' && B.Name == 'PZF_*'", note: "STEP 8 d8e27 (2026-12-03): pad zone to pad zone on F.Cu (D's RF03): 0.1 mm"}
+- {id: RE37, constraint: clearance, min: 6.8, layer: F.Cu, condition: "A.Name == 'ZF*' && B.Name == 'PZF_*'", note: "STEP 8 d8e27 (2026-12-03): the F.Cu pours (ZF01 / ZF02) to a ring-flat pad zone: 6.8 = rules.yaml pour_via_F, the via anti-pad kept (as Nano_PCB5070_REV_8's RF02, by name)"}
+- {id: RE40, constraint: clearance, min: 3.94, layer: F.Cu, condition: "A.Name == 'PZF_*' && B.Name == 'PZF_*'", note: "STEP 8 d8e27 (2026-12-03): pad zone to pad zone on F.Cu (Nano_PCB5070_REV_8's RF03): 0.1 mm"}
 - {id: RE38, constraint: clearance, min: 4.51, layer: F.Cu, condition: "A.Name == 'PZF_V030' && B.Name == 'PZF_V029'", note: "STEP 8 d8e27 (2026-12-03): the lower PZF_V030 round PZF_V029's outline: 19.61 - 7.9 - 7.2 = 4.51"}
 - {id: RE39, constraint: clearance, min: 4.34, layer: F.Cu, condition: "A.Name == 'PZF_V037' && B.Name == 'PZF_V035'", note: "STEP 8 d8e27 (2026-12-03): the lower PZF_V037 round PZF_V035's outline: 18.64 - 7.9 - 6.4 = 4.34"}

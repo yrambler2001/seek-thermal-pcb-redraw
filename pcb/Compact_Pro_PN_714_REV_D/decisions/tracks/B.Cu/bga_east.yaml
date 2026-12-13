@@ -1,15 +1,15 @@
 # B.Cu plain traces, area bga_east (U2 columns 5-1, x ~735-900), drafter bd, step 5 batch 3 wave 2 (2026-11-27). Groups owned
-# (C/netlist/agreed/B.Cu.east.yaml): eastg01, eastg03, eastg04, eastg06, eastg07, eastg08, eastg09, eastg13..eastg23, eastg30,
+# (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.east.yaml): eastg01, eastg03, eastg04, eastg06, eastg07, eastg08, eastg09, eastg13..eastg23, eastg30,
 # eastg31 (none of them has an entry in the west file).
 # Drawn: every plain trace / dogbone / very short link of these groups. Not drawn (zones, step 6): eastg01's top-edge pour
 # (x ~701-870, y ~25-47) with its four vertical spokes down into U2.A5 / A4 / A3 / A2 (between the M-shaped dark lobes; narrowest
 # raw 6.65 / 6.52 / 6.84 / 6.84 at y 48-50, centred on the balls' x 740.9 / 773.1 / 803.85 / 836.0): pour joins, not traces.
-# Evidence: measure.py C cut B.Cu at points chosen by eye on view.py crops (work/C/views/bd/), --len 8-12, Otsu threshold of the
+# Evidence: measure.py Compact_Pro_PN_714_REV_D cut B.Cu at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/bd/), --len 8-12, Otsu threshold of the
 # spot (laminate ~73-90, copper ~205-232); two helpers in the bd scratchpad only batch those cuts (one cuts square to a chosen
 # centre-to-centre line every 1 mil). Dogbone necks: cuts at s = 7.6, 8.6, ... from the ball centre (ball rim 7.34) up to the
 # ring's rim; "off" = the plateau centre's distance from the ball-to-via centre line (+ = left of the direction ball -> via as
-# seen on screen). Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board C").
-# Dogbones and land-via links: one centre-to-centre segment naming both ends (as bga_west / board D's BGA): the measured neck
+# seen on screen). Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board Compact_Pro_PN_714_REV_D").
+# Dogbones and land-via links: one centre-to-centre segment naming both ends (as bga_west / board Nano_PCB5070_REV_8's BGA): the measured neck
 # axis lies within ~0.5 of that line (D5-VCE006 0.6-0.9, K4-VCE024 / G3-VCE019 up to 0.6-0.75 in the flares: said in the
 # notes); where the centre line is 0.2-3.7 deg off 45 / 0 / 90 (balls on the whole-mil grid, vias at their F.Cu ring centres)
 # that angle is meant. Class from the narrowest reading: thin necks 4.0-5.1 raw (the whole neck is flare: teardrops later) ->

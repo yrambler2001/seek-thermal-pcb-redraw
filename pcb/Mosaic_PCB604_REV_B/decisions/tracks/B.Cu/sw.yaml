@@ -1,5 +1,5 @@
 # B.Cu plain traces, area sw (y >= 520, x < 330: U4, L27, J3 pins), drafter fbs, 2026-11-23. Groups g07 g08 g11 g43
-# g50-g53 g59-g68 of A/netlist/team1/B.Cu.yaml (g43 runs from VL004 at (485, 382) through the middle of the board).
+# g50-g53 g59-g68 of pcb/Mosaic_PCB604_REV_B/netlist/team1/B.Cu.yaml (g43 runs from VL004 at (485, 382) through the middle of the board).
 # Evidence: measure.py on B.Cu (photo 3BottomNoMask), Otsu threshold of the surroundings (printed 158-165, levels
 # ~85-96 / 227-238). "cut" = measure.py cut (angle 0 across verticals, 90 across horizontals, 45 across SW/NE (x+y)
 # diagonals, 135 across SE/NW (x-y) diagonals; --len 6-15), "w" = measure.py width --len 10. Centreline constants:

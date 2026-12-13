@@ -1,9 +1,9 @@
-# Template die18 (drafter xb, 2026-12-04, phase 2; pilot board B): the 18-land image-sensor die with its supply.
-# Modelled on die23 (C). Local coordinates (mil): origin = the die (Sensor_Die_18L): left pins end at x -500 (MCLK
+# Template die18 (drafter xb, 2026-12-04, phase 2; pilot board Compact_PN_297_REV_2): the 18-land image-sensor die with its supply.
+# Modelled on die23 (Compact_Pro_PN_714_REV_D). Local coordinates (mil): origin = the die (Sensor_Die_18L): left pins end at x -500 (MCLK
 # y -200, ARESET_N -100, nSS 100, SCLK 200, MOSI 300, MISO 400), top VCC 2 / 14 / 16 at x -100 / 0 / 100, y -600,
 # bottom GND 1 / 13 / 15 at y 700, right VBIAS (17) y -200, UNK 3 / 4 y 0 / 100, UNK 5 / 6 / 18 y 300 / 400 / 500,
 # all at x 500.
-# The die's left pins are left open here: the board wires its bus to them and names it (B: from U2 unit E, local
+# The die's left pins are left open here: the board wires its bus to them and names it (Compact_PN_297_REV_2: from U2 unit E, local
 # labels CAM_* 200 mil before the pin ends; the 206 sensor boards: from their R3 series array, X1 / R1 on MCLK).
 # Supply (die23's rail geometry): +2V8 -> comb -> R2 (4 x 10R, horizontal, the supply side left) -> three rails
 # fanned out from its outputs: rail A (CAM_VCC16, top, y -3600), rail B (CAM_VCC14, y -2600, straight from the
@@ -11,32 +11,32 @@
 # 2.2uF (x -2800), its PWR_FLAG (stub UP, x -2300, id erc_flag: a rail behind a resistor has no power output, style
 # 4.5), its test point (up, x -1900), 1nF (x -1400), then a drop into its VCC pin (nested: the top rail to the right
 # pin, so nothing crosses). Unlike die23 the flags point up, away from the caps: below rail C nothing hangs left of
-# the 2.2uF cap (x < -2900), so a board's line to the die's left pins may pass 300 mil under rail C there (B: U2
+# the 2.2uF cap (x < -2900), so a board's line to the die's left pins may pass 300 mil under rail C there (Compact_PN_297_REV_2: U2
 # unit E's top row, CLK0, at y -1300). Each cap's Reference / Value / order code stand right of it with room for 20
 # characters before the next cap or the drops (style 2.7); R2's texts stand under it.
 # Right side: the bias of land 17 (B only, id `bias` + refs T_Q1 / T_R28 / T_C28): +2V8 -> R28 22k -> CAM_VBIAS
 # (power symbol + PWR_FLAG where made) with C28 1uF to GND and Q1 diode-connected (emitter up to CAM_VBIAS, base +
 # collector to GND, style 2.6): about 0.6 V into land 17. Land 3 -> test point T_TP4 (circle right); lands 4 (id
-# nc_4), 5, 6, 18 no-connect. GND comb under the die. Notes (ids note_die, note_bias) along the bottom of B's frame
+# nc_4), 5, 6, 18 no-connect. GND comb under the die. Notes (ids note_die, note_bias) along the bottom of Compact_PN_297_REV_2's frame
 # (local x -5500, y 1900 / 2100; a board with another frame re-places them).
 # Design for the other boards (style 8; checked against each nets.yaml):
 #   - R2 is wired by COORDINATES: its output points (x -4400) are y -2700 = rail A (VCC16), -2600 = rail B (VCC14),
-#     -2500 = rail C (VCC2), -2400 = unused (B: R2.4 open, no-connect); the supply comb (id comb) ends on the four
+#     -2500 = rail C (VCC2), -2400 = unused (Compact_PN_297_REV_2: R2.4 open, no-connect); the supply comb (id comb) ends on the four
 #     input points at x -4800, y -2700 ... -2400, +2V8 symbol on top. A board whose R2 lines run in another order
 #     omits T_R2 and places its own R2 with its pins on these points.
-#     B: lines 1-8 VCC16, 2-7 VCC14, 3-6 VCC2, 4-5 unused -> rot 90 + mirror x at [-4600, -2500] (the template).
+#     Compact_PN_297_REV_2: lines 1-8 VCC16, 2-7 VCC14, 3-6 VCC2, 4-5 unused -> rot 90 + mirror x at [-4600, -2500] (the template).
 #     S206_8FPS: 4-5 VCC16, 3-6 VCC14, 2-7 VCC2, 1-8 FLASH_VCC -> own R2 rot 270 + mirror x at [-4600, -2600] (100
 #       mil higher: the same eight points; its pin 8 lands on the unused point [-4400, -2400] -> FLASH_VCC).
 #     S206_32FPS: 3-6 VCC16, 2-7 VCC14, 1-8 VCC2, 4-5 unused -> own R2 rot 270 + mirror x at [-4600, -2700] (200
 #       mil higher: the outputs land on the rail points, pin 5 sits at [-4400, -2800]: no-connect); its inputs then
 #       sit at y -2800 ... -2500: omit `comb` and draw its own comb (x -5000, symbol +2V8_CAM on top).
-#   - caps: B's pads give C3 / C4 / C16 / C5 / C17 pin 2 on the rail (rot 180) and C15 pin 1 (rot 0); the 206
+#   - caps: Compact_PN_297_REV_2's pads give C3 / C4 / C16 / C5 / C17 pin 2 on the rail (rot 180) and C15 pin 1 (rot 0); the 206
 #     boards have pin 1 on the rail everywhere: map T_C3 -> C1, T_C15 -> C2, T_C4 -> C4, T_C16 -> C5, T_C5 -> C6,
 #     T_C17 -> C7 and turn [T_C3, T_C4, T_C16, T_C5, T_C17]. Each cap's stub + GND symbol carry the id t_<cap>.
-#   - test points hang on their own stubs (REF.PIN): omitting T_TPn removes the stub. B: TP1-TP3 on the rails, TP4
+#   - test points hang on their own stubs (REF.PIN): omitting T_TPn removes the stub. Compact_PN_297_REV_2: TP1-TP3 on the rails, TP4
 #     on land 3 (land 4 no-connect, id nc_4). The 206 boards: no rail test points; land 3 open, land 4 tested.
 #   Per board:
-#     B: identity (refs T_x -> x).
+#     Compact_PN_297_REV_2: identity (refs T_x -> x).
 #     S206_8FPS (phase 3, ys1: pcb/S206_8FPS/decisions/schematic/sheets/sensor.yaml): refs T_U3: U5, T_C3: C1, T_C15: C2,
 #       T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; nets {"+2V8": "+2V8_CAM"}; turn [T_C3, T_C4, T_C16, T_C5, T_C17];
 #       omit [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]; placed at
@@ -55,7 +55,7 @@
 #   A4 (sensor boards): die18 at y 4900 (the rails' power-symbol texts clear a frame at y 700; the frame bottom 6450
 #   stays above the title block while its right side passes x 6950; the bus lines from y 4100 down clear the rail-C
 #   caps' GND texts) and x >= 6400 (the comb's "+2V8_CAM" text clears a frame at x 1000).
-description: "18-land image-sensor die (Sensor_Die_18L) + its supply: +2V8 -> R2 (10R per rail) -> CAM_VCC16 / CAM_VCC14 / CAM_VCC2 rails (power symbol + PWR_FLAG where made) with 2.2uF + 1nF and a test point each, GND comb, TP on land 3, no-connects on lands 4 / 5 / 6 / 18, B's land-17 bias (R28 22k, Q1 diode-connected, C28 1uF -> CAM_VBIAS), the as-built note. Boards: B (pilot, identity), S206_32FPS, S206_8FPS (phase 3)"
+description: "18-land image-sensor die (Sensor_Die_18L) + its supply: +2V8 -> R2 (10R per rail) -> CAM_VCC16 / CAM_VCC14 / CAM_VCC2 rails (power symbol + PWR_FLAG where made) with 2.2uF + 1nF and a test point each, GND comb, TP on land 3, no-connects on lands 4 / 5 / 6 / 18, Compact_PN_297_REV_2's land-17 bias (R28 22k, Q1 diode-connected, C28 1uF -> CAM_VBIAS), the as-built note. Boards: Compact_PN_297_REV_2 (pilot, identity), S206_32FPS, S206_8FPS (phase 3)"
 uses:
   T_U3: "family:Sensor_Die_18L"
   T_R2: "Device:R_Pack04"
@@ -76,7 +76,7 @@ symbols:
   - {ref: T_U3, at: [0, 0], field_at: {Reference: [250, -1200], Value: [250, -1100]}}
   - {ref: T_R2, at: [-4600, -2500], rot: 90, mirror: x,
      field_at: {Reference: [-4800, -2200], Value: [-4800, -2100]}}
-  # rail caps: 2.2uF farther from the die, 1nF nearest (B: C15 pin 1 up, the others pin 2 up); texts right
+  # rail caps: 2.2uF farther from the die, 1nF nearest (Compact_PN_297_REV_2: C15 pin 1 up, the others pin 2 up); texts right
   - {ref: T_C3, at: [-2800, -3300], rot: 180}
   - {ref: T_C15, at: [-1400, -3300]}
   - {ref: T_C4, at: [-2800, -2300], rot: 180}
@@ -88,7 +88,7 @@ symbols:
   - {ref: T_TP2, at: [-1900, -2800], hide: [Value]}
   - {ref: T_TP3, at: [-1900, -1800], hide: [Value]}
   - {ref: T_TP4, at: [800, 0], rot: 270, hide: [Value]}
-  # land-17 bias (B): R28 from +2V8, C28 to GND, Q1 diode-connected (emitter up)
+  # land-17 bias (Compact_PN_297_REV_2): R28 from +2V8, C28 to GND, Q1 diode-connected (emitter up)
   - {ref: T_R28, at: [1300, -550]}
   - {ref: T_C28, at: [1500, 100], rot: 180}
   - {ref: T_Q1, at: [2900, 0], mirror: x}
@@ -129,7 +129,7 @@ wires:
   - [T_U3.1, [-100, 900], [300, 900]]
   - [T_U3.13, [0, 900]]
   - [T_U3.15, [100, 900]]
-  # bias of land 17 (B): the CAM_VBIAS line from the land to Q1's emitter, taps for the flag, R28, C28, the symbol
+  # bias of land 17 (Compact_PN_297_REV_2): the CAM_VBIAS line from the land to Q1's emitter, taps for the flag, R28, C28, the symbol
   - {pts: [T_U3.17, T_Q1.2], id: bias}
   - {pts: [[800, -200], [800, -400]], id: bias}
   - {pts: [[1300, -200], T_R28.2], id: bias}

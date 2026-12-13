@@ -1,12 +1,12 @@
 name: SENSOR_23P_P0.24
 type: smd
-model: {file: "models/Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm.step", offset: [-116.93, 1.76, 0], rotate: [0, 0, 90], scale: [1, 1, 1], source: "the user's own model (generate_sensor_cob.py, sensor 1, regenerated 2026-11-30 at 0.24 mm pitch), unchanged copy", note: "THE USER'S MODEL (2026-11-30, the user: 'use sensor (larger)', then 'also use larger sensor from this models it is updated now'): the user's own chip-on-board model Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm (generate_sensor_cob.py from their photos: die 6.00 x 5.00, attach 0.075 + die 0.725 + middle 0.31 + cap 0.56 above the board, cap 4.46 deep leaving the 0.54 pad strip, 23 Au wires; the user measured die pads / lands at 0.240 pitch and made the fingers / stitches for board C: finger row offset +0.043 mm towards pin 23 = C's corner-mark placement, die edge to land 0.316, stitch centred on the land); an unchanged copy in models/ (models/INDEX.md). Its origin = the die centre on the board, its pad row along its +Y: rotate z 90 (KiCad: clockwise seen from the top) puts the pad row on the right, towards the land row, finger 1 at the top by land 1. Scale 1. Placement unchanged (the generator assumes it): the die centre on f8a's centre of the four etched corner marks (196.42, 304.25), offset (-116.93, +1.76): the pad-side edge at x 294.85, the stitches at x 313.94 (land centre 313.35, lands 307.15-319.55); along the row the stitches lie -0.86 .. +0.07 mil from C's land centres (rms 0.47, towards land 1; C's lands on the whole-mil 0.24 mm grid, 4.18 wide, the stitch 1.97 wide): every stitch on its land. Was the P0.25 model (stitches drifting up to 6 mil off the lands)."}
-mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): U3: every land inside U3's large window (graphics/mask_top.yaml)
+model: {file: "models/Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm.step", offset: [-116.93, 1.76, 0], rotate: [0, 0, 90], scale: [1, 1, 1], source: "the user's own model (generate_sensor_cob.py, sensor 1, regenerated 2026-11-30 at 0.24 mm pitch), unchanged copy", note: "THE USER'S MODEL (2026-11-30, the user: 'use sensor (larger)', then 'also use larger sensor from this models it is updated now'): the user's own chip-on-board model Sensor_COB_6.0x5.0mm_WireBond_23_P0.24mm (generate_sensor_cob.py from their photos: die 6.00 x 5.00, attach 0.075 + die 0.725 + middle 0.31 + cap 0.56 above the board, cap 4.46 deep leaving the 0.54 pad strip, 23 Au wires; the user measured die pads / lands at 0.240 pitch and made the fingers / stitches for board Compact_Pro_PN_714_REV_D: finger row offset +0.043 mm towards pin 23 = Compact_Pro_PN_714_REV_D's corner-mark placement, die edge to land 0.316, stitch centred on the land); an unchanged copy in models/ (models/INDEX.md). Its origin = the die centre on the board, its pad row along its +Y: rotate z 90 (KiCad: clockwise seen from the top) puts the pad row on the right, towards the land row, finger 1 at the top by land 1. Scale 1. Placement unchanged (the generator assumes it): the die centre on f8a's centre of the four etched corner marks (196.42, 304.25), offset (-116.93, +1.76): the pad-side edge at x 294.85, the stitches at x 313.94 (land centre 313.35, lands 307.15-319.55); along the row the stitches lie -0.86 .. +0.07 mil from Compact_Pro_PN_714_REV_D's land centres (rms 0.47, towards land 1; Compact_Pro_PN_714_REV_D's lands on the whole-mil 0.24 mm grid, 4.18 wide, the stitch 1.97 wide): every stitch on its land. Was the P0.25 model (stitches drifting up to 6 mil off the lands)."}
+mask: 0   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (pcb/Compact_Pro_PN_714_REV_D/reviews/step7a_survey_top|bottom.md): U3: every land inside U3's large window (graphics/mask_top.yaml)
 note: >-
-  Board C top, drafter p3t (step 3, 2026-11-27). U3, the image sensor (no datasheet; the user's pin list in parts
+  Board Compact_Pro_PN_714_REV_D top, drafter p3t (step 3, 2026-11-27). U3, the image sensor (no datasheet; the user's pin list in parts
   C.txt, numbered 1..23 from the top to the bottom of the land row in top view). Measured fresh on F.Cu: the photo
   shows exactly 23 fine lands in one vertical row (y 202.2 .. 409.42), so the user's list fits 1:1. Land centres:
-  vertical cuts at x = 309..317 (9 per land, Otsu 142.5, sd per land 0.04-0.25; work/C/views/p3t/u3fit.py). Pitch:
+  vertical cuts at x = 309..317 (9 per land, Otsu 142.5, sd per land 0.04-0.25; work/Compact_Pro_PN_714_REV_D/views/p3t/u3fit.py). Pitch:
   linear fit 9.405 mil (0.2389 mm, rms 0.34); the steps alternate 9 / 10 mil exactly as round(k x 0.24 mm) to whole
   mils (pattern 10 9 10 9 10 9 10 9 9 10 9 10 9 10 9 10 9 9 10 9 10 9, every measured step within 0.3 of it): the
   1-mil-rounded 0.24 mm grid (as U2 and J2) fits with rms 0.245 vs 0.34-0.46 for an exact pitch -> the lands sit on
@@ -16,7 +16,7 @@ note: >-
   left ends x 306.9-307.6, mean 307.2 on 20 lands; right ends only on the free lands 3 / 22 / 23 (no trace: UNK pins):
   319.73 / 319.40 / 319.50 -> x 307.2-319.55, length 12.4 (lands 3 / 22 / 23 alone: 12.25 / 12.48 / 12.54), centre
   x 313.35. The other 20 lands run on at the same width as traces to the right (where the land ends there is not
-  visible on F.Cu). Ends look rounded (r ~ half the width): photo / etch at this size, drawn rect as on A / D.
+  visible on F.Cu). Ends look rounded (r ~ half the width): photo / etch at this size, drawn rect as on Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8.
   NO EP: the large copper area under the sensor (x ~60-300, y ~150-415 on F.Cu) is part of the surrounding pour:
   on F.Cu it joins the pour above (y 150-185) and left of it with no clearance gap (only the dark slot x 295-302
   separates it from the fine lands; land 18 = GND joins it); on F.Mask (5Top3, U3 removed) the sensor's footprint
@@ -27,7 +27,7 @@ note: >-
   FIXER f1 (2026-11-27; review r3t #4 + the user's whole-mil choice): land centres re-measured on F.Cu, vertical
   profiles at x 309..317 (measure.py profile, band +-2 px, Otsu 150-155 per profile; plateaus matched to the 23 lands,
   7-9 profiles per land, sd 0.04-0.27; land 1's top merges into copper: centre = its free bottom edge 204.14 - half
-  the mean land width = 202.25; work/C/views/f1/u3rows.py). Steps: short 8.67-8.92 (one 9.12), long 9.92-10.25 =
+  the mean land width = 202.25; work/Compact_Pro_PN_714_REV_D/views/f1/u3rows.py). Steps: short 8.67-8.92 (one 9.12), long 9.92-10.25 =
   0.24 mm rounded to whole mils. Phase scan of round(phi + k x 9.4488) - round(phi): best phi ~0.36 = the list
   above (rms 0.255; the next pattern 0.361; an exact 0.24 mm pitch 0.444; a free linear pitch 9.4105 = 0.2390 mm,
   rms 0.363); the same at a fixed thr 142 / 130 and with 21 profiles x 308..318 (Y0 202.00-202.02). Least-squares
@@ -46,7 +46,7 @@ note: >-
   (F.Cu copper reads 0.1 short per edge): width 4.18 (4.13-4.26 over the thresholds; the mean of 22 lands, se ~0.05),
   gaps 4.67 / 5.88 -> drawn now 4.82 / 5.82 (were 5.1 / 6.1); q8c / q8l read 4.1-4.3 wide, gaps 4.5-4.9. The right
   ends of the free lands 3 / 22 / 23: 319.57 / 319.26 / 319.22 raw (+0.1 design: drawn 319.55, kept).
-  STEP 8 (the user's review, 2026-11-30: 'make test points, programming pins, small circles like near c26, sensor pads golden'; as A's TP7 / J1 and D's J1): no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with a bottom part): the sensor's wire-bond lands (chip on board: the die is glued, its lands bonded, not soldered); KiCad's 3D view then shows them in the copper finish (gold) instead of grey paste, and the paste layers (stencil) leave them out.
+  STEP 8 (the user's review, 2026-11-30: 'make test points, programming pins, small circles like near c26, sensor pads golden'; as Mosaic_PCB604_REV_B's TP7 / J1 and Nano_PCB5070_REV_8's J1): no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with a bottom part): the sensor's wire-bond lands (chip on board: the die is glued, its lands bonded, not soldered); KiCad's 3D view then shows them in the copper finish (gold) instead of grey paste, and the paste layers (stencil) leave them out.
 pads:
   - {num: 1, shape: rect, at: [0, -104], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).GND; n 0. Its top merges into copper running up-right: measured centre from its free bottom edge (204.14 - 1.89 = 202.25; p3t 204.17 - 1.95)"}
   - {num: 2, shape: rect, at: [0, -94], size: [12.4, 4.18], layers: [F.Cu, F.Mask], note: "STEP 8 la8c (2026-11-29): width 3.9 -> 4.18 (see the footprint note).VCC; n 10"}

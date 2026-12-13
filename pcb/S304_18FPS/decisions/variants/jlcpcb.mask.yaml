@@ -1,5 +1,5 @@
 # Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_18FPS step 9, 2026-12-03). Joined with jlcpcb.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / D's
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / Nano_PCB5070_REV_8's
 # webs answer (every web between two separate openings >= 4 mil = JLCPCB's 0.10 mm bridge on blue mask, the openings shrunk
 # just enough: a 4.05 web), 13a (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as
 # little as needed: opening distance = land distance - expansion, the expansion rounded down to 0.01) and 5a (R5.2 | TP1.1
@@ -13,7 +13,7 @@ mask:
   # 12a: P3's 28 webs (0.4 mm pitch, lands 7.25 wide, gap 8.50; the step-7 opening 2.6 leaves 3.30 between every two
   # neighbours of a row and at the four MP tabs) -> 4.06: the openings narrowed ACROSS the lands only (2.6 -> 2.22 per
   # side), the land ends keep 2.6 (draw.py's `mask xy` polygon per land, as S304_9FPS's P3)
-  - {ref: P3, mask: [2.22, 2.6], note: "12a (D's webs answer, 4.05 at JLCPCB): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.058 (8.498 - 2 x 2.22); across the lands only, the ends keep the step-7 2.6; the photo's webs read 3.3 (the original's own, below the fab's bridge)"}
+  - {ref: P3, mask: [2.22, 2.6], note: "12a (Nano_PCB5070_REV_8's webs answer, 4.05 at JLCPCB): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.058 (8.498 - 2 x 2.22); across the lands only, the ends keep the step-7 2.6; the photo's webs read 3.3 (the original's own, below the fab's bridge)"}
   # 13a on P3: the GND strip TB025 past the inner ends of P3.8 / P3.12 (x 617), MCLK TB028 below P3.6's outer end
   - {ref: P3, pads: [8, 12], mask: [2.22, 1.69], note: "13a: P3.8 [MCLK] / P3.12 [FPA_EN] inner ends 2.639 from TB025 GND (x 617.2; the land 5.239 from it) -> 3.549: the ends 2.6 -> 1.69, across 2.22 as the rest of P3"}
   - {ref: P3, pads: [6], mask: 1.85, note: "13a: P3.6 [GND] 2.839 from TB028 MCLK below its outer end's lower corner (575.6, 266.7) -> 3.549 (TB028 passes the corner diagonally: one value all round, the largest that passes; (along, across) pairs keep less); its webs to P3.4 / P3.8 4.43"}

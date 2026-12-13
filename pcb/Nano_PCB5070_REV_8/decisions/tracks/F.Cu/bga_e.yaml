@@ -1,12 +1,12 @@
 # F.Cu plain traces, area bga_e (U2 columns E-K), drafter fbe, step 5 batch 2 (2026-11-24). Groups owned: g25-g29,
-# g36, g39, g44-g47, g50-g52, g59-g67, g69-g72, g75-g78 of D/netlist/team1/F.Cu.yaml, plus the plain-trace parts of
+# g36, g39, g44-g47, g50-g52, g59-g67, g69-g72, g75-g78 of pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml, plus the plain-trace parts of
 # g01 in this area (the J6 / K6 dogbones to VU046) and VL012's dead-end GND stub. None of the owned groups is a pour;
 # not drawn (zones step, see the report): K6's neck E into the pour (a thermal spoke, 6.2-6.7 raw like C22.2's
 # spokes 5.4-7.0) and the four GND diamonds on VL012's stub.
-# Evidence: measure.py D cut F.Cu --len 6-12 at points chosen by eye on view.py crops (a helper in the fbe scratchpad
+# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu --len 6-12 at points chosen by eye on view.py crops (a helper in the fbe scratchpad
 # only batches measure.py cut along a segment / perpendicular to a ball-to-via centre line); Otsu threshold of the spot
 # (laminate ~70-85, copper ~230-250, threshold 152-163). "c" values: x for vertical, y for horizontal, x+y for SW/NE
-# diagonals, x-y for SE/NW diagonals. Widths are raw readings (F.Cu offset 0, docs/DRAFTING.md "Width classes, board D").
+# diagonals, x-y for SE/NW diagonals. Widths are raw readings (F.Cu offset 0, docs/DRAFTING.md "Width classes, board Nano_PCB5070_REV_8").
 # Ends: a pad / via is named when the measured axis passes within ~0.3 mil of its centre (perpendicular); otherwise the
 # run stays on its measured axis and ends inside the land / ring at the axis point nearest the centre.
 # Dogbones (ball -> via necks) are one segment from the ball centre to the via centre wherever the neck's measured

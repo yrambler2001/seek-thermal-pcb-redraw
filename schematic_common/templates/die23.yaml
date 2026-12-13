@@ -1,9 +1,9 @@
-# Template die23 (drafter dc, 2026-12-04, phase 1 pilot C; fix round after review rv2; re-spaced for the order codes
+# Template die23 (drafter dc, 2026-12-04, phase 1 pilot Compact_Pro_PN_714_REV_D; fix round after review rv2; re-spaced for the order codes
 # by dc2, phase 1b): the 23-land image-sensor die with its supply.
 # Local coordinates (mil): origin = the die (Sensor_Die_23L): left pins end at x -400 (MCLK_P y -700, ARESET_N
 # -500, FRAME_P -400, RW_P -300, PCLK_P -200, DATA0-7 y 0 ... 700), top VCC 2 / 19 / 21 at x -100 / 0 / 100,
 # y -1100, bottom GND at y 1100, right UNK 3 / 4 / 22 / 23 at x 500, y -700 / -600 / -400 / -300.
-# The die's left pins are left open here: the board wires its bus to them and names it (C: from cam_mcu, local labels
+# The die's left pins are left open here: the board wires its bus to them and names it (Compact_Pro_PN_714_REV_D: from cam_mcu, local labels
 # CAM_* 200 mil before the pin ends; the 304 sensor boards: from their filter arrays L1-L3 / U1 / U2 and R1).
 # Supply: +2V8 -> comb -> R2 (4 x 0R, horizontal, inputs 1-4 left) -> three rails fanned out from its outputs:
 # rail A (VCC21, top, y -3600), rail B (VCC19, y -2600, straight from the middle output), rail C (VCC2, y -1600);
@@ -13,13 +13,13 @@
 # 1nF (x -1400), then a drop into its VCC pin (nested: the top rail to the right pin, so nothing crosses). Each cap's
 # Reference / Value / order code stand right of it with room for 20 characters (1000 mil) before the next cap or the
 # drops (style 2.7); R2's texts stand under it (the fan-out runs up over it; a board's own R2 places its own).
-# Note `note_die` (local y 2400, along the board frame's bottom on C): every board keeps it (the text names no ref).
+# Note `note_die` (local y 2400, along the board frame's bottom on Compact_Pro_PN_714_REV_D): every board keeps it (the text names no ref).
 # Design for the other boards (style 8):
 #   - parts numbered the other way round on a board: 2-pin caps take `turn:` (wires stay); R2 (8 pins) is drawn by
 #     COORDINATES, so a board whose R2 lines run in another order omits T_R2 and places its own R2 with the pins on
-#     the same points. R2 line order: C 1-8 VCC21, 2-7 VCC19, 3-6 VCC2, 4-5 unused; S304_9FPS / S304_Nano_27FPS have
+#     the same points. R2 line order: Compact_Pro_PN_714_REV_D 1-8 VCC21, 2-7 VCC19, 3-6 VCC2, 4-5 unused; S304_9FPS / S304_Nano_27FPS have
 #     4-5 VCC21, 3-6 VCC19, 2-7 VCC2, 1-8 FLASH_VCC / unused: their R2 = rot 270 + mirror x at [-4600, -2600] (same
-#     pin points; its pin 8 sits where C's R2.5 has the no-connect). S304_18FPS (3-6 VCC21, 2-7 VCC19, 1-8 VCC2, 4-5
+#     pin points; its pin 8 sits where Compact_Pro_PN_714_REV_D's R2.5 has the no-connect). S304_18FPS (3-6 VCC21, 2-7 VCC19, 1-8 VCC2, 4-5
 #     unused) needs its own fan-out: omit T_R2 and `r2`, redraw comb / fan-out to the rail starts [-4200, -3600] /
 #     [-4400, -2600] / [-4000, -1600] and its own +2V8_CAM symbol.
 #   - each cap's stub and GND symbol carry the id t_<cap> (omit it with the T_ ref when a board lacks the cap).
@@ -27,7 +27,7 @@
 #   - the PWR_FLAGs carry the id `erc_flag` (all four boards make these rails behind R2, so all keep them; a board
 #     with its flags elsewhere omits the id).
 #   - ids `vcc_sym` (the three rail power symbols with their 200 mil stubs) and `gnd` (the GND comb under the die
-#     and its symbol), added in phase 3 (ys2; C's drawing unchanged, its build byte-identical): on an A4 sheet the
+#     and its symbol), added in phase 3 (ys2; Compact_Pro_PN_714_REV_D's drawing unchanged, its build byte-identical): on an A4 sheet the
 #     die block spans the page width, so it must end above the title block; the 304 sensor boards omit both and
 #     draw the rail symbols on 100 mil stubs (local [-3700, rail y - 100]) and the GND comb 100 mil under the pins
 #     (y 1200, symbol at [300, 1200]): 200 mil less height, the same look.
@@ -48,7 +48,7 @@
 #       its own comb (x -5000, symbol at y -3000) and the template's fan-out shape; U3.4 has a net with one pad
 #       (U3_4, a probe via): a 200 mil stub from U3.4 with a local label U3_4, so the net keeps a designer's name
 #       (no TP, no no-connect; ERC: label on one pin, accepted).
-description: "23-land image-sensor die (Sensor_Die_23L) + its supply: +2V8 -> R2 (0R per rail) -> CAM_VCC21 / CAM_VCC19 / CAM_VCC2 rails (power symbol + PWR_FLAG where made) with 2.2uF + 1nF each and test points, GND comb, no-connects on UNK 3 / 22 / 23, TP on land 4, the as-built note. Boards: C (pilot, identity), S304_18FPS, S304_9FPS, S304_Nano_27FPS (phase 3)"
+description: "23-land image-sensor die (Sensor_Die_23L) + its supply: +2V8 -> R2 (0R per rail) -> CAM_VCC21 / CAM_VCC19 / CAM_VCC2 rails (power symbol + PWR_FLAG where made) with 2.2uF + 1nF each and test points, GND comb, no-connects on UNK 3 / 22 / 23, TP on land 4, the as-built note. Boards: Compact_Pro_PN_714_REV_D (pilot, identity), S304_18FPS, S304_9FPS, S304_Nano_27FPS (phase 3)"
 uses:
   T_U3: "family:Sensor_Die_23L"
   T_R2: "Device:R_Pack04"
@@ -66,7 +66,7 @@ uses:
 symbols:
   - {ref: T_U3, at: [0, 0], field_at: {Reference: [250, -1300], Value: [250, -1200]}}
   - {ref: T_R2, at: [-4600, -2500], rot: 270, field_at: {Reference: [-4800, -2200], Value: [-4800, -2100]}}
-  # rail caps: 2.2uF farther from the die, 1nF nearest (C: VCC21 caps pin 1 up, the others pin 2 up); texts right
+  # rail caps: 2.2uF farther from the die, 1nF nearest (Compact_Pro_PN_714_REV_D: VCC21 caps pin 1 up, the others pin 2 up); texts right
   - {ref: T_C3, at: [-2800, -3300]}
   - {ref: T_C15, at: [-1400, -3300]}
   - {ref: T_C4, at: [-2800, -2300], rot: 180}

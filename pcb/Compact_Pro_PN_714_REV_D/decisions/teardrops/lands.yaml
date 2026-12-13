@@ -1,4 +1,4 @@
-# Per-pad teardrop classes for lands (fixer ftd1, 2026-11-28; C/reviews/teardrops_review1.md W1 / W2 / D2; README 'teardrops.yaml'):
+# Per-pad teardrop classes for lands (fixer ftd1, 2026-11-28; pcb/Compact_Pro_PN_714_REV_D/reviews/teardrops_review1.md W1 / W2 / D2; README 'teardrops.yaml'):
 # each class overrides board.yaml's and the footprint's for that pad and is complete (KiCad's defaults fill the rest).
 # Evidence: width profiles across the track at d mil from the land / ring edge, photo by tools/measure.py's cut code
 # (batched: the reviewer's tdw.py, local Otsu; design = raw + offset F.Cu +0.2 / B.Cu -0.1; 0402 lands from the photo's own

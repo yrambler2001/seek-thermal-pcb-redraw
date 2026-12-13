@@ -1,4 +1,4 @@
-# Board B step 6, per-pad teardrop classes of the teardrop drafter tdb (2026-12-01; B/reviews/step6_teardrops_draft_tdb.md):
+# Board Compact_PN_297_REV_2 step 6, per-pad teardrop classes of the teardrop drafter tdb (2026-12-01; pcb/Compact_PN_297_REV_2/reviews/step6_teardrops_draft_tdb.md):
 # {id, at, teardrop, note} (README 'Decision file fields' teardrops.yaml); a class here is complete (KiCad's defaults fill the rest).
 # Evidence: width cuts across the track every 0.5 mil from the drawn land edge (measure.py's profile, one Otsu threshold per
 # junction; design = raw + offset F.Cu -0.2 / B.Cu +0.2), drawn = the private build's read-back copper on the same lines.

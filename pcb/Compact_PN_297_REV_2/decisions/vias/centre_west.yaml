@@ -1,32 +1,32 @@
 # ORCHESTRATOR (2026-12-01, step 5a): inner-layer via pads dia_inner 19.2 (N) / 20.6 (L) on every via (In2 / In3, only
 #   where a track or zone joins it: via_unconnected_layers remove_except_start_end); the inner survey wsi: pads 19.23 /
 #   19.17 (In2 / In3, N), 20.63 (L, VE016), barrels 8.9-9.4 on every inner layer: really larger than the outer rings.
-# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, B/reviews/step4a_vias_*):
+# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, pcb/Compact_PN_297_REV_2/reviews/step4a_vias_*):
 #   final sizes = the provisional ones: one drill 7.1 (finished hole F 7.01-7.32 / B 6.97-7.15 by area medians; the
 #   inner bore one size for both types), N ring 15.5 (F 15.51-15.76 / B 15.25-15.57 by area, the mean of the faces),
 #   L ring 17.6 (F 17.69-17.91 / B 17.42-17.56 -> 17.6). Reviews: nothing wrong except VCW031 (moved 0.5 to its F arcs);
 #   VW030 doubtful by ~0.5 in x (In4 only; the holes agree with the drawing): kept; VE013 N kept.
-# Vias of board B, area CW: every via whose F.Cu drill centre has 546 <= x < 746 (U2's west fan-out on B.Cu and the
+# Vias of board Compact_PN_297_REV_2, area CW: every via whose F.Cu drill centre has 546 <= x < 746 (U2's west fan-out on B.Cu and the
 # vias below it) -- step 4a, via drafter "vcw", 2026-11-30. 33 vias, all type N (normal ring), all THROUGH (survey r4v:
 # every one seen on all six layers; no span set). No large-ring (L) via in this area. No net field.
-# Found: the 33 survey candidates of area CW (work/B/views/r4v/candidates.yaml) + a visual scan of the strip x 525-775,
-# y 0-475 on F.Cu and on B.Cu (16 tiles 150 x 125 at zoom 5, overlay none, work/B/views/vcw/t_F_* / t_B_*): no further
+# Found: the 33 survey candidates of area CW (work/Compact_PN_297_REV_2/views/r4v/candidates.yaml) + a visual scan of the strip x 525-775,
+# y 0-475 on F.Cu and on B.Cu (16 tiles 150 x 125 at zoom 5, overlay none, work/Compact_PN_297_REV_2/views/vcw/t_F_* / t_B_*): no further
 # via; every candidate has its hole and ring on both faces. Just across the boundaries (listed by the neighbours, not
 # here): (534.3, 296.2) area W; the column at x ~761-763 (y 68 .. 352) and (~773, 421) area CE. Nothing in 531-546 or
 # 746-761 besides these.
 # Not vias: a dark pocket in the F.Cu copper at ~(641, 203) beside VCW022 (no hole on B.Cu), a pit / speck on F.Cu at
 # ~(673, 258) (no hole on B.Cu); thermal-relief lenses round VCW026 / VCW027 / VCW031.
 #
-# Position (at) = centre of the via RING on F.Cu, to 0.1 as measured. Method: work/B/views/vcw/ringfit.py = measure.py's
+# Position (at) = centre of the via RING on F.Cu, to 0.1 as measured. Method: work/Compact_PN_297_REV_2/views/vcw/ringfit.py = measure.py's
 # own code (profile, local Otsu threshold, robust_circle) on 360 rays from the hole centre; per ray the 1st dark->light
 # crossing (hole edge) then the next light->dark crossing (ring outer edge); after a first robust fit the 15-degree
 # sectors whose median residual exceeds 0.4 mil (necks, traces, spokes, merged copper, specks in the hole) are dropped
-# and the ring is fitted again ("ringfit k/24 sectors"). `measure.py B circle F.Cu X Y --rmax 14` (edge 2) was run on
+# and the ring is fitted again ("ringfit k/24 sectors"). `measure.py Compact_PN_297_REV_2 circle F.Cu X Y --rmax 14` (edge 2) was run on
 # all 33 as a check: the same centre within 0.02 on rings free all round, within 0.1 where sectors were dropped
 # (VCW001 0.27). Three vias are placed from B.Cu (F ring hidden or not usable):
 # VCW003, VCW022 (B ring - local B-F offset of 5 neighbours free on both faces), VCW031 (4 neighbours); their notes give
 # the neighbours and a drill-based check. VCW002 / VCW026 / VCW032 use partial F rings (10-14 of 24 sectors), checked
-# against B + local offset (within 0.2 / 0.2 / 0.5).
+# against Compact_PN_297_REV_2 + local offset (within 0.2 / 0.2 / 0.5).
 #
 # Type statistics, area CW (ringfit / circle; d in mil):
 #   hole F median 7.10 (5.66-8.01, n 33); hole B median 7.15 (6.53-8.20, n 33) -> the common drill. The three F holes of
@@ -62,7 +62,7 @@
 - {id: VCW019, net: /MCU/SPIFI_MOSI, at: [700.7, 161.7], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (700.71, 161.74) d 15.37, ringfit 19/24 sectors (277 rays); hole F 6.34 / B 6.62; B ring (700.29, 162.49) d 15.49 18/24, B-F (-0.42, +0.75); F trace NE excluded; B dogbone W excluded"}
 - {id: VCW020, net: I2C0_SDA, at: [732.0, 161.8], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (732.04, 161.85) d 15.25, ringfit 24/24 sectors (360 rays); hole F 6.14 / B 6.96; B ring (731.61, 162.64) d 15.66 19/24, B-F (-0.43, +0.79); F ring free all round; B dogbone S excluded"}
 - {id: VCW021, net: VDD, at: [558.6, 202.6], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (558.61, 202.61) d 15.86, ringfit 24/24 sectors (353 rays); hole F 7.10 / B 6.79; B ring (558.46, 203.43) d 15.65 17/24, B-F (-0.15, +0.82); F ring free all round; B neck E excluded"}
-- {id: VCW022, net: +2V8, at: [637.5, 193.1], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; B ring (637.25, 193.97) d 15.14, ringfit 20/24 sectors (298 rays); hole F 6.63 / B 6.82; F ring HIDDEN (hole inside F.Cu copper; the F circle d 18.4 is the copper edge) -> at = B ring - local B-F (-0.20, +0.89) (mean of VCW018 VCW024 VCW019 VCW014 VCW021); check: F drill (636.82, 193.71) + local F ring-drill (+0.90, -0.85) = (637.72, 192.86), 0.35 off; In4: joined by four spokes (survey r4v; seen on work/B/views/vcw/sIn4_c13_c31.png)"}
+- {id: VCW022, net: +2V8, at: [637.5, 193.1], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; B ring (637.25, 193.97) d 15.14, ringfit 20/24 sectors (298 rays); hole F 6.63 / B 6.82; F ring HIDDEN (hole inside F.Cu copper; the F circle d 18.4 is the copper edge) -> at = B ring - local B-F (-0.20, +0.89) (mean of VCW018 VCW024 VCW019 VCW014 VCW021); check: F drill (636.82, 193.71) + local F ring-drill (+0.90, -0.85) = (637.72, 192.86), 0.35 off; In4: joined by four spokes (survey r4v; seen on work/Compact_PN_297_REV_2/views/vcw/sIn4_c13_c31.png)"}
 - {id: VCW023, net: /Camera/CAM_ARESET_N, at: [731.0, 192.8], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (731.01, 192.77) d 15.37, ringfit 20/24 sectors (300 rays); hole F 6.64 / B 7.02; B ring (730.98, 193.86) d 15.57 20/24, B-F (-0.03, +1.09); F trace NE excluded; B dogbone SE excluded"}
 - {id: VCW024, net: GND, at: [637.6, 255.9], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (637.58, 255.91) d 15.69, ringfit 21/24 sectors (309 rays); hole F 7.16 / B 6.95; B ring (637.35, 256.69) d 15.24 19/24, B-F (-0.23, +0.78); F neck E excluded; B dogbone N excluded"}
 - {id: VCW025, net: /Camera/CAM_SCT_NSS, at: [566.0, 272.4], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (565.97, 272.36) d 15.99, ringfit 24/24 sectors (358 rays); hole F 7.11 / B 6.75; B ring (565.80, 273.46) d 15.08 21/24, B-F (-0.17, +1.10); F ring free all round; B ring free (one trace NE)"}
@@ -71,6 +71,6 @@
 - {id: VCW028, net: BUCK_MODE, at: [700.5, 350.2], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (700.49, 350.19) d 15.88, ringfit 19/24 sectors (280 rays); hole F 7.69 / B 7.38; B ring (700.33, 351.37) d 15.75 20/24, B-F (-0.16, +1.18); F ring joined W (excluded), free in the relief lenses; B trace SW excluded"}
 - {id: VCW029, net: GND, at: [582.4, 385.9], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (582.42, 385.94) d 15.51, ringfit 21/24 sectors (308 rays); hole F 7.60 / B 7.67; F ring free except the neck E (dropped); B ring merged with the land / teardrop E (B fit d 18.6 is not the ring): no B ring"}
 - {id: VCW030, net: VDD, at: [670.7, 395.1], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (670.71, 395.06) d 15.51, ringfit 22/24 sectors (329 rays); hole F 7.48 / B 7.76; B ring (670.60, 396.69) d 15.24 16/24, B-F (-0.11, +1.63); F neck NE excluded; B necks E and W excluded"}
-- {id: VCW031, net: GND, at: [705.7, 395.3], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "REVIEW rvcw (2026-11-30, orchestrator applied): moved from (706.0, 395.7) to the F.Cu ring's own arcs: arc fit from 12 edges lines (705.66, 395.28-395.30) d 15.79 rms 0.17, circle F.Cu (705.60, 395.22), diagonal-chord crossing (705.63, 395.43); the local B - F offset scatters ~+-0.4 (B/reviews/step4a_vias_centre_west_review_rvcw.md). DRAFT: type N; B ring (706.16, 397.33) d 15.84, ringfit 16/24 sectors (216 rays); hole F 8.01 / B 7.70; F ring in a 3-spoke relief, only its S arc measurable (that fit (705.56, 394.71) d 16.70 does not fit the ring size: not used) -> at = B ring - local B-F (+0.12, +1.66) (mean of VCW030 VCW032 VCW033 VCW028); checks: F drill (705.03, 396.57) + local F ring-drill (+1.00, -1.14) = (706.03, 395.43); F cut at x 706 (90 deg): ring S edge y 403.18 -> centre y 395.4 for r 7.75; doubtful by ~0.3-0.5"}
+- {id: VCW031, net: GND, at: [705.7, 395.3], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "REVIEW rvcw (2026-11-30, orchestrator applied): moved from (706.0, 395.7) to the F.Cu ring's own arcs: arc fit from 12 edges lines (705.66, 395.28-395.30) d 15.79 rms 0.17, circle F.Cu (705.60, 395.22), diagonal-chord crossing (705.63, 395.43); the local B - F offset scatters ~+-0.4 (pcb/Compact_PN_297_REV_2/reviews/step4a_vias_centre_west_review_rvcw.md). DRAFT: type N; B ring (706.16, 397.33) d 15.84, ringfit 16/24 sectors (216 rays); hole F 8.01 / B 7.70; F ring in a 3-spoke relief, only its S arc measurable (that fit (705.56, 394.71) d 16.70 does not fit the ring size: not used) -> at = B ring - local B-F (+0.12, +1.66) (mean of VCW030 VCW032 VCW033 VCW028); checks: F drill (705.03, 396.57) + local F ring-drill (+1.00, -1.14) = (706.03, 395.43); F cut at x 706 (90 deg): ring S edge y 403.18 -> centre y 395.4 for r 7.75; doubtful by ~0.3-0.5"}
 - {id: VCW032, net: /MCU/SPIFI_CS, at: [675.7, 417.8], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (675.70, 417.81) d 15.41, ringfit 14/24 sectors (210 rays); hole F 7.57 / B 7.42; B ring (676.09, 419.74) d 15.52 24/24, B-F (+0.39, +1.93); F ring merged with the land W (sectors W-N excluded, 14/24); B ring free all round"}
 - {id: VCW033, net: /MCU/SPIFI_MISO, at: [724.9, 418.9], drill: 7.1, dia: 15.5, dia_inner: 19.2, note: "type N; F ring (724.91, 418.91) d 15.18, ringfit 17/24 sectors (242 rays); hole F 7.69 / B 7.21; B ring (725.25, 420.79) d 15.41 24/24, B-F (+0.34, +1.88); F ring merged with the land W (excluded, 17/24); B ring free in a relief"}

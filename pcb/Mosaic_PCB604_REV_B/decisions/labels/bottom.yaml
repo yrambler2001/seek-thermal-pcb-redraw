@@ -4,7 +4,7 @@
 # Ink box: measure.py edges B.Mask (gray, thr 200) on hand-chosen scan lines from the mask into the text (batched,
 # scratchpad dsb/sides2.py), first light run >= 2 mil on each line (skips the < 1 mil shine lines along traces);
 # each box edge = median of the 3 outermost lines of that edge (via rings, trace shine, openings left out, checked
-# with view.py --mark crops work/A/views/dsb/m_*.png). at = box centre + (0, 0.046 x 17 = 0.78). No silk shift
+# with view.py --mark crops work/Mosaic_PCB604_REV_B/views/dsb/m_*.png). at = box centre + (0, 0.046 x 17 = 0.78). No silk shift
 # on the bottom (no reference): positions as printed.
 - {ref: C24, at: [210.237, 70.321], size: [17, 18], thick: 4.25, note: "ink box x 185.1 .. 235.4 / y 58.6 .. 81.6 (L 184.9/185.1/185.4 at y 73-76 the 4's bar; R = the C's back 235.0-235.3 at y 69-73, ink runs onto the VU003 ring above; T the 2's top; B 81.6 above the trace shine at 82.3)"}
 - {ref: R9, at: [285.087, 70.972], size: [17, 18], thick: 4.25, note: "ink box x 267.5 .. 302.7 / y 59.3 .. 82.2 (between the VU004 / VU005 rings; L at y 69-73 below the ring; T 58.1 at x 301 is the VU005 ring, left out); very spread ink"}

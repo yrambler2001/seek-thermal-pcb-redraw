@@ -1,4 +1,4 @@
-# Step 6c, board D: In2.Cu fill rules for the pad zones (drafter dz2, 2026-11-24). Loaded after rules.yaml; a later
+# Step 6c, board Nano_PCB5070_REV_8: In2.Cu fill rules for the pad zones (drafter dz2, 2026-11-24). Loaded after rules.yaml; a later
 # rule wins. Pad zones (zones/in2.yaml PZ2_<via>): a round d 18.2 zone of the via's net on a via whose In2 pad is
 # trimmed (the user's step-5 choice); its clearance to other-net copper = the photo's gap on the trimmed side(s)
 # (measure.py cut --dark along rays from the drawn via centre through the gap at 5 lateral offsets -2..+2 across the

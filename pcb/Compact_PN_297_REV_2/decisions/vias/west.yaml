@@ -1,31 +1,31 @@
 # ORCHESTRATOR (2026-12-01, step 5a): inner-layer via pads dia_inner 19.2 (N) / 20.6 (L) on every via (In2 / In3, only
 #   where a track or zone joins it: via_unconnected_layers remove_except_start_end); the inner survey wsi: pads 19.23 /
 #   19.17 (In2 / In3, N), 20.63 (L, VE016), barrels 8.9-9.4 on every inner layer: really larger than the outer rings.
-# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, B/reviews/step4a_vias_*):
+# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, pcb/Compact_PN_297_REV_2/reviews/step4a_vias_*):
 #   final sizes = the provisional ones: one drill 7.1 (finished hole F 7.01-7.32 / B 6.97-7.15 by area medians; the
 #   inner bore one size for both types), N ring 15.5 (F 15.51-15.76 / B 15.25-15.57 by area, the mean of the faces),
 #   L ring 17.6 (F 17.69-17.91 / B 17.42-17.56 -> 17.6). Reviews: nothing wrong except VCW031 (moved 0.5 to its F arcs);
 #   VW030 doubtful by ~0.5 in x (In4 only; the holes agree with the drawing): kept; VE013 N kept.
-# Vias of board B, area W: every via whose F.Cu drill centre has x < 546 (the left end: U3's side, the J3 / J4 / J5
+# Vias of board Compact_PN_297_REV_2, area W: every via whose F.Cu drill centre has x < 546 (the left end: U3's side, the J3 / J4 / J5
 # contact lands, U1 / R2 on the bottom) -- step 4a, via drafter "vw", 2026-11-30. 33 vias (the survey's 33), all
 # THROUGH (hole on F.Cu and on B.Cu; survey r4v saw each one on all six layers): no span set. No net field (nets come
 # from the two netlist readings).
 # Count by type: N (normal ring) 30, L (large ring) 3 = VW001 (J4), VW003 (J3), VW032 (J5), the vias inside the B.Cu
 # oval contact lands. Provisional drill / dia as the brief: N 7.1 / 15.5, L 7.1 / 17.6 (the orchestrator sets the
 # pooled values).
-# Found: the 33 survey candidates of area W (work/B/views/r4v/candidates.yaml) + a visual scan of the whole strip
-# (x -3..573, y -3..483; 9 tiles 196 x 166 at zoom 4, overlay none, F.Cu | B.Cu side by side, work/B/views/vw/scanFB_*.png):
+# Found: the 33 survey candidates of area W (work/Compact_PN_297_REV_2/views/r4v/candidates.yaml) + a visual scan of the whole strip
+# (x -3..573, y -3..483; 9 tiles 196 x 166 at zoom 4, overlay none, F.Cu | B.Cu side by side, work/Compact_PN_297_REV_2/views/vw/scanFB_*.png):
 # no further via; every candidate has its hole on both faces. Not vias (seen): the F + B relief lenses / gaps at
 # (67.0, 245.3) (SE of VW014) and (454.9, 96.9) (VW004's NW lens), the F.Cu pit (514.9, 207.4), U3's three L-shaped
 # copper-free marks (130.7, 211.8), (130.4, 383.3), (275.6, 383.7), the round land without a hole at ~(282, 38) (F and B),
 # H4-H13 / TH1 / TH2 (footprints). Just across x 546 (area CW, not listed here): drills (557.8, 133.3), (557.4, 168.6),
 # (558.0, 203.7), (560.8, 351.6), (565.3, 273.1).
 #
-# Position (at) = centre of the via ring on F.Cu, from work/B/views/vw/ringfit.py: measure.py's circle method (the same
-# profile / Otsu threshold / robust circle fit code, imported; after C's ve/ringfit.py), rays every 2 deg from the hole
+# Position (at) = centre of the via ring on F.Cu, from work/Compact_PN_297_REV_2/views/vw/ringfit.py: measure.py's circle method (the same
+# profile / Otsu threshold / robust circle fit code, imported; after Compact_Pro_PN_714_REV_D's ve/ringfit.py), rays every 2 deg from the hole
 # centre, ring edge = the first light->dark crossing 6-11.5 mil out. Where a neck joins the ring, rays only in the window
 # named in the note (deg: 0 = +x (E), 90 = +y (S); the window leaves out the neck +-45 deg); free rings and reliefs all
-# round (the robust fit drops the spoke / neck flanks: ring rms 0.07-0.26 mil). Cross-check measure.py B circle F.Cu
+# round (the robust fit drops the spoke / neck flanks: ring rms 0.07-0.26 mil). Cross-check measure.py Compact_PN_297_REV_2 circle F.Cu
 # --rmax 14: within 0.1-0.35 except at reliefs, where it kept spoke-flank points (VW004 there (464.26, 105.19) d 16.87;
 # cuts through VW004's lenses give (464.0, 105.7) d 16.0, as ringfit).
 # Rings hidden on F.Cu (6, in U3's pour and the bottom-edge pour): VW009, VW029 from the B.Cu ring + the local F-B ring
@@ -39,7 +39,7 @@
 #   L: hole F median 7.57 (5.00-8.15, n 3; VW001's F hole 5.00 looks partly filled, its B hole 7.59); hole B median
 #      7.59 (6.55-7.97, n 3); ring F median 17.69 (17.25-18.02, n 3, all in thermal reliefs); ring B: none (all three
 #      inside the B.Cu oval lands). Only 3 L vias in area W.
-#   One drill: the hole sizes are continuous; F holes read ~0.35 larger than B (and larger near the bottom edge).
+#   One drill: the hole sizes are continuous; F holes read ~0.35 larger than Compact_PN_297_REV_2 (and larger near the bottom edge).
 # Offsets (ringfit):
 #   F drill -> F ring (ring - drill): mean (+1.09, -1.14), median (+0.94, -1.15), sd (0.42, 0.28), n 27
 #   B ring - F ring: mean (-0.22, +1.19), median (-0.19, +1.10), sd (0.30, 0.36), n 24 (rings on both faces)

@@ -1,4 +1,4 @@
-# team 2, In3.Cu (board D): read by eye on view.py crops (bare photo, zoom 5-25) with measure.py cut / width / circle point profiles
+# team 2, In3.Cu (board Nano_PCB5070_REV_8): read by eye on view.py crops (bare photo, zoom 5-25) with measure.py cut / width / circle point profiles
 # along every trace and around every via. Copper is light: most of the layer is one pour; signal traces run in dark clearance
 # channels (~4 mil design clearance: several trace-to-pad gaps read only 2.8-4.5 mil, see doubts). Via appearance: pad d~19 only
 # where a trace joins; barrel d~9 in a dark anti-pad d~25 = not joined; bare hole in light copper (no anti-pad) = joined solid.

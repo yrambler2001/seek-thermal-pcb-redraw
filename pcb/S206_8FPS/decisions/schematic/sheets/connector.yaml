@@ -1,7 +1,7 @@
 # S206_8FPS, sheet "Connector" (page 2, A4; drafter ya, 2026-12-04, phase 3).
 # Blocks: the board-to-board plug P3 and the shutter coil terminals TH2 / TH1 (template p3_plug at [2300, 2400]).
 # Delta: the odd row is open on this board (one-pad nets PCLK, RW, FRAME, P3_7, DATA0-7: the 304 camera bus, unused by
-# the 18-land die); every one keeps its stub and global label (the pair project joins them with A's J3 by name),
+# the 18-land die); every one keeps its stub and global label (the pair project joins them with Mosaic_PCB604_REV_B's J3 by name),
 # P3.7 takes its table name P3_7 (the user's SC0a 5a) instead of the template's GND (omit gnd7), and one note says so.
 # SPI (fix fx1, 2026-12-10; schematic/reviews/fw_pins/fix_fx1.md): P3's MOSI / SCLK / MISO run both ways on this
 # board: the die masters them while it runs (MOSI / SCLK out, MISO in), the processor masters the flash U3 on the same

@@ -1,10 +1,10 @@
 # B.Cu plain traces, area mid_west (x ~470-600: the right-side links of L5 / L2, the traces from L5 / L2 / R8 / R9 / C11 /
 # TH1 / TH2 into U2's west columns 10-8, U2.C10 / F10 / H8-J9-K10 with their vias, and the CLK0 run R4.2 -> U2.K3), drafter
-# bb, step 5 batch 3 wave 2 (2026-11-27). Groups owned (C/netlist/agreed/B.Cu.west.yaml g15-g25, g29, g32-g36 and
+# bb, step 5 batch 3 wave 2 (2026-11-27). Groups owned (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.west.yaml g15-g25, g29, g32-g36 and
 # B.Cu.east.yaml g24, joined with westg29). No pour / island / area among them: every group is plain traces, short links
 # or dogbones.
 # Evidence: profiles across the traces on B.Cu with measure.py cut (--len 5-10; local Otsu threshold ~146-160 between
-# laminate ~75-83 and copper ~220-233) at points chosen by eye on view.py crops (work/C/views/bb/); a helper in the bb
+# laminate ~75-83 and copper ~220-233) at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/bb/); a helper in the bb
 # scratchpad only batches those cuts (and, for necks, cuts every 1 mil square to the ball-to-via centre line: "off" = the
 # plateau centre's distance from that line, + = left of the direction named first). Edge directions of the diagonals
 # with measure.py edgeline (both edges, --rising up / down). Centreline constants: y for horizontal, x for vertical, x+y

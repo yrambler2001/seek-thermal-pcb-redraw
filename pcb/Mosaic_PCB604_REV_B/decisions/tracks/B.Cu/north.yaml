@@ -1,5 +1,5 @@
 # B.Cu plain traces, area north (y < 250: U5, the top edge), drafter fbn, step 5 (2026-11-23).
-# Groups owned: g15 g16 g19 g20 g21 g22 g23 g24 g26 g27 g28 g29 g30 g40 (A/netlist/team1/B.Cu.yaml).
+# Groups owned: g15 g16 g19 g20 g21 g22 g23 g24 g26 g27 g28 g29 g30 g40 (pcb/Mosaic_PCB604_REV_B/netlist/team1/B.Cu.yaml).
 # Evidence: measure.py A cut B.Cu (--len 5-10) at points chosen by eye on view.py crops; a helper in the fbn
 # scratchpad folder only batches measure.py cut at those points. Threshold = measure.py's Otsu (levels ~84-93 /
 # ~226-249, printed thr 155-170). "c" = centreline constant: x for vertical, y for horizontal, x+y for SW/NE

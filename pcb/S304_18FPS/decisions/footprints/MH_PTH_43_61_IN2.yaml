@@ -1,7 +1,7 @@
 name: MH_PTH_43_61_IN2
 type: tht
 teardrops: false   # as MH_PTH_43_61 (step 8a, orchestrator, 2026-12-03): none of this type's lands shows a flare on the photo (S3c); the inner layer has no photo (accepted)
-description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu, In2.Cu and B.Cu: the shutter coil's terminal TH2 (FLAG+, the user's number 5). Step 8 d8s304f: MH_PTH_43_61 (TH1) with In2.Cu instead of In1.Cu, as C's TH_PTH_41_61_IN2"
+description: "plated hole, finished hole 42.68 mil (1.084 mm); round pad d 60.72 on F.Cu, In2.Cu and B.Cu: the shutter coil's terminal TH2 (FLAG+, the user's number 5). Step 8 d8s304f: MH_PTH_43_61 (TH1) with In2.Cu instead of In1.Cu, as Compact_Pro_PN_714_REV_D's TH_PTH_41_61_IN2"
 note: >-
   STEP 8 d8s304f (2026-12-03): new variant of MH_PTH_43_61 (land, hole and numbers there: step 2, drafter r12s304f) for
   TH2 only. FLAG+'s supposed In2 track TK004 (TH2 -> V062) leaves TH2 on In2 and joined only through the barrel before

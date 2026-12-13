@@ -1,24 +1,24 @@
 # ORCHESTRATOR (2026-12-01, step 5a): inner-layer via pads dia_inner 19.2 (N) / 20.6 (L) on every via (In2 / In3, only
 #   where a track or zone joins it: via_unconnected_layers remove_except_start_end); the inner survey wsi: pads 19.23 /
 #   19.17 (In2 / In3, N), 20.63 (L, VE016), barrels 8.9-9.4 on every inner layer: really larger than the outer rings.
-# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, B/reviews/step4a_vias_*):
+# ORCHESTRATOR (2026-11-30, after the four drafts and reviews rvw / rvcw / rvce / rve, pcb/Compact_PN_297_REV_2/reviews/step4a_vias_*):
 #   final sizes = the provisional ones: one drill 7.1 (finished hole F 7.01-7.32 / B 6.97-7.15 by area medians; the
 #   inner bore one size for both types), N ring 15.5 (F 15.51-15.76 / B 15.25-15.57 by area, the mean of the faces),
 #   L ring 17.6 (F 17.69-17.91 / B 17.42-17.56 -> 17.6). Reviews: nothing wrong except VCW031 (moved 0.5 to its F arcs);
 #   VW030 doubtful by ~0.5 in x (In4 only; the holes agree with the drawing): kept; VE013 N kept.
-# Vias of board B, area CE: every via whose F.Cu drill centre has 746 <= x < 1003 (U2's east half, J2 / X1 / U5's
+# Vias of board Compact_PN_297_REV_2, area CE: every via whose F.Cu drill centre has 746 <= x < 1003 (U2's east half, J2 / X1 / U5's
 # right side) -- step 4a, via drafter "vce", 2026-11-30. 36 vias (as the survey r4v), all THROUGH (hole on F.Cu and
 # B.Cu, barrel / spokes / anti-pad on the inner layers, r4v), all type N; none inside a land. No net field (nets come
 # from the two netlist readings). Provisional values as the brief: N drill 7.1 / dia 15.5 (the orchestrator pools).
-# Found: the 36 r4v candidates of area CE (work/B/views/r4v/candidates.yaml) + a visual scan of the strip
-# x 730-1026, y 0-472 (8 tiles 152 x 122 at zoom 4.5, overlay none, on F.Cu and on B.Cu: work/B/views/vce/scan_*.png):
+# Found: the 36 r4v candidates of area CE (work/Compact_PN_297_REV_2/views/r4v/candidates.yaml) + a visual scan of the strip
+# x 730-1026, y 0-472 (8 tiles 152 x 122 at zoom 4.5, overlay none, on F.Cu and on B.Cu: work/Compact_PN_297_REV_2/views/vce/scan_*.png):
 # no further via; every candidate has its hole on both faces. Not vias: the F + B pair at (883.7, 427.7) (a relief
 # lobe of VCE035, no hole); thermal-relief gaps.
 #
 # Position (at) = centre of the via ring on F.Cu, from rays cast from the hole centre (measure.py's own profile /
-# threshold / circle-fit code, work/B/views/vce/ringfit.py: 144 rays, the ring's outer edge = the first light->dark
+# threshold / circle-fit code, work/Compact_PN_297_REV_2/views/vce/ringfit.py: 144 rays, the ring's outer edge = the first light->dark
 # edge after the hole, circle fit iterated keeping |residual| < 0.45 mil, so rays into traces / necks / spokes drop
-# out). Cross-checked with plain `measure.py B circle F.Cu X Y --rmax 14` (in each note; the same centre within
+# out). Cross-checked with plain `measure.py Compact_PN_297_REV_2 circle F.Cu X Y --rmax 14` (in each note; the same centre within
 # ~0.1 where the ring is free, up to 0.2 where a trace flare joins). Every F ring had enough free arc to be fitted;
 # no via is placed from B.Cu or from the drill. Partly hidden F rings: VCE001 and VCE035 (thermal reliefs, 3 arcs),
 # VCE032 (relief-like pocket + stain; checked against B ring + local offset, within 0.15). Positions to 0.1 as measured.

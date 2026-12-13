@@ -1,13 +1,13 @@
-# F.Cu plain traces of board D, area "mid" (the band below U2, y ~340-560), drafter fm, step 5 batch 2 (2026-11-24).
-# Groups owned (D/netlist/team1/F.Cu.yaml): g03 g07 g10 g11 g12 g13 g14 g17 g18 g19 g89 g90 g91 g99 g100 g101 g102,
+# F.Cu plain traces of board Nano_PCB5070_REV_8, area "mid" (the band below U2, y ~340-560), drafter fm, step 5 batch 2 (2026-11-24).
+# Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml): g03 g07 g10 g11 g12 g13 g14 g17 g18 g19 g89 g90 g91 g99 g100 g101 g102,
 # plus the plain-trace parts of g01 in this area (none found: all pour / spokes, see the report).
 # Not drawn (zones step): g17 (an irregular GND copper area: VL041 in U3.5's land, the area E of VL041, a band 6-10
 # wide bent round VL048's anti-pad, U3.4's join, the dead-end area x 310-357 y 614-640); g89 / g91 / g99 (the via ring
-# overlaps the land directly: joined without a track, as board A's F39); the g01 parts: the strip between the L2 rows
+# overlaps the land directly: joined without a track, as board Mosaic_PCB604_REV_B's F39); the g01 parts: the strip between the L2 rows
 # (y 493.4, x ~353-437, 5.6-6.4 wide, 7.5-7.8 from the L2 lands on both sides = the pour's own gap round those lands
 # (6.96-7.74): pour fill), C13.1 / C4.1 S spokes (x 252.1 / 283.85, 5.9-6.7 wide), U3.8's N join (x 275.4, 5.8-5.9:
 # a spoke), the strip E of U2 (x ~493-522, wavy edges round the via anti-pads: pour fill).
-# Evidence: measure.py D cut F.Cu (--len 5-10; local Otsu, laminate ~75-90 / copper ~230-250) at points chosen by eye on
+# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu (--len 5-10; local Otsu, laminate ~75-90 / copper ~230-250) at points chosen by eye on
 # view.py crops (work\D\views\fm\); a helper in the fm scratchpad only batches measure.py cut / width at those points.
 # "c" = centreline constant: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals.
 # Widths are raw readings (F.Cu offset 0): thin 3.0-4.0 -> w 3.5, mid 7.2-7.6 -> w 7.4, wide 8.7-9.95 -> w 9.4.

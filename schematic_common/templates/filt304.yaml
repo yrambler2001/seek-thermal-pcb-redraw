@@ -11,7 +11,7 @@
 # P3's signals come in as global labels in one column (x -7500, the board's P3 names from nets.yaml), the series
 # parts stand in one column (x -6900: R1 on MCLK, texts above; L1 / L2 / L3 with Reference / Value / order code
 # centred under each), the die side of each line leaves as a local label CAM_* (x -6500); at the die each left pin
-# takes a 200 mil stub with the same local label (x -600, as C's labels before the die).
+# takes a 200 mil stub with the same local label (x -600, as Compact_Pro_PN_714_REV_D's labels before the die).
 # The arrays' lines are wired by COORDINATES (pin ends at x -7100 / -6700), so a board whose array runs the other
 # way omits the T_ ref and places its own array with its pins on the same points. R1 is wired by REF.PIN.
 # Ids: `mclk` (the filters' MCLK global label and CAM_MCLK local label; R1's wires go with T_R1; the die's MCLK stub

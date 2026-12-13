@@ -1,6 +1,6 @@
 # Board A outline (Edge.Cuts): 645 x 725 mil rounded rectangle, corner radius 80 mil, origin at its top-left corner.
 # Width 645: the user's choice (2026-11-22) from the evidence below; outline centred on the copper.
-# Evidence (step 2; my measurements + independent review A/reviews/step2_outline_holes_review1.md):
+# Evidence (step 2; my measurements + independent review pcb/Mosaic_PCB604_REV_B/reviews/step2_outline_holes_review1.md):
 #  - top / bottom edges are routed and straight (edgeline rms 0.07 / 0.05 mil on F.Mask): top at +1.4 (F.Mask) and
 #    -1.9 (B.Mask), bottom 727.0 / 723.8 -> mean -0.3 and 725.4 (the two mask photos differ by ~3.3 mil at the
 #    edges only: edge bevel). Reviewer: 725.6-725.8 on F.Mask, B.Cu, B.Mask, In3. Height 725.

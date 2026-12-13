@@ -1,4 +1,4 @@
-# Board C: ERC items that are the board's real design (orchestrator, 2026-12-04; style 6.7, drafter dm's list in
+# Board Compact_Pro_PN_714_REV_D: ERC items that are the board's real design (orchestrator, 2026-12-04; style 6.7, drafter dm's list in
 # schematic/reviews/c_dm.md). U2's unused / strap balls are bidirectional pins tied to VDD or GND as built; the rail
 # carries a PWR_FLAG (power output), so KiCad warns "Bidirectional and Power output are connected".
 - {type: pin_to_pin, where: "Symbol U2 Pin C10 [", note: "P2_7/ISP strap tied to VDD as built"}

@@ -1,10 +1,10 @@
-# Board D, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
-# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + D's
+# Board Nano_PCB5070_REV_8, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
+# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + Nano_PCB5070_REV_8's
 # own port-6 ties and boot notes), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2: Straps and
-# unused | SPI flash (C's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
-# Deltas against C (D's nets.yaml / parts, 2026-12-04):
-#   mcu_system: D's R3 has VDD on pads 1-4 (B / C: 5-8) -> omit [T_R3, r3_pullups], D's R3 at the template spot turned
-#     the other way (rot 90), same label column and VDD comb; C19 has GND on pad 1 -> turn; J1 is on D's top side:
+# unused | SPI flash (Compact_Pro_PN_714_REV_D's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
+# Deltas against Compact_Pro_PN_714_REV_D (Nano_PCB5070_REV_8's nets.yaml / parts, 2026-12-04):
+#   mcu_system: Nano_PCB5070_REV_8's R3 has VDD on pads 1-4 (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D: 5-8) -> omit [T_R3, r3_pullups], Nano_PCB5070_REV_8's R3 at the template spot turned
+#     the other way (rot 90), same label column and VDD comb; C19 has GND on pad 1 -> turn; J1 is on Nano_PCB5070_REV_8's top side:
 #     the pad map is a top view.
 #   mcu_gpio: all four ids kept (P2_9 / P1_0 joined, I2C0 to the auth chip U6 on USB, BUCK_MODE on H6, P1_7 open);
 #     port 6 interleaves GND and VDD (H7, G5, F9, C9 GND; F6, F8 VDD): the GND comb of the ADC balls runs on down to
@@ -75,8 +75,8 @@ texts:
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
   # schematic/reviews/fw_pins/fw_pins_r2_pro_49x_nano200.md (Nano 200: CLK2 CLKOUT, MODE on P1_12, H6 never
-  # touched), rv1 1 (Nano 300 never writes CLK2), fw_pins_D (Nano 300 drives H6); R1 = 237k as on Mosaic, so H6's
-  # reset pull-up wins as rv2 1 found for Mosaic (the n200 report's "power save through R1" did not weigh the pull-up).
+  # touched), rv1 1 (Nano 300 never writes CLK2), fw_pins_D (Nano 300 drives H6); R1 = 237k as on Mosaic_PCB604_REV_B, so H6's
+  # reset pull-up wins as rv2 1 found for Mosaic_PCB604_REV_B (the n200 report's "power save through R1" did not weigh the pull-up).
   - {at: [900, 8000], text: "As built: CLK2 (K6) tied to GND. Nano 200 (42.32.3.10, 206 sensor) sets it to CLKOUT: while"}
   - {at: [900, 8200], text: "streaming it drives a copy of the sensor clock (CLK0) into this tie; Nano 300 leaves it unused."}
   - {at: [900, 8400], text: "As built: BUCK_MODE is P1_10 (H6); Nano 200 drives P1_12 (K7, FRAME line) as MODE instead:"}

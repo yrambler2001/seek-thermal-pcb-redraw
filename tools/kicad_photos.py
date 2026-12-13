@@ -176,7 +176,7 @@ def main():
     # photo name -> (photo layer, shift of the print)
     source = {"F.Silk": ("F.Mask", b.fab_shift("F.Mask").get("silk", (0.0, 0.0)))}
     # an inner layer without its own photo takes inputs.yaml kicad_layer_photo's (the sensor boards: the raw X-ray,
-    # the user's request 2026-12-03); boards with inner photos (A-D) have none mapped, so nothing changes there
+    # the user's request 2026-12-03); boards with inner photos (the camera boards) have none mapped, so nothing changes there
     for kl in ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"):
         pl = (b.inputs.get("kicad_layer_photo") or {}).get(kl)
         if pl and pl != kl and kl not in b.layer_names():

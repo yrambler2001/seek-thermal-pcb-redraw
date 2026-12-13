@@ -18,7 +18,7 @@ that has copper on that layer (pads by their KiCad layers, vias by their span) m
 Merging: one object (a via, a plated hole) is the same on every layer, so groups that share a member are joined.
 That is the only rule applied; the readings themselves are the agents' decisions.
 
-A layer may be read in parts by several readers (board C's B.Cu: B.Cu.west.yaml + B.Cu.east.yaml, used when
+A layer may be read in parts by several readers (board Compact_Pro_PN_714_REV_D's B.Cu: B.Cu.west.yaml + B.Cu.east.yaml, used when
 B.Cu.yaml does not exist). Each part lists the objects of its own area exactly once; a group whose copper crosses
 into another part's area names the first objects it reaches there under `ext: [...]` (not counted as listed).
 The parts' groups that share a member or an ext name are joined into one group of the layer; an ext name that the

@@ -1,6 +1,6 @@
-# Board C, sheet "USB" (page 4; drafter du, phase 1, 2026-12-04; fix round after review rv2). Three blocks, all
+# Board Compact_Pro_PN_714_REV_D, sheet "USB" (page 4; drafter du, phase 1, 2026-12-04; fix round after review rv2). Three blocks, all
 # templates: Connector + ESD (usb_fpc) left, USB PHY (usb_phy) right of it with D- / D+ / ID straight across the frame
-# gap (usb_phy at usb_fpc + [4900, 0]), Authentication (auth_mfi337, with U6's bypass cap C18, DNP on C) below.
+# gap (usb_phy at usb_fpc + [4900, 0]), Authentication (auth_mfi337, with U6's bypass cap C18, DNP on Compact_Pro_PN_714_REV_D) below.
 # Flow left -> right: cable -> filter -> U2; the MCU's I2C0 / CP_RST come in from the left by global labels.
 # Round 1b (du2, order codes under every part): the three templates re-spaced (usb_phy 5300 wide, auth_mfi337
 # 5400 x 3100); placements unchanged.

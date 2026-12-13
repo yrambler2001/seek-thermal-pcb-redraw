@@ -1,4 +1,4 @@
-# B.Cu plain traces, mid east area, drafter be, step 5 batch 3 wave 1 (2026-11-27). Groups owned (C/netlist/agreed/B.Cu.east.yaml):
+# B.Cu plain traces, mid east area, drafter be, step 5 batch 3 wave 1 (2026-11-27). Groups owned (pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.east.yaml):
 # g02, g05, g25, g26, g27, g28, g32, g33, g34, g35, g37, g38, g41, g42, g43, g43b, g56, g57, g58, g59, g60, g61.
 # Drawn: every plain trace of g02, g05, g25, g26, g27, g28, g32, g33, g35, g37, g38, g41, g42, g43b, g56, g57, g58, g59, g60
 # (all thin w 3 except g60's VBUS link VE031 - J1.7, wide w 9), and the plain traces / very short links of the pour groups
@@ -7,9 +7,9 @@
 # the blob (1040-1092, 163-183)); g43's pour (x ~877-975, y ~197-275: VCE016 by its E spoke, VCE021 by its W spoke; VCE014 in a
 # bay); g61 = an area (VE037's ring merges into a broad region that holds J1.6 (left) and J1.8 (top-right), x ~1040-1120,
 # y ~395-440, with a dark slot inside): no plain trace.
-# Evidence: measure.py C cut B.Cu at points chosen by eye on view.py crops (work/C/views/be/), --len 5-10, widths also with
-# measure.py C width B.Cu --len 10. "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs.
-# Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board C"): every signal trace reads 2.1-3.5 raw away from
+# Evidence: measure.py Compact_Pro_PN_714_REV_D cut B.Cu at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/be/), --len 5-10, widths also with
+# measure.py Compact_Pro_PN_714_REV_D width B.Cu --len 10. "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs.
+# Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board Compact_Pro_PN_714_REV_D"): every signal trace reads 2.1-3.5 raw away from
 # flares -> thin w 3; the short links read <= 5.5 raw at their narrowest except VCE023 - R3.3 (6.25 design, thin per the brief /
 # docs/DRAFTING.md: whole length flare) and VE031 - J1.7 (9.5 raw -> wide w 9).
 # Ends: a pad / via name when the measured axis passes within ~0.35 mil of its centre (the run then aims at it); otherwise the run

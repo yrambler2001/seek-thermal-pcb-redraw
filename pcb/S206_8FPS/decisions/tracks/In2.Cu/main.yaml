@@ -4,7 +4,7 @@
 # S206_8FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b206h, 2026-12-02). SUPPOSED copper: no photo of
 # the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
 # on In1 as plain traces, no pour; where the X-ray shows a path it is followed (x01 for FLAG+), elsewhere the shortest
-# clean route. Start: the layer trial lt206's sketch after S2 (work/sensors/g3m/g3m206/routes_S206_half_s2.yaml, D1-D9,
+# clean route. Start: the layer trial lt206's sketch after S2 (work/sensors/g3m/g3m206/routes_S206_8FPS_s2.yaml, D1-D9,
 # D11), every route re-checked and refined to exact 0 / 45 / 90. Width: the board's thin class w 3 (DRAFTING "Width
 # classes, sensor boards"; the X-ray shows no other width). Every route ends on its vias' / plated holes' centres.
 # Clearances kept: >= 4.9 + ~1 to another number's via pad (where a route joins it on In2) or hole wall (min_hole_clearance

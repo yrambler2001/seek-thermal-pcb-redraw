@@ -1,12 +1,12 @@
-# Board B, sheet "Power" (page 2, A3), drafter xp (phase 2, 2026-12-04), from dp2's proof and C's sheet.
-# Flow left -> right, supplies up, ground down. Blocks as on C: the buck (template buck_tps62590) and the LDO (template
+# Board Compact_PN_297_REV_2, sheet "Power" (page 2, A3), drafter xp (phase 2, 2026-12-04), from dp2's proof and Compact_Pro_PN_714_REV_D's sheet.
+# Flow left -> right, supplies up, ground down. Blocks as on Compact_Pro_PN_714_REV_D: the buck (template buck_tps62590) and the LDO (template
 # ldo_main) side by side on the top row, the MCU supply pins (template mcu_power, full width) on the second row, the
-# ERC power flags (B's own frame, style 4.5) at the bottom.
-# B's deltas: buck and MCU supply pins are the identity (B's pads run as C's; TP7 on VDD, TP8 on VIN). LDO: B has no
-# C2; its single output cap C7 (2.2 uF) takes T_C2's place (`refs`), C's bulk cap T_C7 is omitted; L27, C14 and C7 are
-# numbered the other way round (`turn:`). TP9 on +2V8: B's own, on a 200 mil stub 300 mil right of the +2V8 name
-# (T_TP9 omitted: on B the template's extension would carry nothing but TP9; fix round rv7-2). C18 (100 nF, fitted on
-# B) is U6's bypass cap: USB sheet.
+# ERC power flags (Compact_PN_297_REV_2's own frame, style 4.5) at the bottom.
+# Compact_PN_297_REV_2's deltas: buck and MCU supply pins are the identity (Compact_PN_297_REV_2's pads run as Compact_Pro_PN_714_REV_D's; TP7 on VDD, TP8 on VIN). LDO: Compact_PN_297_REV_2 has no
+# C2; its single output cap C7 (2.2 uF) takes T_C2's place (`refs`), Compact_Pro_PN_714_REV_D's bulk cap T_C7 is omitted; L27, C14 and C7 are
+# numbered the other way round (`turn:`). TP9 on +2V8: Compact_PN_297_REV_2's own, on a 200 mil stub 300 mil right of the +2V8 name
+# (T_TP9 omitted: on Compact_PN_297_REV_2 the template's extension would carry nothing but TP9; fix round rv7-2). C18 (100 nF, fitted on
+# Compact_PN_297_REV_2) is U6's bypass cap: USB sheet.
 
 templates:
   - template: buck_tps62590

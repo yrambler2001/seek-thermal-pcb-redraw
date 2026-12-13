@@ -5,7 +5,7 @@
 # the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a): In1 = the X-ray's GND plane (number 1,
 # drawn in step 6 with anti-pads ~d 30 at the cleared vias; not here); these tracks are the X-ray's two strips that run
 # inside the plane as isolated islands in channels: x01 (TH1, FLAG-, number 4) and x02 (V001, +2V8, number 2).
-# Widths: the strips' own X-ray widths, the user's 4a ("S304_full_27's In1 strips 6 / 14: their X-ray widths"; DRAFTING
+# Widths: the strips' own X-ray widths, the user's 4a ("S304_Nano_27FPS's In1 strips 6 / 14: their X-ray widths"; DRAFTING
 # "Width classes, sensor boards"): x01 w 6, x02 w 14 (profiles: x01 copper 6.1-6.5 between ~8-mil gaps, x02 13.5-14.5
 # between ~7-8-mil gaps). Exact 0 / 45 / 90 segments; every route ends on its via's / plated hole's centre.
 # Centrelines: the X-ray pose C (XRay, the reader's main view and the review overlay), averaged brightness profiles

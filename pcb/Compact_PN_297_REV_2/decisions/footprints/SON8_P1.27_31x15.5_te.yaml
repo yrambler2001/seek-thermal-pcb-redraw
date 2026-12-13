@@ -1,19 +1,19 @@
 name: SON8_P1.27_31x15.5_te
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/WDFN-8-1EP_6x5mm_P1.27mm_EP3.4x4mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 0.625], source: "KiCad 10 library (Package_DFN_QFN), closest model, height scaled to the datasheet", note: "STEP 8 m3b (2026-12-01): U5 Spansion / Cypress S25FL032P (marking FL032PIF) in the 8-contact USON 5 x 6 mm, UNE008 (r4p, from the lands): D 5.00 (along the contact rows) x E 6.00 mm, A 0.50 nom (0.45-0.55), e 1.27, b 0.40, L 0.60, exposed pad D2 4.00 x E2 3.40 (no land on the board) (datasheets/S25FL032P p.54, section 19.3). KiCad has no USON 5 x 6 model and Infineon / Cypress publish none for this obsolete part on the datasheet (not searched further: no downloads). KiCad's closest by package: WDFN-8-1EP_6x5mm_P1.27mm_EP3.4x4mm (6.0 x 5.0 x 0.80 mm, 1.27 pitch, pad 3.4 x 4.0 = this part's E2 x D2 exactly; better than C's WSON 6x5 with pad 3.4 x 4.3), height scaled 0.625 -> 0.50 mm (A nom). KiCad's footprint for it has pin 1 top-left, 1-4 down the left with the rows on the 6 mm sides, as this footprint (rows at x +-107.93 = +-2.74 mm, pitch 50 mil = 1.27 mm): no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 6.000 x 5.000 x 0.500 mm centred (0.00 mil), seated on the top face, the 8 terminals on the 8 lands, the pin-1 dot at local (-106..-83, -87..-63) mil by pin 1 (-107.9, -75): on the board the bottom-left corner, where the user's red pin-1 dot is (F.Notes ~(622, 432))."}
-mask: 3.3   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): U5 ~3.3 (U5.1 reads 2.2-2.3, its copper the same: as C's U5.1; the top mask drafter decides whether it shows at 1x)
-description: "8-land SON (two rows of 4 at 1.27 mm), lands 31.05 x 15.45, rows 215.85 apart: U5 of board B"
+model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/WDFN-8-1EP_6x5mm_P1.27mm_EP3.4x4mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 0.625], source: "KiCad 10 library (Package_DFN_QFN), closest model, height scaled to the datasheet", note: "STEP 8 m3b (2026-12-01): U5 Spansion / Cypress S25FL032P (marking FL032PIF) in the 8-contact USON 5 x 6 mm, UNE008 (r4p, from the lands): D 5.00 (along the contact rows) x E 6.00 mm, A 0.50 nom (0.45-0.55), e 1.27, b 0.40, L 0.60, exposed pad D2 4.00 x E2 3.40 (no land on the board) (datasheets/S25FL032P p.54, section 19.3). KiCad has no USON 5 x 6 model and Infineon / Cypress publish none for this obsolete part on the datasheet (not searched further: no downloads). KiCad's closest by package: WDFN-8-1EP_6x5mm_P1.27mm_EP3.4x4mm (6.0 x 5.0 x 0.80 mm, 1.27 pitch, pad 3.4 x 4.0 = this part's E2 x D2 exactly; better than Compact_Pro_PN_714_REV_D's WSON 6x5 with pad 3.4 x 4.3), height scaled 0.625 -> 0.50 mm (A nom). KiCad's footprint for it has pin 1 top-left, 1-4 down the left with the rows on the 6 mm sides, as this footprint (rows at x +-107.93 = +-2.74 mm, pitch 50 mil = 1.27 mm): no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): 6.000 x 5.000 x 0.500 mm centred (0.00 mil), seated on the top face, the 8 terminals on the 8 lands, the pin-1 dot at local (-106..-83, -87..-63) mil by pin 1 (-107.9, -75): on the board the bottom-left corner, where the user's red pin-1 dot is (F.Notes ~(622, 432))."}
+mask: 3.3   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): U5 ~3.3 (U5.1 reads 2.2-2.3, its copper the same: as Compact_Pro_PN_714_REV_D's U5.1; the top mask drafter decides whether it shows at 1x)
+description: "8-land SON (two rows of 4 at 1.27 mm), lands 31.05 x 15.45, rows 215.85 apart: U5 of board Compact_PN_297_REV_2"
 note: >-
-  Board B top, drafter p3te (step 3, 2026-11-30). U5 = the user's "Spansion FL032PIF" (S25FL032P SPI flash). C's
-  candidate WSON8_6x5_P1.27 (C's U5, a Winbond W25Q32JV in WSON-8 6 x 5: lands 32.4 x 16.15, rows 216.6 apart, pitch
-  50.0) NOT kept: B's lands are 1.0-1.4 shorter and ~0.7 narrower and the rows 0.6-0.75 closer (below) -> B's own type.
-  Not SOIC-8 208 mil (its rows would be ~275-310 apart): a SON / WSON-class land pattern like C's. The S25FL032P
+  Board Compact_PN_297_REV_2 top, drafter p3te (step 3, 2026-11-30). U5 = the user's "Spansion FL032PIF" (S25FL032P SPI flash). Compact_Pro_PN_714_REV_D's
+  candidate WSON8_6x5_P1.27 (Compact_Pro_PN_714_REV_D's U5, a Winbond W25Q32JV in WSON-8 6 x 5: lands 32.4 x 16.15, rows 216.6 apart, pitch
+  50.0) NOT kept: Compact_PN_297_REV_2's lands are 1.0-1.4 shorter and ~0.7 narrower and the rows 0.6-0.75 closer (below) -> Compact_PN_297_REV_2's own type.
+  Not SOIC-8 208 mil (its rows would be ~275-310 apart): a SON / WSON-class land pattern like Compact_Pro_PN_714_REV_D's. The S25FL032P
   datasheet is NOT in datasheets/ (not downloaded, by the rules): the package (WSON 6 x 5 / 6 x 8 class) is not
   identified and the pins are numbered by the standard SOIC / WSON-8 convention (identical for both): seen from the
-  top, pin 1 top-left, 1-4 down the left side, 5-8 up the right side (counter-clockwise), as C's footprint. Defined in
+  top, pin 1 top-left, 1-4 down the left side, 5-8 up the right side (counter-clockwise), as Compact_Pro_PN_714_REV_D's footprint. Defined in
   that package top view; on the board at rot 90 (pin 1 = the bottom-left land, the user's red dot on F.Notes at
-  ~(622, 432) beside it, as C's).
-  Measured on F.Cu (work/B/p3te/sides.py: perpendicular Otsu-edge profiles every 0.5 mil along each side's middle,
+  ~(622, 432) beside it, as Compact_Pro_PN_714_REV_D's).
+  Measured on F.Cu (work/Compact_PN_297_REV_2/p3te/sides.py: perpendicular Otsu-edge profiles every 0.5 mil along each side's middle,
   corners +-4 left out, profiles within 2 mil of a trace / via neck dropped; thr ~154-161, levels ~80 / ~230).
   Board frame (rows y, columns x): top row (pins 8..5) U5.8 x 646.11-661.62, y 195.07-226.62; U5.7 x 696.42-711.90,
   y 195.59-(bottom has a trace flare); U5.6 x 746.09-761.89, y 195.63-227.02; U5.5 x 796.24-811.93, y 195.48-(flare).
@@ -21,15 +21,15 @@ note: >-
   746.19-761.54, y 411.62-442.41; U5.4 x 796.46-811.71, y (its GND stem on top)-442.37. Widths 15.51 / 15.48 / 15.80 /
   15.69 / 15.48 / 15.14 / 15.35 / 15.25 -> 15.45 (mean). Lengths: top row 31.55 / 31.39, bottom row 30.64 / 30.43 /
   30.79 (the rows read 0.85 apart; one size for all eight as the original's design is symmetric, the user's rule from
-  C) -> 31.05 (mean of the two rows); the drawn top-row lands are ~0.2 short and the bottom-row lands ~0.2 long at
+  Compact_Pro_PN_714_REV_D) -> 31.05 (mean of the two rows); the drawn top-row lands are ~0.2 short and the bottom-row lands ~0.2 long at
   their outer ends. Columns (both rows): 653.89 / 704.13 / 753.93 / 804.08 (top and bottom row within 0.04-0.13):
   steps 50.24 / 49.80 / 50.15, free fit 50.06 = 1.27 mm (50.0; the photo's x reads +0.15 % long, i.e. 50.075):
   EXACT 1.27 mm used (residuals <= 0.12). Rows: centres 211.07 (top: 210.85 / 211.32 clean, 211.11 / 211.00 from the
   tops + half length) and 426.92 (426.84 / 426.98 / 427.02, U5.4 426.85) -> spacing 215.85 (5.48 mm; the photo's y
   reads ~0.15 % short: ~216.2). 5.5 mm (216.54) lies 0.7 off (0.35 after the y correction): no round metric value fits
-  clearly better than the noise -> measured 215.85 kept (+-107.93). C measured 216.47 on its photos. Corners: the
-  photo's land corners are rounded r ~3-4 (etch; C made its U5 pins 2-8 roundrect r 4.7 in step 8): square here,
-  step 8 decides. No exposed-pad land: between the rows the board has traces, vias and pour (as C).
+  clearly better than the noise -> measured 215.85 kept (+-107.93). Compact_Pro_PN_714_REV_D measured 216.47 on its photos. Corners: the
+  photo's land corners are rounded r ~3-4 (etch; Compact_Pro_PN_714_REV_D made its U5 pins 2-8 roundrect r 4.7 in step 8): square here,
+  step 8 decides. No exposed-pad land: between the rows the board has traces, vias and pour (as Compact_Pro_PN_714_REV_D).
 pads:
   - {num: 1, shape: rect, at: [-107.93, -75], size: [31.05, 15.45]}
   - {num: 2, shape: rect, at: [-107.93, -25], size: [31.05, 15.45]}
@@ -41,4 +41,4 @@ pads:
   - {num: 8, shape: rect, at: [107.93, -75], size: [31.05, 15.45]}
 graphics:
   # step 7b (drafter d7sb, 2026-12-01): U5's printed pin-1 dot (top silk; top silk registration (0, 0): design = photo).
-  - {layer: F.SilkS, kind: circle, c: [-112.89, -107.1], r: 4.675, fill: true, w: 0, note: "U5 pin-1 dot left of U5.1 (the user's F.Notes red pin-1 dot sits on it), an irregular two-lobed blob. measure.py circle F.Mask 622 431.5 --thr 172 (levels 132 mask over copper / 215 ink) --rmax 10: centre (621.912, 431.891), d 9.85 (53/72 rays, rms 2.75 px; survey 9.6 at gray 185 / 10.7 at 160) -> drawn d 9.85 - 0.5 = 9.35 at (621.91, 431.89) (top silk = photo); tools/fplocal.py B U5 (round trip ok)"}
+  - {layer: F.SilkS, kind: circle, c: [-112.89, -107.1], r: 4.675, fill: true, w: 0, note: "U5 pin-1 dot left of U5.1 (the user's F.Notes red pin-1 dot sits on it), an irregular two-lobed blob. measure.py circle F.Mask 622 431.5 --thr 172 (levels 132 mask over copper / 215 ink) --rmax 10: centre (621.912, 431.891), d 9.85 (53/72 rays, rms 2.75 px; survey 9.6 at gray 185 / 10.7 at 160) -> drawn d 9.85 - 0.5 = 9.35 at (621.91, 431.89) (top silk = photo); tools/fplocal.py Compact_PN_297_REV_2 U5 (round trip ok)"}

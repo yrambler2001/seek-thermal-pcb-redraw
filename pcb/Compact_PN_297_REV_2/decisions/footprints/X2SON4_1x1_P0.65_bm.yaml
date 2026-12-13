@@ -1,22 +1,22 @@
 name: X2SON4_1x1_P0.65_bm
 type: smd
-model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Package_DFN_QFN), closest model", note: "STEP 8 m3b (2026-12-01): U1 TI LP5907SNX-2.8/NOPB, X2SON-4 DQN0004A: 1.0 x 1.0 mm, 0.4 mm max high, pitch 0.65, thermal pad turned 45 deg (datasheets/LP5907; C's U1, the same MPN). KiCad's own Texas_X2SON-4_1x1mm_P0.65mm footprint names a model that KiCad 10 does not ship (checked: not in Package_SON.3dshapes), and TI offers its model only through Ultra Librarian (a third-party portal with login, A / C / D): KiCad's closest OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm (1.0 x 1.0 x 0.385 mm, 0.65 pitch, 45-degree pad), unscaled (C's choice). Its pin 1 top-left with 1-2 down the left column, as this footprint (pin 1 at (-19.18, -12.80), pin 2 below it, as C's): no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/B/views/m3b): 1.002 x 1.000 x 0.385 mm centred (0.00 mil), seated on the bottom face, the pin-1 dimple at local (-12.7, -12.8) mil beside pin 1."}
-mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): U1: all lands inside one window (mask graphic)
-description: "TI X2SON-4 DQN0004A (1 x 1 mm, 0.65 mm pitch) lands as on board B (U1, bottom side): 4 chamfered corner lands 18.1 x 11.8 + 45-deg square thermal pad 21.03, centred on the pins"
+model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm.step", offset: [0, 0, 0], rotate: [0, 0, 0], source: "KiCad 10 library (Package_DFN_QFN), closest model", note: "STEP 8 m3b (2026-12-01): U1 TI LP5907SNX-2.8/NOPB, X2SON-4 DQN0004A: 1.0 x 1.0 mm, 0.4 mm max high, pitch 0.65, thermal pad turned 45 deg (datasheets/LP5907; Compact_Pro_PN_714_REV_D's U1, the same MPN). KiCad's own Texas_X2SON-4_1x1mm_P0.65mm footprint names a model that KiCad 10 does not ship (checked: not in Package_SON.3dshapes), and TI offers its model only through Ultra Librarian (a third-party portal with login, Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8): KiCad's closest OnSemi_XDFN4-1EP_1.0x1.0mm_EP0.52x0.52mm (1.0 x 1.0 x 0.385 mm, 0.65 pitch, 45-degree pad), unscaled (Compact_Pro_PN_714_REV_D's choice). Its pin 1 top-left with 1-2 down the left column, as this footprint (pin 1 at (-19.18, -12.80), pin 2 below it, as Compact_Pro_PN_714_REV_D's): no offset / rotation. Checked in private build m3b (kicad-cli GLB export, renders work/Compact_PN_297_REV_2/views/m3b): 1.002 x 1.000 x 0.385 mm centred (0.00 mil), seated on the bottom face, the pin-1 dimple at local (-12.7, -12.8) mil beside pin 1."}
+mask: 0   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): U1: all lands inside one window (mask graphic)
+description: "TI X2SON-4 DQN0004A (1 x 1 mm, 0.65 mm pitch) lands as on board Compact_PN_297_REV_2 (U1, bottom side): 4 chamfered corner lands 18.1 x 11.8 + 45-deg square thermal pad 21.03, centred on the pins"
 note: >-
-  Board B, drafter p3bm (step 3, 2026-11-30). U1 LP5907SNX-2.8/NOPB, TI DQN0004A. Defined in TI's land-pattern view
+  Board Compact_PN_297_REV_2, drafter p3bm (step 3, 2026-11-30). U1 LP5907SNX-2.8/NOPB, TI DQN0004A. Defined in TI's land-pattern view
   (datasheet p.50, checked: pin 1 top-left, 2 bottom-left, 3 bottom-right, 4 top-right, lands long in x, chamfered at
-  the corner facing the 45-deg thermal pad 5; pinout p.3 / C's note: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad). B's OWN
-  type: C's candidate X2SON4_1x1_P0.65 (rows 26.06 apart, inner ends +-9.67, lands 16.2 x 12.95 / 11.6, chamfer legs
+  the corner facing the 45-deg thermal pad 5; pinout p.3 / Compact_Pro_PN_714_REV_D's note: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad). Compact_PN_297_REV_2's OWN
+  type: Compact_Pro_PN_714_REV_D's candidate X2SON4_1x1_P0.65 (rows 26.06 apart, inner ends +-9.67, lands 16.2 x 12.95 / 11.6, chamfer legs
   ~6.3-7.0, diamond 22.2 square) differs by more than 0.5 in the row pitch, the inner ends, the length and the diamond.
   Measured on B.Cu (unregistered photo, fixed threshold 150 = Otsu's 147-152 between laminate ~70 and copper ~230;
-  measure.py edgeline / cut; work/B/p3bm/segu1*.txt), board frame (the part sits at rot 0 on the bottom, so board x =
+  measure.py edgeline / cut; work/Compact_PN_297_REV_2/p3bm/segu1*.txt), board frame (the part sits at rot 0 on the bottom, so board x =
   local x, board y = -local y about the origin (438.47, 254.70)):
   ROWS (local y): the right lands' free top / bottom edges: board TR 236.10 (edgeline 13 pts) .. 248.03 (vertical
   cuts at x 458 / 461: 241.88 w 12.29, 241.98 w 12.12) -> centre 242.07; BR 261.63 (cuts 267.56 w 11.98, 267.47 w
   11.58) .. 273.21 (edgeline 14 pts) -> 267.42; TL 235.86 .. 247.68 (edgeline 9 pts) -> 241.77; BL top 261.91 (its
   bottom runs into a trace). Row pitch 25.50-25.65 = 0.65 mm (25.591) within the noise (whole mil 26: 0.4 off) ->
-  rows +-12.795 ("0.65mm" grid, B's metric rule). Land width (local y) TL 11.82, TR 11.93, BR 11.58 -> 11.8.
+  rows +-12.795 ("0.65mm" grid, Compact_PN_297_REV_2's metric rule). Land width (local y) TL 11.82, TR 11.93, BR 11.58 -> 11.8.
   COLUMNS (local x): inner ends at their straight part (horizontal cuts): TL 429.03 (y 239), BL 427.66 (edgeline peak
   y 269.5-270.5), TR 448.70 (y 239), BR 448.50 (y 270) -> centre 438.47, inner ends +-10.13 (inner gap 20.26). Outer
   ends: TL's left end is free: 411.06 (edgeline 10 pts, y 237-247) / 410.76 (cut y 239) -> length 18.1 (17.97-18.27);
@@ -25,7 +25,7 @@ note: >-
   135 deg across the gaps, x+y 685-701): TR x-y 207.6-208.4, BL x-y 159.0-159.6, BR x+y 716.7-717.0 -> legs 7.1 /
   6.5 / 6.7 from each land's own measured corner -> 6.75 (drawn lines within 0.25 / 0.7 / 0.15 of the photo). TL (pin
   2, GND) runs into pad 5 by a copper neck (both GND, TI's thermal pad to GND): drawn with the same chamfer, the neck
-  is a later step (as C's pad 2).
+  is a later step (as Compact_Pro_PN_714_REV_D's pad 2).
   PAD 5 (diamond): cuts at 135 deg (across the NE / SW edges) through x+y 685.5-701.5: widths 20.61 / 21.07 / 20.98 /
   20.46 / 20.18, centres x-y 183.2-183.6 (mean 183.5); cuts at 45 deg (NW / SE) along x-y 175.5 / 191.5: 21.54 / 21.80,
   centres x+y 691.89 / 692.10 (NW edge x+y 676.7, SE 707.3; the cuts nearer the centre run through the TL neck) ->
@@ -33,8 +33,8 @@ note: >-
   well inside the free edges: drawn as measured, a 45-deg rectangle). Board vertices about its centre: right (15.10,
   0.25), bottom (0.25, 15.10), left (-15.10, -0.25), top (-0.25, -15.10); local = y mirrored. Gaps pad 5 to the
   chamfers: photo 6.4-7.4, drawn 6.5 (TR) / 6.1 (BL) / 6.8 (BR). TI's example (sense check only): lands 0.36 x 0.21
-  (14.2 x 8.3), diamond 0.48 (18.9): the original's lands and diamond are larger, as on C. Corners otherwise square
-  (etch rounding r ~2). Mask (one window round the part on B.Mask, as C), paste, 3D: later steps.
+  (14.2 x 8.3), diamond 0.48 (18.9): the original's lands and diamond are larger, as on Compact_Pro_PN_714_REV_D. Corners otherwise square
+  (etch rounding r ~2). Mask (one window round the part on B.Mask, as Compact_Pro_PN_714_REV_D), paste, 3D: later steps.
   FIXER f3a (2026-11-30, review r3bm #3; the user's preference for symmetric designed shapes): PAD 5 is now the
   designed shape, a SQUARE at 45 deg CENTRED ON THE PINS (local (0, 0) = board (438.47, 254.70)), as TI's DQN0004A
   land pattern centres it. f3a's cuts (measure.py cut B.Cu, --len 17, Otsu ~150): across the NW / SE edges (profile
@@ -44,7 +44,7 @@ note: >-
   183.51) -> photo centre (437.84, 254.33) = (-0.63, -0.37) from the pins' centre (r3bm ~(-0.6, -0.4)), within the
   fab's etch / registration, not designed. SIZE: per-direction means NW-SE 21.32 (f3a) / 21.67 (p3bm) / 21.36 (r3bm),
   NE-SW 20.64 / 20.66 / 20.53 -> one side 21.03 (the mean of the six; each direction within ~0.45 of it). TI's example
-  diamond 0.48 mm (18.9) is smaller: the original's is larger, as on C, so the size comes from the photo. Gap to the
+  diamond 0.48 mm (18.9) is smaller: the original's is larger, as on Compact_Pro_PN_714_REV_D, so the size comes from the photo. Gap to the
   four land chamfers (local x + y = +-23.775 etc.) (23.775 - 14.87) / 1.414 = 6.30 on all four (photo 6.4-7.4; was
   6.5 / 6.1 / 6.8). Replaces the drafter's rectangle 21.7 x 21.0 at local (-0.72, +0.45).
 pads:
@@ -55,4 +55,4 @@ pads:
   - {num: 5, shape: custom, at: [0, 0], size: 6, pts: [[14.87, 0], [0, -14.87], [-14.87, 0], [0, 14.87]], note: "thermal pad (f3a, review r3bm #3): a 21.03 square at 45 deg (vertices +-14.87 on the axes), centred on the pins (board (438.47, 254.70)), gap 6.30 to all four land chamfers (was a 21.7 x 21.0 rectangle at local (-0.72, 0.45))"}
 graphics:
   # step 7b (drafter d7sb, 2026-12-01): U1's printed pin-1 L (bottom silk; layer F.SilkS: component view, KiCad flips it). Filled polygon (square corners as printed).
-  - {layer: F.SilkS, kind: poly, pts: [[-40.71, -5.57], [-35.61, -5.57], [-35.61, -26.12], [-21.41, -26.12], [-21.41, -31.62], [-40.71, -31.62]], fill: true, w: 0, note: "U1 pin-1 L at U1.1's corner, left of and below U1's window (the user's B.Notes red L sits on it). B.Mask (registered), gray thr 150, batched row / column profiles (scratchpad d7sb/inkbox.py): upright leg x 395.6 .. 401.2 (rows 262.5-282 medians; 5.6 wide, survey 5.27), top 262.5 (cols 396-400.5); foot y 283.05 .. 289.05 (cols 403.5-411; 6.0 wide), right end 415.4 (rows 286.5-288; it ends on via VW018's ring as printed). Shrunk 0.25 per side, + (2.22, -3.44): board (398.07, 259.31) - (403.17, 259.31) - (403.17, 279.86) - (417.37, 279.86) - (417.37, 285.36) - (398.07, 285.36); tools/fplocal.py B U1 (round trip ok). Design gaps: R2's window ~4, U1's window ~4 (left) / ~3 (below)"}
+  - {layer: F.SilkS, kind: poly, pts: [[-40.71, -5.57], [-35.61, -5.57], [-35.61, -26.12], [-21.41, -26.12], [-21.41, -31.62], [-40.71, -31.62]], fill: true, w: 0, note: "U1 pin-1 L at U1.1's corner, left of and below U1's window (the user's B.Notes red L sits on it). B.Mask (registered), gray thr 150, batched row / column profiles (scratchpad d7sb/inkbox.py): upright leg x 395.6 .. 401.2 (rows 262.5-282 medians; 5.6 wide, survey 5.27), top 262.5 (cols 396-400.5); foot y 283.05 .. 289.05 (cols 403.5-411; 6.0 wide), right end 415.4 (rows 286.5-288; it ends on via VW018's ring as printed). Shrunk 0.25 per side, + (2.22, -3.44): board (398.07, 259.31) - (403.17, 259.31) - (403.17, 279.86) - (417.37, 279.86) - (417.37, 285.36) - (398.07, 285.36); tools/fplocal.py Compact_PN_297_REV_2 U1 (round trip ok). Design gaps: R2's window ~4, U1's window ~4 (left) / ~3 (below)"}

@@ -1,9 +1,9 @@
 name: PAD_OVAL_49.55x17.35
 type: smd
-mask: 2.7   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): J4-J9 ovals 2.7
-description: "bare oval contact land 49.55 x 17.35 (stadium), no paste: J4 / J5 / J7 of board B (bottom)"
+mask: 2.7   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): J4-J9 ovals 2.7
+description: "bare oval contact land 49.55 x 17.35 (stadium), no paste: J4 / J5 / J7 of board Compact_PN_297_REV_2 (bottom)"
 note: >-
-  Board B (orchestrator, 2026-11-30, from the step-3 drafters' measurements): one type for the four ~49.5-long oval
+  Board Compact_PN_297_REV_2 (orchestrator, 2026-11-30, from the step-3 drafters' measurements): one type for the four ~49.5-long oval
   lands with a via inside (J4 / J5 by p3bm: length 49.8, heights J4 18.0 / J5 16.55; J7 by p3bn: 49.35 x 17.29; J8 by
   p3bn: 49.2 x 17.47, the same land with paste: PAD_OVAL_49.55x17.35_PASTE): the means 49.55 x 17.35 (every reading
   within ~0.5 except J4 / J5's heights, which p3bm itself averaged as one type: the reviewers look at them). J4 / J5 /

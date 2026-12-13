@@ -1,6 +1,6 @@
 name: MH_PTH_41_57
 type: tht
-mask: 3.1   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): H4 / H5 opening d 63.0 (top: merged into U3's window)
+mask: 3.1   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (pcb/Compact_Pro_PN_714_REV_D/reviews/step7a_survey_top|bottom.md): H4 / H5 opening d 63.0 (top: merged into U3's window)
 description: "plated mounting hole, finished hole 41.0 mil (1.04 mm); round pad d 56.8 on F.Cu and B.Cu only, no pad on the inner layers; no net (H4, H5)"
 note: >-
   Step 2, drafter r2c (2026-11-26). Hole = the plated hole wall read as the copper ring's INNER edge on the outer

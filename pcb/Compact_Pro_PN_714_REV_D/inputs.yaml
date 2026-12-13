@@ -1,11 +1,11 @@
-# Board C inputs (read-only photos). Not design decisions.
-# The user's v3 set for board C ("aligned_canon-v3-repaired c", 2026-11-26): board C = pcb2 of the photo pipeline,
+# Board Compact_Pro_PN_714_REV_D inputs (read-only photos). Not design decisions.
+# The user's v3 set for board Compact_Pro_PN_714_REV_D ("aligned_canon-v3-repaired c", 2026-11-26): board Compact_Pro_PN_714_REV_D = pcb2 of the photo pipeline,
 # layers aligned on the drill holes, the trace-repair project's confirmed fixes applied. Paths are relative to this
 # folder. All photos are 11904 x 4800 px and pre-aligned to C_1Top (the pipeline's report.json).
 # `mirror: true` = the file is as seen from the bottom and is mirrored on loading (KiCad draws in top view); the
 # bottom photos are used from `bottom_flipped\` instead (an exact mirror of `bottom\`: mean |difference| <= 0.02,
 # max 2 grey levels, step 1).
-# Stack order (top to bottom): board C was ground from BOTH faces: 8 / 10 = the first / second internal layer reached
+# Stack order (top to bottom): board Compact_Pro_PN_714_REV_D was ground from BOTH faces: 8 / 10 = the first / second internal layer reached
 # from the top, 9 / 11 = the first / second reached from the bottom.
 layers:
   F.Cu:    {file: "../../../aligned_canon-v3-repaired c/C/top/C_6TopNoMask_top.jpg", copper: light}

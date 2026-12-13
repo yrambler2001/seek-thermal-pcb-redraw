@@ -1,7 +1,7 @@
 # ORCHESTRATOR (2026-11-27): AGREED READING (step 4b) = team 2's file (n3_F: F1-F5 as team 2: J2.2 -> VE038 -> VE015, J2.3 -> VE034 -> VE017; U1.5 joined to U1.2;
 #   the west pour cut from the U5 pour at (661-666, 385); VCE010 isolated; U5.3 - VCE032 joined). Every difference between the
-#   two teams was settled by a third, independent visual reader (C/netlist/team3/spots_*.yaml,
-#   C/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
+#   two teams was settled by a third, independent visual reader (pcb/Compact_Pro_PN_714_REV_D/netlist/team3/spots_*.yaml,
+#   pcb/Compact_Pro_PN_714_REV_D/reviews/step4b_spots_n3_*.md); notes below are the original reader's.
 # team 2, F.Cu (reader n2_F): read by eye on view.py crops (bare photo + labelled overlay, 40-250 mil, zoom 4-30),
 # every via also on a 40x40 bare crop and with 16-direction cuts through its centre; doubtful places settled with
 # measure.py cut / level (numbers in notes are measure.py cut light-plateau extents on the F.Cu photo). Light = copper.

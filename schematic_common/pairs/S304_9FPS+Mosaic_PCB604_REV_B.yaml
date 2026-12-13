@@ -1,10 +1,10 @@
-# Role map of the pair project S304_9FPS + A vs the complete board C (tools/sch.py --pair draws the pair project
+# Role map of the pair project S304_9FPS + Mosaic_PCB604_REV_B vs the complete board Compact_Pro_PN_714_REV_D (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04): reviewed and rewritten from agent tc's
 # test map against the real pair project and both boards' nets.yaml; sources of the reasons: docs/SENSORS.md "4c sense
 # checks" + "Stop S2", pcb/S304_9FPS/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
-# Changes against the test map: A's L2 / L5 take C's filter roles (same refs, same template cam_mcu as C) and the
+# Changes against the test map: Mosaic_PCB604_REV_B's L2 / L5 take Compact_Pro_PN_714_REV_D's filter roles (same refs, same template cam_mcu as Compact_Pro_PN_714_REV_D) and the
 # sensor's L2 / L3 pass through; R1 (DNP) is not passed through (not fitted = no copper path: X1 clocks the die);
-# TP1 takes C's TP5 (the test land on die land 4 on both); extra / absent in groups with reasons.
+# TP1 takes Compact_Pro_PN_714_REV_D's TP5 (the test land on die land 4 on both); extra / absent in groups with reasons.
 #
 # Format
 #   pair / complete      the pair's name (<sensor>+<main>) and the complete board it is a split variant of
@@ -53,7 +53,7 @@ roles:
     J1: J1
     J2: J2
     L1: L1
-    L2: L2                                                      # camera data filter DATA0-3 (same as C's)
+    L2: L2                                                      # camera data filter DATA0-3 (same as Compact_Pro_PN_714_REV_D's)
     L5: {ref: L5, pins: {1: 8, 2: 7, 3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1}}   # DATA4-7, numbered the other way round
     L3: L3
     L4: L4
@@ -99,7 +99,7 @@ through:
   Mosaic_PCB604_REV_B:
     R2: [[1, 2]]                                                # MISO 100R into K2 (BOOT0)
   complete:
-    R5: [[1, 2]]                                                # C's PCLK series 100R (the pair: S304_9FPS's L1)
+    R5: [[1, 2]]                                                # Compact_Pro_PN_714_REV_D's PCLK series 100R (the pair: S304_9FPS's L1)
 extra:
   S304_9FPS:
     - {refs: [U2, C3, C8, C2, R5], note: "own LDO for the die (+2V8_CAM), EN on FPA_EN with a 22k pull-down"}

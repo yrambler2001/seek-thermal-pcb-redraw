@@ -1,13 +1,13 @@
-# Board B pour / plane rules, measured in step 6a (B/reviews/step6a_pour_survey_fcu.md (surveyor zsf),
+# Board B pour / plane rules, measured in step 6a (pcb/Compact_PN_297_REV_2/reviews/step6a_pour_survey_fcu.md (surveyor zsf),
 # step6a_pour_survey_bcu.md (zsb), step6a_plane_survey.md (zsp)). Design values, i.e. corrected by the layer reading
 # offsets (step 5a: F.Cu -0.2, B.Cu +0.2 on a width, the opposite on a gap; In1 / In4 0). Orchestrator's decisions
-# 2026-12-01; round metric values where one fits the readings (B's original is metric). They apply to zone fills only
+# 2026-12-01; round metric values where one fits the readings (Compact_PN_297_REV_2's original is metric). They apply to zone fills only
 # (condition A.Type == 'Zone'), so the routed copper keeps the board's own clearance; kicad-cli fills the zones with
-# them. A later rule wins in KiCad: rules in B/decisions/rules/<file>.yaml load after this file (by file name), and a
+# them. A later rule wins in KiCad: rules in pcb/Compact_PN_297_REV_2/decisions/rules/<file>.yaml load after this file (by file name), and a
 # zone-specific rule (A.Name == '<zone id>') there overrides these.
-# The user's rules (B/README.md "Step 6 method"): ONE RULE PER LAYER AND OBJECT TYPE; a local rule only where the
+# The user's rules (pcb/Compact_PN_297_REV_2/README.md "Step 6 method"): ONE RULE PER LAYER AND OBJECT TYPE; a local rule only where the
 # general rule would cut off copper that carries a join; the places where the photo's gap differs are listed in
-# B/README.md "Step 6a results" (known differences, to the user with crops).
+# pcb/Compact_PN_297_REV_2/README.md "Step 6a results" (known differences, to the user with crops).
 # Not rules (drawn per element by the drafters, from the same surveys; standards in README "Step 6a results"):
 #  - via reliefs F.Cu gap 10.4 / spoke 5.91, B.Cu gap 11.0 / spoke 5.91, spokes at 0 / 90 deg where copper lies beyond;
 #    pad pockets F.Cu gap 10.4, B.Cu 9.84, spoke 5.91, square with rounded corners (board.yaml relief_pads);

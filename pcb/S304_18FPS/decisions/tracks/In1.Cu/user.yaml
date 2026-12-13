@@ -1,4 +1,4 @@
-# S304_18FPS In1.Cu -- tracks drawn by the user in KiCad (out/S304_full_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
+# S304_18FPS In1.Cu -- tracks drawn by the user in KiCad (out/S304_18FPS_draw), taken by tools/kicad_import.py. They are the user's decisions: drafters keep them.
 - {id: TJ002, net: "FLAG+", w: 2.76, path: [V062, [177.7, 521.5], [439.5, 521.5], [532.9581, 428.0419], [532.9581, 389.9419], V045], note: "re-routed by the user in KiCad (2026-12-04; was TJ002: the agent's route is in git history)"}
 - {id: TJ001, net: "FLAG-", w: 2.76, path: [TH1.1, [83.76, 551.8], [454.2, 551.8], [532.9584, 473.0416], [597.9657, 473.0416], [625.7702, 445.2371], [625.7702, 398.2436], [583.2266, 355.7], V042], note: "re-routed by the user in KiCad (2026-12-04; was TJ001: the agent's route is in git history)"}
 - {id: TJ004, net: "FPA_EN", w: 2.76, path: [V030, [568.9, 294.1611], [629.5, 233.5611], V008], note: "re-routed by the user in KiCad (2026-12-04; was TJ004: the agent's route is in git history)"}

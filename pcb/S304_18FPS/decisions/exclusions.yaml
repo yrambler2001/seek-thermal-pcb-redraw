@@ -1,4 +1,4 @@
 # DRC findings accepted as the original has them (step 8a (orchestrator, 2026-12-03); the user's G4 answer 6a: exclusions for the dangling vias
-# and S304_Nano_27FPS's no-net islands, as A-D). Each is a KiCad DRC exclusion of that one item's marker, written into
+# and S304_Nano_27FPS's no-net islands, as the camera boards). Each is a KiCad DRC exclusion of that one item's marker, written into
 # the project by draw.py (with this id and note as its comment).
-- {id: EXF01, check: via_dangling, item: V057, note: "U3_4 (230.1, 460.0): ends the F.Cu trace from die land U3.4 (the user's number 3 on this via only); on B.Cu alone in a round pocket of the pour, no inner layer joins it: the original's dead end, as C's EXC03 VCW023 (g4m304 sec. 4)"}
+- {id: EXF01, check: via_dangling, item: V057, note: "U3_4 (230.1, 460.0): ends the F.Cu trace from die land U3.4 (the user's number 3 on this via only); on B.Cu alone in a round pocket of the pour, no inner layer joins it: the original's dead end, as Compact_Pro_PN_714_REV_D's EXC03 VCW023 (g4m304 sec. 4)"}

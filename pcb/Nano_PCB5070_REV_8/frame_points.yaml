@@ -1,5 +1,5 @@
-# Step 1 (board D): U2 ball centres measured on F.Cu with measure.py circle (photo px), nominal 0.8 mm grid (mm),
-# provisional frame of the measurement: A's scale, origin px (1700, 1067). Re-fit: tools/measure.py D fit D/frame_points.yaml
+# Step 1 (board Nano_PCB5070_REV_8): U2 ball centres measured on F.Cu with measure.py circle (photo px), nominal 0.8 mm grid (mm),
+# provisional frame of the measurement: Mosaic_PCB604_REV_B's scale, origin px (1700, 1067). Re-fit: tools/measure.py Nano_PCB5070_REV_8 fit pcb/Nano_PCB5070_REV_8/frame_points.yaml
 - {name: c1r0, px: [1975.33, 1237.35], nom: [0.8, 0.0]}
 - {name: c2r0, px: [2226.81, 1233.49], nom: [1.6, 0.0]}
 - {name: c3r0, px: [2484.49, 1234.66], nom: [2.4, 0.0]}

@@ -1,4 +1,4 @@
-# AGREED reading (orchestrator, 2026-12-01) = team 1 (n1_F) with the third reader n3_F's settlements: F1 split g11 (as team 2); F2 as team 1 (B/reviews/step4b_spots_n3_F.md).
+# AGREED reading (orchestrator, 2026-12-01) = team 1 (n1_F) with the third reader n3_F's settlements: F1 split g11 (as team 2); F2 as team 1 (pcb/Compact_PN_297_REV_2/reviews/step4b_spots_n3_F.md).
 # team 1, F.Cu (reader n1_F, 2026-12-01): read by eye on view.py crops (overview 2.4-4x, tiles 120 mil at 6x, fine areas 10-24x,
 # --overlay none for the bare photo); every link confirmed with point measurements: measure.py cut/level, batched along hand-picked
 # polylines (pathcheck/lvlpath) and 16-ray level probes just outside each via ring (light = spoke / trace, dark = anti-pad).

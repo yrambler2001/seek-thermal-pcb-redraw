@@ -1,5 +1,5 @@
 # F.Cu plain traces, area s (south of the BGA, y > 375), drafter fs, 2026-11-23. Groups F01 F04 F06 F11 F12 F13 F14
-# F17 F28 F29 F30 F31 F33-F43 (not F32/F41) F87-F93 of A/netlist/team1/F.Cu.yaml.
+# F17 F28 F29 F30 F31 F33-F43 (not F32/F41) F87-F93 of pcb/Mosaic_PCB604_REV_B/netlist/team1/F.Cu.yaml.
 # Evidence: measure.py on F.Cu (photo 4TopNoMask), Otsu threshold of the surroundings (printed 151-162, levels
 # ~84-88 / 224-236). "cut" = measure.py cut (angle 0 across verticals / diagonals, 90 across horizontals), "w" =
 # measure.py width --len 6..10 across the run (45 for x+y diagonals, 135 for x-y diagonals). Centreline constants:

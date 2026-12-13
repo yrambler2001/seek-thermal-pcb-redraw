@@ -1,9 +1,9 @@
-# Board D, sheet "USB" (page 4, A3; drafter xd, phase 2, 2026-12-04). D's own USB page (style 8: "D's own blocks")
+# Board Nano_PCB5070_REV_8, sheet "USB" (page 4, A3; drafter xd, phase 2, 2026-12-04). Nano_PCB5070_REV_8's own USB page (style 8: "Nano_PCB5070_REV_8's own blocks")
 # plus the template usb_phy. Flow left -> right on one line: USB-C plug P1 -> switch U7 -> ESD / common-mode filter U3
 # -> U2's USB0 balls (template usb_phy); the D- / D+ pair runs straight at y 2500 / 2600 from P1 to U2, across the
 # two frame gaps (style 1.4: main signal path, two wires).
 # Row 1: "USB-C plug" (P1, R5, FB2; tall: P1's 24 contacts), "USB switch and ESD" (U7, U3), "USB PHY" (usb_phy: U2
-# unit D, FB4, FB5, C4, R22 + D's own C13). Row 2, under the switch: "Authentication" (U6 MFI343, R6, R7, C5: D's own
+# unit D, FB4, FB5, C4, R22 + Nano_PCB5070_REV_8's own C13). Row 2, under the switch: "Authentication" (U6 MFI343, R6, R7, C5: Nano_PCB5070_REV_8's own
 # block in the style of template auth_mfi337, whose symbol is the MFI337).
 # Labels (13a): USB_DM_CONN / USB_DP_CONN global (J1's USB pads on MCU), I2C0_SDA / I2C0_SCL global (U2 unit G on
 # MCU); local USB_CC (a label pair: R5 hangs from the cable ground under P1, a wire would cross the pair), USB_DM_SW /
@@ -18,8 +18,8 @@ frames:
   - {at: [3900, 4900], size: [5400, 2900], title: "Authentication: I2C0 -> MFi coprocessor (U6)"}
 
 templates:
-  # D: FB4 / FB5 for L6 / L7, C4 (100nF) for C13; USB0_ID open on D (l_id omitted, no-connect below); the frame is
-  # drawn here (6600 wide for D's C13 on the rail, 3400 high as the switch frame beside it with its 4 notes) and the
+  # Nano_PCB5070_REV_8: FB4 / FB5 for L6 / L7, C4 (100nF) for C13; USB0_ID open on Nano_PCB5070_REV_8 (l_id omitted, no-connect below); the frame is
+  # drawn here (6600 wide for Nano_PCB5070_REV_8's C13 on the rail, 3400 high as the switch frame beside it with its 4 notes) and the
   # as-built note n_vdda moves down with the frame line
   - {template: usb_phy, at: [8300, 1200], refs: {T_U2: U2, T_L6: FB4, T_L7: FB5, T_C13: C4, T_R22: R22},
      omit: [f_phy, l_id, n_vdda]}
@@ -32,7 +32,7 @@ symbols:
   # ---- USB switch and ESD
   - {ref: U7, at: [5300, 2700], field_at: {Reference: [5450, 3300], Value: [5450, 3400]}}
   - {ref: U3, at: [7000, 2600], field_at: {Reference: [7150, 2200], Value: [7150, 2300]}}
-  # ---- PHY: D's 4.7uF on the USB0_VDDA3V3 rail, farther out than C4
+  # ---- PHY: Nano_PCB5070_REV_8's 4.7uF on the USB0_VDDA3V3 rail, farther out than C4
   - {ref: C13, at: [13500, 2050], rot: 180}
   # ---- Authentication
   - {ref: U6, at: [7300, 6500], field_at: {Reference: [7650, 6800], Value: [7650, 6900]}}
@@ -71,7 +71,7 @@ wires:
   - [U3.4, [6400, 2800]]
   - [U3.5, [6900, 3200], [7100, 3200], U3.8]
   - [[7000, 3200], [7000, 3300]]
-  # ---- PHY: D's C13 on the rail beyond C4
+  # ---- PHY: Nano_PCB5070_REV_8's C13 on the rail beyond C4
   - [[12300, 1800], [13500, 1800], C13.2]
   # ---- Authentication: SDA enters one row higher so R6 (on SCL) rises to +2V8 without crossing it
   - [[4900, 5900], [6800, 5900], [6800, 6500], U6.B1]

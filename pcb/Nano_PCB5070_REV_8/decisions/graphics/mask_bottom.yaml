@@ -1,4 +1,4 @@
-# Board D bottom (B.Mask): mask openings that are not land openings (step 7b, drafter d7b, 2026-11-25): P1's row-A
+# Board Nano_PCB5070_REV_8 bottom (B.Mask): mask openings that are not land openings (step 7b, drafter d7b, 2026-11-25): P1's row-A
 # finger openings where they reach beyond each pad's own opening (pad-level x expansion 1.65, footprints/P1.yaml).
 # Measured on B.Mask (registered; in the tongue no via checks it, the orchestrator's land check puts the fingers within
 # 0.5) with measure.py edges --ch s --thr 110 (the mask's saturation step, survey method): vertical cuts at each finger's

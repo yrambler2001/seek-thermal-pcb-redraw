@@ -1,6 +1,6 @@
 # F.Cu plain traces, area nw (x < 180 or y < 75), drafter fnw, step 5 (2026-11-23).
 # Groups owned: F02 F03 F10 F22 F23 F25 F26 F27 F69 F73 F82 F83 F84 F85 F86 F106 F107 F108 F109 F110 F111
-# (A/netlist/team1/F.Cu.yaml). Pours / areas of F02 and F03 are left to the zones step (see the report).
+# (pcb/Mosaic_PCB604_REV_B/netlist/team1/F.Cu.yaml). Pours / areas of F02 and F03 are left to the zones step (see the report).
 # Evidence: measure.py A cut F.Cu (and width, edges, level) at points chosen by eye on view.py crops; a helper in
 # the fnw scratchpad folder only batches measure.py cut / width at those points. Threshold = measure.py's Otsu
 # (levels ~84 / ~230; printed 151-164) unless a note says otherwise. "c" = centreline constant: x for vertical,

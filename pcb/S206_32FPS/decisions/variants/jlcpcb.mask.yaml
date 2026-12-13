@@ -5,7 +5,7 @@
 # separate openings is 4.18 (B.Mask, between R2's openings), F.Mask none below 7; no stub; the sensor-side window GMT01
 # runs to the outline (no edge strip). The tracks part's nudges move no opening.
 # 13a (JLCPCB only): land openings nearer than 0.09 mm (3.5433 mil) to copper of another net shrunk per pad to >= 3.5433
-# from it (C's / B's rule: expansion = floor(class expansion - (3.5433 - measured opening distance), 0.01), so the
+# from it (Compact_Pro_PN_714_REV_D's / Compact_PN_297_REV_2's rule: expansion = floor(class expansion - (3.5433 - measured opening distance), 0.01), so the
 # polygonised corner arcs of the readback are already in the number). R2's land type RARRAY4_0804_END_L17.9 is shared
 # with R3, so the entry is R2's own pad (part entry {ref, pads, mask}: parts.yaml mask_pads).
 mask:

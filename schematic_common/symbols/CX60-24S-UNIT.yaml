@@ -4,8 +4,8 @@ value: CX60-24S-UNIT
 description: "Hirose USB Type-C plug, paddle-card mount straddling the PCB edge: 2 x 12 contact fingers (B6 / B7 without plug contact) + 4 shell end pads"
 keywords: "USB C Type-C plug connector paddle"
 datasheet: ""
-source: "Hirose drawing ADC3-631979 (CX60-24S-UNIT, CL6240-0001-9), 'USB Type-C Plug Interface (Front View)': A1-A12 = GND TX1+ TX1- Vbus CC D+ D- SBU1 Vbus RX2- RX2+ GND, B1-B12 = GND TX2+ TX2- Vbus VCONN - - SBU2 Vbus RX1- RX1+ GND; the 4 wide end pads of 'RECOMMENDED PCB LAY OUT' = shell (S1-S4 = D's land names); pin order on the body as KiCad's Connector:USB_C_Plug"
-fits: "D's P1 land (A1-A12, B1-B12, S1-S4: 28 pads)"
+source: "Hirose drawing ADC3-631979 (CX60-24S-UNIT, CL6240-0001-9), 'USB Type-C Plug Interface (Front View)': A1-A12 = GND TX1+ TX1- Vbus CC D+ D- SBU1 Vbus RX2- RX2+ GND, B1-B12 = GND TX2+ TX2- Vbus VCONN - - SBU2 Vbus RX1- RX1+ GND; the 4 wide end pads of 'RECOMMENDED PCB LAY OUT' = shell (S1-S4 = Nano_PCB5070_REV_8's land names); pin order on the body as KiCad's Connector:USB_C_Plug"
+fits: "Nano_PCB5070_REV_8's P1 land (A1-A12, B1-B12, S1-S4: 28 pads)"
 units:
   - width: 15.24
     pins:

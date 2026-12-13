@@ -1,5 +1,5 @@
-# Board B step 6c batch 1: how the GND vias / lands in the west F.Cu pours join them (drafter zfw, 2026-12-01; zones
-# B/decisions/zones/fcu_west.yaml ZFW01-ZFW04). Standards (B/README.md "Step 6a results"): via relief gap 10.4, spoke 5.91 at
+# Board Compact_PN_297_REV_2 step 6c batch 1: how the GND vias / lands in the west F.Cu pours join them (drafter zfw, 2026-12-01; zones
+# B/decisions/zones/fcu_west.yaml ZFW01-ZFW04). Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via relief gap 10.4, spoke 5.91 at
 # 0 / 90 deg where the photo has copper (the gap pieces' corners rounded by board.yaml relief_round F.Cu 3.3); pad pockets
 # gap 10.4, spoke 5.91, square, corners rounded by relief_pads 3.3. L vias (VW001, VW003, VW032) take the N values (survey
 # zsf: L relief radius not settled; VW032 reads gap ~9.9). Solid, no entry: VW007, VW009, VW028, VW029, VW030, VW031 (bare

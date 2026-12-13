@@ -1,4 +1,4 @@
-# Board A: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 2; style 6.7, drafter xm's list in
+# Board Mosaic_PCB604_REV_B: ERC items that are the board's real design (orchestrator, 2026-12-04, phase 2; style 6.7, drafter xm's list in
 # schematic/reviews/sc2_xm.md). U2's unused / strap balls are bidirectional pins tied to VDD or GND as built; the rail
 # carries a PWR_FLAG (power output), so KiCad warns "Bidirectional and Power output are connected".
 - {type: pin_to_pin, where: "Symbol U2 Pin C10 [", note: "P2_7/ISP strap tied to VDD as built"}

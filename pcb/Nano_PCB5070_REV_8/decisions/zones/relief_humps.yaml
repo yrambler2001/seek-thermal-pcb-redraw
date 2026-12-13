@@ -1,4 +1,4 @@
-# Relief-hump keep-outs (orchestrator, 2026-11-26; the user's comments on D In1 at x ~51, y 143 / 181 / 219:
+# Relief-hump keep-outs (orchestrator, 2026-11-26; the user's comments on Nano_PCB5070_REV_8 In1 at x ~51, y 143 / 181 / 219:
 # 'possible to remove this hump?'). Where two vias' plane reliefs overlap (the via columns), the two relief gaps
 # merge into one hole; at its ends the plane fill between the two spokes ends in a rounded tip that pokes into
 # the hole, where the photo shows the gap (laminate). Each entry: a fill keep-out over that tip, traced from the

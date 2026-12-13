@@ -1,15 +1,15 @@
 name: PADS2x5_P50_24.8x17.75_bs1
 type: smd
-mask: 2.6   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (B/reviews/step7a_survey_top|bottom.md): J1 2.6 (J1.2-J1.10 ovals follow the lands); J1.1's own octagonal opening ~32.5 x 24.2 with ~7 chamfers: the bottom mask drafter (part level / mask graphic)
+mask: 2.6   # step 7a (orchestrator, 2026-12-01) from the surveys smtb / smbb (pcb/Compact_PN_297_REV_2/reviews/step7a_survey_top|bottom.md): J1 2.6 (J1.2-J1.10 ovals follow the lands); J1.1's own octagonal opening ~32.5 x 24.2 with ~7 chamfers: the bottom mask drafter (part level / mask graphic)
 teardrops: {length_ratio: 1.0, width_ratio: 1.0, max_length: 8.5, max_width: 15.5, curved: true, prefer_zone: false, note: "step 6 teardrops (drafter tdb, 2026-12-01): J1's oval lands (17.75 x 24.8): their thin (4.33 / 3.94) tracks flare more than the balls': photo (J1.2-J1.5, J1.9, J1.10) ~9.5 / 8.7 / 8.0 / 6.9 / 6.3 / 5.9 at s 0 / 0.5 / 1 / 2 / 3 / 4, back to the track at ~8. Drawn (15.5 wide, 8.5 long, curved) 9.3 / 8.5 / 7.9 / 6.9 / 6.1 / 5.5, rms 0.69 (with 2 TP ends); the round class 1.65, none 2.82, KiCad's default 3.40; tried 6-10 x 13-17 (0.87-1.36 before the per-pad J1.1). J1.1 (TBE030, flare ~3 long) has its own entry (teardrops/tdb.yaml). The USB pieces J1.9 / J1.10 (3.94): photo 9.6 / 9.0 / 8.6 / 7.5 and 10.2 / 9.5 / 8.9 / 7.7 at s 0 / 0.5 / 1 / 2, drawn 9.7 / 9.0 / 8.5 / 7.4 and 9.6 / 9.1 / 8.4 / 7.2: the pair's gap no narrower than the photo's; DRC unchanged"}
-description: "2 x 5 field of bare oval SMD lands 24.8 x 17.75 at 50 x 50 mil (1.27 mm), no paste (J1 of board B, bottom side: a programming / test pad field)"
+description: "2 x 5 field of bare oval SMD lands 24.8 x 17.75 at 50 x 50 mil (1.27 mm), no paste (J1 of board Compact_PN_297_REV_2, bottom side: a programming / test pad field)"
 note: >-
-  Board B, drafter p3bs1 (step 3, 2026-11-30). The same field as C's J1 (PADS2x5_P50_BE: 10 stadium lands 26.25 x
-  18.7 at 50 x 50, rows 2 x 5, pin 1 top-left at the user's dot) but B's lands are SMALLER by more than ~0.5 mil
-  (-1.45 long, -0.95 tall) -> B's own type. Numbering as C's (no datasheet; 2-row header convention: odd pins 1 3 5 7
+  Board Compact_PN_297_REV_2, drafter p3bs1 (step 3, 2026-11-30). The same field as Compact_Pro_PN_714_REV_D's J1 (PADS2x5_P50_BE: 10 stadium lands 26.25 x
+  18.7 at 50 x 50, rows 2 x 5, pin 1 top-left at the user's dot) but Compact_PN_297_REV_2's lands are SMALLER by more than ~0.5 mil
+  (-1.45 long, -0.95 tall) -> Compact_PN_297_REV_2's own type. Numbering as Compact_Pro_PN_714_REV_D's (no datasheet; 2-row header convention: odd pins 1 3 5 7
   9 in pin 1's row, even pins below, pin 2 next to pin 1: an assumption); rot 0 on the bottom puts pin 1 at the
   top-left in top view (board y = -local y).
-  Measured on B.Cu (unregistered photo; measure.py cut, Otsu 138-153; batches work/B/p3bs1/j1*.txt):
+  Measured on B.Cu (unregistered photo; measure.py cut, Otsu 138-153; batches work/Compact_PN_297_REV_2/p3bs1/j1*.txt):
   LENGTH (horizontal cuts on the row axes, free ends only): top row 954.77-979.47 (24.70), 1005.21-1029.67 (24.46),
   1054.99-1079.93 (24.94), 1155.55-1180.33 (24.78); bottom row 1005.12-1029.98 (24.86), 1155.42-1180.58 (25.15) ->
   24.8 (mean 24.82). HEIGHT (vertical cuts at each column +-4): top row 17.03-18.19 (mean ~17.5), bottom row
@@ -19,9 +19,9 @@ note: >-
   - 12.4) / 1167.94 -> least-squares 50.22 (residuals with 50.0: -0.47 .. +0.41); rows 385.85 / 435.99 (11 + 11 cuts)
   -> 50.14. Both read ~0.3-0.4 % large here near the board's right end (rv12b: the photos read x ~0.32 % larger than
   y, and misalign up to ~3.6 mil near the board ends; this part's own L3 / 0402 neighbours read +0.2 %): drawn at the
-  round 1.27 mm = 50 x 50 (C's J1 the same), each land within ~0.5 of its photo centre; step 4a re-places the part.
+  round 1.27 mm = 50 x 50 (Compact_Pro_PN_714_REV_D's J1 the same), each land within ~0.5 of its photo centre; step 4a re-places the part.
   Bare programming / test contacts: no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with the bottom part),
-  the user's rule for B (as C's J1). Mask / silk (the printed pin-1 mark beside J1.1): later steps.
+  the user's rule for Compact_PN_297_REV_2 (as Compact_Pro_PN_714_REV_D's J1). Mask / silk (the printed pin-1 mark beside J1.1): later steps.
 pads:
   - {num: 1, shape: oval, at: [-100.0, 25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
   - {num: 2, shape: oval, at: [-100.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
@@ -35,4 +35,4 @@ pads:
   - {num: 10, shape: oval, at: [100.0, -25.0], size: [24.8, 17.75], layers: [F.Cu, F.Mask]}
 graphics:
   # step 7b (drafter d7sb, 2026-12-01): J1's printed pin-1 dot (bottom silk; layer F.SilkS: component view, KiCad flips it).
-  - {layer: F.SilkS, kind: circle, c: [-126.43, 24.77], r: 3.425, fill: true, w: 0, note: "J1 pin-1 dot left of J1.1 (board view), touching via VCE030's ring on the photo (the user's B.Notes red dot). measure.py circle B.Mask 938 389 --thr 150 --rmax 8: centre (938.586, 387.855) photo, d 7.348 (65/70 rays, rms 2.9 px) -> design (940.81, 384.42) (+ (2.22, -3.44)), drawn d 7.35 - 0.5 = 6.85; tools/fplocal.py B J1 (round trip ok)"}
+  - {layer: F.SilkS, kind: circle, c: [-126.43, 24.77], r: 3.425, fill: true, w: 0, note: "J1 pin-1 dot left of J1.1 (board view), touching via VCE030's ring on the photo (the user's B.Notes red dot). measure.py circle B.Mask 938 389 --thr 150 --rmax 8: centre (938.586, 387.855) photo, d 7.348 (65/70 rays, rms 2.9 px) -> design (940.81, 384.42) (+ (2.22, -3.44)), drawn d 7.35 - 0.5 = 6.85; tools/fplocal.py Compact_PN_297_REV_2 J1 (round trip ok)"}

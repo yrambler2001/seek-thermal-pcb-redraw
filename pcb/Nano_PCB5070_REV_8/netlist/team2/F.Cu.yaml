@@ -1,6 +1,6 @@
-# Step 8 (orchestrator, 2026-11-25): X1 renumbered like board A (the user's choice): X1.1 <-> X1.3 and X1.2 <-> X1.4
+# Step 8 (orchestrator, 2026-11-25): X1 renumbered like board Mosaic_PCB604_REV_B (the user's choice): X1.1 <-> X1.3 and X1.2 <-> X1.4
 # swapped in this reading (the same physical lands; old X1.1 = top-left, now X1.3).
-# team 2, F.Cu (board D): read by eye on view.py crops (labels on/off, zoom 5-40), every trace followed end to end;
+# team 2, F.Cu (board Nano_PCB5070_REV_8): read by eye on view.py crops (labels on/off, zoom 5-40), every trace followed end to end;
 # point checks with measure.py (edges / cut / level) batched along chosen lines, rings and rays around each land
 # (brightness only, no region finding). Light = copper. One large pour covers most free area (see g_pour).
 # Overall doubts: the pour is one region only through a few long paths (listed in its note); VU018-J9 gap is narrow.

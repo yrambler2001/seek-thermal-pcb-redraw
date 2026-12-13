@@ -1,5 +1,5 @@
 # team 1, B.Cu (photo 3BottomNoMask, final set; plain layer B.Cu). Reader n1_B.
-# How: checklist = items.py A 0 0 645 725 --layer B.Cu (239 objects). As an aid, the photo was warped to board
+# How: checklist = items.py Mosaic_PCB604_REV_B 0 0 645 725 --layer B.Cu (239 objects). As an aid, the photo was warped to board
 # coordinates (5 px/mil), thresholded at Otsu 160.5 (closing 1 mil, opening 1.2 mil against scratches) and split into
 # connected copper regions; every object was assigned by its via ring / pad centre. That draft was then checked by eye
 # on 20 overlapping labelled tiles (175 x 165 mil) plus view.py zooms at every junction, spoke, near-miss and pour edge.

@@ -1,16 +1,16 @@
 name: ARRAY0804_8P_Mosaic_PCB604_REV_B
 type: smd
 model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0402.step", offset: [0, 0, 0], rotate: [0, 0, 0], scale: [1, 1, 1], source: "KiCad 10 library (Resistor_SMD)", note: "STEP 8 m8s (2026-12-03): S304_9FPS's R2 (10r x 4, the only part on this type; no MPN): 0804 resistor array 2.0 x 1.0 mm, pitch 0.5. B.Mask@Parts (crop work/S304_9FPS/views/m8s/R2_parts.png): straight square terminals, no notches in the body edge = the convex type. KiCad's R_Array_Convex_4x0402 (1.0 x 2.0 x 0.35 mm, pitch 0.5) is exact, unscaled; pins 1-4 down the -x column as KiCad's footprint: no offset / rotation (symmetric). Checked in private build m8s (kicad-cli GLB export; renders work/S304_9FPS/views/m8s): 1.000 x 2.000 x 0.350 mm, centred 0.00 mil on the 8 lands, seated on the bottom face, a terminal on every land."}
-description: "0804 (2.0 x 1.0 mm) 4-element array, 0.5 mm row pitch (board A's ARRAY0804_8P): S304_9FPS's 10r resistor array; 8 lands 20 x 9, columns 1.1 mm apart; 1-4 down the -x column, 5-8 up the +x column"
+description: "0804 (2.0 x 1.0 mm) 4-element array, 0.5 mm row pitch (board Mosaic_PCB604_REV_B's ARRAY0804_8P): S304_9FPS's 10r resistor array; 8 lands 20 x 9, columns 1.1 mm apart; 1-4 down the -x column, 5-8 up the +x column"
 note: >-
-  Board A's values (A/decisions/footprints/ARRAY0804_8P.yaml, the BK2010 ferrite arrays L5 / L2 of board A; geometry
-  and numbering only; renamed _A because board D has a different ARRAY0804_8P), verified on S304_9FPS's 10r array (the
+  Board Mosaic_PCB604_REV_B's values (pcb/Mosaic_PCB604_REV_B/decisions/footprints/ARRAY0804_8P.yaml, the BK2010 ferrite arrays L5 / L2 of board Mosaic_PCB604_REV_B; geometry
+  and numbering only; renamed _A because board Nano_PCB5070_REV_8 has a different ARRAY0804_8P), verified on S304_9FPS's 10r array (the
   left one, ~(59.1, 414.3); the user's '10r' on IMG_9519) by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/
-  arrmeas.py: the +x (free) column 70.95 / 70.25 / 70.25 / 69.94 .. 90.17 (B1) / 90.12 (B4) -> 19.2 / 20.2 long (A 20);
-  the -x column's inner ends 47.28 / 48.26 / 48.14 / 48.01 (its outer ends join a bus bar) -> inner gap 22.45 (A 23.31:
-  0.43 per side); widths 9.74 / 8.08 / 8.58 / 9.26 (A 9); row pitch 19.88 / 19.99 (0.5 mm = 19.69; residuals <= 0.3).
+  arrmeas.py: the +x (free) column 70.95 / 70.25 / 70.25 / 69.94 .. 90.17 (B1) / 90.12 (B4) -> 19.2 / 20.2 long (Mosaic_PCB604_REV_B 20);
+  the -x column's inner ends 47.28 / 48.26 / 48.14 / 48.01 (its outer ends join a bus bar) -> inner gap 22.45 (Mosaic_PCB604_REV_B 23.31:
+  0.43 per side); widths 9.74 / 8.08 / 8.58 / 9.26 (Mosaic_PCB604_REV_B 9); row pitch 19.88 / 19.99 (0.5 mm = 19.69; residuals <= 0.3).
   Plain lands (no enlarged end lands), unlike the 10R arrays of S206_32FPS / S206_8FPS / S304_18FPS
-  (RARRAY4_0804_END_L17.9). One instance. Isolated array, no polarity: element k between pad k and pad 9 - k (A's and
+  (RARRAY4_0804_END_L17.9). One instance. Isolated array, no polarity: element k between pad k and pad 9 - k (Mosaic_PCB604_REV_B's and
   the 4-element convention). Mask / paste / 3D: later steps.
 pads:
   - {num: 1, shape: rect, at: ["-0.55mm", "-0.75mm"], size: [20, 9]}

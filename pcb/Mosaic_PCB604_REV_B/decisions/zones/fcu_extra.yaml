@@ -1,5 +1,5 @@
 # Step 6c: leftover copper areas on F.Cu (photo 4TopNoMask), drafter zx. Zones ZX01-ZX02 (no join entries: no GND pad / via
-# Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and A/reviews/step8_zone_corners.md).
+# Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and pcb/Mosaic_PCB604_REV_B/reviews/step8_zone_corners.md).
 # inside ZX01; VL009 joins ZX02 solid through the neck drawn in its outline).
 # Method (docs/DRAFTING.md 'Drafting zones'): where a piece meets other-net copper the outline runs over / through that
 # item (pad / via names = their centres, tracks on their centrelines) and the pour rules (rules.yaml) make the gap;

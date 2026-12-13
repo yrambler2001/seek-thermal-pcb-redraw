@@ -39,7 +39,7 @@
 # bottom-right x + y 1047.61 (TC, 29/29, iqr 0.06); every other corner of the window differs from the photo by less
 # than 4 mil^2 (maskcheck's blobs at the vertices): square.
 # Inside the window: the 23 bond lands (U5, the window's left side 260.8 lies 5.1 left of their left ends), the die
-# (glued on top: the opening is drawn under it, as B's U3 window; nothing under the die is guessed), H1 (burnt round
+# (glued on top: the opening is drawn under it, as Compact_PN_297_REV_2's U3 window; nothing under the die is guessed), H1 (burnt round
 # it), H2, and the 6 open vias V001, V002, V012, V052, V067, V068 (cream rings with clover reliefs: open with the window,
 # board.yaml via_tent both tents every other via). TH1 / TH2 lie in the left block: their own land openings (board
 # default 1.9; F fits 1.92 / 1.63).

@@ -1,9 +1,9 @@
-# In3.Cu plain traces of board B (step 5, drafter t3, 2026-12-01). One entry per continuous trace of the agreed reading's
-# groups g01..g13 (B/netlist/agreed/In3.Cu.yaml); In3 on B has no pour, island or area: every group is plain via-to-via
+# In3.Cu plain traces of board Compact_PN_297_REV_2 (step 5, drafter t3, 2026-12-01). One entry per continuous trace of the agreed reading's
+# groups g01..g13 (pcb/Compact_PN_297_REV_2/netlist/agreed/In3.Cu.yaml); In3 on Compact_PN_297_REV_2 has no pour, island or area: every group is plain via-to-via
 # copper (g02 from TH2's In3 pad), all drawn here.
 # Evidence: profiles across the traces on In3.Cu with measure.py cut (--len 6-8 in the bundles, 10 single traces, 13 on the
 # wide g12; Otsu of the surroundings, levels laminate ~129-158 / copper ~216-229) at points chosen by eye on view.py crops
-# (work/B/views/t3/). Grinding streaks cross almost every trace: each spot = the median of 5 cuts 1 mil apart along the run,
+# (work/Compact_PN_297_REV_2/views/t3/). Grinding streaks cross almost every trace: each spot = the median of 5 cuts 1 mil apart along the run,
 # plateaus split by a dark gap < 2 mil joined (helper t3/cuts.py only batches measure.py cut at my points). Centreline
 # constants: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals; values in path order.
 # Widths are raw readings (In3 offset 0): thin traces read ~3.4-5.8 (streaked / glass spots low) -> thin class w 5; g12

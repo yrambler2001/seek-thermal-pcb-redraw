@@ -1,7 +1,7 @@
 # Step 6c: how the GND pads and vias join the B.Cu pours (drafter zb, 2026-11-23). Every GND via and pad inside a
 # B.Cu zone was looked at on the photo (zoom 8-16) and checked against the build with zonecheck (no MISSING / EXTRA
 # blob above ~10 mil^2 at a via / pad except where a note says so). Values: via relief gap 9.6, pad gap 9.1, spoke 6.4
-# (rules / survey A/reviews/step6a_pour_survey_outer.md B3, "survey" below: raw spoke widths, B.Cu reads 0.4 wide)
+# (rules / survey pcb/Mosaic_PCB604_REV_B/reviews/step6a_pour_survey_outer.md B3, "survey" below: raw spoke widths, B.Cu reads 0.4 wide)
 # unless the note gives own measurements (measure.py cut B.Cu ...; radial = cut --dark through the via centre at
 # 0 / 45 / 90 / 135 deg, +-26). GND pads with no entry join by their zone's connect: thermal (gap 9.1, spoke 6.4,
 # KiCad's spokes at 0 / 90 deg, a spoke that finds no copper is dropped); looked at on the photo, they match:

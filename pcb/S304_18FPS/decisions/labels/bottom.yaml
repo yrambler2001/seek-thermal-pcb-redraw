@@ -10,12 +10,12 @@
 # CLASS: printed cap ink 15.6 (clean labels L1 15.78, L2 15.13, L3 15.05, U2 15.65, R1 15.35, C9 15.84, R5 15.30, P3
 # 16.2: median 15.5-15.65; the survey g4m304 read 16.0 at another threshold), printed strokes 4.5-6.0 (L stems 5.5-5.6,
 # the 1's 5.1, U2 5.7-6.0, R1 4.5-5.4) -> drawn ink h + thick = 15.6 - 0.5 = 15.1 with thick = KiCad's cap 0.25 x
-# min(h, w) (2.85-3.02; the original's strokes are bolder than KiCad allows, as A-C); w per text so the drawn string has
+# min(h, w) (2.85-3.02; the original's strokes are bolder than KiCad allows, as Mosaic_PCB604_REV_B, Compact_PN_297_REV_2 and Compact_Pro_PN_714_REV_D); w per text so the drawn string has
 # the printed length - 0.5; at from the private build's readback of the drawn glyphs (scratchpad d4a304f/labfit.py):
 # the drawn ink box = the printed one shrunk 0.25 per side, x set by the baseline (the cleanest edge; KiCad's 4 rises
 # 0.56 above its cap line). Drawn boxes on target within 0.05 (readback).
 # Where the C of a C-label (and R5's / R2's first letter) is clipped round a tented via (the fab keeps the ink off the
-# via rings), the drawn glyph crosses the ring (not drawn as clipped: as C); where the cap line is lost to a via / an
+# via rings), the drawn glyph crosses the ring (not drawn as clipped: as Compact_Pro_PN_714_REV_D); where the cap line is lost to a via / an
 # opening rim, it comes from the baseline and the class height (marked).
 - {ref: L1, at: [421.74, 228.46], rot: 90, size: [12.12, 11.95], thick: 2.98, note: "printed ink x 413.16 .. 428.94 (the L's stem, x-cut y 222; the 1's stem 414.16 .. 428.69) / y 219.0 (the L's stem start, y-cuts x 415-424: 218.93-219.08) .. 238.4 (the 1's stem end 238.35-238.41; the trace-edge glint 238.6-239.6 below it left out); length 19.4. Drawn x 413.58 .. 428.68 / y 219.29 .. 238.17"}
 - {ref: L2, at: [342.71, 306.73], rot: 90, size: [12.09, 12.66], thick: 3.01, note: "printed ink x 334.77 .. 349.9 (the L's stem y 301.5: 334.78 .. 349.78; the 2's base y 313.5: 334.75 .. 349.95) / y 296.8 (the L's stem start, x 336-348: 296.43-297.55, median) .. 317.2 (the 2's foot 317.12-317.26; the glint line 317.4-318.4 left out); length 20.4. Drawn x 334.55 .. 349.65 / y 297.09 .. 316.98"}

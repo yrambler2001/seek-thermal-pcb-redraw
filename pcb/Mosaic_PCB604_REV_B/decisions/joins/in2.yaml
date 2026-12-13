@@ -1,7 +1,7 @@
 # Step 6c: joins of the In2.Cu GND pours (zones/in2.yaml). Drafter z2, 2026-11-23.
 # Every GND via inside an In2 pour joins by a relief on the photo (none solid, none in a closed gap): one `spokes`
 # entry each, with the spokes the photo shows (each via looked at on a 46-mil crop at zoom 8 with the drawn relief
-# over it: view.py In2.Cu --overlay auto, crops work/A/views/z2/v_<via>.png). Gap / spoke width: the decided values
+# over it: view.py In2.Cu --overlay auto, crops work/Mosaic_PCB604_REV_B/views/z2/v_<via>.png). Gap / spoke width: the decided values
 # (rules / survey step6a_pour_survey_inner.md In2-3: via relief gap 9.6, spoke 6.4; widths quoted below are the
 # survey's raw readings at r 12.5, cut In2.Cu --thr 175, design = raw - 0.5). "*" = a scratch on the spoke (the same
 # spoke reads 5-7.3 at r 11 / 13.5). A direction without a spoke is a relief slot / other-net cut-out on the photo.

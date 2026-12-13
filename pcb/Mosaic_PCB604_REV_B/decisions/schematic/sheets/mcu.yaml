@@ -1,12 +1,12 @@
-# Board A, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
-# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + A's
+# Board Mosaic_PCB604_REV_B, sheet "MCU" (page 3, A3), agent xm, 2026-12-04 (schematic phase 2; from dm2's proof).
+# Blocks (style 9): Clock + Reset and debug (template mcu_system), Straps and unused pins (template mcu_gpio + Mosaic_PCB604_REV_B's
 # own port-6 ties and boot notes), SPI flash (template spi_flash). Row 1: Clock | Reset and debug; row 2: Straps and
-# unused | SPI flash (C's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
-# Deltas against C (A's nets.yaml / parts, 2026-12-04):
-#   mcu_system: A's R3 has VDD on pads 1-4 (B / C: 5-8) -> omit [T_R3, r3_pullups], A's R3 at the template spot turned
-#     the other way (rot 90), same label column and VDD comb; C19, C20, C21 as C; J1 is on A's top side: the pad map
+# unused | SPI flash (Compact_Pro_PN_714_REV_D's places). U2 units here: B System, G GPIO, C SPIFI (style 6.5).
+# Deltas against Compact_Pro_PN_714_REV_D (Mosaic_PCB604_REV_B's nets.yaml / parts, 2026-12-04):
+#   mcu_system: Mosaic_PCB604_REV_B's R3 has VDD on pads 1-4 (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D: 5-8) -> omit [T_R3, r3_pullups], Mosaic_PCB604_REV_B's R3 at the template spot turned
+#     the other way (rot 90), same label column and VDD comb; C19, C20, C21 as Compact_Pro_PN_714_REV_D; J1 is on Mosaic_PCB604_REV_B's top side: the pad map
 #     is a top view.
-#   mcu_gpio: no auth chip on A (I2C0 balls open) -> omit i2c, no-connect D6 / E6; keeps boot3_p1_0, buck_mode,
+#   mcu_gpio: no auth chip on Mosaic_PCB604_REV_B (I2C0 balls open) -> omit i2c, no-connect D6 / E6; keeps boot3_p1_0, buck_mode,
 #     nc_g4; port 6: P6_1, P6_4, P6_9, P6_11 to GND (comb x 1200), P6_0, P6_5 open; six note lines: the frame is drawn
 #     4000 tall (omit straps_frame).
 #   spi_flash: C22 has +2V8 on pad 1 -> turn.
@@ -62,7 +62,7 @@ nc: [U2.D6, U2.E6, U2.H7, U2.F9]
 
 texts:
   # J1's pad map caption (J1_USER_2x5_P50: ovals 18.5 x 26 mil, pad 1 a rounded rectangle; printed dot above pad 1)
-  # rv5-3: three lines (pad 1's own shape named, as D's caption): the first moves up to 3100
+  # rv5-3: three lines (pad 1's own shape named, as Nano_PCB5070_REV_8's caption): the first moves up to 3100
   - {at: [11700, 3100], text: "Top side, right edge, beside U2's corner"}
   - {at: [11700, 3300], text: "Oval lands 0.47 x 0.66 mm, pad 1 a rounded rectangle"}
   - {at: [11700, 3500], text: "Silk dot above pad 1"}
@@ -72,8 +72,8 @@ texts:
   - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
-  # schematic/reviews/fw_pins/ rv2 1-2, fw_pins_A1 / A3, fw_pins_r2_compact_13x_ff (A: 1.3.0.8 8 Hz / FF, FF 4.16.1.7),
-  # fw_pins_r2_compact_48x (A: 4.8.1.7 / .9 / .20), XR 4.8.2.1 (docs/FIRMWARE.md b1 / b2; review rsn1 F3). The 304-sensor firmwares (2.27.1.33, 10.9.1.31, 4.218.1.15,
+  # schematic/reviews/fw_pins/ rv2 1-2, fw_pins_A1 / A3, fw_pins_r2_compact_13x_ff (Mosaic_PCB604_REV_B: 1.3.0.8 8 Hz / FF, FF 4.16.1.7),
+  # fw_pins_r2_compact_48x (Mosaic_PCB604_REV_B: 4.8.1.7 / .9 / .20), XR 4.8.2.1 (docs/FIRMWARE.md b1 / b2; review rsn1 F3). The 304-sensor firmwares (2.27.1.33, 10.9.1.31, 4.218.1.15,
   # 10.109.1.15, 3.10.1.25) and Compact Pro 1.0.3.x never write CLK2 and drive MODE on H6 themselves.
   - {at: [900, 8000], text: "As built: CLK2 (K6) tied to GND. The 206-sensor firmwares that run here set CLK2 to CLKOUT:"}
   - {at: [900, 8200], text: "Mosaic 8.108.1.19, 3.8.1.24; Compact 1.3.0.8 (8 Hz, FF), 4.8.1.x, XR 4.8.2.1, FF 4.16.1.7."}

@@ -1,12 +1,12 @@
 # Board S304_9FPS component side: the fab's marks (step 7, drafter d4a304h, 2026-12-03), traced on B.Fab (the user's G4
-# answer: documentation, not printed; a new fab prints its own UL mark and date code; as B / C / D). Two rows at x ~178-248,
+# answer: documentation, not printed; a new fab prints its own UL mark and date code; as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8). Two rows at x ~178-248,
 # y ~13-198, turned 90 deg like the designer's texts (rot 90, mirror true): row 1 the UL logo, "JK1", the triangle; row 2
 # "94V-0" and the date code "1519". Read on B.Mask@Parts (1_Bottom: the UL logo there is whole; on 4_Bottom it lies in
 # the scorched patch round H1) in the readable orientation (crops work/S304_9FPS/views/d4a304h/B_fab_r6p.png,
 # scratchpad d4a304h/ink_fab.png). Ink boxes as the designators (scratchpad d4a304h/inkbox.py on B.Mask@Parts: grey
 # >= 185, S <= 95, via discs r 8 left out); texts in KiCad's stroke font at the printed box (h + t = cap - 0.5, w so the
 # string has the printed length - 0.5, thick within KiCad's 25 % cap), `at` from the trial build's readback; the UL
-# logo's stylised raster shape is not traced (its two letters at its box, as B's logo letters); the triangle a filled
+# logo's stylised raster shape is not traced (its two letters at its box, as Compact_PN_297_REV_2's logo letters); the triangle a filled
 # polygon. Design = photo (silk registration 0).
 - {id: GFB01, layer: B.Fab, kind: text, text: "UL", at: [199.40, 43.68], rot: 90, size: [30.6, 32.7], thick: 7.65, mirror: true, note: "the UL recognition mark (a stylised U + L raster logo; burnt on 4_Bottom). Ink (1_Bottom) x 178.5 .. 217.25 (the box's x 168 start is the scorched copper's glare: x 178.5 from the readable crop) / y 17.0 .. 75.0. Drawn target x 178.75 .. 217.0 / y 17.25 .. 74.75"}
 - {id: GFB02, layer: B.Fab, kind: text, text: "JK1", at: [202.79, 111.82], rot: 90, size: [23.75, 24.76], thick: 5.5, mirror: true, note: "the fab's code 'JK1' (survey g4m304). Ink (1_Bottom) x 186.75 .. 216.50 / y 78.75 .. 143.75; stroke runs ~7.25 -> thick 5.5 (KiCad's cap 0.25 x 23.75 = 5.94). Drawn target x 187.0 .. 216.25 / y 79.0 .. 143.5"}

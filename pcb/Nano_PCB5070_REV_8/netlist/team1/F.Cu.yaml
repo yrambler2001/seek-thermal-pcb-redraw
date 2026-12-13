@@ -1,6 +1,6 @@
-# Step 8 (orchestrator, 2026-11-25): X1 renumbered like board A (the user's choice): X1.1 <-> X1.3 and X1.2 <-> X1.4
+# Step 8 (orchestrator, 2026-11-25): X1 renumbered like board Mosaic_PCB604_REV_B (the user's choice): X1.1 <-> X1.3 and X1.2 <-> X1.4
 # swapped in this reading (the same physical lands; old X1.1 = top-left, now X1.3).
-# team 1, F.Cu (board D). Read by eye on view.py crops (overview, 100-150 mil tiles, 40-70 mil crops at zoom 10-35 at
+# team 1, F.Cu (board Nano_PCB5070_REV_8). Read by eye on view.py crops (overview, 100-150 mil tiles, 40-70 mil crops at zoom 10-35 at
 # every junction), every connection then checked with measure.py point measurements chosen by me: edges / cut
 # profiles across the copper at 1-mil steps along the path I traced by eye (continuity, width), and rays from each
 # pad / via centre (5-deg and 15-deg steps) to see where copper leaves an object. No region finding / thresholding.

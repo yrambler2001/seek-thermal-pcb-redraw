@@ -1,5 +1,5 @@
 # team 1 (reader n1_2), In2.Cu: read by eye on view.py crops (30 tiles 150 x 165 mil at zoom 5 with labels, medium crops at zoom 6 over the trace bundles, zoom 10-12 crops at every close via / trace pass), gaps checked with measure.py cut / width --dark.
-# In2 on board B has NO pour or plane: only thin traces (plus wider runs g10) between via pads; every via not on a trace shows only its plated barrel (d ~9-11) in open laminate.
+# In2 on board Compact_PN_297_REV_2 has NO pour or plane: only thin traces (plus wider runs g10) between via pads; every via not on a trace shows only its plated barrel (d ~9-11) in open laminate.
 # The large pale-green patches (e.g. x 615-655 / y 180-280 around VCW022 / VCW024, x 980-1080 / y 230-330, the right end x 1240-1340, much of the left end) are NOT In2 copper: smooth, green-tinted (measure.py level r/g/b: R 169-177, G 202-211, B 169-183) while In2 copper is neutral and textured (R 210-224, G 210-222, B 196-209, wide p10-p90 spread); vias inside them show bare barrels with no clearance ring.
 # Not in the list but seen: TH1 (515.5, 47.6) and TH2 (475.9, 361.9) show only their plated barrel rings, no trace; the plated mounting holes likewise.
 - {group: g01, members: [VW015, VW025], note: "VW015 pad -> trace E to ~(130, 239) -> long 45-deg diagonal SE through (215, 300) -> ~(310, 385) -> E into VW025 pad"}

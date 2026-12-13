@@ -2520,7 +2520,7 @@ def cmd_names(a):
         if kn.startswith("Net-("):
             # KiCad stores a "/" of a pin name escaped in an automatic net name (Net-(U2E-P1_1{slash}BOOT0)); the
             # netlist export shows it unescaped; the PCB must hold the stored form, else the parity check flags it
-            # (orchestrator, phase 2: A / D's P1_1/BOOT0 stub)
+            # (orchestrator, phase 2: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8's P1_1/BOOT0 stub)
             kn = "Net-(" + kn[5:].replace("/", "{slash}")
         if kn != pcb_name:
             mapping[pcb_name] = kn
@@ -2621,8 +2621,8 @@ def pair_wrap_width(s, limit=PAIR_DIFF_WRAP, indent="    "):
 
 def pair_drop_flags(dr, joined, net_map):
     """In the pair project only (the board's Drawing in memory; its own project is not touched): leave out the
-    sensor board's PWR_FLAGs on nets the pair joins with the main board through P3 / J3 (GND, VIN_A, D's +2V8): the
-    main board drives or flags those nets, and two flags (or a flag and D's LDO output) on one net are a KiCad ERC
+    sensor board's PWR_FLAGs on nets the pair joins with the main board through P3 / J3 (GND, VIN_A, Nano_PCB5070_REV_8's +2V8): the
+    main board drives or flags those nets, and two flags (or a flag and Nano_PCB5070_REV_8's LDO output) on one net are a KiCad ERC
     error (review rv10-8). A flag on its own 200 mil stub (a wire to one power symbol, style 4.5) goes with its wire
     and power symbol; a frame left with nothing inside (the 'ERC power flags' frame) goes too.
     -> [(sheet name, net)] left out."""

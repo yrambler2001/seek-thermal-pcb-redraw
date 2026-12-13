@@ -1,4 +1,4 @@
-# team 1, B.Cu (board D): read by eye on view.py crops (bare photo + overlay, zoom 5-30) over the whole layer, every trace
+# team 1, B.Cu (board Nano_PCB5070_REV_8): read by eye on view.py crops (bare photo + overlay, zoom 5-30) over the whole layer, every trace
 # followed end to end; doubtful spots checked with measure.py cut/level (single profiles at chosen points, batched by small
 # scripts) and level samples on rings of r 10-14 around each via / 3 mil outside each pad (exits only, no region finding).
 # Three large pour regions: g01 (outer frame + left/middle + area under J3's bottom row), g02 (lower right: U1 EP, C14.2,

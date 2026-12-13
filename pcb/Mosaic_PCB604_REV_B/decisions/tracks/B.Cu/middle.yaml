@@ -1,8 +1,8 @@
 # B.Cu plain traces, drafter fbm (area "middle", 250 <= y < 520), step 5, 2026-11-23. Owned groups of
-# A/netlist/team1/B.Cu.yaml: g01 g02 g05 g09 g12 g13 g14 g17 g18 g25 g31 g32 g33 g34 g35 g36 g37 g38 g39 g44
+# pcb/Mosaic_PCB604_REV_B/netlist/team1/B.Cu.yaml: g01 g02 g05 g09 g12 g13 g14 g17 g18 g25 g31 g32 g33 g34 g35 g36 g37 g38 g39 g44
 # (drawn completely, also outside the area).
 # Evidence: measure.py cut / width / edges on B.Cu at points chosen by eye on view.py crops (zoom 6-25; crops in
-# work/A/views/fbm). Thresholds are Otsu's (printed ~153-170, laminate ~80-100 / copper ~222-249).
+# work/Mosaic_PCB604_REV_B/views/fbm). Thresholds are Otsu's (printed ~153-170, laminate ~80-100 / copper ~222-249).
 # Widths are raw readings (B.Cu offset -0.4): "w meas" = measure.py width --len 10 unless marked "cut".
 # Thin traces read 2.6-3.8 raw -> w 3. Wide: g13 trace, g32, g12, g25, the g01 land-via links -> w 8.5.
 # Own width: g14 VSSA (raw ~7.0 -> 6.6) and the R25.2-C12.2 link of g13 (raw ~6.6 -> 6.2).

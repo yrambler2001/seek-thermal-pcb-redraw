@@ -8,8 +8,8 @@
 # L1 / L2 on the template's pin points; L3, R1 and the filters' frame as S304_18FPS. (Printed U1 / U2 on the original;
 # L1 / L2 since 2026-12-07, silk text too, the user's order: until then own U1 / U2 and an own frame titled with
 # them.) R2 lines 4-5 CAM_VCC21, 3-6 CAM_VCC19, 2-7 CAM_VCC2, 1-8 unused: own R2 rot 270 + mirror x on the template's
-# points (die23 header), the template's comb and fan-out; +2V8 straight from P3.22 (D's J3.4, no LDO on this board);
-# caps as C (no turn); no test points; land 4 open (no-connect).
+# points (die23 header), the template's comb and fan-out; +2V8 straight from P3.22 (Nano_PCB5070_REV_8's J3.4, no LDO on this board);
+# caps as Compact_Pro_PN_714_REV_D (no turn); no test points; land 4 open (no-connect).
 # Replacement part (RP, 2026-12-07, agent rp3): L1-L3 carry "Replacement MPN: BLA2ABD221SN4D" as a fourth line under
 # each array (Reference, Value, MPN, Replacement MPN centred at x 2300, 100 mil apart; the tool puts the MPN and the
 # replacement under the field_at Value, T_L3 the same from the template): the 1410 mil line spans x 1595 .. 3005 inside

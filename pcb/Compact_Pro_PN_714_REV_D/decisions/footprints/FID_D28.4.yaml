@@ -1,12 +1,12 @@
 name: FID_D28.4
 type: smd
-mask: 3.35   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (C/reviews/step7a_survey_top|bottom.md): top 3.3 (d 34.9) / bottom ~3.4
+mask: 3.35   # step 7a (orchestrator, 2026-11-29) from the surveys smt / smb (pcb/Compact_Pro_PN_714_REV_D/reviews/step7a_survey_top|bottom.md): top 3.3 (d 34.9) / bottom ~3.4
 note: >-
-  Board C, drafter p3t (step 3, 2026-11-27). Fiducial: one round copper land without a hole, in a round clearance
+  Board Compact_Pro_PN_714_REV_D, drafter p3t (step 3, 2026-11-27). Fiducial: one round copper land without a hole, in a round clearance
   of d ~43.5 (F.Cu) / ~43.0 (B.Cu) in the pour (zones step). Three places, each with a land on BOTH faces
   (FID1-3 top, FID4-6 bottom). measure.py circle (Otsu; stained F.Cu lands at thr 120 / 135): F.Cu d 28.37 (FID1),
   28.38 / 28.26 (FID2), 28.46 (FID3); B.Cu 28.29 / 28.63 / 28.23 -> 28.4 (0.72 mm; 28 mil within 0.4: not clearly
   whole-mil). Fit rms 0.9-1.4 px. Mask: step 7; paste: none (step 8, below).
-  STEP 8 (the user's review, 2026-11-30: 'make test points, programming pins, small circles like near c26, sensor pads golden'; as A's TP7 / J1 and D's J1): no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with a bottom part): fiducials, not soldered (the small circles; FID5 is the one by C26 on the bottom, FID2 above it on the top); KiCad's 3D view then shows them in the copper finish (gold) instead of grey paste, and the paste layers (stencil) leave them out.
+  STEP 8 (the user's review, 2026-11-30: 'make test points, programming pins, small circles like near c26, sensor pads golden'; as Mosaic_PCB604_REV_B's TP7 / J1 and Nano_PCB5070_REV_8's J1): no solder paste (pad layers F.Cu + F.Mask; KiCad flips them with a bottom part): fiducials, not soldered (the small circles; FID5 is the one by C26 on the bottom, FID2 above it on the top); KiCad's 3D view then shows them in the copper finish (gold) instead of grey paste, and the paste layers (stencil) leave them out.
 pads:
   - {num: 1, shape: circle, at: [0, 0], size: 28.4, layers: [F.Cu, F.Mask]}

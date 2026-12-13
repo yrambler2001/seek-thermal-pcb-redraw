@@ -1,4 +1,4 @@
-# Board C: the symbol of every part (orchestrator, 2026-12-04, from schematic/reviews/symbols_sy1..3.md after the
+# Board Compact_Pro_PN_714_REV_D: the symbol of every part (orchestrator, 2026-12-04, from schematic/reviews/symbols_sy1..3.md after the
 # reviews rsy1 / rsy2). Family symbols: schematic_common/symbols/; stock: KiCad 10 libraries.
 - {refs: [R1, R4, R5, R8, R9, R10, R11, R19, R22, R24, R25, R26], symbol: "Device:R"}
 - {refs: [R2, R3], symbol: "Device:R_Pack04"}

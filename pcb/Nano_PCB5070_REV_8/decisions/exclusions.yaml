@@ -1,5 +1,5 @@
-# DRC findings accepted as the original has them (board D step 8a, orchestrator, 2026-11-25; the user's method: documented
-# exceptions, as on A). Each is a KiCad DRC exclusion of that one item's marker, written into the project by draw.py (with
+# DRC findings accepted as the original has them (board Nano_PCB5070_REV_8 step 8a, orchestrator, 2026-11-25; the user's method: documented
+# exceptions, as on Mosaic_PCB604_REV_B). Each is a KiCad DRC exclusion of that one item's marker, written into the project by draw.py (with
 # this id and note as its comment; tools/kicad_markers.py names the marker from the filled board).
 #
 # Floating copper islands: no-net zones kept although unconnected (the user's step-6 choice, island: never); KiCad reports

@@ -2,7 +2,7 @@
 # by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 13a
 # (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as little as needed: opening distance
 # = land distance - expansion, the value rounded down to 0.01; where one axis can keep its value, an [x, y] pair = draw.py's
-# `mask xy` polygon), 12a / D's webs answer (webs >= 4.05: none below it on this board apart from the 5a spots) and 5a (the
+# `mask xy` polygon), 12a / Nano_PCB5070_REV_8's webs answer (webs >= 4.05: none below it on this board apart from the 5a spots) and 5a (the
 # potting circle GMB02 | L1.3 / L1.4 and C4.1 | R2.6 merged into one opening: drawn as new mask graphics, see
 # the end). H1's land grown by the tracks drafter keeps its faithful opening (the orchestrator, 2026-12-03). Measured on the
 # readback of the private builds v9pmhj / v9pmhp (with the tracks drafter's and the pour drafter's part files) with

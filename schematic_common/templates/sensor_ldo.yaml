@@ -1,7 +1,7 @@
 # Template sensor_ldo (drafter yp, phase 3, 2026-12-04): the sensor boards' own 2.8 V LDO, VIN_A -> U2 LP5907 ->
-# +2V8_CAM, as TI's typical application and drawn with the look of ldo_main (A-D's U1): one horizontal rail line,
+# +2V8_CAM, as TI's typical application and drawn with the look of ldo_main (the camera boards' U1): one horizontal rail line,
 # input cap left of the IC, output cap right, the output named on a stub up where it is made. Unlike ldo_main, EN is
-# not tied to IN: it is driven from the main board (FPA_EN, P3.12 <- A's J3.14 = LPC4330 P2_10) and held low by R5
+# not tied to IN: it is driven from the main board (FPA_EN, P3.12 <- Mosaic_PCB604_REV_B's J3.14 = LPC4330 P2_10) and held low by R5
 # 22k, so the LDO (and the whole sensor board) is off until the main board enables it. The EN line comes in from the
 # left one row below the rail (FPA_EN global label in the column of the VIN_A symbol) and rises into EN right of C3's
 # texts, so nothing crosses; R5 hangs from it to GND (style 6.4). Local coordinates (mil): the frame's top-left =
@@ -18,7 +18,7 @@
 #   S304_18FPS:  identity.
 #   S206_8FPS:  refs T_C9: C8 (the half boards' output cap).
 #   S304_9FPS:  refs T_C9: C8. (C2, 1nF on +2V8_CAM at the die's R2, is the Sensor sheet's: die23's board-own part.)
-#   S304_Nano_27FPS has no LDO (+2V8 from D's J3.4): not placed there.
+#   S304_Nano_27FPS has no LDO (+2V8 from Nano_PCB5070_REV_8's J3.4): not placed there.
 # The PWR_FLAGs of VIN_A and GND are not in the template: each Power sheet has its own frame "ERC power flags"
 # (style 4.5); +2V8_CAM needs none (U2 OUT is a power output).
 # A4 (sensor boards' Power sheet): placed at [700, 900]; the frame is 5400 x 2800.

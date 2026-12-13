@@ -1,13 +1,13 @@
 # In2.Cu plain traces, whole layer, drafter t2, step 5 batch 1 (2026-11-27). Groups owned: i2g01..i2g13 of
-# C/netlist/agreed/In2.Cu.yaml. Not drawn here (zones, step 6): i2g01 (the main pour P, all 25 members) and i2g10 (pour
+# pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/In2.Cu.yaml. Not drawn here (zones, step 6): i2g01 (the main pour P, all 25 members) and i2g10 (pour
 # island Q inside the L loop: VCE002 by its pad's link E, VCE016 by spokes). No plain trace leaves either of them (the
 # VCE031 neck, VCE002's link, the spokes and the pour fingers are odd-shaped / pour copper). Drawn: i2g02..i2g09,
 # i2g11..i2g13, one entry per continuous trace (i2g07: T_d plus the branch A3 ending on T_d's centreline).
-# Evidence: measure.py C cut In2.Cu at points chosen by eye on view.py crops (work/C/views/t2/), --len 5-10 (thin) /
+# Evidence: measure.py Compact_Pro_PN_714_REV_D cut In2.Cu at points chosen by eye on view.py crops (work/Compact_Pro_PN_714_REV_D/views/t2/), --len 5-10 (thin) /
 # 9-10 (wide); a helper in the t2 scratchpad only batches those cuts. Threshold = Otsu of the spot (laminate ~100-140,
 # copper ~215-240). "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW (readings, then the value
 # drawn; readings at scratches / bends / pad flares left out and said so). Widths are raw readings (In2 offset -0.5,
-# docs/DRAFTING.md "Width classes, board C"): every signal trace reads 2.6-4.5 raw away from pads and scratches -> thin w 3;
+# docs/DRAFTING.md "Width classes, board Compact_Pro_PN_714_REV_D"): every signal trace reads 2.6-4.5 raw away from pads and scratches -> thin w 3;
 # i2g12 / i2g13 read 8.7-10.1 raw (design 8.2-9.6) -> wide w 9.
 # Ends: a via id when the measured axis passes within ~0.4 mil of the via centre (the run then aims at it: <= 0.4 mil
 # shift); otherwise the run stays on its axis and ends at the axis point nearest the centre (inside the pad, within

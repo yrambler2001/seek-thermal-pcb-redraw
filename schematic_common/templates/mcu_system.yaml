@@ -1,36 +1,36 @@
-# Template mcu_system (agent dm, 2026-12-04; schematic phase 1, pilot board C; fix round after review rv1; round 1b
+# Template mcu_system (agent dm, 2026-12-04; schematic phase 1, pilot board Compact_Pro_PN_714_REV_D; fix round after review rv1; round 1b
 # (dm2): re-spaced for the order codes (Reference / Value / MPN under every part) + J1's pad map; review rv4-4: R3
 # back beside J1, the map at the block's right end): two blocks of the
-# MCU sheet, "Clock" (X1 + load caps on U2 unit B's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B, C19 reset cap,
+# MCU sheet, "Clock" (X1 + load caps on U2 unit Compact_PN_297_REV_2's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B, C19 reset cap,
 # the J1 debug / USB pad field with its pad map, the R3 pull-up array). Local coordinates, mil; the Clock frame's
 # top-left = [0, 0].
 #
 # Clock: XTAL1 / XTAL2 drop 1200 mil apart so X1's code (centred above the crystal) clears both drops; the load caps
 # hang under the drops, their three field lines to the right (C20's code ends 170 mil before C21).
 # J1 is a pad field (no fitted part), drawn as one 10-pin column (Connector_Generic:Conn_01x10, pins = pad numbers):
-# pads 1-5 (TCK, TMS, TDI, TDO, RESET) are in U2 unit B's pin order, so the five debug lines run straight across;
+# pads 1-5 (TCK, TMS, TDI, TDO, RESET) are in U2 unit Compact_PN_297_REV_2's pin order, so the five debug lines run straight across;
 # pads 6-10 (GND, VBUS, GND, USB D+, USB D-) leave in a staircase downward (a GND above VBUS cannot both take a
 # power symbol on straight stubs at 100 mil pitch), VBUS turning left under pad 6's GND. The staircase starts 270 mil
 # right of C19's code.
-# R3's line order (B / C: pads 1-4 = TCK, DBGEN, RESET_N, TMS) crosses U2's order in any wired drawing, so R3 sits
+# R3's line order (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D: pads 1-4 = TCK, DBGEN, RESET_N, TMS) crosses U2's order in any wired drawing, so R3 sits
 # right of J1 with a local label per line (one column) and its VDD comb; the debug lines carry the partner labels.
 # J1's pad map (style 6.11) closes the block on the right (the circuit first, then the drawing; its title names J1):
-# the pads as the fixture sees them, the board's side decides the view (B / C bottom, A / D top). Each board adds
+# the pads as the fixture sees them, the board's side decides the view (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D bottom, Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 top). Each board adds
 # its own two-line caption under the map (where J1 sits on the board, land size / pin-1 mark) at local [11000, 2600]
 # and [11000, 2800] (texts in the board's sheet file: the facts differ per board).
 #
-# Boards: A, B, C, D (same balls, same nets on all four; checked against each nets.yaml 2026-12-04).
+# Boards: Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 (same balls, same nets on all four; checked against each nets.yaml 2026-12-04).
 # Deltas:
-#   - R3 (id r3_pullups): drawn for B / C. A / D have VDD on pads 1-4 and DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK on
+#   - R3 (id r3_pullups): drawn for Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D. Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 have VDD on pads 1-4 and DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK on
 #     5-8: omit [T_R3, r3_pullups] and place their R3 at local [10100, 900] rot 90 (pads 5-8 on the left, top to
 #     bottom DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK; 4-1 on the right), field_at Reference [10100, 1300, center],
 #     Value [10100, 1400, center], the same four 200 mil stubs to local labels at x 9700 (their names in that
 #     order) and the same VDD comb (x 10500, VDD at [10500, 600]) (work/schematic/dm2/A_sch/).
-#   - C19: D has GND on pad 1 (A, B, C: RESET_N): D `turn: [T_C19]`.
-#   - Pad map: A / D top view (J1 on the top side), up to 2000 x 1800 mil; B / C bottom view, 1700 x 2000.
+#   - C19: Nano_PCB5070_REV_8 has GND on pad 1 (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D: RESET_N): Nano_PCB5070_REV_8 `turn: [T_C19]`.
+#   - Pad map: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 top view (J1 on the top side), up to 2000 x 1800 mil; Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D bottom view, 1700 x 2000.
 # Nets: labels / power symbols use the family names (naming_nets.md): TCK_SWCLK, TMS_SWDIO, TDI, TDO_SWO, RESET_N,
 # DBGEN (local: they stay on this sheet), USB_DP_CONN / USB_DM_CONN (global, to the USB sheet), VBUS, VDD, GND.
-description: "Clock (X1 24 MHz + C20 / C21) and Reset and debug (U2 unit B, C19, J1 debug / USB pad field as one 10-pin column + its pad map, R3 pull-ups) of the LPC4330 main boards A, B, C, D; R3 drawn for B / C (A / D omit r3_pullups and place theirs), D turns C19"
+description: "Clock (X1 24 MHz + C20 / C21) and Reset and debug (U2 unit B, C19, J1 debug / USB pad field as one 10-pin column + its pad map, R3 pull-ups) of the LPC4330 main boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8; R3 drawn for Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D (Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 omit r3_pullups and place theirs), Nano_PCB5070_REV_8 turns C19"
 uses:
   T_U2: "family:LPC4330FET100"
   T_X1: "family:XRCGB24M"
@@ -47,11 +47,11 @@ frames:
 symbols:
   # ---- Clock: X1 horizontal between XTAL1 / XTAL2, a load cap under each end (style 6.3)
   - {ref: T_X1, at: [1300, 1500], field_at: {Reference: [1300, 950, center], Value: [1300, 1050, center]}}
-  - {ref: T_C20, at: [700, 2000], rot: 180}          # pad 2 XTAL1 up, pad 1 GND down (A-D)
-  - {ref: T_C21, at: [1900, 2000]}                   # pad 1 XTAL2 up, pad 2 GND down (A-D)
+  - {ref: T_C20, at: [700, 2000], rot: 180}          # pad 2 XTAL1 up, pad 1 GND down (the camera boards)
+  - {ref: T_C21, at: [1900, 2000]}                   # pad 1 XTAL2 up, pad 2 GND down (the camera boards)
   # ---- Reset and debug
   - {ref: T_U2, unit: 2, at: [4700, 1200]}
-  - {ref: T_C19, at: [6400, 1700]}                   # A, B, C: pad 1 RESET_N up, pad 2 GND down (D: turn)
+  - {ref: T_C19, at: [6400, 1700]}                   # Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D: pad 1 RESET_N up, pad 2 GND down (Nano_PCB5070_REV_8: turn)
   - {ref: T_J1, at: [8900, 1200], field_at: {Reference: [9050, 1550], Value: [9050, 1650]}}
   - {ref: T_R3, at: [10100, 1000], rot: 270, field_at: {Reference: [10100, 1300, center], Value: [10100, 1400, center]}, id: r3_pullups}
 
@@ -78,7 +78,7 @@ wires:
   - [T_J1.8, [8100, 1500], [8100, 1900]]
   - [T_J1.9, [8300, 1600], [8300, 2300], [9000, 2300]]
   - [T_J1.10, [8500, 1700], [8500, 2100], [9000, 2100]]
-  # ---- R3 pull-ups (B / C): a label per line on the left (one column), VDD comb on the right
+  # ---- R3 pull-ups (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D): a label per line on the left (one column), VDD comb on the right
   - [T_R3.1, [9700, 800]]
   - [T_R3.2, [9700, 900]]
   - [T_R3.3, [9700, 1000]]
@@ -100,7 +100,7 @@ labels:
   # J1's USB pads
   - {net: USB_DM_CONN, at: [9000, 2100], dir: right, kind: global, shape: bidirectional}
   - {net: USB_DP_CONN, at: [9000, 2300], dir: right, kind: global, shape: bidirectional}
-  # R3 (B / C)
+  # R3 (Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D)
   - {net: TCK_SWCLK, at: [9700, 800], dir: left, kind: local, id: r3_pullups}
   - {net: DBGEN, at: [9700, 900], dir: left, kind: local, id: r3_pullups}
   - {net: RESET_N, at: [9700, 1000], dir: left, kind: local, id: r3_pullups}
