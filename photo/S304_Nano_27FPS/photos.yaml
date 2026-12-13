@@ -1,0 +1,139 @@
+# S304_Nano_27FPS: the published photos (tools/publish_photos.py). Board point -> photo px: the board's frame (decisions/frame.yaml with the photo layer's registration) gives the source px; minus crop_px[0:2]; the caption strip lies below the photo.
+photos:
+- layers:
+  - F.Cu
+  - F.Mask
+  files:
+  - F.Cu.avif
+  - F.Mask.avif
+  photo_layer: F.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 3825470
+  sha256: bf4bf162063e5c0fae4c2e71920d83b85c1d5ddac76ba90874a63f94e5cea6db
+- layers:
+  - In1.Cu
+  - In2.Cu
+  files:
+  - In1.Cu.avif
+  - In2.Cu.avif
+  photo_layer: XRayRaw
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 710583
+  sha256: 44057e4acf9c2706ae84c9c436eb898c94dc257fa511a87a54adab2cd32a1f8f
+- layers:
+  - B.Cu
+  files:
+  - B.Cu.avif
+  photo_layer: B.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 6091221
+  sha256: a26324419c4327265f2730a15732f91b80943a000736f188c3cce4bf02dce392
+- layers:
+  - B.Mask
+  files:
+  - B.Mask.avif
+  photo_layer: B.Mask
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 4032142
+  sha256: dc68bd4c97c70b59b8707af6a18754e74ae3b982216a9413256c433cd15a3e32
+- layers:
+  - X-ray 2 global
+  files:
+  - X-ray 2 global.avif
+  photo_layer: XRayEq
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 902993
+  sha256: aa3e0bafe71c78f49ec1006ad4e6cee713658939740add4997059cda5c016228
+- layers:
+  - X-ray 3 global + detail
+  files:
+  - X-ray 3 global + detail.avif
+  photo_layer: XRayEqDetail
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 1808021
+  sha256: 802147c6d224970ca1ef36e49b179dff46b49dda41772a19eafcd52d211e8935
+- layers:
+  - X-ray 4 detail
+  files:
+  - X-ray 4 detail.avif
+  photo_layer: XRayDetail
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5632
+  - 6464
+  caption_strip_px: 142
+  size_px:
+  - 5632
+  - 6606
+  px_per_mil: 8.1476
+  quality: 85
+  bytes: 2538782
+  sha256: f7162483f183c48560fd4ced540aaeeb139127710bd33cd1661a9b59b02d941f

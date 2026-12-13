@@ -1,0 +1,154 @@
+# Mosaic_PCB604_REV_B: the published photos (tools/publish_photos.py). Board point -> photo px: the board's frame (decisions/frame.yaml with the photo layer's registration) gives the source px; minus crop_px[0:2]; the caption strip lies below the photo.
+photos:
+- layers:
+  - F.Cu
+  files:
+  - F.Cu.avif
+  photo_layer: F.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 5845725
+  sha256: a88171e62269362cf494e3d2a033c996fddf5a24c02e270db5ba07769a66ff70
+- layers:
+  - In1.Cu
+  files:
+  - In1.Cu.avif
+  photo_layer: In1.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 6247709
+  sha256: 98d6db5d1f189d815c59e636b3ce25a4bf8c1de6f56c2999b68028edea5d8c88
+- layers:
+  - In2.Cu
+  files:
+  - In2.Cu.avif
+  photo_layer: In2.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 5526533
+  sha256: c266f623c68fc6689c1cd859ef1f0c9a8d3af660114ff9917b460f4009eae425
+- layers:
+  - In3.Cu
+  files:
+  - In3.Cu.avif
+  photo_layer: In3.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 5779504
+  sha256: e464fdb9c182a9af3743b95d8c68ffbb061d6e5df74bcf5cc2adfb2a69fc0988
+- layers:
+  - In4.Cu
+  files:
+  - In4.Cu.avif
+  photo_layer: In4.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 6120923
+  sha256: d1dcf84f9f7eb9c438431872599ca4acc2228ea8943663d3fcee8feefe137638
+- layers:
+  - B.Cu
+  files:
+  - B.Cu.avif
+  photo_layer: B.Cu
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 5798133
+  sha256: 5cf4adb993f95f12845baaccac9b6d0bf19d54d3865387df3ace954ee73aaff8
+- layers:
+  - F.Mask
+  files:
+  - F.Mask.avif
+  photo_layer: F.Mask
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 4761043
+  sha256: a544443167f1d36e72c3316845c9a81c00220ad4efb98c54e87887ffa6759511
+- layers:
+  - B.Mask
+  files:
+  - B.Mask.avif
+  photo_layer: B.Mask
+  mirrored: false
+  crop_px:
+  - 0
+  - 0
+  - 5696
+  - 6272
+  caption_strip_px: 138
+  size_px:
+  - 5696
+  - 6410
+  px_per_mil: 8.1509
+  quality: 85
+  bytes: 5128261
+  sha256: d0139dc27f35182fbc152d4d1800e5f06d2cf0884ad2e787579640d695ac11b5

@@ -24,3 +24,4 @@ sym-lib-table text eol=lf
 *.step binary
 *.png binary
 *.jpg binary
+*.avif binary
