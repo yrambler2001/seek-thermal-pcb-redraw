@@ -14,7 +14,10 @@ Copied (an allow-list; anything else is left out and counted in the summary):
   boardview        <boardview>/ .brd .d356 and the viewer .html
   schematic PDF    <schematic review>/*_schematic.pdf (not the review page: 93 MB of regenerable JS)
   fab              fab/<set>/<finish>/*_drawing.pdf, fab/<set>/<assembly>/*.csv; the zips only with --with-zips
-Never copied: 3dmodels/ (manufacturer STEP models), STEP / VRML files, .kicad_prl*, *.generated, the KiCad XML
+  own 3D models    each build's 3dmodels/ (where draw.py puts the models the board's ${KIPRJMOD}/3dmodels/ names): only
+                   the owner's own models: a Sensor_COB_*.step / Shutter_PaddleCoil_*.step whose name AND content
+                   (sha256) equal a git-tracked */models/ file; --no-own-models leaves them out
+Never copied: the other 3dmodels/ files (manufacturer STEP models), STEP / VRML files, .kicad_prl*, *.generated, the KiCad XML
 netlists and the pairs' check/ (both hold the absolute project path), fp-info-cache, autosave / lock / backup files,
 .history/, the answered, user (holds a JUNCTION to the photos), selftest and compare folders, the pcb review pages.
 Links, junctions and other reparse points are never followed (os.scandir + the reparse-point attribute, no copytree).
@@ -49,9 +52,10 @@ Options:
   --boards LIST     comma list of boards (paths.py names) and pairs ("S+M" or the stem "S_M"); default every
                     camera / sensor board and every pair. A pair brings its two boards (its footprint libraries).
   --with-zips       also the fab zips (default off: they belong on GitHub Releases)
-  --step clean      one STEP per board (its faithful build): kicad-cli exports the exported, model-less copy in a
-                    temp folder (the manufacturer models are missing there and left out; KiCad's stock models stay),
-                    the STEP is checked for manufacturer names and written beside the board as <B>.step
+  --step clean      one STEP per board (its faithful build): kicad-cli exports the exported copy in a temp folder
+                    (with its own models; the manufacturer models are missing there and left out; KiCad's stock models
+                    stay), the STEP is checked for manufacturer names and written beside the board as <B>.step
+  --no-own-models   leave the owner's own 3D models out too (no 3dmodels/ at all)
   --step none       no STEP (default)
   --clean           replace an existing DIR (only a folder this tool made, see above)
   --allow-tracked   accept a --dest with git-tracked files (a committed export being refreshed)
@@ -76,8 +80,11 @@ Final checks (any problem fails the export: exit 1, EXPORT_FAILED.txt lists the 
     allowed: PDF_IMAGE_ALLOW is empty); a KiCad (image ...) / (data ...) / (embedded_files ...) block, a
     kicad-embed:// link, zstd-base64 data ("KLUv/")
   - no file over 50 MB, no relative path over 180 characters, no link / junction / reparse point
-  - no 3dmodels/ (or other never-copied) folder, no never-copied file kind, nothing outside the allow-list's kinds
-  - a STEP only if it names no manufacturer model (MAKER below); no .stp / .wrl / .igs at all
+  - 3dmodels/ holds only allowed own models (name pattern + the content of a git-tracked */models/ file of that
+    name: a renamed manufacturer model fails); no other never-copied folder or file kind, nothing outside the
+    allow-list's kinds
+  - a STEP only if none of its strings (PRODUCT names ...) names a manufacturer (MAKER below; numbers such as the
+    coordinate 1.785724259453 do not count); no .stp / .wrl / .igs at all
 On success: DIR/MANIFEST.sha256 (sha256sum format, relative paths) and a summary (files and MB per kind, what was
 stripped and what was left out).
 """
@@ -135,10 +142,15 @@ KICAD_TEXT = PROJECT_SUFFIXES | {".kicad_mod", ".kicad_wks"}
 # the kinds a published tree may hold at all (checked over the destination)
 DEST_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".brd", ".d356", ".html", ".pdf", ".csv", ".zip", ".step"}
 
-DENY_DIR_NAMES = {"3dmodels", "check", ".history"}            # + *-backups and the layout's own (deny_dir_names())
+DENY_DIR_NAMES = {"check", ".history"}            # + *-backups and the layout's own (deny_dir_names())
+MODELS_DIR = "3dmodels"        # draw.py's models folder beside a built board (${KIPRJMOD}/3dmodels/<name>)
+# the owner's own 3D models (published in git, commit 6a96979); everything else in 3dmodels/ is a manufacturer's
+OWN_MODEL_NAME = re.compile(r"^(?:Sensor_COB_|Shutter_PaddleCoil_)[^/\\]*\.step$")
+TRACKED_MODEL = re.compile(r"(?:^|/)models/[^/]+$")              # a git-tracked <folder>/models/<file>
 DENY_FILE = re.compile(r"\.kicad_prl|\.generated$|fp-info-cache|_autosave-|\.lck$|\.xml$|\.bak$|~$|^~", re.I)
 MODEL_FILE = re.compile(r"\.(step|stp|wrl|wrz|igs|iges|x_t|stl)$", re.I)
 MAKER = re.compile(r"DF40|CX60|Hirose|59453|Amphenol|ECMF02|BK20104|Taiyo[ _-]?Yuden|SamacSys", re.I)
+STEP_STRING = re.compile(rb"'(?:[^']|'')*'")     # a STEP string ('...'): MAKER is matched in these only
 # ONE name rule for what the photos add: the "Photo ..." layer presets (.kicad_pro) and the "Photo ..." / "X-ray ..."
 # user-layer names (.kicad_pcb); "Board, no photos" (a kept preset) does not match
 PHOTO_NAME = re.compile(r"^(?:Photo|X-?ray)\b", re.I)
@@ -332,6 +344,41 @@ def leak_hits(data: bytes, mode: str):
             yield "drive path", m
 
 
+# ------------------------------------------------------------------------------------------------- own 3D models
+@lru_cache(maxsize=None)
+def own_models() -> dict:
+    """{sha256 of the content: {file names}} of the git-TRACKED */models/ files named like an own model (the blobs
+    from the index: git ls-files -s, git cat-file); {} without git (then no own model is allowed)."""
+    out = defaultdict(set)
+    try:
+        r = subprocess.run(["git", "-C", str(paths.ROOT), "ls-files", "-s", "-z"], capture_output=True, timeout=120)
+        if r.returncode:
+            return {}
+        blobs = {}
+        for rec in r.stdout.decode("utf-8", errors="replace").split("\0"):
+            meta, _, path = rec.partition("\t")
+            name = path.rsplit("/", 1)[-1]
+            if path and TRACKED_MODEL.search(path) and OWN_MODEL_NAME.match(name):
+                blobs.setdefault(meta.split()[1], set()).add(name)
+        for blob, names in blobs.items():
+            c = subprocess.run(["git", "-C", str(paths.ROOT), "cat-file", "blob", blob], capture_output=True, timeout=120)
+            if c.returncode == 0:
+                out[hashlib.sha256(c.stdout).hexdigest()] |= names
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    return dict(out)
+
+
+def own_model_ok(name: str, data: bytes) -> bool:
+    """An allowed own model: the own-model name pattern, and name + content equal a git-tracked */models/ file."""
+    return bool(OWN_MODEL_NAME.match(name)) and name in own_models().get(hashlib.sha256(data).hexdigest(), ())
+
+
+def step_makers(data: bytes) -> list:
+    """The manufacturer names in a STEP's strings (PRODUCT names ...; not in numbers)."""
+    return sorted({m.group(0) for s in STEP_STRING.findall(data) for m in MAKER.finditer(s.decode("latin-1"))})
+
+
 # ------------------------------------------------------------------------------------------------- walking
 def is_reparse(st) -> bool:
     return bool(getattr(st, "st_file_attributes", 0) & REPARSE)
@@ -455,6 +502,7 @@ class Plan:
         self.files = []                              # (src, rel posix, kind)
         self.skipped = defaultdict(lambda: [0, 0])   # reason -> [files, bytes]
         self.links = []
+        self.untracked_models = []                   # own-model names left out: content not the git-tracked one
 
     def skip(self, reason, n, b):
         x = self.skipped[reason]
@@ -469,7 +517,7 @@ def variant_dirs(B: str) -> list:
             if not is_link(e) and e.is_dir(follow_symlinks=False) and (Path(e.path) / f"{B}.kicad_pcb").is_file()]
 
 
-def classifier(name: str, is_board: bool, with_zips: bool):
+def classifier(name: str, is_board: bool, with_zips: bool, own: bool = True):
     """kind(p) -> the kind of an allowed file, else None."""
     if is_board:
         projects = [paths.board_out(name)] + variant_dirs(name)
@@ -487,6 +535,8 @@ def classifier(name: str, is_board: bool, with_zips: bool):
                 return "lib table"
         if par.suffix == ".pretty" and par.parent in projects and suf == ".kicad_mod":
             return "kicad_mod (footprints)"
+        if own and par.name == MODELS_DIR and par.parent in projects and OWN_MODEL_NAME.match(p.name):
+            return "own 3D model" if own_model_ok(p.name, p.read_bytes()) else None
         if bview is not None and par == bview and suf in BOARDVIEW_SUFFIXES:
             return "boardview"
         if par == review and p.name.endswith("_schematic.pdf"):
@@ -502,33 +552,39 @@ def classifier(name: str, is_board: bool, with_zips: bool):
     return kind
 
 
-def collect(plan: Plan, top: Path, kind, denied: set):
+def collect(plan: Plan, top: Path, kind, denied: set, own: bool = True):
     for e in entries(top):
         p = Path(e.path)
         if is_link(e):
             plan.links.append(paths.rel(p))
             continue
         if e.is_dir(follow_symlinks=False):
-            if dir_denied(e.name, denied):
+            if dir_denied(e.name, denied) or (e.name == MODELS_DIR and not own):
                 n, b = tally_dir(p)
-                plan.skip(f"folder {'*-backups' if e.name.endswith('-backups') else e.name}/", n, b)
+                why = " (--no-own-models)" if e.name == MODELS_DIR else ""
+                plan.skip(f"folder {'*-backups' if e.name.endswith('-backups') else e.name}/{why}", n, b)
             else:
-                collect(plan, p, kind, denied)
+                collect(plan, p, kind, denied, own)
             continue
         if not e.is_file(follow_symlinks=False):
             continue
         size = e.stat(follow_symlinks=False).st_size
         m = DENY_FILE.search(e.name)
+        k = None if m else kind(p)
         if m:
             plan.skip(f"file *{m.group(0)}*", 1, size)
+        elif k:
+            plan.files.append((p, p.relative_to(paths.out_root()).as_posix(), k))
+        elif p.parent.name == MODELS_DIR:
+            if OWN_MODEL_NAME.match(e.name):              # an own-model name whose content is not the tracked one
+                plan.skip("3dmodels/: own-model name, content / name not git-tracked", 1, size)
+                plan.untracked_models.append(paths.rel(p))
+            else:
+                plan.skip("3dmodels/: manufacturer / other model", 1, size)
         elif MODEL_FILE.search(e.name):
             plan.skip("3D model / STEP file", 1, size)
         else:
-            k = kind(p)
-            if k:
-                plan.files.append((p, p.relative_to(paths.out_root()).as_posix(), k))
-            else:
-                plan.skip(f"not in the allow-list: {p.suffix.lower() or e.name}", 1, size)
+            plan.skip(f"not in the allow-list: {p.suffix.lower() or e.name}", 1, size)
 
 
 # ------------------------------------------------------------------------------------------------- transforms
@@ -661,6 +717,11 @@ def clean_step(B: str, dest: Path, problems: list):
         for n in (f"{B}.kicad_pcb", f"{B}.kicad_pro", f"{B}.kicad_dru", "fp-lib-table"):
             if (bdir / n).is_file():
                 shutil.copyfile(bdir / n, td / n)
+        if (bdir / MODELS_DIR).is_dir():                  # the exported own models (checked: tracked content)
+            (td / MODELS_DIR).mkdir()
+            for e in entries(bdir / MODELS_DIR):
+                if not is_link(e) and e.is_file(follow_symlinks=False) and own_model_ok(e.name, Path(e.path).read_bytes()):
+                    shutil.copyfile(e.path, td / MODELS_DIR / e.name)
         st = td / f"{B}.step"
         r = subprocess.run([str(KCLI), "pcb", "export", "step", "-o", str(st), "--drill-origin", "--subst-models",
                             "-f", str(td / f"{B}.kicad_pcb")], capture_output=True, text=True, errors="replace")
@@ -669,7 +730,7 @@ def clean_step(B: str, dest: Path, problems: list):
             return None
         data = st.read_bytes()
         txt = data.decode("latin-1")
-        makers = sorted({m.group(0) for m in MAKER.finditer(txt)})
+        makers = step_makers(data)
         if makers:
             problems.append(f"{B}: the STEP still names manufacturer models: {makers}")
             return None
@@ -678,9 +739,10 @@ def clean_step(B: str, dest: Path, problems: list):
             return None
         missing = len(re.findall(r"(?i)(could not|cannot|failed to|unable to)[^\n]*(model|3d|file)", r.stdout + r.stderr))
         products = sorted(set(re.findall(r"PRODUCT\('([^']*)'", txt)))
+        own_in = sorted({x for x in products if OWN_MODEL_NAME.match(x + ".step")})
         out = bdir / f"{B}.step"
         shutil.copyfile(st, out)
-    print(f"  {B}: STEP {mb(out.stat().st_size)} MB, {len(products)} product names, "
+    print(f"  {B}: STEP {mb(out.stat().st_size)} MB, {len(products)} product names (own models: {own_in or 'none'}), "
           f"{missing} model warnings from kicad-cli (missing models left out), {time.time() - t0:.0f} s")
     return out.relative_to(dest).as_posix()
 
@@ -899,7 +961,7 @@ def scan_bytes(label: str, data: bytes, suffix: str, problems: list, depth: int 
             if left or not balanced:
                 problems.append(f"{label}: {left or ''}{' unbalanced brackets' if not balanced else ''}")
     if suffix in (".step", ".stp"):
-        hits = sorted({m.group(0) for m in MAKER.finditer(data.decode("latin-1"))})
+        hits = step_makers(data)
         if hits:
             problems.append(f"{label}: a STEP naming manufacturer models {hits}")
 
@@ -951,6 +1013,13 @@ def check(dest: Path, finished: bool) -> list:
             problems.append(f"{rel}: a never-published file kind")
         if MODEL_FILE.search(name) and suf != ".step":
             problems.append(f"{rel}: a 3D model file")
+        parts = rel.split("/")
+        if MODELS_DIR in parts[:-1]:
+            if parts[-2] != MODELS_DIR:
+                problems.append(f"{rel}: a folder inside {MODELS_DIR}/")
+            elif not own_model_ok(name, p.read_bytes()):
+                problems.append(f"{rel}: not an allowed own model (needs a Sensor_COB_* / Shutter_PaddleCoil_* name and "
+                                f"the content of the git-tracked */models/ file of that name)")
         if rel != MANIFEST and suf not in DEST_SUFFIXES and name not in LIB_TABLES:
             problems.append(f"{rel}: not an exportable kind")
         scan_bytes(rel, p.read_bytes(), suf, problems)
@@ -1144,6 +1213,7 @@ def main():
     ap.add_argument("--step", choices=("clean", "none"), default="none")
     ap.add_argument("--clean", action="store_true", help="replace an existing --dest (only an earlier export)")
     ap.add_argument("--allow-tracked", action="store_true", help="accept a --dest holding git-tracked files")
+    ap.add_argument("--no-own-models", action="store_true", help="leave the owner's own 3D models out too")
     ap.add_argument("--check-only", type=Path, metavar="DIR", help="only the final checks on DIR")
     a = ap.parse_args()
     print(f"identity patterns: {len(identity_strings())} strings (user, machine, git), found at run time")
@@ -1191,10 +1261,11 @@ def main():
             fa.die(f"{B}: not built ({paths.rel(paths.board_out(B))}): run draw.py first")
     denied = deny_dir_names()
     plan = Plan()
-    tops = [(paths.board_out(B), classifier(B, True, a.with_zips)) for B in boards]
-    tops += [(paths.pair_out(P), classifier(P, False, a.with_zips)) for P in pairs]
+    own = not a.no_own_models
+    tops = [(paths.board_out(B), classifier(B, True, a.with_zips, own)) for B in boards]
+    tops += [(paths.pair_out(P), classifier(P, False, a.with_zips, own)) for P in pairs]
     for top, kind in tops:
-        collect(plan, top, kind, denied)
+        collect(plan, top, kind, denied, own)
     if not plan.files:
         fa.die("nothing to export")
     longest = max(len(r) for _, r, _ in plan.files)
@@ -1244,6 +1315,8 @@ def main():
         print(f"  {r:40} {plan.skipped[r][0]:5}  {mb(plan.skipped[r][1]):>7}")
     for l in plan.links:
         print(f"  link / junction / reparse point not followed: {l}")
+    for l in plan.untracked_models:
+        print(f"  NOTE: own-model name, but its content is not the git-tracked one (left out): {l}")
     for n in notes:
         print(f"  note: {n}")
 
