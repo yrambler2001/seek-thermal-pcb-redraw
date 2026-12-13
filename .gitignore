@@ -53,3 +53,10 @@ desktop.ini
 # the user's own 3D models (sensor dies, shutter) are published (the user, 2026-12-13)
 !*/models/Sensor_COB_*.step
 !*/models/Shutter_PaddleCoil_*.step
+# the user's recreated models of the connectors / filter / bead array (built by the user from datasheet dimensions; 2026-12-13)
+!*/models/Amphenol_59453-051110ECHLF.step
+!*/models/Hirose_CX60-24S-UNIT.step
+!*/models/Hirose_DF40C-24DP-0.4V.step
+!*/models/Hirose_DF40C(2.0)-24DS-0.4V.step
+!*/models/ST_ECMF02-4CMX8.step
+!*/models/TaiyoYuden_BK20104M121-T.step

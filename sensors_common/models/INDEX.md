@@ -1,5 +1,10 @@
 # Sensor boards: shared manufacturers' 3D models
 
+> 2026-12-13: the user replaced the manufacturers' STEP models by their own recreations built from datasheet dimensions
+> (same file names, colours inside; the `_coloured` copies are gone and the decision files name the plain files). The
+> recreations are in git; the manufacturers' originals are not (their terms). The rows below describe the originals the
+> boards were first fitted to (placement offsets / rotations unchanged).
+
 > 2026-12-10: the boards were renamed A -> Mosaic, B -> Compact, C -> Compact_Pro, D -> Nano (sensor boards
 > unchanged). Dated sections keep the letters they were written with; commands and paths use the new names.
 

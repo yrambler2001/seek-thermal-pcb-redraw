@@ -145,7 +145,10 @@ DEST_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".brd", ".d356", ".html", ".pd
 DENY_DIR_NAMES = {"check", ".history"}            # + *-backups and the layout's own (deny_dir_names())
 MODELS_DIR = "3dmodels"        # draw.py's models folder beside a built board (${KIPRJMOD}/3dmodels/<name>)
 # the owner's own 3D models (published in git, commit 6a96979); everything else in 3dmodels/ is a manufacturer's
-OWN_MODEL_NAME = re.compile(r"^(?:Sensor_COB_|Shutter_PaddleCoil_)[^/\\]*\.step$")
+# the owner's own models: the sensor dies / shutter (their generator scripts) and the connector / filter / bead-array
+# models they recreated from datasheet dimensions (2026-12-13). The name AND the sha256 must match a git-tracked file.
+OWN_MODEL_NAME = re.compile(r"^(?:Sensor_COB_[^/\\]*|Shutter_PaddleCoil_[^/\\]*|Amphenol_59453-051110ECHLF|Hirose_CX60-24S-UNIT"
+                            r"|Hirose_DF40C-24DP-0\.4V|Hirose_DF40C\(2\.0\)-24DS-0\.4V|ST_ECMF02-4CMX8|TaiyoYuden_BK20104M121-T)\.step$")
 TRACKED_MODEL = re.compile(r"(?:^|/)models/[^/]+$")              # a git-tracked <folder>/models/<file>
 DENY_FILE = re.compile(r"\.kicad_prl|\.generated$|fp-info-cache|_autosave-|\.lck$|\.xml$|\.bak$|~$|^~", re.I)
 MODEL_FILE = re.compile(r"\.(step|stp|wrl|wrz|igs|iges|x_t|stl)$", re.I)
