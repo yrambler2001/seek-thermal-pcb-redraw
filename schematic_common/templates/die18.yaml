@@ -37,7 +37,7 @@
 #     on land 3 (land 4 no-connect, id nc_4). The 206 boards: no rail test points; land 3 open, land 4 tested.
 #   Per board:
 #     B: identity (refs T_x -> x).
-#     S206_8FPS (phase 3, ys1: S206_8FPS/decisions/schematic/sheets/sensor.yaml): refs T_U3: U5, T_C3: C1, T_C15: C2,
+#     S206_8FPS (phase 3, ys1: pcb/S206_8FPS/decisions/schematic/sheets/sensor.yaml): refs T_U3: U5, T_C3: C1, T_C15: C2,
 #       T_C4: C4, T_C16: C5, T_C5: C6, T_C17: C7; nets {"+2V8": "+2V8_CAM"}; turn [T_C3, T_C4, T_C16, T_C5, T_C17];
 #       omit [T_R2, T_TP1, T_TP2, T_TP3, T_TP4, nc_4, T_Q1, T_R28, T_C28, bias, note_bias, note_die]; placed at
 #       [9200, 4900] (left of it: the clock, template mclk_osc, and the bus). Own: R2 as above (texts right-justified

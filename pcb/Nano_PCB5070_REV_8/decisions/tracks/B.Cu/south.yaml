@@ -6,7 +6,7 @@
 # ~70-93 / 229-255). Cuts: angle 0 across verticals, 90 across horizontals, 45 across SW/NE diagonals (x+y const), 135
 # across SE/NW diagonals (x-y const); --len 4-16. Centreline constants: x (vertical), y (horizontal), x+y, x-y; values
 # in path order. Widths are RAW readings (B.Cu offset 0): thin 2.9-4.0 -> w 3.5, mid 7.1-7.5 -> w 7.4, wide 9.2-10.0
-# -> w 9.4; very short links by their narrowest reading (DRAFTING.md "Width classes, board D").
+# -> w 9.4; very short links by their narrowest reading (docs/DRAFTING.md "Width classes, board D").
 # Ends: a pad / via is named when the measured axis passes within ~1 mil of its centre (shift given in the note) and the
 # shifted run stays within 0.5 mil; otherwise the end is the axis point nearest the centre, inside the land / ring.
 # Not drawn here (zones step, see the report): the g01 pour under J3's bottom row with J3.17's S spoke, the g02 pour

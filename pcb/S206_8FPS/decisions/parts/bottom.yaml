@@ -1,5 +1,5 @@
 # Board S206_8FPS, step 3: the parts on the COMPONENT side (B.Cu; side: bottom = footprints in component view, KiCad
-# flips them). Placement drafter p3s206h, 2026-12-02. Land types: the shared folder sensors_common/footprints (step-3
+# flips them). Placement drafter p3s206h, 2026-12-02. Land types: the shared folder pcb/sensors_common/footprints (step-3
 # type agents fp3a / fp3b); no board-own type was needed (every measured land within ~0.5 mil per edge of its type: the
 # local Otsu threshold reads the lands 0.2-0.5 smaller per edge on this sanded photo, as fp3a found).
 # Positions (`at` = the centre of the part's lands, mil, the design frame = the sensor-side artwork frame; B.Cu borrows

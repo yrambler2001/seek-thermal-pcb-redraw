@@ -1,5 +1,5 @@
 # Board D schematic: title block and sheet tree (orchestrator, 2026-12-04, phase 2; as board C's).
-# Family sheet plan (DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
+# Family sheet plan (docs/DRAFTING.md "Schematic style" 1.5 / 9): A3, Overview (root) + Power / MCU / USB / Camera,
 # sheet symbols 2000 x 1000 mil at x = 1000 + 2500 k, y = 1700, no sheet pins (sheets join by global labels and
 # power symbols).
 title: "Board Nano_PCB5070_REV_8: USB-C camera main board, sensor on J3"

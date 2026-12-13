@@ -1,4 +1,4 @@
-# Step 6c, board D: In2.Cu pours and pad zones (drafter dz2, 2026-11-24). Method: DRAFTING.md "Drafting zones",
+# Step 6c, board D: In2.Cu pours and pad zones (drafter dz2, 2026-11-24). Method: docs/DRAFTING.md "Drafting zones",
 # D/README.md step 6 (user's choices): outer outline per board-edge segment at that segment's measured pull-back, corners
 # the copper's own fillets; KiCad cuts the fill round other-net copper by rules.yaml (In2: pad 7.45, track 7.3, un-padded
 # via hole 9.85) and rules/in2.yaml (zone-zone 7.45, one rule per pad zone). No clearance values in the zones.

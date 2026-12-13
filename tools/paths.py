@@ -13,8 +13,14 @@ flat; NO underscore in a folder name under output/; file names keep theirs). Not
   review_sch_out(B or pair)    sch_review_html.py's page (+ the schematic PDF): <folder>/schematic review/
   review_pcb_out(B[, v])       review_html.py's page: <board folder>[/<v>]/pcb review/
   pair_out(pair)               the published pair project (sch.py --pair --publish); pair = "S+M" or the stem S_M
-  answered_dir(), user_dir(), user_draw_dir(B), selftest_out(), compare_out()
+  user_dir(), user_draw_dir(B), selftest_out(), compare_out()
   out_root(), is_output(p), rel(p)
+
+The boards' SOURCE folders (tracked: inputs.yaml, decisions/, netlist/, reviews/, models/) are not generated:
+  board_dir(B)                 pcb/<B>/ (PCB_ROOT = <project>/pcb, the owner's layout of 2026-12-13; the shared
+                               pcb/sensors_common/ beside them); the tools' self-test board stays at the root
+                               (ROOT_BOARDS: selftest/); a name with a path separator = a folder relative to
+                               the project root, taken as it is (a copy of a board folder: rename.py --dir)
 
 For shell scripts:  paths.py get FUNC [ARG ...]  prints that path (relative to the project root when inside it), e.g.
   d="$(.venv/Scripts/python.exe tools/paths.py get board_out Compact_PN_297_REV_2)"   (quote it: the folder names have spaces)
@@ -39,6 +45,11 @@ ENV = "PCB_OUTPUT_ROOT"
 # KiCad 10: the install folder (environment KICAD_DIR on another machine / install place), its command-line tool
 KICAD_DIR = Path(os.environ.get("KICAD_DIR") or r"C:\Program Files\KiCad\10.0")
 KICAD_CLI = KICAD_DIR / "bin" / "kicad-cli.exe"
+# the boards' source folders (tracked): pcb/<board>/ and pcb/sensors_common/ (the owner, 2026-12-13; moved by
+# tools/pcb_move.py); board_dir() is the only place that joins them, so a later move is this one line
+PCB_DIR = "pcb"
+PCB_ROOT = ROOT / PCB_DIR
+ROOT_BOARDS = ("selftest",)     # boards whose source folder stays at the project root (the tools' self-test)
 
 
 def die(msg: str):
@@ -51,15 +62,23 @@ def spaced(s) -> str:
     return str(s).replace("_", " ")
 
 
+def board_dir(B: str) -> Path:
+    """Board B's SOURCE folder (inputs.yaml, decisions/, netlist/, reviews/, models/): pcb/<B>/; the self-test's
+    stays at the root (ROOT_BOARDS). A name with a path separator is a folder relative to the project root, taken
+    as it is (a copy of a board folder: rename.py --dir passes one to decisions.Design)."""
+    s = str(B)
+    if "/" in s or "\\" in s:
+        return ROOT / s
+    return (ROOT if s in ROOT_BOARDS else PCB_ROOT) / s
+
+
 @lru_cache(maxsize=None)
 def layout() -> dict:
     L = yaml.safe_load(LAYOUT_FILE.read_text(encoding="utf-8")) or {}
     bad = []
     names = [f for e in (L.get("boards") or {}).values() for f in e.get("folders") or []]
-    names += [L["root"], L["pairs"]["folder"], L["answered"]["folder"], L["user"]["folder"], L.get("compare", "")]
+    names += [L["root"], L["pairs"]["folder"], L["user"]["folder"], L.get("compare", "")]
     names += [v for k, v in (L.get("inner") or {}).items() if k != "variant"]
-    names += list((L["answered"].get("items") or {}).values())
-    names += [v for v in (L["user"].get("items") or {}).values() if not str(v).endswith(".zip")]
     for n in names:
         if "_" in str(n) or "/" in str(n) or "\\" in str(n):
             bad.append(str(n))
@@ -184,16 +203,9 @@ def review_sch_out(name: str) -> Path:
 
 
 # ------------------------------------------------------------------------------------------------- others
-def answered_dir(item: str | None = None) -> Path:
-    A = layout()["answered"]
-    d = out_root() / A["folder"]
-    return d / (A["items"].get(item) or spaced(item)) if item else d
-
-
-def user_dir(item: str | None = None) -> Path:
-    U = layout()["user"]
-    d = out_root() / U["folder"]
-    return d / (U["items"].get(item) or spaced(item)) if item else d
+def user_dir() -> Path:
+    """The folder of the user's drawing copies output/user/<board> draw/ (kicad_import.py --make-copy)."""
+    return out_root() / layout()["user"]["folder"]
 
 
 def user_draw_dir(B: str) -> Path:
@@ -239,6 +251,7 @@ if __name__ == "__main__":
         sys.exit(0)
     # a listing of the layout (for a look / the docs)
     print(f"output root: {rel(out_root())}")
+    print(f"source folders: {rel(PCB_ROOT)}/<board>/ (selftest: {rel(board_dir('selftest'))}/)")
     for b in boards():
         print(f"  {b:16} {rel(board_out(b))}")
     for v in ("jlcpcb", "pcbway"):
@@ -248,5 +261,5 @@ if __name__ == "__main__":
           f"{rel(review_pcb_out('Nano_PCB5070_REV_8'))}, {rel(review_pcb_out('Nano_PCB5070_REV_8', 'jlcpcb'))}")
     for f in sorted((ROOT / "schematic_common" / "pairs").glob("*.yaml")):
         print(f"  pair {f.stem}: {rel(pair_out(f.stem))} | review {rel(review_sch_out(f.stem.replace('+', '_')))}")
-    print(f"  answered: {rel(answered_dir())}, user: {rel(user_dir())}, draw copy: {rel(user_draw_dir('S206_8FPS'))}, "
+    print(f"  user: {rel(user_dir())}, draw copy: {rel(user_draw_dir('S206_8FPS'))}, "
           f"selftest: {rel(selftest_out())}, compare: {rel(compare_out())}")

@@ -1,5 +1,5 @@
-# S304_Nano_27FPS per-pad teardrop classes (step 6, S3c drafter d3c27, 2026-12-02): README "Decision file fields"
-# teardrops.yaml. They override board.yaml's `teardrops` for these lands (the shared land types in sensors_common/footprints
+# S304_Nano_27FPS per-pad teardrop classes (step 6, S3c drafter d3c27, 2026-12-02): docs/METHOD.md "Decision file fields"
+# teardrops.yaml. They override board.yaml's `teardrops` for these lands (the shared land types in pcb/sensors_common/footprints
 # stay unchanged: these are this board's own flares).
 # U3's bond lands (SENSOR_23P_P0.24_S304_Nano_27FPS, 5.63 wide, F.Cu): the photo shows the lands' funnel into each fan trace in the bare
 # bond window (Otsu, measure.py cut F.Cu --angle 0 --len 4 on the axes of U3.5-U3.13 at y 264.8 / 264.3 / 263.8 / 263.3 =

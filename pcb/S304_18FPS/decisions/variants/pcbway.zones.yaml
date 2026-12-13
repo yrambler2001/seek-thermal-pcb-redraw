@@ -2,7 +2,7 @@
 # the user's earlier answers reused (G5 method 1a): 2a (pour / plane necks widened to 4 mil by easing the
 # pinching neighbour), 3a (dead-end fingers widened), 4a / 5a (tapers, crumbs accepted: the report). Measured on
 # a private faithful build (work/S304_18FPS/drafts/v9pzff) with shapely on the readback fills; results on the
-# private variant builds v9pzfp (report S304_18FPS/reviews/step9_variants_v9pzf.md). Rule positions in
+# private variant builds v9pzfp (report pcb/S304_18FPS/reviews/step9_variants_v9pzf.md). Rule positions in
 # conditions are KiCad page mm (board mil 0 = 101.6 mm). Every eased value stays >= the 4-mil spacing (pour to
 # item; the smallest here 6.05) and >= PCBWay's hole-to-copper minimum. A later rule wins in KiCad: these load
 # after rules.yaml and the other pcbway files (pcbway.zones.yaml sorts last).

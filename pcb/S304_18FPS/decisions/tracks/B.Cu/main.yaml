@@ -1,5 +1,5 @@
 # B.Cu tracks of board S304_18FPS (component side, sanded, mirrored into top view), drafter t3a304f, step S3a (2026-12-02).
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_18FPS): thin w 2.76 (0.07 mm) on every signal trace and the GND
+# Classes (docs/DRAFTING.md "Width classes, sensor boards", S304_18FPS): thin w 2.76 (0.07 mm) on every signal trace and the GND
 # comb; wide w 8.66 (0.22 mm): R2.8 -> V058 (B43), U2.4 -> TP6 (B5); own widths: B41 V034 -> R2.6 w 6.69 (0.17 mm), the U2
 # strip C9.1 - V005 - U2.1 (B3) w 9.84 (0.25 mm). Also drawn here (say-so cases, see the notes): the very short ring /
 # land and land / land merges (narrowest reading ~6.8-13) wide 8.66 by the very-short-link rule; the other constant

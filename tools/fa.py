@@ -56,7 +56,7 @@ class Board:
 
     def __init__(self, name: str):
         self.name = name
-        self.dir = ROOT / name
+        self.dir = paths.board_dir(name)    # pcb/<board>/ (selftest/ at the root)
         if not self.dir.is_dir():
             die(f"no board folder {self.dir}")
         self.inputs = load_yaml(self.dir / "inputs.yaml")

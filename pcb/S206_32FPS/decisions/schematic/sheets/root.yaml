@@ -1,7 +1,7 @@
 # S206_32FPS, the root sheet = Overview (page 1, A4; drafter yp, phase 3, 2026-12-04; style 1.5 / 7.3, as B's / C's).
 # Frame "Sheets": the three sheet symbols (placed by schematic.yaml at x = 1000 + 2300 k, y 1700, 2000 x 900) + one
 # line of contents under each. Frame "Board": what the board is (bare 18-land die, main board A, the split of B), the
-# power tree (one line per rail, from S206_32FPS/decisions/nets.yaml), the net legend (+ the P3 naming lines for the
+# power tree (one line per rail, from pcb/S206_32FPS/decisions/nets.yaml), the net legend (+ the P3 naming lines for the
 # pair project), the parts legend (order codes). Frame "Mechanical": H1-H3 (MountingHole_Pad: plated, pads in the GND
 # pour; pin down to a GND symbol on a 200 mil stub) + the board's build notes. A4 (same grid on all five sensor
 # boards): Sheets full width on top; Board below on the left (right edge 6650, left of the title block); Mechanical to

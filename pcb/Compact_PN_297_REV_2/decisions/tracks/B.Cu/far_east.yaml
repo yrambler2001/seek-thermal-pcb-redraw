@@ -14,7 +14,7 @@
 # Evidence: measure.py B cut B.Cu at points chosen by eye on view.py crops (work/B/views/bf/), --len 6-16, Otsu threshold of the
 # spot (laminate ~57-82, copper ~211-236); a helper in the bf scratchpad only batches those cuts. "c" values: x for vertical,
 # y for horizontal, x+y for NE/SW, x-y for SE/NW runs (readings, then the value drawn; readings at bends / land or ring flares
-# left out and said so). Widths raw (B.Cu offset +0.2, DRAFTING.md "Width classes, board B"): thin traces read 3.6-4.25 ->
+# left out and said so). Widths raw (B.Cu offset +0.2, docs/DRAFTING.md "Width classes, board B"): thin traces read 3.6-4.25 ->
 # w 4.33; wide 9.0-9.9 -> w 9.84; links by their narrowest reading (<= 7.2 design thin, 7.3-8.5 mid, >= 8.6 wide); VBUS
 # L3.1-VE008 an own width (mean raw 5.37 of 25 readings -> 5.57 design -> w 5.6; ORCHESTRATOR after the B.Cu reviews:
 # w 5.51 = 0.14 mm, fixer fB2; the J1.9 / J1.10 USB pieces TBF020 / TBF021 w 3.94; TBF011 deleted: pour).

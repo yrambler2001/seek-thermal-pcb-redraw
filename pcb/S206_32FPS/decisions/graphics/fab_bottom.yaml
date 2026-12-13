@@ -1,6 +1,6 @@
 # Board S206_32FPS, component side: the fab's marks (step 7, drafter d4a206f, 2026-12-03), drawn on B.Fab, NOT printed
 # (the user's G4 answers; as B / C / D: documentation; a new fab prints its own UL mark and date code). Survey
-# sensors_common/reviews/g4_method_survey_g4m206.md sec. 3: two rows read from below (top view: mirrored, the letters run
+# pcb/sensors_common/reviews/g4_method_survey_g4m206.md sec. 3: two rows read from below (top view: mirrored, the letters run
 # +y, their tops point -x): row 1 the UL logo, "JK1", a filled triangle; row 2 "94V-0", the date code "0820". Measured
 # on B.Mask with batched S-channel profiles (scratchpad d4a206f/inkprof.py, the edge at S 60-80, rows / columns every
 # 2-10 mil in boxes chosen on view.py crops b_fab / b_fab_read / b_jk / b_ul); the via-ring glints (V039, V057 and the

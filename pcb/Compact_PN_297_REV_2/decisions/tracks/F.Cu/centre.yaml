@@ -14,7 +14,7 @@
 # Evidence: measure.py B cut F.Cu at points chosen by eye on view.py crops (work/B/views/fc/), --len 6-12, Otsu threshold
 # of the spot (laminate ~75-87, copper ~215-236); a helper in the fc scratchpad only batches those cuts. "c" values: x for
 # vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs (readings, then the value drawn; readings at bends / land or
-# ring flares left out and said so). Widths raw (F.Cu offset -0.2, DRAFTING.md "Width classes, board B"): plain traces
+# ring flares left out and said so). Widths raw (F.Cu offset -0.2, docs/DRAFTING.md "Width classes, board B"): plain traces
 # read 3.7-4.9 -> thin w 4.33; g11b's x 654 leg reads 3.0-3.8 -> own width 3.15 (below); U5's bottom-row links read
 # 7.9-8.4 at their narrowest -> mid 7.48; the g04 band 11.7-12.2 -> wide 9.84.
 # Ends: a pad / via is named when the measured axis passes within ~0.5 mil of its centre (the run then aims at it);

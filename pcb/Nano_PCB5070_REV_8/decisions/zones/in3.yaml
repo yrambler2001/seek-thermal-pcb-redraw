@@ -1,4 +1,4 @@
-# Board D step 6c, In3.Cu pours (drafter dz3, 2026-11-24). DRAFTING.md "Drafting zones" with the briefs D_z6_common /
+# Board D step 6c, In3.Cu pours (drafter dz3, 2026-11-24). docs/DRAFTING.md "Drafting zones" with the briefs D_z6_common /
 # D_z6_in3; D/README "Step 6a results" (rules.yaml: pour to via pads 7.45, to tracks 7.3, un-padded vias 9.85 from the
 # hole; min_width 2.5; GND vias solid). No clearance values in the pours; pad zones get named rules in rules/in3.yaml.
 # Evidence: measure.py at points / lines / rays I chose on view.py crops (work/D/views/dz3/): edgeline profiles every 2-4

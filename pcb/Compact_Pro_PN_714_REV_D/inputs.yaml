@@ -8,25 +8,25 @@
 # Stack order (top to bottom): board C was ground from BOTH faces: 8 / 10 = the first / second internal layer reached
 # from the top, 9 / 11 = the first / second reached from the bottom.
 layers:
-  F.Cu:    {file: "../../aligned_canon-v3-repaired c/C/top/C_6TopNoMask_top.jpg", copper: light}
-  In1.Cu:  {file: "../../aligned_canon-v3-repaired c/C/top/C_8TopMinus1Internal_top.jpg", copper: light}
-  In2.Cu:  {file: "../../aligned_canon-v3-repaired c/C/top/C_10TopMinus2Internal_top.jpg", copper: light}
-  In3.Cu:  {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_11BottomMinus2Internal_bottom_flipped.jpg", copper: light}
-  In4.Cu:  {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_9BottomMinus1Internal_bottom_flipped.jpg", copper: light}
-  B.Cu:    {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_7BottomNoMask_bottom_flipped.jpg", copper: light}
+  F.Cu:    {file: "../../../aligned_canon-v3-repaired c/C/top/C_6TopNoMask_top.jpg", copper: light}
+  In1.Cu:  {file: "../../../aligned_canon-v3-repaired c/C/top/C_8TopMinus1Internal_top.jpg", copper: light}
+  In2.Cu:  {file: "../../../aligned_canon-v3-repaired c/C/top/C_10TopMinus2Internal_top.jpg", copper: light}
+  In3.Cu:  {file: "../../../aligned_canon-v3-repaired c/C/bottom_flipped/C_11BottomMinus2Internal_bottom_flipped.jpg", copper: light}
+  In4.Cu:  {file: "../../../aligned_canon-v3-repaired c/C/bottom_flipped/C_9BottomMinus1Internal_bottom_flipped.jpg", copper: light}
+  B.Cu:    {file: "../../../aligned_canon-v3-repaired c/C/bottom_flipped/C_7BottomNoMask_bottom_flipped.jpg", copper: light}
   # mask + silk: the top was photographed three times (1Top and 3Top2 with the image sensor U3 on, 5Top3 after U3
   # was removed: shows the land under it); the bottom twice. F.Mask / B.Mask = the main photos (provisional; step 7
   # picks after a survey), the others under LAYER@name.
-  F.Mask:  {file: "../../aligned_canon-v3-repaired c/C/top/C_5Top3NoSensorExtend3_top.jpg", copper: mask + silk photo (U3 removed)}
-  F.Mask@1Top:  {file: "../../aligned_canon-v3-repaired c/C/top/C_1Top_top.jpg", copper: mask + silk photo (U3 on)}
-  F.Mask@3Top2: {file: "../../aligned_canon-v3-repaired c/C/top/C_3Top2_top.jpg", copper: mask + silk photo (U3 on)}
-  B.Mask:  {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
-  B.Mask@4Bottom2: {file: "../../aligned_canon-v3-repaired c/C/bottom_flipped/C_4Bottom2_bottom_flipped.jpg", copper: mask + silk photo}
+  F.Mask:  {file: "../../../aligned_canon-v3-repaired c/C/top/C_5Top3NoSensorExtend3_top.jpg", copper: mask + silk photo (U3 removed)}
+  F.Mask@1Top:  {file: "../../../aligned_canon-v3-repaired c/C/top/C_1Top_top.jpg", copper: mask + silk photo (U3 on)}
+  F.Mask@3Top2: {file: "../../../aligned_canon-v3-repaired c/C/top/C_3Top2_top.jpg", copper: mask + silk photo (U3 on)}
+  B.Mask:  {file: "../../../aligned_canon-v3-repaired c/C/bottom_flipped/C_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
+  B.Mask@4Bottom2: {file: "../../../aligned_canon-v3-repaired c/C/bottom_flipped/C_4Bottom2_bottom_flipped.jpg", copper: mask + silk photo}
   # the user's own notes (2026-11-26): designators and pin-1 dots drawn in red on copies of 3Top2 and 4Bottom2 (the
   # bottom one as seen from the bottom). Both sit exactly on their originals (phase correlation 0.00 px), so they
   # borrow those photos' registration.
-  F.Notes: {file: "../../C_3Top2_top copy.jpg", registration: F.Mask@3Top2}
-  B.Notes: {file: "../../C_4Bottom2_bottom copy.jpg", mirror: true, registration: B.Mask@4Bottom2}
+  F.Notes: {file: "../../../C_3Top2_top copy.jpg", registration: F.Mask@3Top2}
+  B.Notes: {file: "../../../C_4Bottom2_bottom copy.jpg", mirror: true, registration: B.Mask@4Bottom2}
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
   F.Cu: F.Cu

@@ -7,7 +7,7 @@
 # pull the y centres); left lands 4 / 6 / 8 / 9 not used (a trace leaves their inner end).
 # Nominal (mil, provisional origin = land L2 of the left row): x 0 (left row) / 94.37 (right row: the measured row
 # spacing 771.0 px at the scan scale; NOT a design value, it carries no scale information), y = (row - 2) x 15.7480
-# (0.4 mm, Hirose DF40 pitch). Re-fit: tools/measure.py S304_18FPS fit S304_18FPS/frame_points.yaml (nominal unit = mil)
+# (0.4 mm, Hirose DF40 pitch). Re-fit: tools/measure.py S304_18FPS fit pcb/S304_18FPS/frame_points.yaml (nominal unit = mil)
 - {name: L02, px: [5077.9, 2170.84], nom: [0.0000, 0.0000]}
 - {name: L03, px: [5079.0, 2299.20], nom: [0.0000, 15.7480]}
 - {name: L05, px: [5083.1, 2556.88], nom: [0.0000, 47.2441]}

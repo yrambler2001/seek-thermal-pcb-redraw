@@ -45,6 +45,7 @@ import yaml
 
 import decisions
 import fa
+import paths
 
 NOTE_KEYS = {"note", "source"}
 PART_KEYS = ["value"] + [k for k, _ in decisions.PART_FIELDS]  # --parts: the part fields it sets (in this order)
@@ -564,7 +565,7 @@ def main():
     a = ap.parse_args()
     if not a.nets and not a.refs and not a.parts:
         fa.die("give --nets, --refs and / or --parts")
-    bdir = Path(a.dir).resolve() if a.dir else fa.ROOT / a.board
+    bdir = Path(a.dir).resolve() if a.dir else paths.board_dir(a.board)
     if not (bdir / "decisions").is_dir():
         fa.die(f"no decisions folder in {bdir}")
     R = Renamer(a.board, bdir, load_map(a.nets, "net") if a.nets else {}, load_map(a.refs, "ref") if a.refs else {})

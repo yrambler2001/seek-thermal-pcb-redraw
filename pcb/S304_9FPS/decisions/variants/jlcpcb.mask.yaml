@@ -1,5 +1,5 @@
 # Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_9FPS step 9, 2026-12-03). Joined with jlcpcb.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 13a
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 13a
 # (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as little as needed: opening distance
 # = land distance - expansion, the value rounded down to 0.01; where one axis can keep its value, an [x, y] pair = draw.py's
 # `mask xy` polygon), 12a / D's webs answer (webs >= 4.05: none below it on this board apart from the 5a spots) and 5a (the
@@ -7,7 +7,7 @@
 # the end). H1's land grown by the tracks drafter keeps its faithful opening (the orchestrator, 2026-12-03). Measured on the
 # readback of the private builds v9pmhj / v9pmhp (with the tracks drafter's and the pour drafter's part files) with
 # shapely (helpers work/sensors/g5v/v9pm/: mask9.py, solve.py / opt.py, merge.py); report
-# S304_9FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 /
+# pcb/S304_9FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 /
 # C4 (rot 0) [x, y] = [along, across]. The board's land opening is 1.9 (board.yaml mask_expansion; P3 [1.0, 2.3]).
 mask:
   # 13a: the filter arrays' lands next to the DATA / control tracks that run past their outer ends (x 492.7) or along

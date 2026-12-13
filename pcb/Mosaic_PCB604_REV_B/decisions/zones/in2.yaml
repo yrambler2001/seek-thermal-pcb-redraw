@@ -1,7 +1,7 @@
 # Step 6c: the GND pours of In2.Cu (photo 7BottomMinus3Internal, see-through: read at fixed --thr 175 as the survey;
 # Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and A/reviews/step8_zone_corners.md).
 # reading offset -0.5: copper edges corrected 0.25 into the copper). Drafter z2, 2026-11-23.
-# Method (DRAFTING.md "Drafting zones"): outer outline traced on the photo; where a pour meets other-net copper the
+# Method (docs/DRAFTING.md "Drafting zones"): outer outline traced on the photo; where a pour meets other-net copper the
 # outline runs over that item (trace centreline, via centre) and the rules (rules.yaml: tracks 7.3, via rings 7.5,
 # unconnected holes 12.6) make the gap; free edges / pockets measured (measure.py In2.Cu, --thr 175). Groups: netlist
 # team1 In2 g01..g04 + the two one-via islands (VU081, VL019). Joins: joins/in2.yaml (every GND via in a pour has a

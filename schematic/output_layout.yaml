@@ -36,34 +36,8 @@ pairs:
   folder: pairs                   # output/pairs/<pair folder>/ (the pair project; its review in schematic review/)
   name: "{sensor} + {main}"       # from the boards' pair_name: "S206 32FPS + Mosaic PCB604 REV B"
 
-answered:                         # the answered question / choice pages (moved once, hand-made; never regenerated)
-  folder: answered
-  items:
-    review_sensors: "review sensors"
-    review_schematic: "review schematic"
-    rp_review: "rp review"
-    spokes_review: "spokes review"
-    x1_review: "x1 review"
-    sc3_questions: "sc3 questions"
-    review_Compact: "review Compact"
-    review_Compact_Pro: "review Compact Pro"
-
-user:                             # the user's own files (moved once; never regenerated)
+user:                             # the user's drawing copies (kicad_import.py --make-copy)
   folder: user
   draw: "{board} draw"            # kicad_import.py --make-copy: the user's drawing copy of a board project
-  items:
-    S206_full_draw: "S206 full draw"
-    S206_full_draw_used_2026-12-03: "S206 full draw used 2026-12-03"
-    S206_half_draw: "S206 half draw"
-    S206_half_draw_used_2026-12-03: "S206 half draw used 2026-12-03"
-    S304_full_27_draw: "S304 full 27 draw"
-    S304_full_27_draw_used_2026-12-03: "S304 full 27 draw used 2026-12-03"
-    S304_full_draw: "S304 full draw"
-    S304_full_draw_used_2026-12-03: "S304 full draw used 2026-12-03"
-    S304_half_draw: "S304 half draw"
-    S304_half_draw_used_2026-12-03: "S304 half draw used 2026-12-03"
-    "aligned_canon-v3-repaired b": "aligned canon-v3-repaired b"    # a junction to ..\..\aligned_canon-v3-repaired b
-    S304_full_draw.zip: S304_full_draw.zip                          # files keep their names (if present)
-    C2.zip: C2.zip
 
 compare: compare                  # compare_html.py's default page folder

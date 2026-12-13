@@ -2,9 +2,9 @@
 # sanded: offset 0; F.Cu read through the blue mask: its pour edges read ~1.4 into the gap, so the bare cream edges and
 # the B.Cu values are used where they agree, DRAFTING "Width classes, sensor boards"). They apply to zone fills only
 # (condition A.Type == 'Zone'), so the routed copper keeps the board's own clearance (board.yaml 4.5); kicad-cli fills
-# the zones with them. The user's answers (SENSORS.md "G3 widths: the user's answers" 5a): one rule per layer and object
+# the zones with them. The user's answers (docs/SENSORS.md "G3 widths: the user's answers" 5a): one rule per layer and object
 # type, one value where the types agree; on the full pair also per via type (by drill: S 6.9, L 8.6). Sources: the width
-# survey sensors_common/reviews/g3_width_survey_ws1.md (S304_18FPS sections 3-4, "ws1"), my own measure.py readings (raw,
+# survey pcb/sensors_common/reviews/g3_width_survey_ws1.md (S304_18FPS sections 3-4, "ws1"), my own measure.py readings (raw,
 # n, range in each note; gaps with `width --dark` across the gap at points chosen on crops), the X-ray (In1; scratchpad
 # d3c304f/xrad.py: grey level averaged over rays from a centre, the dark disc's half-level radius).
 # Not rules (drawn per element in zones/ and joins/): via reliefs (gap from the ring: S 11.1, L 10.5, spokes 4.33),

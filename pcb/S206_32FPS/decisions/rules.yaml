@@ -5,7 +5,7 @@
 # masked trace edge reads 0.425 into the gap (the trace's +0.85), a masked pour edge 1.1 into the gap (ws1's rim: top
 # edge 20.8 masked vs 21.95 bare), a masked via ring 0.21 (ring +0.42), bare gold edges true. Measured at points I chose
 # (scratchpad d3c206f/gp.py: a profile through the point, Otsu of a +-8-10 mil window, the plateau containing the point;
-# rp.py / annulus.py on the X-rays), plus the width survey ws1 (sensors_common/reviews/g3_width_survey_ws1.md s. 3-4).
+# rp.py / annulus.py on the X-rays), plus the width survey ws1 (pcb/sensors_common/reviews/g3_width_survey_ws1.md s. 3-4).
 # The user's widths answer 5a: one rule per layer and object type (one value where the types agree), on the full pair
 # also per via type (S drill 6.0 = 0.152 mm, L 7.9 = 0.201 mm: B.Hole < / > 0.18mm). A later rule wins in KiCad.
 # Not rules (joins/*.yaml, per element): via reliefs (gap S 11.25 / L 10.55, spokes 4.33), pad pockets / spokes.

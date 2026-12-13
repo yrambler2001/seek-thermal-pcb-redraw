@@ -9,7 +9,7 @@
 # row and 2.4 mm (94.4882 mil) for the right row = an ASSUMED row spacing (measured 768.8 px = 2.406 mm at s_x 319.52
 # px/mm, the canvas field): the x of the right row is not an independent scale check. Pitch fits: B.Cu L 128.297 +- 0.033 px / R 128.355
 # +- 0.053 px (rms 0.50 / 0.80), B.Mask 128.281 / 128.294 (rms 0.58 / 0.47) -> 128.307 px = 320.77 px/mm along y.
-# Re-fit: tools/measure.py S304_Nano_27FPS fit S304_Nano_27FPS/frame_points.yaml (nominal unit = mil)
+# Re-fit: tools/measure.py S304_Nano_27FPS fit pcb/S304_Nano_27FPS/frame_points.yaml (nominal unit = mil)
 - {name: L01, px: [4249.48, 2755.96], nom: [0.0000, 0.0000], note: "x from the row line (outer end joined)"}
 - {name: L02, px: [4249.83, 2884.28], nom: [0.0000, 15.7480], note: "x from the row line (outer end joined)"}
 - {name: L03, px: [4251.55, 3011.31], nom: [0.0000, 31.4961]}

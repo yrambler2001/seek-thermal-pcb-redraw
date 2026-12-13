@@ -1,10 +1,10 @@
 # Variant "pcbway", part file of the drafter v9pm (solder mask; board S304_18FPS step 9, 2026-12-03). Joined with pcbway.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a / D's
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / D's
 # webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 mil (PCBWay's normal
 # class for other colours; green would be 4), the openings shrunk just enough (a 4.55 web); 5a (R5.2 | TP1.1 merged into one
 # opening: drawn as new mask graphics, see the end). PCBWay states no land-to-trace rule: no 13a entries here.
 # Measured on the readback of the private build v9pmfp with shapely (helpers work/sensors/g5v/v9pm/); report
-# S304_18FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x];
+# pcb/S304_18FPS/reviews/step9_variants_v9pm.md. Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x];
 # L1-L3 (rot 0) [x, y] = [along, across].
 mask:
   - {ref: P3, mask: [1.97, 2.6], note: "12a (D's webs answer, 4.55 at PCBWay on blue): P3's 28 webs 3.298 (8.498 gap - 2 x 2.6) -> 4.558 (8.498 - 2 x 1.97); across the lands only, the ends keep the step-7 2.6 (draw.py's mask xy polygon per land)"}

@@ -31,7 +31,7 @@ rules:
   min_hole: 5.5              # step 4a (orchestrator, 2026-11-27): the small-drill vias' finished hole reads ~6.2 (F 6.4 / B 5.9;
                              #   provisional type value 6.15, final pooled sizes after the via review); the build's default 8
   min_track: 3               # step 5a (orchestrator, 2026-11-27): the thin class 3 (wide 9), C/reviews/step5a_width_survey_outer.md /
-                             #   _inner.md; DRAFTING.md "Width classes, board C"
+                             #   _inner.md; docs/DRAFTING.md "Width classes, board C"
   clearance: 0.1mm           # step 8 (the user, 2026-11-29: the original's clearance, 0.1 mm = 3.94 mil, as D): the original runs
                              #   its USB pairs and CAM_DATA3 / 4 at 4.45-4.65 mil (run means; single readings down to 4.1:
                              #   C/reviews/step8_research_q8c.md); every pair is drawn on its photo centrelines; was KiCad's 5 mil

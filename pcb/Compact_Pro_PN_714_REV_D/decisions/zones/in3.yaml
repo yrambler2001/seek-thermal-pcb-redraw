@@ -1,5 +1,5 @@
 # Board C step 6c batch 1: the In3.Cu pours (GND + no-net copper). Drafter z3, 2026-11-27.
-# Method: outline + measured rules (DRAFTING.md "Drafting zones"; C/decisions/rules.yaml makes every gap to other-net
+# Method: outline + measured rules (docs/DRAFTING.md "Drafting zones"; C/decisions/rules.yaml makes every gap to other-net
 # copper: In3 via pads 8.0, tracks 7.3, zones 7.3, via holes S 12.7 / L 11.8 / R 12.9, TH 17.0, H1-H3 25.3, H4 / H5 9.25;
 # no clearance values here). Outlines run along other-net track centrelines / through other-net via centres where the
 # rule makes the photo's edge, and are traced on the photo where the pour ends in bare laminate (free edges).
@@ -18,7 +18,7 @@
 #  bottom 18.0 (x 330-1240) / 18.9 (x 200-330) -> 454.12 raw edge x 460-1240 (b460-b550 454.11 / 454.03 / 453.99, bot5-7
 #         454.23 / 453.98 / 454.19, b900-b1200 454.27 / 454.15 / 454.13) -> y 453.77 (pull-back 18.24); the edge rises toward
 #         the bottom-left (30-mil pieces x 130-446: 452.94 ... 453.75, line fit raw y = 0.00259 x + 452.528, rms 0.10, 0.15 deg:
-#         photo distortion near the edge, DRAFTING.md). FIXER u2w (2026-11-30, the user's comment 17 "it should be straight, no
+#         photo distortion near the edge, docs/DRAFTING.md). FIXER u2w (2026-11-30, the user's comment 17 "it should be straight, no
 #         extra angles" and the straight-sides rule): one straight line y 453.48 for the whole bottom side (both sides of the
 #         notch below g11), the length-weighted mean of the pieces it replaces (y 453.77 over x 475-570.45 / 800.8-1296.49 =
 #         591 mil, the rising line over x 135-446 = 311 mil at mean 452.93, x 446-475 at 453.55); was 453.77 east of x 475 and

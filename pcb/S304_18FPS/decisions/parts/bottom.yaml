@@ -6,7 +6,7 @@
 # (red labels, matched to the parts by an affine fit of the holes, work/S304_18FPS/p3s304f/v_*.jpg). C's designators / values
 # (..\parts C.txt, C/decisions/parts/*.yaml: this board is a split C) in the notes. `at` = the centre of the lands;
 # side bottom = flipped the KiCad way (footprints are in component view). Two-terminal parts: rot 0 = pad 1 at -x (left in
-# top view), rot 270 = pad 1 at the top; no polarity marks on any of them. Land types: sensors_common/footprints (fp3a /
+# top view), rot 270 = pad 1 at the top; no polarity marks on any of them. Land types: pcb/sensors_common/footprints (fp3a /
 # fp3b); one board-own type, X2SON4_DQN_W10.3_S304_18FPS for U2 (the shared type's chamfer cannot be drawn by KiCad: see U2);
 # the other deviations from the shared types are in the notes and the report.
 # step 3 fix (fx3a, 2026-12-02): U2 back on the shared X2SON4_DQN_W10.3 (its corner lands now custom polygons, chamfer

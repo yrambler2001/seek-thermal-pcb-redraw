@@ -2,7 +2,7 @@
 # first, --apply once). Decided by the orchestrator from the measurements below; the user's choices: reshape to v3,
 # the BGA grid sets the scale, the designed outline is kept, checks = scripts + DRC + one independent reviewer.
 #
-# Evidence (scratch scripts s10/align_v3.py, partscale.py, bgacircle.py, edgecheck.py; README "v3 photos"):
+# Evidence (scratch scripts s10/align_v3.py, partscale.py, bgacircle.py, edgecheck.py; docs/METHOD.md "v3 photos"):
 #  - The user's v3 set ("aligned_canon-v3-repaired a d") holds the same content as v2 (after a smooth 2nd / 3rd
 #    order map the two agree to 0.02-0.05 mil rms on every layer: dense phase correlation of 160-px windows every
 #    20 mil); only the geometry differs. Our drawing (= v2) vs v3 after the best similarity: F.Cu rms 0.72, max

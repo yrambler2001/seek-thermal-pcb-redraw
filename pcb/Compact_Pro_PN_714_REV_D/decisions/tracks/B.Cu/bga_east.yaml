@@ -8,7 +8,7 @@
 # spot (laminate ~73-90, copper ~205-232); two helpers in the bd scratchpad only batch those cuts (one cuts square to a chosen
 # centre-to-centre line every 1 mil). Dogbone necks: cuts at s = 7.6, 8.6, ... from the ball centre (ball rim 7.34) up to the
 # ring's rim; "off" = the plateau centre's distance from the ball-to-via centre line (+ = left of the direction ball -> via as
-# seen on screen). Widths are raw readings (B.Cu offset -0.1, DRAFTING.md "Width classes, board C").
+# seen on screen). Widths are raw readings (B.Cu offset -0.1, docs/DRAFTING.md "Width classes, board C").
 # Dogbones and land-via links: one centre-to-centre segment naming both ends (as bga_west / board D's BGA): the measured neck
 # axis lies within ~0.5 of that line (D5-VCE006 0.6-0.9, K4-VCE024 / G3-VCE019 up to 0.6-0.75 in the flares: said in the
 # notes); where the centre line is 0.2-3.7 deg off 45 / 0 / 90 (balls on the whole-mil grid, vias at their F.Cu ring centres)

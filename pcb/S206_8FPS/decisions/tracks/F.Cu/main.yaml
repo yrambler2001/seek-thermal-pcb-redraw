@@ -1,5 +1,5 @@
 # S206_8FPS F.Cu plain traces (step 5, S3a outer-layer drafter t3a206h, 2026-12-02). Groups owned: every group of
-# S206_8FPS/netlist/agreed/F.Cu.yaml (F2-F13 here; F1 = the GND pour, step 6) plus V036's trace into the die-attach area
+# pcb/S206_8FPS/netlist/agreed/F.Cu.yaml (F2-F13 here; F1 = the GND pour, step 6) plus V036's trace into the die-attach area
 # and the dead-end gold stubs of lands 13 / 15 (brief; STEP 8 d8s206h 2026-12-03: TF014 / TF015 removed, lands 13 / 15
 # drawn at their photo length in the land type SENSOR_18P_P0.233_S206_8FPS, the user's G4 6a).
 # Classes (DRAFTING "Width classes, sensor boards", S206_8FPS): thin w 3, mid w 7, own width 3.94 (0.1 mm) for the

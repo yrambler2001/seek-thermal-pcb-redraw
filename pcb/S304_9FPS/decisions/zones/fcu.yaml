@@ -1,6 +1,6 @@
-# S304_9FPS F.Cu zones, step 6 (S3c drafter d3c304h, 2026-12-02). Method: DRAFTING.md "Drafting zones (step 6)", the
-# user's G3 answers (SENSORS.md: 5a supposed hidden copper, 7a copper-free windows as keep-out rule areas; widths 5a / 6a).
-# Copper by rules (S304_9FPS/decisions/rules.yaml: F pour -> lands 6.0, tracks 6.1, vias 6.6); the outlines run on the
+# S304_9FPS F.Cu zones, step 6 (S3c drafter d3c304h, 2026-12-02). Method: docs/DRAFTING.md "Drafting zones (step 6)", the
+# user's G3 answers (docs/SENSORS.md: 5a supposed hidden copper, 7a copper-free windows as keep-out rule areas; widths 5a / 6a).
+# Copper by rules (pcb/S304_9FPS/decisions/rules.yaml: F pour -> lands 6.0, tracks 6.1, vias 6.6); the outlines run on the
 # measured outer sides and through the round copper-free area, which is a keep-out rule area (ZF03) traced on the photo.
 # Reading the F photo (the sensor side through the blue mask): cream = bare copper (mask opening), teal = copper under the
 # mask, olive = bare laminate (no mask: the round opening), dark blue = laminate under the mask. Masked edges: the

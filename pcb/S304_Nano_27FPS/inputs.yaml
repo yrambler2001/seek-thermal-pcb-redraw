@@ -1,47 +1,47 @@
 # Sensor board S304_Nano_27FPS (PCB5103 REV1) inputs (read-only photos). Not design decisions.
-# The photo pipeline's aligned set "..\..\aligned_sensors\S304_full_27\" (2026-12-01): every layer registered to the
+# The photo pipeline's aligned set "..\..\..\aligned_sensors\S304_full_27\" (2026-12-01): every layer registered to the
 # sensor side's no-shutter photo (4_Top_No_Shutter, the reference); the component side also flipped to the same view
 # (`bottom_flipped\` = the horizontal mirror of `bottom\`, boards.json "flip: horizontal"), so every photo here is in
 # TOP view (the sensor side up). All 5632 x 6464 px. Paths are relative to this folder.
-# There is no inner-layer photo and no sanded sensor-side photo (SENSORS.md): F.Cu is read through the thin mask.
+# There is no inner-layer photo and no sanded sensor-side photo (docs/SENSORS.md): F.Cu is read through the thin mask.
 # Stack: F = the sensor side (the bare die, wire bonded, and the coil shutter), B = the component side (P3, the
 # board-to-board connector, the 0402s, R2, U1 / U2, L3).
 layers:
-  F.Cu:   {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: "light (seen through the mask)", registration: canvas}
-  F.Mask: {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: mask + silk photo, registration: canvas}
-  F.Mask@Shutter: {file: "../../aligned_sensors/S304_full_27/top/S304_full_27_3_Top_top.jpg", copper: "mask + silk photo, the coil shutter on", registration: canvas}
-  B.Cu:   {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_7_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas_B}
-  B.Mask: {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_6_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo, registration: canvas_B}
-  B.Mask@Parts:    {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_1_Bottom_bottom_flipped.jpg", copper: "mask + silk photo, the parts on (glue at three corners)", registration: canvas_B}
-  B.Mask@NoPlastic: {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_2_Bottom_No_Plastic_bottom_flipped.jpg", copper: "mask + silk photo, the parts on, P3's plastic and the glue blobs off", registration: canvas_B}
-  B.Mask@Dirty:    {file: "../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_5_Bottom_No_Components_Dirty_bottom_flipped.jpg", copper: "mask + silk photo, parts off, solder / flux residue", registration: canvas_B}
+  F.Cu:   {file: "../../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: "light (seen through the mask)", registration: canvas}
+  F.Mask: {file: "../../../aligned_sensors/S304_full_27/top/S304_full_27_4_Top_No_Shutter_top.jpg", copper: mask + silk photo, registration: canvas}
+  F.Mask@Shutter: {file: "../../../aligned_sensors/S304_full_27/top/S304_full_27_3_Top_top.jpg", copper: "mask + silk photo, the coil shutter on", registration: canvas}
+  B.Cu:   {file: "../../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_7_Bottom_No_Components_Sanded_bottom_flipped.jpg", copper: light, registration: canvas_B}
+  B.Mask: {file: "../../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_6_Bottom_No_Components_bottom_flipped.jpg", copper: mask + silk photo, registration: canvas_B}
+  B.Mask@Parts:    {file: "../../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_1_Bottom_bottom_flipped.jpg", copper: "mask + silk photo, the parts on (glue at three corners)", registration: canvas_B}
+  B.Mask@NoPlastic: {file: "../../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_2_Bottom_No_Plastic_bottom_flipped.jpg", copper: "mask + silk photo, the parts on, P3's plastic and the glue blobs off", registration: canvas_B}
+  B.Mask@Dirty:    {file: "../../../aligned_sensors/S304_full_27/bottom_flipped/S304_full_27_5_Bottom_No_Components_Dirty_bottom_flipped.jpg", copper: "mask + silk photo, parts off, solder / flux residue", registration: canvas_B}
   # The user's numbers photo (IMG_9529, a phone photo of the sanded component side seen from below, green numbered
   # dots) and the chosen X-ray, each warped onto this canvas by tools/sensor_inputs.py (registration.yaml).
-  B.Numbers: {file: "../work/S304_Nano_27FPS/inputs/B.Numbers.jpg", copper: "light (the user's numbers photo, warped)", registration: canvas_B}
+  B.Numbers: {file: "../../work/S304_Nano_27FPS/inputs/B.Numbers.jpg", copper: "light (the user's numbers photo, warped)", registration: canvas_B}
   # XRay = X-ray b9307b17 (pose C: the least oblique of the 18; registration.yaml says why), XRay@A = 67d59d47 (pose A:
   # oblique along y instead of x: the two views' parallax gives a path's depth). Copper reads BRIGHT on these X-rays
   # (attenuation; holes black). Both mapped on the board's mid-plane (holes + via barrels).
-  XRay:      {file: "../work/S304_Nano_27FPS/inputs/XRay.jpg", copper: "bright (X-ray, both faces projected; warped)", registration: canvas}
+  XRay:      {file: "../../work/S304_Nano_27FPS/inputs/XRay.jpg", copper: "bright (X-ray, both faces projected; warped)", registration: canvas}
   # the user's request (2026-12-03): the X-ray's RAW detector frame (X/<id>_origin.raw of the same X-ray) with one
   # global linear stretch over the board (no CLAHE, so counts compare across the board; XRay above is contrast-
   # equalised per tile), warped with XRay's registration by tools/sensor_inputs.py raw: the inner layers' photo
-  XRayRaw: {file: "../work/S304_Nano_27FPS/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
+  XRayRaw: {file: "../../work/S304_Nano_27FPS/inputs/XRayRaw.jpg", copper: "bright (raw X-ray, every layer at once, linear; the board's 0.5-99.5 percentile counts -> 0-255)", registration: canvas}
   # renders 2-4 of the same raw frame (tools/sensor_inputs.py raw; the user, 2026-12-03: keep all four): black / white
   # from the board's own pixels (XRayRaw crushes via holes / anti-pad halos to black), ONE global curve (no tiles)
-  XRayEq:       {file: "../work/S304_Nano_27FPS/inputs/XRayEq.png", copper: "bright (raw X-ray, every layer at once; one global curve from the board's histogram, no grey step coarser than the pixel noise)", registration: canvas}
-  XRayEqDetail: {file: "../work/S304_Nano_27FPS/inputs/XRayEqDetail.png", copper: "bright (XRayEq + the local detail: raw - a 6 px blur)", registration: canvas}
-  XRayDetail:   {file: "../work/S304_Nano_27FPS/inputs/XRayDetail.png", copper: "brighter than its surroundings (the local detail alone: raw - a 6 px blur; mid grey = the surroundings, no absolute level)", registration: canvas}
-  XRay@A:    {file: "../work/S304_Nano_27FPS/inputs/XRay@A.jpg", copper: "bright (X-ray, second view; warped)", registration: canvas}
+  XRayEq:       {file: "../../work/S304_Nano_27FPS/inputs/XRayEq.png", copper: "bright (raw X-ray, every layer at once; one global curve from the board's histogram, no grey step coarser than the pixel noise)", registration: canvas}
+  XRayEqDetail: {file: "../../work/S304_Nano_27FPS/inputs/XRayEqDetail.png", copper: "bright (XRayEq + the local detail: raw - a 6 px blur)", registration: canvas}
+  XRayDetail:   {file: "../../work/S304_Nano_27FPS/inputs/XRayDetail.png", copper: "brighter than its surroundings (the local detail alone: raw - a 6 px blur; mid grey = the surroundings, no absolute level)", registration: canvas}
+  XRay@A:    {file: "../../work/S304_Nano_27FPS/inputs/XRay@A.jpg", copper: "bright (X-ray, second view; warped)", registration: canvas}
   # The photo pipeline's UNMASKED stacks (registration.yaml `unmasked:`, tools/sensor_inputs.py unmasked): the board with
   # the tape / mat round it (the aligned photos end in the pipeline's cut, inside the board at the bottom and the
   # corners): the EDGE layers (review rv12s27, 2026-12-02); physical frame -> `canvas` (not canvas_B).
-  F.Mask@Unmasked:          {file: "../work/S304_Nano_27FPS/inputs/unmasked_Fns.jpg", copper: "edge layer (4_Top_No_Shutter unmasked)", registration: canvas}
-  F.Mask@ShutterUnmasked:   {file: "../work/S304_Nano_27FPS/inputs/unmasked_Fsh.jpg", copper: "edge layer (3_Top unmasked)", registration: canvas}
-  B.Mask@Unmasked:          {file: "../work/S304_Nano_27FPS/inputs/unmasked_Bm.jpg", copper: "edge layer (6_Bottom_No_Components unmasked)", registration: canvas}
-  B.Mask@PartsUnmasked:     {file: "../work/S304_Nano_27FPS/inputs/unmasked_Bp.jpg", copper: "edge layer (1_Bottom unmasked)", registration: canvas}
-  B.Mask@NoPlasticUnmasked: {file: "../work/S304_Nano_27FPS/inputs/unmasked_Bn.jpg", copper: "edge layer (2_Bottom_No_Plastic unmasked)", registration: canvas}
-  B.Mask@DirtyUnmasked:     {file: "../work/S304_Nano_27FPS/inputs/unmasked_Bd.jpg", copper: "edge layer (5_Bottom_No_Components_Dirty unmasked)", registration: canvas}
-  B.Cu@Unmasked:            {file: "../work/S304_Nano_27FPS/inputs/unmasked_Bs.jpg", copper: "edge layer (7_..._Sanded unmasked)", registration: canvas}
+  F.Mask@Unmasked:          {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Fns.jpg", copper: "edge layer (4_Top_No_Shutter unmasked)", registration: canvas}
+  F.Mask@ShutterUnmasked:   {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Fsh.jpg", copper: "edge layer (3_Top unmasked)", registration: canvas}
+  B.Mask@Unmasked:          {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Bm.jpg", copper: "edge layer (6_Bottom_No_Components unmasked)", registration: canvas}
+  B.Mask@PartsUnmasked:     {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Bp.jpg", copper: "edge layer (1_Bottom unmasked)", registration: canvas}
+  B.Mask@NoPlasticUnmasked: {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Bn.jpg", copper: "edge layer (2_Bottom_No_Plastic unmasked)", registration: canvas}
+  B.Mask@DirtyUnmasked:     {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Bd.jpg", copper: "edge layer (5_Bottom_No_Components_Dirty unmasked)", registration: canvas}
+  B.Cu@Unmasked:            {file: "../../work/S304_Nano_27FPS/inputs/unmasked_Bs.jpg", copper: "edge layer (7_..._Sanded unmasked)", registration: canvas}
 # Registration fields (frame.yaml layers): `canvas` = the aligned photos' x / y anisotropy (a linear field; the
 # orchestrator's decision 1, 2026-12-01): the sensor-side photos, the X-rays and the *@Unmasked edge layers;
 # `canvas_B` = canvas + the faces' artwork offset (review rv12s27, 2026-12-02): the component-side artwork photos

@@ -12,7 +12,7 @@
 #         16.68-17.15; the 2 with the pad edge under the mask: 17.51 / 17.89);  B.Cu median 17.71, range 17.43-17.98,
 #         n 11  -> dia 17.4 (mean of faces)
 #   G3 widths (the user's 3a, 2026-12-02): dia 17.4 -> **17.9** on all 49: the width survey's sister calibration
-#         (sensors_common/reviews/g3_width_survey_ws2.md: B.Cu +0.25 -> 17.65 + 0.25, F core +0.5 -> 17.43 + 0.5);
+#         (pcb/sensors_common/reviews/g3_width_survey_ws2.md: B.Cu +0.25 -> 17.65 + 0.25, F core +0.5 -> 17.43 + 0.5);
 #         bare gold reads ~0.6 smaller than the same pad under the mask, so the mean of faces read low. No via moved.
 #   all vias: F hole median 8.24 (6.61-8.41, n 49), B hole 7.45 (6.99-8.16, n 46); B ring 17.2-18.7 (thermals the largest).
 # F.Cu here = the sensor side seen through its thin mask: a via is a gold pad in a mask opening (light mask rim around

@@ -1,4 +1,4 @@
-# Step 6c, board D: the F.Cu pours (drafter dzf, 2026-11-24). Method (DRAFTING.md "Drafting zones", D/README.md step 6):
+# Step 6c, board D: the F.Cu pours (drafter dzf, 2026-11-24). Method (docs/DRAFTING.md "Drafting zones", D/README.md step 6):
 # outline + measured rules (rules.yaml: pour to lands / balls / fingers / tracks 7.7, to via rings 8.8; no clearance
 # in the zones); the outer edge traced per board-outline segment at its own measured pull-back (the user's choice),
 # corners = the copper's own arcs; pads join by thermal relief 9.0 / 6.0 at 0 / 90 deg (joins/fcu.yaml where the photo

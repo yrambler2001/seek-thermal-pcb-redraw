@@ -1,6 +1,6 @@
 # S304_9FPS F.Cu plain traces -- drafter t3a304h, step S3a (outer layers), 2026-12-02.
-# Groups owned: every group of S304_9FPS/netlist/agreed/F.Cu.yaml (F1 .. F19). F1 (the outer GND pour) is a zone (step 6).
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_9FPS): thin w 3 (every fan trace, incl. the supplies F2 / F3 /
+# Groups owned: every group of pcb/S304_9FPS/netlist/agreed/F.Cu.yaml (F1 .. F19). F1 (the outer GND pour) is a zone (step 6).
+# Classes (docs/DRAFTING.md "Width classes, sensor boards", S304_9FPS): thin w 3 (every fan trace, incl. the supplies F2 / F3 /
 #   F18); wide w 9 (V009's and V054's GND traces into the die pad: pair-mid 9.3 / 8.9 raw = 9.1 / 8.7 design).
 # Reading rule (F.Cu = the sensor side seen through the blue mask): every copper edge shows two highlight lines; edge =
 #   their midpoint ("pair-mid"), design width = raw - 0.2; centreline = the middle of the two pair-mids. Measured with the

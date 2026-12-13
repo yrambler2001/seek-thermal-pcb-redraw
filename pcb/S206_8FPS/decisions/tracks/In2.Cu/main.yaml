@@ -2,7 +2,7 @@
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
 # S206_8FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b206h, 2026-12-02). SUPPOSED copper: no photo of
-# the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
+# the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
 # on In1 as plain traces, no pour; where the X-ray shows a path it is followed (x01 for FLAG+), elsewhere the shortest
 # clean route. Start: the layer trial lt206's sketch after S2 (work/sensors/g3m/g3m206/routes_S206_half_s2.yaml, D1-D9,
 # D11), every route re-checked and refined to exact 0 / 45 / 90. Width: the board's thin class w 3 (DRAFTING "Width

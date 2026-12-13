@@ -1,5 +1,5 @@
 # Board C step 6c batch 2, F.Cu pours, east part: drafter zfe (Opus, 2026-11-27). Method: outline + measured rules
-# (DRAFTING.md "Drafting zones"; rules.yaml: F.Cu pour to lands 7.2 / tracks 7.0 / via rings 7.5 / other-net zone 7.2):
+# (docs/DRAFTING.md "Drafting zones"; rules.yaml: F.Cu pour to lands 7.2 / tracks 7.0 / via rings 7.5 / other-net zone 7.2):
 # the outlines run over / through other-net copper (track and via centrelines, land centres) wherever the rules make
 # the photo's gap, and are traced only along the board-edge pull-back, free edges, the GND edges facing the VIN_LDO
 # pour (g46) and the dark channels between same-net pieces. All numbers are mine, measure.py on F.Cu, fixed --thr 150

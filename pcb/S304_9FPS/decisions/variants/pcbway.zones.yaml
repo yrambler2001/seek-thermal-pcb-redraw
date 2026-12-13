@@ -1,5 +1,5 @@
 # Variant "pcbway", part file of the drafter v9pzh (pours and planes; board S304_9FPS step 9, 2026-12-03): the user's answers
-# reused for the sensor boards (SENSORS.md "G5 method: the user's answers"; the survey sensors_common/reviews/
+# reused for the sensor boards (docs/SENSORS.md "G5 method: the user's answers"; the survey pcb/sensors_common/reviews/
 # g5_method_survey_g5m304.md maps each kind): 2a (pour / plane necks widened to 4 mil by easing the pour's clearance to the
 # pinching neighbour; the tracks min_track widens keep the faithful pour edge, as B's pw_pour_w4), 3a (dead-end fingers
 # widened to 4), 4a (tapers and crumbs at the 4-mil zone minimum accepted), 5a (PCBWay's 0.25 mm copper-to-edge pull-back

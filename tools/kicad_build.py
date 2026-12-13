@@ -49,7 +49,7 @@ def nm(mm):
 # therefore gets a fixed UUID: uuid5 of the board name and the zone's id (a decided zone: "zone/<id>"; a relief
 # keep-out: "relief/<join id>/<layer>/<piece>"; a repeated key gets "#<n>" in plan order). Rebuilds fill alike; WHICH
 # zone wins a tie is still a hash, so the decisions give every interacting equal-priority pair its own priority
-# (DRAFTING.md). The variants use the main board's name: the same UUIDs as the faithful build.
+# (docs/DRAFTING.md). The variants use the main board's name: the same UUIDs as the faithful build.
 # plan zone_uuid.invert (draw.py --uuid-invert, private builds only): every zone UUID bit-inverted, i.e. every tie
 # decided the other way round; samecopper against a normal build lists any fill that still depends on a tie.
 ZONE_NS = uuid.UUID("1507eb8b-73a3-479e-ad70-b5334e30c0ef")  # never change (the zone ids of every saved board)

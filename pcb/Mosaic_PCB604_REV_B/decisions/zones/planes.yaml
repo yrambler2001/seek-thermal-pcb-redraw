@@ -1,6 +1,6 @@
 # Step 6b (pilot): the two plane layers, In1.Cu (GND plane) and In4.Cu (power plane split into 3 regions). Drafter zp.
 # Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and A/reviews/step8_zone_corners.md).
-# Outer outline (DRAFTING.md "Drafting zones"): straight sides parallel to the board outline at the measured mean
+# Outer outline (docs/DRAFTING.md "Drafting zones"): straight sides parallel to the board outline at the measured mean
 # pull-back per side, corner arcs concentric with the outline corners (r = 80 - mean pull-back measured round the
 # corner), joined to the sides by straight 10-mil pieces (each piece runs from the arc end to the side line 10 mil
 # further along the side; they absorb the 0.1-2.4 mil differences between corner and side pull-backs, which come

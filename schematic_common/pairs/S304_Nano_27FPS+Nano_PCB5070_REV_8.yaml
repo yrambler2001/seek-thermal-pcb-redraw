@@ -1,8 +1,8 @@
 # Role map of the pair project S304_Nano_27FPS + D vs the complete board C (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
-# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S304_Nano_27FPS/reviews/
+# drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S304_Nano_27FPS/reviews/
 # step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
-# D's own blocks (DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_9FPS+A.yaml (header).
+# D's own blocks (docs/DRAFTING.md style 8: D's USB and U6 are D's own). The map's keys: S304_9FPS+A.yaml (header).
 pair: S304_Nano_27FPS+Nano_PCB5070_REV_8
 complete: Compact_Pro_PN_714_REV_D
 split: "S304_Nano_27FPS + Nano_PCB5070_REV_8 = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."
@@ -12,7 +12,7 @@ boards:
   S304_Nano_27FPS: {prefix: "S_"}
   Nano_PCB5070_REV_8: {prefix: "Nano_"}
 mate:
-  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  # the user's table (docs/SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
   - {a: S304_Nano_27FPS.P3, b: Nano_PCB5070_REV_8.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
   - {pins: [P3.12, J3.14], join: false, note: "Both open: FPA_EN unused on S304_Nano_27FPS (no LDO), no net on Nano_PCB5070_REV_8's J3.14"}

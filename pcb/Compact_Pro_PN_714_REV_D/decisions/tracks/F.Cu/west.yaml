@@ -18,7 +18,7 @@
 # g07/g08 5.00-5.40, g08/g09 4.29-4.83, g09/g10 4.92; design = raw - 0.2). Drawn on the measured axes the w-3
 # tracks would be g06/g07 4.95, g08/g09 4.67, g09/g10 5.03 apart, g10's diagonal 4.87 from VW015's ring (the photo
 # shows 5.70 raw there: the ring reads ~1 mil inside the drawn circle on its NW side), g07/g08's verticals 4.94.
-# Shifted by <= 0.16 mil (DRAFTING.md: <= 0.2) to keep 5 mil where that suffices: g06's diagonal, g07's vertical,
+# Shifted by <= 0.16 mil (docs/DRAFTING.md: <= 0.2) to keep 5 mil where that suffices: g06's diagonal, g07's vertical,
 # g09's and g10's diagonals (each noted). g08/g09 stays the original's tight spot (drawn 4.53, photo 4.1-4.6 design).
 # Not drawn (zones, step 6): the west pour itself (g01) with its necks and spokes -- U3.1's broad neck north into the
 # pour (x 308-318, y 185-200, 6.4-7.3 then widening), VW009's ring top into the pour (~12 wide at (335-347, 165-182)),

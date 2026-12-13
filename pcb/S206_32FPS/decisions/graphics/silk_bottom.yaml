@@ -1,11 +1,11 @@
 # Board S206_32FPS, component side (B.SilkS): the designer's silk that belongs to no part (step 7, drafter d4a206f,
-# 2026-12-03; survey sensors_common/reviews/g4_method_survey_g4m206.md sec. 3): the board text "PCB2433" / "REV3" (two
+# 2026-12-03; survey pcb/sensors_common/reviews/g4_method_survey_g4m206.md sec. 3): the board text "PCB2433" / "REV3" (two
 # lines, read from below, turned 90 deg: top view = mirrored, the letters run +y, their tops point -x), the bar right of
 # P3's right row and U2's pin-1 dot. Silk taken as printed (frame.yaml fab_shift B.Mask silk 0): design = photo.
 # Ink measured on B.Mask (4_Bottom_No_Components; the same ink on 1_Bottom) with batched measure.py-style profiles in
 # the S channel (scratchpad d4a206f/inkprof.py: rows / columns through boxes chosen on view.py crops; ink S ~20-26, the
 # masked copper beside it S ~107-140, masked laminate ~160-180 -> the edge at S 80); the via-ring glints left out by eye.
-# Text class (KiCad's stroke font, DRAFTING.md): drawn ink = printed ink - 0.5; KiCad caps the stroke at 25 % of the
+# Text class (KiCad's stroke font, docs/DRAFTING.md): drawn ink = printed ink - 0.5; KiCad caps the stroke at 25 % of the
 # smaller size. Both lines: printed cap ink 42.1 (line 1) / 41.3 (line 2) -> one height, h + thick = 41.2; printed
 # stroke ~8.5 (the P's / R's stems 8.3-8.7 across, S 60) -> thick 8.0 (under the cap); h 33.2; w per line so the drawn
 # line has the printed length - 0.5 (the original font's letters are wider and spaced unevenly: only the line ends line

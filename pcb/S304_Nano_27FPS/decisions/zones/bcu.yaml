@@ -1,4 +1,4 @@
-# S304_Nano_27FPS B.Cu zones (step 6, S3c drafter d3c27, 2026-12-02). Method: outline + measured rules (DRAFTING.md "Drafting
+# S304_Nano_27FPS B.Cu zones (step 6, S3c drafter d3c27, 2026-12-02). Method: outline + measured rules (docs/DRAFTING.md "Drafting
 # zones"): the pour rules (decisions/rules.yaml: B.Cu 7.1 to other-net lands / vias, 6.85 to tracks / other-net zones;
 # H3-H5's lands 0) and the joins (joins/bcu.yaml) cut the fill round other-net copper; outlines along the board edge at the
 # measured pull-backs, through other-net items where they make the photo's edge, traced on the photo along free edges. No

@@ -2,7 +2,7 @@
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
 # S206_8FPS In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b206h, 2026-12-02). SUPPOSED copper: no photo of
-# the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a, S2 4b): In1 = the X-ray's GND plane
+# the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a, S2 4b): In1 = the X-ray's GND plane
 # (number 1, drawn in step 6 with anti-pads ~d 34 at the cleared vias; not here); these tracks are the joins that run
 # inside the plane as islands in channels: FPA_EN on the X-ray / F-window stripe x02, the two fan joins In2 has no room
 # for (U3_VCC V045 -> V034, ARESET_N V026 -> V042: the layer trial lt206's C2 / C3) and X1's supply V006 -> V039 (the

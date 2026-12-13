@@ -1,5 +1,5 @@
 # Board C step 6b: the plane zones In1.Cu (GND) and In4.Cu (VDD north / centre, +2V8 west / south / east). Drafter zp,
-# 2026-11-27. Method: outline + measured rules (DRAFTING.md "Drafting zones"); the anti-pads come from rules.yaml (vias 9.6
+# 2026-11-27. Method: outline + measured rules (docs/DRAFTING.md "Drafting zones"); the anti-pads come from rules.yaml (vias 9.6
 # from the hole, VW027 on In1 8.6, TH / H holes 7.9): no clearance values here. All numbers are my own measure.py readings
 # (layer In1.Cu / In4.Cu, offset 0, fixed --thr 165 (edges; levels laminate ~95-110 / copper ~230-237) or 170 (slot)),
 # helper scripts in work\C\views\zp\ (they only batch measure.py at points I chose, or do arithmetic on its numbers):

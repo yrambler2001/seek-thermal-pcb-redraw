@@ -6,7 +6,7 @@
 # Evidence: measure.py B cut F.Cu at points chosen by eye on view.py crops (work/B/views/fe/); a helper in the fe
 # scratchpad only batches those cuts and prints the plateaus compactly. "c" values: x for vertical runs, y for
 # horizontal, x+y for NE/SW diagonals, x-y for NW/SE diagonals (per spot; spots on bends / flares said so and left out).
-# Widths raw (F.Cu offset -0.2, DRAFTING.md "Width classes, board B"): signal traces read 3.67-5.05 -> thin w 4.33
+# Widths raw (F.Cu offset -0.2, docs/DRAFTING.md "Width classes, board B"): signal traces read 3.67-5.05 -> thin w 4.33
 # (one reading scatters +-0.35; no plain wide run); very short links by their narrowest reading: 7.86-8.16 raw -> mid
 # w 7.48 (J2.1, J2.5, VE008-J6.1, VCE032-U5.4), VE028-J6.5 10.42 raw -> wide w 9.84 (see TFE012).
 # Corners: the photo's bends are rounded; each is one 45-deg step on the measured chamfer centreline (cut across the

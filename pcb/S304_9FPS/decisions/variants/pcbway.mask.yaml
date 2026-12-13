@@ -1,11 +1,11 @@
 # Variant "pcbway", part file of the drafter v9pm (solder mask; board S304_9FPS step 9, 2026-12-03). Joined with pcbway.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a /
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a /
 # D's webs answer for a coloured (blue) mask at PCBWay: every web between two separate openings >= 4.5 (a 4.55 web), the
 # openings shrunk just enough; 5a (the potting circle GMB02 | L1.3 / L1.4 and C4.1 | R2.6 merged into one opening:
 # drawn as new mask graphics, see the end). PCBWay states no land-to-trace rule: no 13a entries here. H1's land
 # grown by the tracks drafter keeps its faithful opening (the orchestrator, 2026-12-03). Measured on the readback of the
 # private build v9pmhp (with the tracks drafter's and the pour drafter's part files) with shapely (helpers
-# work/sensors/g5v/v9pm/); report S304_9FPS/reviews/step9_variants_v9pm.md.
+# work/sensors/g5v/v9pm/); report pcb/S304_9FPS/reviews/step9_variants_v9pm.md.
 mask:
   - {ref: C4, pads: [1], mask: 1.79, note: "12a: R2.7 | C4.1 web 4.447 (R2.7's upper right corner to C4.1's lower left corner, diagonal) -> 4.55: C4.1's opening 1.9 -> 1.79 (the photo's C4.1 opening reads ~1 smaller at that corner; R2.7's as drawn)"}
   # H1's land grown by the tracks drafter (pcbway.tracks.yaml: d 64.0 -> 75.16, PCBWay's 1-oz medium plated ring)

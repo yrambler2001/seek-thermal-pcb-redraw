@@ -3,7 +3,7 @@
 # edge; inward steps count as filing / breakout; panel-tab remnants are left out (judged by their breakaway signs: a
 # mid-side section sticking out, notches, a rough edge, both faces); ONE corner radius fitted to the visible corners, the
 # arcs tangent to the sides (a filed corner may end up a few mil inside the arc).
-# The sides as decided by the orchestrator (2026-12-02) after the third reader rr12c (S304_18FPS/reviews/
+# The sides as decided by the orchestrator (2026-12-02) after the third reader rr12c (pcb/S304_18FPS/reviews/
 # step12_third_reader_rr12c.md): the drafter (top at the sanded photo's outer hue edge) and the re-reviewer rr12a (the
 # mask start) disagreed at the top and the left; rr12c read the physical edge (the air -> laminate 50 % point = the
 # mid-depth wall) on the UNCLIPPED X-ray shots 84a9 / d517 / e69a (+ 79b9 mirrored; the step-1 XRay ff103f11 clips bare

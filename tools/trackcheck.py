@@ -5,8 +5,8 @@
 The drawn copper is taken from the KiCad board as read back (work/<B>/readback.json, or the private build of
 draw.py --work NAME): pads with copper on LAYER, vias, track segments and filled zones on LAYER. Two pieces are
 joined when their copper shapes touch or overlap. The result is compared with the reading of the same layer
-(default <B>/netlist/agreed/<LAYER>.yaml where that folder exists (board C: team 1 with the third readers'
-settlements), else <B>/netlist/team1/<LAYER>.yaml, the agreed netlist reading):
+(default pcb/<B>/netlist/agreed/<LAYER>.yaml where that folder exists (board C: team 1 with the third readers'
+settlements), else pcb/<B>/netlist/team1/<LAYER>.yaml, the agreed netlist reading):
 
   joined       every member of the reading's group is in one piece of drawn copper
   open         the group's members are in more than one drawn piece (lists the pieces; a member touched by
@@ -32,6 +32,7 @@ from shapely.strtree import STRtree
 
 import fa
 import netcheck
+import paths
 
 EPS = 1e-3  # board units: shapes closer than this count as touching
 
@@ -46,7 +47,7 @@ def main():
     ap.add_argument("board")
     ap.add_argument("layer")
     ap.add_argument("--work", metavar="NAME")
-    ap.add_argument("--reading", default=None, help="reading folder (default <B>/netlist/agreed, else team1)")
+    ap.add_argument("--reading", default=None, help="reading folder (default pcb/<B>/netlist/agreed, else team1)")
     ap.add_argument("--box", nargs=4, type=float)
     ap.add_argument("--groups", help="comma list of reading group ids (e.g. F05,F09) to report")
     a = ap.parse_args()
@@ -121,8 +122,8 @@ def main():
         return a.box[0] <= x <= a.box[2] and a.box[1] <= y <= a.box[3]
 
     obj = netcheck.objects(a.board, a.work)  # the private build's objects (a board may have no shared readback yet)
-    rdir = a.reading or (f"{a.board}/netlist/agreed" if (fa.ROOT / a.board / "netlist" / "agreed").is_dir()
-                         else f"{a.board}/netlist/team1")
+    nl = paths.board_dir(a.board) / "netlist"   # pcb/<B>/netlist/ (--reading: a folder relative to the project root)
+    rdir = a.reading or paths.rel(nl / "agreed" if (nl / "agreed").is_dir() else nl / "team1")
     buf = io.StringIO()
     team, nprob = netcheck.load_team(a.board, fa.ROOT / rdir, obj, buf, layers=[L])
     if nprob:

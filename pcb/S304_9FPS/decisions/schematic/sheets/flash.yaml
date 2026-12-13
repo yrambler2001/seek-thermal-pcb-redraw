@@ -1,5 +1,5 @@
 # S304_9FPS, sheet Flash (agent yf, 2026-12-04, phase 3): the SPI flash U3, its select gate U4, R6 / R7, C10 / C13
-# (DRAFTING.md style 9, page 5). One block: the template sensor_flash (made on S206_8FPS) with this board's deltas:
+# (docs/DRAFTING.md style 9, page 5). One block: the template sensor_flash (made on S206_8FPS) with this board's deltas:
 # its one rail cap C10 at the template's near place (T_C9; the far cap T_C10 and its rail stretch rail_c10 omitted;
 # review rv9-3), R6 numbered the other way round (turn: R6.1 = FLASH_VCC), R6 on P3's SCT_NSS (not a die-side net),
 # the SPI straight from P3 (SCLK / MOSI / MISO / SCT_NSS: global labels, P3 on the Connector sheet), the die's reset

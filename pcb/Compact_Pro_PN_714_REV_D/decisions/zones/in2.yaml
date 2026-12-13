@@ -1,4 +1,4 @@
-# Board C step 6c batch 1: the In2.Cu GND pours (drafter z2, 2026-11-27). Method: outline + measured rules (DRAFTING.md
+# Board C step 6c batch 1: the In2.Cu GND pours (drafter z2, 2026-11-27). Method: outline + measured rules (docs/DRAFTING.md
 # "Drafting zones"; C/README.md "Step 6 method"): the gaps to other-net copper come from rules.yaml (In2: via pads 7.6,
 # tracks 7.2, one knockout per via (hole clearances S 12.65 / L 11.7 / R 12.8), TH 75.3, H1-H3 ~112, H4 / H5 ~59.5); no
 # clearance values here. Every number is my own measure.py reading on In2.Cu (fixed --thr 165 = the mid level of laminate

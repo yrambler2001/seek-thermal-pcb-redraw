@@ -1,8 +1,8 @@
 # Board S304_9FPS pour / plane rules, step 6 (S3c drafter d3c304h, 2026-12-02). Design values (the reading offsets of
-# DRAFTING.md "Width classes, sensor boards": B.Cu +0.1, F.Cu masked pair-mid -0.2, F.Cu bare 0; gaps = raw - offset).
+# docs/DRAFTING.md "Width classes, sensor boards": B.Cu +0.1, F.Cu masked pair-mid -0.2, F.Cu bare 0; gaps = raw - offset).
 # Zone-only rules (condition A.Type == 'Zone'): the routed copper keeps the board's own clearance (board.yaml 5.0);
 # kicad-cli fills the zones with these rules. One rule per layer and object type (the user's G3 widths answer 5a), one
-# value where the types agree. Sources: the width survey sensors_common/reviews/g3_width_survey_ws2.md (S304_9FPS
+# value where the types agree. Sources: the width survey pcb/sensors_common/reviews/g3_width_survey_ws2.md (S304_9FPS
 # sections 3 / 4: B.Cu), my own measurements on F.Cu (the pair-mid rule, the surveyor's work/sensors/g3w/ws2/pw.py
 # peaks batched at points I chose: scratchpad d3c304h fgap.py) and on the X-ray (In1: tools/measure.py edges along rays
 # from the via / hole centres, scratchpad d3c304h rays.py).

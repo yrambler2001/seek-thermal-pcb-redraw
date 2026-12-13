@@ -1,5 +1,5 @@
 # Step 6b (plane pilot), board D: the plane zones of In1.Cu (GND) and In4.Cu (VDD / +2V8 / VIN_LDO). Drafter dzp, 2026-11-24.
-# Method (DRAFTING.md "Drafting zones", D/README.md step 6): outer outline per board-edge segment at that segment's own
+# Method (docs/DRAFTING.md "Drafting zones", D/README.md step 6): outer outline per board-edge segment at that segment's own
 # measured mean pull-back (the user's choice), straight pieces parallel to the outline; corners = the copper's own arcs
 # (fillets tangent to the two measured side lines, radius least-squares fitted to the edge points along 13-19 rays;
 # where a convex body corner and the concave notch corner meet on the short body flat, both arcs are fitted together,

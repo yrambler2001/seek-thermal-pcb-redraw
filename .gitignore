@@ -13,9 +13,9 @@ work/
 *-backups/
 fp-info-cache
 *.pdf
-# manufacturers' 3D models (their licences): not in git, listed in <board>/models/INDEX.md
-*/models/*
-!*/models/INDEX.md
+# manufacturers' 3D models (their licences): not in git, listed in pcb/<board>/models/INDEX.md
+pcb/*/models/*
+!pcb/*/models/INDEX.md
 *.JPG
 *.JPEG
 *.PNG
@@ -51,12 +51,12 @@ desktop.ini
 *.old/
 !kicad/**/*.pdf
 # the user's own 3D models (sensor dies, shutter) are published (the user, 2026-12-13)
-!*/models/Sensor_COB_*.step
-!*/models/Shutter_PaddleCoil_*.step
+!pcb/*/models/Sensor_COB_*.step
+!pcb/*/models/Shutter_PaddleCoil_*.step
 # the user's recreated models of the connectors / filter / bead array (built by the user from datasheet dimensions; 2026-12-13)
-!*/models/Amphenol_59453-051110ECHLF.step
-!*/models/Hirose_CX60-24S-UNIT.step
-!*/models/Hirose_DF40C-24DP-0.4V.step
-!*/models/Hirose_DF40C(2.0)-24DS-0.4V.step
-!*/models/ST_ECMF02-4CMX8.step
-!*/models/TaiyoYuden_BK20104M121-T.step
+!pcb/*/models/Amphenol_59453-051110ECHLF.step
+!pcb/*/models/Hirose_CX60-24S-UNIT.step
+!pcb/*/models/Hirose_DF40C-24DP-0.4V.step
+!pcb/*/models/Hirose_DF40C(2.0)-24DS-0.4V.step
+!pcb/*/models/ST_ECMF02-4CMX8.step
+!pcb/*/models/TaiyoYuden_BK20104M121-T.step

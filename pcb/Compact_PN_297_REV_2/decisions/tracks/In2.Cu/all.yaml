@@ -6,7 +6,7 @@
 # scratchpad only batches those cuts: per spot 5 cuts 1 mil apart along the run (3 on short runs), plateaus split by a
 # dark gap < 2 mil joined (grinding streaks), the plateau through the spot kept, median taken. --len 7-10 (thin) /
 # 13 (wide). "c" values: x for vertical runs, y for horizontal, x+y for NE/SW, x-y for SE/NW (medians per spot; spots
-# on bends / pad flares said so and left out). Widths raw (In2 offset 0, DRAFTING.md "Width classes, board B"): thin
+# on bends / pad flares said so and left out). Widths raw (In2 offset 0, docs/DRAFTING.md "Width classes, board B"): thin
 # traces read 4.0-5.6 (median-of-5) -> w 5; g10's trunk and S branch read 10.25-11.8 -> w 10.83; g10's W branch thin.
 # Ends: a via id when the measured axis passes within ~0.5 mil of the via centre (the run then aims at it, shift
 # <= 0.5 mil); otherwise the run stays on its axis and a short 0/45/90 stub inside the land joins the centre.

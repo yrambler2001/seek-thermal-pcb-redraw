@@ -1,4 +1,4 @@
-# Board C step 6c batch 3, B.Cu pours, centre part: drafter zbc (Opus, 2026-11-28). Method: outline + measured rules (DRAFTING.md
+# Board C step 6c batch 3, B.Cu pours, centre part: drafter zbc (Opus, 2026-11-28). Method: outline + measured rules (docs/DRAFTING.md
 # "Drafting zones"; rules.yaml: B.Cu pour to lands 7.3 / tracks 7.1 / via rings 7.5 / other-net zone 7.3): each outline runs over /
 # through the other-net copper (track centrelines, via rings, land interiors) wherever the rule makes the photo's gap, and is traced
 # only along the top pull-back, the free edges (no other-net item causing them; several are the original's ~7-8.6 gaps to GND

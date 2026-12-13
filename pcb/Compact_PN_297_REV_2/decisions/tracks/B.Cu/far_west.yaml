@@ -6,7 +6,7 @@
 # laminate ~70-80 and copper ~227-237) at points chosen by eye on view.py crops (work/B/views/ba/). Centreline
 # constants: y for horizontal, x for vertical, x+y for NE/SW diagonals, x-y for SE/NW diagonals. Widths are RAW
 # readings (B.Cu offset +0.2: design = raw + 0.2).
-# Width classes (DRAFTING.md "Width classes, board B"): thin 4.33 (raw 4.11 +- 0.28), mid 7.48 (raw 7.32 +- 0.15),
+# Width classes (docs/DRAFTING.md "Width classes, board B"): thin 4.33 (raw 4.11 +- 0.28), mid 7.48 (raw 7.32 +- 0.15),
 # wide 9.84 (raw 9.48 +- 0.31); short links by the narrowest design reading (<= 7.2 thin, 7.3-8.5 mid, >= 8.6 wide).
 # Ends: a pad / via whose centre lies within ~1 mil of the measured axis is named; the run stays on its axis (or on the
 # land's coordinate where that is <= ~0.25 off) and a 45-degree stub inside the land / ring joins the centre.

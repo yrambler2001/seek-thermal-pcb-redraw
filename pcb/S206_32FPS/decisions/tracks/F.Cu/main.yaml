@@ -1,7 +1,7 @@
 # F.Cu plain traces of sensor board S206_32FPS (PCB2435 REV3), step S3a (G3), drafter t3a206f, 2026-12-02.
-# Groups owned: S206_32FPS/netlist/agreed/F.Cu.yaml F1 (U3.1's trace only; the rest of F1 is the pour) and F2-F13 (the
+# Groups owned: pcb/S206_32FPS/netlist/agreed/F.Cu.yaml F1 (U3.1's trace only; the rest of F1 is the pour) and F2-F13 (the
 # die fan: via -> bond land).
-# Classes (DRAFTING.md "Width classes, sensor boards", S206_32FPS): thin w 2.76 (0.07 mm) for every fan trace;
+# Classes (docs/DRAFTING.md "Width classes, sensor boards", S206_32FPS): thin w 2.76 (0.07 mm) for every fan trace;
 # F2 (CAM_VCC16, V010 -> U3.16) reads clearly wider along its whole run (bare 3.52-3.60, masked corrected 3.4-4.1):
 # own width 3.54 (0.09 mm), see its note. No neck-down at the die.
 # Reading rule (F.Cu = the sensor side through the green mask): masked traces at Otsu (measure.py default) design =

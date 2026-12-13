@@ -31,7 +31,7 @@ Copied (an allow-list; anything else is left out and counted in the summary):
                    --no-photos leaves them out
 Never copied: the other 3dmodels/ files (manufacturer STEP models), STEP / VRML files, .kicad_prl*, *.generated, the KiCad XML
 netlists and the pairs' check/ (both hold the absolute project path), fp-info-cache, autosave / lock / backup files,
-.history/, the answered, user (holds a JUNCTION to the photos), selftest and compare folders, the pcb review pages.
+.history/, the user (the drawing copies), selftest and compare folders, the pcb review pages.
 Links, junctions and other reparse points are never followed (os.scandir + the reparse-point attribute, no copytree).
 A KiCad file with embedded files (KiCad 9+ (embedded_files ...), kicad-embed:// models / datasheets) stops the export:
 they may be manufacturer models or datasheets.
@@ -558,9 +558,9 @@ def tally_dir(d: Path):
 
 
 def deny_dir_names() -> set:
-    """Folders never entered: the fixed ones + the layout's answered / user / selftest / compare / pcb review."""
+    """Folders never entered: the fixed ones + the layout's user / selftest / compare / pcb review."""
     names = set(DENY_DIR_NAMES)
-    for p in (paths.answered_dir(), paths.user_dir(), paths.selftest_out(), paths.compare_out()):
+    for p in (paths.user_dir(), paths.selftest_out(), paths.compare_out()):
         names.add(p.name)
     names.add(paths.inner("review_pcb"))
     return names

@@ -1,6 +1,6 @@
 # Step 6c: the pours on F.Cu (photo 4TopNoMask), all GND. Drafter zf. Zones ZF01-ZF07; joins in joins/fcu.yaml.
 # Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and A/reviews/step8_zone_corners.md).
-# Method (DRAFTING.md 'Drafting zones'): outer outline traced, other-net items cut by the pour rules (rules.yaml):
+# Method (docs/DRAFTING.md 'Drafting zones'): outer outline traced, other-net items cut by the pour rules (rules.yaml):
 # where the pour meets other-net copper the outline runs through the item (pad / via names = their centres, or
 # along the track's centreline); free edges (pour ending in laminate, gaps to GND items it does not join) traced
 # from measure.py results (--thr 160, F.Cu levels ~85 / ~235). F.Cu reading offset: a pour edge reads 0.25 too far

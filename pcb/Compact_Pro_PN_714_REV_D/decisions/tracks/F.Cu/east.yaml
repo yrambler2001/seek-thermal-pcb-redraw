@@ -10,11 +10,11 @@
 # neck of g47.
 # Evidence: measure.py C cut F.Cu at points chosen by eye on view.py crops (work/C/views/fe/), --len 4-14; a helper in the
 # fe scratchpad only batches those cuts. "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs.
-# Widths are raw readings (F.Cu offset +0.2, DRAFTING.md "Width classes, board C"): every signal trace reads 1.97-3.1 raw
+# Widths are raw readings (F.Cu offset +0.2, docs/DRAFTING.md "Width classes, board C"): every signal trace reads 1.97-3.1 raw
 # away from flares -> thin w 3; the links read >= 8.5 raw at their narrowest -> wide w 9 (very-short-link rule).
 # Ends: a pad / via name when the measured axis passes within ~0.5 mil of its centre (the run then aims at it); otherwise the
 # run stays on its axis and ends inside the land / ring (F.Cu: inside is enough). The USB traces meet VE015 / VE017 0.99 /
-# 0.78 of the ring radius off centre: run ended where it meets the ring's flare, 45-degree stub to the centre (DRAFTING.md
+# 0.78 of the ring radius off centre: run ended where it meets the ring's flare, 45-degree stub to the centre (docs/DRAFTING.md
 # "Ends", round lands); they pass over VE038 / VE034's rings (read joined): a path point at the via's x on the trace, inside
 # the ring, so KiCad's connectivity joins them.
 - {id: TFE001, net: /MCU/TDI, w: 3, path: [[820.4, 263.4], [836.0, 279.0], [836.0, 382.45], [845.05, 391.5], VCE029], note: "g38 (VCE019 - VCE029). SE exit from VCE019's lower-east side x-y 556.77/557.03/557.12/557.13 (x 829-833) -> 557.0; VCE019's x-y is 556.0 (0.71 mil perpendicular, more than the 0.5 allowed for a ~14-mil run), so the run stays on its axis and starts at the axis point nearest VCE019's centre (0.71 from it, inside the ring); vertical x 836.05/835.98/835.99/836.03/835.99/835.97/836.06/835.95/836.04/835.99/835.88 (y 282-378; 836.94 at y 383 in the bend) -> 836.0; SE x-y 453.73/453.52/453.44/453.51 -> 453.55; horizontal y 391.36/391.33/391.39/391.26/391.28/391.37/391.35/391.31/391.36 (x 848-908) -> 391.33, drawn at VCE029's y 391.5 (0.17 mil, aimed at it; 391.50 at x 912 in the flare). w meas (raw) 2.94/2.60/2.38/2.15 (SE exit), 2.60/2.47/2.69/2.45/2.58/2.50/2.45/2.66/2.67/2.63/2.50 (x 836), 2.38/2.54/2.25/2.28 (SE), 2.53/2.66/2.80/2.83/2.66/2.74/2.69/2.73/2.65 (y 391.3) -> thin."}

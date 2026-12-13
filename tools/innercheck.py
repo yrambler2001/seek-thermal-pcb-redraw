@@ -3,7 +3,7 @@
   innercheck.py <B> [--work NAME] [--skip N[,N...]] [--extra V1+V2[,V3+V4...]]
 
 Boards without inner photos (the sensor boards) get their inner layers from the user's numbers
-(<B>/netlist/agreed/Numbers.yaml: vias / plated pads with the same number are joined inside the board). This tool takes
+(pcb/<B>/netlist/agreed/Numbers.yaml: vias / plated pads with the same number are joined inside the board). This tool takes
 the drawn copper of every inner layer (In1.Cu ... from the KiCad board as read back: work/<B>/readback.json, or the
 private build of draw.py --work NAME): tracks, filled zones, the vias (one object through all layers: a via joins its
 copper on every inner layer) and the plated pads (their inner pads, or their plated barrel where a pad has no inner
@@ -34,6 +34,7 @@ from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 import fa
+import paths
 
 EPS = 1e-3
 
@@ -51,7 +52,8 @@ def main():
     ap.add_argument("--extra", default="", help="allowed joins between numbers / unnumbered objects: A+B,C+D")
     a = ap.parse_args()
     rb = json.loads((fa.work_dir(a.board, a.work) / "readback.json").read_text(encoding="utf-8"))
-    nums = yaml.safe_load((fa.ROOT / a.board / "netlist" / "agreed" / "Numbers.yaml").read_text(encoding="utf-8")) or []
+    nf = paths.board_dir(a.board) / "netlist" / "agreed" / "Numbers.yaml"
+    nums = yaml.safe_load(nf.read_text(encoding="utf-8")) or []
     num_of = {}
     for e in nums:
         if isinstance(e, dict) and "number" in e:

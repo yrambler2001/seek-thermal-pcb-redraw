@@ -14,5 +14,5 @@
 # geometry. Clearance to the cleared vias of other numbers on In1: >= 23.4 from their centres to the track axis (the
 # ~d 34 anti-pad + the 5.0 track clearance + half the width), the tightest 24.0 (V054 from x02). Track ends on the
 # via / plated-hole centres (inner pads only where joined: board.yaml via_unconnected_layers).
-# Width: the thin class w 2.76 (0.07 mm; DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil (x01).
+# Width: the thin class w 2.76 (0.07 mm; docs/DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil (x01).
 

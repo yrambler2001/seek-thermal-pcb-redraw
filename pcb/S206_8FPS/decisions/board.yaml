@@ -5,7 +5,7 @@ footprint_dirs: [sensors_common/footprints]   # the five sensor boards' shared l
 copper_layers: 4             # stop S2 (the user's 8a, 2026-12-02): one 4-layer stack for all five sensor boards: F.Cu
                              #   and B.Cu faithful; In1 a ground plane / pour carrying a few joins as islands in cleared
                              #   channels, In2 the routes (both "supposed": the user's numbers, the X-ray where it shows
-                             #   copper); the layer trials SENSORS.md "G2 results" (S304_9FPS's X-ray hinted at 6)
+                             #   copper); the layer trials docs/SENSORS.md "G2 results" (S304_9FPS's X-ray hinted at 6)
 thickness: 1.0mm             # G5 (the user's answer 2b, 2026-12-03, out/review_sensors/g5_choices.html): 1.0 mm on all five sensor
                              #   boards. No input measures it (no edge view; the X-ray parallax needs the unknown beam angle); the
                              #   via holes (0.152-0.218 mm) are ordinary at 1.0 mm (every via in PCBWay's normal class, thickness :
@@ -26,7 +26,7 @@ stackup:
 silk_color: White            # the original's ink, component side only (G5 survey section 1)
 finish: ENIG                 # G5 (the user's 1a, as B / C): the sensor side's bare bond lands are pale gold and wire bonded (G5 survey
                              #   section 1); the fab sets write one zip per finish (ENIG / leaded HASL / lead-free HASL / OSP, C's 14c)
-# G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, DRAFTING.md "Width classes, sensor boards"):
+# G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, docs/DRAFTING.md "Width classes, sensor boards"):
 rules:
   min_hole: 7.8              # the vias' drill 7.9; KiCad's default 8 mil is above it
   min_track: 2.9             # the thin class 3 (0.0762 mm)

@@ -1,7 +1,7 @@
 # 2026-12-04: track_paths TK014 taken out: the user re-routed this track in KiCad (tracks/<layer>/user.yaml), and a track_paths entry replaces the whole path (it put the old route back in this fab set). New nudges for the user's routes, if any, are below with their own notes.
 # Variant "jlcpcb", part file of the drafter v9pt (tracks / vias / plated-hole pads; board S304_9FPS step 9, 2026-12-03).
 # Joined with jlcpcb.yaml by tools/variants.py (lists joined). Units mil. The user's answers reused for the sensor boards
-# (SENSORS.md "G5 method: the user's answers"; the survey g5m304's sections 4-5): C's 1a / D's "nudge all" (every gap that
+# (docs/SENSORS.md "G5 method: the user's answers"; the survey g5m304's sections 4-5): C's 1a / D's "nudge all" (every gap that
 # min_track's 3 -> 4 widening closes below 4 nudged back to 4.03; the same geometry as the PCBWay set), the tracks nearer
 # a hole than JLCPCB's hole-to-copper limits (via hole 0.2 mm = 7.874, PTH hole on inner layers 0.3 mm = 11.811) nudged
 # past it (C's T2012, as step 8b did on this board), and H1's burnt ring widened to JLCPCB's plated-hole ring (the user's

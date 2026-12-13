@@ -9,7 +9,7 @@
 # The frame's scale is the per-column line fit of the y centres of both columns (pitch 128.282 px = 320.705 px/mm, with
 # B.Cu), not this file's similarity; this column alone fits 8.14556 px/mil (320.69 px/mm) at 0.233 deg, rms 0.87 px (the photo's local shear near the
 # right edge: frame.yaml note). B.Cu (sanded) values: work/S206_8FPS/r12s206h/p3_B.Cu.json (pitch 128.320 px).
-# Re-fit: tools/measure.py S206_8FPS fit S206_8FPS/frame_points.yaml (nominal unit = mil; its similarity line is the
+# Re-fit: tools/measure.py S206_8FPS fit pcb/S206_8FPS/frame_points.yaml (nominal unit = mil; its similarity line is the
 # result: the affine part then stops with a division by zero, the points being collinear)
 - {name: R2, px: [5934.4, 2112.6], nom: [0.0000, 0.0000]}
 - {name: R3, px: [5933.9, 2240.3], nom: [0.0000, 15.7480]}

@@ -2,7 +2,7 @@
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
 # S304_Nano_27FPS In2.Cu -- inner layer 2 (step 5, S3b inner-layer drafter t3b27, 2026-12-02). SUPPOSED copper: no photo of
-# the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
+# the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a): In2 = the routes, every numbered join not
 # on In1 as plain traces, no pour: #3 TH2 -> V047 and the seven U1 / U2 -> P3 pairs (#5-#11). The X-ray shows no path on
 # In2 (an unpoured layer's traces do not show between the poured faces; P3's field is the reader's blind area n03): the
 # shortest clean routes, from the layer trial lt304's sketch (work/S304_Nano_27FPS/views/lt304/routes_lt304.yaml), every one

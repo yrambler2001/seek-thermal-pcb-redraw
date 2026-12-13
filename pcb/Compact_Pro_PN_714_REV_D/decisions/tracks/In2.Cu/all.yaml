@@ -7,7 +7,7 @@
 # 9-10 (wide); a helper in the t2 scratchpad only batches those cuts. Threshold = Otsu of the spot (laminate ~100-140,
 # copper ~215-240). "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW (readings, then the value
 # drawn; readings at scratches / bends / pad flares left out and said so). Widths are raw readings (In2 offset -0.5,
-# DRAFTING.md "Width classes, board C"): every signal trace reads 2.6-4.5 raw away from pads and scratches -> thin w 3;
+# docs/DRAFTING.md "Width classes, board C"): every signal trace reads 2.6-4.5 raw away from pads and scratches -> thin w 3;
 # i2g12 / i2g13 read 8.7-10.1 raw (design 8.2-9.6) -> wide w 9.
 # Ends: a via id when the measured axis passes within ~0.4 mil of the via centre (the run then aims at it: <= 0.4 mil
 # shift); otherwise the run stays on its axis and ends at the axis point nearest the centre (inside the pad, within

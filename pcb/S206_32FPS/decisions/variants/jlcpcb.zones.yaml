@@ -8,7 +8,7 @@
 # >= both fabs' via-hole-to-copper minimum (JLCPCB 0.2 mm = 7.87, PCBWay 7). Measured on private builds (faithful
 # v9sfzf, variants v9sfzj / v9sfzp; helpers work/sensors/g5v/v9sfz: lost.py, gap.py, necks.py, zb01.py). Positions in
 # rule conditions are KiCad page mm (board mil 0 = 101.6 mm). KiCad applies the LAST matching rule: these load after
-# rules.yaml and the other jlcpcb files (jlcpcb.zones.yaml sorts last). Report: S206_32FPS/reviews/step9_variants_v9sfz.md.
+# rules.yaml and the other jlcpcb files (jlcpcb.zones.yaml sorts last). Report: pcb/S206_32FPS/reviews/step9_variants_v9sfz.md.
 add_rules:
   - {id: jlc_pour_w4_F, constraint: clearance, min: 8.68, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Track' && B.Width < 0.105mm", note: "the pour keeps its faithful edge along the tracks min_track widens (as B's jlc_pour_w4): pour_track_F 9.3 - 0.62 = 8.68 for F tracks narrower than 0.105 mm, i.e. only the widened thin class (2.76 -> 4, +0.62 per side: TF003, TF005-TF012); TF001 and the GND fan traces by the next two rules (probe: F pull-back 5.9 mil^2 at (225.5, 212.9) -> 0)"}
   - {id: jlc_pour_w4_F_TF001, constraint: clearance, min: 9.07, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Track' && B.Width < 0.105mm && B.NetName == 'CAM_VCC16'", note: "as pour_w4_F for TF001 (CAM_VCC16 V010 -> U3.16, 3.54 -> 4, +0.23 per side): 9.3 - 0.23 = 9.07"}

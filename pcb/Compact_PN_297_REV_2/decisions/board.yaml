@@ -35,7 +35,7 @@ rules:
                              #   N8 at the photo width); the fab minimum is a step-8 question. Before: 3.1 =
                              # step 5a (orchestrator, 2026-12-01): the classes' narrowest is U3's F.Cu neck-down 3.94 (0.1 mm; outer
                              #   thin 4.33 = 0.11 mm, inner thin 5 = 0.127 mm), B/reviews/step5a_width_survey_outer.md / _inner.md;
-                             #   DRAFTING.md "Width classes, board B"; lowered 3.9 -> 3.1 (step 5, drafter fc): the original's
+                             #   docs/DRAFTING.md "Width classes, board B"; lowered 3.9 -> 3.1 (step 5, drafter fc): the original's
                              #   narrowest track, F.Cu g11b's x 654 leg, an own width 3.15 (raw 3.0-3.8, mean 3.37)
   clearance: 0.1mm           # step 8 (the user's choice 2a, 2026-12-01: the original's clearance, 0.1 mm = 3.94 mil, as C / D): the
                              #   original runs its USB pairs at 4.25-4.97 (F.Cu run means; single 3.95) and 4.40-4.77 (B.Cu), U3's

@@ -6,7 +6,7 @@
 # (a trace leaves the inner end) take the left row's median x. Scripts work/S304_9FPS/r12s304h/p3fit.py, p3pitch.py.
 # Nominal (mil, top view): left row x 0 (L1 = the top land), right row x 94.488 (2.4 mm: the measured row spacing is
 # 2.395 / 2.397 mm on B.Cu / B.Mask, i.e. 2.4 mm is an assumption for this fit only), y = k x 0.4 mm (k = 0 .. 13).
-# Re-fit: tools/measure.py S304_9FPS fit S304_9FPS/frame_points.yaml (nominal unit = mil)
+# Re-fit: tools/measure.py S304_9FPS fit pcb/S304_9FPS/frame_points.yaml (nominal unit = mil)
 - {name: L1, px: [5091.84, 2167.81], nom: [0.0000, 0.0000]}
 - {name: L2, px: [5092.04, 2295.64], nom: [0.0000, 15.7480]}
 - {name: L3, px: [5092.74, 2424.90], nom: [0.0000, 31.4961]}

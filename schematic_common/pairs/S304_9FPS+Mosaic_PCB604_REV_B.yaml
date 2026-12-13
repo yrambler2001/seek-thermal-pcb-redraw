@@ -1,7 +1,7 @@
 # Role map of the pair project S304_9FPS + A vs the complete board C (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04): reviewed and rewritten from agent tc's
-# test map against the real pair project and both boards' nets.yaml; sources of the reasons: SENSORS.md "4c sense
-# checks" + "Stop S2", S304_9FPS/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
+# test map against the real pair project and both boards' nets.yaml; sources of the reasons: docs/SENSORS.md "4c sense
+# checks" + "Stop S2", pcb/S304_9FPS/reviews/step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6.
 # Changes against the test map: A's L2 / L5 take C's filter roles (same refs, same template cam_mcu as C) and the
 # sensor's L2 / L3 pass through; R1 (DNP) is not passed through (not fitted = no copper path: X1 clocks the die);
 # TP1 takes C's TP5 (the test land on die land 4 on both); extra / absent in groups with reasons.
@@ -31,7 +31,7 @@ boards:
   S304_9FPS: {prefix: "S_"}
   Mosaic_PCB604_REV_B: {prefix: "Mosaic_"}
 mate:
-  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  # the user's table (docs/SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
   - {a: S304_9FPS.P3, b: Mosaic_PCB604_REV_B.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts: []                                                    # all 24 mated pin pairs carry one name on both boards
 roles:

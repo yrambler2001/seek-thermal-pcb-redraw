@@ -40,12 +40,12 @@ note: >-
 # dy = 0. Every photo layer of inputs.yaml borrows it (`registration: canvas`).
 layers:
   canvas: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.0, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], note: "x scale / y scale = 1.00162 from the scan's canvas aspect (scale_from_scan.json S304_18FPS: canvas x 321.92 / y 321.40 px/mm); no designed pitch along x on this board to confirm it (frame note)"}
-# The faces' artwork offset (orchestrator's rule for the sensor boards, SENSORS.md "G1 wave 1: the orchestrator's rules";
+# The faces' artwork offset (orchestrator's rule for the sensor boards, docs/SENSORS.md "G1 wave 1: the orchestrator's rules";
 # agent r12s304f, 2026-12-02): the design is the sensor-side (F) artwork frame; the component-side ARTWORK photos (B.Cu,
 # B.Mask, B.Mask@*, B.Numbers) borrow `canvas_B` = `canvas` + the constant offset of the B artwork from the F artwork;
 # the edge layers (*@Unmasked) and the X-ray stay on `canvas` (the physical / drill frame).
   canvas_B: {centre: [0.0, 0.0], scale: [1000.0, 1000.0], dx: [0.01, 1.62, 0.0, 0.0, 0.0, 0.0], dy: [0.19, 0.0, 0.0, 0.0, 0.0, 0.0], note: "canvas + (+0.01, +0.19) mil: B ring centre - F ring centre over 16 via rings fitted on both faces (outer ring edge, windowed gradient circle fits r 48-92 px, 180 rays, rms <= 2.2 px on both faces; 1 of 17 dropped at 3.5 sigma; work/S304_18FPS/r12s304f/faceoffset.py) mean (-0.04, +1.52) px, sd (1.41, 0.94), se (0.35, 0.23) px, and the plated holes' rings H2 (+2.12, +3.39), TH2 (+0.45, +2.21), TH1 (-0.85, -0.33) px: all 19 (+0.06, +1.56) px = (+0.007, +0.191) mil. The drills agree F to B: via drills B - F (+0.03, -0.07) mil (7 clean pairs), H2 / TH2 / TH1 within 0.1-0.4 mil. A linear term is not needed (dx per 1000 px x +0.46 +- 0.18, y +0.33 +- 0.42; dy -0.04 +- 0.13 / +0.60 +- 0.30 px: <= ~0.3 mil over the board). Smaller than on the other sensor boards (0.8-1.4 mil)."}
-# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
+# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, docs/SENSORS.md "G4 method
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:

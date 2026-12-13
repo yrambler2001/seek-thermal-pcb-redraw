@@ -1,7 +1,7 @@
 # Step 6c: the pours of B.Cu (drafter zb, 2026-11-23). Photo 3BottomNoMask; reading offset -0.4 (copper reads 0.4 wider:
 # Step 8 (user, 2026-11-23: symmetric outline; drafter zc): every board-edge side now sits at one edge distance d per layer group (pours F.Cu / B.Cu / In2 / In3: d 17.08; planes In1 / In4: d 20.4) and every board corner is an arc concentric with the board's corner, r = 80 - d; the per-side pull-backs and corner arcs described below are superseded (see each zone note and A/reviews/step8_zone_corners.md).
 # one edge 0.2 out, so a pull-back is raw + 0.2, a corner radius raw - 0.2, a copper width raw - 0.4, a gap raw + 0.4).
-# Method (DRAFTING.md "Drafting zones"): the outline runs along the centrelines / through the centres of the other-net
+# Method (docs/DRAFTING.md "Drafting zones"): the outline runs along the centrelines / through the centres of the other-net
 # items that bound a pour (traces, lands, vias), so KiCad's fill makes the measured clearances (rules.yaml); only the
 # board edge, the free edges and the pockets are traced. Shared borders of two GND pours (the VBUS, J3_22, SCK traces,
 # the U1 / C14.2 row) are kept 1.0 apart (one outline 1.0 off the centreline, inside the trace clearance) so the outlines do not

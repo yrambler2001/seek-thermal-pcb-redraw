@@ -6,7 +6,7 @@
 # 228-253). Cuts: angle 0 across verticals, 90 across horizontals, 45 across SW/NE diagonals, 135 across SE/NW
 # diagonals; --len 4-14 (short near bends and lands). Centreline constants: x (vertical), y (horizontal), x+y (SW/NE),
 # x-y (SE/NW); values in path order. Widths are RAW readings (F.Cu offset 0): thin 3.0-4.0 -> w 3.5, mid 7.2-7.6
-# -> w 7.4, wide 8.7-9.95 -> w 9.4 (DRAFTING.md "Width classes, board D").
+# -> w 7.4, wide 8.7-9.95 -> w 9.4 (docs/DRAFTING.md "Width classes, board D").
 # Ends: a pad / via is named when the measured axis passes within ~1 mil of its centre (shift given in the note);
 # otherwise the end is the axis point nearest the centre, inside the land / ring. Teardrops / flares are not drawn.
 # Not drawn here (zones step, see the report): g05 (island area round VL057 with its neck to U7.8), g87 (VL045's ring

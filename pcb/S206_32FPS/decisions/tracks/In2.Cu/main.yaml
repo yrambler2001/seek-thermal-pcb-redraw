@@ -16,7 +16,7 @@
 # via_unconnected_layers): pads r 7.55 at the route ends, bare holes (r 3.0 / 3.95) elsewhere; track edge >= ~5.6 from
 # other-net pads / holes and >= 7.3 from other routes, except the fixed V036 / V037 gap (FLAG- TK010: 5.27 each side,
 # the largest the 28.5-mil gap allows). Track ends on the via centres.
-# Width: the thin class w 2.76 (0.07 mm; DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil.
+# Width: the thin class w 2.76 (0.07 mm; docs/DRAFTING.md "Width classes, sensor boards"); the X-ray reads ~3 mil.
 
 # ---- number 8 (+2V8): V003 -> V026 -> V046 (not seen on the X-ray)
 - {id: TK001, net: +2V8_CAM, w: 2.76, path: [V003, [554.6, 30.0], [446.0, 30.0], [414.0, 62.0], [118.0, 62.0], [58.0, 122.0], [58.0, 322.7], V026], note: "supposed (inner; number 8, +2V8): shortest clean route (the layer trial's path, squared to 45 degrees); not seen on the X-ray (the reader: the top strip is readable and shows no gap pair). Over H1 at y 30 (21 from its hole; 30 from the top edge), down to y 62 to pass under V001's hole (24.7), W along y 62, down x 58 between V017 / V019 (14.9 / 15.7 from their holes) into V026."}

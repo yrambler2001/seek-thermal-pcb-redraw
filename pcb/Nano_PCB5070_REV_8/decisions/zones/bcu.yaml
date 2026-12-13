@@ -1,4 +1,4 @@
-# Step 6c, board D: the B.Cu pours (drafter dzb, 2026-11-24). Method (DRAFTING.md "Drafting zones", D/README.md step 6):
+# Step 6c, board D: the B.Cu pours (drafter dzb, 2026-11-24). Method (docs/DRAFTING.md "Drafting zones", D/README.md step 6):
 # the outer outline per board-edge segment at that segment's own measured pull-back (user's choice), straight pieces
 # parallel to the outline; corners = the copper's own arcs (fillets tangent to the measured side lines, radius least-
 # squares fitted to edge points along 15-26 rays); where the photo's corner is no single arc it is traced (points on

@@ -5,7 +5,7 @@
 # Evidence: measure.py C cut F.Cu at points chosen by eye on view.py crops (work/C/views/fc/), --len 6-12, Otsu threshold
 # of the spot (laminate ~80, copper ~215-230); a helper in the fc scratchpad only batches those cuts. "c" values: x for
 # vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs (readings, then the value drawn; readings at bends /
-# land or ring flares left out and said so). Widths are raw readings (F.Cu offset +0.2, DRAFTING.md "Width classes,
+# land or ring flares left out and said so). Widths are raw readings (F.Cu offset +0.2, docs/DRAFTING.md "Width classes,
 # board C"): every trace reads 2.0-3.3 raw away from flares -> thin w 3; the land-into-ring links (g21, U5.8-VCW016,
 # g33-g35) read 10.6-13 at their narrowest -> wide w 9 (very-short-link rule).
 # Ends: a pad / via is named when the measured axis passes within ~0.5 mil of its centre (the run then aims at it);

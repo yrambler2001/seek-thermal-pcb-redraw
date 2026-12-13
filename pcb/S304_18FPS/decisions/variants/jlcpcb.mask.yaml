@@ -1,11 +1,11 @@
 # Variant "jlcpcb", part file of the drafter v9pm (solder mask; board S304_18FPS step 9, 2026-12-03). Joined with jlcpcb.yaml
-# by variants.py (lists joined). Units mil. The user's answers reused (SENSORS.md "G5 method: the user's answers"): 12a / D's
+# by variants.py (lists joined). Units mil. The user's answers reused (docs/SENSORS.md "G5 method: the user's answers"): 12a / D's
 # webs answer (every web between two separate openings >= 4 mil = JLCPCB's 0.10 mm bridge on blue mask, the openings shrunk
 # just enough: a 4.05 web), 13a (JLCPCB only: land openings >= 0.09 mm = 3.5433 from copper of another net, shrunk as
 # little as needed: opening distance = land distance - expansion, the expansion rounded down to 0.01) and 5a (R5.2 | TP1.1
 # merged into one opening: drawn as new mask graphics, see the end). Measured on the readback of the private
 # builds v9pmfj (JLCPCB) / v9pmfp (PCBWay) with shapely (helpers work/sensors/g5v/v9pm/: mask9.py webs / 13a, solve.py /
-# opt.py the candidate openings, merge.py the 5a fills); report S304_18FPS/reviews/step9_variants_v9pm.md.
+# opt.py the candidate openings, merge.py the 5a fills); report pcb/S304_18FPS/reviews/step9_variants_v9pm.md.
 # Land axes: P3 (rot 270) [x, y] = [across = board y, along = board x]; L1-L3 / R2 (rot 0) [x, y] = [along, across].
 # The tracks drafter (v9pt) and the pour drafter (v9pzf) move copper near some of these lands: 13a is measured again on
 # the builds with their final files (the report says on which).

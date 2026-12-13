@@ -10,7 +10,7 @@
 # 0.4-1 mil the measured axis is kept and a short 45-degree step inside the land reaches the centre (so every
 # segment stays exactly 0 / 45 / 90 degrees); coordinates with more than one decimal only where a corner lines up with a pad centre (pad centres carry 3-4 decimals).
 # Pad-to-adjacent-via necks (via ring 0.9-5.7 mil from the land edge) are drawn as short tracks; their class follows
-# the narrowest reading of the neck (DRAFTING.md neck rule: raw ~8 or more -> wide); the extra width at both ends
+# the narrowest reading of the neck (docs/DRAFTING.md neck rule: raw ~8 or more -> wide); the extra width at both ends
 # is fillet / teardrop.
 
 # F22 XTAL2: C21.1 - X1.3 neck, then X1.3 west / south / east to U2.C1

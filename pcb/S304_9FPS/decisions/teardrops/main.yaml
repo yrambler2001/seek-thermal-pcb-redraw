@@ -1,7 +1,7 @@
 # step 8a (orchestrator, 2026-12-03): the per-pad `teardrop: false` entries of L1, L2, L3, U5 moved into their land types (`teardrops: false`); the entries below stay (their types also carry lands with a flare, or a class of their own)
 # S304_9FPS per-pad teardrop classes (step 6, S3c drafter d3c304h, 2026-12-02). They override board.yaml's classes
 # (teardrops: via 8 x 12, round / rect 6 x 11) for single lands, without touching the shared land types in
-# sensors_common/footprints/ (a land type of its own would be cleaner: said in the report).
+# pcb/sensors_common/footprints/ (a land type of its own would be cleaner: said in the report).
 # Evidence: width cuts across the track every 0.5 mil from the drawn land edge on the track axis (B.Cu, design = raw +
 # 0.1; scratchpad d3c304h tdj.py / tde.py), compared with private builds; F.Cu's bond lands by eye (view.py crops).
 # 1) No teardrop where the photo shows none (the method survey g3m304, S304_9FPS section 1: "no at the L1-L3 lands").

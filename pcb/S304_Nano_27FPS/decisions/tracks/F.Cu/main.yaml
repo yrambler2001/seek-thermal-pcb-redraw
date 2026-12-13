@@ -3,7 +3,7 @@
 # die) and the three supposed GND tracks under the die (lands 1, 18, 20; the user's S2 3a / G3 widths answers).
 # Not tracks (step 6, zones): F1 = the sensor-side GND pour (the 3 x 7 via grid, V054-V058, V002 / V003 solid in it) and
 # U3.1's W relief spoke; the supposed pour under the die; the pour finger between V041 / V048.
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_Nano_27FPS): thin w 3.54 (0.09 mm) = every signal; mid w 4.33
+# Classes (docs/DRAFTING.md "Width classes, sensor boards", S304_Nano_27FPS): thin w 3.54 (0.09 mm) = every signal; mid w 4.33
 # (0.11 mm) = F2 U3.2-V015 (CAM_VCC2), F16 U3.19-V019 (CAM_VCC19), F17 U3.21-V017 (CAM_VCC21). No neck-down at the die.
 # Reading rule (F.Cu = 4_Top_No_Shutter, the sensor side seen through its blue mask, read on the highlight lines; the
 # surveyor's work/sensors/g3w/ws3/fmeas.py profile, batched at my points by my fm2.py / fl.py / edge.py in the t3a27

@@ -6,7 +6,7 @@
 # Evidence: measure.py D cut F.Cu --len 6-12 at points chosen by eye on view.py crops (a helper in the fbe scratchpad
 # only batches measure.py cut along a segment / perpendicular to a ball-to-via centre line); Otsu threshold of the spot
 # (laminate ~70-85, copper ~230-250, threshold 152-163). "c" values: x for vertical, y for horizontal, x+y for SW/NE
-# diagonals, x-y for SE/NW diagonals. Widths are raw readings (F.Cu offset 0, DRAFTING.md "Width classes, board D").
+# diagonals, x-y for SE/NW diagonals. Widths are raw readings (F.Cu offset 0, docs/DRAFTING.md "Width classes, board D").
 # Ends: a pad / via is named when the measured axis passes within ~0.3 mil of its centre (perpendicular); otherwise the
 # run stays on its measured axis and ends inside the land / ring at the axis point nearest the centre.
 # Dogbones (ball -> via necks) are one segment from the ball centre to the via centre wherever the neck's measured

@@ -1,5 +1,5 @@
 # Board C step 6c batch 3, B.Cu pours, east part (x ~1100-1372): drafter zbe (Opus, 2026-11-28). Method: outline +
-# measured rules (DRAFTING.md "Drafting zones"; rules.yaml B.Cu: pour to lands 7.3 / tracks 7.1 / via rings 7.5 / other-net
+# measured rules (docs/DRAFTING.md "Drafting zones"; rules.yaml B.Cu: pour to lands 7.3 / tracks 7.1 / via rings 7.5 / other-net
 # zones 7.3; H1-H3 take the land rule): the outlines run over / through other-net copper (land, via and hole centres, track
 # centrelines) wherever the rules make the photo's gap, and are traced only along the board-edge pull-back, free edges and
 # where a rule would leave copper the photo has not (or would make a GND piece run into another one). All numbers are mine:

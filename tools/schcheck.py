@@ -11,12 +11,12 @@ work/<B>/schematic/<NAME>/check/ (--work), <PATH>/check/ (--dir), or --report DI
 
 Checks (each section lists its problems; exit code 0 even with problems, 2 when a check cannot run):
   ERC      kicad-cli sch erc --severity-all; items grouped by type; the accepted list
-           <B>/decisions/schematic/erc_accepted.yaml ([{type, where, note}]: `where` = a text found in the item
+           pcb/<B>/decisions/schematic/erc_accepted.yaml ([{type, where, note}]: `where` = a text found in the item
            (sheet, description, item descriptions) or [x, y] in mm (an item within 0.5 mm)) is subtracted; entries
            that match nothing are listed as stale.
   Parity   kicad-cli pcb drc --schematic-parity on the PCB copy beside the schematic; the known kind "Pad missing
            net given by schematic (unconnected-(...))" is filtered where the PCB pad has no net; the rest by kind.
-  Netlist  kicad-cli sch export netlist vs <B>/decisions/nets.yaml (tools/decisions.py): PAD SETS (every PCB net's
+  Netlist  kicad-cli sch export netlist vs pcb/<B>/decisions/nets.yaml (tools/decisions.py): PAD SETS (every PCB net's
            pads = one schematic net's pads, no extra joins, no-net pads alone, missing pads / extra pins); NAME
            differences separately (KiCad's /sheet/NAME and Net-(..) names are expected until the PCB names are
            synced), written as a map PCB name -> schematic name: names_map.yaml (work/<B>/schematic/, or the
@@ -1391,7 +1391,7 @@ def pair_erc(sch_copy, rep, boards, M, prefix):
         return e
     lists = {}
     for b in boards:
-        f_ = ROOT / b / "decisions" / "schematic" / "erc_accepted.yaml"
+        f_ = paths.board_dir(b) / "decisions" / "schematic" / "erc_accepted.yaml"
         lists[b] = [dict(x, hits=0) for x in (yaml.safe_load(f_.read_text(encoding="utf-8")) or [])] \
             if f_.exists() else []
     plist = [dict(x, hits=0) for x in (M.get("erc") or [])]
@@ -1866,7 +1866,7 @@ def main():
     res = {"board": B, "schematic": rel(sch), "date": time.strftime("%Y-%m-%d %H:%M")}
     # ---- ERC
     if not a.no_erc:
-        acc_file = ROOT / B / "decisions" / "schematic" / "erc_accepted.yaml"
+        acc_file = paths.board_dir(B) / "decisions" / "schematic" / "erc_accepted.yaml"
         e = check_erc(B, copy, rep, acc_file)
         res["erc"] = e
         if "error" in e:
@@ -1899,8 +1899,8 @@ def main():
                 show(p["left"], lambda x: f"{x['type']}: {x['description']} | " + "; ".join(x["items"]), a.limit)
     # ---- netlist vs decisions
     if not a.no_net:
-        if not (ROOT / B / "decisions" / "nets.yaml").exists():
-            print(f"Netlist: skipped (no {B}/decisions/nets.yaml)")
+        if not (paths.board_dir(B) / "decisions" / "nets.yaml").exists():
+            print(f"Netlist: skipped (no {rel(paths.board_dir(B) / 'decisions' / 'nets.yaml')})")
         else:
             nets, comps = export_netlist(copy, rep)
             d, pnets, ppads, prefs = pcb_design(B)
@@ -1921,7 +1921,8 @@ def main():
             diff = write_names_map(names_file, matched, B, sch)
             res["netlist"] = {"stats": st, "problems": probs, "names": [{"pcb": p, "sch": s, "kind": k} for p, s, k in diff],
                               "names_map": rel(names_file), "decision_problems": d.problems}
-            print(f"Netlist vs {B}/decisions/nets.yaml (pad sets): {st['pcb_nets']} PCB nets: {st['same_pads']} same "
+            nets_yaml = rel(paths.board_dir(B) / "decisions" / "nets.yaml")
+            print(f"Netlist vs {nets_yaml} (pad sets): {st['pcb_nets']} PCB nets: {st['same_pads']} same "
                   f"pads, {st['split']} split, {st['joined']} joined"
                   + (f" ({st['in_part']} stacked pin(s) tying one part's no-net pads: noted)" if st.get("in_part") else "")
                   + f"; {st['no_net_pads']} no-net pads "

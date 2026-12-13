@@ -1,5 +1,5 @@
 # Board S206_32FPS, step 3: the parts on the COMPONENT side (B.Cu, side: bottom), placement drafter p3s206f (2026-12-02).
-# Land types: the shared sensors_common/footprints/ (type agents fp3a / fp3b). Positions = the centre of each part's
+# Land types: the shared pcb/sensors_common/footprints/ (type agents fp3a / fp3b). Positions = the centre of each part's
 # lands measured on B.Cu (the sanded copper; canvas_B registration applied by measure.py), tools/measure.py cut / rect /
 # edges / pads as named per part; no rounding. Bottom parts are in component view in their land type (the build flips
 # them: local y mirrored, then rot).
@@ -7,12 +7,12 @@
 # and a triangle). Every name below is BY ROLE, provisional until step 4: board B's designator where B has the same part
 # in the same role (B/decisions/nets.yaml: U1 LP5907 -> +2V8 -> R2 10R x4 -> CAM_VCC2 / 14 / 16, each with 2u2 || 1n:
 # C5 / C17, C4 / C16, C3 / C15; C7 2u2 on +2V8; C14 on VIN_LDO); otherwise the next number after B's highest (B's own
-# precedent: "C's C1-C27 all taken by role -> next free C28"); P3 = the name SENSORS.md uses on all five boards (the
+# precedent: "C's C1-C27 all taken by role -> next free C28"); P3 = the name docs/SENSORS.md uses on all five boards (the
 # sister board S206_8FPS prints "P3" on the same connector; B has no board-to-board connector).
 # VALUES: the user's values photo IMG_9518 (work/S206_32FPS/inputs/src/, component side seen from below: P3 at the bottom,
 # board y runs left -> right, board x top -> bottom): 2u2, 1n, 1n, 1n, 2u2, 2u2 (the left column), 10r, 100r, 22k, 2u2,
 # 2u2 (by U2). 11 labels for 11 fitted passives / arrays; no label on P3, U2 or the unfitted FPC lands.
-# step 3 fixes (fx3a, 2026-12-02): names by the cross-board rule (SENSORS.md: the sister S304_18FPS's printed designator
+# step 3 fixes (fx3a, 2026-12-02): names by the cross-board rule (docs/SENSORS.md: the sister S304_18FPS's printed designator
 # of the same part in the same place and role, else S206_8FPS's, else B's, else the next free number): C5 C17 C16 C4
 # C15 C3 -> C1 C2 C5 C4 C7 C6 (the left column), C7 -> C9, C14 -> C3, U1 -> U2, R29 -> R3, R30 -> R5, J10 -> J1; P3, R2
 # and U3 kept; the NAMES paragraph above is superseded (each part's note). The six caps on SMD0402_19x19_P1.0mm and R3

@@ -1,6 +1,6 @@
 # Role map of the pair project S304_18FPS + A vs the complete board C (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
-# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2" (7a), S304_18FPS/reviews/
+# drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2" (7a), pcb/S304_18FPS/reviews/
 # step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (the grounded SPI pins).
 # The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header) and tools/schcheck.py (PAIR_DOC).
 pair: S304_18FPS+Mosaic_PCB604_REV_B
@@ -12,7 +12,7 @@ boards:
   S304_18FPS: {prefix: "S_"}
   Mosaic_PCB604_REV_B: {prefix: "Mosaic_"}
 mate:
-  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  # the user's table (docs/SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
   - {a: S304_18FPS.P3, b: Mosaic_PCB604_REV_B.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
   # S304_18FPS ties these four P3 pins to its GND (as built, the user's S2 answer 7a); A's J3 brings its SSP0 lines

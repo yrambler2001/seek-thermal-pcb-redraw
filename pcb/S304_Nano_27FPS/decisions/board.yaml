@@ -5,7 +5,7 @@ footprint_dirs: [sensors_common/footprints]   # the five sensor boards' shared l
 copper_layers: 4             # stop S2 (the user's 8a, 2026-12-02): one 4-layer stack for all five sensor boards: F.Cu
                              #   and B.Cu faithful; In1 a ground plane / pour carrying a few joins as islands in cleared
                              #   channels, In2 the routes (both "supposed": the user's numbers, the X-ray where it shows
-                             #   copper); the layer trials SENSORS.md "G2 results" (S304_9FPS's X-ray hinted at 6)
+                             #   copper); the layer trials docs/SENSORS.md "G2 results" (S304_9FPS's X-ray hinted at 6)
 thickness: 1.0mm             # G5 (the user's answer 2b, 2026-12-03, out/review_sensors/g5_choices.html): 1.0 mm on all five sensor
                              #   boards. No input measures it (no edge view; the X-ray parallax needs the unknown beam angle); the
                              #   via holes (0.152-0.218 mm) are ordinary at 1.0 mm (every via in PCBWay's normal class, thickness :
@@ -26,7 +26,7 @@ stackup:
 silk_color: White            # the original's ink, component side only (G5 survey section 1)
 finish: ENIG                 # G5 (the user's 1a, as B / C): the sensor side's bare bond lands are pale gold and wire bonded (G5 survey
                              #   section 1); the fab sets write one zip per finish (ENIG / leaded HASL / lead-free HASL / OSP, C's 14c)
-# G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, DRAFTING.md "Width classes, sensor boards"):
+# G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, docs/DRAFTING.md "Width classes, sensor boards"):
 rules:
   min_hole: 5.9              # the vias' drill 6.0; KiCad's default 8 mil is above it
   min_via_dia: 9.9           # STEP 8 (orchestrator, 2026-12-03): the ring flats (the user's 5b, as D: drafters d8w27 /
@@ -44,7 +44,7 @@ rules:
   min_text_thick: 4.2           # step 8a (orchestrator, 2026-12-03): (see min_text_height)
 netclass_default: {clearance: 3.94, track: 3.54, via_dia: 15.8, via_drill: 6.0}   # G3 widths: thin class, the via; step 8a (orchestrator, 2026-12-03): clearance 3.94 (0.1 mm, the user's 6a)
 via_unconnected_layers: remove_except_start_end   # S3b (orchestrator, 2026-12-02; as B): on In1 / In2 a via has a pad only where a track or zone joins it (the X-ray shows bare barrels in cleared anti-pads); the inner pad = the outer ring size (no inner photo)
-teardrops:                   # step 6 (S3c drafter d3c27, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to this board's own flares (S304_Nano_27FPS/reviews/step6_draft_d3c27.md)
+teardrops:                   # step 6 (S3c drafter d3c27, 2026-12-02): the user's rule (teardrops first, before the pours), fitted lean to this board's own flares (pcb/S304_Nano_27FPS/reviews/step6_draft_d3c27.md)
   via: {length_ratio: 1.0, width_ratio: 1.0, max_length: 3, max_width: 9, curved: true, prefer_zone: false, note: "all vias (ring 15.8; also F.Cu, where the survey g3m304 sees rounded flares under the mask, and the In1 / In2 pads where a track joins). Photo B.Cu (sanded, offset 0): width cuts across the track every 0.5 mil from the drawn ring edge on the track axis (tdb's tdj.py adapted: measure.py's profile, one Otsu threshold per junction), 19 thin via junctions 6.1 / 5.1 / 4.4 / 4.0 / 3.5 / 3.5 at s 0 / 0.5 / 1 / 2 / 3 / 4 (track 3.54): a short flare, back to the track at ~2-3 (smaller than B's or C's); dogbone-like off-centre stubs V004 / V009 11.3 / 9.7 / 8.8, links V024 / V030 / V048 / V014 6.6 / 5.6 / 4.9. Drawn (9 wide, 3 long, curved): 5.7 / 4.9 / 4.4 / 4.3 / 3.6 / 3.6, rms 0.62 (none 0.88, KiCad's default 2.61, B's 7 x 12 1.08); 3 of the 19 get no teardrop from KiCad (V005, V012, V047: track ends not on the axis). Trials 3-5 long x 8-10 wide within 0.05: the middle taken"}
   round: false                 # no round land is joined by a track on F.Cu / B.Cu (TH1 / TH2 / H3-H5 only); the inner FLAG tracks end in TH1 / TH2's barrels (no inner pad)
   rect: {length_ratio: 1.0, width_ratio: 1.0, max_length: 2.5, max_width: 7, curved: true, prefer_zone: false, note: "every rect land (U1 / U2 / L3 / R2 arrays 10.45 wide, the 0402s, P3) unless a per-pad class says otherwise (teardrops/main.yaml: U3's bond lands their own class, P3's no-flare lands none). Photo B.Cu: 24 thin array junctions 4.8 / 4.3 / 3.8 / 3.5 / 3.4 at s 0 / 0.5 / 1 / 2 / 3 (s 0 runs along the land edge), back to the track at ~1.5-2; the 0402s' supply tracks (5.51) 6.2 / 6.2 / 5.8 / 5.6. Drawn (min(land, 7) wide, 2.5 long, curved): arrays 7.3 / 4.2 / 3.9 / 3.6 / 3.6, rms 0.34 (none 0.42, KiCad's default 2.48, B's 5 x 12 0.96); 0402 supply 0.31 either way"}

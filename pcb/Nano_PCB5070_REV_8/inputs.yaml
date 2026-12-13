@@ -8,17 +8,17 @@
 # Stack order (top to bottom) as for board A: inner layers ground from the bottom (5 = first internal layer reached
 # from the bottom, 8 = the fourth, next to F.Cu).
 layers:
-  F.Cu:    {file: "../../aligned_canon-v3-repaired a d/D/top/D_4TopNoMask_top.jpg", copper: light}
-  In1.Cu:  {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_8BottomMinus4Internal_bottom_flipped.jpg", copper: light}
-  In2.Cu:  {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_7BottomMinus3Internal_bottom_flipped.jpg", copper: light}
-  In3.Cu:  {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_6BottomMinus2Internal_bottom_flipped.jpg", copper: light}
-  In4.Cu:  {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_5BottomMinus1Internal_bottom_flipped.jpg", copper: light}
-  B.Cu:    {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_3BottomNoMask_bottom_flipped.jpg", copper: light}
-  F.Mask:  {file: "../../aligned_canon-v3-repaired a d/D/top/D_1Top_top.jpg", copper: mask + silk photo}
-  B.Mask:  {file: "../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
+  F.Cu:    {file: "../../../aligned_canon-v3-repaired a d/D/top/D_4TopNoMask_top.jpg", copper: light}
+  In1.Cu:  {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_8BottomMinus4Internal_bottom_flipped.jpg", copper: light}
+  In2.Cu:  {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_7BottomMinus3Internal_bottom_flipped.jpg", copper: light}
+  In3.Cu:  {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_6BottomMinus2Internal_bottom_flipped.jpg", copper: light}
+  In4.Cu:  {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_5BottomMinus1Internal_bottom_flipped.jpg", copper: light}
+  B.Cu:    {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_3BottomNoMask_bottom_flipped.jpg", copper: light}
+  F.Mask:  {file: "../../../aligned_canon-v3-repaired a d/D/top/D_1Top_top.jpg", copper: mask + silk photo}
+  B.Mask:  {file: "../../../aligned_canon-v3-repaired a d/D/bottom_flipped/D_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
   # the user's own notes: designators and pin-1 marks drawn in red (the bottom one as seen from the bottom)
-  F.Notes: {file: "../../D_1Top_top copy.jpg"}
-  B.Notes: {file: "../../D_2Bottom_bottom copy.jpg", mirror: true}
+  F.Notes: {file: "../../../D_1Top_top copy.jpg"}
+  B.Notes: {file: "../../../D_2Bottom_bottom copy.jpg", mirror: true}
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
   F.Cu: F.Cu

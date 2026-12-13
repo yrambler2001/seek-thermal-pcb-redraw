@@ -1,5 +1,5 @@
 # Step 6c, board D: In2.Cu GND tracks (drafter dz2, 2026-11-24): thin GND strips / necks the pour rules cannot make
-# (gaps only 4.5-6.9 to their neighbours: the user's rule, D/README.md step 6) -> thin tracks (DRAFTING.md width
+# (gaps only 4.5-6.9 to their neighbours: the user's rule, D/README.md step 6) -> thin tracks (docs/DRAFTING.md width
 # classes, In2 raw 3.3-4.7 -> w 3.5) on the measured centreline (measure.py cut In2.Cu), ending ~3 mil inside the pour
 # pieces they join. T2018 (tracks/In2.Cu/all.yaml) unchanged.
 - {id: TGI2001, net: GND, w: 3.5, path: [[544.704, 115.427], [544.705, 131.804]], note: "R4's top-left neck (survey 6.10: between the g02 trace x 534.6 and VU012's anti-pad): rows cut y 115-128 (len 9): centre 544.40 / 544.23 / 544.24 / 544.05 / 544.55 / 544.89 at y 118 / 120 / 122 / 124 / 126 / 128, width raw 4.35 / 3.86 / 3.77 (2.69 + a 0.84 speck) / 3.40 / 4.20 / 4.88 -> design 3.0-3.8: thin; gap to J3_6 ~5.7-6.2 raw; the rules leave 1.7 (J3_6 clearance edge 543.65, anti-pad edge 545.37 at y 122): below min_width. Ends ~3 inside the pour above and R4 below (fill from y ~127.5)"}

@@ -2,7 +2,7 @@
 # user.yaml (the user's decisions); entries the user replaced were taken out of this file, so the notes below may
 # describe routes that are no longer here (the agent's routes are in git history).
 # S304_9FPS In1.Cu -- inner layer 1 (step 5, S3b inner-layer drafter t3b304h, 2026-12-02). SUPPOSED copper: no photo of
-# the inner layers. The method (SENSORS.md "G3 method: the user's answers" 4a / 8a; the method survey g3m304
+# the inner layers. The method (docs/SENSORS.md "G3 method: the user's answers" 4a / 8a; the method survey g3m304
 # "S304_9FPS / 3. Inner layers"): In1 = the X-ray's GND plane drawn WHOLE (number 1, drawn in step 6 with the anti-pads;
 # not here). These three tracks (step 8: four, with FLAG-'s TJ004 below, re-traced on the raw X-ray) are the only joins
 # In2 has no room for -- on In2 FLAG+ would cross the fan joins 4 / 5
@@ -14,7 +14,7 @@
 # along y ~551.5 (x 115-184: a track inside the plane, two dips beside a plane-level centre) -> TJ004. The X-ray seen
 # by rr8 is slightly oblique: component-side gaps appear ~5-6 mil right of their place, so x read from it may be 3-4 off.
 # Length OUTSIDE the blind boxes: FLAG+ 73, ARESET_N 93, FPA_EN 97 = 263 mil (the layer trial lt304's In1 had 1194).
-# Width: the thin class w 3 (DRAFTING.md "Width classes, sensor boards"; the X-ray shows no other width). Exact 0 / 45 /
+# Width: the thin class w 3 (docs/DRAFTING.md "Width classes, sensor boards"; the X-ray shows no other width). Exact 0 / 45 /
 # 90 segments; every route ends on its via / pad centres. Distances below are centre to centreline (mil); a via of
 # another number has no In1 pad (board.yaml via_unconnected_layers): hole gap = distance - 1.5 - 3.05. The ~21 the brief
 # asks from other-number vias (anti-pad r ~16 + clearance) is met except inside the dense blind fields (noted per entry).

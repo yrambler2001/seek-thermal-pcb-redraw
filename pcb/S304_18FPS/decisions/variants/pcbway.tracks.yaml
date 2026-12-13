@@ -1,6 +1,6 @@
 # Variant "pcbway", part file of the drafter v9pt (tracks / vias / plated-hole pads; board S304_18FPS step 9, 2026-12-03).
 # Joined with pcbway.yaml by tools/variants.py (lists joined). Units mil. The user's answers reused for the sensor boards
-# (SENSORS.md "G5 method: the user's answers"; the survey g5m304's sections 4-5): C's 1a / D's "nudge all" (every gap that
+# (docs/SENSORS.md "G5 method: the user's answers"; the survey g5m304's sections 4-5): C's 1a / D's "nudge all" (every gap that
 # min_track's 2.76 -> 4 widening closes below 4 nudged back to 4.03; the same geometry as the JLCPCB set: both fabs 4 mil),
 # and the survey's q1a, settled on the G5 page (the user's S1a 2a / C's 10a, B's q5a): H2's plated ring 7.26 grown to
 # PCBWay's 1-oz medium class (8) with its pour rule eased so the pour edge stays. PCBWay's hole-to-inner-copper 7 is met

@@ -2,7 +2,7 @@
 # values, so the routed copper keeps the board's own clearance (board.yaml 3.8); kicad-cli fills the zones with them. The
 # user's G3 widths answer 5a: pour clearances one rule per layer and object type, one value where the types agree. This
 # board has one via type (drill 6.0, ring 15.8): no rule per via type. Model: C/decisions/rules.yaml.
-# Sources: the width survey sensors_common/reviews/g3_width_survey_ws3.md (sections 3-4) and my own readings (>= 5 clean
+# Sources: the width survey pcb/sensors_common/reviews/g3_width_survey_ws3.md (sections 3-4) and my own readings (>= 5 clean
 # spots per value): B.Cu (sanded, offset 0: raw = design) with measure.py cut B.Cu --dark (gaps) and my rays.py (radial
 # crossings round a via centre, the pour edge minus the photo's ring edge per ray); F.Cu (masked) read on the highlight
 # lines with the surveyor's work/sensors/g3w/ws3/hprof.py (gap = line-to-line + 0.6 on the horizontal / single lines; the

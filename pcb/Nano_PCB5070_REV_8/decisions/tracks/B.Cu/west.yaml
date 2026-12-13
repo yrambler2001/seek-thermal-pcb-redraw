@@ -9,7 +9,7 @@
 # across verticals, 90 across horizontals, 45 across SW/NE diagonals, 135 across SE/NW diagonals, --len 6-20.
 # Centreline constants: x (vertical), y (horizontal), x+y (SW/NE), x-y (SE/NW); values in path order. Widths are RAW
 # readings (B.Cu offset 0, design = raw): thin 2.9-4.0 -> w 3.5, mid 7.1-7.5 -> w 7.4, wide 9.2-10.0 -> w 9.4; own
-# width = mean of the readings (DRAFTING.md "Width classes, board D"). Land-to-via / land-to-land links whose copper
+# width = mean of the readings (docs/DRAFTING.md "Width classes, board D"). Land-to-via / land-to-land links whose copper
 # lies wholly in the flare are one segment centre to centre (class from the narrowest reading).
 # ---- g22 (VSSA): R26.1 -> C12.2 link; C12.2 -> E -> SE -> S -> SE (jog) -> SE -> S into VL011 ----
 - {id: TBW001, net: VSSA, w: 7.4, path: [[88.194, 245.412], [106.437, 263.656], [124.755, 263.656]], note: "g22, link from R26.1's lower-right corner to C12.2's left side (the netlist's 'neck', doubt (104,258)): a plain band, SE then E. SE cuts at 135 x-y -155.91/-155.92/-155.82 (x+y 358-364) -> -155.9 (passes 0.95 from R26.1's centre, so it starts on its axis at the point nearest the centre, inside R26.1); horizontal (vertical cuts x 109-112.5) y 262.52/262.81/262.60 -> 262.64 (x 107: 262.02, in the bend), into C12.2's left side 2.8 above its centre: ends on its axis at C12.2's x. w meas 6.91/7.12/7.04 (SE), 7.76/7.25/8.18 (E; 7.88 / 11.1 in the bend and the flare at C12.2) -> mid (narrowest 6.9)."}

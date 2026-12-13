@@ -5,29 +5,29 @@
 # LAYER@preview for before / after checks.
 # 2026-11-26: the user's v3 set ("aligned_canon-v3-repaired a d": the same repaired content, re-aligned without the
 # v2 set's curvature; layers aligned on the drill holes). The drawing was reshaped to it (decisions/reshape.yaml,
-# README "v3 photos"). Paths are relative to this folder. All v3 photos are 5696 x 6272 px and pre-aligned to
+# docs/METHOD.md "v3 photos"). Paths are relative to this folder. All v3 photos are 5696 x 6272 px and pre-aligned to
 # A_1Top. The notes and preview photos stay on the old (v2) canvas (their own frame.yaml fields carry it).
 # `mirror: true` = the file is as seen from the bottom and is mirrored on loading (KiCad draws in top view).
 # Stack order (top to bottom) as proposed earlier and not contradicted by the user; inner layers were ground
 # from the bottom (5 = first internal layer reached from the bottom).
 layers:
-  F.Cu:    {file: "../../aligned_canon-v3-repaired a d/A/top/A_4TopNoMask_top.jpg", copper: light}
-  In1.Cu:  {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_8BottomMinus4Internal_bottom_flipped.jpg", copper: light}
-  In2.Cu:  {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_7BottomMinus3Internal_bottom_flipped.jpg", copper: see-through dielectric, read by brightness}
-  In3.Cu:  {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_6BottomMinus2Internal_bottom_flipped.jpg", copper: light}
-  In4.Cu:  {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_5BottomMinus1Internal_bottom_flipped.jpg", copper: light}
-  B.Cu:    {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_3BottomNoMask_bottom_flipped.jpg", copper: light}
-  F.Mask:  {file: "../../aligned_canon-v3-repaired a d/A/top/A_1Top_top.jpg", copper: mask + silk photo}
-  B.Mask:  {file: "../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
+  F.Cu:    {file: "../../../aligned_canon-v3-repaired a d/A/top/A_4TopNoMask_top.jpg", copper: light}
+  In1.Cu:  {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_8BottomMinus4Internal_bottom_flipped.jpg", copper: light}
+  In2.Cu:  {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_7BottomMinus3Internal_bottom_flipped.jpg", copper: see-through dielectric, read by brightness}
+  In3.Cu:  {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_6BottomMinus2Internal_bottom_flipped.jpg", copper: light}
+  In4.Cu:  {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_5BottomMinus1Internal_bottom_flipped.jpg", copper: light}
+  B.Cu:    {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_3BottomNoMask_bottom_flipped.jpg", copper: light}
+  F.Mask:  {file: "../../../aligned_canon-v3-repaired a d/A/top/A_1Top_top.jpg", copper: mask + silk photo}
+  B.Mask:  {file: "../../../aligned_canon-v3-repaired a d/A/bottom_flipped/A_2Bottom_bottom_flipped.jpg", copper: mask + silk photo}
   # the user's own notes: designators, values, pin-1 marks drawn in red
-  F.Notes: {file: "../../A_1Top_top copy.jpg"}
-  B.Notes: {file: "../../A_2Bottom_bottom copy.jpg", mirror: true}
+  F.Notes: {file: "../../../A_1Top_top copy.jpg"}
+  B.Notes: {file: "../../../A_2Bottom_bottom copy.jpg", mirror: true}
   # the preview set (steps 1-4a were measured on it), for before / after comparison of the repaired spots
-  F.Cu@preview:   {file: ../../aligned_canon-v2-repaired-preview/A/top/A_4TopNoMask_top.jpg}
-  In1.Cu@preview: {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_8BottomMinus4Internal_bottom_flipped.jpg}
-  In3.Cu@preview: {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_6BottomMinus2Internal_bottom_flipped.jpg}
-  In4.Cu@preview: {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_5BottomMinus1Internal_bottom_flipped.jpg}
-  B.Cu@preview:   {file: ../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_3BottomNoMask_bottom_flipped.jpg}
+  F.Cu@preview:   {file: ../../../aligned_canon-v2-repaired-preview/A/top/A_4TopNoMask_top.jpg}
+  In1.Cu@preview: {file: ../../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_8BottomMinus4Internal_bottom_flipped.jpg}
+  In3.Cu@preview: {file: ../../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_6BottomMinus2Internal_bottom_flipped.jpg}
+  In4.Cu@preview: {file: ../../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_5BottomMinus1Internal_bottom_flipped.jpg}
+  B.Cu@preview:   {file: ../../../aligned_canon-v2-repaired-preview/A/bottom_flipped/A_3BottomNoMask_bottom_flipped.jpg}
 # Photo layer used for each KiCad layer when nothing else is said.
 kicad_layer_photo:
   F.Cu: F.Cu

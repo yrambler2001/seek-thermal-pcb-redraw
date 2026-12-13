@@ -38,10 +38,10 @@ note: >-
 # (inputs.yaml `registration: canvas`); basis d = c0 + c1 u + c2 v + c3 u^2 + c4 u v + c5 v^2, u = x / 1000, v = y / 1000.
 layers:
   canvas: {centre: [0, 0], scale: [1000, 1000], dx: [0, -3.8969, 0, 0, 0, 0], dy: [0, 0, 0, 0, 0, 0], note: "x scale of the aligned photos: s_x 319.52 px/mm (R2 / L3 0.5 mm land pitch, 8 readings on B.Cu / B.Mask, spread 318.96-320.04; bond fingers at 0.24 mm 319.45; the scan's x 319.63) vs px_per_mm 320.77 (P3's 0.4 mm pitch along y): c1 = (319.52 / 320.77 - 1) x 1000; board x lengths read 0.39 % longer than with one scale"}
-  # The faces' artwork offset (review rv12s27; SENSORS.md "G1 wave 1: the orchestrator's rules"): the component-side rings /
+  # The faces' artwork offset (review rv12s27; docs/SENSORS.md "G1 wave 1: the orchestrator's rules"): the component-side rings /
   # lands sit (-1.18, +0.75) mil from the sensor-side ones while the drills agree; the design = the F artwork frame.
   canvas_B: {centre: [0, 0], scale: [1000, 1000], dx: [-1.18, -3.8969, 0, 0, 0, 0], dy: [0.75, 0, 0, 0, 0, 0], note: "= canvas + the constant B - F artwork offset, borrowed by the component-side ARTWORK photos (B.Cu, B.Mask, B.Mask@Parts / @NoPlastic / @Dirty, B.Numbers); the edge layers *@Unmasked and the X-rays stay on canvas. Offset = the mean of B ring / land centre minus F ring / land centre at the 5 holes on 3 component-side photos (agent r12s27, work/S304_Nano_27FPS/r12s27/frame3.py, canvas field applied): H1 B.Cu (-0.82, +1.42) / B.Mask (-0.84, +1.06) / @Dirty (-0.83, +1.07), H2 (-2.02, +0.17) / (-1.79, +0.50) / (-1.66, +0.36), H3 (-0.80, +0.97) / (-1.14, +0.94) / (-1.19, +0.57), H4 (-1.07, +0.18) / (-1.41, +1.20) / (-1.75, +0.92), H5 (-0.37, +0.93) / (-1.07, +0.56) / (-0.96, +0.46) -> (-1.181, +0.754), sd (0.44, 0.37), n 15; no trend with x or y (top vs bottom holes alike: a constant). The review read (-1.1, +0.9). Cross-check on 12 vias with clean pad fits on both faces (B.Cu copper pad vs F.Cu pad edge under the mask; viaoff.py): (-0.85, +1.67) sd 0.5, biased in +y by the B pads' teardrops / traces (most leave downwards): not used."}
-# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, SENSORS.md "G4 method
+# The fab's own registration of the printed mask / silk against the copper (G4 method surveys, docs/SENSORS.md "G4 method
 # surveys"; the user's G4 answers 1a, 2026-12-03): measured, NOT drawn (drafters: design = photo - shift). Silk: no
 # printed element is centred on a part, so it is taken as printed (shift 0).
 fab_shift:

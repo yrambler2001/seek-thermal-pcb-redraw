@@ -2,9 +2,9 @@
 # as B / C, reusing their answers). tools/fab.py S206_32FPS writes them from the built boards (out/S206_32FPS,
 # out/S206_32FPS-<variant>) into out/S206_32FPS/fab/<set>/. Every value here is a decision; fab.py only exports as written.
 # Units mil unless written "mm". The JLCPCB / PCBWay sets follow the probe g5m206
-# (sensors_common/reviews/g5_method_survey_g5m206.md), B's / C's answers and the user's G5 answers; writer f9s.
-# The fab sets' numbers are the variant drafters' final ones (S206_32FPS/reviews/step9_variants_v9sft.md / _v9sfz.md); the
-# 3D models as m9s left them (sensors_common/reviews/step9_3d_models_m9s.md).
+# (pcb/sensors_common/reviews/g5_method_survey_g5m206.md), B's / C's answers and the user's G5 answers; writer f9s.
+# The fab sets' numbers are the variant drafters' final ones (pcb/S206_32FPS/reviews/step9_variants_v9sft.md / _v9sfz.md); the
+# 3D models as m9s left them (pcb/sensors_common/reviews/step9_3d_models_m9s.md).
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-03, G5 answer 1a, as B / C): the design as decided, with a spec sheet; one zip per finish (ENIG = the original's: the sensor side's bare pour, bond lands and rings pale gold; board.yaml finish)"}
   - {name: pcbway, variant: pcbway, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "the user (2026-12-03, G5 answer 1a, as B / C): adapted to PCBWay at 4 / 4 mil (decisions/variants/pcbway.yaml + its part files), copper to edge 0.25 mm (normal); via holes in the normal class at 1.0 mm (G5 answer 2b), via rings medium (C's 9a), plated-hole rings medium (B's q5a); four finishes"}

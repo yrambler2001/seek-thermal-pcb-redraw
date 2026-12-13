@@ -1,5 +1,5 @@
 # Variant "jlcpcb", part file of the drafter v9shz (pours and planes; board S206_8FPS step 9, 2026-12-03): the earlier
-# answers the G5 survey (sensors_common/reviews/g5_method_survey_g5m206.md, S206_8FPS sec. 4-5) mapped this board's
+# answers the G5 survey (pcb/sensors_common/reviews/g5_method_survey_g5m206.md, S206_8FPS sec. 4-5) mapped this board's
 # pour kinds to: 2a (pour / plane necks widened to 4 mil by easing the pour's clearance to the pinching neighbour, as
 # B's jlc_neck_* / zones entries), 3a (dead-end fingers widened to 4), the pull-back along the tracks min_track widens
 # kept at the faithful edge (as B's jlc_pour_w4_*); 4a / 5a (tapers, edge slivers, crumbs accepted: in the report).

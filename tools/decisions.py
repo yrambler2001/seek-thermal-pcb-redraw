@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 import fa
+import paths
 
 # allowed fields per kind of entry: (required, optional)
 FIELDS = {
@@ -227,12 +228,12 @@ class Design:
 
     def _footprints(self):
         """The board's footprints/*.yaml, plus shared folders named in board.yaml `footprint_dirs` (paths relative to
-        the project root, e.g. the sensor boards' `sensors_common/footprints`). A board's own file wins over a shared
-        one of the same name."""
+        pcb/, tools/paths.py PCB_ROOT, e.g. the sensor boards' `footprint_dirs: [sensors_common/footprints]`). A
+        board's own file wins over a shared one of the same name."""
         out = {}
         sources = []
         for rel in self.board.get("footprint_dirs") or []:
-            sd = fa.ROOT / str(rel)
+            sd = paths.PCB_ROOT / str(rel)    # beside the board folders (was the project root until 2026-12-13)
             if not sd.is_dir():
                 self.problems.append(f"board.yaml footprint_dirs: no folder {rel}")
                 continue

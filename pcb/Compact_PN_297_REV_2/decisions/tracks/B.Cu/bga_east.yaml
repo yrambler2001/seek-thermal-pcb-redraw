@@ -7,7 +7,7 @@
 # threshold 144-157 between laminate ~72-79 and copper ~213-243; a helper in the bd scratchpad only batches those cuts
 # (perpendicular to the centre-centre line at 1-mil steps s from the first named end; "off" = the copper centre's offset
 # from that line). "c" values: x for vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs. Widths raw; design =
-# raw + 0.2 (B.Cu offset, DRAFTING.md "Width classes, board B"). Plain traces read 3.8-4.5 -> thin 4.33; VCE020 -> J2
+# raw + 0.2 (B.Cu offset, docs/DRAFTING.md "Width classes, board B"). Plain traces read 3.8-4.5 -> thin 4.33; VCE020 -> J2
 # reads 3.5-3.8 all along (a short trace wholly at U2, like the neck-down) -> 3.94. Dogbones / short links all flare: class
 # by the narrowest design reading: <= ~7.2 thin, >= ~8.6 wide (9.84); C2-VCE004 8.15 design (band edge) wide as the survey.
 # Dogbones / links drawn as one segment centre -> centre (both named) where the photo shows a straight neck: their slight

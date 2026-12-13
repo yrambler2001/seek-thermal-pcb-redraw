@@ -354,7 +354,7 @@ def main():
     for f in plan["footprints"]:  # the board folder's own models go next to the built board (3dmodels/)
         md = f.get("model")
         if md and md.get("src"):
-            if not Path(md["src"]).is_file():  # manufacturer models are not in git (<board>/models/INDEX.md)
+            if not Path(md["src"]).is_file():  # manufacturer models are not in git (pcb/<board>/models/INDEX.md)
                 missing.add(Path(md["src"]).name)
                 continue
             (out / "3dmodels").mkdir(exist_ok=True)

@@ -9,7 +9,7 @@
 # Evidence: measure.py B cut B.Cu at points chosen by eye on view.py crops (work/B/views/be/), --len 5-12, Otsu threshold
 # of the spot (laminate ~65-84, copper ~215-246); a helper in the be scratchpad only batches those cuts. "c" values: x for
 # vertical, y for horizontal, x+y for NE/SW, x-y for SE/NW runs (readings, then the value drawn; readings at bends / land or
-# ring flares left out and said so). Widths raw (B.Cu offset +0.2, DRAFTING.md "Width classes, board B"): plain traces
+# ring flares left out and said so). Widths raw (B.Cu offset +0.2, docs/DRAFTING.md "Width classes, board B"): plain traces
 # read 3.2-4.7 -> thin w 4.33; links by their narrowest reading: <= ~7.0 raw thin, U6.1-VE005 9.23 raw wide w 9.84,
 # VE011-C18.1 7.28 raw mid w 7.48.
 # Ends: a pad / via is named when the measured axis passes within ~0.5 mil of its centre (the run is then drawn through

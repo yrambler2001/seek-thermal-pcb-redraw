@@ -7,7 +7,7 @@
 # scratchpad only batches those cuts and keeps the plateau through each point. Centreline constants: y for
 # horizontal, x for vertical, x+y for NE/SW diagonals, x-y for SE/NW diagonals, listed in path order. Widths are RAW
 # readings (F.Cu offset -0.2: design = raw - 0.2).
-# Width classes (DRAFTING.md "Width classes, board B"): thin 4.33 (0.11 mm); U3's neck-down 3.94 (0.1 mm). Every fan
+# Width classes (docs/DRAFTING.md "Width classes, board B"): thin 4.33 (0.11 mm); U3's neck-down 3.94 (0.1 mm). Every fan
 # trace that runs on past its first bend shows the step AT that bend: the horizontal stub from the land reads raw
 # 3.86-4.20 (medians per trace), the first diagonal right after it 4.36-4.67 -> stub 3.94, the rest 4.33. The short
 # traces that never leave U3's neighbourhood (g18, g19, g24, g26, g27, g28, U3.1, the two bars) read raw 3.2-4.1 all

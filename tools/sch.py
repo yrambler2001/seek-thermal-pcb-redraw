@@ -11,7 +11,7 @@
     sch.py --lib [--out DIR] [--gallery]   only build + check the family symbol library (schematic_common/symbols);
                                            --gallery: all units on one sheet + PDF, for symbol reviews
 
-Agents decide every element (DRAFTING.md "Schematic decision files"); this tool never moves anything. It refuses
+Agents decide every element (docs/DRAFTING.md "Schematic decision files"); this tool never moves anything. It refuses
 (lists the errors, writes nothing unless --force in a --work build): diagonal or off-grid wires, a wire end on
 nothing, a wire passing over a pin, overlapping collinear wires, a wire end naming a pin that is not placed on that
 sheet, a label / no-connect flag not on a wire or pin, a symbol whose pins do not match its land's pads, hierarchical
@@ -80,7 +80,7 @@ PART_FIELDS = (("mpn", "MPN"), ("manufacturer", "Manufacturer"), ("replacement_m
 # never read as a second main part (RP, 2026-12-07)
 SHOW_NAME = {"Replacement MPN"}
 ORDER_CODES = ("MPN", "Replacement MPN")      # shown on ONE unit of a multi-unit part (the same unit)
-# P3 (sensor board plug) <-> J3 (main board receptacle): the user's table (SENSORS.md "The board-to-board connector")
+# P3 (sensor board plug) <-> J3 (main board receptacle): the user's table (docs/SENSORS.md "The board-to-board connector")
 MATE = {"sensor": "P3", "main": "J3"}
 
 
@@ -1039,7 +1039,7 @@ class Drawing:
 
     def __init__(self, board, P: Problems, lib: Library, sch_dir: Path | None = None, pcb: Path | None = None):
         self.board, self.P, self.lib = board, P, lib
-        self.dir = Path(sch_dir) if sch_dir else ROOT / board / "decisions" / "schematic"
+        self.dir = Path(sch_dir) if sch_dir else paths.board_dir(board) / "decisions" / "schematic"
         self.B = BoardData(board, P, pcb)
         self.sheets: list[Sheet] = []
         self.symbol_of: dict[str, str] = {}

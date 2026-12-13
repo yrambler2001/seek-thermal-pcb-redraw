@@ -31,7 +31,7 @@
 #     die block spans the page width, so it must end above the title block; the 304 sensor boards omit both and
 #     draw the rail symbols on 100 mil stubs (local [-3700, rail y - 100]) and the GND comb 100 mil under the pins
 #     (y 1200, symbol at [300, 1200]): 200 mil less height, the same look.
-#   Per board (checked against each nets.yaml; phase 3 sheets `<B>/decisions/schematic/sheets/sensor.yaml`, all
+#   Per board (checked against each nets.yaml; phase 3 sheets `pcb/<B>/decisions/schematic/sheets/sensor.yaml`, all
 #   three at [9200, 4800] with `filt304` at the same point, omit also [note_die, vcc_sym, gnd]: the as-built note
 #   is the board's own text along its frame's bottom):
 #     S304_9FPS: refs T_U3: U5, T_C3: C1, T_C4: C4, T_C5: C5, T_TP5: TP1; nets {"+2V8": "+2V8_CAM"}; turn [T_C4, T_C5];

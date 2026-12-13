@@ -6,7 +6,7 @@
 # Evidence: profiles across each neck / link / trace with measure.py B cut B.Cu (perpendicular to the c-c line,
 # --len 7-12, 0.5-1 mil steps; local Otsu threshold 144-166 between dark ~75 and light ~216-234); s = distance from the
 # first named end along the c-c line; "off" = the copper centre's offset from the c-c line. Widths raw; design = raw +
-# 0.2 (B.Cu offset). Dogbones and short links are all flare: class by the narrowest design reading (DRAFTING.md "Width
+# 0.2 (B.Cu offset). Dogbones and short links are all flare: class by the narrowest design reading (docs/DRAFTING.md "Width
 # classes, board B"): <= ~7.2 thin (4.33), >= ~8.6 wide (9.84); the rest is teardrop.
 # Dogbones / links are drawn as one segment centre -> centre (both named): the slight off-45 / off-90 angles of these
 # segments come from the measured via positions and are meant (draw.py lists them).

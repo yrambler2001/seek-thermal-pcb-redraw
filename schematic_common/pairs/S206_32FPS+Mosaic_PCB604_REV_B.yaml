@@ -1,6 +1,6 @@
 # Role map of the pair project S206_32FPS + A vs the complete board B (tools/sch.py --pair draws the pair project
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
-# drawn pair project; sources of the reasons: SENSORS.md "4c sense checks" + "Stop S2", S206_32FPS/reviews/
+# drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S206_32FPS/reviews/
 # step4c_sense_sc206.md ("Odd" 1-8, the composite vs B (a)-(e)), schematic/reviews/inventory.md 4 / 6,
 # schematic/reviews/sc3_ya.md (P3.7). The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header).
 pair: S206_32FPS+Mosaic_PCB604_REV_B
@@ -12,7 +12,7 @@ boards:
   S206_32FPS: {prefix: "S_"}
   Mosaic_PCB604_REV_B: {prefix: "Mosaic_"}
 mate:
-  # the user's table (SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
+  # the user's table (docs/SENSORS.md "The board-to-board connector"): P3 even n <-> J3 26 - n, odd n <-> J3 24 - n
   - {a: S206_32FPS.P3, b: Mosaic_PCB604_REV_B.J3, pins: {1: 23, 2: 24, 3: 21, 4: 22, 5: 19, 6: 20, 7: 17, 8: 18, 9: 15, 10: 16, 11: 13, 12: 14, 13: 11, 14: 12, 15: 9, 16: 10, 17: 7, 18: 8, 19: 5, 20: 6, 21: 3, 22: 4, 23: 1, 24: 2}}
 contacts:
   - {pins: [P3.7, J3.17], join: true, note: "P3.7 is open on S206_32FPS (its one-pad net P3_7); Mosaic_PCB604_REV_B's J3.17 is GND"}

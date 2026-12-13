@@ -23,6 +23,8 @@ from pathlib import Path
 
 import yaml
 
+import paths  # noqa: E402  (tools/ is on sys.path: the board's source folder)
+
 ROOT = Path(__file__).resolve().parents[1]
 NS = _uuid.UUID("1d0d3c2e-5b7a-4c1f-9e43-7a2f0c6b9d55")   # the family namespace (never change: links depend on it)
 
@@ -52,7 +54,7 @@ def _load(p: Path):
 
 def sheet_tree(board: str, sch_dir: Path | None = None):
     """[(sheet id, Sheetname path list, file name, page)] in page order (root first), or None (no schematic yet)."""
-    d = Path(sch_dir) if sch_dir else ROOT / board / "decisions" / "schematic"
+    d = Path(sch_dir) if sch_dir else paths.board_dir(board) / "decisions" / "schematic"
     top = _load(d / "schematic.yaml")
     if not isinstance(top, dict):
         return None
@@ -90,7 +92,7 @@ def _template_refs(tpl_name: str, mapping: dict, omit: set, template_dirs=()) ->
 
 def sheet_units(board: str, sheet_id: str, sch_dir: Path | None = None, template_dirs=()) -> list:
     """[(ref, unit)] placed on one sheet (its own entries and its template placements)."""
-    d = Path(sch_dir) if sch_dir else ROOT / board / "decisions" / "schematic"
+    d = Path(sch_dir) if sch_dir else paths.board_dir(board) / "decisions" / "schematic"
     s = _load(d / "sheets" / f"{sheet_id}.yaml") or {}
     out = []
     for e in s.get("symbols") or []:
@@ -109,7 +111,7 @@ def footprint_link(board: str, ref: str, sch_dir: Path | None = None, template_d
     if tree is None:
         return None
     by_id = {t[0]: t for t in tree}
-    d = Path(sch_dir) if sch_dir else ROOT / board / "decisions" / "schematic"
+    d = Path(sch_dir) if sch_dir else paths.board_dir(board) / "decisions" / "schematic"
     top = _load(d / "schematic.yaml") or {}
     parent = {s["id"]: s.get("parent", "root") for s in top.get("sheets") or [] if isinstance(s, dict) and s.get("id")}
     for sid, nm, fname, page in tree:

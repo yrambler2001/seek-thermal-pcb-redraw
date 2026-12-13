@@ -1,5 +1,5 @@
 # Board C step 8 teardrop fixes (fixer ftd2, 2026-11-28; review C/reviews/teardrops_review1.md W4): flares that KiCad's
-# symmetric teardrops cannot draw, as small zones of their net outlined to the photo's flare (DRAFTING.md "Necks and
+# symmetric teardrops cannot draw, as small zones of their net outlined to the photo's flare (docs/DRAFTING.md "Necks and
 # bridges"). Points: my measure.py edges (B.Cu, Otsu) at points I chose, design = photo edge moved 0.05 toward the copper
 # (B.Cu offset -0.1); inside the pad / on the track the outline only overlaps own-net copper. Priority 20: above any B.Cu
 # pour drawn later, so a pour keeps its clearance round the fillet.

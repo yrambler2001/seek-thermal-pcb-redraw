@@ -1,5 +1,5 @@
 # F.Cu tracks of board S304_18FPS (sensor side), drafter t3a304f, step S3a (2026-12-02).
-# Classes (DRAFTING.md "Width classes, sensor boards", S304_18FPS): thin w 2.76 (0.07 mm) on every fan trace; own widths
+# Classes (docs/DRAFTING.md "Width classes, sensor boards", S304_18FPS): thin w 2.76 (0.07 mm) on every fan trace; own widths
 # here: the die-strip run-ons of U3.20 / U3.18 / U3.1 w 3.94 (0.1 mm), U3.1's run-down to the band w 4.33 (0.11 mm).
 # Reading rule on this photo (blue mask): masked traces with measure.py cut --thr 95 (the envelope = copper + both mask
 # rims, design = raw - 2.33; centreline = the envelope's middle); the bare tails / bars in the bond window (cream /

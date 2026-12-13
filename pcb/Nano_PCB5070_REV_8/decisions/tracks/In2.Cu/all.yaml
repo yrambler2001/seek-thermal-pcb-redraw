@@ -5,7 +5,7 @@
 # Evidence: measure.py D cut In2.Cu, --len 8-10 (--len 4-6 at bends / near pads), Otsu threshold of the spot (laminate
 # ~100-125, copper ~200-225 on this photo); a helper in the t2 scratchpad only batches measure.py cut at points chosen
 # by eye on view.py crops. "c" values: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW
-# diagonals (values listed, then the value drawn). Widths are raw readings (In2 offset -0.4, DRAFTING.md "Width
+# diagonals (values listed, then the value drawn). Widths are raw readings (In2 offset -0.4, docs/DRAFTING.md "Width
 # classes, board D"): every thin trace reads 3.1-4.8 raw away from pads and scratches -> thin class w 3.5.
 # Ends: a via id when the measured axis passes within ~0.5 mil of the via centre (last segment aimed at the centre);
 # otherwise the run stays on its axis and a short last segment inside the via's pad (d 18.2) joins the centre.
