@@ -1150,7 +1150,7 @@ D 5632 x 8320). Both boards' inputs now point there.
 - **The previous version** (for comparison, the user 2026-11-26): git tag `pre-v3-reshape` (= 73d4fe7, step 9 done,
   v2 photos). Built into `out/prev_73d4fe7/` (git-ignored): `git archive pre-v3-reshape | tar -x -C out/prev_73d4fe7`,
   photo paths in its `A|D/inputs.yaml` made absolute (the copy sits deeper), `A|D/models` copied in (since the
-  rename from `Mosaic_PCB604_REV_B|pcb/Nano_PCB5070_REV_8/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py A --drc`
+  rename from `pcb/Mosaic_PCB604_REV_B/models` / `pcb/Nano_PCB5070_REV_8/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py A --drc`
   (D likewise) -> `out/prev_73d4fe7/out/A/A.kicad_pro` (the old tree keeps the old names).
 - **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): A vias F.Cu rms 0.49
   (140 rings; 3 vias-in-J1-pads read the oval land, not the ring), B.Cu rms 0.43 (max 0.93), U2 balls rms 0.40

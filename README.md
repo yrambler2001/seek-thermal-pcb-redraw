@@ -39,11 +39,11 @@ silkscreen mark "yrambler2001 2026" (the author's mark; the original boards do n
 
 | Folder | What |
 |---|---|
-| `pcb/<board>/` | each board's source: the design decisions in YAML (`decisions/`), the photo inputs list, the board's README and review reports, its 3D models |
+| `pcb/<board>/` | each board's source: the design decisions in YAML (`decisions/`), the photo inputs list, the board's README (for `Mosaic_PCB604_REV_B`: `docs/METHOD.md`) and review reports, its 3D models |
 | `photo/<board>/` | the photos the redraw was traced from, one file per KiCad layer (`F.Cu.avif`, `In1.Cu.avif`, ..., `B.Mask.avif`; the sensor boards' X-rays as `In1.Cu` / `In2.Cu` and `X-ray 2 global`, `X-ray 3 global + detail`, `X-ray 4 detail`), cropped to the board, with `photos.yaml` giving the crop and scale |
 | `schematic/`, `schematic_common/` | schematic decisions, pair maps, templates and the review reports |
 | `tools/` | the Python scripts that turn the decisions into KiCad projects and check them |
-| `docs/` | the method and working log (`METHOD.md`), the rules the drafting agents followed (`DRAFTING.md`), the sensor boards (`SENSORS.md`), the schematic stage (`SCHEMATIC.md`), the firmware cross-check (`FIRMWARE.md`) |
+| `docs/` | the method and working log (`docs/METHOD.md`, also the full record of `Mosaic_PCB604_REV_B`), the rules the drafting agents followed (`docs/DRAFTING.md`), the sensor boards (`docs/SENSORS.md`), the schematic stage (`docs/SCHEMATIC.md`), the firmware cross-check (`docs/FIRMWARE.md`) |
 | `datasheets/INDEX.md` | the parts' datasheets: where each one comes from (the PDFs themselves are not included) |
 
 ## Getting the KiCad files
@@ -95,7 +95,7 @@ repository (the `photo/` copies are for viewing).
 - The schematics were drawn from the netlist with the parts' datasheets; the pin use was cross-checked against the
   original firmware (`docs/FIRMWARE.md`).
 
-Details: `docs/METHOD.md` and each board's `pcb/<board>/README.md`.
+Details: `docs/METHOD.md` (the method, and the record of `Mosaic_PCB604_REV_B`) and the other boards' `pcb/<board>/README.md`.
 
 ## Status and limits
 
