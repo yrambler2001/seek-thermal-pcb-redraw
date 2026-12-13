@@ -1,11 +1,13 @@
-"""publish_export.py [--dest DIR] [--boards LIST] [--with-zips] [--step clean|none] [--clean]
+"""publish_export.py [--dest DIR] [--boards LIST] [--with-zips] [--step clean|none] [--photo-quality Q] [--no-photos] [--clean]
 publish_export.py --check-only DIR
--- a publishable copy of the generated KiCad files: no personal data, no photos, no manufacturer 3D geometry.
+-- a publishable copy of the generated KiCad files + the board photos' release copies: no personal data, no other
+images, no manufacturer 3D geometry.
 
 Reads only the output tree (tools/paths.py places every file: the board folders, their fab variants, fab sets,
-boardview, schematic review, the pair projects; nothing is hard-coded) and writes DIR (default work/github/export,
-git-ignored; never inside output/) with the same camera/ sensor/ pairs/ layout under it, so the pairs' fp-lib-table
-paths (${KIPRJMOD}/../../sensor/...) stay valid. The GitHub audit's design (work/github/audit.md 5.3).
+boardview, schematic review, the pair projects; nothing is hard-coded) and the git-tracked photo/ (+ git's list of the
+tracked own models), and writes DIR (default work/github/export, git-ignored; never inside output/) with the same
+camera/ sensor/ pairs/ layout under it, so the pairs' fp-lib-table paths (${KIPRJMOD}/../../sensor/...) stay valid,
+and photo/ beside them. The GitHub audit's design (work/github/audit.md 5.3).
 
 Copied (an allow-list; anything else is left out and counted in the summary):
   KiCad projects   the faithful build (the board folder) and each fab variant's build (<board folder>/<variant>/),
@@ -15,8 +17,18 @@ Copied (an allow-list; anything else is left out and counted in the summary):
   schematic PDF    <schematic review>/*_schematic.pdf (not the review page: 93 MB of regenerable JS)
   fab              fab/<set>/<finish>/*_drawing.pdf, fab/<set>/<assembly>/*.csv; the zips only with --with-zips
   own 3D models    each build's 3dmodels/ (where draw.py puts the models the board's ${KIPRJMOD}/3dmodels/ names): only
-                   the owner's own models: a Sensor_COB_*.step / Shutter_PaddleCoil_*.step whose name AND content
-                   (sha256) equal a git-tracked */models/ file; --no-own-models leaves them out
+                   the owner's own models (OWN_MODEL_NAME: the sensor dies, the shutter and the connector / filter /
+                   bead-array models they recreated) whose name AND content (sha256) equal a git-tracked file
+                   .../models/<name>.step (matched by that path suffix: any folder depth, e.g. pcb/<board>/models/);
+                   --no-own-models leaves them out
+  board photos     <dest>/photo/<board>/<KiCad layer>.avif + photos.yaml (the owner's decision, 2026-12-13): every
+                   git-tracked photo/<board>/*.avif listed in the board's git-tracked photos.yaml (tools/publish_photos.py,
+                   AVIF q85), its sha256 / size verified against photos.yaml first (a mismatch stops the export),
+                   RE-ENCODED to AVIF quality 50 (--photo-quality; Pillow, speed 6): the whole image (caption strip
+                   included) with its EXIF (ICC / XMP too if any); an entry's identical files (F.Cu = F.Mask) are
+                   encoded once and written under each name; photos.yaml rewritten for the copies (quality, bytes,
+                   sha256; everything else as in the source); encoded in parallel while the KiCad files are written;
+                   --no-photos leaves them out
 Never copied: the other 3dmodels/ files (manufacturer STEP models), STEP / VRML files, .kicad_prl*, *.generated, the KiCad XML
 netlists and the pairs' check/ (both hold the absolute project path), fp-info-cache, autosave / lock / backup files,
 .history/, the answered, user (holds a JUNCTION to the photos), selftest and compare folders, the pcb review pages.
@@ -56,6 +68,8 @@ Options:
                     (with its own models; the manufacturer models are missing there and left out; KiCad's stock models
                     stay), the STEP is checked for manufacturer names and written beside the board as <B>.step
   --no-own-models   leave the owner's own 3D models out too (no 3dmodels/ at all)
+  --photo-quality Q the release photos' AVIF quality (default 50)
+  --no-photos       no photo/ at all
   --step none       no STEP (default)
   --clean           replace an existing DIR (only a folder this tool made, see above)
   --allow-tracked   accept a --dest with git-tracked files (a committed export being refreshed)
@@ -65,13 +79,30 @@ Options:
 Final checks (any problem fails the export: exit 1, EXPORT_FAILED.txt lists the problems, no manifest, no rename):
   - identity: the user name, home folder name, machine name and the git user.name / user.email of whoever runs this,
     found at run time (never written in this file), as substrings, and the parts of the git name / e-mail as whole
-    words only; in ASCII / UTF-8, UTF-16LE / BE and PDF-hex (UTF-16BE) forms; path forms (also at the very start of
+    words only; in ASCII / UTF-8, UTF-16LE / BE and PDF-hex (UTF-16BE) forms. The one exception: the owner's GitHub
+    name (tools/owner.py OWNER, the published attribution: silk mark, PCB / schematic texts, photo captions / EXIF)
+    passes as a PLAIN WORD, in any of those forms, even when it equals the user / home folder / git name: not when a
+    letter / digit / non-ASCII character, a path separator (/ \\ and their URL / HTML-entity encoded forms),
+    "~ : . @ % _ $ - + ; & #" comes right before it, or a letter / digit / non-ASCII character,
+    "/ \\ @ % _ $ ~ + &", or "." / "-" / ":" followed by a letter / digit / separator right after
+    it (a path, host / file name or e-mail address: X:\\Users\\<name>, /home/<name>, <name>\\..., <name>.local, ...);
+    every other identity value stays a leak (the e-mail holding the name too); path forms (also at the very start of
     a buffer): X:\\Users, /c/Users, /Users/<n>, /home/<n>, Desktop / Downloads / AppData /
     OneDrive; in text files also any drive path (X:\\..., X:/...), UNC paths (\\\\server\\share) and e-mail addresses;
     in PDF content streams a drive path only with two or more folders (KiCad's glyph strings such as "(E:\\025) Tj"
     are not paths). Scanned: every file, zip members and names, and in a PDF: every stream (inflated tolerantly:
     a truncated one keeps its output; other filters / predictors decoded by pypdf), the PDF text outside the streams,
     the document info, and each page's text as pypdf extracts it
+  - photos: an AVIF only as <dest>/photo/<board>/<name>.avif, listed in <dest>/photo/<board>/photos.yaml with its
+    sha256 / size (+ MANIFEST.sha256; in the staging check: the sha256 this run wrote), that entry equal to the
+    git-tracked source photos.yaml's entry except quality / bytes / sha256 (its files a subset), the source file
+    matching its own sha256, the decoded pixels close to the source's (mean difference per channel at 1/8 size
+    <= PHOTO_MAX_DIFF: a re-encode, not another picture), the size_px of the entry, one frame; the container: ftyp
+    avif + one meta + one mdat, items = one av01 image + Exif / XMP only, the items' extents covering mdat exactly
+    (no hidden bytes); EXIF: IFD0 only (no thumbnail IFD, no GPS / camera sub-IFD) with only ImageDescription /
+    Software / Artist / Copyright as text; the EXIF / XMP / ICC texts and the item names under the text rules, the
+    whole file under the binary rules (attribution word allowed); no image signature in it after its ftyp, none in
+    its EXIF / XMP / ICC; photo/ holds nothing else (no subfolder, no other kind)
   - images: JPEG / PNG / GIF / TIFF / WEBP / BMP / HEIC-HEIF-AVIF signatures at the start of every file, zip member
     and PDF stream; the long signatures (PNG, GIF87a/89a, RIFF....WEBP, ftyp brands, JPEG JFIF / Exif) anywhere; the
     short ones (JPEG FFD8FF + marker, TIFF II*\\0 / MM\\0*) anywhere in non-PDF binary data; in text files base64
@@ -85,8 +116,8 @@ Final checks (any problem fails the export: exit 1, EXPORT_FAILED.txt lists the 
     allow-list's kinds
   - a STEP only if none of its strings (PRODUCT names ...) names a manufacturer (MAKER below; numbers such as the
     coordinate 1.785724259453 do not count); no .stp / .wrl / .igs at all
-On success: DIR/MANIFEST.sha256 (sha256sum format, relative paths) and a summary (files and MB per kind, what was
-stripped and what was left out).
+On success: DIR/MANIFEST.sha256 (sha256sum format, relative paths) and a summary (files and MB per kind, the size
+with and without the photos, what was stripped and what was left out).
 """
 from __future__ import annotations
 
@@ -103,6 +134,7 @@ import re
 import shutil
 import socket
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -110,14 +142,18 @@ import time
 import zipfile
 import zlib
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 import pypdf
+import yaml
+from PIL import Image, ImageChops, ImageStat
 
 import fa
 import kicad_photos
 import paths
+from owner import OWNER        # the owner's GitHub name (the published attribution): its one source, tools/owner.py
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)      # its warnings about odd PDFs are not ours to print
 KCLI = paths.KICAD_CLI
@@ -149,7 +185,9 @@ MODELS_DIR = "3dmodels"        # draw.py's models folder beside a built board ($
 # models they recreated from datasheet dimensions (2026-12-13). The name AND the sha256 must match a git-tracked file.
 OWN_MODEL_NAME = re.compile(r"^(?:Sensor_COB_[^/\\]*|Shutter_PaddleCoil_[^/\\]*|Amphenol_59453-051110ECHLF|Hirose_CX60-24S-UNIT"
                             r"|Hirose_DF40C-24DP-0\.4V|Hirose_DF40C\(2\.0\)-24DS-0\.4V|ST_ECMF02-4CMX8|TaiyoYuden_BK20104M121-T)\.step$")
-TRACKED_MODEL = re.compile(r"(?:^|/)models/[^/]+$")              # a git-tracked <folder>/models/<file>
+# a git-tracked .../models/<name>.step, by path suffix: any folder depth (<board>/models/, pcb/<board>/models/,
+# pcb/sensors_common/models/ ...)
+TRACKED_MODEL = re.compile(r"(?:^|/)models/[^/]+\.step$")
 DENY_FILE = re.compile(r"\.kicad_prl|\.generated$|fp-info-cache|_autosave-|\.lck$|\.xml$|\.bak$|~$|^~", re.I)
 MODEL_FILE = re.compile(r"\.(step|stp|wrl|wrz|igs|iges|x_t|stl)$", re.I)
 MAKER = re.compile(r"DF40|CX60|Hirose|59453|Amphenol|ECMF02|BK20104|Taiyo[ _-]?Yuden|SamacSys", re.I)
@@ -176,6 +214,27 @@ GENERIC_NAMES = {"user", "users", "admin", "administrator", "owner", "root", "ru
                  "home", "desktop", "laptop", "localhost", "computer", "windows", "local", "kicad", "github"}
 MIN_ID = 4             # identity strings shorter than this are not searched (false alarms)
 MIN_ID_BINARY = 6      # in binary / PDF data the plain 1-byte form only from this length (chance hits)
+# the attribution (the owner's decision, 2026-12-13): OWNER as a plain word passes the identity rule; these characters
+# right before / after it make it a path, host / file name or e-mail (letters / digits / non-ASCII ones as well)
+ATTRIB_BAD_BEFORE = frozenset("/\\:~.@%_$-+;&#")   # ";": the end of an HTML entity separator (&#92; &#x2f;)
+ATTRIB_BAD_AFTER = frozenset("/\\@%_$~+&")
+ATTRIB_JOIN = frozenset(".-:")  # right after it: bad when a letter / digit / separator follows ("<name>.local")
+_UNIT = {"u8": 1, "le": 2, "be": 2, "hex": 4}   # bytes per character in each searched form
+
+# --- the board photos: the repo copies (tools/publish_photos.py) re-encoded for the release (the owner, 2026-12-13)
+PHOTO_SRC = paths.ROOT / "photo"     # photo/<board>/<KiCad layer>.avif + photos.yaml (git-tracked, AVIF q85)
+PHOTO_DIR = "photo"                  # the same folder name in the export: <dest>/photo/<board>/, the same file names
+PHOTO_YAML = "photos.yaml"
+PHOTO_QUALITY, PHOTO_SPEED = 50, 6
+PHOTO_WORKERS = 4      # parallel encodes (each encode is multi-threaded itself: 4 give ~25 % more throughput than 1)
+PHOTO_CHECK_WORKERS = min(8, os.cpu_count() or 1)   # parallel photo checks (decodes: 8 ~3x faster than 1)
+PHOTO_REDUCE = 8       # the pixel check compares the copy and its source at 1/8 size
+PHOTO_MAX_DIFF = 6.0   # mean |copy - source| per channel there: a q85 -> q50 re-encode 0.5-1.1, another photo 45-80
+PHOTO_FILE = re.compile(r'^(?!\.)[^/\\:*?"<>|\x00-\x1f]+\.avif$')   # a plain file name, no folder part
+PHOTO_CHANGED = ("quality", "bytes", "sha256")                      # what the release copy changes in an entry
+EXIF_TAGS = {0x010E: "ImageDescription", 0x0131: "Software", 0x013B: "Artist", 0x8298: "Copyright"}
+AVIF_ITEMS = {"av01", "Exif", "mime"}
+XMP_MIME = b"application/rdf+xml"
 
 # --- images, embedded files ---
 # long signatures: anywhere in any buffer (PDF data too: too specific to occur by chance)
@@ -293,6 +352,67 @@ def identity_rx(binary: bool):
     return re.compile(b"|".join(pat for _, pat in sorted(set(alts), key=lambda a: -a[0])))
 
 
+@lru_cache(maxsize=None)
+def attribution_forms() -> dict:
+    """{the owner's name (OWNER) in each form identity_rx() searches, as it appears in ASCII-lowercased data: the
+    form}: UTF-8, UTF-16LE / BE, and the hex of UTF-16BE in each case variant (PDF hex strings)."""
+    low = OWNER.lower()
+    forms = {low.encode("utf-8"): "u8", low.encode("utf-16-le"): "le", low.encode("utf-16-be"): "be"}
+    for w in {OWNER, low, OWNER.upper(), OWNER.title()}:
+        forms[w.encode("utf-16-be").hex().encode()] = "hex"
+    return forms
+
+
+def _char(data: bytes, i: int, form: str, back: bool) -> str:
+    """The character right before i (back) or at i, in the form's encoding: "" at the edge of the data (or a BOM /
+    non-hex byte around a PDF hex string), "\\x80" for any non-ASCII or undecodable one."""
+    n = _UNIT[form]
+    if back and i < n:
+        return ""
+    b = data[i - n:i] if back else data[i:i + n]
+    if len(b) < n:
+        return ""
+    if form == "u8":
+        c = b[0]
+    elif form == "le":
+        c = b[0] | b[1] << 8
+    elif form == "be":
+        c = b[0] << 8 | b[1]
+    else:
+        if not re.fullmatch(rb"[0-9a-f]{4}", b):
+            return ""                                     # the "<" / ">" of the hex string
+        c = int(b, 16)
+        if c == 0xFEFF:
+            return ""                                     # the BOM that starts it
+    return chr(c) if c < 0x80 else "\x80"
+
+
+def attribution_word(low: bytes, s: int, e: int) -> bool:
+    """low[s:e] (an identity hit in ASCII-lowercased data) is the owner's name as a plain word in one of its forms:
+    not inside a path, a host / file name or an e-mail address (the characters around it, in the same form)."""
+    form = attribution_forms().get(low[s:e])
+    if form is None:
+        return False
+
+    def bad(ch, extra):
+        return ch != "" and (ch == "\x80" or ch.isalnum() or ch in extra)
+    after = _char(low, e, form, False)
+    if bad(_char(low, s, form, True), ATTRIB_BAD_BEFORE) or bad(after, ATTRIB_BAD_AFTER):
+        return False
+    return not (after in ATTRIB_JOIN and bad(_char(low, e + _UNIT[form], form, False), "/\\"))
+
+
+def identity_hit(low: bytes, rx):
+    """The first identity match in low that is not the owner's name as a plain word (None if there is none);
+    overlapping matches are tried too (from the start + 1 of an allowed one): nothing hides inside / behind it."""
+    pos = 0
+    while True:
+        m = rx.search(low, pos)
+        if m is None or not attribution_word(low, m.start(), m.end()):
+            return m
+        pos = m.start() + 1
+
+
 def _before(data: bytes, i: int, k: int = 1) -> bytes:
     return data[max(0, i - k):i]
 
@@ -316,7 +436,7 @@ def leak_hits(data: bytes, mode: str):
     low = data.lower()                                    # bytes.lower(): ASCII only
     rx = identity_rx(mode != "text")
     if rx is not None:
-        m = rx.search(low)
+        m = identity_hit(low, rx)                         # the owner's name as a plain word passes
         if m:
             yield "identity (user / machine / git name)", m
     for m in LEAK_ALL.finditer(low):
@@ -706,6 +826,157 @@ def export(plan: Plan, dest: Path):
     return out, stats
 
 
+# ------------------------------------------------------------------------------------------------- photos
+@lru_cache(maxsize=None)
+def tracked_photos():
+    """The git-tracked files under photo/ (posix paths relative to the project); None without git."""
+    try:
+        r = subprocess.run(["git", "-C", str(paths.ROOT), "ls-files", "-z", "--", PHOTO_DIR], capture_output=True,
+                           timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode:
+        return None
+    return frozenset(x for x in r.stdout.decode("utf-8", errors="replace").split("\0") if x)
+
+
+def read_photos_yaml(data: bytes):
+    """(its leading comment lines, its entries) of a photos.yaml; ValueError when it is not one (each entry: files =
+    plain .avif names, layers one per file, sha256, bytes, size_px; no file listed twice)."""
+    text = data.decode("utf-8")
+    head = []
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            break
+        head.append(line)
+    doc = yaml.safe_load(text)
+    if not isinstance(doc, dict) or not isinstance(doc.get("photos"), list):
+        raise ValueError("no 'photos:' list")
+    for k, e in enumerate(doc["photos"], 1):
+        files = e.get("files") if isinstance(e, dict) else None
+        if not (isinstance(files, list) and files and all(isinstance(f, str) and PHOTO_FILE.match(f) for f in files)):
+            raise ValueError(f"entry {k}: 'files' is not a list of plain .avif names")
+        if not (isinstance(e.get("layers"), list) and len(e["layers"]) == len(files)):
+            raise ValueError(f"entry {k}: 'layers' does not match 'files'")
+        if not (isinstance(e.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", e["sha256"])):
+            raise ValueError(f"entry {k}: no sha256")
+        if type(e.get("bytes")) is not int:
+            raise ValueError(f"entry {k}: no bytes")
+        sz = e.get("size_px")
+        if not (isinstance(sz, list) and len(sz) == 2 and all(type(v) is int for v in sz)):
+            raise ValueError(f"entry {k}: no size_px")
+    names = [f for e in doc["photos"] for f in e["files"]]
+    if len(names) != len(set(names)):
+        raise ValueError("a file listed twice")
+    return head, doc["photos"]
+
+
+def plan_photos(boards: list, notes: list):
+    """([(board, source entry, source file, [file names to write])], {board: photos.yaml comment lines}) for every
+    git-tracked photo/<board>/*.avif listed in the board's git-tracked photos.yaml. Each such file's sha256 / size is
+    verified against its entry first: a mismatch stops the export. Tracked but not listed / listed but not tracked:
+    left out (notes)."""
+    tracked = tracked_photos()
+    if tracked is None:
+        fa.die(f"git ls-files failed: the photos' sources (git-tracked {PHOTO_DIR}/<board>/) are unknown; run inside "
+               f"the project's git work tree or pass --no-photos")
+    jobs, heads = [], {}
+    for B in boards:
+        top = f"{PHOTO_DIR}/{B}/"
+        mine = sorted(t for t in tracked if t.startswith(top))
+        if top + PHOTO_YAML not in tracked:
+            notes.append(f"{B}: no photos ({top}{PHOTO_YAML} not git-tracked" +
+                         (f"; {len(mine)} tracked file(s) there left out)" if mine else ")"))
+            continue
+        for f in [PHOTO_YAML] + sorted({f for t in mine for f in [t[len(top):]] if "/" not in f}):
+            ln = link_on_the_way(PHOTO_SRC / B / f, paths.ROOT)
+            if ln:
+                fa.die(f"{paths.rel(ln)} is a link / junction / reparse point: not followed, export stopped")
+        try:
+            heads[B], entries = read_photos_yaml((PHOTO_SRC / B / PHOTO_YAML).read_bytes())
+        except (OSError, ValueError, yaml.YAMLError) as ex:
+            fa.die(f"{top}{PHOTO_YAML}: {ex}: export stopped")
+        listed = set()
+        for e in entries:
+            listed.update(e["files"])
+            have = [f for f in e["files"] if top + f in tracked]
+            notes.extend(f"{top}{f}: listed in {PHOTO_YAML} but not git-tracked: left out"
+                         for f in e["files"] if f not in have)
+            for f in have:
+                data = (PHOTO_SRC / B / f).read_bytes()
+                h = hashlib.sha256(data).hexdigest()
+                if h != e["sha256"] or len(data) != e["bytes"]:
+                    fa.die(f"{top}{f}: sha256 {h[:16]}... / {len(data)} bytes, but its {PHOTO_YAML} entry says "
+                           f"{e['sha256'][:16]}... / {e['bytes']} bytes: export stopped (a photo and its photos.yaml "
+                           f"must match: tools/publish_photos.py writes both)")
+            if have:
+                jobs.append((B, e, PHOTO_SRC / B / have[0], have))
+        notes.extend(f"{t}: git-tracked but not listed in its {PHOTO_YAML}: left out"
+                     for t in mine if t[len(top):] != PHOTO_YAML and t[len(top):] not in listed)
+    return jobs, heads
+
+
+def encode_photo(src: Path, entry: dict, quality: int) -> bytes:
+    """One release copy: the source photo decoded and saved again as AVIF (quality, PHOTO_SPEED): the whole image
+    (caption strip included) with its EXIF (ICC / XMP too if any). The bytes decoded are verified again."""
+    data = src.read_bytes()
+    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise ValueError("it changed during the export (sha256)")
+    with Image.open(io.BytesIO(data), formats=["AVIF"]) as im:
+        if getattr(im, "n_frames", 1) != 1:
+            raise ValueError(f"{im.n_frames} frames")
+        im.load()
+        if list(im.size) != list(entry["size_px"]):
+            raise ValueError(f"{im.size[0]} x {im.size[1]} px, its {PHOTO_YAML} entry says {entry['size_px']}")
+        meta = {k: im.info[k] for k in ("exif", "icc_profile", "xmp") if im.info.get(k)}
+        out = io.BytesIO()
+        im.save(out, "AVIF", quality=quality, speed=PHOTO_SPEED, **meta)
+    return out.getvalue()
+
+
+def start_photos(jobs: list, quality: int, pool: ThreadPoolExecutor) -> list:
+    """The encodes, submitted to pool (one per distinct source content) -> a future per job."""
+    by_sha = {}
+    for _, e, src, _ in jobs:
+        if e["sha256"] not in by_sha:
+            by_sha[e["sha256"]] = pool.submit(encode_photo, src, e, quality)
+    return [by_sha[e["sha256"]] for _, e, _, _ in jobs]
+
+
+def write_photos(jobs: list, futures: list, heads: dict, dest: Path, quality: int):
+    """The encoded copies under each name of their entry + each board's rewritten photos.yaml (quality, bytes,
+    sha256 of the copy; everything else as in the source) in dest/photo/<board>/ -> ([(rel, kind, bytes)],
+    {rel: sha256 of what was written})."""
+    written, produced, entries = [], {}, defaultdict(list)
+    for (B, e, src, names), fut in zip(jobs, futures):
+        try:
+            data = fut.result()
+        except Exception as ex:                           # noqa: BLE001 (any encode failure stops the export)
+            fa.die(f"{paths.rel(src)}: the release copy failed ({type(ex).__name__}: {ex}): export stopped")
+        h = hashlib.sha256(data).hexdigest()
+        d = dest / PHOTO_DIR / B
+        d.mkdir(parents=True, exist_ok=True)
+        for f in names:
+            (d / f).write_bytes(data)
+            produced[f"{PHOTO_DIR}/{B}/{f}"] = h
+            written.append((f"{PHOTO_DIR}/{B}/{f}", f"photo (AVIF q{quality})", len(data)))
+        keep = [i for i, f in enumerate(e["files"]) if f in names]
+        ne = dict(e, files=[e["files"][i] for i in keep], layers=[e["layers"][i] for i in keep])
+        ne.update(quality=quality, bytes=len(data), sha256=h)
+        entries[B].append(ne)
+    for B, es in entries.items():
+        head = heads[B] + [f"# release copy (tools/publish_export.py): AVIF quality {quality}, speed {PHOTO_SPEED}, "
+                           f"re-encoded from the repo's photo/{B}/ (the whole image, caption strip and EXIF included); "
+                           f"quality / bytes / sha256 are this copy's."]
+        raw = ("\n".join(head) + "\n" + yaml.safe_dump({"photos": es}, sort_keys=False, width=120)).encode("utf-8")
+        raw = raw.replace(b"\r\n", b"\n")
+        rel = f"{PHOTO_DIR}/{B}/{PHOTO_YAML}"
+        (dest / rel).write_bytes(raw)
+        produced[rel] = hashlib.sha256(raw).hexdigest()
+        written.append((rel, "photos.yaml", len(raw)))
+    return written, produced
+
+
 # ------------------------------------------------------------------------------------------------- STEP
 def clean_step(B: str, dest: Path, problems: list):
     """kicad-cli STEP of the exported (model-less) faithful board, made in a temp folder; None if it fails a check."""
@@ -969,6 +1240,292 @@ def scan_bytes(label: str, data: bytes, suffix: str, problems: list, depth: int 
             problems.append(f"{label}: a STEP naming manufacturer models {hits}")
 
 
+# ------------------------------------------------------------------------------------------------- photo checks
+AVIF_META = {"hdlr", "pitm", "iloc", "iinf", "iref", "iprp", "dinf"}       # the boxes allowed in an AVIF's meta
+AVIF_PROPS = {"ispe", "pixi", "av1C", "colr", "pasp", "clap", "irot", "imir", "clli", "mdcv", "auxC", "a1op", "a1lx",
+              "lsel"}                                                       # item properties (no data of their own)
+
+
+def _boxes(b: bytes, s: int, e: int) -> list:
+    """[(type, start, payload start, end)] of the ISO-BMFF boxes filling b[s:e] (ValueError when they do not)."""
+    out, i = [], s
+    while i < e:
+        if e - i < 8:
+            raise ValueError(f"{e - i} stray byte(s) after the boxes")
+        size, typ = struct.unpack(">I4s", b[i:i + 8])
+        h = 8
+        if size == 1:
+            size, h = struct.unpack(">Q", b[i + 8:i + 16])[0], 16
+        elif size == 0:
+            size = e - i
+        if size < h or i + size > e:
+            raise ValueError(f"box {typ.decode('latin-1')!r} of {size} bytes does not fit")
+        out.append((typ.decode("latin-1"), i, i + h, i + size))
+        i += size
+    return out
+
+
+def _uint(b: bytes, p: int, n: int) -> int:
+    if p + n > len(b):
+        raise ValueError("truncated")
+    return int.from_bytes(b[p:p + n], "big")
+
+
+def iloc_extents(b: bytes, s: int, e: int) -> list:
+    """[(file offset, length)] of every item extent in the iloc box payload b[s:e]; ValueError for data stored any
+    other way than at file offsets (construction method 1 / 2, an external data reference)."""
+    v, p = b[s], s + 4
+    off_n, len_n, base_n = b[p] >> 4, b[p] & 15, b[p + 1] >> 4
+    idx_n = b[p + 1] & 15 if v in (1, 2) else 0
+    if {off_n, len_n, base_n, idx_n} - {0, 4, 8}:
+        raise ValueError("iloc field sizes")
+    id_n = 2 if v < 2 else 4
+    count, p = _uint(b, p + 2, id_n), p + 2 + id_n
+    out = []
+    for _ in range(count):
+        p += id_n                                         # item_ID
+        if v in (1, 2):
+            if _uint(b, p, 2) & 15:
+                raise ValueError("an item stored by construction method 1 / 2 (idat / item offsets)")
+            p += 2
+        if _uint(b, p, 2):
+            raise ValueError("an item in another file (data reference)")
+        base = _uint(b, p + 2, base_n)
+        n_ext, p = _uint(b, p + 2 + base_n, 2), p + 4 + base_n
+        for _ in range(n_ext):
+            p += idx_n
+            out.append((base + _uint(b, p, off_n), _uint(b, p + off_n, len_n)))
+            p += off_n + len_n
+    if p > e:
+        raise ValueError("iloc truncated")
+    return out
+
+
+def avif_container(data: bytes):
+    """(problems, item names) of an AVIF file's container: ftyp (major brand avif), one meta, one mdat, nothing else
+    at the top; meta: the usual boxes only, item properties without data; items: one av01 image + Exif / XMP (mime
+    application/rdf+xml); the items' extents cover mdat's payload exactly (no unreferenced / hidden bytes)."""
+    out, names = [], []
+    try:
+        top = _boxes(data, 0, len(data))
+        kinds = [t for t, *_ in top]
+        if kinds[:1] != ["ftyp"] or data[top[0][2]:top[0][2] + 4] != b"avif":
+            out.append("not an AVIF (its first box is not ftyp with the major brand avif)")
+        if sorted(kinds) != ["ftyp", "mdat", "meta"]:
+            return out + [f"top-level boxes {kinds} (allowed: ftyp, meta, mdat, once each)"], names
+        meta = next(x for x in top if x[0] == "meta")
+        mdat = next(x for x in top if x[0] == "mdat")
+        kids = {}
+        for t, _, ps, en in _boxes(data, meta[2] + 4, meta[3]):     # meta is a full box (version + flags)
+            if t not in AVIF_META or t in kids:
+                out.append(f"a box {t!r} in meta (allowed: {', '.join(sorted(AVIF_META))}, once each)")
+            kids[t] = (ps, en)
+        if "iprp" in kids:
+            for t, _, ps, en in _boxes(data, *kids["iprp"]):
+                if t == "ipco":
+                    bad = sorted({p for p, *_ in _boxes(data, ps, en)} - AVIF_PROPS)
+                    if bad:
+                        out.append(f"item properties {bad} (allowed: {', '.join(sorted(AVIF_PROPS))})")
+                elif t != "ipma":
+                    out.append(f"a box {t!r} in iprp")
+        ps, en = kids["iinf"]
+        w = 2 if data[ps] == 0 else 4
+        n_items, items = _uint(data, ps + 4, w), []
+        for t, _, q, e0 in _boxes(data, ps + 4 + w, en):
+            if t != "infe" or data[q] < 2:
+                raise ValueError(f"item info {t!r} version {data[q]}")
+            q += 4 + (2 if data[q] == 2 else 4) + 2         # version / flags, item_ID, protection index
+            typ = data[q:q + 4].decode("latin-1")
+            z = data.index(b"\0", q + 4, e0)
+            names.append(data[q + 4:z])
+            items.append((typ, data[z + 1:data.index(b"\0", z + 1, e0)] if typ == "mime" else b""))
+        if len(items) != n_items:
+            raise ValueError(f"iinf: {len(items)} items, {n_items} announced")
+        n = Counter(t for t, _ in items)
+        if n["av01"] != 1 or set(n) - AVIF_ITEMS:
+            out.append(f"items {dict(n)} (allowed: one av01 image, Exif, XMP)")
+        out += [f"a mime item of type {c.decode('latin-1')!r} (only XMP: {XMP_MIME.decode()})"
+                for t, c in items if t == "mime" and c != XMP_MIME]
+        pos = mdat[2]
+        for o, ln in sorted(iloc_extents(data, *kids["iloc"])):
+            if o != pos or ln <= 0:
+                out.append(f"the items' extents do not cover mdat exactly (an extent at byte {o}, {ln} bytes; expected "
+                           f"one at {pos}): unreferenced or overlapping data")
+                break
+            pos = o + ln
+        else:
+            if pos != mdat[3]:
+                out.append(f"{mdat[3] - pos} byte(s) at the end of mdat belong to no item (hidden data)")
+    except (ValueError, KeyError, IndexError, StopIteration, struct.error) as ex:
+        out.append(f"AVIF container not readable ({type(ex).__name__}: {ex})")
+    return out, names
+
+
+def exif_fields(raw: bytes):
+    """(problems, [(field, value)], its TIFF data after the 8-byte header) of an EXIF block: IFD0 only, holding only
+    the EXIF_TAGS as ASCII text; a next IFD (a thumbnail) or any other tag (GPS / camera sub-IFDs ...) is a problem."""
+    t = raw[6:] if raw[:6] == b"Exif\x00\x00" else raw
+    out, fields = [], []
+    try:
+        bo = {b"MM\x00*": ">", b"II*\x00": "<"}[t[:4]]
+        off = struct.unpack(bo + "I", t[4:8])[0]
+        n = struct.unpack(bo + "H", t[off:off + 2])[0]
+        for k in range(n):
+            q = off + 2 + 12 * k
+            tag, typ, cnt = struct.unpack(bo + "HHI", t[q:q + 8])
+            if tag not in EXIF_TAGS:
+                out.append(f"EXIF tag 0x{tag:04X} (allowed: {', '.join(EXIF_TAGS.values())})")
+            elif typ != 2:
+                out.append(f"EXIF {EXIF_TAGS[tag]} is not text (type {typ})")
+            else:
+                vo = q + 8 if cnt <= 4 else struct.unpack(bo + "I", t[q + 8:q + 12])[0]
+                if vo + cnt > len(t):
+                    raise ValueError(f"{EXIF_TAGS[tag]} points past the end")
+                fields.append((EXIF_TAGS[tag], t[vo:vo + cnt].rstrip(b"\x00")))
+        if struct.unpack(bo + "I", t[off + 2 + 12 * n:off + 6 + 12 * n])[0]:
+            out.append("EXIF has a second IFD (a thumbnail image)")
+    except (KeyError, ValueError, struct.error) as ex:
+        return [f"EXIF not readable ({type(ex).__name__}: {ex})"], [], t
+    return out, fields, t[8:]
+
+
+@lru_cache(maxsize=None)
+def source_photos(B: str) -> dict:
+    """{file name: entry} of the git-tracked source photo/<B>/photos.yaml, its git-tracked files only ({} when there
+    is none or it does not read)."""
+    tracked, top = tracked_photos() or frozenset(), f"{PHOTO_DIR}/{B}/"
+    if top + PHOTO_YAML not in tracked:
+        return {}
+    try:
+        _, entries = read_photos_yaml((PHOTO_SRC / B / PHOTO_YAML).read_bytes())
+    except (OSError, ValueError, yaml.YAMLError):
+        return {}
+    return {f: e for e in entries for f in e["files"] if top + f in tracked}
+
+
+def dest_photo_index(dest: Path, B: str):
+    """({file name: entry}, problems) of <dest>/photo/<B>/photos.yaml."""
+    p, rel = dest / PHOTO_DIR / B / PHOTO_YAML, f"{PHOTO_DIR}/{B}/{PHOTO_YAML}"
+    if not p.is_file():
+        return {}, [f"{rel}: missing (the photos in {PHOTO_DIR}/{B}/ are listed nowhere)"]
+    try:
+        _, entries = read_photos_yaml(p.read_bytes())
+    except (ValueError, yaml.YAMLError) as ex:
+        return {}, [f"{rel}: not a photos.yaml ({ex})"]
+    idx = {f: e for e in entries for f in e["files"]}
+    return idx, [f"{rel}: lists {f}, which is missing" for f in idx if not (p.parent / f).is_file()]
+
+
+def _decoded(data: bytes):
+    """(size, frames, info, the RGB image at 1/PHOTO_REDUCE size) of an AVIF (any decoder error raises)."""
+    with Image.open(io.BytesIO(data), formats=["AVIF"]) as im:
+        frames = getattr(im, "n_frames", 1)
+        im.load()
+        return im.size, frames, dict(im.info), im.convert("RGB").reduce(PHOTO_REDUCE)
+
+
+def check_photo(items: list, data: bytes) -> list:
+    """Every rule on one release photo's content (items: [(rel, board, name, its dest entry)] holding it): the
+    container, EXIF / XMP / ICC, leaks, image signatures, size, and the pixels against its git-tracked source."""
+    rels = [r for r, *_ in items]
+    label = rels[0] + (f" (= {', '.join(r.rsplit('/', 1)[-1] for r in rels[1:])})" if len(rels) > 1 else "")
+    out = []
+    bad, names = avif_container(data)
+    out += [f"{label}: {q}" for q in bad]
+    for n in names:
+        scan_text(f"{label} [item name]", n.decode("utf-8", errors="replace"), out)
+    for what, m in leak_hits(data, "binary"):
+        out.append(f"{label}: {what} near {data[max(0, m.start() - 25):m.end() + 25].decode('latin-1')!r}")
+    first = struct.unpack(">I", data[:4])[0] if data[4:8] == b"ftyp" else 0    # its ftyp: the one allowed signature
+    for rx in (IMG_SIG, DATA_URL):
+        m = rx.search(data, first)
+        if m:
+            out.append(f"{label}: image signature / data URL {m.group(0)[:12]!r} at byte {m.start()} (an image in it)")
+    try:
+        size, frames, info, small = _decoded(data)
+    except Exception as ex:                               # noqa: BLE001 (any decoder failure: not a usable photo)
+        return out + [f"{label}: not a readable AVIF ({type(ex).__name__}: {ex})"]
+    if frames != 1:
+        out.append(f"{label}: {frames} frames (a photo has one)")
+    if info.get("exif"):
+        bad, fields, tiff = exif_fields(info["exif"])
+        out += [f"{label}: {q}" for q in bad]
+        for f, v in fields:
+            scan_text(f"{label} [EXIF {f}]", v.decode("utf-8", errors="replace"), out)
+        scan_bytes(f"{label} [EXIF]", tiff, ".exif", out)
+    for k in ("xmp", "icc_profile"):                      # XMP: text (XML); ICC: by content (binary)
+        v = info.get(k)
+        if v:
+            v = v.encode("utf-8") if isinstance(v, str) else bytes(v)
+            if k == "xmp":
+                scan_text(f"{label} [XMP]", v.decode("utf-8", errors="replace"), out)
+            scan_bytes(f"{label} [{k}]", v, "." + k, out)
+    sources = {}                                          # source sha256 -> (B, file name)
+    for rel, B, name, e in items:
+        if list(size) != list(e["size_px"]):
+            out.append(f"{rel}: {size[0]} x {size[1]} px, its {PHOTO_YAML} entry says {e['size_px']}")
+        se = source_photos(B).get(name)
+        if se is None:
+            out.append(f"{rel}: no git-tracked source {PHOTO_DIR}/{B}/{name} listed in that board's {PHOTO_YAML}: not "
+                       f"a copy this tool makes")
+            continue
+        diff = sorted(k for k in set(se) | set(e) if k not in PHOTO_CHANGED + ("files", "layers") and se.get(k) != e.get(k))
+        if diff or not set(e["files"]) <= set(se["files"]) or not set(e["layers"]) <= set(se["layers"]):
+            out.append(f"{rel}: its {PHOTO_YAML} entry differs from the source's ({', '.join(diff) or 'files / layers'})")
+        sources.setdefault(se["sha256"], (B, name))
+    for sha, (B, name) in sources.items():
+        src = PHOTO_SRC / B / name
+        try:
+            sdata = src.read_bytes()
+            if hashlib.sha256(sdata).hexdigest() != sha:
+                out.append(f"{label}: its source {paths.rel(src)} does not match its {PHOTO_YAML} (changed since: export "
+                           f"again)")
+                continue
+            ssize, _, _, ssmall = _decoded(sdata)
+        except Exception as ex:                           # noqa: BLE001
+            out.append(f"{label}: its source {paths.rel(src)} not readable ({type(ex).__name__}: {ex})")
+            continue
+        if ssize != size:
+            out.append(f"{label}: {size[0]} x {size[1]} px, its source {paths.rel(src)} {ssize[0]} x {ssize[1]} px")
+            continue
+        d = max(ImageStat.Stat(ImageChops.difference(small, ssmall)).mean)
+        if d > PHOTO_MAX_DIFF:
+            out.append(f"{label}: its pixels differ from its source {paths.rel(src)} (mean {d:.1f} per channel at "
+                       f"1/{PHOTO_REDUCE} size; a re-encode stays under {PHOTO_MAX_DIFF:g}): not a copy of that photo")
+    return out
+
+
+def check_photos(dest: Path, avifs: list, boards: set, produced) -> list:
+    """The release photos (avifs: [(path, rel)] of every photo/<board>/<name>.avif in dest; boards: every
+    photo/<board>/ in dest): each listed in its photos.yaml with its sha256 / size (produced: the staging check's
+    {rel: sha256} this run wrote, None for --check-only: the manifest is checked instead), then check_photo() on each
+    distinct content, in parallel."""
+    problems, index, groups, content = [], {}, defaultdict(list), {}
+    for B in sorted(boards):
+        index[B], probs = dest_photo_index(dest, B)
+        problems += probs
+        source_photos(B)                                  # fill the caches before the threads
+    tracked_photos()
+    for p, rel in avifs:
+        _, B, name = rel.split("/")
+        data = p.read_bytes()
+        h = hashlib.sha256(data).hexdigest()
+        e = index[B].get(name)
+        if e is None:
+            problems.append(f"{rel}: an AVIF not listed in {PHOTO_DIR}/{B}/{PHOTO_YAML}: not a release photo")
+        elif e["sha256"] != h or e["bytes"] != len(data):
+            problems.append(f"{rel}: its sha256 / size differs from its {PHOTO_YAML} entry")
+        elif produced is not None and produced.get(rel) != h:
+            problems.append(f"{rel}: not a file this export run wrote (sha256)")
+        else:
+            groups[h].append((rel, B, name, e))
+            content[h] = data
+    with ThreadPoolExecutor(PHOTO_CHECK_WORKERS) as ex:
+        for probs in ex.map(lambda h: check_photo(groups[h], content[h]), list(groups)):
+            problems += probs
+    return problems
+
+
 def walk_dest(d: Path, top: Path, problems: list, out: list, denied: set):
     for e in entries(d):
         p = Path(e.path)
@@ -988,11 +1545,12 @@ def walk_dest(d: Path, top: Path, problems: list, out: list, denied: set):
             problems.append(f"{rel}: not a regular file")
 
 
-def check(dest: Path, finished: bool) -> list:
+def check(dest: Path, finished: bool, produced: dict | None = None) -> list:
     """The final checks over dest -> the problems (empty = publishable). finished: a finished export is checked
     (--check-only: EXPORT_FAILED.txt is a problem, MANIFEST.sha256 must be there and match); else the staging folder
-    of a running export (its marker and the missing manifest are expected)."""
-    problems, files = [], []
+    of a running export (its marker and the missing manifest are expected). produced: {rel: sha256} of the photo
+    files this run wrote (the staging check: any other photo file fails; None: not checked, the manifest is)."""
+    problems, files, avifs, photo_boards = [], [], [], set()
     if not dest.is_dir():
         fa.die(f"{dest}: no such folder")
     if path_is_link(dest):
@@ -1021,11 +1579,29 @@ def check(dest: Path, finished: bool) -> list:
             if parts[-2] != MODELS_DIR:
                 problems.append(f"{rel}: a folder inside {MODELS_DIR}/")
             elif not own_model_ok(name, p.read_bytes()):
-                problems.append(f"{rel}: not an allowed own model (needs a Sensor_COB_* / Shutter_PaddleCoil_* name and "
-                                f"the content of the git-tracked */models/ file of that name)")
-        if rel != MANIFEST and suf not in DEST_SUFFIXES and name not in LIB_TABLES:
+                problems.append(f"{rel}: not an allowed own model (needs an own-model name (OWN_MODEL_NAME) and the "
+                                f"content of the git-tracked .../models/ file of that name)")
+        if parts[0] == PHOTO_DIR:                         # the release photos: photo/<board>/<name>.avif + photos.yaml
+            if len(parts) != 3 or not (name == PHOTO_YAML or PHOTO_FILE.match(name)):
+                problems.append(f"{rel}: not a release photo file (only {PHOTO_DIR}/<board>/<name>.avif and "
+                                f"{PHOTO_DIR}/<board>/{PHOTO_YAML})")
+            else:
+                photo_boards.add(parts[1])
+                if name != PHOTO_YAML:
+                    avifs.append((p, rel))
+                    continue                              # check_photos(): an image, checked as a release photo
+                if produced is not None and produced.get(rel) != sha256(p):
+                    problems.append(f"{rel}: not the {PHOTO_YAML} this export run wrote (sha256)")
+        elif suf == ".avif":
+            problems.append(f"{rel}: an AVIF outside {PHOTO_DIR}/<board>/ (the release photos' only place)")
+        elif rel != MANIFEST and suf not in DEST_SUFFIXES and name not in LIB_TABLES:
             problems.append(f"{rel}: not an exportable kind")
         scan_bytes(rel, p.read_bytes(), suf, problems)
+    if avifs or photo_boards:
+        t0 = time.time()
+        problems += check_photos(dest, avifs, photo_boards, produced)
+        print(f"  photo checks: {len(avifs)} AVIF(s) in {len(photo_boards)} board folder(s), decoded and compared "
+              f"with their sources ({time.time() - t0:.0f} s)")
     if finished:
         mf = dest / MANIFEST
         if not mf.is_file():
@@ -1217,8 +1793,13 @@ def main():
     ap.add_argument("--clean", action="store_true", help="replace an existing --dest (only an earlier export)")
     ap.add_argument("--allow-tracked", action="store_true", help="accept a --dest holding git-tracked files")
     ap.add_argument("--no-own-models", action="store_true", help="leave the owner's own 3D models out too")
+    ap.add_argument("--photo-quality", type=int, default=PHOTO_QUALITY, metavar="Q",
+                    help=f"the release photos' AVIF quality (default {PHOTO_QUALITY})")
+    ap.add_argument("--no-photos", action="store_true", help="no board photos (no photo/)")
     ap.add_argument("--check-only", type=Path, metavar="DIR", help="only the final checks on DIR")
     a = ap.parse_args()
+    if not 1 <= a.photo_quality <= 100:
+        fa.die(f"--photo-quality {a.photo_quality}: 1 ... 100")
     print(f"identity patterns: {len(identity_strings())} strings (user, machine, git), found at run time")
 
     if a.check_only:
@@ -1271,7 +1852,10 @@ def main():
         collect(plan, top, kind, denied, own)
     if not plan.files:
         fa.die("nothing to export")
-    longest = max(len(r) for _, r, _ in plan.files)
+    # the photos: every source verified against its photos.yaml now (a mismatch stops before anything is written)
+    photo_jobs, photo_heads = ([], {}) if a.no_photos else plan_photos(boards, notes)
+    longest = max([len(r) for _, r, _ in plan.files] +
+                  [len(f"{PHOTO_DIR}/{B}/{f}") for B, _, _, names in photo_jobs for f in names + [PHOTO_YAML]])
     if len(str(staging)) + 1 + longest > MAX_ABS:
         fa.die(f"--dest {dest} is too long: with the longest file ({longest} chars) the path of the staging folder "
                f"{staging.name} would pass {MAX_ABS} characters (Windows MAX_PATH; KiCad fails silently there): "
@@ -1283,9 +1867,23 @@ def main():
     (staging / FAILED).write_text("export started, not finished\n", encoding="utf-8")
 
     t0 = time.time()
-    print(f"export {len(boards)} boards, {len(pairs)} pairs -> {paths.rel(staging)} (staging)")
-    written, stats = export(plan, staging)
-    print(f"  {len(written)} files written ({time.time() - t0:.0f} s)")
+    print(f"export {len(boards)} boards, {len(pairs)} pairs, {len(photo_jobs)} photo entries -> {paths.rel(staging)} "
+          f"(staging)")
+    pool = ThreadPoolExecutor(PHOTO_WORKERS)              # the photos encode while the KiCad files are written
+    try:
+        futures = start_photos(photo_jobs, a.photo_quality, pool)
+        written, stats = export(plan, staging)
+        print(f"  {len(written)} KiCad / fab files written ({time.time() - t0:.0f} s)")
+        photo_written, produced = write_photos(photo_jobs, futures, photo_heads, staging, a.photo_quality)
+    except BaseException:
+        pool.shutdown(wait=False, cancel_futures=True)    # a stop: the queued encodes are dropped
+        raise
+    pool.shutdown()
+    written += photo_written
+    if photo_jobs:
+        n = len({h for r, h in produced.items() if r.endswith(".avif")})
+        print(f"  {len(photo_written)} photo files written (AVIF q{a.photo_quality}: {n} distinct images + "
+              f"{PHOTO_YAML} per board; {time.time() - t0:.0f} s)")
 
     problems = []
     if a.step == "clean":
@@ -1296,7 +1894,7 @@ def main():
                 written.append((r, "step (clean, no manufacturer models)", (staging / r).stat().st_size))
 
     t1 = time.time()
-    problems += check(staging, finished=False)
+    problems += check(staging, finished=False, produced=produced)
     print(f"  final checks over {len(written)} files ({time.time() - t1:.0f} s)")
 
     # summary
@@ -1309,6 +1907,9 @@ def main():
         print(f"  {k:40} {by_kind[k][0]:5}  {mb(by_kind[k][1]):>7}")
     total = sum(v[1] for v in by_kind.values())
     print(f"  {'total':40} {len(written):5}  {mb(total):>7}   (longest relative path {longest} chars)")
+    ph = sum(n for r, _, n in written if r.startswith(PHOTO_DIR + "/"))
+    print(f"  {'of which the photos (photo/)':40} {sum(r.startswith(PHOTO_DIR + '/') for r, _, _ in written):5}  "
+          f"{mb(ph):>7}   (without them {mb(total - ph)} MB)")
     print("\nSTRIPPED")
     print(f"  {stats['images']} (image ...) blocks from {stats['boards_stripped']} boards ({mb(stats['photo_bytes'])} MB); "
           f"{stats['layers']} photo / X-ray user-layer names reset to User.n; {stats['presets']} 'Photo' layer presets "

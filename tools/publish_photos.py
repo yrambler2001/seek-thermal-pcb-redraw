@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import fa  # noqa: E402
 import paths  # noqa: E402
 
-OWNER = "yrambler2001"          # the owner's GitHub name: published attribution, their choice (2026-12-13)
+from owner import OWNER  # noqa: E402  (the owner's GitHub name, published attribution: the one source, owner.py)
 YEAR = "2026"
 MAIN = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu", "F.Mask", "B.Mask"]   # KiCad layers
 OUT_ROOT = paths.ROOT / "photo"
