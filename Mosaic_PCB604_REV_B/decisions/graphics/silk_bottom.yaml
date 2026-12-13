@@ -1,0 +1,9 @@
+# Board Mosaic_PCB604_REV_B, bottom silkscreen that belongs to no part (the original has none: its bottom silk is the
+# designators, labels/bottom.yaml, and the parts' own marks).
+
+# The owner's mark (the user, 2026-12-13; drafter mk2): "yrambler2001 2026", ordinary white silk on every build
+# (faithful, jlcpcb, pcbway); NOT on the original board. Place and size from survey mk1 (work/mark/proposal.yaml,
+# work/mark/crops/): keep-outs from the faithful + both variant readbacks (mask openings / pads / holes + 0.15 mm,
+# silk + 6, part bodies, the original fab's Fab marks + 4, the variants' edge clearance), off every via ring. Ink box
+# = KiCad's stroke-font geometry of this string (kicad-cli plot: ink 14.5714 w + thick long, 1.3334 h + thick tall).
+- {id: GSB_MARK, layer: B.SilkS, kind: text, text: "yrambler2001 2026", at: [138.0, 222.0], rot: 0, size: [16, 16], thick: 3.45, mirror: true, note: "the owner's mark (the user 2026-12-13): not on the original board. B side, left middle between the via row at y ~200 and R26 / C12's designators (B.Cu pour edge and traces under mask); mirrored, rot 0 as every bottom text here; 16 / 3.45 = the board's own lowercase board-text class ('15 Mar 2016' 16 x 13.975 / 3.45; floor min_text_height 14). Ink box x 20.1 .. 256.7 / y 211.6 .. 236.3; free box (clearances applied, off vias) x 15.6 .. 259.7 / y 208.1 .. 238.8; nearest: mask opening 10.6, via ring 5.0, courtyard 9.75, silk 25.0, edge 19.75 (survey mk1)"}
