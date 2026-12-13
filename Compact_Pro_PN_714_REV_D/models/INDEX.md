@@ -10,7 +10,8 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
-The model files in this folder are not in git (each source's own terms); this index is. `draw.py` copies the files
+The model files in this folder are not in git (each source's own terms), except the user's own models
+(`Sensor_COB_*.step`, `Shutter_PaddleCoil_*.step`: published by the user's choice, 2026-12-13); this index is. `draw.py` copies the files
 named by the decision files (`model: {file: "models/<name>.step", ...}`) next to the built board as `3dmodels/`.
 The first three are unchanged copies of board Mosaic's local files (sha256 identical to `Mosaic_PCB604_REV_B/models/`), made by
 drafter m3c (step 8, 2026-11-29) because board Compact_Pro has the same parts (the MPNs in `parts C.txt`). Nothing

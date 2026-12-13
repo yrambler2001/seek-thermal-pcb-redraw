@@ -15,7 +15,8 @@
 > Compact Pro, Nano 200 / 300, Mosaic 8.108.1.19 ...) and the pair ref prefixes Mosaic_ / Nano_ are unchanged, as are
 > the review reports.
 
-The model files in this folder are not in git (each source's own terms); this index is. A board's decision files
+The model files in this folder are not in git (each source's own terms), except the user's own models
+(`Sensor_COB_*.step`, `Shutter_PaddleCoil_*.step`: published by the user's choice, 2026-12-13); this index is. A board's decision files
 reach them as `model: {file: "../sensors_common/models/<name>.step", ...}` (`fa.model_path` = the board folder +
 the file), and `draw.py` copies the files in use next to the built board as `3dmodels/`. Downloads are handled as data
 only: each into its own new folder, zips unzipped with Python `zipfile` (member paths checked), only the STEP file kept,

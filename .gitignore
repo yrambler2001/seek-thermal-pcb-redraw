@@ -50,3 +50,6 @@ desktop.ini
 *.partial/
 *.old/
 !kicad/**/*.pdf
+# the user's own 3D models (sensor dies, shutter) are published (the user, 2026-12-13)
+!*/models/Sensor_COB_*.step
+!*/models/Shutter_PaddleCoil_*.step
