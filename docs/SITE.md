@@ -899,11 +899,14 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
   `board.json skin` gains `cls` per face, `palettes` (P1 the board's own: board.yaml's mask + the copper's hue measured
   on its mask photo; P2 the owner's references: blue #005AB0 / #112F56 or green #648C30 / #435C24; P3 KiCad-like) and
   `family` (the mask's Lab hue: blue 200-320 degrees, else green). `--check`: both faces, both sizes, palettes, family.
-- **Defaults** (no `look` in the URL): blue boards (Nano_PCB5070_REV_8, S304_*) `L2-P2-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B`
-  (soft matte, the reference colours), green boards (Compact*, Mosaic, S206_*) `L2-P1-E0-...` (soft matte, their own
-  measured colours, contrast auto 1.50); both: no outline, gloss 0.30, parts lightness 1.60, pads #E9C577, coil #BE7A5B.
-  The old look (two copper colours, glossy, bump) only on the dev site (`look=current`).
-- **The look code** (`look=`): `<rig>-<palette>-E<edge>-s<light>-c<contrast>-g<gloss>-w<outline mil>-pl<parts>`, then
+- **Defaults** (no `look` in the URL): FIXED palettes, the same on every board of a family and on both faces (the
+  owner's correction: not each board's measured colours): blue boards (Nano_PCB5070_REV_8, S304_*)
+  `L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60` = "Blue" (copper #005AB0, bare #112F56, outline #0A1E38, pads #E9C577,
+  silk #F3F6F8), green boards (Compact*, Mosaic, S206_*) `L2-PG-E0-...` = "Green" (copper #24B96B, bare #11775B,
+  outline #024B37, pads #E9C577, silk #F0F0EC); both soft matte, no outline, gloss 0.30, parts lightness 1.60, coil
+  #BE7A5B, board side #6D744B and the view's own background (all "auto" in the drawer). "This board's measured
+  colours" (P1) stays a choice. The old look (two copper colours, glossy, bump) only on the dev site (`look=current`).
+- **The look code** (`look=`): `<rig>-<palette (PB, PG, P1-P3)>-E<edge>-s<light>-c<contrast>-g<gloss>-w<outline mil>-pl<parts>`, then
   manual colours `-<key><RRGGBB>`: `cu` copper under mask, `ba` bare mask, `ed` outline, `pa` pads / finish (also the
   gold pins, contacts and the sensor die's bond wires), `si` silk, `sd` board side, `bg` background, `cm` coil. Rigs:
   L2 soft matte (an ambient + one soft key, calibrated so a flat face shows its colour exactly at every angle; no
@@ -942,7 +945,8 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
 - **The axis legend** (`AxisGizmo`, bottom left, the layer stack too): KiCad's colours (X red, Y green, Z blue; labelled
   balls at the positive ends), turning with the camera; a click on a ball looks along it (top, bottom, front, back,
   left, right), animated. Clear of the drawer (under 600 px: top left while the sheet is open).
-- **Tests** (smoke, 87 passed / 11 skipped): the default follows the mask colour and `look` overrides it; the bond
+- **Tests** (smoke, 88 passed / 12 skipped): the default follows the mask colour and `look` overrides it; every
+  board of a family shows the same colours on both faces (all nine boards); the bond
   wires / gold contacts equal the pads' colour and follow its picker; the photo pixel check; the drawer (same view
   box, URL unchanged, x, Esc, a change shows the dot, reset removes `look`, plain names, a colour into the URL, fits a
   phone); old `skin=kicad` / `measured` links; free rotation past the pole without a jump; a straight horizontal drag

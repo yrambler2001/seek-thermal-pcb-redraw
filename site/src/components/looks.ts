@@ -9,10 +9,10 @@ import * as THREE from "three";
 import type { BoardMeta, LookPalette } from "../types";
 
 export type Rig = "L0" | "L1" | "L2" | "L3";
-export type Pal = "P1" | "P2" | "P3";
+export type Pal = "PB" | "PG" | "P1" | "P2" | "P3";
 export interface LookCfg {
   rig: Rig;        // L2 soft matte / L1 unlit board / L3 satin / L0 the old lights (env map)
-  pal: Pal;        // P1 the board's measured colours / P2 the owner's references (blue or green set) / P3 KiCad-like
+  pal: Pal;        // PB / PG the site's fixed Blue / Green / P1 the board's measured colours / P2 the owner's references / P3 KiCad-like
   edge: 0 | 1 | 2; // none / thin dark outline round the copper / soft dark halo
   s: number;       // light strength (1 = the palette's colours exactly on a flat face, seen from anywhere)
   c: number;       // copper : bare lightness (L*) ratio; 0 = auto (P1: 1.5, P2 / P3: the palette's own)
@@ -34,7 +34,20 @@ export const CM_AUTO = "#BE7A5B";
 // plain names for the Customise drawer
 export const RIG_ORDER: Rig[] = ["L2", "L1", "L3", "L0"];
 export const RIG_NAMES: Record<Rig, string> = { L2: "Soft matte", L1: "Unlit (exact colours)", L3: "Satin", L0: "Studio (shiny, reflections)" };
-export const PAL_NAMES: Record<Pal, string> = { P1: "This board's measured colours", P2: "Reference colours", P3: "KiCad colours" };
+export const PAL_NAMES: Record<Pal, string> = {
+  PB: "Blue (the blue boards' default)", PG: "Green (the green boards' default)", P1: "This board's measured colours",
+  P2: "Reference colours", P3: "KiCad colours",
+};
+// the owner's colours (2026-12-14), FIXED: every blue board in the Nano set, every green board in the Compact set,
+// both faces, whatever each board measured (laminate in openings and holes as they were in those two)
+export const FIXED_PALETTES: Record<"PB" | "PG", LookPalette> = {
+  PB: { cu: "#005AB0", bare: "#112F56", edge: "#0A1E38", finish: "#E9C577", silk: "#F3F6F8", laminate: "#112F56", hole: "#0B0F14" },
+  PG: { cu: "#24B96B", bare: "#11775B", edge: "#024B37", finish: "#E9C577", silk: "#F0F0EC", laminate: "#8E8A5C", hole: "#141414" },
+};
+/** The palette of a face: the fixed Blue / Green, or the board's own (board.json skin.palettes). */
+export function paletteOf(m: BoardMeta, side: "F" | "B", pal: Pal): LookPalette {
+  return pal === "PB" || pal === "PG" ? FIXED_PALETTES[pal] : m.skin!.palettes![side][pal];
+}
 export const EDGE_NAMES = ["None", "Thin dark outline", "Soft shadow"];
 
 const DEF = { s: 1, c: 0, w: 4 };
@@ -43,12 +56,11 @@ const DEF_G: Record<Rig, number> = { L0: 0, L1: 0, L2: 0, L3: 0.3 };
 export const DEF_PL: Record<Rig, number> = { L0: 1, L1: 1.1, L2: 1.1, L3: 1.05 };
 export const P1_CONTRAST = 1.5;   // the references: blue 1.98, green 1.49 (our photos: 1.04-1.70)
 
-// the owner's choice (2026-12-14): soft matte, no outline, gloss 0.30, parts lightness 1.60, pads #E9C577, coil
-// #BE7A5B; the blue boards in the reference colours (the "Nano" setting), the green ones in their own measured colours
-// (the "Compact" setting)
+// the owner's choice (2026-12-14): soft matte, no outline, gloss 0.30, parts lightness 1.60, the fixed Blue / Green
+// palette (pads #E9C577 in both), the coil #BE7A5B (CM_AUTO), the board side and background as they are
 export const DEFAULT_LOOK: Record<"blue" | "green", string> = {
-  blue: "L2-P2-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B",
-  green: "L2-P1-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B",
+  blue: "L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60",
+  green: "L2-PG-E0-s1.00-c0.00-g0.30-w4.0-pl1.60",
 };
 
 /** The board's mask family: site_data.py's (skin.family), else from its mask colour (Lab hue 200-320 = blue). */
@@ -67,7 +79,7 @@ export function parseLook(v: string | null): LookCfg | null {
   if (!v || v === "current") return null;
   const p = v.split("-");
   const rig = (["L0", "L1", "L2", "L3"].includes(p[0]) ? p[0] : "L2") as Rig;
-  const pal = (["P1", "P2", "P3"].includes(p[1]) ? p[1] : "P1") as Pal;
+  const pal = (["PB", "PG", "P1", "P2", "P3"].includes(p[1]) ? p[1] : "P1") as Pal;
   const e = Number((p[2] ?? "E0").slice(1));
   const cfg: LookCfg = { rig, pal, edge: (e === 1 || e === 2 ? e : 0), s: DEF.s, c: DEF.c, g: DEF_G[rig], w: DEF.w, pl: DEF_PL[rig], col: {} };
   for (const t of p.slice(3)) {

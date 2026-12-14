@@ -597,8 +597,8 @@ const open3d = async (page: Page, url: string) => {
 const cam = (page: Page) => page.evaluate(() => (window as unknown as { __m3d: M3d }).__m3d.cameraState());
 const settled = (page: Page) => page.waitForFunction(() => (window as unknown as { __m3d: M3d }).__m3d.ready());
 const viewData = (page: Page) => page.locator(".m3d-view").evaluate((e) => ({ ...(e as HTMLElement).dataset }));
-const BLUE = "L2-P2-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B";
-const GREEN = "L2-P1-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B";
+const BLUE = "L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
+const GREEN = "L2-PG-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
 
 test("3D looks: the default look follows the board's mask colour; look= overrides it", async ({ page }) => {
   desktopOnly();
@@ -625,7 +625,7 @@ test("3D looks: the sensor die's bond wires and the gold contacts take the pads'
   expect(d.pads).toBe("#E9C577");
   expect(d.gold).toBe(d.pads);
   expect(d.coil).toBe("#BE7A5B");
-  await open3d(page, `./#/b/S206_32FPS/3d?look=${GREEN.replace("paE9C577", "paAA5522")}`);
+  await open3d(page, `./#/b/S206_32FPS/3d?look=${GREEN}-paAA5522`);
   d = await viewData(page);
   expect(d.pads).toBe("#AA5522");
   expect(d.gold).toBe("#AA5522");
@@ -714,7 +714,7 @@ test("3D Customise drawer: opens over the view (same size, URL unchanged), close
   await expect(drawer).toHaveCount(0);
   await btn.click();
   await drawer.getByLabel("Lighting").selectOption({ label: "Unlit (exact colours)" });
-  await expect.poll(async () => (await site(page)).look ?? "").toMatch(/^L1-P1-E0-/);
+  await expect.poll(async () => (await site(page)).look ?? "").toMatch(/^L1-PG-E0-/);
   await expect(btn).toContainText("•");
   await drawer.getByRole("button", { name: "reset to default" }).click();
   await expect.poll(async () => (await site(page)).look).toBeUndefined();
@@ -835,4 +835,34 @@ test("3D: the axis legend turns with the camera; clicking Z looks straight down,
   await click("Z-");
   s = await dir();
   expect(s.d[1]).toBeLessThan(-0.999);
+});
+
+test("3D looks: every board of a family has the SAME default colours, both faces (the owner's Blue / Green sets)", async ({ page }) => {
+  desktopOnly();
+  const sets = {
+    blue: { cu: "#005AB0", bare: "#112F56", edge: "#0A1E38", finish: "#E9C577", silk: "#F3F6F8" },
+    green: { cu: "#24B96B", bare: "#11775B", edge: "#024B37", finish: "#E9C577", silk: "#F0F0EC" },
+  };
+  const family: Record<string, "blue" | "green"> = {
+    Nano_PCB5070_REV_8: "blue", S304_18FPS: "blue", S304_9FPS: "blue", S304_Nano_27FPS: "blue",
+    Compact_PN_297_REV_2: "green", Compact_Pro_PN_714_REV_D: "green", Mosaic_PCB604_REV_B: "green", S206_32FPS: "green", S206_8FPS: "green",
+  };
+  for (const [b, fam] of Object.entries(family)) {
+    await open3d(page, `./#/b/${b}/3d`);
+    const st = await page.evaluate(() => {
+      const h = (window as unknown as { __m3d: { palettes: () => Record<string, Record<string, string>>; sideColour: () => string | null } }).__m3d;
+      return { pal: h.palettes(), side: h.sideColour() };
+    });
+    for (const face of ["F", "B"]) {
+      for (const [k, v] of Object.entries(sets[fam])) expect(st.pal[face][k], `${b} ${face} ${k}`).toBe(v);
+    }
+    expect(st.side, b).toBe("#6D744B");
+    const d = await viewData(page);
+    if (d.coil) expect(d.coil, b).toBe("#BE7A5B");
+    // in the drawer every colour is the default (auto), and the button has no dot
+    await page.getByRole("button", { name: /Customise/ }).first().click();
+    await page.locator(".lk-colours > summary").click();
+    await expect(page.locator(".lk-col.lk-manual")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Customise/ }).first()).not.toContainText("•");
+  }
 });

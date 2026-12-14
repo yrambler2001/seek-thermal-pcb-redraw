@@ -13,7 +13,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CM_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, PAL_NAMES, RIG_NAMES, RIG_ORDER, contrastInEffect, defaultLook,
-  faceMaterial, faceUniforms, loadDataTexture, lookString, normHex, parseLook, resolvePalette, sameLook,
+  faceMaterial, faceUniforms, loadDataTexture, lookString, normHex, paletteOf, parseLook, resolvePalette, sameLook,
   setFaceUniforms, startOptions, boardFamily, type ColourKey, type LookCfg, type Palette, type Rig,
 } from "./looks";
 import "../looks.css";
@@ -344,13 +344,13 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     };
     const resolveLook = (cfg: LookCfg | null) => {
       lookPal = cfg && m.skin?.palettes
-        ? { F: resolvePalette(m.skin.palettes.F[cfg.pal], cfg.pal, cfg.c, cfg.col), B: resolvePalette(m.skin.palettes.B[cfg.pal], cfg.pal, cfg.c, cfg.col) }
+        ? { F: resolvePalette(paletteOf(m, "F", cfg.pal), cfg.pal, cfg.c, cfg.col), B: resolvePalette(paletteOf(m, "B", cfg.pal), cfg.pal, cfg.c, cfg.col) }
         : null;
       if (cfg && lookPal) {
         setFaceUniforms(lookU.F, lookPal.F, cfg);
         setFaceUniforms(lookU.B, lookPal.B, cfg);
         setLookInfo({
-          F: lookPal.F, B: lookPal.B, auto: resolvePalette(m.skin!.palettes!.F[cfg.pal], cfg.pal, cfg.c), side: sideAuto,
+          F: lookPal.F, B: lookPal.B, auto: resolvePalette(paletteOf(m, "F", cfg.pal), cfg.pal, cfg.c), side: sideAuto,
           coil: partMats.filter((x) => x.kind === "copper").length,
         });
       } else setLookInfo(null);
@@ -485,6 +485,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       targetKicad: () => [controls.target.x + modelShift.x, controls.target.z + modelShift.z],
       cameraState: () => ({ position: camera.position.toArray(), target: controls.target.toArray(), up: camera.up.toArray() }),
       gizmoBalls: () => gizmo.ballsOnPage(),
+      palettes: () => lookPal,
+      sideColour: () => (bodyMats[0] ? "#" + bodyMats[0].mat.color.getHexString(THREE.SRGBColorSpace).toUpperCase() : null),
     };
     api.current = {
       view: (v) => views[v](),
