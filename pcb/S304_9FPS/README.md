@@ -136,7 +136,7 @@ Drafter d8s304h, reviewer r8s304h, fixer f8s304h (D1), re-review rr8 (`reviews/s
   the **raw X-ray** (TH1's ring bridged only due east, a track's channel in the In1 plane at y ~551.5) and re-traced
   it as **In1 TJ004** (TK013 on In2 gone; TH1 / TH2 both `MH_PTH_42.6_60.9_IN1`); re-review rr8: the exit
   confirmed to the jog at x ~190, the rest supposed (it stacks over In2's U3_VCC run; the notes say so).
-- **3D**: U5 C's 23-wire 0.24 mm die, the shutter, P3, the arrays, U2 / U3 / U4 / X1, the 0402s; R1 unfitted.
+- **3D**: U5 Compact_Pro_PN_714_REV_D's 23-wire 0.24 mm die, the shutter, P3, the arrays, U2 / U3 / U4 / X1, the 0402s; R1 unfitted.
 - Shared build `output/sensor/S304 9FPS`: readback 0; DRC 0 / 0.
 
 ## Status

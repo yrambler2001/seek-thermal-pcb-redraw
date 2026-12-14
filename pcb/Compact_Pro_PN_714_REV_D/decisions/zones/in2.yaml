@@ -3,10 +3,10 @@
 # tracks 7.2, one knockout per via (hole clearances S 12.65 / L 11.7 / R 12.8), TH 75.3, H1-H3 ~112, H4 / H5 ~59.5); no
 # clearance values here. Every number is my own measure.py reading on In2.Cu (fixed --thr 165 = the mid level of laminate
 # ~95-135 / copper ~215-235), converted to design by the In2 offset (copper reads 0.5 wide: each copper edge is drawn 0.25
-# toward the copper). Helpers in work\C\views\z2\ (they only batch measure.py at points I chose or do arithmetic on its
+# toward the copper). Helpers in work\Compact_Pro_PN_714_REV_D\views\z2\ (they only batch measure.py at points I chose or do arithmetic on its
 # numbers): mb.py (batch runner; specs edge.spec, tl.spec, bl.spec, h23.spec, tip.spec, fx1-fx5.spec -> *.out), tlfit.py
 # (circle fits through my top-left points), gen.py + notes_part.py (write this file from my point lists), genj.py (joins),
-# spk.py / gap.py (spoke cuts, relief radii). Crops: work\C\views\z2\*.png (ov_*, f_*, w1 / w2 / b1 / q1, s\*.png, sh*.png).
+# spk.py / gap.py (spoke cuts, relief radii). Crops: work\Compact_Pro_PN_714_REV_D\views\z2\*.png (ov_*, f_*, w1 / w2 / b1 / q1, s\*.png, sh*.png).
 # Zones (one per connected pour piece; the islands are their own zones, priority 1 where they share an edge with Z201's
 # holes): Z201 the main pour (agreed In2 i2g01, 25 vias, one fill piece through all its necks), Z202 island Q (i2g10:
 # VCE002, VCE016), Z203 VW025's island (VW025 only). min_width 2.5 on all (brief / rules.yaml: the narrowest join-carrying

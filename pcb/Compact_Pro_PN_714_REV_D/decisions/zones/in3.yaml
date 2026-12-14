@@ -4,8 +4,8 @@
 # no clearance values here). Outlines run along other-net track centrelines / through other-net via centres where the
 # rule makes the photo's edge, and are traced on the photo where the pour ends in bare laminate (free edges).
 # Evidence: my own measure.py readings on In3.Cu (fixed --thr 170: laminate ~105-130 / copper ~225-235), points chosen on
-# view.py crops (work\C\views\z3\*.png). Design = raw reading with the In3 offset: a copper edge reads 0.35 too far out
-# (pull-back = raw + 0.35, a copper edge moves 0.35 into the copper). Helpers in work\C\views\z3\ (they only batch
+# view.py crops (work\Compact_Pro_PN_714_REV_D\views\z3\*.png). Design = raw reading with the In3 offset: a copper edge reads 0.35 too far out
+# (pull-back = raw + 0.35, a copper edge moves 0.35 into the copper). Helpers in work\Compact_Pro_PN_714_REV_D\views\z3\ (they only batch
 # measure.py at points I chose or do arithmetic on its numbers): el.py (edgeline pieces: edge.spec / bot.spec / p33.spec ->
 # edge.out / bot.out), rays.py (radial `edges` rays: tl_rays.out, bl_rays.out), tlfit.py (circle fits through my top-left
 # points), blfit.py (bottom bend line fit, bottom-left ray points -> design), spk.py (spoke cuts, joins/in3.yaml),

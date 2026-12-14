@@ -55,7 +55,7 @@ via_tent: both                 # step 7 (the user's G4 answer 2a, 2026-12-03): e
 mask_min_web: 0                # step 7 (orchestrator, 2026-12-03, as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8): KiCad keeps every mask web as drawn
 mask_windows_allow_bridges: true   # step 8a (orchestrator, 2026-12-03), as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D: the mask windows (graphics/mask_*.yaml) go into the board-only footprint MW1 that allows bridged mask (the original's shared openings: KiCad's 199-item cap hid the rest); the land openings (incl. the `mask xy` polygons) stay checked
 mask_expansion: 2.0            # STEP 8 (orchestrator, 2026-12-03): 1.82 -> 2.0, the same photo openings on the
-                               #   arrays' lands as narrowed by d8w27 (ARRAY0804_8P_D 10.45 x 21.8 -> 10.0 x 21.55):
+                               #   arrays' lands as narrowed by d8w27 (ARRAY0804_8P_Nano_PCB5070_REV_8 10.45 x 21.8 -> 10.0 x 21.55):
                                #   the step-7 readings x 1.89 / y 1.76 against the old land = x 2.12 / y 1.89 against
                                #   the new one (mean of both axes ~2.0); was: step 7 (drafter d4a27, 2026-12-03): the board's most common land opening = the 0804
                                #   arrays R2 / U1 / U2 / L3 (32 lands): B.Mask saturation profiles from each drawn land

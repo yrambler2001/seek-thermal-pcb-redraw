@@ -46,7 +46,7 @@ Private build `--work r12s206f`: readback 0, DRC 0 / 0. Scratch `work\S206_32FPS
   DF40C-24 reference: for step 3 / the user. Rows 790 px = 96.8 mil apart (centres).
 - **Scale 321.22 px/mm from P3's pitch** (inner 24 lands: B.Cu 321.16 +- 0.12, B.Mask 321.28 +- 0.10); the scan's
   320.56 is 0.21 % lower (0.37 % in y, the axis the pitch measures): the pitch wins. Bond fingers 18 at 0.2295 mm
-  (Compact_PN_297_REV_2's U3 0.2293). TH2 -> TH1 (the shutter pins) 8.047 mm (B: 8.0455).
+  (Compact_PN_297_REV_2's U3 0.2293). TH2 -> TH1 (the shutter pins) 8.047 mm (Compact_PN_297_REV_2: 8.0455).
 - **The canvas reads x 0.33 % larger than y**: the linear field `canvas` in frame.yaml `layers:` (centre [0, 0],
   scale [1000, 1000], dx c1 = 3.3, the rest 0), borrowed by every photo layer (the orchestrator's rule for the five
   boards, 2026-12-01). No designed pitch runs along x here (fingers, P3, its 0.5 mm wide lands and the arrays all run

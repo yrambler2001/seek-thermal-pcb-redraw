@@ -1,5 +1,5 @@
 # F.Cu plain traces of board Compact_PN_297_REV_2, centre area, drafter fc, step 5 batch 2 (2026-12-01). Groups owned (agreed reading
-# B/netlist/agreed/F.Cu.yaml): g02-g10, g11, g11b, g12-g16, g30.
+# pcb/Compact_PN_297_REV_2/netlist/agreed/F.Cu.yaml): g02-g10, g11, g11b, g12-g16, g30.
 # Not drawn here (zones, step 6): g02 (the pour x405-590 round TH1 and the VW004-VW010 comb, the band y ~281-306 holding
 # VCW026 and the empty pour below U5.6 / U5.5: no plain constant-width trace in it, only pour, spokes and broad joins);
 # g03 (pour island x585-745 y22-58 with VCW002 (spokes W/E/S between relief voids) and C25.1; its band y47-57 reads 9-14,

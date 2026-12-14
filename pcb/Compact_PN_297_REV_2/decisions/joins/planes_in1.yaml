@@ -1,5 +1,5 @@
 # Board Compact_PN_297_REV_2 step 6b: how the GND vias join the In1.Cu plane ZP101 (drafter zp1, 2026-12-01). One entry per joined via: the
-# 50 GND vias of the agreed reading B/netlist/agreed/In1.Cu.yaml g01 minus the six SOLID ones, which have no entry (vias
+# 50 GND vias of the agreed reading pcb/Compact_PN_297_REV_2/netlist/agreed/In1.Cu.yaml g01 minus the six SOLID ones, which have no entry (vias
 # join solid by default): VW007, VW009, VW028, VW029, VW030, VW031 (the U3 / left area; spokes.py finds no gap piece round
 # them: the radial dark cuts at r 15.6 read only specks 0.1-4 wide or other items' anti-pads, e.g. VW031's S = H12's).
 # The decided plane relief (pcb/Compact_PN_297_REV_2/README.md "Step 6a results", survey zsp section 1): join spokes, copper disc d 22.5 centred on
@@ -9,12 +9,12 @@
 # arithmetic on the drawn positions where my radial cut ran on into dark). Exceptions only where the photo clearly lacks a
 # spoke: VW032 (no SW spoke). VE012 / VE013 and VE021 / VE022 (no gap between the vias of each pair) keep the standard
 # relief, the copper between them is a GND track each (tracks/In1.Cu/zp1.yaml T1001 / T1002).
-# Evidence per via (helper work\B\views\zp1\spokes.py: batches measure.py cut In1.Cu at points I chose; output
+# Evidence per via (helper work\Compact_PN_297_REV_2\views\zp1\spokes.py: batches measure.py cut In1.Cu at points I chose; output
 # spokes_In1.out): spoke width across each diagonal at r 13.5 and 15.7 (light plateau nearest the point, cut perpendicular
 # to the spoke, +-8; the normal spokes read 6.0-8.6, mean ~7.6, the decided 7.5), and each gap piece N / E / S / W by a
 # radial dark cut at r 15.6 (+-9; normal pieces 10.5-12.0 to 19.2-20.8). Single low spoke readings were checked on crops
-# (work\B\views\zp1\j\*.png, sheet_doubt.png): scratches, or the pull-back / a neighbour's anti-pad beside the spoke.
-# The lines are formatted by work\B\views\zp1\gen_joins.py from my per-via decisions written in it (DEC / REM).
+# (work\Compact_PN_297_REV_2\views\zp1\j\*.png, sheet_doubt.png): scratches, or the pull-back / a neighbour's anti-pad beside the spoke.
+# The lines are formatted by work\Compact_PN_297_REV_2\views\zp1\gen_joins.py from my per-via decisions written in it (DEC / REM).
 - {id: JP1001, at: VW001, layer: In1.Cu, join: spokes, gap: 8.75, spoke_w: 7.5, spokes: [NE, SE, SW, NW], disc: 22.5, note: "L via (ring 17.6), GND, agreed In1.Cu g01; spoke widths across the diagonals at r 13.5 / 15.7 (measure.py cut In1.Cu +-8, zp1 spokes.py): NE 7.7/7.8, SE 7.6/7.7, SW 8.2/7.7, NW 7.8/8.0; gap pieces by radial cut --dark at r 15.6, inner-outer r (+ = runs on into other dark): N 11.3-24.6+, E 11.6-20.1, S 11.6-20.1, W 11.2-20.1; N piece runs into the top pull-back; standard relief"}
 - {id: JP1002, at: VW002, layer: In1.Cu, join: spokes, gap: 8.75, spoke_w: 7.5, spokes: [NE, SE, SW, NW], disc: 22.5, note: "N via (ring 15.5), GND, agreed In1.Cu g01; spoke widths across the diagonals at r 13.5 / 15.7 (measure.py cut In1.Cu +-8, zp1 spokes.py): NE 7.5/7.8, SE 7.5/7.1, SW 8.1/7.4, NW 7.8/8.1; gap pieces by radial cut --dark at r 15.6, inner-outer r (+ = runs on into other dark): N 10.6-19.5, E 11.8-21.0, S 11.9-20.6, W 10.8-19.5; standard relief"}
 - {id: JP1003, at: VW003, layer: In1.Cu, join: spokes, gap: 8.75, spoke_w: 7.5, spokes: [NE, SE, SW, NW], disc: 22.5, note: "L via (ring 17.6), GND, agreed In1.Cu g01; spoke widths across the diagonals at r 13.5 / 15.7 (measure.py cut In1.Cu +-8, zp1 spokes.py): NE 8.1/7.9, SE 7.9/7.6, SW 7.7/7.7, NW 8.3/8.1; gap pieces by radial cut --dark at r 15.6, inner-outer r (+ = runs on into other dark): N 11.7-20.5, E 11.2-19.5, S 11.3-19.9, W 12.1-20.6; standard relief"}

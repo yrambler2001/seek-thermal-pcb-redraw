@@ -1,6 +1,6 @@
 # Netlist of board Compact_Pro_PN_714_REV_D (step 4, orchestrator, 2026-11-27). One line per net: the pads it joins.
-# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/C_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
-# 2026-12-04 (schematic sync, the user's 13a): net names synced to KiCad's names in Compact_Pro_PN_714_REV_D's schematic (/<sheet>/NAME for local labels, Net-(REF-PIN) for unlabelled nets; schematic/rename/C_sync.yaml, 47 renames by tools/rename.py; copper unchanged, samecopper).
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/Compact_Pro_PN_714_REV_D_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# 2026-12-04 (schematic sync, the user's 13a): net names synced to KiCad's names in Compact_Pro_PN_714_REV_D's schematic (/<sheet>/NAME for local labels, Net-(REF-PIN) for unlabelled nets; schematic/rename/Compact_Pro_PN_714_REV_D_sync.yaml, 47 renames by tools/rename.py; copper unchanged, samecopper).
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (pcb/Compact_Pro_PN_714_REV_D/netlist/team1, team2;
 # B.Cu read in a west and an east part per team): the same on In1 / In2 / In4; 17 layer differences (F.Cu 8, In3 2,
 # B.Cu 7) and 30 doubtful spots settled by third visual readers (pcb/Compact_Pro_PN_714_REV_D/netlist/team3, pcb/Compact_Pro_PN_714_REV_D/reviews/step4b_spots_n3_*.md;

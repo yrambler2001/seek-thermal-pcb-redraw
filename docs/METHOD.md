@@ -104,7 +104,7 @@ tools/                   fa.py (shared), measure.py, view.py, items.py, draw.py,
                          inputs.yaml kicad_extra_photos: more photos on User.12 on, e.g. the X-ray renders 2-4),
                          sensor_inputs.py (the sensor boards' extra inputs: phone photos, X-rays, the raw X-ray and
                          its renders XRayEq / XRayEqDetail / XRayDetail),
-                         kicad_import.py (tracks the user drew in a copy output/user/<B> draw/ -> decisions
+                         kicad_import.py (tracks the user drew in a copy output/user/<board> draw/ -> decisions
                          tracks/<layer>/user.yaml; --make-copy, compare, --write)
 output/camera/Mosaic PCB604/Mosaic PCB604 REV B/  generated KiCad project (git-ignored, regenerate with draw.py)
 work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ignored)
@@ -254,7 +254,7 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   (list fields joined in file order, `rules` merged, other fields only in the main file), so that drafters working
   in parallel each keep their own entries; a part's `mask` entry may name `pads` (that part's `mask_pads` only).
 - **labels/<area>.yaml** (step 7): `{ref, at, rot, size [h, w], thick, justify, layer (default the part's side:
-  F.SilkS / B.SilkS), mirror (default true on Compact_PN_297_REV_2.*), hide, note}`: the part's own KiCad reference text, placed where
+  F.SilkS / B.SilkS), mirror (default true on B.*), hide, note}`: the part's own KiCad reference text, placed where
   the photo prints the designator (absolute position and angle as seen from the top; it stays linked to the
   part). `hide: true` = the original prints no designator: the reference stays on the Fab layer (not printed).
 
@@ -316,11 +316,11 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   `tools/gerber.py` is the shared reader / rasteriser.
 - `zonecheck.py` / `maskcheck.py` also take `--variant NAME` (a variant's build) and `--gerber DIR` (above).
 - `boardview.py [BOARD ...] [--check] [--out DIR]` (2026-12-11, the user: "create a boardview"; default: all nine
-  boards): a boardview of each built board for repair work, in `output/<board folder>/boardview/`: `<B>.brd` (the classic plain-text
+  boards): a boardview of each built board for repair work, in `output/<board folder>/boardview/`: `<board>.brd` (the classic plain-text
   boardview format, "str_length / var_data / Format / Parts / Pins / Nails", mils, Y up, origin at the board's lower
   left corner: OpenBoardView, FlexBV ...; parts = footprints with copper pads except fiducials, pins in pad-number
   order, nails = the TP<n> test points with probe n, a pad with no net = `UNCONNECTED_NC`, which OpenBoardView shows as
-  not connected) and `<B>_boardview.html` (self-contained viewer, template `tools/boardview_page.html`: top / bottom
+  not connected) and `<board>_boardview.html` (self-contained viewer, template `tools/boardview_page.html`: top / bottom
   seen from below, the real pad shapes, part bodies (Fab, else courtyard), vias; click a pad or via -> its net on both
   sides, a part -> value, order code, replacement, pins; search by part or net). `--check` reads the .brd back by
   OpenBoardView's rules and compares every pin with KiCad's IPC-D-356 export of the same board (same pins and nets,
@@ -355,9 +355,9 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   only, at the places that hold such names (listed in its doc string); anything else naming an old name is reported,
   not changed; a PRINTED ref only with `OLD: {ref: NEW, printed: true}`. `--parts`: part fields set / added / removed
   (`[{ref, value, mpn, manufacturer, datasheet, description}]`, null = remove). Every changed line is listed; each
-  file must read back as planned, else it is left. Maps: `schematic/rename/<B>_nets.yaml` etc.
+  file must read back as planned, else it is left. Maps: `schematic/rename/<board>_nets.yaml` etc.
 - `samecopper.py BEFORE AFTER [--nets MAP.yaml] [--refs MAP.yaml]` (report-only): two builds' `readback.json` (e.g.
-  `work/<B>/drafts/X`) compared item by item for identical geometry (pads, tracks, vias, zones, fills as areas within
+  `work/<board>/drafts/X`) compared item by item for identical geometry (pads, tracks, vias, zones, fills as areas within
   `--fill-tol` 0.005 mm since kicad-cli's fill differs slightly from run to run, mask / silk / fab graphics, outline,
   holes, designators, footprints), BEFORE's names through the maps; values / fields / symbol links listed apart; the
   two DRC reports compared. Exit 0 = identical.
@@ -1116,9 +1116,9 @@ Nano_PCB5070_REV_8 5632 x 8320). Both boards' inputs now point there.
   parallel (Nano_PCB5070_REV_8's sides 0.02 deg vs 0.09); its BGA grid is 0.22-0.25 % wider than tall (v2 0.08-0.14 %). Exact pitches:
   Nano_PCB5070_REV_8's 0.5 mm USB-C fingers give the same x scale as the BGA on both sets.
 - **User's choices** (question dialogs): reshape the drawing to v3; the BGA's 0.8 mm grid sets the scale (step 1's
-  principle: Mosaic_PCB604_REV_B's copper grows 0.15 %, Nano_PCB5070_REV_8's shrinks 0.08 %); the designed outlines stay (v3's routed edges agree: A height
+  principle: Mosaic_PCB604_REV_B's copper grows 0.15 %, Nano_PCB5070_REV_8's shrinks 0.08 %); the designed outlines stay (v3's routed edges agree: Mosaic_PCB604_REV_B height
   724.9 vs 725, Nano_PCB5070_REV_8 width 638.4 vs 638.5); checks = scripts + DRC + one independent reviewer per board.
-- **Method** (`pcb/<B>/decisions/reshape.yaml`, carried out by `tools/reshape.py`): the content move d_W = v2 -> v3 (cubic
+- **Method** (`pcb/<board>/decisions/reshape.yaml`, carried out by `tools/reshape.py`): the content move d_W = v2 -> v3 (cubic
   fit of the dense pairs, rms 0.02 mil) -> the v3 BGA frame -> minus the outline's best rigid placement. Parts move as
   rigid bodies (mean of d_W over their pads; exact land patterns); points inside a part's land area move with it,
   others blend from nearby parts to d_W by inverse-square distance (40 mil); zone vertices within 22 mil of the
@@ -1137,7 +1137,7 @@ Nano_PCB5070_REV_8 5632 x 8320). Both boards' inputs now point there.
   photo paths in its two boards' `inputs.yaml` made absolute (the copy sits deeper), their `models` folders copied in
   (from `pcb/Mosaic_PCB604_REV_B/models` / `pcb/Nano_PCB5070_REV_8/models`), then from that folder `../../.venv/Scripts/python.exe tools/draw.py <board> --drc`
   for each -> `out/prev_73d4fe7/out/<board>/<board>.kicad_pro` (the old tree keeps the board names of its day).
-- **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): A vias F.Cu rms 0.49
+- **Direct check on v3** (`s10/verify_v3.py`: circle fits on the v3 photos vs the drawing): Mosaic_PCB604_REV_B vias F.Cu rms 0.49
   (140 rings; 3 vias-in-J1-pads read the oval land, not the ring), B.Cu rms 0.43 (max 0.93), U2 balls rms 0.40
   (max 0.87); Nano_PCB5070_REV_8 vias F.Cu rms 0.23 (max 0.61), B.Cu rms 0.39 (max 0.89), U2 balls rms 0.31 (max 0.67).
 - **Independent reviews** (`pcb/Mosaic_PCB604_REV_B/reviews/step10_v3_review_rv3a.md`, `pcb/Nano_PCB5070_REV_8/reviews/step10_v3_review_rv3d.md`, photos +
@@ -1290,10 +1290,10 @@ missed the compaction plan and the agent-size rule below; this list is the fix.
    calls) were too big: split such work by area AND by part count.
 5. **Questions to the user always come with crops**; at checkpoints, a review page with the drawing over the photos
    and located comments (`tools/compare_html.py`, middle-click comments -> JSON).
-6. **Builds**: agents only `draw.py <B> --work <id>`; a plain `draw.py <B>` only when no agent drafts or reviews on the
+6. **Builds**: agents only `draw.py <board> --work <id>`; a plain `draw.py <board>` only when no agent drafts or reviews on the
    shared build, and with KiCad closed.
 7. **Commit at every working state**; at each checkpoint: commit, README current (status, open questions, "Resume
-   here"), memory note, then ask the user to compact. Agent reports are saved in `pcb/<B>/reviews/` before anything
+   here"), memory note, then ask the user to compact. Agent reports are saved in `pcb/<board>/reviews/` before anything
    else.
 8. **No downloads, terms or accounts** without the user's OK; datasheets the user supplies go into `datasheets/`
    with an `INDEX.md` line.
@@ -1315,4 +1315,4 @@ None open. Answered 2026-11-22:
 
 ## Next steps
 
-**Resume here (2026-11-26): boards Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8 reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/`, `output/camera/Nano PCB5070/Nano PCB5070 REV 8/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). The user's word on the follow-ups: edge pours kept uniform (1-2.7 mil off v3 along the top), loop necks "widen 2, keep 2". Rebuild a board: `draw.py <B> --drc`, `draw.py <B> --variant jlcpcb|pcbway --drc`, `fab.py <B>`, `gerbcheck.py <B> --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8 together (user, 2026-11-23): discuss the method with the user first.
+**Resume here (2026-11-26): boards Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8 reshaped to the v3 photos** (section "The v3 photos and the reshape"; previous version = tag `pre-v3-reshape`, built in `out/prev_73d4fe7/`). All six builds DRC 0 / 0, fab outputs regenerated in `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/`, `output/camera/Nano PCB5070/Nano PCB5070 REV 8/fab/` (faithful / jlcpcb / pcbway x ENIG / HASL_SnPb / HASL_leadfree / OSP). The user's word on the follow-ups: edge pours kept uniform (1-2.7 mil off v3 along the top), loop necks "widen 2, keep 2". Rebuild a board: `draw.py <board> --drc`, `draw.py <board> --variant jlcpcb|pcbway --drc`, `fab.py <board>`, `gerbcheck.py <board> --set faithful|jlcpcb|pcbway` (KiCad closed). Then: the schematic (PCB -> schematic, agents and checks) for Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8 together (user, 2026-11-23): discuss the method with the user first.

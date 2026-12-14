@@ -3,7 +3,7 @@
 # relief_round B.Cu 3.0), pad pockets gap 9.84 / spoke 5.91, square (round on U2's balls), corners rounded by
 # relief_pads 3.0; spokes as the photo shows. Spokes measured with measure.py Compact_PN_297_REV_2 cut B.Cu across the spoke at mid-gap
 # (--thr 155, levels ~80 / ~232; raw, design = raw + 0.2); spoke sets from radial `edges` rays every 15-30 deg
-# (work\B\views\zbc\rays.py) and `cut` along each land side 4 / 7 beyond the land (padsides.py). Readings within ~0.4
+# (work\Compact_PN_297_REV_2\views\zbc\rays.py) and `cut` along each land side 4 / 7 beyond the land (padsides.py). Readings within ~0.4
 # of the standard keep the standard. The relief / pocket outer radius on my vias reads 17.5-18.5 raw (VCE032 17.7-18.3,
 # VCE035 17.5-18.2, VCE016 17.4-18.5, VCW031 18.1-18.5, VCE015 18.0-18.3 at the clear rays): gap ~10.1-10.5 design,
 # i.e. ~0.6-0.9 less than the decided 11.0 (kept: the standard; noted for the orchestrator). U2's ball pockets read

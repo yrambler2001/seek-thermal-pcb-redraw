@@ -164,7 +164,7 @@ Drafter d8w27 (x < 450) / d8e27, reviewer r8s27, W1 applied by the orchestrator;
   applied; re-review rr8 W1: their round corners pulled the pour off the photo -> square corners for those five
   (`SMD0402_P36_N`, 21.9 across), C4 keeps its roundrect (its corner clears CAM_VCC21 as the photo); D2 two F flats
   within the mask's noise (kept); D1 the die model (a question for the user; the user 2026-12-10: "use as is": kept as placed, no variant).
-- **3D**: U3 C's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
+- **3D**: U3 Compact_Pro_PN_714_REV_D's 23-wire 0.24 mm die, every stitch on its land, the die ~8 mil left of the photo's (D1), the
   shutter, P3, U1 / U2 / L3 Taiyo Yuden arrays, R2 KiCad's array, the 0402s.
 - Shared build `output/sensor/S304 Nano 27FPS`: readback 0; DRC 0 / 0, 3 islands excluded.
 

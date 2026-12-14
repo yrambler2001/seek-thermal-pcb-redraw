@@ -14,7 +14,7 @@
 # the 2.2uF cap (x < -2900), so a board's line to the die's left pins may pass 300 mil under rail C there (Compact_PN_297_REV_2: U2
 # unit E's top row, CLK0, at y -1300). Each cap's Reference / Value / order code stand right of it with room for 20
 # characters before the next cap or the drops (style 2.7); R2's texts stand under it.
-# Right side: the bias of land 17 (B only, id `bias` + refs T_Q1 / T_R28 / T_C28): +2V8 -> R28 22k -> CAM_VBIAS
+# Right side: the bias of land 17 (Compact_PN_297_REV_2 only, id `bias` + refs T_Q1 / T_R28 / T_C28): +2V8 -> R28 22k -> CAM_VBIAS
 # (power symbol + PWR_FLAG where made) with C28 1uF to GND and Q1 diode-connected (emitter up to CAM_VBIAS, base +
 # collector to GND, style 2.6): about 0.6 V into land 17. Land 3 -> test point T_TP4 (circle right); lands 4 (id
 # nc_4), 5, 6, 18 no-connect. GND comb under the die. Notes (ids note_die, note_bias) along the bottom of Compact_PN_297_REV_2's frame

@@ -4,7 +4,7 @@
 # lie in bare laminate outside every GND outline (no entry needed).
 # Decided relief (rules.yaml notes, survey zsi section 7): gap 9.35 from the 16.25 pad (outer d 35.0), spokes 6.7 at
 # 0 / 90 deg only. Evidence per via: a bare crop (view.py In3.Cu 46 x 46, zoom 6, --overlay none,
-# work\C\views\z3\j\<via>.png; contact sheets sheet1.png / sheet2.png) for which spokes exist, and measure.py cut across
+# work\Compact_Pro_PN_714_REV_D\views\z3\j\<via>.png; contact sheets sheet1.png / sheet2.png) for which spokes exist, and measure.py cut across
 # each doubtful spoke at r 11 / 13 / 15 (perpendicular, +-7, --thr 170; helper spk.py) for its width (raw; design = raw
 # - 0.7). Normal spokes read 6.3-8.6 raw there (flaring at r 15). Rule (as the planes): a spoke reading clearly narrow
 # (<= ~5.3 raw) at two radii is drawn with its measured width; one low reading beside normal ones = a scratch (standard).

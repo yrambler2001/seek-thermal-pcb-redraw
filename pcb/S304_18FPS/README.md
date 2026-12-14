@@ -141,7 +141,7 @@ Drafter d8s304f, reviewer r8s304f, no fixer (`reviews/step8_*.md`); the 3D model
 - **8b** (d8s304f): In2 DATA1 / DATA2 either side of V030 (8.17), the +2V8 bus x 55 -> 56 (8.12); TH1 In1 pad, TH2
   In2 pad (`MH_PTH_43_61_IN2`), 60.72.
 - **Review** r8s304f: 0 wrong, 0 doubtful.
-- **3D**: U3 C's 23-wire 0.24 mm die (stitches on the lands), the shutter, P3, L1-L3 (Taiyo Yuden BK20104), U2,
+- **3D**: U3 Compact_Pro_PN_714_REV_D's 23-wire 0.24 mm die (stitches on the lands), the shutter, P3, L1-L3 (Taiyo Yuden BK20104), U2,
   R1 / R2, the 0402s.
 - Shared build `output/sensor/S304 18FPS`: readback 0; DRC 0 / 0, V057 excluded.
 

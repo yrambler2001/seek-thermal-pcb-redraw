@@ -8,8 +8,8 @@
 # All THROUGH (r4v's survey; hole + ring on F.Cu and B.Cu at every one, In1-In4 barrels / pads where looked at): no span.
 # No net field (nets come from the two netlist readings).
 #
-# Found: the survey's 35 CE candidates (work\C\views\r4v\candidates.yaml) + a visual scan of the whole strip, 8 tiles
-# 150 x 120 mil per face (zoom 5, overlay none, F.Cu and B.Cu: work\C\views\vce\tile_F_* / tile_B_*), + measure.py holes
+# Found: the survey's 35 CE candidates (work\Compact_Pro_PN_714_REV_D\views\r4v\candidates.yaml) + a visual scan of the whole strip, 8 tiles
+# 150 x 120 mil per face (zoom 5, overlay none, F.Cu and B.Cu: work\Compact_Pro_PN_714_REV_D\views\vce\tile_F_* / tile_B_*), + measure.py holes
 # (d 4-14) over x 735-1002 on F.Cu (40 blobs) and B.Cu (38): every blob not on a candidate is a relief gap (d ~12, ~13
 # from a via: F (900.0, 47.5) of VCE001, F (808.9, 393.1) / B (809.2, 391.6), (809.3, 410.3) of VCE031, F (876.7, 415.0),
 # (876.5, 433.7) / B (876.8, 432.4) of VCE034; F (999.4, 354.7) belongs to E's via (1009.7, 346.8)). No via added, none

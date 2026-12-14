@@ -5,7 +5,7 @@
 # pcb/Compact_PN_297_REV_2/decisions/rules.yaml (pour -> track 6.89, -> lands / vias / rings / fiducials 8.4, J2's signal lands 7.18) make every edge.
 # No traced cuts, no holes, no local rules. Joins: pcb/Compact_PN_297_REV_2/decisions/joins/fcu_east.yaml.
 # Evidence: my measure.py readings on F.Cu (raw; design = raw edge moved 0.1 into the dark: F.Cu copper reads 0.2 wide),
-# crops in work\B\views\zfe\ (p_*.png photo | build pairs, sh_j1-3.png joins sheets, zc2.png zonecheck). Helpers there (they
+# crops in work\Compact_PN_297_REV_2\views\zfe\ (p_*.png photo | build pairs, sh_j1-3.png joins sheets, zc2.png zonecheck). Helpers there (they
 # only batch measure.py / view.py at points I chose, or do arithmetic on my private build's readback): pair.py, sheet.py,
 # rays.py, filldist.py, fillpiece.py, thin.py.
 # SIDES (decided vs mine, measure.py edgeline F.Cu --thr 155): top 23.3 vs raw 23.82 / 23.63 / 23.25 (x 920-1000 / 1100-1160 /

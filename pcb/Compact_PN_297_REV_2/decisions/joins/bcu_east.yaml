@@ -1,5 +1,5 @@
 # Board Compact_PN_297_REV_2 step 6c batch 2, B.Cu east joins: drafter zbe (Opus, 2026-12-01). Every GND via / land inside my zones
-# (zones/bcu_east.yaml) looked at on crops (work\B\views\zbe\*.png) and cut with measure.py Compact_PN_297_REV_2 (B.Cu, --thr 150, raw;
+# (zones/bcu_east.yaml) looked at on crops (work\Compact_PN_297_REV_2\views\zbe\*.png) and cut with measure.py Compact_PN_297_REV_2 (B.Cu, --thr 150, raw;
 # spoke widths across the spoke at mid gap). Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via reliefs gap 10.24 (was 11.0 until the relief survey srg) / spoke 5.91
 # (gap pieces rounded by relief_round B.Cu 3.0), pad pockets gap 9.84 / spoke 5.91 (square, corners r 3.0 by relief_pads;
 # J1's oval lands grow round, as the photo's pockets: J1.6 NE edge at y 420 1083.9 raw vs 1083.1, J1.8 NW 1100.5 vs 1101.4,

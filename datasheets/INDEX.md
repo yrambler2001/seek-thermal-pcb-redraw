@@ -36,7 +36,7 @@ Not saved, because no manufacturer copy could be fetched:
 
 ## Board Compact_PN_297_REV_2 (step 4a, agent r4p, 2026-11-30)
 
-Fetched with curl; each checked with `file` (PDF). Where the manufacturer's server refused curl, a distributor's copy of the manufacturer's document was taken (noted per row). Page numbers are PDF pages. Not saved: TDK's own MPZ1608 catalog (product.tdk.com answered 403 "Access Denied" to curl, also for the URL that worked on 2026-11-22); Panasonic's own EXB array PDF (industrial.panasonic.com/cdbs/www-data/pdf/AOC0000/AOC0000C14.pdf: no bytes within 120 s, twice). Note on the board-Compact_Pro_PN_714_REV_D row "4 x 10k resistor array, 0804 convex (Bourns CAY10)": CAY10-xxxJ4 is 2.0 x 1.0 mm at 0.50 mm pitch; Compact_PN_297_REV_2's (and Compact_Pro_PN_714_REV_D's) arrays are the 0.4 mm-pitch 1.4 x 0.6 mm class (Panasonic EXB-18V below).
+Fetched with curl; each checked with `file` (PDF). Where the manufacturer's server refused curl, a distributor's copy of the manufacturer's document was taken (noted per row). Page numbers are PDF pages. Not saved: TDK's own MPZ1608 catalog (product.tdk.com answered 403 "Access Denied" to curl, also for the URL that worked on 2026-11-22); Panasonic's own EXB array PDF (industrial.panasonic.com/cdbs/www-data/pdf/AOC0000/AOC0000C14.pdf: no bytes within 120 s, twice). Note on the Compact_Pro_PN_714_REV_D row "4 x 10k resistor array, 0804 convex (Bourns CAY10)": CAY10-xxxJ4 is 2.0 x 1.0 mm at 0.50 mm pitch; Compact_PN_297_REV_2's (and Compact_Pro_PN_714_REV_D's) arrays are the 0.4 mm-pitch 1.4 x 0.6 mm class (Panasonic EXB-18V below).
 
 | Part | Document (title / revision) | Source URL | Local file | Size (bytes) | Pinout | Land pattern / package |
 |---|---|---|---|---|---|---|

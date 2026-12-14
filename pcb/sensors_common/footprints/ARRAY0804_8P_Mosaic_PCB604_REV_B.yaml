@@ -4,7 +4,7 @@ model: {file: "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x040
 description: "0804 (2.0 x 1.0 mm) 4-element array, 0.5 mm row pitch (board Mosaic_PCB604_REV_B's ARRAY0804_8P): S304_9FPS's 10r resistor array; 8 lands 20 x 9, columns 1.1 mm apart; 1-4 down the -x column, 5-8 up the +x column"
 note: >-
   Board Mosaic_PCB604_REV_B's values (pcb/Mosaic_PCB604_REV_B/decisions/footprints/ARRAY0804_8P.yaml, the BK2010 ferrite arrays L5 / L2 of board Mosaic_PCB604_REV_B; geometry
-  and numbering only; renamed _A because board Nano_PCB5070_REV_8 has a different ARRAY0804_8P), verified on S304_9FPS's 10r array (the
+  and numbering only; renamed _Mosaic_PCB604_REV_B because board Nano_PCB5070_REV_8 has a different ARRAY0804_8P), verified on S304_9FPS's 10r array (the
   left one, ~(59.1, 414.3); the user's '10r' on IMG_9519) by fp3a (step 3, 2026-12-02): B.Cu, work/sensors/fp3a/
   arrmeas.py: the +x (free) column 70.95 / 70.25 / 70.25 / 69.94 .. 90.17 (B1) / 90.12 (B4) -> 19.2 / 20.2 long (Mosaic_PCB604_REV_B 20);
   the -x column's inner ends 47.28 / 48.26 / 48.14 / 48.01 (its outer ends join a bus bar) -> inner gap 22.45 (Mosaic_PCB604_REV_B 23.31:

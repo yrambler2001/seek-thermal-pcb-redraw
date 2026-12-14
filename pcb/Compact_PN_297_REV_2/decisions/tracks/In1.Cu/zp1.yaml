@@ -1,7 +1,7 @@
 # Board Compact_PN_297_REV_2 step 6b, In1.Cu: two short GND tracks of the In1 plane (drafter zp1, 2026-12-01). The photo shows NO relief gap
 # between the vias of each pair VE012 / VE013 (22.7 apart) and VE021 / VE022 (26.4 apart): solid copper from the N gap
 # pieces to the S gap pieces, while each via's outer pieces are the standard ones (Step 6a results, known place; survey
-# crop work\B\views\zsp\rule_In1_VE012_VE022_pairs.png). Construction (the simplest the tool has; the user prefers tracks
+# crop work\Compact_PN_297_REV_2\views\zsp\rule_In1_VE012_VE022_pairs.png). Construction (the simplest the tool has; the user prefers tracks
 # to hand-drawn zones): both vias keep the standard plane relief (joins/planes_in1.yaml), and a GND track as wide as the
 # relief disc (22.5) runs from via centre to via centre: a track is copper over the relief keep-outs (they only stop zone
 # fills), so it restores exactly the band between the two discs' tangents (the facing E / W gap pieces lie within +-11.24

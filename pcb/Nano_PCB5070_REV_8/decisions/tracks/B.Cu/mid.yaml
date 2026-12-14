@@ -6,7 +6,7 @@
 # VL042's ring overlapping J3.24 (joined without a track); g02's region below R4 (x 340-475, y 500-530) and its finger
 # x ~445; g01's right frame with its tip at (627, 423). All broad pour fill / spokes, no other constant-width trace in them.
 # Evidence: measure.py Nano_PCB5070_REV_8 cut B.Cu (--len 4-10; local Otsu, laminate ~70-90 / copper ~230-255) at points chosen by eye on
-# view.py crops (work\D\views\bbm\); a helper in the bbm scratchpad only batches measure.py cut at those points.
+# view.py crops (work\Nano_PCB5070_REV_8\views\bbm\); a helper in the bbm scratchpad only batches measure.py cut at those points.
 # "c" = centreline constant: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals.
 # Widths are raw readings (B.Cu offset 0): thin 2.9-4.0 -> w 3.5, mid 7.1-7.5 -> w 7.4.
 # Ends: a pad / via name when the measured axis passes within ~1 mil of its centre (that last piece aimed at it; shifts

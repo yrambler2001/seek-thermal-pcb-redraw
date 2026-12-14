@@ -11,7 +11,7 @@
 #   - Compact_PN_297_REV_2: U5 is family:S25FL032P (same pin order, GND one slot lower), so Compact_PN_297_REV_2 cannot map T_U5: omit [T_U5, u5_gnd]
 #     and place its U5 at [3000, 1400] with the same six SPIFI wires (the signal pins land where the stock's do; the
 #     labels stay on the wires); its VCC / GND pins sit 100 mil right of the origin: VCC stub to the rail at
-#     [3100, 600], GND stub to a GND symbol at [3100, 2100] ("Compact_PN_297_REV_2 copies the layout"; tried in work/schematic/dm2/B_sch/);
+#     [3100, 600], GND stub to a GND symbol at [3100, 2100] ("Compact_PN_297_REV_2 copies the layout"; tried in work/schematic/dm2/Compact_PN_297_REV_2_sch/);
 #     its fields as the template's U5: field_at Reference [3450, 1500], Value [3450, 1600].
 description: "SPI flash: U2 unit C (SPIFI) face to face with U5 (W25Q32JV) and C22 on +2V8, SPIFI_* local labels on the six lines; boards Mosaic_PCB604_REV_B, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 (C22 for Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D orientation, Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 turn it; Compact_PN_297_REV_2 places its S25FL032P U5 itself)"
 uses:

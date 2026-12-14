@@ -1,6 +1,6 @@
 # team 1, In4.Cu: the layer is one solid plane, split by thin slots (dark gaps ~5-6 mil wide, measure.py width --dark
 # at (85,637) 5.8, (450,462) 5.7, (570,350) 6.2) into 3 copper regions. There are no traces on this layer. Every via was
-# looked at in 130-mil tiles at zoom 5 (work\A\views\n1_In4\t_*.png). It was also checked with measure.py level at
+# looked at in 130-mil tiles at zoom 5 (work\Mosaic_PCB604_REV_B\views\n1_In4\t_*.png). It was also checked with measure.py level at
 # 36 points on a circle r=11 mil around it (r 1 mil discs): 20 vias are all light (220-240, plane copper right up to
 # the barrel, no ring; also checked at r=5/7/9) and 131 are all dark (90-130, anti-pad d ~26, no spokes). No via was
 # in between. Slot continuity checked at zoom 7-16 along the whole path, including every place where a slot runs into

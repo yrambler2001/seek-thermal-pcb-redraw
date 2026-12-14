@@ -6,7 +6,7 @@
 # Tools: measure.py Compact_Pro_PN_714_REV_D ... F.Cu with a fixed --thr 150 (laminate ~80-90 / copper ~220-226 on F.Cu; the survey's threshold): edgeline
 # (board-edge pieces, the U3 row, the pocket sides), edges (rays and straight cuts), cut (spoke widths). Design = raw +- the F.Cu
 # offset +0.2: a copper edge reads 0.1 too far into the copper, so every traced edge below is the raw edge moved 0.1 into the dark.
-# Helpers (work\C\views\zfw\, only batch measure.py at points I chose / arithmetic on my numbers / tile view.py crops): rays.py (radial
+# Helpers (work\Compact_Pro_PN_714_REV_D\views\zfw\, only batch measure.py at points I chose / arithmetic on my numbers / tile view.py crops): rays.py (radial
 # `edges` rays), cfit.py (circle fits through my points), spokes.py (spoke cuts at r 11.3 / 12.8 / 14.3), sheet.py (contact sheets),
 # overlap.py (shapely: my outlines vs the east drafter's ZFE* from the readback), notes_zones.py (writes these notes). Checks: draw.py Compact_Pro_PN_714_REV_D --work zfw
 # --drc --no-photos, zonecheck.py Compact_Pro_PN_714_REV_D F.Cu --work zfw --box 0 0 725 472 / 780 20 830 200, trackcheck.py Compact_Pro_PN_714_REV_D F.Cu --work zfw.

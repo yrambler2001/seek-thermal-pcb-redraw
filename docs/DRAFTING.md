@@ -524,8 +524,8 @@ other-net lands 6.9 (outer layers), to tracks 7.3, to via rings 7.5, to unconnec
   same-net zones of the same priority that overlap): KiCad gives the gap / overlap to the zone with the larger
   UUID. The build fixes every zone's UUID (uuid5 of board + zone id, 2026-12-11), so the result repeats, but the
   winner is a hash, not a decision: give the zone that should win one priority more than its partner (check that
-  it does not then tie with a neighbour at that priority). Check: `draw.py <B> --work <id>` and
-  `draw.py <B> --work <id>2 --uuid-invert` (every tie the other way), then `samecopper.py` of the two: every fill
+  it does not then tie with a neighbour at that priority). Check: `draw.py <board> --work <id>` and
+  `draw.py <board> --work <id>2 --uuid-invert` (every tie the other way), then `samecopper.py` of the two: every fill
   that differs depends on a tie and needs a priority (fx3, `schematic/reviews/fill_determinism_fx3.md`).
 - **Channels along a pour's own-net tracks** (board Compact_PN_297_REV_2's B.Cu, the user's choice C4a-2a): where the photo's pour
   keeps a gap from a track of its own net (bare channels on both sides), give the track `pour_gap: G` (all segments)
@@ -625,9 +625,9 @@ exactly that (it never moves anything), checks and reviewers verify. Background:
 |---|---|---|
 | `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: "Symbol files" below; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
 | `schematic_common/templates/<name>.yaml` | template agents | a circuit drawn once in local coordinates with generic refs (`T_C1`), placed by sheets |
-| `pcb/<B>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
-| `pcb/<B>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
-| `pcb/<B>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
+| `pcb/<board>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
+| `pcb/<board>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
+| `pcb/<board>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
 
 Part fields are NOT written here: Value, MPN, Manufacturer, Replacement MPN, Replacement Manufacturer, Datasheet,
 Description and DNP come from the board's `parts.yaml` / `parts/*.yaml` (`value`, `mpn`, `manufacturer`,
@@ -635,8 +635,8 @@ Description and DNP come from the board's `parts.yaml` / `parts/*.yaml` (`value`
 second source, RP 2026-12-07: optional, written like MPN / Manufacturer onto the symbol AND the footprint (hidden on
 F.Fab; the part's properties in the PCB editor), so parity finds the same fields (KiCad flags a symbol field the
 footprint lacks: `footprint_symbol_field_mismatch`; rebuild the PCB with the parts change, and check a `--work`
-schematic against that PCB: `sch.py <B> --work N --pcb-dir work/<B>/drafts/N`); in the standard BOM as two columns,
-not in the JLCPCB BOM); the Footprint field is the built PCB's footprint ID (`output/<board folder>/<B>.kicad_pcb`). Every part
+schematic against that PCB: `sch.py <board> --work N --pcb-dir work/<board>/drafts/N`); in the standard BOM as two columns,
+not in the JLCPCB BOM); the Footprint field is the built PCB's footprint ID (`output/<board folder>/<board>.kicad_pcb`). Every part
 needs a `value` (for an empty one KiCad's netlist takes the ref, and parity then flags the footprint).
 
 ### Symbol files (`schematic_common/symbols/<Name>.yaml`, mm)
@@ -705,7 +705,7 @@ units:
 - Pages: A4 = 11693 x 8268 mil, A3 = 16535 x 11693 mil. Keep 400 mil inside the page edge (the frame) and keep the
   title block (bottom-right, about 4330 x 1340 mil inside the frame) clear: the tool warns.
 - A point is `[x, y]` or **`REF.PIN`** = that pin's end (the unit holding the pin must be placed on the same sheet).
-  `tools/sch.py <B> --work <id> --pins U4,R19` prints every placed pin: sheet, unit, name, `[x, y]`, the way it
+  `tools/sch.py <board> --work <id> --pins U4,R19` prints every placed pin: sheet, unit, name, `[x, y]`, the way it
   points out of the body, the PCB net.
 - Angles: `rot` 0 / 90 / 180 / 270 = KiCad's (counter-clockwise); `mirror: x` (top <-> bottom) or `mirror: y`
   (left <-> right), applied after the rotation, as KiCad does. `dir: up | down | left | right` = which way a power
@@ -720,8 +720,8 @@ date: "2026-12-04"
 rev: "1"
 company: ""
 comments: ["Redrawn from photos 2026"]        # title block comment lines (up to 9 with the original's)
-paper: A3                                      # the root sheet <B>.kicad_sch (content: sheets/root.yaml)
-sheets:                                        # sub-sheets: one file <B>_<id>.kicad_sch each (or `file:`)
+paper: A3                                      # the root sheet <board>.kicad_sch (content: sheets/root.yaml)
+sheets:                                        # sub-sheets: one file <board>_<id>.kicad_sch each (or `file:`)
   - {id: supply, name: "Power supply", parent: root, page: 2, paper: A3,
      at: [12000, 2000], size: [2000, 1500],    # the sheet symbol on its parent sheet
      pins: [{name: VIN, at: [12000, 2400], shape: input}]}   # a sheet pin on the symbol's edge; its name =
@@ -805,7 +805,7 @@ templates:
   nearer. A template's ref cannot take another `field_at` per board: omit it and place the part on the template's
   point with its own (Mosaic_PCB604_REV_B's camera sheet: T_L2).
 - **Pad maps** (`padmaps:`; also in a template, its `ref` mapped like the template's refs, dropped with an omitted
-  ref or by `id`): the part's lands drawn from the board's own footprint (`pcb/<B>/decisions/footprints/` or the shared
+  ref or by `id`): the part's lands drawn from the board's own footprint (`pcb/<board>/decisions/footprints/` or the shared
   folder) with the part's `at` / `rot` / `side` (the PCB build's geometry, `decisions.Design.place`), as seen from
   `view` (default the part's side; `bottom` = the board turned over, the top view mirrored left <-> right, as a
   pogo fixture sees the lands): every pad's outline (circle, oval, rect, roundrect, chamfrect, custom) at its true
@@ -866,10 +866,10 @@ Several names on one net (ERC warns `multiple_net_names`): global label > power 
 hierarchical label; equal kinds: the alphabetically first; across the hierarchy at equal kind the higher sheet's
 name wins. KiCad 10 has no setting that drops the sheet path of local labels. Drafters label nets as a designer
 would (global labels / power symbols for nets that leave a sheet or the board, local labels inside a sheet, short
-obvious nets may stay unnamed); `tools/sch.py --names <B> --work <id>` then lists KiCad's name of every PCB net
+obvious nets may stay unnamed); `tools/sch.py --names <board> --work <id>` then lists KiCad's name of every PCB net
 (`net_names.yaml`, PCB name -> KiCad name) for the PCB rename.
 
-**Intersheet references** are on: the writer merges KiCad's setting into `<B>.kicad_pro` (and the pair project), so
+**Intersheet references** are on: the writer merges KiCad's setting into `<board>.kicad_pro` (and the pair project), so
 beside every global label KiCad prints the other pages holding that name, `[2,5]` (nothing when no other page has
 it); keep about 250 mil free past each global label's end for it, 70 mil more per extra page
 (`schematic/reviews/tool_tx.md`).
@@ -877,17 +877,17 @@ it); keep about 250 mil free past each global label's end for it, 70 mil more pe
 ### Commands
 
 ```
-.venv\Scripts\python.exe tools\sch.py <B> --work <id>            draw into work/<B>/schematic/<id>/ (+ a PCB project copy)
-.venv\Scripts\python.exe tools\sch.py <B> --work <id> --pcb-dir work\<B>\drafts\<id>
+.venv\Scripts\python.exe tools\sch.py <board> --work <id>        draw into work/<board>/schematic/<id>/ (+ a PCB project copy)
+.venv\Scripts\python.exe tools\sch.py <board> --work <id> --pcb-dir work\<board>\drafts\<id>
                                                                 the PCB project copied from a private draw.py --work
                                                                 build (part fields changed since output/<board folder>: parity)
-.venv\Scripts\python.exe tools\sch.py <B> --work <id> --pins U4   placed pins of U4 (mil)
-.venv\Scripts\python.exe tools\sch.py --names <B> --work <id>     KiCad's net names vs nets.yaml -> net_names.yaml
+.venv\Scripts\python.exe tools\sch.py <board> --work <id> --pins U4  placed pins of U4 (mil)
+.venv\Scripts\python.exe tools\sch.py --names <board> --work <id>  KiCad's net names vs nets.yaml -> net_names.yaml
 .venv\Scripts\python.exe tools\sch.py --lib --gallery             check the family symbols; all units on one sheet + PDF
 .venv\Scripts\python.exe tools\sch.py --pair S304_9FPS+Mosaic_PCB604_REV_B combined pair project in work/pairs/S304_9FPS_Mosaic_PCB604_REV_B/
                                                                 (--work NAME: work/pairs/NAME/; --publish: output/pairs/S304 9FPS + Mosaic PCB604 REV B/)
 ```
-Only the orchestrator runs `sch.py <B>` without `--work` (it writes `output/<board folder>/`). Checks of a drawn schematic:
+Only the orchestrator runs `sch.py <board>` without `--work` (it writes `output/<board folder>/`). Checks of a drawn schematic:
 `tools/schcheck.py` (ERC, parity with the PCB, netlist vs nets.yaml, drawing lint).
 
 **Pair projects**: both boards' sheets under one root (board root = a sub-sheet), refs prefixed `S_` (sensor board)
@@ -910,7 +910,7 @@ sheet by sheet, reviewers check against the rule numbers, `tools/schcheck.py` en
 checks; everything else is checked by reviewers on the 150 dpi PNG at 100 % (only what shows at 1x).
 Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files"). The rules were tried on a sample
 (board Mosaic_PCB604_REV_B's overview + Power sheet, 26 parts: lint 0, its 11 nets pad for pad equal to the PCB): decisions in
-`work/schematic/sg/A_sch/`, pictures `work/schematic/sg/A_power_sample-1.png` / `-2.png`.
+`work/schematic/sg/Mosaic_PCB604_REV_B_sch/`, pictures `work/schematic/sg/Mosaic_PCB604_REV_B_power_sample-1.png` / `-2.png`.
 
 ### 1. Pages, blocks, sheets
 
@@ -920,7 +920,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / A-D on A4; reviewers point at places
    as "Power B3"). Everything stays 300 mil inside the inner border (x, y >= 700 mil) and off the title block: A3
    x > 11800 and y > 9950, A4 x > 6950 and y > 6500 **[tool warns]**. Title block: `schematic.yaml` (title
-   "Board <B>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"); sub-sheets
+   "Board <board>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"); sub-sheets
    "<title>: <sheet name>" (the tool's default).
 3. **Blocks**: one function per block, each in a dashed frame (`frames:`) with a title "<function>: <in> -> <out>
    (<main ref>)", e.g. "Buck converter: VBUS -> VDD 2.28 V (U4)". Frames 300 mil apart, never overlapping;

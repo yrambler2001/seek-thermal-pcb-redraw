@@ -25,7 +25,7 @@
 #     5-8: omit [T_R3, r3_pullups] and place their R3 at local [10100, 900] rot 90 (pads 5-8 on the left, top to
 #     bottom DBGEN, RESET_N, TMS_SWDIO, TCK_SWCLK; 4-1 on the right), field_at Reference [10100, 1300, center],
 #     Value [10100, 1400, center], the same four 200 mil stubs to local labels at x 9700 (their names in that
-#     order) and the same VDD comb (x 10500, VDD at [10500, 600]) (work/schematic/dm2/A_sch/).
+#     order) and the same VDD comb (x 10500, VDD at [10500, 600]) (work/schematic/dm2/Mosaic_PCB604_REV_B_sch/).
 #   - C19: Nano_PCB5070_REV_8 has GND on pad 1 (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D: RESET_N): Nano_PCB5070_REV_8 `turn: [T_C19]`.
 #   - Pad map: Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 top view (J1 on the top side), up to 2000 x 1800 mil; Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D bottom view, 1700 x 2000.
 # Nets: labels / power symbols use the family names (naming_nets.md): TCK_SWCLK, TMS_SWDIO, TDI, TDO_SWO, RESET_N,

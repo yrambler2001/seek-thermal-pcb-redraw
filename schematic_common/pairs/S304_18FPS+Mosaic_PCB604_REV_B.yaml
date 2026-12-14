@@ -2,7 +2,7 @@
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
 # drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2" (7a), pcb/S304_18FPS/reviews/
 # step4c_sense_sc304.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (the grounded SPI pins).
-# The map's keys: schematic_common/pairs/S304_9FPS+A.yaml (header) and tools/schcheck.py (PAIR_DOC).
+# The map's keys: schematic_common/pairs/S304_9FPS+Mosaic_PCB604_REV_B.yaml (header) and tools/schcheck.py (PAIR_DOC).
 pair: S304_18FPS+Mosaic_PCB604_REV_B
 complete: Compact_Pro_PN_714_REV_D
 split: "S304_18FPS + Mosaic_PCB604_REV_B = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."

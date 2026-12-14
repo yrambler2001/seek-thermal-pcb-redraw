@@ -6,7 +6,7 @@ description: "ST micro QFN-8L 2.5 x 1.2 mm, 0.5 mm pitch (L3 ECMF02-4CMX8, board
 note: >-
   Board Compact_PN_297_REV_2, drafter p3bs1 (step 3, 2026-11-30). Compact_PN_297_REV_2's OWN type: Compact_Pro_PN_714_REV_D's candidate QFN8_2.5x1.2_P0.5_BE differs by more than
   ~0.5 mil (Compact_Pro_PN_714_REV_D: inner gap 16.54 on the corner bars / 18.1 on the middle bars, bars 25.03 / 24.25 long and 7.4 tall, rows
-  19 / 20 / 20 whole mils; B: one gap 17.27 for all bars, bars ~23.5 long and 7.65 tall, rows on 0.5 mm). Pin numbering
+  19 / 20 / 20 whole mils; Compact_PN_297_REV_2: one gap 17.27 for all bars, bars ~23.5 long and 7.65 tall, rows on 0.5 mm). Pin numbering
   and component view as Compact_Pro_PN_714_REV_D's (ST's p.1 drawing: pin-1 dot top-left, long axis vertical; ST names but does not number
   the pins: numbered counter-clockwise from the dot, 1 VBUS, 2 D-, 3 D+, 4 ID down the left, 5 GND, 6 D+, 7 D-, 8 GND
   up the right). Placed with rot 180 on the bottom (as Compact_Pro_PN_714_REV_D's L3): board offset = (-x_local, +y_local), pin 1 at the

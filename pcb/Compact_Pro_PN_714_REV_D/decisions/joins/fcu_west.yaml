@@ -1,9 +1,9 @@
 # Board Compact_Pro_PN_714_REV_D step 6c batch 2: how the GND vias and lands inside the west F.Cu pours join them (drafter zfw, 2026-11-27). One entry per via /
 # land whose join is not KiCad's default for it (vias: no entry = solid; lands: the zones' connect: thermal = KiCad's 4-spoke relief).
 # Decided reliefs (rules.yaml notes): vias gap 9.4 / spoke 7.1, lands gap 8.75 / spoke 6.9, spokes at 0 / 90 deg only.
-# Evidence: bare crops (view.py Compact_Pro_PN_714_REV_D F.Cu X Y 50-56 --zoom 5-10 --overlay none; contact sheets work\C\views\zfw\sh_joins1.png, sh_c25.png), the
-# survey's per-direction table (work\C\views\zso\vj_gnd.tab: J = copper at the cut, else gap / outer radius), and my spoke cuts (helper
-# work\C\views\zfw\spokes.py: measure.py Compact_Pro_PN_714_REV_D cut F.Cu across each spoke at r 11.3 / 12.8 / 14.3 from the via centre, --len 7 --thr 150; raw,
+# Evidence: bare crops (view.py Compact_Pro_PN_714_REV_D F.Cu X Y 50-56 --zoom 5-10 --overlay none; contact sheets work\Compact_Pro_PN_714_REV_D\views\zfw\sh_joins1.png, sh_c25.png), the
+# survey's per-direction table (work\Compact_Pro_PN_714_REV_D\views\zso\vj_gnd.tab: J = copper at the cut, else gap / outer radius), and my spoke cuts (helper
+# work\Compact_Pro_PN_714_REV_D\views\zfw\spokes.py: measure.py Compact_Pro_PN_714_REV_D cut F.Cu across each spoke at r 11.3 / 12.8 / 14.3 from the via centre, --len 7 --thr 150; raw,
 # design = raw + 0.2; the pads by plain cuts at mid gap). The normal F.Cu via spoke reads 6.87 +- 0.19 raw (survey, n 68, 6.41-7.35) and the
 # land spoke 6.73 (6.43-6.97): every spoke below reads within that spread at its narrowest -> the standard widths. Checked on my build
 # (view.py ... --overlay auto --fill --work zfw, sh_jfill.png / sh_pads1.png): every listed spoke drawn where the photo has it.

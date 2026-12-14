@@ -26,7 +26,7 @@
 # (VCW001 0.27). Three vias are placed from B.Cu (F ring hidden or not usable):
 # VCW003, VCW022 (B ring - local B-F offset of 5 neighbours free on both faces), VCW031 (4 neighbours); their notes give
 # the neighbours and a drill-based check. VCW002 / VCW026 / VCW032 use partial F rings (10-14 of 24 sectors), checked
-# against Compact_PN_297_REV_2 + local offset (within 0.2 / 0.2 / 0.5).
+# against B + local offset (within 0.2 / 0.2 / 0.5).
 #
 # Type statistics, area CW (ringfit / circle; d in mil):
 #   hole F median 7.10 (5.66-8.01, n 33); hole B median 7.15 (6.53-8.20, n 33) -> the common drill. The three F holes of

@@ -3,7 +3,7 @@
 # no R via joins a plane, every other via sits in a rule anti-pad (no entry). The decided relief (rules.yaml notes, survey
 # zsi section 1): copper disc d = finished hole + 12.2 (L 20.25, S 18.4) centred on the via, relief gap 7.45, four spokes
 # 5.4 on the exact diagonals (join: spokes, disc: the build's board-Nano_PCB5070_REV_8 mechanism).
-# Evidence per via: a bare-photo crop (view.py 44 x 44 mil, zoom 5, work\C\views\zp\j\<layer>_<via>.png, contact sheets
+# Evidence per via: a bare-photo crop (view.py 44 x 44 mil, zoom 5, work\Compact_Pro_PN_714_REV_D\views\zp\j\<layer>_<via>.png, contact sheets
 # sh_In1_*.png / sh_In4_*.png), zoomed crops of the doubtful ones (sh_k_0.png 40 x 40 zoom 8, sh_k2_0.png 16 x 16 zoom 14),
 # and one measure.py `cut` across every spoke at r 11.5 / 12.5 / 13.5 / 14.5 from the via centre, perpendicular to the
 # spoke, +-6, --thr 165 (helpers spokes.py / spokes_r.py -> spokes*.out; spk_sum.py tabulates; gen_joins.py formats these

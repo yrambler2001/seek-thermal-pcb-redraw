@@ -1,5 +1,5 @@
 # Fab outputs of board Nano_PCB5070_REV_8 (step 9, the user's choices 2026-11-25: as board Mosaic_PCB604_REV_B). tools/fab.py Nano_PCB5070_REV_8 writes them from the
-# built boards (out/Nano_PCB5070_REV_8, out/D-<variant>) into out/Nano_PCB5070_REV_8/fab/<set>/. Every value here is a decision; fab.py only exports as
+# built boards (out/Nano_PCB5070_REV_8, out/Nano_PCB5070_REV_8-<variant>) into out/Nano_PCB5070_REV_8/fab/<set>/. Every value here is a decision; fab.py only exports as
 # written. Units mil unless written "mm".
 sets:
   - {name: faithful, finishes: [ENIG, HASL_SnPb, HASL_leadfree, OSP], note: "user (2026-11-25): the design as decided with a spec sheet, finishes as Mosaic_PCB604_REV_B (ENIG = the original's, leaded / lead-free HASL, OSP); one zip per finish; the Gerbers are the same, the finish is in the job file, the notes and the drawing"}

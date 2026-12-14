@@ -4,7 +4,7 @@ model: {file: "../sensors_common/models/TaiyoYuden_BK20104M121-T.step", offset: 
 description: "0804 (2.0 x 1.0 mm) 8-terminal chip array, 0.5 mm pitch (board Nano_PCB5070_REV_8's ARRAY0804_8P): S304_Nano_27FPS's R2 (10R x 4), L1, L2, L3; 8 lands 10.45 x 21.8, rows 43.64 apart; 1-4 along the +y row from -x, 5-8 back along the -y row"
 note: >-
   Board Nano_PCB5070_REV_8's values (pcb/Nano_PCB5070_REV_8/decisions/footprints/ARRAY0804_8P.yaml, the BK20104M121-T bead arrays L2 / L5; geometry and
-  numbering only; renamed _D because board Mosaic_PCB604_REV_B has a different ARRAY0804_8P), verified on S304_Nano_27FPS by fp3a (step 3,
+  numbering only; renamed _Nano_PCB5070_REV_8 because board Mosaic_PCB604_REV_B has a different ARRAY0804_8P), verified on S304_Nano_27FPS by fp3a (step 3,
   2026-12-02): B.Cu, work/sensors/fp3a/arrmeas.py (measure.py's profile / Otsu code), four parts, 32 lands. U1 (vertical):
   left column 362.5-362.98 .. 384.12-384.25 (21.5 long, 4 lands), right column inner ends 405.75-406.16, B4 405.9-427.4
   (21.3) -> column centres 373.4 / 416.65 = 43.25 apart, inner gap 21.7; row pitch 19.73 / 19.73 (residuals <= 0.21);

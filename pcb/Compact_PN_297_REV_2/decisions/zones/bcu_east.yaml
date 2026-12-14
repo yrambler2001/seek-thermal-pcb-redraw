@@ -6,7 +6,7 @@
 # cuts through same-net via centres where the photo's copper ends at the via (VE012's west end, VE014's north half).
 # Bottom side: the decided line y 440.49 (ZBE06). Pockets without a cause / known places: the drafter's report.
 # Measurements: measure.py Compact_PN_297_REV_2 on B.Cu, --thr 150 (laminate ~75 / copper ~225), raw unless marked; design = raw + 0.1 per edge
-# (B.Cu offset +0.2 on a width). Crops work\B\views\zbe\*.png. Groups: pcb/Compact_PN_297_REV_2/netlist/agreed/B.Cu.east.yaml (eastgNN).
+# (B.Cu offset +0.2 on a width). Crops work\Compact_PN_297_REV_2\views\zbe\*.png. Groups: pcb/Compact_PN_297_REV_2/netlist/agreed/B.Cu.east.yaml (eastgNN).
 # Seven zones, priorities 20-27 (every pair of my GND outlines that touch has its own priority; the VDD wedge ZBE07 the lowest:
 # on the photo it keeps the zone rule from ZBE05's GND tip, not the other way round); min_width 3.0 everywhere (below the narrowest joining copper: the GND band y ~319 3.9, the strip x ~1173 3.95, the spokes 5.91).
 #

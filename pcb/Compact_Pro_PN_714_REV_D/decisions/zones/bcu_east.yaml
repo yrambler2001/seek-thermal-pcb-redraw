@@ -4,10 +4,10 @@
 # centrelines) wherever the rules make the photo's gap, and are traced only along the board-edge pull-back, free edges and
 # where a rule would leave copper the photo has not (or would make a GND piece run into another one). All numbers are mine:
 # measure.py Compact_Pro_PN_714_REV_D on B.Cu, fixed --thr 150 (laminate ~75 / copper ~220-230), raw values unless marked; design edge = raw edge
-# moved 0.05 toward the copper (B.Cu offset -0.1 on a width), pull-back design = raw + 0.05. Helpers (work\C\views\zbe\, they
+# moved 0.05 toward the copper (B.Cu offset -0.1 on a width), pull-back design = raw + 0.05. Helpers (work\Compact_Pro_PN_714_REV_D\views\zbe\, they
 # only batch measure.py at points I chose): rays.py (radial `edges` rays from a point: relief / clearance radii), spk.py
-# (`cut` across a via spoke at r 11.5 / 12.8 / 14.0). Crops: work\C\views\zbe\p*_bare.png / p*_ov.png (photo), b*.png (build).
-# Seven pieces, one zone each (the agreed reading C/netlist/agreed/B.Cu.east.yaml): ZBE01 VE006's piece, ZBE02 eastg46
+# (`cut` across a via spoke at r 11.5 / 12.8 / 14.0). Crops: work\Compact_Pro_PN_714_REV_D\views\zbe\p*_bare.png / p*_ov.png (photo), b*.png (build).
+# Seven pieces, one zone each (the agreed reading pcb/Compact_Pro_PN_714_REV_D/netlist/agreed/B.Cu.east.yaml): ZBE01 VE006's piece, ZBE02 eastg46
 # (VE010), ZBE03 eastg47 (U4 area), ZBE04 / ZBE05 eastg44 (the region VE014-VE018 / R24.1's strip + blob: joined only
 # through the track TBF007 and R24.1, so two zones), ZBE06 eastg53's east part (L4.1's band / stem / foot), ZBE07 eastg55.
 # Priorities 10-14 (two pairs reuse one: ZBE01 / ZBE06 = 10, ZBE02 / ZBE07 = 11, far apart); no two of my outlines touch

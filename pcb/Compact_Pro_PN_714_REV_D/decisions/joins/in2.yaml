@@ -1,7 +1,7 @@
 # Board Compact_Pro_PN_714_REV_D step 6c batch 1: how the GND vias join the In2.Cu pours (drafter z2, 2026-11-27). One entry per GND via inside my
 # zones (zones/in2.yaml Z201 main pour = agreed In2 i2g01, Z202 island Q = i2g10, Z203 VW025's island) and per unjoined
 # GND via whose anti-pad makes a pour edge. Method: a bare-photo crop of every via (view.py 46 x 46 mil, zoom 5,
-# work\C\views\z2\j\<via>.png; contact sheets sh1.png / sh2.png; zoom-10 crops of the doubtful ones), then one
+# work\Compact_Pro_PN_714_REV_D\views\z2\j\<via>.png; contact sheets sh1.png / sh2.png; zoom-10 crops of the doubtful ones), then one
 # measure.py `cut` across every spoke at r 12.0 / 13.5 from the via centre, perpendicular to it, +-6, --thr 165 (helper
 # spk.py writes the points, mb.py batches measure.py: spk.out; spk2.spec at r 9-17 for the exceptions). In2 spokes read
 # 6.8-8.0 raw (= 6.3-7.5 design, offset -0.5), so the decided relief (rules.yaml notes: gap 9.5, spoke 6.8, N / E / S /

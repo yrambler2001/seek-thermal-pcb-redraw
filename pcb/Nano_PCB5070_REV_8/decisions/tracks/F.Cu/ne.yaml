@@ -3,7 +3,7 @@
 # pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml. Every owned group is drawn as plain tracks (the "islands" g83-g85 / g92-g98 are a land and
 # a via inside one dark border joined by a link and nothing else: the link is the track, no island pour copper is left
 # for the zones step). Nothing of g01 (GND pour) is drawn: every part of it in this area is pour fill (see the report).
-# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu at points chosen by eye on view.py crops (work\D\views\fne\), --len 3.5-14 (short at
+# Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu at points chosen by eye on view.py crops (work\Nano_PCB5070_REV_8\views\fne\), --len 3.5-14 (short at
 # bends / near lands), Otsu threshold of each spot (laminate ~75-90, copper ~225-250, thr ~154-164). "c" = centreline
 # constant: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals, readings in path order.
 # Widths are raw readings (F.Cu offset 0): thin traces read 2.8-4.1 -> w 3.5; links whose narrowest reading is 9.4-12

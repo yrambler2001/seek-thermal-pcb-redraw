@@ -952,7 +952,7 @@ copper (but there is a trace) are very dark on raw renderers, how can we render 
   (raw - a 6 px blur); 4 **XRayDetail**: the local detail alone (traces as lines whatever the level around them; no
   absolute level). In KiCad: render 1 on the In1 / In2 photo layers as before, 2-4 on User.12-14 (inputs.yaml
   `kicad_extra_photos`), presets "Photo In1.Cu, X-ray 2 global" etc. The review pages still show render 1.
-- **Drawing (option A)**: `output/user/<B> draw/` = a copy of the shared project for the user's drawing (draw.py never
+- **Drawing (option A)**: `output/user/<board> draw/` = a copy of the shared project for the user's drawing (draw.py never
   writes there). The user routes In1 / In2 tracks in KiCad and saves; `tools/kicad_import.py <board>` compares the
   copy's inner tracks with the decisions (chains between via / pad centres; unchanged, re-routed with the same ends =
   same id, removed, new = TU001 ...) and `--write` puts them in `decisions/tracks/<layer>/user.yaml` (the user's
@@ -964,14 +964,14 @@ copper (but there is a trace) are very dark on raw renderers, how can we render 
 ### The user's inner tracks, imported (drawn 2026-12-03, imported 2026-12-04)
 
 The user drew In1 / In2 on all five (S304_9FPS in the shared `output/sensor/S304 9FPS`, "i updated 2 s304 half accidentally so use
-only those i specify"; the others in `output/user/<B> draw`): "thin wires are placed correctly IMHO. power wires/planes are
+only those i specify"; the others in `output/user/<board> draw`): "thin wires are placed correctly IMHO. power wires/planes are
 not placed (wired with previous thin wiring) since it is hard to see them on xray"; the GND planes were removed in the
 copies to see the X-ray ("pls get gnd planes back"). Then, being no KiCad expert: "i believe you need to place those
 wires correctly"; power nets **a** (kept thin: placeholders that join the right vias; the schematic needs only the
 joins); "do".
 
 - **Kept**: the drawings in `work/<board>/user_drawing_2026-12-03/` (the board, project, local settings); the used copies
-  renamed (removed 2026-12-13); fresh `output/user/<B> draw/` made from the rebuilt boards (images at 100 %
+  renamed (removed 2026-12-13); fresh `output/user/<board> draw/` made from the rebuilt boards (images at 100 %
   opacity: the user found the X-ray dark at KiCad's 60 %).
 - **Imported** (`kicad_import.py --write`): S206_32FPS 5 + 6, S206_8FPS 5 + 5, S304_18FPS 3 + 1, S304_9FPS 5 + 8,
   S304_Nano_27FPS 3 + 7 entries in `tracks/In1.Cu|In2.Cu/user.yaml` (re-routed tracks keep their ids; new ones TU001 ...;
@@ -1029,4 +1029,4 @@ up.
 
 ## Next steps
 
-**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `output/<board folder>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `output/<board folder>/[jlcpcb/|pcbway/]pcb review/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_32FPS V002, S304_18FPS C6.2 / C1.2: "G5 results"); S304_Nano_27FPS's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); Compact_PN_297_REV_2's U3 variant. **After S5 (2026-12-03 / 04)**: X-ray renders 2-4 in KiCad; **the user's inner tracks imported on all five** ("The user's inner tracks, imported": power nets kept thin, the user's a), rebuilt with the planes, innercheck clean, DRC 0 / 0, fab sets redone (gerbcheck equal); fresh `output/user/<B> draw/` copies for any further drawing. **Next**: the schematic for all nine boards (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 + the five sensor boards; sensor + Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 = split Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D): method page first.
+**Resume here (2026-12-03): stop S5 reached -- the five sensor boards are done (steps 1-9)** ("G5 results": faithful / JLCPCB / PCBWay x 4 finishes per board in `output/<board folder>/fab/`, DRC 0 / 0, gerbcheck equal; review pages `output/<board folder>/[jlcpcb/|pcbway/]pcb review/`). Open for the user: the review pages / fab files; the faithful-design spokes pinched by neighbouring reliefs (S206_32FPS V002, S304_18FPS C6.2 / C1.2: "G5 results"); S304_Nano_27FPS's die model on the photo's die (wires on the neighbouring land: a model variant would fix it); Compact_PN_297_REV_2's U3 variant. **After S5 (2026-12-03 / 04)**: X-ray renders 2-4 in KiCad; **the user's inner tracks imported on all five** ("The user's inner tracks, imported": power nets kept thin, the user's a), rebuilt with the planes, innercheck clean, DRC 0 / 0, fab sets redone (gerbcheck equal); fresh `output/user/<board> draw/` copies for any further drawing. **Next**: the schematic for all nine boards (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8 + the five sensor boards; sensor + Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 = split Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D): method page first.

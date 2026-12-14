@@ -4,7 +4,7 @@ model: {file: "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/OnSemi_XDFN4-1EP_
 description: "X2SON-4 DQN 1 x 1 mm (U2 LP5907SNX-2.8 of S206_32FPS and S304_18FPS): 4 lands 10.3 x 17.15 mil, columns 26.75 mil apart (centres +-13.375), rows +-19.075, 45-deg chamfer (legs 5.4, drawn as custom polygons) at the corner facing the 21.9 mil diamond (5); Mosaic_PCB604_REV_B's convention: component view 1 bottom-left, 2 bottom-right, 3 top-right, 4 top-left"
 note: >-
   Type agent fp3b (step 3, sensor boards, 2026-12-02). OWN type for the two FULL boards: their LP5907 lands are
-  narrower and set further apart than every camera-board candidate (Mosaic_PCB604_REV_B X2SON4_DQN_EP 12.5 wide at +-12.8; B 11.8 at +-12.795;
+  narrower and set further apart than every camera-board candidate (Mosaic_PCB604_REV_B X2SON4_DQN_EP 12.5 wide at +-12.8; Compact_PN_297_REV_2 11.8 at +-12.795;
   Compact_Pro_PN_714_REV_D 12.95 / 11.6 at +-13.03; Nano_PCB5070_REV_8 12.1 at +-13.54, 18.65 long) and than the half boards (Mosaic_PCB604_REV_B's values there).
   PART: U2 marked "CI" = TI LP5907SNX-2.8/NOPB (datasheets/LP5907 package option addendum; see X2SON4_DQN_EP's
   note), the same on all four boards that have it. Pinout: 1 OUT, 2 GND, 3 EN, 4 IN, 5 thermal pad.

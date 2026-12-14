@@ -4,7 +4,7 @@
 # the photo's gap, and are traced only along the board-edge pull-back, free edges, the GND edges facing the VIN_LDO
 # pour (g46) and the dark channels between same-net pieces. All numbers are mine, measure.py on F.Cu, fixed --thr 150
 # (laminate ~80-85 / copper ~215-228); design edge = raw edge moved 0.1 into the dark (F.Cu offset +0.2 on a width).
-# Helpers (work\C\views\zfe\, they only batch measure.py at points I chose or show / list what is drawn):
+# Helpers (work\Compact_Pro_PN_714_REV_D\views\zfe\, they only batch measure.py at points I chose or show / list what is drawn):
 #  ed.py (batch `edges` / `cut`), spk.py (spoke cuts across a spoke at r 11.5 / 12.8 / 14.0), sheet.py (contact
 #  sheets of view.py crops), zcc.py (crops of zonecheck's picture), fillat.py (which drawn fill contains a point, from
 #  the private build's readback). Inline Python loops batched radial `edges` rays (relief / clearance radii).

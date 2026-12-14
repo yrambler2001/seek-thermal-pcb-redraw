@@ -8,7 +8,7 @@
 # (6.96-7.74): pour fill), C13.1 / C4.1 S spokes (x 252.1 / 283.85, 5.9-6.7 wide), U3.8's N join (x 275.4, 5.8-5.9:
 # a spoke), the strip E of U2 (x ~493-522, wavy edges round the via anti-pads: pour fill).
 # Evidence: measure.py Nano_PCB5070_REV_8 cut F.Cu (--len 5-10; local Otsu, laminate ~75-90 / copper ~230-250) at points chosen by eye on
-# view.py crops (work\D\views\fm\); a helper in the fm scratchpad only batches measure.py cut / width at those points.
+# view.py crops (work\Nano_PCB5070_REV_8\views\fm\); a helper in the fm scratchpad only batches measure.py cut / width at those points.
 # "c" = centreline constant: x for vertical, y for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals.
 # Widths are raw readings (F.Cu offset 0): thin 3.0-4.0 -> w 3.5, mid 7.2-7.6 -> w 7.4, wide 8.7-9.95 -> w 9.4.
 # Ends: a pad / via name when the measured axis passes within ~1 mil of its centre (that last piece aimed at it, the

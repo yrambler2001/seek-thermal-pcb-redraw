@@ -87,7 +87,8 @@ Key to the columns:
 - **Quirks**: LIVE conflicts and quirks, by the ids of section 4: b1-b10 = quirks of the original, c1-c3 = firmware
   bugs. "0" = no conflict on that board. The schematic items of section 4(a) (the die's SPI pin types, now fixed;
   die land 8's direction, kept) showed in every 206-die build and are not repeated in the rows.
-- **Report**: in `schematic/reviews/fw_pins/`; `r2_` = `fw_pins_r2_`.
+- **Report**: in `schematic/reviews/fw_pins/`, by file name (`A1` / `B` = `fw_pins_A1.md` / `fw_pins_B.md`, fwA1 / fwB
+  in the text); `r2_` = `fw_pins_r2_`.
 
 ### Mosaic builds (board Mosaic_PCB604_REV_B)
 
@@ -135,8 +136,8 @@ I2C 0x11. Builds 12-28 are hard-wired to Compact_PN_297_REV_2's pins (they fit n
 | 32 | `compact_8hz_4_8_1_7` | Compact 4.8.1.7 (`32K_43X0_COMPACT-8HZ`) | Compact_PN_297_REV_2; Mosaic_PCB604_REV_B with a 206 board | own die; Mosaic_PCB604_REV_B + S206_32FPS | P6_9: 297 rev 7 / 603 rev 0; Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8 misread as 297 (cannot image) | Compact_PN_297_REV_2: b1, b3 (b6 with XR's bootloader). Mosaic_PCB604_REV_B: b1, b2 | r2_compact_48x |
 | 33 | `compact_8hz_4_8_1_9` | Compact 4.8.1.9 | as #32 | as #32 | as #32 | as #32 | r2_compact_48x |
 | 34 | `compact_8hz_4_8_1_20` | Compact 4.8.1.20 (its dump's bootloader = XR's) | as #32 | as #32 | as #32 | Compact_PN_297_REV_2: b1, b3, b6. Mosaic_PCB604_REV_B: b1, b2 | r2_compact_48x |
-| 35 | `compact_xr_8hz_4_8_2_1` | Compact XR 4.8.2.1 | Compact_PN_297_REV_2 (also Mosaic_PCB604_REV_B, 603) | own die | P6_9 -> 297 rev 7 | b1, b3, b6 | Compact_PN_297_REV_2, rv1 |
-| 36 | `compact_xr_bootloader` | the XR bootloader | Compact_PN_297_REV_2 | - | none | b6 | Compact_PN_297_REV_2, rv1 2 |
+| 35 | `compact_xr_8hz_4_8_2_1` | Compact XR 4.8.2.1 | Compact_PN_297_REV_2 (also Mosaic_PCB604_REV_B, 603) | own die | P6_9 -> 297 rev 7 | b1, b3, b6 | B, rv1 |
+| 36 | `compact_xr_bootloader` | the XR bootloader | Compact_PN_297_REV_2 | - | none | b6 | B, rv1 2 |
 
 ### Compact Pro builds (board Compact_Pro_PN_714_REV_D)
 
@@ -144,8 +145,8 @@ All drive the 23-land 304 die on the parallel bus (SGPIO), MFi chip at I2C 0x11,
 
 | # | Folder | Version, product | Board(s) | Sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 37 | `compact_pro_ff_18hz_4_18_2_0` | Compact PRO FF 4.18.2.0 | Compact_Pro_PN_714_REV_D (also Nano_PCB5070_REV_8 as 714 rev 4, Mosaic_PCB604_REV_B as 603) | own 304 die | P6_5 + P6_9 -> 714 rev 0 | 0 on Compact_Pro_PN_714_REV_D; b4 if loaded on Compact_PN_297_REV_2 (runs on) | Compact_Pro_PN_714_REV_D, rv1 5 |
-| 38 | `compact_pro_ff_bootloader` | its bootloader (Jan 2019) | Compact_Pro_PN_714_REV_D | - | none | 0 (SPIFI only) | Compact_Pro_PN_714_REV_D |
+| 37 | `compact_pro_ff_18hz_4_18_2_0` | Compact PRO FF 4.18.2.0 | Compact_Pro_PN_714_REV_D (also Nano_PCB5070_REV_8 as 714 rev 4, Mosaic_PCB604_REV_B as 603) | own 304 die | P6_5 + P6_9 -> 714 rev 0 | 0 on Compact_Pro_PN_714_REV_D; b4 if loaded on Compact_PN_297_REV_2 (runs on) | C, rv1 5 |
+| 38 | `compact_pro_ff_bootloader` | its bootloader (Jan 2019) | Compact_Pro_PN_714_REV_D | - | none | 0 (SPIFI only) | C |
 | 39 | `compact_pro_9hz_4_9_1_15` | Compact PRO 9 Hz 4.9.1.15 | as #37 | own 304 die | 714 rev 0 | 0 (pins = 4.18.2.0) | r2_pro_49x_nano200 |
 | 40 | `compact_pro_9hz_4_9_2_0` | Compact PRO 9 Hz 4.9.2.0 | as #37 | own 304 die | 714 rev 0 | 0 | r2_pro_49x_nano200 |
 | 41 | `compact_pro_bootloader` -> `compact_pro_9hz_bootloader` | bootloader of both 9 Hz apps (= #38's code) | Compact_Pro_PN_714_REV_D | - | none | 0 | r2_pro_49x_nano200 |
@@ -160,8 +161,8 @@ All drive the 23-land 304 die on the parallel bus (SGPIO), MFi chip at I2C 0x11,
 
 | # | Folder | Version, product | Board(s) | Sensor board, sensor | Straps -> result | Quirks | Report |
 |---|---|---|---|---|---|---|---|
-| 48 | `nano_300_27hz_44_27_3_10` | Nano 300 44.27.3.10 (27 Hz) | Nano_PCB5070_REV_8 | S304_Nano_27FPS (304 die, SGPIO) | P6_5 + P6_9 -> 714 rev 4 | 0; b10 | Nano_PCB5070_REV_8, rv1 6 |
-| 49 | `nano_300_bootloader` | its bootloader | Nano_PCB5070_REV_8 | - | none | 0 (SPIFI only) | Nano_PCB5070_REV_8 |
+| 48 | `nano_300_27hz_44_27_3_10` | Nano 300 44.27.3.10 (27 Hz) | Nano_PCB5070_REV_8 | S304_Nano_27FPS (304 die, SGPIO) | P6_5 + P6_9 -> 714 rev 4 | 0; b10 | D, rv1 6 |
+| 49 | `nano_300_bootloader` | its bootloader | Nano_PCB5070_REV_8 | - | none | 0 (SPIFI only) | D |
 | 50 | `nano_200_32hz_42_32_3_10` | Nano 200 42.32.3.10 ("Seek Nano 200", 32 Hz) | Nano_PCB5070_REV_8 | **a 206-die board without LDO, not one of our five** (SPI, SSP0 slave + SCT) | model fixed at 603; revision P6_1 / P6_11 -> 0 | b1, b2, b7, b10 | r2_pro_49x_nano200 |
 | 51 | `nano200_bootloader` -> `nano_200_bootloader` | its bootloader (= #49's code) | Nano_PCB5070_REV_8 | - | none | 0 (SPIFI only) | r2_pro_49x_nano200 |
 
@@ -199,7 +200,7 @@ on it.
 | Nano 200's rule | 603 rev 0 | 603 rev 3 (wrong) | 603 rev 0 | 603 rev 0 |
 | Silk | "PCB604 Rev B" (2016) | "PN 297, Rev 2" (2014) | "PN 714 Rev D" (2017) | "PCB5070 REV8" |
 | Model vs silk | 603 vs 604 (b8) | agrees | agrees | no number on the silk |
-| Revision vs silk | 0 vs Compact_PN_297_REV_2 (b9) | 7 vs 2 (b9) | 0 vs Nano_PCB5070_REV_8 (b9) | 4 vs 8 (b9) |
+| Revision vs silk | 0 vs B (b9) | 7 vs 2 (b9) | 0 vs D (b9) | 4 vs 8 (b9) |
 
 **Boot.** The LPC4330 boot pins (datasheet Table 5) on every board:
 
@@ -260,7 +261,7 @@ design: note only) sets the pattern; agent sn1 is adding the notes to the schema
 | b10 | Nano_PCB5070_REV_8's MFi presence check unknown | Nano 300, Nano 200 | Nano_PCB5070_REV_8 | skipped (answer 6) |
 
 **b1, CLK2 into GND.** app_init writes SFSCLK_2 = 0x19 (CLKOUT) and never changes it. K6 then carries the sensor
-clock (60 MHz) whenever streaming runs, into the GND tie on all four boards (rv3 item 1). The SGPIO firmwares (Compact_PN_297_REV_2
+clock (60 MHz) whenever streaming runs, into the GND tie on all four boards (rv3 item 1). The SGPIO firmwares (Compact
 Pro, the SGPIO Mosaic builds, Nano 300) and the 2014 builds 0.3.0.1 - 0.6.0.4 never write SFSCLK_2.
 Sources: fwB conflict 1, rv1 item 1, rv2 item 2, fwA3 6.1.
 
@@ -406,7 +407,7 @@ review reports and the git history keep the earlier names.
   | 209f2d4f5 | identifiers R1-R30 (the 44 old identifiers of `fw_pins_names.md` 11.2) |
   | 590072a29 | comments C1-C12 |
   | d3c45d693 | the six folder renames of 4(e) |
-  | a63a3486c | the record `docs/PCB_NAMES_RENAME.md` and the Mac script |
+  | a63a3486c | the record `docs/PCB_NAMES_RENAME.md` (in `s-f`) and the Mac script |
 
 - Names do not change the bytes. The rename was checked on Windows with every tool that runs without an ARM
   compiler; this machine cannot build.
@@ -493,5 +494,5 @@ the firmware rename list (section 11).
 - `schematic/reviews/fill_determinism_fx3.md`: zone fill determinism.
 - `docs_fd1.md`: this file's working notes.
 
-**Firmware side** (repository `s-f`, branch `pcb-names`): `docs/PCB_NAMES_RENAME.md` and
+**Firmware side** (repository `s-f`, branch `pcb-names`; its own paths): `docs/PCB_NAMES_RENAME.md` and
 `codegen/docs/TARGET_RENAME_2026-12-10/README.md`.

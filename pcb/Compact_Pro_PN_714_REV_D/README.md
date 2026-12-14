@@ -227,7 +227,7 @@ rvcw / rvce / rve (`..._review_*.md`), registration rg4 (`step4a_registration_rg
   In1 / In4 anti-pads, In2 / In3 pads + pour clearances, H / TH rings); degree 2 (padded to 10) for B.Cu, In1, In2,
   In3 (the cubic overfits or runs wild at the ends), cubic for In4. Fit rms 0.27-0.55; the review re-measured
   residuals 0.31-0.46 rms with means <= 0.1 and no trend. Field sizes up to 1.7 (B.Cu: dy -1.70 at the top to -1.14 at
-  the bottom, Compact_PN_297_REV_2's artwork ~0.1 % longer in y), 2.7 (In1), 1.4-1.8 (In2-In4).
+  the bottom, B's artwork ~0.1 % longer in y), 2.7 (In1), 1.4-1.8 (In2-In4).
 - **Bottom parts re-placed** by the B.Cu field (53 incl. FID4-6; notes give the old value): a near-uniform move of
   (-0.5..+0.07, +1.31..+1.69). Review: U2's 97 clean balls mean (0.00, -0.03), rms 0.36; rectangular lands mean 0.00 /
   +0.02, sd 0.27 / 0.40; TPs / FIDs within 0.23; U4 x +0.42 (below the noise, kept).

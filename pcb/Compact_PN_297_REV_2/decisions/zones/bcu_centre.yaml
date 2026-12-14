@@ -9,8 +9,8 @@
 # photo shows bare, the copper stays (pockets without a cause, listed in the report).
 # Measurements: measure.py Compact_PN_297_REV_2 ... B.Cu at points I chose (cut / edges / edgeline / circle, --thr 150-155 at the levels
 # ~80 / ~232), raw values; design = raw + 0.2 on a width, raw - 0.2 on a gap (step 5a B.Cu offset). Helpers
-# work\B\views\zbc\rays.py (radial `edges` rays from a centre) and padsides.py (`cut` along each side of a land) only
-# batch measure.py. Crops work\B\views\zbc\.
+# work\Compact_PN_297_REV_2\views\zbc\rays.py (radial `edges` rays from a centre) and padsides.py (`cut` along each side of a land) only
+# batch measure.py. Crops work\Compact_PN_297_REV_2\views\zbc\.
 # Sides (one line each across every B.Cu zone, "Step 6a results"): top y 23.1 (mine read 23.86 / 23.57 design: edgeline
 # B.Cu y 23 --angle 90 --thr 150 at x 630-675 (9 pts, rms 0.54) / x 720-860 (26 pts, rms 0.08)); bottom y 440.49 (mine
 # 440.81 / 440.90 design: x 600-700 (21 pts) / x 750-915 (34 pts), rms 0.07). No arc in my area.

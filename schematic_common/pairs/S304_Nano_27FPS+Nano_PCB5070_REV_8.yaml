@@ -2,7 +2,7 @@
 # from it, tools/schcheck.py --pair checks it). Agent tq, phase 3 (2026-12-04), from both boards' nets.yaml and the
 # drawn pair project; sources of the reasons: docs/SENSORS.md "4c sense checks" + "Stop S2", pcb/S304_Nano_27FPS/reviews/
 # step4c_sense_sc27.md, schematic/reviews/inventory.md 4 / 6, schematic/reviews/sc3_ya.md (P3.12 / J3.14),
-# Nano_PCB5070_REV_8's own blocks (docs/DRAFTING.md style 8: Nano_PCB5070_REV_8's USB and U6 are Nano_PCB5070_REV_8's own). The map's keys: S304_9FPS+A.yaml (header).
+# Nano_PCB5070_REV_8's own blocks (docs/DRAFTING.md style 8: Nano_PCB5070_REV_8's USB and U6 are Nano_PCB5070_REV_8's own). The map's keys: S304_9FPS+Mosaic_PCB604_REV_B.yaml (header).
 pair: S304_Nano_27FPS+Nano_PCB5070_REV_8
 complete: Compact_Pro_PN_714_REV_D
 split: "S304_Nano_27FPS + Nano_PCB5070_REV_8 = a split variant of board Compact_Pro_PN_714_REV_D: Compact_Pro_PN_714_REV_D's 23-land die block moves onto the sensor board."

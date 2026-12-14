@@ -1,5 +1,5 @@
 # Board Compact_Pro_PN_714_REV_D step 6c batch 3, B.Cu east joins: drafter zbe (Opus, 2026-11-28). Every GND via and GND land inside my zones
-# (zones/bcu_east.yaml) looked at on bare crops (work\C\views\zbe\p1a_bare, p2_bare, p3_*, p4_bare, p5_bare, p6_*.png) and on
+# (zones/bcu_east.yaml) looked at on bare crops (work\Compact_Pro_PN_714_REV_D\views\zbe\p1a_bare, p2_bare, p3_*, p4_bare, p5_bare, p6_*.png) and on
 # the build (b*.png, zonecheck). Spokes measured with spk.py = measure.py `cut` across the spoke at r 11.5 / 12.8 / 14.0 from
 # the via centre (+-8, --thr 150; raw, design = raw - 0.1; spokes flare outward); land spokes with `cut` across at mid gap;
 # relief / no-pour sides with rays.py (radial measure.py `edges` from the via centre, r 9-26, every 45 deg or finer).

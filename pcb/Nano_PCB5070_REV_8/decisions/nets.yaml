@@ -1,6 +1,6 @@
 # Netlist of board Nano_PCB5070_REV_8 (step 4, orchestrator, 2026-11-24). One line per net: the pads it joins.
-# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/D_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
-# 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/D_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
+# 2026-12-04 (schematic stage, the user's SC0a answers): net names unified across the nine boards (schematic/rename/Nano_PCB5070_REV_8_nets.yaml, applied by tools/rename.py; copper unchanged, samecopper). Older names in notes are history.
+# 2026-12-10 (fix fx1): Net-(U2G-P1_0) (the U2 link P2_9 B10 - P1_0 H1) -> SSP0_SSEL (schematic/rename/Nano_PCB5070_REV_8_ssel.yaml, tools/rename.py; copper unchanged, samecopper).
 # Evidence: two independent strictly visual per-layer readings of all 6 copper photos (pcb/Nano_PCB5070_REV_8/netlist/team1, team2):
 # identical on F.Cu and the four inner layers; on B.Cu one difference (J3.6 / J3.8 with VL033 / VL034 / VL036),
 # settled for team 1 by a third visual reader (pcb/Nano_PCB5070_REV_8/netlist/team3/spots.yaml) and the orchestrator; every spot a

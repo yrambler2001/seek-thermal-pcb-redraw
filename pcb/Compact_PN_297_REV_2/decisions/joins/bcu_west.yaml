@@ -1,8 +1,8 @@
 ﻿# Board Compact_PN_297_REV_2 step 6c batch 2: how the GND vias / lands in the west B.Cu pours join them (drafter zbw, Opus, 2026-12-01; zones
-# B/decisions/zones/bcu_west.yaml ZBW01-ZBW05). Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via relief gap 10.24 (was 11.0 until the relief survey srg), spoke 5.91 at
+# pcb/Compact_PN_297_REV_2/decisions/zones/bcu_west.yaml ZBW01-ZBW05). Standards (pcb/Compact_PN_297_REV_2/README.md "Step 6a results"): via relief gap 10.24 (was 11.0 until the relief survey srg), spoke 5.91 at
 # 0 / 90 deg where the photo has copper (gap pieces rounded by board.yaml relief_round B.Cu 3.0); pad pockets gap 9.84, spoke
 # 5.91, square, corners rounded by relief_pads 3.0. Spoke sets from the survey (pcb/Compact_PN_297_REV_2/reviews/step6a_pour_survey_bcu.md sec. 3) and
-# the reading, each checked on bare crops (work\B\views\zbw\b_*.png) and by zonecheck on my build (no MISSING / EXTRA blob over
+# the reading, each checked on bare crops (work\Compact_PN_297_REV_2\views\zbw\b_*.png) and by zonecheck on my build (no MISSING / EXTRA blob over
 # ~15 mil^2 at a join unless noted). Solid, no entry: VW003 (in J3's land), VW001 (in J4's land), VW032 (in J5's land), VW021,
 # VW023, VW028, VW030, VW031 (bare crops b_vw23 / b_vw30: copper right up to the ring all round), Q1.1 (merged into its piece),
 # U1.1 / R2.5-R2.8 (the +2V8 band ZBW05, same net). Closed rings: the photo's dark ring round VW009 / VW029 (and VW011, whose

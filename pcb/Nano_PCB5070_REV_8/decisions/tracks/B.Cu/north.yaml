@@ -3,7 +3,7 @@
 # Not drawn (zones step / no track needed, see the report): g08 (VU003's ring overlaps C25.2 deeply: via centre 1.7
 # below the land edge, no waist), g16 (VU016 inside U5.5's land), g20 / g21 (pour islands), g01's top band and right part
 # (pour fill only, incl. the fingers between the top-row lands).
-# Evidence: measure.py Nano_PCB5070_REV_8 cut B.Cu at points chosen by eye on view.py crops (work\D\views\bbn\), --len 5-14, Otsu threshold
+# Evidence: measure.py Nano_PCB5070_REV_8 cut B.Cu at points chosen by eye on view.py crops (work\Nano_PCB5070_REV_8\views\bbn\), --len 5-14, Otsu threshold
 # of each spot (laminate ~78, copper ~225, thr ~153-155). "c" = centreline constant: y for horizontal, x for vertical,
 # x+y for SW/NE diagonals, x-y for SE/NW diagonals, readings in path order. Widths are raw readings (B.Cu offset 0;
 # vertical / horizontal cuts across a diagonal read x1.41). Thin traces read 2.6-4.2 -> w 3.5; land-to-via links whose

@@ -1,4 +1,4 @@
-# team 2, F.Cu (reader n2_F, 2026-12-01): read by eye on view.py crops (work\B\views\n2_F, build n4f; tiles 130 mil zoom 6,
+# team 2, F.Cu (reader n2_F, 2026-12-01): read by eye on view.py crops (work\Compact_PN_297_REV_2\views\n2_F, build n4f; tiles 130 mil zoom 6,
 # 40-90 mil crops zoom 10-22 at every junction), checked with measure.py cut / width / circle / level at chosen points
 # (cuts across each doubtful gap; 8-direction cuts through every via that is not plainly free; circle fits of all 138 rings).
 # Copper = light, laminate = dark. Overall doubts: several pour islands carry only ONE listed item (VCE015, VE020, VE029,

@@ -7,7 +7,7 @@
 # Generated from that file and work/sensors/n4/S206_32FPS_nets.txt by the orchestrator's script (scratchpad
 # sensors/write_nets.py); the vias' nets in vias.yaml likewise. INFERRED JOIN = the pads of two or more connected
 # sets in one net by the user's S2 answer (not seen on the outer faces; the copper is drawn in G3).
-- {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], note: 'table: GND (P1 2, 24; shell = MP); ref: B GND; die lands 1 / 13 / 15 as Compact_PN_297_REV_2; mates Mosaic_PCB604_REV_B''s J3.24 / J3.2 GND'}
+- {net: GND, pads: [C1.2, C2.2, C3.1, C4.2, C5.2, C6.2, C7.2, C9.2, H1.1, H2.1, H3.1, J1.1, J1.12, P3.2, P3.24, P3.MP, R5.1, U2.2, U2.5, U3.1, U3.13, U3.15], note: 'table: GND (P1 2, 24; shell = MP); ref: Compact_PN_297_REV_2 GND; die lands 1 / 13 / 15 as Compact_PN_297_REV_2; mates Mosaic_PCB604_REV_B''s J3.24 / J3.2 GND'}
 - {net: +2V8_CAM, pads: [C9.1, R2.1, R2.2, R2.3, R2.4, U2.1], note: 'ref: Compact_PN_297_REV_2 +2V8 (U1 OUT -> R2''s common side); this board''s own LP5907-2.8 output (U2.1, C9 2u2) to the 10r array R2; not Mosaic_PCB604_REV_B''s +2V8 (a separate rail on the other board)'}
 - {net: FPA_EN, pads: [J1.7, P3.12, R5.2, U2.3], note: 'table: FPA_EN; ref: - (Compact_PN_297_REV_2: U1 EN tied to VIN_LDO, no enable line); LDO enable from Mosaic_PCB604_REV_B''s J3.14 = E8 P2_10; R5 22k pull-down'}
 - {net: VIN_A, pads: [C3.2, J1.2, P3.22, U2.4], note: 'table: VIN (VIN_A); ref: Compact_PN_297_REV_2 VIN_LDO (U1 IN); Mosaic_PCB604_REV_B J3.4 = VIN_LDO; S2 1a: the table''s name (was VIN_LDO); the LDO''s input, C3 2u2; Compact_PN_297_REV_2 calls it VIN_LDO'}

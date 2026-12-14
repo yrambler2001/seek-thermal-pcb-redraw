@@ -2,7 +2,7 @@
 # 2026-11-27. Method: outline + measured rules (docs/DRAFTING.md "Drafting zones"); the anti-pads come from rules.yaml (vias 9.6
 # from the hole, VW027 on In1 8.6, TH / H holes 7.9): no clearance values here. All numbers are my own measure.py readings
 # (layer In1.Cu / In4.Cu, offset 0, fixed --thr 165 (edges; levels laminate ~95-110 / copper ~230-237) or 170 (slot)),
-# helper scripts in work\C\views\zp\ (they only batch measure.py at points I chose, or do arithmetic on its numbers):
+# helper scripts in work\Compact_Pro_PN_714_REV_D\views\zp\ (they only batch measure.py at points I chose, or do arithmetic on its numbers):
 #  zpm.py (batch runner; specs edge_*.spec, bot.spec, rc*.spec, tlx.spec, slot*.spec, cpro.spec, se.spec, step.spec,
 #  vw13.spec, th2.spec -> *.out), rays.py (radial `edges` rays: tl_rays.out, bl_rays.out), tlfit.py (circle fits through my
 #  top-left points), corners.py (bisector `edges` at the slot corners), geom.py (bottom-bend line fits, the slot side

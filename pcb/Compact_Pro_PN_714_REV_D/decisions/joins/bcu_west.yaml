@@ -1,5 +1,5 @@
 # Board Compact_Pro_PN_714_REV_D step 6c batch 3: B.Cu west joins (drafter zbw, Opus, 2026-11-28). Every GND via and GND land inside my zones looked at on
-# view.py crops (bare and --fill, work\C\views\zbw\t_*.png, c_*.png, sh*.png) and on my build (zonecheck). Spokes: measure.py cut
+# view.py crops (bare and --fill, work\Compact_Pro_PN_714_REV_D\views\zbw\t_*.png, c_*.png, sh*.png) and on my build (zonecheck). Spokes: measure.py cut
 # --thr 150 across each spoke (vias at r 12.6 from the centre, lands at mid gap 4.5 out from the land edge; cuts.py batches them),
 # values raw (design = raw - 0.1). Decided values (rules.yaml notes): via relief gap 9.6 / spoke 6.9, pad relief gap 8.95 / spoke 6.8
 # (the zones' thermal settings), spokes at 0 / 90 deg; one entry per joined via and per land whose join is not KiCad's four spokes.
