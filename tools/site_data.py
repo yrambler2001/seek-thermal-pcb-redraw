@@ -28,19 +28,23 @@ work/site/data, git-ignored):
   boards/<B>/render3d/               NOT made here: the Overview / home images of the site's own 3D viewer (docs/SITE.md
                                      section 35; `npm run shots` in site/ + tools/site_shots.py, after this tool and
                                      `npm run glb`); board.json / index.json take them when present
-  boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
+  boards/<B>/schematic/<B>_schematic.pdf   a copy
+  boards/<B>/boardview/boardview.json, <B>.brd, <B>.d356   the Boardview tab's data from tools/boardview.py's reading of
+                                     the board + the raw boardview files (tools/site_boardview.py; docs/SITE.md, "React
+                                     Boardview")
   boards/<B>/schematic/sheet_<n>.svg, schematic.json   the sheets (kicad-cli) and their symbols, wires, labels, texts,
                                      sheet blocks (docs/SITE.md sections 25, 31); pairs/<S>+<M>/schematic/ the same
   pairs/<S>+<M>/pair.json, <S>_<M>_schematic.pdf   the pair map's join table with both boards' nets, the pair PDF
 
---only STEPS   comma list of geometry, parts, svg, glb, render, photos, thumb, skin, schematic, files (default all;
+--only STEPS   comma list of geometry, parts, svg, glb, render, photos, thumb, skin, schematic, boardview, files (default all;
                schematic also does the pairs' schematics; thumb also runs after render or photos); index.json and the
                boards' board.json are always rewritten from what is in DIR
 --check        the data checks (any problem -> exit 1): the SVG viewBoxes equal the frame; the origin equals
                board.yaml kicad_origin; the zone fills have the .kicad_pcb's polygon / point counts per layer; every pad
                position equals the board's IPC-D-356 (boardview/<B>.d356) within 3 um (its resolution: 0.1 mil); the copper artwork lies on the
                rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); the schematic (every
-               symbol a part, every net cross-probed, every sheet block opening a sheet, inside its sheet); no personal data in any
+               symbol a part, every net cross-probed, every sheet block opening a sheet, inside its sheet); the boardview
+               JSON holds every part, pin and net of the board's .brd (tools/site_boardview.py); no personal data in any
                file (tools/publish_export.py's rules); the size budget (600 MB); the home thumb: KiCad's render of
                the bare board in thumb.avif vs the outline drawn at the recorded board box, IoU >= 0.97; no viewer
                photo shows the published photos' caption strip (where the strip would map: black in the top tile
@@ -102,7 +106,7 @@ Q_TILE = 50                     # the owner's answer 3
 Q_PREVIEW = 55              # AVIF quality of the previews (the tiles of phase B: q50, the owner's answer 3)
 Q_RENDER = 60
 BUDGET_MB = 600
-STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "thumb", "skin", "schematic", "files")
+STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "thumb", "skin", "schematic", "boardview", "files")
 NON_CU = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab", "Edge.Cuts"]
 # the app's layer colours (KiCad's default theme, slightly lifted for a dark background)
 COLOURS = {"F.Cu": "#c83434", "In1.Cu": "#7fc87f", "In2.Cu": "#ce7d2c", "In3.Cu": "#4fcbcb", "In4.Cu": "#db628b",
@@ -1367,31 +1371,13 @@ def step_schematic(B: str, bout: Path, out: Path) -> dict:
     return build_schematic(paths.board_out(B) / f"{B}.kicad_sch", bout, bout, out)
 
 # ------------------------------------------------------------------------------------------------- files
-def boardview_rewrap(html: str, B: str) -> str:
-    """The boardview page with THIS checkout's tools/boardview_page.html around the release's data (boardview.py puts
-    the board's data as one JSON line into `const D = /*DATA*/null;`): the site's code may be newer than the release
-    (pages.yml's site_ref), and its Boardview tab talks to the page (orientation in the hash, postMessage)."""
-    m = re.search(r"^const D = (\{.*\});\r?$", html, re.M)
-    if not m:
-        raise RuntimeError(f"{B}: no data line in the boardview page")
-    tpl = (ROOT / "tools" / "boardview_page.html").read_text(encoding="utf-8")
-    if "/*DATA*/null" not in tpl:
-        raise RuntimeError("tools/boardview_page.html: no /*DATA*/null placeholder")
-    return tpl.replace("/*DATA*/null", m.group(1)).replace("__BOARD__", B)
-
-
 def step_files(B: str, bout: Path):
+    # (the boardview: step boardview, tools/site_boardview.py)
     pdf = paths.review_sch_out(B) / f"{B}_schematic.pdf"
-    bv = paths.boardview_out(B) / f"{B}_boardview.html"
-    for src, sub in ((pdf, "schematic"), (bv, "boardview")):
-        if not src.exists():
-            raise RuntimeError(f"{B}: {paths.rel(src)} missing")
-        (bout / sub).mkdir(parents=True, exist_ok=True)
-        if src is bv:
-            (bout / sub / src.name).write_text(boardview_rewrap(src.read_text(encoding="utf-8"), B), encoding="utf-8",
-                                               newline="\n")
-        else:
-            shutil.copy2(src, bout / sub / src.name)
+    if not pdf.exists():
+        raise RuntimeError(f"{B}: {paths.rel(pdf)} missing")
+    (bout / "schematic").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(pdf, bout / "schematic" / pdf.name)
 
 
 # ------------------------------------------------------------------------------------------------- board / pairs / index
@@ -1481,11 +1467,11 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
     if (bout / "schematic" / "schematic.json").exists():
         files["schematic_json"] = {"src": rel_url(bout / "schematic" / "schematic.json", out),
                                    "bytes": (bout / "schematic" / "schematic.json").stat().st_size}
-    for k, sub, name in (("schematic_pdf", "schematic", f"{B}_schematic.pdf"),
-                         ("boardview_html", "boardview", f"{B}_boardview.html")):
-        f = bout / sub / name
-        if f.exists():
-            files[k] = {"src": rel_url(f, out), "bytes": f.stat().st_size}
+    f = bout / "schematic" / f"{B}_schematic.pdf"
+    if f.exists():
+        files["schematic_pdf"] = {"src": rel_url(f, out), "bytes": f.stat().st_size}
+    import site_boardview
+    files.update(site_boardview.files(bout, out))
     skin = None
     sk = bout / "skin"
     if (sk / "_skin.json").exists():
@@ -1716,6 +1702,8 @@ def check_board(B: str, out: Path, problems: list):
             st["d356"] = {"pads": len(pairs), "worst_um": round(worst * 25.4, 3), "net_mismatches": bad_net}
     else:
         problems.append(f"{B}: {paths.rel(d356)} missing (boardview.py --check writes it)")
+    import site_boardview
+    st["boardview"] = site_boardview.check(B, out, problems)
     # the schematic (docs/SITE.md section 4, phase C acceptance): every symbol is a part of the board and every part
     # with pins a symbol; every PCB net reaches the schematic through a pad's pin (cross-probing both ways); the
     # reader's wire nets agree with kicad-cli's netlist (no wire group joins two nets)
@@ -1889,6 +1877,9 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
         if "schematic" in steps:
             st = step_schematic(B, bout, out)
             done.append(f"schematic {st['sheets']} sheets, {st['symbols']} symbols, {st['wires_with_net']} / {st['wires']} wires with a net")
+        if "boardview" in steps:
+            import site_boardview
+            done.append(site_boardview.build(B, bout))
         if "files" in steps:
             step_files(B, bout)
             done.append("files")

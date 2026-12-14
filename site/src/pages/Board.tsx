@@ -1,15 +1,16 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import type { BoardMeta, Download, Part, SiteIndex } from "../types";
 import { dataUrl, mb, releaseAsset, repoTree, useJson } from "../data";
 import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
-import { useFullscreen } from "../components/Fullscreen";
 import { pinName } from "../pinname";
 
 const Model3D = lazy(() => import("../components/Model3D"));
 const Layers = lazy(() => import("../components/Layers"));
 const SchematicView = lazy(() => import("../components/Schematic"));
 const Stack3D = lazy(() => import("../components/Stack3D"));
+// the Boardview tab: its code and its data load only when the tab opens (docs/SITE.md, "React Boardview")
+const BoardviewView = lazy(() => import("../components/Boardview"));
 
 // WebGL2, probed ONCE per page load and the probe's context released at once: a probe per render made a new context
 // on every URL change (a slider drag: 100+), and the browser then dropped the viewers' own contexts (site review 2, M1)
@@ -50,9 +51,11 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
         </div>
         <nav className="tabs" aria-label="Board views">
           {TABS.map((t) => {
-            // Layers and Boardview share the view's side / rotation / flips
+            // Layers and Boardview share the view's side / rotation / flips, the selection and the camera (both in
+            // board-frame mm, docs/SITE.md section 9)
             const keep = (t === "layers" || t === "boardview") && (tab === "layers" || tab === "boardview")
-              ? Object.fromEntries(["side", "rot", "fh", "fv"].map((k) => [k, query.get(k) ?? undefined])) : undefined;
+              ? Object.fromEntries(["side", "rot", "fh", "fv", "net", "part", "pin", "z", "cx", "cy"].map((k) => [k, query.get(k) ?? undefined]))
+              : undefined;
             return <a key={t} href={boardHref(board, t, keep)} aria-current={t === tab ? "page" : undefined}>{TAB_LABEL[t]}</a>;
           })}
         </nav>
@@ -75,7 +78,9 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
           {tab === "layers" && (hasWebGL2()
             ? <Suspense fallback={<p className="muted">Loading the layers viewer...</p>}><Layers index={index} m={m} query={query} /></Suspense>
             : <LayerView index={index} m={m} query={query} />)}
-          {tab === "boardview" && <Boardview m={m} query={query} />}
+          {tab === "boardview" && (
+            <Suspense fallback={<p className="muted">Loading the boardview...</p>}><BoardviewView m={m} query={query} /></Suspense>
+          )}
           {tab === "schematic" && (m.files.schematic_json && query.get("pdf") !== "1"
             ? <Suspense fallback={<p className="muted">Loading the schematic...</p>}>
                 <SchematicView src={m.files.schematic_json.src} query={query} m={m} pdf={m.files.schematic_pdf?.src} />
@@ -217,54 +222,6 @@ function PartRow({ p, open, toggle }: { p: Part; open: boolean; toggle: () => vo
   );
 }
 
-function Boardview({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
-  const f = m.files.boardview_html;
-  // the page's view state (side, rotation, flips) goes in through its own hash once, and comes back by postMessage
-  const first = useRef(query);
-  const frame = useRef<HTMLIFrameElement>(null);
-  // full screen: the box around the iframe. The page's own button (and F / Esc typed inside it) asks for it by
-  // postMessage; F typed outside the iframe is the hook's own key. The page is told the state (its panel becomes a
-  // drawer, its button a close button).
-  const box = useRef<HTMLDivElement>(null);
-  const fs = useFullscreen(box);
-  const fsRef = useRef(fs);
-  fsRef.current = fs;
-  const tell = useCallback(() => frame.current?.contentWindow?.postMessage({ boardviewHost: { fs: fsRef.current.mode } }, "*"), []);
-  useEffect(() => { tell(); }, [fs.mode, tell]);
-  useEffect(() => {
-    const on = (e: MessageEvent) => {
-      if (e.source !== frame.current?.contentWindow) return;
-      if (e.data?.boardviewFs === "toggle") fsRef.current.toggle();
-      else if (e.data?.boardviewFs === "exit") fsRef.current.exit();
-      if (!e.data?.boardview) return;
-      const b = e.data.boardview as { side: string; rot: number; fh: boolean; fv: boolean };
-      setQuery({ side: b.side === "B" ? "bottom" : null, rot: b.rot || null, fh: b.fh ? "1" : null, fv: b.fv ? "1" : null }, true);
-    };
-    window.addEventListener("message", on);
-    return () => window.removeEventListener("message", on);
-  }, []);
-  if (!f) return <p>No boardview page in this build.</p>;
-  const q0 = first.current, h = new URLSearchParams();
-  if (q0.get("side") === "bottom") h.set("side", "B");
-  if (q0.get("rot")) h.set("rot", q0.get("rot")!);
-  if (q0.get("fh") === "1") h.set("fh", "1");
-  if (q0.get("fv") === "1") h.set("fv", "1");
-  const url = dataUrl(f.src);
-  return (
-    <div className="embed">
-      <p className="small muted">
-        The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins;
-        rotate and flip the view with the buttons or r / R / h / v; full screen: F). The <code>.brd</code> file for
-        OpenBoardView / FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
-        <a href={url + (h.toString() ? "#" + h.toString() : "")} target="_blank" rel="noopener">Open on its own</a>
-      </p>
-      <div className="bv-box" ref={box}>
-        <iframe ref={frame} title={`Boardview of ${m.id}`} src={url + (h.toString() ? "#" + h.toString() : "")} onLoad={tell} />
-      </div>
-    </div>
-  );
-}
-
 function Schematic({ m }: { m: BoardMeta }) {
   const f = m.files.schematic_pdf;
   if (!f) return <p>No schematic PDF in this build.</p>;
@@ -300,7 +257,9 @@ export function DownloadList({ index, items }: { index: SiteIndex; items: Downlo
 function Downloads({ index, m }: { index: SiteIndex; m: BoardMeta }) {
   const here: [string, string, number | undefined][] = [];
   if (m.files.schematic_pdf) here.push(["Schematic (PDF)", m.files.schematic_pdf.src, m.files.schematic_pdf.bytes]);
-  if (m.files.boardview_html) here.push(["Boardview page (HTML, works offline)", m.files.boardview_html.src, m.files.boardview_html.bytes]);
+  // the raw boardview files only (the owner, 2026-12-14): the Boardview tab views them online
+  if (m.files.boardview_brd) here.push(["Boardview (.brd): opens in OpenBoardView, FlexBV and other boardview viewers", m.files.boardview_brd.src, m.files.boardview_brd.bytes]);
+  if (m.files.boardview_d356) here.push(["IPC-D-356 netlist (.d356, KiCad's export): every pad with its net and position", m.files.boardview_d356.src, m.files.boardview_d356.bytes]);
   if (m.model3d) here.push(["3D model (GLB, meshopt-compressed)", m.model3d.glb, m.model3d.bytes]);
   return (
     <div className="downloads-page">

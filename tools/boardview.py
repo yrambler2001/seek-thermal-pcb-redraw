@@ -7,8 +7,8 @@ Writes <board folder>/boardview/:
                       other boardview viewers. Parts: every footprint with copper pads except fiducials; pins: their
                       copper pads in pad-number order; nails: the TP<n> test points (probe = n); a pad without a net
                       gets the net name "UNCONNECTED_NC" (OpenBoardView shows it as not connected).
-  <B>_boardview.html  a self-contained viewer (any browser, no install): top / bottom, real pad shapes, part bodies,
-                      vias; click a pad or via -> its net on both sides; click a part -> its value, order code, pins.
+  (no viewer page any more: the project site's Boardview tab views the board online, from the same reading of the
+  board: tools/site_boardview.py uses load() below. A <B>_boardview.html of an earlier run is removed.)
 --out DIR  write into DIR/<B>/ instead (private runs; the built board is still read from the board folder).
 --check  reads each .brd back by OpenBoardView's rules for this format (headers, counts, part side / type codes,
          end_of_pins, pin -> part) and compares every pin with KiCad's own IPC-D-356 export of the same board
@@ -18,7 +18,6 @@ Nothing here decides: parts, pads, nets, outlines are the built board's (build i
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import re
 import subprocess
@@ -333,37 +332,6 @@ def write_brd(B, path):
     return {"origin": (ox, oy), "parts": len(B["parts"]), "pins": npins, "nails": len(nails), "format": len(fmt)}
 
 
-def write_html(B, path):
-    tpl = (ROOT / "tools" / "boardview_page.html").read_text(encoding="utf-8")
-    R = lambda v: round(v, 4)
-    netix = {n: i for i, n in enumerate(B["nets"])}
-    data = {"board": B["board"], "nets": B["nets"],
-            "loops": [[[R(x), R(y)] for x, y in l] for l in B["loops"]], "parts": [], "pads": [], "vias": []}
-    for i, pt in enumerate(B["parts"]):
-        xs, ys = [], []
-        for pd in pt["pads"]:
-            r = math.hypot(pd["w"], pd["h"]) / 2
-            xs += [pd["x"] - r, pd["x"] + r]
-            ys += [pd["y"] - r, pd["y"] + r]
-            data["pads"].append([i, pd["num"], R(pd["x"]), R(pd["y"]), pd["side"], pd["shape"], R(pd["w"]),
-                                 R(pd["h"]), R(pd["a"]), R(pd["rr"]), pd["poly"], netix.get(pd["net"], -1),
-                                 1 if pd["type"] == "thru_hole" else 0])
-        for pl in pt["body"]:
-            xs += [p[0] for p in pl]
-            ys += [p[1] for p in pl]
-        data["parts"].append({k: pt[k] for k in ("ref", "side", "value", "mpn", "mfr", "rmpn", "rmfr", "desc", "fp",
-                                                    "dnp")} | {
-            "body": [[[R(x), R(y)] for x, y in pl] for pl in pt["body"]],
-            "bb": [R(min(xs)), R(min(ys)), R(max(xs)), R(max(ys))]})
-    for v in B["vias"]:
-        ls = v["layers"]
-        side = "*" if ("F.Cu" in ls and "B.Cu" in ls) else "T" if "F.Cu" in ls else "B" if "B.Cu" in ls else "-"
-        data["vias"].append([R(v["x"]), R(v["y"]), R(v["d"]), R(v["drill"]), netix.get(v["net"], -1), side])
-    js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")  # never ends the script block early
-    html = tpl.replace("/*DATA*/null", js).replace("__BOARD__", B["board"])
-    path.write_text(html, encoding="utf-8", newline="\n")
-
-
 # ---------------------------------------------------------------- check
 
 
@@ -506,7 +474,7 @@ def main():
         d = (Path(a.out).resolve() / board) if a.out else paths.boardview_out(board)
         d.mkdir(parents=True, exist_ok=True)
         st = write_brd(B, d / f"{board}.brd")
-        write_html(B, d / f"{board}_boardview.html")
+        (d / f"{board}_boardview.html").unlink(missing_ok=True)   # the viewer page of earlier runs (no longer made)
         line = (f"{board}: parts {st['parts']}, pins {st['pins']}, nails {st['nails']}, nets {len(B['nets'])}, "
                 f"vias {len(B['vias'])}, outline points {st['format']} ({len(B['loops'])} loop(s))")
         if a.check:

@@ -3,7 +3,7 @@
 // this device (localStorage, not the URL). In full screen the panels are drawers over the viewer with a state of their
 // own (closed at first). On phones (<= 900 px) the panels stack below the viewer as before: the CSS hides the buttons
 // and the strips and shows the panels whatever the state.
-// Kinds: layers-left, layers-right, schematic-left, schematic-right (the boardview page: boardview-right, its own code).
+// Kinds: layers-left, layers-right, schematic-left, schematic-right, boardview-left, boardview-right.
 import { useCallback, useState } from "react";
 
 const PREFIX = "seek-thermal-pcb-redraw:panel:";

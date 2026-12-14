@@ -1,0 +1,28 @@
+/* The Boardview tab (src/components/Boardview.tsx; docs/SITE.md, "React Boardview"): the Layers grid (.lv .lvb: the
+   panels, their collapse, full screen and the phone layout come from styles.css), plus its own parts. Loaded with the
+   tab's code only. */
+.bv .bv-view { cursor: crosshair; }
+.bv .bv-view.drag { cursor: grabbing; }
+.bv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bv-flip { position: absolute; z-index: 4; top: 8px; left: 8px; height: 32px; padding: 0 10px; background: #000a; color: #fff;
+           border-color: #ffffff38; font-size: 0.85rem; white-space: nowrap; }
+.bv-flip:hover { background: #000d; border-color: var(--acc); }
+.bv .lv-panel fieldset { min-width: 0; }
+.bv-check { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; margin: 2px 0; cursor: pointer; }
+.bv-key { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+.bv-key li { display: flex; align-items: center; gap: 6px; }
+.bv-key span { flex: none; width: 11px; height: 11px; border-radius: 2px; }
+.bv-files { margin: 0; overflow-wrap: anywhere; }
+.bv-info .facts { width: 100%; }
+.bv-info .facts td { overflow-wrap: anywhere; }
+.bv-h4 { font-size: 0.9rem !important; color: var(--mut); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 10px !important; }
+.bv-net { border-collapse: collapse; width: 100%; }
+.bv-net td { padding: 2px 4px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.bv-net td:first-child { white-space: nowrap; }
+.bv-net td:last-child { overflow-wrap: anywhere; }
+.bv-pins { width: 100%; }
+.bv-pins th, .bv-pins td { padding: 2px 6px; }
+.bv-pins td:last-child { overflow-wrap: anywhere; }
+.bv-list { list-style: none; padding: 0; margin: 0; columns: 2; font-size: 0.85rem; }
+.bv-list .linklike, .bv-net .linklike, .bv-pins .linklike { text-align: left; }
+.bv .lv-tip { white-space: nowrap; }

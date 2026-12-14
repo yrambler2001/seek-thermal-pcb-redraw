@@ -60,7 +60,8 @@ A release zip holds:
 - `camera/<model>/<model REV>/` and `sensor/<board>/`: each board's KiCad project (PCB, schematic, footprints,
   3D models), two fab variants (`jlcpcb/`, `pcbway/`: the same board adjusted to those fabs' minimum widths),
   `fab/<set>/` (fab drawing, BOM and placement; Gerber / drill zips per surface finish), `boardview/` (`.brd` +
-  IPC-D-356 + a viewer page) and the schematic as PDF;
+  IPC-D-356: the `.brd` opens in [OpenBoardView](https://github.com/OpenBoardView/OpenBoardView), FlexBV and other
+  boardview viewers; the site's Boardview tab views it online) and the schematic as PDF;
 - `pairs/<sensor> + <main>/`: the pair schematics;
 - `photo/<board>/`: the photos as in this repository, at a smaller size.
 

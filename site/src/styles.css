@@ -94,10 +94,8 @@ table { border-collapse: collapse; }
 .badge { font-size: 0.7rem; border: 1px solid var(--mut); border-radius: 3px; padding: 0 3px; margin-left: 4px; }
 .pins-row > td { background: var(--panel); }
 .pins { max-width: 640px; margin-top: 6px; }
-.embed iframe, .embed object { width: 100%; height: calc(100vh - 230px); min-height: 480px; border: 1px solid var(--line);
-                               border-radius: 6px; background: #fff; }
-.embed iframe { background: var(--bg); display: block; }
-.bv-box { position: relative; }
+.embed object { width: 100%; height: calc(100vh - 230px); min-height: 480px; border: 1px solid var(--line);
+                border-radius: 6px; background: #fff; }
 .downloads { padding-left: 1.1em; } .downloads li { margin: 0.5em 0; }
 
 /* layers. The side panels' widths are variables: a collapsed panel (.lc left, .rc right) is a 28 px strip
@@ -252,8 +250,6 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 [data-fs] > .fold-r { right: min(var(--rw0), 85vw); }
 [data-fs] > .fs-btn { z-index: 7; right: 8px; }
 [data-fs]:not(.rc) > .fs-btn { right: calc(min(var(--rw0), 85vw) + 8px); }
-.bv-box[data-fs] { background: var(--bg); }
-.bv-box[data-fs] iframe { width: 100%; height: 100%; min-height: 0; border: none; border-radius: 0; }
 
 @media (max-width: 900px) {
   .renders { grid-template-columns: 1fr 1fr; } .renders figure:last-child { grid-column: span 2; }
@@ -279,6 +275,6 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
   .renders img { height: 220px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
   .tile-text { font-size: 0.78rem; }
-  .embed iframe, .embed object { height: 70vh; }
+  .embed object { height: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

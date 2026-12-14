@@ -1,7 +1,7 @@
 // The colour theme (docs/SITE.md section 29): `data-theme` on <html>, set before React renders by public/theme.js.
 // The default follows the system (prefers-color-scheme); the user's choice is kept on this device (localStorage).
-// Choosing the system's own theme stores nothing, so the site follows the system again. The boardview page in the
-// Boardview tab (same origin) reads the same key and follows a change through the `storage` event.
+// Choosing the system's own theme stores nothing, so the site follows the system again. A change made in another tab
+// of the site follows through the `storage` event.
 import { useEffect, useState } from "react";
 
 export type Theme = "dark" | "light";

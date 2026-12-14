@@ -330,11 +330,15 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   boardview format, "str_length / var_data / Format / Parts / Pins / Nails", mils, Y up, origin at the board's lower
   left corner: OpenBoardView, FlexBV ...; parts = footprints with copper pads except fiducials, pins in pad-number
   order, nails = the TP<n> test points with probe n, a pad with no net = `UNCONNECTED_NC`, which OpenBoardView shows as
-  not connected) and `<board>_boardview.html` (self-contained viewer, template `tools/boardview_page.html`: top / bottom
-  seen from below, the real pad shapes, part bodies (Fab, else courtyard), vias; click a pad or via -> its net on both
-  sides, a part -> value, order code, replacement, pins; search by part or net). `--check` reads the .brd back by
-  OpenBoardView's rules and compares every pin with KiCad's IPC-D-356 export of the same board (same pins and nets,
-  position within 1 mil = the format's grid). Report-only: nothing is decided here; run it after a rebuild.
+  not connected), the raw file for OpenBoardView, FlexBV and other boardview viewers. No viewer page of its own any
+  more (the owner, 2026-12-14: "no downloadable boardview html, only raw boardview file to be viewed by a common
+  viewer"): the project site's Boardview tab views the board online (`site/src/components/Boardview.tsx`; its data
+  from `tools/site_boardview.py`, which uses this tool's reading of the board: top / bottom seen from below, the real
+  pad shapes, part bodies (Fab, else courtyard), vias; click a pad or via -> its net on both sides, a part -> value,
+  order code, replacement, pins; search by part, net or MPN; docs/SITE.md, "React Boardview"). `--check` reads the
+  .brd back by OpenBoardView's rules and compares every pin with KiCad's IPC-D-356 export of the same board
+  (`<board>.d356` beside the .brd; same pins and nets, position within 1 mil = the format's grid). Report-only:
+  nothing is decided here; run it after a rebuild.
 - `reshape.py Mosaic_PCB604_REV_B [--apply]` (2026-11-26): carries out `decisions/reshape.yaml` (the measured move to another photo
   geometry) on every decision file's coordinates (`at`, `c`, `path`, `pts`, `holes`, outside quoted strings; byte for
   byte elsewhere; not the outline, footprints, variant `pads`, rules). Parts rigid, nearby points blended to them,

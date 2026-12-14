@@ -145,15 +145,6 @@ test("layers: rotation and flips from the URL, reset", async ({ page }) => {
   expect(st.fh).toBeUndefined();
 });
 
-test("boardview: orientation goes in through the URL and comes back", async ({ page }) => {
-  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview?rot=90&fh=1");
-  await expect(page.locator("iframe")).toHaveAttribute("src", /#rot=90&fh=1/);
-  const f = page.frameLocator("iframe");
-  await expect(f.locator("#rotv")).toHaveText("90°");
-  await f.locator("#bRr").click();
-  await expect.poll(async () => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query.rot)).toBe("180");
-});
-
 test("3D: the board surface choice is in the URL; two choices, old skin links fall back to the 3D render", async ({ page }) => {
   const errs = errors(page);
   await page.goto("./#/b/S304_Nano_27FPS/3d?skin=photo");
@@ -595,7 +586,8 @@ test("layout: the viewer tabs use the full width at 1920 px, the text pages keep
   await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
   expect((await viewBox(page, ".lv-view")).width).toBeGreaterThan(1300);
   await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
-  expect((await viewBox(page, ".bv-box iframe")).width).toBeGreaterThan(1850);
+  await expect(page.locator(".bv-view")).toBeVisible();
+  expect((await viewBox(page, ".bv")).width).toBeGreaterThan(1850);
   await page.goto("./#/b/Nano_PCB5070_REV_8");
   await expect(page.locator(".renders img").first()).toBeVisible();
   expect((await viewBox(page, ".readable")).width).toBeLessThanOrEqual(1564);
@@ -716,54 +708,7 @@ test("full screen fallback (no Fullscreen API, as on iPhone): a fixed full windo
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });
 
-test("full screen from inside the boardview page: its button asks the site; its panel becomes a drawer", async ({ page }) => {
-  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
-  const f = page.frameLocator(".bv-box iframe");
-  await expect(f.locator("#rotv")).toHaveText("0°");
-  await f.locator("#bFs").click();
-  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className ?? "")).toContain("bv-box");
-  await expect(f.locator("body")).toHaveClass(/\bfs\b/);
-  await expect(f.locator("#side")).toBeHidden();                 // a closed drawer at first
-  await f.locator("#strip").click();
-  await expect(f.locator("#side")).toBeVisible();
-  await f.locator("#bFs").click();
-  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
-  await expect(f.locator("body")).not.toHaveClass(/\bfs\b/);
-});
-
-test("boardview: its side panel collapses (kept on reload)", async ({ page }) => {
-  desktopOnly();
-  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
-  const f = page.frameLocator(".bv-box iframe");
-  await expect(f.locator("#rotv")).toHaveText("0°");
-  const w0 = await f.locator("#cv").evaluate((c) => c.clientWidth);
-  await f.locator("#fold").click();
-  await expect(f.locator("#side")).toBeHidden();
-  await expect.poll(() => f.locator("#cv").evaluate((c) => c.clientWidth)).toBe(w0 + 320 - 28);
-  await page.reload();
-  await expect(page.frameLocator(".bv-box iframe").locator("#strip")).toBeVisible();
-  await page.frameLocator(".bv-box iframe").locator("#strip").click();
-  await expect(page.frameLocator(".bv-box iframe").locator("#side")).toBeVisible();
-});
-
-test("boardview: opening the tab and clicking the board do not scroll the page", async ({ page }) => {
-  for (const q of ["", "?rot=90&fh=1"]) {
-    await page.goto(`./#/b/Nano_PCB5070_REV_8${q}`);
-    await expect(page.locator(".renders img").first()).toBeVisible();
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    await page.locator(".tabs a", { hasText: "Boardview" }).click();
-    await expect(page.frameLocator(".bv-box iframe").locator("#rotv")).toBeVisible();
-    await page.waitForTimeout(1200);          // the iframe's load, where the old page scrolled to its end
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    const b = await viewBox(page, ".bv-box iframe");
-    const vp = page.viewportSize()!;
-    await page.mouse.click(b.x + b.width * 0.35, b.y + Math.min(b.height, vp.height - b.y) * 0.5);
-    await page.waitForTimeout(400);
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  }
-});
-
-test("theme: the system's by default, the header toggle switches and is kept; the boardview page follows", async ({ page }) => {
+test("theme: the system's by default, the header toggle switches and is kept", async ({ page }) => {
   // when React first draws, the theme is already set (public/theme.js): no flash of the other theme
   await page.addInitScript(() => {
     new MutationObserver((_, o) => {
@@ -786,12 +731,9 @@ test("theme: the system's by default, the header toggle switches and is kept; th
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(await page.evaluate(() => (window as unknown as { __firstTheme: string }).__firstTheme)).toBe("light");
-  // the boardview page in the Boardview tab follows, also a change made while it is open
-  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
-  const f = page.frameLocator(".bv-box iframe");
-  await expect(f.locator("html")).toHaveAttribute("data-theme", "light");
+  // (the Boardview tab follows the theme like the rest of the site: tests/boardview.spec.ts)
   await page.getByRole("button", { name: "Switch to the dark theme" }).click();
-  await expect(f.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   // back to the system's own theme: nothing stored, the site follows the system again
   expect(await page.evaluate(() => localStorage.getItem("seek-thermal-pcb-redraw:theme"))).toBeNull();
 });

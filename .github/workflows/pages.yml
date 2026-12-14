@@ -11,8 +11,8 @@
 #   deploy  GitHub Pages (Settings -> Pages -> Source: GitHub Actions, an owner setting), after web and attach
 # Runs from the default branch and checks the tag out itself (the github-pages environment's branch rule is unchanged).
 # By hand, `site_ref` (a commit / branch, default: the tag) builds the site's own code from a newer commit on the
-# release's board data: in the data job site/ and tools/site_data.py, site_geometry.py, boardview_page.html come from
-# site_ref, every other file from the tag (the board data: the release zip); the web job checks out site_ref whole
+# release's board data: in the data job site/ and tools/site_data.py, site_geometry.py, site_boardview.py, boardview.py
+# come from site_ref, every other file from the tag (the board data: the release zip); the web job checks out site_ref whole
 # (site/, tools/site_shots.py + the site_data.py it imports: they read the data folder only). After a release
 # (workflow_run) everything is the tag.
 name: pages
@@ -107,7 +107,7 @@ jobs:
         if: ${{ needs.fetch.outputs.site_ref != needs.fetch.outputs.tag }}
         run: |
           rm -rf site && cp -r site-ref/site site
-          cp site-ref/tools/site_data.py site-ref/tools/site_geometry.py site-ref/tools/boardview_page.html tools/
+          cp site-ref/tools/site_data.py site-ref/tools/site_geometry.py site-ref/tools/site_boardview.py site-ref/tools/boardview.py tools/
           rm -rf site-ref
       - name: Setup (Python venv, KiCad library tables)
         run: sh tools/ci_setup.sh

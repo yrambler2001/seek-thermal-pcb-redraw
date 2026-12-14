@@ -1,4 +1,4 @@
-// The 2D viewers' view transform (Layers, Schematic, and the Boardview's own copy in tools/boardview_page.html): board
+// The 2D viewers' view transform (Layers, Schematic, Boardview): board
 // millimetres -> screen pixels = C + z * F * R(rot) * S * (p - c), with S = diag(-1, 1) for the bottom view (the board
 // seen from below: a mirror in BOARD space), R the rotation (degrees, clockwise on screen) and F = diag(fh, fv) the
 // user's flips in SCREEN space, after the rotation (so "flip left-right" always mirrors the picture left-right, at any

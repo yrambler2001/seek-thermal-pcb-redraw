@@ -13,7 +13,8 @@ Copied (an allow-list; anything else is left out and counted in the summary):
   KiCad projects   the faithful build (the board folder) and each fab variant's build (<board folder>/<variant>/),
                    the pair projects: .kicad_pro .kicad_sch .kicad_sym .kicad_dru .kicad_pcb fp-lib-table
                    sym-lib-table, <lib>.pretty/*.kicad_mod
-  boardview        <boardview>/ .brd .d356 and the viewer .html
+  boardview        <boardview>/ .brd .d356 (the raw files for OpenBoardView, FlexBV ...; no viewer page: the project
+                   site's Boardview tab views the board online, the owner 2026-12-14)
   schematic PDF    <schematic review>/*_schematic.pdf (not the review page: 93 MB of regenerable JS)
   fab              fab/<set>/<finish>/*_drawing.pdf, fab/<set>/<assembly>/*.csv; the zips only with --with-zips
   own 3D models    each build's 3dmodels/ (where draw.py puts the models the board's ${KIPRJMOD}/3dmodels/ names): only
@@ -43,7 +44,7 @@ Changed on the way:
                footprints, pads, tracks, vias, zones, graphics, properties, models are the same as before
   .kicad_pro   layer presets named "Photo ..." / "X-ray ..." are dropped (PHOTO_NAME: the one name rule for these
                presets and the user layers above); any "last_paths" value is blanked
-  line ends    the files git stores as text (.gitattributes: KiCad files, lib tables, .csv, .html) are written with LF
+  line ends    the files git stores as text (.gitattributes: KiCad files, lib tables, .csv) are written with LF
                (the tools write CRLF on Windows), so MANIFEST.sha256 matches a git checkout; .brd / .d356 / .pdf /
                .zip stay byte-exact
 
@@ -171,12 +172,12 @@ MAX_ABS = 259          # this machine: no long paths (LongPathsEnabled 0), and K
 
 PROJECT_SUFFIXES = {".kicad_pro", ".kicad_sch", ".kicad_sym", ".kicad_dru", ".kicad_pcb"}
 LIB_TABLES = {"fp-lib-table", "sym-lib-table"}
-BOARDVIEW_SUFFIXES = {".brd", ".d356", ".html"}
+BOARDVIEW_SUFFIXES = {".brd", ".d356"}          # no .html: the boardview viewer page is gone (the site's Boardview tab)
 # git stores these as text with LF (.gitattributes): written with LF here; everything else byte-exact
-LF_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".csv", ".html"}
+LF_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".csv"}
 KICAD_TEXT = PROJECT_SUFFIXES | {".kicad_mod", ".kicad_wks"}
 # the kinds a published tree may hold at all (checked over the destination)
-DEST_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".brd", ".d356", ".html", ".pdf", ".csv", ".zip", ".step"}
+DEST_SUFFIXES = PROJECT_SUFFIXES | {".kicad_mod", ".brd", ".d356", ".pdf", ".csv", ".zip", ".step"}
 
 DENY_DIR_NAMES = {"check", ".history"}            # + *-backups and the layout's own (deny_dir_names())
 MODELS_DIR = "3dmodels"        # draw.py's models folder beside a built board (${KIPRJMOD}/3dmodels/<name>)

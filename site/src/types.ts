@@ -145,7 +145,9 @@ export interface BoardMeta {
     family?: "blue" | "green" | null;
   }) | null;
   model3d: { glb: string; bytes: number } | null;
-  files: Partial<Record<"schematic_pdf" | "boardview_html" | "schematic_json", { src: string; bytes: number }>>;
+  // boardview_json: the Boardview tab's data; boardview_brd / _d356: the raw boardview files (tools/site_boardview.py)
+  files: Partial<Record<"schematic_pdf" | "schematic_json" | "boardview_json" | "boardview_brd" | "boardview_d356",
+    { src: string; bytes: number }>>;
   downloads: Download[];
   source: { decisions: string; photos: string; readme: string };
 }
