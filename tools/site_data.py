@@ -1734,7 +1734,8 @@ def main():
     ap.add_argument("--assets", help="gh release view TAG --json assets output (JSON)")
     ap.add_argument("--jobs", type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
     ap.add_argument("--only", help="comma list of steps: " + ", ".join(STEPS))
-    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check", action="store_true",
+                    help="check the data after the steps run; it is not check-only: without --only every step runs first")
     ap.add_argument("--mask-colours", help="YAML of proposed mask colours: a preview in the GLB / renders only")
     a = ap.parse_args()
     out = Path(a.out).resolve()

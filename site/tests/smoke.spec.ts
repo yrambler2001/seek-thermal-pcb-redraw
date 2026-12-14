@@ -368,6 +368,44 @@ test("schematic: a click on another unit's pin stays on the sheet clicked", asyn
   expect(await page.evaluate(() => (window as unknown as { __sch: SchHook }).__sch.sheet)).toBe(sheet);
 });
 
+test("schematic: a sheet opened right after a zoom gets no camera from the sheet before (site review 6, S1)", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/Mosaic_PCB604_REV_B/schematic");
+  await expect.poll(() => schSheet(page)).toBe(0);
+  const data = await (await page.request.get("data/boards/Mosaic_PCB604_REV_B/schematic/schematic.json")).json();
+  const blk = (data.blocks as Block[]).find((b) => b.s === 0 && b.name === "Power")!;
+  const [X, Y] = await schPoint(page, blk.x + blk.w / 2, blk.y + blk.h / 2);
+  await page.mouse.move(X, Y);
+  await page.mouse.wheel(0, -240);                                   // a zoom, its URL write still pending (350 ms)
+  const [X2, Y2] = await schPoint(page, blk.x + blk.w / 2, blk.y + blk.h / 2);
+  await page.mouse.click(X2, Y2);
+  await expect.poll(() => schSheet(page)).toBe(blk.n);
+  await page.waitForTimeout(700);                                    // past the old write's time
+  const q = await site(page);
+  expect(q.sheet).toBe(String(blk.n));
+  expect([q.z, q.cx, q.cy]).toEqual([undefined, undefined, undefined]);
+  // the breadcrumb: the same, the other way
+  await page.mouse.move(X2, Y2);
+  await page.mouse.wheel(0, -240);
+  await page.getByRole("navigation", { name: "Sheet path" }).getByRole("button", { name: "root" }).click();
+  await expect.poll(() => schSheet(page)).toBe(0);
+  await page.waitForTimeout(700);
+  const q2 = await site(page);
+  expect([q2.sheet, q2.z, q2.cx, q2.cy]).toEqual(["0", undefined, undefined, undefined]);
+  expect(errs).toEqual([]);
+});
+
+test("pair on phones: the two board previews never make the page wider than the screen (site review 6, S2)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let i = 0; i < 6; i++) {
+    await page.goto(`./?n=${i}#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8`);
+    // both previews drawn (a drawn canvas has its CSS size set)
+    await expect.poll(() => page.locator(".mini-view canvas").evaluateAll((cs) => cs.filter((c) => (c as HTMLElement).style.width).length)).toBe(2);
+    const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw, `load ${i}`).toBeLessThanOrEqual(cw);
+  }
+});
+
 test("pair: each board preview links to its board at the joined pin", async ({ page }) => {
   await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=1");
   const link = page.locator(".mini").nth(1).getByRole("link", { name: "in Layers" });

@@ -181,7 +181,8 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   // the hierarchy: the blocks on this sheet (each opens a sheet), their sheet pins
   const blocks = useMemo(() => (data.blocks ?? []).filter((b) => b.s === sheet.n && b.n !== null && data.sheets.some((s) => s.n === b.n)),
     [data, sheet.n]);
-  const openSheet = (n: number) => setQuery({ sheet: n, z: null, cx: null, cy: null });
+  // a camera write still pending from the last zoom / pan belongs to the old sheet: drop it (site review 6, S1)
+  const openSheet = (n: number) => { window.clearTimeout(timer.current); setQuery({ sheet: n, z: null, cx: null, cy: null }); };
   const sheetPinAt = (x: number, y: number, tol: number) => {
     for (const b of blocks) for (const q of b.pins) if (Math.hypot(q.x - x, q.y - y) <= tol) return { b, q };
     return null;

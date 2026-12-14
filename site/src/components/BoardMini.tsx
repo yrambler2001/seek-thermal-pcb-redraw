@@ -22,7 +22,8 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
     return () => { live = false; };
   }, [m]);
   const cv = useRef<HTMLCanvasElement>(null);
-  const [size, setSize] = useState({ w: 400, h: 300 });
+  // 0 until measured: a guessed width drawn before the first measure could widen the grid column (site review 6, S2)
+  const [size, setSize] = useState({ w: 0, h: 0 });
   useEffect(() => {
     const el = cv.current?.parentElement;
     if (!el) return;
@@ -55,7 +56,7 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
   const netName = board && selNet ? board.geo.nets[selNet] : "";
   useEffect(() => {
     const c = cv.current;
-    if (!c || !board || !info || !view) return;
+    if (!c || !board || !info || !view || !size.w || !size.h) return;
     const dpr = window.devicePixelRatio || 1;
     c.width = size.w * dpr; c.height = size.h * dpr;
     c.style.width = size.w + "px"; c.style.height = size.h + "px";

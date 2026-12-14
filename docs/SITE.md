@@ -1087,3 +1087,18 @@ and four should-fixes.
   canvases, none lost, on all nine boards; and on a Vite dev server the test starts itself (a free port, its own cache
   folder, so a running dev server's dependency cache is not touched): all nine boards, the theme, the panels and full
   screen. Each fails on the old data / old code. Crops before / after: `work/site/fix_photos/`.
+
+## 34. Review 6 applied (2026-12-14)
+
+Review 6 (`schematic/reviews/site_review_cp6.md`, 7a5553f .. df6d396) found no must-fix. Applied:
+
+- **S1, the sheet camera timer.** `moveTo` writes the camera into the URL 350 ms after the last zoom or pan; a sheet
+  opened before then (a block, the breadcrumb, the sheet list) got the old sheet's `z / cx / cy`, seen after a reload,
+  a shared link or back / forward. `openSheet` now cancels the pending write.
+- **S2, the pair previews on phones (old, in v1.1.0).** `BoardMini` started from a guessed 400 x 300 px; drawn before
+  the first measure, the 400 px canvas held the grid column at 400 px in a 370 px space (a 20 px sideways scroll on
+  some loads). The size now starts at 0 and nothing is drawn until measured; the columns are `minmax(0, 1fr)` and the
+  canvas has `max-width: 100%`.
+- **N1.** `site_data.py --check` says in its help that it is not check-only: without `--only` every step runs first.
+- **Tests:** a zoom then a block click (and the breadcrumb) leaves no camera in the URL; six fresh phone loads of a
+  pair page never scroll sideways. Both failed on the build before the fix.

@@ -175,10 +175,11 @@ table { border-collapse: collapse; }
 .sch .lv-sel .pins .linklike { text-align: left; }
 .tab-mode { margin-bottom: 8px; max-width: 460px; }
 /* pair (phase C) */
-.pair-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair-minis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.pair-minis > * { min-width: 0; }
 .mini-bar { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
 .mini-view { position: relative; height: 320px; border-radius: 8px; overflow: hidden; background: #0d1418; }
-.mini-view canvas { display: block; cursor: pointer; }
+.mini-view canvas { display: block; cursor: pointer; max-width: 100%; }
 table.join tbody tr { cursor: pointer; }
 .tag { font-size: 0.75rem; color: var(--mut); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; margin-left: 4px; }
 table.join tbody tr:hover td { background: rgba(128, 128, 128, 0.14); }
@@ -258,7 +259,7 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
   .fold, .strip { display: none; }
   .fs-btn { right: 8px; }
   .pair .sch { height: auto; }
-  .pair-minis { grid-template-columns: 1fr; }
+  .pair-minis { grid-template-columns: minmax(0, 1fr); }
   .mini-view { height: 260px; }
   .lv-view { order: -1; }
   .lv-panel { order: 2; }            /* the tapped net / part right under the viewer (site review 2, S4) */
