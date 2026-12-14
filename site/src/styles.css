@@ -60,6 +60,12 @@ button.on { border-color: var(--acc); color: var(--acc); }
 /* the four invisible hover zones over the picture (docs/SITE.md section 40): top = our render, bottom = the photo;
    left = the front (top face), right = the back (seen from below) */
 .thumb .zone { position: absolute; width: 50%; height: 50%; z-index: 1; }
+/* the hovered zone's corner dot (the owner, 2026-12-15; docs/SITE.md section 43): in the picture's 6 % margin, never
+   over the board; the accent colour, as the tile's hover border; not a target itself */
+.thumb .zone-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); z-index: 2;
+                   pointer-events: none; }
+.thumb .zone-dot.tl { left: 5px; top: 5px; } .thumb .zone-dot.tr { right: 5px; top: 5px; }
+.thumb .zone-dot.bl { left: 5px; bottom: 5px; } .thumb .zone-dot.br { right: 5px; bottom: 5px; }
 .thumb .zone.tl { left: 0; top: 0; } .thumb .zone.tr { right: 0; top: 0; }
 .thumb .zone.bl { left: 0; bottom: 0; } .thumb .zone.br { right: 0; bottom: 0; }
 .tile-text { display: flex; flex-direction: column; padding: 8px 10px 10px; font-size: 0.88rem; }

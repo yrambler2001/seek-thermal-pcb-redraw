@@ -1633,3 +1633,13 @@ checkbox should be off by default".
   `CM_AUTO`), set on the GLB body when the model loads; a manual `sd` colour still wins. The 3D view's side is what it
   was before the render colours on all nine boards; the KiCad renders (the Overview's KiCad toggle) keep KiCad's edge.
   The test's expectation stays `#6D744B`. The Overview / home images (`npm run shots`) and the thumbnails were redone.
+
+## 43. The home tiles' corner dot (the owner, 2026-12-15)
+
+- While a mouse or pen is over a tile's picture, a small dot (8 px, the accent colour, as the tile's hover border) sits
+  in the hovered zone's corner (section 40: top left render front, top right render back, bottom left photo front,
+  bottom right photo back), 5 px from the picture's edges: inside the picture's 6 % margin, so it never covers the
+  board. No dot without a hover, on keyboard focus or on touch screens. It is `aria-hidden` and not a pointer target
+  (`pointer-events: none`), so the four zones work as before. Home.tsx (`over` state, `.zone-dot`), styles.css.
+- Test: home.spec "a dot marks the hovered zone's corner" (each zone, dark and light: the dot within 16 px of that
+  corner, outside the image's box, not transparent; none after leaving, none on focus). home.spec 6 passed, 4 skipped.

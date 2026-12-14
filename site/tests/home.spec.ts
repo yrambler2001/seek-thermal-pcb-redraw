@@ -158,3 +158,39 @@ test("home: a tile's other images load on its first pointer enter (before the pa
   expect(reqs.every((u) => u.includes(`/boards/${id}/`))).toBe(true);
   await expect(tile).toHaveAttribute("data-zone", "pb");
 });
+
+test("home: a dot marks the hovered zone's corner, in the picture's margin (none without a hover, none on keyboard focus)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover");
+  await page.goto("./");
+  for (const theme of ["dark", "light"] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.reload();
+    const tile = page.locator(".tile").nth(2);
+    await tile.scrollIntoViewIfNeeded();
+    const dot = tile.locator(".zone-dot");
+    await expect(dot).toHaveCount(0);
+    const box = (await tile.locator(".thumb").boundingBox())!;
+    const img = (await tile.locator('.thumb img[data-z="rf"]').boundingBox())!;
+    for (const [z, fx, fy] of ZONES) {
+      await page.mouse.move(box.x + fx * box.width, box.y + fy * box.height);
+      await expect(dot, `${theme} ${z}`).toHaveCount(1);
+      await expect(dot).toHaveAttribute("data-dot", z);
+      const d = (await dot.boundingBox())!;
+      const cx = d.x + d.width / 2, cy = d.y + d.height / 2;
+      // in the hovered zone's corner: within 16 px of that corner of the picture ...
+      const ex = fx < 0.5 ? box.x : box.x + box.width, ey = fy < 0.5 ? box.y : box.y + box.height;
+      expect(Math.abs(cx - ex), `${theme} ${z} x`).toBeLessThan(16);
+      expect(Math.abs(cy - ey), `${theme} ${z} y`).toBeLessThan(16);
+      // ... and outside the image's box (the margin): never over the board
+      const inside = d.x + d.width > img.x && d.x < img.x + img.width && d.y + d.height > img.y && d.y < img.y + img.height;
+      expect(inside, `${theme} ${z} over the image`).toBe(false);
+      // visible: the accent colour, not transparent
+      expect(await dot.evaluate((e) => getComputedStyle(e).backgroundColor), `${theme} ${z}`).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+    }
+    // leaving the picture: no dot; keyboard focus: no dot
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 30);
+    await expect(dot).toHaveCount(0);
+    await tile.locator("a").focus();
+    await expect(dot).toHaveCount(0);
+  }
+});

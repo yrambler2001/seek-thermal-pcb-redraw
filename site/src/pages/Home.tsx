@@ -12,23 +12,26 @@ import { boardHref, href } from "../router";
 // (styles.css .thumb), instant with prefers-reduced-motion. Touch: no zones (a tap opens the board, as before).
 // The first load fetches the front render only; a tile's three other images load on its first pointer enter, or for
 // every tile when the page is idle after its load, on devices that can hover (none on touch screens).
+// While the pointer is over the picture, a small dot (the accent colour) sits in the hovered zone's corner, in the
+// picture's margin, so it never covers the board (the owner, 2026-12-15; section 43): which of the four you asked for.
 type Zone = "rf" | "rb" | "pf" | "pb";       // render / photo, front / back
 const ZONES: { z: Zone; at: string }[] = [{ z: "rf", at: "tl" }, { z: "rb", at: "tr" }, { z: "pf", at: "bl" }, { z: "pb", at: "br" }];
 const canHover = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover)").matches;
 
 function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
   const [zone, setZone] = useState<Zone>("rf");
+  const [over, setOver] = useState(false);                // a mouse / pen over the picture: the corner dot
   const [asked, setAsked] = useState(false);              // the three other images asked for (first pointer enter)
   const [loaded, setLoaded] = useState<Partial<Record<Zone, boolean>>>({});
   const src: Record<Zone, string | undefined> = { rf: b.thumb, rb: b.thumb_bottom, pf: b.photo_thumb, pb: b.photo_thumb_bottom };
   // a zone shows its image once loaded (the front stays until then: never an empty tile); else the front render
   const show: Zone = zone !== "rf" && src[zone] && loaded[zone] ? zone : "rf";
   const extras = asked || idle;
-  const hover = (z: Zone) => (e: React.PointerEvent) => { if (e.pointerType !== "touch") setZone(z); };
+  const hover = (z: Zone) => (e: React.PointerEvent) => { if (e.pointerType !== "touch") { setZone(z); setOver(true); } };
   return (
     <li className="tile" data-zone={show}>
       <a href={boardHref(b.id)} onPointerEnter={(e) => { if (e.pointerType !== "touch") setAsked(true); }}>
-        <div className="thumb" onPointerLeave={() => setZone("rf")}>
+        <div className="thumb" onPointerLeave={() => { setZone("rf"); setOver(false); }}>
           {b.thumb && <img src={dataUrl(b.thumb)} loading="lazy" className={show === "rf" ? "" : "hide"} data-z="rf"
                            alt={b.thumb_kind === "3d" ? `3D render of ${b.id}, top side` : `KiCad render of ${b.id}, top side`} />}
           {extras && ZONES.slice(1).map(({ z }) => src[z] && (
@@ -36,6 +39,7 @@ function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
                  className={show === z ? "" : "hide"} onLoad={() => setLoaded((l) => ({ ...l, [z]: true }))} />
           ))}
           {ZONES.map(({ z, at }) => <span key={z} className={`zone ${at}`} aria-hidden="true" onPointerEnter={hover(z)} onPointerMove={hover(z)} />)}
+          {over && <span className={`zone-dot ${ZONES.find((x) => x.z === zone)!.at}`} aria-hidden="true" data-dot={zone} />}
         </div>
         <div className="tile-text">
           <strong>{b.id}</strong>
