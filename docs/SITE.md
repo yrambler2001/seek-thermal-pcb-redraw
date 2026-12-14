@@ -1364,9 +1364,18 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
   a `cam` link (its target off the board's centre), the drawing camera looking the same way, a straight drag keeping
   the board's centre on a line (< 3 px), the top button, picking a part, the axis legend, wheel zoom to both limits,
   full screen; the phone sheet at 65 degrees; turning through an edge-on view (a drag from 20 degrees above the
-  front edge to 30 below in 1.3 degree steps at 0 / 45 / 70 degrees: the board's x span on its middle plane within
-  1 %; the axis legend's right and front views at the top view's scale within 1 %); the parts gloss (default = r^0.6, `pg0.60` = the
-  same pixels, 1.00 / 3.00 / 0.00 change the parts' pixels and not one of the board's); the angled shot = KiCad's
-  direction, orthographic, Nano cut at the bottom. Changed (the framing): `shots.spec.ts`'s Overview, nine-board and
+  front edge to 30 below in 2.6 degree steps at 0 / 45 / 70 degrees: the board's x span on its middle plane within
+  1 %; the axis legend's right and front views at the top view's scale within 1 %); the parts gloss (default =
+  r^0.6, `pg0.60` = the same pixels, 1.00 / 3.00 / 0.00 change the parts' pixels and not one of the board's); the
+  angled shot = KiCad's direction, orthographic, Nano cut at the bottom. Changed (the framing): `shots.spec.ts`'s Overview, nine-board and
   home-tile tests (the cut sides from board.json; Nano's plug runs off the bottom; the board fills >= 93 % of the
   tile both ways) and the shot-mode test (the angled frame orthographic; Nano's board fills the top frame).
+  Five camera tests are `test.slow()` (minutes in software WebGL on 4 CPUs).
+- **Results** (the final code): Windows (Edge, GPU) 153 passed, 37 skipped (2.3 min); `CI=1` 153 / 37, nothing
+  flaky (6.2 min) (the totals include the Boardview tests added beside this work); `PW_SWIFTSHADER=1 --grep 3D`
+  46 passed, 26 skipped, 0 failed (12.6 min). Linux (section 36's image `mcr.microsoft.com/playwright:v1.66.0-noble`, DejaVu Sans, `--cpuset-cpus 0-3`,
+  8 GB): `npm run shots` 274 s (frames 244 s incl. the new iso_bare frame, Python 29 s; section 35's run: 345 s / 18
+  s), memory peak 2.5 GB, 0 problems, the angled check (a) IoU 0.9963-0.9984, (b) 0.9966-0.9989 (mean 0.17-0.39
+  px); `CI=1 --grep "3D|overview|home"` 55 passed, 27 skipped, 0 failed (24.8 min; camera.spec.ts 9.0 min of it).
+  UI screenshots: `work/site/angled/ui/` (sheet_fov*.png, sheet_gloss_zoom.png, drawer_*.png); the measurements and
+  logs: `work/site/angled/` (PROGRESS.md, measure/, linux/).
