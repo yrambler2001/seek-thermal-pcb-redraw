@@ -14,7 +14,7 @@ thickness: 1.0mm             # G5 (the user's answer 2b, 2026-12-03, out/review_
 # cross-section); outer 0.5 oz base plated to ~1 oz, inner 0.5 oz; copper + dielectric = 0.105 + 0.895 = 1.000 mm; the fab's own
 # 4-layer 1.0 mm stack is acceptable (fab notes); no impedance control (as the camera boards)
 stackup:
-  - {layer: F.Mask, thickness: 0.01mm, color: Blue, note: "the original's mask: blue on both faces (G5 survey, sensors_common/reviews/g5_method_survey_*.md section 1)"}
+  - {layer: F.Mask, thickness: 0.01mm, color: "#316494", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Blue. The original's mask: blue on both faces (G5 survey, sensors_common/reviews/g5_method_survey_*.md section 1)"}
   - {layer: F.Cu, thickness: 0.035mm}
   - {dielectric: prepreg, thickness: 0.21mm, material: FR4, er: 4.4}
   - {layer: In1.Cu, thickness: 0.0175mm}
@@ -22,7 +22,7 @@ stackup:
   - {layer: In2.Cu, thickness: 0.0175mm}
   - {dielectric: prepreg, thickness: 0.21mm, material: FR4, er: 4.4}
   - {layer: B.Cu, thickness: 0.035mm}
-  - {layer: B.Mask, thickness: 0.01mm, color: Blue}
+  - {layer: B.Mask, thickness: 0.01mm, color: "#255583", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified B.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Blue"}
 silk_color: White            # the original's ink, component side only (G5 survey section 1)
 finish: ENIG                 # G5 (the user's 1a, as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D): the sensor side's bare bond lands are pale gold and wire bonded (G5 survey
                              #   section 1); the fab sets write one zip per finish (ENIG / leaded HASL / lead-free HASL / OSP, Compact_Pro_PN_714_REV_D's 14c)

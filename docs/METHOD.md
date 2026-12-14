@@ -137,7 +137,11 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   than written); board Compact_Pro_PN_714_REV_D sets 0 (the disc is drawn at its decided diameter; found by Compact_Pro_PN_714_REV_D's step-6b
   re-review).
   Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
-  prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`), `silk_color`, `finish`
+  prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`; a mask `color` is a KiCad
+  colour name (Green, Blue, ...) or a measured `"#RRGGBB"`, which the build writes as KiCad's custom stack-up colour
+  `#RRGGBBD4` (the default mask opacity, 0.83, as KiCad's named mask colours; draw.py `mask_color`): the colour only
+  shows in KiCad's 3D view / renders / STEP / GLB and the Gerber job file, never in the Gerbers; since 2026-12-14
+  every board has its colour measured from its photos, docs/SITE.md section 19), `silk_color`, `finish`
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
   (Board Setup > Physical Stackup; the Gerber job file takes it from there) and checked after KiCad's save;
   `rules.min_connection` (KiCad's minimum copper connection width, DRC only).

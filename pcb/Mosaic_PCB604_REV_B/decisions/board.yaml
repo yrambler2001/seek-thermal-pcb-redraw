@@ -7,7 +7,7 @@ thickness: 1.2mm             # user
 # original's widths are as measured). Outer copper 1 oz finished (0.5 oz base + plating: what fabs ask for 3-mil
 # lines), inner 0.5 oz. Top to bottom; copper + dielectric add up to `thickness` (decisions.py checks).
 stackup:
-  - {layer: F.Mask, thickness: 0.01mm, color: Green, note: "the original's mask: green (photos)"}
+  - {layer: F.Mask, thickness: 0.01mm, color: "#1E7D68", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Green. The original's mask: green (photos)"}
   - {layer: F.Cu, thickness: 0.035mm}
   - {dielectric: prepreg, thickness: 0.1mm, material: FR4, er: 4.4}
   - {layer: In1.Cu, thickness: 0.0175mm}
@@ -19,7 +19,7 @@ stackup:
   - {layer: In4.Cu, thickness: 0.0175mm}
   - {dielectric: prepreg, thickness: 0.1mm, material: FR4, er: 4.4}
   - {layer: B.Cu, thickness: 0.035mm}
-  - {layer: B.Mask, thickness: 0.01mm, color: Green}
+  - {layer: B.Mask, thickness: 0.01mm, color: "#1C7D66", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified B.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Green"}
 silk_color: White            # the original's ink (photos)
 finish: ENIG                 # the board file's finish; the fab sets (decisions/fab.yaml) write one set per finish
 outline_width: 2             # Edge.Cuts line width (drawing only)

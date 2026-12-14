@@ -541,8 +541,10 @@ from the board's own geometry) the mask openings, the silkscreen, every hole and
 the rest split by that face's copper into mask **over laminate** (no copper within 3 mil) and mask **over copper**
 (copper eroded 3 mil); medians per class. **Proposed** = the over-laminate median (the mask's own colour over the bare
 board; KiCad's renderer lightens it over copper by itself), as `#RRGGBB` (KiCad's stackup takes `#RRGGBBAA`; its
-default mask opacity 0.83 = `D4`). Not applied: the orchestrator writes these into each `board.yaml` stackup with a
-rebuild and a check (Gerbers unchanged).
+default mask opacity 0.83 = `D4`). **Applied 2026-12-14** (the owner: yes; S206_8FPS its F value on both faces): each
+`board.yaml` stack-up holds the hex value, `tools/draw.py` writes it as `#RRGGBBD4`; full rebuild and check in
+`schematic/reviews/mask_colours_check.md` (copper, Gerbers, schematics unchanged; the colour shows in the `.kicad_pcb`
+stack-up, the Gerber job files, the STEP exports, the renders and GLBs).
 
 | Board | Face | Now (board.yaml) | **Proposed** (over laminate) | over laminate p25-p75 | over copper | all mask | pixels lam / cu | photo |
 |---|---|---|---|---|---|---|---|---|
@@ -573,7 +575,11 @@ scratch copy only): KiCad's renders with the proposed colours are much closer to
 "Green" (`work/site/mask_colours_preview.jpg`: current | proposed | photo for Nano_PCB5070_REV_8, Mosaic_PCB604_REV_B,
 S304_Nano_27FPS); KiCad's lighting makes them look lighter than the photos.
 
-## 20. Changes needed in `release.yml` (the CI agent's file; NOT edited, for later)
+## 20. The per-board and per-pair zips in `release.yml` (done 2026-12-14, commit f4c4b11)
+
+Applied as written below, with one change: every zip keeps the full zip's top folder `<repo>-<tag>/` (unzipping a
+board zip and the full zip into one place merges them). Validated by `work/ci/validate_workflows.py` (0 problems).
+The text as planned:
 
 The owner wants per-board zips on every release (answer 9). In the `export` job, after `tools/publish_export.py`
 and before "Zip and notes", one step (the export folder has the output tree's layout, so `tools/paths.py` finds
@@ -646,7 +652,7 @@ Pending for the CI integration (not testable here):
    boardview `.d356`, the schematic PDFs and the KiCad projects; it lacks the layer photos inside the `.kicad_pcb`
    (stripped), which the site does not use. Checked on Windows with the last local export (`work/github/export`,
    S304_Nano_27FPS, `--check`): 0 problems, the same alignment numbers; to repeat in the container.
-3. `release.yml` (the CI agent's file): the per-board / per-pair zips of section 20.
+3. `release.yml`: the per-board / per-pair zips of section 20 (done, f4c4b11; first real run pending).
 4. The `workflow_run` tag (`head_branch`) on the first release; Settings -> Pages -> Source: GitHub Actions (owner).
-5. The proposed mask colours (section 19) into `board.yaml` (orchestrator), then a rebuild: the renders and GLBs
-   follow by themselves.
+5. The measured mask colours (section 19): applied and rebuilt 2026-12-14; the site data regenerated from that build
+   (renders and GLBs in the measured colours).

@@ -9,7 +9,7 @@ thickness: 1.6mm             # user (2026-11-26): board Compact_Pro_PN_714_REV_D
 # to ~1 oz for the 3-mil lines, inner 0.5 oz, FR-4); copper + dielectric = 0.14 + 1.46 = 1.60 mm. The fab's own 1.6 mm
 # 6-layer stack is acceptable (fab notes); no impedance control (as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8).
 stackup:
-  - {layer: F.Mask, thickness: 0.01mm, color: Green, note: "the original's mask: green on both sides (photos 5Top3 / B.Mask, work/Compact_Pro_PN_714_REV_D/views/s9/fmask_colour.png / bmask_colour.png)"}
+  - {layer: F.Mask, thickness: 0.01mm, color: "#378171", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Green. The original's mask: green on both sides (photos 5Top3 / B.Mask, work/Compact_Pro_PN_714_REV_D/views/s9/fmask_colour.png / bmask_colour.png)"}
   - {layer: F.Cu, thickness: 0.035mm}
   - {dielectric: prepreg, thickness: 0.2mm, material: FR4, er: 4.4}
   - {layer: In1.Cu, thickness: 0.0175mm}
@@ -21,7 +21,7 @@ stackup:
   - {layer: In4.Cu, thickness: 0.0175mm}
   - {dielectric: prepreg, thickness: 0.2mm, material: FR4, er: 4.4}
   - {layer: B.Cu, thickness: 0.035mm}
-  - {layer: B.Mask, thickness: 0.01mm, color: Green}
+  - {layer: B.Mask, thickness: 0.01mm, color: "#246B56", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified B.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Green"}
 silk_color: White            # the original's ink (photos)
 finish: ENIG                 # step 9 (orchestrator, 2026-11-30): the user's review (2026-11-30): the test points, J1's programming
                              #   lands, the fiducials and the sensor's bond lands are golden (none soldered; FID1 pale gold on

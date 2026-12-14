@@ -743,6 +743,19 @@ def write_project(path, BD, mm):
     path.write_text(json.dumps(proj, indent=2), encoding="utf-8")
 
 
+MASK_ALPHA = "D4"   # KiCad's default solder-mask opacity (212 / 255 = 0.83, as its named mask colours)
+
+
+def mask_color(c) -> str:
+    """A board.yaml mask `color`: a KiCad colour name (Green, Blue, ...) as it is, or a measured `#RRGGBB` as KiCad's
+    custom stack-up colour `#RRGGBBAA` with the default mask opacity (`#RRGGBBAA` given = taken as it is)."""
+    c = str(c)
+    import re
+    if re.fullmatch(r"#[0-9A-Fa-f]{6}", c):
+        return c.upper() + MASK_ALPHA
+    return c.upper() if re.fullmatch(r"#[0-9A-Fa-f]{8}", c) else c
+
+
 def stackup_items(BD, mm):
     """board.yaml `stackup` -> [(KiCad layer name, thickness mm, type, extra s-expression lines)], top to bottom."""
     out, nd = [], 0
@@ -755,7 +768,7 @@ def stackup_items(BD, mm):
                   f'(epsilon_r {float(e.get("er", 4.5)):g})', f'(loss_tangent {float(e.get("loss", 0.02)):g})']
             out.append((f"dielectric {nd}", t, e["dielectric"], ex))
         elif e["layer"] in side:
-            ex = ([f'(color "{e["color"]}")'] if e.get("color") else []) + [f"(thickness {t:.6g})"]
+            ex = ([f'(color "{mask_color(e["color"])}")'] if e.get("color") else []) + [f"(thickness {t:.6g})"]
             out.append((e["layer"], t, side[e["layer"]], ex))
         else:
             out.append((e["layer"], t, "copper", [f"(thickness {t:.6g})"]))
