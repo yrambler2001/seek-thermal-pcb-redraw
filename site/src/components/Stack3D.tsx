@@ -2,7 +2,8 @@
 // to the bottom mask, pulled apart with a slider; each plane shows KiCad's layer (copper from geometry.json with every
 // net, masks from art.json) or the layer's aligned photo; the vias as columns through the stack. Click a via (or a
 // copper plane: the net under the pointer) -> the net is highlighted on every plane.
-// URL state (3D tab): stack=1, ex (explode 0..100), sp=1 (photos on the planes), net.
+// URL state (3D tab): stack=1, ex (explode 0..100), sp (photos on the planes: 1 = every layer with one, or a comma
+// list of layers), net.
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -75,7 +76,16 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   const [board, setBoard] = useState<Board | null>(null);
   const [status, setStatus] = useState("Loading the board's geometry...");
   const ex = Math.min(100, Math.max(0, Number(query.get("ex") ?? 60)));
-  const photos = query.get("sp") === "1";
+  const sp = query.get("sp") ?? "";
+  const entriesP = useMemo(() => entriesOf(m), [m]);
+  const withPhoto = useMemo(() => board ? stackOf(board).filter((L) => entriesP.find((e) => e.id === L)?.photo) : [], [board, entriesP]);
+  const photoSet = sp === "1" ? withPhoto : sp.split(",").filter((L) => withPhoto.includes(L));
+  const photosKey = photoSet.join(",");
+  const togglePhoto = (L: string) => {
+    const s2 = new Set(photoSet);
+    if (s2.has(L)) s2.delete(L); else s2.add(L);
+    setQuery({ sp: s2.size === 0 ? null : s2.size === withPhoto.length ? "1" : withPhoto.filter((x) => s2.has(x)).join(",") });
+  };
   const netName = query.get("net");
   const net = board && netName ? board.netIndex.get(netName) ?? -1 : -1;
   const entries = useMemo(() => entriesOf(m), [m]);
@@ -90,7 +100,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     return () => { live = false; };
   }, [m]);
 
-  const api = useRef<{ update: (ex: number, net: number, photos: boolean) => void } | null>(null);
+  const api = useRef<{ update: (ex: number, net: number, photos: string) => void } | null>(null);
   useEffect(() => {
     if (!board || !host.current) return;
     const el = host.current;
@@ -160,11 +170,12 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       vias.instanceMatrix.needsUpdate = true;
     };
     let gen = 0;
-    const paint = async (netv: number, ph: boolean) => {
+    const paint = async (netv: number, ph: string) => {
+      const set = new Set(ph ? ph.split(",") : []);
       const my = ++gen;
       for (const p of planes) {
         const col = entries.find((e) => e.id === p.L)?.color ?? "#cccccc";
-        const img = ph ? await loadPhoto(p.L) : null;
+        const img = set.has(p.L) ? await loadPhoto(p.L) : null;
         if (my !== gen) return;
         const cv = drawLayer(board, m, p.L, col, netv, img);
         const t = new THREE.CanvasTexture(cv);
@@ -243,7 +254,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     };
   }, [board, m, entries]);
 
-  useEffect(() => { api.current?.update(ex, net, photos); }, [ex, net, photos, board]);
+  useEffect(() => { api.current?.update(ex, net, photosKey); }, [ex, net, photosKey, board]);
 
   return (
     <div className="m3d">
@@ -251,7 +262,16 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         <label className="slider-inline">pull apart
           <input type="range" min={0} max={100} value={ex} onChange={(e) => setQuery({ ex: e.target.value }, true)} />
         </label>
-        <label><input type="checkbox" checked={photos} onChange={(e) => setQuery({ sp: e.target.checked ? "1" : null })} /> photos on the layers</label>
+        <label><input type="checkbox" checked={photoSet.length > 0 && photoSet.length === withPhoto.length}
+                      onChange={(e) => setQuery({ sp: e.target.checked ? "1" : null })} /> photos on the layers</label>
+        {withPhoto.length > 0 && (
+          <span className="seg small" role="group" aria-label="A photo per layer">
+            {withPhoto.map((L) => (
+              <button key={L} className={photoSet.includes(L) ? "on" : ""} aria-pressed={photoSet.includes(L)} onClick={() => togglePhoto(L)}
+                      title={`the photo on ${L}`}>{L}</button>
+            ))}
+          </span>
+        )}
         {netName && <span className="small">net <strong>{netName}</strong> <button className="linklike" onClick={() => setQuery({ net: null }, true)}>clear</button></span>}
         <span className="muted small">Top: F.SilkS, F.Mask, the copper layers, B.Mask, B.SilkS. Click a via or copper for its net.</span>
       </div>

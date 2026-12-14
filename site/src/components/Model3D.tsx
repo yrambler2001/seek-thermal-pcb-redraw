@@ -15,7 +15,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson, mb } from "../data";
-import { setQuery } from "../router";
+import { boardHref, setQuery } from "../router";
 
 type View = "top" | "bottom" | "iso";
 export type Skin = "measured" | "photo" | "kicad";
@@ -401,6 +401,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
             <strong>{picked.ref}</strong> {picked.value}
             <div className="small">{picked.mpn ?? ""} {picked.manufacturer ? `(${picked.manufacturer})` : ""}</div>
             {picked.description && <div className="small muted">{picked.description}</div>}
+            <div className="small">
+              <a href={boardHref(m.id, "layers", { part: picked.ref, side: picked.side === "B" ? "bottom" : undefined })}>in Layers</a>{" · "}
+              <a href={boardHref(m.id, "schematic", { part: picked.ref })}>in the schematic</a>
+            </div>
           </div>
         )}
       </div>

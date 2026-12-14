@@ -158,6 +158,7 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 .m3d-gate, .m3d-status { position: absolute; inset: 0; display: grid; place-items: center; color: #dde3ea; pointer-events: none; }
 .m3d-gate { pointer-events: auto; }
 .m3d-pick { position: absolute; right: 10px; top: 10px; background: #000c; color: #fff; padding: 8px 30px 8px 10px; border-radius: 6px; max-width: 280px; }
+.m3d-pick a { color: #9fd3ff; }
 .m3d-pick .close { position: absolute; right: 4px; top: 4px; background: none; border: none; color: #fff; }
 
 /* pair */

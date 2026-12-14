@@ -759,15 +759,21 @@ Pending for the CI integration (not testable here):
   (a link; `?pdf=1` shows the old embedded PDF).
 - **3D tab, "its layers, pulled apart"** (`src/components/Stack3D.tsx`, URL `stack=1`): one plane per layer (F.SilkS,
   F.Mask, the copper layers, B.Mask, B.SilkS) drawn from geometry.json / art.json in the layer colours, or the layer's
-  aligned photo (`sp=1`); a slider pulls them apart (`ex`); the vias as columns through their span; click a via or
+  aligned photo, per layer (`sp=1` all, or a list: `sp=F.Mask,In1.Cu`); a slider pulls them apart (`ex`); the vias as columns through their span; click a via or
   copper -> its net (`net`), white on every plane, only its vias standing.
 - **Pair pages**: both boards side by side at their connectors (`src/components/BoardMini.tsx`: the copper layer on
   the connector's side, seen from that side), the join map clickable (a row or a connector pad -> the pin on both
   boards with its net on each, URL `j`, `jp`), and the pair schematic interactive below (the row also selects the
   connector symbol and the pin's net there; a part links to its own board's Layers and schematic).
-- **Tests**: 42 smoke tests (desktop + mobile), the new ones: schematic part deep link + search, net highlight + a
+- **Cross-probing from 3D**: the picked part's panel links to it in Layers and in the schematic.
+- **Acceptance checks** (`--check`, section 4): every schematic symbol is a part of the board and back, every PCB net
+  reaches a schematic pin (Nano: 54 / 54 symbols, 70 / 70 nets), the sheet wiring agrees with kicad-cli's netlist (no
+  wire group joins two nets), every pair join row lands on one net of the pair schematic (the pair map's open
+  contacts, e.g. P3.12 / J3.14, exempt): 0 problems on 9 boards and 5 pairs.
+- **Tests**: 48 smoke tests at the end of phase C (desktop + mobile), the phase-C ones: schematic part deep link + search, net highlight + a
   pin click at its computed screen position, Layers -> schematic link, the layer stack (slider, photos in the URL),
-  the pair join row (both boards' pins + the schematic's selection). Screenshots `work/site/screens/22-26_*`.
+  the pair join row (both boards' pins + the schematic's selection), 3D -> schematic. Screenshots
+  `work/site/screens/22-26_*`.
 - JS (gzip): Schematic 4 kB, Stack3D 3 kB, BoardMini 2 kB on top of phase B.
 
 ## 26. The review of checkpoint 2 applied (checkpoint 2b)

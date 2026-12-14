@@ -36,7 +36,7 @@ const shots = [
   ["22_schematic_part", "#/b/Nano_PCB5070_REV_8/schematic?part=U2"],
   ["23_schematic_net", "#/b/Mosaic_PCB604_REV_B/schematic?net=SCLK"],
   ["24_3d_stack", "#/b/Nano_PCB5070_REV_8/3d?stack=1&net=SCLK"],
-  ["25_3d_stack_photos", "#/b/S304_Nano_27FPS/3d?stack=1&sp=1&ex=80"],
+  ["25_3d_stack_photos", "#/b/S304_Nano_27FPS/3d?stack=1&sp=F.Mask%2CIn1.Cu&ex=80"],
   ["26_pair_join", "#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=1&part=S_P3&net=PCLK"],
 ];
 const report = {};

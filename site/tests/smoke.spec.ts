@@ -228,3 +228,13 @@ test("layers B: search with no match says so", async ({ page }) => {
   await page.getByLabel("Search parts and nets").press("Enter");
   await expect(page.getByRole("status")).toContainText("Nothing on Nano_PCB5070_REV_8 matches");
 });
+
+test("3D -> schematic / Layers links on a picked part", async ({ page }) => {
+  await page.goto("./#/b/Mosaic_PCB604_REV_B/3d?part=U2");
+  // phones get a "Load the 3D model" gate first
+  if (test.info().project.name === "mobile") await page.getByRole("button", { name: /Load the 3D model/ }).click();
+  await expect(page.locator(".m3d-pick")).toContainText("U2", { timeout: 30000 });
+  await page.locator(".m3d-pick").getByRole("link", { name: "in the schematic" }).click();
+  await expect(page).toHaveURL(/schematic\?part=U2/);
+  await expect(page.locator(".lv-sel h3").first()).toContainText("U2");
+});
