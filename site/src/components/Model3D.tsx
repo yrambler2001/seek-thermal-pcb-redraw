@@ -121,13 +121,13 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   });
   const lookParam = !looksOk ? null : usable(urlLook) ? urlLook : usable(lookAll) ? lookAll : def;
   const changed = !!def && !!lookParam && !sameLook(lookParam, def);
-  // while "every board" is on, the look in use is the one kept
-  useEffect(() => {
-    if (lookAll === null || !usable(urlLook) || urlLook === lookAll) return;
-    try { localStorage.setItem(LOOK_ALL_KEY, urlLook!); } catch { /* storage blocked */ }
-    setLookAll(urlLook);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlLook, lookAll]);
+  // while "every board" is on, a change made in the drawer is the look kept. A link's own `look` applies to its view
+  // only: it never replaces the kept look (site review 5, S4; docs/SITE.md section 30: "used where the URL has none")
+  const keepLook = (v: string) => {
+    if (lookAll === null || v === lookAll) return;
+    try { localStorage.setItem(LOOK_ALL_KEY, v); } catch { /* storage blocked: this page only */ }
+    setLookAll(v);
+  };
   useEffect(() => {                                 // switched on / off in another tab
     const on = (e: StorageEvent) => { if (e.key === LOOK_ALL_KEY) setLookAll(e.newValue); };
     window.addEventListener("storage", on);
@@ -815,7 +815,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         {looksOk && fs.active && !drawer && customiseBtn("lk-open-fs")}
         {looksOk && drawer && def && lookParam && (
           <LookDrawer m={m} value={lookParam} def={def} info={lookInfo} skin={skin} onClose={() => setDrawer(false)}
-                      everyBoard={lookAll !== null} setEveryBoard={setEveryBoard} reset={resetLook} />
+                      everyBoard={lookAll !== null} setEveryBoard={setEveryBoard} keep={keepLook} reset={resetLook} />
         )}
       </div>
       <p className="small muted">
@@ -851,15 +851,19 @@ function ColourField({ k, value, manual, autoValue, onSet, onReset, note, isDefa
   );
 }
 
-function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBoard, reset }: {
+function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBoard, keep, reset }: {
   m: BoardMeta; value: string; def: string; info: LookInfo | null; skin: Skin; onClose: () => void;
-  everyBoard: boolean; setEveryBoard: (on: boolean) => void; reset: () => void;
+  everyBoard: boolean; setEveryBoard: (on: boolean) => void; keep: (v: string) => void; reset: () => void;
 }) {
   const [copied, setCopied] = useState("");
   const copiedTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
   const cfg = parseLook(value);                     // null = the old look (dev site)
-  const write = (v: string) => setQuery({ look: sameLook(v, def) && !everyBoard ? null : v }, true);
+  // a change: into this view's URL, and (with "apply to every board" on) the look kept on this device
+  const write = (v: string) => {
+    setQuery({ look: sameLook(v, def) && !everyBoard ? null : v }, true);
+    if (everyBoard) keep(v);
+  };
   const set = (ch: Partial<LookCfg>) => cfg && write(lookString({ ...cfg, ...ch }));
   const setCol = (k: ColourKey, v: string | null) => {
     if (!cfg) return;

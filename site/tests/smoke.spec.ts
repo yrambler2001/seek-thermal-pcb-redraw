@@ -1116,6 +1116,30 @@ test("3D on phones: the board stays in view above the Customise sheet (390 x 844
   }
 });
 
+// site review 5, S4: with "apply to every board" on, a link with its own `look` replaced the look kept on this device
+test("3D: a link's own look does not replace the look kept for every board; drawer changes do", async ({ page }) => {
+  desktopOnly();
+  const KEY = "seek-thermal-pcb-redraw:look-all-boards";
+  const kept = () => page.evaluate((k) => localStorage.getItem(k), KEY);
+  await open3d(page, "./#/b/Nano_PCB5070_REV_8/3d?look=L1-PB-E1");
+  await page.getByRole("button", { name: /Customise/ }).first().click();
+  await page.getByLabel("apply to every board").check();
+  await expect.poll(kept).toBe("L1-PB-E1");
+  // a link with its own look: shown there, the kept one unchanged
+  await open3d(page, "./#/b/Mosaic_PCB604_REV_B/3d?look=L3-P3-E0");
+  expect((await viewData(page)).look).toMatch(/^L3-P3-E0-/);
+  expect(await kept()).toBe("L1-PB-E1");                 // (open3d waited for the view: its effects have run)
+  // a board without `look` shows the kept one
+  await open3d(page, "./#/b/S304_18FPS/3d");
+  await expect.poll(async () => (await viewData(page)).look).toMatch(/^L1-PB-E1-/);
+  // the drawer's own change is kept (for every board)
+  await page.getByRole("button", { name: /Customise/ }).first().click();
+  await page.getByRole("complementary", { name: "Customise the 3D render" }).getByLabel("Lighting").selectOption({ label: "Satin" });
+  await expect.poll(kept).toMatch(/^L3-PB-E1-/);
+  await open3d(page, "./#/b/Compact_PN_297_REV_2/3d");
+  await expect.poll(async () => (await viewData(page)).look).toMatch(/^L3-PB-E1-/);
+});
+
 test("3D looks: every board of a family has the SAME default colours, both faces (the owner's Blue / Green sets)", async ({ page }) => {
   desktopOnly();
   const sets = {
