@@ -4,6 +4,10 @@ KiCad 10 redraws of nine printed circuit boards from Seek Thermal thermal camera
 five sensor boards. Each board was redrawn from photographs of the original, layer by layer, so the copper, outline,
 holes, solder mask, silkscreen and netlist follow the original as closely as the photos allow.
 
+**Browse them online: https://yrambler2001.github.io/seek-thermal-pcb-redraw/** - every board in 3D, each copper
+layer beside the aligned photos and X-rays, the boardview, the schematics and the downloads, in the browser (no
+KiCad needed). The site is built from the latest release (`site/`, docs/SITE.md).
+
 > **Not affiliated with Seek Thermal.** This project is not affiliated with, endorsed by or sponsored by
 > Seek Thermal, Inc. "Seek Thermal", "Compact", "CompactPRO", "Nano", "Mosaic" and other product names are
 > trademarks of their owners and are used here only to say which boards these redraws describe. The original board
@@ -49,7 +53,9 @@ company in the schematics' and boards' title blocks and the Author of the PDFs.
 
 ## Getting the KiCad files
 
-The built KiCad projects are not committed; download them from this repository's **Releases**. A release zip holds:
+The built KiCad projects are not committed; download them from this repository's **Releases**, or one board or
+pair at a time from its page on the [site](https://yrambler2001.github.io/seek-thermal-pcb-redraw/) (Downloads tab).
+A release zip holds:
 
 - `camera/<model>/<model REV>/` and `sensor/<board>/`: each board's KiCad project (PCB, schematic, footprints,
   3D models), two fab variants (`jlcpcb/`, `pcbway/`: the same board adjusted to those fabs' minimum widths),
@@ -108,7 +114,10 @@ original full-resolution photo sets, which are not in the repository (the `photo
   days. A weekly run is written in the workflow, commented out (a private repository pays it in Actions
   minutes).
 - **release** (on pushing a tag `v*`, or by hand for an existing tag): the full build, then
-  `tools/publish_export.py`, and a GitHub Release with the zip.
+  `tools/publish_export.py`, and a GitHub Release with the zip (plus one zip per board and per pair).
+- **pages** (after every successful release, or by hand for an existing tag): builds the
+  [site](https://yrambler2001.github.io/seek-thermal-pcb-redraw/) from that release in the KiCad container, runs its
+  browser tests and publishes it on GitHub Pages; the site's data is attached to the release as `site-data-<tag>.zip`.
 
 The secret `LEAK_PATTERNS` (repository Settings, Secrets and variables, Actions): one string per line that must never
 appear in a committed file, e.g. a real name, a private e-mail address, a machine name, a local folder name; not the
