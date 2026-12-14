@@ -19,4 +19,8 @@ for t in sym-lib-table fp-lib-table; do
   [ -f "$cfg/$t" ] || cp "/usr/share/kicad/template/$t" "$cfg/$t"
 done
 if [ -n "${GITHUB_PATH:-}" ]; then echo "$VENV/bin" >> "$GITHUB_PATH"; fi
+# 4. git: on GitHub the checkout belongs to the runner's user while the container runs as root, and actions/checkout's
+#    own safe.directory entry is temporary -> later git calls (publish_export.py's git ls-files) refuse the "dubious
+#    ownership"; mark the project root safe for this container
+git config --global --add safe.directory "$PWD"
 echo "ci_setup: $("$VENV/bin/python" --version), kicad-cli $(kicad-cli version), pcbnew $(python3 -c 'import pcbnew; print(pcbnew.Version())'), library tables in $cfg"
