@@ -666,6 +666,7 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
     for f in list(d.glob("sheet_*.svg")) + list(d.glob("schematic.json")):
         f.unlink()
     res = {"sheets": [], "symbols": [], "wires": [], "labels": [], "texts": []}
+    conflicts = []                       # a wire group with two netlist nets: this reader's connectivity is wrong
     for n, sh in enumerate(sheets):
         name = "root" if sh.label == "/" else sh.label.strip("/").split("/")[-1]
         # kicad-cli names a sub-sheet's SVG by its whole path: <root>-<sheet>-<sub-sheet>.svg
@@ -712,7 +713,7 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
                 if abs((b[0] - a[0]) * (j[1] - a[1]) - (b[1] - a[1]) * (j[0] - a[0])) < 1e-6 and \
                         min(a[0], b[0]) - 1e-6 <= j[0] <= max(a[0], b[0]) + 1e-6 and min(a[1], b[1]) - 1e-6 <= j[1] <= max(a[1], b[1]) + 1e-6:
                     union(jk, key(a))
-        group_net = {}
+        group_net, group_pins = {}, {}
         for sym in sh.symbols:
             if sym["ref"].startswith("#") or sym["lib"] is None or sym["lib"].power:
                 continue
@@ -723,7 +724,9 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
                 plist.append({"num": pin["num"], "name": pin["name"] if pin["name"] not in ("~", "") else "",
                               "x": round(pin["at"][0], 3), "y": round(pin["at"][1], 3), "net": net or ""})
                 if net and key(pin["at"]) in ends:
-                    group_net.setdefault(find_(key(pin["at"])), net)
+                    g = find_(key(pin["at"]))
+                    group_net.setdefault(g, net)
+                    group_pins.setdefault(g, set()).add(net)
             xs = [p["x"] for p in plist] + ([body[0], body[2]] if body else [])
             ys = [p["y"] for p in plist] + ([body[1], body[3]] if body else [])
             if not xs:
@@ -737,18 +740,24 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
             if k in ends:
                 cands = [nn for nn in nets_by_name if nn == lb["text"] or nn.endswith("/" + lb["text"])]
                 if len(cands) == 1:
-                    group_net.setdefault(find_(k), cands[0])
+                    g = find_(k)
+                    if group_pins.get(g) and cands[0] not in group_pins[g]:
+                        conflicts.append(f"{sh.label} label {lb['text']}: {cands[0]} vs the pins' {sorted(group_pins[g])}")
+                    group_net.setdefault(g, cands[0])
         for lb in sh.labels:
             k = key((lb["x"], lb["y"]))
             res["labels"].append({"s": n, "t": lb["text"], "x": lb["x"], "y": lb["y"], "kind": lb["kind"],
                                   "net": group_net.get(find_(k), "") if k in ends else ""})
+        conflicts += [f"{sh.label} wires joining {sorted(v)}" for v in group_pins.values() if len(v) > 1]
         for a, b in sh.wires:
             res["wires"].append({"s": n, "net": group_net.get(find_(key(a)), ""), "pts": [round(a[0], 3), round(a[1], 3),
                                                                                            round(b[0], 3), round(b[1], 3)]})
     shutil.rmtree(tmp, ignore_errors=True)
     write_json(d / "schematic.json", res)
-    return {"sheets": len(res["sheets"]), "symbols": len(res["symbols"]), "wires": len(res["wires"]),
-            "wires_with_net": sum(1 for w in res["wires"] if w["net"])}
+    st = {"sheets": len(res["sheets"]), "symbols": len(res["symbols"]), "wires": len(res["wires"]),
+          "wires_with_net": sum(1 for w in res["wires"] if w["net"]), "conflicts": conflicts}
+    write_json(d / "_schematic_stats.json", st, pretty=True)
+    return st
 
 
 def step_schematic(B: str, bout: Path, out: Path) -> dict:
@@ -1023,6 +1032,31 @@ def check_board(B: str, out: Path, problems: list):
             st["d356"] = {"pads": len(pairs), "worst_um": round(worst * 25.4, 3), "net_mismatches": bad_net}
     else:
         problems.append(f"{B}: {paths.rel(d356)} missing (boardview.py --check writes it)")
+    # the schematic (docs/SITE.md section 4, phase C acceptance): every symbol is a part of the board and every part
+    # with pins a symbol; every PCB net reaches the schematic through a pad's pin (cross-probing both ways); the
+    # reader's wire nets agree with kicad-cli's netlist (no wire group joins two nets)
+    sj = bout / "schematic" / "schematic.json"
+    if sj.exists():
+        sch = json.loads(sj.read_text(encoding="utf-8"))
+        stj = bout / "schematic" / "_schematic_stats.json"
+        for c in (json.loads(stj.read_text(encoding="utf-8")).get("conflicts", []) if stj.exists() else [])[:5]:
+            problems.append(f"{B}: schematic: {c}")
+        parts = json.loads((bout / "parts.json").read_text(encoding="utf-8"))["parts"]
+        sym = {sy["ref"] for sy in sch["symbols"]}
+        with_pins = {p["ref"] for p in parts if p["pins"]}
+        for r in sorted(sym - {p["ref"] for p in parts}, key=natkey)[:5]:
+            problems.append(f"{B}: schematic symbol {r} is no part of the board")
+        for r in sorted(with_pins - sym, key=natkey)[:5]:
+            problems.append(f"{B}: part {r} has no symbol in the schematic")
+        sch_pins = {(sy["ref"], q["num"]) for sy in sch["symbols"] for q in sy["pins"] if q["net"]}
+        reach = {q["net"] for p in parts for q in p["pins"] if q["net"] and (p["ref"], q["num"]) in sch_pins}
+        pcb_nets = {geo["nets"][pd["net"]] for pd in geo["pads"] if pd["net"]}
+        for n in sorted(pcb_nets - reach, key=natkey)[:5]:
+            problems.append(f"{B}: PCB net {n} reaches no schematic pin")
+        st["schematic"] = {"symbols": len(sym), "parts_with_pins": len(with_pins), "nets": len(pcb_nets),
+                           "nets_cross_probed": len(pcb_nets & reach)}
+    else:
+        problems.append(f"{B}: schematic/schematic.json missing")
     # alignment
     al = bout / "_align.json"
     if al.exists():
@@ -1049,6 +1083,30 @@ def check_pair(p: dict, out: Path, problems: list):
                             "with nets on both boards (the boards' geometry.json missing?)")
     if not (out / "pairs" / p["slug"] / "pair.json").exists():
         problems.append(f"pair {pid}: pairs/{p['slug']}/pair.json missing")
+    # the join map against the pair project's netlist: both pins of a row on ONE net of the pair schematic
+    sj = out / "pairs" / p["slug"] / "schematic" / "schematic.json"
+    if not sj.exists():
+        problems.append(f"pair {pid}: schematic/schematic.json missing")
+        return
+    sch = json.loads(sj.read_text(encoding="utf-8"))
+    stj = sj.parent / "_schematic_stats.json"
+    for c in (json.loads(stj.read_text(encoding="utf-8")).get("conflicts", []) if stj.exists() else [])[:5]:
+        problems.append(f"pair {pid}: schematic: {c}")
+    net = {(sy["ref"], q["num"]): q["net"] for sy in sch["symbols"] for q in sy["pins"]}
+    pre = p.get("prefixes") or {}
+    apart = {x for c in p.get("contacts") or [] if not c.get("join") for x in c.get("pins") or []}   # the pair map's open contacts
+    bad = 0
+    for mt in p.get("mate") or []:
+        for r in mt["pins"]:
+            if f"{mt['a']['ref']}.{r['a_pin']}" in apart or f"{mt['b']['ref']}.{r['b_pin']}" in apart:
+                continue
+            na = net.get((pre.get(mt["a"]["board"], "") + mt["a"]["ref"], r["a_pin"]))
+            nb = net.get((pre.get(mt["b"]["board"], "") + mt["b"]["ref"], r["b_pin"]))
+            if not na or na != nb:
+                bad += 1
+                if bad <= 3:
+                    problems.append(f"pair {pid}: {mt['a']['ref']}.{r['a_pin']} <-> {mt['b']['ref']}.{r['b_pin']}: "
+                                    f"nets {na!r} / {nb!r} in the pair schematic")
 
 
 def check_paths(out: Path, problems: list):

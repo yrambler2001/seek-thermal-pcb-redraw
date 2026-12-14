@@ -139,3 +139,63 @@ test("layers B: at 90 degrees, flip left-right mirrors the picture left-right (s
   expect(Math.abs(s2[0] - (box.width - s1[0]))).toBeLessThan(2);
   expect(Math.abs(s2[1] - s1[1])).toBeLessThan(2);
 });
+
+// ---- phase C: schematic, layer stack, pairs
+type SchHook = { screenOf: (x: number, y: number) => [number, number]; sheet: number };
+
+test("schematic: a part deep link opens its sheet and panel; search", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?part=U2");
+  await expect(page.locator(".lv-sel h3").first()).toContainText("U2");
+  await expect(page.locator(".sch-stage img")).toBeVisible();
+  await page.getByLabel("Search the schematic").fill("U7");
+  await page.getByLabel("Search the schematic").press("Enter");
+  await expect.poll(async () => (await site(page)).part).toBe("U7");
+  expect(errs).toEqual([]);
+});
+
+test("schematic: a net from Layers is highlighted; clicking a pin picks its net", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?net=VBUS");
+  await expect(page.locator(".lv-sel h3").first()).toHaveText("Net VBUS");
+  await expect(page.locator(".sch-net").first()).toBeAttached();
+  const data = await page.evaluate(async () => (await fetch("data/boards/Nano_PCB5070_REV_8/schematic/schematic.json")).json());
+  const sheet = await page.evaluate(() => (window as unknown as { __sch: SchHook }).__sch.sheet);
+  const sym = data.symbols.find((s: { s: number; ref: string; pins: { net: string }[] }) => s.s === sheet && /^R\d/.test(s.ref) && s.pins.every((q) => q.net));
+  const pin = sym.pins[0];
+  const [X, Y] = await page.evaluate(([x, y]) => (window as unknown as { __sch: SchHook }).__sch.screenOf(x, y), [pin.x, pin.y]);
+  const box = (await page.locator(".sch-view").boundingBox())!;
+  await page.mouse.click(box.x + X, box.y + Y);
+  await expect.poll(async () => (await site(page)).part).toBe(sym.ref);
+  expect((await site(page)).net).toBeTruthy();
+});
+
+test("layers -> schematic cross-probe link", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?part=U7");
+  await page.getByRole("link", { name: "in the schematic" }).click();
+  await expect(page).toHaveURL(/schematic\?part=U7/);
+  await expect(page.locator(".lv-sel h3").first()).toContainText("U7");
+});
+
+test("3D layer stack: loads, the pull-apart slider is in the URL", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/S304_Nano_27FPS/3d?stack=1");
+  await expect(page.locator(".m3d-view canvas")).toBeVisible();
+  await page.locator(".m3d-bar input[type=range]").fill("90");
+  await expect.poll(async () => (await site(page)).ex).toBe("90");
+  await page.getByLabel("photos on the layers").check();
+  await expect.poll(async () => (await site(page)).sp).toBe("1");
+  expect(errs).toEqual([]);
+});
+
+test("pair: a join row selects the pin on both boards and in the schematic", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8");
+  await page.locator("table.join tbody tr").first().click();
+  await expect.poll(async () => (await site(page)).jp).toBe("1");
+  await expect(page.locator("table.join tr.sel")).toHaveCount(1);
+  await expect(page.locator(".mini p").first()).toContainText("P3.1");
+  await expect(page.locator(".mini p").nth(1)).toContainText("J3.23");
+  expect((await site(page)).part).toBe("S_P3");
+  await expect(page.locator(".sch .lv-sel")).toContainText("S_P3");
+  expect(errs).toEqual([]);
+});

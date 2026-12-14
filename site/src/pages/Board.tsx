@@ -6,6 +6,8 @@ import LayerView from "../components/LayerView";
 
 const Model3D = lazy(() => import("../components/Model3D"));
 const Layers = lazy(() => import("../components/Layers"));
+const SchematicView = lazy(() => import("../components/Schematic"));
+const Stack3D = lazy(() => import("../components/Stack3D"));
 
 function hasWebGL2(): boolean {
   try {
@@ -48,12 +50,26 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
       {!m ? <p className="muted">Loading...</p> : (
         <>
           {tab === "overview" && <Overview index={index} m={m} />}
-          {tab === "3d" && <Suspense fallback={<p className="muted">Loading the 3D viewer...</p>}><Model3D m={m} query={query} /></Suspense>}
+          {tab === "3d" && (
+            <>
+              <div className="seg tab-mode" role="group" aria-label="3D view">
+                <button className={query.get("stack") !== "1" ? "on" : ""} aria-pressed={query.get("stack") !== "1"} onClick={() => setQuery({ stack: null })}>the board with its parts</button>
+                <button className={query.get("stack") === "1" ? "on" : ""} aria-pressed={query.get("stack") === "1"} onClick={() => setQuery({ stack: "1" })}>its layers, pulled apart</button>
+              </div>
+              <Suspense fallback={<p className="muted">Loading the 3D viewer...</p>}>
+                {query.get("stack") === "1" && hasWebGL2() ? <Stack3D m={m} query={query} /> : <Model3D m={m} query={query} />}
+              </Suspense>
+            </>
+          )}
           {tab === "layers" && (hasWebGL2()
             ? <Suspense fallback={<p className="muted">Loading the layers viewer...</p>}><Layers index={index} m={m} query={query} /></Suspense>
             : <LayerView index={index} m={m} query={query} />)}
           {tab === "boardview" && <Boardview m={m} query={query} />}
-          {tab === "schematic" && <Schematic m={m} />}
+          {tab === "schematic" && (m.files.schematic_json && query.get("pdf") !== "1"
+            ? <Suspense fallback={<p className="muted">Loading the schematic...</p>}>
+                <SchematicView src={m.files.schematic_json.src} query={query} m={m} pdf={m.files.schematic_pdf?.src} />
+              </Suspense>
+            : <Schematic m={m} />)}
           {tab === "downloads" && <Downloads index={index} m={m} />}
         </>
       )}

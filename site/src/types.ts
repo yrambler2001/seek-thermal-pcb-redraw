@@ -117,7 +117,7 @@ export interface BoardMeta {
   renders: Partial<Record<"top" | "bottom" | "iso" | "thumb", string>>;
   skin: (Record<"F" | "B", SkinFace> & { outline_mm: number[][][] }) | null;
   model3d: { glb: string; bytes: number } | null;
-  files: Partial<Record<"schematic_pdf" | "boardview_html", { src: string; bytes: number }>>;
+  files: Partial<Record<"schematic_pdf" | "boardview_html" | "schematic_json", { src: string; bytes: number }>>;
   downloads: Download[];
   source: { decisions: string; photos: string; readme: string };
 }
@@ -164,6 +164,7 @@ export interface PairData {
     pins: { a_pin: string; b_pin: string; a_net: string; b_net: string }[];
   }[];
   contacts: { pins: string[]; join: boolean; note: string }[];
-  files: Partial<Record<"schematic_pdf", { src: string; bytes: number }>>;
+  prefixes: Record<string, string>;
+  files: Partial<Record<"schematic_pdf" | "schematic_json", { src: string; bytes: number }>>;
   downloads: Download[];
 }

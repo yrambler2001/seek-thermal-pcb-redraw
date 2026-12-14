@@ -128,7 +128,27 @@ table { border-collapse: collapse; }
 .lv-sel h3 { margin: 4px 0; font-size: 1rem; word-break: break-all; }
 .lv-sel section { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
 .lv-pins { list-style: none; padding: 0; margin: 0; columns: 2; font-size: 0.85rem; }
-.pins tr.sel td { background: #4b3d10; }
+.pins tr.sel td { background: rgba(255, 196, 0, 0.35); }
+
+/* schematic (phase C) */
+.sch { display: grid; grid-template-columns: 230px 1fr 280px; gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
+.sch-view { background: #f5f4ef; }
+.sch-stage img { width: 100%; height: 100%; display: block; background: #fff; user-select: none; }
+.sch-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sch-net { stroke: #ff2fc8; stroke-width: 0.5; stroke-linecap: round; opacity: 0.85; }
+.sch-pin { fill: #ff2fc8; opacity: 0.9; }
+.sch-sel { fill: #ffd34a33; stroke: #e0a800; stroke-width: 0.5; }
+.sch-hits { list-style: none; padding: 0; margin: 0 0 8px; max-height: 30vh; overflow-y: auto; }
+.tab-mode { margin-bottom: 8px; max-width: 460px; }
+/* pair (phase C) */
+.pair-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini-bar { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.mini-view { position: relative; height: 320px; border-radius: 8px; overflow: hidden; background: #0d1418; }
+.mini-view canvas { display: block; cursor: pointer; }
+table.join tbody tr { cursor: pointer; }
+table.join tbody tr:hover td { background: rgba(128, 128, 128, 0.14); }
+table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
+.pair .sch { height: 70vh; }
 
 /* 3d */
 .m3d-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
@@ -151,7 +171,10 @@ table { border-collapse: collapse; }
 @media (max-width: 900px) {
   .renders { grid-template-columns: 1fr 1fr; } .renders figure:last-child { grid-column: span 2; }
   .two { grid-template-columns: 1fr; }
-  .lv, .lvb { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  .lv, .lvb, .sch { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  .pair .sch { height: auto; }
+  .pair-minis { grid-template-columns: 1fr; }
+  .mini-view { height: 260px; }
   .lv-view { order: -1; }
   .lv-panel { max-height: none; }
   .lv-panel fieldset:not(:last-of-type) .lv-layers { flex-direction: row; flex-wrap: wrap; }

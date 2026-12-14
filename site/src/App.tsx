@@ -28,7 +28,7 @@ export default function App() {
   else if (r.page === "home") body = <Home index={index.data} />;
   else if (r.page === "about") body = <About index={index.data} />;
   else if (r.page === "board") body = <Board index={index.data} board={r.board} tab={r.tab} query={loc.query} />;
-  else if (r.page === "pair") body = <Pair index={index.data} pair={r.pair} />;
+  else if (r.page === "pair") body = <Pair index={index.data} pair={r.pair} query={loc.query} />;
   else body = <p>Nothing here: <code>{r.path}</code>. <a href="#/">Home</a></p>;
 
   return (

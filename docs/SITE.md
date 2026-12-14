@@ -742,3 +742,30 @@ Pending for the CI integration (not testable here):
   `site_geometry.py`, `boardview_page.html`) from that commit, the board data from the tag's release; the attach step
   replaces `site-data-<tag>.zip` (`--clobber`). `site_data.py` puts the release's boardview data into this checkout's
   `boardview_page.html` (the site's Boardview tab needs the page of its own version).
+
+## 25. Phase C as built (2026-12-15)
+
+- **Data** (`tools/site_data.py`, step `schematic`): every board's and pair's schematic sheets as SVG (kicad-cli on a
+  scratch copy, the export's `<title>` dropped) and `schematic.json`: per sheet its symbols (reference, unit, value,
+  body box, pins with their connection points and nets from kicad-cli's netlist; schcheck.py's reader places them),
+  wires and labels with their nets (connectivity on the sheet: wire ends, junctions, pins, labels; ~97 % of the wires
+  get a net, the rest are unconnected stubs), and the sheets' texts (search). 85 MB of SVG on disk (text, gzipped by
+  Pages); pair.json carries the pair schematic's reference prefixes.
+- **Schematic tab** (`src/components/Schematic.tsx`): KiCad's sheets with pan / zoom / pinch (src/viewxf.ts), sheet
+  list (a dot marks the sheets the selected net is on), search by reference or any text; click a symbol -> the part
+  (MPN, replacement, pins with nets; links: in Layers, in 3D), a pin / wire / label -> its net, highlighted on the sheet
+  (wires, pins, labels). Cross-probing: the URL's `net` is the PCB net name (as in Layers; parts.json maps it to the
+  schematic's names), `part` opens the sheet holding it and zooms to it; Layers' part panel links here. The PDF stays
+  (a link; `?pdf=1` shows the old embedded PDF).
+- **3D tab, "its layers, pulled apart"** (`src/components/Stack3D.tsx`, URL `stack=1`): one plane per layer (F.SilkS,
+  F.Mask, the copper layers, B.Mask, B.SilkS) drawn from geometry.json / art.json in the layer colours, or the layer's
+  aligned photo (`sp=1`); a slider pulls them apart (`ex`); the vias as columns through their span; click a via or
+  copper -> its net (`net`), white on every plane, only its vias standing.
+- **Pair pages**: both boards side by side at their connectors (`src/components/BoardMini.tsx`: the copper layer on
+  the connector's side, seen from that side), the join map clickable (a row or a connector pad -> the pin on both
+  boards with its net on each, URL `j`, `jp`), and the pair schematic interactive below (the row also selects the
+  connector symbol and the pin's net there; a part links to its own board's Layers and schematic).
+- **Tests**: 42 smoke tests (desktop + mobile), the new ones: schematic part deep link + search, net highlight + a
+  pin click at its computed screen position, Layers -> schematic link, the layer stack (slider, photos in the URL),
+  the pair join row (both boards' pins + the schematic's selection). Screenshots `work/site/screens/22-26_*`.
+- JS (gzip): Schematic 4 kB, Stack3D 3 kB, BoardMini 2 kB on top of phase B.
