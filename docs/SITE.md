@@ -958,14 +958,16 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
   KiCad's own meshes only as the fallback for a board without skin data, no button), parts, full screen (F; the
   layer stack too), **Customise** (a dot when the look differs from the board's default).
 - **The Customise drawer** (`site/src/looks.css`): over the right side of the 3D view (the view keeps its size; the
-  part panel moves left of it); a bottom sheet under 600 px. Closes with its button, x, Esc; works in full screen
+  part panel moves left of it); under 600 px a bottom sheet over the view's lower 45 %, the board framed above it
+  (section 32). Closes with its button, x, Esc; works in full screen
   (a Customise button inside the view there); closed on every visit; opening it does not touch the URL. Contents in
   plain names: Start from (this board's default, then unlit, satin, reference colours, this board's measured colours,
   KiCad colours, with a thin outline), Lighting, Colours, Outline, sliders (light, contrast, gloss, parts lightness;
   outline width when on), a folding Colours section (the eight pickers: the native picker + a hex field, "auto" /
   "default" / reset), then copy link, reset to default (removes `look`), apply to every board (localStorage
   `seek-thermal-pcb-redraw:look-all-boards`: the whole look, used where the URL has none, until switched off or
-  reset), the look code in small print.
+  reset; a link's own `look` applies to its view only, the kept look changes only through the drawer), the look code
+  in small print.
 - **Free rotation** (`site/src/components/turn.ts` TurnControls, also in the layer stack): OrbitControls clamped the
   polar angle (the "wall" after one flip) and kept the up axis it was made with while our top / bottom views set
   "up" to -Z. Our own controls turn the camera about its own axes: drag right = about the screen's vertical axis, drag
@@ -1020,3 +1022,35 @@ The owner: the sheet blocks drawn on the root (Power, MCU, USB, Camera ...) were
   block -> its Power block, the breadcrumb's middle level, back; a sheet pin put into Mosaic's data (page.route):
   its click selects GND and stays on the root. Screenshots: `work/site/sheets/`.
 - Redo the data: `python tools/site_data.py --only schematic --check` (all boards and pairs, ~70 s).
+
+## 32. Review 5 applied (2026-12-14)
+
+The review of the layout / 3D looks checkpoint (`schematic/reviews/site_review_cp5.md`): one must-fix (in the tests)
+and four should-fixes.
+- **M1, the 3D tests under software WebGL.** GitHub's runner draws WebGL with SwiftShader (frames of 0.3-0.65 s); the
+  axis-legend test read `cam` a fixed 600 ms after the turn, before the camera's 400 ms save, and failed there. It now
+  polls for `cam` and for the camera's direction after each click. The other new 3D tests waited fixed times before
+  reading the canvas (photo pixels, the parts' lighting, the S304_9FPS mask opening): they wait for frames drawn
+  (`__m3d.frames()`). Under SwiftShader the lighting test's first reading had come from a stale frame (top 143.2, on
+  the GPU 108.9; now 109.1). `open3d` waits for the URL's board (`data-board` on the view). `PW_SWIFTSHADER=1` (in
+  `playwright.config.ts`) runs the tests with SwiftShader here: run the 3D tests that way before a Pages run.
+- **S1, the first load.** At mount the surface was asked for while the look was still unparsed, so desktop fetched
+  the old look's six AVIFs too (dev-only look; 0.3-0.6 MB a board) and their arrival set `data-ready` before the class
+  maps. Now nothing is fetched before the model is in; `data-ready` is cleared at each surface request and set by the
+  one applied; "Loading the board surface..." stays until the maps are in. First load (1440 x 900, gzip as Pages
+  sends): Compact_Pro 3.58 -> 3.15 MB, Nano 3.75 -> 3.23 MB; phones unchanged (2.44 / 2.38 MB).
+- **S2, no stray `cam`.** The camera-save timer (400 ms) and the wheel's "end" timer (150 ms) outlived the view: a tab
+  opened right after a drag or a wheel turn got `cam` in its URL. The cleanup clears them and removes the listeners,
+  and the save checks that this board's 3D view is still the route.
+- **S3, phones.** The bottom sheet covered 72 % of the view with the board under it. It now covers the lower 45 %
+  (its contents scroll), the board is framed in the free part above it (a view offset on the projection: the camera
+  does not move, no `cam`; Nano at 390 x 844 at 0.82 of its size), and opening it scrolls the page so the whole view
+  is on screen (at 360 x 740 the sheet's top was below the fold). Closing gives the whole view back. Screenshots:
+  `work/site/fix_cp5/shots/`.
+- **S4, "apply to every board".** A link with its own `look` replaced the kept look; now it applies to its view only
+  and the kept look changes only through the drawer.
+- **Not done here** (the review's nice-to-haves): the 4096 class maps on every desktop (N1), the old look's AVIFs still
+  in the Pages data (N2), `window.__m3d` kept after leaving (N3), `role="img"` around the controls (N4), Customise
+  before the phone gate (N5), the axis legend's keyboard access (N6), F on the standalone boardview page (N8), the
+  Layers heap (N9). N7 (the loading message) went in with S1.
+- **Tests**: a smoke test per finding, each failing on the old build (S1: the class maps held back by `page.route`).
