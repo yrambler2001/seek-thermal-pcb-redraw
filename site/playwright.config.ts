@@ -14,8 +14,9 @@ const sw = process.env.PW_SWIFTSHADER
   : {};
 export default defineConfig({
   testDir: "tests",
-  timeout: ci ? 180_000 : 90_000,
-  expect: { timeout: ci ? 30_000 : 5_000 },
+  // software WebGL here takes CI's time limits too (the nine-board looks test needs ~85-95 s there)
+  timeout: ci || sw.launchOptions ? 180_000 : 90_000,
+  expect: { timeout: ci || sw.launchOptions ? 30_000 : 5_000 },
   retries: ci ? 1 : 0,
   workers: ci ? 1 : undefined,
   reporter: [["list"]],

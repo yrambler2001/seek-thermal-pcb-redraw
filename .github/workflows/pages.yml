@@ -155,7 +155,8 @@ jobs:
   web:
     needs: [fetch, data]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # the shots (~6-9 min in software WebGL) and the smoke tests in software WebGL
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: site
@@ -200,7 +201,7 @@ jobs:
       - name: Smoke test (Playwright, Chromium)
         run: npm run test:smoke
       # a failure only GitHub's runner shows can be read next time: error-context.md, the screenshot at the failure and
-      # the retry's trace (site/playwright.config.ts in CI); docs/SITE.md section 35
+      # the retry's trace (site/playwright.config.ts in CI); docs/SITE.md section 36
       - name: The smoke tests' results when they fail
         if: failure()
         uses: actions/upload-artifact@v7
