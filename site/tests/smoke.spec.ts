@@ -406,14 +406,20 @@ test("pair on phones: the two board previews never make the page wider than the 
   }
 });
 
-test("overview: a photo of the original opens Layers with that photo alone (no KiCad drawing)", async ({ page }) => {
+test("overview: a photo of the original opens its own Photos entry in Layers (the photo alone, no KiCad drawing)", async ({ page }) => {
   await page.goto("./#/b/Nano_PCB5070_REV_8");
   const link = page.locator(".photostrip a").first();
-  await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?l=F\.Cu&m=photo$/);
+  await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?l=photo(%3A|:)F\.Cu$/);
   await link.click();
   await page.waitForFunction(() => (window as unknown as { __layers?: { ready: boolean } }).__layers?.ready);
-  await expect.poll(async () => (await site(page)).m).toBe("photo");
-  await expect(page.getByRole("button", { name: "photo", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => (await site(page)).l).toBe("photo:F.Cu");
+  const show = page.getByRole("group", { name: "Show" });
+  await expect(show.getByRole("button", { name: "photo", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(show.getByRole("button", { name: "KiCad", exact: true })).toBeDisabled();
+  // an X-ray in the strip opens its X-ray entry
+  await page.goto("./#/b/S304_Nano_27FPS");
+  const xr = page.locator(".photostrip a", { hasText: "X-ray 2 global" });
+  await expect(xr).toHaveAttribute("href", /l=photo(%3A|:)X-ray_2_global$/);
 });
 
 test("pair: each board preview links to its board at the joined pin", async ({ page }) => {
