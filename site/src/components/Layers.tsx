@@ -66,7 +66,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
   const split = num(query, "x");
   const swipe = split !== null && canPhoto && canRender;
   const orient = orientOf(query);
-  const transformed = orient.rot !== 0 || orient.fh || orient.fv;
+  const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
   const extra = (query.get("show") ?? "").split(",").filter((s) => s && s !== layer.id && entries.some((e) => e.id === s));
   const outlines = query.get("outl") !== "0";
   const selNetName = query.get("net");
@@ -101,7 +101,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     if (key !== lastUrl.current) { lastUrl.current = key; setCam(urlCam); }
   }, [urlCam]);
   const c = cam ?? { z: fitZ, cu: bw / 2, cv: bh / 2 };
-  const v: View = { z: c.z, cx: c.cu, cy: c.cv, rot: orient.rot, fx: orient.fx, fy: orient.fy };
+  const v: View = { z: c.z, cx: c.cu, cy: c.cv, rot: orient.rot, sd: orient.sd, fh: orient.fh, fv: orient.fv };
   const timer = useRef(0);
   const moveTo = useCallback((n: { z: number; cu: number; cv: number } | null) => {
     setCam(n);
@@ -168,7 +168,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, photo, vp, v.z, v.cx, v.cy, v.rot, v.fx, v.fy, modelMatrix, dpr, bw, bh]);
+  }, [mode, photo, vp, v.z, v.cx, v.cy, v.rot, v.sd, v.fh, v.fv, modelMatrix, dpr, bw, bh]);
 
   // ---- drawing layers
   const drawn = useMemo(() => {
@@ -366,8 +366,8 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     else if (k === "f" || k === "F") setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
-    else if (k === "h" || k === "H") setQuery({ fh: orient.fh ? null : "1" });
-    else if (k === "v" || k === "V") setQuery({ fv: orient.fv ? null : "1" });
+    else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
+    else if (k === "v" || k === "V") setQuery({ fv: orient.flipV ? null : "1" });
     else if (k === "Escape") setQuery({ net: null, part: null, pin: null });
     else if (k === "/") search.current?.focus();
     else if (k === "[" || k === "]") {
@@ -411,7 +411,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     setQuery({ show: [...s].join(",") || null });
   };
   const help = layer.group === "X-ray" || (photo?.xray && layer.group === "Copper")
-    ? "X-ray 1 is the raw X-ray of the whole board (every layer at once; copper bright), the inner layers' photo; 2-4 are its renders."
+    ? "X-ray 1 is the raw X-ray of the whole board (every layer at once; copper and vias dark), the inner layers' photo; 2-4 are its renders (2 global contrast, copper dark; 3 + local detail; 4 the local detail alone, copper lighter)."
     : layer.id.startsWith("In") ? "Inner-layer photos: the copper artwork lines up; the drilled holes sit ~2-3 mil off the drawn vias (the fab's inner-layer offset of the original)." : "";
 
   return (
@@ -469,8 +469,8 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
           <div className="seg" role="group" aria-label="Rotate and flip">
             <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise">&#x27F2; 90</button>
             <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise">&#x27F3; 90</button>
-            <button className={orient.fh ? "on" : ""} aria-pressed={orient.fh} onClick={() => setQuery({ fh: orient.fh ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.fv ? "on" : ""} aria-pressed={orient.fv} onClick={() => setQuery({ fv: orient.fv ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={() => setQuery({ fh: orient.flipH ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={() => setQuery({ fv: orient.flipV ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
           </div>
           <label className="slider">rotation {orient.rot}&deg;
             <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
@@ -502,7 +502,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
         )}
         <div className="lv-info">
           {orient.bottom ? "bottom view (mirrored)" : "top view"}
-          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.fh ? " flipped left-right" : ""}{orient.fv ? " flipped up-down" : ""}</>}
+          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.flipH ? " flipped left-right" : ""}{orient.flipV ? " flipped up-down" : ""}</>}
           {" "}&middot; {layer.label}
           {mode !== "render" && photo && <> &middot; {photo.credit}</>}
         </div>

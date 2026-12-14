@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, PhotoInfo, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { setQuery } from "../router";
-import { cssMatrix, fitZoom, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
+import { cssMatrix, fitZoom, orientOf, panBy, toBoard, zoomAt, type View } from "../viewxf";
 
 type Mode = "photo" | "render" | "both";
 interface Entry {
@@ -48,7 +48,8 @@ export function entriesOf(m: BoardMeta): Entry[] {
   for (const p of m.photos.filter((q) => !q.xray)) {
     out.push({ id: "photo:" + p.slug, label: p.layers.join(" + "), group: "Photos", color: "#bbbbbb", photo: p });
   }
-  return out;
+  // in the panel's order (the [ / ] keys walk it)
+  return GROUP_ORDER.flatMap((g) => out.filter((e) => e.group === g));
 }
 
 export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta; query: URLSearchParams }) {
@@ -68,7 +69,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
   const split = num(query, "x");
   const swipe = split !== null && canPhoto && canRender;
   const orient = orientOf(query);
-  const transformed = orient.rot !== 0 || orient.fh || orient.fv;
+  const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
 
   const [, , bw, bh] = m.frame.box_mm;
   const marginMm = (m.frame.margin_mil * 25.4) / 1000;
@@ -102,7 +103,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     }
   }, [urlCam]);
   const c = cam ?? { z: fitZ, cu: bw / 2, cv: bh / 2 };
-  const v: View = { z: c.z, cx: c.cu, cy: c.cv, rot: orient.rot, fx: orient.fx, fy: orient.fy };
+  const v: View = { z: c.z, cx: c.cu, cy: c.cv, rot: orient.rot, sd: orient.sd, fh: orient.fh, fv: orient.fv };
   const timer = useRef<number>(0);
   const moveTo = useCallback((n: { z: number; cu: number; cv: number } | null) => {
     setCam(n);
@@ -173,8 +174,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     else if (k === "f" || k === "F") setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
-    else if (k === "h" || k === "H") setQuery({ fh: orient.fh ? null : "1" });
-    else if (k === "v" || k === "V") setQuery({ fv: orient.fv ? null : "1" });
+    else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
+    else if (k === "v" || k === "V") setQuery({ fv: orient.flipV ? null : "1" });
     else if (k === "[" || k === "]") {
       const i = entries.indexOf(layer) + (k === "]" ? 1 : -1);
       if (i >= 0 && i < entries.length) setQuery({ l: entries[i].id });
@@ -200,7 +201,6 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
   }
   const showPhoto = mode !== "render" && photo;
   const showRender = mode !== "photo" && layer.svg;
-  void toScreen;
 
   // the swipe handle
   const dragSplit = (e: React.PointerEvent) => {
@@ -219,7 +219,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
 
   const help =
     layer.group === "X-ray" || (photo?.xray && layer.group === "Copper")
-      ? "The sensor boards' inner layers could not be photographed: their photo is an X-ray of the whole board (every layer at once; copper bright). X-ray 1 is the raw image (the inner layers' photo), 2-4 are its renders. The inner copper was read from them."
+      ? "The sensor boards' inner layers could not be photographed: their photo is an X-ray of the whole board (every layer at once). X-ray 1 is the raw image (the inner layers' photo; copper and vias dark), 2-4 are its renders (2: one global contrast curve, copper dark; 3: with the local detail added; 4: the local detail alone, copper lighter than its surroundings). The inner copper was read from them."
       : layer.group === "Photos"
         ? "One photo of the original by itself, aligned to the board (no KiCad drawing). Photos are stored in top view: bottom-side photos appear mirrored; use \"bottom\" to see them as from below."
         : layer.id.startsWith("In")
@@ -274,8 +274,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
           <div className="seg" role="group" aria-label="Rotate and flip">
             <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise" title="rotate left (R)">&#x27F2; 90</button>
             <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise" title="rotate right (r)">&#x27F3; 90</button>
-            <button className={orient.fh ? "on" : ""} aria-pressed={orient.fh} onClick={() => setQuery({ fh: orient.fh ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.fv ? "on" : ""} aria-pressed={orient.fv} onClick={() => setQuery({ fv: orient.fv ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={() => setQuery({ fh: orient.flipH ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={() => setQuery({ fv: orient.flipV ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
           </div>
           <label className="slider">rotation {orient.rot}&deg;
             <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
@@ -299,8 +299,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
            role="img">
         <div className={`lv-stage${mode === "render" ? " dark" : ""}`}
              style={{ width: W, height: H, transform: cssMatrix(v, vp.w, vp.h) }}>
-          {showPhoto && base && <img className="lv-photo" src={dataUrl(base.src)} alt="" draggable={false} />}
-          {showPhoto && big && <img className="lv-photo" src={dataUrl(big.src)} alt="" draggable={false} />}
+          {showPhoto && base && <img key={base.src} className="lv-photo" src={dataUrl(base.src)} alt="" draggable={false} />}
+          {showPhoto && big && <img key={big.src} className="lv-photo" src={dataUrl(big.src)} alt="" draggable={false} />}
           {showRender && (
             <div className="lv-render"
                  style={{
@@ -326,7 +326,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
         )}
         <div className="lv-info">
           {orient.bottom ? "bottom view (mirrored)" : "top view"}
-          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.fh ? " flipped left-right" : ""}{orient.fv ? " flipped up-down" : ""}</>}
+          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.flipH ? " flipped left-right" : ""}{orient.flipV ? " flipped up-down" : ""}</>}
           {" "}&middot; {layer.label}
           {showPhoto && photo && <> &middot; {photo.credit}</>}
         </div>

@@ -124,3 +124,18 @@ for (const orient of ["", "&rot=90&fh=1", "&side=bottom&rot=37"]) {
     expect((await site(page)).net).toBe(geo.nets[pad.net]);
   });
 }
+
+test("layers B: at 90 degrees, flip left-right mirrors the picture left-right (screen x), not up-down", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&m=render&rot=90");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const geo = await page.evaluate(async () => (await fetch("data/boards/Nano_PCB5070_REV_8/geometry.json")).json());
+  const pad = geo.pads[geo.footprints[geo.footprints.findIndex((f: { ref: string }) => f.ref === "C26")].pads[0]];
+  const at = [pad.at[0] / 1000, pad.at[1] / 1000];
+  const s1 = await page.evaluate(([x, y]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(x, y), at);
+  const box = (await page.locator(".lv-view").boundingBox())!;
+  await page.getByRole("button", { name: "⇆" }).click();
+  await expect.poll(async () => (await site(page)).fh).toBe("1");
+  const s2 = await page.evaluate(([x, y]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(x, y), at);
+  expect(Math.abs(s2[0] - (box.width - s1[0]))).toBeLessThan(2);
+  expect(Math.abs(s2[1] - s1[1])).toBeLessThan(2);
+});

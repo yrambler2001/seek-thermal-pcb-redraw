@@ -29,7 +29,8 @@ border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
 .lnk:hover{text-decoration:underline}
 .muted{color:var(--mut)}
 #tip{position:fixed;pointer-events:none;background:#000c;color:#fff;padding:3px 7px;border-radius:3px;display:none;font-size:12px}
-@media (max-width:700px){#top{overflow-x:auto}#cv{width:100vw;height:calc(62vh - 43px)}
+@media (max-width:700px){#top{height:auto;flex-wrap:wrap;row-gap:6px;padding:6px 8px;white-space:normal}
+#stat{display:none}#cv{top:var(--bar,96px);width:100vw;height:calc(62vh - var(--bar,96px))}
 #side{top:62vh;left:0;width:100vw;border-left:none;border-top:1px solid var(--line)}}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 </style>
@@ -62,7 +63,7 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = docum
 const info = document.getElementById('info');
 let side = 'T', view = {s: 1, tx: 0, ty: 0}, selNet = -1, selPart = -1, hov = null, dpr = 1;
 // the view's orientation: rotation (degrees, clockwise on screen) and flips, independent of the side (the bottom side
-// mirrors left-right on its own); screen = s * L * world + t, L = R(rot) * diag(fx, fy)
+// mirrors left-right on its own); screen = s * L * world + t, L = diag(fh, fv) * R(rot) * diag(side, 1)
 const orient = {rot: 0, fh: false, fv: false};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = {}; ['--board','--edge','--padT','--padB','--gnd','--nc','--sel','--via','--acc','--fg','--mut'].forEach(k => C[k.slice(2)] = css(k));
@@ -79,15 +80,18 @@ const netName = n => n < 0 ? '(no net)' : N[n];
 let auto = true; // the view follows the window (fit) until the user pans, zooms or jumps to a part
 function resize() {
   dpr = window.devicePixelRatio || 1;
+  document.documentElement.style.setProperty('--bar', (document.getElementById('top').getBoundingClientRect().height + 1) + 'px');
   const r = cv.getBoundingClientRect();
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   if (auto) fitBox(bb, 30);
   draw();
 }
 function lin() {
+  // F * R * S: the bottom view's mirror S in board space, then the rotation R, then the user's flips F in screen space
+  // (so "flip left-right" mirrors the picture left-right at any rotation)
   const t = orient.rot * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
-  const fx = ((side === 'B') !== orient.fh) ? -1 : 1, fy = orient.fv ? -1 : 1;
-  return [c * fx, s * fx, -s * fy, c * fy];             // (x, y) -> (a x + c y, b x + d y)
+  const sd = side === 'B' ? -1 : 1, fh = orient.fh ? -1 : 1, fv = orient.fv ? -1 : 1;
+  return [fh * c * sd, fv * s * sd, -fh * s, fv * c];   // (x, y) -> (a x + c y, b x + d y)
 }
 function S(x, y) { const [a, b, c, d] = lin(); return [view.s * (a * x + c * y) + view.tx, view.s * (b * x + d * y) + view.ty]; }
 function toWorld(X, Y) {

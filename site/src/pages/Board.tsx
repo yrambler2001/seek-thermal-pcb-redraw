@@ -37,9 +37,12 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
           </p>
         </div>
         <nav className="tabs" aria-label="Board views">
-          {TABS.map((t) => (
-            <a key={t} href={boardHref(board, t)} aria-current={t === tab ? "page" : undefined}>{TAB_LABEL[t]}</a>
-          ))}
+          {TABS.map((t) => {
+            // Layers and Boardview share the view's side / rotation / flips
+            const keep = (t === "layers" || t === "boardview") && (tab === "layers" || tab === "boardview")
+              ? Object.fromEntries(["side", "rot", "fh", "fv"].map((k) => [k, query.get(k) ?? undefined])) : undefined;
+            return <a key={t} href={boardHref(board, t, keep)} aria-current={t === tab ? "page" : undefined}>{TAB_LABEL[t]}</a>;
+          })}
         </nav>
       </header>
       {!m ? <p className="muted">Loading...</p> : (
@@ -193,7 +196,7 @@ function Boardview({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
         The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins;
         rotate and flip the view with the buttons or r / R / h / v). The <code>.brd</code> file for OpenBoardView /
         FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
-        <a href={url} target="_blank" rel="noopener">Open on its own</a>
+        <a href={url + (h.toString() ? "#" + h.toString() : "")} target="_blank" rel="noopener">Open on its own</a>
       </p>
       <iframe ref={frame} title={`Boardview of ${m.id}`} src={url + (h.toString() ? "#" + h.toString() : "")} />
     </div>

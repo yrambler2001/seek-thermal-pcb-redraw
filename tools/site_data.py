@@ -501,8 +501,8 @@ SILK_RGB = {"white": (240, 240, 236), "yellow": (232, 212, 77), "black": (32, 32
 LAMINATE_RGB = (142, 138, 92)      # bare FR-4 in a mask opening without copper (the photos' olive laminate)
 HOLE_RGB = (20, 20, 20)
 # roughness, metalness per class (glTF convention: G = roughness, B = metalness)
-MAT = {"mask": (0.28, 0.0), "silk": (0.75, 0.0), "finish": (0.22, 1.0), "laminate": (0.75, 0.0), "hole": (1.0, 0.0)}
-HEIGHT = {"mask": 110, "mask_cu": 150, "finish": 120, "laminate": 40, "silk": 200, "hole": 0}
+MAT = {"mask": (0.46, 0.0), "silk": (0.75, 0.0), "finish": (0.25, 1.0), "laminate": (0.75, 0.0), "hole": (1.0, 0.0)}
+HEIGHT = {"mask": 110, "mask_pour": 145, "mask_trace": 170, "finish": 120, "laminate": 40, "silk": 200, "hole": 0}
 
 
 def hex_rgb(c, default):
@@ -523,14 +523,24 @@ def polys_fill(polys, shape, S, M, value=255, img=None):
     return im
 
 
-def over_copper_colour(B: str, bout: Path, geo: dict, art: dict, side: str, laminate):
-    """The median of the mask over copper on the board's own rectified mask photo (its 2048 preview)."""
+def copper_classes(cu: np.ndarray, S: float):
+    """Copper split into POURS (what survives a morphological opening of ~8 mil: wide copper) and TRACES (the rest)."""
+    r = max(1, int(round(4 * S)))
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    pour = cv2.morphologyEx(cu.astype(np.uint8) * 255, cv2.MORPH_OPEN, k) > 0
+    return cu & ~pour, pour
+
+
+def over_copper_colours(B: str, bout: Path, geo: dict, art: dict, side: str):
+    """The medians of the mask over TRACES and over POURS on the board's own rectified mask photo (its 2048 preview):
+    on the photos the traces under the mask read clearly lighter than both the bare mask and the pours (the blue boards
+    most: Nano_PCB5070_REV_8 F bare L73, traces L111, pours L84; the site review of checkpoint 1, M1)."""
     ent = next((e for e in photo_entries(B) if f"{side}.Mask" in e["layers"]), None)
     if not ent:
-        return None
+        return None, None
     f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
     if not f.exists():
-        return None
+        return None, None
     img = np.asarray(Image.open(f).convert("RGB"))
     H, W = img.shape[:2]
     S = S_PX_PER_MIL * W / frame_of(geo)["grid_px"][0]
@@ -538,12 +548,15 @@ def over_copper_colour(B: str, bout: Path, geo: dict, art: dict, side: str, lami
     ker = lambda mil: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(mil * S))) + 1,) * 2)
     inside = cv2.erode(polys_fill(geo["outline"], (H, W), S, M), ker(20))
     excl = cv2.dilate(polys_fill(art[f"{side}.Mask"], (H, W), S, M) | polys_fill(art[f"{side}.SilkS"], (H, W), S, M), ker(4))
-    cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H, W), S, M)
-    over = cv2.erode(cu, ker(3)) > 0
-    ok = (inside > 0) & (excl == 0) & over
-    if ok.sum() < 500:
-        return None
-    return tuple(int(v) for v in np.median(img[ok], 0))
+    cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H, W), S, M) > 0
+    trace, pour = copper_classes(cu, S)
+    ok = (inside > 0) & (excl == 0)
+    out = []
+    for m, er in ((trace, 0.6), (pour, 3)):
+        mm = cv2.erode(m.astype(np.uint8) * 255, ker(er)) > 0 if er >= 1 else m
+        sel = ok & mm
+        out.append(tuple(int(v) for v in np.median(img[sel], 0)) if sel.sum() >= 300 else None)
+    return out[0], out[1]
 
 
 def step_skin(B: str, bout: Path, geo: dict):
@@ -559,7 +572,9 @@ def step_skin(B: str, bout: Path, geo: dict):
     info = {}
     for side, cu_l in (("F", "F.Cu"), ("B", "B.Cu")):
         lam = hex_rgb(stack.get(f"{side}.Mask"), (30, 110, 70))
-        cu_col = over_copper_colour(B, bout, geo, art, side, lam) or tuple(min(255, int(v * 1.25)) for v in lam)
+        tr_col, po_col = over_copper_colours(B, bout, geo, art, side)
+        po_col = po_col or tr_col or tuple(min(255, int(v * 1.25)) for v in lam)
+        tr_col = tr_col or po_col
         k = max(SKIN_PX) / max(W8, H8)
         W, H = round(W8 * k), round(H8 * k)
         S = S_PX_PER_MIL * k
@@ -578,16 +593,18 @@ def step_skin(B: str, bout: Path, geo: dict):
                 r = max(p["drill"]) / 2 / 25.4 * S
                 cv2.circle(holes, (int(round(c[0] * 16)), int(round(c[1] * 16))), int(round(r * 16)), 255, -1, cv2.LINE_8, 4)
         holes = holes > 0
-        cls = {"mask": ~cu & ~opening, "mask_cu": cu & ~opening, "finish": cu & opening, "laminate": ~cu & opening,
-               "silk": silk_m, "hole": holes}
+        trace, pour = copper_classes(cu, S)
+        cls = {"mask": ~cu & ~opening, "mask_pour": pour & ~opening, "mask_trace": trace & ~opening,
+               "finish": cu & opening, "laminate": ~cu & opening, "silk": silk_m, "hole": holes}
         rgb = np.zeros((H, W, 3), np.uint8)
         orm = np.zeros((H, W, 3), np.uint8)
         hgt = np.zeros((H, W), np.uint8)
-        colours = {"mask": lam, "mask_cu": cu_col, "finish": fin, "laminate": LAMINATE_RGB, "silk": silk, "hole": HOLE_RGB}
-        for name in ("mask", "mask_cu", "finish", "laminate", "silk", "hole"):     # later ones on top
+        colours = {"mask": lam, "mask_pour": po_col, "mask_trace": tr_col, "finish": fin, "laminate": LAMINATE_RGB,
+                   "silk": silk, "hole": HOLE_RGB}
+        for name in ("mask", "mask_pour", "mask_trace", "finish", "laminate", "silk", "hole"):     # later ones on top
             m = cls[name]
             rgb[m] = colours[name]
-            r, me = MAT["mask" if name == "mask_cu" else name]
+            r, me = MAT["mask" if name.startswith("mask") else name]
             orm[m] = (255, int(r * 255), int(me * 255))
             hgt[m] = HEIGHT[name]
         hgt = cv2.GaussianBlur(hgt, (0, 0), max(0.6, S * 0.4))
@@ -602,7 +619,8 @@ def step_skin(B: str, bout: Path, geo: dict):
         sz = (round(W * kk), round(H * kk))
         Image.fromarray(orm).resize(sz, Image.NEAREST).save(d / f"{side}_orm.avif", "AVIF", quality=85, speed=6)
         Image.fromarray(hgt).resize(sz, Image.BILINEAR).convert("RGB").save(d / f"{side}_height.avif", "AVIF", quality=85, speed=6)
-        info[side] = {"mask": "#%02X%02X%02X" % lam, "mask_over_copper": "#%02X%02X%02X" % cu_col,
+        info[side] = {"mask": "#%02X%02X%02X" % lam, "mask_over_pours": "#%02X%02X%02X" % po_col,
+                      "mask_over_traces": "#%02X%02X%02X" % tr_col,
                       "finish": "#%02X%02X%02X" % fin, "silk": "#%02X%02X%02X" % silk}
     write_json(d / "_skin.json", info, pretty=True)
     return info
@@ -1052,7 +1070,7 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
             done.append("photos " + ", ".join(f"{a['layer']} {a.get('median_mil')}" for a in al))
         if "skin" in steps:
             sk = step_skin(B, bout, geo)
-            done.append("skin " + ", ".join(f"{k} mask {v['mask']} / over copper {v['mask_over_copper']}" for k, v in sk.items()))
+            done.append("skin " + ", ".join(f"{k} mask {v['mask']} / pours {v['mask_over_pours']} / traces {v['mask_over_traces']}" for k, v in sk.items()))
         if "schematic" in steps:
             st = step_schematic(B, bout, out)
             done.append(f"schematic {st['sheets']} sheets, {st['symbols']} symbols, {st['wires_with_net']} / {st['wires']} wires with a net")

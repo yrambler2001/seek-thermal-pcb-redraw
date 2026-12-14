@@ -1,11 +1,13 @@
-// The 2D viewers' view transform (Layers, and the Boardview's own copy in tools/boardview_page.html): board millimetres
-// -> screen pixels = C + z * R(rot) * F * (p - c), with F = diag(fx, fy): fx = -1 for the bottom view and / or a
-// horizontal flip, fy = -1 for a vertical flip; C = the viewport centre, c = the view centre. Rotation, flips and the
-// side are independent; hit tests go through the exact inverse (toBoard).
+// The 2D viewers' view transform (Layers, Schematic, and the Boardview's own copy in tools/boardview_page.html): board
+// millimetres -> screen pixels = C + z * F * R(rot) * S * (p - c), with S = diag(-1, 1) for the bottom view (the board
+// seen from below: a mirror in BOARD space), R the rotation (degrees, clockwise on screen) and F = diag(fh, fv) the
+// user's flips in SCREEN space, after the rotation (so "flip left-right" always mirrors the picture left-right, at any
+// rotation). C = the viewport centre, c = the view centre. Every hit test goes through the exact inverse (toBoard).
 export interface Orient {
   rot: number; // degrees, clockwise on screen
-  fx: 1 | -1;
-  fy: 1 | -1;
+  sd: 1 | -1; // -1: the bottom view
+  fh: 1 | -1; // -1: flipped left-right (screen)
+  fv: 1 | -1; // -1: flipped up-down (screen)
 }
 
 export interface View extends Orient {
@@ -14,18 +16,21 @@ export interface View extends Orient {
   cy: number;
 }
 
-/** rot / fh / fv / side of a URL query. */
-export function orientOf(q: URLSearchParams): Orient & { fh: boolean; fv: boolean; bottom: boolean } {
+export const IDENTITY: Orient = { rot: 0, sd: 1, fh: 1, fv: 1 };
+
+/** rot / fh / fv / side of a URL query (+ the booleans, for buttons). */
+export function orientOf(q: URLSearchParams): Orient & { flipH: boolean; flipV: boolean; bottom: boolean } {
   const r = Number(q.get("rot") ?? 0);
   const rot = Number.isFinite(r) ? ((Math.round(r) % 360) + 360) % 360 : 0;
-  const fh = q.get("fh") === "1", fv = q.get("fv") === "1", bottom = q.get("side") === "bottom";
-  return { rot, fx: (fh !== bottom ? -1 : 1) as 1 | -1, fy: (fv ? -1 : 1) as 1 | -1, fh, fv, bottom };
+  const flipH = q.get("fh") === "1", flipV = q.get("fv") === "1", bottom = q.get("side") === "bottom";
+  return { rot, sd: bottom ? -1 : 1, fh: flipH ? -1 : 1, fv: flipV ? -1 : 1, flipH, flipV, bottom };
 }
 
 /** The 2 x 2 part of the transform without the zoom: [a, b, c, d] for (x, y) -> (a x + c y, b x + d y). */
 export function linear(o: Orient): [number, number, number, number] {
   const t = (o.rot * Math.PI) / 180, cs = Math.cos(t), sn = Math.sin(t);
-  return [cs * o.fx, sn * o.fx, -sn * o.fy, cs * o.fy];
+  // F * R * S = diag(fh, fv) * [[cs, -sn], [sn, cs]] * diag(sd, 1)
+  return [o.fh * cs * o.sd, o.fv * sn * o.sd, -o.fh * sn, o.fv * cs];
 }
 
 export function toScreen(v: View, vw: number, vh: number, x: number, y: number): [number, number] {

@@ -364,8 +364,12 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 | `show` | visible layers with mode p / r / b (photo, render, both) | `show=F.Cu:b,In1.Cu:r` |
 | `o` | render opacity over the photo, % | `o=60` |
 | `cmp`, `x` | compare mode (`swipe`, `layers`), split (0..1) | `cmp=swipe&x=0.42` |
-| `side` | `top` / `bottom` | `side=bottom` |
-| `net`, `part`, `pin` | the selection | `net=GND`, `part=U2`, `pin=U2.A1` |
+| `side` | `top` / `bottom` (the bottom view: mirrored in board space) | `side=bottom` |
+| `rot`, `fh`, `fv` | rotation (degrees, clockwise) and the user's flips (screen space, after the rotation); Layers, Boardview | `rot=90&fh=1` |
+| `l=photo:<slug>` | a photo on its own (the Photos / X-ray groups) | `l=photo:F.Mask` |
+| `show`, `outl` | more drawn layers (comma list); `outl=0` hides the part outlines | `show=In1.Cu,B.Cu` |
+| `skin` | the 3D board surface: (measured), `photo`, `kicad` | `skin=photo` |
+| `net`, `part`, `pin` | the selection (`net` = the PCB net name, also in the schematic) | `net=GND`, `part=U2`, `pin=A1` |
 | `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) | `cx=8.1&cy=12.2&z=60` |
 | `cam` | 3D camera (position + target, mm, rounded) | `cam=10,-40,30,8,0,12` |
 | `sheet` | schematic sheet | `sheet=MCU` |
@@ -634,10 +638,9 @@ What exists (all generated files git-ignored; the data built from the Windows `o
   iframe), Schematic (the PDF), Downloads (release assets by name, files served by the site, the repository
   folders), pair pages (both boards, the connector join map with both boards' nets: 24 rows on each pair, the pair
   PDF, its zip), About (method, notice, licences, credits, how to cite). The view state is in the URL.
-- 3D colours: KiCad's GLB export writes the board's own colours (body, copper, mask, silk) as sRGB values into
-  glTF's linear `baseColorFactor`, which three.js shows washed out; the viewer reads those board materials back as
-  sRGB (by the glTF mesh names `<board>_PCB` / `_soldermask` / `_silkscreen` ...), the parts' models stay as
-  exported; neutral tone mapping. The measured mask colours then show as in KiCad's renders.
+- 3D colours: KiCad's GLB export writes its colours as sRGB values into glTF's linear `baseColorFactor`, which three.js
+  shows washed out; the viewer reads every material back as sRGB; neutral tone mapping (section 22: the parts' PBR
+  values, the board skins).
 - `site/scripts/glb.mjs`: the GLBs 81.6 -> 9.6 MB (Nano_PCB5070_REV_8 12.84 -> 1.45 MB; 192 nodes kept, part
   picking works). `site/tests/smoke.spec.ts`: 12 tests (desktop + mobile) pass against `vite preview` with the
   installed Edge (`PW_CHANNEL=msedge`); CI uses Playwright's Chromium.
@@ -714,3 +717,13 @@ Pending for the CI integration (not testable here):
   deep zoom on the tiles, several layers with a net).
 - Not done (owner decision?): the Boardview tab stays the embedded boardview page (it has the orientation controls);
   a site-wide search over all boards.
+
+- **Review of checkpoint 1** (`schematic/reviews/site_review_cp1.md`), applied (checkpoint 1b): the skin splits the
+  copper under the mask into TRACES (what a ~8 mil opening removes) and POURS, each with its own median on the board's
+  mask photo (Nano_PCB5070_REV_8 F: bare #2F5B84, pours #1D606B, traces #659B9B: the traces read light, as on the
+  photos); mask roughness 0.46 and the key light moved off the views' mirror direction (no pale patch); the flips act
+  in screen space after the rotation (Layers, Boardview; a smoke test checks it at 90 degrees); the photo skin shows
+  the credit line; skin textures load before they are used (status line; KiCad's mask meanwhile), unused skin sets are
+  freed; a straight top / bottom camera from the URL keeps its "up"; the Boardview toolbar wraps on narrow screens; the
+  X-ray texts (copper dark on X-ray 1 and 2); `[` / `]` follow the panel's order; Layers and Boardview share side /
+  rotation / flips between the tabs.

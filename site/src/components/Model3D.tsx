@@ -74,6 +74,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   const [go, setGo] = useState(!small);
   const [status, setStatus] = useState("");
   const [picked, setPicked] = useState<Part | null>(null);
+  const [credit, setCredit] = useState("");
   const partsOn = query.get("parts") !== "0";
   const skin: Skin = (["measured", "photo", "kicad"] as Skin[]).includes(query.get("skin") as Skin) ? (query.get("skin") as Skin) : (m.skin ? "measured" : "kicad");
   const partParam = query.get("part");
@@ -105,7 +106,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     controls.enableDamping = true;
     controls.screenSpacePanning = true;
     // lights follow the board's size (set when the model is in)
-    const key = new THREE.DirectionalLight(0xfff4e6, 1.8);
+    const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
     const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5);
     const rim = new THREE.DirectionalLight(0xffffff, 0.6);
     scene.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0x404850, 0.25));
@@ -115,8 +116,9 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     scene.add(root);
     const texLoader = new THREE.TextureLoader();
     const textures: THREE.Texture[] = [];
-    const tex = (rel: string, srgb: boolean) => {
-      const t = texLoader.load(dataUrl(rel));
+    // textures are loaded BEFORE their material is used (three.js draws a missing map black)
+    const tex = async (rel: string, srgb: boolean) => {
+      const t = await texLoader.loadAsync(dataUrl(rel));
       t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       t.anisotropy = maxAniso;
       textures.push(t);
@@ -149,34 +151,57 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const highlight = new THREE.BoxHelper(new THREE.Object3D(), 0xffcc33);
     highlight.visible = false;
     scene.add(highlight);
-    const setSkin = (s: Skin) => {
+    let skinReq = 0;
+    const setSkin = async (s: Skin) => {
+      const req = ++skinReq;
       const useKicad = s === "kicad" || !m.skin;
+      if (!useKicad && !skinMats[s]) {
+        setStatus(s === "photo" ? "Loading the photos..." : "Loading the board surface...");
+        try {
+          const mats = await makeSkin(s);
+          if (disposed) return;
+          skinMats[s] = mats;
+        } catch {
+          if (req === skinReq) setStatus("Could not load the board surface.");
+          return;
+        }
+        setStatus("");
+      }
+      if (req !== skinReq || disposed) return;
       kicadFace.forEach((o) => (o.visible = useKicad));
       for (const side of ["F", "B"] as const) {
         const mesh = skinMeshes[side];
         if (!mesh) continue;
         mesh.visible = !useKicad;
-        if (useKicad) continue;
-        if (!skinMats[s]) skinMats[s] = makeSkin(s);
-        mesh.material = skinMats[s]![side];
+        if (!useKicad) mesh.material = skinMats[s]![side];
       }
+      // only the shown set stays on the GPU
+      for (const k of Object.keys(skinMats) as Skin[]) {
+        if (k === s) continue;
+        for (const mat of Object.values(skinMats[k]!) as THREE.MeshStandardMaterial[]) {
+          [mat.map, mat.roughnessMap, mat.bumpMap].forEach((t) => t?.dispose());
+          mat.dispose();
+        }
+        delete skinMats[k];
+      }
+      setCredit(s === "photo" && !useKicad ? m.photos.find((p) => p.layers.includes("F.Mask"))?.credit ?? "" : "");
     };
-    const makeSkin = (s: Skin): Record<"F" | "B", THREE.Material> => {
+    const makeSkin = async (s: Skin): Promise<Record<"F" | "B", THREE.Material>> => {
       const res = {} as Record<"F" | "B", THREE.Material>;
       const big = !small && el.clientWidth * (window.devicePixelRatio || 1) > 1400;
-      for (const side of ["F", "B"] as const) {
+      await Promise.all((["F", "B"] as const).map(async (side) => {
         const sk = m.skin![side];
         if (s === "photo" && sk.photo) {
           const src = (big && sk.photo["4096"]) || sk.photo["2048"] || sk.photo["4096"];
-          res[side] = new THREE.MeshStandardMaterial({ map: tex(src!, true), roughness: 0.6, metalness: 0.0, envMapIntensity: 0.4, side: THREE.DoubleSide });
+          res[side] = new THREE.MeshStandardMaterial({ map: await tex(src!, true), roughness: 0.6, metalness: 0.0, envMapIntensity: 0.4, side: THREE.DoubleSide });
         } else {
-          const orm = tex(sk.orm, false);
+          const [map, orm, bump] = await Promise.all([tex(big ? sk.color["4096"] : sk.color["2048"], true), tex(sk.orm, false), tex(sk.height, false)]);
           res[side] = new THREE.MeshStandardMaterial({
-            map: tex(big ? sk.color["4096"] : sk.color["2048"], true), roughnessMap: orm, metalnessMap: orm,
-            roughness: 1, metalness: 1, bumpMap: tex(sk.height, false), bumpScale: 1.2, envMapIntensity: 0.45, side: THREE.DoubleSide,
+            map, roughnessMap: orm, metalnessMap: orm, roughness: 1, metalness: 1, bumpMap: bump, bumpScale: 1.2,
+            envMapIntensity: 0.4, side: THREE.DoubleSide,
           });
         }
-      }
+      }));
       return res;
     };
     const pick = (ref: string | null) => {
@@ -198,7 +223,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       window.clearTimeout(camTimer);
       camTimer = window.setTimeout(() => {
         const p = camera.position, t = controls.target;
-        setQuery({ cam: [p.x, p.y, p.z, t.x, t.y, t.z].map((v) => v.toFixed(1)).join(",") }, true);
+        setQuery({ cam: [p.x, p.y, p.z, t.x, t.y, t.z].map((v) => v.toFixed(2)).join(",") }, true);
       }, 400);
     };
     controls.addEventListener("end", saveCam);
@@ -216,7 +241,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       model.updateMatrixWorld(true);
       const sz = box.getSize(new THREE.Vector3());
       size = Math.max(sz.x, sz.z);
-      key.position.set(size * 0.8, size * 2.0, size * 1.1);
+      key.position.set(size * 1.6, size * 1.2, -size * 1.4);   // behind / beside: its mirror point is off the board in the top and angled views
       fill.position.set(-size * 1.5, size * 0.9, -size * 0.8);
       rim.position.set(size * 0.3, -size * 1.5, -size * 1.2);
       // KiCad's GLB export writes its (sRGB) colours as glTF's linear baseColorFactor: read them back as sRGB. The parts'
@@ -267,6 +292,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         for (const [side, h, up] of [["F", faceTop + eps, true], ["B", faceBottom - eps, false]] as const) {
           const mesh = new THREE.Mesh(facePlane(m, h, up));
           mesh.name = `skin ${side}`;
+          mesh.visible = false;             // until its textures are in (setSkin)
           model.add(mesh);
           skinMeshes[side] = mesh;
         }
@@ -275,7 +301,9 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       api.current!.parts(query.get("parts") !== "0");
       const cam = initialCam.current?.split(",").map(Number);
       if (cam && cam.length === 6 && cam.every(Number.isFinite)) {
-        camera.up.set(0, 1, 0);
+        // the top / bottom views look straight down / up with "up" = -Z (the board's top edge up): keep that
+        const flat = Math.hypot(cam[0] - cam[3], cam[2] - cam[5]) < 0.01 * Math.abs(cam[1] - cam[4]);
+        camera.up.set(0, flat ? 0 : 1, flat ? -1 : 0);
         camera.position.set(cam[0], cam[1], cam[2]);
         controls.target.set(cam[3], cam[4], cam[5]);
       } else views.iso();
@@ -351,10 +379,11 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       <div className="m3d-view" ref={host} role="img" aria-label={`3D model of ${m.id}`}>
         {!go && (
           <div className="m3d-gate">
-            <button onClick={() => setGo(true)}>Load the 3D model ({mb(m.model3d.bytes)})</button>
+            <button onClick={() => setGo(true)}>Load the 3D model ({mb(m.model3d.bytes + (m.skin ? 500_000 : 0))})</button>
           </div>
         )}
         {status && <div className="m3d-status">{status}</div>}
+        {credit && <div className="lv-info">{credit}</div>}
         {picked && (
           <div className="m3d-pick" role="status">
             <button className="close" onClick={() => { api.current?.pick(null); setQuery({ part: null }, true); }} aria-label="Close">&times;</button>
