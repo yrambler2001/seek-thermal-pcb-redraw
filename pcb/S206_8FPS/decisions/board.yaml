@@ -14,7 +14,7 @@ thickness: 1.0mm             # G5 (the user's answer 2b, 2026-12-03, out/review_
 # cross-section); outer 0.5 oz base plated to ~1 oz, inner 0.5 oz; copper + dielectric = 0.105 + 0.895 = 1.000 mm; the fab's own
 # 4-layer 1.0 mm stack is acceptable (fab notes); no impedance control (as the camera boards)
 stackup:
-  - {layer: F.Mask, thickness: 0.01mm, color: "#2F936E", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Green. The original's mask: green on both faces (G5 survey, sensors_common/reviews/g5_method_survey_*.md section 1)"}
+  - {layer: F.Mask, thickness: 0.01mm, color: "#2F936E", render_color: "#015A48BB", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; the fab copies' stack-up (Gerber job file, STEP) gets #RRGGBBD4, the default mask opacity; KiCad's 3D view gets render_color); was Green. The original's mask: green on both faces (G5 survey, sensors_common/reviews/g5_method_survey_*.md section 1)"}
   - {layer: F.Cu, thickness: 0.035mm}
   - {dielectric: prepreg, thickness: 0.21mm, material: FR4, er: 4.4}
   - {layer: In1.Cu, thickness: 0.0175mm}
@@ -22,8 +22,13 @@ stackup:
   - {layer: In2.Cu, thickness: 0.0175mm}
   - {dielectric: prepreg, thickness: 0.21mm, material: FR4, er: 4.4}
   - {layer: B.Cu, thickness: 0.035mm}
-  - {layer: B.Mask, thickness: 0.01mm, color: "#2F936E", note: "the F value for both faces (the owner, 2026-12-14: the B.Mask photo has residue, its own reading #467757 spreads widely); docs/SITE.md section 19; was Green"}
+  - {layer: B.Mask, thickness: 0.01mm, color: "#2F936E", render_color: "#015A48BB", note: "the F value for both faces (the owner, 2026-12-14: the B.Mask photo has residue, its own reading #467757 spreads widely); docs/SITE.md section 19; was Green"}
 silk_color: White            # the original's ink, component side only (G5 survey section 1)
+render_colors:               # the board file's stack-up only (KiCad's 3D view, kicad-cli renders, the board file's 3D exports), with each mask's render_color;
+                             #   fab.py's fab copies get the measured colours back (job file, STEP): the owner's choice 2026-12-14 for the green boards, "B1 step 7": the bare mask renders at the site palette's green #11775B on both faces, the traces (copper under the mask) +7 L* lighter; render (top / bottom): bare dE2000 0.0 / 0.0, trace - bare L* +7.01 / +7.01
+                             #   (docs/METHOD.md step 9, "Render colours"; schematic/reviews/kicad_render_colours_check.md)
+  dielectric: "#245D24FF"      # the board material (KiCad mixes the dielectrics into one body colour): the edge renders #245022, as near olive #6D744B as the step allows
+  silk: "#ADADAAFF"        # renders as the site palette's silk #F0F0EC (silk_color stays White: the real ink)
 finish: ENIG                 # G5 (the user's 1a, as Compact_PN_297_REV_2 / Compact_Pro_PN_714_REV_D): the sensor side's bare bond lands are pale gold and wire bonded (G5 survey
                              #   section 1); the fab sets write one zip per finish (ENIG / leaded HASL / lead-free HASL / OSP, Compact_Pro_PN_714_REV_D's 14c)
 # G3 widths (orchestrator, 2026-12-02; the user's answers on out/review_sensors/g3_widths.html, docs/DRAFTING.md "Width classes, sensor boards"):

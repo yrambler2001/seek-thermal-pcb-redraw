@@ -11,9 +11,10 @@ tools/paths.py; build them first with draw.py, fab.py refuses a board older than
   <B>_<set>_<finish>.zip   that folder's fab files (what is uploaded to the fab)
   assembly/                position file and BOM (fab.yaml assembly; JLCPCB's CPL / BOM columns for assembly: jlcpcb)
   <B>_<set>.step           the board with its 3D models
-One copy of the board per finish is made in work/<B>/fab/<set>/ (photos stripped, the finish, the fab origin and a
-title block set: its company and the drawing PDF's /Author are the owner's published name, tools/owner.py); the built
-boards are not changed. Nothing here decides: values come from fab.yaml / board.yaml.
+One copy of the board per finish is made in work/<B>/fab/<set>/ (photos stripped, the stack-up's MEASURED colours
+instead of the board file's render colours (draw.stackup_colours render=False: the job file and the STEP print
+them), the finish, the fab origin and a title block set: its company and the drawing PDF's /Author are the owner's
+published name, tools/owner.py); the built boards are not changed. Nothing here decides: values come from fab.yaml / board.yaml.
 """
 from __future__ import annotations
 
@@ -345,6 +346,11 @@ def main():
             if (src / n).is_dir():
                 shutil.copytree(src / n, tmp / n)
         base = strip_photos(pcb.read_text(encoding="utf-8"), B)
+        if BD.get("stackup"):
+            # the board file's stack-up has the RENDER colours (board.yaml render_color / render_colors: KiCad's 3D
+            # view only); the fab copies get the measured / decided ones back, so that the Gerber job file and the
+            # STEP print the real board's colours (docs/METHOD.md step 9, "Render colours")
+            base = draw.set_stackup_colours(base, draw.stackup_colour_map(BD, lambda v: D.L(v) * mpu, render=False))
         today = datetime.date.today().isoformat()
         fx = facts(plan, BD, stack, cr)
         notes_t = F["notes"][name]

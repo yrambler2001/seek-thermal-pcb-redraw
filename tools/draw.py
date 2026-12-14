@@ -419,11 +419,13 @@ def main():
         got = read_stackup(pcb)
         want = [(l, round(t, 6)) for l, t, *_ in stackup_items(BD, mm)]
         fin = decisions.FINISHES.get(BD.get("finish", "none"))
-        if [(l, round(t, 6)) for l, t in got["items"]] != want or got["finish"] != fin:
-            print(f"READBACK: stack-up in the board {got} differs from board.yaml {want}, finish {fin}")
+        wcol = stackup_colour_map(BD, mm)
+        if [(l, round(t, 6)) for l, t in got["items"]] != want or got["finish"] != fin or got["colors"] != wcol:
+            print(f"READBACK: stack-up in the board {got} differs from board.yaml {want}, finish {fin}, colours {wcol}")
         else:
             print(f"stack-up: {len(want)} layers, {sum(t for l, t in want if not l.endswith('Mask')):.3f} mm "
-                  f"(copper + dielectric), finish {got['finish']}")
+                  f"(copper + dielectric), finish {got['finish']}, colours as board.yaml "
+                  f"({', '.join(f'{k} {v}' for k, v in wcol.items() if not k.startswith('dielectric ') or k == 'dielectric 1')})")
     if a.drc:
         drc(pcb, work, P((0, 0)), mpu)
     if not a.work and not a.no_photos:
@@ -793,6 +795,7 @@ def write_project(path, BD, mm):
 
 
 MASK_ALPHA = "D4"   # KiCad's default solder-mask opacity (212 / 255 = 0.83, as its named mask colours)
+BOARD_COLOR = "FR4 natural"   # the dielectrics' colour without board.yaml render_colors (KiCad's default)
 
 
 def mask_color(c) -> str:
@@ -805,32 +808,100 @@ def mask_color(c) -> str:
     return c.upper() if re.fullmatch(r"#[0-9A-Fa-f]{8}", c) else c
 
 
-def stackup_items(BD, mm):
-    """board.yaml `stackup` -> [(KiCad layer name, thickness mm, type, extra s-expression lines)], top to bottom."""
+def opaque_color(c) -> str:
+    """A board.yaml `render_colors` dielectric / silk colour: a KiCad colour name as it is, `#RRGGBB` opaque
+    (`#RRGGBBFF`), `#RRGGBBAA` as it is."""
+    c = str(c)
+    import re
+    if re.fullmatch(r"#[0-9A-Fa-f]{6}", c):
+        return c.upper() + "FF"
+    return c.upper() if re.fullmatch(r"#[0-9A-Fa-f]{8}", c) else c
+
+
+def stackup_colours(BD, render=True) -> dict:
+    """The stack-up's colours: {"F.Mask", "B.Mask", "dielectric", "silk"} (None: no colour written).
+    render=True (the board files: KiCad's 3D view, kicad-cli renders, GLB): a mask's `render_color` and board.yaml
+    `render_colors` {dielectric, silk} where given (docs/METHOD.md step 9, "Render colours": solved so that KiCad's
+    raytraced render shows the chosen look), else the values below. render=False (fab.py's fab copies: the Gerber job
+    file and the STEP print them): the measured mask `color` (mask_color), BOARD_COLOR and `silk_color`."""
+    rc = (BD.get("render_colors") or {}) if render else {}
+    out = {}
+    for e in BD.get("stackup") or []:
+        if e.get("layer") in ("F.Mask", "B.Mask"):
+            c = (e.get("render_color") if render else None) or e.get("color")
+            out[e["layer"]] = mask_color(c) if c else None
+    out["dielectric"] = opaque_color(rc["dielectric"]) if rc.get("dielectric") else BOARD_COLOR
+    s = rc.get("silk") or BD.get("silk_color")
+    out["silk"] = opaque_color(s) if s else None
+    return out
+
+
+def stackup_items(BD, mm, render=True):
+    """board.yaml `stackup` -> [(KiCad layer name, thickness mm, type, extra s-expression lines)], top to bottom;
+    the colours: stackup_colours(BD, render)."""
     out, nd = [], 0
     side = {"F.Mask": "Top Solder Mask", "B.Mask": "Bottom Solder Mask"}
+    col = stackup_colours(BD, render)
     for e in BD["stackup"]:
         t = mm(e["thickness"])
         if "dielectric" in e:
             nd += 1
-            ex = ['(color "FR4 natural")', f'(thickness {t:.6g})', f'(material "{e.get("material", "FR4")}")',
+            ex = [f'(color "{col["dielectric"]}")', f'(thickness {t:.6g})', f'(material "{e.get("material", "FR4")}")',
                   f'(epsilon_r {float(e.get("er", 4.5)):g})', f'(loss_tangent {float(e.get("loss", 0.02)):g})']
             out.append((f"dielectric {nd}", t, e["dielectric"], ex))
         elif e["layer"] in side:
-            ex = ([f'(color "{mask_color(e["color"])}")'] if e.get("color") else []) + [f"(thickness {t:.6g})"]
+            ex = ([f'(color "{col[e["layer"]]}")'] if col.get(e["layer"]) else []) + [f"(thickness {t:.6g})"]
             out.append((e["layer"], t, side[e["layer"]], ex))
         else:
             out.append((e["layer"], t, "copper", [f"(thickness {t:.6g})"]))
     return out
 
 
+def stackup_colour_map(BD, mm, render=True) -> dict:
+    """{stack-up layer name (F.SilkS, F.Mask, dielectric 1, ...): colour} as write_stackup writes them."""
+    import re
+    col = stackup_colours(BD, render)
+    out = {"F.SilkS": col["silk"], "B.SilkS": col["silk"]} if col["silk"] else {}
+    for name, _t, _typ, ex in stackup_items(BD, mm, render):
+        for x in ex:
+            m = re.fullmatch(r'\(color "([^"]*)"\)', x)
+            if m:
+                out[name] = m.group(1)
+    return out
+
+
+def set_stackup_colours(text, colours) -> str:
+    """A board file's text with its stack-up colours set to `colours` ({layer name: colour}, stackup_colour_map):
+    only the (color ...) line of each named stack-up layer changes, and every named layer must have one (fab.py: the
+    fab copies get the measured colours back)."""
+    import re
+    m = re.search(r"\n\t\t\(stackup\n(.*?)\n\t\t\)\n", text, re.S)
+    if not m:
+        raise ValueError("no stack-up in the board")
+    done = set()
+
+    def one(lm):
+        name = lm.group(1)
+        if name not in colours:
+            return lm.group(0)
+        body, n = re.subn(r'\(color "[^"]*"\)', lambda _: f'(color "{colours[name]}")', lm.group(2))
+        if n == 1:
+            done.add(name)
+        return f'(layer "{name}"\n{body}\n\t\t\t)'
+    block = re.sub(r'\(layer "([^"]+)"\n(.*?)\n\t\t\t\)', one, m.group(1), flags=re.S)
+    if set(colours) - done:
+        raise ValueError(f"stack-up layers without one colour line: {sorted(set(colours) - done)}")
+    return text[:m.start(1)] + block + text[m.end(1):]
+
+
 def write_stackup(pcb, BD, mm, finish=None):
     """The stack-up (board.yaml) into the board file's setup, as KiCad writes it (Board Setup > Physical Stackup;
-    the Gerber job file takes it from there). `finish`: a decisions.FINISHES key (default board.yaml `finish`)."""
+    the Gerber job file takes it from there; the colours: stackup_colours(BD), the render colours where given).
+    `finish`: a decisions.FINISHES key (default board.yaml `finish`)."""
     import re
     text = pcb.read_text(encoding="utf-8")
     text = re.sub(r"\n\t\t\(stackup\n.*?\n\t\t\)(?=\n)", "", text, count=1, flags=re.S)
-    silk = BD.get("silk_color")
+    silk = stackup_colours(BD)["silk"]
     L = ['\t\t(stackup', '\t\t\t(layer "F.SilkS"', '\t\t\t\t(type "Top Silk Screen")']
     L += ([f'\t\t\t\t(color "{silk}")'] if silk else []) + ['\t\t\t)']
     L += ['\t\t\t(layer "F.Paste"', '\t\t\t\t(type "Top Solder Paste")', '\t\t\t)']
@@ -849,19 +920,23 @@ def write_stackup(pcb, BD, mm, finish=None):
 
 
 def read_stackup(pcb):
-    """The board file's stack-up: [(layer, thickness mm)] (silk / paste have none) and the finish."""
+    """The board file's stack-up: [(layer, thickness mm)] (silk / paste have none), the finish and the colours
+    {layer: colour}."""
     import re
     text = pcb.read_text(encoding="utf-8")
     m = re.search(r"\n\t\t\(stackup\n(.*?)\n\t\t\)\n", text, re.S)
     if not m:
-        return {"items": [], "finish": None}
-    items = []
+        return {"items": [], "finish": None, "colors": {}}
+    items, colors = [], {}
     for lm in re.finditer(r'\(layer "([^"]+)"\n(.*?)\n\t\t\t\)', m.group(1), re.S):
         t = re.search(r"\(thickness ([0-9.eE+-]+)\)", lm.group(2))
         if t:
             items.append((lm.group(1), float(t.group(1))))
+        c = re.search(r'\(color "([^"]*)"\)', lm.group(2))
+        if c:
+            colors[lm.group(1)] = c.group(1)
     f = re.search(r'\(copper_finish "([^"]*)"\)', m.group(1))
-    return {"items": items, "finish": f.group(1) if f else None}
+    return {"items": items, "finish": f.group(1) if f else None, "colors": colors}
 
 
 TD_DEFAULT = {"length_ratio": 0.5, "width_ratio": 1.0, "max_length": "1mm", "max_width": "2mm", "curved": False,

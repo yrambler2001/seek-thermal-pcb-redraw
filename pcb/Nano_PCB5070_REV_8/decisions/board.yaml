@@ -8,7 +8,7 @@ thickness: 0.8mm             # user (2026-11-23): the plug drawing's t = 0.80 (H
 # ~1 oz for the 3.5-mil lines, inner 0.5 oz, FR-4); copper + dielectric = 0.14 + 0.66 = 0.80 mm. The fab's own 0.8 mm
 # 6-layer stack is acceptable (fab notes); no impedance control (as Mosaic_PCB604_REV_B).
 stackup:
-  - {layer: F.Mask, thickness: 0.01mm, color: "#2F5B84", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Blue. The original's mask: blue (photos 1Top / 2Bottom, pcb4)"}
+  - {layer: F.Mask, thickness: 0.01mm, color: "#2F5B84", render_color: "#0A3F68D4", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified F.Mask photo; the fab copies' stack-up (Gerber job file, STEP) gets #RRGGBBD4, the default mask opacity; KiCad's 3D view gets render_color); was Blue. The original's mask: blue (photos 1Top / 2Bottom, pcb4)"}
   - {layer: F.Cu, thickness: 0.035mm}
   - {dielectric: prepreg, thickness: 0.08mm, material: FR4, er: 4.4}
   - {layer: In1.Cu, thickness: 0.0175mm}
@@ -20,8 +20,13 @@ stackup:
   - {layer: In4.Cu, thickness: 0.0175mm}
   - {dielectric: prepreg, thickness: 0.08mm, material: FR4, er: 4.4}
   - {layer: B.Cu, thickness: 0.035mm}
-  - {layer: B.Mask, thickness: 0.01mm, color: "#2B5A82", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified B.Mask photo; KiCad's stack-up gets #RRGGBBD4, the default mask opacity); was Blue"}
+  - {layer: B.Mask, thickness: 0.01mm, color: "#2B5A82", render_color: "#023E67D4", note: "measured from the photos (docs/SITE.md section 19: the over-laminate median of the rectified B.Mask photo; the fab copies' stack-up (Gerber job file, STEP) gets #RRGGBBD4, the default mask opacity; KiCad's 3D view gets render_color); was Blue"}
 silk_color: White            # the original's ink (photos)
+render_colors:               # the board file's stack-up only (KiCad's 3D view, kicad-cli renders, the board file's 3D exports), with each mask's render_color;
+                             #   fab.py's fab copies get the measured colours back (job file, STEP): the owner's choice 2026-12-14 for the blue boards, "A step 5": the bare mask renders at this board's measured colour per face (#2F5B84 / #2B5A82), the traces +5 L* lighter (the two faces' mean: KiCad gives both faces the F.Mask's transparency); render (top / bottom): bare dE2000 0.41 / 0.6, trace - bare L* +5.09 / +5.13
+                             #   (docs/METHOD.md step 9, "Render colours"; schematic/reviews/kicad_render_colours_check.md)
+  dielectric: "#66662AFF"      # the board material (KiCad mixes the dielectrics into one body colour): the edge renders #585826, as near olive #6D744B as the step allows
+  silk: White            # as silk_color
 finish: ENIG                 # step 9 (orchestrator, 2026-11-25): the open via rings at their lands (no solder) show pale gold on
                              #   1Top (e.g. round (458, 462) / (494, 470), work/Nano_PCB5070_REV_8/views/s9/fmask_j1.png); the silver on the lands is
                              #   solder left from removing the parts. The fab sets (decisions/fab.yaml) write one set per finish

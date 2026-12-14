@@ -6,6 +6,7 @@ names, duplicates, non-45-degree segments, ...) are collected in `Design.problem
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import fa
@@ -76,7 +77,10 @@ EXCLUDABLE = {"via_dangling", "track_dangling", "isolated_copper", "starved_ther
 # surface finishes (board.yaml `finish`, fab.yaml sets) -> KiCad's stack-up names (they go into the Gerber job file)
 FINISHES = {"ENIG": "ENIG", "HASL_SnPb": "HAL SnPb", "HASL_leadfree": "HAL lead-free", "OSP": "OSP",
             "ImAg": "Immersion silver", "ImSn": "Immersion tin", "hard_gold": "Hard gold", "none": "None"}
-STACK_FIELDS = {"layer", "dielectric", "thickness", "color", "material", "er", "loss", "note"}
+STACK_FIELDS = {"layer", "dielectric", "thickness", "color", "render_color", "material", "er", "loss", "note"}
+# board.yaml `render_colors` (KiCad's 3D view / renders only; draw.py stackup_colours) and a colour's form
+RENDER_FIELDS = {"dielectric", "silk", "note"}
+COLOR_RE = re.compile(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|[A-Za-z][A-Za-z0-9 ,.-]*")
 # teardrops (board.yaml `teardrops`: true, or {via, round, rect} classes; a footprint's `teardrops`: false or one class)
 TD_FIELDS = {"length_ratio", "width_ratio", "max_length", "max_width", "curved", "filter_ratio", "two_segments",
              "prefer_zone", "note"}
@@ -676,6 +680,15 @@ class Design:
         fin = self.board.get("finish")
         if fin is not None and fin not in FINISHES:
             self.problems.append(f"board.yaml: finish {fin!r} is not one of {', '.join(FINISHES)}")
+        rc = self.board.get("render_colors")
+        if rc is not None:
+            if not isinstance(rc, dict) or set(rc) - RENDER_FIELDS:
+                self.problems.append(f"board.yaml: render_colors must be a mapping of {', '.join(sorted(RENDER_FIELDS))}")
+            else:
+                for k in ("dielectric", "silk"):
+                    if rc.get(k) is not None and not COLOR_RE.fullmatch(str(rc[k])):
+                        self.problems.append(f"board.yaml: render_colors {k} {rc[k]!r} is not #RRGGBB, #RRGGBBAA or "
+                                             f"a KiCad colour name")
         if st is None:
             return
         if not isinstance(st, list):
@@ -690,6 +703,11 @@ class Design:
             extra = set(e) - STACK_FIELDS
             if extra:
                 self.problems.append(f"{where}: unknown field(s) {', '.join(sorted(extra))}")
+            if "render_color" in e and e.get("layer") not in ("F.Mask", "B.Mask"):
+                self.problems.append(f"{where}: render_color is for the F.Mask / B.Mask entries only")
+            for k in ("color", "render_color"):
+                if e.get(k) is not None and not COLOR_RE.fullmatch(str(e[k])):
+                    self.problems.append(f"{where}: {k} {e[k]!r} is not #RRGGBB, #RRGGBBAA or a KiCad colour name")
             t = self.L(e["thickness"]) * self.b.mm_per_unit
             if "dielectric" in e:
                 if e["dielectric"] not in ("core", "prepreg"):
