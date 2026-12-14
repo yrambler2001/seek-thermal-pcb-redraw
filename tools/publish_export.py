@@ -1856,7 +1856,9 @@ def main():
     photo_jobs, photo_heads = ([], {}) if a.no_photos else plan_photos(boards, notes)
     longest = max([len(r) for _, r, _ in plan.files] +
                   [len(f"{PHOTO_DIR}/{B}/{f}") for B, _, _, names in photo_jobs for f in names + [PHOTO_YAML]])
-    if len(str(staging)) + 1 + longest > MAX_ABS:
+    # MAX_ABS guards THIS machine's write (Windows MAX_PATH; KiCad fails silently there); on Linux / macOS (the CI
+    # container: /__w/<repo>/<repo>/work/release/...) only the archive's relative paths matter, kept by MAX_REL
+    if os.name == "nt" and len(str(staging)) + 1 + longest > MAX_ABS:
         fa.die(f"--dest {dest} is too long: with the longest file ({longest} chars) the path of the staging folder "
                f"{staging.name} would pass {MAX_ABS} characters (Windows MAX_PATH; KiCad fails silently there): "
                f"choose a shorter --dest")
