@@ -3,9 +3,10 @@ import type { BoardSummary, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { boardHref, href } from "../router";
 
-// The tile's render and its hover photo share one pixel box (site_data.py step thumb: the photo resampled onto the
-// render thumb's board box, cut to the outline), so with the same CSS box the board stays put and only its look
-// changes: a crossfade (styles.css .thumb), instant with prefers-reduced-motion.
+// The tile's render (the site's own 3D view in the board's default look, docs/SITE.md section 35; KiCad's in data
+// without the shots) and its hover photo share one pixel box (the photo resampled onto the render thumb's board box,
+// cut to the outline: tools/site_shots.py, site_data.py step thumb), so with the same CSS box the board stays put and
+// only its look changes: a crossfade (styles.css .thumb), instant with prefers-reduced-motion.
 function Tile({ b }: { b: BoardSummary }) {
   const [photo, setPhoto] = useState(false);
   const show = photo && !!b.photo_thumb;
@@ -14,7 +15,8 @@ function Tile({ b }: { b: BoardSummary }) {
       <a href={boardHref(b.id)} onMouseEnter={() => setPhoto(true)} onMouseLeave={() => setPhoto(false)}
          onFocus={() => setPhoto(true)} onBlur={() => setPhoto(false)}>
         <div className="thumb">
-          {b.thumb && <img src={dataUrl(b.thumb)} alt={`KiCad render of ${b.id}, top side`} loading="lazy" className={show ? "hide" : ""} />}
+          {b.thumb && <img src={dataUrl(b.thumb)} loading="lazy" className={show ? "hide" : ""}
+                           alt={b.thumb_kind === "3d" ? `3D render of ${b.id}, top side` : `KiCad render of ${b.id}, top side`} />}
           {b.photo_thumb && <img src={dataUrl(b.photo_thumb)} alt={`Photo of the original ${b.id}, top side`} loading="lazy"
                                  className={show ? "" : "hide"} />}
         </div>

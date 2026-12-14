@@ -10,6 +10,10 @@
 // (`look=current`) for comparison.
 // URL state: cam = camera position + target in mm ("px,py,pz,tx,ty,tz"; followed on back / forward / a pasted link),
 // parts=0 hides the parts, skin=photo, look, part. The Customise drawer is local state (not in the URL).
+// shot=1 (docs/SITE.md section 35: site/scripts/shots.mjs makes the Overview / home images with it): the board's
+// DEFAULT look whatever the URL or this device keeps, the big class maps, no phone gate, no `cam` written, the toolbar
+// hidden; `__m3d.shot()` draws one frame with its own camera (top / bottom orthographic, angled as KiCad's iso) at a
+// given size into the canvas and returns it as PNG with the board's box in its pixels (the home photo's mapping).
 import { useEffect, useRef, useState } from "react";
 import {
   CM_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, PAL_NAMES, RIG_NAMES, RIG_ORDER, contrastInEffect, defaultLook,
@@ -97,7 +101,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     cam: (v: string | null) => void; look: (v: string | null) => void; project: () => void;
   } | null>(null);
   const small = typeof window !== "undefined" && window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
-  const [go, setGo] = useState(!small);
+  const shotMode = query.get("shot") === "1";
+  const [go, setGo] = useState(!small || shotMode);
   const [status, setStatus] = useState("");
   const [picked, setPicked] = useState<Part | null>(null);
   const [credit, setCredit] = useState("");
@@ -106,9 +111,9 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   // phones: the CSS px at the view's bottom covered by the Customise sheet (0 = none, or the side drawer)
   const sheet = useRef(0);
   const fs = useFullscreen(host);
-  const partsOn = query.get("parts") !== "0";
+  const partsOn = shotMode || query.get("parts") !== "0";
   // old links: skin=measured / kicad / render -> the 3D render
-  const skin: Skin = !m.skin ? "kicad" : query.get("skin") === "photo" && (m.skin.F.photo || m.skin.B.photo) ? "photo" : "render";
+  const skin: Skin = !m.skin ? "kicad" : !shotMode && query.get("skin") === "photo" && (m.skin.F.photo || m.skin.B.photo) ? "photo" : "render";
   const partParam = query.get("part");
   const camParam = query.get("cam");
   // the look: the URL's, else the one kept for every board, else the board's default (the old look: dev site only)
@@ -119,7 +124,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   const [lookAll, setLookAll] = useState<string | null>(() => {
     try { return localStorage.getItem(LOOK_ALL_KEY); } catch { return null; }
   });
-  const lookParam = !looksOk ? null : usable(urlLook) ? urlLook : usable(lookAll) ? lookAll : def;
+  // the shots: always the board's default (what the 3D tab shows with no `look` and nothing kept on the device)
+  const lookParam = !looksOk ? null : shotMode ? def : usable(urlLook) ? urlLook : usable(lookAll) ? lookAll : def;
   const changed = !!def && !!lookParam && !sameLook(lookParam, def);
   // while "every board" is on, a change made in the drawer is the look kept. A link's own `look` applies to its view
   // only: it never replaces the kept look (site review 5, S4; docs/SITE.md section 30: "used where the URL has none")
@@ -191,8 +197,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       api.current?.project();
     };
   }, [drawer, go]);
-  const initial = useRef({ skin, part: partParam, cam: camParam, look: lookParam });
-  initial.current = { skin, part: partParam, cam: camParam, look: lookParam };
+  const initial = useRef({ skin, part: partParam, cam: camParam, look: lookParam, shot: shotMode, def });
+  initial.current = { skin, part: partParam, cam: camParam, look: lookParam, shot: shotMode, def };
 
   useEffect(() => {
     if (!go || !m.model3d || !host.current) return;
@@ -253,7 +259,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       textures.push(t);
       return t;
     };
-    const big = !small && el.clientWidth * (window.devicePixelRatio || 1) > 1400;
+    const big = initial.current.shot || (!small && el.clientWidth * (window.devicePixelRatio || 1) > 1400);
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -537,6 +543,112 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         controls.set(new THREE.Vector3(cam[0], cam[1], cam[2]), new THREE.Vector3(cam[3], cam[4], cam[5]), up.lengthSq() > 0 ? up : new THREE.Vector3(0, 1, 0));
       } else place("iso");
     };
+    // ---- the shots (shot=1; docs/SITE.md section 35). One frame with its own camera, drawn at the asked size into the
+    // canvas's drawing buffer (pixel ratio 1; preserveDrawingBuffer) and read back as PNG; then the view as it was. No
+    // animation, no timer: the same frame on a GPU and in software WebGL (SwiftShader) up to rounding.
+    //   top / bottom: ORTHOGRAPHIC, straight down / up (as KiCad's renders and a straight photo), "up" = the board's
+    //     top edge (bottom: seen from below, mirrored left-right, as the 3D tab's bottom view); the board's outline box
+    //     in the frame's pixels is analytic (its corners projected): the home photo's mapping, no second render;
+    //   iso: the 3D tab's own perspective (its fov, its fit distance) from KiCad's angled render's direction
+    //     (kicad-cli pcb render --rotate -40,0,30: 50 degrees above the board, from its lower left, the board's
+    //     normal up), the frustum fitted to the projected model;
+    //   the frame holds every visible vertex of the WHOLE model (parts included: Nano's USB-C plug) + `margin`;
+    //   bare = the same camera with the parts hidden: only for the alignment check (the board's own silhouette).
+    const ISO_TILT = THREE.MathUtils.degToRad(40), ISO_TURN = THREE.MathUtils.degToRad(30);
+    const ISO_DIR = new THREE.Vector3(-Math.sin(ISO_TURN) * Math.sin(ISO_TILT), Math.cos(ISO_TILT), Math.cos(ISO_TURN) * Math.sin(ISO_TILT));
+    const shot = (o: { view: View; long: number; bare?: boolean; margin?: number }) => {
+      if (!loaded) throw new Error("shot: the model is not loaded yet");
+      const N = Math.round(o.long), mgK = o.margin ?? 0.02, ortho = o.view !== "iso";
+      const dir = o.view === "top" ? new THREE.Vector3(0, 1, 0) : o.view === "bottom" ? new THREE.Vector3(0, -1, 0) : ISO_DIR.clone();
+      const cam = ortho ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000) : new THREE.PerspectiveCamera(camera.fov, 1, 0.1, 5000);
+      cam.position.copy(centre).addScaledVector(dir, ortho ? Math.max(50, size * 10) : fit(1));
+      cam.up.set(0, ortho ? 0 : 1, ortho ? -1 : 0);
+      cam.lookAt(centre);
+      cam.updateMatrixWorld(true);
+      const partsWas = partNodes.map((n) => n.visible), hlWas = highlight.visible;
+      partNodes.forEach((n) => (n.visible = true));            // the frame: always the whole model
+      highlight.visible = false;
+      // the exact extents of every visible vertex in the camera's frame (ortho: x, y; perspective: x / depth, y / depth)
+      const v = new THREE.Vector3(), mtx = new THREE.Matrix4();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      root.updateMatrixWorld(true);
+      root.traverseVisible((ob) => {
+        const mesh = ob as THREE.Mesh;
+        const pos = mesh.isMesh ? mesh.geometry.getAttribute("position") : null;
+        if (!pos) return;
+        mtx.multiplyMatrices(cam.matrixWorldInverse, mesh.matrixWorld);
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mtx);
+          const d = -v.z, x = ortho ? v.x : v.x / d, y = ortho ? v.y : v.y / d;
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+          if (d < z0) z0 = d;
+          if (d > z1) z1 = d;
+        }
+      });
+      const mg = mgK * Math.max(x1 - x0, y1 - y0);
+      x0 -= mg; x1 += mg; y0 -= mg; y1 += mg;
+      const w = x1 - x0, h = y1 - y0;
+      const W = w >= h ? N : Math.max(1, Math.round((N * w) / h)), H = w >= h ? Math.max(1, Math.round((N * h) / w)) : N;
+      // square pixels: the frustum's shorter side widened to the rounded pixel count (centred)
+      if (w / h > W / H) { const e = ((w * H) / W - h) / 2; y0 -= e; y1 += e; } else { const e = ((h * W) / H - w) / 2; x0 -= e; x1 += e; }
+      if (ortho) {
+        const oc = cam as THREE.OrthographicCamera;
+        Object.assign(oc, { left: x0, right: x1, top: y1, bottom: y0, near: z0 - 1, far: z1 + 1 });
+        oc.updateProjectionMatrix();
+      } else {
+        const n = z0 * 0.9, f = z1 * 1.1;
+        cam.projectionMatrix.makePerspective(x0 * n, x1 * n, y1 * n, y0 * n, n, f);
+        cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      }
+      if (o.bare) partNodes.forEach((n) => (n.visible = false));
+      // the board's outline box (board frame: KiCad origin + size) on its face, in the frame's pixels (edge convention)
+      const [ox, oy] = m.frame.origin_kicad_mm, bw = m.frame.size_um[0] / 1000, bh = m.frame.size_um[1] / 1000;
+      const face = o.view === "bottom" ? skinMeshes.B : skinMeshes.F;
+      const fy = face ? (o.view === "bottom" ? new THREE.Box3().setFromObject(face).min.y : new THREE.Box3().setFromObject(face).max.y) : centre.y;
+      const corners = [[0, 0], [bw, 0], [bw, bh], [0, bh]].map(([a, b]) => {
+        const p = new THREE.Vector3(ox + a - modelShift.x, fy, oy + b - modelShift.z).project(cam);
+        return [((p.x + 1) / 2) * W, ((1 - p.y) / 2) * H];
+      });
+      const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+      // draw it: the canvas's buffer at W x H, the looks' camera-following lights and environment on the shot camera
+      renderer.setAnimationLoop(null);
+      const pr = renderer.getPixelRatio(), envWas = scene.environmentRotation.clone();
+      const g = renderer.getContext();
+      let png = "", drawn: number[] = [];
+      try {
+        renderer.setPixelRatio(1);
+        renderer.setSize(W, H, false);
+        drawn = [g.drawingBufferWidth, g.drawingBufferHeight];
+        cam.add(headKey, headKey.target, headFill, headFill.target);
+        scene.add(cam);
+        if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(cam.quaternion).multiply(ENV_TILT));
+        renderer.render(scene, cam);                    // the first draw compiles / uploads; the second is read
+        renderer.render(scene, cam);
+        png = renderer.domElement.toDataURL("image/png");
+      } finally {
+        camera.add(headKey, headKey.target, headFill, headFill.target);
+        scene.remove(cam);
+        scene.environmentRotation.copy(envWas);
+        partNodes.forEach((n, i) => (n.visible = partsWas[i]));
+        highlight.visible = hlWas;
+        renderer.setPixelRatio(pr);
+        renderer.setSize(el.clientWidth, el.clientHeight);
+        project();
+        renderer.setAnimationLoop(loop);
+      }
+      if (drawn[0] !== W || drawn[1] !== H) throw new Error(`shot: the drawing buffer is ${drawn.join(" x ")}, asked ${W} x ${H}`);
+      const dbg = g.getExtension("WEBGL_debug_renderer_info");
+      return {
+        png, view: o.view, bare: !!o.bare, w: W, h: H, ortho,
+        board_px: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], board_corners: corners,
+        look: look ? lookString(look) : "current", def: initial.current.def,
+        renderer: String(dbg ? g.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)),
+        camera: { position: cam.position.toArray(), dir: dir.toArray(), up: cam.up.toArray(), frustum: [x0, y0, x1, y1], fov: ortho ? 0 : camera.fov },
+      };
+    };
     // for the tests (and dev close-ups): where things are
     let frames = 0;                                     // frames drawn (the tests wait for frames, not for time)
     const toScreen = (p: THREE.Vector3) => {
@@ -576,6 +688,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         for (const n of partNodes) n.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).material = grey; });
       },
       sideColour: () => (bodyMats[0] ? "#" + bodyMats[0].mat.color.getHexString(THREE.SRGBColorSpace).toUpperCase() : null),
+      shot,
     };
     api.current = {
       view: (v) => views[v](),
@@ -600,6 +713,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     let camTimer = 0;
     const saveCam = () => {
       window.clearTimeout(camTimer);
+      if (initial.current.shot) return;                // the shots never write a camera
       camTimer = window.setTimeout(() => {
         if (disposed || !onThisView()) return;
         const p = camera.position, t = controls.target, u = camera.up;
@@ -728,14 +842,15 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       project();
     });
     ro.observe(el);
-    renderer.setAnimationLoop(() => {
+    const loop = () => {
       controls.update();
       gizmo.draw(camera);
       // the environment turned with the camera: its bright ceiling up and behind the viewer, from every side
       if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(camera.quaternion).multiply(ENV_TILT));
       renderer.render(scene, camera);
       frames++;
-    });
+    };
+    renderer.setAnimationLoop(loop);
     return () => {
       disposed = true;
       window.clearTimeout(camTimer);
@@ -772,7 +887,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     </button>
   );
   return (
-    <div className="m3d">
+    <div className={shotMode ? "m3d m3d-shot" : "m3d"}>
       <div className="m3d-bar">
         <div className="seg" role="group" aria-label="View">
           {(["top", "bottom", "iso"] as View[]).map((v) => (

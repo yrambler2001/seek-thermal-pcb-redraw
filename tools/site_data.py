@@ -23,7 +23,11 @@ work/site/data, git-ignored):
   boards/<B>/skin/                   the 3D board faces (docs/SITE.md sections 22 / 30): the old look's painted colour,
                                      roughness / metalness and height maps (<S>_color_<N>.avif, _orm, _height), and the
                                      looks' class maps <S>_cls_{2048,4096}.webp (lossless) + palettes in _skin.json
-  boards/<B>/render/thumb_photo.avif the top photo in thumb.avif's exact pixel box, cut to the outline (the home tile)
+  boards/<B>/render/thumb_photo.avif the top photo in thumb.avif's exact pixel box, cut to the outline (the home tile
+                                     until the 3D-render shots exist)
+  boards/<B>/render3d/               NOT made here: the Overview / home images of the site's own 3D viewer (docs/SITE.md
+                                     section 35; `npm run shots` in site/ + tools/site_shots.py, after this tool and
+                                     `npm run glb`); board.json / index.json take them when present
   boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
   boards/<B>/schematic/sheet_<n>.svg, schematic.json   the sheets (kicad-cli) and their symbols, wires, labels, texts,
                                      sheet blocks (docs/SITE.md sections 25, 31); pairs/<S>+<M>/schematic/ the same
@@ -40,7 +44,9 @@ work/site/data, git-ignored):
                file (tools/publish_export.py's rules); the size budget (600 MB); the home thumb: KiCad's render of
                the bare board in thumb.avif vs the outline drawn at the recorded board box, IoU >= 0.97; no viewer
                photo shows the published photos' caption strip (where the strip would map: black in the top tile
-               level and preview_2048; the strip-free source box recorded in _photos.json)
+               level and preview_2048; the strip-free source box recorded in _photos.json); a board with the 3D-render
+               shots (render3d/): tools/site_shots.py's checks (sizes, transparent background, the whole model in
+               frame, the default look, the home photo on the render's board: IoU, box edges)
 --mask-colours FILE  a PREVIEW of proposed solder-mask colours (work/site/mask_colours.yaml: {board: {F: '#RRGGBB',
                B: ...}}): written into the scratch copy's stackup before the GLB / render export only; the board files
                are not touched (docs/SITE.md section 19: the orchestrator applies them to board.yaml later)
@@ -448,11 +454,33 @@ def step_thumb(B: str, bout: Path, geo: dict):
     ent = next((e for e in photo_entries(B) if "F.Mask" in e["layers"]), None)
     if not rj.exists() or not ent:
         return None
-    f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
-    if not f.exists():
-        return None
     th = json.loads(rj.read_text(encoding="utf-8"))["frames"]["thumb"]
-    (tw, tht), (x0, y0, x1, y1) = th["size"], th["board_px"]
+    return thumb_photo(bout, geo, th["size"], th["board_px"], bout / "render" / "thumb_photo.avif", ent)
+
+
+def top_photo(bout: Path) -> tuple:
+    """The board's top photo in the DATA (board.json photos: the one holding F.Mask) and its 2048 px preview, or
+    (None, None): site_shots.py has no repository photo list (pages.yml's web job reads the data only)."""
+    meta = json.loads((bout / "board.json").read_text(encoding="utf-8"))
+    p = next((p for p in meta.get("photos", []) if "F.Mask" in p["layers"]), None)
+    f = bout / "photos" / p["slug"] / "preview_2048.avif" if p else None
+    return (p, f) if f and f.exists() else (None, None)
+
+
+def thumb_photo(bout: Path, geo: dict, size, board_px, dst: Path, ent: dict | None = None):
+    """The board's top photo (the rectified F.Mask photo's 2048 px preview) resampled into an image of `size` whose
+    board box (edge convention) is `board_px` -- Lanczos over a sub-pixel source box --, its alpha the board outline:
+    the home tile's hover photo on the render's own outline. Used for KiCad's thumb (step thumb) and the 3D render's
+    (tools/site_shots.py, docs/SITE.md section 35). `ent`: the photos.yaml entry; else the data's own photo list."""
+    if ent is not None:
+        f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
+        layers = ent["layers"]
+    else:
+        p, f = top_photo(bout)
+        layers = p["layers"] if p else None
+    if not layers or not f or not f.exists():
+        return None
+    (tw, tht), (x0, y0, x1, y1) = size, board_px
     mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
     kx, ky = (x1 - x0) / mm[0], (y1 - y0) / mm[1]                # thumb px per mm
     src = Image.open(f).convert("RGB")
@@ -465,9 +493,143 @@ def step_thumb(B: str, bout: Path, geo: dict):
     canvas = Image.new("RGB", (src.width + 2 * pad, src.height + 2 * pad))
     canvas.paste(src, (pad, pad))
     im = canvas.resize((tw, tht), Image.LANCZOS, box=tuple(v + pad for v in box)).convert("RGBA")
-    im.putalpha(Image.fromarray(outline_coverage(geo["outline"], (tw, tht), th["board_px"], mm)))
-    im.save(bout / "render" / "thumb_photo.avif", "AVIF", quality=Q_RENDER, speed=6)
-    return {"photo": "+".join(ent["layers"]), "size": [tw, tht]}
+    im.putalpha(Image.fromarray(outline_coverage(geo["outline"], (tw, tht), list(board_px), mm)))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, "AVIF", quality=Q_RENDER, speed=6)
+    return {"photo": "+".join(layers), "size": [tw, tht]}
+
+
+# ------------------------------------------------------------------------------------------------- the 3D-render shots
+# The Overview / home images made by the site's own 3D viewer in each board's default look (docs/SITE.md section 35):
+# site/scripts/shots.mjs (`npm run shots`, the browser half) + tools/site_shots.py (crop, resize, AVIF, the home photo).
+# This file owns their place in the data contract: board.json `shots` / `shot_frames` / `shot_look`, index.json's
+# tile, and the checks (also run by site_data.py --check when a board has them: never in pages.yml's data job, which
+# runs before them).
+SHOT_DIR = "render3d"
+SHOT_KEYS = ("top", "bottom", "iso", "thumb", "thumb_photo")
+SHOT_MAX, SHOT_THUMB = 1200, 480
+SHOT_IOU_MIN = 0.995           # the bare board vs the outline at the analytic box, and vs the photo's outline (thumb px)
+SHOT_EDGE_MAX_PX = 0.25        # the same, each side of the box (thumb px)
+SHOT_LOOK = {"blue": "L2-PB-", "green": "L2-PG-"}    # the default look's rig + palette by mask family (looks.ts)
+
+
+def shot_fields(bout: Path, out: Path) -> dict:
+    """board.json's shot entries: the files present in boards/<B>/render3d/, their board boxes (the _shots.json the
+    shots wrote; else the ones board.json already holds), the look they were drawn in; all None without shots."""
+    d = bout / SHOT_DIR
+    files = {k: rel_url(d / f"{k}.avif", out) for k in SHOT_KEYS if (d / f"{k}.avif").exists()}
+    if not files:
+        return {"shots": None, "shot_frames": None, "shot_look": None}
+    sj = d / "_shots.json"
+    if sj.exists():
+        s = json.loads(sj.read_text(encoding="utf-8"))
+        frames, look = s["frames"], s["look"]
+    else:
+        old = json.loads((bout / "board.json").read_text(encoding="utf-8")) if (bout / "board.json").exists() else {}
+        frames, look = old.get("shot_frames"), old.get("shot_look")
+    return {"shots": files, "shot_frames": frames, "shot_look": look}
+
+
+def tile_fields(m: dict) -> dict:
+    """index.json's tile of a board: the 3D render's thumb (section 35) when the board has the shots, else KiCad's
+    (section 7); the top photo in the same pixel box (thumb_board_px = the board's box in both images)."""
+    sh, fr = m.get("shots") or {}, m.get("shot_frames") or {}
+    if sh.get("thumb") and sh.get("thumb_photo") and fr.get("thumb"):
+        return {"thumb": sh["thumb"], "thumb_kind": "3d", "photo_thumb": sh["thumb_photo"],
+                "thumb_size": fr["thumb"]["size"], "thumb_board_px": fr["thumb"]["board_px"]}
+    out = {"thumb": m["renders"].get("thumb"), "thumb_kind": "kicad",
+           # the top photo in the thumb's pixel box (the same board box: thumb_board_px); else the preview
+           "photo_thumb": m["renders"].get("thumb_photo") or next(
+               (p["previews"]["1024"]["src"] for p in m["photos"] if "F.Mask" in p["layers"] and "1024" in p["previews"]), None)}
+    if m.get("render_frames") and m["renders"].get("thumb_photo"):
+        out.update(thumb_size=m["render_frames"]["thumb"]["size"], thumb_board_px=m["render_frames"]["thumb"]["board_px"])
+    return out
+
+
+def solid_coverage(a: np.ndarray) -> np.ndarray:
+    """A render's alpha (0..1) with its drilled holes filled: the board's own coverage (its anti-aliased outer edge
+    kept as it is) for shape_box."""
+    c = a.copy()
+    c[filled(a >= 0.5) & (a < 0.5)] = 1.0
+    return c
+
+
+def alpha_of(f: Path) -> np.ndarray:
+    """An image's coverage 0..1: its alpha, or a grey image itself (an alpha saved alone, e.g. _bare_thumb.png)."""
+    with Image.open(f) as im:
+        a = im if im.mode == "L" else im.convert("RGBA").getchannel("A")
+        return np.asarray(a, np.float32) / 255
+
+
+def check_shots(B: str, out: Path, problems: list) -> dict | None:
+    """The shots of one board, when it has them (None: no render3d/, e.g. pages.yml's data job): every image there,
+    the sizes (at most 1200 / 480 px; thumb_photo = thumb = shot_frames.thumb), a transparent background (alpha 0 at
+    the corners) and the whole model in frame (nothing at the frame's edge), the board's default look, and the home
+    photo's alignment: the bare board (parts hidden, the same camera) against the outline drawn at the analytic board
+    box, and against the photo's own outline, IoU >= SHOT_IOU_MIN and each side of the box within SHOT_EDGE_MAX_PX."""
+    bout = out / "boards" / B
+    d = bout / SHOT_DIR
+    if not d.exists():
+        return None
+    n0 = len(problems)
+    meta = json.loads((bout / "board.json").read_text(encoding="utf-8"))
+    geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+    for k in SHOT_KEYS:
+        if not (d / f"{k}.avif").exists():
+            problems.append(f"{B}: {SHOT_DIR}/{k}.avif missing (npm run shots)")
+    if len(problems) > n0:
+        return None
+    sh, fr = meta.get("shots") or {}, meta.get("shot_frames") or {}
+    if sorted(sh) != sorted(SHOT_KEYS) or not fr.get("thumb") or not fr.get("top"):
+        problems.append(f"{B}: board.json has no shots / shot_frames (tools/site_shots.py writes them)")
+        return None
+    sj = d / "_shots.json"
+    if not sj.exists():
+        problems.append(f"{B}: {SHOT_DIR}/_shots.json missing (tools/site_shots.py)")
+        return None
+    s = json.loads(sj.read_text(encoding="utf-8"))
+    fam = (meta.get("skin") or {}).get("family")
+    if s.get("look") != s.get("def") or not str(s.get("look", "")).startswith(SHOT_LOOK.get(fam, "?")):
+        problems.append(f"{B}: the shots' look {s.get('look')} is not the board's default ({s.get('def')}, a {fam} board)")
+    sizes = {}
+    for k in SHOT_KEYS:
+        with Image.open(d / f"{k}.avif") as im:
+            sizes[k] = list(im.size)
+            a = np.asarray(im.convert("RGBA").getchannel("A"))
+        lim = SHOT_THUMB if k.startswith("thumb") else SHOT_MAX
+        if max(im.size) > lim:
+            problems.append(f"{B}: {SHOT_DIR}/{k}.avif is {im.size}, more than {lim} px")
+        if k != "thumb_photo" and max(a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]) > 8:
+            problems.append(f"{B}: {SHOT_DIR}/{k}.avif: no transparent background (alpha at the corners)")
+    for k, v in (s.get("images") or {}).items():
+        if v.get("edge_alpha", 255) > 8:
+            problems.append(f"{B}: the {k} frame cuts the model (alpha {v['edge_alpha']} at its edge)")
+    if sizes["thumb"] != sizes["thumb_photo"] or sizes["thumb"] != list(fr["thumb"]["size"]):
+        problems.append(f"{B}: thumb {sizes['thumb']} / thumb_photo {sizes['thumb_photo']} / shot_frames {fr['thumb']['size']}")
+    if sizes["top"] != list(fr["top"]["size"]):
+        problems.append(f"{B}: top.avif {sizes['top']} != shot_frames.top {fr['top']['size']}")
+    # the alignment, recomputed from the files: the bare board's alpha in the thumb's pixels (_bare_thumb.png)
+    bt = d / "_bare_thumb.png"
+    if not bt.exists():
+        problems.append(f"{B}: {SHOT_DIR}/_bare_thumb.png missing (tools/site_shots.py)")
+        return None
+    bare = alpha_of(bt)
+    tb = fr["thumb"]["board_px"]
+    mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
+    size = tuple(fr["thumb"]["size"])
+    m_bare = filled(bare >= 0.5)
+    m_out = outline_coverage(geo["outline"], size, tb, mm) >= 128
+    photo = alpha_of(d / "thumb_photo.avif")
+    m_photo = photo >= 0.5
+    iou = lambda a, b: float((a & b).sum() / max(1, (a | b).sum()))   # noqa: E731
+    sb = shape_box(solid_coverage(bare))
+    sp = shape_box(photo)
+    res = {"iou_camera": round(iou(m_bare, m_out), 5), "iou_photo": round(iou(m_bare, m_photo), 5),
+           "edge_camera_px": round(max(abs(a - b) for a, b in zip(sb, tb)), 3),
+           "edge_photo_px": round(max(abs(a - b) for a, b in zip(sb, sp)), 3), "sizes": sizes}
+    if min(res["iou_camera"], res["iou_photo"]) < SHOT_IOU_MIN or max(res["edge_camera_px"], res["edge_photo_px"]) > SHOT_EDGE_MAX_PX:
+        problems.append(f"{B}: the home photo is not on the 3D render's board: {res}")
+    return res
 
 
 # ------------------------------------------------------------------------------------------------- photos
@@ -1349,7 +1511,10 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
                   "finish": by.get("finish", ""), "mask": stack.get("F.Mask", ""), "silk": by.get("silk_color", ""),
                   "parts": nparts, "footprints": len(geo["footprints"]), "pads": st["pads"], "nets": st["nets"],
                   "vias": st["vias"], "tracks": st["tracks"], "zones": st["zones"]["zones"]},
-        "frame": fr, "layers": layers, "photos": photos, "renders": renders, "render_frames": render_frames, "skin": skin,
+        "frame": fr, "layers": layers, "photos": photos, "renders": renders, "render_frames": render_frames,
+        # the Overview / home images made by the site's own 3D viewer (section 35; tools/site_shots.py), if made
+        **shot_fields(bout, out),
+        "skin": skin,
         "model3d": {"glb": rel_url(glb, out), "bytes": glb.stat().st_size} if glb.exists() else None,
         "files": files,
         "downloads": downloads(tag, assets, [("This board: KiCad project, fab files, boardview, schematic PDF, photos",
@@ -1580,6 +1745,8 @@ def check_board(B: str, out: Path, problems: list):
                 problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
     # no viewer photo shows the published photos' caption strip
     st["caption_strip"] = check_photo_strip(B, bout, problems)
+    # the Overview / home images of the site's 3D viewer (section 35), when made (npm run shots)
+    st["shots"] = check_shots(B, out, problems)
     # the home tile: the photo thumb in the render thumb's pixel box, the board where the render has it
     rj = bout / "render" / "_render.json"
     if not rj.exists():
@@ -1775,14 +1942,9 @@ def main():
         "boards": [{"id": m["id"], "group": m["group"], "model": m["model"], "revision": m["revision"],
                     "title": m["title"], "marking": m["marking"], "text": m["text"], "used_with": m["used_with"],
                     "copper": m["facts"]["copper_layers"], "size_mm": m["facts"]["size_mm"],
-                    "parts": m["facts"]["parts"], "thumb": m["renders"].get("thumb"),
-                    # the top photo in the thumb's pixel box (the same board box: thumb_board_px); else the preview
-                    "photo_thumb": m["renders"].get("thumb_photo") or next(
-                        (p["previews"]["1024"]["src"] for p in m["photos"]
-                         if "F.Mask" in p["layers"] and "1024" in p["previews"]), None),
-                    **({"thumb_size": m["render_frames"]["thumb"]["size"],
-                        "thumb_board_px": m["render_frames"]["thumb"]["board_px"]}
-                       if m.get("render_frames") and m["renders"].get("thumb_photo") else {})}
+                    "parts": m["facts"]["parts"],
+                    # the tile: the 3D render's thumb (section 35) or KiCad's, the top photo in its pixel box
+                    **tile_fields(m)}
                    for m in metas],
         "pairs": [{"id": p["id"], "slug": p["slug"], "sensor": p["sensor"], "main": p["main"],
                    "complete": p["complete"]} for p in pairs],

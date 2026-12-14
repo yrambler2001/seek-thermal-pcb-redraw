@@ -60,7 +60,7 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
       {!m ? <p className="muted">Loading...</p> : (
         <>
           {/* the board pages span the window (the viewers use all of it); the text tabs keep a readable width */}
-          {tab === "overview" && <div className="readable"><Overview index={index} m={m} /></div>}
+          {tab === "overview" && <div className="readable"><Overview index={index} m={m} query={query} /></div>}
           {tab === "3d" && (
             <>
               <div className="seg tab-mode" role="group" aria-label="3D view">
@@ -88,8 +88,13 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
   );
 }
 
-function Overview({ index, m }: { index: SiteIndex; m: BoardMeta }) {
+const VIEW_NAME = { top: "top", bottom: "bottom (seen from below)", iso: "angled" } as const;
+
+function Overview({ index, m, query }: { index: SiteIndex; m: BoardMeta; query: URLSearchParams }) {
   const parts = useJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`);
+  const has3d = !!(m.shots?.top && m.shots.bottom && m.shots.iso);
+  const kicad = !has3d || query.get("render") === "kicad";
+  const imgs = kicad ? m.renders : m.shots!;
   const f = m.facts;
   const facts: [string, string][] = [
     ["Size", `${f.size_mm[0]} x ${f.size_mm[1]} mm (outline)`],
@@ -103,11 +108,27 @@ function Overview({ index, m }: { index: SiteIndex; m: BoardMeta }) {
   return (
     <div className="overview">
       <p className="lead">{m.text}</p>
+      {/* the renders: the site's own 3D view in the board's default look by default (docs/SITE.md section 35), KiCad's
+          own with render=kicad (a link can show them); data without the shots: KiCad's, no toggle */}
+      <div className="renders-head">
+        {has3d && (
+          <div className="seg" role="group" aria-label="Renders">
+            <button className={kicad ? "" : "on"} aria-pressed={!kicad} onClick={() => setQuery({ render: null })}>3D render</button>
+            <button className={kicad ? "on" : ""} aria-pressed={kicad} onClick={() => setQuery({ render: "kicad" })}>KiCad render</button>
+          </div>
+        )}
+        <span className="small muted">
+          {kicad ? "KiCad's own render (kicad-cli), in the board's stack-up colours"
+            : <>The site's <a href={boardHref(m.id, "3d")}>3D view</a> in this board's default look</>}
+        </span>
+      </div>
       <div className="renders">
-        {(["top", "bottom", "iso"] as const).map((k) => m.renders[k] && (
-          <figure key={k}>
-            <img src={dataUrl(m.renders[k]!)} alt={`KiCad 3D render of ${m.id}, ${k === "iso" ? "angled" : k} view`} loading="lazy" />
-            <figcaption>KiCad render, {k === "iso" ? "angled" : k === "bottom" ? "bottom (seen from below)" : "top"}</figcaption>
+        {(["top", "bottom", "iso"] as const).map((k) => imgs[k] && (
+          <figure key={`${kicad ? "kicad" : "3d"}-${k}`}>
+            <img src={dataUrl(imgs[k]!)} loading="lazy" alt={kicad
+              ? `KiCad 3D render of ${m.id}, ${k === "iso" ? "angled" : k} view`
+              : `3D render of ${m.id} (the site's 3D view, default look), ${k === "iso" ? "angled" : k} view`} />
+            <figcaption>{kicad ? "KiCad render" : "3D render"}, {VIEW_NAME[k]}</figcaption>
           </figure>
         ))}
       </div>

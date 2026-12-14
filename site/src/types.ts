@@ -21,8 +21,12 @@ export interface BoardSummary {
   size_mm: [number, number];
   parts: number;
   thumb?: string;
-  // the top photo in thumb's exact pixel box, cut to the board outline (site_data.py step thumb); thumb_size and
-  // thumb_board_px (the board's box in both images, px, edge convention) come with it; older data: the photo preview
+  // whose render the tile shows: "3d" = the site's own 3D view in the board's default look (docs/SITE.md section 35),
+  // "kicad" = KiCad's render (data without the shots); older data: no field (KiCad's)
+  thumb_kind?: "3d" | "kicad";
+  // the top photo in thumb's exact pixel box, cut to the board outline (tools/site_shots.py for the 3D render,
+  // site_data.py step thumb for KiCad's); thumb_size and thumb_board_px (the board's box in both images, px, edge
+  // convention) come with it; older data: the photo preview
   photo_thumb?: string;
   thumb_size?: [number, number];
   thumb_board_px?: [number, number, number, number];
@@ -126,6 +130,12 @@ export interface BoardMeta {
   renders: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>>;
   // the board's box in top.avif / thumb.avif (px, edge convention), measured on KiCad's render of the bare board
   render_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }> | null;
+  // the same images made by the site's own 3D view in the board's default look (render3d/, docs/SITE.md section 35:
+  // npm run shots); the Overview shows them by default, KiCad's `renders` with `render=kicad`
+  shots?: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>> | null;
+  // the board's box in render3d/top.avif / thumb.avif (px, edge convention): analytic (the orthographic shot camera)
+  shot_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }> | null;
+  shot_look?: string | null;
   skin: (Record<"F" | "B", SkinFace> & {
     outline_mm: number[][][];
     /** per face: P1 the board's own, P2 the owner's reference (blue / green), P3 KiCad-like */
