@@ -1476,6 +1476,14 @@ def check_board(B: str, out: Path, problems: list):
                            "nets_cross_probed": len(pcb_nets & reach), **check_sch_blocks(sch, B, problems)}
     else:
         problems.append(f"{B}: schematic/schematic.json missing")
+    # alignment
+    al = bout / "_align.json"
+    if al.exists():
+        for r in json.loads(al.read_text(encoding="utf-8")):
+            if not r.get("tiles"):
+                problems.append(f"{B}: {r['layer']} ({r['photo']}): no tile to check the alignment")
+            elif r["response"] >= 0.15 and math.hypot(*r["median_mil"]) > ALIGN_MAX_MIL:
+                problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
     # the home tile: the photo thumb in the render thumb's pixel box, the board where the render has it
     rj = bout / "render" / "_render.json"
     if not rj.exists():
@@ -1492,14 +1500,6 @@ def check_board(B: str, out: Path, problems: list):
                 if a.size != b.size or list(a.size) != rc["frames"]["thumb"]["size"]:
                     problems.append(f"{B}: thumb_photo.avif {a.size} != thumb.avif {b.size}")
         st["thumb"] = rc["check"]
-    # alignment
-    al = bout / "_align.json"
-    if al.exists():
-        for r in json.loads(al.read_text(encoding="utf-8")):
-            if not r.get("tiles"):
-                problems.append(f"{B}: {r['layer']} ({r['photo']}): no tile to check the alignment")
-            elif r["response"] >= 0.15 and math.hypot(*r["median_mil"]) > ALIGN_MAX_MIL:
-                problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
     write_json(bout / "_geometry_stats.json", st, pretty=True)
 
 
