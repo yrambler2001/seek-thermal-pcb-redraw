@@ -634,6 +634,10 @@ What exists (all generated files git-ignored; the data built from the Windows `o
   iframe), Schematic (the PDF), Downloads (release assets by name, files served by the site, the repository
   folders), pair pages (both boards, the connector join map with both boards' nets: 24 rows on each pair, the pair
   PDF, its zip), About (method, notice, licences, credits, how to cite). The view state is in the URL.
+- 3D colours: KiCad's GLB export writes the board's own colours (body, copper, mask, silk) as sRGB values into
+  glTF's linear `baseColorFactor`, which three.js shows washed out; the viewer reads those board materials back as
+  sRGB (by the glTF mesh names `<board>_PCB` / `_soldermask` / `_silkscreen` ...), the parts' models stay as
+  exported; neutral tone mapping. The measured mask colours then show as in KiCad's renders.
 - `site/scripts/glb.mjs`: the GLBs 81.6 -> 9.6 MB (Nano_PCB5070_REV_8 12.84 -> 1.45 MB; 192 nodes kept, part
   picking works). `site/tests/smoke.spec.ts`: 12 tests (desktop + mobile) pass against `vite preview` with the
   installed Edge (`PW_CHANNEL=msedge`); CI uses Playwright's Chromium.

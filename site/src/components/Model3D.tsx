@@ -44,13 +44,14 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(el.clientWidth, el.clientHeight);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.NeutralToneMapping;   // keeps the board's colours (ACES lightens and greys them)
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.6));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.environmentIntensity = 0.7;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 0.5));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.2);
     sun.position.set(30, 80, 40);
     scene.add(sun);
     const camera = new THREE.PerspectiveCamera(35, el.clientWidth / el.clientHeight, 0.1, 5000);
@@ -108,8 +109,26 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       root.add(model);
       const s = box.getSize(new THREE.Vector3());
       size = Math.max(s.x, s.z);
+      // KiCad's GLB export writes the BOARD's stack-up colours (its meshes "<board>_PCB" / "_soldermask" /
+      // "_silkscreen" / copper) as they are (sRGB) into the linear baseColorFactor: read those back as sRGB, so the
+      // mask shows its measured colour instead of a washed-out one. The parts' own model colours stay as exported.
+      const seen = new Set<THREE.Material>();
+      const meshDefs = (gltf.parser.json.meshes ?? []) as { name?: string }[];
+      const boardMesh = new RegExp("^" + m.id.replace(/[^A-Za-z0-9_]/g, "") + "_");
+      const onBoard = (o: THREE.Object3D): boolean => {
+        const a = gltf.parser.associations.get(o) as { meshes?: number } | undefined;
+        return a?.meshes !== undefined && boardMesh.test(meshDefs[a.meshes]?.name ?? "");
+      };
       model.traverse((o) => {
         if (o.name && refs.has(o.name)) partNodes.push(o);
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh || !onBoard(mesh)) return;
+        for (const mat of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+          const std = mat as THREE.MeshStandardMaterial;
+          if (seen.has(mat) || !std.color) continue;
+          seen.add(mat);
+          std.color.convertSRGBToLinear();
+        }
       });
       if (!partNodes.length) model.traverse((o) => { if (/^[A-Z]+[0-9]+$/.test(o.name)) partNodes.push(o); });
       partNodes = [...new Set(partNodes)];
