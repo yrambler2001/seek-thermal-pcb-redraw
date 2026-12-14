@@ -219,7 +219,7 @@ def match_images(kicad: np.ndarray, ours: np.ndarray, clip: bool) -> dict:
     s0 = math.sqrt(A1 / A2)
     p = [s0, cx1 - s0 * cx2, cy1 - s0 * cy2]
     t = kicad
-    for _ in range(3 if clip else 1):
+    for _ in range(3):                                   # restarted from the best point (and KiCad's re-clipped)
         t = _clip(kicad, p, ours.shape) if clip else kicad
         p = list(_nelder_mead(lambda q: 1 - _soft_iou(t, _warp(ours, q, t.shape)), p, [p[0] * 0.003, 0.5, 0.5]))
     w = _warp(ours, p, t.shape)
@@ -235,8 +235,12 @@ def match_outline(ours: np.ndarray, polys: list) -> dict:
     s1 = 100 / float(max(allp.max(0) - allp.min(0)))
     s0 = s1 * math.sqrt(A / max(1e-9, float(_raster(polys, ours.shape, (s1, W2, H2), 1).sum())))
     _, mx, my = _moments(_raster(polys, ours.shape, (s0, W2, H2), 1))
-    p = _nelder_mead(lambda q: 1 - _soft_iou(ours, _raster(polys, ours.shape, q)), [s0, W2 + cx - mx, H2 + cy - my],
-                     [s0 * 0.003, 0.5, 0.5], iters=100)
+    # the simplex restarted from its best point: a single run can stop a pixel off (the IoU of rasterised shapes is
+    # a staircase; S206_8FPS's Linux frame: 0.9954 after one run, 0.9986 after a restart)
+    p = [s0, W2 + cx - mx, H2 + cy - my]
+    for _ in range(3):
+        p = list(_nelder_mead(lambda q: 1 - _soft_iou(ours, _raster(polys, ours.shape, q)), p, [p[0] * 0.003, 0.5, 0.5],
+                              iters=100))
     m = _raster(polys, ours.shape, p, 4)
     bd = _boundary(ours, m)
     return {"iou": round(_soft_iou(ours, m), 5), "boundary_mean_px": bd[0], "boundary_max_px": bd[1]}

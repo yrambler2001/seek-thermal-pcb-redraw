@@ -1302,7 +1302,8 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
     a board, and stored in `_shots.json` `angled`): (a) `render3d/iso.avif` vs `render/iso.avif`, (b) the bare angled frame's
     alpha (`render3d/_iso_bare.png`, not published) vs the outline projected with KiCad's camera; each IoU >= 0.99 and
     mean boundary <= 1 px (ANGLED_IOU_MIN, ANGLED_BD_MAX; the old shot fails both by far). Now: (a) IoU 0.9963-0.9984,
-    mean 0.17-0.32 px; (b) IoU 0.9954-0.9991, mean 0.16-0.57 px. Contact sheets (KiCad | before | after, both
+    mean 0.17-0.32 px; (b) IoU 0.9968-0.9990, mean 0.16-0.38 px (the fits restart the simplex twice from its best
+    point: one run stopped a pixel off once, on S206_8FPS's Linux frame: 0.9954 / 0.85 px, then 0.9985 / 0.25 px). Contact sheets (KiCad | before | after, both
     backdrops): `work/site/angled/contact_angled_{dark,light}.png`.
 - **Framed by the board** (all shots, all boards; the owner: "crop nano to the board only"): the frame's extents are
   every visible vertex with its x / z clamped into the board body's box (the outline's box; the height kept), so the
