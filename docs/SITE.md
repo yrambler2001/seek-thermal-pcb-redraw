@@ -183,6 +183,8 @@ data/
     render3d/top.avif, bottom.avif, iso.avif, thumb.avif, thumb_photo.avif   the same from the site's own 3D view in
                                      the default look (section 35: npm run shots, after this tool; the Overview's
                                      default and the home tile); render3d/_shots.json, _bare_thumb.png (not published)
+    render3d/thumb_bottom.avif, thumb_photo_bottom.avif   the home tile's back, in thumb's frame (section 40);
+                                     _bare_thumb_bottom.png (not published)
     schematic/<board>_schematic.pdf  (A)  schematic/sheet_<n>.svg, schematic.json (C)
     boardview/boardview.json, <board>.brd, <board>.d356   (section 38)
   pairs/<sensor>+<main>/
@@ -202,12 +204,15 @@ interface SiteIndex {
   boards: { id: string; group: "camera" | "sensor"; model: string; rev: string; marking: string;
             copper: number; size_mm: [number, number]; used_with: string[]; thumb: string; photo_thumb: string;
             thumb_kind: "3d" | "kicad";                                       // section 35
-            thumb_size: [number, number]; thumb_board_px: [number, number, number, number] }[];
+            thumb_size: [number, number]; thumb_board_px: [number, number, number, number];
+            thumb_bottom?: string; photo_thumb_bottom?: string;              // section 40: the tile's back
+            turn: number }[];                                                // section 39
   pairs: { id: string; sensor: string; main: string; complete: string }[];
   licences: { hardware: "CERN-OHL-S-2.0"; docs_photos: "CC-BY-SA-4.0"; tools_site: "MIT" };
 }
 interface BoardMeta {
   id: string; title: string; facts: Record<string, string | number>;   // thickness, finish, mask / silk colour ...
+  turn: number;          // degrees counter-clockwise (seen from the top) the site's views turn the board (section 39)
   frame: { origin_kicad_mm: [number, number]; size_um: [number, number];
            px_per_mil: 8; margin_mil: 40; grid_px: [number, number] };   // the rectified photo grid
   layers: { id: string; kind: "copper" | "mask" | "silk" | "paste" | "fab" | "edge" | "xray";
@@ -216,7 +221,8 @@ interface BoardMeta {
             levels: number; tile: 512; previews: Record<string, string>; credit: string }[];
   model: { glb: string; bytes: number; parts: string[] };
   renders: Record<"top" | "bottom" | "iso" | "thumb", string>;
-  shots?: Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>;   // section 35: the site's 3D render
+  shots?: Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo" | "thumb_bottom" | "thumb_photo_bottom", string>;
+                                                                    // section 35: the site's 3D render (40: the back)
   shot_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }>;
   shot_look?: string;
   files: { schematic_pdf, schematic_json, boardview_json, boardview_brd, boardview_d356: { src: string; bytes: number } };
@@ -231,7 +237,8 @@ interface Geometry {
   units: "um"; origin_kicad_mm: [number, number]; size: [number, number]; thickness: number;
   copper: string[];                      // stack order: F.Cu, In1.Cu, ..., B.Cu
   nets: string[]; outline: Poly[];
-  footprints: { ref: string; side: "F" | "B"; courtyard?: Poly[]; pads: number[] }[];
+  footprints: { ref: string; side: "F" | "B"; courtyard?: Poly[]; pads: number[];
+                body?: Ring[]; body_kind?: "body" | "box" }[];   // section 41: the Boardview's part body (polylines)
   pads: { fp: number; num: string; net: number; layers: string[]; at: [number, number];
           poly?: Poly[]; poly_by_layer?: Record<string, Poly[]>; drill?: [number, number] }[];
   tracks: Record<string, [number, number, number, number, number, number][]>;            // x1 y1 x2 y2 width net
@@ -285,11 +292,11 @@ boards in ~10 min):
 
 | Step | How | Output |
 |---|---|---|
-| geometry | `KICAD_PY tools/site_geometry.py` (new, pcbnew; the prototype's `geometry.py`): pads (shapes per copper layer via `TransformShapeToPolygon`), tracks, arcs, vias (`GetWidth(layer)`, `FlashLayer`), `GetFilledPolysList` per zone and layer, footprints with fields and courtyards; origin = `GetBoardPolygonOutlines().BBox()` (not `GetBoardEdgesBoundingBox()`: that adds half the Edge.Cuts line width, 101.5746 instead of 101.6); merged layers via `ConvertBrdLayerToPolygonalContours` | `geometry.json`, `art.json` (1-2 s) |
+| geometry | `KICAD_PY tools/site_geometry.py` (new, pcbnew; the prototype's `geometry.py`): pads (shapes per copper layer via `TransformShapeToPolygon`), tracks, arcs, vias (`GetWidth(layer)`, `FlashLayer`), `GetFilledPolysList` per zone and layer, footprints with fields and courtyards (since section 41 + each part's body by the Boardview's rule, from `tools/boardview.py`'s reading); origin = `GetBoardPolygonOutlines().BBox()` (not `GetBoardEdgesBoundingBox()`: that adds half the Edge.Cuts line width, 101.5746 instead of 101.6); merged layers via `ConvertBrdLayerToPolygonalContours` | `geometry.json`, `art.json` (1-2 s) |
 | parts / nets | footprint fields + `kicad-cli sch export netlist` (pin names, types, schematic nets); PCB <-> schematic net names by shared pads (the parity check guarantees equal pad sets) | `parts.json`, `nets.json` |
 | layer SVGs | `kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet --drill-shape-opt 2 -l <L>`, then normalised (section 5) | `layers/*.svg` |
 | 3D | `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` (parts included); `asset.copyright` set; export date stripped; joined / quantised / meshopt in the web job | `model.glb` (4-7 s) |
-| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7). Since section 35 these are the Overview's "KiCad render" toggle and the fallback for data without the 3D-render shots (`render3d/`, made later by `npm run shots`) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
+| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7). Since section 35 these are the Overview's "KiCad render" toggle and the fallback for data without the 3D-render shots (`render3d/`, made later by `npm run shots`); since section 39 turned by the board's site `turn` (`--rotate`) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
 | photos | per `photos.yaml` entry: rectify (section 7; `fa.Board`'s frame and fields), previews 1024 / 2048 / 4096, tile pyramid AVIF q50 (512 px) | `photos/<id>/...` (~20 s per photo) |
 | schematic | copy the PDF (A); `kicad-cli sch export svg` per sheet + `schematic.json` from the `.kicad_sch` files (tools/schcheck.py's parser: `load_hierarchy`, `place_symbol`) and the netlist (C) | `schematic/` |
 | boardview | `tools/site_boardview.py`: boardview.json from tools/boardview.py's reading of the board + copies of `<B>.brd`, `<B>.d356` (section 38) | `boardview/` |
@@ -310,7 +317,11 @@ boards in ~10 min):
   level and `preview_2048` are black, and `_photos.json` holds the strip-free source box (section 33);
 - a board with the 3D-render shots (`render3d/`, made later by `npm run shots`): their files, sizes, transparent
   background, the board and the parts over it in frame (section 37), the default look and the home photo's alignment
-  (section 35; the same check as `tools/site_shots.py --check`, which also checks the angled image against KiCad's).
+  (section 35; the same check as `tools/site_shots.py --check`, which also checks the angled image against KiCad's);
+  since section 40 the tile's back pair too, since section 39 the shots' turn = board.json's;
+- KiCad's renders made with the board's site turn (`render/_render.json` `turn` = boards.yaml's; section 39);
+- the part outlines: every part the Boardview draws has its outline in geometry.json, equal to the Boardview's rule
+  run again on the built board within 1 um (section 41).
 
 ## 7. Alignment: photo <-> board <-> SVG <-> JSON <-> 3D
 
@@ -404,10 +415,10 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 | `o` | render opacity over the photo, % | `o=60` |
 | `cmp`, `x` | compare mode (`swipe`, `layers`), split (0..1) | `cmp=swipe&x=0.42` |
 | `side` | `top` / `bottom` (the bottom view: mirrored in board space) | `side=bottom` |
-| `rot`, `fh`, `fv` | rotation (degrees, clockwise) and the user's flips (screen space, after the rotation); Layers, Boardview | `rot=90&fh=1` |
+| `rot`, `fh`, `fv` | rotation (degrees, clockwise) and the user's flips (screen space, after the rotation); Layers, Boardview; ABSOLUTE (relative to the board as drawn); a link with none of the three: the board's default orientation (section 39: S304_Nano_27FPS turned) | `rot=90&fh=1` |
 | `vias`, `other`, `labels` | Boardview: `0` hides the vias / the other side / the labels | `labels=0` |
 | `l=photo:<slug>` | a photo on its own (the Photos / X-ray groups) | `l=photo:F.Mask` |
-| `show`, `outl` | more drawn layers (comma list); `outl=0` hides the part outlines | `show=In1.Cu,B.Cu` |
+| `show`, `outl` | more drawn layers (comma list); `outl=1` shows the part outlines (off by default since section 41; an old `outl=0` stays off) | `show=In1.Cu,B.Cu`, `outl=1` |
 | `skin` | the 3D board surface: (the 3D render), `photo` (old `measured` / `kicad` links: the 3D render) | `skin=photo` |
 | `look` | the 3D render's look (section 30); without it the board's default | `look=L1-P1-E1` |
 | `render` | Overview: `kicad` shows KiCad's renders; without it the site's 3D render (section 35) | `render=kicad` |
@@ -1448,3 +1459,164 @@ viewer".
   panels, phones (tap, pinch, pan), all nine boards without console errors, the lazy load, the raw files in
   Downloads. smoke.spec.ts: the four iframe tests went (their content is in the new file), the 1920 px layout and
   the theme tests adapted.
+
+## 39. S304_Nano_27FPS turned in the site's views (the owner, 2026-12-14)
+
+The owner: turn S304_Nano_27FPS 90 degrees counter-clockwise, seen from its top (the coil side), so it matches the
+other four sensor boards (the coil on the left, the sensor to its right; their render3d top images); "Coil side" (its
+bottom then shows the connector at the top instead of the left: accepted) and "Site views only": the KiCad files, the
+fab outputs and the Boardview tab stay as drawn.
+
+- **The setting**: `site/content/boards.yaml` `turn` (degrees counter-clockwise seen from the top, a multiple of 90,
+  default 0): S304_Nano_27FPS 90, the others none. `site_data.py` (`board_turn`) writes it into board.json and
+  index.json (`turn`; older data: none = 0). Nothing in `pcb/` changes.
+- **Where it applies**: the Overview's images (`render3d/` top / bottom / angled) and the home tile with its photo(s);
+  the Overview's "KiCad render" images (`render/`); the 3D tab's opening view and its top / bottom / angled buttons
+  (and the axis legend's top / bottom balls); the Layers tab's default orientation (photos, X-rays and drawing
+  together, the phase-A fallback viewer too); the layer stack (3D "its layers, pulled apart": its opening view and
+  legend); the pair page's board (BoardMini). Not: the Boardview tab (as drawn, the owner's choice), the KiCad files,
+  the fab outputs.
+- **The 2D rule (links)**: `rot`, `fh`, `fv` are ABSOLUTE, relative to the board as drawn in KiCad, as every link made
+  before meant them. A link with NONE of the three opens the board's default orientation: the top view at `rot = 360 -
+  turn` (S304_Nano_27FPS: 270, i.e. 90 counter-clockwise), the bottom view at `rot = turn` (90: the same physical turn
+  seen from below goes the other way, so the bottom view is the top view mirrored left-right on screen, as the 3D
+  tab's bottom view). A link with any of them is taken as it stands (a missing `rot` = 0): an old `rot=90` link shows
+  what it showed, an old `fh=1` link the drawing flipped (rot 0), not the turn. The app writes `rot` whenever the view
+  is not the board's default, `rot=0` included (on a turned board 0 is not the default), and always with a flip (a
+  flip on S304_Nano_27FPS's default writes `rot=270&fh=1`); back at the default it writes nothing. "reset" = the
+  board's default; the info line says "turned 90° as the site shows this board" at the default, "rotated N°" / "as
+  drawn in KiCad" otherwise (`src/viewxf.ts`: `defaultRot`, `orientOf(query, turn)`, `orientQuery`, `orientActions`,
+  `orientNote`). Old links without orientation open the new default (sensibly turned); `side=bottom` gets the bottom
+  default. The Layers <-> Boardview tab links keep `rot` / `fh` / `fv` (absolute), so a Layers view at the default (no
+  `rot`) opens the Boardview as drawn.
+- **The 3D rule**: the camera RIG turns about the board's normal (`turn.ts` `turnQuat`: the top view's "up" -Z becomes
+  +X, KiCad's x), the model does not move. So `cam` (position, target, up in KiCad's frame) stays absolute: a `cam`
+  link made before shows exactly the board as then (unturned); without `cam` the opening view is the angled view
+  turned; the top / bottom / angled buttons, the legend's top / bottom balls (the side balls look with the board's
+  normal up, unchanged) and the dolly's k (its top and opening views) use the turned directions. The layer stack's
+  opening direction is turned the same way.
+- **The shots** (`npm run shots`): `__m3d.shot()` uses the turned cameras (top / bottom "up", the angled direction =
+  KiCad's angled camera turned with the board) and reports `turn` in frames.json; `site_shots.py` refuses frames whose
+  turn is not board.json's; the photos go into the turned images exactly (`site_data.thumb_photo`: made in the top view,
+  then `orient_img` = PIL's quarter turns; `unorient_box` maps the board box back), the outline checks the same way
+  (`outline_oriented`); the angled check projects the outline with Rz(30 + turn).
+- **KiCad's renders** (`site_data.py` step render, `render_rotate`): top `--rotate 0,0,turn`, bottom
+  `--rotate 0,0,turn`, angled `--rotate -40,0,30+turn`. Checked on the images (S304_Nano_27FPS, against the renders
+  before, turned by np.rot90): top = before turned counter-clockwise (mean |RGB difference| 0.80 levels; clockwise
+  38.9), bottom = before turned CLOCKWISE (1.77; counter-clockwise 36.8): with `--side bottom` the same `--rotate`
+  turns the picture the other way on screen (the camera looks from below), which is the physical turn seen from
+  below; the first try (`-turn` for the bottom) turned it counter-clockwise and was wrong. `_render.json` records
+  `turn`; `--check` fails when it is not boards.yaml's.
+- **Result**: S304_Nano_27FPS's 3D images 1200 x 1063 (before 1063 x 1200), as the other sensor boards' 1200 x
+  1061-1069; the coil on the left, the sensor to its right on the top images and the tile; the bottom image has the
+  connector (P3) at the top. Its angled image against KiCad's turned angled render: IoU 0.99797, mean boundary 0.220
+  px (camera check: 0.99853 / 0.237 px), within the other boards' 0.9963-0.9983. Home photo alignment unchanged
+  (S304_Nano_27FPS: IoU camera 0.99987, photo 0.99984, box edges 0.055 / 0.043 px). Contact sheets:
+  `work/site/nano_turn/sensors_turned_{dark,light}.png` (the five sensor boards: 3D top / bottom / angled, the tile,
+  KiCad top / bottom; S304_Nano_27FPS before for comparison).
+- **Tests** (`site/tests/turn.spec.ts`): the data (`turn` 90 / 0); the Overview's 3D and KiCad images and the tile turned
+  (the board box's aspect = h / w on S304_Nano_27FPS, w / h on the other sensor boards); Layers opens turned (rot 270,
+  the board's top-right corner at the screen's top left), the bottom view (rot 90) = the top view mirrored left-right
+  (three board points, < 1 px), other boards as drawn; links keep their meaning (`rot=90`, `fh=1`, `rot=0`), the
+  buttons write `rot=0` / nothing / `rot=270&fh=1` as above, reset; the Boardview as drawn; 3D: the opening direction,
+  the legend's top ball and the top / bottom buttons with up = +X (the board's right edge at the top), a `cam` link
+  as linked, another board unturned; the layer stack's opening direction; the pair page's board at rot 90 on its
+  connector side. Changed: `layers_photos.spec.ts`'s caption-strip test links `rot=0` (its boxes are upright).
+
+## 40. The home tiles' four hover zones (the owner, 2026-12-14)
+
+The owner: "split image into 4 hover sections (invisible) top right and left of image is our render front and back,
+bottom right and left of image is real images front and back"; left = front, right = back.
+
+- **The zones** (`site/src/pages/Home.tsx`, `styles.css .thumb .zone`): four invisible quarters of the tile's picture:
+  top left = our render of the front (the top face, as before), top right = our render of the back (the bottom face
+  seen from below, mirrored as the Overview's bottom image), bottom left = the photo of the front, bottom right = the
+  photo of the back. No hover = the front render; pointing at the tile's text = the front render; keyboard focus = the
+  front render (no change on focus any more). Only a mouse or a pen switches (`pointerType`); touch screens keep a
+  tap = open the board. The same 200 ms crossfade (the image arriving ease-out, the leaving one ease-in; instant with
+  reduced motion); a zone's image shows once loaded (until then the front stays: never an empty tile). One alt text
+  per tile (the front render's); the other images and the zones are `aria-hidden`. The intro line says how to use it.
+- **The images** (`tools/site_shots.py`, one more frame `bottom_bare` per board in `shots.mjs`):
+  `render3d/thumb_bottom.avif` = the bottom frame resampled (one Lanczos from the 2x frame over a sub-pixel source box,
+  `back_source_box`) so that its analytic board box lands on the FRONT thumb's board box in the front thumb's size:
+  the board stays in place, only its look changes; `render3d/thumb_photo_bottom.avif` = the bottom photo resampled
+  into that box (`site_data.thumb_photo(face="B")`), mirrored to "seen from below" like the render, its alpha the
+  outline (mirrored); `_bare_thumb_bottom.png` (not published) = the bare bottom board in the same pixels: the check's
+  reference. index.json: `thumb_bottom`, `photo_thumb_bottom` (the frame: `thumb_size`, `thumb_board_px`, shared);
+  board.json `shots` the two new keys. Data without them (older data, KiCad's fallback tile): the right zones show
+  the front render.
+- **The back photo per board**: the bottom face's outer photo, by the front's rule (the photo holding the face's mask
+  layer): `B.Mask` on all nine boards (the front: `F.Mask` on the four camera boards, `F.Cu+F.Mask` on the five sensor
+  boards), stored in top view like every photo and mirrored for the tile.
+- **The checks** (`site_data.check_shots`, every `npm run shots` and `site_data.py --check`): all four tile images the
+  same size (= `shot_frames.thumb`), the back render's corners transparent, and for the back pair as for the front:
+  the bare bottom board against the outline seen from below at the FRONT's board box (IoU, each side of the box:
+  "the board stays in place") and against the back photo's own outline; limits as section 35 (IoU >= 0.995, <= 0.25
+  px). All nine boards: IoU camera 0.99983-0.99999, IoU photo 0.99984-1.00000, box edges camera <= 0.055 px, photo <=
+  0.122 px (the front: 0.99985-0.99999 / 0.99984-1.00000, <= 0.055 / 0.114 px). Contact sheets of the four states:
+  `work/site/nano_turn/tiles_four_states_{dark,light}.png`.
+- **Loading** (the first load small): the page fetches the nine front renders only; a tile's three other images load
+  on its first pointer enter (mouse / pen), and every tile's when the page is idle after its load and after the front
+  renders (`requestIdleCallback`, at most 4 s for the fronts), on devices that can hover only (none on touch screens).
+  Measured (the preview build, Edge, raw bytes; `work/site/nano_turn/home_load_{before,after}.json`): before 25
+  requests, 592.8 kB (images 331.5 kB: front renders 114.5 + photos 217.0); now the first load 16 requests, 378.4 kB
+  (-214.3 kB, -36 %; images 114.8 kB: the front renders), JS +1.3 kB raw (index chunk 74.8 kB gzip), index.json +1.5
+  kB raw; on a desktop the other 27 images follow when idle (663.0 kB: back renders 175.3, front photos 216.9, back
+  photos 270.8; the first of them ~0.5 s after the page started, after the fronts); on a phone nothing more.
+- **Tests** (`site/tests/home.spec.ts`): all nine tiles: each zone shows its image (`data-zone`, the visible image's
+  source, opacity 1), the four images one pixel box (= `thumb_size`) and one screen box, the front and back photos'
+  boards at `thumb_board_px` (1 px) and on their render's solid pixels (> 0.97), leaving = the front; the fade 150-250
+  ms, none with reduced motion; keyboard focus = the front, one alt text, the zones hidden from assistive technology;
+  the first load: the nine front renders before any other tile image, 27 more when idle (desktop), none on a phone and
+  a tap opens the board; a tile's three images on its first pointer enter (idle held back). Changed: `smoke.spec.ts`'s
+  hover-photo test points at the front photo's zone (bottom left) and takes the images by `data-z`.
+
+## 41. Layers: the part outlines on all nine boards (the owner, 2026-12-14)
+
+Until now only Mosaic showed the "part outlines" checkbox (only its footprints have courtyards). The owner: outlines
+on every board, from the footprint's Fab drawing, else its courtyard, the Boardview's rule; "the part outlines
+checkbox should be off by default".
+
+- **The rule** = the Boardview's part bodies (section 38), shared code: `tools/boardview.py` `fp_body` (now a function;
+  `load()` uses it, the boardview data of all nine boards byte-identical before / after): the footprint's F.Fab / B.Fab
+  graphics (texts left out), else its F.CrtYd / B.CrtYd graphics; a part with neither: the Boardview's own fallback,
+  the box of its pads (each pad's centre +- half its diagonal, `bb`). For every part the Boardview draws (every
+  footprint with copper pads, fiducials and plain holes left out).
+- **Found**: only Mosaic's footprints carry Fab / courtyard graphics; the other eight boards' footprints hold pads and
+  properties only. So Mosaic: 48 Fab bodies + 1 box; Compact 78 boxes, Compact_Pro 74, Nano 54, S206_32FPS 20,
+  S206_8FPS 28, S304_18FPS 40, S304_9FPS 27, S304_Nano_27FPS 18: on those boards the outlines are the pads' boxes,
+  exactly what the Boardview tab draws there. (Real body outlines there would need Fab drawings in the footprints, a
+  board-file change outside this site work.)
+- **Data**: `site_data.py` step geometry adds `footprints[].body` (polylines, flat board-frame micrometres) and
+  `body_kind` ("body" / "box") to geometry.json from `site_boardview.model` (tools/boardview.py's reading of the built
+  board, as the Boardview's own data); +1.5-6.5 kB per geometry.json raw. `--check`: every part the Boardview draws has
+  its outline, equal to the rule run again within 1 um.
+- **Layers**: the checkbox "part outlines" is always shown and OFF by default; `outl=1` turns it on (an old `outl=0`
+  link: off, the default); the outlines of the view's side (the bottom view: B-side parts), 1 px, light grey at 55 %,
+  on the highlight canvas; older data without `body`: the courtyards as before. Hover title: "each part's body (its Fab
+  drawing, else its courtyard, else the box of its pads: as the Boardview)".
+- **Tests** (`site/tests/outlines.spec.ts`): the data on all nine boards (every Boardview part's outline = its
+  boardview.json body, else its `bb` box, within 1 um); the checkbox on every board, unchecked, no outline layer; check
+  -> `outl=1` and the layer drawn, uncheck -> removed; `outl=0` off, `outl=1` on; on screen (Mosaic top, Fab bodies;
+  S304_Nano_27FPS bottom, turned, boxes): the picture with the outlines differs from the one without at > 90 % of the
+  outline segments' middles. UI screenshots: `work/site/nano_turn/layers_*.png`.
+
+### Sections 39-41: data, checks, runs (2026-12-14)
+
+- **Data regenerated** after the coordinator's full rebuild (site_data exit 0, 0 problems; glb; shots exit 0):
+  `site_data.py --only geometry` (all nine: the part outlines), `--only render --boards S304_Nano_27FPS` (KiCad's
+  turned renders), `npm run shots` (all nine: the turned shots, the tiles' backs; 96 s on the GPU, 0 problems), then
+  `site_data.py --only thumb --check` on all nine: 0 problems (the leak scan 17,041 files). `tools/ci_checks.py`: OK.
+- **Test hooks** (for the tests only): `__layers` names its `board` and `query` (a hash change keeps the document: a
+  test waits for THIS view's hook), `hl` (the highlight canvas's layer ids) and `orient` (rot, def, explicit, side,
+  flips); `__stack.camera()`; BoardMini's canvas `data-rot`; the home tile's `data-zone`, its images' `data-z`.
+- **Runs**: Windows (Edge, GPU) 171 passed, 46 skipped, 1 failed (2.2 min); `CI=1` the same, 0 flaky (6.8 min);
+  `PW_SWIFTSHADER=1 --grep "3D|turn|home|outlines"` 66 passed, 36 skipped, 2 failed: the same test, and home.spec's
+  zones test at its 180 s limit beside the other WebGL tests (it sent four pixel lists per tile back to the test; it
+  now reads them in the page, returns numbers and is `slow()`: home.spec 5 passed in 14.6 s in SwiftShader). Linux
+  (`mcr.microsoft.com/playwright:v1.66.0-noble`, `--cpuset-cpus 0-3`, 8 GB, DejaVu Sans, nothing downloaded; a clone
+  of 0620b7c; `CI=1`, the full suite): 171 passed, 46 skipped, 1 failed (the same test), 0 flaky (28.2 min); turn /
+  home / outlines specs 19 passed. The one failure everywhere is not this work: smoke.spec "3D looks: every board of a
+  family has the SAME default colours" expects the 3D board side `#6D744B`; the GLBs of the full rebuild carry the
+  stack-up's new KiCad render colour (`render_colors.dielectric`, e.g. Nano `#66662AFF`: section 19), so the side is
+  `#66662A`: the test's expectation is the render-colour work's to update (its value or a family rule).
