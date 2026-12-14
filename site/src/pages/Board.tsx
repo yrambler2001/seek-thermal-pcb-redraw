@@ -1,0 +1,239 @@
+import { lazy, Suspense, useMemo, useState } from "react";
+import type { BoardMeta, Download, Part, SiteIndex } from "../types";
+import { dataUrl, mb, releaseAsset, repoTree, useJson } from "../data";
+import { boardHref, href, TABS, type Tab } from "../router";
+import LayerView from "../components/LayerView";
+
+const Model3D = lazy(() => import("../components/Model3D"));
+
+const TAB_LABEL: Record<Tab, string> = {
+  overview: "Overview", "3d": "3D", layers: "Layers", boardview: "Boardview", schematic: "Schematic", downloads: "Downloads",
+};
+
+export default function Board({ index, board, tab, query }: { index: SiteIndex; board: string; tab: Tab; query: URLSearchParams }) {
+  const known = index.boards.find((b) => b.id === board);
+  const meta = useJson<BoardMeta>(known ? `boards/${board}/board.json` : null);
+  if (!known) return <p>No board <code>{board}</code>. <a href="#/">All boards</a></p>;
+  if (meta.error) return <p className="error">{meta.error}</p>;
+  const m = meta.data;
+  return (
+    <article className="board">
+      <header className="board-head">
+        <div>
+          <h1>{board}</h1>
+          <p className="muted">
+            {known.title} &middot; marking "{known.marking}" &middot; {known.copper} copper layers
+            {known.used_with.length > 0 && <> &middot; used with {known.used_with.map((u, i) => (
+              <span key={u}>{i > 0 && ", "}<a href={boardHref(u)}>{u}</a></span>))}</>}
+          </p>
+        </div>
+        <nav className="tabs" aria-label="Board views">
+          {TABS.map((t) => (
+            <a key={t} href={boardHref(board, t)} aria-current={t === tab ? "page" : undefined}>{TAB_LABEL[t]}</a>
+          ))}
+        </nav>
+      </header>
+      {!m ? <p className="muted">Loading...</p> : (
+        <>
+          {tab === "overview" && <Overview index={index} m={m} />}
+          {tab === "3d" && <Suspense fallback={<p className="muted">Loading the 3D viewer...</p>}><Model3D m={m} query={query} /></Suspense>}
+          {tab === "layers" && <LayerView index={index} m={m} query={query} />}
+          {tab === "boardview" && <Boardview m={m} />}
+          {tab === "schematic" && <Schematic m={m} />}
+          {tab === "downloads" && <Downloads index={index} m={m} />}
+        </>
+      )}
+    </article>
+  );
+}
+
+function Overview({ index, m }: { index: SiteIndex; m: BoardMeta }) {
+  const parts = useJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`);
+  const f = m.facts;
+  const facts: [string, string][] = [
+    ["Size", `${f.size_mm[0]} x ${f.size_mm[1]} mm (outline)`],
+    ["Copper layers", String(f.copper_layers)],
+    ["Thickness", `${f.thickness_mm} mm`],
+    ["Finish", f.finish],
+    ["Solder mask / silkscreen", `${f.mask} / ${f.silk}`],
+    ["Parts", `${f.parts} (${f.footprints} footprints, ${f.pads} pads)`],
+    ["Nets / vias / tracks / zones", `${f.nets} / ${f.vias} / ${f.tracks} / ${f.zones}`],
+  ];
+  return (
+    <div className="overview">
+      <p className="lead">{m.text}</p>
+      <div className="renders">
+        {(["top", "bottom", "iso"] as const).map((k) => m.renders[k] && (
+          <figure key={k}>
+            <img src={dataUrl(m.renders[k]!)} alt={`KiCad 3D render of ${m.id}, ${k === "iso" ? "angled" : k} view`} loading="lazy" />
+            <figcaption>KiCad render, {k === "iso" ? "angled" : k === "bottom" ? "bottom (seen from below)" : "top"}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="two">
+        <table className="facts">
+          <caption>Facts (from the KiCad project)</caption>
+          <tbody>{facts.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+        </table>
+        <div>
+          <h2>Photos of the original</h2>
+          <p className="muted small">Each photo aligned to the board (docs/SITE.md section 7). Click one to compare it with the KiCad layer.</p>
+          <ul className="photostrip">
+            {m.photos.map((p) => p.previews["1024"] && (
+              <li key={p.id}>
+                <a href={boardHref(m.id, "layers", { l: p.layers[0] })}>
+                  <img src={dataUrl(p.previews["1024"].src)} alt={`Photo: ${p.layers.join(" / ")}`} loading="lazy" />
+                  <span>{p.layers.join(" / ")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="small"><a href={repoTree(index, m.source.readme)} rel="noopener">The board's README (method, measurements, status)</a></p>
+        </div>
+      </div>
+      <h2>Parts</h2>
+      {parts.error && <p className="error">{parts.error}</p>}
+      {parts.data && <PartsTable parts={parts.data.parts} />}
+      <p className="note">Not fabricated or tested: no board has been made from these files yet. Redraws from photos can contain reading errors.</p>
+    </div>
+  );
+}
+
+function PartsTable({ parts }: { parts: Part[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  const shown = useMemo(() => parts.filter((p) => all || (p.bom && p.pins.length > 0)), [parts, all]);
+  return (
+    <>
+      <label className="small"><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> also mechanical footprints (holes, marks)</label>
+      <div className="scroll-x">
+        <table className="parts">
+          <thead>
+            <tr><th>Ref</th><th>Value</th><th>Side</th><th>MPN</th><th>Manufacturer</th><th>Replacement</th><th>Description</th><th>Datasheet</th></tr>
+          </thead>
+          <tbody>
+            {shown.map((p) => (
+              <PartRow key={p.ref} p={p} open={open === p.ref} toggle={() => setOpen(open === p.ref ? null : p.ref)} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function PartRow({ p, open, toggle }: { p: Part; open: boolean; toggle: () => void }) {
+  return (
+    <>
+      <tr className={p.dnp ? "dnp" : undefined}>
+        <td>
+          <button className="linklike" aria-expanded={open} onClick={toggle} title="pins and nets">{p.ref}</button>
+          {p.dnp && <span className="badge">DNP</span>}
+        </td>
+        <td>{p.value}</td>
+        <td>{p.side === "B" ? "bottom" : "top"}</td>
+        <td>{p.mpn ?? ""}</td>
+        <td>{p.manufacturer ?? ""}</td>
+        <td>{p.replacement_mpn ? `${p.replacement_mpn}${p.replacement_manufacturer ? ` (${p.replacement_manufacturer})` : ""}` : ""}</td>
+        <td className="desc">{p.description ?? ""}</td>
+        <td>{p.datasheet && /^https?:/.test(p.datasheet) ? <a href={p.datasheet} rel="noopener noreferrer">datasheet</a> : ""}</td>
+      </tr>
+      {open && (
+        <tr className="pins-row">
+          <td colSpan={8}>
+            <span className="muted small">{p.fp}{p.sheet ? ` · schematic sheet ${p.sheet}` : ""}</span>
+            <table className="pins">
+              <thead><tr><th>Pin</th><th>Name</th><th>Net</th></tr></thead>
+              <tbody>{p.pins.map((q) => (
+                <tr key={q.num}><td>{q.num}</td><td>{q.name ?? ""}</td><td>{q.sch_net && q.sch_net !== q.net ? `${q.net} (schematic: ${q.sch_net})` : q.net || <span className="muted">no net</span>}</td></tr>
+              ))}</tbody>
+            </table>
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+function Boardview({ m }: { m: BoardMeta }) {
+  const f = m.files.boardview_html;
+  if (!f) return <p>No boardview page in this build.</p>;
+  const url = dataUrl(f.src);
+  return (
+    <div className="embed">
+      <p className="small muted">
+        The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins).
+        The <code>.brd</code> file for OpenBoardView / FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
+        <a href={url} target="_blank" rel="noopener">Open on its own</a>
+      </p>
+      <iframe title={`Boardview of ${m.id}`} src={url} />
+    </div>
+  );
+}
+
+function Schematic({ m }: { m: BoardMeta }) {
+  const f = m.files.schematic_pdf;
+  if (!f) return <p>No schematic PDF in this build.</p>;
+  const url = dataUrl(f.src);
+  return (
+    <div className="embed">
+      <p className="small muted">
+        The schematic as PDF ({mb(f.bytes)}), drawn from the netlist with the parts' datasheets.{" "}
+        <a href={url} target="_blank" rel="noopener">Open the PDF</a> &middot; <a href={url} download>Download</a>
+      </p>
+      <object data={url} type="application/pdf" aria-label={`Schematic of ${m.id}`}>
+        <p>This browser shows no PDF here: <a href={url}>open the schematic PDF</a>.</p>
+      </object>
+    </div>
+  );
+}
+
+export function DownloadList({ index, items }: { index: SiteIndex; items: Download[] }) {
+  return (
+    <ul className="downloads">
+      {items.map((d) => (
+        <li key={d.name}>
+          <a href={releaseAsset(index, d.name)} rel="noopener">{d.name}</a>
+          {d.bytes ? <span className="muted"> ({mb(d.bytes)})</span> : null}
+          <div className="small">{d.label}{d.planned && <em className="muted"> (not released yet: the link works once release {index.release.tag} exists)</em>}
+            {d.missing && <em className="error"> (not on this release)</em>}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Downloads({ index, m }: { index: SiteIndex; m: BoardMeta }) {
+  const here: [string, string, number | undefined][] = [];
+  if (m.files.schematic_pdf) here.push(["Schematic (PDF)", m.files.schematic_pdf.src, m.files.schematic_pdf.bytes]);
+  if (m.files.boardview_html) here.push(["Boardview page (HTML, works offline)", m.files.boardview_html.src, m.files.boardview_html.bytes]);
+  if (m.model3d) here.push(["3D model (GLB, meshopt-compressed)", m.model3d.glb, m.model3d.bytes]);
+  return (
+    <div className="downloads-page">
+      <h2>From the release {index.release.tag}</h2>
+      <p className="small muted">
+        The KiCad projects are not in the repository: they are built by CI from the decision files and published as
+        release assets. Open them with KiCad 10.0.x; folder names contain spaces.
+      </p>
+      <DownloadList index={index} items={m.downloads} />
+      <h2>Served by this site</h2>
+      <ul className="downloads">
+        {here.map(([label, src, bytes]) => (
+          <li key={src}><a href={dataUrl(src)} download>{src.split("/").pop()}</a> <span className="muted">({mb(bytes)})</span><div className="small">{label}</div></li>
+        ))}
+        <li>
+          Layer drawings (SVG, KiCad mm; the viewBox is the photo frame):{" "}
+          {m.layers.filter((l) => l.svg).map((l, i) => (
+            <span key={l.id}>{i > 0 && ", "}<a href={dataUrl(l.svg!)} download>{l.id}</a></span>
+          ))}
+        </li>
+      </ul>
+      <h2>In the repository</h2>
+      <ul className="downloads">
+        <li><a href={repoTree(index, m.source.decisions)} rel="noopener">pcb/{m.id}/</a> <div className="small">the design decisions (YAML) the board is built from, its README and reviews</div></li>
+        <li><a href={repoTree(index, m.source.photos)} rel="noopener">photo/{m.id}/</a> <div className="small">the photos as published (AVIF, top view, with caption strip)</div></li>
+      </ul>
+      <p className="small"><a href={href("/about")}>Licences</a>: the KiCad files CERN-OHL-S-2.0, the photos CC-BY-SA-4.0.</p>
+    </div>
+  );
+}

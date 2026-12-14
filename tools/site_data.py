@@ -1,0 +1,820 @@
+"""site_data.py [--boards LIST] [--no-pairs] [--out DIR] [--tag TAG] [--assets FILE] [--jobs N] [--check]
+              [--only STEPS] [--mask-colours FILE]
+-- the data folder of the project site (docs/SITE.md, phase A): everything the React app in site/ bakes in.
+
+Reads only: the built boards and pairs (tools/paths.py: the output tree, or PCB_OUTPUT_ROOT = an extracted release
+zip, which has the same layout), and from the repository pcb/<B>/decisions/{frame,board}.yaml, pcb/<B>/inputs.yaml,
+photo/<B>/*.avif + photos.yaml, schematic_common/pairs/*.yaml, site/content/boards.yaml. KiCad runs on a scratch COPY
+of each project (DIR/_tmp/<B>/, removed afterwards): nothing is written beside a built board. Writes DIR (default
+work/site/data, git-ignored):
+
+  index.json                         the release, the boards, the pairs, the licences
+  boards/<B>/board.json              facts, the photo frame, layers, photos, renders, files, downloads
+  boards/<B>/parts.json              footprints with their fields and pins (pin names from the schematic netlist)
+  boards/<B>/geometry.json, art.json KiCad's geometry (tools/site_geometry.py in KiCad's Python; phase B uses it)
+  boards/<B>/layers/<L>.svg          kicad-cli's SVG per layer (page mode = KiCad mm) with the viewBox set to the photo
+                                     frame's box and the drill holes cut by an SVG mask
+  boards/<B>/photos/<id>/preview_<N>.avif   the photos RECTIFIED onto the board grid (docs/SITE.md section 7:
+                                     tools/fa.py's frame + registration field; 8 px per mil, 40 mil margin), long side N
+  boards/<B>/model.glb               kicad-cli's GLB (copper, mask, silk, parts; asset.copyright set, export date
+                                     dropped); site/scripts/glb.mjs compresses it (meshopt) before the app build
+  boards/<B>/render/{top,bottom,iso,thumb}.avif   kicad-cli pcb render (stackup colours, transparent)
+  boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
+  pairs/<S>+<M>/pair.json, <S>_<M>_schematic.pdf   the pair map's join table with both boards' nets, the pair PDF
+
+--only STEPS   comma list of geometry, parts, svg, glb, render, photos, files (default all); index.json and the
+               boards' board.json are always rewritten from what is in DIR
+--check        the data checks (any problem -> exit 1): the SVG viewBoxes equal the frame; the origin equals
+               board.yaml kicad_origin; the zone fills have the .kicad_pcb's polygon / point counts per layer; every pad
+               position equals the board's IPC-D-356 (boardview/<B>.d356) within 3 um (its resolution: 0.1 mil); the copper artwork lies on the
+               rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); no personal data in any
+               file (tools/publish_export.py's rules); the size budget (600 MB)
+--mask-colours FILE  a PREVIEW of proposed solder-mask colours (work/site/mask_colours.yaml: {board: {F: '#RRGGBB',
+               B: ...}}): written into the scratch copy's stackup before the GLB / render export only; the board files
+               are not touched (docs/SITE.md section 19: the orchestrator applies them to board.yaml later)
+--assets FILE  the release's assets as `gh release view TAG --json assets` prints them (CI); without it the download
+               links follow the release.yml naming (docs/SITE.md section 20) and are marked "not released yet"
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import datetime
+import hashlib
+import io
+import json
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import cv2
+import numpy as np
+import yaml
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fa  # noqa: E402
+import paths  # noqa: E402
+import sexpr  # noqa: E402
+from owner import OWNER  # noqa: E402
+
+Image.MAX_IMAGE_PIXELS = None
+ROOT = paths.ROOT
+KCLI = str(paths.KICAD_CLI)
+KPY = str(paths.KICAD_PY)
+REPO = "seek-thermal-pcb-redraw"
+# No URL holding the owner's name is written into the data: tools/publish_export.py's leak rules (reused by --check)
+# allow that name only as a plain word, never inside a path. The app composes github.com/<owner>/<repo>/... links.
+YEAR = "2026"
+BOARDS = ["Mosaic_PCB604_REV_B", "Compact_PN_297_REV_2", "Compact_Pro_PN_714_REV_D", "Nano_PCB5070_REV_8",
+          "S206_32FPS", "S206_8FPS", "S304_18FPS", "S304_9FPS", "S304_Nano_27FPS"]
+S_PX_PER_MIL = 8.0          # the rectified photo grid
+MARGIN_MIL = 40.0           # = tools/publish_photos.py MARGIN_MIL
+MIL_MM = 0.0254
+PREVIEWS = (1024, 2048, 4096)
+Q_PREVIEW = 55              # AVIF quality of the previews (the tiles of phase B: q50, the owner's answer 3)
+Q_RENDER = 60
+BUDGET_MB = 600
+STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "files")
+NON_CU = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab", "Edge.Cuts"]
+# the app's layer colours (KiCad's default theme, slightly lifted for a dark background)
+COLOURS = {"F.Cu": "#c83434", "In1.Cu": "#7fc87f", "In2.Cu": "#ce7d2c", "In3.Cu": "#4fcbcb", "In4.Cu": "#db628b",
+           "B.Cu": "#4d7fc4", "F.Mask": "#d864ff", "B.Mask": "#02ffee", "F.SilkS": "#f2eda1", "B.SilkS": "#e8b2a7",
+           "F.Paste": "#b4a0a0", "B.Paste": "#00c2c2", "F.Fab": "#afafaf", "B.Fab": "#5868c8", "Edge.Cuts": "#d0d2cd"}
+CREDIT = f"Photo: {OWNER}, CC BY-SA 4.0, aligned to the board"
+COPYRIGHT_GLB = (f"{YEAR} {OWNER}, CERN-OHL-S-2.0 (seek-thermal-pcb-redraw); standard part models from the KiCad "
+                 f"library (CC-BY-SA-4.0 with the KiCad libraries exception)")
+ALIGN_MAX_MIL = 1.0
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def run(args, cwd=None, timeout=900):
+    r = subprocess.run([str(x) for x in args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    if r.returncode:
+        raise RuntimeError(f"{' '.join(map(str, args[:4]))} ... failed ({r.returncode}): {(r.stderr or r.stdout)[-800:]}")
+    return r.stdout
+
+
+def natkey(s):
+    return tuple((0, int(t)) if t.isdigit() else (1, t) for t in re.split(r"(\d+)", str(s)) if t != "")
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9.+-]+", "_", s).strip("_")
+
+
+def rel_url(p: Path, out: Path) -> str:
+    return p.relative_to(out).as_posix()
+
+
+def write_json(p: Path, obj, pretty=False):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    txt = json.dumps(obj, indent=1 if pretty else None, separators=None if pretty else (",", ":"), ensure_ascii=False)
+    p.write_text(txt + "\n", encoding="utf-8", newline="\n")
+
+
+# ------------------------------------------------------------------------------------------------- the scratch copy
+COPY_SUFFIX = {".kicad_pcb", ".kicad_pro", ".kicad_sch", ".kicad_sym", ".kicad_dru"}
+
+
+def scratch_copy(B: str, tmp: Path, mask: dict | None) -> Path:
+    """The board's KiCad project (no variants, no fab, no review pages) in tmp/<B>/; the mask colour preview if any."""
+    src = paths.board_out(B)
+    dst = tmp / B
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True)
+    for f in src.iterdir():
+        if f.is_file() and (f.suffix in COPY_SUFFIX or f.name in ("fp-lib-table", "sym-lib-table")):
+            shutil.copy2(f, dst / f.name)
+        elif f.is_dir() and (f.suffix == ".pretty" or f.name == "3dmodels"):
+            shutil.copytree(f, dst / f.name)
+    if mask and mask.get(B):
+        pcb = dst / f"{B}.kicad_pcb"
+        t = pcb.read_text(encoding="utf-8")
+        for side in ("F", "B"):
+            c = mask[B].get(side)
+            if c:
+                t, n = re.subn(r'(\(layer "%s\.Mask"\s*\(type "[^"]*"\)\s*\(color )"[^"]*"' % side,
+                               lambda m: f'{m.group(1)}"{c}"', t, count=1)
+                if n != 1:
+                    raise RuntimeError(f"{B}: no stackup colour of {side}.Mask to preview")
+        pcb.write_text(t, encoding="utf-8", newline="\n")
+    return dst
+
+
+# ------------------------------------------------------------------------------------------------- geometry / parts
+def step_geometry(B: str, proj: Path, bout: Path) -> dict:
+    bout.mkdir(parents=True, exist_ok=True)
+    out = run([KPY, ROOT / "tools" / "site_geometry.py", proj / f"{B}.kicad_pcb", bout])
+    st = json.loads(out.strip().splitlines()[-1])
+    write_json(bout / "_geometry_stats.json", st, pretty=True)
+    return st
+
+
+def netlist(B: str, proj: Path) -> dict:
+    """(ref, pin) -> {name, type, net} from kicad-cli's kicadxml netlist of the scratch copy."""
+    xml = proj / "_netlist.xml"
+    run([KCLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", xml, proj / f"{B}.kicad_sch"])
+    root = ET.parse(xml).getroot()
+    pins, sheets = {}, {}
+    for comp in root.iter("comp"):
+        sp = comp.find("sheetpath")
+        if sp is not None:
+            sheets[comp.get("ref")] = sp.get("names")
+    for net in root.iter("net"):
+        for node in net.iter("node"):
+            pins[(node.get("ref"), node.get("pin"))] = {"name": node.get("pinfunction") or "",
+                                                        "type": node.get("pintype") or "", "net": net.get("name")}
+    return {"pins": pins, "sheets": sheets}
+
+
+def step_parts(B: str, proj: Path, bout: Path):
+    geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+    nl = netlist(B, proj)
+    parts = []
+    for f in geo["footprints"]:
+        pins = []
+        for i in f["pads"]:
+            p = geo["pads"][i]
+            s = nl["pins"].get((f["ref"], p["num"]), {})
+            pin = {"num": p["num"], "net": geo["nets"][p["net"]]}
+            if s.get("name") and s["name"] != p["num"]:
+                pin["name"] = s["name"]
+            if s.get("net") and s["net"] != pin["net"]:
+                pin["sch_net"] = s["net"]
+            if s.get("type"):
+                pin["type"] = s["type"]
+            pins.append(pin)
+        pins.sort(key=lambda q: natkey(q["num"]))
+        seen, uniq = set(), []
+        for q in pins:              # one row per pin number (a pad split in parts: the same pin)
+            if q["num"] not in seen:
+                seen.add(q["num"])
+                uniq.append(q)
+        part = {"ref": f["ref"], "value": f["value"], "side": f["side"], "fp": f["fp"], "dnp": f["dnp"],
+                "bom": f.get("bom", True), "at_um": f["at"], "rot": f["rot"], "bbox_um": f["bbox"],
+                "sheet": nl["sheets"].get(f["ref"], ""), "pins": uniq}
+        for k, n in (("MPN", "mpn"), ("Manufacturer", "manufacturer"), ("Replacement MPN", "replacement_mpn"),
+                     ("Replacement Manufacturer", "replacement_manufacturer"), ("Description", "description"),
+                     ("Datasheet", "datasheet")):
+            if f.get(k):
+                part[n] = f[k]
+        parts.append(part)
+    parts.sort(key=lambda q: natkey(q["ref"]))
+    write_json(bout / "parts.json", {"board": B, "parts": parts})
+
+
+# ------------------------------------------------------------------------------------------------- frame and SVG
+def frame_of(geo: dict) -> dict:
+    w_mil, h_mil = geo["size"][0] / 25.4, geo["size"][1] / 25.4
+    W = math.ceil((w_mil + 2 * MARGIN_MIL) * S_PX_PER_MIL)
+    H = math.ceil((h_mil + 2 * MARGIN_MIL) * S_PX_PER_MIL)
+    ox, oy = geo["origin_kicad_mm"]
+    vb = [ox - MARGIN_MIL * MIL_MM, oy - MARGIN_MIL * MIL_MM, W / S_PX_PER_MIL * MIL_MM, H / S_PX_PER_MIL * MIL_MM]
+    return {"origin_kicad_mm": [ox, oy], "size_um": geo["size"], "px_per_mil": S_PX_PER_MIL, "margin_mil": MARGIN_MIL,
+            "grid_px": [W, H], "box_mm": [round(v, 6) for v in vb]}
+
+
+GROUP_WHITE = re.compile(r'<g style="fill:#FFFFFF;[^"]*">(.*?)</g>', re.S)
+
+
+def normalise_svg(txt: str, vb: list) -> str:
+    """kicad-cli's page-mode SVG -> the frame's viewBox, the drill holes (white filled shapes) as an SVG mask that
+    cuts them out (so CSS mask-image / alpha sees holes), no title / date."""
+    holes = "".join(m.group(1) for m in GROUP_WHITE.finditer(txt))
+    body_start = txt.index(">", txt.index("<svg")) + 1
+    body = GROUP_WHITE.sub("", txt[body_start:txt.rindex("</svg>")])
+    body = re.sub(r"<title>.*?</title>\s*", "", body, flags=re.S)
+    body = re.sub(r"<desc>Image generated by PCBNEW </desc>\s*", "", body)
+    x, y, w, h = vb
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="{w:.4f}mm" height="{h:.4f}mm" '
+            f'viewBox="{x:.4f} {y:.4f} {w:.4f} {h:.4f}">\n')
+    if holes.strip():
+        mask = (f'<defs><mask id="drill" maskUnits="userSpaceOnUse" x="{x:.4f}" y="{y:.4f}" width="{w:.4f}" '
+                f'height="{h:.4f}"><rect x="{x:.4f}" y="{y:.4f}" width="{w:.4f}" height="{h:.4f}" fill="#fff"/>'
+                f'<g fill="#000" stroke="none">{holes}</g></mask></defs>\n<g mask="url(#drill)">{body}</g>\n')
+    else:
+        mask = body
+    return head + mask + "</svg>\n"
+
+
+def step_svg(B: str, proj: Path, bout: Path, geo: dict):
+    fr = frame_of(geo)
+    d = bout / "layers"
+    d.mkdir(parents=True, exist_ok=True)
+    raw = proj / "_svg"
+    raw.mkdir(exist_ok=True)
+    layers = geo["copper"] + NON_CU
+
+    def one(L):
+        f = raw / f"{L}.svg"
+        run([KCLI, "pcb", "export", "svg", "--mode-single", "--page-size-mode", "0", "--exclude-drawing-sheet",
+             "--drill-shape-opt", "2", "-l", L, "-o", f, proj / f"{B}.kicad_pcb"])
+        (d / f"{L}.svg").write_text(normalise_svg(f.read_text(encoding="utf-8"), fr["box_mm"]), encoding="utf-8",
+                                    newline="\n")
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        list(ex.map(one, layers))
+
+
+# ------------------------------------------------------------------------------------------------- GLB / renders
+def glb_patch(src: Path, dst: Path):
+    """asset.copyright set, the export date and the scratch file name dropped (reproducible files)."""
+    b = src.read_bytes()
+    magic, ver, _ = struct.unpack("<4sII", b[:12])
+    jl, jt = struct.unpack("<I4s", b[12:20])
+    js = json.loads(b[20:20 + jl])
+    rest = b[20 + jl:]
+    a = js.setdefault("asset", {})
+    a["copyright"] = COPYRIGHT_GLB
+    ex = a.get("extras") or {}
+    for k in ("generated_at", "source_pcb_file", "pcb_name"):
+        ex.pop(k, None)
+    a["extras"] = ex
+    jb = json.dumps(js, separators=(",", ":")).encode("utf-8")
+    jb += b" " * (-len(jb) % 4)
+    total = 12 + 8 + len(jb) + len(rest)
+    dst.write_bytes(struct.pack("<4sII", magic, ver, total) + struct.pack("<I4s", len(jb), jt) + jb + rest)
+
+
+def step_glb(B: str, proj: Path, bout: Path):
+    f = proj / "_model.glb"
+    run([KCLI, "pcb", "export", "glb", "-f", "--include-tracks", "--include-pads", "--include-zones",
+         "--include-silkscreen", "--include-soldermask", "-o", f, proj / f"{B}.kicad_pcb"])
+    glb_patch(f, bout / "model.glb")
+
+
+def crop_alpha(im: Image.Image, pad=12) -> Image.Image:
+    bb = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if not bb:
+        return im
+    x0, y0, x1, y1 = bb
+    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+
+
+def step_render(B: str, proj: Path, bout: Path):
+    d = bout / "render"
+    d.mkdir(parents=True, exist_ok=True)
+    jobs = {"top": ["--side", "top", "-w", "1600", "-h", "1600"],
+            "bottom": ["--side", "bottom", "-w", "1600", "-h", "1600"],
+            "iso": ["--side", "top", "--rotate", "-40,0,30", "--zoom", "0.8", "-w", "1600", "-h", "1200"]}
+
+    def one(k):
+        f = proj / f"_render_{k}.png"
+        run([KCLI, "pcb", "render", "--quality", "high", "--use-board-stackup-colors", "--background", "transparent",
+             *jobs[k], "-o", f, proj / f"{B}.kicad_pcb"])
+        im = crop_alpha(Image.open(f).convert("RGBA"))
+        im.thumbnail((1200, 1200), Image.LANCZOS)
+        im.save(d / f"{k}.avif", "AVIF", quality=Q_RENDER, speed=6)
+        if k == "top":
+            t = im.copy()
+            t.thumbnail((480, 480), Image.LANCZOS)
+            t.save(d / "thumb.avif", "AVIF", quality=Q_RENDER, speed=6)
+
+    with cf.ThreadPoolExecutor(3) as ex:
+        list(ex.map(one, jobs))
+
+
+# ------------------------------------------------------------------------------------------------- photos
+def photo_entries(B: str) -> list:
+    y = yaml.safe_load((ROOT / "photo" / B / "photos.yaml").read_text(encoding="utf-8"))
+    return y["photos"]
+
+
+def rectify(B: str, entry: dict, geo: dict) -> np.ndarray:
+    """The photo of `entry` resampled onto the board grid (S px per mil, MARGIN_MIL margin): pixel (i, j) covers board
+    mil [i/S - M, (i+1)/S - M); its centre is sampled (bicubic) where tools/fa.py maps that board point on the photo
+    (frame + the photo layer's registration field) minus the published crop."""
+    b = fa.Board(B)
+    b.use_layer(entry["photo_layer"])
+    src = cv2.cvtColor(np.asarray(Image.open(ROOT / "photo" / B / entry["files"][0]).convert("RGB")), cv2.COLOR_RGB2BGR)
+    crop = np.array(entry["crop_px"][:2], float)
+    fr = frame_of(geo)
+    W, H = fr["grid_px"]
+    S, M = S_PX_PER_MIL, MARGIN_MIL
+    to_unit = 1.0 / b.mm_per_unit * MIL_MM          # board mil -> board units (frame.yaml `units`)
+    out = np.zeros((H, W, 3), np.uint8)
+    xs = (np.arange(W, dtype=np.float64) + 0.5) / S - M
+    for y0 in range(0, H, 512):
+        y1 = min(H, y0 + 512)
+        ys = (np.arange(y0, y1, dtype=np.float64) + 0.5) / S - M
+        gx, gy = np.meshgrid(xs, ys)
+        pts = np.stack([gx.ravel(), gy.ravel()], 1) * to_unit
+        px = b.to_px(pts) - crop
+        out[y0:y1] = cv2.remap(src, px[:, 0].reshape(y1 - y0, W).astype(np.float32),
+                               px[:, 1].reshape(y1 - y0, W).astype(np.float32), cv2.INTER_CUBIC,
+                               borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    return out
+
+
+def copper_raster(geo: dict, L: str, S: float) -> np.ndarray:
+    """The copper of layer L drawn from geometry.json on a grid of S px per mil with the frame's margin."""
+    fr = frame_of(geo)
+    k = S / S_PX_PER_MIL
+    W, H = int(round(fr["grid_px"][0] * k)), int(round(fr["grid_px"][1] * k))
+    SH = 4
+    F = S * (1 << SH)
+
+    def P(xs):
+        a = np.asarray(xs, float).reshape(-1, 2) / 25.4
+        return np.round((a + MARGIN_MIL) * F - 0.5 * (1 << SH)).astype(np.int32)
+
+    im = np.zeros((H, W), np.uint8)
+    for z in geo["zones"]:
+        if z["layer"] == L:
+            for poly in z["polys"]:
+                cv2.fillPoly(im, [P(r) for r in poly], 255, cv2.LINE_AA, SH)
+    for t in geo["tracks"][L]:
+        a, c = P(t[0:2])[0], P(t[2:4])[0]
+        cv2.line(im, (int(a[0]), int(a[1])), (int(c[0]), int(c[1])), 255, max(1, int(round(t[4] / 25.4 * S))),
+                 cv2.LINE_AA, SH)
+    for p in geo["pads"]:
+        polys = p.get("poly") if L in p.get("flashed", []) else None
+        if L in p.get("flashed", []) and polys is None:
+            polys = (p.get("poly_by_layer") or {}).get(L)
+        for poly in polys or []:
+            cv2.fillPoly(im, [P(r) for r in poly], 255, cv2.LINE_AA, SH)
+    for v in geo["vias"]:
+        dd = v["d"].get(L, 0)
+        if dd:
+            c = P(v["at"])[0]
+            cv2.circle(im, (int(c[0]), int(c[1])), int(round(dd / 2 / 25.4 * F)), 255, -1, cv2.LINE_AA, SH)
+    for v in geo["vias"]:
+        c = P(v["at"])[0]
+        cv2.circle(im, (int(c[0]), int(c[1])), int(round(v["drill"] / 2 / 25.4 * F)), 0, -1, cv2.LINE_AA, SH)
+    return im
+
+
+def align_shift(geo: dict, L: str, photo_bgr: np.ndarray, S: float = 4.0) -> dict:
+    """Edge phase correlation of the copper artwork against the rectified photo in 128 x 128 mil tiles."""
+    k = S / S_PX_PER_MIL
+    ph = cv2.cvtColor(cv2.resize(photo_bgr, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    art = copper_raster(geo, L, S)
+    h = min(ph.shape[0], art.shape[0])
+    w = min(ph.shape[1], art.shape[1])
+
+    def edges(im):
+        g = cv2.GaussianBlur(im[:h, :w].astype(np.float32), (0, 0), 1.5)
+        return cv2.magnitude(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1))
+
+    ea, ep = edges(art), edges(ph)
+    T = int(128 * S)
+    win = cv2.createHanningWindow((T, T), cv2.CV_32F)
+    sh = []
+    for y in range(0, h - T + 1, T):
+        for x in range(0, w - T + 1, T):
+            a, p = ea[y:y + T, x:x + T], ep[y:y + T, x:x + T]
+            if a.std() < 1 or p.std() < 1:
+                continue
+            (dx, dy), resp = cv2.phaseCorrelate(a, p, win)
+            if resp > 0.05 and math.hypot(dx, dy) < 10 * S:
+                sh.append((dx / S, dy / S, resp))
+    if not sh:
+        return {"layer": L, "tiles": 0}
+    a = np.array(sh)
+    return {"layer": L, "tiles": len(sh), "median_mil": [round(float(np.median(a[:, 0])), 3),
+            round(float(np.median(a[:, 1])), 3)], "response": round(float(np.median(a[:, 2])), 3)}
+
+
+def step_photos(B: str, bout: Path, geo: dict) -> list:
+    res = []
+    for e in photo_entries(B):
+        pid = "+".join(e["layers"])
+        d = bout / "photos" / slug(pid)
+        d.mkdir(parents=True, exist_ok=True)
+        img = rectify(B, e, geo)
+        pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+        H, W = img.shape[:2]
+        for n in PREVIEWS:
+            k = n / max(W, H)
+            t = pil.resize((max(1, round(W * k)), max(1, round(H * k))), Image.LANCZOS)
+            t.save(d / f"preview_{n}.avif", "AVIF", quality=Q_PREVIEW, speed=6)
+        for L in ("F.Cu", "B.Cu"):
+            if L in e["layers"]:
+                r = align_shift(geo, L, img)
+                r["photo"] = pid
+                res.append(r)
+    write_json(bout / "_align.json", res, pretty=True)
+    return res
+
+
+# ------------------------------------------------------------------------------------------------- files
+def step_files(B: str, bout: Path):
+    pdf = paths.review_sch_out(B) / f"{B}_schematic.pdf"
+    bv = paths.boardview_out(B) / f"{B}_boardview.html"
+    for src, sub in ((pdf, "schematic"), (bv, "boardview")):
+        if not src.exists():
+            raise RuntimeError(f"{B}: {paths.rel(src)} missing")
+        (bout / sub).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, bout / sub / src.name)
+
+
+# ------------------------------------------------------------------------------------------------- board / pairs / index
+def pair_maps() -> dict:
+    out = {}
+    for f in sorted((ROOT / "schematic_common" / "pairs").glob("*.yaml")):
+        out[f.stem] = yaml.safe_load(f.read_text(encoding="utf-8"))
+    return out
+
+
+def downloads(tag: str, assets: dict | None, names: list) -> list:
+    """Release assets by name (the app links github.com/<owner>/<repo>/releases/download/<tag>/<name>)."""
+    res = []
+    for label, name in names:
+        a = (assets or {}).get(name)
+        item = {"label": label, "name": name}
+        if a:
+            item["bytes"] = a.get("size")
+        elif assets is not None:
+            item["missing"] = True
+        else:
+            item["planned"] = True
+        res.append(item)
+    return res
+
+
+def layer_kind(L: str) -> str:
+    if L.endswith(".Cu"):
+        return "copper"
+    return {"Mask": "mask", "SilkS": "silk", "Paste": "paste", "Fab": "fab"}.get(L.split(".")[-1], "edge")
+
+
+def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dict | None) -> dict:
+    bout = out / "boards" / B
+    geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+    st = json.loads((bout / "_geometry_stats.json").read_text(encoding="utf-8"))
+    by = yaml.safe_load((paths.board_dir(B) / "decisions" / "board.yaml").read_text(encoding="utf-8"))
+    inputs = yaml.safe_load((paths.board_dir(B) / "inputs.yaml").read_text(encoding="utf-8"))
+    shown = inputs.get("kicad_layer_photo") or {}
+    lay = yaml.safe_load(paths.LAYOUT_FILE.read_text(encoding="utf-8"))["boards"][B]
+    fr = frame_of(geo)
+    photos, by_layer = [], {}
+    for e in photo_entries(B):
+        pid = "+".join(e["layers"])
+        d = bout / "photos" / slug(pid)
+        prev = {}
+        for n in PREVIEWS:
+            f = d / f"preview_{n}.avif"
+            if f.exists():
+                with Image.open(f) as im:
+                    prev[str(n)] = {"src": rel_url(f, out), "w": im.width, "h": im.height, "bytes": f.stat().st_size}
+        photos.append({"id": pid, "slug": slug(pid), "layers": e["layers"], "photo_layer": e["photo_layer"],
+                       "source": f"photo/{B}/{e['files'][0]}", "source_sha256": e["sha256"], "credit": CREDIT,
+                       "xray": e["photo_layer"].startswith("XRay"), "previews": prev})
+        for L in e["layers"]:
+            by_layer[L] = pid
+    for L, ph in shown.items():           # silk shows the mask photo (inputs.yaml kicad_layer_photo)
+        if L not in by_layer:
+            for p in photos:
+                if p["photo_layer"] == ph:
+                    by_layer[L] = p["id"]
+    layers = []
+    for L in geo["copper"] + NON_CU:
+        f = bout / "layers" / f"{L}.svg"
+        side = "F" if L.startswith("F.") else "B" if L.startswith("B.") else "inner" if L.startswith("In") else "board"
+        item = {"id": L, "kind": layer_kind(L), "side": side, "color": COLOURS.get(L, "#cccccc")}
+        if f.exists():
+            item["svg"] = rel_url(f, out)
+            item["svg_bytes"] = f.stat().st_size
+        if L in by_layer:
+            item["photo"] = by_layer[L]
+        layers.append(item)
+    for p in photos:                       # the X-ray renders: photo-only layers
+        if not any(p["id"] == l.get("photo") for l in layers):
+            layers.append({"id": p["id"], "kind": "xray", "side": "inner", "color": "#dddddd", "photo": p["id"]})
+    used = sorted({m["boards"] and (set(m["boards"]) - {B}).pop() for m in maps.values() if B in (m.get("boards") or {})},
+                  key=natkey)
+    stack = {s.get("layer"): s.get("color") for s in by.get("stackup", []) if s.get("layer")}
+    t = (texts.get("boards") or {}).get(B, {})
+    files = {}
+    for k, sub, name in (("schematic_pdf", "schematic", f"{B}_schematic.pdf"),
+                         ("boardview_html", "boardview", f"{B}_boardview.html")):
+        f = bout / sub / name
+        if f.exists():
+            files[k] = {"src": rel_url(f, out), "bytes": f.stat().st_size}
+    renders = {k: rel_url(bout / "render" / f"{k}.avif", out) for k in ("top", "bottom", "iso", "thumb")
+               if (bout / "render" / f"{k}.avif").exists()}
+    glb = bout / "model.glb"
+    nparts = sum(1 for f in geo["footprints"] if f.get("bom", True) and f["pads"])
+    meta = {
+        "id": B, "group": paths.group(B), "model": lay["folders"][0], "revision": lay["folders"][-1],
+        "title": t.get("title", B), "marking": t.get("marking", ""), "text": t.get("text", ""), "used_with": used,
+        "facts": {"size_mm": [round(geo["size"][0] / 1000, 2), round(geo["size"][1] / 1000, 2)],
+                  "copper_layers": len(geo["copper"]), "thickness_mm": geo["thickness"] / 1000,
+                  "finish": by.get("finish", ""), "mask": stack.get("F.Mask", ""), "silk": by.get("silk_color", ""),
+                  "parts": nparts, "footprints": len(geo["footprints"]), "pads": st["pads"], "nets": st["nets"],
+                  "vias": st["vias"], "tracks": st["tracks"], "zones": st["zones"]["zones"]},
+        "frame": fr, "layers": layers, "photos": photos, "renders": renders,
+        "model3d": {"glb": rel_url(glb, out), "bytes": glb.stat().st_size} if glb.exists() else None,
+        "files": files,
+        "downloads": downloads(tag, assets, [("This board: KiCad project, fab files, boardview, schematic PDF, photos",
+                                              f"{REPO}-{tag}-{B}.zip"),
+                                             ("All nine boards and the five pairs", f"{REPO}-{tag}.zip")]),
+        "source": {"decisions": f"pcb/{B}", "photos": f"photo/{B}", "readme": f"pcb/{B}/README.md"},
+    }
+    write_json(bout / "board.json", meta, pretty=True)
+    return meta
+
+
+def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None) -> dict:
+    s, mm = pid.split("+")
+    d = out / "pairs" / slug(pid)
+    d.mkdir(parents=True, exist_ok=True)
+    pads = {}
+    for B in (s, mm):
+        gp = out / "boards" / B / "geometry.json"
+        if gp.exists():
+            g = json.loads(gp.read_text(encoding="utf-8"))
+            for p in g["pads"]:
+                pads[(B, g["footprints"][p["fp"]]["ref"], p["num"])] = g["nets"][p["net"]]
+    mate = []
+    for mt in m.get("mate") or []:
+        ab, aref = mt["a"].split(".", 1)
+        bb, bref = mt["b"].split(".", 1)
+        rows = []
+        for pa, pb in sorted(mt["pins"].items(), key=lambda kv: natkey(kv[0])):
+            rows.append({"a_pin": str(pa), "b_pin": str(pb), "a_net": pads.get((ab, aref, str(pa)), ""),
+                         "b_net": pads.get((bb, bref, str(pb)), "")})
+        mate.append({"a": {"board": ab, "ref": aref}, "b": {"board": bb, "ref": bref}, "pins": rows})
+    pdf_src = paths.review_sch_out(pid) / f"{s}_{mm}_schematic.pdf"
+    files = {}
+    if pdf_src.exists():
+        shutil.copy2(pdf_src, d / pdf_src.name)
+        files["schematic_pdf"] = {"src": rel_url(d / pdf_src.name, out), "bytes": pdf_src.stat().st_size}
+    pj = {"id": pid, "slug": slug(pid), "sensor": s, "main": mm, "complete": m.get("complete", ""),
+          "split": m.get("split", ""), "notes": m.get("notes") or [], "mate": mate,
+          "contacts": [{"pins": c.get("pins"), "join": c.get("join"), "note": c.get("note", "")}
+                       for c in m.get("contacts") or []],
+          "files": files,
+          "downloads": downloads(tag, assets, [("This pair: the pair schematic project with both boards",
+                                                f"{REPO}-{tag}-pair-{s}-{mm}.zip")])}
+    write_json(d / "pair.json", pj, pretty=True)
+    return pj
+
+
+# ------------------------------------------------------------------------------------------------- checks
+def check_board(B: str, out: Path, problems: list):
+    bout = out / "boards" / B
+    geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+    st = json.loads((bout / "_geometry_stats.json").read_text(encoding="utf-8"))
+    fr = frame_of(geo)
+    by = yaml.safe_load((paths.board_dir(B) / "decisions" / "board.yaml").read_text(encoding="utf-8"))
+    ko = by.get("kicad_origin")
+    if ko:
+        u = fa.MM_PER[(yaml.safe_load((paths.board_dir(B) / "decisions" / "frame.yaml").read_text(encoding="utf-8"))
+                       or {}).get("units", "mm")]
+        want = [ko[0] * u, ko[1] * u]
+        if max(abs(a - b) for a, b in zip(want, geo["origin_kicad_mm"])) > 1e-4:
+            problems.append(f"{B}: origin {geo['origin_kicad_mm']} != board.yaml kicad_origin {want} mm")
+    vb = " ".join(f"{v:.4f}" for v in fr["box_mm"])
+    for f in sorted((bout / "layers").glob("*.svg")):
+        m = re.search(r'viewBox="([^"]+)"', f.read_text(encoding="utf-8")[:600])
+        if not m or m.group(1) != vb:
+            problems.append(f"{B}: {f.name} viewBox {m and m.group(1)} != {vb}")
+    # zone fills against the file
+    x = sexpr.parse(paths.board_out(B).joinpath(f"{B}.kicad_pcb").read_text(encoding="utf-8"))
+    per = {}
+    for z in x[1:]:
+        if isinstance(z, list) and z and z[0] == "zone":
+            for it in z[1:]:
+                if isinstance(it, list) and it and it[0] == "filled_polygon":
+                    lay = str([i for i in it if isinstance(i, list) and i and i[0] == "layer"][0][1])
+                    pts = [i for i in it if isinstance(i, list) and i and i[0] == "pts"][0]
+                    k = sum(1 for p in pts[1:] if isinstance(p, list) and p and p[0] in ("xy", "arc"))
+                    per.setdefault(lay, [0, 0])
+                    per[lay][0] += 1
+                    per[lay][1] += k
+    for L, (n, k) in st["fill_by_layer"].items():
+        if (n or k) and per.get(L, [0, 0]) != [n, k]:
+            problems.append(f"{B}: {L} fills {n} / {k} points in the data, {per.get(L)} in the file")
+    for L in per:
+        if L not in st["fill_by_layer"]:
+            problems.append(f"{B}: {L} fills in the file, none in the data")
+    # pads against KiCad's IPC-D-356 (boardview/<B>.d356, written by boardview.py --check)
+    d356 = paths.boardview_out(B) / f"{B}.d356"
+    if d356.exists():
+        import boardview
+        recs = boardview.read_d356(d356)
+        ours = {}
+        for p in geo["pads"]:
+            ref = geo["footprints"][p["fp"]]["ref"]
+            ours.setdefault((ref, p["num"][:4]), []).append((p["at"][0] / 25.4, p["at"][1] / 25.4))
+        pairs = [(r, ours[(r["ref"], r["pin"])]) for r in recs if (r["ref"], r["pin"]) in ours]
+        if not pairs:
+            problems.append(f"{B}: no pad of the data found in {d356.name}")
+        else:
+            dx = np.median([r["x"] - c[0][0] for r, c in pairs])
+            dy = np.median([r["y"] + c[0][1] for r, c in pairs])        # IPC-D-356: y up
+            worst = max(min(math.hypot(r["x"] - cx - dx, r["y"] + cy - dy) for cx, cy in c) for r, c in pairs)
+            if worst * 25.4 > 3.0:
+                problems.append(f"{B}: a pad {worst * 25.4:.1f} um off its IPC-D-356 position")
+            st["d356"] = {"pads": len(pairs), "worst_um": round(worst * 25.4, 3)}
+    else:
+        problems.append(f"{B}: {paths.rel(d356)} missing (boardview.py --check writes it)")
+    # alignment
+    al = bout / "_align.json"
+    if al.exists():
+        for r in json.loads(al.read_text(encoding="utf-8")):
+            if not r.get("tiles"):
+                problems.append(f"{B}: {r['layer']} ({r['photo']}): no tile to check the alignment")
+            elif r["response"] >= 0.15 and math.hypot(*r["median_mil"]) > ALIGN_MAX_MIL:
+                problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
+    write_json(bout / "_geometry_stats.json", st, pretty=True)
+
+
+def check_leaks(out: Path, problems: list):
+    import publish_export as pe
+    n = 0
+    for f in sorted(out.rglob("*")):
+        if not f.is_file() or f.parent.name == "_tmp" or "_tmp" in f.parts:
+            continue
+        data = f.read_bytes()
+        n += 1
+        mode = pe.buffer_mode(data, f.suffix.lower())
+        for what, m in pe.leak_hits(data, mode):
+            s = data[max(0, m.start() - 25):m.end() + 25].decode("latin-1")
+            problems.append(f"{f.relative_to(out).as_posix()}: {what} near {s!r}")
+            break
+    return n
+
+
+def sizes(out: Path) -> dict:
+    tot, per = 0, {}
+    for f in out.rglob("*"):
+        if f.is_file() and "_tmp" not in f.parts:
+            k = f.relative_to(out).parts
+            key = "/".join(k[:2]) if k[0] in ("boards", "pairs") else k[0]
+            per[key] = per.get(key, 0) + f.stat().st_size
+            tot += f.stat().st_size
+    return {"total": tot, "per": dict(sorted(per.items()))}
+
+
+# ------------------------------------------------------------------------------------------------- main
+def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
+    t0 = time.time()
+    bout = out / "boards" / B
+    bout.mkdir(parents=True, exist_ok=True)
+    need_proj = steps & {"geometry", "parts", "svg", "glb", "render"}
+    proj = scratch_copy(B, out / "_tmp", mask) if need_proj else None
+    done = []
+    try:
+        if "geometry" in steps:
+            step_geometry(B, proj, bout)
+            done.append("geometry")
+        geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+        if "parts" in steps:
+            step_parts(B, proj, bout)
+            done.append("parts")
+        if "svg" in steps:
+            step_svg(B, proj, bout, geo)
+            done.append("svg")
+        if "glb" in steps:
+            step_glb(B, proj, bout)
+            done.append("glb")
+        if "render" in steps:
+            step_render(B, proj, bout)
+            done.append("render")
+        if "photos" in steps:
+            al = step_photos(B, bout, geo)
+            done.append("photos " + ", ".join(f"{a['layer']} {a.get('median_mil')}" for a in al))
+        if "files" in steps:
+            step_files(B, bout)
+            done.append("files")
+    finally:
+        if proj is not None:
+            shutil.rmtree(proj, ignore_errors=True)
+    return f"{B}: {'; '.join(done)} ({time.time() - t0:.0f} s)"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--boards", help="comma list (default: the nine boards)")
+    ap.add_argument("--no-pairs", action="store_true")
+    ap.add_argument("--out", default=str(ROOT / "work" / "site" / "data"))
+    ap.add_argument("--tag", default="dev")
+    ap.add_argument("--assets", help="gh release view TAG --json assets output (JSON)")
+    ap.add_argument("--jobs", type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
+    ap.add_argument("--only", help="comma list of steps: " + ", ".join(STEPS))
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--mask-colours", help="YAML of proposed mask colours: a preview in the GLB / renders only")
+    a = ap.parse_args()
+    out = Path(a.out).resolve()
+    if paths.is_output(out) or out == ROOT or ROOT / "output" in out.parents:
+        sys.exit("site_data: --out must not be inside the output tree")
+    boards = a.boards.split(",") if a.boards else BOARDS
+    steps = set(a.only.split(",")) if a.only else set(STEPS)
+    if steps - set(STEPS):
+        sys.exit(f"site_data: unknown steps {steps - set(STEPS)}")
+    mask = yaml.safe_load(Path(a.mask_colours).read_text(encoding="utf-8")) if a.mask_colours else None
+    assets = None
+    if a.assets:
+        assets = {x["name"]: x for x in json.loads(Path(a.assets).read_text(encoding="utf-8")).get("assets", [])}
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    failed = []
+    with cf.ProcessPoolExecutor(a.jobs) as ex:
+        futs = {ex.submit(do_board, B, out, steps, mask): B for B in boards}
+        for fu in cf.as_completed(futs):
+            try:
+                log(fu.result())
+            except Exception as e:  # noqa: BLE001
+                failed.append(futs[fu])
+                log(f"{futs[fu]}: FAILED: {e}")
+    shutil.rmtree(out / "_tmp", ignore_errors=True)
+    texts = yaml.safe_load((ROOT / "site" / "content" / "boards.yaml").read_text(encoding="utf-8"))
+    maps = pair_maps()
+    metas = [board_json(B, out, texts, maps, a.tag, assets) for B in BOARDS if (out / "boards" / B / "geometry.json").exists()]
+    pairs = [] if a.no_pairs else [pair_json(pid, m, out, a.tag, assets) for pid, m in maps.items()]
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    index = {
+        "release": {"tag": a.tag, "commit": commit, "built": datetime.date.today().isoformat(), "kicad": "10.0.8",
+                    "repo": REPO, "ref": a.tag if assets is not None else "main", "released": assets is not None,
+                    "all_zip": downloads(a.tag, assets, [("Everything", f"{REPO}-{a.tag}.zip")])[0],
+                    "site_data_zip": downloads(a.tag, assets, [("Site data", f"site-data-{a.tag}.zip")])[0]},
+        "owner": OWNER,
+        "boards": [{"id": m["id"], "group": m["group"], "model": m["model"], "revision": m["revision"],
+                    "title": m["title"], "marking": m["marking"], "text": m["text"], "used_with": m["used_with"],
+                    "copper": m["facts"]["copper_layers"], "size_mm": m["facts"]["size_mm"],
+                    "parts": m["facts"]["parts"], "thumb": m["renders"].get("thumb"),
+                    "photo_thumb": next((p["previews"]["1024"]["src"] for p in m["photos"]
+                                         if "F.Mask" in p["layers"] and "1024" in p["previews"]), None)}
+                   for m in metas],
+        "pairs": [{"id": p["id"], "slug": p["slug"], "sensor": p["sensor"], "main": p["main"],
+                   "complete": p["complete"]} for p in pairs],
+        "licences": {"hardware": "CERN-OHL-S-2.0", "docs_photos": "CC-BY-SA-4.0", "tools_site": "MIT"},
+    }
+    write_json(out / "index.json", index, pretty=True)
+    problems = []
+    if a.check:
+        for B in boards:
+            if B not in failed:
+                try:
+                    check_board(B, out, problems)
+                except Exception as e:  # noqa: BLE001
+                    problems.append(f"{B}: check failed: {e}")
+        n = check_leaks(out, problems)
+        log(f"leak scan: {n} files")
+    sz = sizes(out)
+    write_json(out / "_sizes.json", sz, pretty=True)
+    if sz["total"] > BUDGET_MB * 1e6:
+        problems.append(f"total {sz['total'] / 1e6:.0f} MB > budget {BUDGET_MB} MB")
+    log(f"total {sz['total'] / 1e6:.1f} MB; " + ", ".join(f"{k} {v / 1e6:.1f}" for k, v in sz["per"].items()))
+    for p in problems:
+        log("PROBLEM:", p)
+    log(f"done in {time.time() - t0:.0f} s; failed boards: {failed or 'none'}; problems: {len(problems)}")
+    sys.exit(1 if failed or problems else 0)
+
+
+if __name__ == "__main__":
+    main()

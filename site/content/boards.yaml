@@ -1,0 +1,40 @@
+# The site's texts per board (docs/SITE.md, the owner's answer 10, 2026-12-14): read by tools/site_data.py.
+# title: the product the board belongs to; marking: the silkscreen marking of the original; text: one line for the
+# home page and the overview. "used with" comes from the pair maps (schematic_common/pairs/), not from here.
+boards:
+  Mosaic_PCB604_REV_B:
+    title: Mosaic main board
+    marking: PCB604 Rev B
+    text: Camera (main) board with an NXP LPC4330 in TFBGA-100, used with four of the sensor boards.
+  Compact_PN_297_REV_2:
+    title: Seek Compact main board
+    marking: PN 297, Rev 2
+    text: Camera board of the Seek Compact; the image sensor die sits on the board itself.
+  Compact_Pro_PN_714_REV_D:
+    title: Seek CompactPRO main board
+    marking: PN 714, Rev D
+    text: Camera board of the Seek CompactPRO; the image sensor die sits on the board itself.
+  Nano_PCB5070_REV_8:
+    title: Nano main board
+    marking: PCB5070 REV8
+    text: Camera (main) board with a USB-C plug, used with the sensor board S304_Nano_27FPS.
+  S206_32FPS:
+    title: S206 sensor board, 32 FPS
+    marking: PCB2433 REV3
+    text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.
+  S206_8FPS:
+    title: S206 sensor board, 8 FPS
+    marking: PCB1830 REV2
+    text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.
+  S304_18FPS:
+    title: S304 sensor board, 18 FPS
+    marking: PCB2436 REV3
+    text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.
+  S304_9FPS:
+    title: S304 sensor board, 9 FPS
+    marking: PCB1887 REV3
+    text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.
+  S304_Nano_27FPS:
+    title: S304 sensor board for the Nano, 27 FPS
+    marking: PCB5103 REV1
+    text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.

@@ -1,0 +1,168 @@
+# The project site on GitHub Pages (docs/SITE.md section 11): after every successful release run (workflow_run of
+# release.yml; a release made with GITHUB_TOKEN fires no `release` event), or by hand for an existing tag. Builds the
+# site from exactly what the release holds: its zip (the output tree's layout) + the repository at the tag.
+#   fetch   the release zip and its asset list (gh)
+#   data    tools/site_data.py --check in KiCad's container (GLB, renders, layer SVGs, geometry, rectified photos)
+#   attach  site-data-<tag>.zip onto the release (the owner's answer 5)
+#   web     the React app (site/): GLB compression, build, Playwright smoke test, the Pages artifact
+#   deploy  GitHub Pages (Settings -> Pages -> Source: GitHub Actions, an owner setting)
+# Runs from the default branch and checks the tag out itself (the github-pages environment's branch rule is unchanged).
+name: pages
+
+on:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "an existing release tag (v...) to build the site from"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG_INPUT: ${{ inputs.tag }}
+      TAG_RUN: ${{ github.event.workflow_run.head_branch }}
+      REPO_NAME: ${{ github.event.repository.name }}
+    steps:
+      - name: The tag
+        id: tag
+        run: |
+          t="${TAG_INPUT:-$TAG_RUN}"
+          case "$t" in v*) ;; *) echo "not a release tag: '$t'"; exit 1 ;; esac
+          echo "tag=$t" >> "$GITHUB_OUTPUT"
+      - name: The release zip and its asset list
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          mkdir -p in
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets > in/assets.json
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern "$REPO_NAME-$TAG.zip"
+          ls -l in
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-in
+          path: in/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  data:
+    needs: fetch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    container:
+      image: kicad/kicad:10.0.8-full
+      options: --user root
+    env:
+      TAG: ${{ needs.fetch.outputs.tag }}
+      NAME: ${{ github.event.repository.name }}-${{ needs.fetch.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.fetch.outputs.tag }}
+      - name: Setup (Python venv, KiCad library tables)
+        run: sh tools/ci_setup.sh
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-in
+          path: in
+      - name: Unzip the release
+        run: python -m zipfile -e "in/$NAME.zip" in/
+      - name: tools/site_data.py (with its checks)
+        run: >-
+          PCB_OUTPUT_ROOT="$PWD/in/$NAME" python tools/site_data.py --out work/site/data --tag "$TAG"
+          --assets in/assets.json --jobs 4 --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-data
+          path: |
+            work/site/data/
+            !work/site/data/_*
+            !work/site/data/**/_*
+          retention-days: 7
+          if-no-files-found: error
+
+  attach:
+    needs: [fetch, data]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.fetch.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-data
+          path: data
+      - name: site-data-<tag>.zip onto the release
+        run: |
+          zip -q -r -X "site-data-$TAG.zip" data
+          ls -l "site-data-$TAG.zip"
+          gh release upload "$TAG" "site-data-$TAG.zip" --repo "$GITHUB_REPOSITORY" --clobber
+
+  web:
+    needs: [fetch, data]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.fetch.outputs.tag }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-data
+          path: site/public/data
+      - name: Compress the GLBs (glTF-Transform, meshopt)
+        run: npm run glb
+      - name: Build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+      - name: Smoke test (Playwright, Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:smoke
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

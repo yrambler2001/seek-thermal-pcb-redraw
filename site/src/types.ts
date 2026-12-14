@@ -1,0 +1,159 @@
+// The site-data contract (docs/SITE.md section 5), as tools/site_data.py writes it.
+
+export interface Download {
+  label: string;
+  name: string;
+  bytes?: number;
+  planned?: boolean; // no release yet: the name follows release.yml's naming (docs/SITE.md section 20)
+  missing?: boolean; // the release exists but has no such asset
+}
+
+export interface BoardSummary {
+  id: string;
+  group: "camera" | "sensor";
+  model: string;
+  revision: string;
+  title: string;
+  marking: string;
+  text: string;
+  used_with: string[];
+  copper: number;
+  size_mm: [number, number];
+  parts: number;
+  thumb?: string;
+  photo_thumb?: string;
+}
+
+export interface SiteIndex {
+  release: {
+    tag: string;
+    commit: string;
+    built: string;
+    kicad: string;
+    repo: string;
+    ref: string;
+    released: boolean;
+    all_zip: Download;
+    site_data_zip: Download;
+  };
+  owner: string;
+  boards: BoardSummary[];
+  pairs: { id: string; slug: string; sensor: string; main: string; complete: string }[];
+  licences: Record<string, string>;
+}
+
+export interface Preview {
+  src: string;
+  w: number;
+  h: number;
+  bytes: number;
+}
+
+export interface PhotoInfo {
+  id: string;
+  slug: string;
+  layers: string[];
+  photo_layer: string;
+  source: string;
+  source_sha256: string;
+  credit: string;
+  xray: boolean;
+  previews: Record<string, Preview>;
+}
+
+export interface LayerInfo {
+  id: string;
+  kind: "copper" | "mask" | "silk" | "paste" | "fab" | "edge" | "xray";
+  side: "F" | "B" | "inner" | "board";
+  color: string;
+  svg?: string;
+  svg_bytes?: number;
+  photo?: string;
+}
+
+export interface BoardMeta {
+  id: string;
+  group: "camera" | "sensor";
+  model: string;
+  revision: string;
+  title: string;
+  marking: string;
+  text: string;
+  used_with: string[];
+  facts: {
+    size_mm: [number, number];
+    copper_layers: number;
+    thickness_mm: number;
+    finish: string;
+    mask: string;
+    silk: string;
+    parts: number;
+    footprints: number;
+    pads: number;
+    nets: number;
+    vias: number;
+    tracks: number;
+    zones: number;
+  };
+  frame: {
+    origin_kicad_mm: [number, number];
+    size_um: [number, number];
+    px_per_mil: number;
+    margin_mil: number;
+    grid_px: [number, number];
+    box_mm: [number, number, number, number];
+  };
+  layers: LayerInfo[];
+  photos: PhotoInfo[];
+  renders: Partial<Record<"top" | "bottom" | "iso" | "thumb", string>>;
+  model3d: { glb: string; bytes: number } | null;
+  files: Partial<Record<"schematic_pdf" | "boardview_html", { src: string; bytes: number }>>;
+  downloads: Download[];
+  source: { decisions: string; photos: string; readme: string };
+}
+
+export interface Pin {
+  num: string;
+  net: string;
+  name?: string;
+  type?: string;
+  sch_net?: string;
+}
+
+export interface Part {
+  ref: string;
+  value: string;
+  side: "F" | "B";
+  fp: string;
+  dnp: boolean;
+  bom: boolean;
+  at_um: [number, number];
+  rot: number;
+  bbox_um: [number, number, number, number];
+  sheet: string;
+  mpn?: string;
+  manufacturer?: string;
+  replacement_mpn?: string;
+  replacement_manufacturer?: string;
+  description?: string;
+  datasheet?: string;
+  pins: Pin[];
+}
+
+export interface PairData {
+  id: string;
+  slug: string;
+  sensor: string;
+  main: string;
+  complete: string;
+  split: string;
+  notes: string[];
+  mate: {
+    a: { board: string; ref: string };
+    b: { board: string; ref: string };
+    pins: { a_pin: string; b_pin: string; a_net: string; b_net: string }[];
+  }[];
+  contacts: { pins: string[]; join: boolean; note: string }[];
+  files: Partial<Record<"schematic_pdf", { src: string; bytes: number }>>;
+  downloads: Download[];
+}

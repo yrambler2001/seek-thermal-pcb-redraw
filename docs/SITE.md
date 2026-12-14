@@ -535,8 +535,43 @@ Shown in the footer of every page (short) and on the About page (full):
 
 ## 19. Proposed solder-mask colours (the owner's answer 1)
 
-Measured from the photos for all nine boards, F and B; the table and its method follow in the next commit of this
-file (phase A). Not applied: the orchestrator writes them into each `board.yaml` later, with a rebuild and a check.
+Measured 2026-12-14 (`work/site/mask_colours.py`, its table and YAML beside it) on the site's rectified mask photo of
+each face (`preview_4096.avif`, ~4 px per mil): pixels inside the outline eroded by 20 mil, minus (dilated 4 mil, all
+from the board's own geometry) the mask openings, the silkscreen, every hole and via and every footprint with pads;
+the rest split by that face's copper into mask **over laminate** (no copper within 3 mil) and mask **over copper**
+(copper eroded 3 mil); medians per class. **Proposed** = the over-laminate median (the mask's own colour over the bare
+board; KiCad's renderer lightens it over copper by itself), as `#RRGGBB` (KiCad's stackup takes `#RRGGBBAA`; its
+default mask opacity 0.83 = `D4`). Not applied: the orchestrator writes these into each `board.yaml` stackup with a
+rebuild and a check (Gerbers unchanged).
+
+| Board | Face | Now (board.yaml) | **Proposed** (over laminate) | over laminate p25-p75 | over copper | all mask | pixels lam / cu | photo |
+|---|---|---|---|---|---|---|---|---|
+| Mosaic_PCB604_REV_B | F | Green | **#1E7D68** | (26, 120, 99)-(34, 131, 108) | #5EA364 | #569C6B | 693647 / 939108 | F.Mask |
+| Mosaic_PCB604_REV_B | B | Green | **#1C7D66** | (23, 120, 96)-(34, 132, 108) | #57AB67 | #529E6E | 784995 / 1031044 | B.Mask |
+| Compact_PN_297_REV_2 | F | Green | **#11775B** | (11, 114, 86)-(26, 127, 101) | #21AF64 | #20A763 | 212466 / 325711 | F.Mask |
+| Compact_PN_297_REV_2 | B | Green | **#10725B** | (11, 109, 86)-(21, 120, 96) | #18A661 | #169E5F | 296570 / 424312 | B.Mask |
+| Compact_Pro_PN_714_REV_D | F | Green | **#378171** | (47, 122, 101)-(62, 136, 120) | #689774 | #639375 | 136157 / 490964 | F.Mask |
+| Compact_Pro_PN_714_REV_D | B | Green | **#246B56** | (30, 101, 81)-(45, 116, 94) | #5D8A56 | #5C895C | 182666 / 615467 | B.Mask |
+| Nano_PCB5070_REV_8 | F | Blue | **#2F5B84** | (40, 84, 125)-(56, 102, 140) | #1B5E6A | #216272 | 85839 / 1236663 | F.Mask |
+| Nano_PCB5070_REV_8 | B | Blue | **#2B5A82** | (37, 84, 124)-(51, 98, 137) | #1B667D | #246981 | 165004 / 1233955 | B.Mask |
+| S206_32FPS | F | Green | **#27946C** | (36, 144, 104)-(43, 153, 111) | #78B265 | #77B268 | 273218 / 2933009 | F.Cu+F.Mask |
+| S206_32FPS | B | Green | **#218866** | (26, 131, 95)-(41, 143, 111) | #75AB5A | #74AB5D | 402019 / 4235706 | B.Mask |
+| S206_8FPS | F | Green | **#2F936E** | (41, 141, 105)-(53, 153, 116) | #99DC87 | #67AB7D | 895552 / 816655 | F.Cu+F.Mask |
+| S206_8FPS | B | Green | **#467757** | (33, 103, 77)-(87, 126, 103) | #9ED36F | #9ACF6E | 1034540 / 2942449 | B.Mask |
+| S304_18FPS | F | Blue | **#224F79** | (30, 75, 117)-(38, 84, 126) | #1A6068 | #1E606D | 387962 / 2839714 | F.Cu+F.Mask |
+| S304_18FPS | B | Blue | **#1D4972** | (25, 69, 110)-(34, 79, 119) | #165962 | #1B596B | 765844 / 3362582 | B.Mask |
+| S304_9FPS | F | Blue | **#1D4476** | (27, 65, 112)-(32, 72, 122) | #1D5063 | #204F6E | 502189 / 1111288 | F.Cu+F.Mask |
+| S304_9FPS | B | Blue | **#234B78** | (30, 68, 115)-(45, 87, 130) | #235765 | #2D5D78 | 617144 / 2256856 | B.Mask |
+| S304_Nano_27FPS | F | Blue | **#316494** | (44, 94, 141)-(55, 105, 153) | #2C6E80 | #2D6E81 | 23505 / 6985000 | F.Cu+F.Mask |
+| S304_Nano_27FPS | B | Blue | **#255583** | (34, 81, 127)-(40, 88, 135) | #215F6F | #236071 | 215737 / 5013019 | B.Mask |
+
+Notes: the photos were taken under a microscope light: absolute colours are approximate, the faces of one board agree
+(except S206_8FPS B, whose over-laminate spread is wide: its photo has residue; its F value #2F936E is the safer
+choice). On the blue boards the mask over copper reads teal (#1B5E6A ...) and over laminate blue, on the green boards
+over copper light green. A preview of the proposal (`site_data.py --mask-colours work/site/mask_colours.yaml`, the
+scratch copy only): KiCad's renders with the proposed colours are much closer to the photos than the named "Blue" /
+"Green" (`work/site/mask_colours_preview.jpg`: current | proposed | photo for Nano_PCB5070_REV_8, Mosaic_PCB604_REV_B,
+S304_Nano_27FPS); KiCad's lighting makes them look lighter than the photos.
 
 ## 20. Changes needed in `release.yml` (the CI agent's file; NOT edited, for later)
 
@@ -557,10 +592,9 @@ every board and pair in it through `PCB_OUTPUT_ROOT`; `paths.py get` prints path
           done
           for f in schematic_common/pairs/*.yaml; do
             p="$(basename "$f" .yaml)"; s="${p%%+*}"; m="${p##*+}"
+            dp="$(strip pair_out "$p")"; ds="$(strip board_out "$s")"; dm="$(strip board_out "$m")"
             # a pair project's library tables point into both boards' folders: the zip holds all three
-            (cd "work/release/$NAME" && zip -q -r -X "../$NAME-pair-$s-$m.zip" \
-               "$(cd ../../.. && strip pair_out "$p")" "$(cd ../../.. && strip board_out "$s")" \
-               "$(cd ../../.. && strip board_out "$m")")
+            (cd "work/release/$NAME" && zip -q -r -X "../$NAME-pair-$s-$m.zip" "$dp" "$ds" "$dm")
           done
           ls -l work/release/*.zip
 ```
@@ -570,3 +604,48 @@ and two path changes so they reach the release: the `export` job's "Upload the r
 `release/*.zip` (instead of `"release/$NAME.zip"`). Asset names: `<repo>-<tag>.zip` (everything, as now),
 `<repo>-<tag>-<board>.zip`, `<repo>-<tag>-pair-<sensor>-<main>.zip` (no `+`: GitHub rewrites some characters in asset
 names). Nothing else changes; `site-data-<tag>.zip` is uploaded by `pages.yml` itself.
+
+## 21. Phase A as built (2026-12-14)
+
+What exists (all generated files git-ignored; the data built from the Windows `output/` tree, read-only):
+- `tools/site_geometry.py` (KiCad's Python) and `tools/site_data.py` (section 6; `--check` runs every listed check).
+  All nine boards and five pairs: 791 s with 4 jobs on 12 CPUs (each board ~5 min, mostly the AVIF encodes); 0 failed
+  boards, 0 problems. Per board: origin = `board.yaml kicad_origin`; zone fills equal the file (e.g. Compact_Pro_PN_714_REV_D 594
+  polygons / 187,063 points); every pad within 1.9-2.6 um of KiCad's IPC-D-356 (its resolution: 2.54 um); copper
+  artwork vs the rectified photo, |median shift|: camera boards <= 0.26 mil (F.Cu and B.Cu), sensor boards <= 0.33
+  mil (S304_Nano_27FPS F.Cu 0.50 mil at a weak correlation: its copper is seen through the mask); the
+  leak scan (tools/publish_export.py's rules) over 454 files clean. The data holds no URL with the owner's name (that
+  rule allows the name only as a plain word): the app composes the github.com links.
+- `site/`: Vite 8 + React 19 + TypeScript 5.9 + three.js 0.187, every dependency pinned, `package-lock.json`;
+  `site/LICENSE` (MIT), `site/content/boards.yaml` (the board texts), `site/.gitignore` (node_modules, dist,
+  public/data, test output). Two simplifications of section 8, same behaviour: a ~100-line hash router
+  (`src/router.ts`) instead of TanStack Router, and three.js directly instead of react-three-fiber (phase C may add
+  it for the exploded stack).
+- Pages: home (nine tiles: KiCad render, the photo on hover; the five pairs), board overview (renders, facts, photo
+  strip, parts table with pins, nets and the schematic's pin names), 3D (GLB, top / bottom / angled, parts on / off,
+  click a part), Layers (photo / KiCad / both, opacity, swipe, top / bottom, pan / zoom / pinch / keys; the X-ray
+  renders as photo-only layers; help notes for inner layers and X-rays), Boardview (the release's page in an
+  iframe), Schematic (the PDF), Downloads (release assets by name, files served by the site, the repository
+  folders), pair pages (both boards, the connector join map with both boards' nets: 24 rows on each pair, the pair
+  PDF, its zip), About (method, notice, licences, credits, how to cite). The view state is in the URL.
+- `site/scripts/glb.mjs`: the GLBs 81.6 -> 9.6 MB (Nano_PCB5070_REV_8 12.84 -> 1.45 MB; 192 nodes kept, part
+  picking works). `site/tests/smoke.spec.ts`: 12 tests (desktop + mobile) pass against `vite preview` with the
+  installed Edge (`PW_CHANNEL=msedge`); CI uses Playwright's Chromium.
+- `.github/workflows/pages.yml` (fetch, data, attach, web, deploy); `.claude/launch.json` entries `site` (dev,
+  port 5178) and `site-preview` (5179, under `/seek-thermal-pcb-redraw/`).
+- Screenshots (desktop 1440 x 900, mobile 390 x 844): `work/site/screens/` (`npm run screens`), no console errors.
+
+Sizes of the built site (`site/dist`, 120 MB): photo previews 70 MB (4096: 49, 2048: 16, 1024: 4.6), layer SVGs
+17 MB, `art.json` 10 MB, `geometry.json` 9.6 MB, GLBs 9.6 MB, PDFs 4.8 MB, renders 1.4 MB, JS 0.94 MB (gzip: shell
+73 kB, 3D chunk 169 kB). Phase B adds the tiles (~170 MB) and drops the 4096 previews.
+
+Pending for the CI integration (not testable here):
+1. `kicad-cli pcb render` / `pcb export glb` in the headless `kicad/kicad:10.0.8-full` container (`xvfb-run` if the
+   render needs a display); the Linux wheels of Pillow (AVIF) / OpenCV through `tools/ci_setup.sh`.
+2. `site_data.py` on the extracted release zip (`PCB_OUTPUT_ROOT`): the zip has the layout of `output/`, the
+   boardview `.d356`, the schematic PDFs and the KiCad projects; it lacks the layer photos inside the `.kicad_pcb`
+   (stripped), which the site does not use.
+3. `release.yml` (the CI agent's file): the per-board / per-pair zips of section 20.
+4. The `workflow_run` tag (`head_branch`) on the first release; Settings -> Pages -> Source: GitHub Actions (owner).
+5. The proposed mask colours (section 19) into `board.yaml` (orchestrator), then a rebuild: the renders and GLBs
+   follow by themselves.

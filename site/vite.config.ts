@@ -1,0 +1,67 @@
+// The site's Vite config (docs/SITE.md). The data folder of tools/site_data.py is served under <base>data/:
+//  - in CI the data is put into public/data/ (pages.yml) and Vite copies it like any public file;
+//  - locally (no public/data/) it is read from SITE_DATA or ../work/site/data: served by the dev / preview server and
+//    copied into dist/data/ after a build. Files whose name starts with "_" (site_data.py's own stats) are left out.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { defineConfig, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const BASE = process.env.SITE_BASE ?? "/seek-thermal-pcb-redraw/";
+const publicData = path.join(here, "public", "data");
+const dataDir = process.env.SITE_DATA
+  ? path.resolve(process.env.SITE_DATA)
+  : fs.existsSync(publicData)
+    ? null
+    : path.resolve(here, "..", "work", "site", "data");
+
+const MIME: Record<string, string> = {
+  ".json": "application/json", ".svg": "image/svg+xml", ".avif": "image/avif", ".glb": "model/gltf-binary",
+  ".pdf": "application/pdf", ".html": "text/html; charset=utf-8", ".png": "image/png",
+};
+
+function skip(name: string) {
+  return name.startsWith("_");
+}
+
+function siteData(base: () => string): Plugin {
+  const serve = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    const prefix = base() + "data/";
+    if (!dataDir || !req.url || !req.url.startsWith(prefix)) return next();
+    const rel = decodeURIComponent(req.url.slice(prefix.length).split("?")[0]);
+    const f = path.resolve(dataDir, rel);
+    if (!f.startsWith(dataDir + path.sep) || skip(path.basename(f)) || !fs.existsSync(f) || fs.statSync(f).isDirectory())
+      return next();
+    res.setHeader("Content-Type", MIME[path.extname(f).toLowerCase()] ?? "application/octet-stream");
+    res.setHeader("Content-Length", String(fs.statSync(f).size));
+    fs.createReadStream(f).pipe(res);
+  };
+  let outDir = "dist";
+  return {
+    name: "site-data",
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
+    configureServer(s) { s.middlewares.use(serve); },
+    configurePreviewServer(s) { s.middlewares.use(serve); },
+    closeBundle() {
+      if (!dataDir || !fs.existsSync(dataDir)) return;
+      fs.cpSync(dataDir, path.join(outDir, "data"), {
+        recursive: true,
+        filter: (src: string) => !skip(path.basename(src)) || src === dataDir,
+      });
+    },
+  };
+}
+
+export default defineConfig(({ command, isPreview }) => {
+  const base = command === "build" || isPreview ? BASE : "/";
+  return {
+    base,
+    plugins: [react(), siteData(() => base)],
+    build: { target: "es2022", chunkSizeWarningLimit: 900 },
+    server: { port: 5178, strictPort: true },
+    preview: { port: 5179, strictPort: true },
+  };
+});
