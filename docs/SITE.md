@@ -368,10 +368,11 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 | `rot`, `fh`, `fv` | rotation (degrees, clockwise) and the user's flips (screen space, after the rotation); Layers, Boardview | `rot=90&fh=1` |
 | `l=photo:<slug>` | a photo on its own (the Photos / X-ray groups) | `l=photo:F.Mask` |
 | `show`, `outl` | more drawn layers (comma list); `outl=0` hides the part outlines | `show=In1.Cu,B.Cu` |
-| `skin` | the 3D board surface: (measured), `photo`, `kicad` | `skin=photo` |
+| `skin` | the 3D board surface: (the 3D render), `photo` (old `measured` / `kicad` links: the 3D render) | `skin=photo` |
+| `look` | the 3D render's look (section 30); without it the board's default | `look=L1-P1-E1` |
 | `net`, `part`, `pin` | the selection (`net` = the PCB net name, also in the schematic) | `net=GND`, `part=U2`, `pin=A1` |
 | `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) | `cx=8.1&cy=12.2&z=60` |
-| `cam` | 3D camera (position + target, mm, rounded) | `cam=10,-40,30,8,0,12` |
+| `cam` | 3D camera: position + target (mm) + up (section 30; old 6-number links still load) | `cam=10,-40,30,8,0,12,0,1,0` |
 | `sheet` | schematic sheet | `sheet=MCU` |
 | `v` | the release tag the link was made with | `v=v0.3.0` |
 
@@ -885,3 +886,66 @@ Pending for the CI integration (not testable here):
   opening the Boardview tab or clicking the board (fails on the old page), the theme (system default, toggle, kept on
   reload, set before React's first render, the boardview page follows). Screenshots before / after (1920 x 1080,
   1440 x 900, 390 x 844; dark and light): `work/site/layout/`.
+
+## 30. The 3D looks, the Customise drawer, free rotation (the owner, 2026-12-14)
+
+Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the contact sheets, the measurements).
+- **One copper colour.** The old skin split the copper under the mask into traces and pours (a morphological opening)
+  and painted them in two colours: wide traces and big arcs came out half and half. The 3D render now draws the faces
+  from a CLASS MAP (`tools/site_data.py` step `skin`, `boards/<B>/skin/<S>_cls_{2048,4096}.webp`, lossless): R = the
+  copper's signed distance field (128 = the edge, 16 units per mil, +-8 mil), G = mask opening, B = silk, A = 255 -
+  drill hole. All copper of the layer is one class; the shader (`site/src/components/looks.ts`) colours it, so a
+  palette, contrast or outline change is a uniform change (instant), and the outline comes from the distance field.
+  `board.json skin` gains `cls` per face, `palettes` (P1 the board's own: board.yaml's mask + the copper's hue measured
+  on its mask photo; P2 the owner's references: blue #005AB0 / #112F56 or green #648C30 / #435C24; P3 KiCad-like) and
+  `family` (the mask's Lab hue: blue 200-320 degrees, else green). `--check`: both faces, both sizes, palettes, family.
+- **Defaults** (no `look` in the URL): blue boards (Nano_PCB5070_REV_8, S304_*) `L2-P2-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B`
+  (soft matte, the reference colours), green boards (Compact*, Mosaic, S206_*) `L2-P1-E0-...` (soft matte, their own
+  measured colours, contrast auto 1.50); both: no outline, gloss 0.30, parts lightness 1.60, pads #E9C577, coil #BE7A5B.
+  The old look (two copper colours, glossy, bump) only on the dev site (`look=current`).
+- **The look code** (`look=`): `<rig>-<palette>-E<edge>-s<light>-c<contrast>-g<gloss>-w<outline mil>-pl<parts>`, then
+  manual colours `-<key><RRGGBB>`: `cu` copper under mask, `ba` bare mask, `ed` outline, `pa` pads / finish (also the
+  gold pins, contacts and the sensor die's bond wires), `si` silk, `sd` board side, `bg` background, `cm` coil. Rigs:
+  L2 soft matte (an ambient + one soft key, calibrated so a flat face shows its colour exactly at every angle; no
+  environment on the mask, no bump), L1 unlit (the faces' exact colours; the parts lit), L3 satin (+ a broad
+  highlight), L0 studio (the old lights). A manual colour wins over the palette; a manual copper switches the contrast
+  off. Parts lightness = the parts' exposure (the faces are not tone mapped); their blacks are lifted (no pure black).
+- **Parts**: KiCad's GLB has no material, and the old fix-up made every saturated colour a glossy plastic: the coil's
+  winding (#7A260A) showed as orange plastic, the gold pins / contacts (#B58136) and the die's bond wires (#B56B0D) as
+  orange plastic too. In the looks the coil is a copper metal (`cm`, default #BE7A5B) and the gold parts a gold metal in
+  the pads' colour (they follow the `pa` picker).
+- **Photos**: the aligned photos on the faces, unlit, not tone mapped, no reflections (MeshBasicMaterial, sRGB in and
+  out): the screen shows the photo's pixels. Smoke test: a top-down render of S304_Nano_27FPS vs the photo file inside
+  the outline: mean |difference| 1.02 / 1.14 / 0.36 levels (R / G / B).
+- **Toolbar**: top / bottom / angled, "3D render" | "photos" (old `skin=measured` / `kicad` links: the 3D render;
+  KiCad's own meshes only as the fallback for a board without skin data, no button), parts, full screen (F; the
+  layer stack too), **Customise** (a dot when the look differs from the board's default).
+- **The Customise drawer** (`site/src/looks.css`): over the right side of the 3D view (the view keeps its size; the
+  part panel moves left of it); a bottom sheet under 600 px. Closes with its button, x, Esc; works in full screen
+  (a Customise button inside the view there); closed on every visit; opening it does not touch the URL. Contents in
+  plain names: Start from (this board's default, then unlit, satin, reference colours, this board's measured colours,
+  KiCad colours, with a thin outline), Lighting, Colours, Outline, sliders (light, contrast, gloss, parts lightness;
+  outline width when on), a folding Colours section (the eight pickers: the native picker + a hex field, "auto" /
+  "default" / reset), then copy link, reset to default (removes `look`), apply to every board (localStorage
+  `seek-thermal-pcb-redraw:look-all-boards`: the whole look, used where the URL has none, until switched off or
+  reset), the look code in small print.
+- **Free rotation** (`site/src/components/turn.ts` TurnControls, also in the layer stack): OrbitControls clamped the
+  polar angle (the "wall" after one flip) and kept the up axis it was made with while our top / bottom views set
+  "up" to -Z. Our own controls turn the camera about its own axes: drag right = about the screen's vertical axis, drag
+  up = about the horizontal one, at any orientation, no clamp, no damping; right-drag / middle / shift / two fingers
+  pan, wheel / pinch zoom. `cam` carries the up vector (9 numbers); 6-number links load as before.
+- **The pivot** is the board's centre (its body: outline x mid-thickness), on opening, top / bottom / angled and the
+  axis clicks; the framing fits the whole model around it. The drift the owner saw (a straight horizontal drag moving
+  the board along a loop): the old pivot was the whole model's box centre, far off the board on Nano (the USB plug),
+  so the board circled it (a straight 600 px drag: the board's centre moved 95 px up and down, an ellipse; now < 3 px),
+  plus OrbitControls' stale up axis after the top / bottom views.
+- **The axis legend** (`AxisGizmo`, bottom left, the layer stack too): KiCad's colours (X red, Y green, Z blue; labelled
+  balls at the positive ends), turning with the camera; a click on a ball looks along it (top, bottom, front, back,
+  left, right), animated. Clear of the drawer (under 600 px: top left while the sheet is open).
+- **Tests** (smoke, 87 passed / 11 skipped): the default follows the mask colour and `look` overrides it; the bond
+  wires / gold contacts equal the pads' colour and follow its picker; the photo pixel check; the drawer (same view
+  box, URL unchanged, x, Esc, a change shows the dot, reset removes `look`, plain names, a colour into the URL, fits a
+  phone); old `skin=kicad` / `measured` links; free rotation past the pole without a jump; a straight horizontal drag
+  keeps the board's centre on a line (also from an old top-view link restored by back); the pivot on Nano; the axis
+  legend (Z = straight down, X = from the right, with the drawer open). Screenshots (drawer closed / open, dark /
+  light, 1920 / 1440 / 390): `work/site/looks/ui/`.

@@ -19,6 +19,9 @@ work/site/data, git-ignored):
   boards/<B>/model.glb               kicad-cli's GLB (copper, mask, silk, parts; asset.copyright set, export date
                                      dropped); site/scripts/glb.mjs compresses it (meshopt) before the app build
   boards/<B>/render/{top,bottom,iso,thumb}.avif   kicad-cli pcb render (stackup colours, transparent)
+  boards/<B>/skin/                   the 3D board faces (docs/SITE.md sections 22 / 30): the old look's painted colour,
+                                     roughness / metalness and height maps (<S>_color_<N>.avif, _orm, _height), and the
+                                     looks' class maps <S>_cls_{2048,4096}.webp (lossless) + palettes in _skin.json
   boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
   pairs/<S>+<M>/pair.json, <S>_<M>_schematic.pdf   the pair map's join table with both boards' nets, the pair PDF
 
@@ -565,6 +568,101 @@ def over_copper_colours(B: str, bout: Path, geo: dict, art: dict, side: str):
     return out[0], out[1]
 
 
+# The 3D LOOKS (docs/SITE.md section 30; site/src/components/looks.ts): a CLASS MAP per face that the app colours in
+# its shader, so a look's palette, contrast and outline are uniforms. ALL copper of the layer (traces of every width,
+# arcs, pours, pads, via rings) is ONE class: one colour (the trace / pour split above stays for the old look only).
+# RGBA, lossless WebP (exact), long side 2048 and 4096: R = the copper's signed distance field (128 = the copper edge,
+# 16 units per mil, < 128 inside copper, clamped at +-8 mil), G = mask opening coverage, B = silkscreen coverage
+# (outside the openings), A = 255 - drill hole coverage (inverted: decoders keep RGB exact where A = 255).
+CLS_PX = (2048, 4096)
+SDF_UNITS_PER_MIL = 16.0
+# the palettes: P2 = the owner's references (k-means on the board area), P3 = the owner's KiCad 3D view
+REF_BLUE = {"bare": "#112F56", "cu": "#005AB0", "finish": "#AB8F33", "laminate": "#112F56", "silk": "#F3F6F8",
+            "hole": "#0B0F14", "edge": "#0A1E38"}
+REF_GREEN = {"bare": "#435C24", "cu": "#648C30", "finish": "#C3B035", "laminate": "#435C24", "silk": "#E8E8E8",
+             "hole": "#0E120A", "edge": "#2C3D17"}
+KICAD_LOOK = {"bare": "#2E5038", "cu": "#3F6144", "finish": "#CFCFC6", "laminate": "#5C5839", "silk": "#E6EBE3",
+              "hole": "#141414", "edge": "#1F3826"}
+
+
+def _hx(c) -> str:
+    return "#%02X%02X%02X" % tuple(int(v) for v in c)
+
+
+def _lab(rgb) -> np.ndarray:
+    L = cv2.cvtColor(np.array([[list(rgb)]], np.uint8), cv2.COLOR_RGB2LAB)[0, 0].astype(float)
+    return np.array([L[0] * 100 / 255, L[1] - 128, L[2] - 128])
+
+
+def mask_family(rgb) -> str:
+    """'blue' for the blue masks (Lab hue ~270-290), 'green' for the green / teal ones (~150-190); the app's default
+    look follows it (looks.ts boardFamily, the same rule)."""
+    L = _lab(rgb)
+    return "blue" if 200 <= float(np.degrees(np.arctan2(L[2], L[1])) % 360) <= 320 else "green"
+
+
+def copper_medians(B: str, bout: Path, geo: dict, art: dict, side: str):
+    """The medians of the mask over ALL copper (one class) and over no copper on the board's rectified mask photo."""
+    ent = next((e for e in photo_entries(B) if f"{side}.Mask" in e["layers"]), None)
+    f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif" if ent else None
+    if not f or not f.exists():
+        return None, None
+    img = np.asarray(Image.open(f).convert("RGB"))
+    H, W = img.shape[:2]
+    S = S_PX_PER_MIL * W / frame_of(geo)["grid_px"][0]
+    M = MARGIN_MIL
+    ker = lambda mil: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(mil * S))) + 1,) * 2)
+    inside = cv2.erode(polys_fill(geo["outline"], (H, W), S, M), ker(20))
+    excl = cv2.dilate(polys_fill(art[f"{side}.Mask"], (H, W), S, M) | polys_fill(art[f"{side}.SilkS"], (H, W), S, M), ker(4))
+    cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H, W), S, M)
+    ok = (inside > 0) & (excl == 0)
+    med = lambda sel: tuple(int(v) for v in np.median(img[sel], 0)) if sel.sum() >= 300 else None
+    return med(ok & (cv2.erode(cu, ker(1.5)) > 0)), med(ok & (cv2.dilate(cu, ker(3)) == 0))
+
+
+def look_palettes(B: str, bout: Path, geo: dict, art: dict, bare, fin, silk, side: str) -> dict:
+    """P1 = the board's own: bare = board.yaml's mask colour, copper = the hue measured over all copper on the board's
+    mask photo (the app sets its lightness from the look's contrast), outline = the bare mask at 0.62 x L*."""
+    cu_ph, bare_ph = copper_medians(B, bout, geo, art, side)
+    L = _lab(bare)
+    edge = cv2.cvtColor(np.array([[[L[0] * 0.62 * 255 / 100, L[1] * 0.9 + 128, L[2] * 0.9 + 128]]], np.uint8), cv2.COLOR_LAB2RGB)[0, 0]
+    blue = mask_family(bare) == "blue"
+    p1 = {"bare": _hx(bare), "cu": _hx(cu_ph or tuple(min(255, int(v * 1.3)) for v in bare)), "finish": _hx(fin),
+          "laminate": _hx(LAMINATE_RGB), "silk": _hx(silk), "hole": _hx(HOLE_RGB), "edge": _hx(edge)}
+    return {"P1": p1, "P2": dict(REF_BLUE if blue else REF_GREEN), "P3": dict(KICAD_LOOK),
+            "measured": {"photo_over_copper": cu_ph and _hx(cu_ph), "photo_no_copper": bare_ph and _hx(bare_ph)}}
+
+
+def class_maps(B: str, d: Path, geo: dict, art: dict, side: str):
+    """The face's class map (see above) at CLS_PX, drawn at 2x the largest and area-averaged (anti-aliased)."""
+    fr = frame_of(geo)
+    W8, H8 = fr["grid_px"]
+    k = max(CLS_PX) / max(W8, H8)
+    W, H = round(W8 * k), round(H8 * k)
+    W2, H2, S2, M = 2 * W, 2 * H, S_PX_PER_MIL * k * 2, MARGIN_MIL
+    cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H2, W2), S2, M) > 0
+    opening = polys_fill(art[f"{side}.Mask"], (H2, W2), S2, M) > 0
+    silk = (polys_fill(art[f"{side}.SilkS"], (H2, W2), S2, M) > 0) & ~opening
+    holes = np.zeros((H2, W2), np.uint8)
+    circles = [(v["at"], v["drill"] / 2) for v in geo["vias"]] + [(p["at"], max(p["drill"]) / 2) for p in geo["pads"] if p.get("drill")]
+    for at, r in circles:
+        c = (np.array(at) / 25.4 + M) * S2
+        cv2.circle(holes, (int(round(c[0] * 16)), int(round(c[1] * 16))), int(round(r / 25.4 * S2 * 16)), 255, -1, cv2.LINE_8, 4)
+    u8 = cu.astype(np.uint8)
+    sdf = np.where(cu, 0.5 - cv2.distanceTransform(u8, cv2.DIST_L2, 5), cv2.distanceTransform(1 - u8, cv2.DIST_L2, 5) - 0.5)
+    sdf = (sdf / S2).astype(np.float32)                     # mil to the copper edge (between the pixel centres)
+    area = lambda a, sz: cv2.resize(a.astype(np.float32), sz, interpolation=cv2.INTER_AREA)
+    ch = [128 + area(sdf, (W, H)) * SDF_UNITS_PER_MIL, area(opening, (W, H)) * 255, area(silk, (W, H)) * 255,
+          255 - area(holes > 0, (W, H)) * 255]
+    del cu, opening, silk, holes, sdf, u8
+    for n in sorted(CLS_PX, reverse=True):
+        if n != max(CLS_PX):
+            kk = n / max(W, H)
+            ch = [area(c, (round(W * kk), round(H * kk))) for c in ch]
+        im = np.dstack(ch).round().clip(0, 255).astype(np.uint8)
+        Image.fromarray(im, "RGBA").save(d / f"{side}_cls_{n}.webp", "WEBP", lossless=True, quality=100, method=6, exact=True)
+
+
 def step_skin(B: str, bout: Path, geo: dict):
     art = json.loads((bout / "art.json").read_text(encoding="utf-8"))["layers"]
     by = yaml.safe_load((paths.board_dir(B) / "decisions" / "board.yaml").read_text(encoding="utf-8"))
@@ -628,6 +726,10 @@ def step_skin(B: str, bout: Path, geo: dict):
         info[side] = {"mask": "#%02X%02X%02X" % lam, "mask_over_pours": "#%02X%02X%02X" % po_col,
                       "mask_over_traces": "#%02X%02X%02X" % tr_col,
                       "finish": "#%02X%02X%02X" % fin, "silk": "#%02X%02X%02X" % silk}
+        # the 3D looks: the class map and the palettes of this face
+        class_maps(B, d, geo, art, side)
+        info.setdefault("palettes", {})[side] = look_palettes(B, bout, geo, art, lam, fin, silk, side)
+    info["family"] = mask_family(hex_rgb(stack.get("F.Mask"), (30, 110, 70)))
     write_json(d / "_skin.json", info, pretty=True)
     return info
 
@@ -897,6 +999,12 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
                        "orm": rel_url(sk / f"{side}_orm.avif", out), "height": rel_url(sk / f"{side}_height.avif", out),
                        "colours": colours.get(side, {}), "photo": ph(side)} for side in ("F", "B")}
         skin["outline_mm"] = [[[round(v / 1000, 4) for v in r] for r in poly] for poly in geo["outline"]]
+        # the 3D looks (docs/SITE.md section 30): the class maps, the palettes, the mask's family (the default look)
+        for side in ("F", "B"):
+            cls = {str(n): rel_url(sk / f"{side}_cls_{n}.webp", out) for n in CLS_PX if (sk / f"{side}_cls_{n}.webp").exists()}
+            skin[side]["cls"] = cls or None
+        skin["palettes"] = colours.get("palettes")
+        skin["family"] = colours.get("family")
     renders = {k: rel_url(bout / "render" / f"{k}.avif", out) for k in ("top", "bottom", "iso", "thumb")
                if (bout / "render" / f"{k}.avif").exists()}
     glb = bout / "model.glb"
@@ -978,6 +1086,15 @@ def check_board(B: str, out: Path, problems: list):
         want = [ko[0] * u, ko[1] * u]
         if max(abs(a - b) for a, b in zip(want, geo["origin_kicad_mm"])) > 1e-4:
             problems.append(f"{B}: origin {geo['origin_kicad_mm']} != board.yaml kicad_origin {want} mm")
+    # the 3D looks (section 30): both faces' class maps at both sizes, the palettes and the mask family
+    meta = json.loads((bout / "board.json").read_text(encoding="utf-8"))
+    sk = meta.get("skin") or {}
+    if sk:
+        for side in ("F", "B"):
+            if sorted((sk[side].get("cls") or {}).keys()) != sorted(str(n) for n in CLS_PX):
+                problems.append(f"{B}: skin {side}: class maps {sorted((sk[side].get('cls') or {}).keys())}, want {list(CLS_PX)}")
+        if not sk.get("palettes") or sk.get("family") not in ("blue", "green"):
+            problems.append(f"{B}: skin: no look palettes / mask family")
     vb = " ".join(f"{v:.4f}" for v in fr["box_mm"])
     for f in sorted((bout / "layers").glob("*.svg")):
         m = re.search(r'viewBox="([^"]+)"', f.read_text(encoding="utf-8")[:600])
@@ -1180,7 +1297,8 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
             done.append("photos " + ", ".join(f"{a['layer']} {a.get('median_mil')}" for a in al))
         if "skin" in steps:
             sk = step_skin(B, bout, geo)
-            done.append("skin " + ", ".join(f"{k} mask {v['mask']} / pours {v['mask_over_pours']} / traces {v['mask_over_traces']}" for k, v in sk.items()))
+            done.append("skin " + ", ".join(f"{k} mask {v['mask']} / pours {v['mask_over_pours']} / traces {v['mask_over_traces']}"
+                                            for k, v in sk.items() if k in ("F", "B")) + f"; look family {sk.get('family')}")
         if "schematic" in steps:
             st = step_schematic(B, bout, out)
             done.append(f"schematic {st['sheets']} sheets, {st['symbols']} symbols, {st['wires_with_net']} / {st['wires']} wires with a net")

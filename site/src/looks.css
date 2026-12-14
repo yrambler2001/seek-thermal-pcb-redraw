@@ -1,0 +1,62 @@
+/* The 3D tab's Customise button and drawer (docs/SITE.md section 30; src/components/Model3D.tsx). Colours only from the
+   theme's variables (dark / light, `data-theme`). The drawer floats over the right side of the 3D view (the view keeps
+   its size); on narrow screens it is a bottom sheet. */
+.lk-open { display: inline-flex; align-items: center; gap: 5px; }
+.lk-open.on { border-color: var(--acc); color: var(--acc); }
+.lk-dot { color: var(--acc); font-weight: 700; }
+.lk-open-fs { position: absolute; z-index: 7; top: 8px; left: 8px; background: #000a; color: #fff; border-color: #ffffff38; }
+
+.lk-drawer { --lk-w: min(360px, 92%);
+  position: absolute; z-index: 8; top: 0; right: 0; bottom: 0; width: var(--lk-w); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 9px; padding: 10px 12px 12px; box-sizing: border-box;
+  background: var(--panel); color: var(--fg); border-left: 1px solid var(--line); box-shadow: -6px 0 18px #0005;
+  font-size: 0.88rem; touch-action: pan-y; }
+.lk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lk-x { width: 30px; height: 30px; padding: 0; font-size: 1.2rem; line-height: 1; }
+.lk-field { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; }
+.lk-field > span, .lk-slider > span { color: var(--mut); }
+.lk-drawer select, .lk-col input[type="text"] {
+  font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 5px;
+  padding: 3px 6px; min-width: 0; color-scheme: inherit; }
+.lk-slider { display: grid; grid-template-columns: 7.5em 1fr 4.6em; align-items: center; gap: 8px; }
+.lk-slider input[type="range"] { width: 100%; min-width: 0; accent-color: var(--acc); }
+.lk-slider code, .lk-code code { color: var(--fg); background: var(--panel2); padding: 0 4px; border-radius: 3px; font-size: 0.8rem; }
+.lk-slider code { text-align: center; white-space: nowrap; }
+.lk-off { opacity: 0.55; }
+.lk-colours { border-top: 1px solid var(--line); padding-top: 6px; }
+.lk-colours > summary { cursor: pointer; color: var(--fg); font-weight: 600; padding: 2px 0 6px; }
+.lk-col { display: grid; grid-template-columns: 8.8em 34px 1fr auto; align-items: center; gap: 6px; padding: 2px 4px; margin: 2px 0;
+  border: 1px solid transparent; border-radius: 5px; }
+.lk-col.lk-manual { border-color: var(--acc); }
+.lk-col-name { color: var(--fg); }
+.lk-col input[type="color"] { width: 34px; height: 24px; padding: 0 2px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--panel2); cursor: pointer; color-scheme: inherit; }
+.lk-col input[type="text"] { width: 100%; font-family: ui-monospace, Consolas, monospace; padding: 2px 5px; }
+.lk-auto, .lk-muted { color: var(--mut); font-size: 0.8rem; }
+.lk-auto { font-style: italic; }
+.lk-btn { padding: 2px 9px; font-size: 0.85rem; }
+.lk-btn:disabled { opacity: 0.5; }
+.lk-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.lk-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.lk-check { display: inline-flex; align-items: center; gap: 6px; }
+.lk-code { color: var(--mut); font-size: 0.75rem; word-break: break-all; }
+
+/* the axis legend (src/components/turn.ts AxisGizmo): bottom left, clear of the drawer; the photo credit beside it */
+.axis-gizmo { position: absolute; z-index: 5; left: 8px; bottom: 8px; border-radius: 50%; touch-action: none; }
+.m3d-view > .lv-info { left: 100px; }
+
+/* the part panel and the full-screen button move left of the drawer */
+.m3d-view.lk-has-drawer > .m3d-pick { right: calc(min(360px, 92%) + 10px); }
+.m3d-view.lk-has-drawer > .fs-btn { right: calc(min(360px, 92%) + 8px); }
+
+@media (max-width: 600px) {
+  .lk-drawer { --lk-w: auto; top: auto; left: 0; width: auto; max-height: 72%; border-left: 0; border-top: 1px solid var(--line);
+    border-radius: 12px 12px 0 0; box-shadow: 0 -6px 18px #0005; }
+  .m3d-view.lk-has-drawer > .m3d-pick { right: 10px; }
+  .m3d-view.lk-has-drawer > .fs-btn { right: 8px; top: 8px; bottom: auto; }
+  .m3d-view.lk-has-drawer > .axis-gizmo { top: 8px; bottom: auto; }
+  .m3d-view.lk-has-drawer > .m3d-pick { top: 50px; }
+  .lk-field, .lk-slider { grid-template-columns: 6.5em 1fr auto; }
+  .lk-field { grid-template-columns: 6.5em 1fr; }
+  .lk-col { grid-template-columns: 7.5em 34px 1fr auto; }
+}

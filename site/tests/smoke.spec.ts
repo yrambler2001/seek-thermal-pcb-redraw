@@ -88,12 +88,20 @@ test("boardview: orientation goes in through the URL and comes back", async ({ p
   await expect.poll(async () => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query.rot)).toBe("180");
 });
 
-test("3D: the board surface choice is in the URL", async ({ page }) => {
+test("3D: the board surface choice is in the URL; two choices, old skin links fall back to the 3D render", async ({ page }) => {
+  const errs = errors(page);
   await page.goto("./#/b/S304_Nano_27FPS/3d?skin=photo");
   await expect(page.getByRole("button", { name: "photos", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "KiCad", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Board surface" }).getByRole("button")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "KiCad", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "3D render", exact: true }).click();
   const st = await page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
-  expect(st.skin).toBe("kicad");
+  expect(st.skin).toBeUndefined();
+  for (const old of ["kicad", "measured"]) {
+    await page.goto(`./#/b/S304_Nano_27FPS/3d?skin=${old}&o=${old}`);
+    await expect(page.getByRole("button", { name: "3D render", exact: true })).toHaveAttribute("aria-pressed", "true");
+  }
+  expect(errs).toEqual([]);
 });
 
 // ---- phase B: the layers viewer
@@ -189,7 +197,7 @@ test("layers -> schematic cross-probe link", async ({ page }) => {
 test("3D layer stack: loads, the pull-apart slider is in the URL", async ({ page }) => {
   const errs = errors(page);
   await page.goto("./#/b/S304_Nano_27FPS/3d?stack=1");
-  await expect(page.locator(".m3d-view canvas")).toBeVisible();
+  await expect(page.locator(".m3d-view canvas:not(.axis-gizmo)")).toBeVisible();
   await page.locator(".m3d-bar input[type=range]").fill("90");
   await expect.poll(async () => (await site(page)).ex).toBe("90");
   await page.getByLabel("photos on the layers").check();
@@ -257,7 +265,7 @@ test("viewers release their WebGL contexts: 10 Layers / 3D visits, no 'too many 
     await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
     await page.goto(`./#/b/Nano_PCB5070_REV_8?i=${i}`);
     await page.goto(`./#/b/Nano_PCB5070_REV_8/3d?stack=1&i=${i}`);
-    await expect(page.locator(".m3d-view canvas")).toBeVisible();
+    await expect(page.locator(".m3d-view canvas:not(.axis-gizmo)")).toBeVisible();
     await page.goto(`./#/b/Nano_PCB5070_REV_8?j=${i}`);
   }
   expect(warn).toEqual([]);
@@ -566,4 +574,265 @@ test("theme: the system's by default, the header toggle switches and is kept; th
   await expect(f.locator("html")).toHaveAttribute("data-theme", "dark");
   // back to the system's own theme: nothing stored, the site follows the system again
   expect(await page.evaluate(() => localStorage.getItem("seek-thermal-pcb-redraw:theme"))).toBeNull();
+});
+
+// ---- the 3D looks, the Customise drawer, free rotation, the axis legend (docs/SITE.md section 30)
+type M3d = {
+  ready: () => boolean; centreOnScreen: () => [number, number]; boardCentreKicad: () => [number, number];
+  targetKicad: () => [number, number]; gizmoBalls: () => Record<string, [number, number]>;
+  cameraState: () => { position: number[]; target: number[]; up: number[] };
+};
+const hook = (page: Page) => page.evaluate(() => {
+  const h = (window as unknown as { __m3d: M3d }).__m3d;
+  return { centre: h.centreOnScreen(), target: h.targetKicad(), balls: h.gizmoBalls() };
+});
+const open3d = async (page: Page, url: string) => {
+  await page.goto(url);
+  if (test.info().project.name === "mobile") await page.getByRole("button", { name: /Load the 3D model/ }).click();
+  await page.waitForFunction(() => {
+    const h = (window as unknown as { __m3d?: M3d }).__m3d;
+    return !!h && h.ready() && (document.querySelector(".m3d-view") as HTMLElement | null)?.dataset.ready === "1";
+  }, null, { timeout: 60000 });
+};
+const cam = (page: Page) => page.evaluate(() => (window as unknown as { __m3d: M3d }).__m3d.cameraState());
+const settled = (page: Page) => page.waitForFunction(() => (window as unknown as { __m3d: M3d }).__m3d.ready());
+const viewData = (page: Page) => page.locator(".m3d-view").evaluate((e) => ({ ...(e as HTMLElement).dataset }));
+const BLUE = "L2-P2-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B";
+const GREEN = "L2-P1-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B";
+
+test("3D looks: the default look follows the board's mask colour; look= overrides it", async ({ page }) => {
+  desktopOnly();
+  const errs = errors(page);
+  for (const [b, fam, look] of [["Nano_PCB5070_REV_8", "blue", BLUE], ["S304_18FPS", "blue", BLUE],
+    ["Compact_PN_297_REV_2", "green", GREEN], ["Mosaic_PCB604_REV_B", "green", GREEN]] as const) {
+    await open3d(page, `./#/b/${b}/3d`);
+    const d = await viewData(page);
+    expect(d.family, b).toBe(fam);
+    expect(d.look, b).toBe(look);
+    expect((await site(page)).look, b).toBeUndefined();
+    await expect(page.getByRole("button", { name: /Customise/ }).first()).not.toContainText("•");
+  }
+  await open3d(page, "./#/b/Nano_PCB5070_REV_8/3d?look=L1-P1-E1");
+  expect((await viewData(page)).look).toMatch(/^L1-P1-E1-/);
+  await expect(page.getByRole("button", { name: /Customise/ }).first()).toContainText("•");
+  expect(errs).toEqual([]);
+});
+
+test("3D looks: the sensor die's bond wires and the gold contacts take the pads' colour (and its picker)", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/S206_32FPS/3d");
+  let d = await viewData(page);
+  expect(d.pads).toBe("#E9C577");
+  expect(d.gold).toBe(d.pads);
+  expect(d.coil).toBe("#BE7A5B");
+  await open3d(page, `./#/b/S206_32FPS/3d?look=${GREEN.replace("paE9C577", "paAA5522")}`);
+  d = await viewData(page);
+  expect(d.pads).toBe("#AA5522");
+  expect(d.gold).toBe("#AA5522");
+});
+
+test("3D: the photo surface shows the photo's own pixels (unlit, no tone mapping, no reflections)", async ({ page }) => {
+  desktopOnly();
+  const B = "S304_Nano_27FPS";
+  await open3d(page, `./#/b/${B}/3d?skin=photo&parts=0`);
+  await page.getByRole("button", { name: "top", exact: true }).click();
+  await settled(page);
+  await page.waitForTimeout(400);
+  const r = await page.evaluate(async (board) => {
+    const mean = (d: Uint8ClampedArray, ok: (i: number) => boolean) => {
+      const s = [0, 0, 0];
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (ok(i)) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; n++; }
+      return { rgb: s.map((v) => v / n), n };
+    };
+    // the render: the WebGL canvas (preserveDrawingBuffer), the board = its opaque pixels, 3 px in from the edge
+    const gl = document.querySelector(".m3d-view canvas:not(.axis-gizmo)") as HTMLCanvasElement;
+    const c = document.createElement("canvas");
+    c.width = gl.width; c.height = gl.height;
+    const x = c.getContext("2d")!;
+    x.drawImage(gl, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, k = 3;
+    const op = (i: number) => d[i + 3] === 255;
+    const render = mean(d, (i) => op(i) && op(i - 4 * k) && op(i + 4 * k) && op(i - 4 * W * k) && op(i + 4 * W * k));
+    // the photo file: its pixels inside the board outline
+    const meta = await (await fetch(`data/boards/${board}/board.json`)).json();
+    const img = new Image();
+    img.src = "data/" + meta.skin.F.photo["2048"];
+    await img.decode();
+    const p = document.createElement("canvas");
+    p.width = img.naturalWidth; p.height = img.naturalHeight;
+    const px = p.getContext("2d")!;
+    px.drawImage(img, 0, 0);
+    const pd = px.getImageData(0, 0, p.width, p.height).data;
+    const mk = document.createElement("canvas");
+    mk.width = p.width; mk.height = p.height;
+    const mx = mk.getContext("2d")!;
+    const [ox, oy] = meta.frame.origin_kicad_mm, [bx, by, bw, bh] = meta.frame.box_mm;
+    const path = new Path2D();
+    for (const poly of meta.skin.outline_mm as number[][][]) for (const ring of poly) {
+      for (let i = 0; i + 1 < ring.length; i += 2) {
+        const X = ((ox + ring[i] - bx) / bw) * p.width, Y = ((oy + ring[i + 1] - by) / bh) * p.height;
+        if (i === 0) path.moveTo(X, Y); else path.lineTo(X, Y);
+      }
+      path.closePath();
+    }
+    mx.fill(path, "evenodd");
+    const md = mx.getImageData(0, 0, p.width, p.height).data;
+    const photo = mean(pd, (i) => md[i + 3] > 250);
+    return { render, photo };
+  }, B);
+  const diff = r.render.rgb.map((v, i) => Math.abs(v - r.photo.rgb[i]));
+  console.log(`photo pixel check ${B}: render ${r.render.rgb.map((v) => v.toFixed(1)).join(" / ")} (${r.render.n} px), `
+    + `photo ${r.photo.rgb.map((v) => v.toFixed(1)).join(" / ")} (${r.photo.n} px), |diff| ${diff.map((v) => v.toFixed(2)).join(" / ")}`);
+  expect(r.render.n).toBeGreaterThan(20000);
+  for (const v of diff) expect(v).toBeLessThan(4);
+});
+
+test("3D Customise drawer: opens over the view (same size, URL unchanged), closes with x and Esc; a change shows the dot; reset", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/Compact_PN_297_REV_2/3d");
+  const btn = page.getByRole("button", { name: /Customise/ }).first();
+  const view = page.locator(".m3d-view");
+  const before = (await view.boundingBox())!;
+  const url = page.url();
+  await btn.click();
+  const drawer = page.getByRole("complementary", { name: "Customise the 3D render" });
+  await expect(drawer).toBeVisible();
+  expect(page.url()).toBe(url);
+  const after = (await view.boundingBox())!;
+  expect([after.x, after.y, after.width, after.height]).toEqual([before.x, before.y, before.width, before.height]);
+  const db = (await drawer.boundingBox())!;
+  expect(db.x).toBeGreaterThanOrEqual(after.x - 1);
+  expect(db.x + db.width).toBeLessThanOrEqual(after.x + after.width + 1);
+  await expect(drawer.getByLabel("Start from")).toHaveValue("default");
+  // plain names: no codes like L2 / P1 / E0 in the lists (only in the small print)
+  for (const t of await drawer.locator("option").allTextContents()) expect(t).not.toMatch(/\b[LPE]\d\b/);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await btn.click();
+  await drawer.getByRole("button", { name: "Close the customise panel" }).click();
+  await expect(drawer).toHaveCount(0);
+  await btn.click();
+  await drawer.getByLabel("Lighting").selectOption({ label: "Unlit (exact colours)" });
+  await expect.poll(async () => (await site(page)).look ?? "").toMatch(/^L1-P1-E0-/);
+  await expect(btn).toContainText("•");
+  await drawer.getByRole("button", { name: "reset to default" }).click();
+  await expect.poll(async () => (await site(page)).look).toBeUndefined();
+  await expect(btn).not.toContainText("•");
+  await drawer.getByLabel("Start from").selectOption({ label: "KiCad colours" });
+  await expect.poll(async () => (await site(page)).look ?? "").toMatch(/^L2-P3-E0-/);
+  await drawer.locator("summary", { hasText: "Colours" }).click();
+  await drawer.getByLabel("coil (hex)").fill("#123456");
+  await expect.poll(async () => (await site(page)).look ?? "").toMatch(/-cm123456$/);
+  // fits a phone: the drawer inside the viewport
+  const vp = page.viewportSize()!;
+  const d2 = (await drawer.boundingBox())!;
+  expect(d2.x).toBeGreaterThanOrEqual(0);
+  expect(d2.x + d2.width).toBeLessThanOrEqual(vp.width + 1);
+  expect(errs).toEqual([]);
+});
+
+test("3D: turns freely past the pole (no wall), the view does not snap", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/Mosaic_PCB604_REV_B/3d");
+  const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
+  const x = box.x + box.width / 2, y0 = box.y + box.height * 0.1;
+  const elev = (s: { position: number[]; target: number[] }) => {
+    const d = s.position.map((v, i) => v - s.target[i]);
+    return Math.atan2(d[1], Math.hypot(d[0], d[2]));
+  };
+  const s0 = await cam(page);
+  await page.mouse.move(x, y0);
+  await page.mouse.down();
+  const seq: number[] = [];
+  const pz: number[] = [];
+  for (let i = 1; i <= 40; i++) {              // drag down: the camera goes up over the top and down behind
+    await page.mouse.move(x, y0 + (box.height * 0.8 * i) / 40);
+    const s = await cam(page);
+    seq.push(elev(s));
+    pz.push(s.position[2] - s.target[2]);
+  }
+  await page.mouse.up();
+  // the drag turned the camera by ~0.8 x 1.15 pi (~166 degrees) about the screen's horizontal axis: over the top,
+  // continuously (no step bigger than 10 degrees), ending on the far side
+  for (let i = 1; i < seq.length; i++) expect(Math.abs(seq[i] - seq[i - 1])).toBeLessThan((10 * Math.PI) / 180);
+  expect(Math.max(...seq)).toBeGreaterThan((80 * Math.PI) / 180);
+  expect(Math.sign(pz[pz.length - 1])).not.toBe(Math.sign(s0.position[2] - s0.target[2]));
+});
+
+test("3D: a straight horizontal drag keeps the board's centre on a straight line (no drift), also near the top view and after back", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/Nano_PCB5070_REV_8/3d");
+  const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
+  const drag = async (y: number) => {
+    const ys: number[] = [];
+    await page.mouse.move(box.x + box.width * 0.3, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 30; i++) {
+      await page.mouse.move(box.x + box.width * 0.3 + i * 12, y);
+      ys.push((await hook(page)).centre[1]);
+    }
+    await page.mouse.up();
+    return Math.max(...ys) - Math.min(...ys);
+  };
+  expect(await drag(box.y + box.height * 0.6)).toBeLessThan(3);
+  await page.getByRole("button", { name: "top", exact: true }).click();
+  await settled(page);
+  expect(await drag(box.y + box.height * 0.3)).toBeLessThan(3);
+  // an old 6-number top-view link (up -Z, the old figure-8 case), then another view; back restores the first
+  await page.evaluate(() => { location.hash = "#/b/Nano_PCB5070_REV_8/3d?cam=0.00,70.00,0.00,0.00,0.00,0.00"; });
+  await settled(page);
+  await page.evaluate(() => { location.hash = "#/b/Nano_PCB5070_REV_8/3d?cam=40.00,30.00,40.00,0.00,0.00,0.00"; });
+  await settled(page);
+  await page.goBack();
+  await expect.poll(async () => (await cam(page)).up[2]).toBeLessThan(-0.99);
+  expect(await drag(box.y + box.height * 0.5)).toBeLessThan(3);
+});
+
+test("3D: the pivot is the board's centre (not the model's), on opening and after the view buttons", async ({ page }) => {
+  desktopOnly();
+  const B = "Nano_PCB5070_REV_8";                  // its USB plug sticks far out
+  await open3d(page, `./#/b/${B}/3d`);
+  const meta = await page.evaluate(async (b) => (await fetch(`data/boards/${b}/board.json`)).json(), B);
+  const xs: number[] = [], ys: number[] = [];
+  for (const poly of meta.skin.outline_mm as number[][][]) for (let i = 0; i + 1 < poly[0].length; i += 2) { xs.push(poly[0][i]); ys.push(poly[0][i + 1]); }
+  const want = [meta.frame.origin_kicad_mm[0] + (Math.min(...xs) + Math.max(...xs)) / 2, meta.frame.origin_kicad_mm[1] + (Math.min(...ys) + Math.max(...ys)) / 2];
+  const near = (a: number[]) => a.every((v, i) => Math.abs(v - want[i]) < 0.05);
+  expect(near((await hook(page)).target)).toBe(true);
+  for (const v of ["top", "bottom", "angled"]) {
+    await page.getByRole("button", { name: v, exact: true }).click();
+    await settled(page);
+    expect(near((await hook(page)).target), v).toBe(true);
+  }
+});
+
+test("3D: the axis legend turns with the camera; clicking Z looks straight down, X from the right", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/Mosaic_PCB604_REV_B/3d");
+  await expect(page.locator(".m3d-view .axis-gizmo")).toBeVisible();
+  const click = async (ball: string) => {
+    const b = (await hook(page)).balls;
+    await page.mouse.click(b[ball][0], b[ball][1]);
+    await page.waitForTimeout(100);
+    await settled(page);
+  };
+  const dir = async () => {
+    const s = await cam(page);
+    const d = s.position.map((v, i) => v - s.target[i]), n = Math.hypot(...d);
+    return { d: d.map((v) => v / n), up: s.up };
+  };
+  await click("Z+");
+  let s = await dir();
+  expect(s.d[1]).toBeGreaterThan(0.999);
+  expect(s.up[2]).toBeLessThan(-0.999);
+  await page.waitForTimeout(600);
+  expect((await site(page)).cam?.split(",").length).toBe(9);
+  await click("X+");
+  s = await dir();
+  expect(s.d[0]).toBeGreaterThan(0.999);
+  // with the drawer open the legend is still there and clickable
+  await page.getByRole("button", { name: /Customise/ }).first().click();
+  await click("Z-");
+  s = await dir();
+  expect(s.d[1]).toBeLessThan(-0.999);
 });

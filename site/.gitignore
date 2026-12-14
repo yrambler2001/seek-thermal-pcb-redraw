@@ -4,3 +4,6 @@ dist/
 public/data/
 test-results/
 playwright-report/
+# a machine's own settings (e.g. SITE_DEV_HOST=1: the dev server on the local network)
+.env.local
+.env.*.local

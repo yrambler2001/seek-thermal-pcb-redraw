@@ -6,12 +6,13 @@
 // list of layers), net.
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { AxisGizmo, TurnControls } from "./turn";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson } from "../data";
 import { setQuery } from "../router";
 import { buildBoard, type Board, type Geometry, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
+import { Fullscreen } from "./Fullscreen";
 
 type StackHook = { paints: number; extent?: () => number };
 
@@ -121,8 +122,9 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     sun.position.set(30, 80, 40);
     scene.add(sun);
     const camera = new THREE.PerspectiveCamera(35, el.clientWidth / el.clientHeight, 0.1, 5000);
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
+    // free rotation and the axis legend (./turn.ts, docs/SITE.md section 30)
+    const controls = new TurnControls(camera, renderer.domElement);
+    const gizmo = new AxisGizmo(el, (p) => controls.lookAlong(p.dir, p.up, { target: new THREE.Vector3() }));
     const [, , bw, bh] = m.frame.box_mm;
     const size = Math.max(bw, bh);
     const layers = stackOf(board);
@@ -135,8 +137,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     };
     let fitD = fitDist(exRef.current);
     const clip = (d: number) => { camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix(); };
-    camera.position.copy(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(fitD));
-    controls.target.set(0, 0, 0);
+    controls.set(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(fitD), new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
     clip(fitD);
     // a new spread (the slider) or viewer shape: the camera's distance scales with the fit, so the whole stack stays in
     // view at every slider position (and the user's own zoom / turn is kept); only the camera moves, nothing is drawn
@@ -283,12 +284,13 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       refit(exRef.current);
     });
     ro.observe(el);
-    renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+    renderer.setAnimationLoop(() => { controls.update(); gizmo.draw(camera); renderer.render(scene, camera); });
     return () => {
       gen++;
       ro.disconnect();
       renderer.setAnimationLoop(null);
       controls.dispose();
+      gizmo.dispose();
       planes.forEach((p) => { p.tex?.dispose(); (p.mesh.material as THREE.Material).dispose(); p.mesh.geometry.dispose(); });
       vg.dispose(); vm.dispose();
       renderer.dispose();
@@ -323,6 +325,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       </div>
       <div className="m3d-view" ref={host} role="img" aria-label={`The layers of ${m.id}, pulled apart`}>
         {status && <div className="m3d-status">{status}</div>}
+        <Fullscreen target={host} className="fs-bottom" />
       </div>
     </div>
   );

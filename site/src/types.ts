@@ -78,7 +78,12 @@ export interface SkinFace {
   height: string;
   colours: Record<string, string>;
   photo: Record<string, string> | null;
+  /** the 3D looks' class map (docs/SITE.md section 30), by long side */
+  cls?: Record<string, string> | null;
 }
+
+/** A 3D look palette (sRGB hex): bare mask, copper under the mask (its hue), finish, laminate, silk, hole, outline. */
+export type LookPalette = Record<"bare" | "cu" | "finish" | "laminate" | "silk" | "hole" | "edge", string>;
 
 export interface BoardMeta {
   id: string;
@@ -115,7 +120,12 @@ export interface BoardMeta {
   layers: LayerInfo[];
   photos: PhotoInfo[];
   renders: Partial<Record<"top" | "bottom" | "iso" | "thumb", string>>;
-  skin: (Record<"F" | "B", SkinFace> & { outline_mm: number[][][] }) | null;
+  skin: (Record<"F" | "B", SkinFace> & {
+    outline_mm: number[][][];
+    /** per face: P1 the board's own, P2 the owner's reference (blue / green), P3 KiCad-like */
+    palettes?: Record<"F" | "B", Record<"P1" | "P2" | "P3", LookPalette>> | null;
+    family?: "blue" | "green" | null;
+  }) | null;
   model3d: { glb: string; bytes: number } | null;
   files: Partial<Record<"schematic_pdf" | "boardview_html" | "schematic_json", { src: string; bytes: number }>>;
   downloads: Download[];

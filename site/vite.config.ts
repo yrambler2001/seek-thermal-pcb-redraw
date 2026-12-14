@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -19,7 +19,7 @@ const dataDir = process.env.SITE_DATA
     : path.resolve(here, "..", "work", "site", "data");
 
 const MIME: Record<string, string> = {
-  ".json": "application/json", ".svg": "image/svg+xml", ".avif": "image/avif", ".glb": "model/gltf-binary",
+  ".json": "application/json", ".svg": "image/svg+xml", ".avif": "image/avif", ".webp": "image/webp", ".glb": "model/gltf-binary",
   ".pdf": "application/pdf", ".html": "text/html; charset=utf-8", ".png": "image/png",
 };
 
@@ -83,15 +83,18 @@ function siteData(base: () => string): Plugin {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => {
+export default defineConfig(({ command, isPreview, mode }) => {
   const base = command === "build" || isPreview ? BASE : "/";
+  // SITE_DEV_HOST=1 in site/.env.local (a machine's own file, never committed): the dev server listens on the local
+  // network too (phones, other computers); without it, this machine only
+  const lan = loadEnv(mode, here, "SITE_").SITE_DEV_HOST === "1";
   return {
     base,
     plugins: [licenceExtra(), react(), siteData(() => base)],
     // the bundled libraries' licence notices (MIT / ISC ... ask for them with every copy): dist/third-party-licences.md,
     // linked from About (site review 2, S8)
     build: { target: "es2022", chunkSizeWarningLimit: 900, license: { fileName: "third-party-licences.md" } },
-    server: { port: 5178, strictPort: true },
+    server: { port: 5178, strictPort: true, ...(lan ? { host: true } : {}) },
     preview: { port: 5179, strictPort: true },
   };
 });
