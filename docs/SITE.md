@@ -40,7 +40,7 @@ Routes (hash; the query after `?` is the view state, section 9):
 | `#/b/<board>` | Board overview: renders, photos strip, facts, parts table | A |
 | `#/b/<board>/3d` | 3D model (GLB) | A (C: exploded stack) |
 | `#/b/<board>/layers` | Layers: A = photo / render swipe per layer; B = the full viewer | A, B |
-| `#/b/<board>/boardview` | the existing boardview page, embedded | A (B replaces it by a Layers preset) |
+| `#/b/<board>/boardview` | the boardview, a React view of the site (section 38) | A; React since section 38 |
 | `#/b/<board>/schematic` | A = the schematic PDF; C = the SVG sheets with cross-probing | A, C |
 | `#/b/<board>/downloads` | links to the release assets | A |
 | `#/pair/<sensor>+<main>` | Pair: both boards, the connector join map, the pair schematic | A (links + PDF), C (full) |
@@ -94,12 +94,13 @@ Features:
   nodes are named by reference: U7, C26, ...), click a part -> its row of the parts table.
 - Layers (simple): per layer the photo (preview, 2048 px long side; 4096 px when zoomed in) and the KiCad SVG in one
   pan / zoom box; photo / render / both, render opacity, a swipe line, top / bottom flip.
-- Boardview: the existing `<board>_boardview.html` in an iframe (+ "open on its own").
+- Boardview: the existing `<board>_boardview.html` in an iframe (+ "open on its own") (replaced by a React view:
+  section 38).
 - Schematic: the PDF (browser viewer; on phones a link).
 - Downloads: links to the release assets (open question 9).
 
 Data: `index.json`, `board.json`, `parts.json`, `layers/<L>.svg`, photo previews, `model.glb`, renders, the
-schematic PDF, the boardview page (section 5).
+schematic PDF, the boardview data (section 5).
 
 Acceptance:
 - Built and deployed by CI from a release tag only; the data step's checks pass (section 6); total size reported.
@@ -124,7 +125,7 @@ Features:
   schematic name); click a part -> part panel (value, MPN, manufacturer, replacement part, description, datasheet,
   pins with names and nets, side); Esc clears.
 - Search parts (ref, value, MPN) and nets (PCB and schematic names), keyboard first; the result centres the view.
-- Boardview preset (pads + part outlines + vias, both sides): replaces the embedded page; the `.brd` stays a download.
+- Boardview: a React view of its own (section 38) replaced the embedded page; the `.brd` and `.d356` stay downloads.
 
 Data: the photo tile pyramids, `art.json` (KiCad's merged layer polygons), `geometry.json` (with per-layer via sizes,
 drills, arcs), `parts.json` with pin names, `nets.json` (PCB name <-> schematic name).
@@ -183,7 +184,7 @@ data/
                                      the default look (section 35: npm run shots, after this tool; the Overview's
                                      default and the home tile); render3d/_shots.json, _bare_thumb.png (not published)
     schematic/<board>_schematic.pdf  (A)  schematic/sheet_<n>.svg, schematic.json (C)
-    boardview/<board>_boardview.html (A)
+    boardview/boardview.json, <board>.brd, <board>.d356   (section 38)
   pairs/<sensor>+<main>/
     pair.json                        (A: names, links; C: the join map)
     schematic/...                    (A: PDF; C: SVG sheets + schematic.json)
@@ -218,7 +219,8 @@ interface BoardMeta {
   shots?: Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>;   // section 35: the site's 3D render
   shot_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }>;
   shot_look?: string;
-  files: { schematic_pdf: string; boardview_html: string; downloads: { label: string; url: string; bytes?: number }[] };
+  files: { schematic_pdf, schematic_json, boardview_json, boardview_brd, boardview_d356: { src: string; bytes: number } };
+  downloads: { label: string; url: string; bytes?: number }[];
 }
 interface Part { ref: string; value: string; side: "F" | "B"; fp: string; dnp: boolean;
   mpn?: string; manufacturer?: string; replacement_mpn?: string; replacement_manufacturer?: string;
@@ -290,7 +292,7 @@ boards in ~10 min):
 | renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7). Since section 35 these are the Overview's "KiCad render" toggle and the fallback for data without the 3D-render shots (`render3d/`, made later by `npm run shots`) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
 | photos | per `photos.yaml` entry: rectify (section 7; `fa.Board`'s frame and fields), previews 1024 / 2048 / 4096, tile pyramid AVIF q50 (512 px) | `photos/<id>/...` (~20 s per photo) |
 | schematic | copy the PDF (A); `kicad-cli sch export svg` per sheet + `schematic.json` from the `.kicad_sch` files (tools/schcheck.py's parser: `load_hierarchy`, `place_symbol`) and the netlist (C) | `schematic/` |
-| boardview | copy `<B>_boardview.html` | `boardview/` |
+| boardview | `tools/site_boardview.py`: boardview.json from tools/boardview.py's reading of the board + copies of `<B>.brd`, `<B>.d356` (section 38) | `boardview/` |
 | pairs | `pair.json` from the pair map + both boards' pads / nets + the pair netlist; the pair PDF (A), sheets (C) | `pairs/<pair>/` |
 | index | `index.json`, `search.json`, the release assets list (`--assets`: the `gh release view --json assets` output) | |
 
@@ -403,14 +405,15 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 | `cmp`, `x` | compare mode (`swipe`, `layers`), split (0..1) | `cmp=swipe&x=0.42` |
 | `side` | `top` / `bottom` (the bottom view: mirrored in board space) | `side=bottom` |
 | `rot`, `fh`, `fv` | rotation (degrees, clockwise) and the user's flips (screen space, after the rotation); Layers, Boardview | `rot=90&fh=1` |
+| `vias`, `other`, `labels` | Boardview: `0` hides the vias / the other side / the labels | `labels=0` |
 | `l=photo:<slug>` | a photo on its own (the Photos / X-ray groups) | `l=photo:F.Mask` |
 | `show`, `outl` | more drawn layers (comma list); `outl=0` hides the part outlines | `show=In1.Cu,B.Cu` |
 | `skin` | the 3D board surface: (the 3D render), `photo` (old `measured` / `kicad` links: the 3D render) | `skin=photo` |
 | `look` | the 3D render's look (section 30); without it the board's default | `look=L1-P1-E1` |
 | `render` | Overview: `kicad` shows KiCad's renders; without it the site's 3D render (section 35) | `render=kicad` |
 | `shot` | 3D: `1` = the shot mode of `npm run shots` (the default look, no controls; section 35) | `shot=1` |
-| `net`, `part`, `pin` | the selection (`net` = the PCB net name, also in the schematic) | `net=GND`, `part=U2`, `pin=A1` |
-| `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) | `cx=8.1&cy=12.2&z=60` |
+| `net`, `part`, `pin` | the selection (`net` = the PCB net name, also in the schematic) (Layers, Boardview; the tab links keep them) | `net=GND`, `part=U2`, `pin=A1` |
+| `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) (Layers, Boardview; the tab links keep them) | `cx=8.1&cy=12.2&z=60` |
 | `cam` | 3D camera: position + target (mm) + up (section 30; old 6-number links still load) | `cam=10,-40,30,8,0,12,0,1,0` |
 | `sheet` | schematic sheet | `sheet=MCU` |
 | `v` | the release tag the link was made with | `v=v0.3.0` |
@@ -622,6 +625,13 @@ scratch copy only): KiCad's renders with the proposed colours are much closer to
 "Green" (`work/site/mask_colours_preview.jpg`: current | proposed | photo for Nano_PCB5070_REV_8, Mosaic_PCB604_REV_B,
 S304_Nano_27FPS); KiCad's lighting makes them look lighter than the photos.
 
+Since 2026-12-14 the boards' stack-ups carry KiCad render colours beside the measured ones (board.yaml `render_color`
+per mask, `render_colors` {dielectric, silk}; docs/METHOD.md step 9, 'Render colours'): the owner chose 'B1 step 7'
+for the green boards (bare mask rendered at the palette's #11775B, traces +7 L*) and 'A step 5' for the blue boards
+(bare mask rendered at each face's measured colour, traces +5 L*). KiCad's renders and GLBs now show these colours;
+the measured `color` (this section's table) stays the real colour that board.json's `mask`, the family and the 3D
+look's measured palette read, and the fab outputs keep printing it (schematic/reviews/kicad_render_colours_check.md).
+
 ## 20. The per-board and per-pair zips in `release.yml` (done 2026-12-14, commit f4c4b11)
 
 Applied as written below, with one change: every zip keeps the full zip's top folder `<repo>-<tag>/` (unzipping a
@@ -679,8 +689,8 @@ What exists (all generated files git-ignored; the data built from the Windows `o
   strip, parts table with pins, nets and the schematic's pin names), 3D (GLB, top / bottom / angled, parts on / off,
   click a part), Layers (photo / KiCad / both, opacity, swipe, top / bottom, pan / zoom / pinch / keys; the X-ray
   renders as photo-only layers; help notes for inner layers and X-rays), Boardview (the release's page in an
-  iframe), Schematic (the PDF), Downloads (release assets by name, files served by the site, the repository
-  folders), pair pages (both boards, the connector join map with both boards' nets: 24 rows on each pair, the pair
+  iframe; a React view since section 38), Schematic (the PDF), Downloads (release assets by name, files served by the
+  site, the repository folders), pair pages (both boards, the connector join map with both boards' nets: 24 rows on each pair, the pair
   PDF, its zip), About (method, notice, licences, credits, how to cite). The view state is in the URL.
 - 3D colours: KiCad's GLB export writes its colours as sRGB values into glTF's linear `baseColorFactor`, which three.js
   shows washed out; the viewer reads every material back as sRGB; neutral tone mapping (section 22: the parts' PBR
@@ -732,7 +742,8 @@ Pending for the CI integration (not testable here):
   independent of the top / bottom side, reset; URL `rot`, `fh`, `fv` (`src/viewxf.ts`: one transform for drawing,
   photo, swipe line and every hit test). The Boardview page (`tools/boardview_page.html`) has the same controls (keys
   r / R / h / v), keeps them in its own hash and reports them to the site (postMessage), which keeps them in its URL;
-  narrow screens: the page's side panel goes below the board. `boardview.py --check`: nine boards, 0 errors.
+  narrow screens: the page's side panel goes below the board. `boardview.py --check`: nine boards, 0 errors. (Since
+  section 38 the Boardview tab is a React view with the same controls and URL.)
 
 ## 23. Phase B as built (2026-12-15)
 
@@ -759,7 +770,7 @@ Pending for the CI integration (not testable here):
 - **Tests**: 30 smoke tests (desktop + mobile) pass, among them the pick test (click a pad's computed screen position
   -> its part and net) at three orientations; screenshots `work/site/screens/18-21_*` (net on all layers, part panel,
   deep zoom on the tiles, several layers with a net).
-- Not done (owner decision?): the Boardview tab stays the embedded boardview page (it has the orientation controls);
+- Not done then: the Boardview tab stayed the embedded page (done since: section 38);
   a site-wide search over all boards.
 
 - **Review of checkpoint 1** (`schematic/reviews/site_review_cp1.md`), applied (checkpoint 1b): the skin splits the
@@ -783,9 +794,11 @@ Pending for the CI integration (not testable here):
   middleware decodes as sirv does. `--check` now fails on a data path with characters other than letters, digits,
   `. _ - /`, and on a pair whose join map is empty or has nets on fewer than half its rows.
 - **pages.yml**: `workflow_dispatch` takes `site_ref` (default: the tag): the site's code (`site/`, `tools/site_data.py`,
-  `site_geometry.py`, `boardview_page.html`) from that commit, the board data from the tag's release; the attach step
-  replaces `site-data-<tag>.zip` (`--clobber`). `site_data.py` puts the release's boardview data into this checkout's
-  `boardview_page.html` (the site's Boardview tab needs the page of its own version).
+  `site_geometry.py`, `boardview_page.html`; since section 38: `site_boardview.py` and `boardview.py` instead of
+  `boardview_page.html`) from that commit, the board data from the tag's release; the attach step replaces
+  `site-data-<tag>.zip` (`--clobber`). (Until section 38) `site_data.py` put the release's boardview data into this
+  checkout's `boardview_page.html` (the site's Boardview tab needs the page of its own version); since then step
+  `boardview` builds the tab's JSON from the release's board with this checkout's tools.
 
 ## 25. Phase C as built (2026-12-15)
 
@@ -895,10 +908,9 @@ Pending for the CI integration (not testable here):
   variables, so the viewer resizes and its ResizeObserver fits it again (deck.gl canvases, picking and the schematic
   checked by a smoke test). The state per panel kind on this device: localStorage
   `seek-thermal-pcb-redraw:panel:<kind>` (`layers-left`, `layers-right`, `schematic-left`, `schematic-right`,
-  `boardview-right`), not the URL. Phones (<= 900 px): the panels stack below the viewer as before, whatever the state.
-  The boardview page (`tools/boardview_page.html`) has the same for its info panel.
-- **Full screen** (`site/src/components/Fullscreen.tsx`): a button on each viewer (Layers, Schematic; Boardview: the
-  page's own toolbar button, which asks the site by postMessage) and the `F` key (not while typing in a field, not
+  `boardview-left`, `boardview-right`), not the URL. Phones (<= 900 px): the panels stack below the viewer as before,
+  whatever the state.
+- **Full screen** (`site/src/components/Fullscreen.tsx`): a button on each viewer (Layers, Schematic, Boardview) and the `F` key (not while typing in a field, not
   with Ctrl / Alt / Cmd); Esc leaves. The Fullscreen API on the viewer's box (panels + view); where it is missing or
   refused (iPhone Safari) a fixed full-window mode whose button is the close button. Inside, the view fills the
   screen and the panels float over it as drawers (strips at the edges; their own state, closed at first, key
@@ -910,9 +922,8 @@ Pending for the CI integration (not testable here):
   `site/public/theme.js` (a file, not an inline script: the page's CSP allows scripts from 'self' only;
   `vite-ignore` keeps Vite from bundling it), then `site/src/theme.ts`. Default: the system's
   (`prefers-color-scheme`, followed live); a choice is kept in localStorage (`seek-thermal-pcb-redraw:theme`);
-  choosing the system's own theme stores nothing, so the site follows the system again. The boardview page reads the
-  same key (same origin) and follows changes through the `storage` event; its board colours stay, only the page
-  around it changes. The viewers' stages (Layers, 3D, the pair's boards) stay dark in both themes, like KiCad's
+  choosing the system's own theme stores nothing, so the site follows the system again. The Boardview tab's panels
+  follow the theme; its stage keeps the board colours (section 38). The viewers' stages (Layers, 3D, the pair's boards) stay dark in both themes, like KiCad's
   canvas; the schematic sheet keeps KiCad's paper look in both (its colours are KiCad's own, and a dark sheet would
   need a re-coloured SVG); the render backdrops on home / Overview follow the theme.
 - **Boardview tab scrolled the page** (a bug): the boardview page's `saveState()` ran while the iframe was still
@@ -921,7 +932,8 @@ Pending for the CI integration (not testable here):
   scrolled the site's page to its end (68 px at 1440 x 900, 288 px on a phone). Found by logging every scroll, focus,
   scrollIntoView and replaceState in both frames; removing only that replaceState removed the scroll. Now the page
   writes its hash only on a change and never an empty `#`. `site_data.py --only files` puts the new page into the
-  data (it also goes into the release zips through `boardview.py`).
+  data (it also goes into the release zips through `boardview.py`). (The iframe is gone since section 38;
+  boardview.spec.ts keeps the no-scroll test.)
 - **Tests**: smoke tests for the full width at 1920 px, the panel collapse (viewer width, deck canvases, the fit,
   picking after the resize, kept on reload; the schematic), phones keeping the stacked panels, full screen through the
   API (F, drawers, F typed in the search does nothing) and the fallback (API removed: fixed full window, Esc, the
@@ -1379,3 +1391,60 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
   px); `CI=1 --grep "3D|overview|home"` 55 passed, 27 skipped, 0 failed (24.8 min; camera.spec.ts 9.0 min of it).
   UI screenshots: `work/site/angled/ui/` (sheet_fov*.png, sheet_gloss_zoom.png, drawer_*.png); the measurements and
   logs: `work/site/angled/` (PROGRESS.md, measure/, linux/).
+
+## 38. React Boardview (the owner, 2026-12-14)
+
+The owner: "i want react boardview, no downloadable boardview html, only raw boardview file to be viewed by a common
+viewer".
+
+- **The tab** (`site/src/components/Boardview.tsx` + `Boardview.css`, lazy: its code (25.3 kB, 9.1 kB gzip; CSS
+  1.4 / 0.6 kB) and its data load only when the tab opens; the first load is unchanged). No iframe, no page of its
+  own: the Layers grid (`.lv .lvb`): a left panel "View" (search, side, vias / other side / labels, orientation:
+  rotate 90, flips, free rotation, zoom, fit, reset; the colour key; the raw files), the view, a right panel "Info"
+  (nothing selected: the board, how to use it, its counts; a part; a net; a search's list / "not found").
+  Collapsible panels (kinds `boardview-left`, `boardview-right`: the old page's key, so its stored state carries
+  over), full screen with drawers (F, `Fullscreen.tsx`), the phone layout (view first, Info under it, View below),
+  the site's theme on the panels; the stage stays dark in both themes with the old page's board colours.
+- **Drawn** on one 2D canvas (the largest board: Compact_Pro 74 parts / 317 pads / 137 vias; one Path2D per pad
+  and body, built once; pan / zoom only redraw, no React render), through `src/viewxf.ts` (side, rotation, flips;
+  every hit test through its inverse; pads hit with isPointInPath on the same paths).
+- **Every feature of the old page**: top / bottom (the bottom seen from below, mirrored), the real pad shapes
+  (round / oval / rect / roundrect / custom / chamfered), part bodies (Fab, else courtyard), vias (through on both
+  sides, a blind one on its side), through-hole drills; the other side faint (switch), vias (switch), labels
+  (switch: part refs by zoom, pin numbers once a pad is 16 px); click a pad or via -> its net on both sides (the
+  other side's pads as dashed rings, also with "other side" off), "clicked: pad REF.PIN"; a pad with no net -> its
+  part; click a part -> value, order code, replacement, description, footprint, side, pins with their nets; search
+  (Enter: a ref -> the part, zoomed to it on its side; a net exactly, else the nets holding the text: one -> it,
+  several -> a list); hover tooltip; rotate 90 / flips / slider / reset; fit; the colour key; keys Space (side),
+  0 (fit), r / R, h / v, F (full screen), Esc (clear; in full screen it leaves only).
+  Added: pin names from parts.json (when loaded), MPN / value search, + / -, arrows, / (search), double click
+  zooms, pinch zoom and one-finger pan, a "⇄ bottom / top" button on the view (phones), "zoom to it", links to the
+  part / net in Layers, 3D, the schematic and the datasheet.
+- **URL** (section 9): `side`, `rot`, `fh`, `fv` (as before: the old tab's links open the same view), `net`, `part`,
+  `pin` (a clicked pad = all three), `z` / `cx` / `cy` in Layers' frame (board-frame mm: the Layers and Boardview
+  tab links keep side, orientation, selection and camera), `vias=0`, `other=0`, `labels=0`. `side=B` / `side=T`
+  (the old page's own hash values) are read and rewritten as `bottom` / nothing. A link with a part and no camera
+  zooms to the part when the tab opens (on its side unless the link names one); a net / part not on the board says
+  so. Selections push history entries; the camera replaces the entry (350 ms after the move).
+- **Data** (`tools/site_boardview.py`, step `boardview` of `site_data.py`; `site_data.py` has only the hooks):
+  `boards/<B>/boardview/boardview.json` from `tools/boardview.py`'s own `load()` (the model the `.brd` is written
+  from) + copies of `<B>.brd` and `<B>.d356` (Downloads, and the View panel's "Files"). Format `boardview/1`: KiCad
+  mm (y down); `pads` [part, num, x, y, side, shape, w, h, angle, rratio, poly, net, tht], `vias` [x, y, d, drill,
+  net, side], `parts` {ref, side, tht, value, mpn, mfr, rmpn, rmfr, desc, fp, dnp, body, bb}, `nets`, `loops`,
+  `origin_brd_mm` (the .brd's origin), `counts`. Sizes: 16.7-50.4 kB (3.9-10.4 kB gzip) per board (the old pages
+  were 46-79 kB). board.json `files`: `boardview_json`, `boardview_brd`, `boardview_d356` (no `boardview_html`).
+  `--check`: the `.brd` copy read back by OpenBoardView's rules and byte-equal to the board folder's; every part of
+  the .brd in the JSON in the same order and side, each part's pins with the .brd's nets at the .brd's positions
+  (within 1 mil through `origin_brd_mm`), the same pad nets, the counts equal (nine boards: 0 problems, worst
+  0.63-0.7 mil).
+- **No HTML any more**: `tools/boardview.py` writes the `.brd` (and with `--check` the `.d356`) only and removes a
+  `<B>_boardview.html` of earlier runs; `tools/boardview_page.html` is gone (ci_checks.py LINK_ALLOW names it, as
+  the sections above do); `publish_export.py`: boardview = `.brd` + `.d356` (an `.html` is no published kind);
+  pages.yml copies `site_boardview.py` + `boardview.py` from `site_ref` instead of the page template; the Downloads
+  tab lists `<B>.brd` ("opens in OpenBoardView, FlexBV and other boardview viewers") and `<B>.d356`.
+- **Tests**: `site/tests/boardview.spec.ts` (13 tests x desktop / phone): no page scroll on opening or clicking, a
+  pad's net on both sides (canvas pixels in the net's colour on each side), a part's pins, search, URL state / old
+  links / the camera on reload / shared with Layers / back, keys and hover, theme, full screen (API and fallback),
+  panels, phones (tap, pinch, pan), all nine boards without console errors, the lazy load, the raw files in
+  Downloads. smoke.spec.ts: the four iframe tests went (their content is in the new file), the 1920 px layout and
+  the theme tests adapted.
