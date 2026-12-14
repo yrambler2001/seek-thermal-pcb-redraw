@@ -52,7 +52,7 @@ const setLook = async (page: Page, look: string | null) => {
     location.hash = path + (sp.toString() ? "?" + sp.toString() : "");
   }, look);
   await expect.poll(() => site(page).look).toBe(look ?? undefined);
-  await frames(page, 3);                           // the look is applied before the next frames
+  await frames(page);                              // the look is applied before the next frame
 };
 const BLUE = "L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
 const GREEN = "L2-PG-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
@@ -114,6 +114,7 @@ test("3D look tokens: fv / pg round-trip, the defaults are not written, old link
 });
 
 test("3D Customise: the Field of view and Parts gloss sliders write fv / pg; Start from and apply to every board carry them", async ({ page }) => {
+  test.slow();                                  // two 3D loads, ~15 changes: over a minute in software WebGL on 4 CPUs
   const errs = errors(page);
   await open3d(page, "./#/b/Compact_PN_297_REV_2/3d");
   await page.getByRole("button", { name: /Customise/ }).first().click();
@@ -169,6 +170,7 @@ test("3D Customise: the Field of view and Parts gloss sliders write fv / pg; Sta
 
 test("3D field of view: the board keeps its size on screen from orthographic to 70 degrees (top and angled views)", async ({ page }) => {
   desktopOnly();
+  test.slow();                                  // twelve looks drawn: about a minute in software WebGL on 4 CPUs
   const B = "Compact_Pro_PN_714_REV_D";
   await open3d(page, `./#/b/${B}/3d`);
   const sizes: Record<string, Record<number, number>> = {};
@@ -302,6 +304,7 @@ test("3D on phones at a wide field of view: the board stays in view above the Cu
 
 test("3D parts gloss: the default 0.60 = the loaded roughness ^ 0.6; 1.00 = the parts as loaded; a change moves the parts' pixels, not the board's", async ({ page }) => {
   desktopOnly();
+  test.slow();                                  // six full-canvas reads and looks: minutes in software WebGL on 4 CPUs
   const B = "S304_Nano_27FPS";                     // the coil (copper metal), plastic, metal pins
   await open3d(page, `./#/b/${B}/3d`);
   await page.getByRole("button", { name: "angled", exact: true }).click();
