@@ -176,7 +176,7 @@ data/
     photos/<photo id>/preview_4096.avif          (A only: phase A's zoomed swipe; B serves it from the tiles)
     photos/<photo id>/tiles/<z>/<x>_<y>.avif     (B) 512 px tiles, z = 0 the smallest level
     model.glb                        3D model (optimised)
-    render/top.avif, bottom.avif, iso.avif, thumb.avif
+    render/top.avif, bottom.avif, iso.avif, thumb.avif, thumb_photo.avif (the photo in thumb's pixel box, section 7)
     schematic/<board>_schematic.pdf  (A)  schematic/sheet_<n>.svg, schematic.json (C)
     boardview/<board>_boardview.html (A)
   pairs/<sensor>+<main>/
@@ -194,7 +194,8 @@ interface SiteIndex {
   release: { tag: string; commit: string; built: string; kicad: "10.0.8"; url: string;
              assets: { name: string; url: string; bytes: number }[] };
   boards: { id: string; group: "camera" | "sensor"; model: string; rev: string; marking: string;
-            copper: number; size_mm: [number, number]; used_with: string[]; thumb: string; photo_thumb: string }[];
+            copper: number; size_mm: [number, number]; used_with: string[]; thumb: string; photo_thumb: string;
+            thumb_size: [number, number]; thumb_board_px: [number, number, number, number] }[];
   pairs: { id: string; sensor: string; main: string; complete: string }[];
   licences: { hardware: "CERN-OHL-S-2.0"; docs_photos: "CC-BY-SA-4.0"; tools_site: "MIT" };
 }
@@ -277,7 +278,7 @@ boards in ~10 min):
 | parts / nets | footprint fields + `kicad-cli sch export netlist` (pin names, types, schematic nets); PCB <-> schematic net names by shared pads (the parity check guarantees equal pad sets) | `parts.json`, `nets.json` |
 | layer SVGs | `kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet --drill-shape-opt 2 -l <L>`, then normalised (section 5) | `layers/*.svg` |
 | 3D | `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` (parts included); `asset.copyright` set; export date stripped; joined / quantised / meshopt in the web job | `model.glb` (4-7 s) |
-| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF | `render/*` (5-10 s each) |
+| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
 | photos | per `photos.yaml` entry: rectify (section 7; `fa.Board`'s frame and fields), previews 1024 / 2048 / 4096, tile pyramid AVIF q50 (512 px) | `photos/<id>/...` (~20 s per photo) |
 | schematic | copy the PDF (A); `kicad-cli sch export svg` per sheet + `schematic.json` from the `.kicad_sch` files (tools/schcheck.py's parser: `load_hierarchy`, `place_symbol`) and the netlist (C) | `schematic/` |
 | boardview | copy `<B>_boardview.html` | `boardview/` |
@@ -339,6 +340,22 @@ Two things the site must explain (a short help note on the Layers tab): on the c
 drilled holes sit ~2-3 mil off the drawn vias while the artwork matches (the fab's inner-layer artwork offset,
 recorded in `frame.yaml`; the field maps the artwork); and the sensor boards' "inner photos" are X-rays of all layers
 at once. S304_Nano_27FPS's F.Cu is seen through the mask and too faint for the automatic via check.
+
+**The home tiles' hover photo** (the owner, 2026-12-14: the photo showed smaller than the render; now the board stays
+put and only its look changes). `kicad-cli pcb render` is orthographic and centres the board's box; the render step
+also renders the bare board (every 3D model `(hide yes)`, `--quality basic`: the same camera, 4.5 s) and measures its
+box (sub-pixel edges); the crop and the two resizes carry it into `thumb.avif` (`render/_render.json`, board.json
+`render_frames`, index.json `thumb_board_px` / `thumb_size`). Step `thumb` resamples the rectified F.Mask photo
+(`preview_2048`) into exactly that pixel box (Lanczos over a sub-pixel source box) and cuts it to the outline:
+`render/thumb_photo.avif` = index.json `photo_thumb`, the same size as the render, so one CSS box shows both. The
+tile crossfades in 200 ms (the arriving image ease-out, the leaving one ease-in: hardly a dip; none with
+`prefers-reduced-motion`); phones as before. `--check`: the bare board, cropped and resized as the thumb, against the
+outline drawn at the recorded box, IoU >= 0.97 (0.998-0.9999 on the nine boards). Overlay check (a separate bare render,
+`work/site/home_align/`): the site photo's board vs KiCad's IoU 0.998-0.9999, box edges within 0.12 px (0.03 % of the
+tile); the photo's OWN board (the uncut photo, segmented from its black background) vs KiCad's IoU 0.969-0.996, side
+medians within 5 px (1.04 %): the photographed edge lies up to 13 mil outside the drawn outline on some sides
+(Compact_Pro_PN_714_REV_D top), which the cut hides. Smoke test: both images the same screen box, the photo's alpha
+box = `thumb_board_px`, its board on the render's solid pixels.
 
 ## 8. Rendering and app choices
 

@@ -17,6 +17,72 @@ test("home lists the nine boards and the five pairs", async ({ page }) => {
   expect(errs).toEqual([]);
 });
 
+// The owner, 2026-12-14: the hover photo at the render's scale. site_data.py resamples the photo into the render thumb's
+// pixel box (index.json thumb_board_px = the board's box in both): both images get the same screen box, the photo's
+// own board (its alpha) lies at thumb_board_px and on the render's solid pixels; a 150-250 ms crossfade, none with
+// prefers-reduced-motion.
+test("home: the hover photo shows the board at the render's place and scale", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover");
+  const errs = errors(page);
+  await page.goto("./");
+  const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
+  const tiles = page.locator(".tile");
+  await expect(tiles).toHaveCount(9);
+  for (let i = 0; i < 9; i++) {
+    const b = index.boards[i];
+    expect(b.thumb_board_px, b.id).toHaveLength(4);
+    const tile = tiles.nth(i);
+    await tile.scrollIntoViewIfNeeded();
+    await tile.locator("a").hover();
+    const imgs = tile.locator(".thumb img");
+    await expect(imgs.nth(0)).toHaveClass(/hide/);
+    await expect(imgs.nth(1)).not.toHaveClass(/hide/);
+    await expect.poll(() => imgs.nth(1).evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+    const [r, p, on] = await imgs.evaluateAll(async (els) => {
+      const res = await Promise.all(els.map(async (e) => {
+        const img = e as HTMLImageElement;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const g = c.getContext("2d", { willReadFrequently: true })!;
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        const solid = new Uint8Array(c.width * c.height);
+        let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+        for (let y = 0; y < c.height; y++)
+          for (let x = 0; x < c.width; x++)
+            if (d[(y * c.width + x) * 4 + 3] >= 128) {
+              solid[y * c.width + x] = 1;
+              x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1);
+            }
+        const q = img.getBoundingClientRect();
+        return { rect: [q.x, q.y, q.width, q.height], size: [c.width, c.height], box: [x0, y0, x1, y1], solid };
+      }));
+      const [a, b] = [res[0].solid, res[1].solid];
+      let n = 0, both = 0;
+      if (a.length === b.length) for (let k = 0; k < b.length; k++) if (b[k]) { n++; if (a[k]) both++; }
+      const strip = ({ rect, size, box }: { rect: number[]; size: number[]; box: number[] }) => ({ rect, size, box });
+      return [strip(res[0]), strip(res[1]), n ? both / n : 0] as const;
+    });
+    // the same pixel box, shown in the same screen box
+    expect(p.size, b.id).toEqual(r.size);
+    expect(p.size, b.id).toEqual(b.thumb_size);
+    for (let k = 0; k < 4; k++) expect(Math.abs(p.rect[k] - r.rect[k]), `${b.id} screen box`).toBeLessThan(0.5);
+    // the photo's board at the recorded board box (1 px: its anti-aliased edge)
+    for (let k = 0; k < 4; k++) expect(Math.abs(p.box[k] - b.thumb_board_px[k]), `${b.id} board box`).toBeLessThanOrEqual(1.01);
+    // ... and on the render's solid pixels (the render's drilled holes and edge pixels aside)
+    expect(on, `${b.id}: the photo's board on the render's`).toBeGreaterThan(0.97);
+    await page.mouse.move(0, 0);
+  }
+  const fade = await tiles.first().locator(".thumb img").first().evaluate((e) => parseFloat(getComputedStyle(e).transitionDuration));
+  expect(fade).toBeGreaterThanOrEqual(0.15);
+  expect(fade).toBeLessThanOrEqual(0.25);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await tiles.first().locator(".thumb img").first().evaluate((e) => parseFloat(getComputedStyle(e).transitionDuration))).toBe(0);
+  expect(errs).toEqual([]);
+});
+
 for (const board of ["Nano_PCB5070_REV_8", "S304_Nano_27FPS", "Mosaic_PCB604_REV_B"]) {
   test(`${board}: every tab loads`, async ({ page }) => {
     const errs = errors(page);

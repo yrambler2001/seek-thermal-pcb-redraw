@@ -22,20 +22,22 @@ work/site/data, git-ignored):
   boards/<B>/skin/                   the 3D board faces (docs/SITE.md sections 22 / 30): the old look's painted colour,
                                      roughness / metalness and height maps (<S>_color_<N>.avif, _orm, _height), and the
                                      looks' class maps <S>_cls_{2048,4096}.webp (lossless) + palettes in _skin.json
+  boards/<B>/render/thumb_photo.avif the top photo in thumb.avif's exact pixel box, cut to the outline (the home tile)
   boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
   boards/<B>/schematic/sheet_<n>.svg, schematic.json   the sheets (kicad-cli) and their symbols, wires, labels, texts,
                                      sheet blocks (docs/SITE.md sections 25, 31); pairs/<S>+<M>/schematic/ the same
   pairs/<S>+<M>/pair.json, <S>_<M>_schematic.pdf   the pair map's join table with both boards' nets, the pair PDF
 
---only STEPS   comma list of geometry, parts, svg, glb, render, photos, skin, schematic, files (default all;
-               schematic also does the pairs' schematics); index.json and the
+--only STEPS   comma list of geometry, parts, svg, glb, render, photos, thumb, skin, schematic, files (default all;
+               schematic also does the pairs' schematics; thumb also runs after render or photos); index.json and the
                boards' board.json are always rewritten from what is in DIR
 --check        the data checks (any problem -> exit 1): the SVG viewBoxes equal the frame; the origin equals
                board.yaml kicad_origin; the zone fills have the .kicad_pcb's polygon / point counts per layer; every pad
                position equals the board's IPC-D-356 (boardview/<B>.d356) within 3 um (its resolution: 0.1 mil); the copper artwork lies on the
                rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); the schematic (every
                symbol a part, every net cross-probed, every sheet block opening a sheet, inside its sheet); no personal data in any
-               file (tools/publish_export.py's rules); the size budget (600 MB)
+               file (tools/publish_export.py's rules); the size budget (600 MB); the home thumb: KiCad's render of
+               the bare board in thumb.avif vs the outline drawn at the recorded board box, IoU >= 0.97
 --mask-colours FILE  a PREVIEW of proposed solder-mask colours (work/site/mask_colours.yaml: {board: {F: '#RRGGBB',
                B: ...}}): written into the scratch copy's stackup before the GLB / render export only; the board files
                are not touched (docs/SITE.md section 19: the orchestrator applies them to board.yaml later)
@@ -91,7 +93,7 @@ Q_TILE = 50                     # the owner's answer 3
 Q_PREVIEW = 55              # AVIF quality of the previews (the tiles of phase B: q50, the owner's answer 3)
 Q_RENDER = 60
 BUDGET_MB = 600
-STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "skin", "schematic", "files")
+STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "thumb", "skin", "schematic", "files")
 NON_CU = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab", "Edge.Cuts"]
 # the app's layer colours (KiCad's default theme, slightly lifted for a dark background)
 COLOURS = {"F.Cu": "#c83434", "In1.Cu": "#7fc87f", "In2.Cu": "#ce7d2c", "In3.Cu": "#4fcbcb", "In4.Cu": "#db628b",
@@ -310,35 +312,159 @@ def step_glb(B: str, proj: Path, bout: Path):
     glb_patch(f, bout / "model.glb")
 
 
-def crop_alpha(im: Image.Image, pad=12) -> Image.Image:
+def alpha_box(im: Image.Image, pad=12) -> tuple:
+    """The box of im's visible pixels (alpha > 8) plus `pad`, within the image."""
     bb = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
     if not bb:
-        return im
+        return (0, 0, im.width, im.height)
     x0, y0, x1, y1 = bb
-    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+    return (max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad))
 
 
-def step_render(B: str, proj: Path, bout: Path):
+THUMB_IOU_MIN = 0.97
+
+
+def left_edge(cov: np.ndarray) -> float:
+    """The leftmost edge of a shape in `cov` (coverage 0..1, rows x columns; edge convention: pixel i spans [i, i+1)):
+    per row x_ref minus the coverage summed left of x_ref (x_ref = 2 px past the row's first full pixel: exact for a
+    straight anti-aliased edge); the minimum over the rows = the straight part of the side."""
+    best = None
+    for row in cov:
+        full = np.flatnonzero(row >= 0.99)
+        if len(full):
+            x_ref = min(len(row), int(full[0]) + 2)
+            e = x_ref - float(row[:x_ref].sum())
+            best = e if best is None else min(best, e)
+    return best
+
+
+def shape_box(cov: np.ndarray) -> list:
+    """[left, top, right, bottom] of the shape in `cov`, sub-pixel (left_edge on each side)."""
+    H, W = cov.shape
+    return [left_edge(cov), left_edge(cov.T), W - left_edge(cov[:, ::-1]), H - left_edge(cov.T[:, ::-1])]
+
+
+def outline_coverage(outline: list, size: tuple, box: list, mm: tuple, ss: int = 8) -> np.ndarray:
+    """The board outline (geometry.json, um) drawn into a size = (W, H) image whose board box (edge convention) is
+    `box` = [x0, y0, x1, y1] px for the board's mm = (w, h): coverage 0..255, 8 x 8 supersampled."""
+    W, H = size
+    kx, ky = (box[2] - box[0]) / mm[0], (box[3] - box[1]) / mm[1]
+    SH = 4
+    im = np.zeros((H * ss, W * ss), np.uint8)
+    for poly in outline:
+        rings = []
+        for r in poly:
+            a = np.asarray(r, float).reshape(-1, 2) / 1000.0
+            uv = np.stack([(box[0] + a[:, 0] * kx) * ss - 0.5, (box[1] + a[:, 1] * ky) * ss - 0.5], 1)
+            rings.append(np.round(uv * (1 << SH)).astype(np.int32))
+        cv2.fillPoly(im, rings, 255, cv2.LINE_8, SH)
+    return cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
+
+
+def filled(mask: np.ndarray) -> np.ndarray:
+    """The mask with its holes filled (the drilled holes of a render; every board outline is one ring)."""
+    cnts, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    out = np.zeros(mask.shape, np.uint8)
+    cv2.drawContours(out, cnts, -1, 1, -1)
+    return out > 0
+
+
+def step_render(B: str, proj: Path, bout: Path, geo: dict):
+    """top / bottom / iso (kicad-cli pcb render, stack-up colours, transparent), cropped to their alpha. The home
+    tile's thumb maps the board exactly (docs/SITE.md sections 6, 7): a basic-quality render of a copy with every 3D
+    model hidden (the same camera: kicad-cli centres the board's box; basic and high place it alike) gives the board's
+    box in render px; the crop and the resizes carry it into top.avif and thumb.avif -> render/_render.json (+ the
+    check: that bare board, cropped and resized the same way, against the outline drawn with the mapping, IoU)."""
     d = bout / "render"
     d.mkdir(parents=True, exist_ok=True)
     jobs = {"top": ["--side", "top", "-w", "1600", "-h", "1600"],
             "bottom": ["--side", "bottom", "-w", "1600", "-h", "1600"],
             "iso": ["--side", "top", "--rotate", "-40,0,30", "--zoom", "0.8", "-w", "1600", "-h", "1200"]}
+    pcb = proj / f"{B}.kicad_pcb"
+
+    def render(f, args, quality="high", src=pcb):
+        run([KCLI, "pcb", "render", "--quality", quality, "--use-board-stackup-colors", "--background", "transparent",
+             *args, "-o", f, src])
+        return Image.open(f).convert("RGBA")
 
     def one(k):
-        f = proj / f"_render_{k}.png"
-        run([KCLI, "pcb", "render", "--quality", "high", "--use-board-stackup-colors", "--background", "transparent",
-             *jobs[k], "-o", f, proj / f"{B}.kicad_pcb"])
-        im = crop_alpha(Image.open(f).convert("RGBA"))
+        raw = render(proj / f"_render_{k}.png", jobs[k])
+        box = alpha_box(raw)
+        im = raw.crop(box)
         im.thumbnail((1200, 1200), Image.LANCZOS)
         im.save(d / f"{k}.avif", "AVIF", quality=Q_RENDER, speed=6)
+        info = {"image": list(raw.size), "crop": list(box), "size": list(im.size)}
         if k == "top":
             t = im.copy()
             t.thumbnail((480, 480), Image.LANCZOS)
             t.save(d / "thumb.avif", "AVIF", quality=Q_RENDER, speed=6)
+            info["thumb_size"] = list(t.size)
+            # the board alone, the same camera
+            bare = proj / f"_bare_{B}.kicad_pcb"
+            bare.write_text(re.sub(r'(\(model\s+"[^"]*")', r"\1 (hide yes)", pcb.read_text(encoding="utf-8")),
+                            encoding="utf-8", newline="\n")
+            araw = render(proj / "_render_bare.png", jobs[k], "basic", bare).getchannel("A")
+            if araw.size != raw.size:
+                raise RuntimeError(f"{B}: the bare render is {araw.size}, the render {raw.size}")
+            info["bare_alpha"] = araw
+        return k, info
 
     with cf.ThreadPoolExecutor(3) as ex:
-        list(ex.map(one, jobs))
+        res = dict(ex.map(one, jobs))
+    top = res["top"]
+    araw = top.pop("bare_alpha")
+    rb = shape_box(np.asarray(araw, np.float32) / 255)           # the board's box in the raw render
+    cx0, cy0, cx1, cy1 = top["crop"]
+    mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
+
+    def carry(size):
+        sx, sy = size[0] / (cx1 - cx0), size[1] / (cy1 - cy0)
+        return [round((rb[0] - cx0) * sx, 3), round((rb[1] - cy0) * sy, 3), round((rb[2] - cx0) * sx, 3),
+                round((rb[3] - cy0) * sy, 3)]
+    tsize = top.pop("thumb_size")
+    frames = {"top": {"size": top["size"], "board_px": carry(top["size"])},
+              "thumb": {"size": tsize, "board_px": carry(tsize)}}
+    # the check: the bare board in the thumb (the same crop and resizes) against the outline drawn with the mapping
+    tb = frames["thumb"]["board_px"]
+    a_t = araw.crop(tuple(top["crop"])).resize(tuple(top["size"]), Image.LANCZOS).resize(tuple(tsize), Image.LANCZOS)
+    m_r = filled(np.asarray(a_t) >= 128)
+    m_o = outline_coverage(geo["outline"], tsize, tb, mm) >= 128
+    iou = float((m_r & m_o).sum() / max(1, (m_r | m_o).sum()))
+    kx, ky = (rb[2] - rb[0]) / mm[0], (rb[3] - rb[1]) / mm[1]
+    write_json(d / "_render.json", {"renders": res, "board_px_raw": [round(v, 3) for v in rb],
+                                    "px_per_mm_raw": [round(kx, 4), round(ky, 4)], "frames": frames,
+                                    "check": {"iou": round(iou, 4), "aspect": round(kx / ky, 5)}}, pretty=True)
+    return {"iou": round(iou, 4), "aspect": round(kx / ky, 5)}
+
+
+def step_thumb(B: str, bout: Path, geo: dict):
+    """render/thumb_photo.avif: the board's top photo (the rectified F.Mask photo's 2048 px preview) resampled into
+    thumb.avif's exact pixel box (the board box of render/_render.json; Lanczos over a sub-pixel source box), its alpha
+    the board outline: on the home page the photo replaces the render on the same outline (the owner, 2026-12-14)."""
+    rj = bout / "render" / "_render.json"
+    ent = next((e for e in photo_entries(B) if "F.Mask" in e["layers"]), None)
+    if not rj.exists() or not ent:
+        return None
+    f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
+    if not f.exists():
+        return None
+    th = json.loads(rj.read_text(encoding="utf-8"))["frames"]["thumb"]
+    (tw, tht), (x0, y0, x1, y1) = th["size"], th["board_px"]
+    mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
+    kx, ky = (x1 - x0) / mm[0], (y1 - y0) / mm[1]                # thumb px per mm
+    src = Image.open(f).convert("RGB")
+    W8, H8 = frame_of(geo)["grid_px"]
+    spx, spy = S_PX_PER_MIL * src.width / W8, S_PX_PER_MIL * src.height / H8   # preview px per mil
+    # thumb (edge convention) -> board mm -> preview (edge convention: board mil + the margin, times px per mil)
+    box = [((0 - x0) / kx / MIL_MM + MARGIN_MIL) * spx, ((0 - y0) / ky / MIL_MM + MARGIN_MIL) * spy,
+           ((tw - x0) / kx / MIL_MM + MARGIN_MIL) * spx, ((tht - y0) / ky / MIL_MM + MARGIN_MIL) * spy]
+    pad = int(math.ceil(max(0.0, -box[0], -box[1], box[2] - src.width, box[3] - src.height))) + 2
+    canvas = Image.new("RGB", (src.width + 2 * pad, src.height + 2 * pad))
+    canvas.paste(src, (pad, pad))
+    im = canvas.resize((tw, tht), Image.LANCZOS, box=tuple(v + pad for v in box)).convert("RGBA")
+    im.putalpha(Image.fromarray(outline_coverage(geo["outline"], (tw, tht), th["board_px"], mm)))
+    im.save(bout / "render" / "thumb_photo.avif", "AVIF", quality=Q_RENDER, speed=6)
+    return {"photo": "+".join(ent["layers"]), "size": [tw, tht]}
 
 
 # ------------------------------------------------------------------------------------------------- photos
@@ -1115,8 +1241,10 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
             skin[side]["cls"] = cls or None
         skin["palettes"] = colours.get("palettes")
         skin["family"] = colours.get("family")
-    renders = {k: rel_url(bout / "render" / f"{k}.avif", out) for k in ("top", "bottom", "iso", "thumb")
+    renders = {k: rel_url(bout / "render" / f"{k}.avif", out) for k in ("top", "bottom", "iso", "thumb", "thumb_photo")
                if (bout / "render" / f"{k}.avif").exists()}
+    rj = bout / "render" / "_render.json"          # the board's box in top.avif / thumb.avif (step_render)
+    render_frames = json.loads(rj.read_text(encoding="utf-8"))["frames"] if rj.exists() else None
     glb = bout / "model.glb"
     nparts = sum(1 for f in geo["footprints"] if f.get("bom", True) and f["pads"])
     meta = {
@@ -1127,7 +1255,7 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
                   "finish": by.get("finish", ""), "mask": stack.get("F.Mask", ""), "silk": by.get("silk_color", ""),
                   "parts": nparts, "footprints": len(geo["footprints"]), "pads": st["pads"], "nets": st["nets"],
                   "vias": st["vias"], "tracks": st["tracks"], "zones": st["zones"]["zones"]},
-        "frame": fr, "layers": layers, "photos": photos, "renders": renders, "skin": skin,
+        "frame": fr, "layers": layers, "photos": photos, "renders": renders, "render_frames": render_frames, "skin": skin,
         "model3d": {"glb": rel_url(glb, out), "bytes": glb.stat().st_size} if glb.exists() else None,
         "files": files,
         "downloads": downloads(tag, assets, [("This board: KiCad project, fab files, boardview, schematic PDF, photos",
@@ -1348,6 +1476,22 @@ def check_board(B: str, out: Path, problems: list):
                            "nets_cross_probed": len(pcb_nets & reach), **check_sch_blocks(sch, B, problems)}
     else:
         problems.append(f"{B}: schematic/schematic.json missing")
+    # the home tile: the photo thumb in the render thumb's pixel box, the board where the render has it
+    rj = bout / "render" / "_render.json"
+    if not rj.exists():
+        problems.append(f"{B}: render/_render.json missing (step render)")
+    else:
+        rc = json.loads(rj.read_text(encoding="utf-8"))
+        if rc["check"]["iou"] < THUMB_IOU_MIN or abs(rc["check"]["aspect"] - 1) > 0.01:
+            problems.append(f"{B}: the thumb's board box does not fit KiCad's render of the board: {rc['check']}")
+        tp, tt = bout / "render" / "thumb_photo.avif", bout / "render" / "thumb.avif"
+        if not tp.exists():
+            problems.append(f"{B}: render/thumb_photo.avif missing (step thumb)")
+        else:
+            with Image.open(tp) as a, Image.open(tt) as b:
+                if a.size != b.size or list(a.size) != rc["frames"]["thumb"]["size"]:
+                    problems.append(f"{B}: thumb_photo.avif {a.size} != thumb.avif {b.size}")
+        st["thumb"] = rc["check"]
     # alignment
     al = bout / "_align.json"
     if al.exists():
@@ -1462,11 +1606,13 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
             step_glb(B, proj, bout)
             done.append("glb")
         if "render" in steps:
-            step_render(B, proj, bout)
-            done.append("render")
+            r = step_render(B, proj, bout, geo)
+            done.append(f"render (thumb board IoU {r['iou']}, aspect {r['aspect']})")
         if "photos" in steps:
             al = step_photos(B, bout, geo)
             done.append("photos " + ", ".join(f"{a['layer']} {a.get('median_mil')}" for a in al))
+        if steps & {"render", "photos", "thumb"}:
+            done.append(f"thumb photo {step_thumb(B, bout, geo)}")
         if "skin" in steps:
             sk = step_skin(B, bout, geo)
             done.append("skin " + ", ".join(f"{k} mask {v['mask']} / pours {v['mask_over_pours']} / traces {v['mask_over_traces']}"
@@ -1533,8 +1679,13 @@ def main():
                     "title": m["title"], "marking": m["marking"], "text": m["text"], "used_with": m["used_with"],
                     "copper": m["facts"]["copper_layers"], "size_mm": m["facts"]["size_mm"],
                     "parts": m["facts"]["parts"], "thumb": m["renders"].get("thumb"),
-                    "photo_thumb": next((p["previews"]["1024"]["src"] for p in m["photos"]
-                                         if "F.Mask" in p["layers"] and "1024" in p["previews"]), None)}
+                    # the top photo in the thumb's pixel box (the same board box: thumb_board_px); else the preview
+                    "photo_thumb": m["renders"].get("thumb_photo") or next(
+                        (p["previews"]["1024"]["src"] for p in m["photos"]
+                         if "F.Mask" in p["layers"] and "1024" in p["previews"]), None),
+                    **({"thumb_size": m["render_frames"]["thumb"]["size"],
+                        "thumb_board_px": m["render_frames"]["thumb"]["board_px"]}
+                       if m.get("render_frames") and m["renders"].get("thumb_photo") else {})}
                    for m in metas],
         "pairs": [{"id": p["id"], "slug": p["slug"], "sensor": p["sensor"], "main": p["main"],
                    "complete": p["complete"]} for p in pairs],

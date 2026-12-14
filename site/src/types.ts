@@ -21,7 +21,11 @@ export interface BoardSummary {
   size_mm: [number, number];
   parts: number;
   thumb?: string;
+  // the top photo in thumb's exact pixel box, cut to the board outline (site_data.py step thumb); thumb_size and
+  // thumb_board_px (the board's box in both images, px, edge convention) come with it; older data: the photo preview
   photo_thumb?: string;
+  thumb_size?: [number, number];
+  thumb_board_px?: [number, number, number, number];
 }
 
 export interface SiteIndex {
@@ -119,7 +123,9 @@ export interface BoardMeta {
   };
   layers: LayerInfo[];
   photos: PhotoInfo[];
-  renders: Partial<Record<"top" | "bottom" | "iso" | "thumb", string>>;
+  renders: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>>;
+  // the board's box in top.avif / thumb.avif (px, edge convention), measured on KiCad's render of the bare board
+  render_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }> | null;
   skin: (Record<"F" | "B", SkinFace> & {
     outline_mm: number[][][];
     /** per face: P1 the board's own, P2 the owner's reference (blue / green), P3 KiCad-like */

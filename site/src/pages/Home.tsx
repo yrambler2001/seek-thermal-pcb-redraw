@@ -3,16 +3,20 @@ import type { BoardSummary, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { boardHref, href } from "../router";
 
+// The tile's render and its hover photo share one pixel box (site_data.py step thumb: the photo resampled onto the
+// render thumb's board box, cut to the outline), so with the same CSS box the board stays put and only its look
+// changes: a crossfade (styles.css .thumb), instant with prefers-reduced-motion.
 function Tile({ b }: { b: BoardSummary }) {
   const [photo, setPhoto] = useState(false);
+  const show = photo && !!b.photo_thumb;
   return (
     <li className="tile">
       <a href={boardHref(b.id)} onMouseEnter={() => setPhoto(true)} onMouseLeave={() => setPhoto(false)}
          onFocus={() => setPhoto(true)} onBlur={() => setPhoto(false)}>
         <div className="thumb">
-          {b.thumb && <img src={dataUrl(b.thumb)} alt={`KiCad render of ${b.id}, top side`} loading="lazy" className={photo && b.photo_thumb ? "hide" : ""} />}
+          {b.thumb && <img src={dataUrl(b.thumb)} alt={`KiCad render of ${b.id}, top side`} loading="lazy" className={show ? "hide" : ""} />}
           {b.photo_thumb && <img src={dataUrl(b.photo_thumb)} alt={`Photo of the original ${b.id}, top side`} loading="lazy"
-                                 className={photo ? "" : "hide"} />}
+                                 className={show ? "" : "hide"} />}
         </div>
         <div className="tile-text">
           <strong>{b.id}</strong>

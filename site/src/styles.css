@@ -52,8 +52,11 @@ button.on { border-color: var(--acc); color: var(--acc); }
           text-decoration: none; overflow: hidden; height: 100%; }
 .tile a:hover { border-color: var(--acc); }
 .thumb { position: relative; aspect-ratio: 1 / 1; background: var(--backdrop); }
-.thumb img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transition: opacity 0.15s; }
-.thumb img.hide { opacity: 0; }
+/* the render and the hover photo (on top) have one pixel box (site_data.py step thumb): a 200 ms crossfade on the same
+   board; the image leaving fades slow-then-fast (ease-in), the one arriving fast-then-slow (ease-out), so the tile barely
+   dims half-way (~90 %). prefers-reduced-motion: the rule at the end (no transition, an instant swap) */
+.thumb img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transition: opacity 0.2s ease-out; }
+.thumb img.hide { opacity: 0; transition-timing-function: ease-in; }
 .tile-text { display: flex; flex-direction: column; padding: 8px 10px 10px; font-size: 0.88rem; }
 .tile-text strong { font-size: 0.95rem; word-break: break-all; }
 .pairs li { margin: 0.3em 0; }
