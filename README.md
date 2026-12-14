@@ -66,10 +66,19 @@ arrays are the author's own models, drawn from the parts' datasheets.
 Every element of each board is written down in YAML under `pcb/<board>/decisions/`; the scripts in `tools/` turn
 those files into the KiCad projects without deciding anything themselves.
 
-Requirements: Windows, KiCad 10.0.x (default folder `C:\Program Files\KiCad\10.0`, or set `KICAD_DIR`), Python 3.11+
-with `pip install -r requirements.txt`.
+Requirements: KiCad 10.0.x and Python 3.11+ with `pip install -r requirements.txt`, on Windows (KiCad in
+`C:\Program Files\KiCad\10.0`, or set `KICAD_DIR`) or Linux (the `kicad-cli` on the `PATH` and the system `python3`
+that has KiCad's `pcbnew` module; `KICAD_DIR` / `KICAD_PYTHON` to point elsewhere). On Linux the official KiCad
+image needs nothing installed besides: `kicad/kicad:10.0.8-full` (the `-full` image has KiCad's 3D model library,
+which the footprints reference), with `tools/ci_setup.sh` (Python venv, KiCad's default library tables):
 
 ```
+docker run --rm --user root -v "$PWD:/src" -w /src kicad/kicad:10.0.8-full \
+  sh -c 'sh tools/ci_setup.sh && /opt/venv/bin/python tools/build_all.py --no-photos'
+```
+
+```
+python tools/build_all.py --no-photos                                         # everything, in parallel, checked
 python tools/draw.py Mosaic_PCB604_REV_B --drc --no-photos                    # PCB + DRC
 python tools/draw.py Mosaic_PCB604_REV_B --variant jlcpcb --drc --no-photos   # a fab variant
 python tools/sch.py Mosaic_PCB604_REV_B                                       # schematic
@@ -78,10 +87,31 @@ python tools/boardview.py Mosaic_PCB604_REV_B --check                         # 
 python tools/sch.py --pair S206_32FPS+Mosaic_PCB604_REV_B --publish           # a pair schematic
 ```
 
-The results go to `output/` (or `PCB_OUTPUT_ROOT`). Keep the clone's path short (e.g. `C:\src\<repo>`): KiCad fails
-without a message when a footprint's file path nears Windows' 260-character limit. Pass `--no-photos`: the tools'
-photo layers and the photo-based checks read the original full-resolution photo sets, which are not in the
-repository (the `photo/` copies are for viewing).
+The results go to `output/` (or `PCB_OUTPUT_ROOT`); `tools/build_all.py` runs every board's chain (the three draws
+with DRC, schematic and its checks, fab sets, boardview), the pair schematics and the tools' self-test in parallel and
+ends with a table: it exits non-zero on a readback difference, a DRC violation or unconnected item, a schematic check
+finding, or a failed fab / boardview step (`--boards` for some boards, `--jobs` for the parallel steps). On Windows
+keep the clone's path short (e.g. `C:\src\<repo>`): KiCad fails without a message when a footprint's file path nears
+Windows' 260-character limit. Pass `--no-photos`: the tools' photo layers and the photo-based checks read the
+original full-resolution photo sets, which are not in the repository (the `photo/` copies are for viewing).
+
+### Continuous integration (GitHub Actions)
+
+- **checks** (every push and pull request, no KiCad, about a minute): `tools/ci_checks.py`, which runs locally the
+  same way: every YAML file parses, the tools compile, the paths named in the docs exist, `photo/*/photos.yaml`
+  matches the photo files, nothing personal is committed (home-folder paths, e-mail addresses, and the strings of the
+  repository secret `LEAK_PATTERNS`), no earlier board names.
+- **build** (by hand, and on pull requests that change `pcb/`, `tools/`, `schematic_common/`, `selftest/` or
+  `requirements.txt`): the full rebuild in `kicad/kicad:10.0.8-full`, one job per board, then the pairs and one
+  summary table; the boards' output folders, the pairs and the logs / DRC / ERC reports are kept as artifacts for 14
+  days. A weekly run is written in the workflow, commented out (a private repository pays it in Actions
+  minutes).
+- **release** (on pushing a tag `v*`, or by hand for an existing tag): the full build, then
+  `tools/publish_export.py`, and a GitHub Release with the zip.
+
+The secret `LEAK_PATTERNS` (repository Settings, Secrets and variables, Actions): one string per line that must never
+appear in a committed file, e.g. a real name, a private e-mail address, a machine name, a local folder name; not the
+GitHub name used as the published attribution. Without it the check uses the generic patterns only and says so.
 
 ## How the redraw was made
 
