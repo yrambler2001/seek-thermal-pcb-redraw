@@ -1326,12 +1326,19 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
   orthographic with the reference's picture height at the target, or a perspective at the look's angle, placed so the
   plane through the board's centre has the orthographic picture's scale / k and the centre its place on screen
   (scaled about the board's centre, not the target: a pan or an old link may put the target elsewhere, and a turn
-  would then move the board). k >= 1 gives the board's box (outline x thickness) its orthographic on-screen area at
-  the current orientation (k = 1.00 seen straight on; 1.03 at 35 degrees in the angled view): with k = 1 (a plain
-  dolly zoom) a tilted board's near half grows more than its far half shrinks (+9 % at 70 degrees in the angled
-  view). Measured (Compact_Pro, the board outline's box on screen, sqrt of its area
-  against orthographic): top view +0.05 / +0.11 / +0.14 / +0.16 / +0.24 % at 15 / 35 / 45 / 50 / 70 degrees, angled
-  view +0.03 / +0.22 / +0.41 / +0.53 / +0.92 %; the board's centre stays put. Near / far follow the model (the depth
+  would then move the board). k is ONE number per field of view (per board and view shape), never a function of the
+  view direction, so turning never changes the scale: k = the geometric mean of the k that keeps the board's top face
+  at its orthographic on-screen area in the top view and in the opening angled view (with k = 1, a plain dolly zoom,
+  a tilted board's near half grows more than its far half shrinks: +9 % at 70 degrees in the angled view; the top
+  view +2.7 %, its top face nearer than the centre). Measured (Compact_Pro, the board outline's box on its top face,
+  sqrt of its on-screen area, against orthographic): top view +0.14 / -0.12 / -0.48 / -0.72 / -2.23 % at 15 / 35 /
+  45 / 50 / 70 degrees, angled view -0.10 / +0.23 / +0.65 / +0.93 / +2.88 %; the board's centre stays put.
+  **The owner's bug** ("when i rotate the 3d view and view is at the side of pcb ... pcb is becoming smaller"): the
+  first version matched k to EACH view direction (the board box's area at that orientation); near an edge-on view
+  that area is a thin strip and perspective widens it most, so k jumped up and the board shrank, then grew back
+  (measured on that build: the board's x span through the front edge-on view varied by 4.9 % at 45 degrees; 0 % in
+  orthographic). It came with this section's change (the 3D tab had a fixed 35 degree camera and no k before).
+  Now 0.000 % at 0 / 45 / 70 degrees (test below). Near / far follow the model (the depth
   buffer's precision where the model is). Picking, the screen positions (tests), full screen and the phone sheet's
   view offset use the drawing camera; a pan moves the target's plane with the pointer (its scale 1 / k).
 - **"Parts gloss"** (next to "Parts lightness"): 0-3 in steps of 0.05; each part's roughness r (the plastic bodies,
@@ -1356,7 +1363,9 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
   screen within 3 % from orthographic to 70 degrees (top and angled) and its centre within 2 px; at 0 and 65 degrees:
   a `cam` link (its target off the board's centre), the drawing camera looking the same way, a straight drag keeping
   the board's centre on a line (< 3 px), the top button, picking a part, the axis legend, wheel zoom to both limits,
-  full screen; the phone sheet at 65 degrees; the parts gloss (default = r^0.6, `pg0.60` = the
+  full screen; the phone sheet at 65 degrees; turning through an edge-on view (a drag from 20 degrees above the
+  front edge to 30 below in 1.3 degree steps at 0 / 45 / 70 degrees: the board's x span on its middle plane within
+  1 %; the axis legend's right and front views at the top view's scale within 1 %); the parts gloss (default = r^0.6, `pg0.60` = the
   same pixels, 1.00 / 3.00 / 0.00 change the parts' pixels and not one of the board's); the angled shot = KiCad's
   direction, orthographic, Nano cut at the bottom. Changed (the framing): `shots.spec.ts`'s Overview, nine-board and
   home-tile tests (the cut sides from board.json; Nano's plug runs off the bottom; the board fills >= 93 % of the

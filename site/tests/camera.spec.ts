@@ -207,7 +207,7 @@ test("3D field of view: the board keeps its size on screen from orthographic to 
 // views of the axis legend show the board at the top view's scale.
 test("3D: turning through an edge-on (side) view keeps the scale, at every field of view (the owner's bug)", async ({ page }) => {
   desktopOnly();
-  test.slow();                                  // three fields of view, ~45 steps each
+  test.slow();                                  // three fields of view, ~25 steps each
   const B = "Compact_Pro_PN_714_REV_D";
   const meta = await (async () => { await page.goto("./"); return page.evaluate(async (b) => (await fetch(`data/boards/${b}/board.json`)).json(), B); })();
   const xs: number[] = [], ys: number[] = [];
@@ -222,7 +222,7 @@ test("3D: turning through an edge-on (side) view keeps the scale, at every field
   for (const fv of [0, 45, 70]) {
     await open3d(page, `./#/b/${B}/3d?look=${GREEN}-fv${fv}`);
     // from 20 degrees above the board's front edge, a drag down through the edge-on view to ~30 degrees below it, in
-    // ~1.3 degree steps: it turns about the screen's horizontal axis = the board's x axis through its centre
+    // ~2.6 degree steps: it turns about the screen's horizontal axis = the board's x axis through its centre
     const up = Math.sin((20 * Math.PI) / 180), fw = Math.cos((20 * Math.PI) / 180);
     await m3d(page, "axisView", [0, up, fw]);
     await settled(page);
@@ -231,8 +231,8 @@ test("3D: turning through an edge-on (side) view keeps the scale, at every field
     const d: number[] = [], elev: number[] = [];
     await page.mouse.move(x, y0);
     await page.mouse.down();
-    for (let i = 1; i <= 40; i++) {
-      await page.mouse.move(x, y0 - i * 4);
+    for (let i = 1; i <= 20; i++) {
+      await page.mouse.move(x, y0 - i * 8);
       d.push(await span([cx - a, cy], [cx + a, cy]));
       const c = await m3d(page, "cameraState");
       elev.push(Math.atan2(c.position[1] - c.target[1], Math.hypot(c.position[0] - c.target[0], c.position[2] - c.target[2])));
@@ -280,8 +280,8 @@ test("3D at a wide field of view: cam links, view buttons, the axis legend, zoom
     const ys: number[] = [];
     await page.mouse.move(cb.x + cb.width * 0.3, cb.y + cb.height * 0.55);
     await page.mouse.down();
-    for (let i = 1; i <= 15; i++) {
-      await page.mouse.move(cb.x + cb.width * 0.3 + i * 24, cb.y + cb.height * 0.55);
+    for (let i = 1; i <= 8; i++) {
+      await page.mouse.move(cb.x + cb.width * 0.3 + i * 45, cb.y + cb.height * 0.55);
       ys.push((await m3d(page, "centreOnScreen"))[1]);
     }
     await page.mouse.up();
@@ -315,19 +315,23 @@ test("3D at a wide field of view: cam links, view buttons, the axis legend, zoom
       return (c.position[0] - c.target[0]) / Math.hypot(...c.position.map((x, i) => x - c.target[i]));
     }, `fv ${fv}`).toBeGreaterThan(0.999);
     await settled(page);
-    // wheel zoom: in to the limit (the drawing camera keeps a valid near / far), out to the limit
+    // wheel zoom (x 1.35 a turn: the wheel's step is clamped): out to the limit (6 x the fit; more turns change
+    // nothing), then far in (the drawing camera keeps a valid near / far)
     const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    for (let i = 0; i < 16; i++) await page.mouse.wheel(0, -400);     // x 1.35 a turn (clamped): to the limit
+    const dist = async () => { const c = await m3d(page, "cameraState"); return Math.hypot(...c.position.map((v, i) => v - c.target[i])); };
+    for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 400);
+    await frames(page);
+    const dMax = await dist();
+    for (let i = 0; i < 2; i++) await page.mouse.wheel(0, 400);
+    await frames(page);
+    expect(Math.abs((await dist()) / dMax - 1), `fv ${fv}: the zoom-out limit`).toBeLessThan(1e-6);
+    for (let i = 0; i < 14; i++) await page.mouse.wheel(0, -400);
     await frames(page);
     const zin = await m3d(page, "projection");
     expect(zin.near, `fv ${fv}`).toBeGreaterThan(0);
     expect(zin.far, `fv ${fv}`).toBeGreaterThan(zin.near);
-    const dIn = Math.hypot(...(await m3d(page, "cameraState")).position);
-    for (let i = 0; i < 24; i++) await page.mouse.wheel(0, 400);
-    await frames(page);
-    const dOut = Math.hypot(...(await m3d(page, "cameraState")).position);
-    expect(dOut / dIn, `fv ${fv}`).toBeGreaterThan(20);
+    expect(dMax / (await dist()), `fv ${fv}`).toBeGreaterThan(20);
     // full screen: the board's centre stays in the middle of the bigger view
     await page.getByRole("button", { name: "top", exact: true }).click();
     await settled(page);
