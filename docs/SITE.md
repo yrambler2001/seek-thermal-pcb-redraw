@@ -1139,12 +1139,12 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   photo matches); the angled view is the 3D tab's own perspective (fov 35, its fit distance) from KiCad's angled render's
   direction (`--rotate -40,0,30`: 50 degrees above the board, from its lower left, the board's normal up). Every frame
   is fitted to the exact extents of every visible vertex of the WHOLE model (+ 2 %): nothing is cut.
-- **Nano's USB-C plug** (cut in KiCad's home render): in frame now. It reaches 9.3 mm past the 24.4 mm board, so the
-  image is 1:2 and the board fills ~72 % of its height: on the home tile the board is ~63 % of the tile's height
-  instead of ~86 % (the other eight boards lose nothing; their overhangs are the shutters' few mm). Kept (the agent's
-  call): the plug is what the board looks like (a USB stick), the board stays clearly readable at 63 %, and a
-  board-only crop would cut the model again. Moving the tile to "board + part of the plug" is a one-line change in
-  `site_shots.py` (the crop) if the owner prefers.
+- **Nano's USB-C plug** (cut in KiCad's home render): in frame now. It reaches 9.4 mm past the 24.4 mm board, so the
+  image is 1:2 and the board fills ~71 % of its height: on the home tile the board is ~62 % of the tile's height
+  instead of ~86 % (the other eight boards lose nothing: their models stay within the outline's long side, their
+  board share of the tile is unchanged within 0.5 %). Kept (the agent's call): the plug is what the board looks like
+  (a USB stick), the board stays clearly readable at 62 %, and a board-only crop would cut the model again. A tile of
+  "the board + part of the plug" would be a small change in `site_shots.py` (the thumb's crop) if the owner prefers.
 - **Overview**: the 3D render by default; a small toggle "3D render" / "KiCad render" above the images switches all
   three; URL `render=kicad` (default omitted, like `skin=photo` and `pdf=1`; a history entry, so back returns), e.g.
   `#/b/Nano_PCB5070_REV_8?render=kicad`. Captions "3D render, top" / "KiCad render, top" ...; alt texts "3D render of

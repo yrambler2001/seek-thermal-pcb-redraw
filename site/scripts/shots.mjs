@@ -60,48 +60,61 @@ const browser = await chromium.launch({
   args: sw ? ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--disable-gpu"] : [],
 });
 const made = new Date().toISOString().slice(0, 10);
+const browserName = `${browser.browserType().name()} ${browser.version()}${channel ? ` (${channel})` : ""}${sw ? " SwiftShader" : ""}`;
+
+/** One board's four frames -> FRAMES/<B>/; a line for the log. A fresh context per board: nothing kept on "this
+ *  device" (the look kept for every board, the theme). */
+async function shoot(B) {
+  const tb = Date.now();
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+  page.on("pageerror", (e) => errs.push(String(e)));
+  try {
+    await page.goto(`${base}#/b/${encodeURIComponent(B)}/3d?shot=1`);
+    await page.waitForFunction((b) => {
+      const h = window.__m3d, v = document.querySelector(".m3d-view");
+      return !!h && !!h.shot && h.ready() && v?.dataset.board === b && v.dataset.ready === "1";
+    }, B, { timeout: 300_000, polling: 250 });
+    const loadS = secs(tb);
+    const fd = path.join(framesDir, B);
+    fs.mkdirSync(fd, { recursive: true });
+    const views = {};
+    for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true]]) {
+      const ts = Date.now();
+      const r = await page.evaluate(([v, long, b]) => window.__m3d.shot({ view: v, long, bare: b }), [view, LONG, bare]);
+      r.ms_all = Date.now() - ts;
+      if (r.look !== r.def) throw new Error(`the shot's look ${r.look} is not the board's default ${r.def}`);
+      fs.writeFileSync(path.join(fd, `${name}.png`), Buffer.from(r.png.replace(/^data:image\/png;base64,/, ""), "base64"));
+      delete r.png;
+      views[name] = r;
+    }
+    if (errs.length) throw new Error(`console errors: ${errs.slice(0, 3).join(" | ")}`);
+    fs.writeFileSync(path.join(fd, "frames.json"), JSON.stringify({ board: B, made, browser: browserName, long: LONG, views }, null, 1) + "\n");
+    return `${B}: ${Object.entries(views).map(([k, v]) => `${k} ${v.w}x${v.h} ${(v.ms_all / 1000).toFixed(1)} s`).join(", ")}; `
+      + `loaded in ${loadS} s; ${views.top.look}; ${views.top.renderer} (${secs(tb)} s)`;
+  } finally {
+    await ctx.close();
+  }
+}
+
 let failed = 0;
 try {
   for (const B of boards) {
-    const tb = Date.now();
-    // a fresh context per board: nothing kept on "this device" (the look kept for every board, the theme)
-    const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
-    const page = await ctx.newPage();
-    const errs = [];
-    page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
-    page.on("pageerror", (e) => errs.push(String(e)));
-    try {
-      const tl = Date.now();
-      await page.goto(`${base}#/b/${encodeURIComponent(B)}/3d?shot=1`);
-      await page.waitForFunction((b) => {
-        const h = window.__m3d, v = document.querySelector(".m3d-view");
-        return !!h && !!h.shot && h.ready() && v?.dataset.board === b && v.dataset.ready === "1";
-      }, B, { timeout: 300_000, polling: 250 });
-      const loadS = secs(tl);
-      const fd = path.join(framesDir, B);
-      fs.mkdirSync(fd, { recursive: true });
-      const views = {};
-      for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true]]) {
-        const ts = Date.now();
-        const r = await page.evaluate(([v, long, b]) => window.__m3d.shot({ view: v, long, bare: b }), [view, LONG, bare]);
-        r.ms_all = Date.now() - ts;
-        if (r.look !== r.def) throw new Error(`${B}: the shot's look ${r.look} is not the board's default ${r.def}`);
-        fs.writeFileSync(path.join(fd, `${name}.png`), Buffer.from(r.png.replace(/^data:image\/png;base64,/, ""), "base64"));
-        delete r.png;
-        views[name] = r;
+    // once more after a failure (e.g. the dev server's first dependency optimisation reloading the page on a fresh
+    // cache, as in CI); a second failure fails the run
+    for (let attempt = 1; ; attempt++) {
+      try {
+        console.log(await shoot(B));
+        break;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message.split("\n")[0] : String(e);
+        if (attempt < 2) { console.warn(`${B}: attempt ${attempt} failed (${msg}); once more`); continue; }
+        failed++;
+        console.error(`${B}: FAILED: ${msg}`);
+        break;
       }
-      fs.writeFileSync(path.join(fd, "frames.json"), JSON.stringify({
-        board: B, made, browser: `${browser.browserType().name()} ${browser.version()}${channel ? ` (${channel})` : ""}${sw ? " SwiftShader" : ""}`,
-        long: LONG, views,
-      }, null, 1) + "\n");
-      if (errs.length) throw new Error(`console errors: ${errs.slice(0, 3).join(" | ")}`);
-      console.log(`${B}: ${Object.entries(views).map(([k, v]) => `${k} ${v.w}x${v.h} ${(v.ms_all / 1000).toFixed(1)} s (${v.ms.frame}+${v.ms.draw}+${v.ms.png} ms)`).join(", ")}; `
-        + `loaded in ${loadS} s; ${views.top.look}; ${views.top.renderer} (${secs(tb)} s)`);
-    } catch (e) {
-      failed++;
-      console.error(`${B}: FAILED: ${e instanceof Error ? e.message : e}`);
-    } finally {
-      await ctx.close();
     }
   }
 } finally {

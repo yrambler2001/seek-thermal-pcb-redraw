@@ -189,7 +189,10 @@ jobs:
       - name: The Overview / home images from the site's 3D view (npm run shots, with tools/site_shots.py --check)
         env:
           PYTHON: python
-        run: npm run shots
+        # a site_ref older than the shots has no such script: its site shows KiCad's renders, as it did
+        run: |
+          if node -e "process.exit(require('./package.json').scripts.shots ? 0 : 1)"; then npm run shots
+          else echo "site_ref has no 'npm run shots' (older than docs/SITE.md section 35): KiCad's renders stay"; fi
       - name: Build
         env:
           SITE_BASE: /${{ github.event.repository.name }}/
