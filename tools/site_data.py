@@ -576,10 +576,13 @@ def over_copper_colours(B: str, bout: Path, geo: dict, art: dict, side: str):
 # (outside the openings), A = 255 - drill hole coverage (inverted: decoders keep RGB exact where A = 255).
 CLS_PX = (2048, 4096)
 SDF_UNITS_PER_MIL = 16.0
-# the palettes: P2 = the owner's references (k-means on the board area), P3 = the owner's KiCad 3D view
-REF_BLUE = {"bare": "#112F56", "cu": "#005AB0", "finish": "#AB8F33", "laminate": "#112F56", "silk": "#F3F6F8",
+# the palettes: P2 = the owner's references (k-means on the board area), P3 = the owner's KiCad 3D view. The bare
+# laminate in a mask opening without copper (the references show none) as the photos show it: the median under the
+# S304_9FPS sensor's big round opening (blue) / S206_8FPS's (green); it was the bare mask's colour, which painted
+# that opening like mask (the owner, 2026-12-14)
+REF_BLUE = {"bare": "#112F56", "cu": "#005AB0", "finish": "#AB8F33", "laminate": "#5D5E36", "silk": "#F3F6F8",
             "hole": "#0B0F14", "edge": "#0A1E38"}
-REF_GREEN = {"bare": "#435C24", "cu": "#648C30", "finish": "#C3B035", "laminate": "#435C24", "silk": "#E8E8E8",
+REF_GREEN = {"bare": "#435C24", "cu": "#648C30", "finish": "#C3B035", "laminate": "#697744", "silk": "#E8E8E8",
              "hole": "#0E120A", "edge": "#2C3D17"}
 KICAD_LOOK = {"bare": "#2E5038", "cu": "#3F6144", "finish": "#CFCFC6", "laminate": "#5C5839", "silk": "#E6EBE3",
               "hole": "#141414", "edge": "#1F3826"}
@@ -638,7 +641,7 @@ def class_maps(B: str, d: Path, geo: dict, art: dict, side: str):
     fr = frame_of(geo)
     W8, H8 = fr["grid_px"]
     k = max(CLS_PX) / max(W8, H8)
-    W, H = round(W8 * k), round(H8 * k)
+    W, H = 2 * round(W8 * k / 2), 2 * round(H8 * k / 2)    # even: the smaller map is an exact half (no shift)
     W2, H2, S2, M = 2 * W, 2 * H, S_PX_PER_MIL * k * 2, MARGIN_MIL
     cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H2, W2), S2, M) > 0
     opening = polys_fill(art[f"{side}.Mask"], (H2, W2), S2, M) > 0
@@ -1095,6 +1098,22 @@ def check_board(B: str, out: Path, problems: list):
                 problems.append(f"{B}: skin {side}: class maps {sorted((sk[side].get('cls') or {}).keys())}, want {list(CLS_PX)}")
         if not sk.get("palettes") or sk.get("family") not in ("blue", "green"):
             problems.append(f"{B}: skin: no look palettes / mask family")
+        # the class maps' openings = KiCad's mask layer (the 2048 map against the layer drawn again at 4x, area
+        # averaged; soft IoU of the coverages)
+        art = json.loads((bout / "art.json").read_text(encoding="utf-8"))["layers"]
+        W8, H8 = fr["grid_px"]
+        for side in ("F", "B"):
+            f = bout / "skin" / f"{side}_cls_{min(CLS_PX)}.webp"
+            if not f.exists():
+                continue
+            g = np.asarray(Image.open(f))[..., 1].astype(np.float32) / 255
+            h, w = g.shape
+            S = S_PX_PER_MIL * (max(CLS_PX) / max(W8, H8)) * min(CLS_PX) / max(CLS_PX)
+            mk = cv2.resize(polys_fill(art[f"{side}.Mask"], (4 * h, 4 * w), 4 * S, MARGIN_MIL).astype(np.float32) / 255,
+                            (w, h), interpolation=cv2.INTER_AREA)
+            iou = float(np.minimum(g, mk).sum() / max(1e-9, np.maximum(g, mk).sum()))
+            if iou < 0.99:
+                problems.append(f"{B}: skin {side}: the class map's mask openings differ from {side}.Mask (IoU {iou:.4f} < 0.99)")
     vb = " ".join(f"{v:.4f}" for v in fr["box_mm"])
     for f in sorted((bout / "layers").glob("*.svg")):
         m = re.search(r'viewBox="([^"]+)"', f.read_text(encoding="utf-8")[:600])

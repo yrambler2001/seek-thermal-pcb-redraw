@@ -39,10 +39,11 @@ export const PAL_NAMES: Record<Pal, string> = {
   P2: "Reference colours", P3: "KiCad colours",
 };
 // the owner's colours (2026-12-14), FIXED: every blue board in the Nano set, every green board in the Compact set,
-// both faces, whatever each board measured (laminate in openings and holes as they were in those two)
+// both faces, whatever each board measured. The bare laminate in a mask opening without copper (e.g. the big circle
+// under the S304_9FPS sensor) as the photos show it: the median there on S304_9FPS (blue) / S206_8FPS (green)
 export const FIXED_PALETTES: Record<"PB" | "PG", LookPalette> = {
-  PB: { cu: "#005AB0", bare: "#112F56", edge: "#0A1E38", finish: "#E9C577", silk: "#F3F6F8", laminate: "#112F56", hole: "#0B0F14" },
-  PG: { cu: "#24B96B", bare: "#11775B", edge: "#024B37", finish: "#E9C577", silk: "#F0F0EC", laminate: "#8E8A5C", hole: "#141414" },
+  PB: { cu: "#005AB0", bare: "#112F56", edge: "#0A1E38", finish: "#E9C577", silk: "#F3F6F8", laminate: "#5D5E36", hole: "#0B0F14" },
+  PG: { cu: "#24B96B", bare: "#11775B", edge: "#024B37", finish: "#E9C577", silk: "#F0F0EC", laminate: "#697744", hole: "#141414" },
 };
 /** The palette of a face: the fixed Blue / Green, or the board's own (board.json skin.palettes). */
 export function paletteOf(m: BoardMeta, side: "F" | "B", pal: Pal): LookPalette {
@@ -203,11 +204,13 @@ export function contrastInEffect(p: Palette, col: LookCfg["col"]): number | null
 // ---- the board-face material
 export type FaceUniforms = Record<string, THREE.IUniform>;
 
-export function faceUniforms(): FaceUniforms {
+export function faceUniforms(side: "F" | "B" = "F"): FaceUniforms {
   const c = () => ({ value: new THREE.Color() });
   return {
     uBare: c(), uCu: c(), uFin: c(), uLam: c(), uSilk: c(), uHole: c(), uEdge: c(),
     uEdgeMode: { value: 0 }, uEdgeW: { value: 4 }, uGain: { value: 1 },
+    // the satin highlight: a fixed light high behind the board, mirrored for the bottom face (world direction)
+    uSheenW: { value: new THREE.Vector3(-0.25, side === "F" ? 1.1 : -1.1, -0.9).normalize() }, uSheen: { value: 0 },
   };
 }
 
@@ -217,14 +220,16 @@ export function setFaceUniforms(u: FaceUniforms, p: Palette, cfg: LookCfg) {
   set("uHole", p.hole); set("uEdge", p.edge);
   u.uEdgeMode.value = cfg.edge;
   u.uEdgeW.value = cfg.w;
-  // unlit: the strength scales the colours themselves; L0 (tone mapped board): undo the parts' exposure on the board
-  u.uGain.value = cfg.rig === "L1" ? cfg.s : cfg.rig === "L0" ? 1 / cfg.pl : 1;
+  // the faces' colours exact in L1-L3 (x the light strength); L0 (tone mapped board): undo the parts' exposure
+  u.uGain.value = cfg.rig === "L0" ? 1 / cfg.pl : cfg.s;
+  u.uSheen.value = cfg.rig === "L3" ? 0.55 * cfg.g / 0.3 : 0;
 }
 
 const PARS = /* glsl */ `
 uniform vec3 uBare, uCu, uFin, uLam, uSilk, uHole, uEdge;
 uniform int uEdgeMode;
-uniform float uEdgeW, uGain;
+uniform float uEdgeW, uGain, uSheen;
+uniform vec3 uSheenW;
 `;
 // the class map is the material's `map` (so three sets up vMapUv); it replaces map_fragment
 const FRAG = /* glsl */ `
@@ -261,9 +266,10 @@ export function faceMaterial(rig: Rig, cls: THREE.Texture, height: THREE.Texture
       map: cls, roughness: 1, metalness: 1, bumpMap: height ?? undefined, bumpScale: 1.2, envMapIntensity: 0.4,
     });
   } else {
-    // soft matte / satin: Lambert diffuse from an ambient + one soft key light, no environment on the mask
-    // (an explicit envMap at intensity 0: three r187 would otherwise force scene.environmentIntensity), no bump;
-    // a broad weak highlight from the mask's specular (gloss) only
+    // soft matte / satin: the diffuse is the palette colour itself (the same from every side, whatever the lights:
+    // the parts' lights follow the camera), plus the mask's specular (gloss) from those lights; no environment on
+    // the mask (an explicit envMap at intensity 0: three r187 would otherwise force scene.environmentIntensity), no
+    // bump; satin adds a broad highlight from a fixed light high behind the board (each face its own)
     mat = new THREE.MeshPhysicalMaterial({
       map: cls, roughness: 0.4, metalness: 0, specularIntensity: gloss, envMap: env, envMapIntensity: 0, toneMapped: false,
     });
@@ -276,6 +282,14 @@ export function faceMaterial(rig: Rig, cls: THREE.Texture, height: THREE.Texture
       sh.fragmentShader = sh.fragmentShader
         .replace("#include <roughnessmap_fragment>", ROUGH)
         .replace("#include <metalnessmap_fragment>", METAL);
+    } else if (rig !== "L1") {
+      sh.fragmentShader = sh.fragmentShader
+        .replace("vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;", "vec3 totalDiffuse = diffuseColor.rgb;")
+        .replace("vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;", `
+          vec3 lkL = normalize( ( viewMatrix * vec4( uSheenW, 0.0 ) ).xyz );
+          vec3 lkHv = normalize( lkL + normalize( vViewPosition ) );
+          vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular
+            + vec3( uSheen * pow( max( dot( normal, lkHv ), 0.0 ), 24.0 ) );`);
     }
   };
   mat.customProgramCacheKey = () => "look-face-" + rig;

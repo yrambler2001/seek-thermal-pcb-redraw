@@ -913,6 +913,20 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
   environment on the mask, no bump), L1 unlit (the faces' exact colours; the parts lit), L3 satin (+ a broad
   highlight), L0 studio (the old lights). A manual colour wins over the palette; a manual copper switches the contrast
   off. Parts lightness = the parts' exposure (the faces are not tone mapped); their blacks are lifted (no pure black).
+- **Lighting the same from every side** (the owner: the parts darker seen from below): in the looks (L1-L3) the parts
+  are lit by an ambient and a key + fill that are children of the camera (from the viewer's upper left / right), and
+  the environment map is turned with the camera; no world-fixed light favours the top. The board faces take their
+  palette colour directly (their diffuse does not depend on the lights; the gloss and the satin highlight still do:
+  satin from a fixed light behind the board, mirrored for the bottom face). Compact_Pro, the parts' mean brightness
+  (own colours) top / bottom: before 111.9 / 73.2, after 104.1 / 96.2 (the faces carry different parts); all parts in
+  one grey: before top 146.9, bottom 103.8, left 104.5, right 134.5; after all six axis views within 1.5 %
+  (smoke test: within 5 %). The parts' lightness keeps its meaning (a face turned to the viewer gets what the top
+  faces got from above before).
+- **Mask openings without copper** show the bare laminate as on the photos (#5D5E36 in the Blue set, #697744 in the
+  Green set and the reference palettes); it was the bare mask's colour, so the big round opening under the
+  S304_9FPS sensor looked like mask. The openings themselves were right: `--check` now compares each class map's
+  openings with KiCad's mask layer (soft IoU of the coverages >= 0.99; all nine boards, both faces: >= 0.9999 after
+  the 2048 maps became an exact half of the 4096 ones, before 0.988-1.000 from a half-pixel rounding shift).
 - **Parts**: KiCad's GLB has no material, and the old fix-up made every saturated colour a glossy plastic: the coil's
   winding (#7A260A) showed as orange plastic, the gold pins / contacts (#B58136) and the die's bond wires (#B56B0D) as
   orange plastic too. In the looks the coil is a copper metal (`cm`, default #BE7A5B) and the gold parts a gold metal in

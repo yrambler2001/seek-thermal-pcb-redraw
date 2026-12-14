@@ -189,11 +189,21 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const keyB = new THREE.DirectionalLight(0xfff4e6, 1.6);
     const fillB = new THREE.DirectionalLight(0xdfe8ff, 0.5);
     const hemi = new THREE.HemisphereLight(0xffffff, 0x404850, 0.25);
-    // the looks' lights: an ambient, one soft key from the front left (+ its mirror below), the satin rig's point light
+    // the looks' lights for the parts: an ambient and a key + fill that FOLLOW THE CAMERA (children of it: from the
+    // viewer's upper left and right), and the environment turned with the camera, so the parts are lit the same from
+    // every side (top, bottom, front, back, left, right); the board faces take their palette colour (looks.ts)
     const amb = new THREE.AmbientLight(0xffffff, 0);
-    const soft = new THREE.DirectionalLight(0xffffff, 0), softB = new THREE.DirectionalLight(0xffffff, 0);
-    const sheen = new THREE.PointLight(0xffffff, 0, 0, 0), sheenB = new THREE.PointLight(0xffffff, 0, 0, 0);
-    scene.add(key, fill, rim, keyB, fillB, hemi, amb, soft, softB, sheen, sheenB);
+    const headKey = new THREE.DirectionalLight(0xffffff, 0), headFill = new THREE.DirectionalLight(0xffffff, 0);
+    const KEY_DIR = new THREE.Vector3(-0.45, 0.55, 1), FILL_DIR = new THREE.Vector3(0.6, -0.15, 1);
+    headKey.position.copy(KEY_DIR);
+    headFill.position.copy(FILL_DIR);
+    headKey.target.position.set(0, 0, 0);
+    headFill.target.position.set(0, 0, 0);
+    camera.add(headKey, headKey.target, headFill, headFill.target);
+    scene.add(key, fill, rim, keyB, fillB, hemi, amb, camera);
+    const ENV_TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(53));
+    let envFollows = false;
+    const envQ = new THREE.Quaternion();
     let size = 20;
     const refs = new Set<string>();
     const root = new THREE.Group();
@@ -259,7 +269,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     let curSkin: Skin = initial.current.skin;
     let loaded = false;
     const lookCls: Partial<Record<"F" | "B", THREE.Texture>> = {};
-    const lookU = { F: faceUniforms(), B: faceUniforms() };
+    const lookU = { F: faceUniforms("F"), B: faceUniforms("B") };
     const lookMats: Partial<Record<Rig, Record<"F" | "B", THREE.Material>>> = {};
     // the parts' materials as loaded (after the fix-up below), with a kind: "copper" = the coil winding's saturated
     // copper red, "gold" = gold-coloured pins, contacts and the sensor die's bond wires (KiCad gives no metalness, the
@@ -294,19 +304,16 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       for (const [l, i] of [[key, 1.6], [fill, 0.5], [rim, 0.6], [keyB, 1.6], [fillB, 0.5], [hemi, 0.25]] as [THREE.Light, number][]) {
         l.intensity = softRig ? 0 : i;
       }
-      // calibrated so that a flat matte face shows its palette colour exactly (three's lights are divided by pi:
-      // ambient + key x cos = pi x strength); the satin rig's point light takes its diffuse share off the ambient
-      const d = new THREE.Vector3(-0.35, 1, 0.45).normalize();
-      soft.position.copy(d).multiplyScalar(size * 2);
-      softB.position.set(d.x, -d.y, d.z).multiplyScalar(size * 2);
-      const sh = rig === "L3" ? 0.5 : 0;
-      sheen.position.set(-0.25 * size, 1.1 * size, -0.9 * size);
-      sheenB.position.set(-0.25 * size, -1.1 * size, -0.9 * size);
-      sheen.intensity = sheenB.intensity = sh * Math.PI * s;
-      amb.intensity = !cfg ? 0 : softRig ? (0.55 - sh * 0.75) * Math.PI * s : rig === "L1" ? 0.45 : 0;
-      // L1: the studio lights come from behind the default views; the soft front key lights the parts' camera-facing
-      // sides (the board itself is unlit)
-      soft.intensity = softB.intensity = !cfg ? 0 : softRig ? (0.45 * Math.PI * s) / d.y : rig === "L1" ? (0.3 * Math.PI) / d.y : 0;
+      // the camera-following rig (L1-L3): a face turned to the viewer gets ambient + key x cos + fill x cos = pi x
+      // strength, as the old soft rig gave the top faces seen from above (so a parts lightness keeps its meaning)
+      const head = !!cfg && rig !== "L0";
+      envFollows = head;
+      if (!head) scene.environmentRotation.set(0, 0, 0);
+      const ck = 1 / KEY_DIR.length(), cf = 1 / FILL_DIR.length();
+      amb.intensity = head ? 0.55 * Math.PI * s : 0;
+      headKey.intensity = head ? (0.36 * Math.PI * s) / ck : 0;
+      headFill.intensity = head ? (0.09 * Math.PI * s) / cf : 0;
+      for (const l of [key, fill, rim, keyB, fillB, hemi]) if (head) l.intensity = 0;
       // the parts' lightness = their exposure (the board faces are not tone mapped in L1-L3; L0's face undoes it)
       renderer.toneMappingExposure = (rig === "L0" ? 0.85 * s : 1.0) * (cfg?.pl ?? 1);
       scene.environmentIntensity = softRig ? 0.5 : 0.8;
@@ -485,7 +492,29 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       targetKicad: () => [controls.target.x + modelShift.x, controls.target.z + modelShift.z],
       cameraState: () => ({ position: camera.position.toArray(), target: controls.target.toArray(), up: camera.up.toArray() }),
       gizmoBalls: () => gizmo.ballsOnPage(),
+      // look along an axis as the legend's balls do ("top", "bottom", "front", "back", "left", "right"), instantly
+      axisView: (name: string | number[]) => {
+        if (Array.isArray(name)) {
+          controls.lookAlong(new THREE.Vector3(name[0], name[1], name[2]), new THREE.Vector3(0, 1, 0), { target: centre, ms: 0 });
+          return;
+        }
+        const d: Record<string, [number, number, number, number, number, number]> = {
+          top: [0, 1, 0, 0, 0, -1], bottom: [0, -1, 0, 0, 0, -1], front: [0, 0, 1, 0, 1, 0], back: [0, 0, -1, 0, 1, 0],
+          right: [1, 0, 0, 0, 1, 0], left: [-1, 0, 0, 0, 1, 0],
+        };
+        const v = d[name];
+        if (v) controls.lookAlong(new THREE.Vector3(v[0], v[1], v[2]), new THREE.Vector3(v[3], v[4], v[5]), { target: centre, ms: 0 });
+      },
       palettes: () => lookPal,
+      // a point of the top face (KiCad mm) on the screen; all parts in one grey matte (a lighting test without colours)
+      screenOfKicad: (x: number, y: number) => {
+        const top = skinMeshes.F ? new THREE.Box3().setFromObject(skinMeshes.F).max.y : centre.y;
+        return toScreen(new THREE.Vector3(x - modelShift.x, top, y - modelShift.z));
+      },
+      greyParts: () => {
+        const grey = new THREE.MeshStandardMaterial({ color: 0x808080, roughness: 0.6, metalness: 0 });
+        for (const n of partNodes) n.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).material = grey; });
+      },
       sideColour: () => (bodyMats[0] ? "#" + bodyMats[0].mat.color.getHexString(THREE.SRGBColorSpace).toUpperCase() : null),
     };
     api.current = {
@@ -633,6 +662,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     renderer.setAnimationLoop(() => {
       controls.update();
       gizmo.draw(camera);
+      // the environment turned with the camera: its bright ceiling up and behind the viewer, from every side
+      if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(camera.quaternion).multiply(ENV_TILT));
       renderer.render(scene, camera);
     });
     return () => {

@@ -866,3 +866,70 @@ test("3D looks: every board of a family has the SAME default colours, both faces
     await expect(page.getByRole("button", { name: /Customise/ }).first()).not.toContainText("•");
   }
 });
+
+test("3D lighting: the parts are lit the same from every side (Compact_Pro: top = bottom = front = back = left = right)", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/Compact_Pro_PN_714_REV_D/3d");
+  type H = { axisView: (n: string) => void; greyParts: () => void; ready: () => boolean };
+  const partsMean = async (view: string) => {
+    await page.evaluate((v) => (window as unknown as { __m3d: H }).__m3d.axisView(v), view);
+    await settled(page);
+    await page.waitForTimeout(250);
+    // the pixels stay in the page: the parts' pixels = where the picture changes when the parts are hidden
+    const grab = (keep: boolean) => page.evaluate((k) => {
+      const gl = document.querySelector(".m3d-view canvas:not(.axis-gizmo)") as HTMLCanvasElement;
+      const c = document.createElement("canvas"); c.width = gl.width; c.height = gl.height;
+      const x = c.getContext("2d")!; x.drawImage(gl, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      const w = window as unknown as { __on?: Uint8ClampedArray };
+      if (k) { w.__on = d; return 0; }
+      const on = w.__on!;
+      let s = 0, n = 0;
+      for (let i = 0; i < on.length; i += 4) {
+        if (Math.abs(on[i] - d[i]) + Math.abs(on[i + 1] - d[i + 1]) + Math.abs(on[i + 2] - d[i + 2]) > 24) {
+          s += 0.2126 * on[i] + 0.7152 * on[i + 1] + 0.0722 * on[i + 2];
+          n++;
+        }
+      }
+      return s / n;
+    }, keep);
+    await grab(true);
+    await page.getByLabel("parts").uncheck();
+    await page.waitForTimeout(250);
+    const mean = await grab(false);
+    await page.getByLabel("parts").check();
+    await page.waitForTimeout(150);
+    return mean;
+  };
+  // in their own colours (the parts differ between the faces: reported, not compared)
+  const top = await partsMean("top"), bottom = await partsMean("bottom");
+  console.log(`parts brightness Compact_Pro, own colours: top ${top.toFixed(1)}, bottom ${bottom.toFixed(1)}`);
+  // the lighting alone: every part in one grey matte, seen along each axis
+  await page.evaluate(() => (window as unknown as { __m3d: H }).__m3d.greyParts());
+  const m: Record<string, number> = {};
+  for (const v of ["top", "bottom", "front", "back", "left", "right"]) m[v] = await partsMean(v);
+  console.log("parts brightness Compact_Pro, one grey: " + Object.entries(m).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(", "));
+  for (const v of Object.keys(m)) expect(Math.abs(m[v] - m.top) / m.top, v).toBeLessThan(0.05);
+});
+
+test("3D: the big round mask opening under the S304_9FPS sensor shows bare laminate, not the mask colour", async ({ page }) => {
+  desktopOnly();
+  await open3d(page, "./#/b/S304_9FPS/3d?parts=0");
+  await page.getByRole("button", { name: "top", exact: true }).click();
+  await settled(page);
+  await page.waitForTimeout(300);
+  for (const [x, y] of [[112.44, 104.08], [112.85, 115.29]]) {
+    const rgb = await page.evaluate(([X, Y]) => {
+      const h = (window as unknown as { __m3d: { screenOfKicad: (a: number, b: number) => [number, number] } }).__m3d;
+      const [sx, sy] = h.screenOfKicad(X, Y);
+      const gl = document.querySelector(".m3d-view canvas:not(.axis-gizmo)") as HTMLCanvasElement;
+      const r = gl.getBoundingClientRect(), k = gl.width / r.width;
+      const c = document.createElement("canvas"); c.width = gl.width; c.height = gl.height;
+      const cx = c.getContext("2d")!; cx.drawImage(gl, 0, 0);
+      return Array.from(cx.getImageData(Math.round((sx - r.left) * k), Math.round((sy - r.top) * k), 1, 1).data.slice(0, 3));
+    }, [x, y]);
+    const dist = (hex: string) => Math.max(...[1, 3, 5].map((i, j) => Math.abs(parseInt(hex.slice(i, i + 2), 16) - rgb[j])));
+    expect(dist("#5D5E36"), `(${x}, ${y}): ${rgb}`).toBeLessThan(8);          // the blue set's laminate
+    expect(dist("#112F56"), `(${x}, ${y}): ${rgb}`).toBeGreaterThan(30);      // not the mask
+  }
+});
