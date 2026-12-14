@@ -26,8 +26,8 @@ site_data.tile_fields) take them. Files starting with "_" are never published (t
                KiCad's floor shadow left out; holes filled) after a similarity fit (one scale + a shift; KiCad's cut to
                our frame where ours cuts a part), IoU >= ANGLED_IOU_MIN and mean boundary distance <= ANGLED_BD_MAX px;
                (b) _iso_bare.png against the board outline projected with KiCad's camera (kicad-cli --rotate -40,0,30 =
-               Rx(-40) Ry(0) Rz(30) on KiCad's 3D frame, orthographic), the same fit and limits. Stored in _shots.json
-               `angled`; any problem -> exit 1
+               Rx(-40) Ry(0) Rz(30) on KiCad's 3D frame, orthographic), the same fit and limits. Computed here only
+               (the slow part, ~2-3 s a board) and stored in _shots.json `angled`; any problem -> exit 1
 --check-only   the check without processing
 """
 from __future__ import annotations
@@ -311,7 +311,7 @@ def process(B: str, out: Path, frames: Path) -> dict:
         "look": views["top"]["look"], "def": views["top"]["def"], "renderer": views["top"]["renderer"],
         "made": fj.get("made"), "browser": fj.get("browser"), "frames": shot_frames, "images": images,
         "board_px_frame": bp_raw, "bare_box_frame": [round(v, 3) for v in sb], "edge_frame_px": edge_raw,
-        "photo": ph, "angled": angled_check(bout, geo)}, pretty=True)
+        "photo": ph}, pretty=True)              # `angled`: written by the check
     return {"edge_frame_px": edge_raw, "sizes": {k: images[k]["size"] for k in VIEWS} | {"thumb": list(tsize)}}
 
 
@@ -353,6 +353,8 @@ def check(out: Path, boards: list) -> list:
         # the angled shot = KiCad's angled camera, recomputed from the files
         geo = json.loads((out / "boards" / B / "geometry.json").read_text(encoding="utf-8"))
         ang = angled_check(out / "boards" / B, geo)
+        s["angled"] = ang                                # the measured agreement kept with the shots
+        sd.write_json(out / "boards" / B / sd.SHOT_DIR / "_shots.json", s, pretty=True)
         if not ang:
             problems.append(f"{B}: no angled check (render/iso.avif and {sd.SHOT_DIR}/_iso_bare.png missing)")
         for k, v in ang.items():

@@ -1298,8 +1298,8 @@ of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts
   * with the parts vs KiCad's published `render/iso.avif` (alpha >= 0.85: KiCad's floor shadow reaches ~0.8): IoU
     0.9963-0.9988, mean boundary 0.15-0.33 px, p99 <= 1.5 px; the old one 0.909-0.954, 7.3-16.4 px. The parts stand
     up on both, so the tilt's sign is KiCad's too (a bare silhouette cannot tell +40 from -40).
-  * The check (`tools/site_shots.py --check`, every run of `npm run shots`; recomputed from the published files and
-    stored in `_shots.json` `angled`): (a) `render3d/iso.avif` vs `render/iso.avif`, (b) the bare angled frame's
+  * The check (`tools/site_shots.py --check`, every run of `npm run shots`; computed from the published files, ~2-3 s
+    a board, and stored in `_shots.json` `angled`): (a) `render3d/iso.avif` vs `render/iso.avif`, (b) the bare angled frame's
     alpha (`render3d/_iso_bare.png`, not published) vs the outline projected with KiCad's camera; each IoU >= 0.99 and
     mean boundary <= 1 px (ANGLED_IOU_MIN, ANGLED_BD_MAX; the old shot fails both by far). Now: (a) IoU 0.9963-0.9984,
     mean 0.17-0.32 px; (b) IoU 0.9954-0.9991, mean 0.16-0.57 px. Contact sheets (KiCad | before | after, both
