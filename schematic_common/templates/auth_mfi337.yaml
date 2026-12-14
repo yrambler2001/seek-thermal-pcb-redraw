@@ -7,7 +7,7 @@ description: >-
   Authentication (USB sheet): U6 MFI337S3959 (CP 2.0C) on I2C0 with R10 / R11 2.2k pull-ups to VDD, RST from U2
   (CP_RST), C18 = U6's VCC bypass cap (on the PCB beside U6, track U6.8 -> C18.2; Compact_PN_297_REV_2 fitted 100nF, Compact_Pro_PN_714_REV_D DNP) on its own
   tap of U6's VCC stub, so a board without it omits T_C18 cleanly; I2C0_SDA / I2C0_SCL / CP_RST arrive by global
-  labels (their U2 balls sit in units on other sheets: Compact_Pro_PN_714_REV_D E6 / D6 / G4 in unit G, B E6 / D6 in unit G and G1 in unit E).
+  labels (their U2 balls sit in units on other sheets: Compact_Pro_PN_714_REV_D E6 / D6 / G4 in unit G, Compact_PN_297_REV_2 E6 / D6 in unit G and G1 in unit E).
   Pins 3-5 must stay open (no-connect flags). Boards Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D (Nano_PCB5070_REV_8's MFI343 U6 has no RST and other refs: Nano_PCB5070_REV_8's own block).
 uses:
   T_U6: "family:MFI337S3959"

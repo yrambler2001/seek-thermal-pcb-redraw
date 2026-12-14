@@ -1,6 +1,6 @@
 # F.Cu plain traces, area bga_w (BGA U2 west half, x 180-328, y 75-375), drafter fbw, 2026-11-23.
 # Groups of pcb/Mosaic_PCB604_REV_B/netlist/team1/F.Cu.yaml: F05 F09 F18 F20 F21 F24 F41 F66 F67 F68 F70 F71 F72 F74 F75 F76 F77 F78 F79 F80 F81.
-# Evidence: measure.py A cut F.Cu ... --angle DEG --len 4..12 (perpendicular profiles at points chosen by eye on view.py
+# Evidence: measure.py Mosaic_PCB604_REV_B cut F.Cu ... --angle DEG --len 4..12 (perpendicular profiles at points chosen by eye on view.py
 # crops; a helper in the fbw scratchpad folder only batches these cuts at the midpoints of the dogbone necks), Otsu
 # threshold of each spot (155-165, laminate ~80-90 / copper ~225-240). "c" = centreline constant: x for vertical, y
 # for horizontal, x+y for SW/NE diagonals, x-y for SE/NW diagonals. Widths are raw readings (F.Cu offset +0.5):

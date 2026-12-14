@@ -1,4 +1,4 @@
-# Variant "jlcpcb" (step 9, user's choice 2026-11-23): board A adapted to JLCPCB's published limits for a
+# Variant "jlcpcb" (step 9, user's choice 2026-11-23): board Mosaic_PCB604_REV_B adapted to JLCPCB's published limits for a
 # 6-layer 1.2 mm board, changing only what falls below them; everything else is the faithful design.
 # User, 2026-11-23 (after the PCBWay set): "use 4/4 for jlcpcb too to be safe": tracks / spacing 4 / 4 mil (JLCPCB's
 # own minimum is 0.09 mm = 3.5 mil), so the copper is the PCBWay set's (same widening, same three nudges, same

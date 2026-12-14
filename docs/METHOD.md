@@ -334,7 +334,7 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
 - `compare_html.py --prev out/prev_73d4fe7` (report-only, the user 2026-11-26): `output/compare/index.html`, a local page
   like the photo-repair transfer page: per board and photo layer the coloured diff (drawings: before red, after cyan,
   both grey; or photos in the board frame), hold left = the previous drawing on its own (v2) photo, hold right = the
-  current drawing on the v3 photo; drag / wheel / double-click = fit, keys P / C / Nano_PCB5070_REV_8. Both trees rendered at 4 px/mil
+  current drawing on the v3 photo; drag / wheel / double-click = fit, keys P / C / D. Both trees rendered at 4 px/mil
   into the same board frame, each by its own tools (frame / fields). Open the file from disk (~140 MB of images).
   Comments: MIDDLE click (or "comment mode" + left click) = a pin with text; "Copy all comments (JSON)" gives
   `[{board, layer, x, y, units: mil, view, text}]` to paste to Claude (kept in the browser). The page template is

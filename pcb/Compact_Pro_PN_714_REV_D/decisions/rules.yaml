@@ -15,7 +15,7 @@
 #    7.45 (outer d = hole + 27.1), four spokes 5.4 at exactly 45 / 135 / 225 / 315 deg (joins, `disc`);
 #  - In4's split slot 11.3 (its first part s1 + s2 21.3) and every pour / plane edge along the outline (pull-back per
 #    segment as measured, the user's choice; the left-end corners follow their own arcs): zone outlines.
-# Via types (KiCad expressions, tested on the C board 2026-11-27): S = B.Hole < 0.18mm (32 vias, hole 6.2), L =
+# Via types (KiCad expressions, tested on the Compact_Pro_PN_714_REV_D board 2026-11-27): S = B.Hole < 0.18mm (32 vias, hole 6.2), L =
 # B.Hole > 0.18mm && B.Diameter < 0.45mm (101, hole 8.05), R = B.Diameter > 0.45mm (4: VW027, VE015-VE017, ring 18.5).
 # ---- outer layers F.Cu / B.Cu (zso sections 1, 9)
 - {id: pour_pad_F, constraint: clearance, min: 7.2, layer: F.Cu, condition: "A.Type == 'Zone' && B.Type == 'Pad'", note: "pour to other-net lands: F.Cu 7.38 raw mean (n ~50, 6.9-8.0) -> 7.2; H1 / H2 rings 7.35, TH1 / TH2 ~7.0 (6.1-8.4, scattered), FIDs within. Lower land sides 6.3-6.85 (U1.1 W, R25.2 W, C12.2 W, R26.2 W, L6.2 W, U5.1 W: LOWLAND) kept by the rule"}

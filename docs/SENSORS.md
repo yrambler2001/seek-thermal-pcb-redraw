@@ -678,7 +678,7 @@ inner part); the drafters took the edge at the rim's inner side (S304_Nano_27FPS
 the expansions came out 0.3-0.5 smaller than the G4 surveys' (which counted the rim as open); the reviewers confirmed it
 (S206_8FPS: inner side 2.43, outer 3.03). **Land expansions** (board default `mask_expansion` + part values):
 
-| Board | Default | Own values | Windows (mask graphics) | Silk (Compact_PN_297_REV_2) | Review wrong (fixed) | DRC s4a |
+| Board | Default | Own values | Windows (mask graphics) | Silk (B) | Review wrong (fixed) | DRC s4a |
 |---|---|---|---|---|---|---|
 | S206_32FPS | 2.6 | P3 [1.45, 3.25], J1 [3.0, 1.6] (tabs 2.8), U2 -1.6 / pad -2.1, TH 2.9, U3 / H 0 | F one window to the outline (7 vias open); no B window | 14 designators ADDED (3a; Compact_PN_297_REV_2's class 13.0 / 12.5 / 3.1), "PCB2433", "REV" + "3", the bar, U2 dot | 1 + 3 doubtful (4) | 231: 199 bridge, 14 + 14 text, 4 dangling |
 | S206_8FPS | 2.4 | P3 [1.45, 2.8], TP1 3.15, R2 / R3 / U2 / U5 0 | F one window with 5 masked islands (holes), 5 band vias open; B R3 / R2 / U2; the potting: land openings only (4a) | 22 designators (15.5 / 3.85), "PCB1830", "REV 2", "206", U3 / U4 dots | 2 (2) | 224: 199 bridge, 22 text, H1 annular, 2 stubs |
@@ -803,7 +803,7 @@ unconnected**, only the decided exclusions (shared builds `output/<board folder>
 - **Photos**: locked images on user layers, in board coordinates: "Photo F.Cu" (User.1), "Photo In1.Cu (XRayRaw)" /
   "Photo In2.Cu (XRayRaw)" (User.2 / 3: the raw X-ray, the same image on both), "Photo B.Cu" (User.6), "Photo F.Mask" /
   "Photo B.Mask" (User.7 / 8), "Photo F.Silk" (User.11). Appearance -> Presets (Ctrl+Tab): "Layer <layer>" alone, "Photo
-  <layer>" with its photo, "Board, no photos". View -> Flip Board for the component side (B: the parts are on Compact_PN_297_REV_2).
+  <layer>" with its photo, "Board, no photos". View -> Flip Board for the component side (B: the parts are on B).
 - **Inspect -> Design Rules Checker** (tick "Refill all zones" and "Report all errors for each track"): 0 errors, 0
   warnings, 0 unconnected; "Show exclusions" lists the decided ones (S206_32FPS 4 dangling vias, S206_8FPS EX01,
   S304_18FPS V057, S304_Nano_27FPS its 3 islands).

@@ -1,4 +1,4 @@
-# Board A inputs (read-only photos). Not design decisions.
+# Board Mosaic_PCB604_REV_B inputs (read-only photos). Not design decisions.
 # 2026-11-22: switched to the user's FINAL repaired set (aligned_canon-v2-repaired). Same size and alignment as the
 # preview set used in steps 1-4a (phase correlation: shift 0.00 px on every layer); content differs only in small
 # repaired spots on F.Cu, B.Cu, In1, In3, In4 (none on In2, 1Top, 2Bottom). The preview files stay viewable as

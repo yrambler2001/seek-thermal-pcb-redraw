@@ -1,14 +1,14 @@
 # Template mcu_system (agent dm, 2026-12-04; schematic phase 1, pilot board Compact_Pro_PN_714_REV_D; fix round after review rv1; round 1b
 # (dm2): re-spaced for the order codes (Reference / Value / MPN under every part) + J1's pad map; review rv4-4: R3
 # back beside J1, the map at the block's right end): two blocks of the
-# MCU sheet, "Clock" (X1 + load caps on U2 unit Compact_PN_297_REV_2's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B, C19 reset cap,
+# MCU sheet, "Clock" (X1 + load caps on U2 unit B's XTAL1 / XTAL2) and "Reset and debug" (U2 unit B, C19 reset cap,
 # the J1 debug / USB pad field with its pad map, the R3 pull-up array). Local coordinates, mil; the Clock frame's
 # top-left = [0, 0].
 #
 # Clock: XTAL1 / XTAL2 drop 1200 mil apart so X1's code (centred above the crystal) clears both drops; the load caps
 # hang under the drops, their three field lines to the right (C20's code ends 170 mil before C21).
 # J1 is a pad field (no fitted part), drawn as one 10-pin column (Connector_Generic:Conn_01x10, pins = pad numbers):
-# pads 1-5 (TCK, TMS, TDI, TDO, RESET) are in U2 unit Compact_PN_297_REV_2's pin order, so the five debug lines run straight across;
+# pads 1-5 (TCK, TMS, TDI, TDO, RESET) are in U2 unit B's pin order, so the five debug lines run straight across;
 # pads 6-10 (GND, VBUS, GND, USB D+, USB D-) leave in a staircase downward (a GND above VBUS cannot both take a
 # power symbol on straight stubs at 100 mil pitch), VBUS turning left under pad 6's GND. The staircase starts 270 mil
 # right of C19's code.

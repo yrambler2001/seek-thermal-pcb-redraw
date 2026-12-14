@@ -1,4 +1,4 @@
-# Fab outputs of board Mosaic_PCB604_REV_B (step 9, user's choices 2026-11-23): tools/fab.py A writes them from the built boards
+# Fab outputs of board Mosaic_PCB604_REV_B (step 9, user's choices 2026-11-23): tools/fab.py Mosaic_PCB604_REV_B writes them from the built boards
 # (out/Mosaic_PCB604_REV_B, out/Mosaic_PCB604_REV_B-<variant>) into out/Mosaic_PCB604_REV_B/fab/<set>/. Every value here is a decision; fab.py only exports as written.
 # Units mil unless written "mm".
 sets:

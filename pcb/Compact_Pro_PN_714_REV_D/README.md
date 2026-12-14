@@ -282,11 +282,11 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   TCK, TMS, TDI, TDO, RESET, GND, VBUS, GND, D+, D- (as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8); R3 = 10k pull-ups (TCK, DBGEN, RESET, TMS).
 - **The shutter coil** (TH1 / TH2): an H-bridge of four high-drive pins, D8 (P2_3) direct + H10 (P1_17) through R8 on
   TH2, D9 (P2_4) direct + D10 (P2_5) through R9 on TH1, C11 0.1 uF across the coil, no flyback diode (board Mosaic_PCB604_REV_B has the
-  same circuit on J3.6 / J3.8). **SHUTTER_A = TH2, SHUTTER_B = TH1** (Mosaic_PCB604_REV_B on the lower U2 ball D8; sS's rule, the user's
+  same circuit on J3.6 / J3.8). **SHUTTER_A = TH2, SHUTTER_B = TH1** (A on the lower U2 ball D8; sS's rule, the user's
   names).
 - Odd but the original's design (Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 the same unless said): C7 22 uF on +2V8 (~31 uF on the LP5907's output, its
   datasheet allows 10; Compact_Pro_PN_714_REV_D only; n3_Y confirmed C7.1 on U1.1's band, C7.2 on GND); CLK2 (K6) on GND; a port-6 board-ID
-  strap code (F6 / F8 / F9 / H7: A 0011, C 0101, D 1100); USB0 analogue supply at 2.8 V; VDD 2.28 V; 18 pF load caps on
+  strap code (F6 / F8 / F9 / H7: Mosaic_PCB604_REV_B 0011, Compact_Pro_PN_714_REV_D 0101, Nano_PCB5070_REV_8 1100); USB0 analogue supply at 2.8 V; VDD 2.28 V; 18 pF load caps on
   the 6 pF crystal; L27 (30 mA) feeds all of +2V8 incl. the sensor; VBAT open (RTC unused); unlike Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 no P2_9-P1_0
   link. U3.3 / U3.22 / U3.23 open, U3.4 only to TP5; TP3 + TP4 both on U3.2's supply branch (n3_Y: TP4 -> VW010 = U3.2's
   fan-out via; U3.3 has no fan-out, R2.5 isolated).

@@ -25,7 +25,7 @@
 #   Nano_PCB5070_REV_8: omit [T_R5, T_L5, nc_ssp]; own L5 rot 90 at [2800, 300] (Nano_PCB5070_REV_8's L5: MCU on 5-8 in the other order; same pin
 #      points), texts as Mosaic_PCB604_REV_B; own PCLK wire and SSP lines as Mosaic_PCB604_REV_B (R2 rot 270: R2.2 = P1_1); E8 stays a no-connect (keep
 #      nc_e8), no FPA_EN line.
-#   RP (2026-12-07): with the replacement part every array has four text lines, left-aligned: A omits T_L2 too and
+#   RP (2026-12-07): with the replacement part every array has four text lines, left-aligned: Mosaic_PCB604_REV_B omits T_L2 too and
 #      places its own L2 on T_L2's point (texts from x 2100); Mosaic_PCB604_REV_B's and Nano_PCB5070_REV_8's own L5 texts from x 2600, local rows
 #      675-975 (= T_L5's field_at); Compact_Pro_PN_714_REV_D and Nano_PCB5070_REV_8 take T_L2's texts from x 1900.
 #   The Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 own items are written out in pcb/Mosaic_PCB604_REV_B/decisions/schematic/sheets/camera.yaml and Nano_PCB5070_REV_8/.../camera.yaml (xa, phase 2).

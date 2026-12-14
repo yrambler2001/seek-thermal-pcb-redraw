@@ -302,7 +302,7 @@ Nano_PCB5070_REV_8's `SSP0_SSEL` link and of K4 as the SCT's view of ARESET_N. N
 So the Nano 200 board must be a 206 counterpart of S304_Nano_27FPS, powered from J3.4 without an LDO.
 Source: r2_pro_49x_nano200 5.1, Q1.
 
-**b8 / b9, model and revision vs silk.** The model codes are part numbers (Compact 297 = "PN 297", Compact_Pro_PN_714_REV_D 714 =
+**b8 / b9, model and revision vs silk.** The model codes are part numbers (Compact 297 = "PN 297", Compact Pro 714 =
 "PN 714"). Mosaic_PCB604_REV_B reads 603, but its silk says "PCB604"; no image holds a 604 (rv2 item 5). The revision straps give
 Mosaic_PCB604_REV_B 0, Compact_PN_297_REV_2 7, Compact_Pro_PN_714_REV_D 0 and Nano_PCB5070_REV_8 4, against silk revisions B, 2, D and 8. Nano_PCB5070_REV_8's 3-bit field cannot hold
 8. The revision is only reported. Sources: fwA2 5.1, fwB Q1, fwC Q1, fwD Q2.

@@ -1,4 +1,4 @@
-# F.Cu plain traces, area bga_w (U2 columns the camera boards and the parts west of it: C8 / C6 / C26 / C27, X1, C20, C21), drafter
+# F.Cu plain traces, area bga_w (U2 columns A-D and the parts west of it: C8 / C6 / C26 / C27, X1, C20, C21), drafter
 # fbw, step 5 batch 2 (2026-11-24). Groups owned (pcb/Nano_PCB5070_REV_8/netlist/team1/F.Cu.yaml): g08 g09 g33 g34 g35 g37 g38 g40 g41 g42 g43
 # g48 g49 g53 g54 g55 g56 g57 g58 g68 g73 g74 g79 g80 g81 g82, plus the plain-trace / short-link parts of g01 (GND) in this
 # area. Pours, thermal spokes and broad necks of g01 are zones (step 6; see the report).

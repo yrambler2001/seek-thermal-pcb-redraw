@@ -39,7 +39,7 @@
 #   L: hole F median 7.57 (5.00-8.15, n 3; VW001's F hole 5.00 looks partly filled, its B hole 7.59); hole B median
 #      7.59 (6.55-7.97, n 3); ring F median 17.69 (17.25-18.02, n 3, all in thermal reliefs); ring B: none (all three
 #      inside the B.Cu oval lands). Only 3 L vias in area W.
-#   One drill: the hole sizes are continuous; F holes read ~0.35 larger than Compact_PN_297_REV_2 (and larger near the bottom edge).
+#   One drill: the hole sizes are continuous; F holes read ~0.35 larger than B (and larger near the bottom edge).
 # Offsets (ringfit):
 #   F drill -> F ring (ring - drill): mean (+1.09, -1.14), median (+0.94, -1.15), sd (0.42, 0.28), n 27
 #   B ring - F ring: mean (-0.22, +1.19), median (-0.19, +1.10), sd (0.30, 0.36), n 24 (rings on both faces)

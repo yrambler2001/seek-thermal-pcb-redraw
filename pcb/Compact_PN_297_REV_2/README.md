@@ -232,7 +232,7 @@ before the registration; `--work n4r` for the rest).
 
 Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datasheets only
 (`pcb/Compact_PN_297_REV_2/reviews/step4_netlist_sense_check_P.md`, `_S.md`); Opus.
-- **No reading error, no part mirrored or rotated.** U5 / U6 / J2 / L3 / J1 / R3 / the shutter coil as C pin for pin
+- **No reading error, no part mirrored or rotated.** U5 / U6 / J2 / L3 / J1 / R3 / the shutter coil as Compact_Pro_PN_714_REV_D pin for pin
   (U6's RST from G1 instead of G4); J6 carries J2's five signals in the same order; J1 needs no renumbering (its
   conventional numbering gives Compact_Pro_PN_714_REV_D's order); D+ / D- not swapped.
 - **Rails** as Compact_Pro_PN_714_REV_D: GND, VBUS, VIN, VIN_LDO, VDD = 2.28 V (R19 665k / R24 237k), +2V8 (U1), VDDA, VSSA, USB0_VDDA3V3,
@@ -463,7 +463,7 @@ Surveyors `zsf` (F.Cu), `zsb` (B.Cu), `zsp` (In1 / In4), teardrop drafter `tdb`;
 - **Standards drawn per element** (joins; `board.yaml relief_*`): via reliefs **F.Cu gap 10.4 / spoke 5.91**, **B.Cu
   10.24 / 5.91** (0.26 / 0.15 mm; 11.0 until step 6c's relief survey srg: the step-6a cuts were too short), spokes at 0 / 90 deg where copper lies beyond (the spoke set varies per via on both
   layers: as the photo); pad pockets **F.Cu gap 10.4, B.Cu 9.84** (0.25 mm), spoke 5.91, square with corners rounded
-  (`relief_pads` F 3.3 / B 3.0: Compact_PN_297_REV_2's 0402-row strips N1 etc. come out 3.88 only with square pockets); via relief gap
+  (`relief_pads` F 3.3 / B 3.0: B's 0402-row strips N1 etc. come out 3.88 only with square pockets); via relief gap
   pieces rounded (`relief_round` F 3.3 / B 3.0: F's outer corners ~4.7, inner sharp: one radius between); **plane
   reliefs: disc d 22.5, gap 8.75 (outer d 40.0), four spokes 7.5 at exactly 45 / 135 / 225 / 315 deg, corners rounded
   2.4** (ring sectors cut by straight spokes, not lenses; N = L, both planes). Solid joins: F.Cu VW007, VW009,
@@ -574,7 +574,7 @@ All agents Opus; reports in `pcb/Compact_PN_297_REV_2/reviews/step6_*` (drafters
   stopped at r 19.0, 15 of 16 readings flagged "runs past the end"; docs/DRAFTING.md evidence rule 9); F.Cu stays 10.4 (its own
   survey, 0.16 off). **B.Cu zones:** the VE012-VE013 bar's W end, the sliver x ~1173's top; TBF010's 45-deg leg into J8.1,
   TBP022 the branch into L4.2. **B.Cu has no right side** (the U4 pour's E edge is U4.4-U4.6's land ends).
-- **Known places added (rule stays):** pour Nano_PCB5070_REV_8's top along USB0_DP (7.8 vs 7.0), J1.1's NE corner (9.47 vs 7.87), B.Cu's top
+- **Known places added (rule stays):** pour D's top along USB0_DP (7.8 vs 7.0), J1.1's NE corner (9.47 vs 7.87), B.Cu's top
   side x 655-860 (~0.5 low), the edge NE of VE018 along TBF025 (12.25 vs 7.0, 38 mil^2), J3.1's pocket (10.7-11.0 vs 9.84),
   the westg03 strip's W edge (8.5 vs 7.0), the tip N of U1.3, U1.2 to the band (7.34), TBP011's flare round VCW029 (a
   teardrop limit, 50 mil^2), L3.5 / L3.8's square pocket corners; pockets that stay filled (no track / via in them, the

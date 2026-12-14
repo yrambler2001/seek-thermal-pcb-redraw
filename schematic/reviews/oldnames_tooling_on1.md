@@ -294,3 +294,19 @@ the bytes at BASE: a file that changes later makes `--apply` refuse it).
   now maps each edit from its source position into the value; fixed.
 - Run 1 and run 2 in parallel clones (results above); the clones are deleted afterwards. Nothing in the project was
   changed but tools/oldnames.py (new), work/oldnames/ and this report.
+
+## Real-tree apply, steps 1-6 (2026-12-14, the orchestrator after the owner's answers)
+
+- 1: the answers in work/oldnames/rules.yaml (D1 keep: the keep span "pair ref prefix", the two D1-only `texts`
+  entries dropped; D2-D6 as proposed). 2: BASE **0a68b21** (tools/oldnames.py, this report, the rules' copy
+  schematic/rename/oldnames.yaml). 3: dry run at BASE: 627 files / 7609 changes (D2 11, D5 2), 0 unsure, 0 unused
+  answers, 0 problems, 73 removals. 4: on0_baseline.sh: BASE build 6.4 min, 0 failing steps; snapshot 9 boards, 5
+  pairs, 165 logs. 5: **db8c568** `--part data` 607 files / 5995 changes; **0031fca** `--part docs` 20 files / 1614
+  changes; 0 refused, every file read back. 6: on1_rebuild.sh: scan OK (0 left, 0 unsure, 73 removals pending);
+  rebuild 7.5 min, 0 failing steps; check vs BASE: 3 UNEXPECTED = V6, the three boards' `.kicad_pro` exclusion
+  comments (D2), V8 35 OK (no pair file changed); check vs BASE mapped with ONLY the D2 substitutions (15 files: the 3
+  `.kicad_pro`, the 9 `drc.json` of their faithful / jlcpcb / pcbway builds, S304_Nano_27FPS's 3 draw logs; 23
+  substitutions; no prefix map): **PASS** (V4 55 OK = samecopper IDENTICAL 27 / 27 + selftest, V5 18, V6 9, V7 9,
+  V8 35, V9 51 OK + 83 EXPECTED fill noise, V10 32) -> schematic/reviews/oldnames_check.md.
+- Next (not done): reviewer -> commit 4 "verified"; `--remove` -> commit 5 + on2_after_remove.sh; `git rm
+  tools/oldnames.py` -> the last commit.

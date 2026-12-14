@@ -9,7 +9,7 @@ note: >-
   NOT confirmed: Compact_PN_297_REV_2's lands read d ~27.5. measure.py circle (Otsu, rays 56-72/72, rms 1.1-2.2 px): F.Cu 27.87 (FID at
   (279.2, 35.2); its top touches the laminate band above y ~22, rays 0..180 / -30..210: 27.82 / 27.93), 27.41
   (565.3, 418.9), 27.90 (1224.8, 70.9); B.Cu (unregistered photo) 27.27 (rays -30..210; all rays 27.03 / 0..180
-  27.49), 27.60, 26.86 -> mean 27.49 (F 27.73, B 27.25; F reads ~0.5 more than Compact_PN_297_REV_2, as Compact_Pro_PN_714_REV_D's lands did). Fixed thr
+  27.49), 27.60, 26.86 -> mean 27.49 (F 27.73, B 27.25; F reads ~0.5 more than B, as Compact_Pro_PN_714_REV_D's lands did). Fixed thr
   130 / 150: F 27.3-28.2, B 26.9-27.8. Difference to Compact_Pro_PN_714_REV_D's 28.4: -0.9 (twice the ~0.5 rule) -> Compact_PN_297_REV_2's own size d 27.5
   (0.70 mm; 27.5 is not a whole mil, 0.7 mm = 27.56 fits within the noise). THE FILE NAME IS PROVISIONAL: kept as
   the brief's name FID_D28.4 so that the other drafters' fiducial parts build; by the user's rule the type is Compact_PN_297_REV_2's

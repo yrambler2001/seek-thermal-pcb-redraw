@@ -57,7 +57,7 @@ marks in red; the bottom one as seen from the bottom -> mirrored on loading) and
   grid (round mm or round mil) only where the evidence supports it; where it is ambiguous the user chooses**;
   **origin = the outline's bounding-box top-left** (where the top and left edge lines meet, just outside the
   chamfer; same convention as Mosaic_PCB604_REV_B); **a drafter measures, an independent reviewer checks**, the orchestrator verifies.
-- Same method as A otherwise: the agent works as orchestrator from the start (drafters and independent reviewers
+- Same method as Mosaic_PCB604_REV_B otherwise: the agent works as orchestrator from the start (drafters and independent reviewers
   for the image-heavy work), compaction checkpoints C1-C7 on demand.
 
 ## The board (first look, step 1)

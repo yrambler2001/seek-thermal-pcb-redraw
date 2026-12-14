@@ -12,7 +12,7 @@
 #
 # How outer copper was separated from inner copper
 # - B.Cu (sanded) is clear on the X-ray: its pour edges, gaps and traces all show. One B layer = ~1250 raw counts
-#   (profile across Compact_PN_297_REV_2's pour edge at y 100, x 470-490, F bare both sides).
+#   (profile across B's pour edge at y 100, x 470-490, F bare both sides).
 # - F.Cu (through the mask): blue and cream are copper (cream = shutter-tape residue over the pour: cream -> blue edges at
 #   y 160 (x 60) and x 549 (y 40) give no X-ray step); olive (the shutter circle) is bare (olive -> cream edge at x 560,
 #   y 554: +880; at (210, 100): +600). So one F layer ~600-1100 counts.
@@ -46,10 +46,10 @@
 - {plane: p02, box: [10, 10, 715, 634], joined: [V007, V011, V032, V040, V044, V051, V054, V055, V062], cleared: [V004, V006, V008, V009, V010, V013, V014, V015, V016, V017, V018, V019, V020, V021, V022, V024, V025, V026, V027, V028, V029, V030, V031, V034, V035, V036, V037, V038, V039, V041, V042, V043, V045, V047, V048, V049, V050, V053, V056, V058, V059, V060, V061, V063, V064, V065, V066], certainty: low, note: "hypothesis for the second inner copper layer: these 9 vias have an F clearance ring (not F's pour net) but only a weak / broken X-ray ring (deficit ~700-1300, about one layer, vs ~2 layers at the cleared list), as if joined to one inner plane and cleared from the other: a supply plane? They sit by the 2u2 column C1/C4/C5 (V032, V040, V044, V055), the LDO U2/C3 (V007), P3 (V011, V051), U4 (V054, V062). Whether p01's joined vias are cleared from p02 cannot be read (their F/B spokes mask a one-layer ring). Crop p02_weakring_tier1.png"}
 
 # ---- nothing usable ----
-- {nothing: n01, box: [283, 176, 480, 422], note: "behind the die U5 and its die attach: the attach absorbs strongly (bright square with a bright fillet frame), shows its dispense streaks (diagonals) and voids (dark blobs at ~(370,285), (370,338), (350,315), (425,318)); only Compact_PN_297_REV_2's traces show through. An inner trace here could not be told from the streaks. Crop n01_die.png"}
+- {nothing: n01, box: [283, 176, 480, 422], note: "behind the die U5 and its die attach: the attach absorbs strongly (bright square with a bright fillet frame), shows its dispense streaks (diagonals) and voids (dark blobs at ~(370,285), (370,338), (350,315), (425,318)); only B's traces show through. An inner trace here could not be told from the streaks. Crop n01_die.png"}
 - {nothing: n02, box: [175, 150, 265, 445], note: "left fan-out via field (V009-V050 group): anti-pad rings of neighbouring vias merge (and F's fan-out traces with their gaps run between them); spokes or short inner traces between these vias cannot be separated. Crop n03_left_fanout_and_left.png"}
-- {nothing: n03, box: [512, 190, 575, 420], note: "right via field left of P3 (V016-V047): merged anti-pad rings plus Compact_PN_297_REV_2's dense traces; nothing inner separable. Crop n04_P3_viafield.png"}
-- {nothing: n04, box: [625, 260, 672, 355], note: "via column V022/V025/V029/V031/V036 between P3's rows: merged rings, Compact_PN_297_REV_2's land rows. Crop n04_P3_viafield.png"}
+- {nothing: n03, box: [512, 190, 575, 420], note: "right via field left of P3 (V016-V047): merged anti-pad rings plus B's dense traces; nothing inner separable. Crop n04_P3_viafield.png"}
+- {nothing: n04, box: [625, 260, 672, 355], note: "via column V022/V025/V029/V031/V036 between P3's rows: merged rings, B's land rows. Crop n04_P3_viafield.png"}
 - {nothing: n05, box: [92, 45, 164, 116], note: "H1 (plated, burnt, d 59): the hole and its torn pad; ring structure not readable"}
 - {nothing: n06, box: [84, 203, 152, 271], note: "TH2 (shutter pin, plated 42.6, pad 60.9): its F / B clearance rings (r ~31-42) fill the box; whether inner layers clear it more cannot be told"}
 - {nothing: n07, box: [45, 518, 112, 585], note: "TH1, as TH2"}

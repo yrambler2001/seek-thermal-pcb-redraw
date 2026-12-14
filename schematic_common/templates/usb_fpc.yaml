@@ -5,7 +5,7 @@
 description: >-
   USB connector and ESD (USB sheet): J2 FPC (VBUS, D-, D+, ID, cable ground), L3 ECMF02 common-mode filter + ESD,
   L4 bead from the cable ground to GND; USB_DM_CONN / USB_DP_CONN leave by global labels (J1's USB pads on the MCU
-  sheet). Boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D. Its three output wires (w_dm, w_dp, w_id) end on U2 unit Nano_PCB5070_REV_8's USB0_DM / USB0_DP / USB0_ID
+  sheet). Boards Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D. Its three output wires (w_dm, w_dp, w_id) end on U2 unit D's USB0_DM / USB0_DP / USB0_ID
   balls: place template usb_phy at this placement's at + [4900, 0] (frames 300 mil apart, wires straight across the
   gap; usb_phy's local labels USB0_DM / USB0_DP / USB0_ID sit on these wires). Compact_PN_297_REV_2 adds J6 (5-way solder lands, same nets
   as J2) below J2 as its own item: rotated 180 at local [300, 2700] (pins 5 .. 1 top to bottom, so its ID /

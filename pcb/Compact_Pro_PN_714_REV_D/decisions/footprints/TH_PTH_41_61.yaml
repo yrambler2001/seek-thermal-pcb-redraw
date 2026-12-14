@@ -7,7 +7,7 @@ note: >-
   Pads on F.Cu and B.Cu only. Measured fresh (measure.py circle, Otsu and thr 135): F.Cu pad (ring outer edge) d
   61.50 / 61.72, ring inner edge 42.17 / 41.98; B.Cu pad 60.57 / 60.69, inner edge 40.93 / 40.77 (TH2 on its own
   type: F 61.54 / 61.06, B 60.54 / 60.68, In2 61.91; holes F 41.78 / 41.67, B 40.69 / 40.55) -> pad d 61.3 (mean of
-  F / B / In2; F reads ~0.9 more than Compact_PN_297_REV_2 on both holes), finished hole 41.3 (F reads ~1.1 more than Compact_PN_297_REV_2, as on the
+  F / B / In2; F reads ~0.9 more than B on both holes), finished hole 41.3 (F reads ~1.1 more than B, as on the
   mounting holes; H4 / H5 measured 41.0 the same way: possibly the same drill tool). Inner layers here: In1 / In4
   show the plated barrel in a dark anti-pad d ~57, In2 / In3 the barrel (light ring to d ~42-44 = the drill wall)
   in an anti-pad d ~75: no pad. F.Cu pad sits in a closed clearance (d ~75.7; no copper joins it), B.Cu pad is

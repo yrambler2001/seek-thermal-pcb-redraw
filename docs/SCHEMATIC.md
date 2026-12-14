@@ -44,7 +44,7 @@ Two agents ran before the method page:
   kinds of fault (wrong net, missing / extra part, wrong footprint ID, wrong value, renamed ref, a pin without a
   pad, DNP mismatch): all caught. A second check, the exported netlist vs `nets.yaml`, found 0 differences on the
   good schematic and every net fault.
-- **Board A complete** (probe, labels style, one A3 sheet, 49 parts): ERC 0; parity left only two known kinds:
+- **Board Mosaic_PCB604_REV_B complete** (probe, labels style, one A3 sheet, 49 parts): ERC 0; parity left only two known kinds:
   23 pads without a net (KiCad names the schematic pin `unconnected-(...)`: filter) and 5 MPN fields missing on
   the PCB footprints (the build must write the schematic's fields onto the footprints).
 - **KiCad 10 format quirks** (probe.md section 1): nets must be named by GLOBAL labels or power symbols (local
@@ -405,7 +405,7 @@ it); rv9-2 S304_9FPS's X1 / C11 supply join is inferred (note). Orchestrator's d
 the die ("S206_8FPS: sensor board, 18-land die, X1, flash", "S304_9FPS: ... 23-land die, X1, flash"); **no "Board "
 prefix on the sensor boards** (rv8-5 / rv9: the A4 title field would overflow with ": Connector"; the board name is
 the identifier); S304_Nano_27FPS's FPA_EN accepted-list note; the Flash page's "Inferred: calibration data" line dropped
-(rv9-8: a guess about firmware); rv10-8 (the pair projects' duplicate PWR_FLAGs) and rv9's S304_18FPS + A grounded SPI
+(rv9-8: a guess about firmware); rv10-8 (the pair projects' duplicate PWR_FLAGs) and rv9's S304_18FPS + Mosaic_PCB604_REV_B grounded SPI
 pins go to the pair agent tq. Fix round by the same drafters (SendMessage; ys1 first adds an id to `mclk_osc`'s
 output stub so ys2 can wire X1 on S304_9FPS).
 

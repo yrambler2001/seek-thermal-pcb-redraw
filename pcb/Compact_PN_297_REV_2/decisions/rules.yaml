@@ -1,4 +1,4 @@
-# Board B pour / plane rules, measured in step 6a (pcb/Compact_PN_297_REV_2/reviews/step6a_pour_survey_fcu.md (surveyor zsf),
+# Board Compact_PN_297_REV_2 pour / plane rules, measured in step 6a (pcb/Compact_PN_297_REV_2/reviews/step6a_pour_survey_fcu.md (surveyor zsf),
 # step6a_pour_survey_bcu.md (zsb), step6a_plane_survey.md (zsp)). Design values, i.e. corrected by the layer reading
 # offsets (step 5a: F.Cu -0.2, B.Cu +0.2 on a width, the opposite on a gap; In1 / In4 0). Orchestrator's decisions
 # 2026-12-01; round metric values where one fits the readings (Compact_PN_297_REV_2's original is metric). They apply to zone fills only

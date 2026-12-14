@@ -653,7 +653,7 @@ pin_length: 2.54             # optional, mm, a multiple of 2.54 (default 2.54); 
                              # characters (BGA balls G10, A10 ...), so they clear the body outline
 pin_names: hide              # optional: hide all pin names (also automatic when no pin has a name)
 pin_numbers: hide            # optional
-units:                       # one entry = one KiCad unit (Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D ...)
+units:                       # one entry = one KiCad unit (A, B, C ...)
   - name: "Power"            # optional: drawn as a text in the body's top-left corner
     width: 15.24             # optional, a multiple of 2.54 (else sized from the pin names)
     pins:                    # left / right: top to bottom; top / bottom: left to right
@@ -917,7 +917,7 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 1. **Paper**: A3 landscape for every sheet of Mosaic_PCB604_REV_B, Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, Nano_PCB5070_REV_8; A4 landscape for every sheet of the five sensor boards
    (the user's 4a). No sheet of one board on another size. If blocks do not fit at the spacing of section 2, a
    block moves to another sheet (1.6); spacing is never squeezed.
-2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / the camera boards on A4; reviewers point at places
+2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / A-D on A4; reviewers point at places
    as "Power B3"). Everything stays 300 mil inside the inner border (x, y >= 700 mil) and off the title block: A3
    x > 11800 and y > 9950, A4 x > 6950 and y > 6500 **[tool warns]**. Title block: `schematic.yaml` (title
    "Board <B>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"); sub-sheets

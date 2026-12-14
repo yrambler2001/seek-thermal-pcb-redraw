@@ -50,7 +50,7 @@
 # px: the B pads carry traces / necks, most leaving downwards, which pull the B circle down; cf. frame.yaml's 12-via
 # cross-check (-0.85, +1.67)). Holes: B hole - F dimple = (+1.14, -0.54), sd (0.39, 0.33), n 57 = the canvas_B constant
 # (-1.18, +0.75) undone on the drilled holes (the drills coincide F to B, as frame.yaml says).
-# TYPES: one type, Mosaic_PCB604_REV_B (62): every via shows the same dimple on F, the same finished hole on B and the same ring where a ring
+# TYPES: one type, A (62): every via shows the same dimple on F, the same finished hole on B and the same ring where a ring
 # shows. Finished hole: B.Cu (sanded) median 6.03, range 5.27-6.83, n 62 (measure.py circle B.Cu, the 1st edge); the 3 x 7
 # field reads 6.30 (5.91-6.83, n 21) vs the rest 5.87 (5.27-6.58, n 41), and its F dimple 8.14 vs 7.91: 0.2-0.4 larger on
 # both faces, ranges overlapping, no ring to compare (pours): kept in type A (a reviewer may look again). F: the finished

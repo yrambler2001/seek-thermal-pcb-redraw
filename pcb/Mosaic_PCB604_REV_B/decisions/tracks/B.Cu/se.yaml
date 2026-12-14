@@ -1,6 +1,6 @@
 # B.Cu plain traces, area se (y >= 520, x >= 330: J3, U1, the bottom-right), drafter fbr, step 5 (2026-11-23).
 # Groups owned: g03 g04 g06 g10 g41 g42 g45 g46 g47 g48 g49 g54 g55 g56 g57 g58 (pcb/Mosaic_PCB604_REV_B/netlist/team1/B.Cu.yaml).
-# Evidence: measure.py A cut B.Cu (--len 6-12) at points chosen by eye on view.py crops (work/Mosaic_PCB604_REV_B/views/fbr);
+# Evidence: measure.py Mosaic_PCB604_REV_B cut B.Cu (--len 6-12) at points chosen by eye on view.py crops (work/Mosaic_PCB604_REV_B/views/fbr);
 # threshold = measure.py's Otsu (levels ~85-91 / ~227-238, printed thr 157-165). "c" = centreline constant: x for
 # verticals, y for horizontals, x+y for SW/NE diagonals, x-y for SE/NW diagonals. Widths: measure.py width --len 10
 # (RAW B.Cu readings, layer offset -0.4): signal traces read 2.9-4.0 -> thin, w 3; the land-to-via / land-to-land

@@ -1,4 +1,4 @@
-# Board A outline (Edge.Cuts): 645 x 725 mil rounded rectangle, corner radius 80 mil, origin at its top-left corner.
+# Board Mosaic_PCB604_REV_B outline (Edge.Cuts): 645 x 725 mil rounded rectangle, corner radius 80 mil, origin at its top-left corner.
 # Width 645: the user's choice (2026-11-22) from the evidence below; outline centred on the copper.
 # Evidence (step 2; my measurements + independent review pcb/Mosaic_PCB604_REV_B/reviews/step2_outline_holes_review1.md):
 #  - top / bottom edges are routed and straight (edgeline rms 0.07 / 0.05 mil on F.Mask): top at +1.4 (F.Mask) and

@@ -51,7 +51,7 @@ Main board Mosaic_PCB604_REV_B; a split of board Compact_PN_297_REV_2 (docs/SENS
   horizontal lines (14 trace edges), the flash's 0.8 mm rows along x and P3's 0.4 mm along y: rotation -0.0264 deg,
   dx = +1.915 u - 0.859 v - 5.435 u v (per 1000 mil), dy = 0; in the drawn frame the flash rows read 31.45-31.53 mil
   (-0.16..+0.10 %), P3 15.747 / 15.753 (-0.005 / +0.03 %), the line residuals <= 1.3e-3.
-- Die bond fingers: 18 at 0.2327 mm (9.16 mil; not B's 0.229).
+- Die bond fingers: 18 at 0.2327 mm (9.16 mil; not Compact_PN_297_REV_2's 0.229).
 - **Reviews**: rv12s206h (`reviews/step12_review_rv12s206h.md`: P3's scale, the X-ray choice ok; the shear, BR corner,
   H1 / H2, the faces' offset fixed) and the re-review rr12b (`reviews/step12_rereview_rr12b.md`: the shear and `canvas_B`
   ok; the joint field fit, the outline on the board edge, H1's hole, H2's centre fixed), 2026-12-02.

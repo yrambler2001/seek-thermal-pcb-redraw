@@ -1,4 +1,4 @@
-# Variant "pcbway" (step 9, user's request 2026-11-23): board A adapted to PCBWay's published limits for a 6-layer
+# Variant "pcbway" (step 9, user's request 2026-11-23): board Mosaic_PCB604_REV_B adapted to PCBWay's published limits for a 6-layer
 # 1.2 mm board (standard 4 / 4 mil), changing only what falls below them; everything else is the faithful design.
 # Built with `tools/draw.py Mosaic_PCB604_REV_B --variant pcbway` into out/Mosaic_PCB604_REV_B-pcbway/. Units mil unless written "mm".
 fab: PCBWay

@@ -1,4 +1,4 @@
-# Board A inputs (read-only photos). Not design decisions.
+# The self-test's inputs (copied from Mosaic_PCB604_REV_B's; read-only photos). Not design decisions.
 # Paths are relative to this folder. All photos are 5632 x 6272 px and pre-aligned to A_1Top.
 # `mirror: true` = the file is as seen from the bottom and is mirrored on loading (KiCad draws in top view).
 # Stack order (top to bottom) as proposed earlier and not contradicted by the user; inner layers were ground
