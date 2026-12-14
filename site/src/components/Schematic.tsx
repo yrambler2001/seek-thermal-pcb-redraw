@@ -3,13 +3,17 @@
 // its net (highlighted on the sheet: wires, pins, labels); a part / net coming from Layers (URL part / net) opens the sheet
 // holding it. Data: schematic.json (tools/site_data.py, step schematic). Nets: the URL's `net` is the PCB net name (as in
 // Layers); a pin's schematic net is found through parts.json (pins: net = PCB, sch_net when the names differ).
-// URL state: sheet (index), part, net, z, cx, cy (sheet mm).
+// URL state: sheet (index), part, net, z, cx, cy (sheet mm). The side panels collapse (src/components/Panels.tsx,
+// kinds schematic-left / -right) and the viewer goes full screen (src/components/Fullscreen.tsx; F), docs/SITE.md
+// section 29. The sheet keeps KiCad's paper look in both colour themes.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson } from "../data";
 import { boardHref, setQuery } from "../router";
 import { pinName } from "../pinname";
 import { fitZoom, panBy, toBoard, toScreen, zoomAt, cssMatrix, IDENTITY, type View } from "../viewxf";
+import { PanelFold, usePanel } from "./Panels";
+import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
 export interface SchData {
   sheets: { n: number; path: string; name: string; svg: string; w: number; h: number }[];
@@ -81,6 +85,11 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   const sheetIdx = num(query, "sheet") ?? sheetOf();
   const sheet = data.sheets.find((s) => s.n === sheetIdx) ?? data.sheets[0];
 
+  // the whole viewer (panels + sheet) goes full screen; its panels collapse (page) or are drawers (full screen)
+  const box = useRef<HTMLDivElement>(null);
+  const fs = useFullscreen(box);
+  const [leftOpen, toggleLeft] = usePanel("schematic-left", fs.active);
+  const [rightOpen, toggleRight] = usePanel("schematic-right", fs.active);
   const host = useRef<HTMLDivElement>(null);
   const [vp, setVp] = useState({ w: 800, h: 600 });
   useEffect(() => {
@@ -241,8 +250,8 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   const rb = selPart && refBoard ? refBoard(selPart) : null;
 
   return (
-    <div className="sch">
-      <aside className="lv-panel" aria-label="Sheets and search">
+    <div className={`sch${leftOpen ? "" : " lc"}${rightOpen ? "" : " rc"}`} ref={box}>
+      <aside className="lv-panel pl" aria-label="Sheets and search">
         <form className="lv-search" role="search" onSubmit={(e) => { e.preventDefault(); doSearch(); }}>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="reference or text; Enter" aria-label="Search the schematic" />
         </form>
@@ -270,8 +279,9 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
           <button onClick={() => moveTo(null)}>fit</button>
         </div>
         {pdf && <p className="small"><a href={dataUrl(pdf)} target="_blank" rel="noopener">the PDF</a></p>}
-        <p className="small muted keys">Drag = pan, wheel / pinch = zoom. Click a symbol for its part, a pin, wire or label for its net.</p>
+        <p className="small muted keys">Drag = pan, wheel / pinch = zoom. Click a symbol for its part, a pin, wire or label for its net. F: full screen.</p>
       </aside>
+      <PanelFold side="l" name="Sheets" open={leftOpen} onToggle={toggleLeft} />
       <div className="lv-view sch-view" ref={host} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }} role="application"
            aria-label={`Schematic sheet ${sheet.name}`}>
@@ -286,7 +296,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
         </div>
         <div className="lv-info">sheet {sheet.path === "/" ? "root" : sheet.path} &middot; {data.sheets.length} sheets</div>
       </div>
-      <aside className="lv-sel" aria-label="Selection" aria-live="polite">
+      <aside className="lv-sel pr" aria-label="Selection" aria-live="polite">
         {!selPart && !netParam && <p className="small muted">Click a symbol for its part, a pin, wire or label for its net; search by reference or text.</p>}
         {netParam && (
           <section>
@@ -322,6 +332,8 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
         )}
         {(selPart || netParam) && <p><button onClick={() => setQuery({ sheet: sheet.n, net: null, part: null, pin: null })}>clear</button></p>}
       </aside>
+      <PanelFold side="r" name="Selection" open={rightOpen} onToggle={toggleRight} />
+      <FullscreenButton fs={fs} />
     </div>
   );
 }

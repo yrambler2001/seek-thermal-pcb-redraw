@@ -11,6 +11,8 @@ import type { BoardMeta, PhotoInfo, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { setQuery } from "../router";
 import { cssMatrix, fitZoom, orientOf, panBy, toBoard, zoomAt, type View } from "../viewxf";
+import { PanelFold, usePanel } from "./Panels";
+import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
 type Mode = "photo" | "render" | "both";
 interface Entry {
@@ -73,6 +75,11 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
 
   const [, , bw, bh] = m.frame.box_mm;
   const marginMm = (m.frame.margin_mil * 25.4) / 1000;
+
+  // the whole viewer goes full screen; its panel collapses (page) or is a drawer (full screen); docs/SITE.md section 29
+  const box = useRef<HTMLDivElement>(null);
+  const fs = useFullscreen(box);
+  const [leftOpen, toggleLeft] = usePanel("layers-left", fs.active);
 
   // the viewport size
   const view = useRef<HTMLDivElement>(null);
@@ -171,7 +178,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     else if (k === "+" || k === "=") zoom(1.4, vp.w / 2, vp.h / 2);
     else if (k === "-") zoom(1 / 1.4, vp.w / 2, vp.h / 2);
     else if (k === "0") moveTo(null);
-    else if (k === "f" || k === "F") setQuery({ side: orient.bottom ? null : "bottom" });
+    // the side: Space, as in the boardview page (F is full screen)
+    else if (k === " " && e.target === e.currentTarget) setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
     else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
@@ -230,8 +238,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
   const groups = GROUP_ORDER.map((g) => [g, entries.filter((e) => e.group === g)] as const).filter(([, ls]) => ls.length);
 
   return (
-    <div className="lv">
-      <aside className="lv-panel" aria-label="Layers and display">
+    <div className={`lv${leftOpen ? "" : " lc"}`} ref={box}>
+      <aside className="lv-panel pl" aria-label="Layers and display">
         {groups.map(([name, ls]) => (
           <fieldset key={name}>
             <legend>{name}</legend>
@@ -288,8 +296,9 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
-        <p className="small muted keys">Drag = pan, wheel / pinch = zoom, keys: arrows, + / -, 0 fit, F side, r / R rotate, h / v flip, [ ] layer.</p>
+        <p className="small muted keys">Drag = pan, wheel / pinch = zoom, keys: arrows, + / -, 0 fit, Space side, r / R rotate, h / v flip, [ ] layer, F full screen.</p>
       </aside>
+      <PanelFold side="l" name="Layers" open={leftOpen} onToggle={toggleLeft} />
       <div className="lv-view" ref={view} tabIndex={0} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={onUp} onKeyDown={onKey} onDoubleClick={(e) => {
              const r = view.current!.getBoundingClientRect();
@@ -331,6 +340,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
           {showPhoto && photo && <> &middot; {photo.credit}</>}
         </div>
       </div>
+      <FullscreenButton fs={fs} />
     </div>
   );
 }

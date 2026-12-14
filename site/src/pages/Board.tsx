@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, Download, Part, SiteIndex } from "../types";
 import { dataUrl, mb, releaseAsset, repoTree, useJson } from "../data";
 import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
+import { useFullscreen } from "../components/Fullscreen";
 import { pinName } from "../pinname";
 
 const Model3D = lazy(() => import("../components/Model3D"));
@@ -58,7 +59,8 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
       </header>
       {!m ? <p className="muted">Loading...</p> : (
         <>
-          {tab === "overview" && <Overview index={index} m={m} />}
+          {/* the board pages span the window (the viewers use all of it); the text tabs keep a readable width */}
+          {tab === "overview" && <div className="readable"><Overview index={index} m={m} /></div>}
           {tab === "3d" && (
             <>
               <div className="seg tab-mode" role="group" aria-label="3D view">
@@ -79,7 +81,7 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
                 <SchematicView src={m.files.schematic_json.src} query={query} m={m} pdf={m.files.schematic_pdf?.src} />
               </Suspense>
             : <Schematic m={m} />)}
-          {tab === "downloads" && <Downloads index={index} m={m} />}
+          {tab === "downloads" && <div className="readable"><Downloads index={index} m={m} /></div>}
         </>
       )}
     </article>
@@ -199,9 +201,21 @@ function Boardview({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
   // the page's view state (side, rotation, flips) goes in through its own hash once, and comes back by postMessage
   const first = useRef(query);
   const frame = useRef<HTMLIFrameElement>(null);
+  // full screen: the box around the iframe. The page's own button (and F / Esc typed inside it) asks for it by
+  // postMessage; F typed outside the iframe is the hook's own key. The page is told the state (its panel becomes a
+  // drawer, its button a close button).
+  const box = useRef<HTMLDivElement>(null);
+  const fs = useFullscreen(box);
+  const fsRef = useRef(fs);
+  fsRef.current = fs;
+  const tell = useCallback(() => frame.current?.contentWindow?.postMessage({ boardviewHost: { fs: fsRef.current.mode } }, "*"), []);
+  useEffect(() => { tell(); }, [fs.mode, tell]);
   useEffect(() => {
     const on = (e: MessageEvent) => {
-      if (e.source !== frame.current?.contentWindow || !e.data?.boardview) return;
+      if (e.source !== frame.current?.contentWindow) return;
+      if (e.data?.boardviewFs === "toggle") fsRef.current.toggle();
+      else if (e.data?.boardviewFs === "exit") fsRef.current.exit();
+      if (!e.data?.boardview) return;
       const b = e.data.boardview as { side: string; rot: number; fh: boolean; fv: boolean };
       setQuery({ side: b.side === "B" ? "bottom" : null, rot: b.rot || null, fh: b.fh ? "1" : null, fv: b.fv ? "1" : null }, true);
     };
@@ -219,11 +233,13 @@ function Boardview({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
     <div className="embed">
       <p className="small muted">
         The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins;
-        rotate and flip the view with the buttons or r / R / h / v). The <code>.brd</code> file for OpenBoardView /
-        FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
+        rotate and flip the view with the buttons or r / R / h / v; full screen: F). The <code>.brd</code> file for
+        OpenBoardView / FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
         <a href={url + (h.toString() ? "#" + h.toString() : "")} target="_blank" rel="noopener">Open on its own</a>
       </p>
-      <iframe ref={frame} title={`Boardview of ${m.id}`} src={url + (h.toString() ? "#" + h.toString() : "")} />
+      <div className="bv-box" ref={box}>
+        <iframe ref={frame} title={`Boardview of ${m.id}`} src={url + (h.toString() ? "#" + h.toString() : "")} onLoad={tell} />
+      </div>
     </div>
   );
 }

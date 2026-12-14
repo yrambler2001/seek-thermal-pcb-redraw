@@ -6,7 +6,8 @@
 // model matrix (src/viewxf.ts), so drawing, photo and picking stay together. The swipe line clips the drawing canvas
 // (CSS), the pointer handling is the page's own.
 // URL state: l, m, o, x, side, rot, fh, fv, z, cx, cy (as phase A), show (more drawn layers, comma list), net, part,
-// pin, outl=0 (no part outlines).
+// pin, outl=0 (no part outlines). The side panels collapse (src/components/Panels.tsx, kinds layers-left / -right) and
+// the viewer goes full screen (src/components/Fullscreen.tsx; F), docs/SITE.md section 29.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { Deck, OrthographicView, COORDINATE_SYSTEM, type Layer, type PickingInfo } from "@deck.gl/core";
 import { BitmapLayer, PathLayer, PolygonLayer, ScatterplotLayer, SolidPolygonLayer } from "@deck.gl/layers";
@@ -17,6 +18,8 @@ import { buildArt, buildBoard, partBox, ringXY, type Board, type DotItem, type G
 import { entriesOf } from "./LayerView";
 import { pinName } from "../pinname";
 import { fitZoom, linear, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
+import { PanelFold, usePanel } from "./Panels";
+import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
 type Mode = "photo" | "render" | "both";
 type RGBA = [number, number, number, number];
@@ -100,6 +103,11 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
 
   const [, , bw, bh] = m.frame.box_mm;
   const marginMm = (m.frame.margin_mil * 25.4) / 1000;
+  // the whole viewer (panels + view) goes full screen; its panels collapse (page) or are drawers (full screen)
+  const box = useRef<HTMLDivElement>(null);
+  const fs = useFullscreen(box);
+  const [leftOpen, toggleLeft] = usePanel("layers-left", fs.active);
+  const [rightOpen, toggleRight] = usePanel("layers-right", fs.active);
   const host = useRef<HTMLDivElement>(null);
   const [vp, setVp] = useState({ w: 800, h: 600 });
   useEffect(() => {
@@ -420,13 +428,17 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     else if (k === "+" || k === "=") zoom(1.4, vp.w / 2, vp.h / 2);
     else if (k === "-") zoom(1 / 1.4, vp.w / 2, vp.h / 2);
     else if (k === "0") moveTo(null);
-    else if (k === "f" || k === "F") setQuery({ side: orient.bottom ? null : "bottom" });
+    // the side: Space, as in the boardview page (F is full screen, src/components/Fullscreen.tsx)
+    else if (k === " " && e.target === e.currentTarget) setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
     else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
     else if (k === "v" || k === "V") setQuery({ fv: orient.flipV ? null : "1" });
-    else if (k === "Escape") setQuery({ net: null, part: null, pin: null });
-    else if (k === "/") search.current?.focus();
+    else if (k === "Escape") { if (fs.active) return; setQuery({ net: null, part: null, pin: null }); }
+    else if (k === "/") {
+      if (!leftOpen) toggleLeft();
+      requestAnimationFrame(() => search.current?.focus());
+    }
     else if (k === "[" || k === "]") {
       const i = entries.indexOf(layer) + (k === "]" ? 1 : -1);
       if (i >= 0 && i < entries.length) setQuery({ l: entries[i].id });
@@ -479,8 +491,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     : layer.id.startsWith("In") ? "Inner-layer photos: the copper artwork lines up; the drilled holes sit ~2-3 mil off the drawn vias (the fab's inner-layer offset of the original)." : "";
 
   return (
-    <div className="lv lvb">
-      <aside className="lv-panel" aria-label="Layers and display">
+    <div className={`lv lvb${leftOpen ? "" : " lc"}${rightOpen ? "" : " rc"}`} ref={box}>
+      <aside className="lv-panel pl" aria-label="Layers and display">
         <form className="lv-search" onSubmit={(e) => { e.preventDefault(); doSearch(q); }} role="search">
           <input ref={search} type="search" list="lv-opts" value={q} onChange={(e) => setQ(e.target.value)} placeholder="part, MPN or net; Enter" aria-label="Search parts and nets" />
           <datalist id="lv-opts">{options.slice(0, 3000).map((o) => <option key={o} value={o} />)}</datalist>
@@ -550,8 +562,9 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
-        <p className="small muted keys">Hover: what is under the pointer; click a pad / track / via / zone: its net on every copper layer; click a part: its pins. Keys: arrows, + / -, 0, F side, r / R, h / v, [ ], / search, Esc.</p>
+        <p className="small muted keys">Hover: what is under the pointer; click a pad / track / via / zone: its net on every copper layer; click a part: its pins. Keys: arrows, + / -, 0, Space side, r / R, h / v, [ ], / search, Esc, F full screen.</p>
       </aside>
+      <PanelFold side="l" name="Layers" open={leftOpen} onToggle={toggleLeft} />
       <div className="lv-view" ref={host} tabIndex={0} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }}
            onPointerLeave={() => setTip(null)} onKeyDown={onKey}
@@ -577,6 +590,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
         </div>
       </div>
       <Selection m={m} board={board} net={selNet} part={selPart} pin={selPin} onFit={fitBoxMm} />
+      <PanelFold side="r" name="Selection" open={rightOpen} onToggle={toggleRight} />
+      <FullscreenButton fs={fs} />
     </div>
   );
 }
@@ -587,7 +602,7 @@ function mixTo(rgb: [number, number, number], to: [number, number, number], t: n
 
 function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: Board | null; net: number; part: string | null; pin: string | null;
   onFit: (b: [number, number, number, number], pad?: number) => void }) {
-  if (!board) return <aside className="lv-sel" aria-label="Selection" />;
+  if (!board) return <aside className="lv-sel pr" aria-label="Selection" />;
   const p = part ? board.parts.get(part) : undefined;
   const netName = net > 0 ? board.geo.nets[net] : null;
   const netLink = (n: string) => (
@@ -650,7 +665,7 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
     );
   }
   return (
-    <aside className="lv-sel" aria-label="Selection" aria-live="polite">
+    <aside className="lv-sel pr" aria-label="Selection" aria-live="polite">
       {!netBlock && !partBlock && <p className="small muted">Click a pad, track, via or zone for its net, or a part for its pins. Search by part, MPN or net.</p>}
       {netBlock}
       {partBlock}

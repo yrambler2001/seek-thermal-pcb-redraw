@@ -32,7 +32,7 @@ export default function App() {
   else body = <p>Nothing here: <code>{r.path}</code>. <a href="#/">Home</a></p>;
 
   return (
-    <Layout index={index.data} wide={r.page === "board"}>
+    <Layout index={index.data} width={r.page === "board" ? "full" : "text"}>
       <Suspense fallback={<p className="muted">Loading...</p>}>{body}</Suspense>
     </Layout>
   );

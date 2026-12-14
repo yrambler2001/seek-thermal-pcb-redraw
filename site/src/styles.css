@@ -1,12 +1,18 @@
+/* the colour theme: data-theme on <html> (public/theme.js sets it before the first paint: the stored choice or the
+   system's; src/theme.ts after). The viewers' stages (Layers, 3D, the pair's boards) stay dark in both themes, the
+   schematic keeps KiCad's paper (docs/SITE.md section 29). */
 :root {
   --bg: #0f1317; --panel: #171c22; --panel2: #1f262e; --line: #2c343e; --fg: #dde3ea; --mut: #93a0ae;
   --acc: #e3b34a; --link: #8cc4ff; --err: #ff7b72; --stage: #0a0d10;
+  --backdrop: radial-gradient(circle at 50% 40%, #26303a, #12171c); --cap: #aab4bf;
   color-scheme: dark;
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: light) {
-  :root { --bg: #f6f7f9; --panel: #ffffff; --panel2: #eef1f4; --line: #d5dbe2; --fg: #1b2129; --mut: #5b6672;
-          --acc: #9a6b00; --link: #0b5cad; --err: #b3261e; --stage: #11161b; color-scheme: light; }
+:root[data-theme="light"] {
+  --bg: #f6f7f9; --panel: #ffffff; --panel2: #eef1f4; --line: #d5dbe2; --fg: #1b2129; --mut: #5b6672;
+  --acc: #9a6b00; --link: #0b5cad; --err: #b3261e; --stage: #11161b;
+  --backdrop: radial-gradient(circle at 50% 40%, #ffffff, #dde3e9); --cap: #5b6672;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
@@ -29,8 +35,12 @@ button.on { border-color: var(--acc); color: var(--acc); }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; font-weight: 600; }
 .tag { font-size: 0.8rem; color: var(--mut); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; }
 .top nav { margin-left: auto; display: flex; gap: 16px; }
+.theme-tgl { display: inline-grid; place-items: center; padding: 5px; background: transparent; color: var(--mut); }
+.theme-tgl:hover { color: var(--fg); border-color: var(--acc); }
 .main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 18px 30px; }
-.main.wide { max-width: 1600px; }
+/* the board pages: the whole window (the viewer tabs use all of it); Overview / Downloads keep their readable width */
+.main.full { max-width: none; }
+.readable { max-width: 1564px; }
 .main:focus { outline: none; }
 .foot { border-top: 1px solid var(--line); background: var(--panel); color: var(--mut); font-size: 0.8rem; padding: 10px 18px; }
 .foot p { margin: 0.3em auto; max-width: 1180px; }
@@ -41,7 +51,7 @@ button.on { border-color: var(--acc); color: var(--acc); }
 .tile a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--fg);
           text-decoration: none; overflow: hidden; height: 100%; }
 .tile a:hover { border-color: var(--acc); }
-.thumb { position: relative; aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, #26303a, #12171c); }
+.thumb { position: relative; aspect-ratio: 1 / 1; background: var(--backdrop); }
 .thumb img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transition: opacity 0.15s; }
 .thumb img.hide { opacity: 0; }
 .tile-text { display: flex; flex-direction: column; padding: 8px 10px 10px; font-size: 0.88rem; }
@@ -58,9 +68,9 @@ button.on { border-color: var(--acc); color: var(--acc); }
 .tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--acc); }
 .lead { font-size: 1.05rem; }
 .renders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.renders figure { margin: 0; background: radial-gradient(circle at 50% 40%, #26303a, #12171c); border-radius: 8px; padding: 10px; }
+.renders figure { margin: 0; background: var(--backdrop); border-radius: 8px; padding: 10px; }
 .renders img { width: 100%; height: 280px; object-fit: contain; }
-.renders figcaption { color: #aab4bf; font-size: 0.8rem; text-align: center; }
+.renders figcaption { color: var(--cap); font-size: 0.8rem; text-align: center; }
 .two { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 24px; margin-top: 14px; }
 table { border-collapse: collapse; }
 .facts { align-self: start; }
@@ -81,11 +91,15 @@ table { border-collapse: collapse; }
 .pins { max-width: 640px; margin-top: 6px; }
 .embed iframe, .embed object { width: 100%; height: calc(100vh - 230px); min-height: 480px; border: 1px solid var(--line);
                                border-radius: 6px; background: #fff; }
-.embed iframe { background: #111418; }
+.embed iframe { background: var(--bg); display: block; }
+.bv-box { position: relative; }
 .downloads { padding-left: 1.1em; } .downloads li { margin: 0.5em 0; }
 
-/* layers */
-.lv { display: grid; grid-template-columns: 250px 1fr; gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
+/* layers. The side panels' widths are variables: a collapsed panel (.lc left, .rc right) is a 28 px strip
+   (src/components/Panels.tsx); --lw0 / --rw0 = the open widths (the drawers in full screen), --rcol = the right
+   column with its gap (the fullscreen button sits left of it) */
+.lv { --lw: 250px; --lw0: 250px; --rw: 0px; --rw0: 0px; --rcol: 0px; position: relative;
+      display: grid; grid-template-columns: var(--lw) 1fr; gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
 .lv-panel { overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .lv-panel fieldset { border: none; padding: 0; margin: 0 0 10px; }
 .lv-panel legend { font-size: 0.78rem; color: var(--mut); text-transform: uppercase; letter-spacing: 0.04em; padding: 0; margin-bottom: 4px; }
@@ -114,7 +128,7 @@ table { border-collapse: collapse; }
            pointer-events: none; max-width: calc(100% - 16px); }
 
 /* layers (phase B) */
-.lvb { grid-template-columns: 250px 1fr 290px; }
+.lvb { --rw: 290px; --rw0: 290px; --rcol: calc(var(--rw) + 12px); grid-template-columns: var(--lw) 1fr var(--rw); }
 .lv-deck { position: absolute; inset: 0; }
 .lv-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #dde3ea; pointer-events: none; }
 .lv-tip { position: absolute; pointer-events: none; background: #000d; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;
@@ -131,7 +145,8 @@ table { border-collapse: collapse; }
 .pins tr.sel td { background: rgba(255, 196, 0, 0.35); }
 
 /* schematic (phase C) */
-.sch { display: grid; grid-template-columns: 230px 1fr 280px; gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
+.sch { --lw: 230px; --lw0: 230px; --rw: 280px; --rw0: 280px; --rcol: calc(var(--rw) + 12px); position: relative;
+       display: grid; grid-template-columns: var(--lw) 1fr var(--rw); gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
 .sch-view { background: #f5f4ef; }
 .sch-stage img { width: 100%; height: 100%; display: block; background: #fff; user-select: none; }
 .sch-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -175,10 +190,57 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 .join { max-width: 760px; }
 .about { max-width: 80ch; }
 
+/* collapsible side panels (src/components/Panels.tsx; docs/SITE.md section 29) */
+.lc { --lw: 28px; } .rc { --rw: 28px; }
+.lv > .pl, .lv > .strip-l, .sch > .pl, .sch > .strip-l { grid-column: 1; grid-row: 1; }
+.lv > .lv-view, .sch > .lv-view { grid-column: 2; grid-row: 1; }
+.lv > .pr, .lv > .strip-r, .sch > .pr, .sch > .strip-r { grid-column: 3; grid-row: 1; }
+.lc > .pl, .rc > .pr { display: none; }
+.fold { position: absolute; top: 50%; z-index: 4; width: 16px; height: 44px; margin-top: -22px; padding: 0; border-radius: 4px;
+        font-size: 13px; line-height: 1; color: var(--mut); background: var(--panel2); }
+.fold:hover, .strip:hover { color: var(--fg); border-color: var(--acc); }
+.fold-l { left: calc(var(--lw) + 6px); transform: translateX(-50%); }
+.fold-r { right: calc(var(--rw) + 6px); transform: translateX(50%); }
+.strip { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-width: 0; height: 100%; padding: 8px 0;
+         background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--mut); font-size: 0.78rem; }
+.strip-name { writing-mode: vertical-rl; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* full screen (src/components/Fullscreen.tsx): data-fs="api" (the Fullscreen API) or "fallback" (a fixed full window);
+   the viewer fills the screen, the panels float over it as drawers */
+.fs-btn { position: absolute; z-index: 5; top: 8px; right: calc(var(--rcol, 0px) + 8px); width: 32px; height: 32px; padding: 0;
+          display: grid; place-items: center; background: #000a; color: #fff; border-color: #ffffff38; }
+.fs-btn:hover { background: #000d; border-color: var(--acc); }
+.fs-btn.fs-bottom { top: auto; bottom: 8px; }
+[data-fs="fallback"] { position: fixed !important; inset: 0 !important; z-index: 1000; margin: 0 !important; width: auto !important;
+                       height: auto !important; max-width: none !important; min-height: 0 !important; border-radius: 0 !important; }
+[data-fs="api"] { border-radius: 0; }
+.lv[data-fs], .sch[data-fs] { display: block; height: 100%; min-height: 0; background: var(--bg); }
+[data-fs] > .lv-view { position: absolute; inset: 0; border-radius: 0; }
+[data-fs] > .pl, [data-fs] > .pr { position: absolute; top: 0; bottom: 0; z-index: 6; max-width: 85vw; max-height: none; border-radius: 0;
+                                   box-shadow: 0 0 24px #0009; }
+[data-fs] > .pl { left: 0; width: var(--lw0); }
+[data-fs] > .pr { right: 0; width: var(--rw0); }
+[data-fs].lc > .pl, [data-fs].rc > .pr { display: none; }
+[data-fs] > .strip { display: flex; position: absolute; top: 56px; z-index: 6; width: 28px; height: auto; box-shadow: 0 0 10px #0006; }
+[data-fs] > .strip-l { left: 0; border-radius: 0 8px 8px 0; }
+[data-fs] > .strip-r { right: 0; border-radius: 8px 0 0 8px; }
+[data-fs] > .fold { display: block; z-index: 7; transform: none; }
+[data-fs] > .fold-l { left: min(var(--lw0), 85vw); }
+[data-fs] > .fold-r { right: min(var(--rw0), 85vw); }
+[data-fs] > .fs-btn { z-index: 7; right: 8px; }
+[data-fs]:not(.rc) > .fs-btn { right: calc(min(var(--rw0), 85vw) + 8px); }
+.bv-box[data-fs] { background: var(--bg); }
+.bv-box[data-fs] iframe { width: 100%; height: 100%; min-height: 0; border: none; border-radius: 0; }
+
 @media (max-width: 900px) {
   .renders { grid-template-columns: 1fr 1fr; } .renders figure:last-child { grid-column: span 2; }
   .two { grid-template-columns: 1fr; }
   .lv, .lvb, .sch { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  /* phones: the panels stack below the viewer as before, whatever their collapse state (not in full screen) */
+  .lv > .pl, .lv > .lv-view, .lv > .pr, .sch > .pl, .sch > .lv-view, .sch > .pr { grid-column: auto; grid-row: auto; }
+  .lc > .pl, .rc > .pr { display: block; }
+  .fold, .strip { display: none; }
+  .fs-btn { right: 8px; }
   .pair .sch { height: auto; }
   .pair-minis { grid-template-columns: 1fr; }
   .mini-view { height: 260px; }

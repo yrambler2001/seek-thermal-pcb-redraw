@@ -351,3 +351,219 @@ test("layers: art.json is fetched only once a mask / silk / paste / fab layer is
   await expect.poll(() => page.evaluate(() => (window as unknown as { __layers: LayersHook }).__layers.drawn)).toContain("a-F.Mask");
   expect((await site(page)).l).toBe("F.Mask");
 });
+
+// ---- layout (docs/SITE.md section 29): full width, collapsible panels, full screen, the theme, no page scroll
+const desktopOnly = () => test.skip(test.info().project.name === "mobile", "desktop layout");
+const viewBox = async (page: Page, sel: string) => (await page.locator(sel).first().boundingBox())!;
+
+test("layout: the viewer tabs use the full width at 1920 px, the text pages keep theirs", async ({ page }) => {
+  desktopOnly();
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic");
+  await expect(page.locator(".sch-stage img")).toBeVisible();
+  expect((await viewBox(page, ".main")).width).toBeGreaterThan(1880);
+  // before: the 1600 px frame left the drawing ~1060 px
+  expect((await viewBox(page, ".sch-view")).width).toBeGreaterThan(1300);
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
+  expect((await viewBox(page, ".lv-view")).width).toBeGreaterThan(1300);
+  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
+  expect((await viewBox(page, ".bv-box iframe")).width).toBeGreaterThan(1850);
+  await page.goto("./#/b/Nano_PCB5070_REV_8");
+  await expect(page.locator(".renders img").first()).toBeVisible();
+  expect((await viewBox(page, ".readable")).width).toBeLessThanOrEqual(1564);
+  await page.goto("./");
+  await expect(page.locator(".tile")).toHaveCount(9);
+  expect((await viewBox(page, ".main")).width).toBeLessThanOrEqual(1180);
+});
+
+test("panels: collapsing a side panel widens the viewer and fits it again; the state is kept on reload", async ({ page }) => {
+  desktopOnly();
+  const meta = await (await page.request.get("data/boards/Nano_PCB5070_REV_8/board.json")).json();
+  const [, , bw, bh] = meta.frame.box_mm as number[];
+  const mm = (meta.frame.margin_mil * 25.4) / 1000;
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&m=render");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const w0 = (await viewBox(page, ".lv-view")).width;
+  await page.getByRole("button", { name: "Hide the Layers panel" }).click();
+  await expect.poll(async () => (await viewBox(page, ".lv-view")).width).toBeGreaterThan(w0 + 200);
+  const box = await viewBox(page, ".lv-view");
+  // the decks follow the new size (their canvases) and the board is fitted to it again
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll(".lv-deck canvas")].map((c) => Math.round((c as HTMLCanvasElement).clientWidth))))
+    .toEqual([Math.round(box.width), Math.round(box.width), Math.round(box.width)]);
+  const centre = await page.evaluate(([x, y]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(x, y), [bw / 2 - mm, bh / 2 - mm]);
+  expect(Math.abs(centre[0] - box.width / 2)).toBeLessThan(2);
+  expect(Math.abs(centre[1] - box.height / 2)).toBeLessThan(2);
+  // picking still lands on the drawing (C26 pad 1)
+  const geo = await (await page.request.get("data/boards/Nano_PCB5070_REV_8/geometry.json")).json();
+  const pad = geo.pads[geo.footprints[geo.footprints.findIndex((f: { ref: string }) => f.ref === "C26")].pads[0]];
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(([x, y]) => { const h = (window as unknown as { __layers: LayersHook }).__layers; const [X, Y] = h.screenOf(x, y); return h.describeAt(X, Y); },
+    [pad.at[0] / 1000, pad.at[1] / 1000])).toContain("C26.");
+  // the right panel too; both remembered on this device
+  await page.getByRole("button", { name: "Hide the Selection panel" }).click();
+  await expect.poll(async () => (await viewBox(page, ".lv-view")).width).toBeGreaterThan(box.width + 200);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Show the Layers panel" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show the Selection panel" })).toBeVisible();
+  await expect(page.locator(".lv-panel")).toBeHidden();
+  await page.getByRole("button", { name: "Show the Layers panel" }).click();
+  await expect(page.locator(".lv-panel")).toBeVisible();
+  // the side key is Space now (F is full screen)
+  await page.locator(".lv-view").focus();
+  await page.keyboard.press("Space");
+  await expect.poll(async () => (await site(page)).side).toBe("bottom");
+  // the schematic: its own panel kinds, the sheet fitted again
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic");
+  await expect(page.locator(".sch-stage img")).toBeVisible();
+  const s0 = (await viewBox(page, ".sch-view")).width;
+  await page.getByRole("button", { name: "Hide the Selection panel" }).click();
+  await expect.poll(async () => (await viewBox(page, ".sch-view")).width).toBeGreaterThan(s0 + 200);
+  const sb = await viewBox(page, ".sch-view");
+  const data = await (await page.request.get("data/boards/Nano_PCB5070_REV_8/schematic/schematic.json")).json();
+  const sn = await page.evaluate(() => (window as unknown as { __sch: SchHook }).__sch.sheet);
+  const sh = data.sheets.find((s: { n: number }) => s.n === sn);
+  await expect.poll(async () => {
+    const c = await page.evaluate(([x, y]) => (window as unknown as { __sch: SchHook }).__sch.screenOf(x, y), [sh.w / 2, sh.h / 2]);
+    return Math.round(Math.abs(c[0] - sb.width / 2) + Math.abs(c[1] - sb.height / 2));
+  }).toBeLessThan(3);
+});
+
+test("panels: on phones they stay below the viewer whatever the stored state", async ({ page }) => {
+  test.skip(test.info().project.name !== "mobile", "phone layout");
+  await page.addInitScript(() => {
+    for (const k of ["layers-left", "layers-right"]) localStorage.setItem("seek-thermal-pcb-redraw:panel:" + k, "closed");
+  });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?net=VBUS");
+  await expect(page.locator(".lv-panel")).toBeVisible();
+  await expect(page.locator(".lv-sel")).toBeVisible();
+  await expect(page.locator(".fold, .strip")).toHaveCount(2);
+  for (const b of await page.locator(".fold, .strip").all()) await expect(b).toBeHidden();
+  const v = await viewBox(page, ".lv-view"), p = await viewBox(page, ".lv-panel");
+  expect(p.y).toBeGreaterThan(v.y + v.height - 1);
+});
+
+test("full screen (Fullscreen API): F on Layers, the panels as drawers, typing F in a field does not toggle", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?net=VBUS");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  await page.locator("h1").click();
+  await page.keyboard.press("f");
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className ?? "")).toContain("lv");
+  const vp = page.viewportSize()!;
+  await expect.poll(async () => Math.round((await viewBox(page, ".lv-view")).width)).toBe(vp.width);
+  // the drawers float over the viewer: opening one does not resize it
+  await expect(page.locator(".lv-panel")).toBeHidden();
+  await page.getByRole("button", { name: "Show the Layers panel" }).click();
+  await expect(page.locator(".lv-panel")).toBeVisible();
+  expect(Math.round((await viewBox(page, ".lv-view")).width)).toBe(vp.width);
+  await page.getByLabel("Search parts and nets").fill("f");
+  await page.getByLabel("Search parts and nets").press("f");
+  expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await page.getByRole("button", { name: "Leave full screen (Esc)" }).click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+  await expect(page.locator(".lv[data-fs]")).toHaveCount(0);
+});
+
+test("full screen fallback (no Fullscreen API, as on iPhone): a fixed full window, Esc and the close button leave", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Document.prototype, "fullscreenEnabled", { get: () => false });
+    Object.defineProperty(Document.prototype, "webkitFullscreenEnabled", { get: () => false });
+  });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?part=U2");
+  await expect(page.locator(".sch-stage img")).toBeVisible();
+  await page.locator("h1").click();
+  await page.keyboard.press("f");
+  await expect(page.locator('.sch[data-fs="fallback"]')).toHaveCount(1);
+  const vp = page.viewportSize()!;
+  const b = await viewBox(page, ".sch-view");
+  expect(Math.round(b.x)).toBe(0); expect(Math.round(b.y)).toBe(0);
+  expect(Math.round(b.width)).toBe(vp.width); expect(Math.round(b.height)).toBe(vp.height);
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("hidden");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sch[data-fs]")).toHaveCount(0);
+  expect((await site(page)).part).toBe("U2");          // Esc left the full screen only
+  await page.keyboard.press("F");
+  await expect(page.locator('.sch[data-fs="fallback"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "Leave full screen (Esc)" }).click();
+  await expect(page.locator(".sch[data-fs]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+});
+
+test("full screen from inside the boardview page: its button asks the site; its panel becomes a drawer", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
+  const f = page.frameLocator(".bv-box iframe");
+  await expect(f.locator("#rotv")).toHaveText("0°");
+  await f.locator("#bFs").click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className ?? "")).toContain("bv-box");
+  await expect(f.locator("body")).toHaveClass(/\bfs\b/);
+  await expect(f.locator("#side")).toBeHidden();                 // a closed drawer at first
+  await f.locator("#strip").click();
+  await expect(f.locator("#side")).toBeVisible();
+  await f.locator("#bFs").click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+  await expect(f.locator("body")).not.toHaveClass(/\bfs\b/);
+});
+
+test("boardview: its side panel collapses (kept on reload)", async ({ page }) => {
+  desktopOnly();
+  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
+  const f = page.frameLocator(".bv-box iframe");
+  await expect(f.locator("#rotv")).toHaveText("0°");
+  const w0 = await f.locator("#cv").evaluate((c) => c.clientWidth);
+  await f.locator("#fold").click();
+  await expect(f.locator("#side")).toBeHidden();
+  await expect.poll(() => f.locator("#cv").evaluate((c) => c.clientWidth)).toBe(w0 + 320 - 28);
+  await page.reload();
+  await expect(page.frameLocator(".bv-box iframe").locator("#strip")).toBeVisible();
+  await page.frameLocator(".bv-box iframe").locator("#strip").click();
+  await expect(page.frameLocator(".bv-box iframe").locator("#side")).toBeVisible();
+});
+
+test("boardview: opening the tab and clicking the board do not scroll the page", async ({ page }) => {
+  for (const q of ["", "?rot=90&fh=1"]) {
+    await page.goto(`./#/b/Nano_PCB5070_REV_8${q}`);
+    await expect(page.locator(".renders img").first()).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.locator(".tabs a", { hasText: "Boardview" }).click();
+    await expect(page.frameLocator(".bv-box iframe").locator("#rotv")).toBeVisible();
+    await page.waitForTimeout(1200);          // the iframe's load, where the old page scrolled to its end
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const b = await viewBox(page, ".bv-box iframe");
+    const vp = page.viewportSize()!;
+    await page.mouse.click(b.x + b.width * 0.35, b.y + Math.min(b.height, vp.height - b.y) * 0.5);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
+test("theme: the system's by default, the header toggle switches and is kept; the boardview page follows", async ({ page }) => {
+  // when React first draws, the theme is already set (public/theme.js): no flash of the other theme
+  await page.addInitScript(() => {
+    new MutationObserver((_, o) => {
+      const r = document.getElementById("root");
+      if (r && r.childElementCount) { (window as unknown as { __firstTheme: string }).__firstTheme = document.documentElement.dataset.theme ?? "none"; o.disconnect(); }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => (window as unknown as { __firstTheme: string }).__firstTheme)).toBe("dark");
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await bg()).toBe("rgb(15, 19, 23)");
+  await page.getByRole("button", { name: "Switch to the light theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await bg()).toBe("rgb(246, 247, 249)");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => (window as unknown as { __firstTheme: string }).__firstTheme)).toBe("light");
+  // the boardview page in the Boardview tab follows, also a change made while it is open
+  await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
+  const f = page.frameLocator(".bv-box iframe");
+  await expect(f.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to the dark theme" }).click();
+  await expect(f.locator("html")).toHaveAttribute("data-theme", "dark");
+  // back to the system's own theme: nothing stored, the site follows the system again
+  expect(await page.evaluate(() => localStorage.getItem("seek-thermal-pcb-redraw:theme"))).toBeNull();
+});

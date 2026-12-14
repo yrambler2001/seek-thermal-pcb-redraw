@@ -474,7 +474,7 @@ Shown in the footer of every page (short) and on the About page (full):
 ## 14. Accessibility and mobile
 
 - Semantic landmarks, real buttons / links, visible focus, WCAG AA contrast; every tab and control usable by
-  keyboard; viewer keys: arrows pan, `+` / `-` zoom, `0` fit, `F` flip, `[` / `]` previous / next layer, `/` search,
+  keyboard; viewer keys: arrows pan, `+` / `-` zoom, `0` fit, `Space` side (was `F`; section 29), `F` full screen, `[` / `]` previous / next layer, `/` search,
   `Esc` clear.
 - The canvases are not screen-reader content: the same information is in text (facts, parts table, nets list,
   layer list with captions, downloads); thumbnails have alt texts ("KiCad render of Nano_PCB5070_REV_8, top side").
@@ -837,3 +837,51 @@ Pending for the CI integration (not testable here):
 - cp2 N2 (search with no match) was already done (section 26); its smoke test passes.
 - Smoke tests: the pin table fits (desktop and 390 px), the stack's corners stay on screen from `ex=0` to 100 with no
   new drawing, no art.json request on the default view and one when F.Mask is picked. 64 smoke tests.
+
+## 29. Layout: full width, collapsible panels, full screen, dark / light (the owner, 2026-12-14)
+
+- **Full width**: the board pages span the whole window (`Layout width="full"`), so Layers, Schematic, Boardview and
+  3D use all of it (at 1920 x 1080 the schematic drawing 1030 -> 1350 px; 1602 with the right panel collapsed, 1804
+  with both). The board head (title, tab row) is unchanged and spans the width on every tab, so the tab row does not
+  jump between tabs; Overview and Downloads keep their 1564 px readable column (`.readable`, left-aligned under the
+  title); home, pairs and About keep 1180 px. No compact header (the owner's no).
+- **Collapsible side panels** (`site/src/components/Panels.tsx`): a small « / » button on each panel's inner edge
+  (Layers 250 / 290 px, Schematic 230 / 280 px, also on the pair page's schematic); collapsed, the panel is a 28 px
+  strip with its name ("Layers", "Selection", "Sheets"), one click opens it. The grid's column widths are CSS
+  variables, so the viewer resizes and its ResizeObserver fits it again (deck.gl canvases, picking and the schematic
+  checked by a smoke test). The state per panel kind on this device: localStorage
+  `seek-thermal-pcb-redraw:panel:<kind>` (`layers-left`, `layers-right`, `schematic-left`, `schematic-right`,
+  `boardview-right`), not the URL. Phones (<= 900 px): the panels stack below the viewer as before, whatever the state.
+  The boardview page (`tools/boardview_page.html`) has the same for its info panel.
+- **Full screen** (`site/src/components/Fullscreen.tsx`): a button on each viewer (Layers, Schematic; Boardview: the
+  page's own toolbar button, which asks the site by postMessage) and the `F` key (not while typing in a field, not
+  with Ctrl / Alt / Cmd); Esc leaves. The Fullscreen API on the viewer's box (panels + view); where it is missing or
+  refused (iPhone Safari) a fixed full-window mode whose button is the close button. Inside, the view fills the
+  screen and the panels float over it as drawers (strips at the edges; their own state, closed at first, key
+  `<kind>:fs`). `F` was the Layers side key and the boardview page's fit key: the side is now `Space` (as the
+  boardview page had it), fit `0` (as in Layers). For the 3D tab later, one line inside its viewer box (position:
+  relative): `<Fullscreen target={hostRef} />` (`className="fs-bottom"` puts the button bottom right, clear of the
+  part panel); the box gets `data-fs`, and the generic CSS makes the fallback a fixed full window.
+- **Dark / light theme**: a toggle in the site header; `data-theme` on `<html>`, set before the first paint by
+  `site/public/theme.js` (a file, not an inline script: the page's CSP allows scripts from 'self' only;
+  `vite-ignore` keeps Vite from bundling it), then `site/src/theme.ts`. Default: the system's
+  (`prefers-color-scheme`, followed live); a choice is kept in localStorage (`seek-thermal-pcb-redraw:theme`);
+  choosing the system's own theme stores nothing, so the site follows the system again. The boardview page reads the
+  same key (same origin) and follows changes through the `storage` event; its board colours stay, only the page
+  around it changes. The viewers' stages (Layers, 3D, the pair's boards) stay dark in both themes, like KiCad's
+  canvas; the schematic sheet keeps KiCad's paper look in both (its colours are KiCad's own, and a dark sheet would
+  need a re-coloured SVG); the render backdrops on home / Overview follow the theme.
+- **Boardview tab scrolled the page** (a bug): the boardview page's `saveState()` ran while the iframe was still
+  loading and set its URL to `...html#` (an empty fragment) for the default view. At the end of loading the browser
+  scrolls to the fragment; an empty one means "the top of the document", and bringing the iframe's top into view
+  scrolled the site's page to its end (68 px at 1440 x 900, 288 px on a phone). Found by logging every scroll, focus,
+  scrollIntoView and replaceState in both frames; removing only that replaceState removed the scroll. Now the page
+  writes its hash only on a change and never an empty `#`. `site_data.py --only files` puts the new page into the
+  data (it also goes into the release zips through `boardview.py`).
+- **Tests**: smoke tests for the full width at 1920 px, the panel collapse (viewer width, deck canvases, the fit,
+  picking after the resize, kept on reload; the schematic), phones keeping the stacked panels, full screen through the
+  API (F, drawers, F typed in the search does nothing) and the fallback (API removed: fixed full window, Esc, the
+  close button), full screen asked from inside the boardview page, the boardview panel collapse, no page scroll on
+  opening the Boardview tab or clicking the board (fails on the old page), the theme (system default, toggle, kept on
+  reload, set before React's first render, the boardview page follows). Screenshots before / after (1920 x 1080,
+  1440 x 900, 390 x 844; dark and light): `work/site/layout/`.
