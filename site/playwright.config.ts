@@ -4,10 +4,15 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const channel = process.env.PW_CHANNEL || undefined;
+// GitHub's runner draws WebGL in software (SwiftShader) and runs the Layers views 4-7x slower than a desktop GPU: the
+// Mosaic net panel took over 5 s there (v1.1.0 pages run). In CI: longer waits, one worker, one retry (reported as flaky)
+const ci = !!process.env.CI;
 export default defineConfig({
   testDir: "tests",
-  timeout: 90_000,
-  retries: 0,
+  timeout: ci ? 180_000 : 90_000,
+  expect: { timeout: ci ? 30_000 : 5_000 },
+  retries: ci ? 1 : 0,
+  workers: ci ? 1 : undefined,
   reporter: [["list"]],
   use: { baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, trace: "off" },
   projects: [

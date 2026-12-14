@@ -95,6 +95,7 @@ const site = (page: Page) => page.evaluate(() => (window as unknown as { __site:
 test("layers B: a net deep link selects it and lists its pads", async ({ page }) => {
   const errs = errors(page);
   await page.goto("./#/b/Mosaic_PCB604_REV_B/layers?l=F.Cu&net=GND");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
   await expect(page.locator(".lv-sel h3").first()).toHaveText("Net GND");
   await expect(page.locator(".lv-pins li").first()).toBeVisible();
   expect(errs).toEqual([]);
