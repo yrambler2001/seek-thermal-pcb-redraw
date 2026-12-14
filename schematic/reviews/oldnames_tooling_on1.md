@@ -308,5 +308,22 @@ the bytes at BASE: a file that changes later makes `--apply` refuse it).
   `.kicad_pro`, the 9 `drc.json` of their faithful / jlcpcb / pcbway builds, S304_Nano_27FPS's 3 draw logs; 23
   substitutions; no prefix map): **PASS** (V4 55 OK = samecopper IDENTICAL 27 / 27 + selftest, V5 18, V6 9, V7 9,
   V8 35, V9 51 OK + 83 EXPECTED fill noise, V10 32) -> schematic/reviews/oldnames_check.md.
-- Next (not done): reviewer -> commit 4 "verified"; `--remove` -> commit 5 + on2_after_remove.sh; `git rm
-  tools/oldnames.py` -> the last commit.
+- Then the reviews (the orchestrator's agents), committed as 9aff574 "Old names 3" (round 1,
+  schematic/reviews/oldnames_review.md: 115 wrong rewrites restored, 53 missed board names fixed) and 62d5797 "Old
+  names 4" (round 2, every change read by area, schematic/reviews/oldnames_review2_*.md: 19 more wrong rewrites
+  restored, 117 more missed names fixed, `<B>` placeholders -> `<board>`). Text only: the rebuild check above still
+  stands. The reviews are the authority for these lines.
+
+## Verified (2026-12-14)
+
+- The rules re-bound to HEAD 62d5797 without changing any tracked file (work/oldnames/on3_rebind.py; the rules file is
+  git-ignored): in the 162 active files the reviews changed, the earlier `keep` answers moved through the line diff
+  0031fca -> HEAD (67 moved, 37 dropped with their changed lines), and every token the reviews put back recorded as
+  `keep` (170); two context rules narrowed where the reviews restored a phrase the rules would rewrite again (the
+  range `A-D` is not a board range after "columns" (BGA columns) or in "1-6 / A-D" (the A4 frame's zones); the
+  product name "Compact Pro" also across a line break). 0 tokens left that the reviews did not cover.
+- `tools/oldnames.py --scan --final` at 62d5797: **0 left, 0 unsure, 0 owner-decision items**; only the 73 planned
+  removals pending (taken out by the next commit). Kept tokens 5492 (the owner's photo paths, product / firmware /
+  model names, S304_Nano_27FPS, the pair prefixes Mosaic_ / Nano_, the letters that are not boards).
+- Next: `--remove` (6 migration tools + all of schematic/rename/, the rules' copy included: 73 files) and
+  on2_after_remove.sh; then `git rm tools/oldnames.py`.
