@@ -18,7 +18,8 @@ type M3d = {
   ready: () => boolean; frames: () => number; centreOnScreen: () => [number, number];
   cameraState: () => { position: number[]; target: number[]; up: number[] };
   gizmoBalls: () => Record<string, [number, number]>; projection: () => Proj;
-  screenOfKicad: (x: number, y: number) => [number, number];
+  screenOfKicad: (x: number, y: number, mid?: boolean) => [number, number];
+  axisView: (v: string | number[]) => void;
   partMaterials: () => { kind: string; roughness: number; metalness: number }[];
 };
 /** a viewer hook's result: `m3d(page, "projection")` = __m3d.projection() */
@@ -196,6 +197,63 @@ test("3D field of view: the board keeps its size on screen from orthographic to 
       const r = sizes[v][fv] / sizes[v][0];
       expect(Math.abs(r - 1), `${v} fv ${fv}: ${r.toFixed(4)}`).toBeLessThan(0.03);
     }
+  }
+});
+
+// The owner (2026-12-14): "when i rotate the 3d view and view is at the side of pcb when going through the straight
+// angle ... pcb is becoming smaller". The dolly's k was matched to each view direction (the board box's area), so it
+// jumped up near every edge-on view; k is one number per field of view now. Two points on the board's middle plane, on
+// the axis the drag turns about (not foreshortened), keep their distance on screen through the edge-on view; the side
+// views of the axis legend show the board at the top view's scale.
+test("3D: turning through an edge-on (side) view keeps the scale, at every field of view (the owner's bug)", async ({ page }) => {
+  desktopOnly();
+  test.slow();                                  // three fields of view, ~45 steps each
+  const B = "Compact_Pro_PN_714_REV_D";
+  const meta = await (async () => { await page.goto("./"); return page.evaluate(async (b) => (await fetch(`data/boards/${b}/board.json`)).json(), B); })();
+  const xs: number[] = [], ys: number[] = [];
+  for (const poly of meta.skin.outline_mm as number[][][]) for (let i = 0; i + 1 < poly[0].length; i += 2) { xs.push(poly[0][i]); ys.push(poly[0][i + 1]); }
+  const [ox, oy] = meta.frame.origin_kicad_mm as number[];
+  const cx = ox + (Math.min(...xs) + Math.max(...xs)) / 2, cy = oy + (Math.min(...ys) + Math.max(...ys)) / 2;
+  const a = (Math.max(...xs) - Math.min(...xs)) * 0.4, b = (Math.max(...ys) - Math.min(...ys)) * 0.4;
+  const span = async (p: number[], q: number[]) => {
+    const [s0, s1] = [await m3d(page, "screenOfKicad", p[0], p[1], true), await m3d(page, "screenOfKicad", q[0], q[1], true)];
+    return Math.hypot(s1[0] - s0[0], s1[1] - s0[1]);
+  };
+  for (const fv of [0, 45, 70]) {
+    await open3d(page, `./#/b/${B}/3d?look=${GREEN}-fv${fv}`);
+    // from 20 degrees above the board's front edge, a drag down through the edge-on view to ~30 degrees below it, in
+    // ~1.3 degree steps: it turns about the screen's horizontal axis = the board's x axis through its centre
+    const up = Math.sin((20 * Math.PI) / 180), fw = Math.cos((20 * Math.PI) / 180);
+    await m3d(page, "axisView", [0, up, fw]);
+    await settled(page);
+    const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
+    const x = box.x + box.width / 2, y0 = box.y + box.height * 0.7;
+    const d: number[] = [], elev: number[] = [];
+    await page.mouse.move(x, y0);
+    await page.mouse.down();
+    for (let i = 1; i <= 40; i++) {
+      await page.mouse.move(x, y0 - i * 4);
+      d.push(await span([cx - a, cy], [cx + a, cy]));
+      const c = await m3d(page, "cameraState");
+      elev.push(Math.atan2(c.position[1] - c.target[1], Math.hypot(c.position[0] - c.target[0], c.position[2] - c.target[2])));
+    }
+    await page.mouse.up();
+    expect(Math.max(...elev), `fv ${fv}`).toBeGreaterThan(0);              // the drag went through the edge-on view
+    expect(Math.min(...elev), `fv ${fv}`).toBeLessThan(-0.2);
+    const r = Math.max(...d) / Math.min(...d) - 1;
+    console.log(`fv ${fv}: through the edge-on view the board's x span on screen varies by ${(r * 100).toFixed(3)} % (${Math.min(...d).toFixed(1)}-${Math.max(...d).toFixed(1)} px)`);
+    expect(r, `fv ${fv}`).toBeLessThan(0.01);
+    // the axis legend's views: from the right (edge-on) the board's y span is the top view's
+    await m3d(page, "axisView", "top");
+    const top = await span([cx, cy - b], [cx, cy + b]);
+    await m3d(page, "axisView", "right");
+    const side = await span([cx, cy - b], [cx, cy + b]);
+    await m3d(page, "axisView", "front");
+    const front = await span([cx - a, cy], [cx + a, cy]);
+    await m3d(page, "axisView", "top");
+    const top2 = await span([cx - a, cy], [cx + a, cy]);
+    expect(Math.abs(side / top - 1), `fv ${fv}: right vs top`).toBeLessThan(0.01);
+    expect(Math.abs(front / top2 - 1), `fv ${fv}: front vs top`).toBeLessThan(0.01);
   }
 });
 

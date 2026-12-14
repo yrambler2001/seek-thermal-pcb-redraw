@@ -239,10 +239,13 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     // KiCad's renders) with the reference's picture size at the target, or a perspective at the look's (default 45)
     // angle, looking the same way, placed so the BOARD keeps its on-screen size and place (a dolly zoom: only the
     // perspective changes). The plane through the board's centre keeps the orthographic picture's scale / k and the
-    // centre its place on screen: a plain dolly (k = 1) would let a tilted board's near half grow more than its far
-    // half shrinks (+9 % at 70 degrees in the angled view), so the camera goes back by k (dollyK), which gives the
-    // board's box its orthographic on-screen area at this orientation (k = 1 seen straight on); scaling about the
-    // board's centre (not the target, which a pan or an old link may put elsewhere) keeps a turn from moving it
+    // centre its place on screen (scaled about the board's centre, not the target, which a pan or an old link may
+    // put elsewhere: a turn would move the board). k is ONE number per field of view (and board, and view shape),
+    // never a function of the view direction, so turning never changes the scale (the owner's bug: a k matched to
+    // each orientation shrank the board through every edge-on view). A plain dolly (k = 1) lets a tilted board's
+    // near half grow more than its far half shrinks (+9 % at 70 degrees in the angled view) while the top view stays
+    // (+2.7 %, its top face nearer than the centre); k = the geometric mean of the k that keeps the board's top face
+    // at its orthographic on-screen area in the top view and in the opening angled view (dollyK): both within ~2.5 %
     const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 5000);
     const perspCam = new THREE.PerspectiveCamera(REF_FOV, 1, 0.1, 5000);
     let fovNow = 45;                                    // 0 = orthographic
@@ -262,26 +265,34 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       for (let i = 0; i < h.length; i++) a += h[i][0] * h[(i + 1) % h.length][1] - h[(i + 1) % h.length][0] * h[i][1];
       return Math.abs(a) / 2;
     };
-    const dollyK = (tf: number) => {
-      if (!boardBox) return 1;
-      // the board box's corners about its centre in the camera's axes; at the fit framing (half height hf at the
-      // target) a point at depth z (toward the camera) lands at x / (k hf - z tf) in units of the picture's half height
-      const hf = fit() * REF_TAN, b = boardBox;
-      rgt.set(1, 0, 0).applyQuaternion(camera.quaternion);
-      upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    // the k that gives the board's top face (the outline's box) its orthographic on-screen area seen from `dir` (target
+    // -> camera) with `up`, at the fit framing (half height hf at the target: a point at depth z toward the camera
+    // lands at x / (k hf - z tf))
+    const kSeen = (dir: THREE.Vector3, up: THREE.Vector3, tf: number) => {
+      const hf = fit() * REF_TAN, b = boardBox!;
+      new THREE.Matrix4().lookAt(dir, new THREE.Vector3(), up).extractBasis(rgt, upv, cv);
       const pts: number[][] = [];
-      for (let i = 0; i < 8; i++) {
-        cv.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(centre);
-        pts.push([cv.dot(rgt), cv.dot(upv), cv.dot(fwd)]);
+      const p = new THREE.Vector3();
+      for (let i = 0; i < 4; i++) {
+        p.set(i & 1 ? b.max.x : b.min.x, b.max.y, i & 2 ? b.max.z : b.min.z).sub(centre);
+        pts.push([p.dot(rgt), p.dot(upv), p.dot(cv)]);
       }
       const area = (k: number) => hullArea(pts.map(([x, y, z]) => [x / (k * hf - z * tf), y / (k * hf - z * tf)]));
       const want = hullArea(pts.map(([x, y]) => [x / hf, y / hf]));
-      let lo = 1, hi = 2;
-      const zmax = Math.max(...pts.map((p) => p[2]));
-      lo = Math.max(lo, ((zmax * tf) / hf) * 1.05);      // in front of the camera
+      let lo = Math.max(1, ((Math.max(...pts.map((q) => q[2])) * tf) / hf) * 1.05), hi = 2;   // in front of the camera
       if (!(want > 0) || area(lo) <= want) return lo;
       for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (area(m) > want) lo = m; else hi = m; }
       return (lo + hi) / 2;
+    };
+    let kKey = "", kVal = 1;
+    const dollyK = (tf: number) => {
+      if (!boardBox) return 1;
+      const key = `${tf}|${camera.aspect}`;              // per field of view and view shape (the fit), not per direction
+      if (key !== kKey) {
+        kKey = key;
+        kVal = Math.sqrt(kSeen(VIEW_DIRS.top[0], VIEW_DIRS.top[1], tf) * kSeen(VIEW_DIRS.iso[0], VIEW_DIRS.iso[1], tf));
+      }
+      return kVal;
     };
     const drawCam = (): THREE.OrthographicCamera | THREE.PerspectiveCamera => {
       fwd.set(0, 0, 1).applyQuaternion(camera.quaternion);                 // target -> camera
@@ -827,8 +838,9 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       },
       palettes: () => lookPal,
       // a point of the top face (KiCad mm) on the screen; all parts in one grey matte (a lighting test without colours)
-      screenOfKicad: (x: number, y: number) => {
-        const top = skinMeshes.F ? new THREE.Box3().setFromObject(skinMeshes.F).max.y : centre.y;
+      // (mid: on the board's middle plane, through its centre, instead of its top face)
+      screenOfKicad: (x: number, y: number, mid?: boolean) => {
+        const top = !mid && skinMeshes.F ? new THREE.Box3().setFromObject(skinMeshes.F).max.y : centre.y;
         return toScreen(new THREE.Vector3(x - modelShift.x, top, y - modelShift.z));
       },
       greyParts: () => {
@@ -940,6 +952,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       if (!partNodes.length) model.traverse((o) => { if (/^[A-Z]+[0-9]+$/.test(o.name)) partNodes.push(o); });
       // the pivot: the board body's centre (outline, mid-thickness); without one, the model's
       if (pcbMesh) {
+        kKey = "";
         boardBox = new THREE.Box3().setFromObject(pcbMesh);
         boardBox.getCenter(centre);
       }
