@@ -199,6 +199,7 @@ test("3D field of view: the board keeps its size on screen from orthographic to 
 
 test("3D at a wide field of view: cam links, view buttons, the axis legend, zoom limits, picking and full screen work", async ({ page }) => {
   desktopOnly();
+  test.slow();                                  // two passes of ~60 interactions: 3 min in software WebGL on 4 CPUs (Linux)
   const errs = errors(page);
   const B = "Compact_Pro_PN_714_REV_D";
   for (const fv of [0, 65]) {
@@ -219,8 +220,8 @@ test("3D at a wide field of view: cam links, view buttons, the axis legend, zoom
     const ys: number[] = [];
     await page.mouse.move(cb.x + cb.width * 0.3, cb.y + cb.height * 0.55);
     await page.mouse.down();
-    for (let i = 1; i <= 30; i++) {
-      await page.mouse.move(cb.x + cb.width * 0.3 + i * 12, cb.y + cb.height * 0.55);
+    for (let i = 1; i <= 15; i++) {
+      await page.mouse.move(cb.x + cb.width * 0.3 + i * 24, cb.y + cb.height * 0.55);
       ys.push((await m3d(page, "centreOnScreen"))[1]);
     }
     await page.mouse.up();
@@ -257,13 +258,13 @@ test("3D at a wide field of view: cam links, view buttons, the axis legend, zoom
     // wheel zoom: in to the limit (the drawing camera keeps a valid near / far), out to the limit
     const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    for (let i = 0; i < 25; i++) await page.mouse.wheel(0, -400);
+    for (let i = 0; i < 16; i++) await page.mouse.wheel(0, -400);     // x 1.35 a turn (clamped): to the limit
     await frames(page);
     const zin = await m3d(page, "projection");
     expect(zin.near, `fv ${fv}`).toBeGreaterThan(0);
     expect(zin.far, `fv ${fv}`).toBeGreaterThan(zin.near);
     const dIn = Math.hypot(...(await m3d(page, "cameraState")).position);
-    for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 400);
+    for (let i = 0; i < 24; i++) await page.mouse.wheel(0, 400);
     await frames(page);
     const dOut = Math.hypot(...(await m3d(page, "cameraState")).position);
     expect(dOut / dIn, `fv ${fv}`).toBeGreaterThan(20);
