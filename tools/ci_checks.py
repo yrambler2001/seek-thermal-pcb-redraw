@@ -51,8 +51,6 @@ LINK_ALLOW = [
     (r"^tools/rename_check\.py$", "the renames' verification tool: removed 2026-12-14 (commit 3f946ce), git history"),
     (r"^docs/PCB_NAMES_RENAME\.md$", "a file of the firmware repository (s-f), named with its own path in "
                                      "docs/FIRMWARE.md"),
-    (r"^tools/site_(?:data|geometry)\.py$|^\.github/workflows/pages\.yml$",
-     "planned by docs/SITE.md (the Pages site, phase A), not committed yet: drop this entry once they are"),
 ]
 
 # generic names in a home-folder path (not a person): CI runners, containers, documentation placeholders

@@ -1,7 +1,9 @@
 # A GitHub Release from a tag: pushing a tag v* (or running this workflow by hand with an EXISTING tag) runs the full
 # build (build.yml), then tools/publish_export.py on its output (the KiCad projects, fab zips, boardview, schematic
 # PDFs, the owner's own 3D models and the photos re-encoded at AVIF quality 50; its own leak / image / model checks
-# must pass), zips the export and creates the release with that zip. Never creates a tag.
+# must pass), zips the export and creates the release with that zip, one zip per board and one per pair (the site's
+# downloads, docs/SITE.md section 20; the owner, 2026-12-14). Never creates a tag. pages.yml then builds the site from
+# the release (workflow_run).
 name: release
 
 on:
@@ -56,6 +58,24 @@ jobs:
           path: output/pairs
       - name: tools/publish_export.py
         run: python tools/publish_export.py --dest "work/release/$NAME" --with-zips
+      - name: Per-board and per-pair zips (the site's downloads)
+        # the export has the output tree's layout, so tools/paths.py finds every board and pair in it through
+        # PCB_OUTPUT_ROOT (`paths.py get` prints paths relative to the project root); each zip has the same top folder
+        # <repo>-<tag>/ as the full zip; a pair's library tables point into both boards' folders: its zip holds all three
+        run: |
+          set -eu
+          export PCB_OUTPUT_ROOT="$PWD/work/release/$NAME"
+          rel() { p="$(python tools/paths.py get "$@")"; printf '%s' "$NAME/${p#work/release/$NAME/}"; }
+          for B in Mosaic_PCB604_REV_B Compact_PN_297_REV_2 Compact_Pro_PN_714_REV_D Nano_PCB5070_REV_8 \
+                   S206_32FPS S206_8FPS S304_18FPS S304_9FPS S304_Nano_27FPS; do
+            d="$(rel board_out "$B")"
+            (cd work/release && zip -q -r -X "$NAME-$B.zip" "$d" "$NAME/photo/$B")
+          done
+          for f in schematic_common/pairs/*.yaml; do
+            p="$(basename "$f" .yaml)"; s="${p%%+*}"; m="${p##*+}"
+            dp="$(rel pair_out "$p")"; ds="$(rel board_out "$s")"; dm="$(rel board_out "$m")"
+            (cd work/release && zip -q -r -X "$NAME-pair-$s-$m.zip" "$dp" "$ds" "$dm")
+          done
       - name: Zip and notes
         run: |
           cd work/release
@@ -69,15 +89,19 @@ jobs:
             echo "zips per finish, boardview, schematic PDFs, the pair schematics and the photos (\`MANIFEST.sha256\`"
             echo "inside). See the README, \"Getting the KiCad files\"."
             echo
+            echo "\`$NAME-<board>.zip\`: one board (its folder of the full zip + its photos); \`$NAME-pair-<sensor>-<main>.zip\`:"
+            echo "one pair schematic with both boards' folders. \`site-data-$TAG.zip\` (added by the site workflow): the"
+            echo "project site's data."
+            echo
             echo "**Not fabricated or tested**: no board has been made from these files yet."
           } > notes.md
-          ls -l "$NAME.zip"
+          ls -l ./*.zip
       - name: Upload the release zip
         uses: actions/upload-artifact@v7
         with:
           name: release
           path: |
-            work/release/${{ env.NAME }}.zip
+            work/release/*.zip
             work/release/notes.md
           retention-days: 7
           if-no-files-found: error
@@ -100,5 +124,5 @@ jobs:
           path: release
       - name: Create the GitHub Release
         run: >-
-          gh release create "$TAG" "release/$NAME.zip" --repo "$GITHUB_REPOSITORY" --verify-tag
+          gh release create "$TAG" release/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag
           --title "$TAG" --notes-file release/notes.md
