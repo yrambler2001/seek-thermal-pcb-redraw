@@ -18,9 +18,15 @@ const hook = (page: Page) => page.evaluate(() => {
   return { hl: h.hl, ready: h.ready };
 });
 const query = (page: Page) => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
+// (a hash change keeps the document: wait for the hook of THIS board and query, not the last one's)
 const openLayers = async (page: Page, url: string) => {
   await page.goto(url);
-  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const want = url.split("#")[1];
+  await page.waitForFunction((w) => {
+    const h = (window as unknown as { __layers?: LayersHook & { board: string; query: string } }).__layers;
+    const [path, q] = w.split("?");
+    return !!h?.ready && h.board === decodeURIComponent(path.split("/")[2]) && h.query === new URLSearchParams(q ?? "").toString();
+  }, want);
 };
 
 test("outlines: the data: every part the Boardview draws has its outline in geometry.json, the Boardview's body (all nine boards)", async ({ page }) => {

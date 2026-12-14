@@ -20,9 +20,15 @@ const layers = (page: Page) => page.evaluate(() => (window as unknown as { __lay
 const screenOf = (page: Page, x: number, y: number) =>
   page.evaluate(([a, b]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(a, b), [x, y] as const);
 const query = (page: Page) => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
+// (a hash change keeps the document: wait for the hook of THIS board and query, not the last one's)
 const openLayers = async (page: Page, url: string) => {
   await page.goto(url);
-  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const want = url.split("#")[1];
+  await page.waitForFunction((w) => {
+    const h = (window as unknown as { __layers?: LayersHook & { board: string; query: string } }).__layers;
+    const [path, q] = w.split("?");
+    return !!h?.ready && h.board === decodeURIComponent(path.split("/")[2]) && h.query === new URLSearchParams(q ?? "").toString();
+  }, want);
 };
 const sizeOf = (page: Page, b: string) => page.evaluate(async (id) =>
   ((await (await fetch(`data/boards/${id}/board.json`)).json()).facts.size_mm) as [number, number], b);

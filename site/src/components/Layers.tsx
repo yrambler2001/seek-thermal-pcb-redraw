@@ -416,6 +416,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     screenOf: (x: number, y: number) => toScreen(v, vp.w, vp.h, x + marginMm, y + marginMm),
     describeAt: (X: number, Y: number) => describe(pick(X, Y)),
     ready: !loading,
+    board: m.id,
+    query: query.toString(),
     drawn: drawLayers.map((l) => l.id),
     hl: hlLayers.map((l) => l.id),
     orient: { rot: orient.rot, def: orient.def, explicit: orient.explicit, bottom: orient.bottom, fh: orient.flipH, fv: orient.flipV },
