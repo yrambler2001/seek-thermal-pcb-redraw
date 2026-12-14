@@ -1,6 +1,0 @@
-# S206_8FPS: PCB net name -> KiCad's name in the drawn schematic (work/S206_8FPS/schematic/int/S206_8FPS.kicad_sch, after the
-# phase 3 fix round); written from schcheck's names_map.yaml. KiCad's rules: global label / power symbol = NAME;
-# local label = /<sheet path>/NAME; no label = Net-(REF-PadN). No P3 net is renamed (all global / power).
-"CAM_MCLK": "/Sensor/CAM_MCLK"
-"FLASH_CS_N": "/Flash/FLASH_CS_N"
-"U5_4": "Net-(TP1-Pad1)"

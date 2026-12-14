@@ -1,2 +1,0 @@
-# A: sync step 2 (orchestrator, phase 2): KiCad stores the "/" of the pin name P1_1/BOOT0 escaped in the automatic net name
-"Net-(U2E-P1_1/BOOT0)": "Net-(U2E-P1_1{slash}BOOT0)"

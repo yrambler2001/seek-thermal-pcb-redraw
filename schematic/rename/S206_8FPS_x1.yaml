@@ -1,8 +1,0 @@
-# S206_8FPS: X1's frequency and order code. The user, 2026-12-10: "206 half sensor has a 16MHz crystal generator
-# clock, 304 sensor has a 24MHz, can you update etc, i assume generator is similar to one used elsewhere on these pcbs";
-# and: "also add info/note to them (on that generator) that 16MHz is 8FPS, 24MHz is 9FPS". So X1 = 16 MHz, the sensor
-# runs at 8 FPS (in the description: it reaches the PCB footprint and the BOM). The order code is the designer's choice
-# (agent x1a): ECS-2520MV, the family the symbol names (quartz CMOS XO 2.5 x 2.0 mm, 1 tri-state / OE, 2 GND, 3 OUT,
-# 4 VDD, 1.6-3.6 V: X1 runs at 2.8 V), grade BN = 50 ppm all-inclusive, -40..+85 C; Murata (A-D's crystal) has no general 2520 CMOS XO (TCXOs only)
-# (schematic/reviews/x1_data.md). Datasheet: ECS's own PDF (opens directly).
-- {ref: X1, value: 16MHz, mpn: ECS-2520MV-160-BN-TR, manufacturer: "ECS Inc.", datasheet: "https://ecsxtal.com/store/pdf/ECS-2520MV.pdf", description: "Oscillator 16 MHz CMOS, 1.6-3.6 V, 50 ppm, 2.5 x 2.0 mm, 4 pads; the sensor runs at 8 FPS"}

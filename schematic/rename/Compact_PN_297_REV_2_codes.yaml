@@ -1,4 +1,0 @@
-# B: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
-# B Q1 left out: its maker is not known (an mpn is never guessed).
-- {ref: U4, mpn: "TPS62590DRVR", manufacturer: "Texas Instruments", datasheet: "https://www.ti.com/lit/ds/symlink/tps62590.pdf"}
-- {ref: U5, mpn: "S25FL032P0XNFI011", manufacturer: "Spansion", datasheet: "https://www.infineon.com/assets/row/public/documents/10/49/infineon-s25fl032p-32-mbit-3.0-v-flash-memory-datasheet-en.pdf?redirId=DS532", description: "SPI NOR flash 32 Mbit 3 V, USON-8 5 x 6 mm; marking FL032PIF (industrial, Pb-free); order code from the marking, the last (packing) digit open: tray / tube / reel"}

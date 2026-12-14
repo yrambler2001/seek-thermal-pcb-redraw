@@ -1,4 +1,0 @@
-# D: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
-# B Q1 left out: its maker is not known (an mpn is never guessed).
-- {ref: U4, mpn: "TPS62590DRVR", manufacturer: "Texas Instruments", datasheet: "https://www.ti.com/lit/ds/symlink/tps62590.pdf"}
-- {ref: J3, mpn: "DF40C(2.0)-24DS-0.4V(51)", manufacturer: "Hirose", datasheet: "https://www.hirose.com/api/v1/products/CL0684-4041-2-51/documents/drawing_2d/content?lang=EN"}

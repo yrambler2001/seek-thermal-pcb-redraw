@@ -1,3 +1,0 @@
-# C: full order codes from the internet search (agent oc, schematic/reviews/order_codes.md), merged by the orchestrator 2026-12-04.
-# B Q1 left out: its maker is not known (an mpn is never guessed).
-- {ref: U4, mpn: "TPS62590DRVR", manufacturer: "Texas Instruments", datasheet: "https://www.ti.com/lit/ds/symlink/tps62590.pdf"}

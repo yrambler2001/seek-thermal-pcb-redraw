@@ -1,6 +1,0 @@
-# D: bead-array order codes and replacement part (second source), the user's table 2026-12-07 (SCHEMATIC.md "After
-# the stage: bead-array order codes and replacement parts"): 240R grade (value and description follow), replacement
-# Murata BLA2ABD221SN4D (220R); datasheet = the Taiyo Yuden product page (opens directly; the specSheet link is a 404
-# without a TY-COMPAS Referer: schematic/reviews/rp_lands.md section 4) (agent rp2).
-- {ref: L2, value: "240R@100MHz", mpn: BK20104M241-T, manufacturer: "Taiyo Yuden", replacement_mpn: BLA2ABD221SN4D, replacement_manufacturer: Murata, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104M241-T", description: "Ferrite bead array 4 x 240R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}
-- {ref: L5, value: "240R@100MHz", mpn: BK20104M241-T, manufacturer: "Taiyo Yuden", replacement_mpn: BLA2ABD221SN4D, replacement_manufacturer: Murata, datasheet: "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=BK20104M241-T", description: "Ferrite bead array 4 x 240R @ 100 MHz, 0804 (2.0 x 1.0 mm)"}
