@@ -573,14 +573,16 @@ function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<str
   const flipV = () => setQuery({ fv: orient.flipV ? null : "1" });
   const fit = () => moveTo(null);
 
-  // ---- keys: on the viewer (or nowhere in particular: the page itself); never while typing, never with Ctrl / Alt / Cmd
+  // ---- keys: the tab is the page (as the old page's keys), wherever the focus is (the tab link just clicked, the
+  // view, a panel); never while typing, never with Ctrl / Alt / Cmd; Space and the arrows not on a control that uses
+  // them (a button, a checkbox, the slider)
   const search = useRef<HTMLInputElement>(null);
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
   keyRef.current = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
-    const t = e.target as HTMLElement | null;
-    const free = !t || t === document.body || t === document.documentElement || t.id === "main" || t === host.current;
-    if (!free && !box.current?.contains(t)) return;
+    const t = e.target as HTMLElement | null, tag = t?.tagName ?? "";
+    const control = ["BUTTON", "INPUT", "SELECT", "SUMMARY"].includes(tag) || t?.getAttribute?.("role") === "button";
+    const free = !control;
     const k = e.key, { w, h } = vp.current;
     if (k === " ") { if (!free) return; setSide(side === "T" ? "B" : "T"); }
     else if (k === "0") fit();

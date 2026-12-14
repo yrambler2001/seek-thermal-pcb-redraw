@@ -242,6 +242,15 @@ test("URL state: the old tab's links (orientation), side=B, the selection, the c
 
 test("keys: Space side, r / R rotate, h / v flip, 0 fit, Esc clears; hover names the pad", async ({ page }) => {
   desktopOnly();
+  // right after the tab link is clicked (the focus on the link): the keys work, as on the old page
+  await page.goto(`./#/b/${B}?net=VBUS`);
+  await page.locator(".tabs a", { hasText: "Boardview" }).click();
+  await ready(page);
+  await page.keyboard.press("Space");
+  await expect.poll(async () => (await site(page)).side).toBe("bottom");
+  await page.keyboard.press("Space");
+  await expect.poll(async () => (await site(page)).side).toBeUndefined();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.goto(`./#/b/${B}/boardview?net=VBUS`);
   await ready(page);
   await page.locator(".bv-view").focus();
@@ -356,8 +365,11 @@ test("panels: hiding the Info panel widens the view and refits it; kept on reloa
   // fitted again: the outline's centre in the middle of the wider view
   const d = await data(page);
   const xs = d.loops.flat().map((p) => p[0]), ys = d.loops.flat().map((p) => p[1]);
-  const [X, Y] = await screenOf(page, (Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
-  expect(Math.abs(X - b.width / 2) + Math.abs(Y - b.height / 2)).toBeLessThan(3);
+  // (the view's size follows by its ResizeObserver, a frame after the CSS)
+  await expect.poll(async () => {
+    const [X, Y] = await screenOf(page, (Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+    return Math.abs(X - b.width / 2) + Math.abs(Y - b.height / 2);
+  }).toBeLessThan(3);
   await page.reload();
   await ready(page);
   await expect(page.getByRole("button", { name: "Show the Info panel" })).toBeVisible();
