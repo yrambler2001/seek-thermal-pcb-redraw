@@ -19,9 +19,11 @@ const BOARDS = ["Mosaic_PCB604_REV_B", "Compact_PN_297_REV_2", "Compact_Pro_PN_7
   "S206_32FPS", "S206_8FPS", "S304_18FPS", "S304_9FPS", "S304_Nano_27FPS"];
 const desktopOnly = () => test.skip(test.info().project.name === "mobile", "desktop layout");
 
-/** The deck canvases in the view: how many, whether each has the view's size, how many lost their context. */
+/** The deck canvases in the view: how many, whether each has the view's size, how many lost their context (no view
+ *  yet: n = -1; a hash link keeps the last board's `__layers.ready` while the next one mounts). */
 const canvases = (page: Page) => page.evaluate(() => {
-  const v = document.querySelector(".lv-view") as HTMLElement;
+  const v = document.querySelector(".lv-view") as HTMLElement | null;
+  if (!v) return { n: -1, sized: false, lost: -1 };
   const cs = [...v.querySelectorAll("canvas")];
   return {
     n: cs.length,
@@ -114,6 +116,7 @@ for (const [B, L, x0, x1, y0, y1] of [["S304_Nano_27FPS", "B.Cu", 0.5, 5.0, 19.2
 
 test("layers: three deck canvases of the view's size, none lost (all nine boards)", async ({ page }) => {
   for (const B of BOARDS) {
+    await page.goto("about:blank");          // a fresh page per board (a hash link would keep the last board's hook)
     await page.goto(`./#/b/${B}/layers`);
     await ready(page);
     await expect.poll(() => canvases(page), { message: B }).toEqual(OK);
@@ -154,6 +157,7 @@ test.describe("dev server", () => {
   test("layers (dev, StrictMode): no orphan canvas over the view on any board", async ({ page }) => {
     desktopOnly();
     for (const B of BOARDS) {
+      await page.goto("about:blank");
       await page.goto(`${devUrl}#/b/${B}/layers`);
       await ready(page);
       // the first mount's canvases were removed (before: six, three of 300 x 150 with lost contexts)
