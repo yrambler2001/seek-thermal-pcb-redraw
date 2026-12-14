@@ -167,9 +167,15 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
       // deck.gl's finalize() cannot free a WebGL context: lose each one explicitly, or every visit leaves three behind
       // until the browser drops the oldest (site review 3, S1)
       // (the elements as captured at mount: React clears the refs before this cleanup runs)
-      const gls = parents.flatMap((el) => [...el.querySelectorAll("canvas")]).map((c) => (c as HTMLCanvasElement).getContext("webgl2"));
+      const canvases = parents.flatMap((el) => [...el.querySelectorAll("canvas")]);
+      const gls = canvases.map((c) => c.getContext("webgl2"));
       decks.current?.photo.finalize(); decks.current?.draw.finalize(); decks.current?.hl.finalize(); decks.current = null;
       for (const g of gls) g?.getExtension("WEBGL_lose_context")?.loseContext();
+      // and take every canvas out: deck.gl 9 creates its device asynchronously and finalize() removes its own canvas
+      // only once the device exists. A cleanup before that (React's StrictMode mounts, unmounts and mounts again in
+      // dev; a quick leave) left three never-sized 300 x 150 canvases over the view, their contexts lost above: Chrome
+      // paints a lost context white with a broken-image icon. The late device gets the lost context: nothing leaks
+      for (const c of canvases) c.remove();
     };
   }, []);
 
