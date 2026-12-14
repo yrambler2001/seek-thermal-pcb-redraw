@@ -1,0 +1,30 @@
+# Repository checks without KiCad (about a minute): tools/ci_checks.py -- YAML parses, tools compile, the active docs'
+# paths resolve, photo/*/photos.yaml matches the AVIF files, no leaked personal paths / e-mail / LEAK_PATTERNS
+# strings, no earlier board names. The same command runs locally: python tools/ci_checks.py
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: PyYAML (the version of requirements.txt)
+        run: python -m pip install --disable-pip-version-check -q "$(grep -i '^pyyaml==' requirements.txt)"
+      - name: tools/ci_checks.py
+        env:
+          # the owner's own strings that must never be committed (names, machine name, local paths, e-mail): a
+          # repository secret, one string per line; empty on forks and until it is set (the check says so)
+          LEAK_PATTERNS: ${{ secrets.LEAK_PATTERNS }}
+        run: python tools/ci_checks.py

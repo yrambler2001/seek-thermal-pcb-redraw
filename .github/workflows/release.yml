@@ -1,0 +1,104 @@
+# A GitHub Release from a tag: pushing a tag v* (or running this workflow by hand with an EXISTING tag) runs the full
+# build (build.yml), then tools/publish_export.py on its output (the KiCad projects, fab zips, boardview, schematic
+# PDFs, the owner's own 3D models and the photos re-encoded at AVIF quality 50; its own leak / image / model checks
+# must pass), zips the export and creates the release with that zip. Never creates a tag.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "an existing tag (v...) to build and release"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ inputs.tag || github.ref }}
+
+  export:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: kicad/kicad:10.0.8-full
+      options: --user root
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      NAME: ${{ github.event.repository.name }}-${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - name: Setup (Python venv, KiCad library tables)
+        run: sh tools/ci_setup.sh
+      - name: The boards' builds into output/
+        uses: actions/download-artifact@v8
+        with:
+          pattern: board-*
+          merge-multiple: true
+          path: output
+      - name: The pairs into output/pairs/
+        uses: actions/download-artifact@v8
+        with:
+          name: pairs
+          path: output/pairs
+      - name: tools/publish_export.py
+        run: python tools/publish_export.py --dest "work/release/$NAME" --with-zips
+      - name: Zip and notes
+        run: |
+          cd work/release
+          zip -q -r -X "$NAME.zip" "$NAME"
+          {
+            echo "KiCad 10 redraws of the nine boards, built from the decision files at \`${GITHUB_SHA}\` (tag \`$TAG\`)"
+            echo "by GitHub Actions in \`kicad/kicad:10.0.8-full\` (\`tools/build_all.py\`: readback 0, DRC 0 / 0,"
+            echo "schematic checks clean)."
+            echo
+            echo "\`$NAME.zip\`: the KiCad projects (faithful + jlcpcb / pcbway variants), fab sets with Gerber / drill"
+            echo "zips per finish, boardview, schematic PDFs, the pair schematics and the photos (\`MANIFEST.sha256\`"
+            echo "inside). See the README, \"Getting the KiCad files\"."
+            echo
+            echo "**Not fabricated or tested**: no board has been made from these files yet."
+          } > notes.md
+          ls -l "$NAME.zip"
+      - name: Upload the release zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            work/release/${{ env.NAME }}.zip
+            work/release/notes.md
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      NAME: ${{ github.event.repository.name }}-${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      - name: Create the GitHub Release
+        run: >-
+          gh release create "$TAG" "release/$NAME.zip" --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "$TAG" --notes-file release/notes.md

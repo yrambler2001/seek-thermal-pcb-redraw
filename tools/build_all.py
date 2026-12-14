@@ -54,6 +54,27 @@ KCLI = str(paths.KICAD_CLI)
 SELFTEST = "selftest"
 EXPECTED_DRC = {SELFTEST: (50, 0)}   # the self-test board's deliberate DRC errors (violations, unconnected)
 LOCK = threading.Lock()
+GB_PER_JOB = 2.0     # memory budget per parallel step on Linux (default_jobs)
+
+
+def default_jobs():
+    """The CPU count; on Linux at most one step per GB_PER_JOB of the memory available (the container's limit when
+    there is one): a draw with DRC peaks at ~1.7 GB (KiCad, the largest camera boards), and twelve at once swapped a
+    16 GB Docker VM to a halt (ci1, 2026-12-14). Windows: the CPU count, as before."""
+    n = os.cpu_count() or 4
+    if paths.WINDOWS:
+        return n
+    avail = None
+    try:
+        for ln in Path("/proc/meminfo").read_text().splitlines():
+            if ln.startswith("MemAvailable:"):
+                avail = int(ln.split()[1]) * 1024
+        lim = Path("/sys/fs/cgroup/memory.max")
+        if lim.is_file() and lim.read_text().strip().isdigit():
+            avail = min(avail or 1 << 62, int(lim.read_text().strip()))
+    except (OSError, ValueError):
+        pass
+    return max(1, min(n, int(avail / GB_PER_JOB / 2 ** 30))) if avail else n
 
 
 def rd(p):
@@ -87,7 +108,7 @@ class Task:
     def __init__(self, name, cmd, log, deps=(), prio=5, unit=None, kind=None, mkdir=None):
         self.name, self.cmd, self.log, self.deps, self.prio = name, cmd, log, set(deps), prio
         self.unit, self.kind, self.mkdir = unit, kind, mkdir
-        self.rc, self.secs = None, 0.0
+        self.rc, self.secs, self.peak_mb = None, 0.0, None
 
 
 def build_tasks(a, L):
@@ -173,7 +194,13 @@ def run(t):
     t0 = time.time()
     with open(t.log, "w", encoding="utf-8", errors="replace") as fh:
         try:
-            t.rc = subprocess.run(t.cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT).returncode
+            pr = subprocess.Popen(t.cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
+            if hasattr(os, "wait4"):    # Linux: the step's peak memory (its largest process, KiCad's included)
+                _pid, status, ru = os.wait4(pr.pid, 0)
+                pr.returncode = t.rc = os.waitstatus_to_exitcode(status)
+                t.peak_mb = ru.ru_maxrss / 1024
+            else:
+                t.rc = pr.wait()
         except OSError as e:
             fh.write(f"build_all: cannot start {t.cmd[0]}: {e}\n")
             t.rc = 127
@@ -283,6 +310,11 @@ def fmt_drc(x):
     return "-" if x is None else f"{x[0]}/{x[1]}"
 
 
+def ordered(d):
+    """A per-build / per-set dict, faithful first (the steps finish in any order)."""
+    return sorted((d or {}).items(), key=lambda kv: (kv[0] != "faithful", kv[0]))
+
+
 def table(R, units):
     """Markdown table rows: one per board / pair."""
     out = ["| unit | readback (faithful, variants) | DRC viol/unconn | sch / ERC / parity / lint | fab | boardview | "
@@ -291,8 +323,8 @@ def table(R, units):
         r = R.get(u)
         if not r:
             continue
-        rb = ", ".join(f"{k} {v if v is not None else '?'}" for k, v in (r.get("readback") or {}).items()) or "-"
-        drc = ", ".join(f"{k} {fmt_drc(v)}" for k, v in (r.get("drc") or {}).items()) or "-"
+        rb = ", ".join(f"{k} {v if v is not None else '?'}" for k, v in ordered(r.get("readback"))) or "-"
+        drc = ", ".join(f"{k} {fmt_drc(v)}" for k, v in ordered(r.get("drc"))) or "-"
         if "unexplained" in r or "publish_problems" in r:
             sch = (f"publish problems {r.get('publish_problems')}, unexplained {r.get('unexplained')}, "
                    f"ERC left {r.get('erc_left')}, lint {r.get('lint')}")
@@ -301,7 +333,7 @@ def table(R, units):
                    f"lint {r.get('lint')}")
         else:
             sch = "-"
-        fab = ", ".join(f"{k} {v}" for k, v in (r.get("fab") or {}).items()) or "-"
+        fab = ", ".join(f"{k} {v}" for k, v in ordered(r.get("fab"))) or "-"
         bv = r.get("boardview", "-")
         res = "FAIL" if r["fail"] else "ok"
         out.append(f"| {u} | {rb} | {drc} | {sch} | {fab} | {bv} | {res} |")
@@ -336,7 +368,8 @@ def main():
     ap.add_argument("--boards", help="only these boards (comma list); 'selftest' = the self-test")
     ap.add_argument("--no-pairs", action="store_true", help="no pair schematics")
     ap.add_argument("--pairs-only", action="store_true", help="only the pairs (the boards are built already)")
-    ap.add_argument("--jobs", type=int, default=int(os.environ.get("JOBS") or 0) or os.cpu_count() or 4)
+    ap.add_argument("--jobs", type=int, default=int(os.environ.get("JOBS") or 0) or default_jobs(),
+                    help="steps at once (default: the CPU count; on Linux also at most one per GB_PER_JOB of memory)")
     ph = ap.add_mutually_exclusive_group()
     ph.add_argument("--no-photos", dest="no_photos", action="store_true", default=bool(os.environ.get("CI")),
                     help="draw.py --no-photos (default when CI is set)")
@@ -403,7 +436,8 @@ def main():
                     R.setdefault(t.unit, {"unit": t.unit, "fail": []})["fail"] += bad
                 fails += bad
                 with LOCK:
-                    print(f"[{time.strftime('%H:%M:%S')}] {t.name} exit {t.rc} ({t.secs:.0f} s)"
+                    mem = f", {t.peak_mb / 1024:.1f} GB" if t.peak_mb else ""
+                    print(f"[{time.strftime('%H:%M:%S')}] {t.name} exit {t.rc} ({t.secs:.0f} s{mem})"
                           + (f"  <-- {'; '.join(bad)}" if bad else ""), flush=True)
     copy_reports([u for u in units if u != SELFTEST], L)
     rows = table(R, units)

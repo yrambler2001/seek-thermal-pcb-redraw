@@ -1,0 +1,159 @@
+# The full rebuild from the decision files in KiCad's own container (kicad/kicad, pinned: the owner's KiCad version;
+# the -full image holds KiCad's 3D model library, which the boards' footprints reference): one job per board (its
+# chain: draw faithful / jlcpcb / pcbway with DRC, schematic + checks + PDF, fab sets, boardview; tools/build_all.py),
+# then the five pair schematics from the boards' artifacts, then one summary table. Fails on a readback difference,
+# a DRC violation / unconnected item (the self-test: its by-design count), a decision-file PROBLEM, a schematic /
+# ERC / parity / lint finding, a fab or boardview failure.
+#
+# Artifacts (14 days), laid out as the output tree (tools/paths.py, schematic/output_layout.yaml) so that a later job
+# (the release, a Pages site) downloads them into output/ and finds every file where the tools put it:
+#   board-<board>    the board's output folder: camera/<model>/<model REV>/... or sensor/<board>/...: the KiCad
+#                    projects (faithful + fab variants), fab/<set>/ (Gerber / drill folders + zips, drawing PDF,
+#                    assembly), boardview/, schematic review/ (the schematic PDF); not the fab sets' STEP files
+#   pairs            the pair projects: download it into output/pairs/
+#   reports-<unit>   build_all.py's logs, the summary JSON and the DRC / ERC / check reports (reports/<unit>/)
+name: build
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "the git ref to build (default: the ref that triggered the run)"
+        type: string
+        default: ""
+  pull_request:
+    paths:
+      - "pcb/**"
+      - "tools/**"
+      - "schematic_common/**"
+      - "selftest/**"
+      - "schematic/output_layout.yaml"
+      - "requirements.txt"
+      - ".github/workflows/build.yml"
+  # A weekly rebuild (KiCad / tool drift): off for now (on a private repository it costs Actions minutes).
+  # schedule:
+  #   - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  board:
+    name: board ${{ matrix.board }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    container:
+      image: kicad/kicad:10.0.8-full
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        # the boards of schematic/output_layout.yaml, and the tools' self-test
+        board:
+          - Mosaic_PCB604_REV_B
+          - Compact_PN_297_REV_2
+          - Compact_Pro_PN_714_REV_D
+          - Nano_PCB5070_REV_8
+          - S206_32FPS
+          - S206_8FPS
+          - S304_18FPS
+          - S304_9FPS
+          - S304_Nano_27FPS
+          - selftest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Setup (Python venv, KiCad library tables)
+        run: sh tools/ci_setup.sh
+      - name: Build ${{ matrix.board }}
+        run: >-
+          python tools/build_all.py --boards ${{ matrix.board }} --no-pairs --no-photos
+          --logs work/build/logs --summary-json work/build/logs/summary.json --summary-md "$GITHUB_STEP_SUMMARY"
+      - name: Upload the board
+        if: ${{ !cancelled() && matrix.board != 'selftest' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: board-${{ matrix.board }}
+          path: |
+            output/
+            !output/**/fab/*/*.step
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload the logs and reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.board }}
+          path: work/build/logs/
+          retention-days: 14
+
+  pairs:
+    needs: board
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: kicad/kicad:10.0.8-full
+      options: --user root
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Setup (Python venv, KiCad library tables)
+        run: sh tools/ci_setup.sh
+      - name: The boards' builds into output/
+        uses: actions/download-artifact@v8
+        with:
+          pattern: board-*
+          merge-multiple: true
+          path: output
+      - name: Build the pairs
+        run: >-
+          python tools/build_all.py --pairs-only --no-photos
+          --logs work/build/logs --summary-json work/build/logs/summary.json --summary-md "$GITHUB_STEP_SUMMARY"
+      - name: Upload the pairs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pairs
+          path: output/pairs/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload the logs and reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-pairs
+          path: work/build/logs/
+          retention-days: 14
+
+  summary:
+    needs: [board, pairs]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: PyYAML (the version of requirements.txt)
+        run: python -m pip install --disable-pip-version-check -q "$(grep -i '^pyyaml==' requirements.txt)"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reports-*
+          path: reports
+      - name: One table for the whole build
+        run: |
+          set -- Mosaic_PCB604_REV_B Compact_PN_297_REV_2 Compact_Pro_PN_714_REV_D Nano_PCB5070_REV_8 \
+                 S206_32FPS S206_8FPS S304_18FPS S304_9FPS S304_Nano_27FPS selftest pairs
+          files=""
+          for u in "$@"; do files="$files reports/reports-$u/summary.json"; done
+          python tools/build_all.py --merge-summaries $files --summary-md "$GITHUB_STEP_SUMMARY"
