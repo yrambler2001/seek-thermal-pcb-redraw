@@ -19,6 +19,7 @@ const extra = (u: string) => /render3d\/(thumb_bottom|thumb_photo|thumb_photo_bo
 
 test("home: four invisible zones per tile show our render / the photo, front / back, in one frame (all nine boards)", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no hover");
+  test.slow();                                      // nine tiles x four images read back: minutes in software WebGL
   const errs = errors(page);
   await page.goto("./");
   const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
@@ -41,27 +42,40 @@ test("home: four invisible zones per tile show our render / the photo, front / b
     }
     // the four images: one pixel box (thumb_size), one screen box; the photos' boards (alpha) at thumb_board_px and on
     // their render's solid pixels (front on the front render, back on the back render)
-    const r = await tile.locator(".thumb img").evaluateAll(async (els) => Promise.all(els.map(async (e) => {
-      const img = e as HTMLImageElement;
-      await img.decode();
-      const c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      const g = c.getContext("2d", { willReadFrequently: true })!;
-      g.drawImage(img, 0, 0);
-      const d = g.getImageData(0, 0, c.width, c.height).data;
-      const solid: number[] = [];
-      let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
-      for (let y = 0; y < c.height; y++)
-        for (let x = 0; x < c.width; x++)
-          if (d[(y * c.width + x) * 4 + 3] >= 128) {
-            solid.push(y * c.width + x);
-            x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1);
-          }
-      const q = img.getBoundingClientRect();
-      return { z: img.dataset.z!, rect: [q.x, q.y, q.width, q.height], size: [c.width, c.height], box: [x0, y0, x1, y1], solid };
-    })));
-    const by = Object.fromEntries(r.map((x) => [x.z, x]));
+    // (read in the page; only the numbers come back)
+    const r = await tile.locator(".thumb img").evaluateAll(async (els) => {
+      const res = await Promise.all(els.map(async (e) => {
+        const img = e as HTMLImageElement;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const g = c.getContext("2d", { willReadFrequently: true })!;
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        const solid = new Uint8Array(c.width * c.height);
+        let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+        for (let y = 0; y < c.height; y++)
+          for (let x = 0; x < c.width; x++)
+            if (d[(y * c.width + x) * 4 + 3] >= 128) {
+              solid[y * c.width + x] = 1;
+              x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1);
+            }
+        const q = img.getBoundingClientRect();
+        return { z: img.dataset.z!, rect: [q.x, q.y, q.width, q.height], size: [c.width, c.height], box: [x0, y0, x1, y1], solid };
+      }));
+      const by = Object.fromEntries(res.map((x) => [x.z, x]));
+      // the share of a photo's board pixels on its render's solid pixels
+      const on = (p: string, rr: string) => {
+        const a = by[p]?.solid, b = by[rr]?.solid;
+        if (!a || !b || a.length !== b.length) return 0;
+        let n = 0, both = 0;
+        for (let k = 0; k < a.length; k++) if (a[k]) { n++; if (b[k]) both++; }
+        return n ? both / n : 0;
+      };
+      return { imgs: res.map(({ z, rect, size, box }) => ({ z, rect, size, box })), on: { pf: on("pf", "rf"), pb: on("pb", "rb") } };
+    });
+    const by = Object.fromEntries(r.imgs.map((x) => [x.z, x]));
     expect(Object.keys(by).sort(), b.id).toEqual(["pb", "pf", "rb", "rf"]);
     for (const z of ["rb", "pf", "pb"]) {
       expect(by[z].size, `${b.id} ${z} size`).toEqual(b.thumb_size);
@@ -69,9 +83,7 @@ test("home: four invisible zones per tile show our render / the photo, front / b
     }
     for (const [p, rr] of [["pf", "rf"], ["pb", "rb"]] as const) {
       for (let k = 0; k < 4; k++) expect(Math.abs(by[p].box[k] - b.thumb_board_px[k]), `${b.id} ${p} board box`).toBeLessThanOrEqual(1.01);
-      const rs = new Set(by[rr].solid);
-      const on = by[p].solid.filter((v) => rs.has(v)).length / Math.max(1, by[p].solid.length);
-      expect(on, `${b.id}: the ${p} photo's board on the ${rr} render's`).toBeGreaterThan(0.97);
+      expect(r.on[p], `${b.id}: the ${p} photo's board on the ${rr} render's`).toBeGreaterThan(0.97);
     }
     // leaving the picture (or pointing at the text): the front render
     await page.mouse.move(box.x + box.width / 2, box.y + box.height + 30);
