@@ -918,10 +918,10 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
   the environment map is turned with the camera; no world-fixed light favours the top. The board faces take their
   palette colour directly (their diffuse does not depend on the lights; the gloss and the satin highlight still do:
   satin from a fixed light behind the board, mirrored for the bottom face). Compact_Pro, the parts' mean brightness
-  (own colours) top / bottom: before 111.9 / 73.2, after 104.1 / 96.2 (the faces carry different parts); all parts in
-  one grey: before top 146.9, bottom 103.8, left 104.5, right 134.5; after all six axis views within 1.5 %
-  (smoke test: within 5 %). The parts' lightness keeps its meaning (a face turned to the viewer gets what the top
-  faces got from above before).
+  (own colours) top / bottom: before 111.9 / 73.2, after 108.9 / 105.8 (the faces carry different parts); all parts
+  in one grey: the old look top 146.9, bottom 103.8, left 104.5, right 134.5; now top 205.9, bottom 208.0, front
+  204.6, back 204.4, left 205.7, right 204.9 (smoke test: within 5 %). The parts' lightness keeps its meaning: the
+  environment's bright side faces the viewer and the rig is calibrated so the top view stays within 3 % of before.
 - **Mask openings without copper** show the bare laminate as on the photos (#5D5E36 in the Blue set, #697744 in the
   Green set and the reference palettes); it was the bare mask's colour, so the big round opening under the
   S304_9FPS sensor looked like mask. The openings themselves were right: `--check` now compares each class map's

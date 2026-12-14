@@ -201,7 +201,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     headFill.target.position.set(0, 0, 0);
     camera.add(headKey, headKey.target, headFill, headFill.target);
     scene.add(key, fill, rim, keyB, fillB, hemi, amb, camera);
-    const ENV_TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(53));
+    const ENV_TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(90));
     let envFollows = false;
     const envQ = new THREE.Quaternion();
     let size = 20;
@@ -310,8 +310,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       envFollows = head;
       if (!head) scene.environmentRotation.set(0, 0, 0);
       const ck = 1 / KEY_DIR.length(), cf = 1 / FILL_DIR.length();
-      amb.intensity = head ? 0.55 * Math.PI * s : 0;
-      headKey.intensity = head ? (0.36 * Math.PI * s) / ck : 0;
+      amb.intensity = head ? 0.58 * Math.PI * s : 0;
+      headKey.intensity = head ? (0.4 * Math.PI * s) / ck : 0;
       headFill.intensity = head ? (0.09 * Math.PI * s) / cf : 0;
       for (const l of [key, fill, rim, keyB, fillB, hemi]) if (head) l.intensity = 0;
       // the parts' lightness = their exposure (the board faces are not tone mapped in L1-L3; L0's face undoes it)
