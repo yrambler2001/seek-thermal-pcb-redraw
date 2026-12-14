@@ -1,6 +1,10 @@
 # The site's texts per board (docs/SITE.md, the owner's answer 10, 2026-12-14): read by tools/site_data.py.
 # title: the product the board belongs to; marking: the silkscreen marking of the original; text: one line for the
 # home page and the overview. "used with" comes from the pair maps (schematic_common/pairs/), not from here.
+# turn: degrees COUNTER-clockwise, seen from the top, that the site's views turn the board (a multiple of 90; default 0;
+# docs/SITE.md section 39): the Overview / home images, the 3D tab's views, Layers' default orientation, the layer
+# stack, the pair page's board and KiCad's renders on the Overview; the KiCad files, fab outputs and the Boardview tab
+# stay as drawn.
 boards:
   Mosaic_PCB604_REV_B:
     title: Mosaic main board
@@ -35,6 +39,8 @@ boards:
     marking: PCB1887 REV3
     text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.
   S304_Nano_27FPS:
+    # the owner, 2026-12-14: turned like the other four sensor boards (the coil on the left, the sensor to its right)
+    turn: 90
     title: S304 sensor board for the Nano, 27 FPS
     marking: PCB5103 REV1
     text: Sensor board with the bare sensor die and a coil shutter on one side, the board-to-board connector on the other.

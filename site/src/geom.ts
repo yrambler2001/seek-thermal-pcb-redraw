@@ -13,7 +13,10 @@ export interface Geometry {
   copper: string[];
   nets: string[];
   outline: Poly[];
-  footprints: { ref: string; value: string; side: "F" | "B"; bbox: [number, number, number, number]; courtyard?: Poly[]; pads: number[] }[];
+  // body: the part's outline as the Boardview draws it (polylines, flat um; Fab, else courtyard, else the pads' box:
+  // body_kind "box"; docs/SITE.md section 41); older data: none (courtyard only)
+  footprints: { ref: string; value: string; side: "F" | "B"; bbox: [number, number, number, number]; courtyard?: Poly[];
+                body?: Ring[]; body_kind?: "body" | "box"; pads: number[] }[];
   pads: { fp: number; num: string; net: number; layers: string[]; flashed?: string[]; at: [number, number]; poly?: Poly[]; poly_by_layer?: Record<string, Poly[]>; drill?: [number, number] }[];
   tracks: Record<string, number[][]>;
   arcs: Record<string, number[][]>;

@@ -30,6 +30,13 @@ export interface BoardSummary {
   photo_thumb?: string;
   thumb_size?: [number, number];
   thumb_board_px?: [number, number, number, number];
+  // the tile's back (docs/SITE.md section 40): the 3D render's bottom face (seen from below, mirrored as the Overview's
+  // bottom image) and the bottom photo (the B.Mask photo, mirrored the same way), both in the front thumb's exact frame
+  // and board box (thumb_size, thumb_board_px); older data: none
+  thumb_bottom?: string;
+  photo_thumb_bottom?: string;
+  // degrees counter-clockwise (seen from the top) the site's views turn this board (docs/SITE.md section 39)
+  turn?: number;
 }
 
 export interface SiteIndex {
@@ -102,6 +109,10 @@ export interface BoardMeta {
   marking: string;
   text: string;
   used_with: string[];
+  // degrees counter-clockwise, seen from the top (site/content/boards.yaml `turn`), that the site's views turn the board
+  // (docs/SITE.md section 39: S304_Nano_27FPS 90, as the other sensor boards; the KiCad files, fab outputs and the
+  // Boardview tab stay as drawn); older data: none = 0
+  turn?: number;
   facts: {
     size_mm: [number, number];
     copper_layers: number;
@@ -132,7 +143,7 @@ export interface BoardMeta {
   render_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }> | null;
   // the same images made by the site's own 3D view in the board's default look (render3d/, docs/SITE.md section 35:
   // npm run shots); the Overview shows them by default, KiCad's `renders` with `render=kicad`
-  shots?: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>> | null;
+  shots?: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo" | "thumb_bottom" | "thumb_photo_bottom", string>> | null;
   // the board's box in render3d/top.avif / thumb.avif (px, edge convention): analytic (the orthographic shot camera);
   // `cut`: the image sides a part past the outline runs off on purpose (framed by the board: Nano's plug; section 37)
   shot_frames?: (Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }>

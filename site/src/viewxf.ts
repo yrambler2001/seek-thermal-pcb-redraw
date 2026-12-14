@@ -18,12 +18,61 @@ export interface View extends Orient {
 
 export const IDENTITY: Orient = { rot: 0, sd: 1, fh: 1, fv: 1 };
 
-/** rot / fh / fv / side of a URL query (+ the booleans, for buttons). */
-export function orientOf(q: URLSearchParams): Orient & { flipH: boolean; flipV: boolean; bottom: boolean } {
-  const r = Number(q.get("rot") ?? 0);
+/** The board's default rotation in the site's 2D views (docs/SITE.md section 39): board.json `turn` = degrees
+ *  COUNTER-clockwise seen from the top (S304_Nano_27FPS: 90, the other boards 0), as this transform's clockwise `rot`:
+ *  the top view (360 - turn), the bottom view `turn` (the same physical turn seen from below goes the other way: the
+ *  bottom view = the top view mirrored left-right on screen, as the 3D tab's bottom view). */
+export function defaultRot(turn: number | undefined, bottom: boolean): number {
+  const t = ((Math.round(turn ?? 0) % 360) + 360) % 360;
+  return bottom ? t : (360 - t) % 360;
+}
+
+export type Oriented = Orient & { flipH: boolean; flipV: boolean; bottom: boolean; def: number; explicit: boolean };
+
+/** rot / fh / fv / side of a URL query (+ the booleans, for buttons). `rot`, `fh` and `fv` are ABSOLUTE (relative to
+ *  the board as drawn in KiCad, as every link made before section 39 meant them); a link with none of the three gets
+ *  the board's default orientation (`turn`: defaultRot), with any of them it is taken as it stands (a missing rot = 0).
+ *  `def` = the default rotation for this side, `explicit` = the link names the orientation. */
+export function orientOf(q: URLSearchParams, turn = 0): Oriented {
+  const bottom = q.get("side") === "bottom";
+  const def = defaultRot(turn, bottom);
+  const explicit = q.has("rot") || q.has("fh") || q.has("fv");
+  const r = explicit ? Number(q.get("rot") ?? 0) : def;
   const rot = Number.isFinite(r) ? ((Math.round(r) % 360) + 360) % 360 : 0;
-  const flipH = q.get("fh") === "1", flipV = q.get("fv") === "1", bottom = q.get("side") === "bottom";
-  return { rot, sd: bottom ? -1 : 1, fh: flipH ? -1 : 1, fv: flipV ? -1 : 1, flipH, flipV, bottom };
+  const flipH = q.get("fh") === "1", flipV = q.get("fv") === "1";
+  return { rot, sd: bottom ? -1 : 1, fh: flipH ? -1 : 1, fv: flipV ? -1 : 1, flipH, flipV, bottom, def, explicit };
+}
+
+/** The URL changes for a new orientation (rot, flips) on the current side: nothing written when it is the board's
+ *  default (no flips, rot = def); otherwise rot is always written (0 too: a board whose default is not 0), with the
+ *  flips. Keeps the meaning of orientOf above. */
+export function orientQuery(o: { rot: number; flipH: boolean; flipV: boolean; def: number }): Record<string, string | null> {
+  const rot = ((Math.round(o.rot) % 360) + 360) % 360;
+  if (!o.flipH && !o.flipV && rot === o.def) return { rot: null, fh: null, fv: null };
+  return { rot: String(rot), fh: o.flipH ? "1" : null, fv: o.flipV ? "1" : null };
+}
+
+/** The orientation buttons / keys of a 2D viewer on top of orientOf / orientQuery: rotate, flip, reset (`set` =
+ *  router.setQuery). `transformed`: the view differs from the board's default (what reset goes back to). */
+export function orientActions(o: Oriented, set: (q: Record<string, string | null>, replace?: boolean) => void) {
+  return {
+    transformed: o.rot !== o.def || o.flipH || o.flipV,
+    rotateTo: (rot: number, replace = false) => set(orientQuery({ ...o, rot }), replace),
+    rotateBy: (d: number) => set(orientQuery({ ...o, rot: o.rot + d })),
+    flipH: () => set(orientQuery({ ...o, flipH: !o.flipH })),
+    flipV: () => set(orientQuery({ ...o, flipV: !o.flipV })),
+    reset: () => set({ rot: null, fh: null, fv: null }),
+  };
+}
+
+/** The viewers' info line after "top view" / "bottom view": " · rotated 90° flipped left-right" (rot relative to the
+ *  board as drawn) when the view is not the board's default; " · turned 90° as the site shows this board" when it is
+ *  the default of a turned board; "" otherwise. */
+export function orientNote(o: Oriented, turn?: number): string {
+  if (o.rot !== o.def || o.flipH || o.flipV)
+    return ` · ${o.rot ? `rotated ${o.rot}°` : o.def ? "as drawn in KiCad" : ""}${o.flipH ? " flipped left-right" : ""}${o.flipV ? " flipped up-down" : ""}`;
+  const t = ((Math.round(turn ?? 0) % 360) + 360) % 360;
+  return t ? ` · turned ${t}° counter-clockwise (seen from the top), as the site shows this board` : "";
 }
 
 /** The 2 x 2 part of the transform without the zoom: [a, b, c, d] for (x, y) -> (a x + c y, b x + d y). */

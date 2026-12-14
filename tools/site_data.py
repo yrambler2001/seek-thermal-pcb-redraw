@@ -185,8 +185,52 @@ def step_geometry(B: str, proj: Path, bout: Path) -> dict:
     bout.mkdir(parents=True, exist_ok=True)
     out = run([KPY, ROOT / "tools" / "site_geometry.py", proj / f"{B}.kicad_pcb", bout])
     st = json.loads(out.strip().splitlines()[-1])
+    # the parts' outlines for Layers (docs/SITE.md section 41): the Boardview's part bodies, into geometry.json
+    gf = bout / "geometry.json"
+    geo = json.loads(gf.read_text(encoding="utf-8"))
+    st["part_outlines"] = add_part_outlines(B, geo)
+    write_json(gf, geo)
     write_json(bout / "_geometry_stats.json", st, pretty=True)
     return st
+
+
+def part_outlines(B: str, geo: dict) -> dict:
+    """ref -> (polylines, kind) of each part the Boardview draws, by the Boardview's rule for its part bodies (docs/SITE.md
+    sections 38, 41): tools/boardview.py's reading of the built board (site_boardview.model: every footprint with copper
+    pads except fiducials), its body = the footprint's Fab graphics, else its courtyard (boardview.fp_body); a part with
+    neither: the Boardview's own fallback, the box of its pads (each pad's centre +- half its diagonal) and body = its
+    `bb` (kind "box"). Polylines flat [x0, y0, x1, y1, ...] in board-frame micrometres (geometry.json's units)."""
+    import site_boardview
+    M = site_boardview.model(B)
+    ox, oy = geo["origin_kicad_mm"]
+
+    def um(pl):
+        return [v for x, y in pl for v in (int(round((x - ox) * 1000)), int(round((y - oy) * 1000)))]
+    res = {}
+    for p in M["parts"]:
+        if p["body"]:
+            res[p["ref"]] = ([um(pl) for pl in p["body"]], "body", p["side"])
+        else:
+            x0, y0, x1, y1 = p["bb"]
+            res[p["ref"]] = ([um([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])], "box", p["side"])
+    return res
+
+
+def add_part_outlines(B: str, geo: dict) -> dict:
+    """geometry.json footprints[].body (polylines, see part_outlines) and body_kind ("body": Fab / courtyard; "box": the
+    pads' box) for every footprint the Boardview draws; the counts."""
+    po = part_outlines(B, geo)
+    n = {"body": 0, "box": 0, "none": 0}
+    for f in geo["footprints"]:
+        f.pop("body", None)
+        f.pop("body_kind", None)
+        o = po.get(f["ref"])
+        if o and ("B" if o[2] == "B" else "F") == f["side"]:
+            f["body"], f["body_kind"] = o[0], o[1]
+            n[o[1]] += 1
+        else:
+            n["none"] += 1
+    return n
 
 
 def netlist(B: str, proj: Path) -> dict:
@@ -374,6 +418,53 @@ def outline_coverage(outline: list, size: tuple, box: list, mm: tuple, ss: int =
     return cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
 
 
+# ---- the site's board turn (docs/SITE.md section 39) and the images "seen from below": exact pixel operations
+# An image of the board in the site's views = the top view (KiCad's x right, y down), turned `turn` degrees COUNTER-
+# clockwise on screen (site/content/boards.yaml `turn`: S304_Nano_27FPS 90, multiples of 90 only), then, for the bottom
+# face "seen from below", mirrored left-right (the 3D tab's bottom view and KiCad's: the top view mirrored on screen).
+def board_turn(B: str) -> int:
+    """The site's turn of board B (site/content/boards.yaml `turn`, degrees counter-clockwise seen from the top)."""
+    texts = yaml.safe_load((ROOT / "site" / "content" / "boards.yaml").read_text(encoding="utf-8"))
+    t = int(((texts.get("boards") or {}).get(B) or {}).get("turn", 0)) % 360
+    if t % 90:
+        raise ValueError(f"{B}: boards.yaml turn {t} is not a multiple of 90")
+    return t
+
+
+def orient_img(im: Image.Image, turn: int = 0, mirror: bool = False) -> Image.Image:
+    """The top-view image turned counter-clockwise by `turn` (exact: PIL's ROTATE_* are counter-clockwise), then
+    mirrored left-right when `mirror` (seen from below)."""
+    k = (turn // 90) % 4
+    if k:
+        im = im.transpose({1: Image.Transpose.ROTATE_90, 2: Image.Transpose.ROTATE_180, 3: Image.Transpose.ROTATE_270}[k])
+    return im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if mirror else im
+
+
+def orient_arr(a: np.ndarray, turn: int = 0, mirror: bool = False) -> np.ndarray:
+    """orient_img for an array (rows = y): np.rot90 turns counter-clockwise as displayed."""
+    a = np.rot90(a, (turn // 90) % 4)
+    return np.ascontiguousarray(a[:, ::-1] if mirror else a)
+
+
+def unorient_box(size, box, turn: int = 0, mirror: bool = False) -> tuple:
+    """(size, box) of an oriented image (box: edge convention [x0, y0, x1, y1]) -> the same in the top-view image it
+    was made from by orient_img: the mirror undone, then the turn (one clockwise quarter turn at a time)."""
+    (w, h), (x0, y0, x1, y1) = size, box
+    if mirror:
+        x0, x1 = w - x1, w - x0
+    for _ in range((turn // 90) % 4):
+        # a clockwise quarter turn of a w x h image: (x, y) -> (h - y, x), size (h, w)
+        x0, y0, x1, y1 = h - y1, x0, h - y0, x1
+        w, h = h, w
+    return (w, h), [x0, y0, x1, y1]
+
+
+def outline_oriented(outline: list, size: tuple, box: list, mm: tuple, turn: int = 0, mirror: bool = False) -> np.ndarray:
+    """outline_coverage for an oriented image (its board box `box` as shown): drawn in the top view, then oriented."""
+    s0, b0 = unorient_box(size, box, turn, mirror)
+    return orient_arr(outline_coverage(outline, s0, b0, mm), turn, mirror)
+
+
 def filled(mask: np.ndarray) -> np.ndarray:
     """The mask with its holes filled (the drilled holes of a render; every board outline is one ring)."""
     cnts, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
@@ -382,17 +473,32 @@ def filled(mask: np.ndarray) -> np.ndarray:
     return out > 0
 
 
+# kicad-cli pcb render's camera turns for the site's board turn (docs/SITE.md section 39), checked on the images
+# (S304_Nano_27FPS, turn 90: the new render against the old one turned by np.rot90, mean |RGB difference| 0.8 / 1.8
+# levels for the right direction, 37-39 for the wrong one): `--rotate 0,0,a` turns the top render counter-clockwise on
+# screen by a (as section 37 measured) and the bottom render (--side bottom) CLOCKWISE by a, i.e. the same turn about
+# the board's normal seen from below: the bottom render stays the top render mirrored left-right, as the 3D tab's
+# bottom view and the site's bottom image; -a would turn the bottom render counter-clockwise (the first try)
+def render_rotate(view: str, turn: int) -> list:
+    """kicad-cli's --rotate arguments of the render job `view` for a board the site turns by `turn` degrees."""
+    if view == "iso":
+        return ["--rotate", f"-40,0,{30 + turn}"]
+    return ["--rotate", f"0,0,{turn}"] if turn else []
+
+
 def step_render(B: str, proj: Path, bout: Path, geo: dict):
     """top / bottom / iso (kicad-cli pcb render, stack-up colours, transparent), cropped to their alpha. The home
     tile's thumb maps the board exactly (docs/SITE.md sections 6, 7): a basic-quality render of a copy with every 3D
     model hidden (the same camera: kicad-cli centres the board's box; basic and high place it alike) gives the board's
     box in render px; the crop and the resizes carry it into top.avif and thumb.avif -> render/_render.json (+ the
-    check: that bare board, cropped and resized the same way, against the outline drawn with the mapping, IoU)."""
+    check: that bare board, cropped and resized the same way, against the outline drawn with the mapping, IoU). The
+    site's board turn (boards.yaml `turn`, section 39) turns KiCad's cameras too (render_rotate)."""
     d = bout / "render"
     d.mkdir(parents=True, exist_ok=True)
-    jobs = {"top": ["--side", "top", "-w", "1600", "-h", "1600"],
-            "bottom": ["--side", "bottom", "-w", "1600", "-h", "1600"],
-            "iso": ["--side", "top", "--rotate", "-40,0,30", "--zoom", "0.8", "-w", "1600", "-h", "1200"]}
+    turn = board_turn(B)
+    jobs = {"top": ["--side", "top", *render_rotate("top", turn), "-w", "1600", "-h", "1600"],
+            "bottom": ["--side", "bottom", *render_rotate("bottom", turn), "-w", "1600", "-h", "1600"],
+            "iso": ["--side", "top", *render_rotate("iso", turn), "--zoom", "0.8", "-w", "1600", "-h", "1200"]}
     pcb = proj / f"{B}.kicad_pcb"
 
     def render(f, args, quality="high", src=pcb):
@@ -429,6 +535,7 @@ def step_render(B: str, proj: Path, bout: Path, geo: dict):
     rb = shape_box(np.asarray(araw, np.float32) / 255)           # the board's box in the raw render
     cx0, cy0, cx1, cy1 = top["crop"]
     mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
+    mm_shown = mm[::-1] if turn % 180 else mm                    # the board's mm along the image's x / y
 
     def carry(size):
         sx, sy = size[0] / (cx1 - cx0), size[1] / (cy1 - cy0)
@@ -441,10 +548,10 @@ def step_render(B: str, proj: Path, bout: Path, geo: dict):
     tb = frames["thumb"]["board_px"]
     a_t = araw.crop(tuple(top["crop"])).resize(tuple(top["size"]), Image.LANCZOS).resize(tuple(tsize), Image.LANCZOS)
     m_r = filled(np.asarray(a_t) >= 128)
-    m_o = outline_coverage(geo["outline"], tsize, tb, mm) >= 128
+    m_o = outline_oriented(geo["outline"], tsize, tb, mm, turn) >= 128
     iou = float((m_r & m_o).sum() / max(1, (m_r | m_o).sum()))
-    kx, ky = (rb[2] - rb[0]) / mm[0], (rb[3] - rb[1]) / mm[1]
-    write_json(d / "_render.json", {"renders": res, "board_px_raw": [round(v, 3) for v in rb],
+    kx, ky = (rb[2] - rb[0]) / mm_shown[0], (rb[3] - rb[1]) / mm_shown[1]
+    write_json(d / "_render.json", {"renders": res, "turn": turn, "board_px_raw": [round(v, 3) for v in rb],
                                     "px_per_mm_raw": [round(kx, 4), round(ky, 4)], "frames": frames,
                                     "check": {"iou": round(iou, 4), "aspect": round(kx / ky, 5)}}, pretty=True)
     return {"iou": round(iou, 4), "aspect": round(kx / ky, 5)}
@@ -458,32 +565,42 @@ def step_thumb(B: str, bout: Path, geo: dict):
     ent = next((e for e in photo_entries(B) if "F.Mask" in e["layers"]), None)
     if not rj.exists() or not ent:
         return None
-    th = json.loads(rj.read_text(encoding="utf-8"))["frames"]["thumb"]
-    return thumb_photo(bout, geo, th["size"], th["board_px"], bout / "render" / "thumb_photo.avif", ent)
+    rd = json.loads(rj.read_text(encoding="utf-8"))
+    th = rd["frames"]["thumb"]
+    return thumb_photo(bout, geo, th["size"], th["board_px"], bout / "render" / "thumb_photo.avif", ent,
+                       turn=rd.get("turn", 0))
 
 
-def top_photo(bout: Path) -> tuple:
-    """The board's top photo in the DATA (board.json photos: the one holding F.Mask) and its 2048 px preview, or
-    (None, None): site_shots.py has no repository photo list (pages.yml's web job reads the data only)."""
+def top_photo(bout: Path, face: str = "F") -> tuple:
+    """The board's top (face F) or bottom (face B) photo in the DATA (board.json photos: the one holding F.Mask /
+    B.Mask: the face's outer photo) and its 2048 px preview, or (None, None): site_shots.py has no repository photo list
+    (pages.yml's web job reads the data only)."""
     meta = json.loads((bout / "board.json").read_text(encoding="utf-8"))
-    p = next((p for p in meta.get("photos", []) if "F.Mask" in p["layers"]), None)
+    p = next((p for p in meta.get("photos", []) if f"{face}.Mask" in p["layers"]), None)
     f = bout / "photos" / p["slug"] / "preview_2048.avif" if p else None
     return (p, f) if f and f.exists() else (None, None)
 
 
-def thumb_photo(bout: Path, geo: dict, size, board_px, dst: Path, ent: dict | None = None):
+def thumb_photo(bout: Path, geo: dict, size, board_px, dst: Path, ent: dict | None = None, turn: int = 0,
+                face: str = "F"):
     """The board's top photo (the rectified F.Mask photo's 2048 px preview) resampled into an image of `size` whose
     board box (edge convention) is `board_px` -- Lanczos over a sub-pixel source box --, its alpha the board outline:
     the home tile's hover photo on the render's own outline. Used for KiCad's thumb (step thumb) and the 3D render's
-    (tools/site_shots.py, docs/SITE.md section 35). `ent`: the photos.yaml entry; else the data's own photo list."""
+    (tools/site_shots.py, docs/SITE.md section 35). `ent`: the photos.yaml entry; else the data's own photo list.
+    `turn`: the site's board turn (section 39): size / board_px are the turned image's; the photo is made in the top
+    view and turned exactly (orient_img). face "B": the bottom photo (B.Mask, stored in top view like every photo)
+    mirrored to "seen from below" like the bottom render (the home tile's back, section 40)."""
     if ent is not None:
         f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
         layers = ent["layers"]
     else:
-        p, f = top_photo(bout)
+        p, f = top_photo(bout, face)
         layers = p["layers"] if p else None
     if not layers or not f or not f.exists():
         return None
+    mirror = face == "B"
+    size_shown = list(size)
+    size, board_px = unorient_box(size, board_px, turn, mirror)
     (tw, tht), (x0, y0, x1, y1) = size, board_px
     mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
     kx, ky = (x1 - x0) / mm[0], (y1 - y0) / mm[1]                # thumb px per mm
@@ -498,9 +615,12 @@ def thumb_photo(bout: Path, geo: dict, size, board_px, dst: Path, ent: dict | No
     canvas.paste(src, (pad, pad))
     im = canvas.resize((tw, tht), Image.LANCZOS, box=tuple(v + pad for v in box)).convert("RGBA")
     im.putalpha(Image.fromarray(outline_coverage(geo["outline"], (tw, tht), list(board_px), mm)))
+    im = orient_img(im, turn, mirror)
+    if list(im.size) != size_shown:
+        raise RuntimeError(f"{dst.name}: {im.size} != {size_shown}")
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "AVIF", quality=Q_RENDER, speed=6)
-    return {"photo": "+".join(layers), "size": [tw, tht]}
+    return {"photo": "+".join(layers), "size": size_shown, "turn": turn, "mirrored": mirror}
 
 
 # ------------------------------------------------------------------------------------------------- the 3D-render shots
@@ -510,7 +630,8 @@ def thumb_photo(bout: Path, geo: dict, size, board_px, dst: Path, ent: dict | No
 # tile, and the checks (also run by site_data.py --check when a board has them: never in pages.yml's data job, which
 # runs before them).
 SHOT_DIR = "render3d"
-SHOT_KEYS = ("top", "bottom", "iso", "thumb", "thumb_photo")
+# thumb_bottom / thumb_photo_bottom: the home tile's back (section 40), in thumb's frame and board box
+SHOT_KEYS = ("top", "bottom", "iso", "thumb", "thumb_photo", "thumb_bottom", "thumb_photo_bottom")
 SHOT_MAX, SHOT_THUMB = 1200, 480
 SHOT_IOU_MIN = 0.995           # the bare board vs the outline at the analytic box, and vs the photo's outline (thumb px)
 SHOT_EDGE_MAX_PX = 0.25        # the same, each side of the box (thumb px)
@@ -539,8 +660,12 @@ def tile_fields(m: dict) -> dict:
     (section 7); the top photo in the same pixel box (thumb_board_px = the board's box in both images)."""
     sh, fr = m.get("shots") or {}, m.get("shot_frames") or {}
     if sh.get("thumb") and sh.get("thumb_photo") and fr.get("thumb"):
-        return {"thumb": sh["thumb"], "thumb_kind": "3d", "photo_thumb": sh["thumb_photo"],
-                "thumb_size": fr["thumb"]["size"], "thumb_board_px": fr["thumb"]["board_px"]}
+        t = {"thumb": sh["thumb"], "thumb_kind": "3d", "photo_thumb": sh["thumb_photo"],
+             "thumb_size": fr["thumb"]["size"], "thumb_board_px": fr["thumb"]["board_px"]}
+        # the tile's back (section 40): the bottom render and the bottom photo, seen from below, in the same frame
+        if sh.get("thumb_bottom") and sh.get("thumb_photo_bottom"):
+            t.update(thumb_bottom=sh["thumb_bottom"], photo_thumb_bottom=sh["thumb_photo_bottom"])
+        return t
     out = {"thumb": m["renders"].get("thumb"), "thumb_kind": "kicad",
            # the top photo in the thumb's pixel box (the same board box: thumb_board_px); else the preview
            "photo_thumb": m["renders"].get("thumb_photo") or next(
@@ -569,9 +694,12 @@ def check_shots(B: str, out: Path, problems: list) -> dict | None:
     """The shots of one board, when it has them (None: no render3d/, e.g. pages.yml's data job): every image there,
     the sizes (at most 1200 / 480 px; thumb_photo = thumb = shot_frames.thumb), a transparent background (alpha 0 at
     the corners) and the board with the parts over it in frame (nothing at the frame's edge but a part past the
-    outline: the sides `cut` in _shots.json), the board's default look, and the home
-    photo's alignment: the bare board (parts hidden, the same camera) against the outline drawn at the analytic board
-    box, and against the photo's own outline, IoU >= SHOT_IOU_MIN and each side of the box within SHOT_EDGE_MAX_PX."""
+    outline: the sides `cut` in _shots.json), the board's default look, the site's board turn (section 39: the shots
+    made with board.json's `turn`), and the home photo's alignment: the bare board (parts hidden, the same camera)
+    against the outline drawn at the analytic board box, and against the photo's own outline, IoU >= SHOT_IOU_MIN and
+    each side of the box within SHOT_EDGE_MAX_PX; the same for the tile's BACK (section 40: the bare bottom board in
+    thumb_bottom's pixels against the outline seen from below at the FRONT's board box -- the board stays in place --
+    and against the bottom photo's outline)."""
     bout = out / "boards" / B
     d = bout / SHOT_DIR
     if not d.exists():
@@ -596,6 +724,9 @@ def check_shots(B: str, out: Path, problems: list) -> dict | None:
     fam = (meta.get("skin") or {}).get("family")
     if s.get("look") != s.get("def") or not str(s.get("look", "")).startswith(SHOT_LOOK.get(fam, "?")):
         problems.append(f"{B}: the shots' look {s.get('look')} is not the board's default ({s.get('def')}, a {fam} board)")
+    turn = int(meta.get("turn") or 0)
+    if int(s.get("turn") or 0) != turn:
+        problems.append(f"{B}: the shots were made with turn {s.get('turn')}, board.json says {turn} (npm run shots)")
     sizes = {}
     for k in SHOT_KEYS:
         with Image.open(d / f"{k}.avif") as im:
@@ -606,39 +737,46 @@ def check_shots(B: str, out: Path, problems: list) -> dict | None:
             problems.append(f"{B}: {SHOT_DIR}/{k}.avif is {im.size}, more than {lim} px")
         # the corners transparent, except where the frame cuts a part past the outline on purpose (docs/SITE.md
         # section 37: framed by the board; Nano's USB-C plug runs off the bottom / the angled view's bottom right)
-        cut = set((s.get("images") or {}).get("top" if k == "thumb" else k, {}).get("cut") or [])
+        cut = set((s.get("images") or {}).get({"thumb": "top", "thumb_bottom": "bottom"}.get(k, k), {}).get("cut") or [])
         corners = {("top", "left"): a[0, 0], ("top", "right"): a[0, -1], ("bottom", "left"): a[-1, 0],
                    ("bottom", "right"): a[-1, -1]}
-        if k != "thumb_photo" and max([v for c, v in corners.items() if not cut & set(c)] or [0]) > 8:
+        if not k.startswith("thumb_photo") and max([v for c, v in corners.items() if not cut & set(c)] or [0]) > 8:
             problems.append(f"{B}: {SHOT_DIR}/{k}.avif: no transparent background (alpha at the corners)")
     for k, v in (s.get("images") or {}).items():
         if v.get("edge_alpha", 255) > 8:        # (tools/site_shots.py: the sides not cut on purpose)
             problems.append(f"{B}: the {k} frame cuts the board or a part over it (alpha {v['edge_alpha']} at its edge)")
-    if sizes["thumb"] != sizes["thumb_photo"] or sizes["thumb"] != list(fr["thumb"]["size"]):
-        problems.append(f"{B}: thumb {sizes['thumb']} / thumb_photo {sizes['thumb_photo']} / shot_frames {fr['thumb']['size']}")
+    if len({str(sizes[k]) for k in ("thumb", "thumb_photo", "thumb_bottom", "thumb_photo_bottom")}) != 1 \
+            or sizes["thumb"] != list(fr["thumb"]["size"]):
+        problems.append(f"{B}: the four tile images differ in size: {[sizes[k] for k in SHOT_KEYS[3:]]} / shot_frames "
+                        f"{fr['thumb']['size']}")
     if sizes["top"] != list(fr["top"]["size"]):
         problems.append(f"{B}: top.avif {sizes['top']} != shot_frames.top {fr['top']['size']}")
     # the alignment, recomputed from the files: the bare board's alpha in the thumb's pixels (_bare_thumb.png)
-    bt = d / "_bare_thumb.png"
-    if not bt.exists():
-        problems.append(f"{B}: {SHOT_DIR}/_bare_thumb.png missing (tools/site_shots.py)")
-        return None
-    bare = alpha_of(bt)
     tb = fr["thumb"]["board_px"]
     mm = (geo["size"][0] / 1000, geo["size"][1] / 1000)
     size = tuple(fr["thumb"]["size"])
-    m_bare = filled(bare >= 0.5)
-    m_out = outline_coverage(geo["outline"], size, tb, mm) >= 128
-    photo = alpha_of(d / "thumb_photo.avif")
-    m_photo = photo >= 0.5
     iou = lambda a, b: float((a & b).sum() / max(1, (a | b).sum()))   # noqa: E731
-    sb = shape_box(solid_coverage(bare))
-    sp = shape_box(photo)
-    res = {"iou_camera": round(iou(m_bare, m_out), 5), "iou_photo": round(iou(m_bare, m_photo), 5),
-           "edge_camera_px": round(max(abs(a - b) for a, b in zip(sb, tb)), 3),
-           "edge_photo_px": round(max(abs(a - b) for a, b in zip(sb, sp)), 3), "sizes": sizes}
-    if min(res["iou_camera"], res["iou_photo"]) < SHOT_IOU_MIN or max(res["edge_camera_px"], res["edge_photo_px"]) > SHOT_EDGE_MAX_PX:
-        problems.append(f"{B}: the home photo is not on the 3D render's board: {res}")
+    res = {}
+    # front: thumb + thumb_photo; back (seen from below, mirrored): thumb_bottom + thumb_photo_bottom at the same box
+    for face, bare_f, photo_f, mirror in (("front", "_bare_thumb.png", "thumb_photo.avif", False),
+                                          ("back", "_bare_thumb_bottom.png", "thumb_photo_bottom.avif", True)):
+        bt = d / bare_f
+        if not bt.exists():
+            problems.append(f"{B}: {SHOT_DIR}/{bare_f} missing (tools/site_shots.py)")
+            return None
+        bare = alpha_of(bt)
+        m_bare = filled(bare >= 0.5)
+        m_out = outline_oriented(geo["outline"], size, tb, mm, turn, mirror) >= 128
+        photo = alpha_of(d / photo_f)
+        sb = shape_box(solid_coverage(bare))
+        sp = shape_box(photo)
+        r = {"iou_camera": round(iou(m_bare, m_out), 5), "iou_photo": round(iou(m_bare, photo >= 0.5), 5),
+             "edge_camera_px": round(max(abs(a - b) for a, b in zip(sb, tb)), 3),
+             "edge_photo_px": round(max(abs(a - b) for a, b in zip(sb, sp)), 3)}
+        if min(r["iou_camera"], r["iou_photo"]) < SHOT_IOU_MIN or max(r["edge_camera_px"], r["edge_photo_px"]) > SHOT_EDGE_MAX_PX:
+            problems.append(f"{B}: the home tile's {face} photo is not on the 3D render's board: {r}")
+        res.update(r if face == "front" else {f"{k}_back": v for k, v in r.items()})
+    res["sizes"] = sizes
     return res
 
 
@@ -1498,6 +1636,8 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
     meta = {
         "id": B, "group": paths.group(B), "model": lay["folders"][0], "revision": lay["folders"][-1],
         "title": t.get("title", B), "marking": t.get("marking", ""), "text": t.get("text", ""), "used_with": used,
+        # the site's views turn the board (degrees counter-clockwise seen from the top; section 39)
+        "turn": board_turn(B),
         "facts": {"size_mm": [round(geo["size"][0] / 1000, 2), round(geo["size"][1] / 1000, 2)],
                   "copper_layers": len(geo["copper"]), "thickness_mm": geo["thickness"] / 1000,
                   "finish": by.get("finish", ""), "mask": stack.get("F.Mask", ""), "silk": by.get("silk_color", ""),
@@ -1741,12 +1881,26 @@ def check_board(B: str, out: Path, problems: list):
     st["caption_strip"] = check_photo_strip(B, bout, problems)
     # the Overview / home images of the site's 3D viewer (section 35), when made (npm run shots)
     st["shots"] = check_shots(B, out, problems)
+    # the part outlines (section 41): every part the Boardview draws has its outline in geometry.json, equal to the
+    # Boardview's rule run again on the built board (within 1 um)
+    po, nb = part_outlines(B, geo), 0
+    fps = {f["ref"]: f for f in geo["footprints"]}
+    for ref, (pls, kind, _) in po.items():
+        f = fps.get(ref)
+        if not f or f.get("body_kind") != kind or len(f.get("body") or []) != len(pls) or any(
+                len(a) != len(b) or max((abs(u - v) for u, v in zip(a, b)), default=0) > 1 for a, b in zip(f["body"], pls)):
+            problems.append(f"{B}: {ref}: its part outline in geometry.json is not the Boardview's body (step geometry)")
+        nb += 1
+    st["part_outlines_checked"] = nb
     # the home tile: the photo thumb in the render thumb's pixel box, the board where the render has it
     rj = bout / "render" / "_render.json"
     if not rj.exists():
         problems.append(f"{B}: render/_render.json missing (step render)")
     else:
         rc = json.loads(rj.read_text(encoding="utf-8"))
+        if int(rc.get("turn") or 0) != board_turn(B):
+            problems.append(f"{B}: KiCad's renders were made with turn {rc.get('turn', 0)}, boards.yaml says "
+                            f"{board_turn(B)} (step render)")
         if rc["check"]["iou"] < THUMB_IOU_MIN or abs(rc["check"]["aspect"] - 1) > 0.01:
             problems.append(f"{B}: the thumb's board box does not fit KiCad's render of the board: {rc['check']}")
         tp, tt = bout / "render" / "thumb_photo.avif", bout / "render" / "thumb.avif"
@@ -1939,7 +2093,7 @@ def main():
         "boards": [{"id": m["id"], "group": m["group"], "model": m["model"], "revision": m["revision"],
                     "title": m["title"], "marking": m["marking"], "text": m["text"], "used_with": m["used_with"],
                     "copper": m["facts"]["copper_layers"], "size_mm": m["facts"]["size_mm"],
-                    "parts": m["facts"]["parts"],
+                    "parts": m["facts"]["parts"], "turn": m["turn"],
                     # the tile: the 3D render's thumb (section 35) or KiCad's, the top photo in its pixel box
                     **tile_fields(m)}
                    for m in metas],

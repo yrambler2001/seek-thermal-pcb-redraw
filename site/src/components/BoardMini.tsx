@@ -1,13 +1,13 @@
 // A small 2D view of one board for the pair page (docs/SITE.md section 4, phase C): the copper layer on the connector's
-// side (seen from that side: the bottom mirrored), every pad, the connector's pads in colour, the selected pin and its
-// net's copper on that layer highlighted. Click a connector pad -> onPick(pin). Canvas 2D; the view fits the board or
-// the connector (toggle).
+// side (seen from that side: the bottom mirrored; turned as the site turns the board, docs/SITE.md section 39), every
+// pad, the connector's pads in colour, the selected pin and its net's copper on that layer highlighted. Click a
+// connector pad -> onPick(pin). Canvas 2D; the view fits the board or the connector (toggle).
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, Part } from "../types";
 import { loadJson } from "../data";
 import { boardHref } from "../router";
 import { buildBoard, partBox, ringXY, type Board, type Geometry, type XY } from "../geom";
-import { fitZoom, toBoard, toScreen, type View } from "../viewxf";
+import { defaultRot, fitZoom, toBoard, toScreen, type View } from "../viewxf";
 
 export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn: string; pin: string | null; onPick: (pin: string) => void }) {
   const [board, setBoard] = useState<Board | null>(null);
@@ -43,7 +43,8 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
   const view = useMemo((): View | null => {
     if (!board || !info) return null;
     const [, , bw, bh] = m.frame.box_mm;
-    const o = { rot: 0, sd: info.fp.side === "B" ? -1 as const : 1 as const, fh: 1 as const, fv: 1 as const };
+    // the board's default orientation of the site's views (board.json turn; docs/SITE.md section 39), on its side
+    const o = { rot: defaultRot(m.turn, info.fp.side === "B"), sd: info.fp.side === "B" ? -1 as const : 1 as const, fh: 1 as const, fv: 1 as const };
     if (close) {
       const [x0, y0, x1, y1] = info.box;
       const w = (x1 - x0) * 1.6 + 1, h = (y1 - y0) * 1.6 + 1;
@@ -124,7 +125,8 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
         <a href={boardHref(m.id, "schematic", { part: conn, pin: pin ?? undefined, net: netName || undefined })}>in the schematic</a>
       </div>
       <div className="mini-view">
-        <canvas ref={cv} onClick={click} aria-label={`${m.id}: ${conn}${pin ? ", pin " + pin : ""}`} role="img" />
+        <canvas ref={cv} onClick={click} aria-label={`${m.id}: ${conn}${pin ? ", pin " + pin : ""}`} role="img"
+                data-rot={view?.rot ?? 0} />
         {!board && <div className="m3d-status">Loading...</div>}
       </div>
       {selPad && <p className="small">{conn}.{pin}: <strong>{board!.geo.nets[selNet] || "no net"}</strong></p>}

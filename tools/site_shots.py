@@ -4,18 +4,24 @@
 runs this after it. Reads and writes the site DATA folder only (no KiCad, no output tree, no repository board files),
 so it runs in pages.yml's web job as it runs here.
 
-Per board, from <frames>/<B>/{top,bottom,iso,top_bare,iso_bare}.png + frames.json (the frames are ~2x the published
-size, framed by the BOARD: the board and the parts over it; a part past the outline, Nano's USB-C plug, runs off the
-frame's edge (frames.json `cut`); the board's outline box in each ortho frame is analytic: the shot camera's
-projection of the board box):
+Per board, from <frames>/<B>/{top,bottom,iso,top_bare,bottom_bare,iso_bare}.png + frames.json (the frames are ~2x the
+published size, framed by the BOARD: the board and the parts over it; a part past the outline, Nano's USB-C plug, runs
+off the frame's edge (frames.json `cut`); the board's outline box in each ortho frame is analytic: the shot camera's
+projection of the board box; the cameras turned by the board's site turn, board.json `turn`, docs/SITE.md section 39):
   boards/<B>/render3d/{top,bottom,iso}.avif   cropped to their alpha (+ 1 % of the frame) within the board's extents
                                               (+ the same 1 %: `fit_px`), Lanczos to at most 1200 px
   boards/<B>/render3d/thumb.avif              the top frame at at most 480 px (the home tile)
   boards/<B>/render3d/thumb_photo.avif        the board's top photo in thumb.avif's exact board box, cut to the outline
                                               (site_data.thumb_photo: the KiCad thumb's resampler)
+  boards/<B>/render3d/thumb_bottom.avif       the home tile's back (docs/SITE.md section 40): the bottom frame (seen from
+                                              below, mirrored) resampled so its board box lands on thumb.avif's board
+                                              box, in thumb.avif's size (one Lanczos from the 2x frame): the board stays
+                                              in place, only its look changes
+  boards/<B>/render3d/thumb_photo_bottom.avif the bottom photo (B.Mask) mirrored to "seen from below", in that box
   boards/<B>/render3d/_shots.json             the look, the renderer, the crops, the board box in top / thumb, checks
   boards/<B>/render3d/_bare_thumb.png         the bare board's alpha (parts hidden, the same camera) in thumb's pixels:
                                               what the check compares the photo and the camera mapping with
+  boards/<B>/render3d/_bare_thumb_bottom.png  the same for the back (the bare bottom frame, thumb_bottom's resampling)
   boards/<B>/render3d/_iso_bare.png           the bare board's alpha in the angled frame, cropped / sized as iso.avif:
                                               the angled camera's check against KiCad's camera (below)
 then board.json (`shots`, `shot_frames`, `shot_look`: site_data.shot_fields) and index.json (the tile:
@@ -94,12 +100,13 @@ def _rot(axis: str, deg: float) -> np.ndarray:
             "z": np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]])}[axis]
 
 
-def kicad_iso_outline(geo: dict) -> list:
+def kicad_iso_outline(geo: dict, turn: int = 0) -> list:
     """The bare board as KiCad's angled render draws it: the outline (geometry.json) in KiCad's 3D frame (X = x, Y = -y,
     Z out of the top face; centred on the outline's box), view = Rx(ax) Ry(ay) Rz(az) (3d-viewer camera.cpp),
-    orthographic: the top and bottom rings and the side (a quad per outline edge). Polygons, screen x, y (y up), mm."""
+    orthographic: the top and bottom rings and the side (a quad per outline edge). Polygons, screen x, y (y up), mm.
+    `turn`: the site's board turn (section 39), added to az as site_data.render_rotate adds it to kicad-cli's."""
     ax, ay, az = KICAD_ISO_ROTATE
-    M = _rot("x", ax) @ _rot("y", ay) @ _rot("z", az)
+    M = _rot("x", ax) @ _rot("y", ay) @ _rot("z", az + turn)
     rings = [np.asarray(p[0], float).reshape(-1, 2) / 1000.0 for p in geo["outline"]]
     allp = np.concatenate(rings)
     c = (allp.min(0) + allp.max(0)) / 2
@@ -246,7 +253,7 @@ def match_outline(ours: np.ndarray, polys: list) -> dict:
     return {"iou": round(_soft_iou(ours, m), 5), "boundary_mean_px": bd[0], "boundary_max_px": bd[1]}
 
 
-def angled_check(bout: Path, geo: dict) -> dict:
+def angled_check(bout: Path, geo: dict, turn: int = 0) -> dict:
     """The angled shot against KiCad's angled render's camera: (a) against KiCad's own render/iso.avif (with parts),
     (b) the bare angled frame against the outline projected with KiCad's camera. None for what is missing."""
     d = bout / sd.SHOT_DIR
@@ -256,7 +263,7 @@ def angled_check(bout: Path, geo: dict) -> dict:
         res["kicad_render"] = match_images(silhouette(sd.alpha_of(ki), ANGLED_SOLID),
                                            silhouette(sd.alpha_of(d / "iso.avif"), ANGLED_SOLID), clip=True)
     if (d / "_iso_bare.png").exists():
-        res["kicad_camera"] = match_outline(silhouette(sd.alpha_of(d / "_iso_bare.png")), kicad_iso_outline(geo))
+        res["kicad_camera"] = match_outline(silhouette(sd.alpha_of(d / "_iso_bare.png")), kicad_iso_outline(geo, turn))
     return res
 
 
@@ -265,9 +272,13 @@ def process(B: str, out: Path, frames: Path) -> dict:
     fd = frames / B
     fj = json.loads((fd / "frames.json").read_text(encoding="utf-8"))
     geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
+    turn = int(json.loads((bout / "board.json").read_text(encoding="utf-8")).get("turn") or 0)
+    if any(int(v.get("turn") or 0) != turn for v in fj["views"].values()):
+        raise RuntimeError(f"{B}: the frames were drawn with turn {[v.get('turn') for v in fj['views'].values()]}, "
+                           f"board.json says {turn} (npm run shots again)")
     d = bout / sd.SHOT_DIR
     d.mkdir(parents=True, exist_ok=True)
-    images, top_raw = {}, None
+    images, top_raw, bottom_raw = {}, None, None
     for k in VIEWS:
         f = fj["views"][k]
         raw = Image.open(fd / f"{k}.png").convert("RGBA")
@@ -284,6 +295,8 @@ def process(B: str, out: Path, frames: Path) -> dict:
                      "cut": sorted(k2 for k2, v in (f.get("cut") or {}).items() if v), "camera": f.get("camera")}
         if k == "top":
             top_raw = (raw, crop)
+        if k == "bottom":
+            bottom_raw = raw
         if k == "iso" and (fd / "iso_bare.png").exists():
             # the bare angled frame's alpha, cropped and sized as iso.avif: the angled camera's check
             bare = Image.open(fd / "iso_bare.png").convert("RGBA")
@@ -307,16 +320,47 @@ def process(B: str, out: Path, frames: Path) -> dict:
     # ... and at the frame's own scale: the camera mapping (analytic) against the drawn silhouette, frame px
     sb = sd.shape_box(sd.solid_coverage(np.asarray(bare.getchannel("A"), np.float32) / 255))
     edge_raw = round(max(abs(a - b) for a, b in zip(sb, bp_raw)), 3)
-    ph = sd.thumb_photo(bout, geo, tsize, shot_frames["thumb"]["board_px"], d / "thumb_photo.avif")
+    tb = shot_frames["thumb"]["board_px"]
+    ph = sd.thumb_photo(bout, geo, tsize, tb, d / "thumb_photo.avif", turn=turn)
     if not ph:
         raise RuntimeError(f"{B}: no top photo (F.Mask preview_2048) in the data for the home tile")
+    # the tile's back (docs/SITE.md section 40): the bottom frame resampled so that its analytic board box (the bottom
+    # face's outline box, seen from below) lands on the FRONT thumb's board box, in the front thumb's size: one Lanczos
+    # over a sub-pixel source box (the frames are drawn alike, so this is the front's own crop and scale mirrored, up
+    # to rounding); the bare bottom frame the same way (the check's reference)
+    bb = fj["views"]["bottom"]["board_px"]
+    back_box = back_source_box(bb, tb, tsize)
+    resample(bottom_raw, back_box, tsize).save(d / "thumb_bottom.avif", "AVIF", quality=sd.Q_RENDER, speed=6)
+    bare_b = Image.open(fd / "bottom_bare.png").convert("RGBA")
+    if bare_b.size != bottom_raw.size:
+        raise RuntimeError(f"{B}: bottom_bare.png {bare_b.size} != bottom.png {bottom_raw.size}")
+    resample(bare_b, back_box, tsize).getchannel("A").save(d / "_bare_thumb_bottom.png")
+    ph_b = sd.thumb_photo(bout, geo, tsize, tb, d / "thumb_photo_bottom.avif", turn=turn, face="B")
+    if not ph_b:
+        raise RuntimeError(f"{B}: no bottom photo (B.Mask preview_2048) in the data for the home tile's back")
     views = fj["views"]
     sd.write_json(d / "_shots.json", {
         "look": views["top"]["look"], "def": views["top"]["def"], "renderer": views["top"]["renderer"],
-        "made": fj.get("made"), "browser": fj.get("browser"), "frames": shot_frames, "images": images,
+        "made": fj.get("made"), "browser": fj.get("browser"), "turn": turn, "frames": shot_frames, "images": images,
         "board_px_frame": bp_raw, "bare_box_frame": [round(v, 3) for v in sb], "edge_frame_px": edge_raw,
-        "photo": ph}, pretty=True)              # `angled`: written by the check
+        "back": {"board_px_frame": bb, "source_box": [round(v, 3) for v in back_box]},
+        "photo": ph, "photo_back": ph_b}, pretty=True)              # `angled`: written by the check
     return {"edge_frame_px": edge_raw, "sizes": {k: images[k]["size"] for k in VIEWS} | {"thumb": list(tsize)}}
+
+
+def back_source_box(bb, tb, tsize) -> list:
+    """The box of the bottom frame (frame px, edge convention) that maps onto a tsize image with the frame's board box
+    `bb` landing on `tb` (the front thumb's board box)."""
+    sx, sy = (tb[2] - tb[0]) / (bb[2] - bb[0]), (tb[3] - tb[1]) / (bb[3] - bb[1])
+    return [bb[0] - tb[0] / sx, bb[1] - tb[1] / sy, bb[0] + (tsize[0] - tb[0]) / sx, bb[1] + (tsize[1] - tb[1]) / sy]
+
+
+def resample(im: Image.Image, box, size) -> Image.Image:
+    """im's sub-pixel `box` resampled to `size` (Lanczos; RGBA premultiplied by Pillow); outside im transparent."""
+    pad = int(math.ceil(max(0.0, -box[0], -box[1], box[2] - im.width, box[3] - im.height))) + 4
+    canvas = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    canvas.paste(im, (pad, pad))
+    return canvas.resize(tuple(size), Image.LANCZOS, box=tuple(v + pad for v in box))
 
 
 def patch_json(out: Path, boards: list):
@@ -332,7 +376,8 @@ def patch_json(out: Path, boards: list):
     index = json.loads(ij.read_text(encoding="utf-8"))
     for b in index["boards"]:
         if b["id"] in metas:
-            for k in ("thumb", "thumb_kind", "photo_thumb", "thumb_size", "thumb_board_px"):
+            for k in ("thumb", "thumb_kind", "photo_thumb", "thumb_size", "thumb_board_px", "thumb_bottom",
+                      "photo_thumb_bottom"):
                 b.pop(k, None)
             b.update(sd.tile_fields(metas[b["id"]]))
     sd.write_json(ij, index, pretty=True)
@@ -351,12 +396,14 @@ def check(out: Path, boards: list) -> list:
         meta = json.loads((out / "boards" / B / "board.json").read_text(encoding="utf-8"))
         t = tiles.get(B, {})
         if t.get("thumb_kind") != "3d" or t.get("thumb") != meta["shots"]["thumb"] \
-                or t.get("photo_thumb") != meta["shots"]["thumb_photo"]:
-            problems.append(f"{B}: index.json's tile is not the 3D render ({t.get('thumb')})")
+                or t.get("photo_thumb") != meta["shots"]["thumb_photo"] \
+                or t.get("thumb_bottom") != meta["shots"].get("thumb_bottom") \
+                or t.get("photo_thumb_bottom") != meta["shots"].get("thumb_photo_bottom"):
+            problems.append(f"{B}: index.json's tile is not the 3D render's four images ({t.get('thumb')})")
         s = json.loads((out / "boards" / B / sd.SHOT_DIR / "_shots.json").read_text(encoding="utf-8"))
         # the angled shot = KiCad's angled camera, recomputed from the files
         geo = json.loads((out / "boards" / B / "geometry.json").read_text(encoding="utf-8"))
-        ang = angled_check(out / "boards" / B, geo)
+        ang = angled_check(out / "boards" / B, geo, int(meta.get("turn") or 0))
         s["angled"] = ang                                # the measured agreement kept with the shots
         sd.write_json(out / "boards" / B / sd.SHOT_DIR / "_shots.json", s, pretty=True)
         if not ang:
@@ -368,9 +415,14 @@ def check(out: Path, boards: list) -> list:
     if rows:
         sd.log(f"{'board':26} {'IoU camera':>10} {'IoU photo':>10} {'edge cam px':>11} {'edge photo px':>13} {'edge frame px':>13}  sizes")
         for B, r, ef, _ in rows:
-            sz = " ".join(f"{k} {'x'.join(map(str, v))}" for k, v in r["sizes"].items())
+            sz = " ".join(f"{k} {'x'.join(map(str, v))}" for k, v in r["sizes"].items() if k in ("top", "bottom", "iso", "thumb"))
             sd.log(f"{B:26} {r['iou_camera']:10.5f} {r['iou_photo']:10.5f} {r['edge_camera_px']:11.3f} "
                    f"{r['edge_photo_px']:13.3f} {ef if ef is not None else '?':>13}  {sz}")
+        sd.log(f"{'the tile back (from below)':26} {'IoU camera':>10} {'IoU photo':>10} {'edge cam px':>11} {'edge photo px':>13}"
+               "  (the bare bottom board at the FRONT's board box; the bottom photo)")
+        for B, r, _, _ in rows:
+            sd.log(f"{B:26} {r['iou_camera_back']:10.5f} {r['iou_photo_back']:10.5f} {r['edge_camera_px_back']:11.3f} "
+                   f"{r['edge_photo_px_back']:13.3f}")
         sd.log(f"{'angled vs KiCad':26} {'IoU render':>10} {'bd mean':>8} {'bd max':>7}  {'IoU camera':>10} {'bd mean':>8} {'bd max':>7}"
                "  (render: vs KiCad's iso.avif, KiCad px; camera: bare vs the outline with KiCad's camera, our px)")
         for B, _, _, ang in rows:

@@ -57,6 +57,11 @@ button.on { border-color: var(--acc); color: var(--acc); }
    dims half-way (~90 %). prefers-reduced-motion: the rule at the end (no transition, an instant swap) */
 .thumb img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transition: opacity 0.2s ease-out; }
 .thumb img.hide { opacity: 0; transition-timing-function: ease-in; }
+/* the four invisible hover zones over the picture (docs/SITE.md section 40): top = our render, bottom = the photo;
+   left = the front (top face), right = the back (seen from below) */
+.thumb .zone { position: absolute; width: 50%; height: 50%; z-index: 1; }
+.thumb .zone.tl { left: 0; top: 0; } .thumb .zone.tr { right: 0; top: 0; }
+.thumb .zone.bl { left: 0; bottom: 0; } .thumb .zone.br { right: 0; bottom: 0; }
 .tile-text { display: flex; flex-direction: column; padding: 8px 10px 10px; font-size: 0.88rem; }
 .tile-text strong { font-size: 0.95rem; word-break: break-all; }
 .pairs li { margin: 0.3em 0; }

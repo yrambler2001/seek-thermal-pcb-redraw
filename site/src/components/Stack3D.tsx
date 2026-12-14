@@ -6,7 +6,7 @@
 // list of layers), net.
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { AxisGizmo, TurnControls } from "./turn";
+import { AxisGizmo, TurnControls, turnQuat } from "./turn";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson } from "../data";
 import { setQuery } from "../router";
@@ -15,7 +15,7 @@ import { entriesOf } from "./LayerView";
 import { Fullscreen } from "./Fullscreen";
 import { useFitView } from "./fitView";
 
-type StackHook = { paints: number; extent?: () => number };
+type StackHook = { paints: number; extent?: () => number; camera?: () => { position: number[]; up: number[] } };
 
 // the planes' texture size (long side): 1024 px on phones (their canvas memory)
 const PX = typeof window !== "undefined" && Math.min(window.innerWidth, window.innerHeight) < 700 ? 1024 : 2048;
@@ -126,7 +126,10 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const camera = new THREE.PerspectiveCamera(35, el.clientWidth / el.clientHeight, 0.1, 5000);
     // free rotation and the axis legend (./turn.ts, docs/SITE.md section 30)
     const controls = new TurnControls(camera, renderer.domElement);
-    const gizmo = new AxisGizmo(el, (p) => controls.lookAlong(p.dir, p.up, { target: new THREE.Vector3() }));
+    // the board's site turn (board.json `turn`; docs/SITE.md section 39): the camera rig turns about the normal, as in
+    // the 3D model view (the opening view and the legend's top / bottom balls)
+    const qTurn = turnQuat(m.turn ?? 0);
+    const gizmo = new AxisGizmo(el, (p) => controls.lookAlong(p.dir, p.up.clone().applyQuaternion(qTurn), { target: new THREE.Vector3() }));
     const [, , bw, bh] = m.frame.box_mm;
     const size = Math.max(bw, bh);
     const layers = stackOf(board);
@@ -139,7 +142,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     };
     let fitD = fitDist(exRef.current);
     const clip = (d: number) => { camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix(); };
-    controls.set(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(fitD), new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+    controls.set(new THREE.Vector3(0.55, 0.85, 1.05).normalize().applyQuaternion(qTurn).multiplyScalar(fitD), new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
     clip(fitD);
     // a new spread (the slider) or viewer shape: the camera's distance scales with the fit, so the whole stack stays in
     // view at every slider position (and the user's own zoom / turn is kept); only the camera moves, nothing is drawn
@@ -203,6 +206,8 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     let gen = 0;
     const hook = ((window as unknown as { __stack?: StackHook }).__stack ??= { paints: 0 });  // the smoke tests
     // how far out the planes' corners are on screen (1 = the canvas edge)
+    // the camera (the tests: the opening view turned with the board, docs/SITE.md section 39)
+    hook.camera = () => ({ position: camera.position.toArray(), up: camera.up.toArray() });
     hook.extent = () => {
       camera.updateMatrixWorld();
       const p = new THREE.Vector3();
@@ -300,6 +305,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       el.removeChild(renderer.domElement);
       api.current = null;
       delete hook.extent;
+      delete hook.camera;
     };
   }, [board, m, entries]);
 

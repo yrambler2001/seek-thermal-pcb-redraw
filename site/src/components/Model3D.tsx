@@ -30,7 +30,7 @@ import {
 } from "./looks";
 import "../looks.css";
 import * as THREE from "three";
-import { AxisGizmo, TurnControls } from "./turn";
+import { AxisGizmo, TurnControls, turnQuat } from "./turn";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -411,16 +411,21 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       }
       camera.updateProjectionMatrix();
     };
+    // the board's site turn (board.json `turn`, degrees counter-clockwise seen from the top; docs/SITE.md section 39):
+    // the camera RIG turns about the board's normal, not the model, so `cam` links (absolute, KiCad's frame) keep
+    // their meaning; the views, the opening view, the legend's top / bottom balls and the shots turn with it
+    const qTurn = turnQuat(m.turn ?? 0);
     const VIEW_DIRS: Record<View, [THREE.Vector3, THREE.Vector3]> = {
-      top: [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1)],
-      bottom: [new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, -1)],
-      iso: [new THREE.Vector3(0.5, 0.62, 0.75).normalize(), new THREE.Vector3(0, 1, 0)],
+      top: [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1).applyQuaternion(qTurn)],
+      bottom: [new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, -1).applyQuaternion(qTurn)],
+      iso: [new THREE.Vector3(0.5, 0.62, 0.75).normalize().applyQuaternion(qTurn), new THREE.Vector3(0, 1, 0)],
     };
     const views: Record<View, (ms?: number) => void> = Object.fromEntries((["top", "bottom", "iso"] as View[]).map((v) => [v, (ms = 380) => {
       const [dir, up] = VIEW_DIRS[v];
       controls.lookAlong(dir, up, { target: centre, dist: fit(), ms });
     }])) as Record<View, (ms?: number) => void>;
-    const gizmo = new AxisGizmo(el, (p) => controls.lookAlong(p.dir, p.up, { target: centre }));
+    // (the top / bottom balls' "up" turned with the board; the side balls look with the board's normal up)
+    const gizmo = new AxisGizmo(el, (p) => controls.lookAlong(p.dir, p.up.clone().applyQuaternion(qTurn), { target: centre }));
     const place = (v: View) => {                         // at once, without a URL entry (the first view)
       const [dir, up] = VIEW_DIRS[v];
       controls.set(centre.clone().add(dir.clone().multiplyScalar(fit())), centre, up);
@@ -676,7 +681,9 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     //     kept) + `margin`: a part reaching past the outline (Nano's USB-C plug) runs off the frame's edge (`cut`);
     //   bare = the same camera with the parts hidden: only for the checks (the board's own silhouette).
     const ISO_TILT = THREE.MathUtils.degToRad(40), ISO_TURN = THREE.MathUtils.degToRad(30);
-    const ISO_DIR = new THREE.Vector3(-Math.sin(ISO_TURN) * Math.sin(ISO_TILT), Math.cos(ISO_TILT), Math.cos(ISO_TURN) * Math.sin(ISO_TILT));
+    // (turned with the board: the same camera relative to the turned board; kicad-cli's --rotate z + turn)
+    const ISO_DIR = new THREE.Vector3(-Math.sin(ISO_TURN) * Math.sin(ISO_TILT), Math.cos(ISO_TILT), Math.cos(ISO_TURN) * Math.sin(ISO_TILT))
+      .applyQuaternion(qTurn);
     const shot = (o: { view: View; long: number; bare?: boolean; margin?: number; fov?: number }) => {
       if (!loaded) throw new Error("shot: the model is not loaded yet");
       const t0 = performance.now();
@@ -686,7 +693,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       const cam = ortho ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000) : new THREE.PerspectiveCamera(fv, 1, 0.1, 5000);
       // perspective: the 3D tab's fit distance for its reference fov, moved as the dolly zoom moves it for this fov
       cam.position.copy(centre).addScaledVector(dir, ortho ? Math.max(50, size * 10) : (fit(1) * REF_TAN) / Math.tan(THREE.MathUtils.degToRad(fv / 2)));
-      if (o.view === "iso") cam.up.set(0, 1, 0); else cam.up.set(0, 0, -1);
+      if (o.view === "iso") cam.up.set(0, 1, 0); else cam.up.set(0, 0, -1).applyQuaternion(qTurn);
       cam.lookAt(centre);
       cam.updateMatrixWorld(true);
       const partsWas = partNodes.map((n) => n.visible), hlWas = highlight.visible;
@@ -787,7 +794,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       if (drawn[0] !== W || drawn[1] !== H) throw new Error(`shot: the drawing buffer is ${drawn.join(" x ")}, asked ${W} x ${H}`);
       const dbg = g.getExtension("WEBGL_debug_renderer_info");
       return {
-        png, view: o.view, bare: !!o.bare, w: W, h: H, ortho,
+        png, view: o.view, bare: !!o.bare, w: W, h: H, ortho, turn: m.turn ?? 0,
         board_px: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], board_corners: corners,
         // the board (+ the parts over it) in the frame's pixels before the margin; the sides the whole model runs off
         fit_px: fitPx.map((q) => Math.round(q * 1000) / 1000), cut,
@@ -834,7 +841,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
           right: [1, 0, 0, 0, 1, 0], left: [-1, 0, 0, 0, 1, 0],
         };
         const v = d[name];
-        if (v) controls.lookAlong(new THREE.Vector3(v[0], v[1], v[2]), new THREE.Vector3(v[3], v[4], v[5]), { target: centre, ms: 0 });
+        if (v) controls.lookAlong(new THREE.Vector3(v[0], v[1], v[2]), new THREE.Vector3(v[3], v[4], v[5]).applyQuaternion(qTurn), { target: centre, ms: 0 });
       },
       palettes: () => lookPal,
       // a point of the top face (KiCad mm) on the screen; all parts in one grey matte (a lighting test without colours)

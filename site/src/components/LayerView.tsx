@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, PhotoInfo, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { setQuery } from "../router";
-import { cssMatrix, fitZoom, orientOf, panBy, toBoard, zoomAt, type View } from "../viewxf";
+import { cssMatrix, fitZoom, orientActions, orientNote, orientOf, panBy, toBoard, zoomAt, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
@@ -70,8 +70,10 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
   const opacity = Math.min(100, Math.max(0, num(query, "o") ?? 60));
   const split = num(query, "x");
   const swipe = split !== null && canPhoto && canRender;
-  const orient = orientOf(query);
-  const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
+  // rot / fh / fv absolute; none in the link: the board's default (board.json turn; docs/SITE.md section 39)
+  const orient = orientOf(query, m.turn ?? 0);
+  const act = orientActions(orient, setQuery);
+  const transformed = act.transformed;
 
   const [, , bw, bh] = m.frame.box_mm;
   const marginMm = (m.frame.margin_mil * 25.4) / 1000;
@@ -167,8 +169,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, [moveTo]);
-  const rotateBy = (d: number) => setQuery({ rot: ((orient.rot + d) % 360 + 360) % 360 || null });
-  const resetOrient = () => setQuery({ rot: null, fh: null, fv: null });
+  const rotateBy = act.rotateBy;
+  const resetOrient = act.reset;
   const onKey = (e: React.KeyboardEvent) => {
     const k = e.key;
     if (k === "ArrowLeft") setView(panBy(v, 60, 0));
@@ -182,8 +184,8 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     else if (k === " " && e.target === e.currentTarget) setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
-    else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
-    else if (k === "v" || k === "V") setQuery({ fv: orient.flipV ? null : "1" });
+    else if (k === "h" || k === "H") act.flipH();
+    else if (k === "v" || k === "V") act.flipV();
     else if (k === "[" || k === "]") {
       const i = entries.indexOf(layer) + (k === "]" ? 1 : -1);
       if (i >= 0 && i < entries.length) setQuery({ l: entries[i].id });
@@ -282,17 +284,17 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
           <div className="seg" role="group" aria-label="Rotate and flip">
             <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise" title="rotate left (R)">&#x27F2; 90</button>
             <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise" title="rotate right (r)">&#x27F3; 90</button>
-            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={() => setQuery({ fh: orient.flipH ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={() => setQuery({ fv: orient.flipV ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title="flip left-right (h)">&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title="flip up-down (v)">&#x21C5;</button>
           </div>
           <label className="slider">rotation {orient.rot}&deg;
-            <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
+            <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => act.rotateTo(Number(e.target.value), true)} />
           </label>
           <div className="seg">
             <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom in">+</button>
             <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom out">-</button>
             <button onClick={() => moveTo(null)}>fit</button>
-            <button onClick={resetOrient} disabled={!transformed} title="no rotation, no flips">reset</button>
+            <button onClick={resetOrient} disabled={!transformed} title="the board's default orientation, no flips">reset</button>
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
@@ -335,7 +337,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
         )}
         <div className="lv-info">
           {orient.bottom ? "bottom view (mirrored)" : "top view"}
-          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.flipH ? " flipped left-right" : ""}{orient.flipV ? " flipped up-down" : ""}</>}
+          {orientNote(orient, m.turn)}
           {" "}&middot; {layer.label}
           {showPhoto && photo && <> &middot; {photo.credit}</>}
         </div>

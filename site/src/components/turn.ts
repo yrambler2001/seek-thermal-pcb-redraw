@@ -11,6 +11,13 @@ import * as THREE from "three";
 
 type Ev = { start: object; change: object; end: object };
 
+/** A board's site turn (board.json `turn`: degrees COUNTER-clockwise seen from the top, docs/SITE.md section 39) as
+ *  the turn of the CAMERA RIG about the board's normal (world +Y): the rig turns the other way, so in the top view the
+ *  board shows turned counter-clockwise (90: the top view's "up" -Z becomes +X, KiCad's x; the right edge at the top). */
+export function turnQuat(turnDeg: number): THREE.Quaternion {
+  return new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -THREE.MathUtils.degToRad(turnDeg));
+}
+
 export class TurnControls extends THREE.EventDispatcher<Ev> {
   readonly target = new THREE.Vector3();
   enabled = true;

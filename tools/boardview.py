@@ -174,6 +174,22 @@ def chain(segs, tol=1e-3):
     return loops
 
 
+def fp_body(fp, W):
+    """A footprint's body outline for the viewers: its Fab-layer graphics (F.Fab / B.Fab; texts left out), else its
+    courtyard (F.CrtYd / B.CrtYd), as polylines in board coordinates (W: footprint -> board, mm). The rule of the
+    Boardview's part bodies and of the site's Layers part outlines (tools/site_data.py, docs/SITE.md section 41)."""
+    body = []
+    for want in (("F.Fab", "B.Fab"), ("F.CrtYd", "B.CrtYd")):
+        for g in fp[1:]:
+            if isinstance(g, list) and g and str(g[0]).startswith("fp_") and str(g[0]) != "fp_text":
+                ly = first(g, "layer")
+                if ly and ly[1] in want:
+                    body += [[W(*pt) for pt in pl] for pl in graphic_lines(g)]
+        if body:
+            break
+    return body
+
+
 def cu_side(layers):
     ls = [str(x) for x in layers[1:]]
     top = any(x in ("F.Cu", "*.Cu", "F&B.Cu") for x in ls)
@@ -243,15 +259,7 @@ def load(board):
             continue  # fiducials
         pads.sort(key=lambda pd: natkey(pd["num"]))
         # body outline for the viewer: fab layer, else courtyard (in board coordinates)
-        body = []
-        for want in (("F.Fab", "B.Fab"), ("F.CrtYd", "B.CrtYd")):
-            for g in fp[1:]:
-                if isinstance(g, list) and g and str(g[0]).startswith("fp_") and str(g[0]) != "fp_text":
-                    ly = first(g, "layer")
-                    if ly and ly[1] in want:
-                        body += [[W(*pt) for pt in pl] for pl in graphic_lines(g)]
-            if body:
-                break
+        body = fp_body(fp, W)
         part = {"ref": ref, "side": fside, "tht": any(pd["type"] == "thru_hole" for pd in pads),
                 "value": prop(fp, "Value"), "mpn": prop(fp, "MPN"), "mfr": prop(fp, "Manufacturer"),
                 "rmpn": prop(fp, "Replacement MPN"), "rmfr": prop(fp, "Replacement Manufacturer"),

@@ -6,7 +6,7 @@
 // model matrix (src/viewxf.ts), so drawing, photo and picking stay together. The swipe line clips the drawing canvas
 // (CSS), the pointer handling is the page's own.
 // URL state: l, m, o, x, side, rot, fh, fv, z, cx, cy (as phase A), show (more drawn layers, comma list), net, part,
-// pin, outl=0 (no part outlines). The side panels collapse (src/components/Panels.tsx, kinds layers-left / -right) and
+// pin, outl=1 (the part outlines; off by default, docs/SITE.md section 41). The side panels collapse (src/components/Panels.tsx, kinds layers-left / -right) and
 // the viewer goes full screen (src/components/Fullscreen.tsx; F), docs/SITE.md section 29.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { Deck, OrthographicView, COORDINATE_SYSTEM, type Layer, type PickingInfo } from "@deck.gl/core";
@@ -17,7 +17,7 @@ import { boardHref, setQuery } from "../router";
 import { buildArt, buildBoard, partBox, ringXY, type Board, type DotItem, type Geometry, type PathItem, type PolyItem, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 import { pinName } from "../pinname";
-import { fitZoom, linear, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
+import { fitZoom, linear, orientActions, orientNote, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
@@ -87,15 +87,18 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
   const opacity = Math.min(100, Math.max(0, num(query, "o") ?? 60));
   const split = num(query, "x");
   const swipe = split !== null && canPhoto && canRender;
-  const orient = orientOf(query);
-  const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
+  // rot / fh / fv absolute; none in the link: the board's default (board.json turn; docs/SITE.md section 39)
+  const orient = orientOf(query, m.turn ?? 0);
+  const act = orientActions(orient, setQuery);
+  const transformed = act.transformed;
   const extra = useMemo(() => (query.get("show") ?? "").split(",").filter((s) => s && s !== layer.id && entries.some((e) => e.id === s)),
     [query, layer.id, entries]);
   // a layer from art.json drawn (the active one, not as a photo only, or a `show` layer): load art.json
   const artDrawn = [...extra, ...(mode !== "photo" && canRender ? [layer.id] : [])].some((id) => artIds.has(id));
   useEffect(() => { if (artDrawn) onWantArt(); }, [artDrawn, onWantArt]);
   const loading = !board || (artDrawn && !artReady);
-  const outlines = query.get("outl") !== "0";
+  // the part outlines (docs/SITE.md section 41): OFF by default (the owner); outl=1 shows them (old outl=0: off)
+  const outlines = query.get("outl") === "1";
   const selNetName = query.get("net");
   const selPart = query.get("part");
   const selPin = query.get("pin");
@@ -275,9 +278,14 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     // the board outline and the parts' outlines (the view's side)
     out.push(new PathLayer({ ...common, id: "outline", data: board.outline, getPath: (o: XY[]) => o, getWidth: 1.2, widthUnits: "pixels", getColor: [208, 210, 205, 200] }));
     if (outlines) {
+      // each part's body by the Boardview's rule (geometry.json `body`: Fab, else courtyard, else the pads' box;
+      // tools/site_data.py part_outlines), on the view's side; older data: the courtyards
       const side = orient.bottom ? "B" : "F";
-      const cy = board.geo.footprints.filter((f) => f.side === side && f.pads.length).flatMap((f) => (f.courtyard ?? []).map((p) => ringXY(p[0], board.M)));
-      out.push(new PathLayer({ ...common, id: "courtyards", data: cy, getPath: (o: XY[]) => [...o, o[0]], getWidth: 1, widthUnits: "pixels", getColor: [230, 232, 236, 110] }));
+      const fps = board.geo.footprints.filter((f) => f.side === side && f.pads.length);
+      const lines = fps.some((f) => f.body)
+        ? fps.flatMap((f) => (f.body ?? []).map((pl) => ringXY(pl, board.M)))
+        : fps.flatMap((f) => (f.courtyard ?? []).map((p) => { const r = ringXY(p[0], board.M); return [...r, r[0]]; }));
+      out.push(new PathLayer({ ...common, id: "part-outlines", data: lines, getPath: (o: XY[]) => o, getWidth: 1, widthUnits: "pixels", getColor: [230, 232, 236, 140] }));
     }
     // the selected net on every copper layer: white with a dark edge, at least 2 px wide (site review 2, S7)
     if (netData) {
@@ -409,6 +417,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     describeAt: (X: number, Y: number) => describe(pick(X, Y)),
     ready: !loading,
     drawn: drawLayers.map((l) => l.id),
+    hl: hlLayers.map((l) => l.id),
+    orient: { rot: orient.rot, def: orient.def, explicit: orient.explicit, bottom: orient.bottom, fh: orient.flipH, fv: orient.flipV },
   };
   useEffect(() => {
     const el = host.current;
@@ -423,7 +433,7 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, [moveTo]);
-  const rotateBy = (dd: number) => setQuery({ rot: ((orient.rot + dd) % 360 + 360) % 360 || null });
+  const rotateBy = act.rotateBy;
   const search = useRef<HTMLInputElement>(null);
   const onKey = (e: React.KeyboardEvent) => {
     const k = e.key;
@@ -438,8 +448,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     else if (k === " " && e.target === e.currentTarget) setQuery({ side: orient.bottom ? null : "bottom" });
     else if (k === "r") rotateBy(90);
     else if (k === "R") rotateBy(-90);
-    else if (k === "h" || k === "H") setQuery({ fh: orient.flipH ? null : "1" });
-    else if (k === "v" || k === "V") setQuery({ fv: orient.flipV ? null : "1" });
+    else if (k === "h" || k === "H") act.flipH();
+    else if (k === "v" || k === "V") act.flipV();
     else if (k === "Escape") { if (fs.active) return; setQuery({ net: null, part: null, pin: null }); }
     else if (k === "/") {
       if (!leftOpen) toggleLeft();
@@ -541,9 +551,8 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
           </label>
           <label><input type="checkbox" checked={swipe} disabled={!canPhoto || !canRender}
                         onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null })} /> swipe (photo | KiCad)</label>
-          {board?.geo.footprints.some((f) => f.courtyard?.length) && (
-            <label><input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? null : "0" })} /> part outlines</label>
-          )}
+          <label title="each part's body (its Fab drawing, else its courtyard, else the box of its pads: as the Boardview)">
+            <input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? "1" : null })} /> part outlines</label>
           <div className="seg" role="group" aria-label="Side">
             <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>top</button>
             <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>bottom</button>
@@ -554,17 +563,17 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
           <div className="seg" role="group" aria-label="Rotate and flip">
             <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise">&#x27F2; 90</button>
             <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise">&#x27F3; 90</button>
-            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={() => setQuery({ fh: orient.flipH ? null : "1" })} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={() => setQuery({ fv: orient.flipV ? null : "1" })} title="flip up-down (v)">&#x21C5;</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title="flip left-right (h)">&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title="flip up-down (v)">&#x21C5;</button>
           </div>
           <label className="slider">rotation {orient.rot}&deg;
-            <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
+            <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => act.rotateTo(Number(e.target.value), true)} />
           </label>
           <div className="seg">
             <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom in">+</button>
             <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom out">-</button>
             <button onClick={() => moveTo(null)}>fit</button>
-            <button onClick={() => setQuery({ rot: null, fh: null, fv: null })} disabled={!transformed}>reset</button>
+            <button onClick={act.reset} disabled={!transformed} title="the board's default orientation, no flips">reset</button>
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
@@ -590,7 +599,7 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
         )}
         <div className="lv-info">
           {orient.bottom ? "bottom view (mirrored)" : "top view"}
-          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.flipH ? " flipped left-right" : ""}{orient.flipV ? " flipped up-down" : ""}</>}
+          {orientNote(orient, m.turn)}
           {" "}&middot; {layer.label}
           {mode !== "render" && photo && <> &middot; {photo.credit}</>}
         </div>

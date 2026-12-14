@@ -1,24 +1,41 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { BoardSummary, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { boardHref, href } from "../router";
 
-// The tile's render (the site's own 3D view in the board's default look, docs/SITE.md section 35; KiCad's in data
-// without the shots) and its hover photo share one pixel box (the photo resampled onto the render thumb's board box,
-// cut to the outline: tools/site_shots.py, site_data.py step thumb), so with the same CSS box the board stays put and
-// only its look changes: a crossfade (styles.css .thumb), instant with prefers-reduced-motion.
-function Tile({ b }: { b: BoardSummary }) {
-  const [photo, setPhoto] = useState(false);
-  const show = photo && !!b.photo_thumb;
+// The tile's picture has four INVISIBLE hover zones (the owner, 2026-12-14; docs/SITE.md section 40): top left = our
+// render of the front (the top face), top right = our render of the back (the bottom face seen from below, mirrored
+// as the Overview's bottom image), bottom left = the photo of the front, bottom right = the photo of the back. No
+// hover (and keyboard focus) = the front render. All four images share one pixel box (the photos resampled onto the
+// render thumb's board box and cut to the outline, the back render resampled so its board box is the front's:
+// tools/site_shots.py), so with one CSS box the board stays put and only its look changes: a 200 ms crossfade
+// (styles.css .thumb), instant with prefers-reduced-motion. Touch: no zones (a tap opens the board, as before).
+// The first load fetches the front render only; a tile's three other images load on its first pointer enter, or for
+// every tile when the page is idle after its load, on devices that can hover (none on touch screens).
+type Zone = "rf" | "rb" | "pf" | "pb";       // render / photo, front / back
+const ZONES: { z: Zone; at: string }[] = [{ z: "rf", at: "tl" }, { z: "rb", at: "tr" }, { z: "pf", at: "bl" }, { z: "pb", at: "br" }];
+const canHover = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover)").matches;
+
+function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
+  const [zone, setZone] = useState<Zone>("rf");
+  const [asked, setAsked] = useState(false);              // the three other images asked for (first pointer enter)
+  const [loaded, setLoaded] = useState<Partial<Record<Zone, boolean>>>({});
+  const src: Record<Zone, string | undefined> = { rf: b.thumb, rb: b.thumb_bottom, pf: b.photo_thumb, pb: b.photo_thumb_bottom };
+  // a zone shows its image once loaded (the front stays until then: never an empty tile); else the front render
+  const show: Zone = zone !== "rf" && src[zone] && loaded[zone] ? zone : "rf";
+  const extras = asked || idle;
+  const hover = (z: Zone) => (e: React.PointerEvent) => { if (e.pointerType !== "touch") setZone(z); };
   return (
-    <li className="tile">
-      <a href={boardHref(b.id)} onMouseEnter={() => setPhoto(true)} onMouseLeave={() => setPhoto(false)}
-         onFocus={() => setPhoto(true)} onBlur={() => setPhoto(false)}>
-        <div className="thumb">
-          {b.thumb && <img src={dataUrl(b.thumb)} loading="lazy" className={show ? "hide" : ""}
+    <li className="tile" data-zone={show}>
+      <a href={boardHref(b.id)} onPointerEnter={(e) => { if (e.pointerType !== "touch") setAsked(true); }}>
+        <div className="thumb" onPointerLeave={() => setZone("rf")}>
+          {b.thumb && <img src={dataUrl(b.thumb)} loading="lazy" className={show === "rf" ? "" : "hide"} data-z="rf"
                            alt={b.thumb_kind === "3d" ? `3D render of ${b.id}, top side` : `KiCad render of ${b.id}, top side`} />}
-          {b.photo_thumb && <img src={dataUrl(b.photo_thumb)} alt={`Photo of the original ${b.id}, top side`} loading="lazy"
-                                 className={show ? "" : "hide"} />}
+          {extras && ZONES.slice(1).map(({ z }) => src[z] && (
+            <img key={z} src={dataUrl(src[z]!)} loading="lazy" alt="" aria-hidden="true" data-z={z}
+                 className={show === z ? "" : "hide"} onLoad={() => setLoaded((l) => ({ ...l, [z]: true }))} />
+          ))}
+          {ZONES.map(({ z, at }) => <span key={z} className={`zone ${at}`} aria-hidden="true" onPointerEnter={hover(z)} onPointerMove={hover(z)} />)}
         </div>
         <div className="tile-text">
           <strong>{b.id}</strong>
@@ -34,6 +51,32 @@ function Tile({ b }: { b: BoardSummary }) {
 }
 
 export default function Home({ index }: { index: SiteIndex }) {
+  // the tiles' other images when the page is idle after its load and the front renders (at most 4 s for those), on
+  // devices that can hover (not on touch screens): they never compete with the first view
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    if (!canHover()) return;
+    let t = 0, h = 0, dead = false;
+    const W = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (h: number) => void };
+    const later = () => {
+      if (dead) return;
+      if (W.requestIdleCallback) h = W.requestIdleCallback(() => setIdle(true), { timeout: 4000 });
+      else t = window.setTimeout(() => setIdle(true), 1000);
+    };
+    const go = () => {
+      const fronts = [...document.querySelectorAll<HTMLImageElement>('.tile img[data-z="rf"]')];
+      Promise.race([Promise.allSettled(fronts.map((i) => i.decode())), new Promise((r) => window.setTimeout(r, 4000))]).then(later);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      dead = true;
+      window.removeEventListener("load", go);
+      window.clearTimeout(t);
+      W.cancelIdleCallback?.(h);
+    };
+  }, []);
   const groups: [string, string, BoardSummary[]][] = [
     ["camera", "Camera boards", index.boards.filter((b) => b.group === "camera")],
     ["sensor", "Sensor boards", index.boards.filter((b) => b.group === "sensor")],
@@ -46,13 +89,14 @@ export default function Home({ index }: { index: SiteIndex }) {
           Four camera (main) boards and five sensor boards, each redrawn in KiCad 10 from photographs of the original, layer
           by layer: copper, outline, holes, solder mask, silkscreen and netlist. Look at every layer as KiCad draws it and
           as photographed, the 3D model, the boardview and the schematic; the files are on the release.
-          Hover a tile to see the photo.
+          Point at a tile's picture: its upper half shows the redraw, its lower half the photo of the original; the left
+          half the top side, the right half the bottom side (seen from below).
         </p>
       </section>
       {groups.map(([key, title, list]) => (
         <section key={key} aria-labelledby={`h-${key}`}>
           <h2 id={`h-${key}`}>{title}</h2>
-          <ul className="tiles">{list.map((b) => <Tile key={b.id} b={b} />)}</ul>
+          <ul className="tiles">{list.map((b) => <Tile key={b.id} b={b} idle={idle} />)}</ul>
         </section>
       ))}
       <section aria-labelledby="h-pairs">

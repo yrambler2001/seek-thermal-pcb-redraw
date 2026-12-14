@@ -2,11 +2,12 @@
 // The Overview / home images made by the site's own 3D viewer in each board's DEFAULT look (docs/SITE.md section 35):
 // the browser half. Starts its own Vite dev server (a free port, its own cache folder, no file watching: a running dev
 // server is not touched), opens every board's 3D tab with `shot=1` (the default look forced, the big class maps, no
-// controls) in Chromium, waits for the viewer's ready hooks (never a fixed wait), and asks `__m3d.shot()` for five
+// controls) in Chromium, waits for the viewer's ready hooks (never a fixed wait), and asks `__m3d.shot()` for six
 // frames at ~2x the published size, each framed by the board (parts over it included; a part past the outline, as
 // Nano's USB-C plug, runs off the edge): top and bottom (orthographic), iso (KiCad's angled camera: its direction and
-// its orthographic projection, whatever the 3D tab's field of view; docs/SITE.md section 37), and top_bare / iso_bare
-// (the parts hidden: the checks' references: the home photo's alignment, the angled camera against KiCad's). Writes
+// its orthographic projection, whatever the 3D tab's field of view; docs/SITE.md section 37), and top_bare /
+// bottom_bare / iso_bare (the parts hidden: the checks' references: the home photo's alignment, front and back
+// (section 40), the angled camera against KiCad's); every camera turned by the board's site turn (section 39). Writes
 // PNG frames + frames.json to
 // FRAMES/<board>/, then runs the Python half: tools/site_shots.py --data DIR --frames FRAMES --check (crop, resize,
 // AVIF, the home photo in the new thumb's board box, board.json / index.json, the checks).
@@ -88,7 +89,7 @@ async function shoot(B) {
     fs.mkdirSync(fd, { recursive: true });
     const views = {};
     for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true],
-      ["iso_bare", "iso", true]]) {
+      ["bottom_bare", "bottom", true], ["iso_bare", "iso", true]]) {
       const ts = Date.now();
       const r = await page.evaluate(([v, long, b, fov]) => window.__m3d.shot({ view: v, long, bare: b, fov: fov ?? undefined }),
         [view, LONG, bare, view === "iso" ? ISO_FOV ?? null : null]);
