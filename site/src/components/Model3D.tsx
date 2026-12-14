@@ -94,7 +94,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<{
     view: (v: View) => void; parts: (on: boolean) => void; skin: (s: Skin) => void; pick: (ref: string | null) => void;
-    cam: (v: string | null) => void; look: (v: string | null) => void;
+    cam: (v: string | null) => void; look: (v: string | null) => void; project: () => void;
   } | null>(null);
   const small = typeof window !== "undefined" && window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   const [go, setGo] = useState(!small);
@@ -103,6 +103,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   const [credit, setCredit] = useState("");
   const [lookInfo, setLookInfo] = useState<LookInfo | null>(null);
   const [drawer, setDrawer] = useState(false);              // closed on every visit; not in the URL
+  // phones: the CSS px at the view's bottom covered by the Customise sheet (0 = none, or the side drawer)
+  const sheet = useRef(0);
   const fs = useFullscreen(host);
   const partsOn = query.get("parts") !== "0";
   // old links: skin=measured / kicad / render -> the 3D render
@@ -156,6 +158,39 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [drawer]);
+  // phones (site review 5, S3): the Customise drawer is a bottom sheet over the view's lower 45 %; the board is framed in
+  // the free part above it (`project` in the viewer), so a colour change is seen as it is made. On opening, the page
+  // scrolls so the whole view is on screen (the view is 100vh - 260px tall): the sheet at the screen's bottom, not below it
+  useEffect(() => {
+    const el = host.current, d = drawer ? el?.querySelector<HTMLElement>(".lk-drawer") : null;
+    const measure = () => {
+      let cover = 0;
+      if (el && d) {
+        const v = el.getBoundingClientRect(), r = d.getBoundingClientRect();
+        // a bottom sheet spans the view's width below its top; the side drawer (wider screens) leaves the view as it is
+        if (r.left <= v.left + 1 && r.right >= v.right - 1 && r.top > v.top + 1) cover = Math.max(0, v.bottom - r.top);
+      }
+      if (cover !== sheet.current) {
+        sheet.current = cover;
+        api.current?.project();
+      }
+    };
+    measure();
+    if (!el || !d) return;
+    if (sheet.current > 0) {
+      const v = el.getBoundingClientRect();
+      const by = Math.min(v.bottom - window.innerHeight, v.top);
+      if (by > 0) window.scrollBy(0, by);
+    }
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    ro.observe(d);
+    return () => {
+      ro.disconnect();
+      sheet.current = 0;
+      api.current?.project();
+    };
+  }, [drawer, go]);
   const initial = useRef({ skin, part: partParam, cam: camParam, look: lookParam });
   initial.current = { skin, part: partParam, cam: camParam, look: lookParam };
 
@@ -234,12 +269,29 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const centre = new THREE.Vector3();
     let modelBox = new THREE.Box3(new THREE.Vector3(-10, -2, -10), new THREE.Vector3(10, 2, 10));
     let modelShift = new THREE.Vector3();                // world = KiCad mm (x, ., y) - modelShift
-    const fit = () => {
+    const fit = (aspect = camera.aspect) => {
       const hx = Math.max(Math.abs(modelBox.min.x - centre.x), Math.abs(modelBox.max.x - centre.x));
       const hz = Math.max(Math.abs(modelBox.min.z - centre.z), Math.abs(modelBox.max.z - centre.z));
       const hy = Math.max(Math.abs(modelBox.min.y - centre.y), Math.abs(modelBox.max.y - centre.y));
       const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      return (Math.max(hx, hz) / t) * Math.max(1, 1 / camera.aspect) * 1.15 + hy;
+      return (Math.max(hx, hz) / t) * Math.max(1, 1 / aspect) * 1.15 + hy;
+    };
+    // the projection: the canvas fills the view. Under the phone's Customise sheet (site review 5, S3) the picture's
+    // centre moves to the free part's centre and the picture is scaled as the fit for the free part's shape scales it
+    // (a view offset: the camera itself does not move, so no `cam` change); the whole view again when it closes
+    const project = () => {
+      const W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight);
+      const free = H - Math.min(sheet.current, H);
+      camera.aspect = W / H;
+      if (sheet.current > 0 && free >= 60) {
+        const k = (free / H) * (fit(W / H) / fit(W / free));
+        camera.setViewOffset(W * k, H * k, (W * k - W) / 2, (H * k) / 2 - free / 2, W, H);
+        controls.viewScale = k;
+      } else {
+        camera.clearViewOffset();
+        controls.viewScale = 1;
+      }
+      camera.updateProjectionMatrix();
     };
     const VIEW_DIRS: Record<View, [THREE.Vector3, THREE.Vector3]> = {
       top: [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1)],
@@ -536,6 +588,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         savedCam = v;
       },
       look: setLook,
+      project,
     };
     // the camera goes into the URL 400 ms after a move ends, only while this view is still shown (site review 5, S2: a
     // tab clicked within 0.4 s of a drag / wheel got `cam` in its own URL): the timer is cleared on unmount, and the
@@ -626,6 +679,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       // the pivot: the board body's centre (outline, mid-thickness); without one, the model's
       if (pcbMesh) new THREE.Box3().setFromObject(pcbMesh).getCenter(centre);
       controls.maxDistance = fit() * 6;
+      project();
       controls.minDistance = Math.max(0.5, size * 0.02);
       partNodes = [...new Set(partNodes)];
       // the skin planes: just above KiCad's own mask / silk (top), just below (bottom)
@@ -671,8 +725,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     // the canvas follows its box (the page, full screen)
     const ro = new ResizeObserver(() => {
       renderer.setSize(el.clientWidth, el.clientHeight);
-      camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
-      camera.updateProjectionMatrix();
+      project();
     });
     ro.observe(el);
     renderer.setAnimationLoop(() => {

@@ -49,8 +49,10 @@
 .m3d-view.lk-has-drawer > .m3d-pick { right: calc(min(360px, 92%) + 10px); }
 .m3d-view.lk-has-drawer > .fs-btn { right: calc(min(360px, 92%) + 8px); }
 
+/* phones: a bottom sheet over the view's lower 45 %; the board is framed in the free part above it (Model3D `project`,
+   site review 5, S3: the old 72 % sheet hid the board) */
 @media (max-width: 600px) {
-  .lk-drawer { --lk-w: auto; top: auto; left: 0; width: auto; max-height: 72%; border-left: 0; border-top: 1px solid var(--line);
+  .lk-drawer { --lk-w: auto; top: auto; left: 0; width: auto; max-height: 45%; border-left: 0; border-top: 1px solid var(--line);
     border-radius: 12px 12px 0 0; box-shadow: 0 -6px 18px #0005; }
   .m3d-view.lk-has-drawer > .m3d-pick { right: 10px; }
   .m3d-view.lk-has-drawer > .fs-btn { right: 8px; top: 8px; bottom: auto; }

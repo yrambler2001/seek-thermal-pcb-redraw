@@ -896,7 +896,9 @@ test("3D Customise drawer: opens over the view (same size, URL unchanged), close
   await expect(drawer).toBeVisible();
   expect(page.url()).toBe(url);
   const after = (await view.boundingBox())!;
-  expect([after.x, after.y, after.width, after.height]).toEqual([before.x, before.y, before.width, before.height]);
+  // the same size (on phones the page scrolls the whole view on screen for the bottom sheet: its y may change)
+  expect([after.x, after.width, after.height]).toEqual([before.x, before.width, before.height]);
+  if (test.info().project.name !== "mobile") expect(after.y).toBe(before.y);
   const db = (await drawer.boundingBox())!;
   expect(db.x).toBeGreaterThanOrEqual(after.x - 1);
   expect(db.x + db.width).toBeLessThanOrEqual(after.x + after.width + 1);
@@ -1047,6 +1049,70 @@ test("3D: a drag or a wheel turn right before leaving writes no cam into the nex
     await page.waitForTimeout(1200);          // past both timers (proving an absence needs a wait)
     expect(page.url(), how).not.toContain("cam=");
     expect((await site(page)).cam, how).toBeUndefined();
+  }
+});
+
+// site review 5, S3: on phones the Customise sheet covered 72 % of the view and the board sat under it (colours changed
+// blind); now a 45 % sheet and the board framed in the free part above it, the camera itself not moved (no `cam`)
+test("3D on phones: the board stays in view above the Customise sheet (390 x 844, 360 x 740)", async ({ page }) => {
+  test.skip(test.info().project.name !== "mobile", "the phone's bottom sheet");
+  type H = { screenOfKicad: (x: number, y: number) => [number, number] };
+  for (const [w, h, B] of [[390, 844, "Nano_PCB5070_REV_8"], [360, 740, "Compact_Pro_PN_714_REV_D"]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("about:blank");
+    await open3d(page, `./#/b/${B}/3d`);
+    const meta = await page.evaluate(async (b) => (await fetch(`data/boards/${b}/board.json`)).json(), B);
+    // the board outline's box (KiCad mm) on the screen: its top face's four corners
+    const corners = () => page.evaluate((mt) => {
+      const hk = (window as unknown as { __m3d: H }).__m3d;
+      const xs: number[] = [], ys: number[] = [];
+      for (const poly of mt.skin.outline_mm as number[][][]) for (let i = 0; i + 1 < poly[0].length; i += 2) { xs.push(poly[0][i]); ys.push(poly[0][i + 1]); }
+      const [ox, oy] = mt.frame.origin_kicad_mm as number[];
+      const x0 = ox + Math.min(...xs), x1 = ox + Math.max(...xs), y0 = oy + Math.min(...ys), y1 = oy + Math.max(...ys);
+      return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => hk.screenOfKicad(x, y));
+    }, meta);
+    const url = page.url();
+    await page.getByRole("button", { name: /Customise/ }).first().click();
+    const sheet = page.getByRole("complementary", { name: "Customise the 3D render" });
+    await expect(sheet).toBeVisible();
+    const v = (await page.locator(".m3d-view").boundingBox())!;
+    const sb = (await sheet.boundingBox())!;
+    expect(sb.y - v.y, `${w}`).toBeGreaterThan(v.height * 0.5);              // the sheet leaves half the view free
+    // the page scrolled the whole view on screen: the sheet at the screen's bottom, the free part above it
+    expect(v.y, `${w}`).toBeGreaterThanOrEqual(0);
+    expect(sb.y + sb.height, `${w}`).toBeLessThanOrEqual(h + 1);
+    // the whole board in the free part above the sheet, and not shrunk away
+    await expect.poll(async () => (await corners()).every(([x, y]) => x >= v.x && x <= v.x + v.width && y >= v.y && y <= sb.y), `${w}`).toBe(true);
+    const c = await corners();
+    expect(Math.max(...c.map((p) => p[0])) - Math.min(...c.map((p) => p[0])), `${w}`).toBeGreaterThan(v.width * 0.4);
+    const ctr = (await hook(page)).centre;
+    expect(Math.abs(ctr[1] - (v.y + (sb.y - v.y) / 2)), `${w}`).toBeLessThan((sb.y - v.y) * 0.12);
+    expect(page.url()).toBe(url);                                           // the camera did not move
+    // a colour change is seen as it is made: the copper in magenta, drawn in the free part above the sheet (both read
+    // now: filling a field inside the sheet may scroll the page)
+    const magenta = () => page.evaluate(() => {
+      const gl = document.querySelector(".m3d-view canvas:not(.axis-gizmo)") as HTMLCanvasElement;
+      const top = document.querySelector(".lk-drawer")!.getBoundingClientRect().top;
+      const r = gl.getBoundingClientRect(), k = gl.width / r.width, rows = Math.max(1, Math.floor((top - r.top) * k));
+      const c = document.createElement("canvas"); c.width = gl.width; c.height = rows;
+      const x = c.getContext("2d")!; x.drawImage(gl, 0, 0);
+      const d = x.getImageData(0, 0, c.width, rows).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] < 70 && d[i + 2] > 200) n++;
+      return n / (k * k);                                                   // CSS px
+    });
+    expect(await magenta()).toBeLessThan(50);
+    await sheet.locator("summary", { hasText: "Colours" }).click();
+    await sheet.getByLabel("copper under mask (hex)").fill("#FF00FF");
+    await expect.poll(magenta, `${w}`).toBeGreaterThan(1500);
+    const withLook = page.url();
+    // closed: the board back at the view's centre
+    await sheet.getByRole("button", { name: "Close the customise panel" }).click();
+    await expect(sheet).toHaveCount(0);
+    const v2 = (await page.locator(".m3d-view").boundingBox())!;           // (the page may have scrolled)
+    await expect.poll(async () => Math.abs((await hook(page)).centre[1] - (v2.y + v2.height / 2)), `${w}`).toBeLessThan(v2.height * 0.06);
+    expect(page.url()).toBe(withLook);
+    expect(page.url()).not.toContain("cam=");
   }
 });
 

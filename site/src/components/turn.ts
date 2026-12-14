@@ -18,6 +18,9 @@ export class TurnControls extends THREE.EventDispatcher<Ev> {
   maxDistance = 5000;
   /** radians per view height dragged */
   rotateSpeed = Math.PI * 1.15;
+  /** the picture's scale against the camera's own projection (a view offset: Model3D's phone sheet), so a pan still
+   *  moves the board with the pointer */
+  viewScale = 1;
   private readonly camera: THREE.PerspectiveCamera;
   private readonly el: HTMLElement;
   private readonly pointers = new Map<number, { x: number; y: number }>();
@@ -127,7 +130,7 @@ export class TurnControls extends THREE.EventDispatcher<Ev> {
   /** Move the camera and the target with the pointer (screen space, the board follows the pointer). */
   pan(dx: number, dy: number) {
     const cam = this.camera;
-    const s = (2 * this.distance * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) / Math.max(1, this.el.clientHeight);
+    const s = (2 * this.distance * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) / Math.max(1, this.el.clientHeight * this.viewScale);
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion).multiplyScalar(-dx * s);
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion).multiplyScalar(dy * s);
     const d = right.add(up);
