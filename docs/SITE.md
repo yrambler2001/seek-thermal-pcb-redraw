@@ -644,7 +644,8 @@ Pending for the CI integration (not testable here):
    render needs a display); the Linux wheels of Pillow (AVIF) / OpenCV through `tools/ci_setup.sh`.
 2. `site_data.py` on the extracted release zip (`PCB_OUTPUT_ROOT`): the zip has the layout of `output/`, the
    boardview `.d356`, the schematic PDFs and the KiCad projects; it lacks the layer photos inside the `.kicad_pcb`
-   (stripped), which the site does not use.
+   (stripped), which the site does not use. Checked on Windows with the last local export (`work/github/export`,
+   S304_Nano_27FPS, `--check`): 0 problems, the same alignment numbers; to repeat in the container.
 3. `release.yml` (the CI agent's file): the per-board / per-pair zips of section 20.
 4. The `workflow_run` tag (`head_branch`) on the first release; Settings -> Pages -> Source: GitHub Actions (owner).
 5. The proposed mask colours (section 19) into `board.yaml` (orchestrator), then a rebuild: the renders and GLBs
