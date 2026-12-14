@@ -7,6 +7,11 @@ const channel = process.env.PW_CHANNEL || undefined;
 // GitHub's runner draws WebGL in software (SwiftShader) and runs the Layers views 4-7x slower than a desktop GPU: the
 // Mosaic net panel took over 5 s there (v1.1.0 pages run). In CI: longer waits, one worker, one retry (reported as flaky)
 const ci = !!process.env.CI;
+// PW_SWIFTSHADER=1: draw WebGL in software (SwiftShader, frames of 0.3-0.65 s) as GitHub's runner does, to check the 3D
+// tests' timing here (site review 5, M1: a fixed wait passed on the GPU and failed there)
+const sw = process.env.PW_SWIFTSHADER
+  ? { launchOptions: { args: ["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--disable-gpu"] } }
+  : {};
 export default defineConfig({
   testDir: "tests",
   timeout: ci ? 180_000 : 90_000,
@@ -14,7 +19,7 @@ export default defineConfig({
   retries: ci ? 1 : 0,
   workers: ci ? 1 : undefined,
   reporter: [["list"]],
-  use: { baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, trace: "off" },
+  use: { baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, trace: "off", ...sw },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { ...devices["Pixel 7"], channel } },

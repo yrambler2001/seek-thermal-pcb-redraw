@@ -744,7 +744,7 @@ test("theme: the system's by default, the header toggle switches and is kept; th
 
 // ---- the 3D looks, the Customise drawer, free rotation, the axis legend (docs/SITE.md section 30)
 type M3d = {
-  ready: () => boolean; centreOnScreen: () => [number, number]; boardCentreKicad: () => [number, number];
+  ready: () => boolean; frames: () => number; centreOnScreen: () => [number, number]; boardCentreKicad: () => [number, number];
   targetKicad: () => [number, number]; gizmoBalls: () => Record<string, [number, number]>;
   cameraState: () => { position: number[]; target: number[]; up: number[] };
 };
@@ -755,13 +755,22 @@ const hook = (page: Page) => page.evaluate(() => {
 const open3d = async (page: Page, url: string) => {
   await page.goto(url);
   if (test.info().project.name === "mobile") await page.getByRole("button", { name: /Load the 3D model/ }).click();
-  await page.waitForFunction(() => {
+  // this URL's board (not the previous board's view, still there until the route changes), its surface loaded
+  const board = decodeURIComponent(/#\/b\/([^/?]+)/.exec(url)![1]);
+  await page.waitForFunction((b) => {
     const h = (window as unknown as { __m3d?: M3d }).__m3d;
-    return !!h && h.ready() && (document.querySelector(".m3d-view") as HTMLElement | null)?.dataset.ready === "1";
-  }, null, { timeout: 60000 });
+    const v = document.querySelector(".m3d-view") as HTMLElement | null;
+    return !!h && h.ready() && v?.dataset.board === b && v.dataset.ready === "1";
+  }, board, { timeout: 60000 });
 };
 const cam = (page: Page) => page.evaluate(() => (window as unknown as { __m3d: M3d }).__m3d.cameraState());
 const settled = (page: Page) => page.waitForFunction(() => (window as unknown as { __m3d: M3d }).__m3d.ready());
+// the view drew `n` more frames, so a change made before is on the canvas. No fixed waits: software WebGL (SwiftShader,
+// as on GitHub's runner) takes 0.3-0.65 s a frame (site review 5, M1)
+const frames = async (page: Page, n = 2) => {
+  const f0 = await page.evaluate(() => (window as unknown as { __m3d: M3d }).__m3d.frames());
+  await page.waitForFunction((f) => (window as unknown as { __m3d: M3d }).__m3d.frames() >= f, f0 + n);
+};
 const viewData = (page: Page) => page.locator(".m3d-view").evaluate((e) => ({ ...(e as HTMLElement).dataset }));
 const BLUE = "L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
 const GREEN = "L2-PG-E0-s1.00-c0.00-g0.30-w4.0-pl1.60";
@@ -784,6 +793,27 @@ test("3D looks: the default look follows the board's mask colour; look= override
   expect(errs).toEqual([]);
 });
 
+// site review 5, S1: at mount the old look's six AVIFs were fetched too (desktop, 0.3-0.6 MB a board) and their arrival
+// set data-ready before the class maps were in
+test("3D first load: only the look's class maps (no old-look AVIFs); data-ready waits for them", async ({ page }) => {
+  desktopOnly();
+  const skin: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/skin/")) skin.push(r.url().replace(/^.*\/skin\//, "")); });
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route("**/skin/*_cls_*.webp", async (route) => { await held; await route.continue(); });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/3d");
+  // the model is in and drawn, the class maps held back: not ready, and it says so
+  await page.waitForFunction(() => (window as unknown as { __m3d?: M3d }).__m3d?.ready());
+  await frames(page, 3);
+  await expect(page.locator(".m3d-status")).toHaveText("Loading the board surface...");
+  expect(await page.locator(".m3d-view").getAttribute("data-ready")).toBeNull();
+  release();
+  await expect(page.locator(".m3d-view")).toHaveAttribute("data-ready", "1");
+  await expect(page.locator(".m3d-status")).toHaveCount(0);
+  expect(skin.sort()).toEqual(["B_cls_4096.webp", "F_cls_4096.webp"]);
+});
+
 test("3D looks: the sensor die's bond wires and the gold contacts take the pads' colour (and its picker)", async ({ page }) => {
   desktopOnly();
   await open3d(page, "./#/b/S206_32FPS/3d");
@@ -792,8 +822,8 @@ test("3D looks: the sensor die's bond wires and the gold contacts take the pads'
   expect(d.gold).toBe(d.pads);
   expect(d.coil).toBe("#BE7A5B");
   await open3d(page, `./#/b/S206_32FPS/3d?look=${GREEN}-paAA5522`);
+  await expect.poll(async () => (await viewData(page)).pads).toBe("#AA5522");
   d = await viewData(page);
-  expect(d.pads).toBe("#AA5522");
   expect(d.gold).toBe("#AA5522");
 });
 
@@ -803,7 +833,7 @@ test("3D: the photo surface shows the photo's own pixels (unlit, no tone mapping
   await open3d(page, `./#/b/${B}/3d?skin=photo&parts=0`);
   await page.getByRole("button", { name: "top", exact: true }).click();
   await settled(page);
-  await page.waitForTimeout(400);
+  await frames(page);
   const r = await page.evaluate(async (board) => {
     const mean = (d: Uint8ClampedArray, ok: (i: number) => boolean) => {
       const s = [0, 0, 0];
@@ -976,31 +1006,26 @@ test("3D: the axis legend turns with the camera; clicking Z looks straight down,
   desktopOnly();
   await open3d(page, "./#/b/Mosaic_PCB604_REV_B/3d");
   await expect(page.locator(".m3d-view .axis-gizmo")).toBeVisible();
-  const click = async (ball: string) => {
-    const b = (await hook(page)).balls;
-    await page.mouse.click(b[ball][0], b[ball][1]);
-    await page.waitForTimeout(100);
-    await settled(page);
-  };
   const dir = async () => {
     const s = await cam(page);
     const d = s.position.map((v, i) => v - s.target[i]), n = Math.hypot(...d);
     return { d: d.map((v) => v / n), up: s.up };
   };
-  await click("Z+");
-  let s = await dir();
-  expect(s.d[1]).toBeGreaterThan(0.999);
-  expect(s.up[2]).toBeLessThan(-0.999);
-  await page.waitForTimeout(600);
-  expect((await site(page)).cam?.split(",").length).toBe(9);
-  await click("X+");
-  s = await dir();
-  expect(s.d[0]).toBeGreaterThan(0.999);
+  // a click on a ball, then the camera ends looking along it (polled: the 380 ms turn takes ~1.2 s in software WebGL)
+  const click = async (ball: string, axis: number, sign: 1 | -1) => {
+    const b = (await hook(page)).balls;
+    await page.mouse.click(b[ball][0], b[ball][1]);
+    await expect.poll(async () => sign * (await dir()).d[axis]).toBeGreaterThan(0.999);
+    await settled(page);
+  };
+  await click("Z+", 1, 1);
+  expect((await dir()).up[2]).toBeLessThan(-0.999);
+  // the camera is saved to the URL 400 ms after the turn ends (site review 5, M1: a fixed 600 ms wait failed there)
+  await expect.poll(async () => (await site(page)).cam?.split(",").length).toBe(9);
+  await click("X+", 0, 1);
   // with the drawer open the legend is still there and clickable
   await page.getByRole("button", { name: /Customise/ }).first().click();
-  await click("Z-");
-  s = await dir();
-  expect(s.d[1]).toBeLessThan(-0.999);
+  await click("Z-", 1, -1);
 });
 
 test("3D looks: every board of a family has the SAME default colours, both faces (the owner's Blue / Green sets)", async ({ page }) => {
@@ -1036,11 +1061,11 @@ test("3D looks: every board of a family has the SAME default colours, both faces
 test("3D lighting: the parts are lit the same from every side (Compact_Pro: top = bottom = front = back = left = right)", async ({ page }) => {
   desktopOnly();
   await open3d(page, "./#/b/Compact_Pro_PN_714_REV_D/3d");
-  type H = { axisView: (n: string) => void; greyParts: () => void; ready: () => boolean };
+  type H = { axisView: (n: string) => void; greyParts: () => void; ready: () => boolean; frames: () => number };
   const partsMean = async (view: string) => {
     await page.evaluate((v) => (window as unknown as { __m3d: H }).__m3d.axisView(v), view);
     await settled(page);
-    await page.waitForTimeout(250);
+    await frames(page);
     // the pixels stay in the page: the parts' pixels = where the picture changes when the parts are hidden
     const grab = (keep: boolean) => page.evaluate((k) => {
       const gl = document.querySelector(".m3d-view canvas:not(.axis-gizmo)") as HTMLCanvasElement;
@@ -1061,10 +1086,12 @@ test("3D lighting: the parts are lit the same from every side (Compact_Pro: top 
     }, keep);
     await grab(true);
     await page.getByLabel("parts").uncheck();
-    await page.waitForTimeout(250);
+    await expect.poll(async () => (await site(page)).parts).toBe("0");
+    await frames(page);
     const mean = await grab(false);
     await page.getByLabel("parts").check();
-    await page.waitForTimeout(150);
+    await expect.poll(async () => (await site(page)).parts).toBeUndefined();
+    await frames(page);
     return mean;
   };
   // in their own colours (the parts differ between the faces: reported, not compared)
@@ -1072,6 +1099,7 @@ test("3D lighting: the parts are lit the same from every side (Compact_Pro: top 
   console.log(`parts brightness Compact_Pro, own colours: top ${top.toFixed(1)}, bottom ${bottom.toFixed(1)}`);
   // the lighting alone: every part in one grey matte, seen along each axis
   await page.evaluate(() => (window as unknown as { __m3d: H }).__m3d.greyParts());
+  await frames(page);
   const m: Record<string, number> = {};
   for (const v of ["top", "bottom", "front", "back", "left", "right"]) m[v] = await partsMean(v);
   console.log("parts brightness Compact_Pro, one grey: " + Object.entries(m).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(", "));
@@ -1083,7 +1111,7 @@ test("3D: the big round mask opening under the S304_9FPS sensor shows bare lamin
   await open3d(page, "./#/b/S304_9FPS/3d?parts=0");
   await page.getByRole("button", { name: "top", exact: true }).click();
   await settled(page);
-  await page.waitForTimeout(300);
+  await frames(page);
   for (const [x, y] of [[112.44, 104.08], [112.85, 115.29]]) {
     const rgb = await page.evaluate(([X, Y]) => {
       const h = (window as unknown as { __m3d: { screenOfKicad: (a: number, b: number) => [number, number] } }).__m3d;

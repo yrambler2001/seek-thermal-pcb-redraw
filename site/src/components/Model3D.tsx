@@ -290,6 +290,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const LIFT = 0.15;                                   // the lightest "black" of a part in L1-L3 (HSL, sRGB)
     // the state for the tests and the curious: on the view's element
     const mark = () => {
+      el.dataset.board = m.id;
       el.dataset.look = look ? lookString(look) : "current";
       el.dataset.family = boardFamily(m);
       el.dataset.pads = lookPal ? lookPal.F.finish : "";
@@ -390,7 +391,12 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     let skinReq = 0;
     const setSkin = async (s: Skin) => {
       curSkin = s;
+      // nothing is loaded before the model is in: the GLB callback asks for the surface in use, with the look parsed
+      // (site review 5, S1: at mount `look` was still null, so desktop fetched the old look's six AVIFs as well)
+      if (!loaded) return;
       const req = ++skinReq;
+      // data-ready = the surface SHOWN is loaded: cleared here, set below only by the request that is applied
+      delete el.dataset.ready;
       const useKicad = s === "kicad" || !m.skin;
       const useLook = look !== null && s === "render" && !useKicad;
       const set: "old" | "photo" | null = useKicad || useLook ? null : s === "photo" ? "photo" : "old";
@@ -480,6 +486,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       } else place("iso");
     };
     // for the tests (and dev close-ups): where things are
+    let frames = 0;                                     // frames drawn (the tests wait for frames, not for time)
     const toScreen = (p: THREE.Vector3) => {
       const v = p.clone().project(camera), r = renderer.domElement.getBoundingClientRect();
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
@@ -487,6 +494,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     (window as unknown as { __m3d?: unknown }).__m3d = {
       ...(DEV ? { THREE, scene, camera, controls } : {}),
       ready: () => loaded && !controls.animating,
+      frames: () => frames,
       centreOnScreen: () => toScreen(centre),
       boardCentreKicad: () => [centre.x + modelShift.x, centre.z + modelShift.z],
       targetKicad: () => [controls.target.x + modelShift.x, controls.target.z + modelShift.z],
@@ -628,12 +636,12 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       resolveLook(look);
       applyRig(look);
       mark();
+      setStatus("");                       // before setSkin: its "Loading the board surface..." stays until the maps are in
       setSkin(initial.current.skin);
       api.current!.parts(query.get("parts") !== "0");
       applyCam(initial.current.cam);
       savedCam = initial.current.cam;
       if (initial.current.part) pick(initial.current.part);
-      setStatus("");
     }, undefined, (err) => setStatus(`Could not load the model: ${String(err)}`));
 
     const ray = new THREE.Raycaster();
@@ -665,6 +673,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       // the environment turned with the camera: its bright ceiling up and behind the viewer, from every side
       if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(camera.quaternion).multiply(ENV_TILT));
       renderer.render(scene, camera);
+      frames++;
     });
     return () => {
       disposed = true;
@@ -678,6 +687,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       pmrem.dispose();
       el.removeChild(renderer.domElement);
       delete el.dataset.ready;
+      delete el.dataset.board;
       api.current = null;
     };
     // the model is loaded once per board; camera / parts / skin / look changes go through api
