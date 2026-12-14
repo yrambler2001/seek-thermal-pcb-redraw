@@ -6,6 +6,9 @@
 // URL state: sheet (index), part, net, z, cx, cy (sheet mm). The side panels collapse (src/components/Panels.tsx,
 // kinds schematic-left / -right) and the viewer goes full screen (src/components/Fullscreen.tsx; F), docs/SITE.md
 // section 29. The sheet keeps KiCad's paper look in both colour themes.
+// The hierarchy (docs/SITE.md section 31): a sheet block drawn on a sheet opens its sheet (hover: pointer + a blue
+// outline; Tab / Enter for the keyboard; the URL's `sheet`, so back / forward work); a sheet pin selects its net; the
+// breadcrumb at the top left of the drawing goes up.
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson } from "../data";
@@ -16,12 +19,39 @@ import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
 
 export interface SchData {
-  sheets: { n: number; path: string; name: string; svg: string; w: number; h: number }[];
+  // parent: the sheet whose block opens this one (null on the root)
+  sheets: { n: number; path: string; name: string; svg: string; w: number; h: number; parent?: number | null }[];
   symbols: { ref: string; s: number; unit: number; value: string; bbox: [number, number, number, number];
              pins: { num: string; name: string; x: number; y: number; net: string }[] }[];
   wires: { s: number; net: string; pts: [number, number, number, number] }[];
   labels: { s: number; t: string; x: number; y: number; kind: string; net: string }[];
   texts: { s: number; t: string; x: number; y: number; w: number; h: number }[];
+  // the sheet blocks drawn on sheet s, each opening sheet n (box in sheet mm, as KiCad's SVG draws it); its sheet pins
+  blocks?: SchBlock[];
+}
+export interface SchBlock { s: number; n: number | null; name: string; file: string; x: number; y: number; w: number; h: number;
+  pins: { name: string; x: number; y: number; net: string }[] }
+
+// a block's clickable area: its box plus the sheet name above it and the file name below (KiCad's default places)
+const BLOCK_TEXT_MM = 2.6;
+function inBlock(b: SchBlock, x: number, y: number, pad: number): boolean {
+  return x >= b.x - pad && x <= b.x + b.w + pad && y >= b.y - BLOCK_TEXT_MM && y <= b.y + b.h + BLOCK_TEXT_MM;
+}
+
+/** The sheets from the root down to sheet n (the sheets' parent, else the path's). */
+export function sheetChain(sheets: SchData["sheets"], n: number): SchData["sheets"] {
+  const byN = new Map(sheets.map((s) => [s.n, s]));
+  const byPath = new Map(sheets.map((s) => [s.path, s]));
+  const out: SchData["sheets"] = [];
+  let cur = byN.get(n);
+  while (cur && !out.includes(cur)) {
+    out.unshift(cur);
+    const up: SchData["sheets"][number] | undefined = cur.parent !== undefined
+      ? (cur.parent === null ? undefined : byN.get(cur.parent))
+      : (cur.path === "/" ? undefined : byPath.get(cur.path.replace(/[^/]+\/$/, "")));
+    cur = up;
+  }
+  return out;
 }
 
 function num(q: URLSearchParams, k: string): number | null {
@@ -148,9 +178,39 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     downAt.current = { x: e.clientX, y: e.clientY };
   };
+  // the hierarchy: the blocks on this sheet (each opens a sheet), their sheet pins
+  const blocks = useMemo(() => (data.blocks ?? []).filter((b) => b.s === sheet.n && b.n !== null && data.sheets.some((s) => s.n === b.n)),
+    [data, sheet.n]);
+  const openSheet = (n: number) => setQuery({ sheet: n, z: null, cx: null, cy: null });
+  const sheetPinAt = (x: number, y: number, tol: number) => {
+    for (const b of blocks) for (const q of b.pins) if (Math.hypot(q.x - x, q.y - y) <= tol) return { b, q };
+    return null;
+  };
+  const blockAt = (x: number, y: number, tol: number) => blocks.find((b) => inBlock(b, x, y, tol)) ?? null;
+  // hover (a mouse over the sheet, no button down): a block -> pointer + outline; a sheet pin -> pointer
+  const [hover, setHover] = useState("");
+  const [focusB, setFocusB] = useState(-1);
+  useEffect(() => { setHover(""); setFocusB(-1); }, [sheet.n]);
+  // a block reached with Tab: brought into view if it is off screen
+  const focusBlock = (i: number) => {
+    setFocusB(i);
+    const b = blocks[i];
+    const [X0, Y0] = toScreen(v, vp.w, vp.h, b.x, b.y), [X1, Y1] = toScreen(v, vp.w, vp.h, b.x + b.w, b.y + b.h);
+    if (Math.min(X0, X1) < 0 || Math.max(X0, X1) > vp.w || Math.min(Y0, Y1) < 0 || Math.max(Y0, Y1) > vp.h)
+      moveTo({ z: v.z, cx: b.x + b.w / 2, cy: b.y + b.h / 2 });
+  };
   const onMove = (e: React.PointerEvent) => {
     const p = ptrs.current, prev = p.get(e.pointerId);
-    if (!prev) return;
+    if (!prev) {
+      if (e.pointerType === "touch") return;
+      const rect = host.current!.getBoundingClientRect();
+      const [x, y] = toBoard(v, vp.w, vp.h, e.clientX - rect.left, e.clientY - rect.top);
+      const tol = Math.max(0.6, 6 / v.z);
+      const sp = sheetPinAt(x, y, tol);
+      const b = sp ? null : blockAt(x, y, tol / 2);
+      setHover(sp ? `p:${blocks.indexOf(sp.b)}:${sp.b.pins.indexOf(sp.q)}` : b ? `b:${blocks.indexOf(b)}` : "");
+      return;
+    }
     const rect = host.current!.getBoundingClientRect();
     if (p.size === 1) { setView(panBy(v, e.clientX - prev.x, e.clientY - prev.y)); p.set(e.pointerId, { x: e.clientX, y: e.clientY }); }
     else if (p.size === 2) {
@@ -172,6 +232,9 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
     const rect = host.current!.getBoundingClientRect();
     const [x, y] = toBoard(v, vp.w, vp.h, e.clientX - rect.left, e.clientY - rect.top);
     const tol = Math.max(0.6, 6 / v.z);
+    // a sheet pin (on a block's edge): its net
+    const sp = sheetPinAt(x, y, tol);
+    if (sp) { setQuery({ sheet: sheet.n, net: sp.q.net ? netForSch(sp.q.net) : null, part: null, pin: null }); return; }
     // a pin end
     for (const sy of data.symbols) {
       if (sy.s !== sheet.n) continue;
@@ -187,6 +250,9 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
       if (Math.hypot(x0 + t * dx - x, y0 + t * dy - y) <= tol) { setQuery({ sheet: sheet.n, net: netForSch(w.net), part: null, pin: null }); return; }
     }
     for (const lb of data.labels) if (lb.s === sheet.n && lb.net && Math.hypot(lb.x - x, lb.y - y) <= tol * 3) { setQuery({ sheet: sheet.n, net: netForSch(lb.net), part: null, pin: null }); return; }
+    // a sheet block (its box, its name, its file name): open its sheet
+    const blk = blockAt(x, y, tol / 2);
+    if (blk) { openSheet(blk.n!); return; }
     // a symbol body (the smallest)
     let best: string | null = null, area = Infinity;
     for (const sy of data.symbols) {
@@ -245,7 +311,20 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   const netPins = symbols.flatMap((s) => s.pins.filter((p) => schNets.has(p.net)));
   const netLabels = data.labels.filter((l) => l.s === sheet.n && schNets.has(l.net));
   const sheetsWithNet = new Set<number>();
-  if (schNets.size) for (const w of data.wires) if (schNets.has(w.net)) sheetsWithNet.add(w.s);
+  if (schNets.size) {
+    for (const w of data.wires) if (schNets.has(w.net)) sheetsWithNet.add(w.s);
+    for (const sy of data.symbols) if (sy.pins.some((p) => schNets.has(p.net))) sheetsWithNet.add(sy.s);
+    for (const b of data.blocks ?? []) if (b.pins.some((p) => schNets.has(p.net))) sheetsWithNet.add(b.s);
+  }
+  const netSheetPins = blocks.flatMap((b) => b.pins.filter((p) => schNets.has(p.net)));
+  // the blocks leading to the selected net (it is on their sheet or below)
+  const below = (n: number, depth = 0): boolean => sheetsWithNet.has(n) ||
+    (depth < 16 && (data.blocks ?? []).some((b) => b.s === n && b.n !== null && b.n !== n && below(b.n, depth + 1)));
+  const netBlocks = schNets.size ? blocks.filter((b) => below(b.n!)) : [];
+  const chain = sheetChain(data.sheets, sheet.n);
+  const hotB = hover.startsWith("b:") ? blocks[Number(hover.slice(2))] : focusB >= 0 ? blocks[focusB] : undefined;
+  const hotP = hover.startsWith("p:") ? (() => { const [, i, j] = hover.split(":"); return blocks[Number(i)]?.pins[Number(j)]; })() : undefined;
+  const sw = (px: number, min: number) => Math.max(min, px / c.z);
   const part = selPart ? parts?.get(selPart) : undefined;
   const rb = selPart && refBoard ? refBoard(selPart) : null;
 
@@ -265,9 +344,11 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
           <legend>Sheets</legend>
           <div className="lv-layers">
             {data.sheets.map((s) => (
-              <button key={s.n} className={s.n === sheet.n ? "on" : ""} aria-pressed={s.n === sheet.n}
-                      onClick={() => setQuery({ sheet: s.n, z: null, cx: null, cy: null })}>
-                {s.path === "/" ? "root" : s.path.replace(/^\/|\/$/g, "")}
+              // the hierarchy as a tree: indented by depth, the sheet's own name (its path in the title)
+              <button key={s.n} className={s.n === sheet.n ? "on" : ""} aria-pressed={s.n === sheet.n} title={s.path}
+                      style={{ paddingLeft: 6 + 12 * (sheetChain(data.sheets, s.n).length - 1) }}
+                      onClick={() => openSheet(s.n)}>
+                {s.path === "/" ? "root" : s.name}
                 {sheetsWithNet.has(s.n) && <span className="avail" title="the selected net is on this sheet">&#x25CF;</span>}
               </button>
             ))}
@@ -279,25 +360,52 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
           <button onClick={() => moveTo(null)}>fit</button>
         </div>
         {pdf && <p className="small"><a href={dataUrl(pdf)} target="_blank" rel="noopener">the PDF</a></p>}
-        <p className="small muted keys">Drag = pan, wheel / pinch = zoom. Click a symbol for its part, a pin, wire or label for its net. F: full screen.</p>
+        <p className="small muted keys">Drag = pan, wheel / pinch = zoom. Click a symbol for its part, a pin, wire or label for its net, a sheet block to open its sheet. F: full screen.</p>
       </aside>
       <PanelFold side="l" name="Sheets" open={leftOpen} onToggle={toggleLeft} />
-      <div className="lv-view sch-view" ref={host} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
-           onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }} role="application"
+      <div className={`lv-view sch-view${hotB || hotP ? " sch-hot" : ""}`} ref={host} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
+           onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }} onPointerLeave={() => setHover("")}
+           onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }} role="application"
            aria-label={`Schematic sheet ${sheet.name}`}>
         <div className="lv-stage sch-stage" style={{ width: W, height: H, transform: cssMatrix(v, vp.w, vp.h) }}>
           <img src={dataUrl(sheet.svg)} alt={`Schematic sheet ${sheet.name}`} draggable={false} />
           <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} className="sch-over">
+            {netBlocks.map((b) => <rect key={`n${b.n}`} x={b.x} y={b.y} width={b.w} height={b.h} className="sch-netblock" style={{ strokeWidth: sw(2, 0.3), strokeDasharray: `${sw(6, 1)} ${sw(4, 0.7)}` }} />)}
             {netWires.map((w, i) => <line key={i} x1={w.pts[0]} y1={w.pts[1]} x2={w.pts[2]} y2={w.pts[3]} className="sch-net" style={{ strokeWidth: Math.max(0.45, 3 / c.z) }} />)}
             {netPins.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={Math.max(0.9, 4 / c.z)} className="sch-pin" />)}
+            {netSheetPins.map((p, i) => <circle key={`sp${i}`} cx={p.x} cy={p.y} r={Math.max(0.9, 4 / c.z)} className="sch-pin" />)}
             {netLabels.map((l, i) => <circle key={i} cx={l.x} cy={l.y} r={Math.max(1.6, 6 / c.z)} className="sch-pin" />)}
             {selSym.map((s) => <rect key={s.unit} x={s.bbox[0] - 1} y={s.bbox[1] - 1} width={s.bbox[2] - s.bbox[0] + 2} height={s.bbox[3] - s.bbox[1] + 2} className="sch-sel" />)}
+            {/* the blocks: invisible until hovered / focused; focusable (Tab, then Enter or Space opens the sheet) */}
+            {blocks.map((b, i) => (
+              <rect key={`b${b.n}`} x={b.x} y={b.y} width={b.w} height={b.h} rx={sw(3, 0.4)}
+                    className={`sch-block${b === hotB ? " on" : ""}`} style={{ strokeWidth: sw(2.5, 0.35) }}
+                    tabIndex={0} role="link" aria-label={`Open sheet ${b.name}`}
+                    onFocus={() => focusBlock(i)} onBlur={() => setFocusB(-1)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(b.n!); } }} />
+            ))}
+            {hotP && <circle cx={hotP.x} cy={hotP.y} r={sw(7, 1.2)} className="sch-block on" style={{ strokeWidth: sw(2, 0.3) }} />}
           </svg>
         </div>
-        <div className="lv-info">sheet {sheet.path === "/" ? "root" : sheet.path} &middot; {data.sheets.length} sheets</div>
+        {chain.length > 1 && (
+          <nav className="sch-crumbs" aria-label="Sheet path" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
+               onPointerMove={(e) => { e.stopPropagation(); setHover(""); }}>
+            {chain.map((s, i) => (
+              <span key={s.n}>
+                {i > 0 && <span className="sep" aria-hidden="true">&rsaquo;</span>}
+                {i < chain.length - 1
+                  ? <button className="linklike" onClick={() => openSheet(s.n)}>{s.path === "/" ? "root" : s.name}</button>
+                  : <span aria-current="page">{s.name}</span>}
+              </span>
+            ))}
+          </nav>
+        )}
+        <div className="lv-info">{hotB ? <>{hotB.name}: click to open the sheet</>
+          : hotP ? <>sheet pin {hotP.name}{hotP.net ? <> &middot; {hotP.net}</> : null}</>
+          : <>sheet {sheet.path === "/" ? "root" : sheet.path} &middot; {data.sheets.length} sheets</>}</div>
       </div>
       <aside className="lv-sel pr" aria-label="Selection" aria-live="polite">
-        {!selPart && !netParam && <p className="small muted">Click a symbol for its part, a pin, wire or label for its net; search by reference or text.</p>}
+        {!selPart && !netParam && <p className="small muted">Click a symbol for its part, a pin, wire or label for its net, a sheet block to open its sheet; search by reference or text.</p>}
         {netParam && (
           <section>
             <h3>Net {netParam}</h3>

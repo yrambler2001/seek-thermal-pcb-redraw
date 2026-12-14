@@ -23,14 +23,18 @@ work/site/data, git-ignored):
                                      roughness / metalness and height maps (<S>_color_<N>.avif, _orm, _height), and the
                                      looks' class maps <S>_cls_{2048,4096}.webp (lossless) + palettes in _skin.json
   boards/<B>/schematic/<B>_schematic.pdf, boardview/<B>_boardview.html   copies
+  boards/<B>/schematic/sheet_<n>.svg, schematic.json   the sheets (kicad-cli) and their symbols, wires, labels, texts,
+                                     sheet blocks (docs/SITE.md sections 25, 31); pairs/<S>+<M>/schematic/ the same
   pairs/<S>+<M>/pair.json, <S>_<M>_schematic.pdf   the pair map's join table with both boards' nets, the pair PDF
 
---only STEPS   comma list of geometry, parts, svg, glb, render, photos, files (default all); index.json and the
+--only STEPS   comma list of geometry, parts, svg, glb, render, photos, skin, schematic, files (default all;
+               schematic also does the pairs' schematics); index.json and the
                boards' board.json are always rewritten from what is in DIR
 --check        the data checks (any problem -> exit 1): the SVG viewBoxes equal the frame; the origin equals
                board.yaml kicad_origin; the zone fills have the .kicad_pcb's polygon / point counts per layer; every pad
                position equals the board's IPC-D-356 (boardview/<B>.d356) within 3 um (its resolution: 0.1 mil); the copper artwork lies on the
-               rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); no personal data in any
+               rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); the schematic (every
+               symbol a part, every net cross-probed, every sheet block opening a sheet, inside its sheet); no personal data in any
                file (tools/publish_export.py's rules); the size budget (600 MB)
 --mask-colours FILE  a PREVIEW of proposed solder-mask colours (work/site/mask_colours.yaml: {board: {F: '#RRGGBB',
                B: ...}}): written into the scratch copy's stackup before the GLB / render export only; the board files
@@ -742,6 +746,83 @@ def step_skin(B: str, bout: Path, geo: dict):
 # body box, pins with their connection points and nets), its wires and labels with the net each belongs to (connectivity
 # on the sheet: wire ends, junctions, pins, labels; the net names from kicad-cli's netlist), its texts (search). Sheet mm,
 # y down, the SVG's own viewBox. tools/schcheck.py's reader of the .kicad_sch files places the symbols.
+# The hierarchy (docs/SITE.md section 31): `blocks` = the sheet blocks drawn on each sheet (s), each opening sheet n,
+# with its box as kicad-cli draws it and its sheet pins; each sheet's `parent` = the sheet whose block opens it.
+def _uf_root(parent: dict, a):
+    while parent.setdefault(a, a) != a:
+        parent[a] = parent[parent[a]]
+        a = parent[a]
+    return a
+
+
+def sheet_pin_nets(res: dict, state: dict, key, conflicts: list):
+    """The sheet pins' nets. kicad-cli's netlist lists symbol pins only; a sheet pin is on the net of its wire group on
+    the sheet drawing it, else on that of the hierarchical label of its name in the sheet it opens. Up the hierarchy
+    (deepest sheet first) a pin takes the child's label's net and gives it to its wire group (wires joining two blocks
+    only get a net so); then down again, a pin's net reaches the child's labels and their wires. The wire groups
+    (state[n]: union-find `parent`, `net` per group root, `ends` = the wire ends) are the ones build_schematic made."""
+    hier = {}
+    for lb in res["labels"]:
+        if lb["kind"] == "hierarchical_label":
+            hier.setdefault(lb["s"], {}).setdefault(lb["t"], []).append(lb)
+    blocks_of = {}
+    for b in res["blocks"]:
+        blocks_of.setdefault(b["s"], []).append(b)
+
+    def group(n, x, y):
+        k = key((x, y))
+        return _uf_root(state[n]["parent"], k) if k in state[n]["ends"] else None
+
+    def refresh(n):              # a group got a net: its wires and labels without one take it
+        for w in res["wires"]:
+            if w["s"] == n and not w["net"]:
+                w["net"] = state[n]["net"].get(group(n, w["pts"][0], w["pts"][1]), "")
+        for lb in res["labels"]:
+            if lb["s"] == n and not lb["net"]:
+                g = group(n, lb["x"], lb["y"])
+                lb["net"] = state[n]["net"].get(g, "") if g is not None else ""
+
+    if not any(b["pins"] for b in res["blocks"]):
+        return
+    for n in sorted(state, key=lambda i: -state[i]["depth"]):            # up
+        changed = False
+        for b in blocks_of.get(n, []):
+            for p in b["pins"]:
+                child = sorted({lb["net"] for lb in hier.get(b["n"], {}).get(p["name"], []) if lb["net"]})
+                if len(child) > 1:
+                    conflicts.append(f"sheet {b['name']}: hierarchical label {p['name']} on nets {child}")
+                g = group(n, p["x"], p["y"])
+                if g is not None:
+                    own = state[n]["net"].get(g)
+                    if own and child and own != child[0]:
+                        conflicts.append(f"sheet pin {b['name']}.{p['name']}: {own} on its sheet, {child[0]} inside")
+                    elif not own and child:
+                        state[n]["net"][g] = child[0]
+                        changed = True
+                    p["net"] = state[n]["net"].get(g, "")
+                if not p["net"] and child:
+                    p["net"] = child[0]
+        if changed:
+            refresh(n)
+    for n in sorted(state, key=lambda i: state[i]["depth"]):              # down
+        for b in blocks_of.get(n, []):
+            for p in b["pins"]:
+                g = group(n, p["x"], p["y"]) if not p["net"] else None
+                if g is not None:
+                    p["net"] = state[n]["net"].get(g, "")
+            c, changed = b["n"], False
+            if c not in state:
+                continue
+            for p in b["pins"]:
+                for lb in hier.get(c, {}).get(p["name"], []) if p["net"] else []:
+                    g = group(c, lb["x"], lb["y"])
+                    if g is not None and not state[c]["net"].get(g):
+                        state[c]["net"][g] = p["net"]
+                        changed = True
+            if changed:
+                refresh(c)
+
+
 def sch_netlist(root_sch: Path, tmp: Path) -> dict:
     xml = tmp / "_netlist.xml"
     run([KCLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", xml, root_sch])
@@ -773,8 +854,16 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
     d.mkdir(parents=True, exist_ok=True)
     for f in list(d.glob("sheet_*.svg")) + list(d.glob("schematic.json")):
         f.unlink()
-    res = {"sheets": [], "symbols": [], "wires": [], "labels": [], "texts": []}
+    res = {"sheets": [], "symbols": [], "wires": [], "labels": [], "texts": [], "blocks": []}
     conflicts = []                       # a wire group with two netlist nets: this reader's connectivity is wrong
+    # a block's target: the sheet with its path (load_hierarchy reads each file once, under its first path), else the
+    # sheet read from its file (a file used by two blocks)
+    n_by_label = {sh.label: n for n, sh in enumerate(sheets)}
+    n_by_file = {}
+    for n, sh in enumerate(sheets):
+        n_by_file.setdefault(sh.path, n)
+    state = {}                           # n -> the sheet's wire groups, for the sheet pins' nets (after the loop)
+    key = lambda p: (round(p[0], 3), round(p[1], 3))
     for n, sh in enumerate(sheets):
         name = "root" if sh.label == "/" else sh.label.strip("/").split("/")[-1]
         # kicad-cli names a sub-sheet's SVG by its whole path: <root>-<sheet>-<sub-sheet>.svg
@@ -796,14 +885,10 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
                 res["texts"].append({"s": n, "t": t, "x": float(tm.group(1)), "y": float(tm.group(2)), "w": float(tm.group(3)),
                                      "h": float(tm.group(4))})
         # connectivity on this sheet: union-find over points (0.001 mm)
-        key = lambda p: (round(p[0], 3), round(p[1], 3))
         parent = {}
 
-        def find_(a):
-            while parent.setdefault(a, a) != a:
-                parent[a] = parent[parent[a]]
-                a = parent[a]
-            return a
+        def find_(a, parent=parent):
+            return _uf_root(parent, a)
 
         def union(a, b):
             ra, rb = find_(a), find_(b)
@@ -860,10 +945,32 @@ def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) ->
         for a, b in sh.wires:
             res["wires"].append({"s": n, "net": group_net.get(find_(key(a)), ""), "pts": [round(a[0], 3), round(a[1], 3),
                                                                                            round(b[0], 3), round(b[1], 3)]})
+        # the sheet blocks drawn here: kicad-cli draws each as <rect x y width height> in these sheet mm
+        for b in sh.sheets:
+            tgt = n_by_label.get(f"{sh.label}{b['name']}/")
+            if tgt is None and b["file"]:
+                tgt = n_by_file.get((sh.path.parent / b["file"]).resolve())
+            pins = []
+            for p in b["pins"]:
+                k = key((p["x"], p["y"]))
+                pins.append({"name": p["name"], "x": round(p["x"], 3), "y": round(p["y"], 3),
+                             "net": group_net.get(find_(k), "") if k in ends else ""})
+            res["blocks"].append({"s": n, "n": tgt, "name": b["name"], "file": b["file"], "x": round(b["x"], 3),
+                                  "y": round(b["y"], 3), "w": round(b["w"], 3), "h": round(b["h"], 3), "pins": pins})
+        state[n] = {"parent": parent, "net": group_net, "ends": ends, "depth": sh.label.count("/")}
+    sheet_pin_nets(res, state, key, conflicts)
+    by_n = {s["n"]: s for s in res["sheets"]}
+    for s in res["sheets"]:
+        s["parent"] = None
+    for b in res["blocks"]:
+        if b["n"] in by_n and by_n[b["n"]]["parent"] is None and b["n"] != b["s"]:
+            by_n[b["n"]]["parent"] = b["s"]
     shutil.rmtree(tmp, ignore_errors=True)
     write_json(d / "schematic.json", res)
     st = {"sheets": len(res["sheets"]), "symbols": len(res["symbols"]), "wires": len(res["wires"]),
-          "wires_with_net": sum(1 for w in res["wires"] if w["net"]), "conflicts": conflicts}
+          "wires_with_net": sum(1 for w in res["wires"] if w["net"]), "blocks": len(res["blocks"]),
+          "sheet_pins": sum(len(b["pins"]) for b in res["blocks"]),
+          "sheet_pins_with_net": sum(1 for b in res["blocks"] for p in b["pins"] if p["net"]), "conflicts": conflicts}
     write_json(d / "_schematic_stats.json", st, pretty=True)
     return st
 
@@ -1076,6 +1183,51 @@ def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None, do_sc
 
 
 # ------------------------------------------------------------------------------------------------- checks
+def check_sch_blocks(sch: dict, who: str, problems: list) -> dict:
+    """The schematic's sheet blocks (docs/SITE.md section 31): every block opens a sheet of the data, lies inside the
+    sheet it is drawn on with its pins on its edge, every sheet but the root is opened by a block, and each sheet's
+    `parent` is the sheet of a block opening it."""
+    sheets = {s["n"]: s for s in sch["sheets"]}
+    blocks = sch.get("blocks")
+    if blocks is None:
+        problems.append(f"{who}: schematic.json has no blocks (site_data.py --only schematic)")
+        return {}
+    opened = {}
+    for b in blocks:
+        tag = f"{who}: sheet block {b['name']!r} on sheet {b['s']}"
+        if b["n"] not in sheets:
+            problems.append(f"{tag} opens no sheet of the data (n = {b['n']})")
+            continue
+        opened.setdefault(b["n"], set()).add(b["s"])
+        host = sheets.get(b["s"])
+        if host is None:
+            problems.append(f"{tag}: no such sheet")
+            continue
+        if not (0 <= b["x"] and 0 <= b["y"] and b["w"] > 0 and b["h"] > 0 and b["x"] + b["w"] <= host["w"]
+                and b["y"] + b["h"] <= host["h"]):
+            problems.append(f"{tag}: box {b['x']}, {b['y']}, {b['w']} x {b['h']} not inside the sheet "
+                            f"({host['w']} x {host['h']})")
+        for p in b["pins"]:
+            on_edge = (min(abs(p["x"] - b["x"]), abs(p["x"] - b["x"] - b["w"])) < 0.01 and b["y"] - 0.01 <= p["y"] <= b["y"] + b["h"] + 0.01) or \
+                      (min(abs(p["y"] - b["y"]), abs(p["y"] - b["y"] - b["h"])) < 0.01 and b["x"] - 0.01 <= p["x"] <= b["x"] + b["w"] + 0.01)
+            if not on_edge:
+                problems.append(f"{tag}: sheet pin {p['name']} at {p['x']}, {p['y']} not on the block's edge")
+    root = [s["n"] for s in sch["sheets"] if s["path"] == "/"]
+    for s in sch["sheets"]:
+        if s["path"] == "/":
+            if s.get("parent") is not None:
+                problems.append(f"{who}: the root sheet has a parent")
+            continue
+        if s["n"] not in opened:
+            problems.append(f"{who}: sheet {s['path']} is opened by no block")
+        elif s.get("parent") not in opened[s["n"]]:
+            problems.append(f"{who}: sheet {s['path']}: parent {s.get('parent')} is not a sheet with its block")
+    if len(root) != 1:
+        problems.append(f"{who}: {len(root)} root sheets")
+    return {"blocks": len(blocks), "sheet_pins": sum(len(b["pins"]) for b in blocks),
+            "sheet_pins_with_net": sum(1 for b in blocks for p in b["pins"] if p["net"])}
+
+
 def check_board(B: str, out: Path, problems: list):
     bout = out / "boards" / B
     geo = json.loads((bout / "geometry.json").read_text(encoding="utf-8"))
@@ -1193,7 +1345,7 @@ def check_board(B: str, out: Path, problems: list):
         for n in sorted(pcb_nets - reach, key=natkey)[:5]:
             problems.append(f"{B}: PCB net {n} reaches no schematic pin")
         st["schematic"] = {"symbols": len(sym), "parts_with_pins": len(with_pins), "nets": len(pcb_nets),
-                           "nets_cross_probed": len(pcb_nets & reach)}
+                           "nets_cross_probed": len(pcb_nets & reach), **check_sch_blocks(sch, B, problems)}
     else:
         problems.append(f"{B}: schematic/schematic.json missing")
     # alignment
@@ -1231,6 +1383,7 @@ def check_pair(p: dict, out: Path, problems: list):
     stj = sj.parent / "_schematic_stats.json"
     for c in (json.loads(stj.read_text(encoding="utf-8")).get("conflicts", []) if stj.exists() else [])[:5]:
         problems.append(f"pair {pid}: schematic: {c}")
+    check_sch_blocks(sch, f"pair {pid}", problems)
     net = {(sy["ref"], q["num"]): q["net"] for sy in sch["symbols"] for q in sy["pins"]}
     pre = p.get("prefixes") or {}
     apart = {x for c in p.get("contacts") or [] if not c.get("join") for x in c.get("pins") or []}   # the pair map's open contacts

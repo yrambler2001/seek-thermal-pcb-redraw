@@ -232,11 +232,14 @@ interface PairData { id: string; sensor: string; main: string; complete: string;
   mate: { a: { board: string; ref: string }; b: { board: string; ref: string }; pins: [string, string][] }[];
   contacts: { pins: [string, string]; join: boolean; note: string }[];
   joins: { a_pin: string; b_pin: string; a_net: string; b_net: string; pair_net: string }[] }
-interface SchematicData { sheets: { n: number; path: string; name: string; svg: string; w_mm: number; h_mm: number }[];
+interface SchematicData { sheets: { n: number; path: string; name: string; svg: string; w_mm: number; h_mm: number;
+                                   parent: number | null }[];
   texts: { s: number; t: string; x: number; y: number; w: number; h: number }[];
   symbols: { ref: string; s: number; bbox: [number, number, number, number];
              pins: { num: string; x: number; y: number; net: string }[] }[];
-  wires: { s: number; net: string; pts: number[] }[]; pcb_nets: Record<string, number> }
+  wires: { s: number; net: string; pts: number[] }[]; pcb_nets: Record<string, number>;
+  blocks: { s: number; n: number; name: string; file: string; x: number; y: number; w: number; h: number;   // section 31
+            pins: { name: string; x: number; y: number; net: string }[] }[] }
 ```
 
 Normalised layer SVG: KiCad exports in page mode (`--page-size-mode 0`: user units = KiCad mm), then `site_data.py`
@@ -967,3 +970,36 @@ Chosen by the owner from the variants in `work/site/looks/` (LOOKS.md: the conta
   keeps the board's centre on a line (also from an old top-view link restored by back); the pivot on Nano; the axis
   legend (Z = straight down, X = from the right, with the drawer open). Screenshots (drawer closed / open, dark /
   light, 1920 / 1440 / 390): `work/site/looks/ui/`.
+
+## 31. Sheet blocks open their sheets (the owner, 2026-12-14)
+
+The owner: the sheet blocks drawn on the root (Power, MCU, USB, Camera ...) were not clickable in the Schematic tab.
+- **Data** (`tools/site_data.py` step `schematic`): schematic.json gains `blocks`, one per sheet block: `s` the sheet it
+  is drawn on, `n` the sheet it opens (by its path; a file used by two blocks: by its file), `name`, `file`, the box
+  `x y w h` in sheet mm (kicad-cli draws it as that `<rect>` in the SVG's viewBox), and its sheet pins (`name`, `x`,
+  `y`, `net`); each sheet gets `parent` (the sheet whose block opens it; null on the root). kicad-cli's netlist lists
+  symbol pins only, so a sheet pin's net is its wire group's on the sheet drawing it, else the net of the
+  hierarchical label of its name inside (up the hierarchy, deepest sheet first; then down again to the child's
+  labels): wires joining two blocks only get a net that way. None of the nine boards and five pairs has sheet pins
+  (their sheets join by global labels and power symbols): 4 blocks on each camera board, 2-4 on the sensor boards, 8-10
+  per pair (root -> the two boards -> their sheets), 0 sheet pins. A synthetic copy of S304_Nano_27FPS with three
+  sheet pins (two joined by a root wire, through hierarchical labels beside the PCLK global labels) checked the nets:
+  PCLK on both pins and the root wire, none on the lone pin, no conflicts. Everything else in schematic.json is
+  unchanged (compared file by file).
+- **`--check`**: every block opens a sheet of the data, lies inside the sheet it is drawn on, its pins on its edge;
+  every sheet but the root is opened by a block and its `parent` is one of them; one root (boards and pairs).
+- **Schematic tab** (`site/src/components/Schematic.tsx`, the same component on the pair pages): a block under the
+  mouse (its box, its name above, its file name below) shows the pointer and a blue outline (#1f6fff: on KiCad's
+  paper in both themes, apart from the net's magenta and the part's yellow) and the info line "Power: click to open
+  the sheet"; a click opens its sheet (`sheet` in the URL, a history entry: back / forward); Tab reaches the blocks
+  (outlined; brought into view if off screen), Enter / Space opens. A sheet pin is hit before its block: a click
+  selects its net (as a label does), the selected net's sheet pins are marked, and the blocks leading to the selected
+  net (it is on their sheet or below) are dashed in the net's colour. A breadcrumb at the drawing's top left
+  ("root > Nano_PCB5070_REV_8 > Power"; hidden on the root), each level a button. The sheet list is the hierarchy as
+  an indented tree of sheet names (the full path as its title): the pairs' long paths had pushed the net dots out of
+  the panel. Search, the part / pin / net cross-probing and the unit-sheet choice are unchanged.
+- **Tests** (smoke): Mosaic's root: hover (outline, pointer, info line), click -> /Power/ in the URL, back / forward,
+  the breadcrumb's root, Tab + Enter opens MCU; the pair S304_Nano_27FPS + Nano_PCB5070_REV_8: root -> the board's
+  block -> its Power block, the breadcrumb's middle level, back; a sheet pin put into Mosaic's data (page.route):
+  its click selects GND and stays on the root. Screenshots: `work/site/sheets/`.
+- Redo the data: `python tools/site_data.py --only schematic --check` (all boards and pairs, ~70 s).

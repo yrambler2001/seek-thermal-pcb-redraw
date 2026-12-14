@@ -153,6 +153,19 @@ table { border-collapse: collapse; }
 .sch-net { stroke: #ff2fc8; stroke-width: 0.5; stroke-linecap: round; opacity: 0.85; }
 .sch-pin { fill: #ff2fc8; opacity: 0.9; }
 .sch-sel { fill: #ffd34a33; stroke: #e0a800; stroke-width: 0.5; }
+/* the hierarchy (docs/SITE.md section 31): a sheet block under the pointer / keyboard focus in blue (reads on KiCad's
+   paper in both themes, apart from the net's magenta and the part's yellow); the blocks leading to the selected net
+   dashed in the net's colour; the breadcrumb at the drawing's top left */
+.sch-view.sch-hot { cursor: pointer; }
+.sch-block { fill: transparent; stroke: none; }
+.sch-over .sch-block:focus-visible { outline: none; }
+.sch-block.on { fill: #1f6fff1a; stroke: #1f6fff; }
+.sch-netblock { fill: none; stroke: #ff2fc8; opacity: 0.85; }
+.sch-crumbs { position: absolute; left: 8px; top: 8px; z-index: 3; display: flex; align-items: center; max-width: calc(100% - 64px);
+              overflow-x: auto; white-space: nowrap; font-size: 0.8rem; color: #e8eef4; background: #000b; padding: 2px 8px;
+              border-radius: 4px; cursor: default; }
+.sch-crumbs .linklike { color: #9fd3ff; }
+.sch-crumbs .sep { margin: 0 6px; opacity: 0.7; }
 .sch-hits { list-style: none; padding: 0; margin: 0 0 8px; max-height: 30vh; overflow-y: auto; }
 /* the pin table's name and net columns wrap long names inside the panel, the net links left-aligned (site review 4, N1) */
 .sch .lv-sel .pins td:nth-child(n+2) { overflow-wrap: anywhere; }

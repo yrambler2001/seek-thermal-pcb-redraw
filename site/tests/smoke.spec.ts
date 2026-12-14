@@ -308,6 +308,106 @@ test("pair: each board preview links to its board at the joined pin", async ({ p
   await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?part=J3&pin=23&net=PCLK/);
 });
 
+// ---- the hierarchy: sheet blocks open their sheets (docs/SITE.md section 31)
+type Block = { s: number; n: number; name: string; x: number; y: number; w: number; h: number;
+               pins: { name: string; x: number; y: number; net: string }[] };
+const schSheet = (page: Page) => page.evaluate(() => (window as unknown as { __sch?: SchHook }).__sch?.sheet);
+/** the screen point (page coordinates) of a sheet point (mm) on the schematic shown */
+async function schPoint(page: Page, x: number, y: number): Promise<[number, number]> {
+  const [X, Y] = await page.evaluate(([px, py]) => (window as unknown as { __sch: SchHook }).__sch.screenOf(px, py), [x, y]);
+  const box = (await page.locator(".sch-view").boundingBox())!;
+  return [box.x + X, box.y + Y];
+}
+
+test("schematic: a root sheet block opens its sheet (hover, click, back / forward, breadcrumb, keyboard)", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/Mosaic_PCB604_REV_B/schematic");
+  await expect.poll(() => schSheet(page)).toBe(0);
+  const data = await (await page.request.get("data/boards/Mosaic_PCB604_REV_B/schematic/schematic.json")).json();
+  const blk = (data.blocks as Block[]).find((b) => b.s === 0 && b.name === "Power")!;
+  expect(data.sheets.find((s: { n: number }) => s.n === blk.n).path).toBe("/Power/");
+  await expect(page.locator(".sch-crumbs")).toHaveCount(0);           // the root has nothing above it
+  // hover: the pointer and the outline
+  const [X, Y] = await schPoint(page, blk.x + blk.w / 2, blk.y + blk.h / 2);
+  await page.mouse.move(X, Y);
+  await expect(page.locator(".sch-block.on")).toHaveCount(1);
+  expect(await page.locator(".sch-view").evaluate((el) => getComputedStyle(el).cursor)).toBe("pointer");
+  await expect(page.locator(".sch-view .lv-info")).toContainText("Power: click to open");
+  // click: the sheet opens, in the URL
+  await page.mouse.click(X, Y);
+  await expect.poll(async () => (await site(page)).sheet).toBe(String(blk.n));
+  await expect.poll(() => schSheet(page)).toBe(blk.n);
+  const crumbs = page.getByRole("navigation", { name: "Sheet path" });
+  await expect(crumbs).toContainText("root");
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText("Power");
+  // back / forward
+  await page.goBack();
+  await expect.poll(() => schSheet(page)).toBe(0);
+  await page.goForward();
+  await expect.poll(() => schSheet(page)).toBe(blk.n);
+  // the breadcrumb goes up
+  await crumbs.getByRole("button", { name: "root" }).click();
+  await expect.poll(async () => (await site(page)).sheet).toBe("0");
+  await expect.poll(() => schSheet(page)).toBe(0);
+  // the keyboard: a focused block opens with Enter
+  const mcu = (data.blocks as Block[]).find((b) => b.s === 0 && b.name === "MCU")!;
+  await page.locator('.sch-over [aria-label="Open sheet MCU"]').focus();
+  await expect(page.locator(".sch-block.on")).toHaveCount(1);
+  await page.keyboard.press("Enter");
+  await expect.poll(() => schSheet(page)).toBe(mcu.n);
+  expect(errs).toEqual([]);
+});
+
+test("pair schematic: the root's board block, then its sub-sheet block; the breadcrumb goes back", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8");
+  await page.locator(".sch-view").scrollIntoViewIfNeeded();
+  await expect.poll(() => schSheet(page)).toBe(0);
+  const data = await (await page.request.get("data/pairs/S304_Nano_27FPS-Nano_PCB5070_REV_8/schematic/schematic.json")).json();
+  const board = (data.blocks as Block[]).find((b) => b.s === 0 && b.name === "Nano_PCB5070_REV_8")!;
+  let [X, Y] = await schPoint(page, board.x + board.w / 2, board.y + board.h / 2);
+  await page.mouse.click(X, Y);
+  await expect.poll(() => schSheet(page)).toBe(board.n);
+  const power = (data.blocks as Block[]).find((b) => b.s === board.n && b.name === "Power")!;
+  [X, Y] = await schPoint(page, power.x + power.w / 2, power.y + power.h / 2);
+  await page.mouse.click(X, Y);
+  await expect.poll(() => schSheet(page)).toBe(power.n);
+  expect(data.sheets.find((s: { n: number }) => s.n === power.n).path).toBe("/Nano_PCB5070_REV_8/Power/");
+  const crumbs = page.getByRole("navigation", { name: "Sheet path" });
+  await expect(crumbs).toHaveText(/root\s*›\s*Nano_PCB5070_REV_8\s*›\s*Power/);
+  await crumbs.getByRole("button", { name: "Nano_PCB5070_REV_8" }).click();
+  await expect.poll(() => schSheet(page)).toBe(board.n);
+  await page.goBack();
+  await expect.poll(() => schSheet(page)).toBe(power.n);
+  expect(errs).toEqual([]);
+});
+
+test("schematic: a sheet pin click selects its net (a pin put into the data), not the block", async ({ page }) => {
+  // no hierarchy of the project has sheet pins (the sheets join by global labels): one is added to Mosaic's Power block
+  let net = "";
+  await page.route("**/boards/Mosaic_PCB604_REV_B/schematic/schematic.json", async (route) => {
+    const res = await route.fetch();
+    const j = await res.json();
+    const b = (j.blocks as Block[]).find((x) => x.s === 0 && x.name === "Power")!;
+    net = (j.wires as { s: number; net: string }[]).find((w) => w.s === b.n && w.net === "GND")!.net;
+    b.pins.push({ name: "GND", x: b.x, y: b.y + 5.08, net });
+    await route.fulfill({ response: res, json: j });
+  });
+  await page.goto("./#/b/Mosaic_PCB604_REV_B/schematic");
+  await expect.poll(() => schSheet(page)).toBe(0);
+  const data = await (await page.request.get("data/boards/Mosaic_PCB604_REV_B/schematic/schematic.json")).json();
+  const b = (data.blocks as Block[]).find((x) => x.s === 0 && x.name === "Power")!;
+  const [X, Y] = await schPoint(page, b.x, b.y + 5.08);
+  await page.mouse.click(X, Y);
+  await expect.poll(async () => (await site(page)).net).toBe("GND");
+  expect((await site(page)).sheet).toBe("0");
+  expect(await schSheet(page)).toBe(0);
+  await expect(page.locator(".lv-sel h3").first()).toHaveText("Net GND");
+  await expect(page.locator(".sch-over circle.sch-pin")).not.toHaveCount(0);
+  await expect(page.locator(".sch-netblock").first()).toBeAttached();   // the blocks leading to the net
+  expect(net).toBe("GND");
+});
+
 // ---- the small leftovers of the reviews (cp4 N1 / N2, cp2 N1)
 test("schematic: long net names in the pin table wrap inside the panel (desktop and 390 px)", async ({ page }) => {
   await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?part=U2&pin=F1");
