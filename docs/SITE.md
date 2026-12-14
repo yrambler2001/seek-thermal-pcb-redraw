@@ -650,8 +650,12 @@ Sizes of the built site (`site/dist`, 120 MB): photo previews 70 MB (4096: 49, 2
 73 kB, 3D chunk 169 kB). Phase B adds the tiles (~170 MB) and drops the 4096 previews.
 
 Pending for the CI integration (not testable here):
-1. `kicad-cli pcb render` / `pcb export glb` in the headless `kicad/kicad:10.0.8-full` container (`xvfb-run` if the
-   render needs a display); the Linux wheels of Pillow (AVIF) / OpenCV through `tools/ci_setup.sh`.
+1. Tested locally 2026-12-14 in `kicad/kicad:10.0.8-full` (Docker, `--memory 8g --cpus 4`, a clone of the commit,
+   `tools/ci_setup.sh`, the release-style export as `PCB_OUTPUT_ROOT`): Pillow's Linux wheel has AVIF, OpenCV 5.1;
+   `site_data.py --boards Nano_PCB5070_REV_8,S304_Nano_27FPS --jobs 2 --check` exit 0 in 438 s, memory peak 4.5 GB,
+   0 problems; `kicad-cli pcb render` runs headless with no display (no `xvfb-run` needed); the alignment numbers
+   equal the Windows run's. release.yml's per-board / per-pair zip step, taken from the committed file, makes the 14
+   zips with the right folders. Expected on a 4-CPU / 16 GB runner with `--jobs 4`: ~25-30 min for the nine boards.
 2. `site_data.py` on the extracted release zip (`PCB_OUTPUT_ROOT`): the zip has the layout of `output/`, the
    boardview `.d356`, the schematic PDFs and the KiCad projects; it lacks the layer photos inside the `.kicad_pcb`
    (stripped), which the site does not use. Checked on Windows with the last local export (`work/github/export`,
