@@ -664,3 +664,25 @@ Pending for the CI integration (not testable here):
 4. The `workflow_run` tag (`head_branch`) on the first release; Settings -> Pages -> Source: GitHub Actions (owner).
 5. The measured mask colours (section 19): applied and rebuilt 2026-12-14; the site data regenerated from that build
    (renders and GLBs in the measured colours).
+
+## 22. The owner's review of phase A (2026-12-14) and what changed
+
+- **3D look** ("no light", "black models very black", "traces almost the PCB colour at an angle"): an environment map
+  (RoomEnvironment) + key / fill / rim lights, neutral tone mapping; parts' materials that came without metalness /
+  roughness (glTF's default: rough metal) become semi-glossy plastic (dark / coloured) or metal (light grey). The board's
+  faces get a **skin** (`tools/site_data.py` step `skin`, `boards/<B>/skin/`): KiCad's artwork (copper, mask openings,
+  silk, holes) painted in the board's colours: the mask over bare laminate = the measured `board.yaml` colour, the mask
+  over copper = its median on the board's own mask photo (e.g. Nano_PCB5070_REV_8 #2F5B84 / #1D606B, Mosaic_PCB604_REV_B
+  #1E7D68 / #60A265), the exposed copper = the finish (ENIG gold), the silk = `silk_color`; with a roughness / metalness
+  map (glossy mask 0.28, metallic finish) and a height map (copper and silk above the mask: the traces catch the light
+  at grazing angles). A **photo skin** puts the board's aligned F.Mask / B.Mask photos on the faces. Choice in the 3D
+  tab: measured colours (default) / photos / KiCad (KiCad's own mask and silk meshes); URL `skin`. Textures: colour
+  2048 / 4096 px, roughness-metalness and height 2048 px, AVIF: 4.8 MB for the nine boards. Comparisons (photo | before
+  | measured colours | photo skin; top, bottom, angled, grazing; three boards): `work/site/screens/3d_*.png`.
+- **Layers**: the X-ray group lists X-ray 1 (the raw X-ray, the inner layers' photo) and X-rays 2-4; a Photos group
+  lists every photo on its own (no KiCad drawing). Entry ids `photo:<slug>` in `l`.
+- **Orientation** (Layers and Boardview): rotate by 90 degrees or freely (slider), flip left-right / up-down,
+  independent of the top / bottom side, reset; URL `rot`, `fh`, `fv` (`src/viewxf.ts`: one transform for drawing,
+  photo, swipe line and every hit test). The Boardview page (`tools/boardview_page.html`) has the same controls (keys
+  r / R / h / v), keeps them in its own hash and reports them to the site (postMessage), which keeps them in its URL;
+  narrow screens: the page's side panel goes below the board. `boardview.py --check`: nine boards, 0 errors.

@@ -71,6 +71,14 @@ export interface LayerInfo {
   photo?: string;
 }
 
+export interface SkinFace {
+  color: Record<string, string>;
+  orm: string;
+  height: string;
+  colours: Record<string, string>;
+  photo: Record<string, string> | null;
+}
+
 export interface BoardMeta {
   id: string;
   group: "camera" | "sensor";
@@ -106,6 +114,7 @@ export interface BoardMeta {
   layers: LayerInfo[];
   photos: PhotoInfo[];
   renders: Partial<Record<"top" | "bottom" | "iso" | "thumb", string>>;
+  skin: (Record<"F" | "B", SkinFace> & { outline_mm: number[][][] }) | null;
   model3d: { glb: string; bytes: number } | null;
   files: Partial<Record<"schematic_pdf" | "boardview_html", { src: string; bytes: number }>>;
   downloads: Download[];

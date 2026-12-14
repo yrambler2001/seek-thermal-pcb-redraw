@@ -100,7 +100,7 @@ table { border-collapse: collapse; }
 .lv-view { position: relative; overflow: hidden; background: var(--stage); border-radius: 8px; touch-action: none; cursor: grab;
            user-select: none; }
 .lv-view:active { cursor: grabbing; }
-.lv-stage { position: absolute; transform-origin: 50% 50%; }
+.lv-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .lv-stage.dark { background: #0d1a16; }
 .lv-photo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lv-render { position: absolute; inset: 0; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat;

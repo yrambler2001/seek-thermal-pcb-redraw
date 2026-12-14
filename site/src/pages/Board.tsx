@@ -1,7 +1,7 @@
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, Download, Part, SiteIndex } from "../types";
 import { dataUrl, mb, releaseAsset, repoTree, useJson } from "../data";
-import { boardHref, href, TABS, type Tab } from "../router";
+import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
 
 const Model3D = lazy(() => import("../components/Model3D"));
@@ -38,7 +38,7 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
           {tab === "overview" && <Overview index={index} m={m} />}
           {tab === "3d" && <Suspense fallback={<p className="muted">Loading the 3D viewer...</p>}><Model3D m={m} query={query} /></Suspense>}
           {tab === "layers" && <LayerView index={index} m={m} query={query} />}
-          {tab === "boardview" && <Boardview m={m} />}
+          {tab === "boardview" && <Boardview m={m} query={query} />}
           {tab === "schematic" && <Schematic m={m} />}
           {tab === "downloads" && <Downloads index={index} m={m} />}
         </>
@@ -155,18 +155,36 @@ function PartRow({ p, open, toggle }: { p: Part; open: boolean; toggle: () => vo
   );
 }
 
-function Boardview({ m }: { m: BoardMeta }) {
+function Boardview({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
   const f = m.files.boardview_html;
+  // the page's view state (side, rotation, flips) goes in through its own hash once, and comes back by postMessage
+  const first = useRef(query);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow || !e.data?.boardview) return;
+      const b = e.data.boardview as { side: string; rot: number; fh: boolean; fv: boolean };
+      setQuery({ side: b.side === "B" ? "bottom" : null, rot: b.rot || null, fh: b.fh ? "1" : null, fv: b.fv ? "1" : null }, true);
+    };
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, []);
   if (!f) return <p>No boardview page in this build.</p>;
+  const q0 = first.current, h = new URLSearchParams();
+  if (q0.get("side") === "bottom") h.set("side", "B");
+  if (q0.get("rot")) h.set("rot", q0.get("rot")!);
+  if (q0.get("fh") === "1") h.set("fh", "1");
+  if (q0.get("fv") === "1") h.set("fv", "1");
   const url = dataUrl(f.src);
   return (
     <div className="embed">
       <p className="small muted">
-        The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins).
-        The <code>.brd</code> file for OpenBoardView / FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
+        The boardview page of the release (click a pad: its net on both sides; click a part: value, order code, pins;
+        rotate and flip the view with the buttons or r / R / h / v). The <code>.brd</code> file for OpenBoardView /
+        FlexBV is in the <a href={boardHref(m.id, "downloads")}>downloads</a>.{" "}
         <a href={url} target="_blank" rel="noopener">Open on its own</a>
       </p>
-      <iframe title={`Boardview of ${m.id}`} src={url} />
+      <iframe ref={frame} title={`Boardview of ${m.id}`} src={url + (h.toString() ? "#" + h.toString() : "")} />
     </div>
   );
 }

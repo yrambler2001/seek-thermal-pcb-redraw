@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "glb": "node scripts/glb.mjs",
     "test:smoke": "playwright test",
-    "screens": "node scripts/screens.mjs"
+    "screens": "node scripts/screens.mjs",
+    "screens3d": "node scripts/screens3d.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

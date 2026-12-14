@@ -82,7 +82,7 @@ PREVIEWS = (1024, 2048, 4096)
 Q_PREVIEW = 55              # AVIF quality of the previews (the tiles of phase B: q50, the owner's answer 3)
 Q_RENDER = 60
 BUDGET_MB = 600
-STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "files")
+STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "skin", "files")
 NON_CU = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab", "Edge.Cuts"]
 # the app's layer colours (KiCad's default theme, slightly lifted for a dark background)
 COLOURS = {"F.Cu": "#c83434", "In1.Cu": "#7fc87f", "In2.Cu": "#ce7d2c", "In3.Cu": "#4fcbcb", "In4.Cu": "#db628b",
@@ -449,6 +449,128 @@ def step_photos(B: str, bout: Path, geo: dict) -> list:
     return res
 
 
+
+# ------------------------------------------------------------------------------------------------- 3D skin
+# The board's two faces as textures for the 3D view (docs/SITE.md section 21): KiCad's own artwork (art.json: copper,
+# mask openings, silk) painted in the board's colours: the mask over bare laminate = board.yaml's measured stack-up
+# colour, the mask over copper = its median on the board's own rectified mask photo (copper under the mask reads
+# clearly lighter / greener there), the exposed copper = the surface finish, the silkscreen = board.yaml silk_color.
+# Plus a roughness / metalness map (glossy mask, metallic finish) and a height map (copper and silk stand above the
+# mask). Same box as the photos (the frame's box), so the photo skin and the painted skin share one UV mapping.
+SKIN_PX = (2048, 4096)
+FINISH_RGB = {"ENIG": (201, 166, 90), "hard_gold": (212, 175, 55), "HASL_SnPb": (198, 198, 192),
+              "HASL_leadfree": (198, 198, 192), "ImAg": (208, 208, 208), "ImSn": (200, 200, 196),
+              "OSP": (200, 125, 74), "none": (184, 115, 51)}
+SILK_RGB = {"white": (240, 240, 236), "yellow": (232, 212, 77), "black": (32, 32, 32)}
+LAMINATE_RGB = (142, 138, 92)      # bare FR-4 in a mask opening without copper (the photos' olive laminate)
+HOLE_RGB = (20, 20, 20)
+# roughness, metalness per class (glTF convention: G = roughness, B = metalness)
+MAT = {"mask": (0.28, 0.0), "silk": (0.75, 0.0), "finish": (0.22, 1.0), "laminate": (0.75, 0.0), "hole": (1.0, 0.0)}
+HEIGHT = {"mask": 110, "mask_cu": 150, "finish": 120, "laminate": 40, "silk": 200, "hole": 0}
+
+
+def hex_rgb(c, default):
+    c = str(c or "")
+    if re.fullmatch(r"#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?", c):
+        return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+    return default
+
+
+def polys_fill(polys, shape, S, M, value=255, img=None):
+    im = np.zeros(shape, np.uint8) if img is None else img
+    SH = 4
+    F = S * (1 << SH)
+    for poly in polys:
+        rings = [np.round((np.asarray(r, float).reshape(-1, 2) / 25.4 + M) * F - 0.5 * (1 << SH)).astype(np.int32)
+                 for r in poly]
+        cv2.fillPoly(im, rings, value, cv2.LINE_8, SH)
+    return im
+
+
+def over_copper_colour(B: str, bout: Path, geo: dict, art: dict, side: str, laminate):
+    """The median of the mask over copper on the board's own rectified mask photo (its 2048 preview)."""
+    ent = next((e for e in photo_entries(B) if f"{side}.Mask" in e["layers"]), None)
+    if not ent:
+        return None
+    f = bout / "photos" / slug("+".join(ent["layers"])) / "preview_2048.avif"
+    if not f.exists():
+        return None
+    img = np.asarray(Image.open(f).convert("RGB"))
+    H, W = img.shape[:2]
+    S = S_PX_PER_MIL * W / frame_of(geo)["grid_px"][0]
+    M = MARGIN_MIL
+    ker = lambda mil: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * max(1, int(round(mil * S))) + 1,) * 2)
+    inside = cv2.erode(polys_fill(geo["outline"], (H, W), S, M), ker(20))
+    excl = cv2.dilate(polys_fill(art[f"{side}.Mask"], (H, W), S, M) | polys_fill(art[f"{side}.SilkS"], (H, W), S, M), ker(4))
+    cu = polys_fill(art["F.Cu" if side == "F" else "B.Cu"], (H, W), S, M)
+    over = cv2.erode(cu, ker(3)) > 0
+    ok = (inside > 0) & (excl == 0) & over
+    if ok.sum() < 500:
+        return None
+    return tuple(int(v) for v in np.median(img[ok], 0))
+
+
+def step_skin(B: str, bout: Path, geo: dict):
+    art = json.loads((bout / "art.json").read_text(encoding="utf-8"))["layers"]
+    by = yaml.safe_load((paths.board_dir(B) / "decisions" / "board.yaml").read_text(encoding="utf-8"))
+    stack = {e.get("layer"): e.get("color") for e in by.get("stackup", []) if e.get("layer")}
+    fin = FINISH_RGB.get(by.get("finish", "none"), FINISH_RGB["none"])
+    silk = SILK_RGB.get(str(by.get("silk_color", "white")).lower(), SILK_RGB["white"])
+    fr = frame_of(geo)
+    W8, H8 = fr["grid_px"]
+    d = bout / "skin"
+    d.mkdir(parents=True, exist_ok=True)
+    info = {}
+    for side, cu_l in (("F", "F.Cu"), ("B", "B.Cu")):
+        lam = hex_rgb(stack.get(f"{side}.Mask"), (30, 110, 70))
+        cu_col = over_copper_colour(B, bout, geo, art, side, lam) or tuple(min(255, int(v * 1.25)) for v in lam)
+        k = max(SKIN_PX) / max(W8, H8)
+        W, H = round(W8 * k), round(H8 * k)
+        S = S_PX_PER_MIL * k
+        M = MARGIN_MIL
+        cu = polys_fill(art[cu_l], (H, W), S, M) > 0
+        opening = polys_fill(art[f"{side}.Mask"], (H, W), S, M) > 0
+        silk_m = (polys_fill(art[f"{side}.SilkS"], (H, W), S, M) > 0) & ~opening
+        holes = np.zeros((H, W), np.uint8)
+        for v in geo["vias"]:
+            c = ((np.array(v["at"]) / 25.4 + M) * S)
+            cv2.circle(holes, (int(round(c[0] * 16)), int(round(c[1] * 16))), int(round(v["drill"] / 2 / 25.4 * S * 16)), 255, -1,
+                       cv2.LINE_8, 4)
+        for p in geo["pads"]:
+            if p.get("drill"):
+                c = ((np.array(p["at"]) / 25.4 + M) * S)
+                r = max(p["drill"]) / 2 / 25.4 * S
+                cv2.circle(holes, (int(round(c[0] * 16)), int(round(c[1] * 16))), int(round(r * 16)), 255, -1, cv2.LINE_8, 4)
+        holes = holes > 0
+        cls = {"mask": ~cu & ~opening, "mask_cu": cu & ~opening, "finish": cu & opening, "laminate": ~cu & opening,
+               "silk": silk_m, "hole": holes}
+        rgb = np.zeros((H, W, 3), np.uint8)
+        orm = np.zeros((H, W, 3), np.uint8)
+        hgt = np.zeros((H, W), np.uint8)
+        colours = {"mask": lam, "mask_cu": cu_col, "finish": fin, "laminate": LAMINATE_RGB, "silk": silk, "hole": HOLE_RGB}
+        for name in ("mask", "mask_cu", "finish", "laminate", "silk", "hole"):     # later ones on top
+            m = cls[name]
+            rgb[m] = colours[name]
+            r, me = MAT["mask" if name == "mask_cu" else name]
+            orm[m] = (255, int(r * 255), int(me * 255))
+            hgt[m] = HEIGHT[name]
+        hgt = cv2.GaussianBlur(hgt, (0, 0), max(0.6, S * 0.4))
+        files = {}
+        for n in SKIN_PX:
+            kk = n / max(W, H)
+            im = Image.fromarray(rgb).resize((round(W * kk), round(H * kk)), Image.LANCZOS) if kk != 1 else Image.fromarray(rgb)
+            f = d / f"{side}_color_{n}.avif"
+            im.save(f, "AVIF", quality=70, speed=6)
+            files[f"color_{n}"] = f
+        kk = min(SKIN_PX) / max(W, H)
+        sz = (round(W * kk), round(H * kk))
+        Image.fromarray(orm).resize(sz, Image.NEAREST).save(d / f"{side}_orm.avif", "AVIF", quality=85, speed=6)
+        Image.fromarray(hgt).resize(sz, Image.BILINEAR).convert("RGB").save(d / f"{side}_height.avif", "AVIF", quality=85, speed=6)
+        info[side] = {"mask": "#%02X%02X%02X" % lam, "mask_over_copper": "#%02X%02X%02X" % cu_col,
+                      "finish": "#%02X%02X%02X" % fin, "silk": "#%02X%02X%02X" % silk}
+    write_json(d / "_skin.json", info, pretty=True)
+    return info
+
 # ------------------------------------------------------------------------------------------------- files
 def step_files(B: str, bout: Path):
     pdf = paths.review_sch_out(B) / f"{B}_schematic.pdf"
@@ -543,6 +665,17 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
         f = bout / sub / name
         if f.exists():
             files[k] = {"src": rel_url(f, out), "bytes": f.stat().st_size}
+    skin = None
+    sk = bout / "skin"
+    if (sk / "_skin.json").exists():
+        colours = json.loads((sk / "_skin.json").read_text(encoding="utf-8"))
+        def ph(face):
+            p = next((p for p in photos if f"{face}.Mask" in p["layers"]), None)
+            return {n: p["previews"][n]["src"] for n in ("2048", "4096") if n in p["previews"]} if p else None
+        skin = {side: {"color": {str(n): rel_url(sk / f"{side}_color_{n}.avif", out) for n in SKIN_PX},
+                       "orm": rel_url(sk / f"{side}_orm.avif", out), "height": rel_url(sk / f"{side}_height.avif", out),
+                       "colours": colours.get(side, {}), "photo": ph(side)} for side in ("F", "B")}
+        skin["outline_mm"] = [[[round(v / 1000, 4) for v in r] for r in poly] for poly in geo["outline"]]
     renders = {k: rel_url(bout / "render" / f"{k}.avif", out) for k in ("top", "bottom", "iso", "thumb")
                if (bout / "render" / f"{k}.avif").exists()}
     glb = bout / "model.glb"
@@ -555,7 +688,7 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
                   "finish": by.get("finish", ""), "mask": stack.get("F.Mask", ""), "silk": by.get("silk_color", ""),
                   "parts": nparts, "footprints": len(geo["footprints"]), "pads": st["pads"], "nets": st["nets"],
                   "vias": st["vias"], "tracks": st["tracks"], "zones": st["zones"]["zones"]},
-        "frame": fr, "layers": layers, "photos": photos, "renders": renders,
+        "frame": fr, "layers": layers, "photos": photos, "renders": renders, "skin": skin,
         "model3d": {"glb": rel_url(glb, out), "bytes": glb.stat().st_size} if glb.exists() else None,
         "files": files,
         "downloads": downloads(tag, assets, [("This board: KiCad project, fab files, boardview, schematic PDF, photos",
@@ -728,6 +861,9 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
         if "photos" in steps:
             al = step_photos(B, bout, geo)
             done.append("photos " + ", ".join(f"{a['layer']} {a.get('median_mil')}" for a in al))
+        if "skin" in steps:
+            sk = step_skin(B, bout, geo)
+            done.append("skin " + ", ".join(f"{k} mask {v['mask']} / over copper {v['mask_over_copper']}" for k, v in sk.items()))
         if "files" in steps:
             step_files(B, bout)
             done.append("files")

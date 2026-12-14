@@ -16,6 +16,8 @@ button.on{background:#4b3d10;border-color:var(--acc);color:var(--acc)}
 input[type=search]{background:#0d1014;color:var(--fg);border:1px solid #3a414d;border-radius:4px;padding:4px 8px;width:190px;font:inherit}
 label{color:var(--mut);cursor:pointer;user-select:none}
 #stat{color:var(--mut);margin-left:auto}
+.grp{display:inline-flex;gap:3px;align-items:center}
+#rot{width:80px}
 #cv{position:fixed;left:0;top:43px;width:calc(100vw - 320px);height:calc(100vh - 43px);cursor:crosshair;display:block}
 #side{position:fixed;right:0;top:43px;bottom:0;width:320px;overflow:auto;background:var(--panel);
 border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
@@ -27,6 +29,8 @@ border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
 .lnk:hover{text-decoration:underline}
 .muted{color:var(--mut)}
 #tip{position:fixed;pointer-events:none;background:#000c;color:#fff;padding:3px 7px;border-radius:3px;display:none;font-size:12px}
+@media (max-width:700px){#top{overflow-x:auto}#cv{width:100vw;height:calc(62vh - 43px)}
+#side{top:62vh;left:0;width:100vw;border-left:none;border-top:1px solid var(--line)}}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 </style>
 </head>
@@ -39,6 +43,12 @@ border-left:1px solid var(--line);padding:10px 12px;box-sizing:border-box}
   <label><input type="checkbox" id="cL" checked> labels</label>
   <input type="search" id="q" list="dl" placeholder="part or net, Enter"><datalist id="dl"></datalist>
   <button id="bF">Fit</button>
+  <span class="grp" title="rotate / flip the view (r, R, h, v); independent of the side">
+    <button id="bRl" aria-label="rotate 90 degrees counter-clockwise">&#x27F2;</button><button id="bRr" aria-label="rotate 90 degrees clockwise">&#x27F3;</button>
+    <button id="bFh" aria-label="flip left-right">&#x21C6;</button><button id="bFv" aria-label="flip up-down">&#x21C5;</button>
+    <input type="range" id="rot" min="0" max="359" value="0" aria-label="rotation, degrees"><span id="rotv">0&deg;</span>
+    <button id="bR0">reset</button>
+  </span>
   <span id="stat"></span>
 </div>
 <canvas id="cv"></canvas>
@@ -51,6 +61,9 @@ const P = D.pads, V = D.vias, PT = D.parts, N = D.nets;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), tip = document.getElementById('tip');
 const info = document.getElementById('info');
 let side = 'T', view = {s: 1, tx: 0, ty: 0}, selNet = -1, selPart = -1, hov = null, dpr = 1;
+// the view's orientation: rotation (degrees, clockwise on screen) and flips, independent of the side (the bottom side
+// mirrors left-right on its own); screen = s * L * world + t, L = R(rot) * diag(fx, fy)
+const orient = {rot: 0, fh: false, fv: false};
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = {}; ['--board','--edge','--padT','--padB','--gnd','--nc','--sel','--via','--acc','--fg','--mut'].forEach(k => C[k.slice(2)] = css(k));
 const GND = N.indexOf('GND');
@@ -71,17 +84,30 @@ function resize() {
   if (auto) fitBox(bb, 30);
   draw();
 }
+function lin() {
+  const t = orient.rot * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+  const fx = ((side === 'B') !== orient.fh) ? -1 : 1, fy = orient.fv ? -1 : 1;
+  return [c * fx, s * fx, -s * fy, c * fy];             // (x, y) -> (a x + c y, b x + d y)
+}
+function S(x, y) { const [a, b, c, d] = lin(); return [view.s * (a * x + c * y) + view.tx, view.s * (b * x + d * y) + view.ty]; }
+function toWorld(X, Y) {
+  const [a, b, c, d] = lin(), det = a * d - b * c, sx = (X - view.tx) / view.s, sy = (Y - view.ty) / view.s;
+  return [(d * sx - c * sy) / det, (-b * sx + a * sy) / det];
+}
+function worldXf() { const [a, b, c, d] = lin(), k = view.s * dpr; ctx.setTransform(a * k, b * k, c * k, d * k, view.tx * dpr, view.ty * dpr); }
+function centreOn(cx, cy) {                               // put world (cx, cy) at the canvas centre
+  const r = cv.getBoundingClientRect(), [a, b, c, d] = lin();
+  view.tx = r.width / 2 - view.s * (a * cx + c * cy); view.ty = r.height / 2 - view.s * (b * cx + d * cy);
+}
 function fitBox(b, pad) {
-  const r = cv.getBoundingClientRect(), w = b[2] - b[0], h = b[3] - b[1];
+  const r = cv.getBoundingClientRect(), [a, bb_, c, d] = lin();
+  const xs = [], ys = [];
+  [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].forEach(([x, y]) => { xs.push(a * x + c * y); ys.push(bb_ * x + d * y); });
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
   view.s = Math.min((r.width - 2 * pad) / Math.max(w, 1e-3), (r.height - 2 * pad) / Math.max(h, 1e-3));
-  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-  view.tx = r.width / 2 - (side === 'T' ? cx : -cx) * view.s;
-  view.ty = r.height / 2 - cy * view.s;
+  centreOn((b[0] + b[2]) / 2, (b[1] + b[3]) / 2);
 }
 function fit() { auto = true; fitBox(bb, 30); draw(); }
-const sx = x => (side === 'T' ? x : -x) * view.s + view.tx, sy = y => y * view.s + view.ty;
-function toWorld(X, Y) { const x = (X - view.tx) / view.s; return [side === 'T' ? x : -x, (Y - view.ty) / view.s]; }
-function worldXf() { const m = side === 'T' ? 1 : -1; ctx.setTransform(m * view.s * dpr, 0, 0, view.s * dpr, view.tx * dpr, view.ty * dpr); }
 
 function padPath(p) {
   const [, , x, y, , shape, w, h, a, rr, poly] = p;
@@ -143,11 +169,12 @@ function draw() {
   if (document.getElementById('cL').checked) {
     PT.forEach((pt, i) => {
       if (pt.side !== side) return;
-      const [x0, y0, x1, y1] = pt.bb, w = (x1 - x0) * view.s, h = (y1 - y0) * view.s;
+      const [x0, y0, x1, y1] = pt.bb, q = [S(x0, y0), S(x1, y0), S(x1, y1), S(x0, y1)];
+      const w = Math.max(...q.map(p => p[0])) - Math.min(...q.map(p => p[0])), h = Math.max(...q.map(p => p[1])) - Math.min(...q.map(p => p[1]));
       const vert = h > w * 1.4, len = Math.max(pt.ref.length, 2);
       const fs = Math.min(26, (vert ? h : w) / len * 1.25, (vert ? w : h) * 0.55);
       if (fs < 7) return;
-      ctx.save(); ctx.translate(sx((x0 + x1) / 2), sy((y0 + y1) / 2)); if (vert) ctx.rotate(-Math.PI / 2);
+      ctx.save(); ctx.translate(...S((x0 + x1) / 2, (y0 + y1) / 2)); if (vert) ctx.rotate(-Math.PI / 2);
       ctx.font = `600 ${fs}px system-ui,sans-serif`; ctx.lineWidth = 3; ctx.strokeStyle = '#000a'; ctx.strokeText(pt.ref, 0, 0);
       ctx.fillStyle = i === selPart ? C.acc : '#fff'; ctx.fillText(pt.ref, 0, 0); ctx.restore();
     });
@@ -158,7 +185,7 @@ function draw() {
       if (d < 16) return;
       const fs = Math.min(d * 0.42, 14 + d * 0.05);
       ctx.font = `${fs}px system-ui,sans-serif`; ctx.fillStyle = '#000';
-      ctx.fillText(p[1], sx(p[2]), sy(p[3]));
+      ctx.fillText(p[1], ...S(p[2], p[3]));
     });
   }
 }
@@ -229,7 +256,8 @@ function showNet(n, from) {
 }
 function help() {
   info.innerHTML = `<h3>${esc(D.board)}</h3><div class="muted">Click a pad or via: its net (pads on the other side show as dashed rings).
-  Click a part body: its data and pins. Drag to pan, wheel to zoom; Space flips the side, F fits, Esc clears.
+  Click a part body: its data and pins. Drag to pan, wheel to zoom; Space flips the side, F fits, Esc clears;
+  r / R rotate by 90 degrees, h / v flip the view (the slider rotates freely, reset undoes both).
   The bottom view is seen from below (mirrored left-right).</div>
   <p><span class="key" style="background:${C.padT}"></span>pad (top) <span class="key" style="background:${C.padB}"></span>pad (bottom)
   <span class="key" style="background:${C.gnd}"></span>GND <span class="key" style="background:${C.nc}"></span>no net
@@ -246,12 +274,36 @@ function goPart(i) {
   const [x0, y0, x1, y1] = PT[i].bb, m = Math.max(x1 - x0, y1 - y0) * 1.5 + 1;
   fitBox([x0 - m, y0 - m, x1 + m, y1 + m], 30); showPart(i); draw();
 }
+function keepCentre(change) {                           // a side / rotation / flip change keeps the centre in place
+  const r = cv.getBoundingClientRect(), [cx, cy] = toWorld(r.width / 2, r.height / 2);
+  change();
+  if (auto) fitBox(bb, 30); else centreOn(cx, cy);
+}
 function setSide(s, keep = true) {
-  if (keep) { // keep the board centre on screen when flipping
-    const r = cv.getBoundingClientRect(), [cx] = toWorld(r.width / 2, 0); side = s; view.tx = r.width / 2 - (side === 'T' ? cx : -cx) * view.s;
-  } else side = s;
+  if (keep) keepCentre(() => { side = s; }); else side = s;
   document.getElementById('bT').className = side === 'T' ? 'on' : ''; document.getElementById('bB').className = side === 'B' ? 'on' : '';
-  draw();
+  saveState(); draw();
+}
+function setOrient(o) {
+  keepCentre(() => Object.assign(orient, o, {rot: ((Math.round(o.rot ?? orient.rot) % 360) + 360) % 360}));
+  document.getElementById('bFh').className = orient.fh ? 'on' : ''; document.getElementById('bFv').className = orient.fv ? 'on' : '';
+  document.getElementById('rot').value = orient.rot; document.getElementById('rotv').textContent = orient.rot + '\u00b0';
+  saveState(); draw();
+}
+// the view state in the page's own hash (#side=B&rot=90&fh=1&fv=1) and, inside the site, to the page around it
+function saveState() {
+  const q = new URLSearchParams();
+  if (side === 'B') q.set('side', 'B');
+  if (orient.rot) q.set('rot', orient.rot);
+  if (orient.fh) q.set('fh', 1);
+  if (orient.fv) q.set('fv', 1);
+  history.replaceState(null, '', '#' + q.toString());
+  if (window.parent !== window) window.parent.postMessage({boardview: {side, rot: orient.rot, fh: orient.fh, fv: orient.fv}}, '*');
+}
+function loadState() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  side = q.get('side') === 'B' ? 'B' : 'T';
+  orient.rot = ((Math.round(+q.get('rot') || 0) % 360) + 360) % 360; orient.fh = q.get('fh') === '1'; orient.fv = q.get('fv') === '1';
 }
 // ---- events
 let drag = null;
@@ -295,6 +347,12 @@ cv.addEventListener('wheel', e => {
 document.getElementById('bT').onclick = () => setSide('T');
 document.getElementById('bB').onclick = () => setSide('B');
 document.getElementById('bF').onclick = fit;
+document.getElementById('bRl').onclick = () => setOrient({rot: orient.rot - 90});
+document.getElementById('bRr').onclick = () => setOrient({rot: orient.rot + 90});
+document.getElementById('bFh').onclick = () => setOrient({fh: !orient.fh});
+document.getElementById('bFv').onclick = () => setOrient({fv: !orient.fv});
+document.getElementById('rot').oninput = e => setOrient({rot: +e.target.value});
+document.getElementById('bR0').onclick = () => setOrient({rot: 0, fh: false, fv: false});
 ['cV', 'cG', 'cL'].forEach(id => document.getElementById(id).onchange = draw);
 const q = document.getElementById('q'), dl = document.getElementById('dl');
 dl.innerHTML = PT.map(p => `<option value="${esc(p.ref)}">`).join('') + N.map(n => `<option value="${esc(n)}">`).join('');
@@ -314,6 +372,10 @@ window.addEventListener('keydown', e => {
   if (e.target === q) return;
   if (e.key === ' ') { e.preventDefault(); setSide(side === 'T' ? 'B' : 'T'); }
   else if (e.key === 'f' || e.key === 'F') fit();
+  else if (e.key === 'r') setOrient({rot: orient.rot + 90});
+  else if (e.key === 'R') setOrient({rot: orient.rot - 90});
+  else if (e.key === 'h' || e.key === 'H') setOrient({fh: !orient.fh});
+  else if (e.key === 'v' || e.key === 'V') setOrient({fv: !orient.fv});
   else if (e.key === 'Escape') { selNet = -1; selPart = -1; help(); draw(); }
 });
 window.addEventListener('resize', resize);
@@ -321,7 +383,7 @@ window.addEventListener('load', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
 document.getElementById('title').textContent = D.board;
 document.getElementById('stat').textContent = 'boardview of the KiCad redraw';
-help(); setSide('T', false); resize(); fit();
+loadState(); help(); setSide(side, false); setOrient({}); resize(); fit();
 </script>
 </body>
 </html>
