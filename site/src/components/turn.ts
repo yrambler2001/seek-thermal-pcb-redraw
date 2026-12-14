@@ -50,7 +50,14 @@ export class TurnControls extends THREE.EventDispatcher<Ev> {
     };
   }
 
-  dispose() { this.off(); }
+  /** Remove the listeners and the pending wheel "end" (site review 5, S2: it fired after the view was gone). */
+  dispose() {
+    this.off();
+    window.clearTimeout(this.wheelTimer);
+    this.pointers.clear();
+    this.mode = null;
+    this.anim = null;
+  }
 
   get distance() { return this.camera.position.distanceTo(this.target); }
 

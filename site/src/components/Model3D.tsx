@@ -24,7 +24,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson, mb } from "../data";
-import { boardHref, setQuery } from "../router";
+import { boardHref, parseHash, setQuery } from "../router";
 import { FullscreenButton, isTyping, useFullscreen } from "./Fullscreen";
 
 type View = "top" | "bottom" | "iso";
@@ -537,10 +537,18 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       },
       look: setLook,
     };
+    // the camera goes into the URL 400 ms after a move ends, only while this view is still shown (site review 5, S2: a
+    // tab clicked within 0.4 s of a drag / wheel got `cam` in its own URL): the timer is cleared on unmount, and the
+    // route is checked when it fires (the route changes before React unmounts the view)
+    const onThisView = () => {
+      const { route, query: q } = parseHash(window.location.hash);
+      return route.page === "board" && route.board === m.id && route.tab === "3d" && q.get("stack") !== "1";
+    };
     let camTimer = 0;
     const saveCam = () => {
       window.clearTimeout(camTimer);
       camTimer = window.setTimeout(() => {
+        if (disposed || !onThisView()) return;
         const p = camera.position, t = controls.target, u = camera.up;
         savedCam = [p.x, p.y, p.z, t.x, t.y, t.z].map((v) => v.toFixed(2)).concat([u.x, u.y, u.z].map((v) => v.toFixed(3))).join(",");
         setQuery({ cam: savedCam }, true);
@@ -677,6 +685,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     });
     return () => {
       disposed = true;
+      window.clearTimeout(camTimer);
+      controls.removeEventListener("end", saveCam);
+      renderer.domElement.removeEventListener("pointerdown", onDown);
+      renderer.domElement.removeEventListener("pointerup", onUp);
       ro.disconnect();
       renderer.setAnimationLoop(null);
       controls.dispose();
@@ -791,6 +803,8 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
   everyBoard: boolean; setEveryBoard: (on: boolean) => void; reset: () => void;
 }) {
   const [copied, setCopied] = useState("");
+  const copiedTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
   const cfg = parseLook(value);                     // null = the old look (dev site)
   const write = (v: string) => setQuery({ look: sameLook(v, def) && !everyBoard ? null : v }, true);
   const set = (ch: Partial<LookCfg>) => cfg && write(lookString({ ...cfg, ...ch }));
@@ -821,7 +835,8 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
     const qs = sp.toString();
     const text = `${window.location.origin}${window.location.pathname}#${path}${qs ? "?" + qs : ""}`;
     try { await navigator.clipboard.writeText(text); setCopied("link copied"); } catch { setCopied("copy blocked"); }
-    window.setTimeout(() => setCopied(""), 1500);
+    window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopied(""), 1500);
   };
   const slider = (k: "s" | "c" | "g" | "pl" | "w", label: string, min: number, max: number, step: number, shown: string, opt: { off?: boolean; title?: string } = {}) => (
     <label className={"lk-slider" + (opt.off ? " lk-off" : "")} title={opt.title}>

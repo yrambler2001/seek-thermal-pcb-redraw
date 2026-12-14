@@ -1028,6 +1028,28 @@ test("3D: the axis legend turns with the camera; clicking Z looks straight down,
   await click("Z-", 1, -1);
 });
 
+// site review 5, S2: the camera-save timer (400 ms) and the wheel's "end" timer (150 ms) outlived the view: a tab opened
+// within 0.4 s of a drag or a wheel turn got `cam` in its own URL
+test("3D: a drag or a wheel turn right before leaving writes no cam into the next tab's URL", async ({ page }) => {
+  desktopOnly();
+  for (const how of ["drag", "wheel"] as const) {
+    await open3d(page, `./#/b/Mosaic_PCB604_REV_B/3d?how=${how}`);
+    const box = (await page.locator(".m3d-view canvas:not(.axis-gizmo)").boundingBox())!;
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    if (how === "drag") {
+      await page.mouse.down();
+      await page.mouse.move(x + 90, y + 30, { steps: 5 });
+      await page.mouse.up();
+    } else await page.mouse.wheel(0, -240);
+    await page.evaluate(() => { location.hash = "#/b/Mosaic_PCB604_REV_B/layers"; });
+    await expect(page.locator(".m3d-view")).toHaveCount(0);
+    await page.waitForTimeout(1200);          // past both timers (proving an absence needs a wait)
+    expect(page.url(), how).not.toContain("cam=");
+    expect((await site(page)).cam, how).toBeUndefined();
+  }
+});
+
 test("3D looks: every board of a family has the SAME default colours, both faces (the owner's Blue / Green sets)", async ({ page }) => {
   desktopOnly();
   const sets = {
