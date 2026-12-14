@@ -727,3 +727,18 @@ Pending for the CI integration (not testable here):
   freed; a straight top / bottom camera from the URL keeps its "up"; the Boardview toolbar wraps on narrow screens; the
   X-ray texts (copper dark on X-ray 1 and 2); `[` / `]` follow the panel's order; Layers and Boardview share side /
   rotation / flips between the tabs.
+
+## 24. The v1.0.0 Pages run: the pair pages' data not found (fixed)
+
+- **Cause**: the pairs' data folders (and the X-ray photos') had a '+' in their names (`pairs/S304_Nano_27FPS+...`).
+  The app encodes it as `%2B`; in CI the data is a `public/` folder served by Vite's preview server (sirv), which
+  decodes paths with `decodeURI` and leaves `%2B` alone: no file, no join map (0 rows). Locally the site's own data
+  middleware decoded with `decodeURIComponent`, so the same test passed.
+- **Fix**: `slug()` makes plain path segments ('+' -> '-': `pairs/S304_Nano_27FPS-Nano_PCB5070_REV_8/`,
+  `photos/In1.Cu-In2.Cu/`); the pair ids in the URLs keep their '+' (the hash is never sent to a server). The local
+  middleware decodes as sirv does. `--check` now fails on a data path with characters other than letters, digits,
+  `. _ - /`, and on a pair whose join map is empty or has nets on fewer than half its rows.
+- **pages.yml**: `workflow_dispatch` takes `site_ref` (default: the tag): the site's code (`site/`, `tools/site_data.py`,
+  `site_geometry.py`, `boardview_page.html`) from that commit, the board data from the tag's release; the attach step
+  replaces `site-data-<tag>.zip` (`--clobber`). `site_data.py` puts the release's boardview data into this checkout's
+  `boardview_page.html` (the site's Boardview tab needs the page of its own version).

@@ -25,7 +25,7 @@ const shots = [
   ["11_downloads", "#/b/Nano_PCB5070_REV_8/downloads"],
   ["12_pair", "#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8"],
   ["13_about", "#/about"],
-  ["14_layers_xray_photos", "#/b/S304_Nano_27FPS/layers?l=photo%3AIn1.Cu%2BIn2.Cu"],
+  ["14_layers_xray_photos", "#/b/S304_Nano_27FPS/layers?l=photo%3AIn1.Cu-In2.Cu"],
   ["15_layers_rotated", "#/b/Nano_PCB5070_REV_8/layers?l=In2.Cu&rot=90&fh=1&x=0.5&o=100"],
   ["16_boardview_rotated", "#/b/Nano_PCB5070_REV_8/boardview?rot=90&fh=1"],
   ["17_3d_photo_skin", "#/b/S304_Nano_27FPS/3d?skin=photo"],

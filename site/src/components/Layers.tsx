@@ -53,7 +53,7 @@ export default function Layers({ m, query }: { index: SiteIndex; m: BoardMeta; q
 function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; board: Board | null }) {
   const entries = useMemo(() => entriesOf(m), [m]);
   const lid = query.get("l") ?? "F.Cu";
-  const layer = entries.find((l) => l.id === lid) ?? entries.find((l) => l.id === lid.replace(/ /g, "+")) ??
+  const layer = entries.find((l) => l.id === lid) ?? entries.find((l) => l.id === lid.replace(/[ +]/g, "-") || l.id === lid.replace(/ /g, "+")) ??
     entries.find((l) => l.photo?.id === lid && l.group === "X-ray") ?? entries[0];
   const photo = layer.photo;
   const canPhoto = !!photo?.tiles;

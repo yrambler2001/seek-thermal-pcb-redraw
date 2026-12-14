@@ -112,7 +112,10 @@ def natkey(s):
 
 
 def slug(s: str) -> str:
-    return re.sub(r"[^A-Za-z0-9.+-]+", "_", s).strip("_")
+    """A path segment of the published data: letters, digits, '.', '_', '-' only. NOT '+' (the pairs' and the X-ray
+    photos' ids have one): a static server that decodes the path with decodeURI (Vite's preview, the v1.0.0 Pages run)
+    leaves %2B alone and finds no file; '+' becomes '-'."""
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s.replace("+", "-")).strip("_")
 
 
 def rel_url(p: Path, out: Path) -> str:
@@ -752,6 +755,19 @@ def step_schematic(B: str, bout: Path, out: Path) -> dict:
     return build_schematic(paths.board_out(B) / f"{B}.kicad_sch", bout, bout, out)
 
 # ------------------------------------------------------------------------------------------------- files
+def boardview_rewrap(html: str, B: str) -> str:
+    """The boardview page with THIS checkout's tools/boardview_page.html around the release's data (boardview.py puts
+    the board's data as one JSON line into `const D = /*DATA*/null;`): the site's code may be newer than the release
+    (pages.yml's site_ref), and its Boardview tab talks to the page (orientation in the hash, postMessage)."""
+    m = re.search(r"^const D = (\{.*\});\r?$", html, re.M)
+    if not m:
+        raise RuntimeError(f"{B}: no data line in the boardview page")
+    tpl = (ROOT / "tools" / "boardview_page.html").read_text(encoding="utf-8")
+    if "/*DATA*/null" not in tpl:
+        raise RuntimeError("tools/boardview_page.html: no /*DATA*/null placeholder")
+    return tpl.replace("/*DATA*/null", m.group(1)).replace("__BOARD__", B)
+
+
 def step_files(B: str, bout: Path):
     pdf = paths.review_sch_out(B) / f"{B}_schematic.pdf"
     bv = paths.boardview_out(B) / f"{B}_boardview.html"
@@ -759,7 +775,11 @@ def step_files(B: str, bout: Path):
         if not src.exists():
             raise RuntimeError(f"{B}: {paths.rel(src)} missing")
         (bout / sub).mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, bout / sub / src.name)
+        if src is bv:
+            (bout / sub / src.name).write_text(boardview_rewrap(src.read_text(encoding="utf-8"), B), encoding="utf-8",
+                                               newline="\n")
+        else:
+            shutil.copy2(src, bout / sub / src.name)
 
 
 # ------------------------------------------------------------------------------------------------- board / pairs / index
@@ -922,6 +942,7 @@ def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None, do_sc
         files["schematic_pdf"] = {"src": rel_url(d / pdf_src.name, out), "bytes": pdf_src.stat().st_size}
     pj = {"id": pid, "slug": slug(pid), "sensor": s, "main": mm, "complete": m.get("complete", ""),
           "split": m.get("split", ""), "notes": m.get("notes") or [], "mate": mate,
+          "prefixes": {bn: (bv or {}).get("prefix", "") for bn, bv in (m.get("boards") or {}).items()},
           "contacts": [{"pins": c.get("pins"), "join": c.get("join"), "note": c.get("note", "")}
                        for c in m.get("contacts") or []],
           "files": files,
@@ -1011,6 +1032,34 @@ def check_board(B: str, out: Path, problems: list):
             elif r["response"] >= 0.15 and math.hypot(*r["median_mil"]) > ALIGN_MAX_MIL:
                 problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
     write_json(bout / "_geometry_stats.json", st, pretty=True)
+
+
+def check_pair(p: dict, out: Path, problems: list):
+    """A pair page needs its join map: every connector join with pins, both sides' nets found (the v1.0.0 site's pair
+    page showed none in CI)."""
+    pid = p["id"]
+    if not p.get("mate"):
+        problems.append(f"pair {pid}: empty join map")
+    for mt in p.get("mate") or []:
+        if not mt["pins"]:
+            problems.append(f"pair {pid}: {mt['a']['ref']} <-> {mt['b']['ref']}: no pins")
+        nets = sum(1 for r in mt["pins"] if r["a_net"] and r["b_net"])
+        if mt["pins"] and nets < len(mt["pins"]) / 2:
+            problems.append(f"pair {pid}: {mt['a']['ref']} <-> {mt['b']['ref']}: only {nets} of {len(mt['pins'])} rows "
+                            "with nets on both boards (the boards' geometry.json missing?)")
+    if not (out / "pairs" / p["slug"] / "pair.json").exists():
+        problems.append(f"pair {pid}: pairs/{p['slug']}/pair.json missing")
+
+
+def check_paths(out: Path, problems: list):
+    """Every published path is plain (letters, digits, '.', '_', '-', '/'): no '+', spaces or '%', which static
+    servers decode differently."""
+    bad = [f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file() and not f.name.startswith("_")
+           and "_tmp" not in f.parts and not re.fullmatch(r"[A-Za-z0-9._/{}-]+", f.relative_to(out).as_posix())]
+    for b in bad[:5]:
+        problems.append(f"a data path with characters a static server may not serve: {b}")
+    if len(bad) > 5:
+        problems.append(f"... {len(bad) - 5} more such paths")
 
 
 def check_leaks(out: Path, problems: list):
@@ -1149,6 +1198,12 @@ def main():
                     check_board(B, out, problems)
                 except Exception as e:  # noqa: BLE001
                     problems.append(f"{B}: check failed: {e}")
+        for p in pairs:
+            if p["sensor"] in boards and p["main"] in boards:
+                check_pair(p, out, problems)
+        if not pairs and not a.no_pairs:
+            problems.append("no pair pages")
+        check_paths(out, problems)
         n = check_leaks(out, problems)
         log(f"leak scan: {n} files")
     sz = sizes(out)

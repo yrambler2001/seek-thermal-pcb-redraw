@@ -56,7 +56,7 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
   const entries = useMemo(() => entriesOf(m), [m]);
   const lid = query.get("l") ?? "F.Cu";
   // older links named an X-ray render by its label ("X-ray 2 global"): the same photo entry
-  const layer = entries.find((l) => l.id === lid) ?? entries.find((l) => l.id === lid.replace(/ /g, "+")) ??
+  const layer = entries.find((l) => l.id === lid) ?? entries.find((l) => l.id === lid.replace(/[ +]/g, "-") || l.id === lid.replace(/ /g, "+")) ??
     entries.find((l) => l.photo?.id === lid && l.group === "X-ray") ?? entries[0];
   const photo = layer.photo;
   const canPhoto = !!photo;

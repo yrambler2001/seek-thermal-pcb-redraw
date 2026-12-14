@@ -31,7 +31,9 @@ function siteData(base: () => string): Plugin {
   const serve = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const prefix = base() + "data/";
     if (!dataDir || !req.url || !req.url.startsWith(prefix)) return next();
-    const rel = decodeURIComponent(req.url.slice(prefix.length).split("?")[0]);
+    // decodeURI as Vite's preview server (sirv) does in CI, where the data is a public/ folder: %2B stays %2B there,
+    // so a data path with '+' would work here and fail there (the v1.0.0 Pages run); site_data.py --check forbids them
+    const rel = decodeURI(req.url.slice(prefix.length).split("?")[0]);
     const f = path.resolve(dataDir, rel);
     if (!f.startsWith(dataDir + path.sep) || skip(path.basename(f)) || !fs.existsSync(f) || fs.statSync(f).isDirectory())
       return next();
