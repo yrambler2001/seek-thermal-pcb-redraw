@@ -1,0 +1,572 @@
+# The project site on GitHub Pages -- plan
+
+> Status 2026-12-14: **plan approved, the owner's answers in section 17; phase A started.** The numbers below come
+> from a prototype of the data side on two boards (`Nano_PCB5070_REV_8`, `S304_Nano_27FPS`), made from their built
+> outputs in a git-ignored scratch folder (`work/site/proto/`: the exports, the draft geometry JSON, the alignment
+> checks and their scripts). Phases B and C start after the owner's review of phase A.
+
+## 1. Goals
+
+- One public site for the nine boards and the five pairs: look at every board as KiCad draws it and as it was
+  photographed, layer by layer, in 2D and 3D; find a part or a net and follow it through every layer, the schematic
+  and the mating board; get the files.
+- Everything static (GitHub Pages: no server, no rewrites), built only by CI from a release tag; built files are never
+  committed. The site shows exactly the released design.
+- Shareable views: the URL holds the view state (board, tab, layer, mode, net / part, camera).
+- Not goals: editing, comments, accounts, analytics, a backend, hosting the datasheets.
+
+## 2. Headline decisions
+
+| Topic | Decision | Why |
+|---|---|---|
+| App | One React + TypeScript app (Vite), hash routing, the view state in the hash's query | Pages has no rewrites; links stay shareable |
+| Data | Baked in at build time from the release zip + the repo at the tag (`tools/site_data.py`, new) | browsers cannot fetch release assets (no CORS, redirects) |
+| Coordinates | One board frame for everything: mm (geometry: integer um), x right, y down, origin = the outline's bounding-box top-left (= KiCad (101.6, 101.6) mm on every board, `board.yaml kicad_origin`) | the photos' frame, the SVGs, the JSON and the 3D model then share one transform |
+| Photos | **Rectified** at build time onto the pure board grid (8 px per mil, 40 mil margin) with each layer's registration field, then cut into a 512 px AVIF tile pyramid | after that one plain affine aligns every photo with every drawing; the fields are up to ~3 mil and must be applied (measured, section 7) |
+| KiCad layer drawing | Phase A: KiCad's own SVG per layer (normalised viewBox); phase B: KiCad's own merged layer polygons (pcbnew) drawn in WebGL | faithful to KiCad's plotting; crisp at any zoom |
+| Interaction data | `geometry.json` per board from KiCad's Python (pads, tracks, vias, zone fills with net ids, footprints) | hover / highlight / search need net ids; the zone fills come out exactly as stored |
+| 2D viewer | deck.gl (WebGL2, orthographic view): tile layers for photos, polygon / path layers for KiCad geometry, GPU picking, clip extension for the swipe | thousands of items + 50 Mpx photos per layer at 60 fps, picking and highlight built in |
+| 3D | three.js via react-three-fiber; GLB from `kicad-cli pcb export glb`, joined / quantised / meshopt-compressed at build time | phase C's exploded stack and part picking need a scene graph, not a black-box viewer |
+| Hosting | GitHub Pages, source "GitHub Actions"; one site = the latest release, no versioned copies | a full site is ~300-350 MB of the 1 GB limit |
+| CI | new `.github/workflows/pages.yml` after the release workflow; does not change the CI agent's workflows | an addition, as asked |
+
+## 3. Information architecture
+
+Routes (hash; the query after `?` is the view state, section 9):
+
+| Route | Page | Phase |
+|---|---|---|
+| `#/` | Home: nine board tiles (camera / sensor), the five pairs | A |
+| `#/b/<board>` | Board overview: renders, photos strip, facts, parts table | A |
+| `#/b/<board>/3d` | 3D model (GLB) | A (C: exploded stack) |
+| `#/b/<board>/layers` | Layers: A = photo / render swipe per layer; B = the full viewer | A, B |
+| `#/b/<board>/boardview` | the existing boardview page, embedded | A (B replaces it by a Layers preset) |
+| `#/b/<board>/schematic` | A = the schematic PDF; C = the SVG sheets with cross-probing | A, C |
+| `#/b/<board>/downloads` | links to the release assets | A |
+| `#/pair/<sensor>+<main>` | Pair: both boards, the connector join map, the pair schematic | A (links + PDF), C (full) |
+| `#/about` | method in short, licences, attribution, the not-affiliated notice, how to cite | A |
+
+Board ids in URLs are the board names (`Nano_PCB5070_REV_8`); pair ids as in `schematic_common/pairs/` (`S304_Nano_27FPS+Nano_PCB5070_REV_8`).
+
+```
+Home                                              Board page (tabs)
++--------------------------------------------+    +---------------------------------------------------+
+| seek-thermal-pcb-redraw   v0.3.0  [About]  |    | < Boards  Nano_PCB5070_REV_8  PCB5070 REV8        |
+| Camera boards                              |    | [Overview][3D][Layers][Boardview][Schematic][Dl]  |
+| +--------+ +--------+ +--------+ +--------+|    +---------------------------------------------------+
+| | render | | render | | render | | render ||    | render top | render bottom | iso   | facts table |
+| |(photo  | |        | |        | |        ||    |---------------------------------------| 6 Cu, 0.8mm |
+| | on     | |        | |        | |        ||    | F.Cu  In1  In2 ... B.Mask  (photo thumbs)| ENIG, ...  |
+| | hover) | |        | |        | |        ||    |---------------------------------------------------|
+| +--------+ +--------+ +--------+ +--------+|    | parts: ref value MPN maker replacement datasheet  |
+| Mosaic.. Compact.. Compact_Pro.. Nano..    |    +---------------------------------------------------+
+| Sensor boards  (5 tiles, "used with ...")  |
+| Pairs: S206_32FPS + Mosaic_PCB604_REV_B ...|    Layers (phase B)
+| footer: not affiliated with Seek Thermal;  |    +-------+-----------------------------------+--------+
+| licences                                   |    |layers |                                   | part / |
++--------------------------------------------+    | F.Cu  |     photo tiles + KiCad layer     | net    |
+                                                  |  P R B|     (swipe line | ), hover tip    | panel  |
+3D (phase A)              Schematic (phase C)     | In1.Cu|                                   | pins,  |
++---------------------+   +--------------------+  |  ...  |                                   | MPN,   |
+| [top][bot][iso]     |   | sheets: Root MCU.. |  | B.Cu  |                                   | links  |
+| [parts on] [copper] |   | +----------------+ |  |opacity|                                   |        |
+|     GLB canvas      |   | | sheet SVG      | |  |[flip] |  search [U2 / GND ]  [swipe] [1:1]|        |
+| click part -> info  |   | | click symbol ->| |  +-------+-----------------------------------+--------+
++---------------------+   | | Layers / 3D    | |
+                          +--------------------+  Pair (phase C): board S | join map P3<->J3 | board M
+```
+
+## 4. Phases
+
+### Phase A: shell, home, 3D, simple layers, boardview, schematic PDF, downloads
+
+Features:
+- App shell: header (title, release tag, links), footer on every page (the not-affiliated notice, licences);
+  About page.
+- Home: nine tiles (KiCad render with the board's stackup colours; the F.Mask photo on hover / toggle), name,
+  marking, copper layers, size, "used with"; the five pairs with links to both boards and the pair schematic PDF.
+- Board overview: renders (top, bottom, iso), a strip of layer photo thumbnails, a facts table (size, copper layers,
+  thickness, finish, mask / silk colour, parts, nets, vias), the parts table (ref, value, MPN, manufacturer,
+  replacement part, description, datasheet link, DNP), the "not fabricated or tested" note.
+- 3D: the GLB (copper, mask, silk, parts); orbit / pan / zoom, top / bottom / iso presets, parts on / off (the GLB's
+  nodes are named by reference: U7, C26, ...), click a part -> its row of the parts table.
+- Layers (simple): per layer the photo (preview, 2048 px long side; 4096 px when zoomed in) and the KiCad SVG in one
+  pan / zoom box; photo / render / both, render opacity, a swipe line, top / bottom flip.
+- Boardview: the existing `<board>_boardview.html` in an iframe (+ "open on its own").
+- Schematic: the PDF (browser viewer; on phones a link).
+- Downloads: links to the release assets (open question 9).
+
+Data: `index.json`, `board.json`, `parts.json`, `layers/<L>.svg`, photo previews, `model.glb`, renders, the
+schematic PDF, the boardview page (section 5).
+
+Acceptance:
+- Built and deployed by CI from a release tag only; the data step's checks pass (section 6); total size reported.
+- Every board: all six tabs work in current Chrome, Firefox, Safari (desktop), iOS Safari and Android Chrome; no
+  console errors (Playwright smoke in CI on Chromium).
+- A copied URL reopens the same board, tab, layer, mode, flip and swipe position.
+- Photo and SVG coincide: the data step's alignment check (artwork vs rectified photo) stays within 1 mil per checked
+  layer; the owner looks at two boards.
+- Lighthouse (mobile) on the home page: performance >= 80, accessibility >= 90.
+
+### Phase B: the full Layers viewer
+
+Features:
+- Every layer as KiCad drawing and as aligned photo: F.Cu, In1-In4 (camera boards) / In1-In2 (sensor boards), B.Cu,
+  F/B.Mask, F/B.SilkS (photo = the mask photo, as `inputs.yaml kicad_layer_photo`), Edge.Cuts, F/B.Fab and F/B.Paste
+  (drawing only); the sensor boards' raw X-ray as the In1 / In2 photo and the three X-ray renders as photo-only layers.
+- Per layer: photo / render / both, opacity, visibility; an active layer; a layer order; top / bottom flip (mirror
+  about the board centre: all photos are stored in top view).
+- Compare: swipe photo | render, or layer A | layer B; a 1:1 button (one photo pixel per screen pixel).
+- Hover -> tooltip: pad (ref.pin, pin name, net), track / via / zone (net, layer, width), part (ref, value).
+- Click a net -> highlighted on every layer at once (others dimmed), the net panel (pads, vias, layers it uses,
+  schematic name); click a part -> part panel (value, MPN, manufacturer, replacement part, description, datasheet,
+  pins with names and nets, side); Esc clears.
+- Search parts (ref, value, MPN) and nets (PCB and schematic names), keyboard first; the result centres the view.
+- Boardview preset (pads + part outlines + vias, both sides): replaces the embedded page; the `.brd` stays a download.
+
+Data: the photo tile pyramids, `art.json` (KiCad's merged layer polygons), `geometry.json` (with per-layer via sizes,
+drills, arcs), `parts.json` with pin names, `nets.json` (PCB name <-> schematic name).
+
+Acceptance:
+- Pan / zoom at 60 fps on a mid-range laptop with three layers visible; the board fitted on screen in < 2 s on a
+  cable connection (Nano_PCB5070_REV_8); a net highlight on all layers in < 100 ms.
+- Every pad's net in the viewer equals KiCad's IPC-D-356 export of the board (checked at build time on the data).
+- Bottom view reads correctly (B.SilkS text reads as on the real board seen from below).
+- Works on a 2020-or-later phone (pinch zoom, pan, tap = hover); tile memory bounded (~150 tiles cached).
+- Every view state round-trips through the URL.
+
+### Phase C: schematic SVG, exploded 3D stack, pair pages
+
+Features:
+- Schematic sheets as SVG: pan / zoom, sheet tabs / hierarchy, text search (KiCad writes every text also as an
+  invisible `<text>` at its sheet position: 323 on Nano_PCB5070_REV_8's MCU sheet).
+- Cross-probing: click a symbol -> the part in Layers / 3D; click a wire / label -> the net; from Layers / 3D "show in
+  schematic".
+- Exploded 3D stack: each layer a plane with its photo preview or render texture, an explode slider, per-layer
+  photo / render, vias as columns through the stack, click -> net highlight.
+- Pair pages: the sensor and the main board side by side (2D or 3D), the connector join map (`mate:` of
+  `schematic_common/pairs/<pair>.yaml`, e.g. P3 pin n <-> J3 pin 26 - n / 24 - n) with the nets on both sides; click a
+  pin -> both boards and the pair schematic.
+
+Data: `schematic.json` (sheets, texts, symbols with sheet bbox and pin positions, wires with nets), the sheet SVGs,
+`pair.json`.
+
+Acceptance:
+- Every symbol maps to its PCB part and back; every wire's net equals `kicad-cli sch export netlist` (checked at
+  build time); every named net cross-probes both ways.
+- Each pair page lists all mated pins with nets equal to the pair project's netlist.
+- The exploded stack runs at >= 30 fps on a mid-range laptop.
+
+## 5. Site-data contract
+
+Folder `data/` inside the built site (`site/public/data/` during the build; never committed):
+
+```
+data/
+  index.json                         the site: release, boards, pairs, licences
+  search.json                        (B) parts + nets of all boards, for the global search
+  boards/<board>/
+    board.json                       facts, frame, layers, photos, files of this board
+    parts.json                       parts with fields and pins (A: fields; B: + pin names / schematic nets)
+    geometry.json                    (B) pads, tracks, arcs, vias, zone fills, outline, footprints
+    art.json                         (B) KiCad's merged polygons per layer (the "render")
+    nets.json                        (B) PCB net <-> schematic net (by shared pads)
+    layers/<layer>.svg               (A) KiCad SVG per layer, normalised (below)
+    photos/<photo id>/preview_1024.avif, preview_2048.avif   (thumbnails, phase A's swipe, phase C's textures)
+    photos/<photo id>/preview_4096.avif          (A only: phase A's zoomed swipe; B serves it from the tiles)
+    photos/<photo id>/tiles/<z>/<x>_<y>.avif     (B) 512 px tiles, z = 0 the smallest level
+    model.glb                        3D model (optimised)
+    render/top.avif, bottom.avif, iso.avif, thumb.avif
+    schematic/<board>_schematic.pdf  (A)  schematic/sheet_<n>.svg, schematic.json (C)
+    boardview/<board>_boardview.html (A)
+  pairs/<sensor>+<main>/
+    pair.json                        (A: names, links; C: the join map)
+    schematic/...                    (A: PDF; C: SVG sheets + schematic.json)
+```
+
+Conventions: lengths in the geometry files are integer micrometres in the board frame (section 7); a polygon is
+`[outer, hole, ...]`, a ring a flat `[x0, y0, x1, y1, ...]`; net ids index `nets` (0 = no net); layer names are
+KiCad's (`F.Cu`, `In1.Cu`, ...); photo ids are the KiCad layer names of the photo joined by `+` (`F.Cu+F.Mask` on the
+sensor boards, where one photo serves two layers). The app's `src/data/types.ts` is the contract's code form:
+
+```ts
+interface SiteIndex {
+  release: { tag: string; commit: string; built: string; kicad: "10.0.8"; url: string;
+             assets: { name: string; url: string; bytes: number }[] };
+  boards: { id: string; group: "camera" | "sensor"; model: string; rev: string; marking: string;
+            copper: number; size_mm: [number, number]; used_with: string[]; thumb: string; photo_thumb: string }[];
+  pairs: { id: string; sensor: string; main: string; complete: string }[];
+  licences: { hardware: "CERN-OHL-S-2.0"; docs_photos: "CC-BY-SA-4.0"; tools_site: "MIT" };
+}
+interface BoardMeta {
+  id: string; title: string; facts: Record<string, string | number>;   // thickness, finish, mask / silk colour ...
+  frame: { origin_kicad_mm: [number, number]; size_um: [number, number];
+           px_per_mil: 8; margin_mil: 40; grid_px: [number, number] };   // the rectified photo grid
+  layers: { id: string; kind: "copper" | "mask" | "silk" | "paste" | "fab" | "edge" | "xray";
+            side: "F" | "B" | "inner"; svg?: string; art?: boolean; photo?: string; color: string }[];
+  photos: { id: string; layers: string[]; photo_layer: string; source_sha256: string; caption: string;
+            levels: number; tile: 512; previews: Record<string, string>; credit: string }[];
+  model: { glb: string; bytes: number; parts: string[] };
+  renders: Record<"top" | "bottom" | "iso" | "thumb", string>;
+  files: { schematic_pdf: string; boardview_html: string; downloads: { label: string; url: string; bytes?: number }[] };
+}
+interface Part { ref: string; value: string; side: "F" | "B"; fp: string; dnp: boolean;
+  mpn?: string; manufacturer?: string; replacement_mpn?: string; replacement_manufacturer?: string;
+  description?: string; datasheet?: string; at_um: [number, number]; rot: number; bbox_um: [number, number, number, number];
+  pins: { num: string; name?: string; type?: string; net: number }[] }
+type Ring = number[]; type Poly = Ring[];
+interface Geometry {
+  units: "um"; origin_kicad_mm: [number, number]; size: [number, number]; thickness: number;
+  copper: string[];                      // stack order: F.Cu, In1.Cu, ..., B.Cu
+  nets: string[]; outline: Poly[];
+  footprints: { ref: string; side: "F" | "B"; courtyard?: Poly[]; pads: number[] }[];
+  pads: { fp: number; num: string; net: number; layers: string[]; at: [number, number];
+          poly?: Poly[]; poly_by_layer?: Record<string, Poly[]>; drill?: [number, number] }[];
+  tracks: Record<string, [number, number, number, number, number, number][]>;            // x1 y1 x2 y2 width net
+  arcs: Record<string, [number, number, number, number, number, number, number, number][]>; // start mid end width net
+  vias: { at: [number, number]; drill: number; net: number; span: [string, string];
+          d: Record<string, number> }[];  // pad diameter per layer, 0 = not flashed (KiCad 10 padstacks)
+  zones: { layer: string; net: number; name: string; prio: number; polys: Poly[] }[];   // KiCad's filled polygons as stored
+}
+interface PairData { id: string; sensor: string; main: string; complete: string; split: string; notes: string[];
+  mate: { a: { board: string; ref: string }; b: { board: string; ref: string }; pins: [string, string][] }[];
+  contacts: { pins: [string, string]; join: boolean; note: string }[];
+  joins: { a_pin: string; b_pin: string; a_net: string; b_net: string; pair_net: string }[] }
+interface SchematicData { sheets: { n: number; path: string; name: string; svg: string; w_mm: number; h_mm: number }[];
+  texts: { s: number; t: string; x: number; y: number; w: number; h: number }[];
+  symbols: { ref: string; s: number; bbox: [number, number, number, number];
+             pins: { num: string; x: number; y: number; net: string }[] }[];
+  wires: { s: number; net: string; pts: number[] }[]; pcb_nets: Record<string, number> }
+```
+
+Normalised layer SVG: KiCad exports in page mode (`--page-size-mode 0`: user units = KiCad mm), then `site_data.py`
+sets `viewBox` to the rectified photo's box (section 7), wraps the content in a mask that cuts the drill holes (KiCad
+draws them as white filled circles), keeps one colour (the app colours the layer through CSS `mask-image`), and strips
+the export date (reproducible files). Do NOT use `--page-size-mode 2`: its viewBox is not the outline's box
+(Nano_PCB5070_REV_8: 16.2052 x 24.3586 mm against the outline's 16.2179 x 24.3611 mm, i.e. 0.5 mil cut off at the
+right; the content offset is exactly the (101.6, 101.6) mm origin).
+
+## 6. tools/site_data.py (new; read-only on its inputs)
+
+```
+python tools/site_data.py [--boards LIST] [--pairs] --out DIR [--tag TAG] [--assets FILE] [--jobs N] [--check]
+                          [--no-tiles] [--quick]
+```
+
+Inputs:
+- the built boards and pairs, found with `tools/paths.py` (`board_out`, `pair_out`, `boardview_out`,
+  `review_sch_out`, `fab_out`): in CI the extracted release zip (`PCB_OUTPUT_ROOT`), whose layout is the output tree;
+  locally `output/`. Used: `<B>.kicad_pcb`, the `.kicad_sch` sheets, `.kicad_pro`, `<B>.pretty/`, `3dmodels/` (the
+  owner's models), `boardview/`, the schematic PDF, `fab/<set>/assembly/*.csv`;
+- the repo at the tag: `pcb/<B>/decisions/frame.yaml` + `board.yaml`, `pcb/<B>/inputs.yaml`, `photo/<B>/*.avif` +
+  `photos.yaml` (the q85 copies: the best source for the tiles), `schematic_common/pairs/*.yaml`,
+  `schematic/output_layout.yaml`, a small hand-written `site/content/boards.yaml` (marking, one-line description;
+  open question 10);
+- the container: `kicad-cli`, KiCad's Python with `pcbnew` (`paths.KICAD_PY`), KiCad's 3D library
+  (`kicad/kicad:10.0.8-full`, as the CI agent's `build.yml` already uses).
+
+Steps per board (measured on the prototype; one board ~3 min with tiles, mostly AVIF encoding; 4 workers: the nine
+boards in ~10 min):
+
+| Step | How | Output |
+|---|---|---|
+| geometry | `KICAD_PY tools/site_geometry.py` (new, pcbnew; the prototype's `geometry.py`): pads (shapes per copper layer via `TransformShapeToPolygon`), tracks, arcs, vias (`GetWidth(layer)`, `FlashLayer`), `GetFilledPolysList` per zone and layer, footprints with fields and courtyards; origin = `GetBoardPolygonOutlines().BBox()` (not `GetBoardEdgesBoundingBox()`: that adds half the Edge.Cuts line width, 101.5746 instead of 101.6); merged layers via `ConvertBrdLayerToPolygonalContours` | `geometry.json`, `art.json` (1-2 s) |
+| parts / nets | footprint fields + `kicad-cli sch export netlist` (pin names, types, schematic nets); PCB <-> schematic net names by shared pads (the parity check guarantees equal pad sets) | `parts.json`, `nets.json` |
+| layer SVGs | `kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet --drill-shape-opt 2 -l <L>`, then normalised (section 5) | `layers/*.svg` |
+| 3D | `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` (parts included); `asset.copyright` set; export date stripped; joined / quantised / meshopt in the web job | `model.glb` (4-7 s) |
+| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF | `render/*` (5-10 s each) |
+| photos | per `photos.yaml` entry: rectify (section 7; `fa.Board`'s frame and fields), previews 1024 / 2048 / 4096, tile pyramid AVIF q50 (512 px) | `photos/<id>/...` (~20 s per photo) |
+| schematic | copy the PDF (A); `kicad-cli sch export svg` per sheet + `schematic.json` from the `.kicad_sch` files (tools/schcheck.py's parser: `load_hierarchy`, `place_symbol`) and the netlist (C) | `schematic/` |
+| boardview | copy `<B>_boardview.html` | `boardview/` |
+| pairs | `pair.json` from the pair map + both boards' pads / nets + the pair netlist; the pair PDF (A), sheets (C) | `pairs/<pair>/` |
+| index | `index.json`, `search.json`, the release assets list (`--assets`: the `gh release view --json assets` output) | |
+
+`--check` (fails the build):
+- every layer SVG has the board's frame viewBox; every board's origin equals `board.yaml kicad_origin`;
+- zone fills: the same polygon and point count per layer as the `.kicad_pcb` (prototype: 687 polygons / 127,590 points
+  on Nano_PCB5070_REV_8, 172 / 21,326 on S304_Nano_27FPS: equal);
+- every pad position and net equals the board's IPC-D-356 (`boardview/<B>.d356`) within 1 um / by name;
+- alignment: the copper artwork against the rectified F.Cu / B.Cu previews (edge phase correlation, the prototype's
+  `art_check.py`): |median shift| < 1 mil;
+- the same identity / path / embedded-image scan as `tools/publish_export.py` over the whole data folder (the site
+  is public), reusing its check functions;
+- sizes: per board and total against the budget (section 10).
+
+## 7. Alignment: photo <-> board <-> SVG <-> JSON <-> 3D
+
+Board frame: `b_mm = k_mm - (ox, oy)`, `k_mm` = KiCad page coordinates, `(ox, oy)` = the outline's bounding-box top-left
+(= (101.6, 101.6) mm, `board.yaml kicad_origin: [4000, 4000]` mil). `b_mil = b_mm / 0.0254`.
+
+Source photo (the photo pipeline's set, `frame.yaml` + `inputs.yaml`, as `tools/fa.py`): for photo layer P,
+
+    px_src = A0 (b_mil + d_P(b_mil)) + t0,   A0 = s R(theta),  s = px_per_mm * 0.0254,  theta = rotation_deg,  t0 = origin_px
+
+with `d_P` the registration field of P (polynomial, 6 or 10 coefficients on `u = (x - centre_x) / scale_x`,
+`v = (y - centre_y) / scale_y`; a photo layer may borrow another's field: `inputs.yaml registration:`, e.g. the
+sensor boards' `canvas` / `canvas_B`). Repo AVIF: `px_avif = px_src - crop_px[0:2]` (OpenCV convention, integer =
+pixel centre; the caption strip lies below the photo).
+
+Rectified site photo (`S` = 8 px per mil, `M` = 40 mil): pixel (i, j) covers board mil `[i/S - M, (i+1)/S - M)`;
+built by inverse mapping, every output pixel centre `((i + 0.5)/S - M, (j + 0.5)/S - M)` sampled (bicubic) at
+`px_avif` of that board point. Grid `W = ceil((w_mil + 2M) S)`, `H = ceil((h_mil + 2M) S)` (Nano_PCB5070_REV_8: 5748 x
+8313 px). After this, for every layer of every board:
+
+    screen-independent photo px = (b_mil + M) * S          (edge convention; JSON: b_mil = um / 25.4)
+    SVG viewBox (KiCad mm)      = (ox - M*0.0254, oy - M*0.0254, W/S*0.0254, H/S*0.0254)
+    GLB (KiCad, metres, Y up)   : X = k_x / 1000, Z = +k_y / 1000  ->  board frame x = 1000 X - ox, y = 1000 Z - oy
+    bottom view                 : x' = W_mm - x for everything (all photos are stored in top view)
+
+Why rectify instead of shipping the fields: the fields are not small (Nano_PCB5070_REV_8's In2.Cu has a constant
+-3.0 mil in x; S304_Nano_27FPS's canvas field scales x by 0.39 %, 2.5 mil across the board) and a polynomial warp
+cannot be done by a canvas / CSS transform; with rectified photos every renderer, the hit test and the 3D textures
+use one affine. Cost: one bicubic resampling before the AVIF encode the site needs anyway.
+
+Measured on the prototype (`work/site/proto/`):
+
+| Check | Result |
+|---|---|
+| Nano F.Cu (reference photo, no field): via centres from `geometry.json` vs via rings found in `F.Cu.avif` (ring template, NCC) | 142 / 153 vias; \|offset\| median 0.40 mil (3.3 px at 8.14 px/mil), mean (+0.22, +0.33) mil |
+| Nano B.Cu, with / without its field | median 0.41 / 1.17 mil: the field must be applied |
+| Nano F.Cu, B.Cu rectified (4 px/mil test grid), plain affine | median 0.38 / 0.38 mil |
+| Copper artwork drawn from `geometry.json` vs the rectified photo, edge phase correlation in 128 x 128 mil tiles | Nano F.Cu (+0.02, -0.00) mil, In2.Cu (-0.03, +0.01), B.Cu (-0.07, +0.02); \|shift\| median 0.17-0.25 mil |
+| S304_Nano_27FPS B.Cu, field / no field / rectified | 0.87 / 2.41 / 0.76 mil; artwork shift (+0.03, +0.19) mil |
+| S304_Nano_27FPS raw X-ray (the In1 / In2 photo), rectified, disc template | 62 / 62 vias, median 0.79 mil, mean (-0.04, -0.74) mil |
+
+Two things the site must explain (a short help note on the Layers tab): on the camera boards' inner layers the
+drilled holes sit ~2-3 mil off the drawn vias while the artwork matches (the fab's inner-layer artwork offset,
+recorded in `frame.yaml`; the field maps the artwork); and the sensor boards' "inner photos" are X-rays of all layers
+at once. S304_Nano_27FPS's F.Cu is seen through the mask and too faint for the automatic via check.
+
+## 8. Rendering and app choices
+
+| Need | Choice | Reasons / rejected |
+|---|---|---|
+| Framework | React 19 + TypeScript + Vite; TanStack Router with hash history (typed search params = the view state); Zustand for transient UI state | owner's decision; typed URL state |
+| Photos up to ~6 x 8.3 kpx per layer | 512 px AVIF tile pyramid, only visible tiles decoded | one image = ~190 MB decoded per layer and above the 8192 px WebGL texture limit of many GPUs; tiles: AVIF q50 3.63 MB vs WebP q70 4.86 vs JPEG q80 9.27 MB (Nano F.Cu, 282 tiles); AVIF decodes in all current browsers |
+| 2D layers + nets | deck.gl 9 (WebGL2), `OrthographicView` (world = board mm, y down): `TileLayer` + `BitmapLayer` (photos), `SolidPolygonLayer` (art, zones, pads), `PathLayer` (tracks, width in mm), `ScatterplotLayer` (vias, holes), GPU picking, `ClipExtension` (swipe), `modelMatrix` (flip) | canvas2D re-draws ~130k zone vertices per layer per frame and needs a hand-made hit test; OpenSeadragon + overlay: two coordinate systems to keep in sync; SVG DOM: too slow with photos at depth |
+| "Render" of a layer | A: the normalised KiCad SVG via CSS `mask-image` (app-chosen colour); B: `art.json` (KiCad's own merged polygons) in WebGL | `art.json` vs the items drawn one by one: IoU 0.996-0.9998 on the outer layers (prototype); crisp at any zoom; no SVG rasterising per tile |
+| 3D | three.js + react-three-fiber + drei (`useGLTF` with the meshopt decoder, `OrbitControls`, `Bounds`) | `<model-viewer>` is simpler for A but cannot do C's exploded stack, node picking or per-part visibility well; one 3D stack for A and C |
+| GLB size | glTF-Transform in the web job: `join`, `weld`, `quantize`, `meshopt` | KiCad / OCCT writes one primitive per face group: Nano full 42,684 accessors (6.5 MB of the 12.85 MB is JSON); joining alone: 615 accessors, 8.05 MB; Pages may not gzip `.glb`, so compress in the file |
+| Schematic (C) | the KiCad SVG per sheet inline, pan / zoom by transform; hit boxes from `schematic.json` | KiCad's SVG has no element ids; positions come from the `.kicad_sch` |
+| PDF (A) | the browser's own viewer (iframe / link) | pdf.js is ~1 MB for little gain |
+| Search | a small fuzzy matcher over `search.json` / `parts.json` / `nets.json` | |
+
+Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic small); the shell + home stay under
+~150 kB gz of JS. No web fonts, no CDNs, no third-party requests.
+
+## 9. URL and state
+
+`#/b/<board>/<tab>?<params>`; params (all optional, URL-encoded; net names hold `/ ( ) +`):
+
+| Param | Meaning | Example |
+|---|---|---|
+| `l` | active layer | `l=In2.Cu` |
+| `show` | visible layers with mode p / r / b (photo, render, both) | `show=F.Cu:b,In1.Cu:r` |
+| `o` | render opacity over the photo, % | `o=60` |
+| `cmp`, `x` | compare mode (`swipe`, `layers`), split (0..1) | `cmp=swipe&x=0.42` |
+| `side` | `top` / `bottom` | `side=bottom` |
+| `net`, `part`, `pin` | the selection | `net=GND`, `part=U2`, `pin=U2.A1` |
+| `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) | `cx=8.1&cy=12.2&z=60` |
+| `cam` | 3D camera (position + target, mm, rounded) | `cam=10,-40,30,8,0,12` |
+| `sheet` | schematic sheet | `sheet=MCU` |
+| `v` | the release tag the link was made with | `v=v0.3.0` |
+
+Selections (board, tab, layer, net, part) push history entries; camera moves replace the current entry (debounced).
+A link whose `v` differs from the site's release opens normally and says so if its net / part no longer exists.
+
+## 10. Size and performance budget
+
+Measured on the prototype (raw / gzip):
+
+| Item | Nano_PCB5070_REV_8 (6 Cu) | S304_Nano_27FPS (4 Cu) |
+|---|---|---|
+| GLB, copper + mask + silk + parts | 12.85 MB / 1.61 (joined 8.05 / 1.57) | 4.71 / 0.60 (joined 3.14 / 0.64) |
+| GLB, board body + parts only (KiCad default) | 2.74 / 0.33 | 1.18 / 0.16 |
+| GLB, inner copper too | 19.51 / 2.52 | 3.63 / 0.45 |
+| layer SVGs (14 / 12 layers) | 2.52 / 0.66 MB (F.Cu 542 kB, inner 238-421 kB) | 0.51 / 0.13 |
+| render PNG 1000-1200 px (high) | 290-450 kB each, 3-10 s | 240-420 kB |
+| schematic SVG | 5 sheets 5.93 / 0.83 MB | 3 sheets 2.07 / 0.29 |
+| `geometry.json` (70 / 38 nets, 312 / 105 pads, 153 / 62 vias, 687 / 172 fill polygons) | 1.55 / 0.45 MB | 0.28 / 0.085 |
+| `art.json` (12 / 10 layers) | 1.90 / 0.60 | 0.35 / 0.115 |
+| photo tiles, one layer (AVIF q50, 512 px, 8 px/mil) | F.Cu 3.63 MB, 282 tiles (whole image q50: 2.34) | B.Cu 2.98 MB; X-ray 0.62 MB |
+| photo preview 1024 / 2048 / 4096 px (AVIF q55) | F.Cu 73 / 268 / 985 kB | B.Cu 82 / 332 / 1218 kB; X-ray 22 kB (1024) |
+
+Whole site (estimate from the above): photo tiles ~170 MB (67 distinct photos; 23-32 MB per camera board, 11-12 MB per
+sensor board), previews 1024 + 2048 ~25 MB, GLBs ~15 MB after meshopt (~47 MB joined only), schematic SVGs ~80 MB raw
+(boards + pairs; ~12 MB gzip), layer SVGs + JSON ~30 MB, renders / PDFs / boardview ~8 MB, app ~2 MB:
+**~300-350 MB**, a third of the 1 GB limit. Phase A alone (no tiles, + the 4096 previews ~75 MB): ~230 MB.
+`site_data.py --check` fails above 600 MB.
+
+Per view: home < 1 MB (index, nine AVIF thumbnails ~50 kB each, shell JS); 3D tab ~1-3 MB; Layers first paint ~1 MB
+(board.json, geometry gzip 85-450 kB, ~10-20 tiles of ~13 kB); a long look at one board rarely loads more than 10 MB.
+
+## 11. CI and deployment
+
+The CI agent's workflows stay as they are: `release.yml` (tag `v*` -> `build.yml` in `kicad/kicad:10.0.8-full` ->
+`tools/publish_export.py` -> `<repo>-<tag>.zip` on the GitHub Release). The site is a new workflow:
+
+```yaml
+# .github/workflows/pages.yml (sketch)
+on:
+  workflow_run: { workflows: [release], types: [completed] }   # a release made with GITHUB_TOKEN fires no `release` event
+  workflow_dispatch: { inputs: { tag: { required: true, type: string } } }
+permissions: { contents: read }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  fetch:     # ubuntu runner (gh preinstalled): TAG = inputs.tag or workflow_run.head_branch (only if conclusion == success)
+    steps: gh release download "$TAG" -p "*.zip"; gh release view "$TAG" --json assets > assets.json -> artifact "release-in"
+  data:      # container kicad/kicad:10.0.8-full; checkout the TAG; sh tools/ci_setup.sh; unzip;
+    steps: PCB_OUTPUT_ROOT=<unzipped> python tools/site_data.py --out work/site/data --tag "$TAG" --assets assets.json --jobs 4 --check
+           -> artifact "site-data"
+  web:       # ubuntu; checkout the TAG; setup-node 22; npm ci in site/; site-data -> site/public/data;
+    steps: npm run glb (glTF-Transform); npm run build (base /seek-thermal-pcb-redraw/); npx playwright install --with-deps chromium;
+           npm run test:smoke (against vite preview); actions/upload-pages-artifact (site/dist)
+  deploy:    # needs web; permissions { pages: write, id-token: write }; environment github-pages; actions/deploy-pages
+```
+
+- Runs from the default branch (workflow_run / dispatch), checks out the tag itself: the `github-pages` environment's
+  default branch rule needs no change. The tag of a `workflow_run` is its `head_branch`: verify on the first release
+  (fallback: dispatch by hand, or one line `gh workflow run pages.yml -f tag=$TAG` at the end of `release.yml`, which
+  the CI agent / the owner would add).
+- Enabling Pages is an owner setting: Settings -> Pages -> Build and deployment -> Source: **GitHub Actions**. The
+  repository is public (since 2026-12-14), so Pages works on the free plan.
+- The data folder is attached to every release as `site-data-<tag>.zip` (the owner, 2026-12-14), for local
+  development and as a record: `pages.yml`'s data job uploads it (`gh release upload`, `contents: write` for that job
+  only).
+- Local: `python tools/site_data.py --boards Nano_PCB5070_REV_8 --out work/site/data` from `output/`, then in `site/`
+  `npm run dev` (reads `work/site/data`) or `npm run build && npm run preview`.
+- Repo additions (with the owner's OK): `site/` (the app), `tools/site_data.py`, `tools/site_geometry.py`,
+  `.github/workflows/pages.yml`; `.gitignore`: `site/node_modules/`, `site/dist/`, `site/public/data/`
+  (`work/` is already ignored).
+
+## 12. Versioning
+
+One site = the latest release, at the root. A versioned copy per release (`/vX.Y/`) would cost ~300-350 MB each: two
+would fit, three would not; Pages deploys one artifact per run, so old versions would be rebuilt every time. Every
+release's files stay downloadable from its GitHub Release, and the header names the release the site shows; links
+carry `v=` (section 9). Revisit only if a version comparison is wanted: then keep older versions' data without photos
+(~30-80 MB each) and share the photo tiles by content hash (the photos rarely change).
+
+## 13. Licences, attribution, notices
+
+Shown in the footer of every page (short) and on the About page (full):
+- "Not affiliated with Seek Thermal" and the trademark sentence, as in the README.
+- Hardware (the KiCad projects and everything derived from them on the site: drawings, renders, GLBs, geometry,
+  schematics): CERN-OHL-S-2.0, copyright 2026 the owner. The GLB's `asset.copyright` field carries the same line.
+- Photos and documentation: CC-BY-SA-4.0, copyright 2026 the owner. The rectified tiles are an adaptation: the
+  viewer shows a credit line over every photo ("Photo: <owner>, CC BY-SA 4.0, aligned to the board"), because the
+  tiles no longer carry the photos' caption strip (the owner agreed, 2026-12-14).
+- 3D models in the GLBs: the owner's own models (in the repository: CERN-OHL-S-2.0) and 19 stock models of KiCad's 3D
+  library (R / C / L 0402-0805, TFBGA-100, WSON, QFN / DFN, SOT, crystal / oscillator; 1.8 MB of STEP). The KiCad
+  libraries are CC-BY-SA-4.0 with an exception that waives article 3 (attribution, share-alike) for designs and
+  "any generated files which use data provided as part of the Licensed Material"; it does not cover redistributing
+  the library as a collection, which the site does not do (kicad.org/libraries/license). No attribution is required;
+  the About page credits "standard part models from the KiCad library" anyway. No manufacturer models are referenced
+  by any of the nine boards (checked: every model path is `${KICAD10_3DMODEL_DIR}` or the owner's `3dmodels/`).
+- Site code (`site/`) and `tools/site_*.py`: MIT (as `tools/`; the owner, 2026-12-14). Third-party libraries' licences
+  are collected at build time into `licenses.txt` (a Vite licence plugin), linked from About.
+- Datasheets are linked, not hosted.
+
+## 14. Accessibility and mobile
+
+- Semantic landmarks, real buttons / links, visible focus, WCAG AA contrast; every tab and control usable by
+  keyboard; viewer keys: arrows pan, `+` / `-` zoom, `0` fit, `F` flip, `[` / `]` previous / next layer, `/` search,
+  `Esc` clear.
+- The canvases are not screen-reader content: the same information is in text (facts, parts table, nets list,
+  layer list with captions, downloads); thumbnails have alt texts ("KiCad render of Nano_PCB5070_REV_8, top side").
+- Net highlight does not rely on hue alone (others dimmed, the net brightened and outlined); a colour-blind-safe
+  layer palette.
+- `prefers-reduced-motion`: no auto-rotate or animated transitions; `prefers-color-scheme`: dark default with a
+  light theme.
+- Layouts: >= 1024 px three panes; 600-1024 px collapsible side panels; < 600 px a bottom sheet. Touch: pinch zoom,
+  one-finger pan (2D), two-finger pan (3D), tap = hover. The 3D tab on a phone loads the GLB on a tap ("Load 3D,
+  2.1 MB").
+- WebGL2 is required for Layers (B) and 3D; without it the page says so and the static views (renders, previews,
+  SVG, PDF) still work.
+
+## 15. Testing
+
+- Data: `site_data.py --check` (section 6) on every build; a unit test of the transform (round trip board -> photo ->
+  board, the rectified grid convention) with the selftest board.
+- App: Vitest for the URL codec (round trip of every param), the coordinate transforms, the search index; Playwright
+  smoke in CI on Chromium (WebGL via SwiftShader): home shows nine boards and five pairs; each board's tabs load with
+  no console errors; a deep link with `net=` selects that net (the app exposes its state to the test); the 3D tab
+  loads its GLB; screenshots kept as an artifact.
+- Local: `npm run dev`, `npm run preview` (the real base path); the owner reviews from the `site/dist` artifact or a
+  local preview before the first deployment.
+
+## 16. Risks
+
+| Risk | Mitigation |
+|---|---|
+| `kicad-cli pcb render` in the headless container is untested (the Docker engine was not reachable during the prototype) | try in phase A first; `xvfb-run` if it needs a display; fallback thumbnails from the GLB (Playwright screenshot of the 3D view) |
+| KiCad's named stackup colours: "Blue" renders violet-blue, "Green" KiCad green; the photos' masks are teal / blue-green | the owner: the measured colours as hex in each `board.yaml` (KiCad accepts `#RRGGBBAA` in the stackup); measured for all nine boards in section 19, applied later by the orchestrator (rebuild + check) |
+| Rectified photos are resampled once (bicubic) | the originals stay linked (`photo/<board>/` in the repo); the credit line says "aligned to the board" |
+| Inner-layer holes ~3 mil off the drawn vias on the photos | the help note (section 7); it is a property of the original board |
+| GLB size / draw calls | glTF-Transform in the web job; sizes checked against the budget |
+| The CI workflows are being written right now | the site depends only on: the release zip `<repo>-<tag>.zip` with the output tree's layout (KiCad projects, own models, boardview, schematic PDFs, BOM CSVs) and the `kicad/kicad:10.0.8-full` image; confirm against the final `release.yml` |
+| KiCad's SWIG Python (`pcbnew`) is being replaced by the IPC API in later KiCad versions | pinned to 10.0.8; the extractor is one ~200-line file |
+| The site makes everything public at once | the repository is public since 2026-12-14; the site shows only what the releases hold |
+
+## 17. The owner's answers (2026-12-14)
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Mask colours | **Yes**: each board's measured mask colour as hex in its `board.yaml` (renders, GLB and KiCad's 3D view match the photos; Gerbers unchanged). Not applied yet (a CI comparison against `output/` was running): the proposed values per board and face are in section 19; the orchestrator applies them with a rebuild + check |
+| 2 | Caption strip on the tiles | none on the tiles; the credit line in the viewer |
+| 3 | Tile quality | AVIF q50 |
+| 4 | Trigger | `workflow_run` after `release` (no change to the CI agent's files) |
+| 5 | `site-data-<tag>.zip` on the release | **yes**, on every release |
+| 6 | Versioned sites | only the latest version online |
+| 7 | When to deploy | the repository is public since 2026-12-14: Pages on the free plan |
+| 8 | Licence of `site/` | MIT |
+| 9 | Downloads | **per-board zips in the release too** (needs a change in `release.yml`, the CI agent's file: written down in section 20 for later, not edited) |
+| 10 | Texts | `site/content/boards.yaml` |
+| 11 | Address | the default `<owner>.github.io/seek-thermal-pcb-redraw/` |
+| 12 | Analytics | none |
+
+## 18. Effort (agent working days, plus the owner's review rounds)
+
+| Phase | Work | Estimate |
+|---|---|---|
+| A | `site_data.py` core (geometry, parts, SVGs, GLB, renders, previews, PDFs, boardview, index, checks) ~1.5 d; app shell, router / URL state, home, overview, 3D, simple layers, boardview, schematic PDF, downloads, About ~2 d; `pages.yml`, Playwright smoke, docs ~0.5-1 d | 4-5 d, 1-2 review rounds |
+| B | tiles + `art.json` + geometry v2 (per-layer vias, drills, arcs), `nets.json`, `search.json` ~1 d; the deck.gl viewer (tiles, art, items, picking, highlight, swipe, flip, opacity, search, panels, URL sync, mobile) ~4-5 d; tests ~1 d | 6-7 d, 2 review rounds |
+| C | `schematic.json` (symbols, wires -> nets, checked against the netlist) ~1.5 d; schematic viewer + cross-probing ~2 d; exploded stack ~1.5 d; pair pages ~1.5-2 d | 6-7 d, 2 review rounds |
+
+## 19. Proposed solder-mask colours (the owner's answer 1)
+
+Measured from the photos for all nine boards, F and B; the table and its method follow in the next commit of this
+file (phase A). Not applied: the orchestrator writes them into each `board.yaml` later, with a rebuild and a check.
+
+## 20. Changes needed in `release.yml` (the CI agent's file; NOT edited, for later)
+
+The owner wants per-board zips on every release (answer 9). In the `export` job, after `tools/publish_export.py`
+and before "Zip and notes", one step (the export folder has the output tree's layout, so `tools/paths.py` finds
+every board and pair in it through `PCB_OUTPUT_ROOT`; `paths.py get` prints paths relative to the project root):
+
+```yaml
+      - name: Per-board and per-pair zips (the site's downloads)
+        run: |
+          set -eu
+          export PCB_OUTPUT_ROOT="$PWD/work/release/$NAME"
+          strip() { p="$(python tools/paths.py get "$@")"; printf '%s' "${p#work/release/$NAME/}"; }
+          for B in Mosaic_PCB604_REV_B Compact_PN_297_REV_2 Compact_Pro_PN_714_REV_D Nano_PCB5070_REV_8 \
+                   S206_32FPS S206_8FPS S304_18FPS S304_9FPS S304_Nano_27FPS; do
+            d="$(strip board_out "$B")"
+            (cd "work/release/$NAME" && zip -q -r -X "../$NAME-$B.zip" "$d" "photo/$B")
+          done
+          for f in schematic_common/pairs/*.yaml; do
+            p="$(basename "$f" .yaml)"; s="${p%%+*}"; m="${p##*+}"
+            # a pair project's library tables point into both boards' folders: the zip holds all three
+            (cd "work/release/$NAME" && zip -q -r -X "../$NAME-pair-$s-$m.zip" \
+               "$(cd ../../.. && strip pair_out "$p")" "$(cd ../../.. && strip board_out "$s")" \
+               "$(cd ../../.. && strip board_out "$m")")
+          done
+          ls -l work/release/*.zip
+```
+
+and two path changes so they reach the release: the `export` job's "Upload the release zip" step uploads
+`work/release/*.zip` (instead of `work/release/${{ env.NAME }}.zip`), and the `release` job creates the release with
+`release/*.zip` (instead of `"release/$NAME.zip"`). Asset names: `<repo>-<tag>.zip` (everything, as now),
+`<repo>-<tag>-<board>.zip`, `<repo>-<tag>-pair-<sensor>-<main>.zip` (no `+`: GitHub rewrites some characters in asset
+names). Nothing else changes; `site-data-<tag>.zip` is uploaded by `pages.yml` itself.
