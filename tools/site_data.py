@@ -15,7 +15,8 @@ work/site/data, git-ignored):
   boards/<B>/layers/<L>.svg          kicad-cli's SVG per layer (page mode = KiCad mm) with the viewBox set to the photo
                                      frame's box and the drill holes cut by an SVG mask
   boards/<B>/photos/<id>/preview_<N>.avif   the photos RECTIFIED onto the board grid (docs/SITE.md section 7:
-                                     tools/fa.py's frame + registration field; 8 px per mil, 40 mil margin), long side N
+                                     tools/fa.py's frame + registration field; 8 px per mil, 40 mil margin), long side N;
+                                     the photo area only (never the published AVIF's caption strip below it)
   boards/<B>/model.glb               kicad-cli's GLB (copper, mask, silk, parts; asset.copyright set, export date
                                      dropped); site/scripts/glb.mjs compresses it (meshopt) before the app build
   boards/<B>/render/{top,bottom,iso,thumb}.avif   kicad-cli pcb render (stackup colours, transparent)
@@ -37,7 +38,9 @@ work/site/data, git-ignored):
                rectified F.Cu / B.Cu photo (edge phase correlation, |median shift| < 1 mil); the schematic (every
                symbol a part, every net cross-probed, every sheet block opening a sheet, inside its sheet); no personal data in any
                file (tools/publish_export.py's rules); the size budget (600 MB); the home thumb: KiCad's render of
-               the bare board in thumb.avif vs the outline drawn at the recorded board box, IoU >= 0.97
+               the bare board in thumb.avif vs the outline drawn at the recorded board box, IoU >= 0.97; no viewer
+               photo shows the published photos' caption strip (where the strip would map: black in the top tile
+               level and preview_2048; the strip-free source box recorded in _photos.json)
 --mask-colours FILE  a PREVIEW of proposed solder-mask colours (work/site/mask_colours.yaml: {board: {F: '#RRGGBB',
                B: ...}}): written into the scratch copy's stackup before the GLB / render export only; the board files
                are not touched (docs/SITE.md section 19: the orchestrator applies them to board.yaml later)
@@ -473,30 +476,118 @@ def photo_entries(B: str) -> list:
     return y["photos"]
 
 
+def photo_area(entry: dict) -> list:
+    """The published AVIF's photo without its caption strip: [0, 0, w, h] in its pixels. tools/publish_photos.py puts
+    the strip ("<owner> <year> - <board> - <layers>", caption_strip_px rows) BELOW the crop (crop_px), so the photo is
+    the AVIF's top crop_px height rows; the viewers never show the strip (the Layers info line credits the photo)."""
+    x0, y0, x1, y1 = entry["crop_px"]
+    w, h = x1 - x0, y1 - y0
+    if entry.get("size_px") and list(entry["size_px"]) != [w, h + int(entry.get("caption_strip_px", 0))]:
+        raise ValueError(f"{entry['files'][0]}: size_px {entry['size_px']} != crop {w} x {h} + strip "
+                         f"{entry.get('caption_strip_px')}")
+    return [0, 0, w, h]
+
+
+def photo_px(b: "fa.Board", xs: np.ndarray, ys: np.ndarray, crop) -> np.ndarray:
+    """Grid pixel centres (board mil, a meshgrid's axes) -> published AVIF px (x, y planes), as rectify samples."""
+    gx, gy = np.meshgrid(xs, ys)
+    px = b.to_px(np.stack([gx.ravel(), gy.ravel()], 1) * (MIL_MM / b.mm_per_unit)) - np.asarray(crop, float)
+    return px.reshape(len(ys), len(xs), 2)
+
+
 def rectify(B: str, entry: dict, geo: dict) -> np.ndarray:
     """The photo of `entry` resampled onto the board grid (S px per mil, MARGIN_MIL margin): pixel (i, j) covers board
     mil [i/S - M, (i+1)/S - M); its centre is sampled (bicubic) where tools/fa.py maps that board point on the photo
-    (frame + the photo layer's registration field) minus the published crop."""
+    (frame + the photo layer's registration field) minus the published crop. Only the photo area is sampled (the
+    caption strip below it is cut off first): outside it the grid is black, as beyond the photo's other edges (the
+    frame's margin reaches past the photo's bottom on six boards: the strip's top half showed in the Layers tiles)."""
     b = fa.Board(B)
     b.use_layer(entry["photo_layer"])
     src = cv2.cvtColor(np.asarray(Image.open(ROOT / "photo" / B / entry["files"][0]).convert("RGB")), cv2.COLOR_RGB2BGR)
-    crop = np.array(entry["crop_px"][:2], float)
+    _, _, pw, ph = photo_area(entry)
+    src = np.ascontiguousarray(src[:ph, :pw])
+    crop = entry["crop_px"][:2]
     fr = frame_of(geo)
     W, H = fr["grid_px"]
     S, M = S_PX_PER_MIL, MARGIN_MIL
-    to_unit = 1.0 / b.mm_per_unit * MIL_MM          # board mil -> board units (frame.yaml `units`)
     out = np.zeros((H, W, 3), np.uint8)
     xs = (np.arange(W, dtype=np.float64) + 0.5) / S - M
     for y0 in range(0, H, 512):
         y1 = min(H, y0 + 512)
-        ys = (np.arange(y0, y1, dtype=np.float64) + 0.5) / S - M
-        gx, gy = np.meshgrid(xs, ys)
-        pts = np.stack([gx.ravel(), gy.ravel()], 1) * to_unit
-        px = b.to_px(pts) - crop
-        out[y0:y1] = cv2.remap(src, px[:, 0].reshape(y1 - y0, W).astype(np.float32),
-                               px[:, 1].reshape(y1 - y0, W).astype(np.float32), cv2.INTER_CUBIC,
+        px = photo_px(b, xs, (np.arange(y0, y1, dtype=np.float64) + 0.5) / S - M, crop).astype(np.float32)
+        out[y0:y1] = cv2.remap(src, px[..., 0], px[..., 1], cv2.INTER_CUBIC,
                                borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
     return out
+
+
+STRIP_IN_PX = 3            # a grid pixel "shows the strip" when its sample lies this far inside the strip (bicubic: 2)
+STRIP_MAX_MEAN = 4.0       # the strip's pixels: background (24, 24, 24), text white; the photo's black: ~0 after AVIF
+STRIP_MAX_BRIGHT = 0.001   # share of those pixels above 40 (the text) allowed
+
+
+def strip_mask(b: "fa.Board", entry: dict, xs: np.ndarray, ys: np.ndarray, k: float = STRIP_IN_PX) -> np.ndarray:
+    """True where the grid pixel centre (xs, ys: board mil) samples the published AVIF's caption strip at least k px
+    inside it (k < 0: within -k px of it)."""
+    _, _, pw, ph = photo_area(entry)
+    sh = int(entry.get("caption_strip_px", 0))
+    p = photo_px(b, xs, ys, entry["crop_px"][:2])
+    return (p[..., 1] >= ph + k) & (p[..., 1] < ph + sh - k) & (p[..., 0] >= k) & (p[..., 0] < pw - k)
+
+
+def check_photo_strip(B: str, bout: Path, problems: list) -> dict:
+    """No viewer photo shows the caption strip: every grid pixel whose sample would fall inside the published AVIF's
+    caption strip is black in the top tile level (the Layers tiles) and in preview_2048 (the Overview strip, the 3D
+    photo skin, the layer stack's planes, the home thumb), and the photos step recorded the strip-free box."""
+    rec = bout / "_photos.json"
+    recs = {r["id"]: r for r in json.loads(rec.read_text(encoding="utf-8"))} if rec.exists() else {}
+    S, M = S_PX_PER_MIL, MARGIN_MIL
+    stats = {}
+    for e in photo_entries(B):
+        pid = "+".join(e["layers"])
+        d = bout / "photos" / slug(pid)
+        tj = d / "tiles.json"
+        if not tj.exists():
+            continue
+        if recs.get(pid, {}).get("source_box") != photo_area(e):
+            problems.append(f"{B}: {pid}: the photos step did not record the strip-free box {photo_area(e)} "
+                            f"(old data: site_data.py --only photos)")
+        b = fa.Board(B)
+        b.use_layer(e["photo_layer"])
+        t = json.loads(tj.read_text(encoding="utf-8"))
+        W, H = t["levels"][-1]
+        z = len(t["levels"]) - 1
+        # which top-level tiles can hold strip pixels (a coarse 8 px pass), then their pixels exactly
+        cx = (np.arange(0, W, 8) + 0.5) / S - M
+        cy = (np.arange(0, H, 8) + 0.5) / S - M
+        coarse = strip_mask(b, e, cx, cy, -8) if e.get("caption_strip_px") else None   # loose: no tile missed
+        vals = []
+        if coarse is not None and coarse.any():
+            ys_, xs_ = np.nonzero(coarse)
+            for ty, tx in sorted({(int(y * 8 // TILE), int(x * 8 // TILE)) for y, x in zip(ys_, xs_)}):
+                f = d / "tiles" / str(z) / f"{tx}_{ty}.avif"
+                im = np.asarray(Image.open(f).convert("RGB"))
+                h, w = im.shape[:2]
+                mk = strip_mask(b, e, (np.arange(tx * TILE, tx * TILE + w) + 0.5) / S - M,
+                                (np.arange(ty * TILE, ty * TILE + h) + 0.5) / S - M)
+                vals.append(im[mk].max(1))
+        pv = d / "preview_2048.avif"
+        pvals = []
+        if pv.exists() and coarse is not None and coarse.any():
+            im = np.asarray(Image.open(pv).convert("RGB"))
+            h, w = im.shape[:2]
+            mk = strip_mask(b, e, (np.arange(w) + 0.5) * (W / w) / S - M, (np.arange(h) + 0.5) * (H / h) / S - M)
+            mk = cv2.erode(mk.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0     # clear of the Lanczos kernel
+            pvals.append(im[mk].max(1))
+        for name, vv in (("tiles", vals), ("preview_2048", pvals)):
+            v = np.concatenate(vv) if vv else np.zeros(0, np.uint8)
+            if not v.size:
+                continue
+            mean, bright = float(v.mean()), float((v > 40).mean())
+            stats[f"{pid} {name}"] = {"px": int(v.size), "mean": round(mean, 2), "bright": round(bright, 5)}
+            if mean > STRIP_MAX_MEAN or bright > STRIP_MAX_BRIGHT:
+                problems.append(f"{B}: {pid} {name}: the caption strip shows ({v.size} px where the strip maps: mean "
+                                f"{mean:.1f}, {100 * bright:.2f} % bright; site_data.py --only photos)")
+    return stats
 
 
 def copper_raster(geo: dict, L: str, S: float) -> np.ndarray:
@@ -600,12 +691,14 @@ def write_tiles(pil: Image.Image, d: Path) -> dict:
 
 
 def step_photos(B: str, bout: Path, geo: dict) -> list:
-    res = []
+    res, rec = [], []
     for e in photo_entries(B):
         pid = "+".join(e["layers"])
         d = bout / "photos" / slug(pid)
         d.mkdir(parents=True, exist_ok=True)
         img = rectify(B, e, geo)
+        rec.append({"id": pid, "source": e["files"][0], "source_box": photo_area(e),
+                    "caption_strip_px": e.get("caption_strip_px", 0)})
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
         H, W = img.shape[:2]
         for f in d.glob("preview_*.avif"):
@@ -622,6 +715,7 @@ def step_photos(B: str, bout: Path, geo: dict) -> list:
                 r["photo"] = pid
                 res.append(r)
     write_json(bout / "_align.json", res, pretty=True)
+    write_json(bout / "_photos.json", rec, pretty=True)          # the strip-free source box (--check)
     return res
 
 
@@ -1484,6 +1578,8 @@ def check_board(B: str, out: Path, problems: list):
                 problems.append(f"{B}: {r['layer']} ({r['photo']}): no tile to check the alignment")
             elif r["response"] >= 0.15 and math.hypot(*r["median_mil"]) > ALIGN_MAX_MIL:
                 problems.append(f"{B}: {r['layer']} ({r['photo']}) artwork {r['median_mil']} mil off the photo")
+    # no viewer photo shows the published photos' caption strip
+    st["caption_strip"] = check_photo_strip(B, bout, problems)
     # the home tile: the photo thumb in the render thumb's pixel box, the board where the render has it
     rj = bout / "render" / "_render.json"
     if not rj.exists():
