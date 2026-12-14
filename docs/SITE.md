@@ -294,7 +294,9 @@ boards in ~10 min):
   `art_check.py`): |median shift| < 1 mil;
 - the same identity / path / embedded-image scan as `tools/publish_export.py` over the whole data folder (the site
   is public), reusing its check functions;
-- sizes: per board and total against the budget (section 10).
+- sizes: per board and total against the budget (section 10);
+- no viewer photo shows the published photos' caption strip: where the strip would map into the frame, the top tile
+  level and `preview_2048` are black, and `_photos.json` holds the strip-free source box (section 33).
 
 ## 7. Alignment: photo <-> board <-> SVG <-> JSON <-> 3D
 
@@ -312,7 +314,8 @@ pixel centre; the caption strip lies below the photo).
 
 Rectified site photo (`S` = 8 px per mil, `M` = 40 mil): pixel (i, j) covers board mil `[i/S - M, (i+1)/S - M)`;
 built by inverse mapping, every output pixel centre `((i + 0.5)/S - M, (j + 0.5)/S - M)` sampled (bicubic) at
-`px_avif` of that board point. Grid `W = ceil((w_mil + 2M) S)`, `H = ceil((h_mil + 2M) S)` (Nano_PCB5070_REV_8: 5748 x
+`px_avif` of that board point, inside the photo area only (the AVIF's top `crop_px` height rows: never the caption
+strip, section 33; outside it black). Grid `W = ceil((w_mil + 2M) S)`, `H = ceil((h_mil + 2M) S)` (Nano_PCB5070_REV_8: 5748 x
 8313 px). After this, for every layer of every board:
 
     screen-independent photo px = (b_mil + M) * S          (edge convention; JSON: b_mil = um / 25.4)
@@ -1054,3 +1057,33 @@ and four should-fixes.
   before the phone gate (N5), the axis legend's keyboard access (N6), F on the standalone boardview page (N8), the
   Layers heap (N9). N7 (the loading message) went in with S1.
 - **Tests**: a smoke test per finding, each failing on the old build (S1: the class maps held back by `page.route`).
+
+## 33. The photos' caption strip and the Layers canvases (2026-12-14)
+
+- **The caption strip** (the owner: "bottom text cut in layers tab b cu s304 nano"). The published photos carry a
+  caption strip below the photo (`tools/publish_photos.py`: background (24, 24, 24), white text "<owner> <year> ·
+  <board> · <layers>", `caption_strip_px` rows). The rectification sampled the whole AVIF, and the frame (outline +
+  40 mil) reaches past the photo's bottom edge where the photo was clamped to its source image: Mosaic (136-156 grid
+  rows: the whole strip), S304_9FPS (116-124), S304_Nano_27FPS (84-88), Nano (36-56), S206_32FPS (48-52),
+  Compact_Pro (4-16, the background only); none on Compact, S206_8FPS, S304_18FPS. The Layers tiles and the Overview
+  photo strip (the whole previews) showed it; the home thumb, the 3D photo skin and the layer stack's planes are cut to
+  the outline and never did (the strip starts 0.5-1 mm below the board). Now `rectify` samples the photo area only
+  (`photo_area`: `crop_px`'s size, checked against `size_px` minus the strip); beyond it the grid is black, as beyond
+  the photo's other edges. The downloadable photo files keep their strip; the Layers info line credits the photo.
+- **`--check`** (`check_photo_strip`): every grid pixel whose sample lies 3 px or more inside the strip is black in the
+  top tile level and in `preview_2048` (mean of the brightest channel <= 4, <= 0.1 % above 40), and the photos step
+  recorded the strip-free box (`_photos.json`). The old data fails it (S304_Nano_27FPS: mean 34-36, 5-8 % bright);
+  the new: worst mean 0.49. Redo the data: `python tools/site_data.py --only photos --check` (~9 min).
+- **The white block in Layers** (dev server). `.lv-view` held six canvases: per deck parent a never-sized 300 x 150
+  canvas with a lost context, then the live one. React's StrictMode (dev) mounts, unmounts and mounts the viewer;
+  deck.gl 9 creates its device asynchronously and `finalize()` removes its own canvas only once the device exists, so
+  the first mount's canvases stayed, and the cleanup's `loseContext` made them lost contexts, which Chrome paints white
+  with a broken-image icon (the `hl` one over everything). The cleanup now also removes every canvas it captured; the
+  late device gets the lost context of a detached canvas (no live context left). Production builds do not run effects
+  twice; a leave within the device's creation could leave the same canvases, inside a parent being removed.
+- **Tests** (`site/tests/layers_photos.spec.ts`): no row of the strip's grey below any board in the 67 photos'
+  previews (before 0.92-0.99 of a row on every affected photo, now <= 0.66: the X-rays' own grey backgrounds); the
+  Layers photo canvas black where the strip was (S304_Nano_27FPS B.Cu, Mosaic F.Cu, zoomed in); three sized deck
+  canvases, none lost, on all nine boards; and on a Vite dev server the test starts itself (a free port, its own cache
+  folder, so a running dev server's dependency cache is not touched): all nine boards, the theme, the panels and full
+  screen. Each fails on the old data / old code. Crops before / after: `work/site/fix_photos/`.
