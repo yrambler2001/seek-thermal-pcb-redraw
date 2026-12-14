@@ -1,9 +1,10 @@
 // Phase B's Layers viewer (docs/SITE.md section 4): deck.gl (WebGL2) in an orthographic view. Two stacked canvases:
 // below, the active layer's photo from its tile pyramid; above, KiCad's layers drawn from geometry.json (copper: every
-// pad, track, via and zone fill with its net, pickable) and art.json (mask / silk / paste: KiCad's own merged
-// polygons). Hover -> what is under the pointer; click -> its net (highlighted on every copper layer) or its part; search
-// by part / net. Rotation, flips and the side through one model matrix (src/viewxf.ts), so drawing, photo and picking
-// stay together. The swipe line clips the drawing canvas (CSS), the pointer handling is the page's own.
+// pad, track, via and zone fill with its net, pickable) and art.json (mask / silk / paste / fab: KiCad's own merged
+// polygons; loaded only when one of those layers is drawn). Hover -> what is under the pointer; click -> its net
+// (highlighted on every copper layer) or its part; search by part / net. Rotation, flips and the side through one
+// model matrix (src/viewxf.ts), so drawing, photo and picking stay together. The swipe line clips the drawing canvas
+// (CSS), the pointer handling is the page's own.
 // URL state: l, m, o, x, side, rot, fh, fv, z, cx, cy (as phase A), show (more drawn layers, comma list), net, part,
 // pin, outl=0 (no part outlines).
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
@@ -12,7 +13,7 @@ import { BitmapLayer, PathLayer, PolygonLayer, ScatterplotLayer, SolidPolygonLay
 import type { BoardMeta, Part, SiteIndex } from "../types";
 import { DATA, loadJson } from "../data";
 import { boardHref, setQuery } from "../router";
-import { buildBoard, partBox, ringXY, type Board, type DotItem, type Geometry, type PathItem, type PolyItem, type XY } from "../geom";
+import { buildArt, buildBoard, partBox, ringXY, type Board, type DotItem, type Geometry, type PathItem, type PolyItem, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 import { pinName } from "../pinname";
 import { fitZoom, linear, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
@@ -32,33 +33,50 @@ function num(q: URLSearchParams, k: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 const natcmp = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
+// the layers drawn from art.json (tools/site_geometry.py ART_LAYERS); the rest is geometry.json
+const ART_KINDS = new Set(["mask", "silk", "paste", "fab"]);
 
 export default function Layers({ m, query }: { index: SiteIndex; m: BoardMeta; query: URLSearchParams }) {
-  const [board, setBoard] = useState<Board | null>(null);
+  const [base, setBase] = useState<Board | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
     let live = true;
-    setBoard(null);
+    setBase(null);
     Promise.all([
       loadJson<Geometry>(`boards/${m.id}/geometry.json`),
-      loadJson<{ layers: Record<string, number[][][]> }>(`boards/${m.id}/art.json`),
       loadJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`),
-    ]).then(([g, a, p]) => live && setBoard(buildBoard(g, a.layers, p.parts, m.frame.margin_mil)),
+    ]).then(([g, p]) => live && setBase(buildBoard(g, {}, p.parts, m.frame.margin_mil)),
       (e: Error) => live && setErr(e.message));
     return () => { live = false; };
   }, [m]);
+  // art.json (~0.6 MB gzip on the camera boards) only once a mask / silk / paste / fab layer is drawn: the default
+  // F.Cu view does not use it (site review 2, N1)
+  const [artFor, setArtFor] = useState("");
+  const [art, setArt] = useState<{ id: string; layers: Record<string, number[][][]> } | null>(null);
+  useEffect(() => {
+    if (artFor !== m.id) return;
+    let live = true;
+    loadJson<{ layers: Record<string, number[][][]> }>(`boards/${m.id}/art.json`)
+      .then((a) => live && setArt({ id: m.id, layers: a.layers }), (e: Error) => live && setErr(e.message));
+    return () => { live = false; };
+  }, [artFor, m.id]);
+  const artReady = !!art && art.id === m.id;
+  const board = useMemo(() => (base && artReady ? { ...base, art: buildArt(art!.layers, base.M) } : base), [base, art, artReady]);
+  const wantArt = useCallback(() => setArtFor(m.id), [m.id]);
   if (err) return <p className="error">{err}</p>;
-  return <Viewer m={m} query={query} board={board} />;
+  return <Viewer m={m} query={query} board={board} artReady={artReady} onWantArt={wantArt} />;
 }
 
-function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; board: Board | null }) {
+function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query: URLSearchParams; board: Board | null; artReady: boolean;
+  onWantArt: () => void }) {
   const entries = useMemo(() => entriesOf(m), [m]);
+  const artIds = useMemo(() => new Set(m.layers.filter((l) => ART_KINDS.has(l.kind)).map((l) => l.id)), [m]);
   const lid = query.get("l") ?? "F.Cu";
   const layer = entries.find((l) => l.id === lid) ?? entries.find((l) => l.id === lid.replace(/[ +]/g, "-") || l.id === lid.replace(/ /g, "+")) ??
     entries.find((l) => l.photo?.id === lid && l.group === "X-ray") ?? entries[0];
   const photo = layer.photo;
   const canPhoto = !!photo?.tiles;
-  const canRender = !!(layer.svg || board?.copper[layer.id] || board?.art[layer.id]) && layer.group !== "Photos" && layer.group !== "X-ray";
+  const canRender = !!(layer.svg || board?.copper[layer.id] || (board && artIds.has(layer.id))) && layer.group !== "Photos" && layer.group !== "X-ray";
   let mode = (query.get("m") as Mode) ?? "both";
   if (mode === "photo" && !canPhoto) mode = canRender ? "render" : "photo";
   if (mode === "render" && !canRender) mode = "photo";
@@ -70,6 +88,10 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
   const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
   const extra = useMemo(() => (query.get("show") ?? "").split(",").filter((s) => s && s !== layer.id && entries.some((e) => e.id === s)),
     [query, layer.id, entries]);
+  // a layer from art.json drawn (the active one, not as a photo only, or a `show` layer): load art.json
+  const artDrawn = [...extra, ...(mode !== "photo" && canRender ? [layer.id] : [])].some((id) => artIds.has(id));
+  useEffect(() => { if (artDrawn) onWantArt(); }, [artDrawn, onWantArt]);
+  const loading = !board || (artDrawn && !artReady);
   const outlines = query.get("outl") !== "0";
   const selNetName = query.get("net");
   const selPart = query.get("part");
@@ -371,7 +393,8 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
   (window as unknown as { __layers: unknown }).__layers = {
     screenOf: (x: number, y: number) => toScreen(v, vp.w, vp.h, x + marginMm, y + marginMm),
     describeAt: (X: number, Y: number) => describe(pick(X, Y)),
-    ready: !!board,
+    ready: !loading,
+    drawn: drawLayers.map((l) => l.id),
   };
   useEffect(() => {
     const el = host.current;
@@ -468,7 +491,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
             <legend>{name}</legend>
             <div className="lv-layers">
               {ls.map((l) => {
-                const drawable = !!(board?.copper[l.id] || board?.art[l.id] || l.id === "Edge.Cuts");
+                const drawable = !!(board?.copper[l.id] || (board && artIds.has(l.id)) || l.id === "Edge.Cuts");
                 return (
                   <div key={l.id} className="lv-row">
                     <button className={l.id === layer.id ? "on" : ""} aria-pressed={l.id === layer.id} onClick={() => setQuery({ l: l.id })}>
@@ -538,7 +561,7 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
         <div ref={drawEl} className="lv-deck" style={{ clipPath: swipe ? `inset(0 0 0 ${splitPx}px)` : undefined,
              opacity: mode === "both" && !swipe ? opacity / 100 : 1 }} />
         <div ref={hlEl} className="lv-deck" />
-        {!board && <div className="lv-loading">Loading the board's geometry...</div>}
+        {loading && <div className="lv-loading">Loading the board's geometry...</div>}
         {tip && <div className="lv-tip" style={{ left: tip.x + 14, top: tip.y + 12 }}>{tip.text}</div>}
         {swipe && (
           <div className="lv-split" style={{ left: splitPx }}>

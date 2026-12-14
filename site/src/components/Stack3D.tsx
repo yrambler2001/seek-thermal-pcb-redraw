@@ -13,6 +13,8 @@ import { setQuery } from "../router";
 import { buildBoard, type Board, type Geometry, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 
+type StackHook = { paints: number; extent?: () => number };
+
 // the planes' texture size (long side): 1024 px on phones (their canvas memory)
 const PX = typeof window !== "undefined" && Math.min(window.innerWidth, window.innerHeight) < 700 ? 1024 : 2048;
 
@@ -125,18 +127,28 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const size = Math.max(bw, bh);
     const layers = stackOf(board);
     // the camera fits the whole stack (its bounding sphere at the current spread), portrait viewers by their width
-    const fitCamera = () => {
-      const H = (layers.length - 1) * (0.06 + size * 0.11 * (exRef.current / 100));
+    const fitDist = (exv: number) => {
+      const H = (layers.length - 1) * (0.06 + size * 0.11 * (exv / 100));
       const r = 0.5 * Math.hypot(bw, bh, H);
       const vf = (camera.fov * Math.PI) / 360, hf = Math.atan(Math.tan(vf) * camera.aspect);
-      const d = (r / Math.sin(Math.min(vf, hf))) * 1.05;
-      camera.position.copy(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(d));
-      controls.target.set(0, 0, 0);
-      camera.near = d / 100;
-      camera.far = d * 20;
-      camera.updateProjectionMatrix();
+      return (r / Math.sin(Math.min(vf, hf))) * 1.05;
     };
-    fitCamera();
+    let fitD = fitDist(exRef.current);
+    const clip = (d: number) => { camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix(); };
+    camera.position.copy(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(fitD));
+    controls.target.set(0, 0, 0);
+    clip(fitD);
+    // a new spread (the slider) or viewer shape: the camera's distance scales with the fit, so the whole stack stays in
+    // view at every slider position (and the user's own zoom / turn is kept); only the camera moves, nothing is drawn
+    // again (site review 4, N2; review 3, M1)
+    const refit = (exv: number) => {
+      const d = fitDist(exv);
+      if (Math.abs(d - fitD) < 1e-9) return;
+      const off = camera.position.clone().sub(controls.target).multiplyScalar(d / fitD);
+      camera.position.copy(controls.target).add(off);
+      fitD = d;
+      clip(off.length());
+    };
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     // one plane per layer: the frame's box, centred, y = its place in the stack
     const planes: { L: string; mesh: THREE.Mesh; tex: THREE.CanvasTexture | null }[] = layers.map((L) => {
@@ -186,7 +198,18 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       vias.instanceMatrix.needsUpdate = true;
     };
     let gen = 0;
-    const hook = ((window as unknown as { __stack?: { paints: number } }).__stack ??= { paints: 0 });  // the smoke tests
+    const hook = ((window as unknown as { __stack?: StackHook }).__stack ??= { paints: 0 });  // the smoke tests
+    // how far out the planes' corners are on screen (1 = the canvas edge)
+    hook.extent = () => {
+      camera.updateMatrixWorld();
+      const p = new THREE.Vector3();
+      let mx = 0;
+      for (const q of planes) for (const sx of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+        p.set(sx * bw, q.mesh.position.y, sz * bh).project(camera);
+        mx = Math.max(mx, Math.abs(p.x), Math.abs(p.y));
+      }
+      return mx;
+    };
     const paint = async (netv: number, ph: string) => {
       hook.paints++;
       const set = new Set(ph ? ph.split(",") : []);
@@ -210,7 +233,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       if (vias.instanceColor) vias.instanceColor.needsUpdate = true;
     };
     api.current = {
-      move: (exv) => place(exv),
+      move: (exv) => { place(exv); refit(exv); },
       paint: (netv, ph) => { curNet = netv; place(exRef.current); paint(netv, ph); },
     };
     // click: a via -> its net; a copper plane -> the net of what is under the pointer there
@@ -257,6 +280,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       renderer.setSize(el.clientWidth, el.clientHeight);
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
+      refit(exRef.current);
     });
     ro.observe(el);
     renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
@@ -271,6 +295,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       renderer.forceContextLoss();              // the WebGL context released now, not when the browser runs out (review 3, S1)
       el.removeChild(renderer.domElement);
       api.current = null;
+      delete hook.extent;
     };
   }, [board, m, entries]);
 

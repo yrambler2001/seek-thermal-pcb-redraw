@@ -97,7 +97,8 @@ test("3D: the board surface choice is in the URL", async ({ page }) => {
 });
 
 // ---- phase B: the layers viewer
-type LayersHook = { screenOf: (x: number, y: number) => [number, number]; describeAt: (X: number, Y: number) => string | null; ready: boolean };
+type LayersHook = { screenOf: (x: number, y: number) => [number, number]; describeAt: (X: number, Y: number) => string | null; ready: boolean;
+  drawn: string[] };
 const site = (page: Page) => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
 
 test("layers B: a net deep link selects it and lists its pads", async ({ page }) => {
@@ -297,4 +298,56 @@ test("pair: each board preview links to its board at the joined pin", async ({ p
   await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=1");
   const link = page.locator(".mini").nth(1).getByRole("link", { name: "in Layers" });
   await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?part=J3&pin=23&net=PCLK/);
+});
+
+// ---- the small leftovers of the reviews (cp4 N1 / N2, cp2 N1)
+test("schematic: long net names in the pin table wrap inside the panel (desktop and 390 px)", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?part=U2&pin=F1");
+  const pins = page.locator(".sch .lv-sel .pins");
+  await expect(pins).toContainText("unconnected-(U2D-USB0_ID-PadF1)");
+  await expect(pins).toContainText("/USB/USB0_DM");
+  const overflow = () => page.evaluate(() => {
+    const sel = document.querySelector(".sch .lv-sel") as HTMLElement;
+    const right = sel.getBoundingClientRect().left + sel.clientLeft + sel.clientWidth;
+    const cells = [...sel.querySelectorAll(".pins td")].filter((td) => td.getBoundingClientRect().right > right + 0.5).map((td) => td.textContent);
+    return { scroll: sel.scrollWidth - sel.clientWidth, cells };
+  });
+  expect(await overflow()).toEqual({ scroll: 0, cells: [] });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(async () => (await overflow()).cells).toEqual([]);
+  expect((await overflow()).scroll).toBe(0);
+});
+
+type StackHook = { paints: number; extent?: () => number };
+test("3D layer stack: the whole stack stays in view at every pull-apart position (no new drawing)", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/3d?stack=1&ex=0");
+  await page.waitForFunction(() => { const h = (window as unknown as { __stack?: StackHook }).__stack; return !!h?.extent && h.paints > 0; });
+  const hook = () => page.evaluate(() => { const h = (window as unknown as { __stack: StackHook }).__stack; return { paints: h.paints, extent: h.extent!() }; });
+  await expect.poll(async () => (await hook()).extent).toBeLessThanOrEqual(1);
+  const first = await hook();
+  const slider = page.locator(".m3d-bar input[type=range]");
+  for (const v of ["25", "50", "75", "100"]) {
+    await slider.fill(v);
+    await expect.poll(async () => (await site(page)).ex).toBe(v);
+    const h = await hook();
+    expect(h.extent).toBeLessThanOrEqual(1);
+    expect(h.extent).toBeGreaterThan(0.5);        // fitted, not just far away
+    expect(h.paints).toBe(first.paints);
+  }
+});
+
+test("layers: art.json is fetched only once a mask / silk / paste / fab layer is drawn", async ({ page }) => {
+  const art: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/art.json")) art.push(r.url()); });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const mask = page.locator("fieldset", { has: page.locator("legend", { hasText: "Solder mask" }) });
+  // the mask layers are offered for drawing before art.json is there
+  await expect(mask.getByRole("button", { name: "also draw F.Mask" })).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(art).toEqual([]);
+  await mask.getByRole("button", { name: "F.Mask", exact: true }).click();
+  await expect.poll(() => art.length).toBe(1);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __layers: LayersHook }).__layers.drawn)).toContain("a-F.Mask");
+  expect((await site(page)).l).toBe("F.Mask");
 });

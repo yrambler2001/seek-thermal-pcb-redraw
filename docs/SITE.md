@@ -823,3 +823,17 @@ Pending for the CI integration (not testable here):
   "open" (its note as the title), schematic search says when nothing matches, singular / plural counts, KiCad's
   `_{}` / `^{}` markup in pin names, the stack's help line lists the board's own layers, the pair page's previews skip
   art.json. 56 smoke tests.
+
+## 28. Small leftovers of the reviews applied
+
+- cp4 N1: the schematic pin table's name and net columns wrap (`overflow-wrap: anywhere`, the net links left-aligned),
+  so long nets (`unconnected-(U2D-USB0_ID-PadF1)`, `/USB/USB0_DM`) stay inside the panel, desktop and 390 px.
+- cp4 N2: the layer stack's camera distance scales with the fit of the current spread (and on a viewer resize), so
+  the whole stack stays in view at every slider position; the user's own zoom / turn is kept and the planes are not
+  drawn again (cp3 M1 still holds).
+- cp2 N1: Layers loads geometry.json and parts.json; art.json only once a mask / silk / paste / fab layer is drawn (the
+  active layer, not as a photo only, or a `show` layer). The default F.Cu view no longer fetches it (Compact_Pro:
+  ~0.67 MB gzip less on the first load).
+- cp2 N2 (search with no match) was already done (section 26); its smoke test passes.
+- Smoke tests: the pin table fits (desktop and 390 px), the stack's corners stay on screen from `ex=0` to 100 with no
+  new drawing, no art.json request on the default view and one when F.Mask is picked. 64 smoke tests.

@@ -139,6 +139,9 @@ table { border-collapse: collapse; }
 .sch-pin { fill: #ff2fc8; opacity: 0.9; }
 .sch-sel { fill: #ffd34a33; stroke: #e0a800; stroke-width: 0.5; }
 .sch-hits { list-style: none; padding: 0; margin: 0 0 8px; max-height: 30vh; overflow-y: auto; }
+/* the pin table's name and net columns wrap long names inside the panel, the net links left-aligned (site review 4, N1) */
+.sch .lv-sel .pins td:nth-child(n+2) { overflow-wrap: anywhere; }
+.sch .lv-sel .pins .linklike { text-align: left; }
 .tab-mode { margin-bottom: 8px; max-width: 460px; }
 /* pair (phase C) */
 .pair-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

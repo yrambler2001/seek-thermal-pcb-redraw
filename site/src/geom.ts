@@ -146,13 +146,18 @@ export function buildBoard(geo: Geometry, art: Record<string, Poly[]>, parts: Pa
     grow(v.net, [pos]);
   });
   for (const p of geo.pads) if (p.drill) holes.push({ position: [p.at[0] / 1000 + M, p.at[1] / 1000 + M], radius: Math.max(...p.drill) / 2000 });
-  const artOut: Record<string, { polygon: XY[][] }[]> = {};
-  for (const [L, polys] of Object.entries(art)) artOut[L] = polys.map((p) => ({ polygon: p.map((r) => ring(r, M)) }));
   return {
-    geo, M, copper, art: artOut, holes, outline: geo.outline.flatMap((p) => p.map((r) => ring(r, M))),
+    geo, M, copper, art: buildArt(art, M), holes, outline: geo.outline.flatMap((p) => p.map((r) => ring(r, M))),
     netIndex: new Map(geo.nets.map((n, i) => [n, i])), netPads, netVias, netLayers, netBox,
     parts: new Map(parts.map((p) => [p.ref, p])), fpByRef: new Map(geo.footprints.map((f, i) => [f.ref, i])),
   };
+}
+
+/** art.json's layers (mask / silk / paste / fab polygons) in world mm. */
+export function buildArt(art: Record<string, Poly[]>, M: number): Board["art"] {
+  const out: Board["art"] = {};
+  for (const [L, polys] of Object.entries(art)) out[L] = polys.map((p) => ({ polygon: p.map((r) => ring(r, M)) }));
+  return out;
 }
 
 /** The footprint box (world mm) of a part. */
