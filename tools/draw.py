@@ -490,14 +490,17 @@ def title_block_plan(D, B, variant=None):
     2026-12-14): the values of the board's schematic root title block (decisions/schematic/schematic.yaml through
     tools/sch.py title_values, one source: title, date, rev, company = the owner's published name tools/owner.py
     unless schematic.yaml has a `company:`, comments + the original's line), so the PCB's frame reads like the
-    schematic's; a variant's build names its variant in one more comment. Without schematic decisions: "Board <B>"
-    and the owner. -> {title, [date], [rev], [company], comments} (kicad_readback.py reads it back in this shape)."""
+    schematic's; a variant's build names its variant in one more comment. Without schematic decisions: "<B>" and
+    the owner. A line that does not fit (sch.py title_block_problems) is a PROBLEM. -> {title, [date], [rev],
+    [company], comments} (kicad_readback.py reads it back in this shape)."""
     import sch  # title_values only
     f = D.dir / "schematic" / "schematic.yaml"
     top = (fa.load_yaml(f) if f.is_file() else None) or {}
-    v = sch.title_values(top, top.get("title") or top.get("root_title") or f"Board {B}")
+    v = sch.title_values(top, top.get("title") or top.get("root_title") or B)
     if variant:
         v["comments"] = (v["comments"] + [f"Fab variant {variant} (decisions/variants/{variant}.yaml)"])[:9]
+    for m in sch.title_block_problems(v):   # it must fit KiCad's title block, as every schematic sheet's
+        D.problems.append(f"board file: {m}")
     return v
 
 

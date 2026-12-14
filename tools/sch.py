@@ -72,6 +72,10 @@ PAPER = {"A5": (210, 148), "A4": (297, 210), "A3": (420, 297), "A2": (594, 420),
          "A": (279.4, 215.9), "B": (431.8, 279.4), "C": (558.8, 431.8)}
 FRAME_MARGIN = 10.0           # mm: KiCad's default page frame
 TITLE_BLOCK = (110.0, 34.0)   # mm: KiCad's default title block (bottom-right, inside the frame): keep it clear
+# its text lines (title, comments 1-4, company) start 1 mm inside its left edge and must end before its right edge,
+# 107 mm on (kicad-cli's SVG: x 300.989 -> 407.989 on A3): TB_FIT keeps 1.5 mm free (the bold italic title's slant
+# and stroke); comments 5-9 are not drawn
+TB_CELL, TB_FIT, TB_COMMENTS = 107.0, 1.5, 4
 DIRS = {"right": (1, 0), "up": (0, -1), "left": (-1, 0), "down": (0, 1)}
 DIR_ANGLE = {(1, 0): 0, (0, -1): 90, (-1, 0): 180, (0, 1): 270}   # screen angle, counter-clockwise
 SUPPLY_GENERIC, GROUND_GENERIC = "power:VCC", "power:GND"
@@ -844,7 +848,8 @@ ITEM_KEYS = {
     "padmaps": ({"ref", "at"}, {"view", "scale", "names", "names_rot", "title", "id", "note"}),
     "templates": ({"template", "at"}, {"refs", "nets", "omit", "turn", "id", "note"}),
 }
-TOP_KEYS = {"title", "original", "date", "rev", "company", "comments", "paper", "sheets", "note", "root_title"}
+TOP_KEYS = {"title", "original", "date", "rev", "company", "comments", "detail", "paper", "sheets", "note",
+            "root_title"}
 SHEETDEF_KEYS = ({"id", "name", "parent", "at", "size"}, {"file", "paper", "pins", "page", "title", "note"})
 
 
@@ -1103,6 +1108,9 @@ class Drawing:
                        self.dir / "sheets" / f"{sid}.yaml", sw)
             sh.defn = s
             self.sheets.append(sh)
+        for sh in self.sheets:      # every sheet's title block fits KiCad's (the rule: tb_text_w, title_block_problems)
+            for msg in title_block_problems(title_values(top, sh.title)):
+                P.err(sh.where, msg)
         by = {s.id: s for s in self.sheets}
         for sh in self.sheets[1:]:
             if sh.parent not in by:
@@ -2289,8 +2297,9 @@ def title_values(t: dict, title: str) -> dict:
     """A title block's values from a schematic.yaml top (or a pair root's): {title, date, rev, company, comments}.
     company: the owner's published name (tools/owner.py OWNER; the owner's decision 2026-12-13, attribution in the
     title blocks, and request 2026-12-14) unless schematic.yaml has a `company:` (an empty one leaves it out);
-    comments: schematic.yaml's, then the original's line, at most 9 (KiCad's). tools/draw.py gives the board file
-    (.kicad_pcb) the same values (its root sheet's), so the PCB's page frame reads like the schematic's."""
+    comments: schematic.yaml's, the original's line, then `detail:` (a line or a list: what a short title leaves
+    out, e.g. "Sensor on J3"), at most 9 (KiCad's). tools/draw.py gives the board file (.kicad_pcb) the same values
+    (its root sheet's), so the PCB's page frame reads like the schematic's. title_block_problems() checks the fit."""
     v = {"title": str(title)}
     for k in ("date", "rev"):
         if t.get(k):
@@ -2307,8 +2316,42 @@ def title_values(t: dict, title: str) -> dict:
         if o.get("date"):
             bits.append(str(o["date"]))
         comments.append(" ".join(bits))
+    det = t.get("detail") or []
+    comments += [str(x) for x in ([det] if isinstance(det, str) else det)]
     v["comments"] = comments[:9]
     return v
+
+
+def tb_text_w(s: str, title: bool = False) -> float:
+    """A title-block line's width (mm) as kicad-cli draws it: the title row "Title: <title>" (2 mm, bold) or a
+    comment / company line (1.5 mm). Fitted to kicad-cli's own text lengths in its SVG export of the 92 sheets
+    (2026-12-14): the title row exact to 0.001 mm, the 1.5 mm lines to 0.5 mm (ADV's rule)."""
+    if title:
+        s = "Title: " + s
+        return 2.0 * sum(ADV.get(c, 1.0) for c in s) + 0.04 * len(s) + 0.8
+    return 1.5 * sum(ADV.get(c, 1.0) for c in s) + 0.0254 * len(s) + 0.2032
+
+
+def title_block_problems(v: dict) -> list:
+    """What does not fit KiCad's default title block (title_values' result): a line wider than its cell (TB_CELL less
+    TB_FIT), a comment past the 4th (not drawn). The rule for titles: the board name first and a short role; the
+    rest in `detail:` comment lines (2026-12-14). Used by tools/sch.py (every sheet, the pair roots), tools/draw.py
+    (the board file) and tools/fab.py (the fab drawing)."""
+    lim = TB_CELL - TB_FIT
+    out = []
+    w = tb_text_w(v["title"], True)
+    if w > lim:
+        out.append(f"title block: the title {v['title']!r} is {w:.1f} mm wide, its cell holds {lim:.1f} mm: shorten "
+                   f"it (the board name and a short role; the rest as a `detail:` comment line)")
+    for i, c in enumerate(v.get("comments") or [], 1):
+        if i > TB_COMMENTS:
+            out.append(f"title block: comment {i} {c!r} is not drawn (KiCad's default title block shows comments "
+                       f"1-{TB_COMMENTS})")
+        elif tb_text_w(c) > lim:
+            out.append(f"title block: comment {i} {c!r} is {tb_text_w(c):.1f} mm wide, the cell holds {lim:.1f} mm")
+    if v.get("company") and tb_text_w(v["company"]) > lim:
+        out.append(f"title block: the company {v['company']!r} is wider than the cell ({lim:.1f} mm)")
+    return out
 
 
 def title_block(dr: Drawing, sh: Sheet):
@@ -2812,6 +2855,7 @@ def cmd_pair(a):
         print(f"   {sensor}'s PWR_FLAGs left out (nets joined with {main}): "
               + ", ".join(f"{n} ({s})" for s, n in info["flags_dropped"]))
     files = write_pair(d, stem, drs, prefixes, net_maps, lib, info)
+    problems += info.get("title_problems") or []      # the pair root's title block (title_block_problems)
     for old in d.glob("*.kicad_sch"):          # sheet files of an earlier build that this one does not write
         if old.name not in files:
             old.unlink()
@@ -3004,8 +3048,10 @@ def write_pair(d: Path, stem: str, drs, prefixes, net_maps, lib: Library, info=N
     sensor, main = info["sensor"], info["main"]
     spec = info["spec"]
     comp = spec.get("complete")
-    root_sheet = Sheet("root", "", f"{stem}.kicad_sch", "A3", None, 1, str(spec.get("title") or (
-        f"Pair {sensor} + {main}" + (f": split variant of board {comp}" if comp else ""))), None, "")
+    # the title: the two boards (the rule of title_block_problems); which complete board the pair splits is a
+    # comment line (2026-12-14: "Pair ...: split variant of board ..." ran 37-54 mm past the title block)
+    root_sheet = Sheet("root", "", f"{stem}.kicad_sch", "A3", None, 1,
+                       str(spec.get("title") or f"Pair {sensor} + {main}"), None, "")
     tops = {dr.board: dr.top for dr in drs}
     orig = " + ".join(f"{(t.get('original') or {}).get('name', b)}"
                       + (f" rev {t['original']['rev']}" if (t.get("original") or {}).get("rev") else "")
@@ -3013,7 +3059,9 @@ def write_pair(d: Path, stem: str, drs, prefixes, net_maps, lib: Library, info=N
     fake_dr = type("D", (), {})()
     fake_dr.top = {"date": max(str(t.get("date") or "") for t in tops.values()), "rev": "1", "comments": [
         f"{sensor} (refs {prefixes[sensor]}) + {main} (refs {prefixes[main]}), mated by {MATE['sensor']} <-> "
-        f"{MATE['main']}", "Redrawn from photos, 2026 (tools/sch.py --pair)", f"Originals: {orig}"]}
+        f"{MATE['main']}", "Redrawn from photos, 2026 (tools/sch.py --pair)", f"Originals: {orig}"]
+        + ([f"Split variant of board {comp}"] if comp else [])}
+    info["title_problems"] = title_block_problems(title_values(fake_dr.top, root_sheet.title))
     files[f"{stem}.kicad_sch"] = sheet_file(fake_dr, root_sheet, ruuid, root_items, True, {})
     for nm, txt in files.items():
         (d / nm).write_text(txt, encoding="utf-8")

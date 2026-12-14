@@ -4,7 +4,8 @@ title: "selftest schematic"
 original: {name: "selftest", rev: "-", date: "-"}
 date: "2026-12-04"
 rev: "1"
-comments: ["tools/sch.py selftest: hierarchy, power, labels, flags, no-connects, texts, frames, field places"]
+comments: ["tools/sch.py selftest: hierarchy, power, labels, flags, no-connects"]
+detail: ["Also: texts, frames, field places"]   # comment 3 (2026-12-14: one line was wider than the title block)
 paper: A4
 sheets:
   - {id: sub, name: "Sub sheet", parent: root, page: 2, paper: A4, at: [3000, 1300], size: [1500, 800],

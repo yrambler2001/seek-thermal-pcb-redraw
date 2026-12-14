@@ -714,12 +714,15 @@ units:
 ### `schematic.yaml`
 
 ```yaml
-title: "Board Compact_Pro_PN_714_REV_D: thermal camera core"   # title block title (sub-sheets: "<title>: <sheet name>", or their own title)
+title: "Compact_Pro_PN_714_REV_D: main board"   # title block title: the board name and a short role (sub-sheets: "<title>: <sheet name>", or their own title)
 original: {name: "XYZ-C", rev: "1.2", date: "2019"}   # what the original prints (a comment line in the title block)
 date: "2026-12-04"
 rev: "1"
 # company: left out = the owner's published name (tools/owner.py OWNER, 2026-12-14); "" = none
-comments: ["Redrawn from photos 2026"]        # title block comment lines (up to 9 with the original's)
+comments: ["Redrawn from photos 2026"]        # title block comment lines (KiCad shows 4, the original's line included)
+detail: ["On-board sensor"]                    # comment lines after the original's: what a short title leaves out
+# every title-block line must fit its cell (sch.py title_block_problems, an error otherwise: 105.5 mm, measured
+# with kicad-cli's own text widths); sub-sheet titles "<title>: <sheet name>" too
 # the board file (<board>.kicad_pcb, tools/draw.py) gets the root sheet's title block too (+ "Fab variant <v>")
 paper: A3                                      # the root sheet <board>.kicad_sch (content: sheets/root.yaml)
 sheets:                                        # sub-sheets: one file <board>_<id>.kicad_sch each (or `file:`)
@@ -921,9 +924,11 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 2. **Frame and title block**: KiCad's default (zones 1-8 / A-F on A3, 1-6 / A-D on A4; reviewers point at places
    as "Power B3"). Everything stays 300 mil inside the inner border (x, y >= 700 mil) and off the title block: A3
    x > 11800 and y > 9950, A4 x > 6950 and y > 6500 **[tool warns]**. Title block: `schematic.yaml` (title
-   "Board <board>: <what it is>", the original's name / rev / date, "Redrawn from photos, 2026"; company: the
-   owner's published name from `tools/owner.py`, the tool's default); sub-sheets "<title>: <sheet name>" (the
-   tool's default). The board file and the PDFs carry it too (`tools/draw.py`, `tools/owner.py pdf-author`).
+   "<board>: <short role>", the original's name / rev / date, "Redrawn from photos, 2026", `detail:` lines for
+   what the title leaves out; company: the owner's published name from `tools/owner.py`, the tool's default);
+   sub-sheets "<title>: <sheet name>" (the tool's default). Every line fits the title block (`sch.py` refuses a
+   wider one; KiCad shows comments 1-4). The board file and the PDFs carry it too (`tools/draw.py`,
+   `tools/owner.py pdf-author`).
 3. **Blocks**: one function per block, each in a dashed frame (`frames:`) with a title "<function>: <in> -> <out>
    (<main ref>)", e.g. "Buck converter: VBUS -> VDD 2.28 V (U4)". Frames 300 mil apart, never overlapping;
    200 mil between a frame line and anything inside. Blocks sit in reading order, left -> right then top -> bottom,

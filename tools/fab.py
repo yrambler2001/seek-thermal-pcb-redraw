@@ -5,7 +5,8 @@ tools/paths.py; build them first with draw.py, fab.py refuses a board older than
 <board folder>/fab/<set>/:
   <set> <finish>/          Gerber X2 (fab.yaml layers only: never the User photo layers) + job file, Excellon
                            drill files + drill map, IPC-D-356 netlist, fab_notes.txt, <B>_<set>_<finish>_drawing.pdf
-                           (outline with dimensions, notes, stack-up, then the drill map); the folder's name has
+                           (outline with dimensions, notes, stack-up, then the drill map; drawing_layout keeps
+                           page 1 inside the frame and clear of the title block); the folder's name has
                            spaces for underscores (schematic/output_layout.yaml fab_finish), the files keep theirs
   <B>_<set>_<finish>.zip   that folder's fab files (what is uploaded to the fab)
   assembly/                position file and BOM (fab.yaml assembly; JLCPCB's CPL / BOM columns for assembly: jlcpcb)
@@ -19,8 +20,10 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import html
 import io
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -35,8 +38,16 @@ import fa
 import kicad_photos
 import paths
 from owner import OWNER  # the title block's company, the drawing's /Author (the published attribution)
+import sch  # title_block_problems: the title block's lines must fit (as every schematic sheet's)
 
 KCLI = paths.KICAD_CLI
+# the drawing's page (KiCad's default sheet, A4 for the board copy) and its title block, bottom right inside the 10 mm
+# frame (mm). Page 1 is plotted at a scale and place that keep the content (outline, dimensions, notes) CLEAR_FRAME
+# inside the frame and CLEAR_TB away from the title block (2026-12-14: KiCad's autoscale centred its own board box on
+# the page and the notes ran over the title block on some boards); drawing_layout measures it in kicad-cli's plots
+FRAME, TB_W, TB_H = 10.0, 110.0, 34.0
+CLEAR_FRAME, CLEAR_TB = 8.0, 4.0
+ANCHOR, ANCHOR_LAYERS = 1500.0, ("Cmts.User", "Eco1.User", "Eco2.User")    # drawing_layout's centring circles
 NS = uuid.UUID("0b9d3c1e-5f2a-4c8e-9d7b-2e6f1a4c8b30")  # ids of the drawing items (uuid5: same on re-runs)
 
 
@@ -97,6 +108,117 @@ def set_setup(text, aux_mm, title):
     k = text.index('\n\t(paper "')
     e = text.index("\n", k + 1)
     return text[:e] + tb + text[e:]
+
+
+def svg_box(text):
+    """The box (x0, y0, x1, y1; page mm) of everything a kicad-cli SVG plot draws (its stroked texts, lines, arcs,
+    circles, rects; the hidden <text> copies left out) and the page size (w, h)."""
+    page = [float(v) for v in re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', text).groups()]
+    body = re.sub(r"<text\b.*?</text>", "", text, flags=re.S)
+    xs, ys = [], []
+    for d in re.findall(r'\sd="([^"]*)"', body):
+        cmd, buf = None, []
+        for t in re.findall(r"[A-Za-z]|[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", d):
+            if t.isalpha():
+                cmd, buf = t, []
+                continue
+            buf.append(float(t))
+            if cmd in ("M", "L") and len(buf) == 2:
+                xs.append(buf[0])
+                ys.append(buf[1])
+                buf = []
+            elif cmd == "A" and len(buf) == 7:
+                xs.append(buf[5])
+                ys.append(buf[6])
+                buf = []
+    for pts in re.findall(r'\spoints="([^"]*)"', body):
+        v = [float(t) for t in re.findall(r"[-+]?\d*\.?\d+", pts)]
+        xs += v[0::2]
+        ys += v[1::2]
+    for cx, cy, r in re.findall(r'<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([-\d.]+)"', body):
+        xs += [float(cx) - float(r), float(cx) + float(r)]
+        ys += [float(cy) - float(r), float(cy) + float(r)]
+    for x, y, w, h in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"', body):
+        xs += [float(x), float(x) + float(w)]
+        ys += [float(y), float(y) + float(h)]
+    if not xs:
+        fa.die("the drawing's SVG plot is empty")
+    return (min(xs), min(ys), max(xs), max(ys)), page
+
+
+def content_box(board, scale, d, tag):
+    """kicad-cli's plot of the drawing board at `scale` (page 1's layers, no frame) -> (content box, page size)."""
+    out = d / f"box_{tag}.svg"
+    run(["pcb", "export", "svg", "-o", out, "--layers", "Edge.Cuts,Dwgs.User", "--mode-single",
+         "--exclude-drawing-sheet", "--page-size-mode", "0", "--scale", f"{scale:.6f}", "--drill-shape-opt", "2",
+         "--black-and-white", board], "svg")
+    return svg_box(out.read_text(encoding="utf-8"))
+
+
+def text_boxes(svg):
+    """[(text, ink box)] of every stroked text of a kicad-cli SVG plot (a multi-line text: one per line)."""
+    out = []
+    for m in re.finditer(r'<g class="stroked-text"><desc>([^<]*)</desc>(.*?)</g>', svg, re.S):
+        v = [float(t) for t in re.findall(r"[-+]?\d*\.?\d+", " ".join(re.findall(r'\sd="([^"]*)"', m.group(2))))]
+        if v:
+            out.append((html.unescape(m.group(1)), (min(v[0::2]), min(v[1::2]), max(v[0::2]), max(v[1::2]))))
+    return out
+
+
+def text_overlaps(svg, notes):
+    """Pairs of texts whose ink boxes overlap on the plot: the notes block (its lines, `notes`, as one box) and every
+    other text (dimensions, captions)."""
+    want = {n.strip() for n in notes if n.strip()}
+    tb = text_boxes(svg)
+    nb = [b for t, b in tb if t.strip() in want]
+    items = [(t, b) for t, b in tb if t.strip() not in want]
+    if nb:
+        items.append(("the notes", (min(b[0] for b in nb), min(b[1] for b in nb), max(b[2] for b in nb),
+                                    max(b[3] for b in nb))))
+    cut = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    return [(a[0], b[0]) for i, a in enumerate(items) for b in items[i + 1:] if cut(a[1], b[1])]
+
+
+def drawing_layout(board, text, key, notes=()):
+    """Page 1's plot: the scale and place that put the content (outline, dimensions, notes) as large as it fits into
+    the frame (CLEAR_FRAME inside it) either above or left of the title block (CLEAR_TB away), measured in
+    kicad-cli's own plots. At scale 1 KiCad plots the board where it lies on the page (that plot gives the content
+    box); at any other scale it maps a point p to s * (p - c) + the page centre, c the centre of KiCad's own board
+    box (which also holds items it does not plot): two tiny circles on a layer that is not plotted (ANCHOR_LAYERS),
+    ANCHOR mm either side of the chosen c, make that box's centre c. Writes the board with them; a plot at the
+    chosen scale checks the result (die when the content is not inside its region or two of its texts overlap:
+    text_overlaps). -> (scale, content box on the page, page size, region)."""
+    d = board.parent
+    b1, (pw, ph) = content_box(board, 1.0, d, "1")
+    w, h = b1[2] - b1[0], b1[3] - b1[1]
+    edge = FRAME + CLEAR_FRAME
+    tbx, tby = pw - FRAME - TB_W - CLEAR_TB, ph - FRAME - TB_H - CLEAR_TB    # the title block's left / top, less
+    regions = [(edge, edge, pw - edge, tby), (edge, edge, tbx, ph - edge)]   # above it (full width) / left of it
+    sc, r = max(((min((x1 - x0) / w, (y1 - y0) / h), (x0, y0, x1, y1)) for x0, y0, x1, y1 in regions),
+                key=lambda t: t[0])
+    sc = math.floor(sc * 1e4) / 1e4
+    if abs(sc - 1) < 1e-3:      # exactly 1 would switch KiCad's centring off
+        sc = 0.999
+    m = ((b1[0] + b1[2]) / 2, (b1[1] + b1[3]) / 2)
+    q = [m[i] - ((r[i] + r[i + 2]) / 2 - (pw, ph)[i] / 2) / sc for i in (0, 1)]   # content centre -> region centre
+    head = text[:text.index("\n\t(setup")]
+    layer = next((ln for ln in ANCHOR_LAYERS if f' "{ln}" ' in head), None)
+    if layer is None:
+        fa.die(f"{board}: none of the anchor layers {ANCHOR_LAYERS} is in the board's layer list")
+    anchors = [f'\t(gr_circle\n\t\t(center {q[0] + k * ANCHOR:.4f} {q[1] + k * ANCHOR:.4f})\n'
+               f'\t\t(end {q[0] + k * ANCHOR + 0.01:.4f} {q[1] + k * ANCHOR:.4f})\n\t\t(stroke\n\t\t\t(width 0.01)\n'
+               f'\t\t\t(type solid)\n\t\t)\n\t\t(fill no)\n\t\t(layer "{layer}")\n'
+               f'\t\t(uuid "{uuid.uuid5(NS, f"{key}/anchor{k}")}")\n\t)\n' for k in (-1, 1)]
+    board.write_text(append_items(text, anchors), encoding="utf-8")
+    bs, _ = content_box(board, sc, d, "check")
+    tol = 0.5
+    if not (bs[0] >= r[0] - tol and bs[1] >= r[1] - tol and bs[2] <= r[2] + tol and bs[3] <= r[3] + tol):
+        fa.die(f"{board}: the drawing at scale {sc} lies at {[round(v, 2) for v in bs]}, not inside its region "
+               f"{[round(v, 1) for v in r]} (frame / title block clearance)")
+    ov = text_overlaps((d / "box_check.svg").read_text(encoding="utf-8"), notes)
+    if ov:
+        fa.die(f"{board}: texts overlap on the drawing: {ov}")
+    return sc, bs, (pw, ph), r
 
 
 def set_finish(text, kicad_name):
@@ -231,10 +353,17 @@ def main():
             ftext = F["finish_text"][fin]
             tag = f"{B}_{name}_{fin}"
             mk = F["marking"]
-            title = [("title", f"Board {B} redraw: {name} set, {ftext.split(' (')[0]}"), ("date", today),
+            # the board name first and a short role; the finish in words as comment 3 (2026-12-14: the title
+            # must fit KiCad's title block, sch.title_block_problems)
+            title = [("title", f"{B}: fab drawing, {name} set"), ("date", today),
                      ("rev", str(mk["rev"])), ("company", OWNER),
                      ("comment1", "Fab drawing: outline, notes, stack-up (page 1); drill map (page 2)"),
-                     ("comment2", f"Original marking {mk['text']}; set '{name}'; finish {fin}")]
+                     ("comment2", f"Original marking {mk['text']}; set '{name}'; finish {fin}"),
+                     ("comment3", f"Finish: {ftext.split(' (')[0]}")]
+            tbp = sch.title_block_problems({"title": title[0][1], "company": OWNER,
+                                            "comments": [v for k, v in title if k.startswith("comment")]})
+            if tbp:
+                fa.die(f"{tag}: " + "; ".join(tbp))
             text = set_finish(set_setup(base, aux, title), kname)
             board = tmp / f"{B}.kicad_pcb"
             board.write_text(text, encoding="utf-8")
@@ -274,7 +403,8 @@ def main():
             items = [dimension((x0, y0), (x0 + W, y0), -3 * sz, f"{tag}/dimW", sz),
                      dimension((x0, y0 + H), (x0, y0), -3 * sz, f"{tag}/dimH", sz)]
             if cr:
-                items.append(gr_text(f"4 x R {cr:.3f} mm", (x0 + W + 0.5 * sz, y0 + H + 1.5 * sz), sz, f"{tag}/r"))
+                # under the origin line (2026-12-14: beside the corner it ran into the notes column)
+                items.append(gr_text(f"4 x R {cr:.3f} mm", (x0, y0 + H + 3.1 * sz), sz * 0.8, f"{tag}/r"))
             items.append(gr_text(f"Origin (0, 0) of the fab files: this corner", (x0, y0 + H + 1.5 * sz), sz * 0.8,
                                  f"{tag}/o"))
             wrap = lambda t, w=95: textwrap.wrap(t, w) or [""]
@@ -288,15 +418,24 @@ def main():
                 lines += [f"- {ww[0]}"] + [f"  {x2}" for x2 in ww[1:]]
             items.append(gr_text("\n".join(lines), (x0 + W + 6 * sz, y0 - 3 * sz), sz * 0.9, f"{tag}/notes"))
             dtext = append_items(text, items)
-            dboard = tmp / "drawing" / f"{B}.kicad_pcb"
-            dboard.parent.mkdir(exist_ok=True)
+            dboard = tmp / "drawing" / fin / f"{B}.kicad_pcb"      # one per finish (kept: the layout check)
+            dboard.parent.mkdir(parents=True, exist_ok=True)
             for n in (f"{B}.kicad_pro", f"{B}.kicad_dru", "fp-lib-table"):
                 if (tmp / n).exists():
                     shutil.copyfile(tmp / n, dboard.parent / n)
             dboard.write_text(dtext, encoding="utf-8")
-            p1 = tmp / "drawing" / "page1.pdf"
+            scale, box, page, region = drawing_layout(dboard, dtext, tag, lines)
+            (dboard.parent / "layout.json").write_text(json.dumps(
+                {"scale": scale, "content": box, "page": page, "region": region,
+                 "notes_text_mm": round(0.9 * sz * scale, 3),
+                 "title_block": [page[0] - FRAME - TB_W, page[1] - FRAME - TB_H, page[0] - FRAME, page[1] - FRAME]},
+                indent=1), encoding="utf-8")
+            print(f"{name} / {fin}: drawing scale {scale:.4f} (notes text {0.9 * sz * scale:.2f} mm); content "
+                  f"{[round(v, 1) for v in box]} inside {[round(v, 1) for v in region]}, clear of the title block")
+            p1 = dboard.parent / "page1.pdf"
             run(["pcb", "export", "pdf", "-o", p1, "--layers", "Edge.Cuts,Dwgs.User", "--mode-single",
-                 "--include-border-title", "--scale", "0", "--drill-shape-opt", "2", "--black-and-white", dboard], "pdf")
+                 "--include-border-title", "--scale", f"{scale:.6f}", "--drill-shape-opt", "2", "--black-and-white",
+                 dboard], "pdf")
             from pypdf import PdfWriter
             wr = PdfWriter()
             wr.append(str(p1))

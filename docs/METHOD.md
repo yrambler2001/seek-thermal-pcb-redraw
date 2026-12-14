@@ -309,7 +309,8 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
 - `fab.py Mosaic_PCB604_REV_B [--set NAME] [--no-step]` (step 9): the fab outputs of `fab.yaml` from the built boards (refuses a board
   older than its decision files) into `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/<set>/`: per finish a folder with Gerber X2 + job file, Excellon
   drill files + map, IPC-D-356 netlist, `fab_notes.txt` and a drawing PDF (outline with dimensions, notes,
-  stack-up; drill map), and its zip; `assembly/` (position file and BOM: one line per value + MPN + manufacturer +
+  stack-up; drill map; page 1 plotted at the largest scale that keeps it inside the frame and clear of the title
+  block, no two of its texts overlapping, checked in kicad-cli's own plot: `drawing_layout`), and its zip; `assembly/` (position file and BOM: one line per value + MPN + manufacturer +
   description + land type, 2026-12-04; JLCPCB's CPL / BOM for `assembly: jlcpcb`); the board as STEP with its 3D
   models. Works on a copy per finish (photos stripped, finish, fab origin,
   title block).
