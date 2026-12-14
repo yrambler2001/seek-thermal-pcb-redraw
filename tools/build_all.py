@@ -5,12 +5,14 @@ The repository's own copy of the local rebuild graph (work/pcbmove/pm_build.py, 
 --jobs at once (default: the CPU count):
 
   per board B   draw B --drc | draw B --variant V --drc for each fab set's variant (decisions/fab.yaml)   (at once)
-                sch B -> schcheck B [-> review page] -> schematic PDF               (after B's faithful draw)
+                sch B -> schcheck B [-> review page] -> schematic PDF -> its /Author (after B's faithful draw)
                 fab B --set S                                                       (after the draw S is made from)
                 [gerbcheck B --set S]  (--gerbcheck: needs the full-resolution photo sets, not in the repository)
                 boardview B --check                                                 (after B's faithful draw)
-  per pair S+M  sch --pair --publish -> schcheck --pair, lint [-> review page] -> PDF (after both boards' sch;
-                schematic_common/pairs/<S>+<M>.yaml)
+  per pair S+M  sch --pair --publish -> schcheck --pair, lint [-> review page] -> PDF -> its /Author (after both
+                boards' sch; schematic_common/pairs/<S>+<M>.yaml)
+  (/Author: tools/owner.py pdf-author, the owner's published name in the PDF metadata; the pages stay as kicad-cli
+  wrote them)
   selftest      draw selftest --drc                                                 (the tools' self-test)
 
   python tools/build_all.py [--boards B1,B2|selftest] [--no-pairs | --pairs-only] [--jobs N] [--no-photos]
@@ -146,6 +148,8 @@ def build_tasks(a, L):
         add(f"pdf:{b}", [KCLI, "sch", "export", "pdf", "-o", str(rdir / f"{b}_schematic.pdf"),
                          str(bd / f"{b}.kicad_sch")], L / f"pdf_{b}.log", [pdf_dep], prio=3, unit=b, kind=("pdf",),
             mkdir=rdir)
+        add(f"pdfa:{b}", [PY, "tools/owner.py", "pdf-author", str(rdir / f"{b}_schematic.pdf")], L / f"pdfa_{b}.log",
+            [f"pdf:{b}"], prio=3, unit=b, kind=("pdf",))
         for s, v in sets:
             add(f"fab:{b}:{s}", [PY, "tools/fab.py", b, "--set", s], L / f"fab_{b}_{s}.log", [f"draw:{b}:{v}"],
                 prio=2, unit=b, kind=("fab", s))
@@ -181,6 +185,8 @@ def build_tasks(a, L):
             add(f"ppdf:{S}", [KCLI, "sch", "export", "pdf", "-o", str(rdir / f"{S}_schematic.pdf"),
                               str(pd / f"{S}.kicad_sch")], L / f"ppdf_{S}.log", [pdf_dep], prio=4, unit=P,
                 kind=("pdf",), mkdir=rdir)
+            add(f"ppdfa:{S}", [PY, "tools/owner.py", "pdf-author", str(rdir / f"{S}_schematic.pdf")],
+                L / f"ppdfa_{S}.log", [f"ppdf:{S}"], prio=4, unit=P, kind=("pdf",))
     if not a.pairs_only and (not a.boards or SELFTEST in sel):
         add("selftest", [PY, "tools/draw.py", SELFTEST, "--drc"] + drawopt, L / "draw_selftest.log", prio=0,
             unit=SELFTEST, kind=("draw", "faithful"))
@@ -275,8 +281,8 @@ def check(t, R):
         row["lint"] = lint
         if lint != 0:
             bad.append(f"{t.name}: drawing-lint problems: {'missing' if lint is None else lint}")
-    elif k in ("pdf", "review"):
-        row.setdefault("pdf" if k == "pdf" else "review", "ok" if not t.rc else "FAIL")
+    elif k in ("pdf", "review"):    # pdf: the export and its /Author step
+        row[k] = "FAIL" if t.rc or row.get(k) == "FAIL" else "ok"
     row["fail"] += bad
     return bad
 

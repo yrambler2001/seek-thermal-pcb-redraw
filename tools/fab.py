@@ -11,7 +11,8 @@ tools/paths.py; build them first with draw.py, fab.py refuses a board older than
   assembly/                position file and BOM (fab.yaml assembly; JLCPCB's CPL / BOM columns for assembly: jlcpcb)
   <B>_<set>.step           the board with its 3D models
 One copy of the board per finish is made in work/<B>/fab/<set>/ (photos stripped, the finish, the fab origin and a
-title block set); the built boards are not changed. Nothing here decides: values come from fab.yaml / board.yaml.
+title block set: its company and the drawing PDF's /Author are the owner's published name, tools/owner.py); the built
+boards are not changed. Nothing here decides: values come from fab.yaml / board.yaml.
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ import decisions
 import fa
 import kicad_photos
 import paths
+from owner import OWNER  # the title block's company, the drawing's /Author (the published attribution)
 
 KCLI = paths.KICAD_CLI
 NS = uuid.UUID("0b9d3c1e-5f2a-4c8e-9d7b-2e6f1a4c8b30")  # ids of the drawing items (uuid5: same on re-runs)
@@ -230,7 +232,7 @@ def main():
             tag = f"{B}_{name}_{fin}"
             mk = F["marking"]
             title = [("title", f"Board {B} redraw: {name} set, {ftext.split(' (')[0]}"), ("date", today),
-                     ("rev", str(mk["rev"])),
+                     ("rev", str(mk["rev"])), ("company", OWNER),
                      ("comment1", "Fab drawing: outline, notes, stack-up (page 1); drill map (page 2)"),
                      ("comment2", f"Original marking {mk['text']}; set '{name}'; finish {fin}")]
             text = set_finish(set_setup(base, aux, title), kname)
@@ -302,6 +304,7 @@ def main():
             for m in sorted(fd.glob("*drl_map.pdf")):
                 if "NPTH" not in m.name or has_npth:
                     wr.append(str(m))
+            wr.add_metadata({"/Author": OWNER})  # metadata only: the pages are as kicad-cli plotted them
             with open(fd / f"{tag}_drawing.pdf", "wb") as fh:
                 wr.write(fh)
             zp = dst / f"{tag}.zip"

@@ -91,6 +91,16 @@ if B.get("mask_min_web") is not None:
 if B.get("via_tent"):
     ds.m_TentViasFront = B["via_tent"] in ("both", "front")
     ds.m_TentViasBack = B["via_tent"] in ("both", "back")
+tbv = plan.get("title_block")
+if tbv:  # the page frame's title block (draw.py title_block_plan: the schematic root's values, company = the owner)
+    tb = p.TITLE_BLOCK()
+    tb.SetTitle(tbv["title"])
+    tb.SetDate(tbv.get("date", ""))
+    tb.SetRevision(tbv.get("rev", ""))
+    tb.SetCompany(tbv.get("company", ""))
+    for i, c in enumerate(tbv.get("comments") or []):
+        tb.SetComment(i, c)
+    b.SetTitleBlock(tb)
 idmap = {}
 errors = []
 

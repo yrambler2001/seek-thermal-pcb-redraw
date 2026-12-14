@@ -45,6 +45,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paths  # noqa: E402
 import sch_ids  # noqa: E402
+from owner import OWNER  # noqa: E402  (the title blocks' company: the published attribution)
 from sexpr import S, Sym, dump, find, find_all, parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2284,15 +2285,19 @@ def emit_sheet_symbol(c, ctx: Ctx, inst_path, page, suuid, name=None, fname=None
     return it
 
 
-def title_block(dr: Drawing, sh: Sheet):
-    t = dr.top
-    tb = S("title_block", S("title", sh.title))
-    if t.get("date"):
-        tb.append(S("date", str(t["date"])))
-    if t.get("rev"):
-        tb.append(S("rev", str(t["rev"])))
-    if t.get("company"):
-        tb.append(S("company", str(t["company"])))
+def title_values(t: dict, title: str) -> dict:
+    """A title block's values from a schematic.yaml top (or a pair root's): {title, date, rev, company, comments}.
+    company: the owner's published name (tools/owner.py OWNER; the owner's decision 2026-12-13, attribution in the
+    title blocks, and request 2026-12-14) unless schematic.yaml has a `company:` (an empty one leaves it out);
+    comments: schematic.yaml's, then the original's line, at most 9 (KiCad's). tools/draw.py gives the board file
+    (.kicad_pcb) the same values (its root sheet's), so the PCB's page frame reads like the schematic's."""
+    v = {"title": str(title)}
+    for k in ("date", "rev"):
+        if t.get(k):
+            v[k] = str(t[k])
+    company = t.get("company", OWNER)
+    if company:
+        v["company"] = str(company)
     comments = [str(c) for c in (t.get("comments") or [])]
     o = t.get("original") or {}
     if o:
@@ -2302,7 +2307,17 @@ def title_block(dr: Drawing, sh: Sheet):
         if o.get("date"):
             bits.append(str(o["date"]))
         comments.append(" ".join(bits))
-    for i, c in enumerate(comments[:9], 1):
+    v["comments"] = comments[:9]
+    return v
+
+
+def title_block(dr: Drawing, sh: Sheet):
+    v = title_values(dr.top, sh.title)
+    tb = S("title_block", S("title", v["title"]))
+    for k in ("date", "rev", "company"):        # KiCad's order
+        if v.get(k):
+            tb.append(S(k, v[k]))
+    for i, c in enumerate(v["comments"], 1):
         tb.append(S("comment", i, c))
     return tb
 
@@ -3070,7 +3085,7 @@ def gallery(lib: Library, d: Path):
             row_h = max(row_h, h + 10.16)
         x += 12.7
     t = S("kicad_sch", S("version", SCH_VERSION), S("generator", "eeschema"), S("generator_version", "10.0"),
-          S("uuid", ruuid), S("paper", "A2" if y + row_h < PAPER["A2"][1] - 45 else "A0"), S("title_block", S("title", "family symbol gallery (tools/sch.py)")),
+          S("uuid", ruuid), S("paper", "A2" if y + row_h < PAPER["A2"][1] - 45 else "A0"), S("title_block", S("title", "family symbol gallery (tools/sch.py)"), S("company", OWNER)),
           S("lib_symbols", *[libs[k].sx for k in sorted(libs)]), *items,
           S("sheet_instances", S("path", "/", S("page", "1"))), S("embedded_fonts", Sym("no")))
     (d / "gallery.kicad_sch").write_text(dump(t) + "\n", encoding="utf-8")

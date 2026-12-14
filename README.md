@@ -33,7 +33,8 @@ and support parts on the other):
 | `S304_Nano_27FPS` | PCB5103 REV1 | `Nano_PCB5070_REV_8` |
 
 The five sensor + main board combinations also have combined "pair" schematics. Every board carries a small white
-silkscreen mark "yrambler2001 2026" (the author's mark; the original boards do not have it).
+silkscreen mark "yrambler2001 2026" (the author's mark; the original boards do not have it); the same name is the
+company in the schematics' and boards' title blocks and the Author of the PDFs.
 
 ## What is where
 

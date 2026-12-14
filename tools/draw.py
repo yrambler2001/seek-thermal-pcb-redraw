@@ -7,9 +7,11 @@
      the other top-level keys of an existing project file are kept, e.g. the schematic settings of tools/sch.py)
   3. KiCad's Python builds <board folder>/<B>.kicad_pcb from the plan (tools/kicad_build.py; every zone gets a fixed UUID,
      uuid5 of the board name + zone id, so KiCad's equal-priority tie-break fills alike on every rebuild;
-     --uuid-invert, a test with --work only: every zone UUID inverted = every tie the other way)
+     --uuid-invert, a test with --work only: every zone UUID inverted = every tie the other way); its title
+     block (KiCad's page frame) is the board's schematic root title block, company = the owner (title_block_plan)
   4. KiCad's Python reads the board back (tools/kicad_readback.py) -> work/<B>/readback.json for view.py,
-     and every pad / track end / via is compared with the plan (any difference is reported)
+     and every pad / track end / via is compared with the plan (any difference is reported; the title block too,
+     in the board object and in the saved file)
   5. zones (if any): kicad-cli fills them with the project's rules (incl. <B>.kicad_dru from rules.yaml) and saves
      the board; the fills are read back from the saved file into readback.json
   6. --drc: kicad-cli DRC on the board, summarised (report in work/<B>/drc.json)
@@ -146,6 +148,8 @@ def main():
                       "mask_windows_allow_bridges": bool(BD.get("mask_windows_allow_bridges"))},
             "fp_lib": a.board, "mm_per_unit": mpu, "nets": [], "outline": [], "graphics": [], "footprints": [], "tracks": [],
             "vias": [], "zones": [], "fill_zones": not a.no_fill,
+            # the page frame's title block (the board editor, any plot with the frame): title_block_plan
+            "title_block": title_block_plan(D, a.board, a.variant),
             # fixed zone UUIDs (kicad_build.py zone_kiid): uuid5 of the board name (a variant: the main board's) + id
             "zone_uuid": {"board": a.board, "invert": a.uuid_invert}}
     plan["nets"] = [n["net"] for n in D.nets]
@@ -409,7 +413,8 @@ def main():
             print(f"teardrops: {ntd} teardrop fill pieces (kicad-cli, from the pads' / vias' teardrop settings)")
     if excl:  # after the fill: an island's marker sits on its fill outline
         write_exclusions(out / f"{a.board}.kicad_pro", pcb, excl, work)
-    nbad = compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")), links)
+    nbad = compare(D, json.loads((work / "readback.json").read_text(encoding="utf-8")), links,
+                   title=plan["title_block"], pcb=pcb)
     if BD.get("stackup"):  # the stack-up as the saved board has it (after kicad-cli's save)
         got = read_stackup(pcb)
         want = [(l, round(t, 6)) for l, t, *_ in stackup_items(BD, mm)]
@@ -480,6 +485,40 @@ def footprint_links(board, refs, problems):
     return links, msg
 
 
+def title_block_plan(D, B, variant=None):
+    """The board file's title block (KiCad's page frame: the board editor, any PDF / SVG plot with the frame; the owner,
+    2026-12-14): the values of the board's schematic root title block (decisions/schematic/schematic.yaml through
+    tools/sch.py title_values, one source: title, date, rev, company = the owner's published name tools/owner.py
+    unless schematic.yaml has a `company:`, comments + the original's line), so the PCB's frame reads like the
+    schematic's; a variant's build names its variant in one more comment. Without schematic decisions: "Board <B>"
+    and the owner. -> {title, [date], [rev], [company], comments} (kicad_readback.py reads it back in this shape)."""
+    import sch  # title_values only
+    f = D.dir / "schematic" / "schematic.yaml"
+    top = (fa.load_yaml(f) if f.is_file() else None) or {}
+    v = sch.title_values(top, top.get("title") or top.get("root_title") or f"Board {B}")
+    if variant:
+        v["comments"] = (v["comments"] + [f"Fab variant {variant} (decisions/variants/{variant}.yaml)"])[:9]
+    return v
+
+
+def read_title_block(pcb):
+    """The saved board file's title block in title_block_plan's shape (None: the file has none)."""
+    text = Path(pcb).read_text(encoding="utf-8")
+    k = text.find("\n\t(title_block\n")
+    if k < 0:
+        return None
+    e = text.index("\n\t)\n", k) + 3
+    node = sexpr(text[k:e])[0]
+    v, com = {}, {}
+    for x in node[1:]:
+        if x[0] == "comment":
+            com[int(x[1])] = x[2]
+        elif x[0] in ("title", "date", "rev", "company"):
+            v[x[0]] = x[1]
+    v["comments"] = [com.get(i, "") for i in range(1, max(com, default=0) + 1)]
+    return v
+
+
 def via_dia(v, ln):
     """A via's decided pad diameter on copper layer ln: dia_layers, else dia_inner on inner layers, else dia."""
     if ln in (v.get("dia_layers") or {}):
@@ -487,8 +526,10 @@ def via_dia(v, ln):
     return v["dia"] if ln in ("F.Cu", "B.Cu") or v.get("dia_inner") is None else v["dia_inner"]
 
 
-def compare(D, rb, links=None):
-    """Every pad / via / track end in the board must be where the decision files put it."""
+def compare(D, rb, links=None, title=None, pcb=None):
+    """Every pad / via / track end in the board must be where the decision files put it. title: the planned title
+    block (title_block_plan), checked in the readback (the board object kicad_build.py saved) and in the saved file
+    pcb (after kicad-cli's fill / save)."""
     tol = 1e-4  # board units
     worst = 0.0
     bad = []
@@ -644,6 +685,11 @@ def compare(D, rb, links=None):
         gid = str(g["id"])
         if gid not in gids and not any(x.startswith(gid + "/") for x in gids):
             bad.append(f"graphic {gid} missing in the board")
+    if title is not None:  # the page frame's title block, as planned
+        for where, got in (("board object", rb.get("title_block")),
+                           ("saved file", read_title_block(pcb) if pcb else title)):
+            if got != title:
+                bad.append(f"title block in the {where} {got}, planned {title}")
     n_rel = sum(1 for it in rb["items"] if it["kind"] == "zone" and str(it["id"]).startswith("relief "))
     if D.joins:
         print(f"joins: {len(D.joins)} entries; {n_rel} relief keep-out pieces drawn")

@@ -178,8 +178,19 @@ def readback(b, idmap, ox, oy, mpu, out_path):
             for poly in polys(ps):
                 items.append({"kind": "graphic", "id": gid, "layer": ln, "poly": poly, "closed": True, "filled": True})
 
+    # the page frame's title block, in draw.py title_block_plan's shape (a key of its own, not an item: samecopper
+    # compares the items only)
+    tb = b.GetTitleBlock()
+    tbv = {"title": tb.GetTitle()}
+    for k, v in (("date", tb.GetDate()), ("rev", tb.GetRevision()), ("company", tb.GetCompany())):
+        if v:
+            tbv[k] = v
+    com = [tb.GetComment(i) for i in range(9)]
+    while com and not com[-1]:
+        com.pop()
+    tbv["comments"] = com
     tmp = out_path + ".tmp"  # written whole, then renamed: tools reading it meanwhile never see half a file
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"units_per_mm": 1 / mpu, "items": items}, fh)
+        json.dump({"units_per_mm": 1 / mpu, "items": items, "title_block": tbv}, fh)
     os.replace(tmp, out_path)
     return len(items)
