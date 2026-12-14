@@ -355,7 +355,8 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   only, at the places that hold such names (listed in its doc string); anything else naming an old name is reported,
   not changed; a PRINTED ref only with `OLD: {ref: NEW, printed: true}`. `--parts`: part fields set / added / removed
   (`[{ref, value, mpn, manufacturer, datasheet, description}]`, null = remove). Every changed line is listed; each
-  file must read back as planned, else it is left. Maps: `schematic/rename/<board>_nets.yaml` etc.
+  file must read back as planned, else it is left. The schematic stage's maps (`schematic/rename/<board>_nets.yaml`
+  etc.) were removed on 2026-12-14 once applied (git history keeps them); a new map can live anywhere.
 - `samecopper.py BEFORE AFTER [--nets MAP.yaml] [--refs MAP.yaml]` (report-only): two builds' `readback.json` (e.g.
   `work/<board>/drafts/X`) compared item by item for identical geometry (pads, tracks, vias, zones, fills as areas within
   `--fill-tol` 0.005 mm since kicad-cli's fill differs slightly from run to run, mask / silk / fab graphics, outline,
