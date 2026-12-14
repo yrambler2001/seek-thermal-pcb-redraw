@@ -35,6 +35,10 @@ export const COLOUR_NAMES: Record<ColourKey, string> = {
 };
 /** The coil winding (enamelled copper wire), a metal: the owner's colour. */
 export const CM_AUTO = "#BE7A5B";
+/** The board's side (the GLB body) in the site's looks: olive, the same on every board. Not the GLB's own colour:
+ *  that is the stack-up's KiCad render colour (board.yaml render_colors.dielectric), chosen for KiCad's lighting
+ *  (docs/METHOD.md step 9), so it differs per board and is darker than the edge KiCad draws from it. */
+export const SD_AUTO = "#6D744B";
 
 // plain names for the Customise drawer
 export const RIG_ORDER: Rig[] = ["L2", "L1", "L3", "L0"];

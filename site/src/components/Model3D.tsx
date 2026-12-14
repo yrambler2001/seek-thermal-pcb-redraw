@@ -23,7 +23,7 @@
 // every part over it; a part reaching past the outline (Nano's USB-C plug) is cut at the frame's edge.
 import { useEffect, useRef, useState } from "react";
 import {
-  CM_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, FV_MAX, FV_STEP, PAL_NAMES, PG_MAX, RIG_NAMES, RIG_ORDER,
+  CM_AUTO, SD_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, FV_MAX, FV_STEP, PAL_NAMES, PG_MAX, RIG_NAMES, RIG_ORDER,
   contrastInEffect, defaultLook, faceMaterial, faceUniforms, fovName, loadDataTexture, lookString, normHex, paletteOf,
   parseLook, resolvePalette, sameLook, setFaceUniforms, startOptions, boardFamily, type ColourKey, type LookCfg,
   type Palette, type Rig,
@@ -951,8 +951,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
           } else if (bm[1] === "PCB") {
             std.roughness = 0.6;
             pcbMesh = mesh;
+            // the side's default is the site's own (SD_AUTO), not the GLB's KiCad render colour (looks.ts)
+            std.color.set(SD_AUTO);
             bodyMats.push({ mat: std, color: std.color.clone() });
-            sideAuto = "#" + std.color.getHexString(THREE.SRGBColorSpace).toUpperCase();
+            sideAuto = SD_AUTO;
           }
         }
       });
@@ -1168,7 +1170,7 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
   const colourOf = (k: ColourKey): [string, string] => {
     if (!cfg) return ["#808080", "#808080"];
     const own = (a: string) => [cfg.col[k] ?? dcol[k] ?? a, dcol[k] ?? a] as [string, string];
-    if (k === "sd") return own(info?.side ?? "#6D744B");
+    if (k === "sd") return own(info?.side ?? SD_AUTO);
     if (k === "bg") return own(BG_AUTO);
     if (k === "cm") return own(CM_AUTO);
     const pk = PAL_KEY[k]!;

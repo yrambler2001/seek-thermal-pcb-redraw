@@ -1620,3 +1620,16 @@ checkbox should be off by default".
   family has the SAME default colours" expects the 3D board side `#6D744B`; the GLBs of the full rebuild carry the
   stack-up's new KiCad render colour (`render_colors.dielectric`, e.g. Nano `#66662AFF`: section 19), so the side is
   `#66662A`: the test's expectation is the render-colour work's to update (its value or a family rule).
+
+## 42. The 3D board side keeps the site's olive (fixed after the render colours, 2026-12-15)
+
+- **What broke**: the KiCad render colours (section 19, docs/METHOD.md step 9) put a raw dielectric colour into each
+  board's stack-up, solved so that KiCad's *lit* edge comes out near olive `#6D744B`. The GLB export carries that raw
+  colour as the board body, and the 3D view used the GLB's colour as the side's default: after the full rebuild the
+  side was dark green `#245D24` on the green boards and `#66662A` / `#575A2A` / `#5A5D21` / `#5D601E` on the blue
+  ones, no longer one colour per family. smoke.spec "3D looks: every board of a family has the SAME default colours"
+  caught it (section 41's one failure).
+- **The fix**: the side's default is the site's own constant `SD_AUTO = "#6D744B"` (looks.ts, beside the coil's
+  `CM_AUTO`), set on the GLB body when the model loads; a manual `sd` colour still wins. The 3D view's side is what it
+  was before the render colours on all nine boards; the KiCad renders (the Overview's KiCad toggle) keep KiCad's edge.
+  The test's expectation stays `#6D744B`. The Overview / home images (`npm run shots`) and the thumbnails were redone.
