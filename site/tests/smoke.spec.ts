@@ -406,6 +406,16 @@ test("pair on phones: the two board previews never make the page wider than the 
   }
 });
 
+test("overview: a photo of the original opens Layers with that photo alone (no KiCad drawing)", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8");
+  const link = page.locator(".photostrip a").first();
+  await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?l=F\.Cu&m=photo$/);
+  await link.click();
+  await page.waitForFunction(() => (window as unknown as { __layers?: { ready: boolean } }).__layers?.ready);
+  await expect.poll(async () => (await site(page)).m).toBe("photo");
+  await expect(page.getByRole("button", { name: "photo", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("pair: each board preview links to its board at the joined pin", async ({ page }) => {
   await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=1");
   const link = page.locator(".mini").nth(1).getByRole("link", { name: "in Layers" });

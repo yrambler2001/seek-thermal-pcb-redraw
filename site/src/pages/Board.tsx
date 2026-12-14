@@ -139,11 +139,11 @@ function Overview({ index, m, query }: { index: SiteIndex; m: BoardMeta; query: 
         </table>
         <div>
           <h2>Photos of the original</h2>
-          <p className="muted small">Each photo aligned to the board (docs/SITE.md section 7). Click one to compare it with the KiCad layer.</p>
+          <p className="muted small">Each photo aligned to the board (docs/SITE.md section 7). Click one to open it in Layers on its own; "both" there lays the KiCad layer over it.</p>
           <ul className="photostrip">
             {m.photos.map((p) => p.previews["1024"] && (
               <li key={p.id}>
-                <a href={boardHref(m.id, "layers", { l: p.layers[0] })}>
+                <a href={boardHref(m.id, "layers", { l: p.layers[0], m: "photo" })}>
                   <img src={dataUrl(p.previews["1024"].src)} alt={`Photo: ${p.layers.join(" / ")}`} loading="lazy" />
                   <span>{p.layers.join(" / ")}</span>
                 </a>
