@@ -136,14 +136,19 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   join with `disc`; default 0.5 (boards Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 were built so: their discs come out 1 mil smaller in diameter
   than written); board Compact_Pro_PN_714_REV_D sets 0 (the disc is drawn at its decided diameter; found by Compact_Pro_PN_714_REV_D's step-6b
   re-review).
-  Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color}` and `{dielectric: core |
-  prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`; a mask `color` is a KiCad
-  colour name (Green, Blue, ...) or a measured `"#RRGGBB"`, which the build writes as KiCad's custom stack-up colour
-  `#RRGGBBD4` (the default mask opacity, 0.83, as KiCad's named mask colours; draw.py `mask_color`): the colour only
-  shows in KiCad's 3D view / renders / STEP / GLB and the Gerber job file, never in the Gerbers; since 2026-12-14
-  every board has its colour measured from its photos, docs/SITE.md section 19), `silk_color`, `finish`
+  Step 9: `stackup` (top to bottom: `{layer: F.Mask | <copper> | B.Mask, thickness, color, render_color}` and
+  `{dielectric: core | prepreg, thickness, material, er, loss}`; copper + dielectric must add up to `thickness`; a
+  mask `color` is the REAL board's colour: a KiCad colour name (Green, Blue, ...) or a measured `"#RRGGBB"` (since
+  2026-12-14 every board's is measured from its photos, docs/SITE.md section 19), written as KiCad's custom stack-up
+  colour `#RRGGBBD4` (the default mask opacity, 0.83, as KiCad's named mask colours; draw.py `mask_color`); a mask
+  `render_color` (`"#RRGGBBAA"`, KiCad's 3D view only) is what the board file's stack-up gets instead, and fab.py
+  puts the `color` back into its fab copies (the Gerber job file and the fab sets' STEP print it; the Gerbers never
+  carry a colour): "Render colours" under step 9 below), `render_colors` (`{dielectric, silk, note}`: the board
+  material (every dielectric) and the silkscreen in the board file's stack-up, render only; without it "FR4 natural"
+  and `silk_color`; `"#RRGGBB"` is written opaque, `"#RRGGBBAA"` as it is), `silk_color` (the real ink), `finish`
   (ENIG | HASL_SnPb | HASL_leadfree | OSP | ImAg | ImSn | hard_gold | none): written into the board's stack-up
-  (Board Setup > Physical Stackup; the Gerber job file takes it from there) and checked after KiCad's save;
+  (Board Setup > Physical Stackup; the Gerber job file takes the finish and, in the fab copies, the colours from
+  there) and checked after KiCad's save (thicknesses, finish and colours);
   `rules.min_connection` (KiCad's minimum copper connection width, DRC only).
   `teardrops`: `true` (KiCad's default sizes) or `{via, round (circle / oval pads), rect (other pads), note}`, each
   `{length_ratio, width_ratio, max_length, max_width, curved, filter_ratio, two_segments, prefer_zone, note}` or
@@ -312,8 +317,8 @@ work/Mosaic_PCB604_REV_B/ generated plan / readback / views / DRC report (git-ig
   stack-up; drill map; page 1 plotted at the largest scale that keeps it inside the frame and clear of the title
   block, no two of its texts overlapping, checked in kicad-cli's own plot: `drawing_layout`), and its zip; `assembly/` (position file and BOM: one line per value + MPN + manufacturer +
   description + land type, 2026-12-04; JLCPCB's CPL / BOM for `assembly: jlcpcb`); the board as STEP with its 3D
-  models. Works on a copy per finish (photos stripped, finish, fab origin,
-  title block).
+  models. Works on a copy per finish (photos stripped, the stack-up's measured colours instead of the render
+  colours, finish, fab origin, title block).
 - `gerbcheck.py Mosaic_PCB604_REV_B [--set NAME]` (step 9, report-only): the fab files read with **gerbonara** (an independent
   Gerber / Excellon reader in the venv, not KiCad) and compared with the design (every copper layer, mask openings,
   silk, outline, drill hits, paste) and with the photos (`zonecheck.py` / `maskcheck.py --gerber DIR`, which put
@@ -1107,6 +1112,66 @@ aligned set, irrelevant for reading notes) and `parts A.txt` (part list).
   0 differences, self-test 0; fab outputs in `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/faithful/`,
   `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/jlcpcb/`, `output/camera/Mosaic PCB604/Mosaic PCB604 REV B/fab/pcbway/` (each ENIG, HASL_SnPb, HASL_leadfree, OSP), each with Gerbers + job file, drill + map, IPC-D-356, notes, drawing PDF, zip;
   assembly files and STEP per set.
+
+### Render colours (all nine boards, 2026-12-14)
+
+KiCad's raytraced 3D view (`kicad-cli pcb render --use-board-stackup-colors`, the 3D viewer's raytracing, the site's
+KiCad renders) blends the stack-up colours: with the measured mask colours at the default opacity the masks came out
+much lighter than the photos (Nano_PCB5070_REV_8's bare mask `#517DA5` for the measured `#2F5B84`) and the traces under
+the mask showed only faintly. So each board file's stack-up carries
+**render colours**, solved so that KiCad's render shows a chosen look, while the real colours stay in the decisions
+and in the fab data.
+
+- **Where they live**: `pcb/<board>/decisions/board.yaml`: each mask entry keeps its measured `color` (the real
+  board's colour; `tools/site_data.py` and docs/SITE.md section 19 read it) and has a `render_color`; the board-level
+  `render_colors` gives the board material (`dielectric`: every dielectric layer; KiCad mixes them into one body
+  colour) and the silkscreen (`silk`). `tools/draw.py` (`stackup_colours`) writes the render colours into the board
+  file's stack-up (also the `jlcpcb` / `pcbway` variants: same board.yaml) and its readback compares the saved
+  colours; `tools/fab.py` puts the measured ones back into its fab copies (`set_stackup_colours`), so the Gerber job
+  files and the fab sets' STEP print the real colours as before (the board file's own 3D exports carry the render
+  colours). The fab notes / drawing name the colours in words (decisions/fab.yaml): unchanged.
+- **The owner's decision** (2026-12-14, from the ladders of trace-vs-bare contrast steps rendered for Compact_Pro /
+  Nano): "for all green pcbs use something like b1 step 7 / for all blue use a step 5". Green (Mosaic_PCB604_REV_B,
+  Compact_PN_297_REV_2, Compact_Pro_PN_714_REV_D, S206_32FPS, S206_8FPS): the bare mask (over laminate) renders at
+  the site palette's green `#11775B` on both faces, the traces (mask over copper) 7 L* (CIELAB) lighter, the silk at
+  the palette's `#F0F0EC`. Blue (Nano_PCB5070_REV_8, S304_18FPS, S304_9FPS, S304_Nano_27FPS): the bare mask renders
+  at the board's own measured colour per face, the traces 5 L* lighter, the silk White. The board material: olive
+  (edge `#6D744B`, the site's) where it reaches the step, else the board whose edge is within dE2000 3 of the
+  nearest-to-olive edge and keeps the traces' natural colour (a dark olive / green edge).
+- **KiCad's blending** (fitted on 36 calibration renders, rms 0.8 levels; flat areas, linear light per channel,
+  lin = sRGB -> linear): T = clamp(g (1 - 1.05 a^3) + (1 - a)^3, 0, 1) is the mask's transparency (a = mask alpha,
+  g = the mask colour's mean / 255; KiCad takes it from the **F.Mask for both faces**); bare = (1 - T) min(1, K lin(M))
+  + T min(1, K lin(D) + 0.0042), trace = (1 - T) min(1, K lin(M)) + T Ucu, K = 1.7935, Ucu = (0.996, 0.436, 0.144) (the
+  covered copper, fixed; the finish colours only exposed pads); the side (angled view) = 0.703 lin(D) + (0.0052,
+  0.0040, 0.0033); silk = min(1, 1.72 lin(S) + 0.150). So trace - bare = T (Ucu - body) on both faces: the face with
+  the darker bare gets the larger L* step.
+- **Solving** (closed form): T from the luminance step on the bare target, M per face from its bare target, the alpha
+  for that T by bisection, the board material by a search over all sRGB colours (steps of 3) under the edge rule; the
+  integers as KiCad stores them (alpha floor / ceil, M re-solved). Blue boards: the top's aim moved until the MEAN of
+  the two faces' steps is 5 (KiCad's one transparency gives the two faces different L* steps; both equally far from 5).
+  Green: one solution for all five (the bare target is the same): F / B `#015A48BB`, board `#245D24FF`, silk
+  `#ADADAAFF`.
+- **Acceptance** (each board and face, in a real render with the site's step_render settings: `--quality high
+  --use-board-stackup-colors`, top / bottom 1600 px; classes from difference renders, the parts and their shadows
+  masked): bare within dE2000 1.5 of its target, trace - bare L* within +-0.7 of the step. Met on the first solve,
+  every board and face (render vs model: -0.02..+0.18 L*):
+
+  | Board | F.Mask / B.Mask | board / edge | top: bare dE, dL* | bottom: bare dE, dL* |
+  |---|---|---|---|---|
+  | green (five boards) | #015A48BB / #015A48BB | #245D24FF / #245022 | 0.00, +7.01 | 0.00, +7.01 |
+  | Nano_PCB5070_REV_8 | #0A3F68D4 / #023E67D4 | #66662AFF / #585826 | 0.41, +5.09 | 0.60, +5.13 |
+  | S304_18FPS | #09385EDE / #013258DE | #575A2AFF / #4C4E26 | 0.16, +4.91 | 0.40, +5.40 |
+  | S304_9FPS | #002D5CDA / #09345EDA | #5A5D21FF / #4E5020 | 0.35, +5.40 | 0.48, +4.91 |
+  | S304_Nano_27FPS | #154976DD / #013B68DD | #5D601EFF / #51531D | 0.16, +4.45 | 0.16, +5.63 |
+
+  (S304_Nano_27FPS: its faces' bare colours differ by ~6 L*, so its two steps differ by 1.18: +-0.59 is the best
+  possible.) The rebuild and the fab-output comparison: `schematic/reviews/kicad_render_colours_check.md`.
+- **Re-solving** (a new measured colour, another look): the model above gives the stack-up values directly; check them
+  in renders of a copy of the built board (`kicad-cli pcb render` as above, stack-up colours edited in the copy),
+  measure bare / trace medians per face (the classes: pixels that change with the mask colour, of those the ones
+  that change with the board colour = bare, the others = trace), and correct the aim by the measured offset if a
+  face misses; then write `render_color` / `render_colors` and rebuild. The working scripts of 2026-12-14 (model,
+  solver, class renders, measurement) are kept outside the repository (git-ignored `work/kicad_colours/`).
 
 ## The v3 photos and the reshape (boards Mosaic_PCB604_REV_B and Nano_PCB5070_REV_8, 2026-11-26)
 
