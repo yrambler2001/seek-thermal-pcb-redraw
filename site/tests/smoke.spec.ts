@@ -20,7 +20,8 @@ test("home lists the nine boards and the five pairs", async ({ page }) => {
 // The owner, 2026-12-14: the hover photo at the render's scale. The photo is resampled into the render thumb's pixel box
 // (index.json thumb_board_px = the board's box in both; the render = the site's 3D view since docs/SITE.md section 35,
 // tools/site_shots.py): both images get the same screen box, the photo's own board (its alpha) lies at thumb_board_px
-// and on the render's solid pixels; a 150-250 ms crossfade, none with prefers-reduced-motion.
+// and on the render's solid pixels; a 150-250 ms crossfade, none with prefers-reduced-motion. Since docs/SITE.md section
+// 40 the photo is the picture's bottom-left zone (home.spec.ts: all four zones, the back pair too).
 test("home: the hover photo shows the board at the render's place and scale", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no hover");
   const errs = errors(page);
@@ -33,8 +34,9 @@ test("home: the hover photo shows the board at the render's place and scale", as
     expect(b.thumb_board_px, b.id).toHaveLength(4);
     const tile = tiles.nth(i);
     await tile.scrollIntoViewIfNeeded();
-    await tile.locator("a").hover();
-    const imgs = tile.locator(".thumb img");
+    const tb = (await tile.locator(".thumb").boundingBox())!;
+    await page.mouse.move(tb.x + tb.width * 0.25, tb.y + tb.height * 0.75);    // the front photo's zone
+    const imgs = tile.locator('.thumb img[data-z="rf"], .thumb img[data-z="pf"]');
     await expect(imgs.nth(0)).toHaveClass(/hide/);
     await expect(imgs.nth(1)).not.toHaveClass(/hide/);
     await expect.poll(() => imgs.nth(1).evaluate((e) => getComputedStyle(e).opacity)).toBe("1");

@@ -1,0 +1,148 @@
+// The home tiles' four invisible hover zones (the owner, 2026-12-14; docs/SITE.md section 40): top left = our render of
+// the front, top right = our render of the back (seen from below), bottom left = the photo of the front, bottom right
+// = the photo of the back; no hover / keyboard focus = the front render. All four images in one pixel box (the board
+// stays in place), a 200 ms crossfade; the first load fetches the front renders only, the rest on a tile's first
+// pointer enter or when idle (hover devices); touch screens: a tap opens the board, nothing more is loaded.
+import { expect, test, type Page } from "@playwright/test";
+
+const errors = (page: Page) => {
+  const list: string[] = [];
+  page.on("console", (m) => { if (m.type() === "error") list.push(m.text()); });
+  page.on("pageerror", (e) => list.push(String(e)));
+  return list;
+};
+const ZONES = [["rf", 0.25, 0.25], ["rb", 0.75, 0.25], ["pf", 0.25, 0.75], ["pb", 0.75, 0.75]] as const;
+type Tile = { id: string; thumb: string; thumb_bottom: string; photo_thumb: string; photo_thumb_bottom: string;
+  thumb_size: [number, number]; thumb_board_px: [number, number, number, number] };
+const srcOf = (b: Tile, z: string) => ({ rf: b.thumb, rb: b.thumb_bottom, pf: b.photo_thumb, pb: b.photo_thumb_bottom })[z]!;
+const extra = (u: string) => /render3d\/(thumb_bottom|thumb_photo|thumb_photo_bottom)\.avif/.test(u);
+
+test("home: four invisible zones per tile show our render / the photo, front / back, in one frame (all nine boards)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover");
+  const errs = errors(page);
+  await page.goto("./");
+  const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
+  const tiles = page.locator(".tile");
+  await expect(tiles).toHaveCount(9);
+  for (let i = 0; i < 9; i++) {
+    const b = index.boards[i] as Tile;
+    for (const k of ["thumb", "thumb_bottom", "photo_thumb", "photo_thumb_bottom"] as const) expect(b[k], `${b.id} ${k}`).toBeTruthy();
+    const tile = tiles.nth(i);
+    await tile.scrollIntoViewIfNeeded();
+    const box = (await tile.locator(".thumb").boundingBox())!;
+    for (const [z, fx, fy] of ZONES) {
+      await page.mouse.move(box.x + fx * box.width, box.y + fy * box.height);
+      await expect(tile, `${b.id} ${z}`).toHaveAttribute("data-zone", z);
+      const shown = tile.locator(".thumb img:not(.hide)");
+      await expect(shown).toHaveCount(1);
+      await expect(shown).toHaveAttribute("data-z", z);
+      expect(await shown.getAttribute("src"), `${b.id} ${z}`).toContain(srcOf(b, z));
+      await expect.poll(() => shown.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+    }
+    // the four images: one pixel box (thumb_size), one screen box; the photos' boards (alpha) at thumb_board_px and on
+    // their render's solid pixels (front on the front render, back on the back render)
+    const r = await tile.locator(".thumb img").evaluateAll(async (els) => Promise.all(els.map(async (e) => {
+      const img = e as HTMLImageElement;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const g = c.getContext("2d", { willReadFrequently: true })!;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      const solid: number[] = [];
+      let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+      for (let y = 0; y < c.height; y++)
+        for (let x = 0; x < c.width; x++)
+          if (d[(y * c.width + x) * 4 + 3] >= 128) {
+            solid.push(y * c.width + x);
+            x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1);
+          }
+      const q = img.getBoundingClientRect();
+      return { z: img.dataset.z!, rect: [q.x, q.y, q.width, q.height], size: [c.width, c.height], box: [x0, y0, x1, y1], solid };
+    })));
+    const by = Object.fromEntries(r.map((x) => [x.z, x]));
+    expect(Object.keys(by).sort(), b.id).toEqual(["pb", "pf", "rb", "rf"]);
+    for (const z of ["rb", "pf", "pb"]) {
+      expect(by[z].size, `${b.id} ${z} size`).toEqual(b.thumb_size);
+      for (let k = 0; k < 4; k++) expect(Math.abs(by[z].rect[k] - by.rf.rect[k]), `${b.id} ${z} screen box`).toBeLessThan(0.5);
+    }
+    for (const [p, rr] of [["pf", "rf"], ["pb", "rb"]] as const) {
+      for (let k = 0; k < 4; k++) expect(Math.abs(by[p].box[k] - b.thumb_board_px[k]), `${b.id} ${p} board box`).toBeLessThanOrEqual(1.01);
+      const rs = new Set(by[rr].solid);
+      const on = by[p].solid.filter((v) => rs.has(v)).length / Math.max(1, by[p].solid.length);
+      expect(on, `${b.id}: the ${p} photo's board on the ${rr} render's`).toBeGreaterThan(0.97);
+    }
+    // leaving the picture (or pointing at the text): the front render
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 30);
+    await expect(tile).toHaveAttribute("data-zone", "rf");
+  }
+  // the crossfade: 200 ms, none with reduced motion
+  const fade = await tiles.first().locator(".thumb img").first().evaluate((e) => parseFloat(getComputedStyle(e).transitionDuration));
+  expect(fade).toBeGreaterThanOrEqual(0.15);
+  expect(fade).toBeLessThanOrEqual(0.25);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await tiles.first().locator(".thumb img").first().evaluate((e) => parseFloat(getComputedStyle(e).transitionDuration))).toBe(0);
+  expect(errs).toEqual([]);
+});
+
+test("home: keyboard focus shows the front render; the zones are not in the accessibility tree", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard");
+  await page.goto("./");
+  const tile = page.locator(".tile").first();
+  await expect(tile.locator(".thumb img").first()).toBeVisible();
+  await tile.locator("a").focus();
+  await expect(tile.locator("a")).toBeFocused();
+  await expect(tile).toHaveAttribute("data-zone", "rf");
+  await expect(tile.locator(".thumb img:not(.hide)")).toHaveAttribute("data-z", "rf");
+  // one alt text per tile (the front render's); the other images and the zones are hidden from assistive technology
+  const name = await tile.locator("a").evaluate((a) => [...a.querySelectorAll("img")].filter((i) => i.alt).length);
+  expect(name).toBe(1);
+  expect(await tile.locator(".zone").evaluateAll((z) => z.every((e) => e.getAttribute("aria-hidden") === "true"))).toBe(true);
+});
+
+test("home: the first load fetches the front renders only; a tile's other images on its first pointer enter, all when idle", async ({ page, isMobile }) => {
+  const reqs: string[] = [];
+  page.on("request", (r) => { if (/render3d\//.test(r.url())) reqs.push(r.url()); });
+  await page.goto("./");
+  await expect(page.locator(".tile")).toHaveCount(9);
+  const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
+  // the nine front renders come first, before any other tile image
+  await expect.poll(() => reqs.filter((u) => /render3d\/thumb\.avif/.test(u)).length).toBe(9);
+  const firstExtra = reqs.findIndex(extra);
+  const fronts = reqs.map((u, i) => [u, i] as const).filter(([u]) => /render3d\/thumb\.avif/.test(u)).map(([, i]) => i);
+  if (firstExtra >= 0) expect(Math.max(...fronts), "every front render before the first other image").toBeLessThan(firstExtra);
+  if (isMobile) {
+    // touch: no zones, nothing more loaded (no idle loading); a tap opens the board
+    await page.waitForTimeout(2500);
+    expect(reqs.filter(extra)).toEqual([]);
+    expect(await page.locator(".tile img").count()).toBe(9);
+    await page.locator(".tile a").first().tap();
+    await expect(page).toHaveURL(new RegExp(`#/b/${index.boards[0].id}$`));
+    return;
+  }
+  // desktop: when idle, every tile's three other images (27)
+  await expect.poll(() => new Set(reqs.filter(extra)).size, { timeout: 15_000 }).toBe(27);
+  await expect(page.locator(".tile img")).toHaveCount(36);
+});
+
+test("home: a tile's other images load on its first pointer enter (before the page is idle)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no hover");
+  // idle never comes: requestIdleCallback held back, the fallback timer too long for the test
+  await page.addInitScript(() => {
+    (window as unknown as { requestIdleCallback: () => number }).requestIdleCallback = () => 0;
+  });
+  const reqs: string[] = [];
+  page.on("request", (r) => { if (extra(r.url())) reqs.push(r.url()); });
+  await page.goto("./");
+  await expect(page.locator(".tile")).toHaveCount(9);
+  await page.waitForTimeout(500);
+  expect(reqs).toEqual([]);
+  const tile = page.locator(".tile").nth(2);
+  const id = (await tile.locator("strong").textContent())!;
+  const box = (await tile.locator(".thumb").boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.75);
+  await expect.poll(() => reqs.length).toBe(3);
+  expect(reqs.every((u) => u.includes(`/boards/${id}/`))).toBe(true);
+  await expect(tile).toHaveAttribute("data-zone", "pb");
+});

@@ -84,9 +84,10 @@ test("photos: no caption strip below any board, in every photo's preview (Overvi
 for (const [B, L, x0, x1, y0, y1] of [["S304_Nano_27FPS", "B.Cu", 0.5, 5.0, 19.22, 19.42], ["Mosaic_PCB604_REV_B", "F.Cu", 0.5, 5.0, 19.02, 19.30]] as const) {
   test(`layers: the photo canvas is black where the caption strip was (${B} ${L}, zoomed in)`, async ({ page }) => {
     desktopOnly();
-    // the view centred just above the strip's place (the board's bottom in view too), 120 px per mm, photo only
+    // the view centred just above the strip's place (the board's bottom in view too), 120 px per mm, photo only; the
+    // board as drawn (rot=0: S304_Nano_27FPS opens turned since docs/SITE.md section 39; the boxes below are upright)
     const cy = (y0 + y1) / 2 - 0.5, cx = (x0 + x1) / 2;
-    await page.goto(`./#/b/${B}/layers?l=${L}&m=photo&cx=${cx.toFixed(3)}&cy=${cy.toFixed(3)}&z=120`);
+    await page.goto(`./#/b/${B}/layers?l=${L}&m=photo&rot=0&cx=${cx.toFixed(3)}&cy=${cy.toFixed(3)}&z=120`);
     await ready(page);
     await page.waitForLoadState("networkidle");
     const at = (x: number, y: number) => page.evaluate(([a, b]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(a, b), [x, y]);
