@@ -49,8 +49,8 @@ from sexpr import S, Sym, dump, find, find_all, parse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 KICAD = paths.KICAD_DIR
-STOCK = KICAD / "share" / "kicad" / "symbols"
-CLI = str(KICAD / "bin" / "kicad-cli.exe")
+STOCK = paths.KICAD_SHARE / "symbols"
+CLI = str(paths.KICAD_CLI)
 SCH_VERSION = 20260306        # what eeschema 10.0 writes
 LIB_VERSION = 20251024        # KiCad 10's symbol libraries
 FAMILY = "family"

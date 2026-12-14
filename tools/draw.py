@@ -33,9 +33,8 @@ import decisions
 import fa
 import paths
 
-KICAD_BIN = paths.KICAD_DIR / "bin"
-KPY = KICAD_BIN / "python.exe"
-KCLI = KICAD_BIN / "kicad-cli.exe"
+KPY = paths.KICAD_PY        # KiCad's Python (pcbnew): Windows bin\python.exe, Linux the system python3
+KCLI = paths.KICAD_CLI
 TOOLS = Path(__file__).resolve().parent
 
 
@@ -361,10 +360,10 @@ def main():
             shutil.copyfile(md["src"], out / "3dmodels" / Path(md["src"]).name)
     for n in sorted(missing):
         print(f"NOTE: 3D model {n} not found: the board is built without it (see the board's models/INDEX.md)")
-    # KiCad fails without a message when a footprint file's path passes Windows' 260 characters
+    # KiCad fails without a message when a footprint file's path passes Windows' 260 characters (Windows only)
     longest = max([len(str((out / f"{plan['fp_lib']}.pretty").resolve())) + 1 + len(f.get("lib_name") or f["fp"]) + 10
                    for f in plan["footprints"]] + [0])
-    if longest > 250:
+    if paths.WINDOWS and longest > 250:
         fa.die(f"the output folder is too deep for KiCad on Windows: footprint paths reach {longest} characters "
                f"(limit ~255): use a shorter project folder or set PCB_OUTPUT_ROOT")
     (work / "plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8")

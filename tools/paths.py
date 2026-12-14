@@ -33,6 +33,7 @@ project).
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -42,9 +43,29 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_FILE = ROOT / "schematic" / "output_layout.yaml"
 ENV = "PCB_OUTPUT_ROOT"
-# KiCad 10: the install folder (environment KICAD_DIR on another machine / install place), its command-line tool
-KICAD_DIR = Path(os.environ.get("KICAD_DIR") or r"C:\Program Files\KiCad\10.0")
-KICAD_CLI = KICAD_DIR / "bin" / "kicad-cli.exe"
+# KiCad 10: the install folder (environment KICAD_DIR on another machine / install place), its command-line tool,
+# its Python (has pcbnew: tools/kicad_build.py, kicad_readback.py, kicad_markers.py run under it) and its shared data
+# (stock symbols, 3D models). Windows: C:\Program Files\KiCad\10.0 with bin\kicad-cli.exe, bin\python.exe and
+# share\kicad\. Linux (the CI container kicad/kicad, distribution packages): the prefix of the kicad-cli found on
+# PATH (/usr/bin/kicad-cli -> /usr), the system python3 the package installs pcbnew for, /usr/share/kicad/.
+# KICAD_PYTHON (environment) names KiCad's Python explicitly.
+WINDOWS = os.name == "nt"
+EXE = ".exe" if WINDOWS else ""
+
+
+def _kicad_dir() -> Path:
+    if os.environ.get("KICAD_DIR"):
+        return Path(os.environ["KICAD_DIR"])
+    if WINDOWS:
+        return Path(r"C:\Program Files\KiCad\10.0")
+    w = shutil.which("kicad-cli")
+    return Path(w).parent.parent if w else Path("/usr")
+
+
+KICAD_DIR = _kicad_dir()
+KICAD_CLI = KICAD_DIR / "bin" / f"kicad-cli{EXE}"
+KICAD_PY = Path(os.environ.get("KICAD_PYTHON") or KICAD_DIR / "bin" / ("python.exe" if WINDOWS else "python3"))
+KICAD_SHARE = KICAD_DIR / "share" / "kicad"
 # the boards' source folders (tracked): pcb/<board>/ and pcb/sensors_common/ (the owner, 2026-12-13; moved by
 # the restructure tool, removed since: git history); board_dir() is the only place that joins them, so a later move is this one line
 PCB_DIR = "pcb"
