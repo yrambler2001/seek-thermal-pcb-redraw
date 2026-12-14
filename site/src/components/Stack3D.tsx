@@ -13,6 +13,7 @@ import { setQuery } from "../router";
 import { buildBoard, type Board, type Geometry, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 import { Fullscreen } from "./Fullscreen";
+import { useFitView } from "./fitView";
 
 type StackHook = { paints: number; extent?: () => number };
 
@@ -77,6 +78,7 @@ function drawLayer(b: Board, m: BoardMeta, L: string, color: string, net: number
 
 export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
   const host = useRef<HTMLDivElement>(null);
+  useFitView(host);                                  // desktop: the view ends inside the window (fitView.ts)
   const [board, setBoard] = useState<Board | null>(null);
   const [status, setStatus] = useState("Loading the board's geometry...");
   const ex = Math.min(100, Math.max(0, Number(query.get("ex") ?? 60)));

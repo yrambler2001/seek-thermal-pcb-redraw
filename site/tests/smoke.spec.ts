@@ -1154,6 +1154,50 @@ test("3D on phones: the board stays in view above the Customise sheet (390 x 844
   }
 });
 
+// The v1.2.0 Pages run (docs/SITE.md section 35): two 3D tests failed only on GitHub's Linux Chromium. Its default
+// sans-serif (DejaVu Sans) is wider than Windows' Segoe UI: (a) Mosaic's board line wrapped, the view (100vh - 260 px)
+// ran 34 px below the 1440 x 900 window and the axis legend's lower ball was clicked outside it; (b) the 3D tab's
+// two mode buttons (white-space: nowrap) made the phone page 398 px wide, so Chrome zoomed out. A wide font here too
+// (Verdana on Windows, DejaVu Sans on Linux) shows both on any machine.
+const WIDE_FONT = 'body { font-family: Verdana, "DejaVu Sans", sans-serif !important; }';
+test("3D on desktop: the view ends inside the window, also when a wide font wraps the head (axis legend clickable)", async ({ page }) => {
+  desktopOnly();
+  for (const [B, q] of [["Mosaic_PCB604_REV_B", ""], ["Mosaic_PCB604_REV_B", "?stack=1"], ["Nano_PCB5070_REV_8", ""]] as const) {
+    await page.goto(`./#/b/${B}/3d${q}`);
+    await expect(page.locator(".m3d-view")).toBeVisible();
+    // the font this machine has: Nano's head fits (one line), so its view keeps 100vh - 260 px exactly where it did
+    if (B === "Nano_PCB5070_REV_8" && (await page.locator(".m3d-view").boundingBox())!.y + 19 <= 260) {
+      await expect.poll(async () => Math.round((await page.locator(".m3d-view").boundingBox())!.height)).toBe(900 - 260);
+    }
+    await page.addStyleTag({ content: WIDE_FONT });
+    await expect.poll(async () => {
+      const v = (await page.locator(".m3d-view").boundingBox())!;
+      return v.y + v.height <= 900 - 1;
+    }, `${B}${q}`).toBe(true);
+    if (!q) {
+      const g = (await page.locator(".m3d-view .axis-gizmo").boundingBox())!;
+      expect(g.y + g.height, B).toBeLessThanOrEqual(900);
+    }
+  }
+});
+
+test("3D on phones: the mode buttons fit a wide font (no sideways scroll, no zoom-out)", async ({ page }) => {
+  test.skip(test.info().project.name !== "mobile", "phones");
+  for (const [w, h] of [[390, 844], [360, 740]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const q of ["", "?stack=1"]) {
+      await page.goto("about:blank");
+      await page.goto(`./#/b/Nano_PCB5070_REV_8/3d${q}`);
+      await expect(page.getByRole("button", { name: "its layers, pulled apart" })).toBeVisible();
+      await page.addStyleTag({ content: WIDE_FONT });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), `${w}${q}`).toBeLessThanOrEqual(w);
+      expect(await page.evaluate(() => window.innerWidth), `${w}${q}`).toBe(w);
+      const bb = (await page.getByRole("button", { name: "its layers, pulled apart" }).boundingBox())!;
+      expect(bb.x + bb.width, `${w}${q}`).toBeLessThanOrEqual(w);
+    }
+  }
+});
+
 // site review 5, S4: with "apply to every board" on, a link with its own `look` replaced the look kept on this device
 test("3D: a link's own look does not replace the look kept for every board; drawer changes do", async ({ page }) => {
   desktopOnly();

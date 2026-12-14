@@ -1208,3 +1208,32 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   photo on the new render's board on all nine boards (same screen box, alpha box = `thumb_board_px` within 1 px, the
   photo's board on the render's solid pixels > 0.97). TBD_TESTS
 - **CI container** (pages.yml's data job in `kicad/kicad:10.0.8-full`): TBD_CONTAINER
+
+## 36. The v1.2.0 Pages run's two CI-only failures (fixed)
+
+The v1.2.0 pages run failed in `web` (110 passed, 2 failed twice, only on GitHub's Linux Chromium; deploy skipped, the
+live site stayed v1.1.0's). Reproduced in `mcr.microsoft.com/playwright:v1.66.0-noble` (Ubuntu 24.04, Playwright
+1.66.0; the owner allowed this one image): both pass with the image's own fonts and both fail once `fonts-dejavu-core`
+is there, as on GitHub's runner, where DejaVu Sans is fontconfig's sans-serif and so the site's `system-ui`. DejaVu
+Sans is much wider than Windows' Segoe UI; Verdana on Windows gives the same numbers.
+- **"3D: the axis legend ... clicking Z looks straight down"** (desktop): the failing click was the third one (Z- with
+  the Customise drawer open). Mosaic's board line wraps with the wider font, so the view (`100vh - 260px`, a guess at
+  the head above it) began at 294 px instead of 241 and ended at 934 px in the 900 px window; the legend's Z- ball lay
+  at y 912, outside the window, so the click hit nothing and the camera stayed level (-0). A real layout fault (the
+  legend and the full-screen button partly below the fold; the layer stack's view ended at 911 px even with Segoe UI).
+  Fix (`site/src/components/fitView.ts`, Model3D and Stack3D): on desktop the view's height is `100vh -
+  var(--m3d-top)`, `--m3d-top` = max(260 px, the view's own top + 19 px), followed on every layout change; where the
+  head fits nothing changes (19 px = today's gap at 1440 x 900); phones keep `100vh - 260px` (the page scrolls there).
+- **"3D on phones: the board stays in view above the Customise sheet"** (390 x 844): the 3D tab's two mode buttons
+  ("the board with its parts" | "its layers, pulled apart", `white-space: nowrap`) ended at 397.7 px, so the page was
+  398 px wide and Chrome's mobile emulation zoomed out (innerHeight 862 = the run's 861.84). A real sideways overflow
+  on a phone with a wide font. Fix: `.tab-mode button { white-space: normal; min-width: 0 }` (the labels wrap). With
+  DejaVu at 390 and 360 px every other page fits already (home, Overview, Layers, Boardview, Schematic, Downloads,
+  pair, About).
+- **Tests**: "3D on desktop: the view ends inside the window, also when a wide font wraps the head" and "3D on phones:
+  the mode buttons fit a wide font" (a style with Verdana / DejaVu Sans): both fail on the old build on Windows and
+  pass now; the two original tests pass in the Linux container with DejaVu.
+- **pages.yml**: the web job uploads `site/test-results/` as `smoke-test-results` when the smoke tests fail; in CI
+  `site/playwright.config.ts` takes a screenshot at a failure and a trace of the retry (`on-first-retry`: nothing is
+  recorded on a passing first try), next to Playwright's own `error-context.md`.
+- TBD_LINUX

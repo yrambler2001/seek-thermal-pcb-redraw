@@ -199,6 +199,16 @@ jobs:
         run: npm run build
       - name: Smoke test (Playwright, Chromium)
         run: npm run test:smoke
+      # a failure only GitHub's runner shows can be read next time: error-context.md, the screenshot at the failure and
+      # the retry's trace (site/playwright.config.ts in CI); docs/SITE.md section 35
+      - name: The smoke tests' results when they fail
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-results
+          path: site/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist

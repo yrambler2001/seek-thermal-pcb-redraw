@@ -19,7 +19,12 @@ export default defineConfig({
   retries: ci ? 1 : 0,
   workers: ci ? 1 : undefined,
   reporter: [["list"]],
-  use: { baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, trace: "off", ...sw },
+  // CI: the screenshot at a failure and the retry's trace go into test-results/, which pages.yml uploads when the smoke
+  // tests fail (a CI-only failure can be read; the v1.2.0 run had none). Nothing recorded on a passing first try.
+  use: {
+    baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, ...sw,
+    trace: ci ? "on-first-retry" : "off", screenshot: ci ? "only-on-failure" : "off",
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel, viewport: { width: 1440, height: 900 } } },
     { name: "mobile", use: { ...devices["Pixel 7"], channel } },

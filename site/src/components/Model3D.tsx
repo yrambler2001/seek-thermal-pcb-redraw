@@ -30,6 +30,7 @@ import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson, mb } from "../data";
 import { boardHref, parseHash, setQuery } from "../router";
 import { FullscreenButton, isTyping, useFullscreen } from "./Fullscreen";
+import { useFitView } from "./fitView";
 
 type View = "top" | "bottom" | "iso";
 /** render = the look; photo = the aligned photos; kicad = KiCad's own meshes (only without skin data) */
@@ -96,6 +97,7 @@ function facePlane(m: BoardMeta, h: number, up: boolean): THREE.BufferGeometry {
 
 export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
   const host = useRef<HTMLDivElement>(null);
+  useFitView(host);                                  // desktop: the view ends inside the window (fitView.ts)
   const api = useRef<{
     view: (v: View) => void; parts: (on: boolean) => void; skin: (s: Skin) => void; pick: (ref: string | null) => void;
     cam: (v: string | null) => void; look: (v: string | null) => void; project: () => void;

@@ -176,6 +176,8 @@ table { border-collapse: collapse; }
 .sch .lv-sel .pins td:nth-child(n+2) { overflow-wrap: anywhere; }
 .sch .lv-sel .pins .linklike { text-align: left; }
 .tab-mode { margin-bottom: 8px; max-width: 460px; }
+/* a wide font (Linux's DejaVu Sans) made the two nowrap labels 398 px wide on a 390 px phone (v1.2.0 CI): they wrap */
+.tab-mode button { white-space: normal; min-width: 0; }
 /* pair (phase C) */
 .pair-minis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .pair-minis > * { min-width: 0; }
@@ -192,7 +194,7 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 
 /* 3d */
 .m3d-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-.m3d-view { position: relative; height: calc(100vh - 260px); min-height: 420px; border-radius: 8px; overflow: hidden;
+.m3d-view { position: relative; height: calc(100vh - var(--m3d-top, 260px)); min-height: 420px; border-radius: 8px; overflow: hidden;
             background: radial-gradient(circle at 50% 35%, #2a3440, #0c1014); touch-action: none; }
 .m3d-view canvas { display: block; }
 .m3d-gate, .m3d-status { position: absolute; inset: 0; display: grid; place-items: center; color: #dde3ea; pointer-events: none; }
