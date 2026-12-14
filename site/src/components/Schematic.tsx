@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { BoardMeta, Part } from "../types";
 import { dataUrl, loadJson } from "../data";
 import { boardHref, setQuery } from "../router";
+import { pinName } from "../pinname";
 import { fitZoom, panBy, toBoard, toScreen, zoomAt, cssMatrix, IDENTITY, type View } from "../viewxf";
 
 export interface SchData {
@@ -302,7 +303,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
             </p>
             <table className="pins small"><thead><tr><th>pin</th><th>name</th><th>net</th></tr></thead><tbody>
               {(symbols.find((s) => s.ref === selPart) ?? data.symbols.find((s) => s.ref === selPart))?.pins.map((p) => (
-                <tr key={p.num + p.x}><td>{p.num}</td><td>{p.name}</td>
+                <tr key={p.num + p.x}><td>{p.num}</td><td>{pinName(p.name)}</td>
                   <td><button className="linklike" onClick={() => setQuery({ net: pcbNetOf(selPart, p.num, p.net) || null, pin: p.num })}>{p.net || "-"}</button></td></tr>
               ))}
             </tbody></table>

@@ -21,13 +21,19 @@ type View = "top" | "bottom" | "iso";
 export type Skin = "measured" | "photo" | "kicad";
 const SKINS: [Skin, string][] = [["measured", "measured colours"], ["photo", "photos"], ["kicad", "KiCad"]];
 
+let gl: boolean | null = null;                    // probed once, the probe's context released (site review 2, M1)
 function hasWebGL(): boolean {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
+  if (gl === null) {
+    try {
+      const c = document.createElement("canvas");
+      const g = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      g?.getExtension("WEBGL_lose_context")?.loseContext();
+      gl = !!g;
+    } catch {
+      gl = false;
+    }
   }
+  return gl;
 }
 
 /** The board outline (board frame mm, rings of [x0, y0, x1, y1 ...]) as a flat mesh at height h (metres, model
@@ -109,7 +115,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
     const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5);
     const rim = new THREE.DirectionalLight(0xffffff, 0.6);
-    scene.add(key, fill, rim, new THREE.HemisphereLight(0xffffff, 0x404850, 0.25));
+    // the same key + fill mirrored below the board: the bottom views as bright as the top (site review 2, S9)
+    const keyB = new THREE.DirectionalLight(0xfff4e6, 1.6);
+    const fillB = new THREE.DirectionalLight(0xdfe8ff, 0.5);
+    scene.add(key, fill, rim, keyB, fillB, new THREE.HemisphereLight(0xffffff, 0x404850, 0.25));
     let size = 20;
     const refs = new Set<string>();
     const root = new THREE.Group();
@@ -244,6 +253,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       key.position.set(size * 1.6, size * 1.2, -size * 1.4);   // behind / beside: its mirror point is off the board in the top and angled views
       fill.position.set(-size * 1.5, size * 0.9, -size * 0.8);
       rim.position.set(size * 0.3, -size * 1.5, -size * 1.2);
+      keyB.position.set(size * 1.6, -size * 1.2, -size * 1.4);
+      fillB.position.set(-size * 1.5, -size * 0.9, -size * 0.8);
       // KiCad's GLB export writes its (sRGB) colours as glTF's linear baseColorFactor: read them back as sRGB. The parts'
       // materials come without metalness / roughness (glTF's default: rough metal, which renders black parts as flat
       // black): dark and coloured ones become a semi-glossy plastic, light grey ones a metal.

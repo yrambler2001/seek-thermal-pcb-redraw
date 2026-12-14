@@ -176,6 +176,7 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
   .pair-minis { grid-template-columns: 1fr; }
   .mini-view { height: 260px; }
   .lv-view { order: -1; }
+  .lv-panel { order: 2; }            /* the tapped net / part right under the viewer (site review 2, S4) */
   .lv-panel { max-height: none; }
   .lv-panel fieldset:not(:last-of-type) .lv-layers { flex-direction: row; flex-wrap: wrap; }
 }

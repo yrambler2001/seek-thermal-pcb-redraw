@@ -179,8 +179,11 @@ def netlist(B: str, proj: Path) -> dict:
             sheets[comp.get("ref")] = sp.get("names")
     for net in root.iter("net"):
         for node in net.iter("node"):
-            pins[(node.get("ref"), node.get("pin"))] = {"name": node.get("pinfunction") or "",
-                                                        "type": node.get("pintype") or "", "net": net.get("name")}
+            # kicadxml's pinfunction is "<pin name>_<pin number>" ("D+_1", "~{OE}_8"): the name alone
+            name, num = node.get("pinfunction") or "", node.get("pin") or ""
+            if num and name.endswith("_" + num) and len(name) > len(num) + 1:
+                name = name[:-len(num) - 1]
+            pins[(node.get("ref"), num)] = {"name": name, "type": node.get("pintype") or "", "net": net.get("name")}
     return {"pins": pins, "sheets": sheets}
 
 

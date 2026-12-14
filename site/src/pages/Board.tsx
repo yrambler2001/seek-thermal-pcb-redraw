@@ -3,18 +3,27 @@ import type { BoardMeta, Download, Part, SiteIndex } from "../types";
 import { dataUrl, mb, releaseAsset, repoTree, useJson } from "../data";
 import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
+import { pinName } from "../pinname";
 
 const Model3D = lazy(() => import("../components/Model3D"));
 const Layers = lazy(() => import("../components/Layers"));
 const SchematicView = lazy(() => import("../components/Schematic"));
 const Stack3D = lazy(() => import("../components/Stack3D"));
 
+// WebGL2, probed ONCE per page load and the probe's context released at once: a probe per render made a new context
+// on every URL change (a slider drag: 100+), and the browser then dropped the viewers' own contexts (site review 2, M1)
+let gl2: boolean | null = null;
 function hasWebGL2(): boolean {
-  try {
-    return !!document.createElement("canvas").getContext("webgl2");
-  } catch {
-    return false;
+  if (gl2 === null) {
+    try {
+      const g = document.createElement("canvas").getContext("webgl2");
+      g?.getExtension("WEBGL_lose_context")?.loseContext();
+      gl2 = !!g;
+    } catch {
+      gl2 = false;
+    }
   }
+  return gl2;
 }
 
 const TAB_LABEL: Record<Tab, string> = {
@@ -175,7 +184,7 @@ function PartRow({ p, open, toggle }: { p: Part; open: boolean; toggle: () => vo
             <table className="pins">
               <thead><tr><th>Pin</th><th>Name</th><th>Net</th></tr></thead>
               <tbody>{p.pins.map((q) => (
-                <tr key={q.num}><td>{q.num}</td><td>{q.name ?? ""}</td><td>{q.sch_net && q.sch_net !== q.net ? `${q.net} (schematic: ${q.sch_net})` : q.net || <span className="muted">no net</span>}</td></tr>
+                <tr key={q.num}><td>{q.num}</td><td>{pinName(q.name)}</td><td>{q.sch_net && q.sch_net !== q.net ? `${q.net} (schematic: ${q.sch_net})` : q.net || <span className="muted">no net</span>}</td></tr>
               ))}</tbody>
             </table>
           </td>

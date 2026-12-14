@@ -48,7 +48,9 @@ export default function About({ index }: { index: SiteIndex }) {
         <li>Standard part models in the 3D views come from the KiCad library (CC-BY-SA-4.0 with the KiCad libraries'
           exception for designs and generated files). The sensor dies, the shutter, the connectors, filters and bead
           arrays are the author's own models, drawn from the parts' datasheets.</li>
-        <li>Made with KiCad {index.release.kicad}. The site uses React, three.js and Vite (MIT).</li>
+        <li>Made with KiCad {index.release.kicad}. The site uses React, three.js, deck.gl (with luma.gl, loaders.gl,
+          math.gl, earcut) and Vite (MIT / ISC): <a href={import.meta.env.BASE_URL + "third-party-licences.md"}>their
+          licence notices</a>.</li>
         <li>Datasheets are linked to their makers' sites, not hosted here.</li>
       </ul>
       <h2>This site</h2>

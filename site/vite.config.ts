@@ -62,7 +62,9 @@ export default defineConfig(({ command, isPreview }) => {
   return {
     base,
     plugins: [react(), siteData(() => base)],
-    build: { target: "es2022", chunkSizeWarningLimit: 900 },
+    // the bundled libraries' licence notices (MIT / ISC ... ask for them with every copy): dist/third-party-licences.md,
+    // linked from About (site review 2, S8)
+    build: { target: "es2022", chunkSizeWarningLimit: 900, license: { fileName: "third-party-licences.md" } },
     server: { port: 5178, strictPort: true },
     preview: { port: 5179, strictPort: true },
   };

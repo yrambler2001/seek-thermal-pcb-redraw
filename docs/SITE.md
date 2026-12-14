@@ -769,3 +769,28 @@ Pending for the CI integration (not testable here):
   pin click at its computed screen position, Layers -> schematic link, the layer stack (slider, photos in the URL),
   the pair join row (both boards' pins + the schematic's selection). Screenshots `work/site/screens/22-26_*`.
 - JS (gzip): Schematic 4 kB, Stack3D 3 kB, BoardMini 2 kB on top of phase B.
+
+## 26. The review of checkpoint 2 applied (checkpoint 2b)
+
+`schematic/reviews/site_review_cp2.md`:
+- M1: WebGL2 is probed once per page load and the probe's context released (Board.tsx; Model3D.tsx the same): a probe
+  per render had made a context per URL change, and after a slider drag the browser dropped the viewers' own. A smoke
+  test drags the rotation slider 150 steps, then picks a pad and checks no canvas lost its context (it fails on the
+  old code).
+- M2: the reviews' reports are committed (ci_checks.py OK).
+- S1 / S2 / S7: the Layers drawing is three canvases: the photo tiles; KiCad's layers with every item OPAQUE and the
+  KiCad opacity once on the canvas (one even colour per layer, as in KiCad; the extra `show` layers a little darker);
+  and on top, at full strength, the selected net on every copper layer (white with a dark edge, tracks at least 2 px)
+  with the board / part outlines and the selected part; the photo is dimmed while a net is selected. The layer lists
+  depend on the data and the selection only (the net's items per layer memoised): a camera move changes only the
+  decks' view state.
+- S3: pin names without kicadxml's `_<pin number>` suffix ("D+", not "D+_1"); KiCad's `~{OE}` overbar shown as an
+  overline (combining U+0305) in every table and tooltip.
+- S4: on phones the selection panel follows the viewer (the layer list after it). S5: F.Fab / B.Fab in art.json (they
+  draw what KiCad has: little on these boards). S6: the selected rows in a translucent yellow (both themes).
+- S8: About credits deck.gl (luma.gl, loaders.gl, math.gl, earcut), and the build writes the bundled libraries'
+  licence notices to `third-party-licences.md` (Vite's `build.license`), linked from About.
+- S9: the 3D key and fill lights mirrored below the board: the bottom views as bright as the top.
+- N2: search reports no match, also finds part of an MPN / value, and suggests MPNs / values; N3: a click on a pour
+  inside a part's box on the view's side selects the part. Not done: N1 (art.json loaded only for mask / silk /
+  paste layers: a larger change for ~0.6 MB gzip on the first Layers load), N4, N5.

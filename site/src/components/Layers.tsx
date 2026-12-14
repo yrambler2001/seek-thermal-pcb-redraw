@@ -8,12 +8,13 @@
 // pin, outl=0 (no part outlines).
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { Deck, OrthographicView, COORDINATE_SYSTEM, type Layer, type PickingInfo } from "@deck.gl/core";
-import { BitmapLayer, PathLayer, ScatterplotLayer, SolidPolygonLayer } from "@deck.gl/layers";
+import { BitmapLayer, PathLayer, PolygonLayer, ScatterplotLayer, SolidPolygonLayer } from "@deck.gl/layers";
 import type { BoardMeta, Part, SiteIndex } from "../types";
 import { DATA, loadJson } from "../data";
 import { boardHref, setQuery } from "../router";
 import { buildBoard, partBox, ringXY, type Board, type DotItem, type Geometry, type PathItem, type PolyItem, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
+import { pinName } from "../pinname";
 import { fitZoom, linear, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
 
 type Mode = "photo" | "render" | "both";
@@ -67,7 +68,8 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
   const swipe = split !== null && canPhoto && canRender;
   const orient = orientOf(query);
   const transformed = orient.rot !== 0 || orient.flipH || orient.flipV;
-  const extra = (query.get("show") ?? "").split(",").filter((s) => s && s !== layer.id && entries.some((e) => e.id === s));
+  const extra = useMemo(() => (query.get("show") ?? "").split(",").filter((s) => s && s !== layer.id && entries.some((e) => e.id === s)),
+    [query, layer.id, entries]);
   const outlines = query.get("outl") !== "0";
   const selNetName = query.get("net");
   const selPart = query.get("part");
@@ -121,15 +123,16 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
 
   // ---- the two decks
   const photoEl = useRef<HTMLDivElement>(null), drawEl = useRef<HTMLDivElement>(null);
-  const decks = useRef<{ photo: Deck<OrthographicView>; draw: Deck<OrthographicView> } | null>(null);
+  const hlEl = useRef<HTMLDivElement>(null);
+  const decks = useRef<{ photo: Deck<OrthographicView>; draw: Deck<OrthographicView>; hl: Deck<OrthographicView> } | null>(null);
   useEffect(() => {
     const mk = (parent: HTMLDivElement, id: string) => new Deck({
       parent, id, views: new OrthographicView({ id: "o", flipY: true }), controller: false,
       viewState: { target: [0, 0, 0], zoom: 0 }, layers: [], useDevicePixels: true,
       style: { position: "absolute", left: "0", top: "0", pointerEvents: "none" },
     });
-    decks.current = { photo: mk(photoEl.current!, "photo"), draw: mk(drawEl.current!, "draw") };
-    return () => { decks.current?.photo.finalize(); decks.current?.draw.finalize(); decks.current = null; };
+    decks.current = { photo: mk(photoEl.current!, "photo"), draw: mk(drawEl.current!, "draw"), hl: mk(hlEl.current!, "hl") };
+    return () => { decks.current?.photo.finalize(); decks.current?.draw.finalize(); decks.current?.hl.finalize(); decks.current = null; };
   }, []);
 
   // the model matrix: rotation / flips / side about the box centre; the deck camera looks at the turned centre
@@ -170,62 +173,81 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, photo, vp, v.z, v.cx, v.cy, v.rot, v.sd, v.fh, v.fv, modelMatrix, dpr, bw, bh]);
 
-  // ---- drawing layers
+  // ---- drawing layers. Every item is drawn OPAQUE and the drawing canvas gets the KiCad opacity once (CSS), so
+  // overlapping pads / tracks / vias / zones read as one layer colour, as in KiCad (site review 2, S2). The selected
+  // net, the part outlines and the selection go on a third canvas at full strength. Camera moves change only the
+  // decks' viewState: the layer lists below depend on the data and the selection (site review 2, S1).
+  const showKey = extra.join(",");
   const drawn = useMemo(() => {
     if (!board) return [];
-    const list = [...extra, ...(mode !== "photo" && canRender ? [layer.id] : [])];
+    const list = [...(showKey ? showKey.split(",") : []), ...(mode !== "photo" && canRender ? [layer.id] : [])];
     // copper in stack order (bottom first), the active layer last
     const cu = board.geo.copper;
     list.sort((p, q) => (p === layer.id ? 1 : q === layer.id ? -1 : (cu.indexOf(q) - cu.indexOf(p))));
     return list;
-  }, [board, extra, mode, canRender, layer.id]);
+  }, [board, showKey, mode, canRender, layer.id]);
+  const netData = useMemo(() => {
+    if (!board || selNet <= 0) return null;
+    const f = (x: { net: number }) => x.net === selNet;
+    return board.geo.copper.map((L) => {
+      const cl = board.copper[L];
+      return { L, zones: cl.zones.filter(f), pads: cl.pads.filter(f), tracks: cl.tracks.filter(f), vias: cl.vias.filter(f) };
+    });
+  }, [board, selNet]);
   const drawLayers = useMemo(() => {
     if (!board) return [];
     const out: Layer[] = [];
     const common = { coordinateSystem: CART, modelMatrix };
     const colourOf = (id: string) => hexRgb(entries.find((e) => e.id === id)?.color ?? "#cccccc");
-    const alphaBase = (id: string) => (id === layer.id ? (mode === "both" ? opacity / 100 : 1) : 0.55);
-    const itemFill = (rgb: [number, number, number], al: number) => (o: { net: number }): RGBA =>
-      selNet > 0 ? (o.net === selNet ? [...mix(rgb, 0.45), 255] as RGBA : [...rgb, Math.round(al * 255 * 0.35)] as RGBA) : [...rgb, Math.round(al * 255)] as RGBA;
-    const copperLayers = (L: string, data: { zones: PolyItem[]; pads: PolyItem[]; tracks: PathItem[]; vias: DotItem[] }, fill: (o: { net: number }) => RGBA, pickable: boolean, idp: string) => [
-      new SolidPolygonLayer<PolyItem>({ ...common, id: `${idp}z-${L}`, data: data.zones, getPolygon: (o) => o.polygon, getFillColor: fill, pickable, updateTriggers: { getFillColor: [selNet, opacity, mode] } }),
-      new PathLayer<PathItem>({ ...common, id: `${idp}t-${L}`, data: data.tracks, getPath: (o) => o.path, getWidth: (o) => o.width, widthUnits: "common", capRounded: true, jointRounded: true, getColor: fill, pickable, updateTriggers: { getColor: [selNet, opacity, mode] } }),
-      new SolidPolygonLayer<PolyItem>({ ...common, id: `${idp}p-${L}`, data: data.pads, getPolygon: (o) => o.polygon, getFillColor: fill, pickable, updateTriggers: { getFillColor: [selNet, opacity, mode] } }),
-      new ScatterplotLayer<DotItem>({ ...common, id: `${idp}v-${L}`, data: data.vias, getPosition: (o) => o.position, getRadius: (o) => o.radius, radiusUnits: "common", getFillColor: fill, pickable, updateTriggers: { getFillColor: [selNet, opacity, mode] } }),
-    ];
-    // the selected net on the copper layers that are not drawn: its own copper, in each layer's colour
-    if (selNet > 0) {
-      for (const L of [...board.geo.copper].reverse()) {
-        if (drawn.includes(L)) continue;
-        const cl = board.copper[L];
-        const f = (x: { net: number }) => x.net === selNet;
-        const data = { zones: cl.zones.filter(f), pads: cl.pads.filter(f), tracks: cl.tracks.filter(f), vias: cl.vias.filter(f) };
-        if (!data.zones.length && !data.pads.length && !data.tracks.length && !data.vias.length) continue;
-        const rgb = colourOf(L);
-        out.push(...copperLayers(L, data, () => [...rgb, 150] as RGBA, false, "n"));
-      }
-    }
     for (const L of drawn) {
-      const rgb = colourOf(L);
-      const al = alphaBase(L);
+      let rgb = colourOf(L);
+      if (L !== layer.id) rgb = mixTo(rgb, [16, 20, 24], 0.3);         // the extra layers a little darker
+      const col: RGBA = [...(selNet > 0 ? mixTo(rgb, [16, 20, 24], 0.62) : rgb), 255] as RGBA;   // a net selected: the rest dimmed
+      const pickable = true;
       if (board.copper[L]) {
-        out.push(...copperLayers(L, board.copper[L], itemFill(rgb, al), true, ""));
+        const c = board.copper[L];
+        out.push(
+          new SolidPolygonLayer<PolyItem>({ ...common, id: `z-${L}`, data: c.zones, getPolygon: (o) => o.polygon, getFillColor: col, pickable, updateTriggers: { getFillColor: [col.join()] } }),
+          new PathLayer<PathItem>({ ...common, id: `t-${L}`, data: c.tracks, getPath: (o) => o.path, getWidth: (o) => o.width, widthUnits: "common", capRounded: true, jointRounded: true, getColor: col, pickable, updateTriggers: { getColor: [col.join()] } }),
+          new SolidPolygonLayer<PolyItem>({ ...common, id: `p-${L}`, data: c.pads, getPolygon: (o) => o.polygon, getFillColor: col, pickable, updateTriggers: { getFillColor: [col.join()] } }),
+          new ScatterplotLayer<DotItem>({ ...common, id: `v-${L}`, data: c.vias, getPosition: (o) => o.position, getRadius: (o) => o.radius, radiusUnits: "common", getFillColor: col, pickable, updateTriggers: { getFillColor: [col.join()] } }),
+        );
       } else if (board.art[L]) {
-        out.push(new SolidPolygonLayer({ ...common, id: `a-${L}`, data: board.art[L], getPolygon: (o: { polygon: XY[][] }) => o.polygon, getFillColor: [...rgb, Math.round(al * 255)] as RGBA }));
+        out.push(new SolidPolygonLayer({ ...common, id: `a-${L}`, data: board.art[L], getPolygon: (o: { polygon: XY[][] }) => o.polygon, getFillColor: col, updateTriggers: { getFillColor: [col.join()] } }));
       } else if (L === "Edge.Cuts") {
-        out.push(new PathLayer({ ...common, id: "edge", data: board.outline, getPath: (o: XY[]) => o, getWidth: 0.05, widthUnits: "common", getColor: [...rgb, 255] as RGBA }));
+        out.push(new PathLayer({ ...common, id: "edge", data: board.outline, getPath: (o: XY[]) => o, getWidth: 0.05, widthUnits: "common", getColor: col }));
       }
     }
     // the drill holes over drawn copper
     if (drawn.some((L) => board.copper[L])) {
       out.push(new ScatterplotLayer({ ...common, id: "holes", data: board.holes, getPosition: (o: { position: XY }) => o.position, getRadius: (o: { radius: number }) => o.radius, radiusUnits: "common", getFillColor: [8, 10, 12, 255] }));
     }
+    return out;
+  }, [board, drawn, layer.id, selNet, modelMatrix, entries]);
+  const hlLayers = useMemo(() => {
+    if (!board) return [];
+    const out: Layer[] = [];
+    const common = { coordinateSystem: CART, modelMatrix };
     // the board outline and the parts' outlines (the view's side)
     out.push(new PathLayer({ ...common, id: "outline", data: board.outline, getPath: (o: XY[]) => o, getWidth: 1.2, widthUnits: "pixels", getColor: [208, 210, 205, 200] }));
     if (outlines) {
       const side = orient.bottom ? "B" : "F";
       const cy = board.geo.footprints.filter((f) => f.side === side && f.pads.length).flatMap((f) => (f.courtyard ?? []).map((p) => ringXY(p[0], board.M)));
       out.push(new PathLayer({ ...common, id: "courtyards", data: cy, getPath: (o: XY[]) => [...o, o[0]], getWidth: 1, widthUnits: "pixels", getColor: [230, 232, 236, 110] }));
+    }
+    // the selected net on every copper layer: white with a dark edge, at least 2 px wide (site review 2, S7)
+    if (netData) {
+      const order = [...netData].sort((p, q) => (p.L === layer.id ? 1 : q.L === layer.id ? -1 : 0));
+      for (const d of order) {
+        const W: RGBA = [255, 255, 255, 255], K: RGBA = [10, 12, 16, 255];
+        out.push(
+          new PolygonLayer<PolyItem>({ ...common, id: `nz-${d.L}`, data: d.zones, getPolygon: (o) => o.polygon, getFillColor: [255, 255, 255, 200], getLineColor: K, stroked: true, lineWidthUnits: "pixels", getLineWidth: 1 }),
+          new PathLayer<PathItem>({ ...common, id: `nk-${d.L}`, data: d.tracks, getPath: (o) => o.path, getWidth: (o) => o.width, widthUnits: "common", widthMinPixels: 4, capRounded: true, jointRounded: true, getColor: K }),
+          new PathLayer<PathItem>({ ...common, id: `nt-${d.L}`, data: d.tracks, getPath: (o) => o.path, getWidth: (o) => o.width * 0.7, widthUnits: "common", widthMinPixels: 2, capRounded: true, jointRounded: true, getColor: W }),
+          new PolygonLayer<PolyItem>({ ...common, id: `np-${d.L}`, data: d.pads, getPolygon: (o) => o.polygon, getFillColor: W, getLineColor: K, stroked: true, lineWidthUnits: "pixels", getLineWidth: 1 }),
+          new ScatterplotLayer<DotItem>({ ...common, id: `nv-${d.L}`, data: d.vias, getPosition: (o) => o.position, getRadius: (o) => o.radius, radiusUnits: "common", radiusMinPixels: 2, getFillColor: W, stroked: true, getLineColor: K, lineWidthUnits: "pixels", getLineWidth: 1 }),
+        );
+      }
     }
     // the selected part: its pads outlined
     if (selPart && board.fpByRef.has(selPart)) {
@@ -241,13 +263,14 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
       if (bx) out.push(new PathLayer({ ...common, id: "selbox", data: [[[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]], [bx[0], bx[1]]]], getPath: (o: XY[]) => o, getWidth: 1.5, widthUnits: "pixels", getColor: [255, 210, 74, 200] }));
     }
     return out;
-  }, [board, drawn, layer.id, mode, opacity, selNet, selPart, outlines, orient.bottom, modelMatrix, entries]);
+  }, [board, netData, layer.id, selPart, outlines, orient.bottom, modelMatrix]);
 
   useEffect(() => {
     const dk = decks.current;
     if (!dk) return;
     dk.photo.setProps({ viewState, layers: tileLayers, width: vp.w, height: vp.h });
     dk.draw.setProps({ viewState, layers: drawLayers, width: vp.w, height: vp.h });
+    dk.hl.setProps({ viewState, layers: hlLayers, width: vp.w, height: vp.h });
   });
 
   // ---- pointer: pan / pinch / hover / click
@@ -262,19 +285,19 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
     if (o.kind === "pad") {
       const p = board.geo.pads[(o as PolyItem).pad!], fp = board.geo.footprints[p.fp];
       const pin = board.parts.get(fp.ref)?.pins.find((q) => q.num === p.num);
-      return `${fp.ref}.${p.num}${pin?.name ? ` (${pin.name})` : ""} · ${net} · ${o.layer}`;
+      return `${fp.ref}.${p.num}${pin?.name ? ` (${pinName(pin.name)})` : ""} · ${net} · ${o.layer}`;
     }
     if (o.kind === "via") return `via · ${net}`;
     if (o.kind === "track") return `track ${((o as PathItem).width).toFixed(3)} mm · ${net} · ${o.layer}`;
     return `zone · ${net} · ${o.layer}`;
   };
-  const partAt = (X: number, Y: number): string | null => {
+  const partAt = (X: number, Y: number, sameSide = false): string | null => {
     if (!board) return null;
     const [x, y] = toBoard(v, vp.w, vp.h, X, Y);
     const side = orient.bottom ? "B" : "F";
     let best: string | null = null, area = Infinity;
     for (const f of board.geo.footprints) {
-      if (!f.pads.length) continue;
+      if (!f.pads.length || (sameSide && f.side !== side)) continue;
       const [x0, y0, x1, y1] = f.bbox.map((q) => q / 1000 + board.M);
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       const ar = (x1 - x0) * (y1 - y0) * (f.side === side ? 1 : 4);
@@ -325,6 +348,9 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
       if (o.kind === "pad") {
         const p = board.geo.pads[(o as PolyItem).pad!];
         setQuery({ net: p.net ? board.geo.nets[p.net] : null, part: board.geo.footprints[p.fp].ref, pin: p.num });
+      } else if (o.kind === "zone" && partAt(X, Y, true)) {
+        // a click on a part's body lands on the pour under it: the part (site review 2, N3)
+        setQuery({ part: partAt(X, Y, true), net: null, pin: null });
       } else setQuery({ net: o.net ? board.geo.nets[o.net] : null, part: null, pin: null });
       return;
     }
@@ -379,15 +405,22 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
 
   // ---- search
   const [q, setQ] = useState("");
-  const options = useMemo(() => board ? [...board.parts.keys()].sort(natcmp).concat(board.geo.nets.filter(Boolean).sort(natcmp)) : [], [board]);
+  const [miss, setMiss] = useState("");
+  const options = useMemo(() => board ? [...new Set([...[...board.parts.keys()].sort(natcmp), ...board.geo.nets.filter(Boolean).sort(natcmp),
+    ...[...board.parts.values()].flatMap((p) => [p.mpn ?? "", p.value]).filter(Boolean).sort(natcmp)])] : [], [board]);
   const doSearch = (s: string) => {
+    setMiss("");
     if (!board || !s.trim()) return;
     const lo = s.trim().toLowerCase();
     const ref = [...board.parts.keys()].find((r) => r.toLowerCase() === lo) ??
       [...board.parts.values()].find((p) => (p.mpn ?? "").toLowerCase() === lo || p.value.toLowerCase() === lo)?.ref;
     if (ref) { setQuery({ part: ref, net: null, pin: null }); const bx = partBox(board, ref); if (bx) fitBoxMm(bx, 4); return; }
     const net = board.geo.nets.find((n) => n.toLowerCase() === lo) ?? board.geo.nets.filter((n) => n.toLowerCase().includes(lo))[0];
-    if (net) { setQuery({ net, part: null, pin: null }); const nb = board.netBox[board.netIndex.get(net)!]; if (nb) fitBoxMm(nb, 1.3); }
+    if (net) { setQuery({ net, part: null, pin: null }); const nb = board.netBox[board.netIndex.get(net)!]; if (nb) fitBoxMm(nb, 1.3); return; }
+    // MPN / value: also a part of it ("lpc43" -> U2)
+    const part = [...board.parts.values()].find((p) => (p.mpn ?? "").toLowerCase().includes(lo) || p.value.toLowerCase().includes(lo));
+    if (part) { setQuery({ part: part.ref, net: null, pin: null }); const bx = partBox(board, part.ref); if (bx) fitBoxMm(bx, 4); return; }
+    setMiss(`Nothing on ${m.id} matches "${s.trim()}".`);
   };
 
   // ---- swipe: the drawing canvas right of the screen line
@@ -419,8 +452,9 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
       <aside className="lv-panel" aria-label="Layers and display">
         <form className="lv-search" onSubmit={(e) => { e.preventDefault(); doSearch(q); }} role="search">
           <input ref={search} type="search" list="lv-opts" value={q} onChange={(e) => setQ(e.target.value)} placeholder="part, MPN or net; Enter" aria-label="Search parts and nets" />
-          <datalist id="lv-opts">{options.slice(0, 2000).map((o) => <option key={o} value={o} />)}</datalist>
+          <datalist id="lv-opts">{options.slice(0, 3000).map((o) => <option key={o} value={o} />)}</datalist>
         </form>
+        {miss && <p className="small error" role="status">{miss}</p>}
         {groups.map(([name, ls]) => (
           <fieldset key={name}>
             <legend>{name}</legend>
@@ -490,8 +524,10 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
            onPointerLeave={() => setTip(null)} onKeyDown={onKey}
            onDoubleClick={(e) => { const r = host.current!.getBoundingClientRect(); zoom(2, e.clientX - r.left, e.clientY - r.top); }}
            aria-label={`${m.id} ${layer.label}`} role="application">
-        <div ref={photoEl} className="lv-deck" />
-        <div ref={drawEl} className="lv-deck" style={{ clipPath: swipe ? `inset(0 0 0 ${splitPx}px)` : undefined }} />
+        <div ref={photoEl} className="lv-deck" style={{ filter: selNet > 0 && mode !== "photo" ? "brightness(0.55)" : undefined }} />
+        <div ref={drawEl} className="lv-deck" style={{ clipPath: swipe ? `inset(0 0 0 ${splitPx}px)` : undefined,
+             opacity: mode === "both" && !swipe ? opacity / 100 : 1 }} />
+        <div ref={hlEl} className="lv-deck" />
         {!board && <div className="lv-loading">Loading the board's geometry...</div>}
         {tip && <div className="lv-tip" style={{ left: tip.x + 14, top: tip.y + 12 }}>{tip.text}</div>}
         {swipe && (
@@ -512,8 +548,8 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
   );
 }
 
-function mix(rgb: [number, number, number], t: number): [number, number, number] {
-  return [Math.round(rgb[0] + (255 - rgb[0]) * t), Math.round(rgb[1] + (255 - rgb[1]) * t), Math.round(rgb[2] + (255 - rgb[2]) * t)];
+function mixTo(rgb: [number, number, number], to: [number, number, number], t: number): [number, number, number] {
+  return [0, 1, 2].map((i) => Math.round(rgb[i] + (to[i] - rgb[i]) * t)) as [number, number, number];
 }
 
 function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: Board | null; net: number; part: string | null; pin: string | null;
@@ -543,7 +579,7 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
           {pins.map((q) => (
             <li key={q.ref + "." + q.num}>
               <button className="linklike" onClick={() => setQuery({ part: q.ref, pin: q.num })}>{q.ref}.{q.num}</button>
-              {q.name && <span className="muted"> {q.name}</span>}
+              {q.name && <span className="muted"> {pinName(q.name)}</span>}
             </li>
           ))}
         </ul>
@@ -572,7 +608,7 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
         <table className="pins small">
           <thead><tr><th>pin</th><th>name</th><th>net</th></tr></thead>
           <tbody>{p.pins.map((q) => (
-            <tr key={q.num} className={q.num === pin ? "sel" : undefined}><td>{q.num}</td><td>{q.name ?? ""}</td><td>{netLink(q.net)}</td></tr>
+            <tr key={q.num} className={q.num === pin ? "sel" : undefined}><td>{q.num}</td><td>{pinName(q.name)}</td><td>{netLink(q.net)}</td></tr>
           ))}</tbody>
         </table>
       </section>

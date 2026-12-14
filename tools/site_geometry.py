@@ -21,7 +21,7 @@ import time
 import pcbnew
 
 FIELDS = ["MPN", "Manufacturer", "Replacement MPN", "Replacement Manufacturer", "Description", "Datasheet"]
-ART_LAYERS = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste"]
+ART_LAYERS = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab"]
 
 
 def main():

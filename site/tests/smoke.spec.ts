@@ -199,3 +199,32 @@ test("pair: a join row selects the pin on both boards and in the schematic", asy
   await expect(page.locator(".sch .lv-sel")).toContainText("S_P3");
   expect(errs).toEqual([]);
 });
+
+test("layers B: 150 rotation-slider steps keep the WebGL contexts (picking still works)", async ({ page }) => {
+  const warn: string[] = [];
+  page.on("console", (m) => { if (/WebGL contexts|CONTEXT_LOST/i.test(m.text())) warn.push(m.text()); });
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&m=render");
+  await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+  const slider = page.locator("label.slider", { hasText: "rotation" }).locator("input");
+  for (let i = 1; i <= 150; i++) await slider.fill(String((i * 7) % 360));
+  await expect.poll(async () => (await site(page)).rot).toBe(String((150 * 7) % 360));
+  const geo = await page.evaluate(async () => (await fetch("data/boards/Nano_PCB5070_REV_8/geometry.json")).json());
+  const pad = geo.pads[geo.footprints[geo.footprints.findIndex((f: { ref: string }) => f.ref === "C26")].pads[0]];
+  await page.waitForTimeout(500);
+  const got = await page.evaluate(([x, y]) => {
+    const h = (window as unknown as { __layers: LayersHook }).__layers;
+    const [X, Y] = h.screenOf(x, y);
+    return h.describeAt(X, Y);
+  }, [pad.at[0] / 1000, pad.at[1] / 1000]);
+  expect(got).toContain("C26.");
+  const lost = await page.evaluate(() => [...document.querySelectorAll(".lv-deck canvas")].some((c) => (c as HTMLCanvasElement).getContext("webgl2")?.isContextLost()));
+  expect(lost).toBe(false);
+  expect(warn).toEqual([]);
+});
+
+test("layers B: search with no match says so", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
+  await page.getByLabel("Search parts and nets").fill("zzzz-nothing");
+  await page.getByLabel("Search parts and nets").press("Enter");
+  await expect(page.getByRole("status")).toContainText("Nothing on Nano_PCB5070_REV_8 matches");
+});
