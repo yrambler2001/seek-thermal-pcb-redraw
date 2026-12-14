@@ -69,7 +69,7 @@ test("turn: Layers opens S304_Nano_27FPS turned (top rot 270, bottom rot 90 = th
   await openLayers(page, `./#/b/${T}/layers?l=F.Cu`);
   let o = await layers(page);
   expect(o).toMatchObject({ rot: 270, def: 270, explicit: false, bottom: false });
-  await expect(page.locator(".lv-info")).toContainText("turned 90° counter-clockwise");
+  await expect(page.locator(".lv-info")).toContainText("turned 90° as the site shows this board");
   await expect(page.locator(".lv-panel").getByText(/rotation 270°/)).toBeVisible();
   // counter-clockwise: the board's top-right corner at the screen's top left, its bottom-left corner at the bottom right
   const tl = await screenOf(page, 0, 0), tr = await screenOf(page, w, 0), bl = await screenOf(page, 0, h), br = await screenOf(page, w, h);

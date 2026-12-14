@@ -66,13 +66,13 @@ export function orientActions(o: Oriented, set: (q: Record<string, string | null
 }
 
 /** The viewers' info line after "top view" / "bottom view": " · rotated 90° flipped left-right" (rot relative to the
- *  board as drawn) when the view is not the board's default; " · turned 90° as the site shows this board" when it is
- *  the default of a turned board; "" otherwise. */
+ *  board as drawn; "as drawn in KiCad" for 0 on a turned board) when the view is not the board's default; " · turned
+ *  90° as the site shows this board" (the turn counter-clockwise from the top) at a turned board's default; "" else. */
 export function orientNote(o: Oriented, turn?: number): string {
   if (o.rot !== o.def || o.flipH || o.flipV)
     return ` · ${o.rot ? `rotated ${o.rot}°` : o.def ? "as drawn in KiCad" : ""}${o.flipH ? " flipped left-right" : ""}${o.flipV ? " flipped up-down" : ""}`;
   const t = ((Math.round(turn ?? 0) % 360) + 360) % 360;
-  return t ? ` · turned ${t}° counter-clockwise (seen from the top), as the site shows this board` : "";
+  return t ? ` · turned ${t}° as the site shows this board` : "";
 }
 
 /** The 2 x 2 part of the transform without the zoom: [a, b, c, d] for (x, y) -> (a x + c y, b x + d y). */
