@@ -3,13 +3,18 @@
 # site from exactly what the release holds: its zip (the output tree's layout) + the repository at the tag.
 #   fetch   the release zip and its asset list (gh)
 #   data    tools/site_data.py --check in KiCad's container (GLB, renders, layer SVGs, geometry, rectified photos)
-#   attach  site-data-<tag>.zip onto the release (the owner's answer 5)
-#   web     the React app (site/): GLB compression, build, Playwright smoke test, the Pages artifact
-#   deploy  GitHub Pages (Settings -> Pages -> Source: GitHub Actions, an owner setting)
+#   web     the React app (site/): GLB compression; the Overview / home images drawn by the site's own 3D view in each
+#           board's default look (`npm run shots`: Chromium, software WebGL here, + tools/site_shots.py with its checks;
+#           docs/SITE.md section 35); build; Playwright smoke test; the Pages artifact and the final data
+#   attach  site-data-<tag>.zip onto the release (the owner's answer 5): the data AFTER web (the shots, the home
+#           photo aligned to them, the compressed GLBs), as the site serves it
+#   deploy  GitHub Pages (Settings -> Pages -> Source: GitHub Actions, an owner setting), after web and attach
 # Runs from the default branch and checks the tag out itself (the github-pages environment's branch rule is unchanged).
 # By hand, `site_ref` (a commit / branch, default: the tag) builds the site's own code from a newer commit on the
-# release's board data: site/ and tools/site_data.py, site_geometry.py, boardview_page.html come from site_ref, every
-# other file from the tag (the board data: the release zip). After a release (workflow_run) everything is the tag.
+# release's board data: in the data job site/ and tools/site_data.py, site_geometry.py, boardview_page.html come from
+# site_ref, every other file from the tag (the board data: the release zip); the web job checks out site_ref whole
+# (site/, tools/site_shots.py + the site_data.py it imports: they read the data folder only). After a release
+# (workflow_run) everything is the tag.
 name: pages
 
 on:
@@ -127,7 +132,8 @@ jobs:
           if-no-files-found: error
 
   attach:
-    needs: [fetch, data]
+    # after web: the zip holds the shots (render3d/) and the index / board.json that use them
+    needs: [fetch, web]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -138,7 +144,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: site-data
+          name: site-data-final
           path: data
       - name: site-data-<tag>.zip onto the release
         run: |
@@ -149,7 +155,7 @@ jobs:
   web:
     needs: [fetch, data]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: site
@@ -169,17 +175,40 @@ jobs:
           path: site/public/data
       - name: Compress the GLBs (glTF-Transform, meshopt)
         run: npm run glb
+      # the Overview / home images (docs/SITE.md section 35): Chromium draws them with the site's 3D view (the
+      # compressed GLBs above, the default looks), Python crops / encodes them (Pillow's AVIF) and aligns the home photo
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Python packages (requirements.txt)
+        run: python -m pip install --disable-pip-version-check -q -r ../requirements.txt
+      - name: Chromium (Playwright)
+        run: npx playwright install --with-deps chromium
+      - name: The Overview / home images from the site's 3D view (npm run shots, with tools/site_shots.py --check)
+        env:
+          PYTHON: python
+        run: npm run shots
       - name: Build
         env:
           SITE_BASE: /${{ github.event.repository.name }}/
         run: npm run build
       - name: Smoke test (Playwright, Chromium)
-        run: |
-          npx playwright install --with-deps chromium
-          npm run test:smoke
+        run: npm run test:smoke
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
+      - name: The data as the site serves it (with the shots) for the release zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-data-final
+          path: |
+            site/public/data/
+            !site/public/data/_*
+            !site/public/data/**/_*
+          retention-days: 7
+          if-no-files-found: error
 
   deploy:
     # after attach too: the Downloads tab links site-data-<tag>.zip

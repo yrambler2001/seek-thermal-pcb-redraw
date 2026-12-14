@@ -558,6 +558,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const ISO_DIR = new THREE.Vector3(-Math.sin(ISO_TURN) * Math.sin(ISO_TILT), Math.cos(ISO_TILT), Math.cos(ISO_TURN) * Math.sin(ISO_TILT));
     const shot = (o: { view: View; long: number; bare?: boolean; margin?: number }) => {
       if (!loaded) throw new Error("shot: the model is not loaded yet");
+      const t0 = performance.now();
       const N = Math.round(o.long), mgK = o.margin ?? 0.02, ortho = o.view !== "iso";
       const dir = o.view === "top" ? new THREE.Vector3(0, 1, 0) : o.view === "bottom" ? new THREE.Vector3(0, -1, 0) : ISO_DIR.clone();
       const cam = ortho ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000) : new THREE.PerspectiveCamera(camera.fov, 1, 0.1, 5000);
@@ -617,7 +618,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       renderer.setAnimationLoop(null);
       const pr = renderer.getPixelRatio(), envWas = scene.environmentRotation.clone();
       const g = renderer.getContext();
-      let png = "", drawn: number[] = [];
+      let png = "", drawn: number[] = [], t1 = 0, t2 = 0;
       try {
         renderer.setPixelRatio(1);
         renderer.setSize(W, H, false);
@@ -625,8 +626,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         cam.add(headKey, headKey.target, headFill, headFill.target);
         scene.add(cam);
         if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(cam.quaternion).multiply(ENV_TILT));
-        renderer.render(scene, cam);                    // the first draw compiles / uploads; the second is read
-        renderer.render(scene, cam);
+        t1 = performance.now();
+        renderer.render(scene, cam);                    // one draw: WebGL runs it whole before the read below
+        g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4));   // waits for the draws (timing)
+        t2 = performance.now();
         png = renderer.domElement.toDataURL("image/png");
       } finally {
         camera.add(headKey, headKey.target, headFill, headFill.target);
@@ -647,6 +650,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         look: look ? lookString(look) : "current", def: initial.current.def,
         renderer: String(dbg ? g.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)),
         camera: { position: cam.position.toArray(), dir: dir.toArray(), up: cam.up.toArray(), frustum: [x0, y0, x1, y1], fov: ortho ? 0 : camera.fov },
+        // where the time went (ms): the model's extents, the draw, the PNG
+        ms: { frame: Math.round(t1 - t0), draw: Math.round(t2 - t1), png: Math.round(performance.now() - t2) },
       };
     };
     // for the tests (and dev close-ups): where things are

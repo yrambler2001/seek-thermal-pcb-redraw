@@ -17,10 +17,10 @@ test("home lists the nine boards and the five pairs", async ({ page }) => {
   expect(errs).toEqual([]);
 });
 
-// The owner, 2026-12-14: the hover photo at the render's scale. site_data.py resamples the photo into the render thumb's
-// pixel box (index.json thumb_board_px = the board's box in both): both images get the same screen box, the photo's
-// own board (its alpha) lies at thumb_board_px and on the render's solid pixels; a 150-250 ms crossfade, none with
-// prefers-reduced-motion.
+// The owner, 2026-12-14: the hover photo at the render's scale. The photo is resampled into the render thumb's pixel box
+// (index.json thumb_board_px = the board's box in both; the render = the site's 3D view since docs/SITE.md section 35,
+// tools/site_shots.py): both images get the same screen box, the photo's own board (its alpha) lies at thumb_board_px
+// and on the render's solid pixels; a 150-250 ms crossfade, none with prefers-reduced-motion.
 test("home: the hover photo shows the board at the render's place and scale", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no hover");
   const errs = errors(page);

@@ -71,16 +71,20 @@ try {
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
     page.on("pageerror", (e) => errs.push(String(e)));
     try {
+      const tl = Date.now();
       await page.goto(`${base}#/b/${encodeURIComponent(B)}/3d?shot=1`);
       await page.waitForFunction((b) => {
         const h = window.__m3d, v = document.querySelector(".m3d-view");
         return !!h && !!h.shot && h.ready() && v?.dataset.board === b && v.dataset.ready === "1";
       }, B, { timeout: 300_000, polling: 250 });
+      const loadS = secs(tl);
       const fd = path.join(framesDir, B);
       fs.mkdirSync(fd, { recursive: true });
       const views = {};
       for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true]]) {
+        const ts = Date.now();
         const r = await page.evaluate(([v, long, b]) => window.__m3d.shot({ view: v, long, bare: b }), [view, LONG, bare]);
+        r.ms_all = Date.now() - ts;
         if (r.look !== r.def) throw new Error(`${B}: the shot's look ${r.look} is not the board's default ${r.def}`);
         fs.writeFileSync(path.join(fd, `${name}.png`), Buffer.from(r.png.replace(/^data:image\/png;base64,/, ""), "base64"));
         delete r.png;
@@ -91,7 +95,8 @@ try {
         long: LONG, views,
       }, null, 1) + "\n");
       if (errs.length) throw new Error(`console errors: ${errs.slice(0, 3).join(" | ")}`);
-      console.log(`${B}: ${Object.entries(views).map(([k, v]) => `${k} ${v.w}x${v.h}`).join(", ")}; ${views.top.look}; ${views.top.renderer} (${secs(tb)} s)`);
+      console.log(`${B}: ${Object.entries(views).map(([k, v]) => `${k} ${v.w}x${v.h} ${(v.ms_all / 1000).toFixed(1)} s (${v.ms.frame}+${v.ms.draw}+${v.ms.png} ms)`).join(", ")}; `
+        + `loaded in ${loadS} s; ${views.top.look}; ${views.top.renderer} (${secs(tb)} s)`);
     } catch (e) {
       failed++;
       console.error(`${B}: FAILED: ${e instanceof Error ? e.message : e}`);

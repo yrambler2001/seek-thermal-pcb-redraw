@@ -83,9 +83,11 @@ Home                                              Board page (tabs)
 Features:
 - App shell: header (title, release tag, links), footer on every page (the not-affiliated notice, licences);
   About page.
-- Home: nine tiles (KiCad render with the board's stackup colours; the F.Mask photo on hover / toggle), name,
+- Home: nine tiles (KiCad render with the board's stackup colours -- since section 35 the site's own 3D render in the
+  board's default look; the F.Mask photo on hover / toggle), name,
   marking, copper layers, size, "used with"; the five pairs with links to both boards and the pair schematic PDF.
-- Board overview: renders (top, bottom, iso), a strip of layer photo thumbnails, a facts table (size, copper layers,
+- Board overview: renders (top, bottom, iso; since section 35 the site's own 3D render by default, KiCad's on a
+  toggle), a strip of layer photo thumbnails, a facts table (size, copper layers,
   thickness, finish, mask / silk colour, parts, nets, vias), the parts table (ref, value, MPN, manufacturer,
   replacement part, description, datasheet link, DNP), the "not fabricated or tested" note.
 - 3D: the GLB (copper, mask, silk, parts); orbit / pan / zoom, top / bottom / iso presets, parts on / off (the GLB's
@@ -177,6 +179,9 @@ data/
     photos/<photo id>/tiles/<z>/<x>_<y>.avif     (B) 512 px tiles, z = 0 the smallest level
     model.glb                        3D model (optimised)
     render/top.avif, bottom.avif, iso.avif, thumb.avif, thumb_photo.avif (the photo in thumb's pixel box, section 7)
+    render3d/top.avif, bottom.avif, iso.avif, thumb.avif, thumb_photo.avif   the same from the site's own 3D view in
+                                     the default look (section 35: npm run shots, after this tool; the Overview's
+                                     default and the home tile); render3d/_shots.json, _bare_thumb.png (not published)
     schematic/<board>_schematic.pdf  (A)  schematic/sheet_<n>.svg, schematic.json (C)
     boardview/<board>_boardview.html (A)
   pairs/<sensor>+<main>/
@@ -195,6 +200,7 @@ interface SiteIndex {
              assets: { name: string; url: string; bytes: number }[] };
   boards: { id: string; group: "camera" | "sensor"; model: string; rev: string; marking: string;
             copper: number; size_mm: [number, number]; used_with: string[]; thumb: string; photo_thumb: string;
+            thumb_kind: "3d" | "kicad";                                       // section 35
             thumb_size: [number, number]; thumb_board_px: [number, number, number, number] }[];
   pairs: { id: string; sensor: string; main: string; complete: string }[];
   licences: { hardware: "CERN-OHL-S-2.0"; docs_photos: "CC-BY-SA-4.0"; tools_site: "MIT" };
@@ -209,6 +215,9 @@ interface BoardMeta {
             levels: number; tile: 512; previews: Record<string, string>; credit: string }[];
   model: { glb: string; bytes: number; parts: string[] };
   renders: Record<"top" | "bottom" | "iso" | "thumb", string>;
+  shots?: Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>;   // section 35: the site's 3D render
+  shot_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }>;
+  shot_look?: string;
   files: { schematic_pdf: string; boardview_html: string; downloads: { label: string; url: string; bytes?: number }[] };
 }
 interface Part { ref: string; value: string; side: "F" | "B"; fp: string; dnp: boolean;
@@ -278,7 +287,7 @@ boards in ~10 min):
 | parts / nets | footprint fields + `kicad-cli sch export netlist` (pin names, types, schematic nets); PCB <-> schematic net names by shared pads (the parity check guarantees equal pad sets) | `parts.json`, `nets.json` |
 | layer SVGs | `kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet --drill-shape-opt 2 -l <L>`, then normalised (section 5) | `layers/*.svg` |
 | 3D | `kicad-cli pcb export glb --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` (parts included); `asset.copyright` set; export date stripped; joined / quantised / meshopt in the web job | `model.glb` (4-7 s) |
-| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
+| renders | `kicad-cli pcb render --quality high --use-board-stackup-colors --background transparent` top / bottom / iso -> AVIF; for the home thumb also the bare board (every 3D model hidden, `--quality basic`: the same camera) -> its box in `thumb.avif`; step `thumb` (after `photos`): the F.Mask photo in that pixel box (section 7). Since section 35 these are the Overview's "KiCad render" toggle and the fallback for data without the 3D-render shots (`render3d/`, made later by `npm run shots`) | `render/*`, `render/_render.json` (5-10 s each, bare 4.5 s) |
 | photos | per `photos.yaml` entry: rectify (section 7; `fa.Board`'s frame and fields), previews 1024 / 2048 / 4096, tile pyramid AVIF q50 (512 px) | `photos/<id>/...` (~20 s per photo) |
 | schematic | copy the PDF (A); `kicad-cli sch export svg` per sheet + `schematic.json` from the `.kicad_sch` files (tools/schcheck.py's parser: `load_hierarchy`, `place_symbol`) and the netlist (C) | `schematic/` |
 | boardview | copy `<B>_boardview.html` | `boardview/` |
@@ -296,7 +305,10 @@ boards in ~10 min):
   is public), reusing its check functions;
 - sizes: per board and total against the budget (section 10);
 - no viewer photo shows the published photos' caption strip: where the strip would map into the frame, the top tile
-  level and `preview_2048` are black, and `_photos.json` holds the strip-free source box (section 33).
+  level and `preview_2048` are black, and `_photos.json` holds the strip-free source box (section 33);
+- a board with the 3D-render shots (`render3d/`, made later by `npm run shots`): their files, sizes, transparent
+  background, the whole model in frame, the default look and the home photo's alignment (section 35; the same check
+  as `tools/site_shots.py --check`).
 
 ## 7. Alignment: photo <-> board <-> SVG <-> JSON <-> 3D
 
@@ -345,7 +357,9 @@ recorded in `frame.yaml`; the field maps the artwork); and the sensor boards' "i
 at once. S304_Nano_27FPS's F.Cu is seen through the mask and too faint for the automatic via check.
 
 **The home tiles' hover photo** (the owner, 2026-12-14: the photo showed smaller than the render; now the board stays
-put and only its look changes). `kicad-cli pcb render` is orthographic and centres the board's box; the render step
+put and only its look changes). Since section 35 the tile is the site's own 3D render and its photo is mapped by the
+shot camera's analytic box (`render3d/`); what follows is KiCad's thumb, kept for data without the shots.
+`kicad-cli pcb render` is orthographic and centres the board's box; the render step
 also renders the bare board (every 3D model `(hide yes)`, `--quality basic`: the same camera, 4.5 s) and measures its
 box (sub-pixel edges); the crop and the two resizes carry it into `thumb.avif` (`render/_render.json`, board.json
 `render_frames`, index.json `thumb_board_px` / `thumb_size`). Step `thumb` resamples the rectified F.Mask photo
@@ -393,6 +407,8 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 | `show`, `outl` | more drawn layers (comma list); `outl=0` hides the part outlines | `show=In1.Cu,B.Cu` |
 | `skin` | the 3D board surface: (the 3D render), `photo` (old `measured` / `kicad` links: the 3D render) | `skin=photo` |
 | `look` | the 3D render's look (section 30); without it the board's default | `look=L1-P1-E1` |
+| `render` | Overview: `kicad` shows KiCad's renders; without it the site's 3D render (section 35) | `render=kicad` |
+| `shot` | 3D: `1` = the shot mode of `npm run shots` (the default look, no controls; section 35) | `shot=1` |
 | `net`, `part`, `pin` | the selection (`net` = the PCB net name, also in the schematic) | `net=GND`, `part=U2`, `pin=A1` |
 | `cx`, `cy`, `z` | view centre (board mm) and zoom (screen px per mm) | `cx=8.1&cy=12.2&z=60` |
 | `cam` | 3D camera: position + target (mm) + up (section 30; old 6-number links still load) | `cam=10,-40,30,8,0,12,0,1,0` |
@@ -447,9 +463,11 @@ jobs:
     steps: PCB_OUTPUT_ROOT=<unzipped> python tools/site_data.py --out work/site/data --tag "$TAG" --assets assets.json --jobs 4 --check
            -> artifact "site-data"
   web:       # ubuntu; checkout the TAG; setup-node 22; npm ci in site/; site-data -> site/public/data;
-    steps: npm run glb (glTF-Transform); npm run build (base /seek-thermal-pcb-redraw/); npx playwright install --with-deps chromium;
-           npm run test:smoke (against vite preview); actions/upload-pages-artifact (site/dist)
-  deploy:    # needs web; permissions { pages: write, id-token: write }; environment github-pages; actions/deploy-pages
+    steps: npm run glb (glTF-Transform); setup-python + requirements.txt; npx playwright install --with-deps chromium;
+           npm run shots (section 35); npm run build (base /seek-thermal-pcb-redraw/);
+           npm run test:smoke (against vite preview); actions/upload-pages-artifact (site/dist); -> artifact "site-data-final"
+  attach:    # needs web (section 35); site-data-final -> site-data-<tag>.zip on the release
+  deploy:    # needs web, attach; permissions { pages: write, id-token: write }; environment github-pages; actions/deploy-pages
 ```
 
 - Runs from the default branch (workflow_run / dispatch), checks out the tag itself: the `github-pages` environment's
@@ -459,8 +477,8 @@ jobs:
 - Enabling Pages is an owner setting: Settings -> Pages -> Build and deployment -> Source: **GitHub Actions**. The
   repository is public (since 2026-12-14), so Pages works on the free plan.
 - The data folder is attached to every release as `site-data-<tag>.zip` (the owner, 2026-12-14), for local
-  development and as a record: `pages.yml`'s data job uploads it (`gh release upload`, `contents: write` for that job
-  only).
+  development and as a record: `pages.yml`'s attach job uploads it (`gh release upload`, `contents: write` for that job
+  only); since section 35 it is the data after the web job (the 3D-render shots, the compressed GLBs: as served).
 - Local: `python tools/site_data.py --boards Nano_PCB5070_REV_8 --out work/site/data` from `output/`, then in `site/`
   `npm run dev` (reads `work/site/data`) or `npm run build && npm run preview`.
 - Repo additions (with the owner's OK): `site/` (the app), `tools/site_data.py`, `tools/site_geometry.py`,
@@ -501,7 +519,8 @@ Shown in the footer of every page (short) and on the About page (full):
   keyboard; viewer keys: arrows pan, `+` / `-` zoom, `0` fit, `Space` side (was `F`; section 29), `F` full screen, `[` / `]` previous / next layer, `/` search,
   `Esc` clear.
 - The canvases are not screen-reader content: the same information is in text (facts, parts table, nets list,
-  layer list with captions, downloads); thumbnails have alt texts ("KiCad render of Nano_PCB5070_REV_8, top side").
+  layer list with captions, downloads); thumbnails have alt texts ("3D render of Nano_PCB5070_REV_8, top side";
+  KiCad's: "KiCad render of ...", section 35).
 - Net highlight does not rely on hue alone (others dimmed, the net brightened and outlined); a colour-blind-safe
   layer palette.
 - `prefers-reduced-motion`: no auto-rotate or animated transitions; `prefers-color-scheme`: dark default with a
@@ -655,7 +674,8 @@ What exists (all generated files git-ignored; the data built from the Windows `o
   public/data, test output). Two simplifications of section 8, same behaviour: a ~100-line hash router
   (`src/router.ts`) instead of TanStack Router, and three.js directly instead of react-three-fiber (phase C may add
   it for the exploded stack).
-- Pages: home (nine tiles: KiCad render, the photo on hover; the five pairs), board overview (renders, facts, photo
+- Pages: home (nine tiles: KiCad render -- since section 35 the site's 3D render --, the photo on hover; the five
+  pairs), board overview (renders, facts, photo
   strip, parts table with pins, nets and the schematic's pin names), 3D (GLB, top / bottom / angled, parts on / off,
   click a part), Layers (photo / KiCad / both, opacity, swipe, top / bottom, pan / zoom / pinch / keys; the X-ray
   renders as photo-only layers; help notes for inner layers and X-rays), Boardview (the release's page in an
@@ -1102,3 +1122,89 @@ Review 6 (`schematic/reviews/site_review_cp6.md`, 7a5553f .. df6d396) found no m
 - **N1.** `site_data.py --check` says in its help that it is not check-only: without `--only` every step runs first.
 - **Tests:** a zoom then a block click (and the breadcrumb) leaves no camera in the URL; six fresh phone loads of a
   pair page never scroll sideways. Both failed on the build before the fix.
+
+## 35. The Overview and home images from the site's own 3D view (the owner, 2026-12-14)
+
+The owner: "4, our 3d render by default". The Overview's three images and the home tiles were KiCad's ray-traced
+renders (`kicad-cli pcb render --use-board-stackup-colors`: the measured mask colours, e.g. #2F5B84 on Nano), so they
+did not look like the 3D tab, whose default looks are the owner's fixed Blue / Green palettes (section 30).
+
+- **What**: per board `boards/<B>/render3d/{top,bottom,iso,thumb,thumb_photo}.avif`, drawn by the 3D tab's own viewer
+  (`site/src/components/Model3D.tsx`) in the board's DEFAULT look (exactly what the 3D tab shows with no `look` in the
+  URL and nothing kept on the device: the family palette, L2 soft matte, parts lightness 1.60, ...): top, bottom (seen
+  from below, mirrored as the 3D tab's bottom view and KiCad's), angled. Transparent background (both themes' backdrops
+  show through), cropped to the image's alpha + 1 % of the frame, Lanczos down to at most 1200 px (thumb 480 px), AVIF
+  q60 (as KiCad's). Each frame is drawn at 2400 px on its long side (~2x) with MSAA and downscaled.
+- **Cameras**: top / bottom ORTHOGRAPHIC (as KiCad's renders and a straight photo: the parts do not lean, the hover
+  photo matches); the angled view is the 3D tab's own perspective (fov 35, its fit distance) from KiCad's angled render's
+  direction (`--rotate -40,0,30`: 50 degrees above the board, from its lower left, the board's normal up). Every frame
+  is fitted to the exact extents of every visible vertex of the WHOLE model (+ 2 %): nothing is cut.
+- **Nano's USB-C plug** (cut in KiCad's home render): in frame now. It reaches 9.3 mm past the 24.4 mm board, so the
+  image is 1:2 and the board fills ~72 % of its height: on the home tile the board is ~63 % of the tile's height
+  instead of ~86 % (the other eight boards lose nothing; their overhangs are the shutters' few mm). Kept (the agent's
+  call): the plug is what the board looks like (a USB stick), the board stays clearly readable at 63 %, and a
+  board-only crop would cut the model again. Moving the tile to "board + part of the plug" is a one-line change in
+  `site_shots.py` (the crop) if the owner prefers.
+- **Overview**: the 3D render by default; a small toggle "3D render" / "KiCad render" above the images switches all
+  three; URL `render=kicad` (default omitted, like `skin=photo` and `pdf=1`; a history entry, so back returns), e.g.
+  `#/b/Nano_PCB5070_REV_8?render=kicad`. Captions "3D render, top" / "KiCad render, top" ...; alt texts "3D render of
+  <B> (the site's 3D view, default look), top view" / "KiCad 3D render of <B>, top view"; a line beside the toggle says
+  which is shown (with a link to the 3D tab). Data without the shots (older data, a local run before `npm run shots`):
+  KiCad's, no toggle. KiCad's files (`render/`) are unchanged.
+- **Home**: index.json's tile = `render3d/thumb.avif` (`thumb_kind: "3d"`; alt "3D render of <B>, top side") and
+  `render3d/thumb_photo.avif`, the F.Mask photo resampled into the new thumb's board box (site_data.py `thumb_photo`,
+  the KiCad thumb's resampler) and cut to the outline: the same crossfade as before (section 7).
+- **The mapping is analytic**: the top camera is orthographic, so the board's outline box in the frame is its corners
+  projected (`__m3d.shot()` returns it); the crop and the resizes carry it into `top.avif` and `thumb.avif`
+  (board.json `shot_frames`, index.json `thumb_board_px`). No second render for the mapping.
+- **The check** (`tools/site_shots.py --check`, and `site_data.py --check` on any board that has `render3d/`): one
+  more frame with the parts hidden (`top_bare`, the same camera; its alpha in the thumb's pixels =
+  `render3d/_bare_thumb.png`, not published) is the reference: the outline drawn at the analytic box vs the bare
+  board (IoU, each side of the box sub-pixel), and the photo thumb's own outline vs the bare board; fails below IoU
+  0.995 or beyond 0.25 px; also: every file, sizes (<= 1200 / 480; thumb_photo = thumb = shot_frames), a transparent
+  background, nothing at the frame's edge (the whole model in frame), the board's default look (blue boards `L2-PB-`,
+  green `L2-PG-`). All nine boards (GPU frames): IoU camera 0.99978-0.99999, IoU photo 0.99980-1.00000, box edges
+  camera <= 0.046 px, photo <= 0.114 px (thumb px); at the 2400 px frame the analytic box vs the drawn silhouette
+  <= 0.123 px. (KiCad's thumb: IoU 0.998-0.9999, edges <= 0.12 px.)
+- **Where they are made**: in pages.yml's **web** job, between `npm run glb` and `npm run build`: it already has Node,
+  the app, the compressed GLBs the site serves and Playwright's Chromium (WebGL: SwiftShader on the runner); KiCad's
+  container (the data job) has no Node or browser, and adding them there would lengthen the longest job. The web job
+  also sets up Python 3.13 + requirements.txt (Pillow's AVIF encoder: Chromium cannot encode AVIF). `attach` now needs
+  `web` and zips its `site-data-final` artifact (the data as served: the shots, the index / board.json using them, the
+  compressed GLBs); `deploy` needs `[web, attach]` as before. `tools/site_shots.py` reads and writes the data folder
+  only (no KiCad, no output tree, no repository board files), so a manual run with `site_ref` works: the web job checks
+  out `site_ref` whole; the data job needs no new file (site_data.py does not import site_shots.py).
+- **One command, locally and in CI**: `npm run shots` in `site/` (`site/scripts/shots.mjs`): its own Vite dev server
+  (a free port, its own cache folder `node_modules/.vite-shots`, no file watching: the owner's dev server is not
+  touched) over the data folder (`public/data` in CI, else `work/site/data`; `--data DIR`), every board's
+  `#/b/<B>/3d?shot=1` in a fresh browser context, waits for the viewer's ready hooks (never a fixed wait), four frames
+  per board via `__m3d.shot()` (PNG; `--long N`, default 2400) into `work/site/shots/frames/<B>/` (git-ignored), then
+  `python tools/site_shots.py --data DIR --frames FRAMES --check` (PYTHON, else the project's .venv, else python3).
+  Browser: PW_CHANNEL (Windows default: the installed Edge), else Playwright's Chromium; `PW_SWIFTSHADER=1` draws in
+  software as the runner does. `--frames-only` skips the Python half; `--boards A,B` some boards.
+- **Shot mode** (`#/b/<B>/3d?shot=1`): the default look whatever the URL or the device keeps, the 3D render surface,
+  parts on, the 4096 class maps, no phone gate, no `cam` written, the toolbar / notes / axis legend hidden.
+  `__m3d.shot({view, long, bare})` draws ONE frame with its own camera into the canvas's drawing buffer (pixel ratio
+  1), the looks' camera-following lights and environment on that camera, reads it (`toDataURL`), and gives the view
+  back as it was (size, lights, animation loop). No animation or timer is involved: SwiftShader gives the same frame on
+  every run (bit-identical twice); GPU vs SwiftShader on all nine boards: the same frame sizes and board boxes, alpha
+  IoU >= 0.998, mean |colour difference| <= 0.35 levels where both are opaque, <= 0.9 % of pixels over 16 levels
+  (anti-aliased edges).
+- **Time**: GPU (RTX 3080): nine boards 52 s (frames 37 s, Python 15 s). SwiftShader here (i5-12400F, 12 threads):
+  ~9-13 s a board (load 4-5 s; a 2400 px frame 1-2.5 s), TBD_SW. GitHub's runner (4 vCPU): TBD_RUNNER.
+- **Sizes**: the home page's images (nine thumbs + nine photos) 353 -> 313 kB (-40 kB, -11 %; index.json +0.2 kB);
+  the Overview's three images per board 101-173 kB (KiCad's 119-192 kB); render3d/ in all 1.43 MB (render/ 1.64 MB).
+- **Redo locally** (after `site_data.py` and `npm run glb`): `cd site && npm run shots` (PW_CHANNEL=msedge on Windows by
+  default; ~1 min on a GPU); then `npm run build` for the preview. The dev server shows them at once (index.json /
+  board.json are patched). A later `site_data.py` run keeps them (board_json reads `render3d/`); after a GLB or skin
+  change run `npm run shots` again. Contact sheets for review: `work/site/shots/contact_{dark,light}.png` (top / bottom
+  / angled / home tile / tile + photo at 50 %), `compare_{dark,light}.png` (KiCad vs 3D render).
+- **Tests** (`site/tests/shots.spec.ts`, desktop + phone): the Overview's default (3D render: sources, captions, alt
+  texts, transparent corners, nothing on the border), the toggle (`render=kicad`, aria-pressed, reload, back, the link,
+  back to the 3D render), both themes (the backdrop under the transparent corner, dark / light), all nine boards'
+  three images, data without shots (KiCad's, no toggle), the home tiles (3D kind, alt text, size = `thumb_size`, the
+  model not cut), the shot mode (the default look despite a kept and a linked look; a frame of the asked size with
+  transparent corners and the board box inside; the view restored, no `cam`). smoke.spec.ts's hover test checks the
+  photo on the new render's board on all nine boards (same screen box, alpha box = `thumb_board_px` within 1 px, the
+  photo's board on the render's solid pixels > 0.97). TBD_TESTS
+- **CI container** (pages.yml's data job in `kicad/kicad:10.0.8-full`): TBD_CONTAINER
