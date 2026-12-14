@@ -272,7 +272,10 @@ function Downloads({ index, m }: { index: SiteIndex; m: BoardMeta }) {
         The KiCad projects are not in the repository: they are built by CI from the decision files and published as
         release assets. Open them with KiCad 10.0.x; folder names contain spaces.
       </p>
-      <DownloadList index={index} items={m.downloads} />
+      {/* + the site's own data (GLBs, layer drawings, geometry, tiles): pages.yml attaches it to the release before it
+          deploys, so it is never "missing" on a deployed site (site review 4, live pass) */}
+      <DownloadList index={index} items={[...m.downloads, { ...index.release.site_data_zip, missing: false,
+        label: "This site's data for all boards: 3D models, layer drawings, geometry, photo tiles" }]} />
       <h2>Served by this site</h2>
       <ul className="downloads">
         {here.map(([label, src, bytes]) => (

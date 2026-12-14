@@ -1,6 +1,7 @@
 # Site review, checkpoint 4 (b820dd9, tag v1.1.0: the review of checkpoint 3 applied) - independent reviewer
 
 **Verdict: the site code is OK (every cp3 finding fixed), but v1.1.0 is NOT deployed: 1 must-fix (CI).**
+**Update (live pass, appended at the end): M1 fixed in e9c751b, v1.1.0 deployed and OK live; 1 should-fix (LS1).**
 
 **Must-fix M1 (new): the v1.1.0 Pages run failed at its smoke step, so nothing was deployed** (run 49222097674:
 fetch / data / attach OK, web **failure**, deploy skipped; https://yrambler2001.github.io/seek-thermal-pcb-redraw/
@@ -131,7 +132,8 @@ R_contact_390.png, headless_s34_reg.json). Smoke 56 / 56.
   (ci_like_swiftshader_cpu4.json, _cpu6.json). Real visitors have a GPU (here: 1.4 s for the whole test).
 
 ### Live site
-Not checked: nothing deployed (404). Owed after the must-fix and a manual pages run. The script for it is ready
+At the time of the first pass: not checked, nothing deployed (404). Done later: see "Live site (pass after e9c751b)" at
+the end. Owed after the must-fix and a manual pages run. The script for it is ready
 (work/site/review_cp4/scripts/live.cjs: cold-cache time to ready, bytes, HTTP >= 400, console, 13 pages x desktop / 390);
 its run against the local build (local_loads.txt): every page ready, 0 HTTP errors, 0 console errors / warnings, first loads (uncompressed
 local server) home 0.78 MB, 3D 2.3, stack 4.9, Layers (Compact_Pro) 5.0, schematic 1.1, pair 4.1 MB.
@@ -158,3 +160,66 @@ None.
   workflow started. Files written in the project: this report (untracked) and work/site/review_cp4/.
 - After the must-fix and a manual pages run, a short live pass is still owed (load times from Pages, 404s for data /
   tiles / GLB, console); the script is work/site/review_cp4/scripts/live.cjs (BASE defaults to the Pages URL; it needs a Playwright install, e.g. a scratch `npm ci` of site/).
+
+## Live site (pass after e9c751b: pages run 49229597888, tag v1.1.0, site_ref e9c751b)
+
+**Verdict: OK. No must-fix; 1 should-fix (the site-data zip is not linked).** Checked on 2026-12-14, 07:15-07:35 UTC,
+against https://yrambler2001.github.io/seek-thermal-pcb-redraw/ (200; the URL without the slash 301s to it). Header
+badge "v1.1.0"; index.json `release`: tag / ref v1.1.0, commit b820dd9, `released: true`. Pages serves the data
+gzipped with `Cache-Control: max-age=600`. Evidence: work/site/review_cp4/live/ (live_loads.json, deep_links.json,
+download_heads.txt, external_links.txt, L_*.png, D_*.png, L_contact_desk.png) and scripts/live.cjs, deep.cjs, links.cjs.
+
+Load times from Pages (headless Edge, a fresh context per page = cold cache, time until the viewer is ready; MB =
+bytes on the wire). Desktop 1440 x 900 / phone 390 x 844:
+
+| page | ready (s) | MB |
+|---|---|---|
+| home | 0.95 / 0.63 | 0.77 |
+| overview (Nano) | 0.59 / 0.60 | 0.86 |
+| 3D (Nano, GLB; the phone after its "Load the 3D model" button) | 1.20 / 1.41 | 1.34 |
+| 3D stack (Compact_Pro) | 1.43 / 1.36 | 1.56 |
+| 3D stack, photos on every plane (Nano) | 1.23 / 1.21 | 3.43 |
+| Layers (Compact_Pro) | 1.70 / 1.11 | 1.67 |
+| Layers, photo (Mosaic, photo:F.Cu) | 1.35 / 1.29 | 1.32 |
+| Boardview (Mosaic) | 0.61 / 0.82 | 0.11 |
+| schematic (Nano) | 1.12 / 1.06 | 0.26 |
+| Downloads | 0.57 / 0.59 | 0.09 |
+| pair (S304_Nano_27FPS + Nano) | 2.08 / 1.27 | 0.98 |
+| About | 0.30 / 0.27 | 0.08 |
+| sensor Layers (S206_8FPS) | 1.26 / 1.25 | 0.69 |
+
+Every page reached its ready state; **0 HTTP >= 400 or failed requests, 0 console errors, 0 console warnings** on all
+26 loads; no horizontal scroll at 390 (live_loads.json). The Claude Browser pane (real GPU) on the live site: Mosaic
+Layers `net=GND` page loaded in 0.32 s with "Net GND"; then by hash Mosaic 3D 0.86 s (model.glb 487 kB in 231 ms),
+stack with photos 0.45 s, schematic `net=GND` 0.49 s, a pair row, Compact_Pro Layers photo, home: 71 requests, 8.1 MB,
+no warning or error (only luma.gl's two `[debug]` lines, as locally).
+
+Deep links under the real base path (deep_links.json, D_*.png), all as expected, no request or console error:
+`b/Mosaic_PCB604_REV_B` (overview); `layers?l=F.Cu&net=GND` ("Net GND", 52 pins); `layers?part=U2&pin=A8&net=SCLK`
+(net + part panels, the S2 links); `S304_Nano_27FPS/layers?l=photo:B.Mask&side=bottom` (bottom view, the photo credit);
+`schematic?part=U2&pin=A8&net=SCLK` (sheet 4, the unit with A8); `Compact_Pro.../schematic?net=GND`; `3d?part=U2` (the part
+card with its Layers / schematic links); `3d?stack=1&net=SCLK&sp=1&ex=60`; `boardview?rot=90&fh=1` (iframe
+`.../data/boards/.../boardview.html#rot=90&fh=1`, "90°"); `pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=6&...` (row 6
+selected, the pair schematic sheet 2, the minis' four S5 links); `pair/S206_32FPS+Mosaic_PCB604_REV_B` (24 rows);
+`about`. Unknown routes answer in words: "No board NoSuchBoard. All boards", "No pair Nope+Nada. Home", "Nothing here:
+/b/Nano_PCB5070_REV_8/nosuchtab. Home".
+
+Downloads: every link on the nine Downloads tabs and the five pair pages, 186 unique URLs, HEAD with redirects:
+**all 200** (download_heads.txt): 153 files served by the site (PDFs, boardview pages, GLBs, layer SVGs), 15 release
+assets (the nine board zips, the five pair zips, the whole-release zip `seek-thermal-pcb-redraw-v1.1.0.zip`) and 18
+`tree/v1.1.0/` links to pcb/ and photo/. No "(not released yet)" / "(not on this release)" note on any Downloads tab.
+The header, About and overview GitHub links (LICENSE, LICENSES, docs/*.md, the board README): 200 (external_links.txt).
+
+### Live: must-fix
+None.
+
+### Live: should-fix
+- LS1. **`site-data-v1.1.0.zip` is on the release (234.8 MB, its URL answers 200) but the site links it nowhere.**
+  index.json carries it (`release.site_data_zip`, label "Site data", 234,782,932 bytes), like `all_zip`, but no
+  component renders `site_data_zip` (only `site/src/types.ts` names it); the Downloads tabs list the board zip and the
+  whole-release zip only. Fix: one more entry in the Downloads tab's "From the release" list (and / or on About), e.g.
+  `releaseAsset(index, index.release.site_data_zip.name)` with its label and size ("the site's data: GLBs, layer SVGs,
+  geometry, photos as served here; for local development"), as SITE.md 9 / 20 describe that zip.
+
+### Live: nice
+None new. (cp4 N1 / N2 above still apply; the live pages look as the local build did: L_contact_desk.png.)

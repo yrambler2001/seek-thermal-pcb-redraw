@@ -39,6 +39,14 @@ test("a layers deep link restores layer, mode and side", async ({ page }) => {
   expect(st.l).toBe("In2.Cu");
 });
 
+test("downloads: the board zip, the whole release and the site data zip", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/downloads");
+  const tag = await page.evaluate(async () => (await (await fetch("data/index.json")).json()).release.tag);
+  await expect(page.locator(".downloads a", { hasText: `site-data-${tag}.zip` })).toHaveAttribute("href", new RegExp(`/releases/download/${tag}/site-data-${tag}\\.zip$`));
+  await expect(page.locator(".downloads a", { hasText: `-${tag}-Nano_PCB5070_REV_8.zip` })).toBeVisible();
+  await expect(page.locator(".downloads .error")).toHaveCount(0);
+});
+
 test("a pair page shows the connector join map", async ({ page }) => {
   await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8");
   await expect(page.locator("table.join tbody tr")).toHaveCount(24);

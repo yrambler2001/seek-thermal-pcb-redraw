@@ -182,7 +182,8 @@ jobs:
           path: site/dist
 
   deploy:
-    needs: web
+    # after attach too: the Downloads tab links site-data-<tag>.zip
+    needs: [web, attach]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
