@@ -15,7 +15,7 @@ export function useFitView(ref: RefObject<HTMLElement | null>) {
     const fit = () => {
       if (el.dataset.fs) return;                       // full screen sizes the view itself
       const top = el.getBoundingClientRect().top + window.scrollY;
-      const v = `${Math.max(260, Math.ceil(top + FIT_GAP))}px`;
+      const v = `${Math.max(260, Math.round(top + FIT_GAP))}px`;
       if (el.style.getPropertyValue("--m3d-top") !== v) el.style.setProperty("--m3d-top", v);
     };
     fit();

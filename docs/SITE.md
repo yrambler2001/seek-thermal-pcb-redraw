@@ -1191,9 +1191,16 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   IoU >= 0.998, mean |colour difference| <= 0.35 levels where both are opaque, <= 0.9 % of pixels over 16 levels
   (anti-aliased edges).
 - **Time**: GPU (RTX 3080): nine boards 52 s (frames 37 s, Python 15 s). SwiftShader here (i5-12400F, 12 threads):
-  ~9-13 s a board (load 4-5 s; a 2400 px frame 1-2.5 s), TBD_SW. GitHub's runner (4 vCPU): TBD_RUNNER.
-- **Sizes**: the home page's images (nine thumbs + nine photos) 353 -> 313 kB (-40 kB, -11 %; index.json +0.2 kB);
-  the Overview's three images per board 101-173 kB (KiCad's 119-192 kB); render3d/ in all 1.43 MB (render/ 1.64 MB).
+  ~9-13 s a board (load 4-5 s; a 2400 px frame 1-2.5 s; one draw per frame: two cost double and gave the same
+  pixels). Linux in `mcr.microsoft.com/playwright:v1.66.0-noble` with `--cpus 4` (Playwright's Chromium, SwiftShader,
+  as the runner): nine boards 345 s (frames 327 s incl. ~25 s start-up, 28-40 s a board; Python 18 s), memory peak
+  3.9 GB, the same images (IoU camera 0.99978-0.99999, photo 0.99980-1.00000, edges <= 0.088 / 0.114 px).
+  GitHub's runner (4 vCPU, slower cores): ~6-9 min for `npm run shots`; with Python's setup (~1 min), the final data's
+  upload (~1-2 min) and `attach` now after `web` (~2-3 min) a pages run takes ~10-15 min longer.
+- **Sizes**: the home page's first load about -40 kB: its images (nine thumbs + nine photos) 353 -> 313 kB (-11 %),
+  index.json +39 B gzip, the shell's JS + CSS +0.08 kB gzip (73.28 -> 73.31, 4.29 -> 4.35 kB); the 3D chunk +1.3 kB
+  gzip (the shot mode); the Overview's three images per board 101-173 kB (KiCad's 119-192 kB); render3d/ in all
+  1.43 MB (render/ 1.64 MB).
 - **Redo locally** (after `site_data.py` and `npm run glb`): `cd site && npm run shots` (PW_CHANNEL=msedge on Windows by
   default; ~1 min on a GPU); then `npm run build` for the preview. The dev server shows them at once (index.json /
   board.json are patched). A later `site_data.py` run keeps them (board_json reads `render3d/`); after a GLB or skin
@@ -1206,8 +1213,16 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   model not cut), the shot mode (the default look despite a kept and a linked look; a frame of the asked size with
   transparent corners and the board box inside; the view restored, no `cam`). smoke.spec.ts's hover test checks the
   photo on the new render's board on all nine boards (same screen box, alpha box = `thumb_board_px` within 1 px, the
-  photo's board on the render's solid pixels > 0.97). TBD_TESTS
-- **CI container** (pages.yml's data job in `kicad/kicad:10.0.8-full`): TBD_CONTAINER
+  photo's board on the render's solid pixels > 0.97). Results (desktop + phone projects; each skips the other's
+  tests): Windows (Edge, GPU) 124 passed / 28 skipped; `CI=1` 124 / 28, nothing flaky; `PW_SWIFTSHADER=1 --grep 3D`
+  37 / 19 (software WebGL runs take CI's time limits since this work: the nine-board looks test needs ~90 s there);
+  Linux (section 36's container) 122 passed, 2 timed out (section 36).
+- **CI container** (pages.yml's data job in `kicad/kicad:10.0.8-full`, `--memory 8g --memory-swap 8g --cpus 4`, a
+  clone of the commit, `tools/ci_setup.sh`, `PCB_OUTPUT_ROOT` = the output tree): Nano_PCB5070_REV_8,
+  S304_Nano_27FPS, Compact_Pro_PN_714_REV_D with `--jobs 3 --check`: exit 0, 0 problems, 1479 s, cgroup
+  memory.peak at the 8 GiB limit (page cache included; no OOM); the tiles stay KiCad's there (no shots in the data
+  job, as designed). The web job's commands on that data (Windows, SwiftShader): `npm run glb` 46 s, `npm run shots`
+  47 s, 0 problems, the same alignment.
 
 ## 36. The v1.2.0 Pages run's two CI-only failures (fixed)
 
@@ -1236,4 +1251,14 @@ Sans is much wider than Windows' Segoe UI; Verdana on Windows gives the same num
 - **pages.yml**: the web job uploads `site/test-results/` as `smoke-test-results` when the smoke tests fail; in CI
   `site/playwright.config.ts` takes a screenshot at a failure and a trace of the retry (`on-first-retry`: nothing is
   recorded on a passing first try), next to Playwright's own `error-context.md`.
-- TBD_LINUX
+- **Proof on Linux** (the container: `--cpuset-cpus 0-3`, i.e. 4 CPUs as the runner, DejaVu Sans, `CI=1`): both
+  failing tests pass, the two new tests and `shots.spec.ts` pass, `npm run shots` makes the nine boards' images in
+  345 s with 0 problems. The full suite: 122 passed, 28 skipped, 2 failed in 34 min: "3D looks: every board of a
+  family has the SAME default colours" (nine 3D loads) and "3D lighting: the parts are lit the same from every side"
+  (eight views, each with and without the parts) took over 180 s twice (v1.2.0's GitHub run passed them: that runner
+  is faster than this container); both are `test.slow()` now (540 s in CI). Not a slowdown of this work: in the same
+  container the 3D tab's load + the Customise drawer per board took the same on the site before it (0cc68d1) and
+  after (4.1-5.7 s + 7-12 s a board, nine boards, alternating runs); the container's timings swing up to 5x with the
+  host's load (one "old" pass took 19-24 s a load). A container started with
+  `--cpus 4` but 12 visible CPUs is no proxy: SwiftShader then runs 12 threads on 4 CPUs of quota, ~3x slower (the
+  drag tests timed out there); pin the CPUs instead.

@@ -1224,6 +1224,9 @@ test("3D: a link's own look does not replace the look kept for every board; draw
 
 test("3D looks: every board of a family has the SAME default colours, both faces (the owner's Blue / Green sets)", async ({ page }) => {
   desktopOnly();
+  // nine 3D loads: ~3.5-4.5 min in software WebGL on 4 CPUs (the Linux container of docs/SITE.md section 36), over
+  // CI's 180 s; slow() triples the limit
+  test.slow();
   const sets = {
     blue: { cu: "#005AB0", bare: "#112F56", edge: "#0A1E38", finish: "#E9C577", silk: "#F3F6F8" },
     green: { cu: "#24B96B", bare: "#11775B", edge: "#024B37", finish: "#E9C577", silk: "#F0F0EC" },
@@ -1254,6 +1257,7 @@ test("3D looks: every board of a family has the SAME default colours, both faces
 
 test("3D lighting: the parts are lit the same from every side (Compact_Pro: top = bottom = front = back = left = right)", async ({ page }) => {
   desktopOnly();
+  test.slow();                                  // eight views, each drawn with and without the parts: > 180 s in software WebGL on 4 CPUs
   await open3d(page, "./#/b/Compact_Pro_PN_714_REV_D/3d");
   type H = { axisView: (n: string) => void; greyParts: () => void; ready: () => boolean; frames: () => number };
   const partsMean = async (view: string) => {
