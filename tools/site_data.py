@@ -78,11 +78,13 @@ BOARDS = ["Mosaic_PCB604_REV_B", "Compact_PN_297_REV_2", "Compact_Pro_PN_714_REV
 S_PX_PER_MIL = 8.0          # the rectified photo grid
 MARGIN_MIL = 40.0           # = tools/publish_photos.py MARGIN_MIL
 MIL_MM = 0.0254
-PREVIEWS = (1024, 2048, 4096)
+PREVIEWS = (1024, 2048)        # + the tile pyramid (phase B); the 4096 preview of phase A is gone
+TILE = 512
+Q_TILE = 50                     # the owner's answer 3
 Q_PREVIEW = 55              # AVIF quality of the previews (the tiles of phase B: q50, the owner's answer 3)
 Q_RENDER = 60
 BUDGET_MB = 600
-STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "skin", "files")
+STEPS = ("geometry", "parts", "svg", "glb", "render", "photos", "skin", "schematic", "files")
 NON_CU = ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "F.Fab", "B.Fab", "Edge.Cuts"]
 # the app's layer colours (KiCad's default theme, slightly lifted for a dark background)
 COLOURS = {"F.Cu": "#c83434", "In1.Cu": "#7fc87f", "In2.Cu": "#ce7d2c", "In3.Cu": "#4fcbcb", "In4.Cu": "#db628b",
@@ -427,6 +429,37 @@ def align_shift(geo: dict, L: str, photo_bgr: np.ndarray, S: float = 4.0) -> dic
             round(float(np.median(a[:, 1])), 3)], "response": round(float(np.median(a[:, 2])), 3)}
 
 
+def write_tiles(pil: Image.Image, d: Path) -> dict:
+    """The tile pyramid of a rectified photo: level z (0 = the smallest, one tile) .. top (the full grid), each level
+    half the size of the next (ceil), cut into TILE px tiles <z>/<x>_<y>.avif (AVIF q50; edge tiles smaller)."""
+    levels = [pil]
+    while max(levels[-1].size) > TILE:
+        w, h = levels[-1].size
+        levels.append(levels[-1].resize(((w + 1) // 2, (h + 1) // 2), Image.LANCZOS))
+    levels.reverse()
+    if (d / "tiles").exists():
+        shutil.rmtree(d / "tiles")
+    jobs = []
+    for z, im in enumerate(levels):
+        (d / "tiles" / str(z)).mkdir(parents=True, exist_ok=True)
+        for ty in range(0, im.height, TILE):
+            for tx in range(0, im.width, TILE):
+                jobs.append((im, z, tx, ty))
+
+    def enc(j):
+        im, z, tx, ty = j
+        tile = im.crop((tx, ty, min(tx + TILE, im.width), min(ty + TILE, im.height)))
+        f = d / "tiles" / str(z) / f"{tx // TILE}_{ty // TILE}.avif"
+        tile.save(f, "AVIF", quality=Q_TILE, speed=6)
+        return f.stat().st_size
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        total = sum(ex.map(enc, jobs))
+    meta = {"tile": TILE, "levels": [list(im.size) for im in levels], "tiles": len(jobs), "bytes": total}
+    write_json(d / "tiles.json", meta)
+    return meta
+
+
 def step_photos(B: str, bout: Path, geo: dict) -> list:
     res = []
     for e in photo_entries(B):
@@ -436,10 +469,14 @@ def step_photos(B: str, bout: Path, geo: dict) -> list:
         img = rectify(B, e, geo)
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
         H, W = img.shape[:2]
+        for f in d.glob("preview_*.avif"):
+            if int(f.stem.split("_")[1]) not in PREVIEWS:
+                f.unlink()
         for n in PREVIEWS:
             k = n / max(W, H)
             t = pil.resize((max(1, round(W * k)), max(1, round(H * k))), Image.LANCZOS)
             t.save(d / f"preview_{n}.avif", "AVIF", quality=Q_PREVIEW, speed=6)
+        write_tiles(pil, d)
         for L in ("F.Cu", "B.Cu"):
             if L in e["layers"]:
                 r = align_shift(geo, L, img)
@@ -447,7 +484,6 @@ def step_photos(B: str, bout: Path, geo: dict) -> list:
                 res.append(r)
     write_json(bout / "_align.json", res, pretty=True)
     return res
-
 
 
 # ------------------------------------------------------------------------------------------------- 3D skin
@@ -571,6 +607,132 @@ def step_skin(B: str, bout: Path, geo: dict):
     write_json(d / "_skin.json", info, pretty=True)
     return info
 
+
+# ------------------------------------------------------------------------------------------------- schematic (phase C)
+# The schematic sheets as SVG (kicad-cli, the export date dropped) + schematic.json: per sheet its symbols (reference,
+# body box, pins with their connection points and nets), its wires and labels with the net each belongs to (connectivity
+# on the sheet: wire ends, junctions, pins, labels; the net names from kicad-cli's netlist), its texts (search). Sheet mm,
+# y down, the SVG's own viewBox. tools/schcheck.py's reader of the .kicad_sch files places the symbols.
+def sch_netlist(root_sch: Path, tmp: Path) -> dict:
+    xml = tmp / "_netlist.xml"
+    run([KCLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", xml, root_sch])
+    pins = {}
+    for net in ET.parse(xml).getroot().iter("net"):
+        for node in net.iter("node"):
+            pins[(node.get("ref"), node.get("pin"))] = net.get("name")
+    return pins
+
+
+def build_schematic(root_sch: Path, out_dir: Path, rel_base: Path, out: Path) -> dict:
+    import schcheck as sc
+    tmp = out_dir / "_tmp_sch"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    tmp.mkdir(parents=True)
+    # kicad-cli works on a scratch copy of the schematic files (nothing written beside the project)
+    for f in root_sch.parent.iterdir():
+        if f.is_file() and (f.suffix in (".kicad_sch", ".kicad_pro", ".kicad_sym") or f.name in ("sym-lib-table", "fp-lib-table")):
+            shutil.copy2(f, tmp / f.name)
+    root = tmp / root_sch.name
+    pins_net = sch_netlist(root, tmp)
+    svgdir = tmp / "svg"
+    run([KCLI, "sch", "export", "svg", "-o", svgdir, root])
+    svgs = {f.stem: f for f in svgdir.glob("*.svg")}
+    sheets = sc.load_hierarchy(root)
+    nets_by_name = set(pins_net.values())
+    d = out_dir / "schematic"
+    d.mkdir(parents=True, exist_ok=True)
+    for f in list(d.glob("sheet_*.svg")) + list(d.glob("schematic.json")):
+        f.unlink()
+    res = {"sheets": [], "symbols": [], "wires": [], "labels": [], "texts": []}
+    for n, sh in enumerate(sheets):
+        name = "root" if sh.label == "/" else sh.label.strip("/").split("/")[-1]
+        # kicad-cli names a sub-sheet's SVG by its whole path: <root>-<sheet>-<sub-sheet>.svg
+        f = svgs.get(root.stem if sh.label == "/" else root.stem + "-" + "-".join(sh.label.strip("/").split("/")))
+        if f is None:
+            continue
+        txt = f.read_text(encoding="utf-8")
+        txt = re.sub(r"<title>.*?</title>\s*", "", txt, flags=re.S)
+        m = re.search(r'viewBox="([^"]+)"', txt)
+        w, h = (float(x) for x in m.group(1).split()[2:4]) if m else (420.0, 297.0)
+        dst = d / f"sheet_{n}.svg"
+        dst.write_text(txt, encoding="utf-8", newline="\n")
+        res["sheets"].append({"n": n, "path": sh.label, "name": name if sh.label != "/" else "root", "svg": rel_url(dst, out),
+                              "w": w, "h": h})
+        # the hidden <text> items of KiCad's SVG: every drawn text at its place (search)
+        for tm in re.finditer(r'<text x="([-\d.]+)" y="([-\d.]+)"\s+textLength="([-\d.]+)" font-size="([-\d.]+)"[^>]*>([^<]*)</text>', txt):
+            t = tm.group(5).strip()
+            if t:
+                res["texts"].append({"s": n, "t": t, "x": float(tm.group(1)), "y": float(tm.group(2)), "w": float(tm.group(3)),
+                                     "h": float(tm.group(4))})
+        # connectivity on this sheet: union-find over points (0.001 mm)
+        key = lambda p: (round(p[0], 3), round(p[1], 3))
+        parent = {}
+
+        def find_(a):
+            while parent.setdefault(a, a) != a:
+                parent[a] = parent[parent[a]]
+                a = parent[a]
+            return a
+
+        def union(a, b):
+            ra, rb = find_(a), find_(b)
+            if ra != rb:
+                parent[ra] = rb
+        ends = set()
+        for a, b in sh.wires:
+            union(key(a), key(b))
+            ends.add(key(a))
+            ends.add(key(b))
+        # a junction joins the wires passing through it (KiCad: a wire end on another wire's middle needs one)
+        for j in sh.junctions:
+            jk = key(j)
+            for a, b in sh.wires:
+                if abs((b[0] - a[0]) * (j[1] - a[1]) - (b[1] - a[1]) * (j[0] - a[0])) < 1e-6 and \
+                        min(a[0], b[0]) - 1e-6 <= j[0] <= max(a[0], b[0]) + 1e-6 and min(a[1], b[1]) - 1e-6 <= j[1] <= max(a[1], b[1]) + 1e-6:
+                    union(jk, key(a))
+        group_net = {}
+        for sym in sh.symbols:
+            if sym["ref"].startswith("#") or sym["lib"] is None or sym["lib"].power:
+                continue
+            pins, _texts, body = sc.place_symbol(sym)
+            plist = []
+            for pin in pins:
+                net = pins_net.get((sym["ref"], pin["num"]))
+                plist.append({"num": pin["num"], "name": pin["name"] if pin["name"] not in ("~", "") else "",
+                              "x": round(pin["at"][0], 3), "y": round(pin["at"][1], 3), "net": net or ""})
+                if net and key(pin["at"]) in ends:
+                    group_net.setdefault(find_(key(pin["at"])), net)
+            xs = [p["x"] for p in plist] + ([body[0], body[2]] if body else [])
+            ys = [p["y"] for p in plist] + ([body[1], body[3]] if body else [])
+            if not xs:
+                continue
+            val = next((fd["text"] for fd in sym["fields"] if fd["name"] == "Value"), "")
+            res["symbols"].append({"ref": sym["ref"], "s": n, "unit": sym["unit"], "value": val,
+                                   "bbox": [round(min(xs), 3), round(min(ys), 3), round(max(xs), 3), round(max(ys), 3)],
+                                   "pins": plist})
+        for lb in sh.labels:
+            k = key((lb["x"], lb["y"]))
+            if k in ends:
+                cands = [nn for nn in nets_by_name if nn == lb["text"] or nn.endswith("/" + lb["text"])]
+                if len(cands) == 1:
+                    group_net.setdefault(find_(k), cands[0])
+        for lb in sh.labels:
+            k = key((lb["x"], lb["y"]))
+            res["labels"].append({"s": n, "t": lb["text"], "x": lb["x"], "y": lb["y"], "kind": lb["kind"],
+                                  "net": group_net.get(find_(k), "") if k in ends else ""})
+        for a, b in sh.wires:
+            res["wires"].append({"s": n, "net": group_net.get(find_(key(a)), ""), "pts": [round(a[0], 3), round(a[1], 3),
+                                                                                           round(b[0], 3), round(b[1], 3)]})
+    shutil.rmtree(tmp, ignore_errors=True)
+    write_json(d / "schematic.json", res)
+    return {"sheets": len(res["sheets"]), "symbols": len(res["symbols"]), "wires": len(res["wires"]),
+            "wires_with_net": sum(1 for w in res["wires"] if w["net"])}
+
+
+def step_schematic(B: str, bout: Path, out: Path) -> dict:
+    return build_schematic(paths.board_out(B) / f"{B}.kicad_sch", bout, bout, out)
+
 # ------------------------------------------------------------------------------------------------- files
 def step_files(B: str, bout: Path):
     pdf = paths.review_sch_out(B) / f"{B}_schematic.pdf"
@@ -631,7 +793,13 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
             if f.exists():
                 with Image.open(f) as im:
                     prev[str(n)] = {"src": rel_url(f, out), "w": im.width, "h": im.height, "bytes": f.stat().st_size}
-        photos.append({"id": pid, "slug": slug(pid), "layers": e["layers"], "photo_layer": e["photo_layer"],
+        tj = d / "tiles.json"
+        tiles = None
+        if tj.exists():
+            t = json.loads(tj.read_text(encoding="utf-8"))
+            tiles = {"path": rel_url(d / "tiles", out) + "/{z}/{x}_{y}.avif", "tile": t["tile"], "levels": t["levels"],
+                     "count": t["tiles"], "bytes": t["bytes"]}
+        photos.append({"id": pid, "slug": slug(pid), "layers": e["layers"], "photo_layer": e["photo_layer"], "tiles": tiles,
                        "source": f"photo/{B}/{e['files'][0]}", "source_sha256": e["sha256"], "credit": CREDIT,
                        "xray": e["photo_layer"].startswith("XRay"), "previews": prev})
         for L in e["layers"]:
@@ -660,6 +828,9 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
     stack = {s.get("layer"): s.get("color") for s in by.get("stackup", []) if s.get("layer")}
     t = (texts.get("boards") or {}).get(B, {})
     files = {}
+    if (bout / "schematic" / "schematic.json").exists():
+        files["schematic_json"] = {"src": rel_url(bout / "schematic" / "schematic.json", out),
+                                   "bytes": (bout / "schematic" / "schematic.json").stat().st_size}
     for k, sub, name in (("schematic_pdf", "schematic", f"{B}_schematic.pdf"),
                          ("boardview_html", "boardview", f"{B}_boardview.html")):
         f = bout / sub / name
@@ -671,7 +842,7 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
         colours = json.loads((sk / "_skin.json").read_text(encoding="utf-8"))
         def ph(face):
             p = next((p for p in photos if f"{face}.Mask" in p["layers"]), None)
-            return {n: p["previews"][n]["src"] for n in ("2048", "4096") if n in p["previews"]} if p else None
+            return {n: p["previews"][n]["src"] for n in ("2048",) if n in p["previews"]} if p else None
         skin = {side: {"color": {str(n): rel_url(sk / f"{side}_color_{n}.avif", out) for n in SKIN_PX},
                        "orm": rel_url(sk / f"{side}_orm.avif", out), "height": rel_url(sk / f"{side}_height.avif", out),
                        "colours": colours.get(side, {}), "photo": ph(side)} for side in ("F", "B")}
@@ -700,7 +871,7 @@ def board_json(B: str, out: Path, texts: dict, maps: dict, tag: str, assets: dic
     return meta
 
 
-def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None) -> dict:
+def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None, do_sch: bool = False) -> dict:
     s, mm = pid.split("+")
     d = out / "pairs" / slug(pid)
     d.mkdir(parents=True, exist_ok=True)
@@ -722,6 +893,12 @@ def pair_json(pid: str, m: dict, out: Path, tag: str, assets: dict | None) -> di
         mate.append({"a": {"board": ab, "ref": aref}, "b": {"board": bb, "ref": bref}, "pins": rows})
     pdf_src = paths.review_sch_out(pid) / f"{s}_{mm}_schematic.pdf"
     files = {}
+    root = paths.pair_out(pid) / f"{s}_{mm}.kicad_sch"
+    if do_sch and root.exists():
+        build_schematic(root, d, d, out)
+    if (d / "schematic" / "schematic.json").exists():
+        files["schematic_json"] = {"src": rel_url(d / "schematic" / "schematic.json", out),
+                                   "bytes": (d / "schematic" / "schematic.json").stat().st_size}
     if pdf_src.exists():
         shutil.copy2(pdf_src, d / pdf_src.name)
         files["schematic_pdf"] = {"src": rel_url(d / pdf_src.name, out), "bytes": pdf_src.stat().st_size}
@@ -779,10 +956,11 @@ def check_board(B: str, out: Path, problems: list):
     if d356.exists():
         import boardview
         recs = boardview.read_d356(d356)
-        ours = {}
+        ours, nets_of = {}, {}
         for p in geo["pads"]:
             ref = geo["footprints"][p["fp"]]["ref"]
             ours.setdefault((ref, p["num"][:4]), []).append((p["at"][0] / 25.4, p["at"][1] / 25.4))
+            nets_of.setdefault((ref, p["num"][:4]), set()).add(geo["nets"][p["net"]])
         pairs = [(r, ours[(r["ref"], r["pin"])]) for r in recs if (r["ref"], r["pin"]) in ours]
         if not pairs:
             problems.append(f"{B}: no pad of the data found in {d356.name}")
@@ -792,7 +970,18 @@ def check_board(B: str, out: Path, problems: list):
             worst = max(min(math.hypot(r["x"] - cx - dx, r["y"] + cy - dy) for cx, cy in c) for r, c in pairs)
             if worst * 25.4 > 3.0:
                 problems.append(f"{B}: a pad {worst * 25.4:.1f} um off its IPC-D-356 position")
-            st["d356"] = {"pads": len(pairs), "worst_um": round(worst * 25.4, 3)}
+            # and the net of every pad (IPC-D-356 upper-cases names; unconnected pads are N/C or unconnected-(...))
+            bad_net = 0
+            for r, _ in pairs:
+                mine = {n.upper() for n in nets_of[(r["ref"], r["pin"])]}
+                ipc = r["net"].upper()
+                if ipc in mine or (ipc in ("N/C", "") or ipc.startswith("UNCONNECTED")) and mine <= {""}:
+                    continue
+                if not any(ipc == re.sub(r"\s+", "_", n) for n in mine):
+                    bad_net += 1
+                    if bad_net <= 5:
+                        problems.append(f"{B}: {r['ref']}.{r['pin']} net {sorted(mine)} in the data, {ipc} in IPC-D-356")
+            st["d356"] = {"pads": len(pairs), "worst_um": round(worst * 25.4, 3), "net_mismatches": bad_net}
     else:
         problems.append(f"{B}: {paths.rel(d356)} missing (boardview.py --check writes it)")
     # alignment
@@ -864,6 +1053,9 @@ def do_board(B: str, out: Path, steps: set, mask: dict | None) -> str:
         if "skin" in steps:
             sk = step_skin(B, bout, geo)
             done.append("skin " + ", ".join(f"{k} mask {v['mask']} / over copper {v['mask_over_copper']}" for k, v in sk.items()))
+        if "schematic" in steps:
+            st = step_schematic(B, bout, out)
+            done.append(f"schematic {st['sheets']} sheets, {st['symbols']} symbols, {st['wires_with_net']} / {st['wires']} wires with a net")
         if "files" in steps:
             step_files(B, bout)
             done.append("files")
@@ -911,7 +1103,7 @@ def main():
     texts = yaml.safe_load((ROOT / "site" / "content" / "boards.yaml").read_text(encoding="utf-8"))
     maps = pair_maps()
     metas = [board_json(B, out, texts, maps, a.tag, assets) for B in BOARDS if (out / "boards" / B / "geometry.json").exists()]
-    pairs = [] if a.no_pairs else [pair_json(pid, m, out, a.tag, assets) for pid, m in maps.items()]
+    pairs = [] if a.no_pairs else [pair_json(pid, m, out, a.tag, assets, "schematic" in steps) for pid, m in maps.items()]
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     index = {
         "release": {"tag": a.tag, "commit": commit, "built": datetime.date.today().isoformat(), "kicad": "10.0.8",

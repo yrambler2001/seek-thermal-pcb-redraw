@@ -113,6 +113,23 @@ table { border-collapse: collapse; }
 .lv-info { position: absolute; left: 8px; bottom: 6px; font-size: 0.75rem; color: #e8eef4; background: #000a; padding: 2px 8px; border-radius: 4px;
            pointer-events: none; max-width: calc(100% - 16px); }
 
+/* layers (phase B) */
+.lvb { grid-template-columns: 250px 1fr 290px; }
+.lv-deck { position: absolute; inset: 0; }
+.lv-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #dde3ea; pointer-events: none; }
+.lv-tip { position: absolute; pointer-events: none; background: #000d; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem;
+          white-space: nowrap; z-index: 3; }
+.lv-row { display: flex; align-items: center; gap: 2px; }
+.lv-row > button:first-child { flex: 1; }
+.lv-row .eye { padding: 0 6px; background: transparent; border-color: transparent; color: var(--mut); }
+.lv-row .eye.on { color: var(--acc); }
+.lv-search input { width: 100%; margin-bottom: 8px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; font: inherit; }
+.lv-sel { overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.lv-sel h3 { margin: 4px 0; font-size: 1rem; word-break: break-all; }
+.lv-sel section { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
+.lv-pins { list-style: none; padding: 0; margin: 0; columns: 2; font-size: 0.85rem; }
+.pins tr.sel td { background: #4b3d10; }
+
 /* 3d */
 .m3d-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
 .m3d-view { position: relative; height: calc(100vh - 260px); min-height: 420px; border-radius: 8px; overflow: hidden;
@@ -134,7 +151,7 @@ table { border-collapse: collapse; }
 @media (max-width: 900px) {
   .renders { grid-template-columns: 1fr 1fr; } .renders figure:last-child { grid-column: span 2; }
   .two { grid-template-columns: 1fr; }
-  .lv { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  .lv, .lvb { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
   .lv-view { order: -1; }
   .lv-panel { max-height: none; }
   .lv-panel fieldset:not(:last-of-type) .lv-layers { flex-direction: row; flex-wrap: wrap; }

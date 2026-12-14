@@ -5,6 +5,15 @@ import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
 
 const Model3D = lazy(() => import("../components/Model3D"));
+const Layers = lazy(() => import("../components/Layers"));
+
+function hasWebGL2(): boolean {
+  try {
+    return !!document.createElement("canvas").getContext("webgl2");
+  } catch {
+    return false;
+  }
+}
 
 const TAB_LABEL: Record<Tab, string> = {
   overview: "Overview", "3d": "3D", layers: "Layers", boardview: "Boardview", schematic: "Schematic", downloads: "Downloads",
@@ -37,7 +46,9 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
         <>
           {tab === "overview" && <Overview index={index} m={m} />}
           {tab === "3d" && <Suspense fallback={<p className="muted">Loading the 3D viewer...</p>}><Model3D m={m} query={query} /></Suspense>}
-          {tab === "layers" && <LayerView index={index} m={m} query={query} />}
+          {tab === "layers" && (hasWebGL2()
+            ? <Suspense fallback={<p className="muted">Loading the layers viewer...</p>}><Layers index={index} m={m} query={query} /></Suspense>
+            : <LayerView index={index} m={m} query={query} />)}
           {tab === "boardview" && <Boardview m={m} query={query} />}
           {tab === "schematic" && <Schematic m={m} />}
           {tab === "downloads" && <Downloads index={index} m={m} />}

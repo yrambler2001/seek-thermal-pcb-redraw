@@ -19,6 +19,8 @@
     "screens3d": "node scripts/screens3d.mjs"
   },
   "dependencies": {
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"

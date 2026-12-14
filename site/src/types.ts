@@ -59,6 +59,7 @@ export interface PhotoInfo {
   credit: string;
   xray: boolean;
   previews: Record<string, Preview>;
+  tiles: { path: string; tile: number; levels: [number, number][]; count: number; bytes: number } | null;
 }
 
 export interface LayerInfo {

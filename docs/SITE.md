@@ -686,3 +686,31 @@ Pending for the CI integration (not testable here):
   photo, swipe line and every hit test). The Boardview page (`tools/boardview_page.html`) has the same controls (keys
   r / R / h / v), keeps them in its own hash and reports them to the site (postMessage), which keeps them in its URL;
   narrow screens: the page's side panel goes below the board. `boardview.py --check`: nine boards, 0 errors.
+
+## 23. Phase B as built (2026-12-15)
+
+- **Data**: every photo's tile pyramid (`photos/<slug>/tiles/<z>/<x>_<y>.avif`, 512 px, AVIF q50; z = 0 the
+  smallest; `tiles.json` the level sizes): 67 photos, 169 MB (the plan's estimate: ~170). The 4096 px previews are
+  gone (the tiles serve them; the 3D photo skin uses the 2048 px preview). `--check` also compares every pad's NET with
+  KiCad's IPC-D-356 (0 mismatches on the nine boards).
+- **Viewer** (`site/src/components/Layers.tsx`, `src/geom.ts`): deck.gl 9.4 (WebGL2), two canvases: the active
+  layer's photo from its tiles (the level that has at least the screen's pixels, a coarse full level under it), and
+  KiCad's layers drawn from `geometry.json` (copper: every zone fill, track, arc, pad and via with its net; pickable)
+  and `art.json` (mask / silk / paste: KiCad's merged polygons); the drill holes on top; board and part outlines.
+  Rotation, flips and the side go into one model matrix (the camera looks at the turned centre), so photo, drawing
+  and GPU picking stay together at any orientation (tested at 0, 90 + flip, bottom + 37 degrees). The swipe line clips
+  the drawing canvas; pan / zoom / pinch are the page's own (src/viewxf.ts).
+- **Interaction**: hover = what is under the pointer (pad with its pin name and net, track width, via, zone); click a
+  pad / track / via / zone = its net, highlighted on every copper layer (the not-drawn layers show the net's own copper
+  in their colours), the panel lists its pads (with pin names), vias, the layers it uses and its schematic name;
+  click a part = its panel (value, MPN, replacement, description, side, footprint, pins with names and nets; links: in
+  3D, in the schematic, datasheet). Search by reference, MPN / value or net name (zooms to it). More layers can be
+  drawn at once (the eye buttons: URL `show`). Without WebGL2 the phase-A viewer (CSS + KiCad's SVG) is the fallback.
+- **URL**: as phase A + `show`, `net`, `part`, `pin`, `outl`.
+- **Sizes**: the built site 359 MB (data 335 MB: tiles 169, schematic SVGs 85 (phase C), JSON 22, previews 21, layer
+  SVGs 17, GLBs 10, PDFs 5, skins 5); JS gzip: shell 74 kB, Layers 243 kB, 3D 178 kB.
+- **Tests**: 30 smoke tests (desktop + mobile) pass, among them the pick test (click a pad's computed screen position
+  -> its part and net) at three orientations; screenshots `work/site/screens/18-21_*` (net on all layers, part panel,
+  deep zoom on the tiles, several layers with a net).
+- Not done (owner decision?): the Boardview tab stays the embedded boardview page (it has the orientation controls);
+  a site-wide search over all boards.

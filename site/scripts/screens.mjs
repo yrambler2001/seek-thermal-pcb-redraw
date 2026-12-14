@@ -25,6 +25,14 @@ const shots = [
   ["11_downloads", "#/b/Nano_PCB5070_REV_8/downloads"],
   ["12_pair", "#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8"],
   ["13_about", "#/about"],
+  ["14_layers_xray_photos", "#/b/S304_Nano_27FPS/layers?l=photo%3AIn1.Cu%2BIn2.Cu"],
+  ["15_layers_rotated", "#/b/Nano_PCB5070_REV_8/layers?l=In2.Cu&rot=90&fh=1&x=0.5&o=100"],
+  ["16_boardview_rotated", "#/b/Nano_PCB5070_REV_8/boardview?rot=90&fh=1"],
+  ["17_3d_photo_skin", "#/b/S304_Nano_27FPS/3d?skin=photo"],
+  ["18_layersB_net_all_layers", "#/b/Mosaic_PCB604_REV_B/layers?l=F.Cu&net=SCLK&o=80"],
+  ["19_layersB_part", "#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&part=U2&net=VBUS&m=render"],
+  ["20_layersB_deep_zoom", "#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&o=45&z=220&cx=7.9&cy=8.4"],
+  ["21_layersB_stack", "#/b/Compact_Pro_PN_714_REV_D/layers?l=In2.Cu&show=In1.Cu%2CB.Cu&m=render&net=GND"],
 ];
 const report = {};
 const browser = await chromium.launch({ channel, args: ["--enable-unsafe-swiftshader"] });
@@ -39,7 +47,7 @@ for (const [dev, opts] of [
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
     page.on("pageerror", (e) => errs.push(String(e)));
     await page.goto(base + hash, { waitUntil: "networkidle" });
-    if (name.startsWith("03") || name.startsWith("04")) {
+    if (name.startsWith("03") || name.startsWith("04") || name.startsWith("17")) {
       const gate = page.getByRole("button", { name: /Load the 3D model/ });
       if (await gate.count()) await gate.click();
       await page.waitForSelector(".m3d-view canvas", { timeout: 30000 });
@@ -47,10 +55,10 @@ for (const [dev, opts] of [
       if (name.startsWith("04")) await page.getByRole("button", { name: "bottom", exact: true }).click();
       await page.waitForTimeout(1500);
     }
-    if (name.startsWith("09")) await page.waitForTimeout(1500);
-    if (name.startsWith("05") || name.startsWith("06") || name.startsWith("07") || name.startsWith("08")) {
-      await page.waitForFunction(() => [...document.querySelectorAll(".lv-photo")].every((i) => i.complete), null, { timeout: 30000 });
-      await page.waitForTimeout(800);
+    if (name.startsWith("09") || name.startsWith("16")) await page.waitForTimeout(2000);
+    if (/^(0[5-8]|1[458]|19|2\d)_/.test(name)) {
+      await page.waitForFunction(() => (window).__layers?.ready || document.querySelector(".lv-photo"), null, { timeout: 30000 }).catch(() => undefined);
+      await page.waitForTimeout(3500);
     }
     if (name.startsWith("10")) await page.waitForTimeout(2500);
     const f = path.join(out, `${name}_${dev}.png`);

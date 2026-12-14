@@ -87,3 +87,40 @@ test("3D: the board surface choice is in the URL", async ({ page }) => {
   const st = await page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
   expect(st.skin).toBe("kicad");
 });
+
+// ---- phase B: the layers viewer
+type LayersHook = { screenOf: (x: number, y: number) => [number, number]; describeAt: (X: number, Y: number) => string | null; ready: boolean };
+const site = (page: Page) => page.evaluate(() => (window as unknown as { __site: { query: Record<string, string> } }).__site.query);
+
+test("layers B: a net deep link selects it and lists its pads", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto("./#/b/Mosaic_PCB604_REV_B/layers?l=F.Cu&net=GND");
+  await expect(page.locator(".lv-sel h3").first()).toHaveText("Net GND");
+  await expect(page.locator(".lv-pins li").first()).toBeVisible();
+  expect(errs).toEqual([]);
+});
+
+test("layers B: search a part", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
+  await page.getByLabel("Search parts and nets").fill("U2");
+  await page.getByLabel("Search parts and nets").press("Enter");
+  await expect(page.locator(".lv-sel h3").first()).toContainText("U2");
+  expect((await site(page)).part).toBe("U2");
+});
+
+for (const orient of ["", "&rot=90&fh=1", "&side=bottom&rot=37"]) {
+  test(`layers B: clicking a pad picks its net (orientation '${orient}')`, async ({ page }) => {
+    await page.goto(`./#/b/Nano_PCB5070_REV_8/layers?l=F.Cu&m=render${orient}`);
+    await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+    // C26 pad 1 on F.Cu (a 0402 capacitor): its centre from geometry.json
+    const geo = await page.evaluate(async () => (await fetch("data/boards/Nano_PCB5070_REV_8/geometry.json")).json());
+    const fi = geo.footprints.findIndex((f: { ref: string }) => f.ref === "C26");
+    const pad = geo.pads[geo.footprints[fi].pads[0]];
+    const [X, Y] = await page.evaluate(([x, y]) => (window as unknown as { __layers: LayersHook }).__layers.screenOf(x, y),
+      [pad.at[0] / 1000, pad.at[1] / 1000]);
+    const box = (await page.locator(".lv-view").boundingBox())!;
+    await page.mouse.click(box.x + X, box.y + Y);
+    await expect.poll(async () => (await site(page)).part).toBe("C26");
+    expect((await site(page)).net).toBe(geo.nets[pad.net]);
+  });
+}
