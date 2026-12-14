@@ -2,6 +2,8 @@
 // site/scripts/shots.mjs + tools/site_shots.py): the Overview shows them by default and KiCad's renders with
 // `render=kicad` (a toggle, a URL form, both themes, phones); the home tile shows the 3D render with the hover photo on
 // its board (smoke.spec.ts checks the alignment on all nine boards); the 3D tab's shot mode draws the default look.
+// Framed by the board (docs/SITE.md section 37): a part past the outline (Nano's USB-C plug) runs off the image's edge
+// on the sides board.json's shot_frames.cut names; every other side and corner stays transparent.
 import { expect, test, type Page } from "@playwright/test";
 
 const errors = (page: Page) => {
@@ -14,10 +16,11 @@ const desktopOnly = () => test.skip(test.info().project.name === "mobile", "desk
 const B = "Nano_PCB5070_REV_8";
 const VIEWS = /^(3D|KiCad) render, (top|bottom \(seen from below\)|angled)$/;
 
-type Img = { src: string; alt: string; cap: string; w: number; h: number; corners: number[]; edge: number };
+type Side = "top" | "bottom" | "left" | "right";
+type Img = { src: string; alt: string; cap: string; w: number; h: number; corners: number[]; edge: number; edges: Record<Side, number> };
 /** The three Overview images of `kind` (the site's 3D render: render3d/, KiCad's: render/) once shown and decoded: src,
- *  alt, caption, size, the alpha at the corners and the most opaque pixel on the image's border (the model in frame: 0;
- *  AVIF's lossy alpha: a level or two). */
+ *  alt, caption, size, the alpha at the corners (top left, top right, bottom left, bottom right) and the most opaque
+ *  pixel on the image's border, per side (the model in frame: 0; AVIF's lossy alpha: a level or two). */
 const renders = async (page: Page, kind: "3d" | "kicad"): Promise<Img[]> => {
   await expect(page.locator(`.renders img[src*="/${kind === "3d" ? "render3d" : "render"}/"]`)).toHaveCount(3);
   return page.locator(".renders figure").evaluateAll(async (figs) => Promise.all(figs.map(async (f) => {
@@ -30,13 +33,25 @@ const renders = async (page: Page, kind: "3d" | "kicad"): Promise<Img[]> => {
     g.drawImage(img, 0, 0);
     const d = g.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
     const a = (x: number, y: number) => d[(y * W + x) * 4 + 3];
-    let edge = 0;
-    for (let x = 0; x < W; x++) edge = Math.max(edge, a(x, 0), a(x, H - 1));
-    for (let y = 0; y < H; y++) edge = Math.max(edge, a(0, y), a(W - 1, y));
+    const edges = { top: 0, bottom: 0, left: 0, right: 0 };
+    for (let x = 0; x < W; x++) { edges.top = Math.max(edges.top, a(x, 0)); edges.bottom = Math.max(edges.bottom, a(x, H - 1)); }
+    for (let y = 0; y < H; y++) { edges.left = Math.max(edges.left, a(0, y)); edges.right = Math.max(edges.right, a(W - 1, y)); }
     return { src: img.getAttribute("src")!, alt: img.alt, cap: f.querySelector("figcaption")!.textContent!, w: W, h: H,
-      corners: [a(0, 0), a(W - 1, 0), a(0, H - 1), a(W - 1, H - 1)], edge };
+      corners: [a(0, 0), a(W - 1, 0), a(0, H - 1), a(W - 1, H - 1)], edge: Math.max(...Object.values(edges)), edges };
   })));
 };
+/** board.json's shot_frames.cut: the sides of each 3D image (top, bottom, iso, thumb) a part runs off on purpose */
+const cutOf = (page: Page, b: string) => page.evaluate(async (id) =>
+  ((await (await fetch(`data/boards/${id}/board.json`)).json()).shot_frames?.cut ?? {}) as Record<string, string[]>, b);
+/** a 3D image in frame: transparent corners and border except where a part runs off on purpose (`cut`) */
+const inFrame = (im: { corners: number[]; edges: Record<Side, number> }, cut: string[], what: string) => {
+  const sides: [Side, Side][] = [["top", "left"], ["top", "right"], ["bottom", "left"], ["bottom", "right"]];
+  sides.forEach(([v, h], i) => { if (!cut.includes(v) && !cut.includes(h)) expect(im.corners[i], `${what}: corner ${v} ${h}`).toBeLessThanOrEqual(8); });
+  for (const sd of ["top", "bottom", "left", "right"] as Side[]) {
+    if (!cut.includes(sd)) expect(im.edges[sd], `${what}: the model touches the image's ${sd} border`).toBeLessThanOrEqual(8);
+  }
+};
+const VIEW_KEY = ["top", "bottom", "iso"];
 const query = (page: Page) => new URLSearchParams(new URL(page.url()).hash.split("?")[1] ?? "");
 
 test("overview: the 3D render by default; the toggle shows KiCad's (render=kicad), back / reload / the link keep it", async ({ page }) => {
@@ -50,14 +65,19 @@ test("overview: the 3D render by default; the toggle shows KiCad's (render=kicad
   await expect(r3d).toHaveAttribute("aria-pressed", "true");
   await expect(rk).toHaveAttribute("aria-pressed", "false");
   expect(query(page).get("render")).toBeNull();
+  const cut = await cutOf(page, B);
+  // Nano is framed by its board: the USB-C plug runs off the bottom (the angled view: the bottom and the right)
+  expect(cut.top).toEqual(["bottom"]);
+  expect(cut.iso).toContain("bottom");
   for (const [i, v] of ["top", "bottom", "angled"].entries()) {
     expect(imgs[i].src).toContain(`/boards/${B}/render3d/`);
     expect(imgs[i].cap).toMatch(VIEWS);
     expect(imgs[i].cap.startsWith("3D render, " + (v === "bottom" ? "bottom (seen from below)" : v))).toBe(true);
     expect(imgs[i].alt).toBe(`3D render of ${B} (the site's 3D view, default look), ${v} view`);
-    // transparent background (the theme's backdrop shows), the whole model in frame (nothing on the border), <= 1200 px
-    expect(Math.max(...imgs[i].corners), imgs[i].src).toBeLessThanOrEqual(8);
-    expect(imgs[i].edge, `${imgs[i].src}: the model touches the image's border`).toBeLessThanOrEqual(8);
+    // transparent background (the theme's backdrop shows), the board in frame (nothing on the border but the plug where
+    // it runs off), <= 1200 px
+    inFrame(imgs[i], cut[VIEW_KEY[i]], imgs[i].src);
+    expect(imgs[i].edges.bottom, `${imgs[i].src}: the plug runs off the bottom`).toBeGreaterThan(200);
     expect(Math.max(imgs[i].w, imgs[i].h)).toBeLessThanOrEqual(1200);
   }
   await expect(page.getByText("in this board's default look")).toBeVisible();
@@ -130,10 +150,12 @@ test("overview: all nine boards show their three 3D renders by default", async (
     await page.goto(`./#/b/${b.id}`);
     await expect(page.locator("h1")).toHaveText(b.id);
     const imgs = await renders(page, "3d");
-    for (const im of imgs) {
+    const cut = await cutOf(page, b.id);
+    // framed by the board: only Nano's plug runs off an edge; the other eight boards are whole
+    if (b.id !== B) expect(Object.values(cut).flat(), b.id).toEqual([]);
+    for (const [i, im] of imgs.entries()) {
       expect(im.src, b.id).toContain(`/boards/${b.id}/render3d/`);
-      expect(Math.max(...im.corners), im.src).toBeLessThanOrEqual(8);
-      expect(im.edge, `${im.src}: the model touches the image's border`).toBeLessThanOrEqual(8);
+      inFrame(im, cut[VIEW_KEY[i]] ?? [], im.src);
     }
   }
   expect(errs).toEqual([]);
@@ -156,7 +178,7 @@ test("overview: data without the shots shows KiCad's renders and no toggle", asy
   await expect(page.getByRole("group", { name: "Renders" })).toHaveCount(0);
 });
 
-test("home: the tiles show the 3D render (alt text says so), the whole model in frame", async ({ page }) => {
+test("home: the tiles show the 3D render (alt text says so), framed by the board (Nano's plug runs off the bottom)", async ({ page }) => {
   const errs = errors(page);
   await page.goto("./");
   const index = await page.evaluate(async () => (await fetch("data/index.json")).json());
@@ -180,14 +202,18 @@ test("home: the tiles show the 3D render (alt text says so), the whole model in 
       g.drawImage(im, 0, 0);
       const d = g.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
       const a = (x: number, y: number) => d[(y * W + x) * 4 + 3];
-      let edge = 0;
-      for (let x = 0; x < W; x++) edge = Math.max(edge, a(x, 0), a(x, H - 1));
-      for (let y = 0; y < H; y++) edge = Math.max(edge, a(0, y), a(W - 1, y));
-      return { size: [W, H], edge };
+      const edges = { top: 0, bottom: 0, left: 0, right: 0 };
+      for (let x = 0; x < W; x++) { edges.top = Math.max(edges.top, a(x, 0)); edges.bottom = Math.max(edges.bottom, a(x, H - 1)); }
+      for (let y = 0; y < H; y++) { edges.left = Math.max(edges.left, a(0, y)); edges.right = Math.max(edges.right, a(W - 1, y)); }
+      return { size: [W, H], edges, corners: [a(0, 0), a(W - 1, 0), a(0, H - 1), a(W - 1, H - 1)] };
     });
     expect(r.size, b.id).toEqual(b.thumb_size);
     expect(Math.max(...r.size), b.id).toBeLessThanOrEqual(480);
-    expect(r.edge, `${b.id}: the model touches the thumb's border`).toBeLessThanOrEqual(8);
+    inFrame(r, (await cutOf(page, b.id)).thumb ?? [], `${b.id} thumb`);
+    // the board fills the tile (framed by the board, + the 1 % margin): Nano's 0.71 of the height before
+    const bp = b.thumb_board_px as number[];
+    expect((bp[2] - bp[0]) / r.size[0], b.id).toBeGreaterThan(0.93);
+    expect((bp[3] - bp[1]) / r.size[1], b.id).toBeGreaterThan(0.93);
   }
   expect(errs).toEqual([]);
 });
@@ -211,7 +237,7 @@ test("3D shot mode: the default look whatever is kept or linked; a frame of the 
   await expect(page.locator(".m3d-bar")).toBeHidden();
   await expect(page.locator(".axis-gizmo")).toBeHidden();
   const r = await page.evaluate(async () => {
-    type Shot = { png: string; w: number; h: number; look: string; def: string; board_px: number[]; ortho: boolean };
+    type Shot = { png: string; w: number; h: number; look: string; def: string; board_px: number[]; ortho: boolean; cut: Record<string, boolean> };
     const h = (window as unknown as { __m3d: { shot: (o: object) => Shot } }).__m3d;
     const out = [];
     for (const view of ["top", "iso"]) {
@@ -227,7 +253,7 @@ test("3D shot mode: the default look whatever is kept or linked; a frame of the 
       const d = g.getImageData(0, 0, c.width, c.height).data;
       const a = (x: number, y: number) => d[(y * c.width + x) * 4 + 3];
       out.push({ view, w: s.w, h: s.h, img: [img.naturalWidth, img.naturalHeight], look: s.look, def: s.def, box: s.board_px,
-        ortho: s.ortho, corners: [a(0, 0), a(c.width - 1, 0), a(0, c.height - 1), a(c.width - 1, c.height - 1)],
+        ortho: s.ortho, cut: s.cut, corners: [a(0, 0), a(c.width - 1, 0), a(0, c.height - 1), a(c.width - 1, c.height - 1)],
         centre: a(Math.round((s.board_px[0] + s.board_px[2]) / 2), Math.round((s.board_px[1] + s.board_px[3]) / 2)) });
     }
     return out;
@@ -236,15 +262,21 @@ test("3D shot mode: the default look whatever is kept or linked; a frame of the 
     expect(s.look, s.view).toBe(s.def);
     expect(Math.max(s.w, s.h), s.view).toBe(480);
     expect(s.img, s.view).toEqual([s.w, s.h]);
-    expect(Math.max(...s.corners), s.view).toBe(0);
+    // transparent corners, but where Nano's plug runs off (framed by the board)
+    const sides: [string, string][] = [["top", "left"], ["top", "right"], ["bottom", "left"], ["bottom", "right"]];
+    sides.forEach(([v, h], i) => { if (!s.cut[v] && !s.cut[h]) expect(s.corners[i], `${s.view} ${v} ${h}`).toBe(0); });
   }
-  // top: orthographic, Nano's board box inside the frame (the plug below it), the board opaque at its centre
+  // top and angled: orthographic (the angled one as KiCad's); Nano's board box fills the top frame (the plug runs off
+  // its bottom), the board opaque at its centre
   const top = r[0];
   expect(top.ortho).toBe(true);
+  expect(r[1].ortho).toBe(true);
+  expect(top.cut).toEqual({ left: false, top: false, right: false, bottom: true });
   expect(top.box[0]).toBeGreaterThan(0);
   expect(top.box[1]).toBeGreaterThan(0);
   expect(top.box[2]).toBeLessThan(top.w);
-  expect(top.box[3]).toBeLessThan(top.h * 0.85);
+  expect(top.box[3]).toBeLessThan(top.h);
+  expect(top.box[3]).toBeGreaterThan(top.h * 0.95);
   expect(top.centre).toBe(255);
   // the view itself is back as it was: the canvas at the view's size, frames drawn again
   const f0 = await page.evaluate(() => (window as unknown as { __m3d: { frames: () => number } }).__m3d.frames());

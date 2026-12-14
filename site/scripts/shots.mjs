@@ -1,10 +1,13 @@
-// npm run shots [-- --data DIR] [--frames DIR] [--boards A,B] [--long N] [--frames-only]
+// npm run shots [-- --data DIR] [--frames DIR] [--boards A,B] [--long N] [--frames-only] [--iso-fov DEG]
 // The Overview / home images made by the site's own 3D viewer in each board's DEFAULT look (docs/SITE.md section 35):
 // the browser half. Starts its own Vite dev server (a free port, its own cache folder, no file watching: a running dev
 // server is not touched), opens every board's 3D tab with `shot=1` (the default look forced, the big class maps, no
-// controls) in Chromium, waits for the viewer's ready hooks (never a fixed wait), and asks `__m3d.shot()` for four
-// frames at ~2x the published size: top and bottom (orthographic), iso (KiCad's angled direction, the 3D tab's
-// perspective) and top_bare (the parts hidden: the alignment check's reference). Writes PNG frames + frames.json to
+// controls) in Chromium, waits for the viewer's ready hooks (never a fixed wait), and asks `__m3d.shot()` for five
+// frames at ~2x the published size, each framed by the board (parts over it included; a part past the outline, as
+// Nano's USB-C plug, runs off the edge): top and bottom (orthographic), iso (KiCad's angled camera: its direction and
+// its orthographic projection, whatever the 3D tab's field of view; docs/SITE.md section 37), and top_bare / iso_bare
+// (the parts hidden: the checks' references: the home photo's alignment, the angled camera against KiCad's). Writes
+// PNG frames + frames.json to
 // FRAMES/<board>/, then runs the Python half: tools/site_shots.py --data DIR --frames FRAMES --check (crop, resize,
 // AVIF, the home photo in the new thumb's board box, board.json / index.json, the checks).
 //   DIR     the site data: public/data if it exists (CI), else ../work/site/data (local); after `npm run glb`
@@ -12,6 +15,8 @@
 //   browser PW_CHANNEL (e.g. msedge; on Windows msedge by default), else Playwright's Chromium (CI); PW_SWIFTSHADER=1
 //           draws in software as GitHub's runner does
 //   python  PYTHON, else the project's .venv, else python3 / python
+//   --iso-fov DEG  measurements only: the angled frames as a perspective at DEG degrees (35 = the angled shot before
+//                  docs/SITE.md section 37: the 3D tab's fov at its fit distance); use with --frames DIR --frames-only
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
@@ -30,6 +35,7 @@ const publicData = path.join(site, "public", "data");
 const dataDir = path.resolve(opt("data", fs.existsSync(publicData) ? publicData : path.join(root, "work", "site", "data")));
 const framesDir = path.resolve(opt("frames", path.join(root, "work", "site", "shots", "frames")));
 const LONG = Number(opt("long", "2400"));              // the frame's long side: ~2x the published 1200 px
+const ISO_FOV = opt("iso-fov", "") ? Number(opt("iso-fov", "")) : undefined;
 if (!fs.existsSync(path.join(dataDir, "index.json"))) throw new Error(`no site data in ${dataDir} (tools/site_data.py first)`);
 const index = JSON.parse(fs.readFileSync(path.join(dataDir, "index.json"), "utf8"));
 const boards = opt("boards", "") ? opt("boards", "").split(",") : index.boards.map((b) => b.id);
@@ -81,9 +87,11 @@ async function shoot(B) {
     const fd = path.join(framesDir, B);
     fs.mkdirSync(fd, { recursive: true });
     const views = {};
-    for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true]]) {
+    for (const [name, view, bare] of [["top", "top", false], ["bottom", "bottom", false], ["iso", "iso", false], ["top_bare", "top", true],
+      ["iso_bare", "iso", true]]) {
       const ts = Date.now();
-      const r = await page.evaluate(([v, long, b]) => window.__m3d.shot({ view: v, long, bare: b }), [view, LONG, bare]);
+      const r = await page.evaluate(([v, long, b, fov]) => window.__m3d.shot({ view: v, long, bare: b, fov: fov ?? undefined }),
+        [view, LONG, bare, view === "iso" ? ISO_FOV ?? null : null]);
       r.ms_all = Date.now() - ts;
       if (r.look !== r.def) throw new Error(`the shot's look ${r.look} is not the board's default ${r.def}`);
       fs.writeFileSync(path.join(fd, `${name}.png`), Buffer.from(r.png.replace(/^data:image\/png;base64,/, ""), "base64"));

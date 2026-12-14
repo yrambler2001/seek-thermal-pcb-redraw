@@ -4,7 +4,10 @@
 // a uniform change (instant). All copper under the mask is ONE class: one colour.
 // URL: `look=<code>`, e.g. `L2-P1-E0-s1.00-c0.00-g0.30-w4.0-pl1.60-paE9C577-cmBE7A5B` = rig, palette, outline, light
 // strength, contrast, gloss, outline width, parts lightness, then manual colours as `-<key><RRGGBB>` (COLOUR_KEYS).
-// Without `look` each board shows its DEFAULT (the owner's blue or green setting, by the board's mask colour).
+// Two more numbers are written only when they differ from their default (docs/SITE.md section 37): `fv<deg>` the
+// camera's field of view (default 45 degrees, the owner's choice; `fv0` = orthographic, as KiCad's renders) and
+// `pg<x.xx>` the parts' gloss (default 0.60, the owner's choice; `pg1.00` = the parts as loaded). Without `look` each
+// board shows its DEFAULT (the owner's blue or green setting, by the board's mask colour).
 import * as THREE from "three";
 import type { BoardMeta, LookPalette } from "../types";
 
@@ -19,6 +22,8 @@ export interface LookCfg {
   g: number;       // gloss (L2 / L3: the mask's specular strength)
   w: number;       // outline width, mil (soft halo: its reach)
   pl: number;      // parts lightness: the parts' exposure (the board is not tone mapped in L1-L3; L0 compensates)
+  fv: number;      // field of view, degrees: 0 = orthographic (as KiCad's renders), else a perspective (default 45)
+  pg: number;      // parts gloss: each part's roughness r drawn as r ^ pg (default 0.6; 1 = as loaded, 0 = matte, 3 = glossy)
   col: Partial<Record<ColourKey, string>>;   // manual colours ("#RRGGBB"), both faces; unset = the palette's
 }
 
@@ -51,7 +56,14 @@ export function paletteOf(m: BoardMeta, side: "F" | "B", pal: Pal): LookPalette 
 }
 export const EDGE_NAMES = ["None", "Thin dark outline", "Soft shadow"];
 
-const DEF = { s: 1, c: 0, w: 4 };
+// fv: the 3D tab's default field of view, 45 degrees (the owner, 2026-12-14); the Overview's angled image stays
+// orthographic as KiCad's (Model3D shot). pg: the parts' default gloss 0.60 (the owner, 2026-12-14: a little more matte
+// than the parts as loaded, pg 1.00), every board, the shots too
+const DEF = { s: 1, c: 0, w: 4, fv: 45, pg: 0.6 };
+/** The field of view slider's range (degrees; 0 = orthographic) and the parts gloss slider's. */
+export const FV_MAX = 70, FV_STEP = 5, PG_MAX = 3;
+/** "orthographic" / "35°" */
+export const fovName = (fv: number) => (fv > 0 ? `${fv}°` : "orthographic");
 const DEF_G: Record<Rig, number> = { L0: 0, L1: 0, L2: 0, L3: 0.3 };
 // the parts' lightness (exposure) per rig, chosen on renders (work/site/looks/LOOKS.md); L1 also has a front key
 export const DEF_PL: Record<Rig, number> = { L0: 1, L1: 1.1, L2: 1.1, L3: 1.05 };
@@ -82,11 +94,24 @@ export function parseLook(v: string | null): LookCfg | null {
   const rig = (["L0", "L1", "L2", "L3"].includes(p[0]) ? p[0] : "L2") as Rig;
   const pal = (["PB", "PG", "P1", "P2", "P3"].includes(p[1]) ? p[1] : "P1") as Pal;
   const e = Number((p[2] ?? "E0").slice(1));
-  const cfg: LookCfg = { rig, pal, edge: (e === 1 || e === 2 ? e : 0), s: DEF.s, c: DEF.c, g: DEF_G[rig], w: DEF.w, pl: DEF_PL[rig], col: {} };
+  const cfg: LookCfg = {
+    rig, pal, edge: (e === 1 || e === 2 ? e : 0), s: DEF.s, c: DEF.c, g: DEF_G[rig], w: DEF.w, pl: DEF_PL[rig], fv: DEF.fv,
+    pg: DEF.pg, col: {},
+  };
   for (const t of p.slice(3)) {
     const pm = /^pl(\d+(?:\.\d+)?)$/.exec(t);
     if (pm) {
       cfg.pl = Math.min(2.5, Math.max(0.4, Number(pm[1])));
+      continue;
+    }
+    const fm = /^fv(\d+(?:\.\d+)?)$/.exec(t);
+    if (fm) {
+      cfg.fv = Math.min(FV_MAX, Math.max(0, Math.round(Number(fm[1]))));
+      continue;
+    }
+    const gm = /^pg(\d+(?:\.\d+)?)$/.exec(t);
+    if (gm) {
+      cfg.pg = Math.min(PG_MAX, Math.max(0, Number(gm[1])));
       continue;
     }
     const mc = /^(cu|ba|ed|pa|si|sd|bg|cm)([0-9a-fA-F]{6})$/.exec(t);
@@ -108,8 +133,11 @@ export function lookString(c: LookCfg, full = true): string {
   const base = `${c.rig}-${c.pal}-E${c.edge}`;
   const cols = COLOUR_KEYS.filter((k) => c.col[k]).map((k) => `-${k}${c.col[k]!.slice(1).toUpperCase()}`).join("");
   const pl = full || Math.abs(c.pl - DEF_PL[c.rig]) > 1e-6 ? `-pl${c.pl.toFixed(2)}` : "";
-  if (!full && c.s === DEF.s && c.c === DEF.c && c.g === DEF_G[c.rig] && c.w === DEF.w) return base + pl + cols;
-  return `${base}-s${c.s.toFixed(2)}-c${c.c.toFixed(2)}-g${c.g.toFixed(2)}-w${c.w.toFixed(1)}${pl}${cols}`;
+  // the field of view and the parts gloss only when not their default: the default looks' codes stay as they were
+  const fv = c.fv !== DEF.fv ? `-fv${Math.round(c.fv)}` : "";
+  const pg = Math.abs(c.pg - DEF.pg) > 1e-6 ? `-pg${c.pg.toFixed(2)}` : "";
+  if (!full && c.s === DEF.s && c.c === DEF.c && c.g === DEF_G[c.rig] && c.w === DEF.w) return base + pl + fv + pg + cols;
+  return `${base}-s${c.s.toFixed(2)}-c${c.c.toFixed(2)}-g${c.g.toFixed(2)}-w${c.w.toFixed(1)}${pl}${fv}${pg}${cols}`;
 }
 
 /** Two look strings that draw the same (normalised). */
@@ -131,6 +159,7 @@ export function startOptions(def: string, dev: boolean): { id: string; name: str
     one("measured", "This board's measured colours", { pal: "P1" }),
     one("kicad", "KiCad colours", { pal: "P3" }),
     one("outline", "With a thin outline", { edge: 1 }),
+    one("orthographic", "Orthographic camera (as KiCad's renders)", { fv: 0 }),
   ].filter((o, i) => i === 0 || !sameLook(o.look, def));
   if (dev) opts.push({ id: "current", name: "The old look (dev site only)", look: "current" });
   return opts;

@@ -10,15 +10,23 @@
 // (`look=current`) for comparison.
 // URL state: cam = camera position + target in mm ("px,py,pz,tx,ty,tz"; followed on back / forward / a pasted link),
 // parts=0 hides the parts, skin=photo, look, part. The Customise drawer is local state (not in the URL).
+// The projection (docs/SITE.md section 37): the look's field of view (`fv`, default 45 degrees; 0 = ORTHOGRAPHIC as
+// KiCad's renders). The controls, `cam` links, the fit and the zoom limits work on a REFERENCE perspective camera (fov
+// 35); the picture is drawn by a camera that follows it (drawCam): orthographic with the reference's size at the
+// target, or a perspective at the look's angle on the same line of sight, as far as keeps the board's on-screen size
+// (a dolly zoom: only the perspective changes).
 // shot=1 (docs/SITE.md section 35: site/scripts/shots.mjs makes the Overview / home images with it): the board's
 // DEFAULT look whatever the URL or this device keeps, the big class maps, no phone gate, no `cam` written, the toolbar
-// hidden; `__m3d.shot()` draws one frame with its own camera (top / bottom orthographic, angled as KiCad's iso) at a
-// given size into the canvas and returns it as PNG with the board's box in its pixels (the home photo's mapping).
+// hidden; `__m3d.shot()` draws one frame with its own camera (top / bottom orthographic, angled = KiCad's iso camera:
+// its direction and its orthographic projection) at a given size into the canvas and returns it as PNG
+// with the board's box in its pixels (the home photo's mapping). Every frame is framed by the BOARD: the board and
+// every part over it; a part reaching past the outline (Nano's USB-C plug) is cut at the frame's edge.
 import { useEffect, useRef, useState } from "react";
 import {
-  CM_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, PAL_NAMES, RIG_NAMES, RIG_ORDER, contrastInEffect, defaultLook,
-  faceMaterial, faceUniforms, loadDataTexture, lookString, normHex, paletteOf, parseLook, resolvePalette, sameLook,
-  setFaceUniforms, startOptions, boardFamily, type ColourKey, type LookCfg, type Palette, type Rig,
+  CM_AUTO, COLOUR_KEYS, COLOUR_NAMES, EDGE_NAMES, FV_MAX, FV_STEP, PAL_NAMES, PG_MAX, RIG_NAMES, RIG_ORDER,
+  contrastInEffect, defaultLook, faceMaterial, faceUniforms, fovName, loadDataTexture, lookString, normHex, paletteOf,
+  parseLook, resolvePalette, sameLook, setFaceUniforms, startOptions, boardFamily, type ColourKey, type LookCfg,
+  type Palette, type Rig,
 } from "./looks";
 import "../looks.css";
 import * as THREE from "three";
@@ -41,6 +49,8 @@ type LookInfo = { F?: Palette; B?: Palette; auto?: Palette; side?: string; coil?
 // "apply to every board": the whole look string, kept on this device (localStorage) until switched off or reset
 const LOOK_ALL_KEY = "seek-thermal-pcb-redraw:look-all-boards";
 const BG_AUTO = "#1B222A";                          // ~ the 3D view's own background (a CSS gradient)
+// the reference camera's field of view (the controls, `cam` links, the fit; docs/SITE.md section 37)
+const REF_FOV = 35, REF_TAN = Math.tan(((REF_FOV / 2) * Math.PI) / 180);
 const PAL_KEY: Partial<Record<ColourKey, keyof Palette>> = { cu: "cu", ba: "bare", ed: "edge", pa: "finish", si: "silk" };
 
 let gl: boolean | null = null;                    // probed once, the probe's context released (site review 2, M1)
@@ -221,9 +231,97 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.8;
-    const camera = new THREE.PerspectiveCamera(35, el.clientWidth / el.clientHeight, 0.1, 5000);
+    // the REFERENCE camera: the controls turn, pan and zoom it; `cam` links, the fit and the zoom limits are its (fov 35)
+    const camera = new THREE.PerspectiveCamera(REF_FOV, el.clientWidth / el.clientHeight, 0.1, 5000);
     // free rotation (./turn.ts: no polar clamp, no drift), the axis legend bottom left
     const controls = new TurnControls(camera, renderer.domElement);
+    // the camera that DRAWS (docs/SITE.md section 37), following the reference: orthographic (the look's fv = 0: as
+    // KiCad's renders) with the reference's picture size at the target, or a perspective at the look's (default 45)
+    // angle, looking the same way, placed so the BOARD keeps its on-screen size and place (a dolly zoom: only the
+    // perspective changes). The plane through the board's centre keeps the orthographic picture's scale / k and the
+    // centre its place on screen: a plain dolly (k = 1) would let a tilted board's near half grow more than its far
+    // half shrinks (+9 % at 70 degrees in the angled view), so the camera goes back by k (dollyK), which gives the
+    // board's box its orthographic on-screen area at this orientation (k = 1 seen straight on); scaling about the
+    // board's centre (not the target, which a pan or an old link may put elsewhere) keeps a turn from moving it
+    const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 5000);
+    const perspCam = new THREE.PerspectiveCamera(REF_FOV, 1, 0.1, 5000);
+    let fovNow = 45;                                    // 0 = orthographic
+    let reach = 20;                                     // the model's radius about the board's centre (mm)
+    let sheetScale = 1;                                 // the phone sheet's picture scale (project)
+    let kNow = 1;
+    const fwd = new THREE.Vector3(), rgt = new THREE.Vector3(), upv = new THREE.Vector3(), cv = new THREE.Vector3();
+    const lat = new THREE.Vector3();
+    const hullArea = (p: number[][]) => {               // the convex hull's area of a few 2D points (monotone chain)
+      const q = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cr = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo: number[][] = [], hi: number[][] = [];
+      for (const v of q) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], v) <= 0) lo.pop(); lo.push(v); }
+      for (const v of q.reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], v) <= 0) hi.pop(); hi.push(v); }
+      const h = lo.slice(0, -1).concat(hi.slice(0, -1));
+      let a = 0;
+      for (let i = 0; i < h.length; i++) a += h[i][0] * h[(i + 1) % h.length][1] - h[(i + 1) % h.length][0] * h[i][1];
+      return Math.abs(a) / 2;
+    };
+    const dollyK = (tf: number) => {
+      if (!boardBox) return 1;
+      // the board box's corners about its centre in the camera's axes; at the fit framing (half height hf at the
+      // target) a point at depth z (toward the camera) lands at x / (k hf - z tf) in units of the picture's half height
+      const hf = fit() * REF_TAN, b = boardBox;
+      rgt.set(1, 0, 0).applyQuaternion(camera.quaternion);
+      upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
+      const pts: number[][] = [];
+      for (let i = 0; i < 8; i++) {
+        cv.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(centre);
+        pts.push([cv.dot(rgt), cv.dot(upv), cv.dot(fwd)]);
+      }
+      const area = (k: number) => hullArea(pts.map(([x, y, z]) => [x / (k * hf - z * tf), y / (k * hf - z * tf)]));
+      const want = hullArea(pts.map(([x, y]) => [x / hf, y / hf]));
+      let lo = 1, hi = 2;
+      const zmax = Math.max(...pts.map((p) => p[2]));
+      lo = Math.max(lo, ((zmax * tf) / hf) * 1.05);      // in front of the camera
+      if (!(want > 0) || area(lo) <= want) return lo;
+      for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (area(m) > want) lo = m; else hi = m; }
+      return (lo + hi) / 2;
+    };
+    const drawCam = (): THREE.OrthographicCamera | THREE.PerspectiveCamera => {
+      fwd.set(0, 0, 1).applyQuaternion(camera.quaternion);                 // target -> camera
+      const d = camera.position.distanceTo(controls.target), h = d * REF_TAN;   // the picture's half height at the target
+      const off = controls.target.distanceTo(centre);
+      let vc: THREE.OrthographicCamera | THREE.PerspectiveCamera, dist: number;
+      if (fovNow > 0) {
+        vc = perspCam;
+        perspCam.fov = fovNow;
+        perspCam.aspect = camera.aspect;
+        const tf = Math.tan(THREE.MathUtils.degToRad(fovNow / 2));
+        kNow = dollyK(tf);
+        dist = (kNow * h) / tf;                        // from the plane through the board's centre
+        // the axis through centre - k x (the centre's offset from the target across the view): the centre lands where
+        // the orthographic picture has it, the plane through it at scale 1 / k
+        lat.copy(centre).sub(controls.target);
+        lat.addScaledVector(fwd, -lat.dot(fwd));
+        perspCam.position.copy(centre).addScaledVector(lat, -kNow).addScaledVector(fwd, dist);
+      } else {
+        kNow = 1;
+        vc = orthoCam;
+        Object.assign(orthoCam, { left: -h * camera.aspect, right: h * camera.aspect, top: h, bottom: -h });
+        dist = Math.max(d, reach * 3) + off;            // the whole model in front of it
+        orthoCam.position.copy(controls.target).addScaledVector(fwd, dist);
+      }
+      vc.quaternion.copy(camera.quaternion);
+      vc.up.copy(camera.up);
+      // near / far around the model: the depth buffer's precision where the model is
+      const dc = vc.position.distanceTo(centre);
+      vc.near = vc === orthoCam ? Math.max(0.01, dc - reach * 1.5) : dc - reach > dist * 0.05 ? (dc - reach) * 0.8 : Math.max(0.005, dist * 0.02);
+      vc.far = dc + reach * 2 + 10;
+      const v = camera.view;                            // the phone sheet's view offset (project)
+      if (v?.enabled) vc.setViewOffset(v.fullWidth, v.fullHeight, v.offsetX, v.offsetY, v.width, v.height);
+      else vc.clearViewOffset();
+      vc.updateProjectionMatrix();
+      vc.updateMatrixWorld();
+      // a pan moves the target's plane with the pointer: that plane is drawn 1 / k as big
+      controls.viewScale = sheetScale / kNow;
+      return vc;
+    };
     // lights follow the board's size (set when the model is in); the "studio" lights of the old look and the L0 rig
     const key = new THREE.DirectionalLight(0xfff4e6, 1.6);
     const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5);
@@ -277,6 +375,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const centre = new THREE.Vector3();
     let modelBox = new THREE.Box3(new THREE.Vector3(-10, -2, -10), new THREE.Vector3(10, 2, 10));
     let modelShift = new THREE.Vector3();                // world = KiCad mm (x, ., y) - modelShift
+    let boardBox: THREE.Box3 | null = null;              // the board body (outline x thickness), world
     const fit = (aspect = camera.aspect) => {
       const hx = Math.max(Math.abs(modelBox.min.x - centre.x), Math.abs(modelBox.max.x - centre.x));
       const hz = Math.max(Math.abs(modelBox.min.z - centre.z), Math.abs(modelBox.max.z - centre.z));
@@ -294,10 +393,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       if (sheet.current > 0 && free >= 60) {
         const k = (free / H) * (fit(W / H) / fit(W / free));
         camera.setViewOffset(W * k, H * k, (W * k - W) / 2, (H * k) / 2 - free / 2, W, H);
-        controls.viewScale = k;
+        controls.viewScale = sheetScale = k;
       } else {
         camera.clearViewOffset();
-        controls.viewScale = 1;
+        controls.viewScale = sheetScale = 1;
       }
       camera.updateProjectionMatrix();
     };
@@ -358,9 +457,12 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       el.dataset.gold = g ? "#" + g.mat.color.getHexString(THREE.SRGBColorSpace).toUpperCase() : "";
       const c = partMats.find((p) => p.kind === "copper");
       el.dataset.coil = c ? "#" + c.mat.color.getHexString(THREE.SRGBColorSpace).toUpperCase() : "";
+      el.dataset.projection = fovNow > 0 ? `perspective ${fovNow}` : "orthographic";
     };
     const applyRig = (cfg: LookCfg | null) => {
       const rig = cfg?.rig ?? "L0", s = cfg?.s ?? 1;
+      // the projection: the look's field of view (the old look, dev site only: the old 35 degree perspective)
+      fovNow = cfg ? cfg.fv : REF_FOV;
       const softRig = rig === "L2" || rig === "L3";
       for (const [l, i] of [[key, 1.6], [fill, 0.5], [rim, 0.6], [keyB, 1.6], [fillB, 0.5], [hemi, 0.25]] as [THREE.Light, number][]) {
         l.intensity = softRig ? 0 : i;
@@ -403,6 +505,10 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         // lifted blacks stay neutral: a near-black with a faint tint (e.g. #050302) would turn visibly brown
         if (hsl.l < LIFT) p.mat.color.setHSL(hsl.h, Math.min(hsl.s, 0.1), LIFT, THREE.SRGBColorSpace);
       }
+      // the parts' gloss (docs/SITE.md section 37): every part's roughness r (plastic, metal, the coil, gold) drawn as
+      // r ^ pg: 1 = as above (the parts as loaded), 0 = all fully rough (matte), 3 = glossy; the looks' default 0.6
+      const pg = cfg?.pg ?? 1;
+      if (pg !== 1) for (const p of partMats) p.mat.roughness = Math.pow(p.mat.roughness, pg);
       // the manual colours outside the face shader: the board's side (the GLB body) and the background
       for (const b of bodyMats) {
         if (cfg?.col.sd) b.mat.color.set(cfg.col.sd);
@@ -551,52 +657,75 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     //   top / bottom: ORTHOGRAPHIC, straight down / up (as KiCad's renders and a straight photo), "up" = the board's
     //     top edge (bottom: seen from below, mirrored left-right, as the 3D tab's bottom view); the board's outline box
     //     in the frame's pixels is analytic (its corners projected): the home photo's mapping, no second render;
-    //   iso: the 3D tab's own perspective (its fov, its fit distance) from KiCad's angled render's direction
-    //     (kicad-cli pcb render --rotate -40,0,30: 50 degrees above the board, from its lower left, the board's
-    //     normal up), the frustum fitted to the projected model;
-    //   the frame holds every visible vertex of the WHOLE model (parts included: Nano's USB-C plug) + `margin`;
-    //   bare = the same camera with the parts hidden: only for the alignment check (the board's own silhouette).
+    //   iso: KiCad's angled render's camera (kicad-cli pcb render --rotate -40,0,30, measured on its bare renders:
+    //     docs/SITE.md section 37): 50 degrees above the board, from its lower left, the board's normal up, and
+    //     ORTHOGRAPHIC as KiCad's (whatever the 3D tab's field of view); `fov` draws it as a perspective (the
+    //     measurements: 35 = the angled shot before, the 3D tab's old fov at its fit distance);
+    //   the frame holds the BOARD and every part over it (each vertex's x / z clamped into the board's box, its height
+    //     kept) + `margin`: a part reaching past the outline (Nano's USB-C plug) runs off the frame's edge (`cut`);
+    //   bare = the same camera with the parts hidden: only for the checks (the board's own silhouette).
     const ISO_TILT = THREE.MathUtils.degToRad(40), ISO_TURN = THREE.MathUtils.degToRad(30);
     const ISO_DIR = new THREE.Vector3(-Math.sin(ISO_TURN) * Math.sin(ISO_TILT), Math.cos(ISO_TILT), Math.cos(ISO_TURN) * Math.sin(ISO_TILT));
-    const shot = (o: { view: View; long: number; bare?: boolean; margin?: number }) => {
+    const shot = (o: { view: View; long: number; bare?: boolean; margin?: number; fov?: number }) => {
       if (!loaded) throw new Error("shot: the model is not loaded yet");
       const t0 = performance.now();
-      const N = Math.round(o.long), mgK = o.margin ?? 0.02, ortho = o.view !== "iso";
+      const fv = o.view === "iso" ? (o.fov ?? 0) : 0;
+      const N = Math.round(o.long), mgK = o.margin ?? 0.02, ortho = !(fv > 0);
       const dir = o.view === "top" ? new THREE.Vector3(0, 1, 0) : o.view === "bottom" ? new THREE.Vector3(0, -1, 0) : ISO_DIR.clone();
-      const cam = ortho ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000) : new THREE.PerspectiveCamera(camera.fov, 1, 0.1, 5000);
-      cam.position.copy(centre).addScaledVector(dir, ortho ? Math.max(50, size * 10) : fit(1));
-      cam.up.set(0, ortho ? 0 : 1, ortho ? -1 : 0);
+      const cam = ortho ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000) : new THREE.PerspectiveCamera(fv, 1, 0.1, 5000);
+      // perspective: the 3D tab's fit distance for its reference fov, moved as the dolly zoom moves it for this fov
+      cam.position.copy(centre).addScaledVector(dir, ortho ? Math.max(50, size * 10) : (fit(1) * REF_TAN) / Math.tan(THREE.MathUtils.degToRad(fv / 2)));
+      if (o.view === "iso") cam.up.set(0, 1, 0); else cam.up.set(0, 0, -1);
       cam.lookAt(centre);
       cam.updateMatrixWorld(true);
       const partsWas = partNodes.map((n) => n.visible), hlWas = highlight.visible;
-      partNodes.forEach((n) => (n.visible = true));            // the frame: always the whole model
+      partNodes.forEach((n) => (n.visible = true));            // the frame: always with the parts
       highlight.visible = false;
-      // the exact extents of every visible vertex in the camera's frame (ortho: x, y; perspective: x / depth, y / depth)
-      const v = new THREE.Vector3(), mtx = new THREE.Matrix4();
+      // the exact extents in the camera's frame (ortho: x, y; perspective: x / depth, y / depth) of every visible vertex
+      // clamped into the board's box (x, z: KiCad's x, y; the height kept): the frame; of the whole model: what is cut
+      const v = new THREE.Vector3(), bb = boardBox;
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      let fx0 = Infinity, fx1 = -Infinity, fy0 = Infinity, fy1 = -Infinity;
+      const toCam = (p: THREE.Vector3) => {
+        p.applyMatrix4(cam.matrixWorldInverse);
+        const d = -p.z;
+        return [ortho ? p.x : p.x / d, ortho ? p.y : p.y / d, d];
+      };
       root.updateMatrixWorld(true);
       root.traverseVisible((ob) => {
         const mesh = ob as THREE.Mesh;
         const pos = mesh.isMesh ? mesh.geometry.getAttribute("position") : null;
         if (!pos) return;
-        mtx.multiplyMatrices(cam.matrixWorldInverse, mesh.matrixWorld);
         for (let i = 0; i < pos.count; i++) {
-          v.fromBufferAttribute(pos, i).applyMatrix4(mtx);
-          const d = -v.z, x = ortho ? v.x : v.x / d, y = ortho ? v.y : v.y / d;
+          v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+          const cx = bb ? THREE.MathUtils.clamp(v.x, bb.min.x, bb.max.x) : v.x, cz = bb ? THREE.MathUtils.clamp(v.z, bb.min.z, bb.max.z) : v.z;
+          const clamped = cx !== v.x || cz !== v.z, wy = v.y;
+          const [fx, fy, d] = toCam(v);
+          if (fx < fx0) fx0 = fx;
+          if (fx > fx1) fx1 = fx;
+          if (fy < fy0) fy0 = fy;
+          if (fy > fy1) fy1 = fy;
+          if (d < z0) z0 = d;                            // the depth range: the whole model (near / far)
+          if (d > z1) z1 = d;
+          let x = fx, y = fy;
+          if (clamped) [x, y] = toCam(v.set(cx, wy, cz));
           if (x < x0) x0 = x;
           if (x > x1) x1 = x;
           if (y < y0) y0 = y;
           if (y > y1) y1 = y;
-          if (d < z0) z0 = d;
-          if (d > z1) z1 = d;
         }
       });
+      const fit0 = [x0, y0, x1, y1];                     // the board's extents (before the margin)
       const mg = mgK * Math.max(x1 - x0, y1 - y0);
       x0 -= mg; x1 += mg; y0 -= mg; y1 += mg;
       const w = x1 - x0, h = y1 - y0;
       const W = w >= h ? N : Math.max(1, Math.round((N * w) / h)), H = w >= h ? Math.max(1, Math.round((N * h) / w)) : N;
       // square pixels: the frustum's shorter side widened to the rounded pixel count (centred)
       if (w / h > W / H) { const e = ((w * H) / W - h) / 2; y0 -= e; y1 += e; } else { const e = ((h * W) / H - w) / 2; x0 -= e; x1 += e; }
+      // in the frame's pixels (y down): the board's extents, and the sides where the whole model runs off the frame
+      const px = (x: number) => ((x - x0) / (x1 - x0)) * W, py = (y: number) => ((y1 - y) / (y1 - y0)) * H;
+      const fitPx = [px(fit0[0]), py(fit0[3]), px(fit0[2]), py(fit0[1])];
+      const cut = { left: fx0 < x0, top: fy1 > y1, right: fx1 > x1, bottom: fy0 < y0 };
       if (ortho) {
         const oc = cam as THREE.OrthographicCamera;
         Object.assign(oc, { left: x0, right: x1, top: y1, bottom: y0, near: z0 - 1, far: z1 + 1 });
@@ -649,9 +778,11 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       return {
         png, view: o.view, bare: !!o.bare, w: W, h: H, ortho,
         board_px: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], board_corners: corners,
+        // the board (+ the parts over it) in the frame's pixels before the margin; the sides the whole model runs off
+        fit_px: fitPx.map((q) => Math.round(q * 1000) / 1000), cut,
         look: look ? lookString(look) : "current", def: initial.current.def,
         renderer: String(dbg ? g.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)),
-        camera: { position: cam.position.toArray(), dir: dir.toArray(), up: cam.up.toArray(), frustum: [x0, y0, x1, y1], fov: ortho ? 0 : camera.fov },
+        camera: { position: cam.position.toArray(), dir: dir.toArray(), up: cam.up.toArray(), frustum: [x0, y0, x1, y1], fov: ortho ? 0 : fv },
         // where the time went (ms): the model's extents, the draw, the PNG
         ms: { frame: Math.round(t1 - t0), draw: Math.round(t2 - t1), png: Math.round(performance.now() - t2) },
       };
@@ -659,7 +790,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     // for the tests (and dev close-ups): where things are
     let frames = 0;                                     // frames drawn (the tests wait for frames, not for time)
     const toScreen = (p: THREE.Vector3) => {
-      const v = p.clone().project(camera), r = renderer.domElement.getBoundingClientRect();
+      const v = p.clone().project(drawCam()), r = renderer.domElement.getBoundingClientRect();
       return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
     };
     (window as unknown as { __m3d?: unknown }).__m3d = {
@@ -670,6 +801,16 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       boardCentreKicad: () => [centre.x + modelShift.x, centre.z + modelShift.z],
       targetKicad: () => [controls.target.x + modelShift.x, controls.target.z + modelShift.z],
       cameraState: () => ({ position: camera.position.toArray(), target: controls.target.toArray(), up: camera.up.toArray() }),
+      // the camera that draws: orthographic or a perspective at the look's fov (docs/SITE.md section 37)
+      projection: () => {
+        const c = drawCam();
+        return {
+          ortho: c === orthoCam, fov: fovNow, position: c.position.toArray(), distance: c.position.distanceTo(controls.target),
+          near: c.near, far: c.far, k: kNow, dir: new THREE.Vector3(0, 0, 1).applyQuaternion(c.quaternion).toArray(),
+        };
+      },
+      // the parts' materials as drawn (the parts gloss: their roughness), by kind
+      partMaterials: () => partMats.map((p) => ({ kind: p.kind, roughness: p.mat.roughness, metalness: p.mat.metalness })),
       gizmoBalls: () => gizmo.ballsOnPage(),
       // look along an axis as the legend's balls do ("top", "bottom", "front", "back", "left", "right"), instantly
       axisView: (name: string | number[]) => {
@@ -798,7 +939,13 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       });
       if (!partNodes.length) model.traverse((o) => { if (/^[A-Z]+[0-9]+$/.test(o.name)) partNodes.push(o); });
       // the pivot: the board body's centre (outline, mid-thickness); without one, the model's
-      if (pcbMesh) new THREE.Box3().setFromObject(pcbMesh).getCenter(centre);
+      if (pcbMesh) {
+        boardBox = new THREE.Box3().setFromObject(pcbMesh);
+        boardBox.getCenter(centre);
+      }
+      // the model's radius about it (the drawing camera's near / far)
+      reach = Math.max(1, ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => new THREE.Vector3(i & 1 ? modelBox.max.x : modelBox.min.x,
+        i & 2 ? modelBox.max.y : modelBox.min.y, i & 4 ? modelBox.max.z : modelBox.min.z).distanceTo(centre)));
       controls.maxDistance = fit() * 6;
       project();
       controls.minDistance = Math.max(0.5, size * 0.02);
@@ -833,7 +980,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     const onUp = (e: PointerEvent) => {
       if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 4) return;
       const r = renderer.domElement.getBoundingClientRect();
-      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), drawCam());
       const hit = ray.intersectObject(root, true).find((h) => h.object.visible);
       let o: THREE.Object3D | null = hit ? hit.object : null;
       while (o && !(o.name && partsByRef.has(o.name))) o = o.parent;
@@ -854,7 +1001,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       gizmo.draw(camera);
       // the environment turned with the camera: its bright ceiling up and behind the viewer, from every side
       if (envFollows) scene.environmentRotation.setFromQuaternion(envQ.copy(camera.quaternion).multiply(ENV_TILT));
-      renderer.render(scene, camera);
+      renderer.render(scene, drawCam());             // the reference camera's lights ride along (same orientation)
       frames++;
     };
     renderer.setAnimationLoop(loop);
@@ -1017,12 +1164,12 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
     window.clearTimeout(copiedTimer.current);
     copiedTimer.current = window.setTimeout(() => setCopied(""), 1500);
   };
-  const slider = (k: "s" | "c" | "g" | "pl" | "w", label: string, min: number, max: number, step: number, shown: string, opt: { off?: boolean; title?: string } = {}) => (
+  const slider = (k: "s" | "c" | "g" | "pl" | "pg" | "fv" | "w", label: string, min: number, max: number, step: number, shown: string, opt: { off?: boolean; title?: string; wrap?: boolean } = {}) => (
     <label className={"lk-slider" + (opt.off ? " lk-off" : "")} title={opt.title}>
       <span>{label}</span>
       <input type="range" min={min} max={max} step={step} value={cfg ? cfg[k] : 0} disabled={opt.off || !cfg}
              onChange={(e) => set({ [k]: Number(e.target.value) })} />
-      <code>{shown}</code>
+      <code className={opt.wrap ? "lk-wrap" : undefined}>{opt.wrap ? shown.replace("ortho", "ortho\u00AD") : shown}</code>
     </label>
   );
   const pick = <T extends string | number>(label: string, v: T, o: [T, string][], on: (v: T) => void) => (
@@ -1062,6 +1209,13 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
               : "How much lighter the copper under the mask is than the bare mask (0 = auto)" })}
           {slider("g", "Gloss", 0, 1, 0.05, cfg.g.toFixed(2), { off: cfg.rig === "L1" || cfg.rig === "L0", title: "The mask's sheen (soft matte and satin lighting)" })}
           {slider("pl", "Parts lightness", 0.5, 2, 0.05, cfg.pl.toFixed(2), { title: "How bright the parts are next to the board" })}
+          {slider("pg", "Parts gloss", 0, PG_MAX, 0.05, cfg.pg.toFixed(2), {
+            title: "How shiny the parts are: their plastic bodies, metal pins and the coil together (0 = fully matte, 1 = as the models come, higher = glossier)",
+          })}
+          {slider("fv", "Field of view", 0, FV_MAX, FV_STEP, fovName(cfg.fv), {
+            title: "The camera's perspective: orthographic (none, as KiCad's renders) up to a wide angle; the board keeps its size on screen",
+            wrap: true,
+          })}
           {cfg.edge > 0 && slider("w", "Outline width", 0.5, 8, 0.5, `${cfg.w.toFixed(1)} mil`)}
           <details className="lk-colours">
             <summary>Colours</summary>

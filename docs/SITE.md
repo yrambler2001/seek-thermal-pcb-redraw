@@ -307,8 +307,8 @@ boards in ~10 min):
 - no viewer photo shows the published photos' caption strip: where the strip would map into the frame, the top tile
   level and `preview_2048` are black, and `_photos.json` holds the strip-free source box (section 33);
 - a board with the 3D-render shots (`render3d/`, made later by `npm run shots`): their files, sizes, transparent
-  background, the whole model in frame, the default look and the home photo's alignment (section 35; the same check
-  as `tools/site_shots.py --check`).
+  background, the board and the parts over it in frame (section 37), the default look and the home photo's alignment
+  (section 35; the same check as `tools/site_shots.py --check`, which also checks the angled image against KiCad's).
 
 ## 7. Alignment: photo <-> board <-> SVG <-> JSON <-> 3D
 
@@ -1136,15 +1136,16 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   show through), cropped to the image's alpha + 1 % of the frame, Lanczos down to at most 1200 px (thumb 480 px), AVIF
   q60 (as KiCad's). Each frame is drawn at 2400 px on its long side (~2x) with MSAA and downscaled.
 - **Cameras**: top / bottom ORTHOGRAPHIC (as KiCad's renders and a straight photo: the parts do not lean, the hover
-  photo matches); the angled view is the 3D tab's own perspective (fov 35, its fit distance) from KiCad's angled render's
-  direction (`--rotate -40,0,30`: 50 degrees above the board, from its lower left, the board's normal up). Every frame
-  is fitted to the exact extents of every visible vertex of the WHOLE model (+ 2 %): nothing is cut.
-- **Nano's USB-C plug** (cut in KiCad's home render): in frame now. It reaches 9.4 mm past the 24.4 mm board, so the
-  image is 1:2 and the board fills ~71 % of its height: on the home tile the board is ~62 % of the tile's height
-  instead of ~86 % (the other eight boards lose nothing: their models stay within the outline's long side, their
-  board share of the tile is unchanged within 0.5 %). Kept (the agent's call): the plug is what the board looks like
-  (a USB stick), the board stays clearly readable at 62 %, and a board-only crop would cut the model again. A tile of
-  "the board + part of the plug" would be a small change in `site_shots.py` (the thumb's crop) if the owner prefers.
+  photo matches); the angled view is KiCad's angled render's camera, measured (section 37): `--rotate -40,0,30` = 50
+  degrees above the board, from its lower left, the board's normal up, ORTHOGRAPHIC (until section 37 it was the 3D
+  tab's 35 degree perspective at its fit distance: the "wide angle from lower down" the owner saw). Every frame is
+  fitted to the exact extents of every visible vertex of the BOARD and the parts over it (+ 2 %; section 37): a part
+  reaching past the outline runs off the frame's edge.
+- **Nano's USB-C plug** reaches 9.4 mm past the 24.4 mm board. First the frames held the whole model (the board ~71 %
+  of the image's height, ~62 % of the home tile's); the owner (2026-12-14, "crop nano to the board only"): framed by
+  the board like the other eight, the plug cut at the image's bottom edge (the angled image: its bottom right). The
+  rule is general (section 37) and changes nothing visible on the other eight boards (no part of theirs reaches past
+  the outline). Nano's board now fills 97.9 % of the tile's height (the others 94-98 %: the 1 % margin).
 - **Overview**: the 3D render by default; a small toggle "3D render" / "KiCad render" above the images switches all
   three; URL `render=kicad` (default omitted, like `skin=photo` and `pdf=1`; a history entry, so back returns), e.g.
   `#/b/Nano_PCB5070_REV_8?render=kicad`. Captions "3D render, top" / "KiCad render, top" ...; alt texts "3D render of
@@ -1162,8 +1163,9 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   `render3d/_bare_thumb.png`, not published) is the reference: the outline drawn at the analytic box vs the bare
   board (IoU, each side of the box sub-pixel), and the photo thumb's own outline vs the bare board; fails below IoU
   0.995 or beyond 0.25 px; also: every file, sizes (<= 1200 / 480; thumb_photo = thumb = shot_frames), a transparent
-  background, nothing at the frame's edge (the whole model in frame), the board's default look (blue boards `L2-PB-`,
-  green `L2-PG-`). All nine boards (GPU frames): IoU camera 0.99978-0.99999, IoU photo 0.99980-1.00000, box edges
+  background, nothing at the frame's edge (the board and the parts over it in frame; the sides where a part runs off
+  on purpose, `_shots.json` / board.json `shot_frames.cut`, are left out: Nano's plug), the board's default look (blue
+  boards `L2-PB-`, green `L2-PG-`), and (`site_shots.py --check`) the angled image against KiCad's (section 37). All nine boards (GPU frames): IoU camera 0.99978-0.99999, IoU photo 0.99980-1.00000, box edges
   camera <= 0.046 px, photo <= 0.114 px (thumb px); at the 2400 px frame the analytic box vs the drawn silhouette
   <= 0.123 px. (KiCad's thumb: IoU 0.998-0.9999, edges <= 0.12 px.)
 - **Where they are made**: in pages.yml's **web** job, between `npm run glb` and `npm run build`: it already has Node,
@@ -1177,8 +1179,9 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
 - **One command, locally and in CI**: `npm run shots` in `site/` (`site/scripts/shots.mjs`): its own Vite dev server
   (a free port, its own cache folder `node_modules/.vite-shots`, no file watching: the owner's dev server is not
   touched) over the data folder (`public/data` in CI, else `work/site/data`; `--data DIR`), every board's
-  `#/b/<B>/3d?shot=1` in a fresh browser context, waits for the viewer's ready hooks (never a fixed wait), four frames
-  per board via `__m3d.shot()` (PNG; `--long N`, default 2400) into `work/site/shots/frames/<B>/` (git-ignored), then
+  `#/b/<B>/3d?shot=1` in a fresh browser context, waits for the viewer's ready hooks (never a fixed wait), five frames
+  per board via `__m3d.shot()` (top, bottom, iso, top_bare, iso_bare; PNG; `--long N`, default 2400) into
+  `work/site/shots/frames/<B>/` (git-ignored), then
   `python tools/site_shots.py --data DIR --frames FRAMES --check` (PYTHON, else the project's .venv, else python3).
   Browser: PW_CHANNEL (Windows default: the installed Edge), else Playwright's Chromium; `PW_SWIFTSHADER=1` draws in
   software as the runner does. `--frames-only` skips the Python half; `--boards A,B` some boards.
@@ -1207,10 +1210,10 @@ did not look like the 3D tab, whose default looks are the owner's fixed Blue / G
   change run `npm run shots` again. Contact sheets for review: `work/site/shots/contact_{dark,light}.png` (top / bottom
   / angled / home tile / tile + photo at 50 %), `compare_{dark,light}.png` (KiCad vs 3D render).
 - **Tests** (`site/tests/shots.spec.ts`, desktop + phone): the Overview's default (3D render: sources, captions, alt
-  texts, transparent corners, nothing on the border), the toggle (`render=kicad`, aria-pressed, reload, back, the link,
+  texts, transparent corners, nothing on the border but where Nano's plug runs off: section 37), the toggle (`render=kicad`, aria-pressed, reload, back, the link,
   back to the 3D render), both themes (the backdrop under the transparent corner, dark / light), all nine boards'
   three images, data without shots (KiCad's, no toggle), the home tiles (3D kind, alt text, size = `thumb_size`, the
-  model not cut), the shot mode (the default look despite a kept and a linked look; a frame of the asked size with
+  board in frame and filling it: section 37), the shot mode (the default look despite a kept and a linked look; a frame of the asked size with
   transparent corners and the board box inside; the view restored, no `cam`). smoke.spec.ts's hover test checks the
   photo on the new render's board on all nine boards (same screen box, alpha box = `thumb_board_px` within 1 px, the
   photo's board on the render's solid pixels > 0.97). Results (desktop + phone projects; each skips the other's
@@ -1262,3 +1265,98 @@ Sans is much wider than Windows' Segoe UI; Verdana on Windows gives the same num
   host's load (one "old" pass took 19-24 s a load). A container started with
   `--cpus 4` but 12 visible CPUs is no proxy: SwiftShader then runs 12 threads on 4 CPUs of quota, ~3x slower (the
   drag tests timed out there); pin the CPUs instead.
+
+## 37. KiCad's camera for the angled image, the "Field of view" and "Parts gloss" sliders (the owner, 2026-12-14)
+
+The owner compared the Overview's angled image with KiCad's (Nano_PCB5070_REV_8, S304_Nano_27FPS): KiCad's has the
+better proportions, ours looked from lower down with a strong wide angle. Then: "i would like a fov slider in settings
+of 3d tab", "default fov ... on 3d tab should be 45", "also i would like a parts gloss slider on the 3d render",
+"parts gloss should be 0.6 by default", and "crop nano to the board only".
+
+- **KiCad's camera, measured** (`work/site/angled/measure/`: `kicad_bare.py`, `measure.py`, results): kicad-cli 10.0.8
+  renders of the BARE boards (every model hidden, as step_render's bare render) from scratch copies, with the iso job's
+  own arguments (`--side top --rotate -40,0,30 --zoom 0.8`, 1600 x 1200), also with `--perspective`, and sign checks
+  (`--rotate 0,0,30` turns the board counter-clockwise on screen; `-40,0,0` brings the board's front edge, KiCad +y,
+  nearer with the top face up). The board outline (geometry.json, extruded by its thickness) projected with candidate
+  cameras and fitted to KiCad's silhouette by a SIMILARITY only (one scale + a shift; no rotation, shear or aspect):
+  * view = Rx(ax) Ry(ay) Rz(az) on KiCad's 3D frame (X = x, Y = -y, Z out of the top face; 3d-viewer camera.cpp: the
+    board turned about its normal first, then tilted about the screen's x), orthographic: IoU 0.9991 / 0.9987 / 0.9971
+    (S304_Nano_27FPS / Nano / Compact_Pro), mean boundary 0.14-0.28 px of KiCad's frame; the other order (Rz Rx): IoU
+    0.81-0.87, 21-26 px; z sign flipped: 0.28-0.74. A free fit of the three angles and the perspective (1 / distance)
+    lands at (-40.15, 0.01, 29.94) / (-39.86, 0.02, 30.04) / (-40.12, -0.05, 29.94) degrees and 1 / distance 0.0003 /
+    0 / 0.0006 per mm: orthographic. KiCad's `--perspective` render needs 0.016-0.033 per mm (a 30-60 mm camera), and
+    the plain orthographic camera fits it only at IoU 0.89-0.93: site_data's renders (no `--perspective`) are
+    orthographic; the "~1.2x near / far" the owner saw is not in KiCad's image (it was ours).
+  * In the viewer's world (X = KiCad x, Y up, Z = KiCad y) that camera looks from (-sin 30 sin 40, cos 40, cos 30
+    sin 40) = (-0.321, 0.766, 0.557), up = the board's normal: the direction the angled shot already had; what was
+    wrong was the projection (the 3D tab's 35 degree perspective at its fit distance).
+- **The angled image now**: `__m3d.shot({view: "iso"})` draws with that direction and an ORTHOGRAPHIC camera (whatever
+  the 3D tab's field of view; `fov` asks for a perspective, for measurements: `npm run shots -- --iso-fov 35 --frames
+  DIR --frames-only` draws the old angled frames). Agreement with KiCad, all nine boards (frames at 2400 px):
+  * bare angled frame vs KiCad's bare render (image to image, similarity fit): IoU 0.9972-0.9990, mean boundary
+    0.12-0.34 px, max <= 1.9 px of KiCad's frame; the old angled shot: IoU 0.912-0.957, 5.6-18.4 px, up to 49 px;
+  * with the parts vs KiCad's published `render/iso.avif` (alpha >= 0.85: KiCad's floor shadow reaches ~0.8): IoU
+    0.9963-0.9988, mean boundary 0.15-0.33 px, p99 <= 1.5 px; the old one 0.909-0.954, 7.3-16.4 px. The parts stand
+    up on both, so the tilt's sign is KiCad's too (a bare silhouette cannot tell +40 from -40).
+  * The check (`tools/site_shots.py --check`, every run of `npm run shots`; recomputed from the published files and
+    stored in `_shots.json` `angled`): (a) `render3d/iso.avif` vs `render/iso.avif`, (b) the bare angled frame's
+    alpha (`render3d/_iso_bare.png`, not published) vs the outline projected with KiCad's camera; each IoU >= 0.99 and
+    mean boundary <= 1 px (ANGLED_IOU_MIN, ANGLED_BD_MAX; the old shot fails both by far). Now: (a) IoU 0.9963-0.9984,
+    mean 0.17-0.32 px; (b) IoU 0.9954-0.9991, mean 0.16-0.57 px. Contact sheets (KiCad | before | after, both
+    backdrops): `work/site/angled/contact_angled_{dark,light}.png`.
+- **Framed by the board** (all shots, all boards; the owner: "crop nano to the board only"): the frame's extents are
+  every visible vertex with its x / z clamped into the board body's box (the outline's box; the height kept), so the
+  parts over the board are in frame (in the angled view: up to their tops) and a part past the outline runs off the
+  edge; the whole model's extents give the sides cut (`cut` in frames.json, `_shots.json`, board.json
+  `shot_frames.cut`). site_shots.py crops to the alpha + 1 % within the board's extents + 1 % (`fit_px`); the
+  "nothing at the frame's edge" and "transparent corners" checks skip the cut sides. On the other eight boards no part
+  reaches past the outline: their frames keep their sizes, the board boxes move <= 0.11 px (S206_32FPS, S304_9FPS
+  bit-identical), mean pixel difference <= 0.14 levels. Nano: frames 1202 x 2400 -> 1629 x 2400, the board 70.8 % ->
+  97.9 % of the home tile's height; the plug is cut at the bottom (top, bottom, tile) / bottom right (angled). The
+  home photo's alignment is unchanged (IoU camera 0.99985-0.99999, photo 0.99986-1.00000, box edges <= 0.055 / 0.114
+  px).
+- **"Field of view"** (Customise, under "Parts gloss"): 0-70 degrees in steps of 5, shown as "orthographic" at 0 and
+  "45°" etc.; DEFAULT 45 degrees (the owner's choice; the 3D tab had a fixed 35 before), "Orthographic camera (as
+  KiCad's renders)" in Start from. Look token `fv<deg>`, written only when not 45 (`fv0` = orthographic); old links
+  and kept looks without it get 45; it travels in `look=`, "apply to every board" and copy link like the other
+  numbers. How: the controls keep turning a REFERENCE perspective camera (fov 35): `cam` links (position, target, up),
+  the fit, the view buttons, the axis legend, the zoom limits and the pan keep their meaning at every field of view.
+  The picture is drawn by a camera that follows it every frame (Model3D `drawCam`), looking the same way:
+  orthographic with the reference's picture height at the target, or a perspective at the look's angle, placed so the
+  plane through the board's centre has the orthographic picture's scale / k and the centre its place on screen
+  (scaled about the board's centre, not the target: a pan or an old link may put the target elsewhere, and a turn
+  would then move the board). k >= 1 gives the board's box (outline x thickness) its orthographic on-screen area at
+  the current orientation (k = 1.00 seen straight on; 1.03 at 35 degrees in the angled view): with k = 1 (a plain
+  dolly zoom) a tilted board's near half grows more than its far half shrinks (+9 % at 70 degrees in the angled
+  view). Measured (Compact_Pro, the board outline's box on screen, sqrt of its area
+  against orthographic): top view +0.05 / +0.11 / +0.14 / +0.16 / +0.24 % at 15 / 35 / 45 / 50 / 70 degrees, angled
+  view +0.03 / +0.22 / +0.41 / +0.53 / +0.92 %; the board's centre stays put. Near / far follow the model (the depth
+  buffer's precision where the model is). Picking, the screen positions (tests), full screen and the phone sheet's
+  view offset use the drawing camera; a pan moves the target's plane with the pointer (its scale 1 / k).
+- **"Parts gloss"** (next to "Parts lightness"): 0-3 in steps of 0.05; each part's roughness r (the plastic bodies,
+  the metal pins, the coil's copper, the gold contacts: all together) is drawn as r ^ gloss: 1.00 = the parts as
+  loaded (the GLB fix-up and the looks: plastic 0.5 / 0.42, metal 0.32, coil 0.42, gold 0.35), 0 = all fully rough
+  (matte), 3 = r^3 (0.03-0.13: clear, sharp reflections). DEFAULT 0.60 (the owner's choice: r^0.6, a little more
+  matte than as loaded), every board, the Overview / home images too (made again). Look token `pg<x.xx>`, written only
+  when not 0.60 (`pg1.00` = the parts as loaded); old links without it get 0.60. The board faces and the board's side
+  are not touched (their own materials). The hint (hover): "How shiny the parts are: their plastic bodies, metal pins
+  and the coil together (0 = fully matte, 1 = as the models come, higher = glossier)". On S304_Nano_27FPS's angled
+  view the parts' pixels move by 7.1 (1.00), 17.9 (3.00), 6.5 (0.00) levels on average against the default; the
+  board's pixels not at all.
+- The default look's code is unchanged (`L2-PB-E0-s1.00-c0.00-g0.30-w4.0-pl1.60` / `L2-PG-...`: neither token is
+  written at its default); what it draws changed twice by the owner's choices: a 45 degree perspective with the
+  dolly instead of the fixed 35 degrees, parts at gloss 0.60. The 3D tab's "angled" button keeps its own direction
+  ((0.5, 0.62, 0.75), not KiCad's: the owner has not decided that).
+- The drawer's value column is 6.4em (was 4.6em) so "orthographic" fits; with a wider monospace font (DejaVu Sans
+  Mono on Linux) it breaks at a soft hyphen ("ortho-graphic") instead of running out of its box.
+- **Tests** (`site/tests/camera.spec.ts`, new): the tokens round-trip (both written, clamped, the defaults dropped,
+  `fv0`, `pg1.00`, short links); the drawer's two sliders (next to Parts lightness, values and hints, the keyboard,
+  the value fits its box), Start from (default, orthographic), apply to every board, reset; the board's size on
+  screen within 3 % from orthographic to 70 degrees (top and angled) and its centre within 2 px; at 0 and 65 degrees:
+  a `cam` link (its target off the board's centre), the drawing camera looking the same way, a straight drag keeping
+  the board's centre on a line (< 3 px), the top button, picking a part, the axis legend, wheel zoom to both limits,
+  full screen; the phone sheet at 65 degrees; the parts gloss (default = r^0.6, `pg0.60` = the
+  same pixels, 1.00 / 3.00 / 0.00 change the parts' pixels and not one of the board's); the angled shot = KiCad's
+  direction, orthographic, Nano cut at the bottom. Changed (the framing): `shots.spec.ts`'s Overview, nine-board and
+  home-tile tests (the cut sides from board.json; Nano's plug runs off the bottom; the board fills >= 93 % of the
+  tile both ways) and the shot-mode test (the angled frame orthographic; Nano's board fills the top frame).

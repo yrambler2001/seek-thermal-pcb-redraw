@@ -133,8 +133,10 @@ export interface BoardMeta {
   // the same images made by the site's own 3D view in the board's default look (render3d/, docs/SITE.md section 35:
   // npm run shots); the Overview shows them by default, KiCad's `renders` with `render=kicad`
   shots?: Partial<Record<"top" | "bottom" | "iso" | "thumb" | "thumb_photo", string>> | null;
-  // the board's box in render3d/top.avif / thumb.avif (px, edge convention): analytic (the orthographic shot camera)
-  shot_frames?: Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }> | null;
+  // the board's box in render3d/top.avif / thumb.avif (px, edge convention): analytic (the orthographic shot camera);
+  // `cut`: the image sides a part past the outline runs off on purpose (framed by the board: Nano's plug; section 37)
+  shot_frames?: (Record<"top" | "thumb", { size: [number, number]; board_px: [number, number, number, number] }>
+    & { cut?: Partial<Record<"top" | "bottom" | "iso" | "thumb", string[]>> }) | null;
   shot_look?: string | null;
   skin: (Record<"F" | "B", SkinFace> & {
     outline_mm: number[][][];

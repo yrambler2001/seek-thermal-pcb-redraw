@@ -564,7 +564,8 @@ def alpha_of(f: Path) -> np.ndarray:
 def check_shots(B: str, out: Path, problems: list) -> dict | None:
     """The shots of one board, when it has them (None: no render3d/, e.g. pages.yml's data job): every image there,
     the sizes (at most 1200 / 480 px; thumb_photo = thumb = shot_frames.thumb), a transparent background (alpha 0 at
-    the corners) and the whole model in frame (nothing at the frame's edge), the board's default look, and the home
+    the corners) and the board with the parts over it in frame (nothing at the frame's edge but a part past the
+    outline: the sides `cut` in _shots.json), the board's default look, and the home
     photo's alignment: the bare board (parts hidden, the same camera) against the outline drawn at the analytic board
     box, and against the photo's own outline, IoU >= SHOT_IOU_MIN and each side of the box within SHOT_EDGE_MAX_PX."""
     bout = out / "boards" / B
@@ -599,11 +600,16 @@ def check_shots(B: str, out: Path, problems: list) -> dict | None:
         lim = SHOT_THUMB if k.startswith("thumb") else SHOT_MAX
         if max(im.size) > lim:
             problems.append(f"{B}: {SHOT_DIR}/{k}.avif is {im.size}, more than {lim} px")
-        if k != "thumb_photo" and max(a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]) > 8:
+        # the corners transparent, except where the frame cuts a part past the outline on purpose (docs/SITE.md
+        # section 37: framed by the board; Nano's USB-C plug runs off the bottom / the angled view's bottom right)
+        cut = set((s.get("images") or {}).get("top" if k == "thumb" else k, {}).get("cut") or [])
+        corners = {("top", "left"): a[0, 0], ("top", "right"): a[0, -1], ("bottom", "left"): a[-1, 0],
+                   ("bottom", "right"): a[-1, -1]}
+        if k != "thumb_photo" and max([v for c, v in corners.items() if not cut & set(c)] or [0]) > 8:
             problems.append(f"{B}: {SHOT_DIR}/{k}.avif: no transparent background (alpha at the corners)")
     for k, v in (s.get("images") or {}).items():
-        if v.get("edge_alpha", 255) > 8:
-            problems.append(f"{B}: the {k} frame cuts the model (alpha {v['edge_alpha']} at its edge)")
+        if v.get("edge_alpha", 255) > 8:        # (tools/site_shots.py: the sides not cut on purpose)
+            problems.append(f"{B}: the {k} frame cuts the board or a part over it (alpha {v['edge_alpha']} at its edge)")
     if sizes["thumb"] != sizes["thumb_photo"] or sizes["thumb"] != list(fr["thumb"]["size"]):
         problems.append(f"{B}: thumb {sizes['thumb']} / thumb_photo {sizes['thumb_photo']} / shot_frames {fr['thumb']['size']}")
     if sizes["top"] != list(fr["top"]["size"]):
