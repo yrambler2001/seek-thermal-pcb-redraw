@@ -23,6 +23,32 @@ const MIME: Record<string, string> = {
   ".pdf": "application/pdf", ".html": "text/html; charset=utf-8", ".png": "image/png",
 };
 
+// third-party-licences.md (Vite's build.license) lacks two texts the bundles need (site review 3, S6): the
+// @loaders.gl / @math.gl packages ship no licence file (their vis.gl repositories carry the same MIT text as
+// @probe.gl's, which does ship it), and three's GLTF example bundles meshoptimizer's decoder (MIT) under three's name.
+function licenceExtra(): Plugin {
+  let outDir = "";
+  return {
+    name: "licence-extra", apply: "build", enforce: "post",
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
+    closeBundle() {
+      const f = path.join(outDir, "third-party-licences.md");
+      if (!fs.existsSync(f)) return;
+      const read = (p: string) => fs.readFileSync(path.join(here, "node_modules", p), "utf-8").trim();
+      const vis = read("@probe.gl/env/LICENSE");
+      const mo = read("meshoptimizer/LICENSE.md");
+      fs.appendFileSync(f, [
+        "", "## Licence texts not shipped by the packages", "",
+        "### @loaders.gl/core, images, loader-utils, worker-utils; @math.gl/core, polygon, types, web-mercator (MIT)", "",
+        "These vis.gl packages ship no licence file; their repositories carry the vis.gl MIT licence:", "",
+        "```", vis, "```", "",
+        "### meshoptimizer's decoder (MIT), bundled with three.js's GLTF loader (three/examples/jsm/libs/meshopt_decoder.module.js)", "",
+        "```", mo.replace(/\s*\([^)]*@[^)]*\)/g, ""), "```", "",
+      ].join("\n"));
+    },
+  };
+}
+
 function skip(name: string) {
   return name.startsWith("_");
 }
@@ -61,7 +87,7 @@ export default defineConfig(({ command, isPreview }) => {
   const base = command === "build" || isPreview ? BASE : "/";
   return {
     base,
-    plugins: [react(), siteData(() => base)],
+    plugins: [licenceExtra(), react(), siteData(() => base)],
     // the bundled libraries' licence notices (MIT / ISC ... ask for them with every copy): dist/third-party-licences.md,
     // linked from About (site review 2, S8)
     build: { target: "es2022", chunkSizeWarningLimit: 900, license: { fileName: "third-party-licences.md" } },

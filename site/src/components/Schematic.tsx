@@ -61,9 +61,12 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
     if (!out.size) out.add(netParam);
     return out;
   }, [netParam, parts, data]);
+  const selPinQ = query.get("pin");
   const sheetOf = useCallback((): number => {
     if (selPart) {
-      const sy = data.symbols.find((s) => s.ref === selPart);
+      // a part drawn as several units (the MCU: 7 units on 4 sheets): the unit holding the selected pin
+      const units = data.symbols.filter((s) => s.ref === selPart);
+      const sy = units.find((s) => selPinQ && s.pins.some((q) => q.num === selPinQ)) ?? units[0];
       if (sy) return sy.s;
     }
     if (schNets.size) {
@@ -74,7 +77,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
       if (best) return best[0];
     }
     return 0;
-  }, [data, selPart, schNets]);
+  }, [data, selPart, selPinQ, schNets]);
   const sheetIdx = num(query, "sheet") ?? sheetOf();
   const sheet = data.sheets.find((s) => s.n === sheetIdx) ?? data.sheets[0];
 
@@ -104,7 +107,8 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   const zoomedFor = useRef("");
   useEffect(() => {
     if (!selPart || urlCam || zoomedFor.current === selPart) return;
-    const sy = data.symbols.find((s) => s.ref === selPart && s.s === sheet.n);
+    const here = data.symbols.filter((s) => s.ref === selPart && s.s === sheet.n);
+    const sy = here.find((s) => selPinQ && s.pins.some((q) => q.num === selPinQ)) ?? here[0];
     if (!sy) return;
     zoomedFor.current = selPart;
     const [x0, y0, x1, y1] = sy.bbox;
@@ -163,7 +167,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
     for (const sy of data.symbols) {
       if (sy.s !== sheet.n) continue;
       for (const q of sy.pins) if (Math.hypot(q.x - x, q.y - y) <= tol && q.net) {
-        setQuery({ part: sy.ref, net: pcbNetOf(sy.ref, q.num, q.net), pin: q.num }); return;
+        setQuery({ sheet: sheet.n, part: sy.ref, net: pcbNetOf(sy.ref, q.num, q.net), pin: q.num }); return;
       }
     }
     // a wire or a label
@@ -171,9 +175,9 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
       if (w.s !== sheet.n || !w.net) continue;
       const [x0, y0, x1, y1] = w.pts, dx = x1 - x0, dy = y1 - y0, L = dx * dx + dy * dy;
       const t = L ? Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / L)) : 0;
-      if (Math.hypot(x0 + t * dx - x, y0 + t * dy - y) <= tol) { setQuery({ net: netForSch(w.net), part: null, pin: null }); return; }
+      if (Math.hypot(x0 + t * dx - x, y0 + t * dy - y) <= tol) { setQuery({ sheet: sheet.n, net: netForSch(w.net), part: null, pin: null }); return; }
     }
-    for (const lb of data.labels) if (lb.s === sheet.n && lb.net && Math.hypot(lb.x - x, lb.y - y) <= tol * 3) { setQuery({ net: netForSch(lb.net), part: null, pin: null }); return; }
+    for (const lb of data.labels) if (lb.s === sheet.n && lb.net && Math.hypot(lb.x - x, lb.y - y) <= tol * 3) { setQuery({ sheet: sheet.n, net: netForSch(lb.net), part: null, pin: null }); return; }
     // a symbol body (the smallest)
     let best: string | null = null, area = Infinity;
     for (const sy of data.symbols) {
@@ -181,7 +185,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
       const [x0, y0, x1, y1] = sy.bbox;
       if (x >= x0 && x <= x1 && y >= y0 && y <= y1 && (x1 - x0) * (y1 - y0) < area) { area = (x1 - x0) * (y1 - y0); best = sy.ref; }
     }
-    setQuery({ part: best, net: null, pin: null });
+    setQuery({ sheet: sheet.n, part: best, net: null, pin: null });
   };
   // a schematic net -> the PCB net of one of its pins (so Layers understands the link)
   const netForSch = (sn: string): string => {
@@ -209,12 +213,16 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   // search: the sheets' texts (references, values, labels, pin names ...)
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<SchData["texts"]>([]);
+  const [miss, setMiss] = useState("");
   const doSearch = () => {
     const lo = q.trim().toLowerCase();
+    setMiss("");
     if (!lo) { setHits([]); return; }
     const sy = data.symbols.find((s) => s.ref.toLowerCase() === lo);
     if (sy) { setQuery({ sheet: sy.s, part: sy.ref, net: null, pin: null, z: null, cx: null, cy: null }); zoomedFor.current = ""; setHits([]); return; }
-    setHits(data.texts.filter((t) => t.t.toLowerCase().includes(lo)).slice(0, 60));
+    const found = data.texts.filter((t) => t.t.toLowerCase().includes(lo)).slice(0, 60);
+    setHits(found);
+    if (!found.length) setMiss(`No text on the sheets matches "${q.trim()}".`);
   };
   const goText = (t: SchData["texts"][number]) => {
     const z = fitZoom(o, vp.w, vp.h, 60, 40, 1);
@@ -238,6 +246,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
         <form className="lv-search" role="search" onSubmit={(e) => { e.preventDefault(); doSearch(); }}>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="reference or text; Enter" aria-label="Search the schematic" />
         </form>
+        {miss && <p className="small error" role="status">{miss}</p>}
         {hits.length > 0 && (
           <ul className="sch-hits small">{hits.map((t, i) => (
             <li key={i}><button className="linklike" onClick={() => goText(t)}>{t.t}</button> <span className="muted">{data.sheets.find((s) => s.n === t.s)?.name}</span></li>
@@ -283,9 +292,10 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
           <section>
             <h3>Net {netParam}</h3>
             {[...schNets].some((n) => n !== netParam) && <p className="small muted">in the schematic: {[...schNets].join(", ")}</p>}
-            <p className="small">{netWires.length} wires and {netPins.length} pins on this sheet;
+            <p className="small">{netWires.length} {netWires.length === 1 ? "wire" : "wires"} and {netPins.length} {netPins.length === 1 ? "pin" : "pins"} on this sheet;
               {sheetsWithNet.size > 0 && <> on sheets {[...sheetsWithNet].map((n) => data.sheets.find((s) => s.n === n)?.name).join(", ")}</>}</p>
-            {m && <p className="small"><a href={boardHref(m.id, "layers", { net: netParam })}>in Layers</a></p>}
+            {m && <p className="small"><a href={boardHref(m.id, "layers", { net: netParam })}>in Layers</a>{" · "}
+              <a href={boardHref(m.id, "3d", { stack: "1", net: netParam })}>in the 3D layer stack</a></p>}
           </section>
         )}
         {selPart && (
@@ -302,14 +312,15 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
                 <a href={boardHref(rb.board, "schematic", { part: rb.ref })}>in its own schematic</a></>}
             </p>
             <table className="pins small"><thead><tr><th>pin</th><th>name</th><th>net</th></tr></thead><tbody>
-              {(symbols.find((s) => s.ref === selPart) ?? data.symbols.find((s) => s.ref === selPart))?.pins.map((p) => (
+              {(symbols.find((s) => s.ref === selPart && selPinQ && s.pins.some((x) => x.num === selPinQ)) ?? symbols.find((s) => s.ref === selPart) ??
+                data.symbols.find((s) => s.ref === selPart))?.pins.map((p) => (
                 <tr key={p.num + p.x}><td>{p.num}</td><td>{pinName(p.name)}</td>
-                  <td><button className="linklike" onClick={() => setQuery({ net: pcbNetOf(selPart, p.num, p.net) || null, pin: p.num })}>{p.net || "-"}</button></td></tr>
+                  <td><button className="linklike" onClick={() => setQuery({ sheet: sheet.n, net: pcbNetOf(selPart, p.num, p.net) || null, pin: p.num })}>{p.net || "-"}</button></td></tr>
               ))}
             </tbody></table>
           </section>
         )}
-        {(selPart || netParam) && <p><button onClick={() => setQuery({ net: null, part: null, pin: null })}>clear</button></p>}
+        {(selPart || netParam) && <p><button onClick={() => setQuery({ sheet: sheet.n, net: null, part: null, pin: null })}>clear</button></p>}
       </aside>
     </div>
   );

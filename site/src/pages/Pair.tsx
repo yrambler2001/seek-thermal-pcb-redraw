@@ -41,8 +41,11 @@ export default function Pair({ index, pair, query }: { index: SiteIndex; pair: s
     sch.data?.symbols.find((s) => s.ref === pre(b) + ref)?.pins.find((q) => q.num === pin)?.net ?? null;
   const pick = (k: number, aPin: string) => {
     const m2 = p.mate[k];
-    setQuery({ j: k || null, jp: aPin, part: pre(m2.a.board) + m2.a.ref, net: schNet(m2.a.board, m2.a.ref, aPin), pin: null, sheet: null, z: null, cx: null, cy: null });
+    // pin = the sensor connector's pin: the pair schematic opens the unit / sheet holding it
+    setQuery({ j: k || null, jp: aPin, part: pre(m2.a.board) + m2.a.ref, net: schNet(m2.a.board, m2.a.ref, aPin), pin: aPin, sheet: null, z: null, cx: null, cy: null });
   };
+  const openNote = (a: string, b: string) =>
+    p.contacts.find((c) => !c.join && (c.pins.includes(a) || c.pins.includes(b)))?.note ?? "";
   const refBoard = (ref: string) => {
     const hit = Object.entries(p.prefixes ?? {}).filter(([, x]) => x && ref.startsWith(x)).sort((a, b) => b[1].length - a[1].length)[0];
     return hit ? { board: hit[0], ref: ref.slice(hit[1].length) } : null;
@@ -77,7 +80,9 @@ export default function Pair({ index, pair, query }: { index: SiteIndex; pair: s
                 <tr key={r.a_pin} className={k === j && r.a_pin === jp ? "sel" : undefined} onClick={() => pick(k, r.a_pin)}
                     tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(k, r.a_pin); } }}
                     aria-selected={k === j && r.a_pin === jp}>
-                  <td>{r.a_pin}</td><td>{r.a_net || <span className="muted">no net</span>}</td><td>{r.b_pin}</td>
+                  <td>{r.a_pin}{openNote(`${m2.a.ref}.${r.a_pin}`, `${m2.b.ref}.${r.b_pin}`) &&
+                    <span className="tag" title={openNote(`${m2.a.ref}.${r.a_pin}`, `${m2.b.ref}.${r.b_pin}`)}> open</span>}</td>
+                  <td>{r.a_net || <span className="muted">no net</span>}</td><td>{r.b_pin}</td>
                   <td>{r.b_net || <span className="muted">no net</span>}</td></tr>
               ))}</tbody>
             </table>

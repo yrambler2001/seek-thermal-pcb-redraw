@@ -146,9 +146,12 @@ table { border-collapse: collapse; }
 .mini-view { position: relative; height: 320px; border-radius: 8px; overflow: hidden; background: #0d1418; }
 .mini-view canvas { display: block; cursor: pointer; }
 table.join tbody tr { cursor: pointer; }
+.tag { font-size: 0.75rem; color: var(--mut); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; margin-left: 4px; }
 table.join tbody tr:hover td { background: rgba(128, 128, 128, 0.14); }
 table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 .pair .sch { height: 70vh; }
+
+.seg.wrap { flex-wrap: wrap; }
 
 /* 3d */
 .m3d-bar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }

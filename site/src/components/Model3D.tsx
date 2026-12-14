@@ -356,6 +356,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       controls.dispose();
       textures.forEach((t) => t.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();              // release the WebGL context on leaving (site review 3, S1)
       pmrem.dispose();
       el.removeChild(renderer.domElement);
       api.current = null;

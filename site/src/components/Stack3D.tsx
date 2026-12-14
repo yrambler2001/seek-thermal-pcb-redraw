@@ -13,7 +13,8 @@ import { setQuery } from "../router";
 import { buildBoard, type Board, type Geometry, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 
-const PX = 2048; // the planes' texture size (long side)
+// the planes' texture size (long side): 1024 px on phones (their canvas memory)
+const PX = typeof window !== "undefined" && Math.min(window.innerWidth, window.innerHeight) < 700 ? 1024 : 2048;
 
 /** The planes, top to bottom. */
 function stackOf(b: Board): string[] {
@@ -100,7 +101,11 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     return () => { live = false; };
   }, [m]);
 
-  const api = useRef<{ update: (ex: number, net: number, photos: string) => void } | null>(null);
+  // the slider only MOVES the planes (cheap); the textures are drawn again only when the net or the photos change
+  // (site review 3, M1)
+  const api = useRef<{ move: (ex: number) => void; paint: (net: number, photos: string) => void } | null>(null);
+  const exRef = useRef(ex);
+  exRef.current = ex;
   useEffect(() => {
     if (!board || !host.current) return;
     const el = host.current;
@@ -118,9 +123,20 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     controls.enableDamping = true;
     const [, , bw, bh] = m.frame.box_mm;
     const size = Math.max(bw, bh);
-    camera.position.set(size * 0.55, size * 0.85, size * 1.05);
-    controls.target.set(0, 0, 0);
     const layers = stackOf(board);
+    // the camera fits the whole stack (its bounding sphere at the current spread), portrait viewers by their width
+    const fitCamera = () => {
+      const H = (layers.length - 1) * (0.06 + size * 0.11 * (exRef.current / 100));
+      const r = 0.5 * Math.hypot(bw, bh, H);
+      const vf = (camera.fov * Math.PI) / 360, hf = Math.atan(Math.tan(vf) * camera.aspect);
+      const d = (r / Math.sin(Math.min(vf, hf))) * 1.05;
+      camera.position.copy(new THREE.Vector3(0.55, 0.85, 1.05).normalize().multiplyScalar(d));
+      controls.target.set(0, 0, 0);
+      camera.near = d / 100;
+      camera.far = d * 20;
+      camera.updateProjectionMatrix();
+    };
+    fitCamera();
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     // one plane per layer: the frame's box, centred, y = its place in the stack
     const planes: { L: string; mesh: THREE.Mesh; tex: THREE.CanvasTexture | null }[] = layers.map((L) => {
@@ -170,7 +186,9 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       vias.instanceMatrix.needsUpdate = true;
     };
     let gen = 0;
+    const hook = ((window as unknown as { __stack?: { paints: number } }).__stack ??= { paints: 0 });  // the smoke tests
     const paint = async (netv: number, ph: string) => {
+      hook.paints++;
       const set = new Set(ph ? ph.split(",") : []);
       const my = ++gen;
       for (const p of planes) {
@@ -192,7 +210,8 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       if (vias.instanceColor) vias.instanceColor.needsUpdate = true;
     };
     api.current = {
-      update: (exv, netv, ph) => { curNet = netv; place(exv); paint(netv, ph); },
+      move: (exv) => place(exv),
+      paint: (netv, ph) => { curNet = netv; place(exRef.current); paint(netv, ph); },
     };
     // click: a via -> its net; a copper plane -> the net of what is under the pointer there
     const ray = new THREE.Raycaster();
@@ -249,12 +268,14 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       planes.forEach((p) => { p.tex?.dispose(); (p.mesh.material as THREE.Material).dispose(); p.mesh.geometry.dispose(); });
       vg.dispose(); vm.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();              // the WebGL context released now, not when the browser runs out (review 3, S1)
       el.removeChild(renderer.domElement);
       api.current = null;
     };
   }, [board, m, entries]);
 
-  useEffect(() => { api.current?.update(ex, net, photosKey); }, [ex, net, photosKey, board]);
+  useEffect(() => { api.current?.move(ex); }, [ex, board]);
+  useEffect(() => { api.current?.paint(net, photosKey); }, [net, photosKey, board]);
 
   return (
     <div className="m3d">
@@ -265,7 +286,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         <label><input type="checkbox" checked={photoSet.length > 0 && photoSet.length === withPhoto.length}
                       onChange={(e) => setQuery({ sp: e.target.checked ? "1" : null })} /> photos on the layers</label>
         {withPhoto.length > 0 && (
-          <span className="seg small" role="group" aria-label="A photo per layer">
+          <span className="seg small wrap" role="group" aria-label="A photo per layer">
             {withPhoto.map((L) => (
               <button key={L} className={photoSet.includes(L) ? "on" : ""} aria-pressed={photoSet.includes(L)} onClick={() => togglePhoto(L)}
                       title={`the photo on ${L}`}>{L}</button>
@@ -273,7 +294,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
           </span>
         )}
         {netName && <span className="small">net <strong>{netName}</strong> <button className="linklike" onClick={() => setQuery({ net: null }, true)}>clear</button></span>}
-        <span className="muted small">Top: F.SilkS, F.Mask, the copper layers, B.Mask, B.SilkS. Click a via or copper for its net.</span>
+        <span className="muted small">Top to bottom: {board ? stackOf(board).join(", ") : ""}. Click a via or copper for its net.</span>
       </div>
       <div className="m3d-view" ref={host} role="img" aria-label={`The layers of ${m.id}, pulled apart`}>
         {status && <div className="m3d-status">{status}</div>}

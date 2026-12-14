@@ -238,3 +238,54 @@ test("3D -> schematic / Layers links on a picked part", async ({ page }) => {
   await expect(page).toHaveURL(/schematic\?part=U2/);
   await expect(page.locator(".lv-sel h3").first()).toContainText("U2");
 });
+
+test("viewers release their WebGL contexts: 10 Layers / 3D visits, no 'too many contexts'", async ({ page }) => {
+  const warn: string[] = [];
+  page.on("console", (m) => { if (/Too many active WebGL contexts/i.test(m.text())) warn.push(m.text()); });
+  for (let i = 0; i < 10; i++) {
+    await page.goto(`./#/b/Nano_PCB5070_REV_8/layers?i=${i}`);
+    await page.waitForFunction(() => (window as unknown as { __layers?: LayersHook }).__layers?.ready);
+    await page.goto(`./#/b/Nano_PCB5070_REV_8?i=${i}`);
+    await page.goto(`./#/b/Nano_PCB5070_REV_8/3d?stack=1&i=${i}`);
+    await expect(page.locator(".m3d-view canvas")).toBeVisible();
+    await page.goto(`./#/b/Nano_PCB5070_REV_8?j=${i}`);
+  }
+  expect(warn).toEqual([]);
+});
+
+test("3D layer stack: the pull-apart slider moves the planes without drawing them again", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/3d?stack=1");
+  await page.waitForFunction(() => ((window as unknown as { __stack?: { paints: number } }).__stack?.paints ?? 0) > 0);
+  const before = await page.evaluate(() => (window as unknown as { __stack: { paints: number } }).__stack.paints);
+  const slider = page.locator(".m3d-bar input[type=range]");
+  for (let i = 0; i < 30; i++) await slider.fill(String(20 + i * 2));
+  await expect.poll(async () => (await site(page)).ex).toBe("78");
+  expect(await page.evaluate(() => (window as unknown as { __stack: { paints: number } }).__stack.paints)).toBe(before);
+});
+
+test("schematic: a click on another unit's pin stays on the sheet clicked", async ({ page }) => {
+  await page.goto("./#/b/Nano_PCB5070_REV_8/schematic?part=U7");
+  await expect(page.locator(".lv-sel h3").first()).toContainText("U7");
+  const sheet = await page.evaluate(() => (window as unknown as { __sch: SchHook }).__sch.sheet);
+  const data = await page.evaluate(async () => (await fetch("data/boards/Nano_PCB5070_REV_8/schematic/schematic.json")).json());
+  type Sym = { s: number; ref: string; unit: number; pins: { num: string; net: string; x: number; y: number }[] };
+  // a unit of a multi-unit part on this sheet that is not the part's first unit
+  const sym = (data.symbols as Sym[]).find((s) => s.s === sheet && s.ref === "U2" && (data.symbols as Sym[]).find((t) => t.ref === "U2")!.s !== sheet);
+  expect(sym).toBeTruthy();
+  const pin = sym!.pins.find((q) => q.net)!;
+  // the same arrival (no sheet in the URL), the camera on that pin
+  await page.goto(`./#/b/Nano_PCB5070_REV_8/schematic?part=U7&z=12&cx=${pin.x}&cy=${pin.y}`);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __sch?: SchHook }).__sch?.sheet)).toBe(sheet);
+  const [X, Y] = await page.evaluate(([x, y]) => (window as unknown as { __sch: SchHook }).__sch.screenOf(x, y), [pin.x, pin.y]);
+  const box = (await page.locator(".sch-view").boundingBox())!;
+  await page.mouse.click(box.x + X, box.y + Y);
+  await expect.poll(async () => (await site(page)).part).toBe("U2");
+  expect(Number((await site(page)).sheet)).toBe(sheet);
+  expect(await page.evaluate(() => (window as unknown as { __sch: SchHook }).__sch.sheet)).toBe(sheet);
+});
+
+test("pair: each board preview links to its board at the joined pin", async ({ page }) => {
+  await page.goto("./#/pair/S304_Nano_27FPS+Nano_PCB5070_REV_8?jp=1");
+  const link = page.locator(".mini").nth(1).getByRole("link", { name: "in Layers" });
+  await expect(link).toHaveAttribute("href", /#\/b\/Nano_PCB5070_REV_8\/layers\?part=J3&pin=23&net=PCLK/);
+});

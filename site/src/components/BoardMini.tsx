@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, Part } from "../types";
 import { loadJson } from "../data";
+import { boardHref } from "../router";
 import { buildBoard, partBox, ringXY, type Board, type Geometry, type XY } from "../geom";
 import { fitZoom, toBoard, toScreen, type View } from "../viewxf";
 
@@ -13,11 +14,11 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
   const [close, setClose] = useState(true);
   useEffect(() => {
     let live = true;
+    // copper only: no art.json (site review 3, N6)
     Promise.all([
       loadJson<Geometry>(`boards/${m.id}/geometry.json`),
-      loadJson<{ layers: Record<string, number[][][]> }>(`boards/${m.id}/art.json`),
       loadJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`),
-    ]).then(([g, a, p]) => live && setBoard(buildBoard(g, a.layers, p.parts, m.frame.margin_mil)), () => undefined);
+    ]).then(([g, p]) => live && setBoard(buildBoard(g, {}, p.parts, m.frame.margin_mil)), () => undefined);
     return () => { live = false; };
   }, [m]);
   const cv = useRef<HTMLCanvasElement>(null);
@@ -51,6 +52,7 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
   }, [board, info, close, size, m]);
   const selPad = info && pin ? info.pads.find((p) => p.pad.num === pin) : undefined;
   const selNet = selPad?.pad.net ?? 0;
+  const netName = board && selNet ? board.geo.nets[selNet] : "";
   useEffect(() => {
     const c = cv.current;
     if (!c || !board || !info || !view) return;
@@ -115,6 +117,10 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
       <div className="mini-bar small">
         <strong>{m.id}</strong> {conn} <span className="muted">({info?.L ?? ""}{info?.fp.side === "B" ? ", seen from below" : ""})</span>
         <button className="linklike" onClick={() => setClose(!close)}>{close ? "whole board" : "the connector"}</button>
+        {/* the board itself at the joined pin (site review 3, S5) */}
+        <a href={boardHref(m.id, "layers", { part: conn, pin: pin ?? undefined, net: netName || undefined, l: info?.L,
+                                             side: info?.fp.side === "B" ? "bottom" : undefined })}>in Layers</a>
+        <a href={boardHref(m.id, "schematic", { part: conn, pin: pin ?? undefined, net: netName || undefined })}>in the schematic</a>
       </div>
       <div className="mini-view">
         <canvas ref={cv} onClick={click} aria-label={`${m.id}: ${conn}${pin ? ", pin " + pin : ""}`} role="img" />

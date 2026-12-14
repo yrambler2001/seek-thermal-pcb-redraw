@@ -800,3 +800,26 @@ Pending for the CI integration (not testable here):
 - N2: search reports no match, also finds part of an MPN / value, and suggests MPNs / values; N3: a click on a pour
   inside a part's box on the view's side selects the part. Not done: N1 (art.json loaded only for mask / silk /
   paste layers: a larger change for ~0.6 MB gzip on the first Layers load), N4, N5.
+
+## 27. The review of checkpoint 3 applied (checkpoint 3b)
+
+`schematic/reviews/site_review_cp3.md`:
+- M1: the layer stack's slider only moves the planes and via columns; the plane textures are drawn again only when the
+  net or the photo selection changes (1024 px textures on phones). A smoke test drags the slider 30 steps and counts no
+  new drawing.
+- M2: every click in the schematic keeps the sheet it was made on (`sheet` in the URL); a part drawn as several units
+  opens the unit holding the selected `pin` (Layers, 3D and the pair rows pass it). Smoke test: a click on another
+  unit's pin stays on its sheet.
+- S1: the viewers release their WebGL contexts on leaving (Layers: each deck's context lost explicitly, the elements
+  captured at mount; 3D / stack: `forceContextLoss()`); a smoke test visits Layers and the stack 10 times each with no
+  "too many contexts" warning (it failed before).
+- S2: the Layers net panel links to the net in the schematic and in the 3D layer stack, the schematic's net panel to
+  the stack; the Layers part link carries the selected pin and net. S3: the stack's camera fits the whole stack (its
+  bounding sphere, the narrower field of view). S4: the per-layer photo buttons wrap. S5: each board preview on the
+  pair page links to its board's Layers and schematic at the joined pin and net. S6: third-party-licences.md gets the
+  vis.gl MIT text for the @loaders.gl / @math.gl packages (they ship no licence file) and meshoptimizer's licence (its
+  decoder is bundled with three's GLTF loader), appended by the build (`vite.config.ts`).
+- Cheap nice-to-haves: "part outlines" only where the board has courtyards (Mosaic), the open contact's row tagged
+  "open" (its note as the title), schematic search says when nothing matches, singular / plural counts, KiCad's
+  `_{}` / `^{}` markup in pin names, the stack's help line lists the board's own layers, the pair page's previews skip
+  art.json. 56 smoke tests.

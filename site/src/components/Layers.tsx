@@ -131,8 +131,16 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
       viewState: { target: [0, 0, 0], zoom: 0 }, layers: [], useDevicePixels: true,
       style: { position: "absolute", left: "0", top: "0", pointerEvents: "none" },
     });
-    decks.current = { photo: mk(photoEl.current!, "photo"), draw: mk(drawEl.current!, "draw"), hl: mk(hlEl.current!, "hl") };
-    return () => { decks.current?.photo.finalize(); decks.current?.draw.finalize(); decks.current?.hl.finalize(); decks.current = null; };
+    const parents = [photoEl.current!, drawEl.current!, hlEl.current!];
+    decks.current = { photo: mk(parents[0], "photo"), draw: mk(parents[1], "draw"), hl: mk(parents[2], "hl") };
+    return () => {
+      // deck.gl's finalize() cannot free a WebGL context: lose each one explicitly, or every visit leaves three behind
+      // until the browser drops the oldest (site review 3, S1)
+      // (the elements as captured at mount: React clears the refs before this cleanup runs)
+      const gls = parents.flatMap((el) => [...el.querySelectorAll("canvas")]).map((c) => (c as HTMLCanvasElement).getContext("webgl2"));
+      decks.current?.photo.finalize(); decks.current?.draw.finalize(); decks.current?.hl.finalize(); decks.current = null;
+      for (const g of gls) g?.getExtension("WEBGL_lose_context")?.loseContext();
+    };
   }, []);
 
   // the model matrix: rotation / flips / side about the box centre; the deck camera looks at the turned centre
@@ -492,7 +500,9 @@ function Viewer({ m, query, board }: { m: BoardMeta; query: URLSearchParams; boa
           </label>
           <label><input type="checkbox" checked={swipe} disabled={!canPhoto || !canRender}
                         onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null })} /> swipe (photo | KiCad)</label>
-          <label><input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? null : "0" })} /> part outlines</label>
+          {board?.geo.footprints.some((f) => f.courtyard?.length) && (
+            <label><input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? null : "0" })} /> part outlines</label>
+          )}
           <div className="seg" role="group" aria-label="Side">
             <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>top</button>
             <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>bottom</button>
@@ -572,7 +582,9 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
     netBlock = (
       <section>
         <h3>Net {netName}</h3>
-        {sch.size > 0 && <p className="small muted">in the schematic: {[...sch].join(", ")}</p>}
+        {sch.size > 0 && [...sch].some((x) => x !== netName) && <p className="small muted">named in the schematic: {[...sch].join(", ")}</p>}
+        <p className="small"><a href={boardHref(m.id, "schematic", { net: netName })}>in the schematic</a>{" · "}
+          <a href={boardHref(m.id, "3d", { stack: "1", net: netName })}>in the 3D layer stack</a></p>
         <p className="small">{pins.length} pads, {board.netVias[net].length} vias; copper on {layers.join(", ") || "-"}.{" "}
           {board.netBox[net] && <button className="linklike" onClick={() => onFit(board.netBox[net]!, 1.3)}>zoom to it</button>}</p>
         <ul className="lv-pins">
@@ -602,7 +614,7 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
         <p className="small">
           {bx && <button className="linklike" onClick={() => onFit(bx, 4)}>zoom to it</button>}{" · "}
           <a href={boardHref(m.id, "3d", { part: p.ref })}>in 3D</a>{" · "}
-          <a href={boardHref(m.id, "schematic", { part: p.ref })}>in the schematic</a>
+          <a href={boardHref(m.id, "schematic", { part: p.ref, pin: pin ?? undefined, net: pin && netName ? netName : undefined })}>in the schematic</a>
           {p.datasheet && /^https?:/.test(p.datasheet) && <>{" · "}<a href={p.datasheet} rel="noopener noreferrer">datasheet</a></>}
         </p>
         <table className="pins small">
