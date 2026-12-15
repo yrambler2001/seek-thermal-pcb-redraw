@@ -2010,3 +2010,21 @@ plurals and slots.
   (11.3 min); the Linux container (DejaVu Sans, 4 CPUs, `CI=1`) 275 / 115 / 0, 0 flaky, 38.2 min (was 35.2; the
   i18n tests 7.9 min, were 3.8), memory peak 4.5 GB. The web job: ~42 min for the smoke step on GitHub's runner (x 1.1),
   ~51 min in all against its 90 min. smoke.spec's 1920 px test: the Layers view is 1300 px now (the bound 1280).
+
+#### Round 4: the words cut for room, back (2026-12-15)
+
+- **What**: with the layout's room (above), the translators put back what they had cut: the search hints' "; Enter"
+  and full words (an abbreviation or a shorter word for the part), the zoom row's full words (cs / sk / sl "celá deska"
+  / "celá doska" / "cela plošča", sk "predvolená", et "lähtesta"), Ukrainian's net «зв’язок» in the hints too, and some
+  of the Customise drawer's options (no wider than English's longest). Limits, DejaVu Sans at 12.75 px: Layers /
+  Boardview 210 px, Schematic 190 (4 px under the room). Where the full form does not fit, the short one stays (lt
+  "detalė", it "parte", sl "oznaka"; a comma for "or" in ru, uk, hu, pt, lv, ro, sr, bg). Commits 5a2bb11, 0cafb8f,
+  43d3807, e22a86f, 9d97a91, 3ed8208.
+- **Found by the checks**: German's "Bestückungsdruck" without its soft hyphen spilled out of the phone drawer's colour
+  column with DejaVu (121 px in 118): the hyphen is back (44981ec).
+- **Review 8b** (work notes, a reviewer agent): M1 right in all 19 languages, every must / should item applied or
+  skipped with a reason, round 4 clean, nothing left in English; one should: Estonian's palette names, "vaikimisi" (an
+  adverb) -> "vaikevärv" (ce3c2e7).
+- **Runs**: at 44981ec Windows (Edge) normal 275 passed, 115 skipped, 0 failed (3.5 min); `CI=1` the same, 0 flaky
+  (11.6 min); the Linux container 275 / 115 / 0 (39.4 min, beside the Windows runs). At ce3c2e7 (the Estonian words):
+  the i18n tests on Windows with DejaVu 98 passed, 68 skipped, 0 failed; in the Linux container the same (8.2 min).
