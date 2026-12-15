@@ -13,7 +13,7 @@ export default {
   "panel.view": "Vue",
   "panel.viewInSentence": "vue",
   /* The search field (Enter: the key). */
-  "search.placeholder": "pièce, net ou MPN ; Enter",
+  "search.placeholder": "composant, net ou MPN ; Enter",
   /* Show: three checkboxes. */
   "show.vias": "vias",
   "show.other": "l’autre face, estompée",

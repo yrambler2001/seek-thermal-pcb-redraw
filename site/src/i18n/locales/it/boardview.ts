@@ -13,7 +13,7 @@ export default {
   "panel.view": "Vista",
   "panel.viewInSentence": "vista",
   /* The search field (Enter: the key). */
-  "search.placeholder": "parte, collegamento o MPN",
+  "search.placeholder": "parte, collegamento, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "via",
   "show.other": "l’altro lato, attenuato",

@@ -47,7 +47,7 @@ export default {
     "il corpo di ogni componente (il suo disegno Fab, altrimenti il suo ingombro, altrimenti il rettangolo delle sue piazzole: come nel Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "parte, MPN o collegamento",
+  "search.placeholder": "parte, MPN, collegamento; Enter",
   "search.miss": "Niente su {board} corrisponde a «{query}».",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "via · {net}",

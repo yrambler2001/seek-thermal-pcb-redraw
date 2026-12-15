@@ -47,7 +47,7 @@ export default {
     "le corps de chaque composant (son dessin Fab, sinon sa zone d’occupation, sinon le rectangle de ses pads : comme dans Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "pièce, MPN ou net ; Enter",
+  "search.placeholder": "composant, MPN ou net ; Enter",
   "search.miss": "Rien sur {board} ne correspond à « {query} ».",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "via · {net}",

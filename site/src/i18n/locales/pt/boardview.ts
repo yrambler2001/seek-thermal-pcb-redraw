@@ -14,7 +14,7 @@ export default {
   "panel.view": "Vista",
   "panel.viewInSentence": "vista",
   /* The search field (Enter: the key). */
-  "search.placeholder": "peça, rede ou MPN; Enter",
+  "search.placeholder": "componente, rede, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "vias",
   "show.other": "a outra face, esbatida",
