@@ -916,7 +916,7 @@ Pending for the CI integration (not testable here):
   jump between tabs; Overview and Downloads keep their 1564 px readable column (`.readable`, left-aligned under the
   title); home, pairs and About keep 1180 px. No compact header (the owner's no).
 - **Collapsible side panels** (`site/src/components/Panels.tsx`): a small « / » button on each panel's inner edge
-  (Layers 250 / 290 px, Schematic 230 / 280 px, also on the pair page's schematic); collapsed, the panel is a 28 px
+  (Layers 270 / 290 px, Schematic 250 / 280 px since review 8, were 250 and 230; also on the pair page's schematic); collapsed, the panel is a 28 px
   strip with its name ("Layers", "Selection", "Sheets"), one click opens it. The grid's column widths are CSS
   variables, so the viewer resizes and its ResizeObserver fits it again (deck.gl canvases, picking and the schematic
   checked by a smoke test). The state per panel kind on this device: localStorage
@@ -1947,3 +1947,66 @@ plurals and slots.
 - **Review 8** (schematic/reviews/site_review_cp8.md): six reviewer agents read every entry of all 19 languages; M1
   (the KiCad library licence sentence said "except the libraries" in nine languages) and the per-language fixes went
   back to the translators (round 3); S1-S4 (layout, the checks) to a fixer.
+- **Round 3** (the review's per-language fixes, M1 in all nine; French and Russian made unambiguous too): e07ef99
+  (pl / lt / lv), bfc77f3 (ro / sr / bg), 37da412 (es / fr / it / pt), 33c430f (cs / sk / sl), 9b15224 (de / et / hu),
+  c3691f8 (ru / uk / zh-Hans).
+
+#### Review 8 applied: layout and checks (2026-12-15)
+
+- **The zoom row (S1)**: Layers, Boardview and the fallback viewer split the left panel's zoom row into the zoom group
+  (+, -, fit) and the reset button (`.seg-row`, markup in Layers.tsx, LayerView.tsx, Boardview.tsx): side by side
+  where both fit, the reset button on a row of its own where they do not (Bulgarian, Hungarian, French ... with the
+  Linux font). A fieldset no longer takes its widest row's width (`min-inline-size: 0`: one row too wide had widened
+  every row of the panel), and a button row in a side panel wraps rather than run past the panel's edge.
+- **The search fields (S3)**: the left panels are 20 px wider (Layers / Boardview 250 -> 270 px, Schematic 230 ->
+  250 px; section 29's widths), the hint is the panel's small size (0.85em), the field's side padding 6 px, and
+  Chrome's clear button (x) takes no room while the field is empty (it kept 14 px of the hint). The hint now has
+  214 px in all three; the widest of the 20 languages with DejaVu Sans uses 176 (bg, Layers / Boardview) and 167
+  (hu, Schematic). Room for the words the translators cut: the plausible full hints measure 183-212 px (bg, ro, ru,
+  uk, hu, et, sl, fr, es, pt, lv: they fit), lt 230 and it 262 (they do not). A longer hint ends in an ellipsis, and
+  the tests fail on it.
+- **The Customise drawer (S2)**: a list field's label above its select, the select the drawer's full width (~300 px
+  of text on desktop, 282 on a 360 px phone with DejaVu: English's "Orthographic camera (as KiCad's renders)" 278 fits).
+  The slider rows share one grid (`.lk-sliders`, CSS subgrid), so the sliders line up: the label column is 7.5em (6.5em
+  on phones) or the longest word of a label, whichever is wider (on phones ten languages' words ran over their
+  sliders); the value column widens for a value that cannot wrap. The colour rows likewise (`.lk-cols`; the hex field
+  keeps 6em, the notes wrap first). Model3D.tsx: the two wrapper divs.
+- **The 3D tab's mode buttons (N1)**: a grid of two equal columns, each as wide as the wider label (no 460 px limit:
+  German wrapped with DejaVu at 1440 px), never wider than the page (on a phone they wrap as before).
+- **Found by the new checks, English too**: the Layers selection panel's pins table (Mosaic's U2: net names wider
+  than the panel) wraps its name and net columns as the Schematic's does; the schematic search's hits wrap.
+- **The checks (S4)**, in `site/tests/`:
+  - `i18n_layout.ts` (new): one layout check for the phone and desktop tests, run in the page: the page wider than
+    the window; an element past its edge; a panel that scrolls sideways (but the tables built to scroll, the schematic's
+    path line, and on a phone the tab row); text cut by a box that clips or shortened with an ellipsis; a button,
+    label, heading, table header, tab or link, or any box's own text, spilling out of its box (in the panels too:
+    the old phone test exempted everything inside a scrolling panel); each select option against the select's text
+    area (its content box less ~20 px of arrow); a placeholder against its room as Chrome lays it out
+    (`getComputedStyle(input, "::placeholder").width`, which leaves out a search field's clear button); on desktop a
+    tab, segmented button or header link on two lines; the header in one row. `LINUX_FONTS=<folder>` draws the pages in
+    DejaVu Sans / Sans Mono on Windows or macOS, to see what CI sees.
+  - `i18n_phone.spec.ts`: the same pages at 360 / 390 px in every language and the pseudo one, each waiting for its
+    panel (the parts table, the 3D gate, the selection panel); new: the phone's 3D tab past its tap-to-load gate, the
+    Customise drawer and its colours open, every language by the switch (one model load). The self-check plants each
+    kind of problem.
+  - `i18n_desktop.spec.ts` (new): 1440 x 900, nine views (Overview with a part's pins, a pair, 3D with the drawer, the
+    layer stack, Layers twice, Boardview with a search, Schematic twice), each loaded once in English and then shown
+    in every real language by the language switch (as a visitor switches: the view stays, the words change).
+  - `i18n_dict.spec.ts`: no translated value identical to English, but for the README's technical names (KiCad, MPN,
+    the units ...) and a short commented list of the words each language keeps (pin, pad, via, footprint, auto,
+    Copyright ...: site review 8's list).
+  - `i18n.spec.ts`: the real language chunks (no fakes): an English first load fetches none, a pick only its own and
+    once, `?lang=de` only de.
+- **Proof**: on the old layout (c3691f8's styles.css, looks.css and the four components, the new tests) the desktop
+  test failed 8 of its 9 views with DejaVu (panels scrolling sideways, cut selects and placeholders, the mode buttons
+  on two lines) and the phone tests failed (the selection panel, the drawer); in the Linux container the same tests
+  on the old layout: 51 failed (8 of 9 desktop views, all 42 phone widths, the phone drawer), 2 passed (the desktop
+  Overview, the self-check). On the new layout they pass.
+- **Speed in CI**: the 3D view's animation loop, drawn in software on the runner, holds the page's main thread up to
+  a second a frame; the language loops hide the 3D canvases (visibility, the layout stays), force the switch's pick
+  and wait a task, not frames (the 3D tests 1.5 min -> 18 s in the container). The phone test now waits for each
+  page's panel (the pages after the first are hash changes, so its old idle wait returned at once).
+- **Runs at 42e49c0**: Windows (Edge) normal 275 passed, 115 skipped, 0 failed (3.4 min); `CI=1` the same, 0 flaky
+  (11.3 min); the Linux container (DejaVu Sans, 4 CPUs, `CI=1`) 275 / 115 / 0, 0 flaky, 38.2 min (was 35.2; the
+  i18n tests 7.9 min, were 3.8), memory peak 4.5 GB. The web job: ~42 min for the smoke step on GitHub's runner (x 1.1),
+  ~51 min in all against its 90 min. smoke.spec's 1920 px test: the Layers view is 1300 px now (the bound 1280).
