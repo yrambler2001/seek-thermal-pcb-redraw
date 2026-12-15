@@ -1281,8 +1281,8 @@ Sans is much wider than Windows' Segoe UI; Verdana on Windows gives the same num
   failing tests pass, the two new tests and `shots.spec.ts` pass, `npm run shots` makes the nine boards' images in
   345 s with 0 problems. The full suite: 122 passed, 28 skipped, 2 failed in 34 min: "3D looks: every board of a
   family has the SAME default colours" (nine 3D loads) and "3D lighting: the parts are lit the same from every side"
-  (eight views, each with and without the parts) took over 180 s twice (v1.2.0's GitHub run passed them: that runner
-  is faster than this container); both are `test.slow()` now (540 s in CI). Not a slowdown of this work: in the same
+  (eight views, each with and without the parts) took over 180 s twice (v1.2.0's GitHub run passed them, although
+  that runner is ~1.1x slower than this container: site review 7 measured it, section 44); both are `test.slow()` now (540 s in CI). Not a slowdown of this work: in the same
   container the 3D tab's load + the Customise drawer per board took the same on the site before it (0cc68d1) and
   after (4.1-5.7 s + 7-12 s a board, nine boards, alternating runs); the container's timings swing up to 5x with the
   host's load (one "old" pass took 19-24 s a load). A container started with
@@ -1638,8 +1638,30 @@ checkbox should be off by default".
 
 - While a mouse or pen is over a tile's picture, a small dot (8 px, the accent colour, as the tile's hover border) sits
   in the hovered zone's corner (section 40: top left render front, top right render back, bottom left photo front,
-  bottom right photo back), 5 px from the picture's edges: inside the picture's 6 % margin, so it never covers the
-  board. No dot without a hover, on keyboard focus or on touch screens. It is `aria-hidden` and not a pointer target
+  bottom right photo back), centred in the picture's 6 % margin (3 % from its edges, at every tile size: section
+  44), so it never covers the board. No dot without a hover, on keyboard focus or on touch screens. It is `aria-hidden` and not a pointer target
   (`pointer-events: none`), so the four zones work as before. Home.tsx (`over` state, `.zone-dot`), styles.css.
 - Test: home.spec "a dot marks the hovered zone's corner" (each zone, dark and light: the dot within 16 px of that
   corner, outside the image's box, not transparent; none after leaving, none on focus). home.spec 6 passed, 4 skipped.
+
+## 44. Site review 7 applied (2026-12-15)
+
+The review (schematic/reviews/site_review_cp7.md): no must-fix; everything since v1.2.0 met the owner's decisions,
+all runs passed (Windows normal / `CI=1` 172 passed, SwiftShader subset 99 passed, the Linux container 172 passed,
+the KiCad container's data job on S304_Nano_27FPS + Mosaic_PCB604_REV_B 0 problems).
+
+- **S1** the shots' own check files (`render3d/_shots.json`, `_bare_thumb*.png`, `_iso_bare.png`, 36 files) were
+  published by the Pages run (its web job writes them into `site/public/data`, which Vite copies whole): pages.yml
+  now deletes `public/data/**/_*` right after the shots step (they are checked by then), as the data artifacts do.
+- **S2** the web job: `timeout-minutes` 60 -> 90 (GitHub's runner is ~1.1x slower than the Linux container of section
+  36, measured on v1.2.0's run: the job takes ~46 min now); the smoke tests' results are uploaded on `failure() ||
+  cancelled()` (a time-out cancels the job).
+- **N1** S304_Nano_27FPS's Overview photo strip is turned with the board (`turn`: the photos are in the board's frame,
+  so a CSS rotation by `-turn`, counter-clockwise; at 90 / 270 the image's box is the frame's, swapped, so it fills the
+  same 3 / 4 frame). The Facts' size stays as drawn (KiCad's width x height).
+- **N2** the home intro's "Point at a tile's picture" sentence only where a pointer can hover (`(hover: hover)`).
+- **N3** the corner dot centred in the picture's margin at every tile size (`calc(3% - 4px)`), not 5 px from the edge
+  (below ~440 px windows it reached 1-2 px into the image's box).
+- **N4** (KiCad's renders of the blue boards: the mask over copper pours looks lavender-grey) is the owner's chosen
+  "A step 5" model as specified (docs/METHOD.md step 9): shown to the owner, unchanged unless they say so.
+- **N5** section 36's runner sentence corrected.

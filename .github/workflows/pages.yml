@@ -155,8 +155,9 @@ jobs:
   web:
     needs: [fetch, data]
     runs-on: ubuntu-24.04
-    # the shots (~6-9 min in software WebGL) and the smoke tests in software WebGL
-    timeout-minutes: 60
+    # the shots (~5 min in software WebGL) and the smoke tests in software WebGL (~35-37 min on GitHub's runner, which
+    # is ~1.1x slower than the Linux container of docs/SITE.md section 36): ~46 min; 90 leaves room for a slow retry
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: site
@@ -194,6 +195,12 @@ jobs:
         run: |
           if node -e "process.exit(require('./package.json').scripts.shots ? 0 : 1)"; then npm run shots
           else echo "site_ref has no 'npm run shots' (older than docs/SITE.md section 35): KiCad's renders stay"; fi
+      # the shots' own check files (_shots.json, _bare_thumb*.png, _iso_bare.png) are checked by now and never published:
+      # Vite copies public/ whole (site review 7, S1)
+      - name: Drop the data's internal "_" files before the build
+        run: |
+          find public/data -name '_*' -print | wc -l
+          find public/data -name '_*' -delete
       - name: Build
         env:
           SITE_BASE: /${{ github.event.repository.name }}/
@@ -202,8 +209,8 @@ jobs:
         run: npm run test:smoke
       # a failure only GitHub's runner shows can be read next time: error-context.md, the screenshot at the failure and
       # the retry's trace (site/playwright.config.ts in CI); docs/SITE.md section 36
-      - name: The smoke tests' results when they fail
-        if: failure()
+      - name: The smoke tests' results when they fail (or the job hits its time limit)
+        if: failure() || cancelled()
         uses: actions/upload-artifact@v7
         with:
           name: smoke-test-results

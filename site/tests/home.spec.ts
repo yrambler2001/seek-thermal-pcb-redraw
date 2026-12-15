@@ -194,3 +194,24 @@ test("home: a dot marks the hovered zone's corner, in the picture's margin (none
     await expect(dot).toHaveCount(0);
   }
 });
+
+test("home: the intro's hover sentence only where a pointer hovers; the dot inside the margin on a narrow mouse window", async ({ page, isMobile }) => {
+  await page.goto("./");
+  const intro = page.locator(".intro p");
+  await expect(intro).toBeVisible();
+  if (isMobile) { await expect(intro).not.toContainText("Point at a tile"); return; }
+  await expect(intro).toContainText("Point at a tile");
+  // 420 px window, mouse: ~194 px pictures (11.6 px margin): the dot still outside the image's box (site review 7, N3)
+  await page.setViewportSize({ width: 420, height: 900 });
+  const tile = page.locator(".tile").nth(1);
+  await tile.scrollIntoViewIfNeeded();
+  const box = (await tile.locator(".thumb").boundingBox())!;
+  const img = (await tile.locator('.thumb img[data-z="rf"]').boundingBox())!;
+  for (const [z, fx, fy] of ZONES) {
+    await page.mouse.move(box.x + fx * box.width, box.y + fy * box.height);
+    const d = (await tile.locator(".zone-dot").boundingBox())!;
+    const inside = d.x + d.width > img.x && d.x < img.x + img.width && d.y + d.height > img.y && d.y < img.y + img.height;
+    expect(inside, `${z}: the dot over the image's box (${JSON.stringify(d)} vs ${JSON.stringify(img)})`).toBe(false);
+    expect(d.x >= box.x - 0.5 && d.y >= box.y - 0.5 && d.x + d.width <= box.x + box.width + 0.5 && d.y + d.height <= box.y + box.height + 0.5, `${z} inside the picture`).toBe(true);
+  }
+});

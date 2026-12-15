@@ -230,3 +230,28 @@ test("turn: the layer stack opens turned; the pair page's board turned on its si
   await expect(minis.nth(1)).toHaveAttribute("data-rot", "0");
   expect(errs).toEqual([]);
 });
+
+test("turn: the Overview's photo strip is turned with the board (S304_Nano_27FPS), counter-clockwise, filling its frame; other boards as drawn", async ({ page }) => {
+  const errs = errors(page);
+  await page.goto(`./#/b/${T}`);
+  const imgs = page.locator(".photostrip .ph img");
+  await expect(imgs.first()).toBeVisible();
+  const n = await imgs.count();
+  expect(n).toBeGreaterThan(2);
+  for (let i = 0; i < n; i++) {
+    const img = imgs.nth(i);
+    await img.scrollIntoViewIfNeeded();
+    // the matrix of rotate(-90deg) (after the centring translate): a = cos = 0, b = sin(-90) = -1
+    const m = await img.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform));
+    expect(Math.abs(m.a), `img ${i} cos`).toBeLessThan(1e-6);
+    expect(m.b, `img ${i} counter-clockwise`).toBeCloseTo(-1, 6);
+    // the turned image covers its 3 / 4 frame exactly (its own box swapped)
+    const f = (await img.locator("xpath=..").boundingBox())!, b = (await img.boundingBox())!;
+    for (const [k, d] of [["x", b.x - f.x], ["y", b.y - f.y], ["w", b.width - f.width], ["h", b.height - f.height]] as const)
+      expect(Math.abs(d), `img ${i} ${k}`).toBeLessThan(1.5);
+  }
+  await page.goto("./#/b/S304_18FPS");
+  await expect(page.locator(".photostrip .ph img").first()).toBeVisible();
+  expect(await page.locator(".photostrip .ph img").evaluateAll((l) => l.every((e) => getComputedStyle(e).transform === "none"))).toBe(true);
+  expect(errs).toEqual([]);
+});

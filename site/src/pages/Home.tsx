@@ -93,8 +93,8 @@ export default function Home({ index }: { index: SiteIndex }) {
           Four camera (main) boards and five sensor boards, each redrawn in KiCad 10 from photographs of the original, layer
           by layer: copper, outline, holes, solder mask, silkscreen and netlist. Look at every layer as KiCad draws it and
           as photographed, the 3D model, the boardview and the schematic; the files are on the release.
-          Point at a tile's picture: its upper half shows the redraw, its lower half the photo of the original; the left
-          half the top side, the right half the bottom side (seen from below).
+          {/* touch screens have no hover zones (a tap opens the board): the sentence only where a pointer hovers (site review 7, N2) */}
+          {canHover() && " Point at a tile's picture: its upper half shows the redraw, its lower half the photo of the original; the left half the top side, the right half the bottom side (seen from below)."}
         </p>
       </section>
       {groups.map(([key, title, list]) => (

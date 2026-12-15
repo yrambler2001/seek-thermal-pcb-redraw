@@ -96,6 +96,7 @@ export default function Board({ index, board, tab, query }: { index: SiteIndex; 
 const VIEW_NAME = { top: "top", bottom: "bottom (seen from below)", iso: "angled" } as const;
 
 function Overview({ index, m, query }: { index: SiteIndex; m: BoardMeta; query: URLSearchParams }) {
+  const turn = (((m.turn ?? 0) % 360) + 360) % 360;
   const parts = useJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`);
   const has3d = !!(m.shots?.top && m.shots.bottom && m.shots.iso);
   const kicad = !has3d || query.get("render") === "kicad";
@@ -149,7 +150,12 @@ function Overview({ index, m, query }: { index: SiteIndex; m: BoardMeta; query: 
             {m.photos.map((p) => p.previews["1024"] && (
               <li key={p.id}>
                 <a href={boardHref(m.id, "layers", { l: "photo:" + p.slug })}>
-                  <img src={dataUrl(p.previews["1024"].src)} alt={`Photo: ${p.layers.join(" / ")}`} loading="lazy" />
+                  {/* a board the site shows turned (boards.yaml turn, section 39): its photos turned with it (site review 7, N1) */}
+                  <span className="ph">
+                    <img src={dataUrl(p.previews["1024"].src)} alt={`Photo: ${p.layers.join(" / ")}`} loading="lazy"
+                         className={turn % 180 ? "turn swap" : turn ? "turn" : undefined}
+                         style={turn ? ({ "--turn": `${-turn}deg` } as React.CSSProperties) : undefined} />
+                  </span>
                   <span>{p.layers.join(" / ")}</span>
                 </a>
               </li>
