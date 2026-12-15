@@ -15,7 +15,7 @@ import { devices, expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { PSEUDO, addLanguages, offeredCodes } from "./i18n_helpers";
-import { LINUX_FONTS, findLayoutProblems, pickLanguage, useLinuxFonts, viewerReady } from "./i18n_layout";
+import { LINUX_FONTS, findLayoutProblems, pickLanguage, quiet3D, settled, useLinuxFonts, viewerReady } from "./i18n_layout";
 
 /* each page, with what shows that its panels are in (a cheap wait: the viewers' drawings are not waited for here; the
  * pages after the first are same-document hash changes, so a load state would not wait for them) */
@@ -37,7 +37,7 @@ const SHOTS = process.env.PHONE_SHOTS;
 
 async function settle(page: Page, ready: string) {
   await page.locator(ready).first().waitFor({ timeout: 60_000 });
-  await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))));
+  await settled(page);
 }
 
 const phone = (size: { width: number; height: number }) =>
@@ -91,6 +91,7 @@ test("a phone's 3D tab past its Load button, the Customise drawer open, in every
   await page.locator(".m3d-bar .lk-open").click();
   await page.locator(".lk-drawer summary").click();
   await expect(page.locator(".lk-col").first()).toBeVisible();
+  await quiet3D(page);
   const problems: string[] = [];
   for (const lang of [...offeredCodes(), PSEUDO.code]) {
     await pickLanguage(page, lang);

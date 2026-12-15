@@ -186,11 +186,25 @@ body code,body pre,body kbd,body samp,.lk-col input[type="text"]{font-family:"De
   }, css);
 }
 
-/** Switches the page to `code` with the language switch, as a visitor does, and waits until it is drawn. */
+/** Hides the 3D views' canvases (their layout stays: visibility): their animation loop, drawn in software in CI,
+ *  holds the page's main thread for up to a second a frame, and every call into the page waits behind it. The layout
+ *  check leaves canvases out anyway. */
+export async function quiet3D(page: Page) {
+  await page.addStyleTag({ content: ".m3d-view canvas { visibility: hidden !important; }" });
+}
+
+/** Waits for the fonts and one task (the commit and its effects are in; the check's own reads lay the page out).
+ *  Not frames: with WebGL drawn in software (CI) a frame of the 3D view takes up to a second. */
+export async function settled(page: Page) {
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 0))));
+}
+
+/** Switches the page to `code` with the language switch, as a visitor does, and waits until it is rendered (force:
+ *  Playwright's "stable" check waits for frames, ~2 s a pick over a 3D view drawn in software). */
 export async function pickLanguage(page: Page, code: string) {
-  await page.locator("#language-switch").selectOption(code);
-  await page.waitForFunction((c) => (window as unknown as { __site?: { lang: string } }).__site?.lang === c, code);
-  await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))));
+  await page.locator("#language-switch").selectOption(code, { force: true });
+  await page.waitForFunction((c) => (window as unknown as { __site?: { lang: string } }).__site?.lang === c, code, { polling: 50 });
+  await settled(page);
 }
 
 /** Waits until the viewer of `path` has its data in and is drawn (as the viewers' own tests wait); a phone's 3D tab

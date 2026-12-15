@@ -8,7 +8,7 @@
 // fits 1440. With the Linux runner's font (DejaVu Sans) in CI; LINUX_FONTS=<folder> shows it here.
 import { expect, test, type Page } from "@playwright/test";
 import { offeredCodes } from "./i18n_helpers";
-import { LINUX_FONTS, findLayoutProblems, pickLanguage, useLinuxFonts, viewerReady } from "./i18n_layout";
+import { LINUX_FONTS, findLayoutProblems, pickLanguage, quiet3D, useLinuxFonts, viewerReady } from "./i18n_layout";
 
 const W = 1440;
 test.use({ viewport: { width: W, height: 900 }, bypassCSP: !!LINUX_FONTS });
@@ -57,6 +57,7 @@ test.describe(`a desktop width (${W} px) in every language`, () => {
       await page.goto("./" + v.path);
       await viewerReady(page, v.path);
       if (v.act) await v.act(page);
+      await quiet3D(page);
       const problems: string[] = [];
       for (const lang of offeredCodes()) {
         await pickLanguage(page, lang);
