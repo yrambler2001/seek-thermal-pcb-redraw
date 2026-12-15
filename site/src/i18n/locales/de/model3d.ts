@@ -104,7 +104,7 @@ export default {
   "colour.ba": "blanker Lack",
   "colour.ed": "Umriss",
   "colour.pa": "Pads / Oberfläche",
-  "colour.si": "Bestückungsdruck",
+  "colour.si": "Bestückungs\u00ADdruck",
   "colour.sd": "Platinenkante",
   "colour.bg": "Hintergrund",
   "colour.cm": "Spule",
