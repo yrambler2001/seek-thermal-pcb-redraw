@@ -15,7 +15,7 @@ picks another one, and this browser remembers it. To link to one language, put `
 `de`, `et`, `es`, `fr`, `it`, `lv`, `lt`, `hu`, `pl`, `pt`, `ro`, `sk`, `sl`, `sr`, `bg`, `ru`, `uk` or `zh-Hans`)
 before the `#`: https://yrambler2001.github.io/seek-thermal-pcb-redraw/?lang=de#/ opens the boards in German. Names
 from the boards themselves (references, nets, pins, layers such as F.Cu, part values, file names) and the schematic
-sheets stay as they are in every language.
+drawings stay as they are in every language.
 
 > **Not affiliated with Seek Thermal.** This project is not affiliated with, endorsed by or sponsored by
 > Seek Thermal, Inc. "Seek Thermal", "Compact", "CompactPRO", "Nano", "Mosaic" and other product names are

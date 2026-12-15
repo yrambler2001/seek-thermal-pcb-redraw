@@ -1668,7 +1668,7 @@ the KiCad container's data job on S304_Nano_27FPS + Mosaic_PCB604_REV_B 0 proble
   "A step 5" model as specified (docs/METHOD.md step 9): shown to the owner, unchanged unless they say so.
 - **N5** section 36's runner sentence corrected.
 
-## 45. Languages, phase 1: the i18n system, the language switch, the shell and text pages in dictionaries (the owner, 2026-12-15)
+## 45. Languages: the i18n system, the switch, the dictionaries and 19 translations (the owner, 2026-12-15)
 
 The owner asked for a language switch "in the same way as implemented" in seek-thermal-firmware-toolkit (the owner's
 other repository, MIT): its `packages/web/src/i18n` and `LanguageSwitch`. Three phases: **1** (this section) the
@@ -1915,3 +1915,35 @@ For the translators of round 2: the namespaces above (`viewer`, `layers`, `model
 `schematic`, `boardMini`, `pairs`); site/src/i18n/README.md has the conventions, the glossary (new: track, zone,
 drawing, swipe line, look, field of view, layer stack, the schematic's terms, order code) and the notes on params,
 plurals and slots.
+
+### Phase 3: the 19 translations (2026-12-15)
+
+- **The owner's word**: the same 20 languages as seek-thermal-firmware-toolkit (English, Čeština, Deutsch, Eesti,
+  Español, Français, Italiano, Latviešu, Lietuvių, Magyar, Polski, Português (European), Română, Slovenčina,
+  Slovenščina, Srpski, Български, Русский, Українська, 简体中文); no "machine translation" note (as on the toolkit's
+  page).
+- **Six translator agents** (Opus), three or four languages each, grouped by family: de / et / hu, es / fr / it / pt,
+  cs / sk / sl, pl / lt / lv, ro / sr / bg, ru / uk / zh-Hans. Each kept a terms list per language (the glossary's
+  words, chosen from KiCad 10's own catalogues where it has them, and the toolkit's words for the shared UI: language,
+  theme), so one English term is one word in all namespaces.
+- **Staging, then the move** (they ran beside phase 2 in one checkout): round 1 wrote the seven phase-1 namespaces
+  into `src/i18n/staging/<code>/` (type-checked, outside the registry and the parity test) while phase 2 was still
+  filling the viewers' English; round 2 translated the eight phase-2 namespaces, then `git mv`ed the folder into
+  `locales/<code>/` with its `index.ts`, which makes the language live. Commits: round 1 b5e865c, eca196f, 8387eb7,
+  09f92a9, 414f7c3, ff55286; round 2 701c3f4, 9dd4661, 696511e, 4094f4b, 8288dc3, 5129331.
+- **Decisions across languages** (the coordinator): units `kB` / `MB` in Latin script (this site's English; not the
+  toolkit's KB), French `ko` / `Mo`, ru / uk / bg `КБ` / `МБ`, zh-Hans `KB` / `MB`; "Copyright" or "©" as each
+  language prefers; the Layers tab's group names (Photos, X-ray) are the words `board:photos.text` uses; button names
+  inside sentences in the language's quotation marks.
+- **What the translators measured and worked around** (each looked at its languages at 360 and 1440 px on the dev
+  server): the Customise drawer's selects cut long options (English's "Orthographic camera (as KiCad's renders)" too),
+  the search fields' placeholders had ~194 px (several languages dropped "; Enter"), the left panel's zoom row cut
+  "fit" / "reset" in longer words, the selection panel's pins table cuts long net names (English too). Review 8 (S1-S4)
+  fixes these in the layout and the tests (below, when applied).
+- **Runs at a448b62** (all 20 languages): Windows normal 263 passed, 103 skipped, 0 failed (3.2 min); `CI=1` the same
+  (10.7 min); the Linux container (DejaVu Sans, 4 CPUs, `CI=1`) 263 / 103 / 0 in 35.2 min.
+- **Size**: the entry chunk 272.0 kB (86.5 kB gzip; v1.3.0: 74.8 kB gzip); each language its own chunk of 29-47 kB
+  (10-12 kB gzip), fetched only when picked; a first visit in English fetches none.
+- **Review 8** (schematic/reviews/site_review_cp8.md): six reviewer agents read every entry of all 19 languages; M1
+  (the KiCad library licence sentence said "except the libraries" in nine languages) and the per-language fixes went
+  back to the translators (round 3); S1-S4 (layout, the checks) to a fixer.
