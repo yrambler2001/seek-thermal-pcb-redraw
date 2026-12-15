@@ -14,7 +14,7 @@ export default {
   "panel.view": "Vizualizare",
   "panel.viewInSentence": "de vizualizare",
   /* The search field (Enter: the key). */
-  "search.placeholder": "ref., rețea sau MPN; Enter",
+  "search.placeholder": "componentă, rețea, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "via-uri",
   "show.other": "cealaltă față, estompată",

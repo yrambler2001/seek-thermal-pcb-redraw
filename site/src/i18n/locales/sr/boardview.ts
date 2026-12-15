@@ -14,7 +14,7 @@ export default {
   "panel.view": "Prikaz",
   "panel.viewInSentence": "prikaza",
   /* The search field (Enter: the key). */
-  "search.placeholder": "oznaka, mreža, MPN; Enter",
+  "search.placeholder": "komponenta, mreža, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "vije",
   "show.other": "druga strana, bledo",

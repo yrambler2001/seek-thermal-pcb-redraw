@@ -49,7 +49,7 @@ export default {
     "corpul fiecărei componente (desenul ei Fab, altfel gabaritul (courtyard), altfel dreptunghiul pad-urilor: ca în Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "ref., MPN sau rețea; Enter",
+  "search.placeholder": "componentă, MPN, rețea; Enter",
   "search.miss": "Nimic de pe {board} nu corespunde cu „{query}”.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "via · {net}",

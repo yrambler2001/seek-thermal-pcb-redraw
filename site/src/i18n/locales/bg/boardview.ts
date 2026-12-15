@@ -14,7 +14,7 @@ export default {
   "panel.view": "Изглед",
   "panel.viewInSentence": "на изгледа",
   /* The search field (Enter: the key). */
-  "search.placeholder": "означ., верига, MPN; Enter",
+  "search.placeholder": "компонент, верига, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "преходни отвори",
   "show.other": "другата страна, бледо",

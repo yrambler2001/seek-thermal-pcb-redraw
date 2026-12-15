@@ -12,7 +12,7 @@ export default {
   "panel.sheets": "Листове",
   "panel.sheetsInSentence": "на листовете",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match. */
-  "search.placeholder": "означение, текст; Enter",
+  "search.placeholder": "означение или текст; Enter",
   "search.label": "Търсене в схемата",
   "search.miss": "Нито един текст на листовете не отговаря на „{query}“.",
   /* The top sheet's name, where KiCad names it "/" (the sheet tree, the path over the drawing, the info line). */

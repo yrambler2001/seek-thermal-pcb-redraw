@@ -49,7 +49,7 @@ export default {
     "telo svake komponente (njen Fab crtež, inače njena zona zauzeća (courtyard), inače okvir njenih padova: kao u Boardviewu)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "oznaka, MPN, mreža; Enter",
+  "search.placeholder": "komponenta, MPN, mreža; Enter",
   "search.miss": "Ništa na ploči {board} ne odgovara upitu „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "vija · {net}",

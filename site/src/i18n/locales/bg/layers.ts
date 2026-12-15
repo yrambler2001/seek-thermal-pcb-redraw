@@ -49,7 +49,7 @@ export default {
     "тялото на всеки компонент (чертежът му във Fab, иначе заеманата от него зона (courtyard), иначе рамката на контактните му площадки: както в Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "означ., MPN, верига; Enter",
+  "search.placeholder": "компонент, MPN, верига; Enter",
   "search.miss": "Нищо на {board} не отговаря на „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "преходен отвор · {net}",
