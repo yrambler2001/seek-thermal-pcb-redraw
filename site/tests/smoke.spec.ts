@@ -586,7 +586,8 @@ test("layout: the viewer tabs use the full width at 1920 px, the text pages keep
   // before: the 1600 px frame left the drawing ~1060 px
   expect((await viewBox(page, ".sch-view")).width).toBeGreaterThan(1300);
   await page.goto("./#/b/Nano_PCB5070_REV_8/layers");
-  expect((await viewBox(page, ".lv-view")).width).toBeGreaterThan(1300);
+  // 1300 px since site review 8 widened the left panel to 270 px (1320 before)
+  expect((await viewBox(page, ".lv-view")).width).toBeGreaterThan(1280);
   await page.goto("./#/b/Nano_PCB5070_REV_8/boardview");
   await expect(page.locator(".bv-view")).toBeVisible();
   expect((await viewBox(page, ".bv")).width).toBeGreaterThan(1850);

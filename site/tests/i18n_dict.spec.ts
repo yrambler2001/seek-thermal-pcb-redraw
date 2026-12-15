@@ -70,6 +70,62 @@ function parityProblems(code: string, dict: LooseDictionary): string[] {
   return problems;
 }
 
+/* A value left as English (site review 8, S4): every value of a translated folder identical to English must hold no
+ * word but the technical names that stay English in every language (src/i18n/README.md "What stays English") and the
+ * words its language keeps (KEPT). The params, the <slots> and `code` are not words. */
+const TECHNICAL = [
+  "KiCad", "Boardview", "3D", "MPN", "DNP", "PDF", "GLB", "SVG", "IPC-D-356", "ENIG", "GitHub", "OpenBoardView", "FlexBV",
+  "mm", "kB", "MB", "mil", "hex",       // units and the colour field's "hex", as Latin-script languages write them
+  "x",                                  // the size's sign ("16.38 x 18.41 mm")
+];
+/* The words a language keeps as they are in English: its own word too, or the electronics term its KiCad uses. From
+ * site review 8 (work/site/review_cp8/ident.txt and the translation reviews). Case and a plural "s" do not count. Keep
+ * it short: a word not listed here, in a value identical to English, fails the check. */
+const KEPT: Record<string, string[]> = {
+  cs: ["Copyright", "Ref", "Info"],     // the notice; the parts table's "Ref" column; Boardview's "Info" panel
+  de: ["Copyright", "Downloads", "Download", "Pin", "Name", "in", "R", "auto", "Info"], // German words; R = rendered
+  es: ["Copyright", "pad", "pin", "auto"],                                // KiCad es: pad, pin
+  et: ["R", "auto"],                                                       // R = rendered (the Layers list's marker)
+  fr: ["Copyright", "pad", "net", "via", "photo", "site", "description", "licence", "orientation", "rotation", "zone",
+       "P", "auto"],                                                       // French words; KiCad fr: pad, net, via
+  hu: ["Copyright", "footprint", "via", "R", "auto", "info"],             // KiCad hu: footprint, via
+  it: ["Copyright", "datasheet", "pin", "download", "via", "in", "auto", "info"],
+  lt: ["auto"],
+  lv: ["licences", "auto"],                                                // Latvian: licences (licences)
+  pl: ["footprint", "pin", "R", "auto", "info"],                          // KiCad pl: footprint, pin
+  pt: ["Copyright", "footprint", "via", "site", "auto"],                  // KiCad pt: footprint, via
+  ro: ["pad", "pin", "via", "site", "contrast", "auto", "info"],          // KiCad ro: pad, pin, via
+  sk: ["Copyright", "Ref", "Info"],
+  sl: ["Copyright", "R"],
+  sr: ["pad", "pin", "render", "auto", "info"],                           // KiCad sr: pad, pin; "3D render"
+};
+
+/** Every value of `dict` identical to English with a word left that is neither technical nor kept by `code`. */
+function leftInEnglish(code: string, dict: LooseDictionary): string[] {
+  const kept = new Set((KEPT[code] ?? []).map((w) => w.toLowerCase()));
+  const keeps = (word: string) => { const w = word.toLowerCase(); return kept.has(w) || (w.endsWith("s") && kept.has(w.slice(0, -1))); };
+  const technical = new RegExp(`(?<![\\p{L}\\d])(?:${TECHNICAL.map((n) => n.replace(/[.]/g, "\\.")).join("|")})(?![\\p{L}\\d])`, "gu");
+  const out: string[] = [];
+  for (const [namespace, messages] of Object.entries(ENGLISH)) {
+    for (const [key, english] of Object.entries(messages ?? {})) {
+      const own = dict[namespace]?.[key];
+      if (own === undefined) continue;
+      const pairs: [string, string, string][] = typeof english === "string"
+        ? [[`${namespace}:${key}`, english, own as string]]
+        : Object.entries(own as Record<string, string>).map(([category, text]) =>
+            [`${namespace}:${key}#${category}`, (english as Record<string, string>)[category] ?? english.other, text]);
+      for (const [id, en, text] of pairs) {
+        if (text !== en) continue;
+        const rest = text.replace(PLACEHOLDER, " ").replace(SLOT_TAG, " ").replace(/<\/[A-Za-z][\w-]*>/g, " ")
+          .replace(/`[^`]*`/g, " ").replace(technical, " ");
+        const words = (rest.match(/\p{L}+/gu) ?? []).filter((w) => !keeps(w));
+        if (words.length) out.push(`${id} = ${JSON.stringify(text)} (${words.join(", ")})`);
+      }
+    }
+  }
+  return out;
+}
+
 /** The translated folders on disk (every folder of locales/ but en). */
 function folders(): string[] {
   return fs.readdirSync(LOCALES, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "en").map((d) => d.name);
@@ -88,6 +144,22 @@ test.describe("i18n dictionaries", () => {
     }
     console.log(`translated folders: ${found.length ? found.join(", ") : "none (English only)"}`);
     expect(parityProblems("en", ENGLISH)).toEqual([]);
+  });
+
+  test("no translated value is left in English, but technical names and the words its language keeps", async () => {
+    const found: string[] = [];
+    for (const code of folders()) {
+      const dict = ((await import(`../src/i18n/locales/${code}/index.ts`)) as { default: LooseDictionary }).default;
+      found.push(...leftInEnglish(code, dict).map((line) => `${code} ${line}`));
+    }
+    expect(found, "values identical to English: translate them, or (a loanword the language uses) add the word to KEPT").toEqual([]);
+    /* the check itself: an untranslated value fails, a technical one and a kept word pass */
+    const fake: LooseDictionary = { ...ENGLISH, layers: { ...ENGLISH.layers, "group.copper": "Copper", "mode.render": "KiCad" },
+      model3d: { ...ENGLISH.model3d, "colour.auto": "auto" } };
+    expect(leftInEnglish("de", fake)).toEqual(expect.arrayContaining(['layers:group.copper = "Copper" (Copper)']));
+    const at = (lines: string[], ...keys: string[]) => lines.filter((l) => keys.some((k) => l.startsWith(`${k} =`)));
+    expect(at(leftInEnglish("de", fake), "layers:mode.render", "model3d:colour.auto")).toEqual([]);
+    expect(at(leftInEnglish("ru", fake), "layers:mode.render", "model3d:colour.auto")).toEqual(['model3d:colour.auto = "auto" (auto)']);
   });
 
   test("the parity check itself finds a missing key, a dropped param or slot, a plural form, an extra key", () => {

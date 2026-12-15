@@ -250,11 +250,13 @@ folder (languages.ts, `import.meta.glob`), the switch then shows the language at
    Español, Français, Italiano, Latviešu, Lietuvių, Magyar, Polski, Português, Română, Slovenčina, Slovenščina,
    Srpski, Български, Русский, Українська, 简体中文); the plural categories are in `PluralCategoriesOf` already.
 5. **Check it:** `cd site && npm run build` (the types), then `PW_CHANNEL=msedge npx playwright test
-   tests/i18n_dict.spec.ts tests/i18n.spec.ts tests/i18n_phone.spec.ts` (parity: keys, params, slots, plural forms;
-   the switch; your language at 360 and 390 px: no overflow, the header's links and buttons in one row). The Linux
-   runner's font (DejaVu Sans) is wider than Windows' and macOS': a long word that fits here may not fit there, so the
-   phone test runs in CI too. Look at your pages with `?lang=<code>` (before the `#`):
-   `npm run build && npm run preview`, then `http://localhost:5179/seek-thermal-pcb-redraw/?lang=<code>#/`.
+   tests/i18n_dict.spec.ts tests/i18n.spec.ts tests/i18n_phone.spec.ts tests/i18n_desktop.spec.ts` (parity: keys,
+   params, slots, plural forms; no value left in English; the switch; your language at 360, 390 and 1440 px: no
+   overflow, nothing cut, the header's links and buttons in one row). The Linux runner's font (DejaVu Sans) is wider
+   than Windows' and macOS': a long word that fits here may not fit there, so these tests run in CI too, and
+   `LINUX_FONTS=<a folder with DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSansMono.ttf>` before `npx playwright test`
+   draws the phone and desktop tests' pages in those fonts here. Look at your pages with `?lang=<code>` (before the
+   `#`): `npm run build && npm run preview`, then `http://localhost:5179/seek-thermal-pcb-redraw/?lang=<code>#/`.
    Several translators at once: each in a checkout of its own (a git worktree; Vite refuses a second preview server
    of one checkout), with `SITE_PORT=<a free port>` before `npx playwright test`, so each runs against its own build.
 
@@ -363,10 +365,13 @@ All Playwright (`site/tests/`), run with the rest of the suite (`PW_CHANNEL=msed
   categories of its language), a folder name that is no code of the table; the table's order and its plural
   categories against `Intl.PluralRules`; every English key used and every key the source names defined (the `boards:`
   and `pairs:` keys are built from the data); the `boards` and `pairs` namespaces against the data; the release
-  labels; the photos' credits; the types (`@ts-expect-error` lines `tsc` checks).
+  labels; the photos' credits; the types (`@ts-expect-error` lines `tsc` checks); no value identical to English but
+  for the technical names (`TECHNICAL`) and the words its language keeps (`KEPT`: a short, commented list per
+  language: pin, pad, via, footprint, auto ...).
 - `i18n.spec.ts`: the switch (shown only with a second language, the order, each option's `lang`, the label), `?lang=`,
   the saved choice, `navigator.languages`, `<html lang>`, plurals and numbers, no English flash, a failing load, a
-  later pick over a slow one, two tabs.
+  later pick over a slow one, two tabs; the real languages' chunks (an English first load fetches none, a pick only
+  its own, once).
 - `i18n_pseudo.spec.ts`: the pages (`PAGES`) and the viewer tabs (`VIEWS`: 3D with a picked part and the Customise
   drawer open, the layer stack, Layers with a part, a net, a search, turned and flipped, Boardview's panels with a
   part, a clicked pad, a net it lacks and two searches, schematic sheets with a part, a net, the path of sheets and a
@@ -374,9 +379,16 @@ All Playwright (`site/tests/`), run with the rest of the suite (`PW_CHANNEL=msed
   English that is neither data (every string of the JSON the page shows: board, parts, pair, schematic, boardview,
   the copper's nets) nor in its short, commented allowlist (`ALLOW`); `SKIP` leaves out the no-JavaScript line and the
   languages' own names.
-- `i18n_phone.spec.ts`: every offered language and the pseudo one at 360 and 390 px, on the pages and the viewer tabs:
-  no overflow, no spilling labels, the header's links and buttons together in one row (the rows are not counted: the
-  release badge of an unreleased build takes a row of its own with a wide font, in English too).
+- `i18n_layout.ts`: the layout check of the next two (`findLayoutProblems`, in the page): no page overflow, nothing
+  past the window's edge, no panel scrolling sideways (but the tables built to scroll), no text cut or spilling out of
+  its box (buttons, labels, headings, table headers, tabs, a grid cell's label; in the panels too), no select option
+  or placeholder wider than its room, on desktop no tab or segmented button on two lines, the header's links and
+  buttons together in one row (the rows are not counted: the release badge of an unreleased build takes a row of its
+  own with a wide font, in English too).
+- `i18n_phone.spec.ts`: every offered language and the pseudo one at 360 and 390 px, on the pages and the viewer tabs;
+  the phone's 3D tab past its tap-to-load gate with the Customise drawer open, in every language by the switch.
+- `i18n_desktop.spec.ts`: 1440 px, nine views (the viewers' panels, the drawer, the tab row, the tables), each loaded
+  once and shown in every offered language by the switch.
 - `playwright.config.ts` sets `locale: "en-US"`, so the other tests run in English on any machine; so do the scripts
   that open a browser (`scripts/screens.mjs`, `screens3d.mjs`, `shot.mjs`, `shots.mjs`).
 

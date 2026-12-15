@@ -139,10 +139,14 @@ table { border-collapse: collapse; }
 /* layers. The side panels' widths are variables: a collapsed panel (.lc left, .rc right) is a 28 px strip
    (src/components/Panels.tsx); --lw0 / --rw0 = the open widths (the drawers in full screen), --rcol = the right
    column with its gap (the fullscreen button sits left of it) */
-.lv { --lw: 250px; --lw0: 250px; --rw: 0px; --rw0: 0px; --rcol: 0px; position: relative;
+/* the left panel is 270 px (250 until site review 8, S3: room for the search hint in every language with the Linux
+   font, and for the longer words the translators had cut) */
+.lv { --lw: 270px; --lw0: 270px; --rw: 0px; --rw0: 0px; --rcol: 0px; position: relative;
       display: grid; grid-template-columns: var(--lw) 1fr; gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
 .lv-panel { overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.lv-panel fieldset { border: none; padding: 0; margin: 0 0 10px; }
+/* min-inline-size 0: a fieldset is as wide as its widest row by default, so one row too wide widened them all (site
+   review 8, S1) */
+.lv-panel fieldset { border: none; padding: 0; margin: 0 0 10px; min-inline-size: 0; }
 .lv-panel legend { font-size: 0.78rem; color: var(--mut); text-transform: uppercase; letter-spacing: 0.04em; padding: 0; margin-bottom: 4px; }
 .lv-layers { display: flex; flex-direction: column; gap: 2px; }
 .lv-layers button { display: flex; align-items: center; gap: 7px; text-align: left; background: transparent; border-color: transparent; padding: 3px 6px; }
@@ -151,6 +155,13 @@ table { border-collapse: collapse; }
 .lv-layers .avail { margin-left: auto; font-size: 0.7rem; color: var(--mut); letter-spacing: 0.1em; }
 .seg { display: flex; gap: 0; margin: 6px 0; }
 .seg button { border-radius: 0; flex: 1; white-space: nowrap; } .seg button:first-child { border-radius: 5px 0 0 5px; } .seg button:last-child { border-radius: 0 5px 5px 0; }
+/* the viewers' zoom row (site review 8, S1): the zoom group (+, -, fit) and the reset button side by side, the reset
+   button under them where the two words do not fit in the panel (Bulgarian, Hungarian, French ... with the Linux
+   font); a button row in a side panel wraps rather than run past the panel's edge */
+.seg-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.seg-row > .seg { margin: 0; flex: 1 1 auto; }
+.seg-row > button { flex: 1 1 auto; white-space: nowrap; }
+.lv-panel .seg { flex-wrap: wrap; }
 .slider { display: flex; flex-direction: column; font-size: 0.85rem; margin: 6px 0; }
 .lv-view { position: relative; overflow: hidden; background: var(--stage); border-radius: 8px; touch-action: none; cursor: grab;
            user-select: none; }
@@ -178,15 +189,21 @@ table { border-collapse: collapse; }
 .lv-row > button:first-child { flex: 1; }
 .lv-row .eye { padding: 0 6px; background: transparent; border-color: transparent; color: var(--mut); }
 .lv-row .eye.on { color: var(--acc); }
-.lv-search input { width: 100%; margin-bottom: 8px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; font: inherit; }
+.lv-search input { width: 100%; margin-bottom: 8px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 5px 6px; font: inherit;
+                   text-overflow: ellipsis; }
+/* the search hint (site review 8, S3): the panel's small size (0.85em), and the clear button (x) takes no room while
+   the field is empty (Chrome keeps its place otherwise: 14 px of the hint); the widest hint of the 20 languages with
+   the Linux font (DejaVu Sans) uses 176 of the 214 px */
+.lv-search input::placeholder { font-size: 0.85em; }
+.lv-search input:placeholder-shown::-webkit-search-cancel-button { display: none; }
 .lv-sel { overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
 .lv-sel h3 { margin: 4px 0; font-size: 1rem; word-break: break-all; }
 .lv-sel section { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
 .lv-pins { list-style: none; padding: 0; margin: 0; columns: 2; font-size: 0.85rem; }
 .pins tr.sel td { background: rgba(255, 196, 0, 0.35); }
 
-/* schematic (phase C) */
-.sch { --lw: 230px; --lw0: 230px; --rw: 280px; --rw0: 280px; --rcol: calc(var(--rw) + 12px); position: relative;
+/* schematic (phase C); the left panel 250 px (230 until site review 8, S3: the search hint's room) */
+.sch { --lw: 250px; --lw0: 250px; --rw: 280px; --rw0: 280px; --rcol: calc(var(--rw) + 12px); position: relative;
        display: grid; grid-template-columns: var(--lw) 1fr var(--rw); gap: 12px; height: calc(100vh - 210px); min-height: 460px; }
 .sch-view { background: #f5f4ef; }
 .sch-stage img { width: 100%; height: 100%; display: block; background: #fff; user-select: none; }
@@ -208,11 +225,17 @@ table { border-collapse: collapse; }
 .sch-crumbs .linklike { color: #9fd3ff; }
 .sch-crumbs .sep { margin: 0 6px; opacity: 0.7; }
 .sch-hits { list-style: none; padding: 0; margin: 0 0 8px; max-height: 30vh; overflow-y: auto; }
-/* the pin table's name and net columns wrap long names inside the panel, the net links left-aligned (site review 4, N1) */
-.sch .lv-sel .pins td:nth-child(n+2) { overflow-wrap: anywhere; }
-.sch .lv-sel .pins .linklike { text-align: left; }
-.tab-mode { margin-bottom: 8px; max-width: 460px; }
-/* a wide font (Linux's DejaVu Sans) made the two nowrap labels 398 px wide on a 390 px phone (v1.2.0 CI): they wrap */
+/* the pin table's name and net columns wrap long names inside the panel, the net links left-aligned (site review 4, N1;
+   Layers and Boardview too since site review 8: Mosaic's U2 has net names wider than the panel); the search hits wrap
+   theirs */
+.lv-sel .pins td:nth-child(n+2) { overflow-wrap: anywhere; }
+.lv-sel .pins .linklike { text-align: left; }
+.sch-hits li { overflow-wrap: anywhere; }
+.sch-hits .linklike { text-align: left; }
+/* the 3D tab's two mode buttons: equal widths, each as wide as the wider label (site review 8, N1: the old 460 px
+   limit wrapped German's with the Linux font at 1440 px), never wider than the page; a wide font (Linux's DejaVu Sans)
+   made the two nowrap labels 398 px wide on a 390 px phone (v1.2.0 CI): there they wrap */
+.tab-mode { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; margin: 6px 0 8px; }
 .tab-mode button { white-space: normal; min-width: 0; }
 /* pair (phase C) */
 .pair-minis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }

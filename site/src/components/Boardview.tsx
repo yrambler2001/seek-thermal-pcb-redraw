@@ -683,10 +683,13 @@ function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<str
             <input type="range" min={0} max={359} value={orient.rot} aria-label={t("boardview:orient.rotationLabel")}
                    onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
           </label>
-          <div className="seg">
-            <button onClick={() => zoom(1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
-            <button onClick={() => zoom(1 / 1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
-            <button onClick={fit} title={t("boardview:zoom.fitTitle")}>{t("viewer:zoom.fit")}</button>
+          {/* the zoom group and the reset button (a second row where both do not fit: styles.css .seg-row) */}
+          <div className="seg-row">
+            <div className="seg">
+              <button onClick={() => zoom(1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+              <button onClick={() => zoom(1 / 1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+              <button onClick={fit} title={t("boardview:zoom.fitTitle")}>{t("viewer:zoom.fit")}</button>
+            </div>
             <button onClick={() => setQuery({ rot: null, fh: null, fv: null })} disabled={!transformed}>{t("viewer:orient.reset")}</button>
           </div>
         </fieldset>

@@ -13,14 +13,21 @@
   font-size: 0.88rem; touch-action: pan-y; }
 .lk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .lk-x { width: 30px; height: 30px; padding: 0; font-size: 1.2rem; line-height: 1; }
-.lk-field { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; }
+/* a list field: its label above the select, the select the drawer's full width (site review 8, S2: beside the label
+   the select had 194 px, which cut the shown option in English and 13 languages with the Linux font) */
+.lk-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .lk-field > span, .lk-slider > span { color: var(--mut); }
 .lk-drawer select, .lk-col input[type="text"] {
   font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 5px;
   padding: 3px 6px; min-width: 0; color-scheme: inherit; }
-/* the value column fits "orthographic" (the field of view's default); a wider monospace font (DejaVu) breaks it at its
-   soft hyphen (lk-wrap) */
-.lk-slider { display: grid; grid-template-columns: 7.5em 1fr 6.4em; align-items: center; gap: 8px; }
+/* the slider rows share one grid (subgrid), so their sliders line up: the label column is 7.5em, or as wide as the
+   longest word of a label (site review 8, S2: on phones such a word ran over its slider in ten languages); the
+   value column fits "orthographic" (the field of view's default); a wider monospace font (DejaVu) breaks it at its
+   soft hyphen (lk-wrap); a longer value that cannot wrap ("auto 1.50" in a language with a longer word) widens it */
+.lk-sliders { --lk-label: 7.5em; display: grid;
+              grid-template-columns: minmax(var(--lk-label), min-content) minmax(0, 1fr) minmax(6.4em, min-content);
+              column-gap: 8px; row-gap: 9px; }
+.lk-slider { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
 .lk-slider input[type="range"] { width: 100%; min-width: 0; accent-color: var(--acc); }
 .lk-slider code, .lk-code code { color: var(--fg); background: var(--panel2); padding: 0 4px; border-radius: 3px; font-size: 0.8rem; }
 .lk-slider code { text-align: center; white-space: nowrap; }
@@ -28,7 +35,11 @@
 .lk-off { opacity: 0.55; }
 .lk-colours { border-top: 1px solid var(--line); padding-top: 6px; }
 .lk-colours > summary { cursor: pointer; color: var(--fg); font-weight: 600; padding: 2px 0 6px; }
-.lk-col { display: grid; grid-template-columns: 8.8em 34px 1fr auto; align-items: center; gap: 6px; padding: 2px 4px; margin: 2px 0;
+/* the colour rows share one grid too: the name column 8.8em or the longest word of a name; the hex field keeps room
+   for its 7 characters (the notes column wraps first) */
+.lk-cols { --lk-name: 8.8em; display: grid; grid-template-columns: minmax(var(--lk-name), min-content) 34px minmax(6em, 1fr) auto;
+           column-gap: 6px; }
+.lk-col { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding: 2px 4px; margin: 2px 0;
   border: 1px solid transparent; border-radius: 5px; }
 .lk-col.lk-manual { border-color: var(--acc); }
 .lk-col-name { color: var(--fg); }
@@ -61,7 +72,6 @@
   .m3d-view.lk-has-drawer > .fs-btn { right: 8px; top: 8px; bottom: auto; }
   .m3d-view.lk-has-drawer > .axis-gizmo { top: 8px; bottom: auto; }
   .m3d-view.lk-has-drawer > .m3d-pick { top: 50px; }
-  .lk-field, .lk-slider { grid-template-columns: 6.5em 1fr 6.4em; }
-  .lk-field { grid-template-columns: 6.5em 1fr; }
-  .lk-col { grid-template-columns: 7.5em 34px 1fr auto; }
+  .lk-sliders { --lk-label: 6.5em; }
+  .lk-cols { --lk-name: 7.5em; }
 }

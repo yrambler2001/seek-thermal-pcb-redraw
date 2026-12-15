@@ -1235,6 +1235,8 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
           {pick(t("model3d:field.lighting"), cfg.rig, RIG_ORDER.map((k) => [k, t(RIG_NAMES[k])]), (rig) => set({ rig }))}
           {pick(t("model3d:field.palette"), cfg.pal, (Object.keys(PAL_NAMES) as LookCfg["pal"][]).map((k) => [k, t(PAL_NAMES[k])]), (pal) => set({ pal }))}
           {pick(t("model3d:field.edge"), cfg.edge, EDGE_NAMES.map((n, i) => [i as 0 | 1 | 2, t(n)]), (edge) => set({ edge }))}
+          {/* one grid for the slider rows (looks.css .lk-sliders): the label column as wide as the longest word */}
+          <div className="lk-sliders">
           {slider("s", t("model3d:slider.light"), 0.5, 1.6, 0.05, num(cfg.s, 2))}
           {slider("c", t("model3d:slider.contrast"), 0, 2.6, 0.05,
             cfg.col.cu ? t("model3d:contrast.off") : cfg.c ? num(cfg.c, 2) : t("model3d:contrast.auto", { ratio: ratio ? num(ratio, 2) : "" }),
@@ -1244,8 +1246,10 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
           {slider("pg", t("model3d:slider.partsGloss"), 0, PG_MAX, 0.05, num(cfg.pg, 2), { title: t("model3d:partsGloss.title") })}
           {slider("fv", t("model3d:slider.fov"), 0, FV_MAX, FV_STEP, fovName(cfg.fv), { title: t("model3d:fov.title"), wrap: true })}
           {cfg.edge > 0 && slider("w", t("model3d:slider.outlineWidth"), 0.5, 8, 0.5, t("model3d:outlineWidth.value", { w: num(cfg.w, 1) }))}
+          </div>
           <details className="lk-colours">
             <summary>{t("model3d:colours.summary")}</summary>
+            <div className="lk-cols">
             {COLOUR_KEYS.map((k) => {
               const [v, a] = colourOf(k);
               return <ColourField key={k} k={k} value={v} manual={!!cfg.col[k] && cfg.col[k] !== dcol[k]} autoValue={a}
@@ -1253,6 +1257,7 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
                                   onReset={() => setCol(k, dcol[k] ?? null)}
                                   note={k === "cm" && info?.coil === 0 ? t("model3d:colour.noCoil") : undefined} />;
             })}
+            </div>
           </details>
         </>
       )}

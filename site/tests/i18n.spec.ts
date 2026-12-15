@@ -5,6 +5,9 @@
 // second languages are fakes handed to the page before it starts (tests/i18n_helpers.ts, src/i18n/extra.ts): no
 // visitor ever has them.
 import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   DE, LANG_KEY, addLanguages, fake, firstNav, htmlLang, inTableOrder, offeredCodes, setBrowserLanguages, storedLang, tableEntry,
 } from "./i18n_helpers";
@@ -185,4 +188,43 @@ test("a pick in one tab is followed by the site's other tabs, which drop their o
   await b.selectOption("#language-switch", "en");
   await expect(a.locator(".top nav a").first()).toHaveText("Boards");
   expect(await htmlLang(a)).toBe("en");
+});
+
+/* The real languages' chunks (site review 8, S4; no test fakes: src/i18n/languages.ts import.meta.glob): a first visit
+ * in English fetches none; a pick fetches that language's chunk alone, once; a link with ?lang= fetches only its own. */
+test("the language chunks: an English first load fetches none, a pick only its own, once", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the same on both projects");
+  const codes = offeredCodes().filter((c) => c !== "en");
+  test.skip(codes.length < 2, "needs translated folders");
+  const built = fs.readdirSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist", "assets"));
+  const chunk = new RegExp(`^(${codes.map((c) => c.replace(/[-]/g, "\\-")).join("|")})-[\\w-]{8}\\.js$`);
+  /* the pattern names one built chunk per language, and nothing else */
+  expect(codes.map((c) => built.filter((f) => chunk.exec(f)?.[1] === c).length)).toEqual(codes.map(() => 1));
+  const fetched: string[] = [];
+  page.on("request", (r) => { const m = chunk.exec(new URL(r.url()).pathname.split("/").pop() ?? ""); if (m) fetched.push(m[1]!); });
+  await page.goto("./#/");
+  await expect(page.locator(".tile")).toHaveCount(9);
+  await page.waitForLoadState("networkidle");
+  expect(fetched, "an English first load").toEqual([]);
+  const [first, second] = [codes.includes("lt") ? "lt" : codes[0]!, codes.includes("uk") ? "uk" : codes[1]!];
+  await page.selectOption("#language-switch", first);
+  await expect.poll(() => htmlLang(page)).toBe(tableEntry(first)!.htmlLang ?? first);
+  await page.waitForLoadState("networkidle");
+  expect(fetched, `a pick of ${first}`).toEqual([first]);
+  /* back to English and to it again: nothing more; another language: its own */
+  await page.selectOption("#language-switch", "en");
+  await expect.poll(() => htmlLang(page)).toBe("en");
+  await page.selectOption("#language-switch", first);
+  await expect.poll(() => htmlLang(page)).toBe(tableEntry(first)!.htmlLang ?? first);
+  await page.selectOption("#language-switch", second);
+  await expect.poll(() => htmlLang(page)).toBe(tableEntry(second)!.htmlLang ?? second);
+  await page.waitForLoadState("networkidle");
+  expect(fetched).toEqual([first, second]);
+  /* a link in a language: its chunk only (a new visit: the saved pick cleared first) */
+  await page.evaluate((k) => localStorage.removeItem(k), LANG_KEY);
+  fetched.length = 0;
+  await page.goto("./?lang=de#/about");
+  await expect.poll(() => htmlLang(page)).toBe("de");
+  await page.waitForLoadState("networkidle");
+  expect(fetched, "?lang=de").toEqual(["de"]);
 });

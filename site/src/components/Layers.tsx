@@ -575,10 +575,13 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
           <label className="slider">{t("viewer:orient.rotation", { deg: orient.rot })}
             <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => act.rotateTo(Number(e.target.value), true)} />
           </label>
-          <div className="seg">
-            <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
-            <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
-            <button onClick={() => moveTo(null)}>{t("viewer:zoom.fit")}</button>
+          {/* the zoom group and the reset button (a second row where both do not fit: styles.css .seg-row) */}
+          <div className="seg-row">
+            <div className="seg">
+              <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+              <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+              <button onClick={() => moveTo(null)}>{t("viewer:zoom.fit")}</button>
+            </div>
             <button onClick={act.reset} disabled={!transformed} title={t("viewer:orient.resetTitle")}>{t("viewer:orient.reset")}</button>
           </div>
         </fieldset>
