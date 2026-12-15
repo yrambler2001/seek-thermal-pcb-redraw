@@ -75,11 +75,6 @@ export const LANGUAGE_TABLE: readonly LanguageEntry[] = [
  */
 const folders = () => import.meta.glob<{ default: LooseDictionary }>(["./locales/*/index.ts", "!./locales/en/index.ts"]);
 
-/** The folder code of a glob path (`./locales/de/index.ts` → `de`). */
-export function folderCode(path: string): string {
-  return path.replace(/^\.\/locales\//, "").replace(/\/index\.ts$/, "");
-}
-
 /** Languages added at run time, before the first render: the tests' fake languages and the dev server's pseudo one. */
 const extra = new Map<string, OfferedLanguage>();
 let offered: readonly OfferedLanguage[] | null = null;

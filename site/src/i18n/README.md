@@ -230,9 +230,12 @@ folder (languages.ts, `import.meta.glob`), the switch then shows the language at
    Srpski, Български, Русский, Українська, 简体中文); the plural categories are in `PluralCategoriesOf` already.
 5. **Check it:** `cd site && npm run build` (the types), then `PW_CHANNEL=msedge npx playwright test
    tests/i18n_dict.spec.ts tests/i18n.spec.ts tests/i18n_phone.spec.ts` (parity: keys, params, slots, plural forms;
-   the switch; your language at 360 and 390 px: no overflow, the header in two rows). Look at your pages with
-   `?lang=<code>` (before the `#`): `npm run build && npm run preview`, then
-   `http://localhost:5179/seek-thermal-pcb-redraw/?lang=<code>#/`.
+   the switch; your language at 360 and 390 px: no overflow, the header's links and buttons in one row). The Linux
+   runner's font (DejaVu Sans) is wider than Windows' and macOS': a long word that fits here may not fit there, so the
+   phone test runs in CI too. Look at your pages with `?lang=<code>` (before the `#`):
+   `npm run build && npm run preview`, then `http://localhost:5179/seek-thermal-pcb-redraw/?lang=<code>#/`.
+   Several translators at once: each in a checkout of its own (a git worktree; Vite refuses a second preview server
+   of one checkout), with `SITE_PORT=<a free port>` before `npx playwright test`, so each runs against its own build.
 
 The language loads only when someone picks it (a dynamic `import()`, its own chunk), so a new language adds nothing
 to the English page.
@@ -333,7 +336,8 @@ All Playwright (`site/tests/`), run with the rest of the suite (`PW_CHANNEL=msed
   commented allowlist (`ALLOW`); `SKIP` names the parts left to phase 2 (`.mini`, `.sch`): remove each as it is
   translated, and add the viewer tabs to `PAGES`.
 - `i18n_phone.spec.ts`: every offered language and the pseudo one at 360 and 390 px: no overflow, no spilling labels,
-  the header in two rows with its links and buttons together.
+  the header's links and buttons together in one row (the rows are not counted: the release badge of an unreleased
+  build takes a row of its own with a wide font, in English too).
 - `playwright.config.ts` sets `locale: "en-US"`, so the other tests run in English on any machine.
 
 The second languages of these tests are fakes handed to the page before it starts: Playwright sets
