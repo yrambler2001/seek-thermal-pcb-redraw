@@ -431,6 +431,8 @@ Chunks are lazy-loaded per tab (3D ~250 kB gz, deck.gl ~300 kB gz, schematic sma
 
 Selections (board, tab, layer, net, part) push history entries; camera moves replace the current entry (debounced).
 A link whose `v` differs from the site's release opens normally and says so if its net / part no longer exists.
+The language is not in the hash: `?lang=<code>` goes in the URL's own query, before the `#`
+(`…/seek-thermal-pcb-redraw/?lang=uk#/b/Mosaic_PCB604_REV_B`), for that visit only (section 45).
 
 ## 10. Size and performance budget
 
@@ -1665,3 +1667,150 @@ the KiCad container's data job on S304_Nano_27FPS + Mosaic_PCB604_REV_B 0 proble
 - **N4** (KiCad's renders of the blue boards: the mask over copper pours looks lavender-grey) is the owner's chosen
   "A step 5" model as specified (docs/METHOD.md step 9): shown to the owner, unchanged unless they say so.
 - **N5** section 36's runner sentence corrected.
+
+## 45. Languages, phase 1: the i18n system, the language switch, the shell and text pages in dictionaries (the owner, 2026-12-15)
+
+The owner asked for a language switch "in the same way as implemented" in seek-thermal-firmware-toolkit (the owner's
+other repository, MIT): its `packages/web/src/i18n` and `LanguageSwitch`. Three phases: **1** (this section) the
+system, the switch, the site's own English text of the shell and the text pages moved into English dictionaries, the
+checks; **2** the viewers' text (Layers, LayerView, Model3D with the Customise drawer, Stack3D, Boardview, Schematic,
+BoardMini), one agent; **3** the translations, several agents at once, each writing only `site/src/i18n/locales/<code>/`.
+The rules for all three are `site/src/i18n/README.md` (using it, adding a key, namespaces and owners, params and
+plurals, markup and slots, `t` outside React, text the data carries, what stays English, how to add a language, the
+conventions and the glossary for translators, how the language is chosen, the checks).
+
+### The design (ported; the files say so in their first line)
+
+- `site/src/i18n/`: typed keys `namespace:key` read from the English dictionaries (a missing key, a missing or an
+  unknown param is a compile error); `{param}` interpolation; plurals by `Intl.PluralRules`, with `PluralCategoriesOf`
+  for all twenty languages, so a translated file that names its language (`Translation<"common", "lv">`) must give
+  exactly its plural forms; `rich()` mini-markup (`**bold**`, `*em*`, `` `code` ``) and slots (`<name>…</name>`,
+  `<name/>`) for links inside sentences; `t()` outside React, `useT()`, `useLanguage()`, `useLanguageSwitch()`; one
+  store, no provider; App calls `useLanguage()`, so a switch re-renders the page.
+- Left out, as asked: the toolkit's grammatical cases (`names.ts`, the case selectors, `listCase`, `NameValue`, the
+  bank / key names) and its English-for-the-log reader (`tEnglish`): this site declines no names and writes no log.
+- Detection, first match wins: `?lang=` before the `#` → the choice saved in localStorage
+  (`seek-thermal-pcb-redraw:lang`, beside the theme's `:theme`) → `navigator.languages` by exact tag, then primary
+  subtag → English. `<html lang>` follows the language in use (`htmlLang`: `pt-PT`, `sr-Latn`). A pick loads the
+  language, then switches, saves the choice and drops `?lang=` (the hash stays); other open tabs follow it (the
+  `storage` event, as the theme); a language that fails to load leaves the page as it was.
+- English is bundled; every other language is its own lazy chunk (a temporary `de` folder made a 13 kB `de-*.js`,
+  fetched only with `?lang=de`; the folder was deleted again). The entry chunk grew from 236.9 to 255.1 kB (+6.3 kB
+  gzip): the i18n code and every English dictionary, the board page's words among them.
+- New: `formatNumber` / `num()` writes a measurement the language's way (16.38 mm, German 16,38 mm; no grouping;
+  English exactly as before), used for the Facts, the tiles' sizes and `mb()` (whose kB / MB are now
+  `common:size.*`). `listComma()` / `listNodes()` join ids and links as `common:list.comma` does.
+- `LanguageSwitch` (`site/src/components/LanguageSwitch.tsx`) beside the theme button: a pill drawn like it (border,
+  radius, 28 px), an inline-SVG translate icon, the language's own name, a caret; an invisible native `<select>` over
+  it (16 px, so iOS does not zoom); a screen-reader `<label>` "Language" in the language in use; each option the
+  language's own name with its own `lang`; no flags.
+
+### Decisions (and why)
+
+1. **A language is offered when its folder exists.** `languages.ts` keeps the toolkit's full, ordered table of the
+   twenty languages (codes, native names, `htmlLang`, the switch's order: English, Čeština, Deutsch, Eesti, Español,
+   Français, Italiano, Latviešu, Lietuvių, Magyar, Polski, Português, Română, Slovenčina, Slovenščina, Srpski,
+   Български, Русский, Українська, 简体中文). `import.meta.glob("./locales/*/index.ts")` finds the folders at build
+   time, each a lazy import. A translator adds `locales/<code>/` and edits no shared file, so phase 3's parallel agents
+   never collide; the toolkit's agents, one at a time, added a registry entry each. The glob is inside a function so
+   that Node (the tests read the table) can load the module.
+2. **The switch hides itself while English is the only language** (phase 1): a select with one choice does nothing and
+   costs a tab stop; it appears with the first translated folder, with no code change. To look at it now: the dev
+   server with `?i18n=pseudo` before the `#` (`http://localhost:5178/?i18n=pseudo#/`) offers the pseudo language as
+   "Pseudo (en-XA)"; that code is dev-only and not in the production bundle (checked: no pseudo text in `dist/`).
+3. **The first render waits for the language, without a top-level await.** The toolkit's `await initI18n()` at the top
+   of main.tsx made the bundler (rolldown) split every module the entry shares with the lazy pages into chunks of its
+   own (the Layers chunk into seven, the deck.gl parts apart); an `async start()` that renders after `initI18n()` gives
+   the same "no English first" with the chunks as before.
+4. **The header's links, theme button and language switch are one group** (`.top-ctl`, right-aligned), so on a
+   narrow screen they wrap to the second row together instead of one at a time. The language's name shows from
+   **720 px** (the toolkit: 640): this header is wider (the release badge), and from 640 to 719 px the name pushed the
+   group to a second row in English. On phones the switch is the icon alone. English layout unchanged (the header is
+   two rows at 360 / 390 px, as before: brand and badge; links and buttons).
+5. **The data's English.** Each board's `title` / `text` (`site/content/boards.yaml`) is the `boards` namespace, keyed
+   by board id; the page shows it through `dataText()`: the translation where the dictionary's English still equals
+   the data's, else the data's English (a board the dictionary lacks, or a text edited in the yaml), never a stale
+   translation; the dictionary test fails on any difference. The release files' labels (tools/site_data.py) are
+   matched by their English (`board:dl.boardZip`, `board:dl.allZip`, `pair:dl.pairZip`); KiCad's silkscreen colour
+   "White" by its name. The pair maps' notes (a pair page's lead sentence, notes and contacts' notes, from
+   `schematic_common/pairs/`, shared with the KiCad pair projects) and the parts' descriptions stay English, marked
+   `lang="en"` for screen readers; a later phase can key the pair notes like the boards if the owner wants them
+   translated.
+6. **Panel names inside a tooltip.** `PanelFold` takes an optional `inSentence` (the panel's name as said inside a
+   sentence) for its titles; without it the name is lower-cased, which is right for English only (German keeps its
+   nouns' capitals). Phase 2 passes both from its dictionary.
+7. **Test languages.** The production bundle accepts fake languages from `window.__siteI18nTest` (set by Playwright's
+   `addInitScript` before the app starts; a few lines in `src/i18n/extra.ts`), as it already exposes `window.__site`
+   for the tests (now with `lang` and `languages`). A visitor's page never has them.
+8. **"The header in one row"** is read as: the header's links and buttons with the switch stay together in one row,
+   and nothing in the header passes the screen's edge; the phone test checks both, in every language. The header's
+   rows are not counted: on a phone it is two rows in English (the name and the release badge; the links and buttons),
+   and with the Linux runner's wider font (DejaVu Sans, emulated on Windows by injecting the font) three at 360 px
+   already in English when the badge reads "dev (not released)" (a build whose release does not exist yet: the local
+   previews and the tests' data); the deployed site's badge is a bare tag (v1.3.0) and keeps two.
+9. **Names that never translate are not in a dictionary**: the project's name and the licence ids live in
+   `site/src/site.ts` (`SITE_NAME`, `LICENCE`) and go into sentences as params; the header's "GitHub" link stays in
+   Layout.tsx.
+
+### What stays English
+
+README.md, "What stays English": refs, net / pin names, part values and numbers, manufacturers, part descriptions,
+layer names and the photos' names, board ids and markings, file names and paths, URLs and URL tokens, product,
+program and format names, licence ids, the project's name, the pair maps' notes, the schematic SVGs and KiCad
+renders, `docs/`, index.html's static text (the title before the app runs, the meta description, the no-JavaScript
+line).
+
+### The checks (Playwright, `site/tests/`)
+
+- `i18n_dict.spec.ts` (Node, no browser): every translated folder against English (keys, `{params}`, `<slots>`, its
+  language's plural categories; a folder name outside the table); the table's order from the native names and its
+  plural categories against `Intl.PluralRules`; every English key used and every `"ns:key"` the source names defined;
+  the `boards` namespace against the data; the release labels; the types (`@ts-expect-error` lines, checked by `tsc`).
+- `i18n.spec.ts`: the switch only with a second language, its order, each option's `lang`, its label; `?lang=` (and a
+  pick dropping it, the hash kept); the saved choice and `?lang=` over it; `navigator.languages` (pt-BR → pt with
+  `<html lang="pt-PT">`, sr-Cyrl-RS → sr-Latn, zh-TW → zh-Hans, an exact tag before a primary subtag, none →
+  English); plurals and numbers in a fake German ("6 Kupferlagen, 16,38 x 18,41 mm"); no English before a slow
+  language (the first render, seen by a MutationObserver); a failing load; a later pick over a slow one; two tabs
+  following each other.
+- `i18n_pseudo.spec.ts`: home, two Overviews (3D and KiCad renders, a part's pins, the mechanical footprints),
+  Downloads, the PDF schematic, About, two pairs and the three not-found pages in the pseudo language (accented
+  look-alikes in `⟦…⟧`): 1429 texts and labels, none with English outside the data (every string of the JSON the page
+  shows) and a six-line commented allowlist (the project's name, GitHub, the licence ids, URLs, the repository link,
+  repository paths). `SKIP` leaves phase 2's BoardMini and Schematic out. A self-check plants English and finds it.
+- `i18n_phone.spec.ts`: every offered language plus the pseudo one, at 360 x 740 and 390 x 844 on a phone (Pixel 7),
+  on home, About, two Overviews, Downloads and a pair: no sideways overflow, nothing past the edge outside the
+  tables built to scroll, no spilling labels, the header's links and buttons together in one row. A self-check plants
+  each fault and finds it.
+- `playwright.config.ts`: `locale: "en-US"`, so the other tests stay English on any machine once languages exist;
+  `SITE_PORT` (default 5179) moves the preview server, so phase 3's translators, each in a git worktree of its own,
+  can run the tests at once (checked from a second checkout on 5181; Vite refuses a second preview of one checkout).
+- The English pages before and after, compared by a scratch script (30 page views at 1440 and 360 px: every text
+  line, every alt / title / aria-label, the document titles): 0 differences.
+
+### Runs
+
+The suite after phase 1: 282 tests, of which 58 new (i18n_dict 6, i18n 16, i18n_pseudo 2, i18n_phone 5, each on the
+desktop and the mobile project; the Node-only and own-context ones skip on mobile). Final code, commit 8ef953f:
+
+| Run | Passed | Skipped | Failed / flaky | Time |
+| --- | --- | --- | --- | --- |
+| Windows (Edge), normal | 221 (44 of them i18n) | 61 | 0 / 0 | 2.3 min |
+| Windows (Edge), `CI=1` (one worker, retries) | 221 | 61 | 0 / 0 | 7.3 min |
+| Linux container (`mcr.microsoft.com/playwright:v1.66.0-noble`, DejaVu Sans, 4 CPUs, `CI=1`) | 221 | 61 | 0 / 0 | 30.7 min |
+
+Before it, on the way: 183 passed after the port and the text moves (34bb6f6), 221 normal and 221 `CI=1` with the
+i18n tests (1dbcb3f). The pseudo test: 11 pages, 1429 texts, 0 with English. The phone test: English and the pseudo
+language at 360 and 390 px, 6 pages each, no problem; with DejaVu Sans emulated on Windows the English header at 360 px
+is three rows with the dev badge (decision 8).
+
+### For phase 2
+
+- Namespaces ready (empty English files): `layers`, `model3d`, `stack3d`, `boardview`, `schematic`, `boardMini`;
+  owners in the README. `common` has the panel and full-screen words already (`PanelFold` takes `inSentence`).
+- API: `const { t, rich, num, lang } = useT()`; plain `t` in libs (`turn.ts`, `looks.ts`: translate at render, keep
+  tables of keys); `num()` for mm values; `mb()` is translated; `listComma()`, `listNodes()`; a canvas or WebGL label
+  made outside React needs `lang` in its effect's deps.
+- The pseudo test: remove `.mini` and `.sch` from `SKIP` as they are translated, and add the viewer tabs (3D, Layers,
+  Boardview, Schematic, with their panels and drawers open) to `PAGES`; the phone test's `PAGES` likewise.
+- `scripts/screens.mjs` opens its own browser context without a locale: once a language exists, a machine set to it
+  would take the screenshots in it; give the context `locale: "en-US"` (or `?lang=`) when that matters.
