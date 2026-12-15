@@ -3,7 +3,7 @@ import type { BoardMeta, PairData, SiteIndex } from "../types";
 import { dataUrl, mb, useJson } from "../data";
 import { boardHref, setQuery } from "../router";
 import { DownloadList } from "./Board";
-import { listComma, useT } from "../i18n";
+import { dataText, listComma, useT } from "../i18n";
 import type { SchData } from "../components/Schematic";
 
 const BoardMini = lazy(() => import("../components/BoardMini"));
@@ -12,6 +12,15 @@ const Schematic = lazy(() => import("../components/Schematic"));
 // Phase C: both boards side by side at their connectors, the join map clickable (a row -> the pin on both boards and
 // its net in the pair schematic), the pair schematic interactive. URL: j (the join's index), jp (the joined pin, on
 // board a), + the schematic's sheet / part / net / z / cx / cy.
+
+/** A pair map's sentence (pair.json: `split`, `notes[i]`, `contacts[i].note`) in the language in use: the pairs
+ *  namespace (`pairs:<id>.split`, `.note1` …, `.contact1` …) where its English is still the data's
+ *  (schematic_common/pairs/, through tools/site_data.py), else the data's English (src/i18n/store.ts dataText). */
+function pairText(id: string, field: string, english: string): string {
+  return dataText(`pairs:${id}.${field}`, english);
+}
+/** `lang="en"` on a pair map's sentence shown in the data's English (screen readers), none on a translated one. */
+const enIf = (shown: string, english: string) => (shown === english ? "en" : undefined);
 export default function Pair({ index, pair, query }: { index: SiteIndex; pair: string; query: URLSearchParams }) {
   const { t, rich } = useT();
   const known = index.pairs.find((p) => p.id === pair);
@@ -46,8 +55,12 @@ export default function Pair({ index, pair, query }: { index: SiteIndex; pair: s
     // pin = the sensor connector's pin: the pair schematic opens the unit / sheet holding it
     setQuery({ j: k || null, jp: aPin, part: pre(m2.a.board) + m2.a.ref, net: schNet(m2.a.board, m2.a.ref, aPin), pin: aPin, sheet: null, z: null, cx: null, cy: null });
   };
-  const openNote = (a: string, b: string) =>
-    p.contacts.find((c) => !c.join && (c.pins.includes(a) || c.pins.includes(b)))?.note ?? "";
+  const contactNote = (c: PairData["contacts"][number]) => pairText(p.id, `contact${p.contacts.indexOf(c) + 1}`, c.note);
+  const openNote = (a: string, b: string) => {
+    const c = p.contacts.find((x) => !x.join && (x.pins.includes(a) || x.pins.includes(b)));
+    return c ? contactNote(c) : "";
+  };
+  const split = pairText(p.id, "split", p.split);
   const refBoard = (ref: string) => {
     const hit = Object.entries(p.prefixes ?? {}).filter(([, x]) => x && ref.startsWith(x)).sort((a, b) => b[1].length - a[1].length)[0];
     return hit ? { board: hit[0], ref: ref.slice(hit[1].length) } : null;
@@ -55,9 +68,12 @@ export default function Pair({ index, pair, query }: { index: SiteIndex; pair: s
   return (
     <article className="pair">
       <h1>{p.sensor} + {p.main}</h1>
-      {/* the pair map's own prose (schematic_common/pairs): data, English in every language (src/i18n/README.md) */}
-      <p lang="en">{p.split}</p>
-      {p.notes.length > 0 && <ul lang="en">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+      {/* the pair map's own prose (schematic_common/pairs): the pairs namespace, else the data's English (pairText) */}
+      <p lang={enIf(split, p.split)}>{split}</p>
+      {p.notes.length > 0 && <ul>{p.notes.map((n, i) => {
+        const shown = pairText(p.id, `note${i + 1}`, n);
+        return <li key={n} lang={enIf(shown, n)}>{shown}</li>;
+      })}</ul>}
       <div className="pair-cards">{card(p.sensor, t("pair:card.sensor"))}{card(p.main, t("pair:card.main"))}</div>
       {mt && metaA.data && metaB.data && (
         <section className="pair-join">
@@ -95,7 +111,10 @@ export default function Pair({ index, pair, query }: { index: SiteIndex; pair: s
       {p.contacts.length > 0 && (
         <>
           <h3>{t("pair:contacts.title")}</h3>
-          <ul lang="en">{p.contacts.map((c) => <li key={c.pins.join()}>{c.pins.join(" / ")}: {c.note}</li>)}</ul>
+          <ul>{p.contacts.map((c) => {
+            const shown = contactNote(c);
+            return <li key={c.pins.join()} lang={enIf(shown, c.note)}>{c.pins.join(" / ")}: {shown}</li>;
+          })}</ul>
         </>
       )}
       <h2>{t("pair:schematic.title")}</h2>

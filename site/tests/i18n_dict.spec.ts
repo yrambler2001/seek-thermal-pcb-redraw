@@ -7,7 +7,8 @@
 //    twenty codes, and their plural categories as the runtime gives them (PluralCategoriesOf in types.ts);
 //  - key usage: every English key is named in the source, and every "ns:key" the source names exists;
 //  - the data's English: the boards namespace says exactly what the data says (site/content/boards.yaml via
-//    index.json), and every release file label of the data has its key;
+//    index.json), the pairs namespace what the pair maps say (schematic_common/pairs via pair.json), every release file
+//    label of the data has its key, every photo credit has the form viewer:photoCredit translates;
 //  - the types: a missing / extra key, a missing param, a wrong plural form do not compile (tsc in `npm run build`).
 import { expect, test } from "@playwright/test";
 import fs from "node:fs";
@@ -154,10 +155,11 @@ test.describe("i18n dictionaries", () => {
     const source = files.map((f) => fs.readFileSync(f, "utf-8")).join("\n");
     expect(files.length).toBeGreaterThan(30);
     expect(source).toContain('t("app:nav.boards")');
-    /* Keys the code builds from the data: boards:<id>.title / .text (boardText() in pages/Board.tsx); the data test
-     * below checks them against the data. */
-    const dynamic = (key: string) => key.startsWith("boards:");
+    /* Keys the code builds from the data: boards:<id>.title / .text (boardText() in pages/Board.tsx), pairs:<id>.split /
+     * .noteN / .contactN (pairText() in pages/Pair.tsx); the data tests below check them against the data. */
+    const dynamic = (key: string) => key.startsWith("boards:") || key.startsWith("pairs:");
     expect(source).toContain("dataText(`boards:${id}.${field}`, english)");
+    expect(source).toContain("dataText(`pairs:${id}.${field}`, english)");
     const keys = Object.entries(ENGLISH).flatMap(([ns, messages]) => Object.keys(messages ?? {}).map((k) => `${ns}:${k}`));
     const dead = keys.filter((key) => !dynamic(key) && !new RegExp(`["'\`]${key.replace(/[.$]/g, "\\$&")}["'\`]`).test(source));
     expect(dead, "English keys no source file names").toEqual([]);
@@ -182,6 +184,35 @@ test.describe("i18n dictionaries", () => {
     for (const p of index.pairs) for (const d of (await (await request.get(`data/pairs/${p.slug}/pair.json`)).json()).downloads) labels.add(d.label);
     expect([...labels].filter((l) => !known.has(l))).toEqual([]);
     expect(labels.size).toBe(3);
+  });
+
+  test("the pairs namespace says what the pair maps say", async ({ request }) => {
+    const index = await (await request.get("data/index.json")).json();
+    const want: Record<string, string> = {};
+    for (const p of index.pairs) {
+      const d = await (await request.get(`data/pairs/${p.slug}/pair.json`)).json();
+      want[`${d.id}.split`] = d.split;
+      (d.notes as string[]).forEach((n, i) => { want[`${d.id}.note${i + 1}`] = n; });
+      (d.contacts as { note: string }[]).forEach((c, i) => { want[`${d.id}.contact${i + 1}`] = c.note; });
+    }
+    /* a difference: copy the pair map's new English into locales/en/pairs.ts (keys in the data's order) */
+    expect({ ...ENGLISH.pairs }, "locales/en/pairs.ts against pair.json (schematic_common/pairs)").toEqual(want);
+    expect(Object.keys(want).length).toBeGreaterThan(10);
+  });
+
+  test("every photo credit of the data has the form viewer:photoCredit translates", async ({ request }) => {
+    /* src/data.ts photoCredit(): "Photo: <owner>, <licence>, aligned to the board" (tools/site_data.py CREDIT); another
+     * wording would show in English in every language */
+    const index = await (await request.get("data/index.json")).json();
+    const credits = new Set<string>();
+    for (const b of index.boards)
+      for (const p of (await (await request.get(`data/boards/${b.id}/board.json`)).json()).photos) credits.add(p.credit);
+    expect(credits.size).toBeGreaterThan(0);
+    for (const c of credits) {
+      const m = /^Photo: (.+), (CC BY-SA [\d.]+), aligned to the board$/.exec(c);
+      expect(m, c).not.toBeNull();
+      expect(en.viewer.photoCredit.replace("{owner}", m![1]!).replace("{licence}", m![2]!)).toBe(c);
+    }
   });
 
   test("the types refuse a missing or extra key, a missing param and a wrong plural form (tsc checks this file)", () => {

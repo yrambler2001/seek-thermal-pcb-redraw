@@ -81,15 +81,19 @@ when several areas need it; never rename, reword or remove a key that is there.
 | `pair`      | phase 1                               | pages/Pair.tsx                                                                                     |
 | `about`     | phase 1                               | pages/About.tsx                                                                                    |
 | `boards`    | phase 1 (data)                        | each board's `title` / `text`, keyed by board id, English from site/content/boards.yaml            |
-| `layers`    | phase 2                               | components/Layers.tsx, LayerView.tsx, turn.ts's turn note                                          |
-| `model3d`   | phase 2                               | components/Model3D.tsx (with the Customise drawer), looks.ts (the looks' names), turn.ts's axis legend |
+| `pairs`     | phase 2 (data)                        | each pair map's lead sentence, notes and contacts' notes (pages/Pair.tsx), keyed by pair id, English from pair.json |
+| `viewer`    | phase 2                               | the words the viewers share: side, orientation, zoom, the info line (src/viewxf.ts `orientNote`), the photo credit (src/data.ts `photoCredit`), the links to the other tabs, a part's rows, the pins table, the selection panel |
+| `layers`    | phase 2                               | components/Layers.tsx, LayerView.tsx (the fallback without WebGL 2: `fallback.*`)                  |
+| `model3d`   | phase 2                               | components/Model3D.tsx (with the Customise drawer), looks.ts (the looks' names), turn.ts's axis legend (both 3D views) |
 | `stack3d`   | phase 2                               | components/Stack3D.tsx                                                                             |
 | `boardview` | phase 2                               | components/Boardview.tsx                                                                           |
 | `schematic` | phase 2                               | components/Schematic.tsx (the board's Schematic tab and the pair page)                             |
 | `boardMini` | phase 2                               | components/BoardMini.tsx (the pair page's board previews)                                          |
 
-The phase-2 namespaces exist, empty, so their file names are settled. A new namespace needs a file in `locales/en/`
-and a line in `locales/en/index.ts`; every translated folder then needs the file too (the types say so).
+A viewer's own words are in its namespace; a word two viewers say with the same meaning is in `viewer` (one key, so
+they say it alike), and a viewer may use another area's key for the same meaning (Boardview's loading line is
+`board:loading.boardview`, BoardMini's "no net" `common:noNet`). A new namespace needs a file in `locales/en/` and a
+line in `locales/en/index.ts`; every translated folder then needs the file too (the types say so).
 
 Phase 3 (the translations) runs several agents at once, one language each: each writes only `locales/<code>/`.
 
@@ -154,7 +158,13 @@ Libs import the plain function: `import { t } from "../i18n"`. It reads the lang
   data) and translate at render time.
 - Memoised text needs the language in its deps: `const { lang } = useT(); useMemo(() => build(), [data, lang])`.
 - A string handed to a canvas, a WebGL label or a DOM node made outside React (phase 2's viewers) must be rebuilt when
-  the language changes: put `lang` in the effect's deps.
+  the language changes: put `lang` in the effect's deps. The viewers' only such strings are the 3D axis legend's
+  `aria-label` and `title` (turn.ts `AxisGizmo.label()`, called again by Model3D and Stack3D in an effect on `lang`);
+  their canvases draw data only (refs, pin numbers, the axis letters X / Y / Z). The hover tooltips of Layers and
+  Boardview are made on hover; a switch hides them.
+- A status line set from an effect (Model3D's "Loading the model (1.4 MB)...") is kept as a function that makes the
+  text (`setStatus(() => t(...))`), so it re-renders in the new language; a search's miss keeps the query, a copy's
+  result its key.
 
 ## Text the data carries
 
@@ -166,6 +176,15 @@ Some English comes from the data (tools/site_data.py), not from a component:
   data's English. So a board the dictionary lacks, or a text edited in boards.yaml and not yet in `en/boards.ts`, shows
   the data's English, never a stale translation. `i18n_dict.spec.ts` fails on any difference: when boards.yaml
   changes, copy the new English into `locales/en/boards.ts` (the translators then update theirs).
+- **Each pair map's sentences** (schematic_common/pairs/*.yaml, shared with the KiCad pair projects, into pair.json by
+  tools/site_data.py) are the `pairs` namespace, keyed by pair id: `pairs:<id>.split` (the lead sentence),
+  `pairs:<id>.note1` … (the notes under it), `pairs:<id>.contact1` … (the contacts' notes, in the data's order; also the
+  tooltip of a pin marked "open" in the join map). The same rule (`pairText()` in pages/Pair.tsx, `dataText`): the
+  translation while the dictionary's English is the data's, else the data's English, marked `lang="en"`. The dictionary
+  test fails on any difference: copy the new English into `locales/en/pairs.ts`.
+- **The photos' credit** ("Photo: <owner>, CC BY-SA 4.0, aligned to the board", tools/site_data.py `CREDIT`, in the
+  viewers' info line) is matched by its form (`photoCredit()` in src/data.ts, `viewer:photoCredit` with the name and the
+  licence as params); another wording shows as it is, and the dictionary test fails on a credit of another form.
 - **The release files' labels** (`downloads[].label`: "This board: KiCad project, …") are matched by their English
   (`downloadLabel()` in pages/Board.tsx: `board:dl.boardZip`, `board:dl.allZip`, `pair:dl.pairZip`); another label
   shows as it is, and the dictionary test fails on a label without its key.
@@ -178,16 +197,18 @@ Some English comes from the data (tools/site_data.py), not from a component:
 In every language, never in a dictionary (passed as params, or shown straight from the data):
 
 - references (U2, J3, P3), net names, pin names and numbers, part values, part numbers (MPN), manufacturers, part
-  descriptions (KiCad's / the makers' words: shown with `lang="en"`), footprint names, schematic sheet names;
-- layer names (F.Cu, In1.Cu, B.Mask, F.SilkS, Edge.Cuts) and the photos' names (F.Cu / F.Mask, X-ray 2 global);
+  descriptions (KiCad's / the makers' words: shown with `lang="en"` on the Overview, in the viewers' part panels and the
+  3D view's part card), footprint names, schematic sheet names (the top sheet's name, "root", translates:
+  `schematic:root`);
+- layer names (F.Cu, In1.Cu, B.Mask, F.SilkS, Edge.Cuts) and the photos' names (F.Cu / F.Mask, X-ray 2 global, and the
+  Layers list's "X-ray 1 raw" beside them);
+- the 3D looks' codes (`L2-PB-E0-…`, URL tokens), colour values (#E9C577), the axis letters X / Y / Z;
 - board ids (Mosaic_PCB604_REV_B), markings (PCB604 Rev B), release tags, commits, dates;
 - file names and repository paths (docs/METHOD.md, LICENSE, pcb/<board>/, photo/<board>/), URLs and URL tokens (the
   routes `#/b/<board>/layers`, the query params, the `?lang=` codes);
 - product and program names: Seek Thermal, Compact, CompactPRO, Nano, Mosaic, KiCad, kicad-cli, OpenBoardView, FlexBV,
   GitHub, React, three.js, deck.gl, Vite; formats and standards: GLB, SVG, PDF, AVIF, YAML, IPC-D-356, ENIG; licence ids
   (CERN-OHL-S-2.0, CC-BY-SA-4.0, MIT); the project's name, seek-thermal-pcb-redraw;
-- the pair maps' notes on a pair's page (the lead sentence, the notes under it, the contacts' notes: data of
-  schematic_common/pairs/, shared with the KiCad pair projects; shown with `lang="en"`);
 - the schematic SVGs and the KiCad renders (images: KiCad's own text in them);
 - `docs/` (the repository's documents, linked from the site);
 - index.html's static text: the title before the app runs, the meta description, the no-JavaScript line.
@@ -213,13 +234,13 @@ folder (languages.ts, `import.meta.glob`), the switch then shows the language at
      "nav.boards": "Platinen" /* every key */,
    } satisfies Translation<"app", "de">;
    ```
-   A missing key, an extra key, or plural forms other than your language's are compile errors. The empty phase-2
-   files stay `export default {} satisfies Translation<"layers", "de">;` until phase 2 fills English.
+   A missing key, an extra key, or plural forms other than your language's are compile errors. Every namespace has
+   English now (phase 2 filled the viewers' and added `viewer` and `pairs`).
 3. **`locales/<code>/index.ts`:**
    ```ts
    import type { Dictionary } from "../../types";
    // the same imports as en/index.ts
-   const de: Dictionary<"de"> = { common, app, home, board, pair, about, boards, layers, model3d, stack3d, boardview, schematic, boardMini };
+   const de: Dictionary<"de"> = { common, app, home, board, pair, about, boards, pairs, viewer, layers, model3d, stack3d, boardview, schematic, boardMini };
    export default de;
    ```
 4. **Nothing to register.** `<html lang>` and the option's `lang` come from the table (`pt` is `pt-PT`, `sr` is
@@ -249,7 +270,9 @@ to the English page.
   program say the same.
 - **Keep as they are:** everything under "What stays English", and anything in `` `code` ``.
 - **Tab and button names in a sentence** ("open it in Layers", "under Photos or X-ray") use the tab's or button's own
-  translation, word for word (`board:tab.*`, and phase 2's Layers names).
+  translation, word for word (`board:tab.*`, `layers:group.*`, `viewer:side.*`). Where a viewer's sentence names one of
+  its own buttons, the button's word comes as a param (`{bottom}`, `{render}`, `{photos}`, `{customise}`): put it in
+  quotation marks the way your language quotes a button.
 - **Capitals:** keep the English's. A value that starts lower case is said inside another sentence or after a label
   (`board:mode.parts` "the board with its parts" is a button pair said as a phrase); one that starts upper case stands
   alone.
@@ -263,6 +286,9 @@ to the English page.
   1, 21 … (not 11), `few` 2–4, 22–24 … (not 12–14), `other` the rest. ro: `one` 1, `few` 0, 2–19 and numbers ending in
   01–19, `other` 20 and up. ru, uk: `one` 1, 21 … (not 11), `few` 2–4, 22–24 … (not 12–14), `many` 0, 5–20, 25–30 …,
   `other` fractions; pl the same, but `one` is 1 only (21 is `many`). The boards here have 2, 4 or 6 copper layers and 18 to 400 parts and pads.
+  A net has 1 to 65 pads and 0 to 50 vias, a schematic 3 to 11 sheets. Four English entries give the same text in
+  `one` and `other` (`layers:count.pads`, `layers:count.vias` "1 vias", `boardview:net.pads`, `boardview:net.vias`
+  "1 pad(s)"): English has always said them so; give your language's real forms.
 - **Serbian** is in Latin script (`sr-Latn`), the ekavian standard; **Portuguese** is European (`pt-PT`).
 - **Fonts:** the site uses the system's own fonts (`system-ui`, Segoe UI, Roboto…), which cover every letter these
   languages use. Nothing to do.
@@ -300,6 +326,14 @@ the English word stays, in every language.
 | release | a numbered version of the project's files on GitHub | translate |
 | DNP | "do not populate": a part that is not fitted | keep, or your language's usual abbreviation |
 | MPN | manufacturer part number | keep, or your language's usual abbreviation |
+| track, zone | a copper line; a copper area poured round the parts (KiCad's terms) | translate as KiCad does |
+| drawing (KiCad drawing) | a layer as KiCad draws it, beside its photo | translate |
+| swipe line | a line across the view: the photo on one side, KiCad's drawing on the other | translate |
+| look | a 3D render's settings (lighting, colours, outline): "Customise" changes it | translate; the look codes keep |
+| field of view, orthographic | the 3D camera's angle; no perspective (KiCad's renders) | translate |
+| layer stack | the 3D view of the board's layers pulled apart | translate |
+| sheet, symbol, wire, label, sheet pin, sheet block | the schematic's parts (KiCad's terms; "root" is the top sheet) | translate as KiCad does |
+| order code | a part's maker and part number, as you order it | translate |
 
 ## How the language is chosen
 
@@ -327,18 +361,24 @@ All Playwright (`site/tests/`), run with the rest of the suite (`PW_CHANNEL=msed
 
 - `i18n_dict.spec.ts` (Node only): every translated folder against English (keys, `{params}`, `<slots>`, the plural
   categories of its language), a folder name that is no code of the table; the table's order and its plural
-  categories against `Intl.PluralRules`; every English key used and every key the source names defined; the `boards`
-  namespace against the data; the release labels; the types (`@ts-expect-error` lines `tsc` checks).
+  categories against `Intl.PluralRules`; every English key used and every key the source names defined (the `boards:`
+  and `pairs:` keys are built from the data); the `boards` and `pairs` namespaces against the data; the release
+  labels; the photos' credits; the types (`@ts-expect-error` lines `tsc` checks).
 - `i18n.spec.ts`: the switch (shown only with a second language, the order, each option's `lang`, the label), `?lang=`,
   the saved choice, `navigator.languages`, `<html lang>`, plurals and numbers, no English flash, a failing load, a
   later pick over a slow one, two tabs.
-- `i18n_pseudo.spec.ts`: the pages in the pseudo language; it fails on English that is neither data nor in its short,
-  commented allowlist (`ALLOW`); `SKIP` names the parts left to phase 2 (`.mini`, `.sch`): remove each as it is
-  translated, and add the viewer tabs to `PAGES`.
-- `i18n_phone.spec.ts`: every offered language and the pseudo one at 360 and 390 px: no overflow, no spilling labels,
-  the header's links and buttons together in one row (the rows are not counted: the release badge of an unreleased
-  build takes a row of its own with a wide font, in English too).
-- `playwright.config.ts` sets `locale: "en-US"`, so the other tests run in English on any machine.
+- `i18n_pseudo.spec.ts`: the pages (`PAGES`) and the viewer tabs (`VIEWS`: 3D with a picked part and the Customise
+  drawer open, the layer stack, Layers with a part, a net, a search, turned and flipped, Boardview's panels with a
+  part, a clicked pad, a net it lacks and two searches, schematic sheets with a part, a net, the path of sheets and a
+  search, a pair with a join row clicked) and the Layers fallback without WebGL 2, in the pseudo language; it fails on
+  English that is neither data (every string of the JSON the page shows: board, parts, pair, schematic, boardview,
+  the copper's nets) nor in its short, commented allowlist (`ALLOW`); `SKIP` leaves out the no-JavaScript line and the
+  languages' own names.
+- `i18n_phone.spec.ts`: every offered language and the pseudo one at 360 and 390 px, on the pages and the viewer tabs:
+  no overflow, no spilling labels, the header's links and buttons together in one row (the rows are not counted: the
+  release badge of an unreleased build takes a row of its own with a wide font, in English too).
+- `playwright.config.ts` sets `locale: "en-US"`, so the other tests run in English on any machine; so do the scripts
+  that open a browser (`scripts/screens.mjs`, `screens3d.mjs`, `shot.mjs`, `shots.mjs`).
 
 The second languages of these tests are fakes handed to the page before it starts: Playwright sets
 `window.__siteI18nTest = { languages: [{ code, name?, dict, delayMs?, fail? }] }` with `addInitScript`

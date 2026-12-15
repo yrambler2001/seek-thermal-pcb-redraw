@@ -59,6 +59,15 @@ export function repoTree(index: SiteIndex, rel: string): string {
   return github(index, `/tree/${encodeURIComponent(index.release.ref)}/${rel.split("/").map(encodeURIComponent).join("/")}`);
 }
 
+const PHOTO_CREDIT = /^Photo: (.+), (CC BY-SA [\d.]+), aligned to the board$/;
+/** The data's photo credit (tools/site_data.py CREDIT: "Photo: <owner>, CC BY-SA 4.0, aligned to the board") in the
+ *  language in use (viewer:photoCredit; the name and the licence as they are); another wording shows as the data has
+ *  it (tests/i18n_dict.spec.ts fails on one). */
+export function photoCredit(credit: string): string {
+  const m = PHOTO_CREDIT.exec(credit);
+  return m ? t("viewer:photoCredit", { owner: m[1]!, licence: m[2]! }) : credit;
+}
+
 /** A file's size, "980 kB" / "1.2 MB", in the language in use (its decimal sign and units: common:size.*). */
 export function mb(bytes?: number): string {
   if (bytes == null) return "";

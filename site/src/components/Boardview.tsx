@@ -24,6 +24,7 @@ import { pinName } from "../pinname";
 import { fitZoom, linear, orientOf, panBy, toBoard, toScreen, zoomAt, type Orient, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, isTyping, useFullscreen } from "./Fullscreen";
+import { listComma, rich, t, useT } from "../i18n";
 import "./Boardview.css";
 
 type Side = "T" | "B";
@@ -50,7 +51,8 @@ const C = {
 const PAD = 30;            // the fit's margin, px
 const ZMAX = 2000;         // px per mm
 const natcmp = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true });
-const sideName = (s: Side) => (s === "T" ? "top" : "bottom");
+/** A side's word (a part's side row, the flip button), in the language in use. */
+const sideName = (s: Side) => (s === "T" ? t("viewer:side.top") : t("viewer:side.bottom"));
 function num(q: URLSearchParams, k: string): number | null {
   const v = q.get(k);
   if (v === null || v === "") return null;
@@ -314,15 +316,16 @@ export default function Boardview({ m, query }: { m: BoardMeta; query: URLSearch
       () => undefined);
     return () => { live = false; };
   }, [f, m.id]);
-  if (!f) return <p>No boardview data in this build.</p>;
+  if (!f) return <p>{t("boardview:noData")}</p>;
   if (err) return <p className="error">{err}</p>;
-  if (!model) return <p className="muted">Loading the boardview...</p>;
+  if (!model) return <p className="muted">{t("board:loading.boardview")}</p>;
   return <BvView key={m.id} m={m} M={model} parts={parts} query={query} />;
 }
 
 type Found = { kind: "list"; q: string; nets: number[] } | { kind: "none"; q: string } | null;
 
 function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<string, Part> | null; query: URLSearchParams }) {
+  const { lang } = useT();
   const d = M.d;
   // ---- the URL state
   const sideQ = query.get("side");
@@ -476,9 +479,9 @@ function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<str
     if (!h) return "";
     if (h.k === "pad") {
       const p = d.pads[h.i], ref = d.parts[p[0]].ref, nm = pinNameOf(ref, p[1]);
-      return `${ref}.${p[1]}${nm ? ` (${nm})` : ""}  ${p[11] >= 0 ? d.nets[p[11]] : "(no net)"}`;
+      return `${ref}.${p[1]}${nm ? ` (${nm})` : ""}  ${p[11] >= 0 ? d.nets[p[11]] : t("viewer:noNet")}`;
     }
-    if (h.k === "via") return `via  ${d.vias[h.i][4] >= 0 ? d.nets[d.vias[h.i][4]] : "(no net)"}`;
+    if (h.k === "via") return t("boardview:tip.via", { net: d.vias[h.i][4] >= 0 ? d.nets[d.vias[h.i][4]] : t("viewer:noNet") });
     const pt = d.parts[h.i];
     return `${pt.ref}  ${pt.value || ""}`;
   };
@@ -502,6 +505,8 @@ function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<str
     t.style.top = `${Y + 14 + 24 > vp.current.h ? Y - 30 : Y + 14}px`;
   };
   const hoverRaf = useRef(0);
+  // the tooltip's text is made on hover: a language switch hides it (the next hover makes it again)
+  useEffect(() => tip(""), [lang]);   // eslint-disable-line react-hooks/exhaustive-deps
   const onDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
     try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* a synthetic pointer (tests) */ }
@@ -647,88 +652,89 @@ function BvView({ m, M, parts, query }: { m: BoardMeta; M: Model; parts: Map<str
   const files = (["boardview_brd", "boardview_d356"] as const).map((k) => m.files[k]).filter(Boolean) as { src: string; bytes: number }[];
   return (
     <div className={`lv lvb bv${leftOpen ? "" : " lc"}${rightOpen ? "" : " rc"}`} ref={box}>
-      <aside className="lv-panel pl" aria-label="Boardview controls">
+      <aside className="lv-panel pl" aria-label={t("boardview:panel.label")}>
         <form className="lv-search" role="search" onSubmit={(e) => { e.preventDefault(); doSearch(q); }}>
           <input ref={search} type="search" list="bv-opts" value={q} onChange={(e) => setQ(e.target.value)}
-                 placeholder="part, net or MPN; Enter" aria-label="Search parts and nets" />
+                 placeholder={t("boardview:search.placeholder")} aria-label={t("viewer:search.label")} />
           <datalist id="bv-opts">{options.map((x) => <option key={x} value={x} />)}</datalist>
         </form>
         <fieldset>
-          <legend>Side</legend>
-          <div className="seg" role="group" aria-label="Side">
-            <button className={side === "T" ? "on" : ""} aria-pressed={side === "T"} onClick={() => setSide("T")}>top</button>
-            <button className={side === "B" ? "on" : ""} aria-pressed={side === "B"} onClick={() => setSide("B")}>bottom</button>
+          <legend>{t("viewer:side.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:side.label")}>
+            <button className={side === "T" ? "on" : ""} aria-pressed={side === "T"} onClick={() => setSide("T")}>{t("viewer:side.top")}</button>
+            <button className={side === "B" ? "on" : ""} aria-pressed={side === "B"} onClick={() => setSide("B")}>{t("viewer:side.bottom")}</button>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Show</legend>
-          <label className="bv-check"><input type="checkbox" checked={showVias} onChange={(e) => setQuery({ vias: e.target.checked ? null : "0" })} /> vias</label>
-          <label className="bv-check"><input type="checkbox" checked={ghost} onChange={(e) => setQuery({ other: e.target.checked ? null : "0" })} /> the other side, faint</label>
-          <label className="bv-check"><input type="checkbox" checked={labels} onChange={(e) => setQuery({ labels: e.target.checked ? null : "0" })} /> labels (parts, pin numbers)</label>
+          <legend>{t("viewer:show.label")}</legend>
+          <label className="bv-check"><input type="checkbox" checked={showVias} onChange={(e) => setQuery({ vias: e.target.checked ? null : "0" })} /> {t("boardview:show.vias")}</label>
+          <label className="bv-check"><input type="checkbox" checked={ghost} onChange={(e) => setQuery({ other: e.target.checked ? null : "0" })} /> {t("boardview:show.other")}</label>
+          <label className="bv-check"><input type="checkbox" checked={labels} onChange={(e) => setQuery({ labels: e.target.checked ? null : "0" })} /> {t("boardview:show.labels")}</label>
         </fieldset>
         <fieldset>
-          <legend>Orientation</legend>
-          <div className="seg" role="group" aria-label="Rotate and flip">
-            <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise" title="rotate (R)">&#x27F2; 90</button>
-            <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise" title="rotate (r)">&#x27F3; 90</button>
-            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={flipH} aria-label="Flip left-right" title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={flipV} aria-label="Flip up-down" title="flip up-down (v)">&#x21C5;</button>
+          <legend>{t("viewer:orient.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:orient.group")}>
+            <button onClick={() => rotateBy(-90)} aria-label={t("viewer:orient.ccw")} title={t("boardview:orient.ccwTitle")}>&#x27F2; 90</button>
+            <button onClick={() => rotateBy(90)} aria-label={t("viewer:orient.cw")} title={t("boardview:orient.cwTitle")}>&#x27F3; 90</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={flipH} aria-label={t("boardview:orient.flipH")} title={t("viewer:orient.flipH")}>&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={flipV} aria-label={t("boardview:orient.flipV")} title={t("viewer:orient.flipV")}>&#x21C5;</button>
           </div>
-          <label className="slider">rotation {orient.rot}&deg;
-            <input type="range" min={0} max={359} value={orient.rot} aria-label="Rotation, degrees"
+          <label className="slider">{t("viewer:orient.rotation", { deg: orient.rot })}
+            <input type="range" min={0} max={359} value={orient.rot} aria-label={t("boardview:orient.rotationLabel")}
                    onChange={(e) => setQuery({ rot: Number(e.target.value) || null }, true)} />
           </label>
           <div className="seg">
-            <button onClick={() => zoom(1.4, vp.current.w / 2, vp.current.h / 2)} aria-label="Zoom in">+</button>
-            <button onClick={() => zoom(1 / 1.4, vp.current.w / 2, vp.current.h / 2)} aria-label="Zoom out">-</button>
-            <button onClick={fit} title="fit (0)">fit</button>
-            <button onClick={() => setQuery({ rot: null, fh: null, fv: null })} disabled={!transformed}>reset</button>
+            <button onClick={() => zoom(1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+            <button onClick={() => zoom(1 / 1.4, vp.current.w / 2, vp.current.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+            <button onClick={fit} title={t("boardview:zoom.fitTitle")}>{t("viewer:zoom.fit")}</button>
+            <button onClick={() => setQuery({ rot: null, fh: null, fv: null })} disabled={!transformed}>{t("viewer:orient.reset")}</button>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Colours</legend>
+          <legend>{t("boardview:key.label")}</legend>
           <ul className="bv-key small">
-            <li><span style={{ background: C.padT }} />pad (top)</li>
-            <li><span style={{ background: C.padB }} />pad (bottom)</li>
+            <li><span style={{ background: C.padT }} />{t("boardview:key.padTop")}</li>
+            <li><span style={{ background: C.padB }} />{t("boardview:key.padBottom")}</li>
             <li><span style={{ background: C.gnd }} />GND</li>
-            <li><span style={{ background: C.nc }} />no net</li>
-            <li><span style={{ background: C.sel }} />selected net</li>
-            <li><span style={{ background: C.acc }} />selected part / pad</li>
+            <li><span style={{ background: C.nc }} />{t("boardview:key.noNet")}</li>
+            <li><span style={{ background: C.sel }} />{t("boardview:key.selNet")}</li>
+            <li><span style={{ background: C.acc }} />{t("boardview:key.selPart")}</li>
           </ul>
         </fieldset>
         {files.length > 0 && (
           <fieldset>
-            <legend>Files</legend>
+            <legend>{t("boardview:files.label")}</legend>
             <p className="small bv-files">
               {files.map((x, i) => <span key={x.src}>{i > 0 && " · "}<a href={dataUrl(x.src)} download>{x.src.split("/").pop()}</a></span>)}
-              <br /><span className="muted">The <code>.brd</code> opens in OpenBoardView, FlexBV and other boardview viewers; the <code>.d356</code> is KiCad's IPC-D-356 netlist of the board.</span>
+              <br /><span className="muted">{rich("boardview:files.text")}</span>
             </p>
           </fieldset>
         )}
-        <p className="small muted keys">Drag to pan, wheel or pinch to zoom. Keys: Space side, 0 fit, r / R rotate, h / v flip, + / -, arrows, / search, Esc clear, F full screen.</p>
+        <p className="small muted keys">{t("boardview:keys")}</p>
       </aside>
-      <PanelFold side="l" name="View" open={leftOpen} onToggle={toggleLeft} />
+      <PanelFold side="l" name={t("boardview:panel.view")} inSentence={t("boardview:panel.viewInSentence")} open={leftOpen} onToggle={toggleLeft} />
       <div className={`lv-view bv-view${dragging ? " drag" : ""}`} ref={host} tabIndex={0} role="application"
-           aria-label={`Boardview of ${m.id}, ${sideName(side)} side`} data-board={m.id} data-side={side} data-ready="1"
+           aria-label={t(side === "T" ? "boardview:view.top" : "boardview:view.bottom", { board: m.id })} data-board={m.id} data-side={side} data-ready="1"
            onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); if (!ptrs.current.size) { gest.current = null; setDragging(false); } }}
            onPointerLeave={() => { tip(""); if (hov.current) { hov.current = null; redraw(); } }}
            onDoubleClick={(e) => { const [X, Y] = local(e); zoom(2, X, Y); }}>
         <canvas ref={cv} className="bv-cv" aria-hidden="true" />
         <button type="button" className="bv-flip" onClick={() => setSide(side === "T" ? "B" : "T")}
-                aria-label={`Show the ${side === "T" ? "bottom" : "top"} side (Space)`} title={`show the ${side === "T" ? "bottom" : "top"} side (Space)`}>
-          &#x21C4; {side === "T" ? "bottom" : "top"}
+                aria-label={t(side === "T" ? "boardview:flip.toBottom" : "boardview:flip.toTop")}
+                title={t(side === "T" ? "boardview:flip.toBottomTitle" : "boardview:flip.toTopTitle")}>
+          &#x21C4; {sideName(side === "T" ? "B" : "T")}
         </button>
         <div ref={tipEl} className="lv-tip" style={{ display: "none" }} />
         <div className="lv-info">
-          {side === "B" ? "bottom view (seen from below, mirrored)" : "top view"}
-          {transformed && <> &middot; {orient.rot ? `rotated ${orient.rot}°` : ""}{orient.flipH ? " flipped left-right" : ""}{orient.flipV ? " flipped up-down" : ""}</>}
-          {" "}&middot; boardview of the KiCad redraw
+          {side === "B" ? t("boardview:info.bottom") : t("viewer:info.top")}
+          {transformed && <> &middot; {orient.rot ? t("viewer:info.rotated", { deg: orient.rot }) : ""}{orient.flipH ? " " + t("viewer:info.flippedH") : ""}{orient.flipV ? " " + t("viewer:info.flippedV") : ""}</>}
+          {" "}&middot; {t("boardview:info.source")}
         </div>
       </div>
       <Info m={m} M={M} parts={parts} net={selNet} part={selPartIx} pin={pinQ} found={found} netQ={netQ} partQ={partQ}
             goPart={goPart} pickNet={pickNet} zoomTo={zoomTo} clear={clear} />
-      <PanelFold side="r" name="Info" open={rightOpen} onToggle={toggleRight} />
+      <PanelFold side="r" name={t("boardview:panel.info")} inSentence={t("boardview:panel.infoInSentence")} open={rightOpen} onToggle={toggleRight} />
       <FullscreenButton fs={fs} />
     </div>
   );
@@ -741,42 +747,47 @@ function Info({ m, M, parts, net, part, pin, found, netQ, partQ, goPart, pickNet
   goPart: (i: number) => void; pickNet: (n: number) => void; zoomTo: (b: Box, g?: number) => void; clear: () => void;
 }) {
   const d = M.d;
-  const netLink = (n: number) => (n < 0 ? <span className="muted">(no net)</span>
+  const netLink = (n: number) => (n < 0 ? <span className="muted">{t("viewer:noNet")}</span>
     : <button className="linklike" onClick={() => pickNet(n)}>{d.nets[n]}</button>);
   const partLink = (i: number) => <button className="linklike" onClick={() => goPart(i)}>{d.parts[i].ref}</button>;
   let body;
   if (found?.kind === "list") {
     body = (
       <section>
-        <h3>Nets matching "{found.q}"</h3>
+        <h3>{t("boardview:found.title", { query: found.q })}</h3>
         <ul className="bv-list">{found.nets.map((n) => <li key={n}>{netLink(n)}</li>)}</ul>
       </section>
     );
   } else if (found?.kind === "none") {
-    body = <section><h3>Not found</h3><p className="small muted">No part, net or MPN on {m.id} matches "{found.q}".</p></section>;
+    body = <section><h3>{t("boardview:found.none")}</h3><p className="small muted">{t("boardview:found.noneText", { board: m.id, query: found.q })}</p></section>;
   } else if (net >= 0) {
     const pads = M.netPads[net];
     const groups = new Map<number, string[]>();
     for (const k of pads) { const p = d.pads[k]; if (!groups.has(p[0])) groups.set(p[0], []); groups.get(p[0])!.push(p[1]); }
     const order = [...groups.keys()].sort((a, b) => natcmp(d.parts[a].ref, d.parts[b].ref));
     const clicked = part >= 0 && pin !== null ? `${d.parts[part].ref}.${pin}` : null;
+    const clickedName = clicked ? pinName(parts?.get(d.parts[part].ref)?.pins.find((q) => q.num === pin)?.name) : "";
     body = (
       <section>
         <h3>{d.nets[net]}</h3>
-        {clicked && <p className="small">clicked: pad {clicked}{(() => { const nm = pinName(parts?.get(d.parts[part].ref)?.pins.find((q) => q.num === pin)?.name); return nm ? ` (${nm})` : ""; })()} of {partLink(part)}</p>}
-        <p className="small muted">{pads.length} pad(s), {M.netVias[net].length} via(s)</p>
+        {clicked && <p className="small">{clickedName
+          ? rich("boardview:net.clickedName", { params: { pad: clicked, name: clickedName }, slots: { part: () => partLink(part) } })
+          : rich("boardview:net.clicked", { params: { pad: clicked }, slots: { part: () => partLink(part) } })}</p>}
+        <p className="small muted">{t("boardview:net.counts", {
+          pads: t("boardview:net.pads", { count: pads.length }), vias: t("boardview:net.vias", { count: M.netVias[net].length }),
+        })}</p>
         <p className="small">
-          {M.netBox[net] && <button className="linklike" onClick={() => zoomTo(M.netBox[net]!, 0.15)}>zoom to it</button>}{" · "}
-          <a href={boardHref(m.id, "layers", { net: d.nets[net] })}>in Layers</a>{" · "}
-          <a href={boardHref(m.id, "schematic", { net: d.nets[net] })}>in the schematic</a>
+          {M.netBox[net] && <button className="linklike" onClick={() => zoomTo(M.netBox[net]!, 0.15)}>{t("viewer:sel.zoomTo")}</button>}{" · "}
+          <a href={boardHref(m.id, "layers", { net: d.nets[net] })}>{t("viewer:link.layers")}</a>{" · "}
+          <a href={boardHref(m.id, "schematic", { net: d.nets[net] })}>{t("viewer:link.schematic")}</a>
         </p>
         <table className="bv-net small"><tbody>
           {order.map((pi) => {
             const pins = groups.get(pi)!.sort(natcmp);
             return (
               <tr key={pi}>
-                <td>{partLink(pi)} <span className="muted">{d.parts[pi].side === "T" ? "top" : "bot"}</span></td>
-                <td>{pins.slice(0, 40).join(", ")}{pins.length > 40 ? " …" : ""}</td>
+                <td>{partLink(pi)} <span className="muted">{d.parts[pi].side === "T" ? t("boardview:side.topShort") : t("boardview:side.bottomShort")}</span></td>
+                <td>{listComma(pins.slice(0, 40))}{pins.length > 40 ? " …" : ""}</td>
               </tr>
             );
           })}
@@ -785,28 +796,29 @@ function Info({ m, M, parts, net, part, pin, found, netQ, partQ, goPart, pickNet
     );
   } else if (part >= 0) {
     const pt = d.parts[part], sp = parts?.get(pt.ref);
-    const row = (k: string, v: string) => (v ? <tr><th>{k}</th><td>{v}</td></tr> : null);
+    // (the description: the maker's / KiCad's words, English in every language)
+    const row = (k: string, v: string, lang?: string) => (v ? <tr><th>{k}</th><td lang={lang}>{v}</td></tr> : null);
     body = (
       <section>
-        <h3>{pt.ref}{pt.dnp && <span className="muted"> (not fitted)</span>}</h3>
+        <h3>{pt.ref}{pt.dnp && <span className="muted"> {t("boardview:part.dnp")}</span>}</h3>
         <table className="facts small"><tbody>
-          {row("value", pt.value)}
-          {row("order code", pt.mpn && (pt.mfr ? pt.mfr + " " : "") + pt.mpn)}
-          {row("replacement", pt.rmpn && (pt.rmfr ? pt.rmfr + " " : "") + pt.rmpn)}
-          {row("description", pt.desc)}
-          {row("footprint", pt.fp)}
-          {row("side", `${sideName(pt.side)}${pt.tht ? " (through-hole)" : ""}`)}
+          {row(t("boardview:part.value"), pt.value)}
+          {row(t("boardview:part.orderCode"), pt.mpn && (pt.mfr ? pt.mfr + " " : "") + pt.mpn)}
+          {row(t("viewer:part.replacement"), pt.rmpn && (pt.rmfr ? pt.rmfr + " " : "") + pt.rmpn)}
+          {row(t("viewer:part.description"), pt.desc, "en")}
+          {row(t("viewer:part.footprint"), pt.fp)}
+          {row(t("viewer:part.side"), pt.tht ? t("boardview:part.sideTht", { side: sideName(pt.side) }) : sideName(pt.side))}
         </tbody></table>
         <p className="small">
-          <button className="linklike" onClick={() => zoomTo(pt.bb, 1.5)}>zoom to it</button>{" · "}
-          <a href={boardHref(m.id, "layers", { part: pt.ref })}>in Layers</a>{" · "}
-          <a href={boardHref(m.id, "3d", { part: pt.ref })}>in 3D</a>{" · "}
-          <a href={boardHref(m.id, "schematic", { part: pt.ref })}>in the schematic</a>
-          {sp?.datasheet && /^https?:/.test(sp.datasheet) && <>{" · "}<a href={sp.datasheet} rel="noopener noreferrer">datasheet</a></>}
+          <button className="linklike" onClick={() => zoomTo(pt.bb, 1.5)}>{t("viewer:sel.zoomTo")}</button>{" · "}
+          <a href={boardHref(m.id, "layers", { part: pt.ref })}>{t("viewer:link.layers")}</a>{" · "}
+          <a href={boardHref(m.id, "3d", { part: pt.ref })}>{t("viewer:link.3d")}</a>{" · "}
+          <a href={boardHref(m.id, "schematic", { part: pt.ref })}>{t("viewer:link.schematic")}</a>
+          {sp?.datasheet && /^https?:/.test(sp.datasheet) && <>{" · "}<a href={sp.datasheet} rel="noopener noreferrer">{t("viewer:link.datasheet")}</a></>}
         </p>
-        <h3 className="bv-h4">pins</h3>
+        <h3 className="bv-h4">{t("boardview:part.pins")}</h3>
         <table className="pins small bv-pins">
-          <thead><tr><th>pin</th>{sp && <th>name</th>}<th>net</th></tr></thead>
+          <thead><tr><th>{t("viewer:pins.pin")}</th>{sp && <th>{t("viewer:pins.name")}</th>}<th>{t("viewer:pins.net")}</th></tr></thead>
           <tbody>{M.partPads[part].map((k) => {
             const p = d.pads[k];
             return (
@@ -822,19 +834,19 @@ function Info({ m, M, parts, net, part, pin, found, netQ, partQ, goPart, pickNet
     body = (
       <section>
         <h3>{m.id}</h3>
-        {(netQ || partQ) && <p className="small error" role="status">Not on this board: {netQ ? `net ${netQ}` : `part ${partQ}`}.</p>}
-        <p className="small muted">
-          Click a pad or via: its net (its pads on the other side show as dashed rings). Click a part: its data and pins.
-          The bottom view is seen from below (mirrored left-right). Hover: what is under the pointer.
-        </p>
-        <p className="small muted">{d.counts.parts} parts, {d.counts.pins} pads, {d.counts.nets} nets, {d.counts.vias} vias.</p>
+        {(netQ || partQ) && <p className="small error" role="status">{netQ ? t("boardview:notHere.net", { net: netQ }) : t("boardview:notHere.part", { part: partQ ?? "" })}</p>}
+        <p className="small muted">{t("boardview:hint")}</p>
+        <p className="small muted">{t("boardview:summary", {
+          parts: t("common:count.parts", { count: d.counts.parts }), pads: t("common:count.pads", { count: d.counts.pins }),
+          nets: t("boardview:count.nets", { count: d.counts.nets }), vias: t("boardview:count.vias", { count: d.counts.vias }),
+        })}</p>
       </section>
     );
   }
   return (
-    <aside className="lv-sel pr bv-info" aria-label="Boardview info" aria-live="polite">
+    <aside className="lv-sel pr bv-info" aria-label={t("boardview:panel.infoLabel")} aria-live="polite">
       {body}
-      {(net >= 0 || part >= 0 || found) && <p><button onClick={clear}>clear (Esc)</button></p>}
+      {(net >= 0 || part >= 0 || found) && <p><button onClick={clear}>{t("viewer:sel.clearEsc")}</button></p>}
     </aside>
   );
 }

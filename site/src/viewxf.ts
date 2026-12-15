@@ -3,6 +3,8 @@
 // seen from below: a mirror in BOARD space), R the rotation (degrees, clockwise on screen) and F = diag(fh, fv) the
 // user's flips in SCREEN space, after the rotation (so "flip left-right" always mirrors the picture left-right, at any
 // rotation). C = the viewport centre, c = the view centre. Every hit test goes through the exact inverse (toBoard).
+import { t } from "./i18n";
+
 export interface Orient {
   rot: number; // degrees, clockwise on screen
   sd: 1 | -1; // -1: the bottom view
@@ -67,12 +69,14 @@ export function orientActions(o: Oriented, set: (q: Record<string, string | null
 
 /** The viewers' info line after "top view" / "bottom view": " · rotated 90° flipped left-right" (rot relative to the
  *  board as drawn; "as drawn in KiCad" for 0 on a turned board) when the view is not the board's default; " · turned
- *  90° as the site shows this board" (the turn counter-clockwise from the top) at a turned board's default; "" else. */
+ *  90° as the site shows this board" (the turn counter-clockwise from the top) at a turned board's default; "" else.
+ *  In the language in use (viewer:info.*): call it while rendering. */
 export function orientNote(o: Oriented, turn?: number): string {
   if (o.rot !== o.def || o.flipH || o.flipV)
-    return ` · ${o.rot ? `rotated ${o.rot}°` : o.def ? "as drawn in KiCad" : ""}${o.flipH ? " flipped left-right" : ""}${o.flipV ? " flipped up-down" : ""}`;
-  const t = ((Math.round(turn ?? 0) % 360) + 360) % 360;
-  return t ? ` · turned ${t}° as the site shows this board` : "";
+    return ` · ${o.rot ? t("viewer:info.rotated", { deg: o.rot }) : o.def ? t("viewer:info.asDrawn") : ""}` +
+      `${o.flipH ? " " + t("viewer:info.flippedH") : ""}${o.flipV ? " " + t("viewer:info.flippedV") : ""}`;
+  const deg = ((Math.round(turn ?? 0) % 360) + 360) % 360;
+  return deg ? ` · ${t("viewer:info.turned", { deg })}` : "";
 }
 
 /** The 2 x 2 part of the transform without the zoom: [a, b, c, d] for (x, y) -> (a x + c y, b x + d y). */

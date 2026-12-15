@@ -73,7 +73,8 @@ const browserName = `${browser.browserType().name()} ${browser.version()}${chann
  *  device" (the look kept for every board, the theme). */
 async function shoot(B) {
   const tb = Date.now();
-  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
+  // locale en-US: the site follows the browser's language (docs/SITE.md section 45); the shots' page is English
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, locale: "en-US" });
   const page = await ctx.newPage();
   const errs = [];
   page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });

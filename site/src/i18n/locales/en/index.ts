@@ -15,8 +15,10 @@ import home from "./home";
 import layers from "./layers";
 import model3d from "./model3d";
 import pair from "./pair";
+import pairs from "./pairs";
 import schematic from "./schematic";
 import stack3d from "./stack3d";
+import viewer from "./viewer";
 
 export const en = {
   common,
@@ -26,6 +28,8 @@ export const en = {
   pair,
   about,
   boards,
+  pairs,
+  viewer,
   layers,
   model3d,
   stack3d,

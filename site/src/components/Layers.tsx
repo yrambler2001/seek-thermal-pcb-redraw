@@ -12,14 +12,15 @@ import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { Deck, OrthographicView, COORDINATE_SYSTEM, type Layer, type PickingInfo } from "@deck.gl/core";
 import { BitmapLayer, PathLayer, PolygonLayer, ScatterplotLayer, SolidPolygonLayer } from "@deck.gl/layers";
 import type { BoardMeta, Part, SiteIndex } from "../types";
-import { DATA, loadJson } from "../data";
+import { DATA, loadJson, photoCredit } from "../data";
 import { boardHref, setQuery } from "../router";
 import { buildArt, buildBoard, partBox, ringXY, type Board, type DotItem, type Geometry, type PathItem, type PolyItem, type XY } from "../geom";
-import { entriesOf } from "./LayerView";
+import { entriesOf, GROUP_LABEL, MODE_LABEL, type Group } from "./LayerView";
 import { pinName } from "../pinname";
 import { fitZoom, linear, orientActions, orientNote, orientOf, panBy, toBoard, toScreen, zoomAt, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
+import { formatNumber, listComma, t, useT } from "../i18n";
 
 type Mode = "photo" | "render" | "both";
 type RGBA = [number, number, number, number];
@@ -72,6 +73,7 @@ export default function Layers({ m, query }: { index: SiteIndex; m: BoardMeta; q
 
 function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query: URLSearchParams; board: Board | null; artReady: boolean;
   onWantArt: () => void }) {
+  const { lang } = useT();
   const entries = useMemo(() => entriesOf(m), [m]);
   const artIds = useMemo(() => new Set(m.layers.filter((l) => ART_KINDS.has(l.kind)).map((l) => l.id)), [m]);
   const lid = query.get("l") ?? "F.Cu";
@@ -329,19 +331,21 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
   const downAt = useRef<{ x: number; y: number } | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null);
+  // the tooltip's text is made on hover: a language switch drops it (the next hover makes it again)
+  useEffect(() => setTip(null), [lang]);
   const pick = (X: number, Y: number): PickingInfo | null => decks.current?.draw.pickObject({ x: X, y: Y, radius: 3 }) ?? null;
   const describe = (info: PickingInfo | null): string | null => {
     if (!board || !info?.object) return null;
     const o = info.object as PolyItem | PathItem | DotItem;
-    const net = o.net ? board.geo.nets[o.net] : "(no net)";
+    const net = o.net ? board.geo.nets[o.net] : t("viewer:noNet");
     if (o.kind === "pad") {
       const p = board.geo.pads[(o as PolyItem).pad!], fp = board.geo.footprints[p.fp];
       const pin = board.parts.get(fp.ref)?.pins.find((q) => q.num === p.num);
       return `${fp.ref}.${p.num}${pin?.name ? ` (${pinName(pin.name)})` : ""} · ${net} · ${o.layer}`;
     }
-    if (o.kind === "via") return `via · ${net}`;
-    if (o.kind === "track") return `track ${((o as PathItem).width).toFixed(3)} mm · ${net} · ${o.layer}`;
-    return `zone · ${net} · ${o.layer}`;
+    if (o.kind === "via") return t("layers:tip.via", { net });
+    if (o.kind === "track") return t("layers:tip.track", { width: formatNumber((o as PathItem).width, 3), net, layer: o.layer });
+    return t("layers:tip.zone", { net, layer: o.layer });
   };
   const partAt = (X: number, Y: number, sameSide = false): string | null => {
     if (!board) return null;
@@ -481,7 +485,7 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     // MPN / value: also a part of it ("lpc43" -> U2)
     const part = [...board.parts.values()].find((p) => (p.mpn ?? "").toLowerCase().includes(lo) || p.value.toLowerCase().includes(lo));
     if (part) { setQuery({ part: part.ref, net: null, pin: null }); const bx = partBox(board, part.ref); if (bx) fitBoxMm(bx, 4); return; }
-    setMiss(`Nothing on ${m.id} matches "${s.trim()}".`);
+    setMiss(s.trim());      // the query: the message is made at render (in the language in use)
   };
 
   // ---- swipe: the drawing canvas right of the screen line
@@ -497,7 +501,7 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     el.addEventListener("pointerup", up);
   };
 
-  const groups = ["Copper", "Solder mask", "Silkscreen", "X-ray", "Photos", "Drawing only"]
+  const groups = (["Copper", "Solder mask", "Silkscreen", "X-ray", "Photos", "Drawing only"] as Group[])
     .map((g) => [g, entries.filter((e) => e.group === g)] as const).filter(([, ls]) => ls.length);
   const toggleShow = (id: string) => {
     const s = new Set(extra);
@@ -505,20 +509,20 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
     setQuery({ show: [...s].join(",") || null });
   };
   const help = layer.group === "X-ray" || (photo?.xray && layer.group === "Copper")
-    ? "X-ray 1 is the raw X-ray of the whole board (every layer at once; copper and vias dark), the inner layers' photo; 2-4 are its renders (2 global contrast, copper dark; 3 + local detail; 4 the local detail alone, copper lighter)."
-    : layer.id.startsWith("In") ? "Inner-layer photos: the copper artwork lines up; the drilled holes sit ~2-3 mil off the drawn vias (the fab's inner-layer offset of the original)." : "";
+    ? t("layers:help.xray")
+    : layer.id.startsWith("In") ? t("layers:help.inner") : "";
 
   return (
     <div className={`lv lvb${leftOpen ? "" : " lc"}${rightOpen ? "" : " rc"}`} ref={box}>
-      <aside className="lv-panel pl" aria-label="Layers and display">
+      <aside className="lv-panel pl" aria-label={t("layers:panel.label")}>
         <form className="lv-search" onSubmit={(e) => { e.preventDefault(); doSearch(q); }} role="search">
-          <input ref={search} type="search" list="lv-opts" value={q} onChange={(e) => setQ(e.target.value)} placeholder="part, MPN or net; Enter" aria-label="Search parts and nets" />
+          <input ref={search} type="search" list="lv-opts" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("layers:search.placeholder")} aria-label={t("viewer:search.label")} />
           <datalist id="lv-opts">{options.slice(0, 3000).map((o) => <option key={o} value={o} />)}</datalist>
         </form>
-        {miss && <p className="small error" role="status">{miss}</p>}
+        {miss && <p className="small error" role="status">{t("layers:search.miss", { board: m.id, query: miss })}</p>}
         {groups.map(([name, ls]) => (
           <fieldset key={name}>
-            <legend>{name}</legend>
+            <legend>{t(GROUP_LABEL[name])}</legend>
             <div className="lv-layers">
               {ls.map((l) => {
                 const drawable = !!(board?.copper[l.id] || (board && artIds.has(l.id)) || l.id === "Edge.Cuts");
@@ -526,11 +530,11 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
                   <div key={l.id} className="lv-row">
                     <button className={l.id === layer.id ? "on" : ""} aria-pressed={l.id === layer.id} onClick={() => setQuery({ l: l.id })}>
                       <span className="sw" style={{ background: l.color }} aria-hidden="true" />{l.label}
-                      <span className="avail" aria-hidden="true">{l.photo ? "P" : ""}{drawable ? "R" : ""}</span>
+                      <span className="avail" aria-hidden="true">{l.photo ? t("layers:avail.photo") : ""}{drawable ? t("layers:avail.render") : ""}</span>
                     </button>
                     {drawable && l.id !== layer.id && (
                       <button className={`eye${extra.includes(l.id) ? " on" : ""}`} aria-pressed={extra.includes(l.id)}
-                              aria-label={`also draw ${l.label}`} title="also draw this layer" onClick={() => toggleShow(l.id)}>&#x25C9;</button>
+                              aria-label={t("layers:extra.label", { layer: l.label })} title={t("layers:extra.title")} onClick={() => toggleShow(l.id)}>&#x25C9;</button>
                     )}
                   </div>
                 );
@@ -539,49 +543,49 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
           </fieldset>
         ))}
         <fieldset>
-          <legend>Show</legend>
-          <div className="seg" role="group" aria-label="Show">
+          <legend>{t("viewer:show.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:show.label")}>
             {(["photo", "both", "render"] as Mode[]).map((k) => (
               <button key={k} className={mode === k ? "on" : ""} aria-pressed={mode === k}
                       disabled={(k !== "render" && !canPhoto) || (k !== "photo" && !canRender)}
-                      onClick={() => setQuery({ m: k === "both" ? null : k })}>{k === "render" ? "KiCad" : k}</button>
+                      onClick={() => setQuery({ m: k === "both" ? null : k })}>{t(MODE_LABEL[k])}</button>
             ))}
           </div>
-          <label className="slider">KiCad opacity {opacity}%
+          <label className="slider">{t("layers:opacity", { pct: opacity })}
             <input type="range" min={0} max={100} value={opacity} disabled={mode !== "both"}
                    onChange={(e) => setQuery({ o: Number(e.target.value) === 60 ? null : e.target.value }, true)} />
           </label>
           <label><input type="checkbox" checked={swipe} disabled={!canPhoto || !canRender}
-                        onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null })} /> swipe (photo | KiCad)</label>
-          <label title="each part's body (its Fab drawing, else its courtyard, else the box of its pads: as the Boardview)">
-            <input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? "1" : null })} /> part outlines</label>
-          <div className="seg" role="group" aria-label="Side">
-            <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>top</button>
-            <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>bottom</button>
+                        onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null })} /> {t("layers:swipe.label")}</label>
+          <label title={t("layers:outlines.title")}>
+            <input type="checkbox" checked={outlines} onChange={(e) => setQuery({ outl: e.target.checked ? "1" : null })} /> {t("layers:outlines.label")}</label>
+          <div className="seg" role="group" aria-label={t("viewer:side.label")}>
+            <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>{t("viewer:side.top")}</button>
+            <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>{t("viewer:side.bottom")}</button>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Orientation</legend>
-          <div className="seg" role="group" aria-label="Rotate and flip">
-            <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise">&#x27F2; 90</button>
-            <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise">&#x27F3; 90</button>
-            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title="flip up-down (v)">&#x21C5;</button>
+          <legend>{t("viewer:orient.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:orient.group")}>
+            <button onClick={() => rotateBy(-90)} aria-label={t("viewer:orient.ccw")}>&#x27F2; 90</button>
+            <button onClick={() => rotateBy(90)} aria-label={t("viewer:orient.cw")}>&#x27F3; 90</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title={t("viewer:orient.flipH")}>&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title={t("viewer:orient.flipV")}>&#x21C5;</button>
           </div>
-          <label className="slider">rotation {orient.rot}&deg;
+          <label className="slider">{t("viewer:orient.rotation", { deg: orient.rot })}
             <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => act.rotateTo(Number(e.target.value), true)} />
           </label>
           <div className="seg">
-            <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom in">+</button>
-            <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom out">-</button>
-            <button onClick={() => moveTo(null)}>fit</button>
-            <button onClick={act.reset} disabled={!transformed} title="the board's default orientation, no flips">reset</button>
+            <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+            <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+            <button onClick={() => moveTo(null)}>{t("viewer:zoom.fit")}</button>
+            <button onClick={act.reset} disabled={!transformed} title={t("viewer:orient.resetTitle")}>{t("viewer:orient.reset")}</button>
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
-        <p className="small muted keys">Hover: what is under the pointer; click a pad / track / via / zone: its net on every copper layer; click a part: its pins. Keys: arrows, + / -, 0, Space side, r / R, h / v, [ ], / search, Esc, F full screen.</p>
+        <p className="small muted keys">{t("layers:keys")}</p>
       </aside>
-      <PanelFold side="l" name="Layers" open={leftOpen} onToggle={toggleLeft} />
+      <PanelFold side="l" name={t("layers:panel.layers")} inSentence={t("layers:panel.layersInSentence")} open={leftOpen} onToggle={toggleLeft} />
       <div className="lv-view" ref={host} tabIndex={0} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }}
            onPointerLeave={() => setTip(null)} onKeyDown={onKey}
@@ -591,23 +595,23 @@ function Viewer({ m, query, board, artReady, onWantArt }: { m: BoardMeta; query:
         <div ref={drawEl} className="lv-deck" style={{ clipPath: swipe ? `inset(0 0 0 ${splitPx}px)` : undefined,
              opacity: mode === "both" && !swipe ? opacity / 100 : 1 }} />
         <div ref={hlEl} className="lv-deck" />
-        {loading && <div className="lv-loading">Loading the board's geometry...</div>}
+        {loading && <div className="lv-loading">{t("viewer:loading.geometry")}</div>}
         {tip && <div className="lv-tip" style={{ left: tip.x + 14, top: tip.y + 12 }}>{tip.text}</div>}
         {swipe && (
           <div className="lv-split" style={{ left: splitPx }}>
-            <button aria-label="Swipe line: drag" onPointerDown={dragSplit}>&#x2194;</button>
-            <span className="lbl l">photo</span><span className="lbl r">KiCad</span>
+            <button aria-label={t("layers:swipe.handle")} onPointerDown={dragSplit}>&#x2194;</button>
+            <span className="lbl l">{t("layers:mode.photo")}</span><span className="lbl r">{t("layers:mode.render")}</span>
           </div>
         )}
         <div className="lv-info">
-          {orient.bottom ? "bottom view (mirrored)" : "top view"}
+          {orient.bottom ? t("viewer:info.bottom") : t("viewer:info.top")}
           {orientNote(orient, m.turn)}
           {" "}&middot; {layer.label}
-          {mode !== "render" && photo && <> &middot; {photo.credit}</>}
+          {mode !== "render" && photo && <> &middot; {photoCredit(photo.credit)}</>}
         </div>
       </div>
       <Selection m={m} board={board} net={selNet} part={selPart} pin={selPin} onFit={fitBoxMm} />
-      <PanelFold side="r" name="Selection" open={rightOpen} onToggle={toggleRight} />
+      <PanelFold side="r" name={t("viewer:panel.selection")} inSentence={t("viewer:panel.selectionInSentence")} open={rightOpen} onToggle={toggleRight} />
       <FullscreenButton fs={fs} />
     </div>
   );
@@ -619,11 +623,11 @@ function mixTo(rgb: [number, number, number], to: [number, number, number], t: n
 
 function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: Board | null; net: number; part: string | null; pin: string | null;
   onFit: (b: [number, number, number, number], pad?: number) => void }) {
-  if (!board) return <aside className="lv-sel pr" aria-label="Selection" />;
+  if (!board) return <aside className="lv-sel pr" aria-label={t("viewer:panel.selection")} />;
   const p = part ? board.parts.get(part) : undefined;
   const netName = net > 0 ? board.geo.nets[net] : null;
   const netLink = (n: string) => (
-    <button className="linklike" onClick={() => setQuery({ net: n || null, part: null, pin: null })}>{n || "(no net)"}</button>
+    <button className="linklike" onClick={() => setQuery({ net: n || null, part: null, pin: null })}>{n || t("viewer:noNet")}</button>
   );
   let netBlock = null;
   if (netName) {
@@ -636,12 +640,15 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
     const layers = board.geo.copper.filter((L) => board.netLayers[net].has(L));
     netBlock = (
       <section>
-        <h3>Net {netName}</h3>
-        {sch.size > 0 && [...sch].some((x) => x !== netName) && <p className="small muted">named in the schematic: {[...sch].join(", ")}</p>}
-        <p className="small"><a href={boardHref(m.id, "schematic", { net: netName })}>in the schematic</a>{" · "}
-          <a href={boardHref(m.id, "3d", { stack: "1", net: netName })}>in the 3D layer stack</a></p>
-        <p className="small">{pins.length} pads, {board.netVias[net].length} vias; copper on {layers.join(", ") || "-"}.{" "}
-          {board.netBox[net] && <button className="linklike" onClick={() => onFit(board.netBox[net]!, 1.3)}>zoom to it</button>}</p>
+        <h3>{t("viewer:net.title", { net: netName })}</h3>
+        {sch.size > 0 && [...sch].some((x) => x !== netName) && <p className="small muted">{t("layers:net.schNames", { names: listComma([...sch]) })}</p>}
+        <p className="small"><a href={boardHref(m.id, "schematic", { net: netName })}>{t("viewer:link.schematic")}</a>{" · "}
+          <a href={boardHref(m.id, "3d", { stack: "1", net: netName })}>{t("viewer:link.stack")}</a></p>
+        <p className="small">{t("layers:net.summary", {
+          pads: t("layers:count.pads", { count: pins.length }), vias: t("layers:count.vias", { count: board.netVias[net].length }),
+          layers: listComma(layers) || "-",
+        })}{" "}
+          {board.netBox[net] && <button className="linklike" onClick={() => onFit(board.netBox[net]!, 1.3)}>{t("viewer:sel.zoomTo")}</button>}</p>
         <ul className="lv-pins">
           {pins.map((q) => (
             <li key={q.ref + "." + q.num}>
@@ -660,20 +667,20 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
       <section>
         <h3>{p.ref} <span className="muted">{p.value}</span></h3>
         <table className="facts small"><tbody>
-          {p.mpn && <tr><th>MPN</th><td>{p.mpn}{p.manufacturer ? ` (${p.manufacturer})` : ""}</td></tr>}
-          {p.replacement_mpn && <tr><th>replacement</th><td>{p.replacement_mpn}{p.replacement_manufacturer ? ` (${p.replacement_manufacturer})` : ""}</td></tr>}
-          {p.description && <tr><th>description</th><td>{p.description}</td></tr>}
-          <tr><th>side</th><td>{p.side === "B" ? "bottom" : "top"}{p.dnp ? " · not fitted" : ""}</td></tr>
-          <tr><th>footprint</th><td>{p.fp}</td></tr>
+          {p.mpn && <tr><th>{t("viewer:part.mpn")}</th><td>{p.mpn}{p.manufacturer ? ` (${p.manufacturer})` : ""}</td></tr>}
+          {p.replacement_mpn && <tr><th>{t("viewer:part.replacement")}</th><td>{p.replacement_mpn}{p.replacement_manufacturer ? ` (${p.replacement_manufacturer})` : ""}</td></tr>}
+          {p.description && <tr><th>{t("viewer:part.description")}</th><td lang="en">{p.description}</td></tr>}
+          <tr><th>{t("viewer:part.side")}</th><td>{p.side === "B" ? t("viewer:side.bottom") : t("viewer:side.top")}{p.dnp ? ` · ${t("viewer:part.notFitted")}` : ""}</td></tr>
+          <tr><th>{t("viewer:part.footprint")}</th><td>{p.fp}</td></tr>
         </tbody></table>
         <p className="small">
-          {bx && <button className="linklike" onClick={() => onFit(bx, 4)}>zoom to it</button>}{" · "}
-          <a href={boardHref(m.id, "3d", { part: p.ref })}>in 3D</a>{" · "}
-          <a href={boardHref(m.id, "schematic", { part: p.ref, pin: pin ?? undefined, net: pin && netName ? netName : undefined })}>in the schematic</a>
-          {p.datasheet && /^https?:/.test(p.datasheet) && <>{" · "}<a href={p.datasheet} rel="noopener noreferrer">datasheet</a></>}
+          {bx && <button className="linklike" onClick={() => onFit(bx, 4)}>{t("viewer:sel.zoomTo")}</button>}{" · "}
+          <a href={boardHref(m.id, "3d", { part: p.ref })}>{t("viewer:link.3d")}</a>{" · "}
+          <a href={boardHref(m.id, "schematic", { part: p.ref, pin: pin ?? undefined, net: pin && netName ? netName : undefined })}>{t("viewer:link.schematic")}</a>
+          {p.datasheet && /^https?:/.test(p.datasheet) && <>{" · "}<a href={p.datasheet} rel="noopener noreferrer">{t("viewer:link.datasheet")}</a></>}
         </p>
         <table className="pins small">
-          <thead><tr><th>pin</th><th>name</th><th>net</th></tr></thead>
+          <thead><tr><th>{t("viewer:pins.pin")}</th><th>{t("viewer:pins.name")}</th><th>{t("viewer:pins.net")}</th></tr></thead>
           <tbody>{p.pins.map((q) => (
             <tr key={q.num} className={q.num === pin ? "sel" : undefined}><td>{q.num}</td><td>{pinName(q.name)}</td><td>{netLink(q.net)}</td></tr>
           ))}</tbody>
@@ -682,11 +689,11 @@ function Selection({ m, board, net, part, pin, onFit }: { m: BoardMeta; board: B
     );
   }
   return (
-    <aside className="lv-sel pr" aria-label="Selection" aria-live="polite">
-      {!netBlock && !partBlock && <p className="small muted">Click a pad, track, via or zone for its net, or a part for its pins. Search by part, MPN or net.</p>}
+    <aside className="lv-sel pr" aria-label={t("viewer:panel.selection")} aria-live="polite">
+      {!netBlock && !partBlock && <p className="small muted">{t("layers:sel.hint")}</p>}
       {netBlock}
       {partBlock}
-      {(netBlock || partBlock) && <p><button onClick={() => setQuery({ net: null, part: null, pin: null })}>clear (Esc)</button></p>}
+      {(netBlock || partBlock) && <p><button onClick={() => setQuery({ net: null, part: null, pin: null })}>{t("viewer:sel.clearEsc")}</button></p>}
     </aside>
   );
 }

@@ -10,6 +10,7 @@
 // board shows its DEFAULT (the owner's blue or green setting, by the board's mask colour).
 import * as THREE from "three";
 import type { BoardMeta, LookPalette } from "../types";
+import { t, type MessageKey } from "../i18n";
 
 export type Rig = "L0" | "L1" | "L2" | "L3";
 export type Pal = "PB" | "PG" | "P1" | "P2" | "P3";
@@ -29,10 +30,11 @@ export interface LookCfg {
 
 export const COLOUR_KEYS = ["cu", "ba", "ed", "pa", "si", "sd", "bg", "cm"] as const;
 export type ColourKey = (typeof COLOUR_KEYS)[number];
-export const COLOUR_NAMES: Record<ColourKey, string> = {
-  cu: "copper under mask", ba: "bare mask", ed: "outline", pa: "pads / finish", si: "silk", sd: "board side",
-  bg: "background", cm: "coil",
-};
+/** The manual colours' names in the Customise drawer (dictionary keys: translated where shown). */
+export const COLOUR_NAMES = {
+  cu: "model3d:colour.cu", ba: "model3d:colour.ba", ed: "model3d:colour.ed", pa: "model3d:colour.pa", si: "model3d:colour.si",
+  sd: "model3d:colour.sd", bg: "model3d:colour.bg", cm: "model3d:colour.cm",
+} as const satisfies Record<ColourKey, MessageKey>;
 /** The coil winding (enamelled copper wire), a metal: the owner's colour. */
 export const CM_AUTO = "#BE7A5B";
 /** The board's side (the GLB body) in the site's looks: olive, the same on every board. Not the GLB's own colour:
@@ -40,13 +42,12 @@ export const CM_AUTO = "#BE7A5B";
  *  (docs/METHOD.md step 9), so it differs per board and is darker than the edge KiCad draws from it. */
 export const SD_AUTO = "#6D744B";
 
-// plain names for the Customise drawer
+// plain names for the Customise drawer (dictionary keys: translated where shown)
 export const RIG_ORDER: Rig[] = ["L2", "L1", "L3", "L0"];
-export const RIG_NAMES: Record<Rig, string> = { L2: "Soft matte", L1: "Unlit (exact colours)", L3: "Satin", L0: "Studio (shiny, reflections)" };
-export const PAL_NAMES: Record<Pal, string> = {
-  PB: "Blue (the blue boards' default)", PG: "Green (the green boards' default)", P1: "This board's measured colours",
-  P2: "Reference colours", P3: "KiCad colours",
-};
+export const RIG_NAMES = { L2: "model3d:rig.L2", L1: "model3d:rig.L1", L3: "model3d:rig.L3", L0: "model3d:rig.L0" } as const satisfies Record<Rig, MessageKey>;
+export const PAL_NAMES = {
+  PB: "model3d:pal.PB", PG: "model3d:pal.PG", P1: "model3d:pal.P1", P2: "model3d:pal.P2", P3: "model3d:pal.P3",
+} as const satisfies Record<Pal, MessageKey>;
 // the owner's colours (2026-12-14), FIXED: every blue board in the Nano set, every green board in the Compact set,
 // both faces, whatever each board measured. The bare laminate in a mask opening without copper (e.g. the big circle
 // under the S304_9FPS sensor) as the photos show it: the median there on S304_9FPS (blue) / S206_8FPS (green)
@@ -58,7 +59,7 @@ export const FIXED_PALETTES: Record<"PB" | "PG", LookPalette> = {
 export function paletteOf(m: BoardMeta, side: "F" | "B", pal: Pal): LookPalette {
   return pal === "PB" || pal === "PG" ? FIXED_PALETTES[pal] : m.skin!.palettes![side][pal];
 }
-export const EDGE_NAMES = ["None", "Thin dark outline", "Soft shadow"];
+export const EDGE_NAMES = ["model3d:edge.none", "model3d:edge.thin", "model3d:edge.soft"] as const satisfies readonly MessageKey[];
 
 // fv: the 3D tab's default field of view, 45 degrees (the owner, 2026-12-14); the Overview's angled image stays
 // orthographic as KiCad's (Model3D shot). pg: the parts' default gloss 0.60 (the owner, 2026-12-14: a little more matte
@@ -66,8 +67,8 @@ export const EDGE_NAMES = ["None", "Thin dark outline", "Soft shadow"];
 const DEF = { s: 1, c: 0, w: 4, fv: 45, pg: 0.6 };
 /** The field of view slider's range (degrees; 0 = orthographic) and the parts gloss slider's. */
 export const FV_MAX = 70, FV_STEP = 5, PG_MAX = 3;
-/** "orthographic" / "35°" */
-export const fovName = (fv: number) => (fv > 0 ? `${fv}°` : "orthographic");
+/** "orthographic" / "35°" (in the language in use: call it while rendering) */
+export const fovName = (fv: number) => (fv > 0 ? `${fv}°` : t("model3d:fov.ortho"));
 const DEF_G: Record<Rig, number> = { L0: 0, L1: 0, L2: 0, L3: 0.3 };
 // the parts' lightness (exposure) per rig, chosen on renders (work/site/looks/LOOKS.md); L1 also has a front key
 export const DEF_PL: Record<Rig, number> = { L0: 1, L1: 1.1, L2: 1.1, L3: 1.05 };
@@ -151,21 +152,26 @@ export function sameLook(a: string | null, b: string | null): boolean {
 }
 
 /** "Start from" in the drawer: this board's default first, then one change each (those equal to the default left out);
- *  the old look only on the dev site. */
-export function startOptions(def: string, dev: boolean): { id: string; name: string; look: string }[] {
+ *  the old look only on the dev site. `name`: a dictionary key (the unlit, satin and colour looks say what the
+ *  lighting / colours lists say). */
+export type StartName = "model3d:start.default" | "model3d:start.outline" | "model3d:start.orthographic" | "model3d:start.old" |
+  (typeof RIG_NAMES)[Rig] | (typeof PAL_NAMES)[Pal];
+export function startOptions(def: string, dev: boolean): { id: string; name: StartName; look: string }[] {
+  type Opt = { id: string; name: StartName; look: string };
   const b = parseLook(def)!;
-  const one = (id: string, name: string, ch: Partial<LookCfg>) => ({ id, name, look: lookString({ ...b, ...ch }) });
-  const opts = [
-    { id: "default", name: "This board's default", look: def },
-    one("unlit", "Unlit (exact colours)", { rig: "L1" }),
-    one("satin", "Satin", { rig: "L3", g: Math.max(b.g, 0.3) }),
-    one("reference", "Reference colours", { pal: "P2" }),
-    one("measured", "This board's measured colours", { pal: "P1" }),
-    one("kicad", "KiCad colours", { pal: "P3" }),
-    one("outline", "With a thin outline", { edge: 1 }),
-    one("orthographic", "Orthographic camera (as KiCad's renders)", { fv: 0 }),
-  ].filter((o, i) => i === 0 || !sameLook(o.look, def));
-  if (dev) opts.push({ id: "current", name: "The old look (dev site only)", look: "current" });
+  const one = (id: string, name: StartName, ch: Partial<LookCfg>): Opt => ({ id, name, look: lookString({ ...b, ...ch }) });
+  const all: Opt[] = [
+    { id: "default", name: "model3d:start.default", look: def },
+    one("unlit", RIG_NAMES.L1, { rig: "L1" }),
+    one("satin", RIG_NAMES.L3, { rig: "L3", g: Math.max(b.g, 0.3) }),
+    one("reference", PAL_NAMES.P2, { pal: "P2" }),
+    one("measured", PAL_NAMES.P1, { pal: "P1" }),
+    one("kicad", PAL_NAMES.P3, { pal: "P3" }),
+    one("outline", "model3d:start.outline", { edge: 1 }),
+    one("orthographic", "model3d:start.orthographic", { fv: 0 }),
+  ];
+  const opts = all.filter((o, i) => i === 0 || !sameLook(o.look, def));
+  if (dev) opts.push({ id: "current", name: "model3d:start.old", look: "current" });
   return opts;
 }
 

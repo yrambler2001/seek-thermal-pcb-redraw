@@ -1,7 +1,8 @@
 // Phone widths in every language (docs/SITE.md section 45; the toolkit's e2e:phone:i18n, MIT, the same owner): each
 // language the site offers (English and every translated folder), plus the pseudo language (longer, foreign-looking
 // text: a stand-in until the translations exist), at 360 x 740 and 390 x 844 on a phone (Pixel 7's touch and user
-// agent), on the pages phase 1 translated. Each must have:
+// agent), on the pages and the viewer tabs (3D, the layer stack, Layers, Boardview, Schematic; a pair's previews and
+// schematic), a part selected where a viewer has a panel for it. Each must have:
 //  - no sideways page overflow, and no element past the viewport's edge outside the tables built to scroll sideways
 //    (.scroll-x: the parts and join tables);
 //  - no button, tab, heading, label or badge whose text spills out of its box;
@@ -22,6 +23,11 @@ const PAGES = [
   "#/b/S304_Nano_27FPS",
   "#/b/Mosaic_PCB604_REV_B/downloads",
   "#/pair/S304_18FPS%2BMosaic_PCB604_REV_B",
+  "#/b/Mosaic_PCB604_REV_B/3d",
+  "#/b/Mosaic_PCB604_REV_B/3d?stack=1&net=GND",
+  "#/b/Mosaic_PCB604_REV_B/layers?part=U2",
+  "#/b/Mosaic_PCB604_REV_B/boardview?part=U2",
+  "#/b/Mosaic_PCB604_REV_B/schematic?part=U2",
 ];
 const SIZES = [{ width: 360, height: 740 }, { width: 390, height: 844 }];
 const SHOTS = process.env.PHONE_SHOTS;

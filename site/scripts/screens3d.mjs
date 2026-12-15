@@ -14,7 +14,8 @@ const out = path.resolve(here, "..", "..", "work", "site", "screens", "3d", tag)
 fs.mkdirSync(out, { recursive: true });
 const boards = ["Nano_PCB5070_REV_8", "Mosaic_PCB604_REV_B", "S304_Nano_27FPS"];
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || "msedge", args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] });
-const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+// locale en-US: the site follows the browser's language (docs/SITE.md section 45); these screenshots are English
+const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, locale: "en-US" });
 for (const b of boards) {
   const meta = JSON.parse(await (await fetch(base + "data/boards/" + b + "/board.json")).text());
   const s = Math.max(meta.frame.size_um[0], meta.frame.size_um[1]) / 1000;

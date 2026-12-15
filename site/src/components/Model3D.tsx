@@ -35,12 +35,16 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { BoardMeta, Part } from "../types";
-import { dataUrl, loadJson, mb } from "../data";
+import { dataUrl, loadJson, mb, photoCredit } from "../data";
 import { boardHref, parseHash, setQuery } from "../router";
 import { FullscreenButton, isTyping, useFullscreen } from "./Fullscreen";
 import { useFitView } from "./fitView";
+import { rich, t, useT, type MessageKey } from "../i18n";
 
 type View = "top" | "bottom" | "iso";
+const VIEW_LABEL = { top: "model3d:view.top", bottom: "model3d:view.bottom", iso: "model3d:view.iso" } as const satisfies Record<View, MessageKey>;
+/** A status line made when it is shown (a language switch re-renders it in the new language). */
+type Say = () => string;
 /** render = the look; photo = the aligned photos; kicad = KiCad's own meshes (only without skin data) */
 export type Skin = "render" | "photo" | "kicad";
 const DEV = import.meta.env.DEV;                  // the old look (`look=current`) is kept on the dev site only
@@ -110,12 +114,15 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   useFitView(host);                                  // desktop: the view ends inside the window (fitView.ts)
   const api = useRef<{
     view: (v: View) => void; parts: (on: boolean) => void; skin: (s: Skin) => void; pick: (ref: string | null) => void;
-    cam: (v: string | null) => void; look: (v: string | null) => void; project: () => void;
+    cam: (v: string | null) => void; look: (v: string | null) => void; project: () => void; relabel: () => void;
   } | null>(null);
+  const { lang } = useT();
   const small = typeof window !== "undefined" && window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
   const shotMode = query.get("shot") === "1";
   const [go, setGo] = useState(!small || shotMode);
-  const [status, setStatus] = useState("");
+  // the status line: a function that makes its text (so it follows a language switch), null = none
+  const [status, setStatusFn] = useState<Say | null>(null);
+  const setStatus = (say: Say | null) => setStatusFn(() => say);
   const [picked, setPicked] = useState<Part | null>(null);
   const [credit, setCredit] = useState("");
   const [lookInfo, setLookInfo] = useState<LookInfo | null>(null);
@@ -215,7 +222,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   useEffect(() => {
     if (!go || !m.model3d || !host.current) return;
     if (!hasWebGL()) {
-      setStatus("This browser has no WebGL: the renders on the overview show the board.");
+      setStatus(() => t("model3d:status.noWebGL"));
       return;
     }
     const el = host.current;
@@ -374,7 +381,8 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
 
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
-    setStatus(`Loading the model (${mb(m.model3d.bytes)})...`);
+    const bytes = m.model3d.bytes;
+    setStatus(() => t("model3d:status.model", { size: mb(bytes) }));
     let partsByRef = new Map<string, Part>();
     const partsReady = loadJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`).then((p) => {
       partsByRef = new Map(p.parts.map((x) => [x.ref, x]));
@@ -584,26 +592,26 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       const set: "old" | "photo" | null = useKicad || useLook ? null : s === "photo" ? "photo" : "old";
       let lookSet: Record<"F" | "B", THREE.Material> | null = null;
       if (useLook) {
-        if (!lookCls.F) setStatus("Loading the board surface...");
+        if (!lookCls.F) setStatus(() => t("model3d:status.surface"));
         try {
           lookSet = await lookSkin(look!);
           if (disposed) return;
         } catch {
-          if (req === skinReq) setStatus("Could not load the board surface.");
+          if (req === skinReq) setStatus(() => t("model3d:status.surfaceFailed"));
           return;
         }
-        setStatus("");
+        setStatus(null);
       } else if (set && !skinMats[set]) {
-        setStatus(set === "photo" ? "Loading the photos..." : "Loading the board surface...");
+        setStatus(set === "photo" ? () => t("model3d:status.photos") : () => t("model3d:status.surface"));
         try {
           const mats = await makeSkin(set);
           if (disposed) return;
           skinMats[set] = mats;
         } catch {
-          if (req === skinReq) setStatus("Could not load the board surface.");
+          if (req === skinReq) setStatus(() => t("model3d:status.surfaceFailed"));
           return;
         }
-        setStatus("");
+        setStatus(null);
       }
       if (req !== skinReq || disposed) return;
       kicadFace.forEach((o) => (o.visible = useKicad));
@@ -869,6 +877,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       },
       look: setLook,
       project,
+      relabel: () => gizmo.label(),
     };
     // the camera goes into the URL 400 ms after a move ends, only while this view is still shown (site review 5, S2: a
     // tab clicked within 0.4 s of a drag / wheel got `cam` in its own URL): the timer is cleared on unmount, and the
@@ -988,13 +997,13 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
       resolveLook(look);
       applyRig(look);
       mark();
-      setStatus("");                       // before setSkin: its "Loading the board surface..." stays until the maps are in
+      setStatus(null);                     // before setSkin: its "Loading the board surface..." stays until the maps are in
       setSkin(initial.current.skin);
       api.current!.parts(query.get("parts") !== "0");
       applyCam(initial.current.cam);
       savedCam = initial.current.cam;
       if (initial.current.part) pick(initial.current.part);
-    }, undefined, (err) => setStatus(`Could not load the model: ${String(err)}`));
+    }, undefined, (err) => setStatus(() => t("model3d:status.modelFailed", { error: String(err) })));
 
     const ray = new THREE.Raycaster();
     let downAt = { x: 0, y: 0 };
@@ -1054,51 +1063,53 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
   useEffect(() => { api.current?.skin(skin); }, [skin]);
   useEffect(() => { api.current?.cam(camParam); }, [camParam]);
   useEffect(() => { api.current?.look(lookParam); }, [lookParam]);
+  // the axis legend's name and tooltip (a canvas made outside React) in the language in use
+  useEffect(() => { api.current?.relabel(); }, [lang]);
 
-  if (!m.model3d) return <p>No 3D model in this build.</p>;
+  if (!m.model3d) return <p>{t("model3d:noModel")}</p>;
   const customiseBtn = (cls: string) => (
     <button className={`lk-open ${cls}${drawer ? " on" : ""}`} onClick={() => setDrawer((d) => !d)} aria-expanded={drawer}
-            aria-controls="lk-drawer" title={changed ? "Customise the 3D render (changed from this board's default)" : "Customise the 3D render"}>
-      <span aria-hidden="true">⚙</span> Customise{changed && <span className="lk-dot" aria-label="(changed)"> •</span>}
+            aria-controls="lk-drawer" title={changed ? t("model3d:customise.titleChanged") : t("model3d:customise.title")}>
+      <span aria-hidden="true">⚙</span> {t("model3d:customise.button")}{changed && <span className="lk-dot" aria-label={t("model3d:customise.changed")}> •</span>}
     </button>
   );
   return (
     <div className={shotMode ? "m3d m3d-shot" : "m3d"}>
       <div className="m3d-bar">
-        <div className="seg" role="group" aria-label="View">
+        <div className="seg" role="group" aria-label={t("model3d:view.label")}>
           {(["top", "bottom", "iso"] as View[]).map((v) => (
-            <button key={v} onClick={() => api.current?.view(v)} disabled={!go}>{v === "iso" ? "angled" : v}</button>
+            <button key={v} onClick={() => api.current?.view(v)} disabled={!go}>{t(VIEW_LABEL[v])}</button>
           ))}
         </div>
         {m.skin && (
-          <div className="seg" role="group" aria-label="Board surface">
-            {([["render", "3D render"], ["photo", "photos"]] as [Skin, string][]).map(([k, label]) => (
+          <div className="seg" role="group" aria-label={t("model3d:surface.label")}>
+            {([["render", "model3d:surface.render"], ["photo", "model3d:surface.photo"]] as const).map(([k, label]) => (
               <button key={k} className={skin === k ? "on" : ""} aria-pressed={skin === k}
-                      onClick={() => setQuery({ skin: k === "render" ? null : k })}>{label}</button>
+                      onClick={() => setQuery({ skin: k === "render" ? null : k })}>{t(label)}</button>
             ))}
           </div>
         )}
-        <label><input type="checkbox" checked={partsOn} onChange={(e) => setQuery({ parts: e.target.checked ? null : "0" })} /> parts</label>
+        <label><input type="checkbox" checked={partsOn} onChange={(e) => setQuery({ parts: e.target.checked ? null : "0" })} /> {t("model3d:parts")}</label>
         {looksOk && customiseBtn("")}
-        <span className="muted small">Drag = rotate, right-drag / two fingers = pan, wheel / pinch = zoom; click a part; F = full screen.</span>
+        <span className="muted small">{t("model3d:keys")}</span>
       </div>
-      <div className={`m3d-view${drawer ? " lk-has-drawer" : ""}`} ref={host} role="img" aria-label={`3D model of ${m.id}`}>
+      <div className={`m3d-view${drawer ? " lk-has-drawer" : ""}`} ref={host} role="img" aria-label={t("model3d:label", { board: m.id })}>
         {!go && (
           <div className="m3d-gate">
-            <button onClick={() => setGo(true)}>Load the 3D model ({mb(m.model3d.bytes + (m.skin ? 900_000 : 0))})</button>
+            <button onClick={() => setGo(true)}>{t("model3d:gate", { size: mb(m.model3d.bytes + (m.skin ? 900_000 : 0)) })}</button>
           </div>
         )}
-        {status && <div className="m3d-status">{status}</div>}
-        {credit && <div className="lv-info">{credit}</div>}
+        {status && <div className="m3d-status">{status()}</div>}
+        {credit && <div className="lv-info">{photoCredit(credit)}</div>}
         {picked && (
           <div className="m3d-pick" role="status">
-            <button className="close" onClick={() => { api.current?.pick(null); setQuery({ part: null }, true); }} aria-label="Close">&times;</button>
+            <button className="close" onClick={() => { api.current?.pick(null); setQuery({ part: null }, true); }} aria-label={t("model3d:pick.close")}>&times;</button>
             <strong>{picked.ref}</strong> {picked.value}
             <div className="small">{picked.mpn ?? ""} {picked.manufacturer ? `(${picked.manufacturer})` : ""}</div>
-            {picked.description && <div className="small muted">{picked.description}</div>}
+            {picked.description && <div className="small muted" lang="en">{picked.description}</div>}
             <div className="small">
-              <a href={boardHref(m.id, "layers", { part: picked.ref, side: picked.side === "B" ? "bottom" : undefined })}>in Layers</a>{" · "}
-              <a href={boardHref(m.id, "schematic", { part: picked.ref })}>in the schematic</a>
+              <a href={boardHref(m.id, "layers", { part: picked.ref, side: picked.side === "B" ? "bottom" : undefined })}>{t("viewer:link.layers")}</a>{" · "}
+              <a href={boardHref(m.id, "schematic", { part: picked.ref })}>{t("viewer:link.schematic")}</a>
             </div>
           </div>
         )}
@@ -1110,10 +1121,7 @@ export default function Model3D({ m, query }: { m: BoardMeta; query: URLSearchPa
         )}
       </div>
       <p className="small muted">
-        KiCad's own 3D export: the board, its copper and the parts' models (standard parts from the KiCad library; the
-        sensor die, shutter and connectors are the author's own models). "3D render" paints KiCad's artwork on the board
-        (each board in its default look; Customise changes the lights and colours); "photos" puts the aligned photos of
-        the original on it, as they are.
+        {t("model3d:note", { render: t("model3d:surface.render"), photos: t("model3d:surface.photo"), customise: t("model3d:customise.button") })}
       </p>
     </div>
   );
@@ -1128,16 +1136,18 @@ function ColourField({ k, value, manual, autoValue, onSet, onReset, note, isDefa
 }) {
   const [txt, setTxt] = useState(value);
   useEffect(() => setTxt(value), [value]);
+  const name = t(COLOUR_NAMES[k]);
   return (
     <div className={"lk-col" + (manual ? " lk-manual" : "")}>
-      <span className="lk-col-name">{COLOUR_NAMES[k]}</span>
-      <input type="color" aria-label={COLOUR_NAMES[k]} value={value.toLowerCase()} onChange={(e) => onSet(normHex(e.target.value))} />
-      <input type="text" aria-label={`${COLOUR_NAMES[k]} (hex)`} value={txt} spellCheck={false} maxLength={7}
+      <span className="lk-col-name">{name}</span>
+      <input type="color" aria-label={name} value={value.toLowerCase()} onChange={(e) => onSet(normHex(e.target.value))} />
+      <input type="text" aria-label={t("model3d:colour.hex", { name })} value={txt} spellCheck={false} maxLength={7}
              onChange={(e) => { setTxt(e.target.value); const h = normHex(e.target.value); if (h) onSet(h); }}
              onBlur={() => setTxt(value)} />
       {manual
-        ? <button className="lk-btn" onClick={onReset} title={`back to ${autoValue}`}>reset</button>
-        : <span className="lk-auto" title={note ?? (isDefault ? "this board's default colour" : "the look's own colour")}>{note ?? (isDefault ? "default" : "auto")}</span>}
+        ? <button className="lk-btn" onClick={onReset} title={t("model3d:colour.resetTitle", { colour: autoValue })}>{t("model3d:colour.reset")}</button>
+        : <span className="lk-auto" title={note ?? (isDefault ? t("model3d:colour.defaultTitle") : t("model3d:colour.autoTitle"))}>
+            {note ?? (isDefault ? t("model3d:colour.default") : t("model3d:colour.auto"))}</span>}
     </div>
   );
 }
@@ -1146,7 +1156,9 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
   m: BoardMeta; value: string; def: string; info: LookInfo | null; skin: Skin; onClose: () => void;
   everyBoard: boolean; setEveryBoard: (on: boolean) => void; keep: (v: string) => void; reset: () => void;
 }) {
-  const [copied, setCopied] = useState("");
+  const { num } = useT();
+  // what the copy did (a key: the text is made at render, in the language in use)
+  const [copied, setCopied] = useState<"model3d:drawer.copied" | "model3d:drawer.copyBlocked" | "">("");
   const copiedTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(copiedTimer.current), []);
   const cfg = parseLook(value);                     // null = the old look (dev site)
@@ -1182,7 +1194,7 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
     if (!sameLook(value, def)) sp.set("look", value); else sp.delete("look");
     const qs = sp.toString();
     const text = `${window.location.origin}${window.location.pathname}#${path}${qs ? "?" + qs : ""}`;
-    try { await navigator.clipboard.writeText(text); setCopied("link copied"); } catch { setCopied("copy blocked"); }
+    try { await navigator.clipboard.writeText(text); setCopied("model3d:drawer.copied"); } catch { setCopied("model3d:drawer.copyBlocked"); }
     window.clearTimeout(copiedTimer.current);
     copiedTimer.current = window.setTimeout(() => setCopied(""), 1500);
   };
@@ -1203,66 +1215,60 @@ function LookDrawer({ m, value, def, info, skin, onClose, everyBoard, setEveryBo
     </label>
   );
   return (
-    <aside className="lk-drawer" id="lk-drawer" aria-label="Customise the 3D render" onPointerDown={(e) => e.stopPropagation()}>
+    <aside className="lk-drawer" id="lk-drawer" aria-label={t("model3d:customise.title")} onPointerDown={(e) => e.stopPropagation()}>
       <div className="lk-head">
-        <strong>Customise the 3D render</strong>
-        <button className="lk-x" onClick={onClose} aria-label="Close the customise panel" title="Close (Esc)">&times;</button>
+        <strong>{t("model3d:customise.title")}</strong>
+        <button className="lk-x" onClick={onClose} aria-label={t("model3d:drawer.close")} title={t("model3d:drawer.closeTitle")}>&times;</button>
       </div>
       <label className="lk-field">
-        <span>Start from</span>
-        <select aria-label="Start from" value={startId} onChange={(e) => {
+        <span>{t("model3d:drawer.start")}</span>
+        <select aria-label={t("model3d:drawer.start")} value={startId} onChange={(e) => {
           const o = opts.find((x) => x.id === e.target.value);
           if (o) write(o.look);
         }}>
-          {startId === "yours" && <option value="yours">Your settings</option>}
-          {opts.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+          {startId === "yours" && <option value="yours">{t("model3d:drawer.yours")}</option>}
+          {opts.map((o) => <option key={o.id} value={o.id}>{t(o.name)}</option>)}
         </select>
       </label>
       {cfg && (
         <>
-          {pick("Lighting", cfg.rig, RIG_ORDER.map((k) => [k, RIG_NAMES[k]]), (rig) => set({ rig }))}
-          {pick("Colours", cfg.pal, (Object.keys(PAL_NAMES) as LookCfg["pal"][]).map((k) => [k, PAL_NAMES[k]]), (pal) => set({ pal }))}
-          {pick("Outline", cfg.edge, EDGE_NAMES.map((n, i) => [i as 0 | 1 | 2, n]), (edge) => set({ edge }))}
-          {slider("s", "Light", 0.5, 1.6, 0.05, cfg.s.toFixed(2))}
-          {slider("c", "Contrast", 0, 2.6, 0.05,
-            cfg.col.cu ? "off" : cfg.c ? cfg.c.toFixed(2) : `auto ${ratio ? ratio.toFixed(2) : ""}`,
-            { off: !!cfg.col.cu, title: cfg.col.cu
-              ? "Off: the copper colour is set by hand (Colours below)"
-              : "How much lighter the copper under the mask is than the bare mask (0 = auto)" })}
-          {slider("g", "Gloss", 0, 1, 0.05, cfg.g.toFixed(2), { off: cfg.rig === "L1" || cfg.rig === "L0", title: "The mask's sheen (soft matte and satin lighting)" })}
-          {slider("pl", "Parts lightness", 0.5, 2, 0.05, cfg.pl.toFixed(2), { title: "How bright the parts are next to the board" })}
-          {slider("pg", "Parts gloss", 0, PG_MAX, 0.05, cfg.pg.toFixed(2), {
-            title: "How shiny the parts are: their plastic bodies, metal pins and the coil together (0 = fully matte, 1 = as the models come, higher = glossier)",
-          })}
-          {slider("fv", "Field of view", 0, FV_MAX, FV_STEP, fovName(cfg.fv), {
-            title: "The camera's perspective: orthographic (none, as KiCad's renders) up to a wide angle; the board keeps its size on screen",
-            wrap: true,
-          })}
-          {cfg.edge > 0 && slider("w", "Outline width", 0.5, 8, 0.5, `${cfg.w.toFixed(1)} mil`)}
+          {pick(t("model3d:field.lighting"), cfg.rig, RIG_ORDER.map((k) => [k, t(RIG_NAMES[k])]), (rig) => set({ rig }))}
+          {pick(t("model3d:field.palette"), cfg.pal, (Object.keys(PAL_NAMES) as LookCfg["pal"][]).map((k) => [k, t(PAL_NAMES[k])]), (pal) => set({ pal }))}
+          {pick(t("model3d:field.edge"), cfg.edge, EDGE_NAMES.map((n, i) => [i as 0 | 1 | 2, t(n)]), (edge) => set({ edge }))}
+          {slider("s", t("model3d:slider.light"), 0.5, 1.6, 0.05, num(cfg.s, 2))}
+          {slider("c", t("model3d:slider.contrast"), 0, 2.6, 0.05,
+            cfg.col.cu ? t("model3d:contrast.off") : cfg.c ? num(cfg.c, 2) : t("model3d:contrast.auto", { ratio: ratio ? num(ratio, 2) : "" }),
+            { off: !!cfg.col.cu, title: cfg.col.cu ? t("model3d:contrast.offTitle") : t("model3d:contrast.title") })}
+          {slider("g", t("model3d:slider.gloss"), 0, 1, 0.05, num(cfg.g, 2), { off: cfg.rig === "L1" || cfg.rig === "L0", title: t("model3d:gloss.title") })}
+          {slider("pl", t("model3d:slider.partsLight"), 0.5, 2, 0.05, num(cfg.pl, 2), { title: t("model3d:partsLight.title") })}
+          {slider("pg", t("model3d:slider.partsGloss"), 0, PG_MAX, 0.05, num(cfg.pg, 2), { title: t("model3d:partsGloss.title") })}
+          {slider("fv", t("model3d:slider.fov"), 0, FV_MAX, FV_STEP, fovName(cfg.fv), { title: t("model3d:fov.title"), wrap: true })}
+          {cfg.edge > 0 && slider("w", t("model3d:slider.outlineWidth"), 0.5, 8, 0.5, t("model3d:outlineWidth.value", { w: num(cfg.w, 1) }))}
           <details className="lk-colours">
-            <summary>Colours</summary>
+            <summary>{t("model3d:colours.summary")}</summary>
             {COLOUR_KEYS.map((k) => {
               const [v, a] = colourOf(k);
               return <ColourField key={k} k={k} value={v} manual={!!cfg.col[k] && cfg.col[k] !== dcol[k]} autoValue={a}
                                   isDefault={!!dcol[k] && cfg.col[k] === dcol[k]} onSet={(x) => setCol(k, x)}
                                   onReset={() => setCol(k, dcol[k] ?? null)}
-                                  note={k === "cm" && info?.coil === 0 ? "no coil here" : undefined} />;
+                                  note={k === "cm" && info?.coil === 0 ? t("model3d:colour.noCoil") : undefined} />;
             })}
           </details>
         </>
       )}
-      {skin !== "render" && <p className="lk-muted small">These settings change the "3D render"; the photos are shown as they are.</p>}
+      {skin !== "render" && <p className="lk-muted small">{t("model3d:drawer.photosNote", { render: t("model3d:surface.render") })}</p>}
       <div className="lk-foot">
         <div className="lk-row">
-          <button className="lk-btn" onClick={copy}>copy link</button>
-          <button className="lk-btn" onClick={reset} disabled={sameLook(value, def) && !everyBoard}>reset to default</button>
-          {copied && <span className="lk-muted">{copied}</span>}
+          <button className="lk-btn" onClick={copy}>{t("model3d:drawer.copy")}</button>
+          <button className="lk-btn" onClick={reset} disabled={sameLook(value, def) && !everyBoard}>{t("model3d:drawer.reset")}</button>
+          {copied && <span className="lk-muted">{t(copied)}</span>}
         </div>
-        <label className="lk-check" title="Keep this look on this device for every board, until switched off or reset">
-          <input type="checkbox" checked={everyBoard} onChange={(e) => setEveryBoard(e.target.checked)} /> apply to every board
+        <label className="lk-check" title={t("model3d:drawer.everyBoardTitle")}>
+          <input type="checkbox" checked={everyBoard} onChange={(e) => setEveryBoard(e.target.checked)} /> {t("model3d:drawer.everyBoard")}
         </label>
-        <div className="lk-code" title={`This board's default: ${def}`}>look <code>{cfg ? lookString(cfg) : value}</code></div>
-        <div className="lk-code">{m.id}: {boardFamily(m) === "blue" ? "a blue board" : "a green board"}</div>
+        <div className="lk-code" title={t("model3d:drawer.defaultTitle", { look: def })}>
+          {rich("model3d:drawer.lookCode", { slots: { code: () => <code>{cfg ? lookString(cfg) : value}</code> } })}</div>
+        <div className="lk-code">{t(boardFamily(m) === "blue" ? "model3d:drawer.blue" : "model3d:drawer.green", { board: m.id })}</div>
       </div>
     </aside>
   );

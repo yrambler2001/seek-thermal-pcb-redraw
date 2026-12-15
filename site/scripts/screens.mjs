@@ -45,7 +45,8 @@ for (const [dev, opts] of [
   ["desktop", { viewport: { width: 1440, height: 900 } }],
   ["mobile", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
 ]) {
-  const ctx = await browser.newContext(opts);
+  // locale en-US: the site follows the browser's language (docs/SITE.md section 45); these screenshots are English
+  const ctx = await browser.newContext({ ...opts, locale: "en-US" });
   for (const [name, hash] of shots) {
     const page = await ctx.newPage();
     const errs = [];

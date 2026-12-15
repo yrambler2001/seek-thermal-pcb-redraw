@@ -17,6 +17,7 @@ import { pinName } from "../pinname";
 import { fitZoom, panBy, toBoard, toScreen, zoomAt, cssMatrix, IDENTITY, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
+import { listComma, t } from "../i18n";
 
 export interface SchData {
   // parent: the sheet whose block opens this one (null on the root)
@@ -75,7 +76,7 @@ export default function Schematic({ src, query, m, refBoard, pdf }: {
     if (m) loadJson<{ parts: Part[] }>(`boards/${m.id}/parts.json`).then((p) => setParts(new Map(p.parts.map((x) => [x.ref, x]))), () => undefined);
   }, [src, m]);
   if (err) return <p className="error">{err}</p>;
-  if (!data) return <p className="muted">Loading the schematic...</p>;
+  if (!data) return <p className="muted">{t("common:loadingSchematic")}</p>;
   return <SchView data={data} parts={parts} query={query} m={m} refBoard={refBoard} pdf={pdf} />;
 }
 
@@ -298,7 +299,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
     if (sy) { setQuery({ sheet: sy.s, part: sy.ref, net: null, pin: null, z: null, cx: null, cy: null }); zoomedFor.current = ""; setHits([]); return; }
     const found = data.texts.filter((t) => t.t.toLowerCase().includes(lo)).slice(0, 60);
     setHits(found);
-    if (!found.length) setMiss(`No text on the sheets matches "${q.trim()}".`);
+    if (!found.length) setMiss(q.trim());      // the query: the message is made at render (in the language in use)
   };
   const goText = (t: SchData["texts"][number]) => {
     const z = fitZoom(o, vp.w, vp.h, 60, 40, 1);
@@ -328,48 +329,50 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
   const sw = (px: number, min: number) => Math.max(min, px / c.z);
   const part = selPart ? parts?.get(selPart) : undefined;
   const rb = selPart && refBoard ? refBoard(selPart) : null;
+  // a sheet's name; the top sheet (KiCad's "/", the data's "root") in the language in use
+  const sheetName = (s: { path: string; name: string }) => (s.path === "/" ? t("schematic:root") : s.name);
 
   return (
     <div className={`sch${leftOpen ? "" : " lc"}${rightOpen ? "" : " rc"}`} ref={box}>
-      <aside className="lv-panel pl" aria-label="Sheets and search">
+      <aside className="lv-panel pl" aria-label={t("schematic:panel.label")}>
         <form className="lv-search" role="search" onSubmit={(e) => { e.preventDefault(); doSearch(); }}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="reference or text; Enter" aria-label="Search the schematic" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("schematic:search.placeholder")} aria-label={t("schematic:search.label")} />
         </form>
-        {miss && <p className="small error" role="status">{miss}</p>}
+        {miss && <p className="small error" role="status">{t("schematic:search.miss", { query: miss })}</p>}
         {hits.length > 0 && (
-          <ul className="sch-hits small">{hits.map((t, i) => (
-            <li key={i}><button className="linklike" onClick={() => goText(t)}>{t.t}</button> <span className="muted">{data.sheets.find((s) => s.n === t.s)?.name}</span></li>
+          <ul className="sch-hits small">{hits.map((hit, i) => (
+            <li key={i}><button className="linklike" onClick={() => goText(hit)}>{hit.t}</button> <span className="muted">{(() => { const sh = data.sheets.find((s) => s.n === hit.s); return sh ? sheetName(sh) : undefined; })()}</span></li>
           ))}</ul>
         )}
         <fieldset>
-          <legend>Sheets</legend>
+          <legend>{t("schematic:panel.sheets")}</legend>
           <div className="lv-layers">
             {data.sheets.map((s) => (
               // the hierarchy as a tree: indented by depth, the sheet's own name (its path in the title)
               <button key={s.n} className={s.n === sheet.n ? "on" : ""} aria-pressed={s.n === sheet.n} title={s.path}
                       style={{ paddingLeft: 6 + 12 * (sheetChain(data.sheets, s.n).length - 1) }}
                       onClick={() => openSheet(s.n)}>
-                {s.path === "/" ? "root" : s.name}
-                {sheetsWithNet.has(s.n) && <span className="avail" title="the selected net is on this sheet">&#x25CF;</span>}
+                {sheetName(s)}
+                {sheetsWithNet.has(s.n) && <span className="avail" title={t("schematic:sheet.hasNet")}>&#x25CF;</span>}
               </button>
             ))}
           </div>
         </fieldset>
         <div className="seg">
-          <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom in">+</button>
-          <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom out">-</button>
-          <button onClick={() => moveTo(null)}>fit</button>
+          <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+          <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+          <button onClick={() => moveTo(null)}>{t("viewer:zoom.fit")}</button>
         </div>
-        {pdf && <p className="small"><a href={dataUrl(pdf)} target="_blank" rel="noopener">the PDF</a></p>}
-        <p className="small muted keys">Drag = pan, wheel / pinch = zoom. Click a symbol for its part, a pin, wire or label for its net, a sheet block to open its sheet. F: full screen.</p>
+        {pdf && <p className="small"><a href={dataUrl(pdf)} target="_blank" rel="noopener">{t("schematic:pdf")}</a></p>}
+        <p className="small muted keys">{t("schematic:keys")}</p>
       </aside>
-      <PanelFold side="l" name="Sheets" open={leftOpen} onToggle={toggleLeft} />
+      <PanelFold side="l" name={t("schematic:panel.sheets")} inSentence={t("schematic:panel.sheetsInSentence")} open={leftOpen} onToggle={toggleLeft} />
       <div className={`lv-view sch-view${hotB || hotP ? " sch-hot" : ""}`} ref={host} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={(e) => { ptrs.current.delete(e.pointerId); downAt.current = null; }} onPointerLeave={() => setHover("")}
            onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }} role="application"
-           aria-label={`Schematic sheet ${sheet.name}`}>
+           aria-label={t("schematic:sheet.label", { sheet: sheetName(sheet) })}>
         <div className="lv-stage sch-stage" style={{ width: W, height: H, transform: cssMatrix(v, vp.w, vp.h) }}>
-          <img src={dataUrl(sheet.svg)} alt={`Schematic sheet ${sheet.name}`} draggable={false} />
+          <img src={dataUrl(sheet.svg)} alt={t("schematic:sheet.label", { sheet: sheetName(sheet) })} draggable={false} />
           <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} className="sch-over">
             {netBlocks.map((b) => <rect key={`n${b.n}`} x={b.x} y={b.y} width={b.w} height={b.h} className="sch-netblock" style={{ strokeWidth: sw(2, 0.3), strokeDasharray: `${sw(6, 1)} ${sw(4, 0.7)}` }} />)}
             {netWires.map((w, i) => <line key={i} x1={w.pts[0]} y1={w.pts[1]} x2={w.pts[2]} y2={w.pts[3]} className="sch-net" style={{ strokeWidth: Math.max(0.45, 3 / c.z) }} />)}
@@ -381,7 +384,7 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
             {blocks.map((b, i) => (
               <rect key={`b${b.n}`} x={b.x} y={b.y} width={b.w} height={b.h} rx={sw(3, 0.4)}
                     className={`sch-block${b === hotB ? " on" : ""}`} style={{ strokeWidth: sw(2.5, 0.35) }}
-                    tabIndex={0} role="link" aria-label={`Open sheet ${b.name}`}
+                    tabIndex={0} role="link" aria-label={t("schematic:block.open", { sheet: b.name })}
                     onFocus={() => focusBlock(i)} onBlur={() => setFocusB(-1)}
                     onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(b.n!); } }} />
             ))}
@@ -389,48 +392,54 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
           </svg>
         </div>
         {chain.length > 1 && (
-          <nav className="sch-crumbs" aria-label="Sheet path" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
+          <nav className="sch-crumbs" aria-label={t("schematic:crumbs")} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
                onPointerMove={(e) => { e.stopPropagation(); setHover(""); }}>
             {chain.map((s, i) => (
               <span key={s.n}>
                 {i > 0 && <span className="sep" aria-hidden="true">&rsaquo;</span>}
                 {i < chain.length - 1
-                  ? <button className="linklike" onClick={() => openSheet(s.n)}>{s.path === "/" ? "root" : s.name}</button>
-                  : <span aria-current="page">{s.name}</span>}
+                  ? <button className="linklike" onClick={() => openSheet(s.n)}>{sheetName(s)}</button>
+                  : <span aria-current="page">{sheetName(s)}</span>}
               </span>
             ))}
           </nav>
         )}
-        <div className="lv-info">{hotB ? <>{hotB.name}: click to open the sheet</>
-          : hotP ? <>sheet pin {hotP.name}{hotP.net ? <> &middot; {hotP.net}</> : null}</>
-          : <>sheet {sheet.path === "/" ? "root" : sheet.path} &middot; {data.sheets.length} sheets</>}</div>
+        <div className="lv-info">{hotB ? t("schematic:info.block", { sheet: hotB.name })
+          : hotP ? <>{t("schematic:info.sheetPin", { pin: hotP.name })}{hotP.net ? <> &middot; {hotP.net}</> : null}</>
+          : t("schematic:info.sheet", { sheet: sheet.path === "/" ? t("schematic:root") : sheet.path,
+            count: t("schematic:count.sheets", { count: data.sheets.length }) })}</div>
       </div>
-      <aside className="lv-sel pr" aria-label="Selection" aria-live="polite">
-        {!selPart && !netParam && <p className="small muted">Click a symbol for its part, a pin, wire or label for its net, a sheet block to open its sheet; search by reference or text.</p>}
+      <aside className="lv-sel pr" aria-label={t("viewer:panel.selection")} aria-live="polite">
+        {!selPart && !netParam && <p className="small muted">{t("schematic:hint")}</p>}
         {netParam && (
           <section>
-            <h3>Net {netParam}</h3>
-            {[...schNets].some((n) => n !== netParam) && <p className="small muted">in the schematic: {[...schNets].join(", ")}</p>}
-            <p className="small">{netWires.length} {netWires.length === 1 ? "wire" : "wires"} and {netPins.length} {netPins.length === 1 ? "pin" : "pins"} on this sheet;
-              {sheetsWithNet.size > 0 && <> on sheets {[...sheetsWithNet].map((n) => data.sheets.find((s) => s.n === n)?.name).join(", ")}</>}</p>
-            {m && <p className="small"><a href={boardHref(m.id, "layers", { net: netParam })}>in Layers</a>{" · "}
-              <a href={boardHref(m.id, "3d", { stack: "1", net: netParam })}>in the 3D layer stack</a></p>}
+            <h3>{t("viewer:net.title", { net: netParam })}</h3>
+            {[...schNets].some((n) => n !== netParam) && <p className="small muted">{t("schematic:net.schNames", { names: listComma([...schNets]) })}</p>}
+            <p className="small">{(() => {
+              const wires = t("schematic:count.wires", { count: netWires.length }), pins = t("schematic:count.pins", { count: netPins.length });
+              return sheetsWithNet.size > 0
+                ? t("schematic:net.hereAndSheets", { wires, pins,
+                  sheets: listComma([...sheetsWithNet].map((n) => { const sh = data.sheets.find((s) => s.n === n); return sh ? sheetName(sh) : ""; })) })
+                : t("schematic:net.here", { wires, pins });
+            })()}</p>
+            {m && <p className="small"><a href={boardHref(m.id, "layers", { net: netParam })}>{t("viewer:link.layers")}</a>{" · "}
+              <a href={boardHref(m.id, "3d", { stack: "1", net: netParam })}>{t("viewer:link.stack")}</a></p>}
           </section>
         )}
         {selPart && (
           <section>
             <h3>{selPart} <span className="muted">{part?.value ?? symbols.find((s) => s.ref === selPart)?.value ?? ""}</span></h3>
             {part && <table className="facts small"><tbody>
-              {part.mpn && <tr><th>MPN</th><td>{part.mpn}{part.manufacturer ? ` (${part.manufacturer})` : ""}</td></tr>}
-              {part.replacement_mpn && <tr><th>replacement</th><td>{part.replacement_mpn}</td></tr>}
-              {part.description && <tr><th>description</th><td>{part.description}</td></tr>}
+              {part.mpn && <tr><th>{t("viewer:part.mpn")}</th><td>{part.mpn}{part.manufacturer ? ` (${part.manufacturer})` : ""}</td></tr>}
+              {part.replacement_mpn && <tr><th>{t("viewer:part.replacement")}</th><td>{part.replacement_mpn}</td></tr>}
+              {part.description && <tr><th>{t("viewer:part.description")}</th><td lang="en">{part.description}</td></tr>}
             </tbody></table>}
             <p className="small">
-              {m && <><a href={boardHref(m.id, "layers", { part: selPart })}>in Layers</a>{" · "}<a href={boardHref(m.id, "3d", { part: selPart })}>in 3D</a></>}
-              {rb && <><a href={boardHref(rb.board, "layers", { part: rb.ref })}>{rb.ref} in Layers ({rb.board})</a>{" · "}
-                <a href={boardHref(rb.board, "schematic", { part: rb.ref })}>in its own schematic</a></>}
+              {m && <><a href={boardHref(m.id, "layers", { part: selPart })}>{t("viewer:link.layers")}</a>{" · "}<a href={boardHref(m.id, "3d", { part: selPart })}>{t("viewer:link.3d")}</a></>}
+              {rb && <><a href={boardHref(rb.board, "layers", { part: rb.ref })}>{t("schematic:pair.inLayers", { ref: rb.ref, board: rb.board })}</a>{" · "}
+                <a href={boardHref(rb.board, "schematic", { part: rb.ref })}>{t("schematic:pair.ownSchematic")}</a></>}
             </p>
-            <table className="pins small"><thead><tr><th>pin</th><th>name</th><th>net</th></tr></thead><tbody>
+            <table className="pins small"><thead><tr><th>{t("viewer:pins.pin")}</th><th>{t("viewer:pins.name")}</th><th>{t("viewer:pins.net")}</th></tr></thead><tbody>
               {(symbols.find((s) => s.ref === selPart && selPinQ && s.pins.some((x) => x.num === selPinQ)) ?? symbols.find((s) => s.ref === selPart) ??
                 data.symbols.find((s) => s.ref === selPart))?.pins.map((p) => (
                 <tr key={p.num + p.x}><td>{p.num}</td><td>{pinName(p.name)}</td>
@@ -439,9 +448,9 @@ function SchView({ data, parts, query, m, refBoard, pdf }: { data: SchData; part
             </tbody></table>
           </section>
         )}
-        {(selPart || netParam) && <p><button onClick={() => setQuery({ sheet: sheet.n, net: null, part: null, pin: null })}>clear</button></p>}
+        {(selPart || netParam) && <p><button onClick={() => setQuery({ sheet: sheet.n, net: null, part: null, pin: null })}>{t("viewer:sel.clear")}</button></p>}
       </aside>
-      <PanelFold side="r" name="Selection" open={rightOpen} onToggle={toggleRight} />
+      <PanelFold side="r" name={t("viewer:panel.selection")} inSentence={t("viewer:panel.selectionInSentence")} open={rightOpen} onToggle={toggleRight} />
       <FullscreenButton fs={fs} />
     </div>
   );

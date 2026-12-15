@@ -14,6 +14,7 @@ import { buildBoard, type Board, type Geometry, type XY } from "../geom";
 import { entriesOf } from "./LayerView";
 import { Fullscreen } from "./Fullscreen";
 import { useFitView } from "./fitView";
+import { listComma, rich, useT } from "../i18n";
 
 type StackHook = { paints: number; extent?: () => number; camera?: () => { position: number[]; up: number[] } };
 
@@ -79,8 +80,12 @@ function drawLayer(b: Board, m: BoardMeta, L: string, color: string, net: number
 export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchParams }) {
   const host = useRef<HTMLDivElement>(null);
   useFitView(host);                                  // desktop: the view ends inside the window (fitView.ts)
+  const { t, lang } = useT();
   const [board, setBoard] = useState<Board | null>(null);
-  const [status, setStatus] = useState("Loading the board's geometry...");
+  // the status line: the loading line until the data is in (said in the language in use), then an error's message or
+  // nothing
+  const [status, setStatus] = useState<string | null>(null);
+  const statusText = status ?? (board ? "" : t("viewer:loading.geometry"));
   const ex = Math.min(100, Math.max(0, Number(query.get("ex") ?? 60)));
   const sp = query.get("sp") ?? "";
   const entriesP = useMemo(() => entriesOf(m), [m]);
@@ -108,7 +113,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
 
   // the slider only MOVES the planes (cheap); the textures are drawn again only when the net or the photos change
   // (site review 3, M1)
-  const api = useRef<{ move: (ex: number) => void; paint: (net: number, photos: string) => void } | null>(null);
+  const api = useRef<{ move: (ex: number) => void; paint: (net: number, photos: string) => void; relabel: () => void } | null>(null);
   const exRef = useRef(ex);
   exRef.current = ex;
   useEffect(() => {
@@ -243,6 +248,7 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
     api.current = {
       move: (exv) => { place(exv); refit(exv); },
       paint: (netv, ph) => { curNet = netv; place(exRef.current); paint(netv, ph); },
+      relabel: () => gizmo.label(),
     };
     // click: a via -> its net; a copper plane -> the net of what is under the pointer there
     const ray = new THREE.Raycaster();
@@ -311,28 +317,31 @@ export default function Stack3D({ m, query }: { m: BoardMeta; query: URLSearchPa
 
   useEffect(() => { api.current?.move(ex); }, [ex, board]);
   useEffect(() => { api.current?.paint(net, photosKey); }, [net, photosKey, board]);
+  // the axis legend's name and tooltip (a canvas made outside React) in the language in use
+  useEffect(() => { api.current?.relabel(); }, [lang]);
 
   return (
     <div className="m3d">
       <div className="m3d-bar">
-        <label className="slider-inline">pull apart
+        <label className="slider-inline">{t("stack3d:pullApart")}
           <input type="range" min={0} max={100} value={ex} onChange={(e) => setQuery({ ex: e.target.value }, true)} />
         </label>
         <label><input type="checkbox" checked={photoSet.length > 0 && photoSet.length === withPhoto.length}
-                      onChange={(e) => setQuery({ sp: e.target.checked ? "1" : null })} /> photos on the layers</label>
+                      onChange={(e) => setQuery({ sp: e.target.checked ? "1" : null })} /> {t("stack3d:photos")}</label>
         {withPhoto.length > 0 && (
-          <span className="seg small wrap" role="group" aria-label="A photo per layer">
+          <span className="seg small wrap" role="group" aria-label={t("stack3d:photos.group")}>
             {withPhoto.map((L) => (
               <button key={L} className={photoSet.includes(L) ? "on" : ""} aria-pressed={photoSet.includes(L)} onClick={() => togglePhoto(L)}
-                      title={`the photo on ${L}`}>{L}</button>
+                      title={t("stack3d:photos.title", { layer: L })}>{L}</button>
             ))}
           </span>
         )}
-        {netName && <span className="small">net <strong>{netName}</strong> <button className="linklike" onClick={() => setQuery({ net: null }, true)}>clear</button></span>}
-        <span className="muted small">Top to bottom: {board ? stackOf(board).join(", ") : ""}. Click a via or copper for its net.</span>
+        {netName && <span className="small">{rich("stack3d:net", { slots: { net: () => <strong>{netName}</strong> } })}{" "}
+          <button className="linklike" onClick={() => setQuery({ net: null }, true)}>{t("viewer:sel.clear")}</button></span>}
+        <span className="muted small">{t("stack3d:order", { layers: board ? listComma(stackOf(board)) : "" })}</span>
       </div>
-      <div className="m3d-view" ref={host} role="img" aria-label={`The layers of ${m.id}, pulled apart`}>
-        {status && <div className="m3d-status">{status}</div>}
+      <div className="m3d-view" ref={host} role="img" aria-label={t("stack3d:label", { board: m.id })}>
+        {statusText && <div className="m3d-status">{statusText}</div>}
         <Fullscreen target={host} className="fs-bottom" />
       </div>
     </div>

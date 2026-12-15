@@ -5,7 +5,8 @@ import { chromium } from "@playwright/test";
 const [out, url, size = "1440x900", wait = "1500"] = process.argv.slice(2);
 const [w, h] = size.split("x").map(Number);
 const b = await chromium.launch({ channel: process.env.PW_CHANNEL || "msedge", args: ["--enable-unsafe-swiftshader"] });
-const p = await b.newPage({ viewport: { width: w, height: h } });
+// locale en-US: the site follows the browser's language (docs/SITE.md section 45); ?lang= in the URL picks another
+const p = await b.newPage({ viewport: { width: w, height: h }, locale: "en-US" });
 const errs = [];
 p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
 p.on("pageerror", (e) => errs.push(String(e)));

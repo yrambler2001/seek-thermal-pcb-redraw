@@ -8,8 +8,11 @@ import { loadJson } from "../data";
 import { boardHref } from "../router";
 import { buildBoard, partBox, ringXY, type Board, type Geometry, type XY } from "../geom";
 import { defaultRot, fitZoom, toBoard, toScreen, type View } from "../viewxf";
+import { useT } from "../i18n";
 
 export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn: string; pin: string | null; onPick: (pin: string) => void }) {
+  // (the canvas draws the pads' numbers only: no words to redraw on a language switch)
+  const { t } = useT();
   const [board, setBoard] = useState<Board | null>(null);
   const [close, setClose] = useState(true);
   useEffect(() => {
@@ -117,19 +120,19 @@ export default function BoardMini({ m, conn, pin, onPick }: { m: BoardMeta; conn
   return (
     <div className="mini">
       <div className="mini-bar small">
-        <strong>{m.id}</strong> {conn} <span className="muted">({info?.L ?? ""}{info?.fp.side === "B" ? ", seen from below" : ""})</span>
-        <button className="linklike" onClick={() => setClose(!close)}>{close ? "whole board" : "the connector"}</button>
+        <strong>{m.id}</strong> {conn} <span className="muted">{info?.fp.side === "B" ? t("boardMini:side.below", { layer: info.L }) : `(${info?.L ?? ""})`}</span>
+        <button className="linklike" onClick={() => setClose(!close)}>{close ? t("boardMini:fit.board") : t("boardMini:fit.connector")}</button>
         {/* the board itself at the joined pin (site review 3, S5) */}
         <a href={boardHref(m.id, "layers", { part: conn, pin: pin ?? undefined, net: netName || undefined, l: info?.L,
-                                             side: info?.fp.side === "B" ? "bottom" : undefined })}>in Layers</a>
-        <a href={boardHref(m.id, "schematic", { part: conn, pin: pin ?? undefined, net: netName || undefined })}>in the schematic</a>
+                                             side: info?.fp.side === "B" ? "bottom" : undefined })}>{t("viewer:link.layers")}</a>
+        <a href={boardHref(m.id, "schematic", { part: conn, pin: pin ?? undefined, net: netName || undefined })}>{t("viewer:link.schematic")}</a>
       </div>
       <div className="mini-view">
-        <canvas ref={cv} onClick={click} aria-label={`${m.id}: ${conn}${pin ? ", pin " + pin : ""}`} role="img"
+        <canvas ref={cv} onClick={click} aria-label={pin ? t("boardMini:canvas.pin", { board: m.id, conn, pin }) : `${m.id}: ${conn}`} role="img"
                 data-rot={view?.rot ?? 0} />
-        {!board && <div className="m3d-status">Loading...</div>}
+        {!board && <div className="m3d-status">{t("common:loading")}</div>}
       </div>
-      {selPad && <p className="small">{conn}.{pin}: <strong>{board!.geo.nets[selNet] || "no net"}</strong></p>}
+      {selPad && <p className="small">{conn}.{pin}: <strong>{board!.geo.nets[selNet] || t("common:noNet")}</strong></p>}
     </div>
   );
 }

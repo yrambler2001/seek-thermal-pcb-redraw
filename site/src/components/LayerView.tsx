@@ -8,22 +8,34 @@
 // outline's top-left).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BoardMeta, PhotoInfo, SiteIndex } from "../types";
-import { dataUrl } from "../data";
+import { dataUrl, photoCredit } from "../data";
 import { setQuery } from "../router";
 import { cssMatrix, fitZoom, orientActions, orientNote, orientOf, panBy, toBoard, zoomAt, type View } from "../viewxf";
 import { PanelFold, usePanel } from "./Panels";
 import { FullscreenButton, useFullscreen } from "./Fullscreen";
+import { useT, type MessageKey } from "../i18n";
 
 type Mode = "photo" | "render" | "both";
 interface Entry {
   id: string;
   label: string;
-  group: string;
+  group: Group;
   color: string;
   svg?: string;
   photo?: PhotoInfo;
 }
-const GROUP_ORDER = ["Copper", "Solder mask", "Silkscreen", "X-ray", "Photos", "Drawing only"];
+const GROUP_ORDER = ["Copper", "Solder mask", "Silkscreen", "X-ray", "Photos", "Drawing only"] as const;
+/** The panel's groups: their ids (English, used in the code and the tests' structure) and their names on the page. */
+export type Group = (typeof GROUP_ORDER)[number];
+export const GROUP_LABEL = {
+  Copper: "layers:group.copper", "Solder mask": "layers:group.mask", Silkscreen: "layers:group.silk", "X-ray": "layers:group.xray",
+  Photos: "layers:group.photos", "Drawing only": "layers:group.drawing",
+} as const satisfies Record<Group, MessageKey>;
+/** The buttons of "Show" (what the view draws), as the URL's `m` names them. */
+export const MODE_LABEL = { photo: "layers:mode.photo", both: "layers:mode.both", render: "layers:mode.render" } as const satisfies Record<Mode, MessageKey>;
+/** The raw X-ray's entry: a photo's name beside the X-ray renders' names (X-ray 2 global …, the data's), English in
+ *  every language as they are (src/i18n/README.md, "What stays English"). */
+const XRAY_RAW = "X-ray 1 raw";
 
 function num(q: URLSearchParams, k: string): number | null {
   const v = q.get(k);
@@ -38,13 +50,13 @@ export function entriesOf(m: BoardMeta): Entry[] {
   const out: Entry[] = [];
   for (const l of m.layers) {
     if (l.kind === "xray") continue; // listed from the photos below
-    const group = l.kind === "copper" ? "Copper" : l.kind === "mask" ? "Solder mask" : l.kind === "silk" ? "Silkscreen" : "Drawing only";
+    const group: Group = l.kind === "copper" ? "Copper" : l.kind === "mask" ? "Solder mask" : l.kind === "silk" ? "Silkscreen" : "Drawing only";
     out.push({ id: l.id, label: l.id, group, color: l.color, svg: l.svg, photo: l.photo ? byId.get(l.photo) : undefined });
   }
   const xr = m.photos.filter((p) => p.xray);
   xr.sort((a, b) => (a.photo_layer === "XRayRaw" ? -1 : b.photo_layer === "XRayRaw" ? 1 : a.id.localeCompare(b.id)));
   for (const p of xr) {
-    const label = p.photo_layer === "XRayRaw" ? "X-ray 1 raw" : p.id;
+    const label = p.photo_layer === "XRayRaw" ? XRAY_RAW : p.id;
     out.push({ id: "photo:" + p.slug, label, group: "X-ray", color: "#dddddd", photo: p });
   }
   for (const p of m.photos.filter((q) => !q.xray)) {
@@ -55,6 +67,7 @@ export function entriesOf(m: BoardMeta): Entry[] {
 }
 
 export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta; query: URLSearchParams }) {
+  const { t } = useT();
   const entries = useMemo(() => entriesOf(m), [m]);
   const lid = query.get("l") ?? "F.Cu";
   // older links named an X-ray render by its label ("X-ray 2 global"): the same photo entry
@@ -227,86 +240,89 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
     el.addEventListener("pointerup", up);
   };
 
+  const bottomWord = t("viewer:side.bottom");
   const help =
     layer.group === "X-ray" || (photo?.xray && layer.group === "Copper")
-      ? "The sensor boards' inner layers could not be photographed: their photo is an X-ray of the whole board (every layer at once). X-ray 1 is the raw image (the inner layers' photo; copper and vias dark), 2-4 are its renders (2: one global contrast curve, copper dark; 3: with the local detail added; 4: the local detail alone, copper lighter than its surroundings). The inner copper was read from them."
+      ? t("layers:fallback.help.xray")
       : layer.group === "Photos"
-        ? "One photo of the original by itself, aligned to the board (no KiCad drawing). Photos are stored in top view: bottom-side photos appear mirrored; use \"bottom\" to see them as from below."
+        ? t("layers:fallback.help.photos", { bottom: bottomWord })
         : layer.id.startsWith("In")
-          ? "Inner layers were photographed after grinding the board down. The copper artwork lines up; the drilled holes sit ~2-3 mil off the drawn vias on these photos (the fab's inner-layer offset of the original board)."
+          ? t("layers:fallback.help.inner")
           : layer.id.startsWith("B.")
-            ? "All photos are stored in top view: a bottom layer appears mirrored. Use \"bottom\" to see it as from below."
+            ? t("layers:fallback.help.bottom", { bottom: bottomWord })
             : "";
   const groups = GROUP_ORDER.map((g) => [g, entries.filter((e) => e.group === g)] as const).filter(([, ls]) => ls.length);
+  const has = (l: Entry) => (l.photo && l.svg ? t("layers:what.photoPlusDrawing") : l.photo ? t("layers:what.photo") : l.svg ? t("layers:what.drawing") : "");
 
   return (
     <div className={`lv${leftOpen ? "" : " lc"}`} ref={box}>
-      <aside className="lv-panel pl" aria-label="Layers and display">
+      <aside className="lv-panel pl" aria-label={t("layers:panel.label")}>
         {groups.map(([name, ls]) => (
           <fieldset key={name}>
-            <legend>{name}</legend>
+            <legend>{t(GROUP_LABEL[name])}</legend>
             <div className="lv-layers">
               {ls.map((l) => (
                 <button key={l.id} className={l.id === layer.id ? "on" : ""} aria-pressed={l.id === layer.id}
-                        onClick={() => setQuery({ l: l.id })} title={`${l.photo ? "photo" : ""}${l.photo && l.svg ? " + " : ""}${l.svg ? "KiCad drawing" : ""}`}>
+                        onClick={() => setQuery({ l: l.id })} title={has(l)}>
                   <span className="sw" style={{ background: l.color }} aria-hidden="true" />
                   {l.label}
-                  <span className="avail" aria-hidden="true">{l.photo ? "P" : ""}{l.svg ? "R" : ""}</span>
+                  <span className="avail" aria-hidden="true">{l.photo ? t("layers:avail.photo") : ""}{l.svg ? t("layers:avail.render") : ""}</span>
                 </button>
               ))}
             </div>
           </fieldset>
         ))}
         <fieldset>
-          <legend>Show</legend>
-          <div className="seg" role="group" aria-label="Show">
+          <legend>{t("viewer:show.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:show.label")}>
             {(["photo", "both", "render"] as Mode[]).map((k) => (
               <button key={k} className={mode === k ? "on" : ""} aria-pressed={mode === k}
                       disabled={(k !== "render" && !canPhoto) || (k !== "photo" && !canRender)}
                       onClick={() => setQuery({ m: k === "both" ? null : k })}>
-                {k === "render" ? "KiCad" : k === "both" ? "both" : "photo"}
+                {t(MODE_LABEL[k])}
               </button>
             ))}
           </div>
-          <label className="slider">KiCad opacity {opacity}%
+          <label className="slider">{t("layers:opacity", { pct: opacity })}
             <input type="range" min={0} max={100} value={opacity} disabled={mode !== "both"}
                    onChange={(e) => setQuery({ o: Number(e.target.value) === 60 ? null : e.target.value }, true)} />
           </label>
           <label><input type="checkbox" checked={swipe} disabled={!canPhoto || !canRender}
-                        onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null, m: e.target.checked ? null : query.get("m") })} /> swipe (photo | KiCad)</label>
-          <div className="seg" role="group" aria-label="Side">
-            <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>top</button>
-            <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>bottom</button>
+                        onChange={(e) => setQuery({ x: e.target.checked ? "0.5" : null, m: e.target.checked ? null : query.get("m") })} /> {t("layers:swipe.label")}</label>
+          <div className="seg" role="group" aria-label={t("viewer:side.label")}>
+            <button className={!orient.bottom ? "on" : ""} aria-pressed={!orient.bottom} onClick={() => setQuery({ side: null })}>{t("viewer:side.top")}</button>
+            <button className={orient.bottom ? "on" : ""} aria-pressed={orient.bottom} onClick={() => setQuery({ side: "bottom" })}>{bottomWord}</button>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Orientation</legend>
-          <div className="seg" role="group" aria-label="Rotate and flip">
-            <button onClick={() => rotateBy(-90)} aria-label="Rotate 90 degrees counter-clockwise" title="rotate left (R)">&#x27F2; 90</button>
-            <button onClick={() => rotateBy(90)} aria-label="Rotate 90 degrees clockwise" title="rotate right (r)">&#x27F3; 90</button>
-            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title="flip left-right (h)">&#x21C6;</button>
-            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title="flip up-down (v)">&#x21C5;</button>
+          <legend>{t("viewer:orient.label")}</legend>
+          <div className="seg" role="group" aria-label={t("viewer:orient.group")}>
+            <button onClick={() => rotateBy(-90)} aria-label={t("viewer:orient.ccw")} title={t("layers:fallback.rotateLeft")}>&#x27F2; 90</button>
+            <button onClick={() => rotateBy(90)} aria-label={t("viewer:orient.cw")} title={t("layers:fallback.rotateRight")}>&#x27F3; 90</button>
+            <button className={orient.flipH ? "on" : ""} aria-pressed={orient.flipH} onClick={act.flipH} title={t("viewer:orient.flipH")}>&#x21C6;</button>
+            <button className={orient.flipV ? "on" : ""} aria-pressed={orient.flipV} onClick={act.flipV} title={t("viewer:orient.flipV")}>&#x21C5;</button>
           </div>
-          <label className="slider">rotation {orient.rot}&deg;
+          <label className="slider">{t("viewer:orient.rotation", { deg: orient.rot })}
             <input type="range" min={0} max={359} value={orient.rot} onChange={(e) => act.rotateTo(Number(e.target.value), true)} />
           </label>
           <div className="seg">
-            <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom in">+</button>
-            <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label="Zoom out">-</button>
-            <button onClick={() => moveTo(null)}>fit</button>
-            <button onClick={resetOrient} disabled={!transformed} title="the board's default orientation, no flips">reset</button>
+            <button onClick={() => zoom(1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.in")}>+</button>
+            <button onClick={() => zoom(1 / 1.4, vp.w / 2, vp.h / 2)} aria-label={t("viewer:zoom.out")}>-</button>
+            <button onClick={() => moveTo(null)}>{t("viewer:zoom.fit")}</button>
+            <button onClick={resetOrient} disabled={!transformed} title={t("viewer:orient.resetTitle")}>{t("viewer:orient.reset")}</button>
           </div>
         </fieldset>
         {help && <p className="small muted">{help}</p>}
-        <p className="small muted keys">Drag = pan, wheel / pinch = zoom, keys: arrows, + / -, 0 fit, Space side, r / R rotate, h / v flip, [ ] layer, F full screen.</p>
+        <p className="small muted keys">{t("layers:fallback.keys")}</p>
       </aside>
-      <PanelFold side="l" name="Layers" open={leftOpen} onToggle={toggleLeft} />
+      <PanelFold side="l" name={t("layers:panel.layers")} inSentence={t("layers:panel.layersInSentence")} open={leftOpen} onToggle={toggleLeft} />
       <div className="lv-view" ref={view} tabIndex={0} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}
            onPointerCancel={onUp} onKeyDown={onKey} onDoubleClick={(e) => {
              const r = view.current!.getBoundingClientRect();
              zoom(2, e.clientX - r.left, e.clientY - r.top);
            }}
-           aria-label={`${m.id} ${layer.label}: ${mode === "both" ? "photo and KiCad drawing" : mode === "render" ? "KiCad drawing" : "photo"}`}
+           aria-label={t("layers:fallback.view", { board: m.id, layer: layer.label,
+             what: t(mode === "both" ? "layers:what.photoAndDrawing" : mode === "render" ? "layers:what.drawing" : "layers:what.photo") })}
            role="img">
         <div className={`lv-stage${mode === "render" ? " dark" : ""}`}
              style={{ width: W, height: H, transform: cssMatrix(v, vp.w, vp.h) }}>
@@ -325,21 +341,21 @@ export default function LayerView({ m, query }: { index: SiteIndex; m: BoardMeta
         </div>
         {swipe && (
           <div className="lv-split" style={{ left: splitPx }}>
-            <button aria-label="Swipe line: drag" onPointerDown={dragSplit}
+            <button aria-label={t("layers:swipe.handle")} onPointerDown={dragSplit}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
                         e.stopPropagation();
                         setQuery({ x: Math.min(0.98, Math.max(0.02, (split ?? 0.5) + (e.key === "ArrowLeft" ? -0.02 : 0.02))).toFixed(3) }, true);
                       }
                     }}>&#x2194;</button>
-            <span className="lbl l">photo</span><span className="lbl r">KiCad</span>
+            <span className="lbl l">{t("layers:mode.photo")}</span><span className="lbl r">{t("layers:mode.render")}</span>
           </div>
         )}
         <div className="lv-info">
-          {orient.bottom ? "bottom view (mirrored)" : "top view"}
+          {orient.bottom ? t("viewer:info.bottom") : t("viewer:info.top")}
           {orientNote(orient, m.turn)}
           {" "}&middot; {layer.label}
-          {showPhoto && photo && <> &middot; {photo.credit}</>}
+          {showPhoto && photo && <> &middot; {photoCredit(photo.credit)}</>}
         </div>
       </div>
       <FullscreenButton fs={fs} />

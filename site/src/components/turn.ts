@@ -8,6 +8,7 @@
 // axis, at any orientation (no pole, no clamp, no snapping, no damping, so no drift). Right-drag / middle-drag /
 // shift-drag / two fingers pan; wheel / pinch zoom. The camera's quaternion is the state; its "up" is kept in step.
 import * as THREE from "three";
+import { t } from "../i18n";
 
 type Ev = { start: object; change: object; end: object };
 
@@ -249,8 +250,6 @@ export class AxisGizmo {
     c.width = c.height = Math.round(size * Math.min(2, window.devicePixelRatio || 1));
     c.style.width = c.style.height = `${size}px`;
     c.setAttribute("role", "group");
-    c.setAttribute("aria-label", "Axes: click a ball to look along it (top, bottom, front, back, left, right)");
-    c.title = "Click a ball: look along that axis";
     c.addEventListener("pointerdown", (e) => e.stopPropagation());
     c.addEventListener("click", (e) => {
       const r = c.getBoundingClientRect();
@@ -264,6 +263,14 @@ export class AxisGizmo {
     });
     parent.appendChild(c);
     this.canvas = c;
+    this.label();
+  }
+
+  /** The legend's name for screen readers and its tooltip (model3d:axes.*) in the language in use: set here, and again
+   *  by the viewers after a language switch (an effect with `lang` in its deps). The balls' letters are KiCad's axes. */
+  label() {
+    this.canvas.setAttribute("aria-label", t("model3d:axes.label"));
+    this.canvas.title = t("model3d:axes.title");
   }
 
   /** The ball under a point (CSS px in the legend), front ones first. */
