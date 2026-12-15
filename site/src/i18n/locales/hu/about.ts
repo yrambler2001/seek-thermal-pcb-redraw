@@ -36,7 +36,7 @@ export default {
 
   "credits.title": "Köszönetnyilvánítás",
   "credits.models":
-    "A 3D-nézetekben a szabványos alkatrészek modelljei a KiCad-könyvtárból származnak (CC-BY-SA-4.0, a KiCad-könyvtárak tervekre és generált fájlokra vonatkozó kivételével). Az érzékelőlapkák, a zárszerkezet, a csatlakozók, a szűrők és a ferritgyöngy-tömbök a szerző saját modelljei, az alkatrészek adatlapjai alapján rajzolva.",
+    "A 3D-nézetekben a szabványos alkatrészek modelljei a KiCad-könyvtárból származnak (CC-BY-SA-4.0, kiegészítve a KiCad-könyvtárak kivételi záradékával, amely a tervekre és a generált fájlokra vonatkozik). Az érzékelőlapkák, a zárszerkezet, a csatlakozók, a szűrők és a ferritgyöngy-tömbök a szerző saját modelljei, az alkatrészek adatlapjai alapján rajzolva.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Készült a KiCad {kicad} programmal. A webhely ezeket használja: React, three.js, deck.gl (luma.gl, loaders.gl, math.gl és earcut mellett) és Vite (MIT / ISC): <notices>a licencmegjegyzéseik</notices>.",

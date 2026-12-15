@@ -14,7 +14,7 @@ export default {
   "card.roleMarking": "{role}, {marking}",
   "card.alt": "KiCad-renderkép: {board}",
 
-  "join.title": "Ahol csatlakoznak",
+  "join.title": "Hol csatlakoznak?",
   "join.text":
     "Kattintson a csatlakozási táblázat egy sorára vagy egy csatlakozó forrszemére: a láb mindkét panelen, a hálózata mindkét panelen, és a hálózat a pár lenti kapcsolási rajzán.",
   /* One connector join: {aBoard}, {bBoard} board ids; {aRef}, {bRef} the connectors' references (P3, J3). */

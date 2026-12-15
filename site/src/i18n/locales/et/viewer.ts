@@ -44,9 +44,9 @@ export default {
   /* A photo's credit (the info line): {owner} the photographer, {licence} the photos' licence (CC BY-SA 4.0). */
   photoCredit: "Foto: {owner}, {licence}, plaadiga joondatud",
 
-  /* Links from a selected part or net to the same part / net in the other tabs ("kihtides": the tab "Kihid",
+  /* Links from a selected part or net to the same part / net in the other tabs (the tab „Kihid“,
    * board:tab.layers; the 3D layer stack: the 3D tab's mode board:mode.stack). */
-  "link.layers": "kihtides",
+  "link.layers": "vahekaardil „Kihid“",
   "link.schematic": "skeemil",
   "link.3d": "3D-vaates",
   "link.stack": "3D-kihivirnas",
@@ -66,7 +66,7 @@ export default {
   /* The right panel (the selection): its name on its collapsed strip and for screen readers, then the same name said
    * inside a sentence. */
   "panel.selection": "Valik",
-  "panel.selectionInSentence": "valik",
+  "panel.selectionInSentence": "Valik",
 
   /* A selected part's rows (a small table; the rows' names, lower case). */
   "part.mpn": "MPN",

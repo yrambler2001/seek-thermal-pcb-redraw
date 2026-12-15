@@ -21,7 +21,7 @@ export default {
   /* The link to the schematic as PDF. */
   pdf: "das PDF",
   keys:
-    "Ziehen = verschieben, Rad / zwei Finger = zoomen. Klicken Sie auf ein Symbol für sein Bauteil, auf einen Pin, eine Verbindung oder ein Label für das Netz, auf ein Blattsymbol, um sein Blatt zu öffnen. F: Vollbild.",
+    "Ziehen = verschieben, Rad / Pinch-Geste = zoomen. Klicken Sie auf ein Symbol für sein Bauteil, auf einen Pin, eine Verbindung oder ein Label für das Netz, auf ein Blattsymbol, um sein Blatt zu öffnen. F: Vollbild.",
   /* The sheet's name for screen readers (the view, the drawing's alt text); {sheet}: the sheet's name. */
   "sheet.label": "Schaltplanblatt {sheet}",
   /* A sheet block on the drawing (Tab, then Enter opens it); {sheet}: the sheet it opens. */

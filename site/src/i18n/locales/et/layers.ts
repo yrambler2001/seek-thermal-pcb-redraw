@@ -10,7 +10,7 @@ export default {
   /* The left panel: its name for screen readers, then its name on its collapsed strip and inside a sentence. */
   "panel.label": "Kihid ja kuva",
   "panel.layers": "Kihid",
-  "panel.layersInSentence": "kihid",
+  "panel.layersInSentence": "Kihid",
   /* The panel's groups of layers (legends). "Röntgen" and "Fotod" are also named in board:photos.text. */
   "group.copper": "Vask",
   "group.mask": "Jootemask",

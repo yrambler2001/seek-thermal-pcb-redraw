@@ -23,7 +23,7 @@ export default {
   /* ... a checkbox: the parts shown ... */
   parts: "Bauteile",
   /* ... and the help. F: the key. */
-  keys: "Ziehen = drehen, Rechts-Ziehen / zwei Finger = verschieben, Rad / zwei Finger = zoomen; Bauteil anklicken; F = Vollbild.",
+  keys: "Ziehen = drehen, Rechts-Ziehen / zwei Finger = verschieben, Rad / Pinch-Geste = zoomen; Bauteil anklicken; F = Vollbild.",
   /* Phones load the model on a tap; {size}: common:size.* (1,4 MB). */
   gate: "3D-Modell laden ({size})",
   /* The status line over the view. {size}: common:size.*; {error}: the browser's own message (English, as it comes). */
@@ -69,7 +69,7 @@ export default {
   "pal.P1": "Gemessene Farben der Platine",
   "pal.P2": "Referenzfarben",
   "pal.P3": "KiCad-Farben",
-  "edge.none": "Keiner",
+  "edge.none": "Ohne",
   "edge.thin": "Dünner dunkler Umriss",
   "edge.soft": "Weicher Schatten",
   /* The sliders (their value is shown beside them). */
@@ -104,7 +104,7 @@ export default {
   "colour.ba": "blanker Lack",
   "colour.ed": "Umriss",
   "colour.pa": "Pads / Oberfläche",
-  "colour.si": "Bestückungsdruck",
+  "colour.si": "Bestückungs\u00ADdruck",
   "colour.sd": "Platinenkante",
   "colour.bg": "Hintergrund",
   "colour.cm": "Spule",

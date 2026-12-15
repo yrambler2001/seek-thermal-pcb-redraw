@@ -4,7 +4,7 @@ import type { Translation } from "../../types";
 export default {
   "intro.title": "Kilenc Seek Thermal panel KiCad-újrarajzolása",
   "intro.text":
-    "Négy kamerapanel (főpanel) és öt érzékelőpanel, mindegyik KiCad 10-ben újrarajzolva az eredeti fényképei alapján, rétegről rétegre: réz, körvonal, furatok, forrasztásgátló maszk, szitanyomat és hálózatlista. Nézze meg az egyes rétegeket úgy, ahogy a KiCad rajzolja őket, és úgy, ahogy lefényképezték őket, továbbá a 3D-modellt, a Boardview nézetet és a kapcsolási rajzot; a fájlok a kiadásban vannak.",
+    "Négy kamerapanel (főpanel) és öt érzékelőpanel, mindegyik KiCad 10-ben újrarajzolva az eredeti fényképei alapján, rétegről rétegre: réz, körvonal, furatok, forrasztásgátló maszk, szitanyomat és hálózatlista. Nézze meg az egyes rétegeket úgy, ahogy a KiCad rajzolja őket, és úgy, ahogy lefényképezték őket, továbbá a 3D-modellt, a Boardview-nézetet és a kapcsolási rajzot; a fájlok a kiadásban vannak.",
   /* Said only where a mouse or a pen can hover (not on touch screens): each tile's picture has four invisible zones. */
   "intro.hover":
     "Mutasson egy csempe képére: a felső fele az újrarajzolást, az alsó fele az eredeti fényképét mutatja; a bal fele a felső oldalt, a jobb fele az alsó oldalt (alulról nézve).",

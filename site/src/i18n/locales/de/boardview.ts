@@ -37,7 +37,7 @@ export default {
   "files.label": "Dateien",
   "files.text":
     "Die `.brd` öffnet sich in OpenBoardView, FlexBV und anderen Boardview-Programmen; die `.d356` ist KiCads IPC-D-356-Netzliste der Platine.",
-  keys: "Ziehen zum Verschieben, Rad oder zwei Finger zum Zoomen. Tasten: Space Seite, 0 einpassen, r / R drehen, h / v spiegeln, + / -, Pfeile, / Suche, Esc aufheben, F Vollbild.",
+  keys: "Ziehen zum Verschieben, Rad oder Pinch-Geste zum Zoomen. Tasten: Space Seite, 0 einpassen, r / R drehen, h / v spiegeln, + / -, Pfeile, / Suche, Esc aufheben, F Vollbild.",
 
   /* The view's name for screen readers; {board}: the board's id. */
   "view.top": "Boardview von {board}, Oberseite",

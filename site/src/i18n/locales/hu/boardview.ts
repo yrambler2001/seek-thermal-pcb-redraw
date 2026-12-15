@@ -38,7 +38,7 @@ export default {
   "files.label": "Fájlok",
   "files.text":
     "A `.brd` megnyitható OpenBoardView-ban, FlexBV-ben és más Boardview-megjelenítőkben; a `.d356` a panel KiCad által exportált IPC-D-356 hálózatlistája.",
-  keys: "Húzással mozgatás, görgővel vagy csípéssel nagyítás. Billentyűk: Space oldal, 0 teljes, r / R forgatás, h / v tükrözés, + / -, nyilak, / keresés, Esc törlés, F teljes képernyő.",
+  keys: "Húzással mozgatás, görgővel vagy csippentéssel nagyítás. Billentyűk: Space oldal, 0 teljes, r / R forgatás, h / v tükrözés, + / -, nyilak, / keresés, Esc törlés, F teljes képernyő.",
 
   /* The view's name for screen readers; {board}: the board's id. */
   "view.top": "Boardview: {board}, felső oldal",

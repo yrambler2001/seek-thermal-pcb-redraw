@@ -62,7 +62,7 @@ export default {
   "facts.copper": "Vasekihid",
   "facts.thickness": "Paksus",
   "facts.thicknessValue": "{mm} mm",
-  "facts.finish": "Pinnaviimistlus",
+  "facts.finish": "Viimistlus",
   "facts.maskSilk": "Jootemask / siiditrükk",
   /* The silkscreen's colour as KiCad's stack-up names it. */
   "facts.colourWhite": "Valge",
@@ -132,7 +132,7 @@ export default {
   "dl.served": "Saadaval sellel saidil",
   "dl.schematicPdf": "Skeem (PDF)",
   "dl.brd": "Boardview (.brd): avaneb programmides OpenBoardView, FlexBV ja teistes Boardview-vaaturites",
-  "dl.d356": "IPC-D-356 võrguloend (.d356, KiCadi eksport): iga kontaktpadi koos võrgu ja asukohaga",
+  "dl.d356": "IPC-D-356-võrguloend (.d356, KiCadi eksport): iga kontaktpadi koos võrgu ja asukohaga",
   "dl.glb": "3D-mudel (GLB, meshopt-tihendusega)",
   /* Followed by the layer names (F.Cu, B.Mask, …), each a link to its SVG. */
   "dl.layers": "Kihijoonised (SVG, KiCadi millimeetrites; viewBox on foto raam):",

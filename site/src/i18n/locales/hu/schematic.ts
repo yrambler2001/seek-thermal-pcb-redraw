@@ -21,7 +21,7 @@ export default {
   /* The link to the schematic as PDF. */
   pdf: "a PDF",
   keys:
-    "Húzás = mozgatás, görgő / csípés = nagyítás. Kattintson egy szimbólumra az alkatrészéért, egy lábra, vezetékre vagy címkére a hálózatáért, egy lapblokkra a lapja megnyitásához. F: teljes képernyő.",
+    "Húzás = mozgatás, görgő / csippentés = nagyítás. Kattintson egy szimbólumra az alkatrészéért, egy lábra, vezetékre vagy címkére a hálózatáért, egy lapblokkra a lapja megnyitásához. F: teljes képernyő.",
   /* The sheet's name for screen readers (the view, the drawing's alt text); {sheet}: the sheet's name. */
   "sheet.label": "Kapcsolási rajz lapja: {sheet}",
   /* A sheet block on the drawing (Tab, then Enter opens it); {sheet}: the sheet it opens. */

@@ -76,8 +76,8 @@ export default {
   "slider.light": "Valgus",
   "slider.contrast": "Kontrast",
   "slider.gloss": "Läige",
-  "slider.partsLight": "Komponentide heledus",
-  "slider.partsGloss": "Komponentide läige",
+  "slider.partsLight": "Kompo\u00ADnentide heledus",
+  "slider.partsGloss": "Kompo\u00ADnentide läige",
   "slider.fov": "Vaateväli",
   "slider.outlineWidth": "Kontuuri laius",
   /* The contrast's value: off (a copper colour set by hand), or auto with the ratio in effect ({ratio}: 1,98). */
@@ -126,7 +126,7 @@ export default {
   "drawer.copy": "kopeeri link",
   "drawer.copied": "link kopeeritud",
   "drawer.copyBlocked": "kopeerimine blokeeritud",
-  "drawer.reset": "lähtesta vaikimisi",
+  "drawer.reset": "taasta vaikesätted",
   "drawer.everyBoard": "rakenda kõigile plaatidele",
   "drawer.everyBoardTitle":
     "Hoia see välimus selles seadmes kõigi plaatide jaoks, kuni see välja lülitatakse või lähtestatakse",

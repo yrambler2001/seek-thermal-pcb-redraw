@@ -61,7 +61,7 @@ export default {
   "help.inner":
     "Fotos der Innenlagen: Das Kupferbild passt; die Bohrungen liegen ~2-3 mil neben den gezeichneten Vias (der Innenlagenversatz des Herstellers beim Original).",
   keys:
-    "Darüberfahren: was unter dem Zeiger liegt; Klick auf Pad / Leiterbahn / Via / Zone: deren Netz auf jeder Kupferlage; Klick auf ein Bauteil: seine Pins. Tasten: Pfeile, + / -, 0, Space Seite, r / R, h / v, [ ], / Suche, Esc, F Vollbild.",
+    "Darüberfahren: was unter dem Zeiger liegt; Klick auf Pad / Leiterbahn / Via / Zone: das Netz auf jeder Kupferlage; Klick auf ein Bauteil: seine Pins. Tasten: Pfeile, + / -, 0, Space Seite, r / R, h / v, [ ], / Suche, Esc, F Vollbild.",
 
   /* The selection panel (right) with nothing selected. */
   "sel.hint":
@@ -86,5 +86,5 @@ export default {
   "fallback.help.bottom":
     "Alle Fotos sind in der Ansicht von oben gespeichert: Eine untere Lage erscheint gespiegelt. Mit „{bottom}“ sehen Sie sie wie von unten.",
   "fallback.keys":
-    "Ziehen = verschieben, Rad / zwei Finger = zoomen, Tasten: Pfeile, + / -, 0 einpassen, Space Seite, r / R drehen, h / v spiegeln, [ ] Lage, F Vollbild.",
+    "Ziehen = verschieben, Rad / Pinch-Geste = zoomen, Tasten: Pfeile, + / -, 0 einpassen, Space Seite, r / R drehen, h / v spiegeln, [ ] Lage, F Vollbild.",
 } satisfies Translation<"layers", "de">;

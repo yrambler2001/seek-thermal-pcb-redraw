@@ -11,7 +11,7 @@ export default {
   /* The left panel: its name for screen readers; its name on its collapsed strip and inside a sentence. */
   "panel.label": "Boardview-vaate juhtelemendid",
   "panel.view": "Vaade",
-  "panel.viewInSentence": "vaade",
+  "panel.viewInSentence": "Vaade",
   /* The search field (Enter: the key). */
   "search.placeholder": "komponent, võrk, MPN",
   /* Show: three checkboxes. */
@@ -36,8 +36,8 @@ export default {
   /* The boardview's files (their names are links); `.brd`, `.d356`: file types, kept as they are. */
   "files.label": "Failid",
   "files.text":
-    "`.brd` avaneb programmides OpenBoardView, FlexBV ja teistes Boardview-vaaturites; `.d356` on plaadi KiCadi IPC-D-356 võrguloend.",
-  keys: "Lohistage nihutamiseks, ratas või näpistus suumimiseks. Klahvid: Space pool, 0 mahuta, r / R pööra, h / v peegelda, + / -, nooled, / otsing, Esc tühjenda, F täisekraan.",
+    "`.brd` avaneb programmides OpenBoardView, FlexBV ja teistes Boardview-vaaturites; `.d356` on plaadi KiCadi IPC-D-356-võrguloend.",
+  keys: "Lohistage nihutamiseks, suumimiseks kasutage ratast või näpistust. Klahvid: Space pool, 0 mahuta, r / R pööra, h / v peegelda, + / -, nooled, / otsing, Esc tühjenda, F täisekraan.",
 
   /* The view's name for screen readers; {board}: the board's id. */
   "view.top": "Plaadi {board} Boardview, pealmine pool",
@@ -56,7 +56,7 @@ export default {
 
   /* The right panel: its name on its collapsed strip, inside a sentence, and for screen readers. */
   "panel.info": "Teave",
-  "panel.infoInSentence": "teave",
+  "panel.infoInSentence": "Teave",
   "panel.infoLabel": "Boardview-vaate teave",
   /* A search with several nets: the list's heading; a search with no match. {query}: what was typed. */
   "found.title": "Võrgud, mis vastavad päringule „{query}“",

@@ -36,7 +36,7 @@ export default {
 
   "credits.title": "Nachweise",
   "credits.models":
-    "Die Modelle der Standardbauteile in den 3D-Ansichten stammen aus der KiCad-Bibliothek (CC-BY-SA-4.0 mit der Ausnahme der KiCad-Bibliotheken für Designs und erzeugte Dateien). Die Sensor-Dies, der Shutter, die Steckverbinder, Filter und Ferrit-Arrays sind eigene Modelle des Autors, nach den Datenblättern der Bauteile gezeichnet.",
+    "Die Modelle der Standardbauteile in den 3D-Ansichten stammen aus der KiCad-Bibliothek (CC-BY-SA-4.0 mit der Ausnahmeklausel der KiCad-Bibliotheken für Designs und erzeugte Dateien). Die Sensor-Dies, der Shutter, die Steckverbinder, Filter und Ferrit-Arrays sind eigene Modelle des Autors, nach den Datenblättern der Bauteile gezeichnet.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Erstellt mit KiCad {kicad}. Die Website verwendet React, three.js, deck.gl (mit luma.gl, loaders.gl, math.gl, earcut) und Vite (MIT / ISC): <notices>ihre Lizenzhinweise</notices>.",

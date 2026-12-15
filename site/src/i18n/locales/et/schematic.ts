@@ -9,7 +9,7 @@ export default {
   /* The left panel: its name for screen readers; its name on its collapsed strip and inside a sentence. */
   "panel.label": "Lehed ja otsing",
   "panel.sheets": "Lehed",
-  "panel.sheetsInSentence": "lehed",
+  "panel.sheetsInSentence": "Lehed",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match. */
   "search.placeholder": "tähis või tekst; Enter",
   "search.label": "Otsi skeemist",
@@ -43,8 +43,8 @@ export default {
   "net.hereAndSheets": "{wires} ja {pins} sellel lehel; lehtedel {sheets}",
   "count.wires": { one: "{count} juhe", other: "{count} juhet" },
   "count.pins": { one: "{count} viik", other: "{count} viiku" },
-  /* On a pair's page: a part of one board in that board's Layers tab ("kihtides", viewer:link.layers) and in that
+  /* On a pair's page: a part of one board in that board's Layers tab („Kihid“, viewer:link.layers) and in that
    * board's own schematic. */
-  "pair.inLayers": "{ref} kihtides ({board})",
+  "pair.inLayers": "{ref} vahekaardil „Kihid“ ({board})",
   "pair.ownSchematic": "oma skeemil",
 } satisfies Translation<"schematic", "et">;

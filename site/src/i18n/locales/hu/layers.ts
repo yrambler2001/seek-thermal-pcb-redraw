@@ -88,5 +88,5 @@ export default {
   "fallback.help.bottom":
     "Minden fénykép felülnézetben van tárolva: egy alsó réteg tükrözve látszik. Az „{bottom}” gombbal alulról nézve láthatja.",
   "fallback.keys":
-    "Húzás = mozgatás, görgő / csípés = nagyítás, billentyűk: nyilak, + / -, 0 teljes, Space oldal, r / R forgatás, h / v tükrözés, [ ] réteg, F teljes képernyő.",
+    "Húzás = mozgatás, görgő / csippentés = nagyítás, billentyűk: nyilak, + / -, 0 teljes, Space oldal, r / R forgatás, h / v tükrözés, [ ] réteg, F teljes képernyő.",
 } satisfies Translation<"layers", "hu">;

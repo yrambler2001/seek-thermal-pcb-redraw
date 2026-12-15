@@ -24,7 +24,7 @@ export default {
   /* ... a checkbox: the parts shown ... */
   parts: "alkatrészek",
   /* ... and the help. F: the key. */
-  keys: "Húzás = forgatás, jobb gombos húzás / két ujj = mozgatás, görgő / csípés = nagyítás; kattintson egy alkatrészre; F = teljes képernyő.",
+  keys: "Húzás = forgatás, jobb gombos húzás / két ujj = mozgatás, görgő / csippentés = nagyítás; kattintson egy alkatrészre; F = teljes képernyő.",
   /* Phones load the model on a tap; {size}: common:size.* (1,4 MB). */
   gate: "A 3D-modell betöltése ({size})",
   /* The status line over the view. {size}: common:size.*; {error}: the browser's own message (English, as it comes). */
@@ -126,8 +126,8 @@ export default {
    * device for every board. */
   "drawer.copy": "hivatkozás másolása",
   "drawer.copied": "hivatkozás másolva",
-  "drawer.copyBlocked": "a másolás le van tiltva",
-  "drawer.reset": "alapértelmezés visszaállítása",
+  "drawer.copyBlocked": "másolás letiltva",
+  "drawer.reset": "alaphelyzet",
   "drawer.everyBoard": "minden panelre",
   "drawer.everyBoardTitle":
     "Ez a megjelenés ezen az eszközön minden panelre érvényes marad, amíg ki nem kapcsolja vagy vissza nem állítja",
