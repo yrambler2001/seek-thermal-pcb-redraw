@@ -12,8 +12,8 @@ export default {
   "panel.label": "Управление Boardview",
   "panel.view": "Вид",
   "panel.viewInSentence": "Вид",
-  /* The search field. The placeholder leaves out "; Enter": with it the words do not fit the panel's field (194 px). */
-  "search.placeholder": "компонент, цепь, MPN",
+  /* The search field (Enter: the key). The hint measures 193 / 209 px of 214 (12.75 px, DejaVu Sans). */
+  "search.placeholder": "компонент, цепь, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "переходные отверстия",
   "show.other": "другая сторона, бледно",

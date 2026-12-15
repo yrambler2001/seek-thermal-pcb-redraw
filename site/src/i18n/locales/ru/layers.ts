@@ -45,9 +45,9 @@ export default {
   "outlines.title":
     "корпус каждого компонента (его рисунок на слое Fab, иначе его область установки, иначе прямоугольник вокруг его площадок: как в Boardview)",
 
-  /* The search field ({board}: the board's id; {query}: what was typed). The placeholder leaves out "; Enter": with it
-   * the words do not fit the panel's field (194 px at 1440). */
-  "search.placeholder": "компонент, MPN, цепь",
+  /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. The hint is drawn at 12.75 px
+   * in 214 px (DejaVu Sans): it measures 193 / 209 px here; "или" / "або" in place of the comma would not fit. */
+  "search.placeholder": "компонент, MPN, цепь; Enter",
   "search.miss": "На плате {board} нет совпадений с «{query}».",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "переходное отверстие · {net}",
