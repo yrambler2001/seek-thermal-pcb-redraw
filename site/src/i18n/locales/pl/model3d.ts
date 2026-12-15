@@ -51,9 +51,9 @@ export default {
   "drawer.yours": "Twoje ustawienia",
   "start.default": "Domyślny dla tej płytki",
   "start.outline": "Z cienkim konturem",
-  "start.orthographic": "Kamera ortograficzna (jak KiCad)",
+  "start.orthographic": "Kamera ortograficzna (jak rendery KiCad)",
   /* Only on the dev server. */
-  "start.old": "Stary wygląd (tylko strona dev)",
+  "start.old": "Stary wygląd (tylko wersja deweloperska)",
   /* Three lists: the lighting, the colours (a palette), the outline round the copper. */
   "field.lighting": "Oświetlenie",
   "field.palette": "Kolory",

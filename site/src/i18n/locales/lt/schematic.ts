@@ -13,7 +13,7 @@ export default {
   "panel.sheets": "Lapai",
   "panel.sheetsInSentence": "Lapai",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match. */
-  "search.placeholder": "nuoroda ar tekstas; Enter",
+  "search.placeholder": "nuoroda arba tekstas; Enter",
   "search.label": "Ieškoti schemoje",
   "search.miss": "Joks tekstas lapuose neatitinka „{query}“.",
   /* The top sheet's name, where KiCad names it "/" (KiCad lt: "Šaknis"; lower case, as English writes "root"). */

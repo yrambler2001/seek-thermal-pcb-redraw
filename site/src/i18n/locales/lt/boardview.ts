@@ -13,8 +13,8 @@ export default {
   "panel.label": "Boardview valdikliai",
   "panel.view": "Rodinys",
   "panel.viewInSentence": "Rodinys",
-  /* The search field: "detalė" (a part), no "; Enter" (the longer text is cut in the 1440 px panel). */
-  "search.placeholder": "detalė, grandinė, MPN",
+  /* The search field: "detalė" (a part); "komponentas, …; Enter" is 230 px at 12.75 px, over the 210 px limit. */
+  "search.placeholder": "detalė, grandinė, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "perkojos",
   "show.other": "kita pusė, blankiai",

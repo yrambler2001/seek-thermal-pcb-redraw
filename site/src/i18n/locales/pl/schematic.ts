@@ -13,7 +13,7 @@ export default {
   "panel.sheets": "Arkusze",
   "panel.sheetsInSentence": "Arkusze",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match. */
-  "search.placeholder": "oznaczenie, tekst; Enter",
+  "search.placeholder": "oznaczenie lub tekst; Enter",
   "search.label": "Szukaj na schemacie",
   "search.miss": "Żaden tekst na arkuszach nie pasuje do „{query}”.",
   /* The top sheet's name, where KiCad names it "/" (KiCad pl: "Główny"; lower case, as English writes "root"). */

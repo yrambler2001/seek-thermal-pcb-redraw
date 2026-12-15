@@ -14,7 +14,7 @@ export default {
   "panel.view": "Skats",
   "panel.viewInSentence": "Skats",
   /* The search field (Enter: the key). */
-  "search.placeholder": "detaļa, tīkls, MPN; Enter",
+  "search.placeholder": "komponents, tīkls, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "pārejas",
   "show.other": "otra puse, blāvi",

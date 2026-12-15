@@ -48,7 +48,7 @@ export default {
     "katra komponenta korpuss (tā Fab zīmējums, ja tā nav – apbūves zona, ja arī tās nav – kontaktlaukumu taisnstūris; kā Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "detaļa, MPN, tīkls; Enter",
+  "search.placeholder": "komponents, MPN, tīkls; Enter",
   "search.miss": "Platē {board} nekas neatbilst „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "pāreja · {net}",

@@ -47,7 +47,7 @@ export default {
     "korpus każdego elementu (jego rysunek Fab, a bez niego pole zajętości, a bez niego prostokąt jego pól lutowniczych: jak w Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "element, MPN, sieć; Enter",
+  "search.placeholder": "element, MPN lub sieć; Enter",
   "search.miss": "Na płytce {board} nic nie pasuje do „{query}”.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "przelotka · {net}",

@@ -14,7 +14,7 @@ export default {
   "panel.view": "Widok",
   "panel.viewInSentence": "Widok",
   /* The search field (Enter: the key). */
-  "search.placeholder": "element, sieć, MPN; Enter",
+  "search.placeholder": "element, sieć lub MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "przelotki",
   "show.other": "druga strona, blado",

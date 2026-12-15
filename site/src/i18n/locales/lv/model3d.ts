@@ -53,13 +53,13 @@ export default {
   "start.outline": "Ar plānu kontūru",
   "start.orthographic": "Ortogonālā kamera (kā KiCad)",
   /* Only on the dev server. */
-  "start.old": "Vecais izskats (tikai dev vietne)",
+  "start.old": "Vecais izskats (tikai izstrādes vietnē)",
   /* Three lists: the lighting, the colours (a palette), the outline round the copper. */
   "field.lighting": "Apgaismojums",
   "field.palette": "Krāsas",
   "field.edge": "Kontūra",
   "rig.L2": "Mīksts matēts",
-  "rig.L1": "Neapgaismots (precīzas krāsas)",
+  "rig.L1": "Bez apgaismojuma (precīzas krāsas)",
   "rig.L3": "Satīns",
   "rig.L0": "Studija (spīdīgs, atspulgi)",
   "pal.PB": "Zila (zilo plašu noklusējums)",

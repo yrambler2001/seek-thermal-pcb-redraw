@@ -53,7 +53,7 @@ export default {
   "start.outline": "Su plonu kontūru",
   "start.orthographic": "Stačiakampė kamera (kaip KiCad)",
   /* Only on the dev server. */
-  "start.old": "Senoji išvaizda (tik dev svetainė)",
+  "start.old": "Senoji išvaizda (tik kūrimo svetainėje)",
   /* Three lists: the lighting, the colours (a palette), the outline round the copper. */
   "field.lighting": "Apšvietimas",
   "field.palette": "Spalvos",
@@ -62,8 +62,8 @@ export default {
   "rig.L1": "Be apšvietimo (tikslios spalvos)",
   "rig.L3": "Satinas",
   "rig.L0": "Studija (blizgus, atspindžiai)",
-  "pal.PB": "Mėlyna (mėlynoms plokštėms)",
-  "pal.PG": "Žalia (žalioms plokštėms)",
+  "pal.PB": "Mėlyna (mėlynų plokščių numatytoji)",
+  "pal.PG": "Žalia (žalių plokščių numatytoji)",
   "pal.P1": "Išmatuotos šios plokštės spalvos",
   "pal.P2": "Etaloninės spalvos",
   "pal.P3": "KiCad spalvos",

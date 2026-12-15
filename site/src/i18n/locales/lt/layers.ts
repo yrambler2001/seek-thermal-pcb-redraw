@@ -47,9 +47,9 @@ export default {
   "outlines.title":
     "kiekvieno komponento korpusas (jo Fab brėžinys, jei jo nėra – užimamas plotas, jei ir jo nėra – aikštelių stačiakampis; kaip Boardview)",
 
-  /* The search field. {board}: the board's id; {query}: what was typed. The placeholder says "detalė" (a part) and
-   * leaves out "; Enter": "komponentas … ; Enter" is cut in the 1440 px panel (210 px). */
-  "search.placeholder": "detalė, MPN, grandinė",
+  /* The search field. {board}: the board's id; {query}: what was typed. The hint says "detalė" (a part): "komponentas,
+   * MPN, grandinė; Enter" measures 230 px at 12.75 px (DejaVu), over the 210 px limit; this one 184. */
+  "search.placeholder": "detalė, MPN, grandinė; Enter",
   "search.miss": "Plokštėje {board} niekas neatitinka „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "perkoja · {net}",
