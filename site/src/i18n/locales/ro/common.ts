@@ -22,17 +22,17 @@ export default {
   "count.footprints": { one: "{count} amprentă", few: "{count} amprente", other: "{count} de amprente" },
   "count.pads": { one: "{count} pad", few: "{count} pad-uri", other: "{count} de pad-uri" },
 
-  /* Sizes. {size} is a number already written the language's way (1,2); KB and MB as the toolkit writes them. */
-  "size.kB": "{size} KB",
+  /* Sizes. {size} is a number already written the language's way (1,2); kB and MB as the site's English writes them. */
+  "size.kB": "{size} kB",
   "size.MB": "{size} MB",
   /* A board's outline, width x height in millimetres ({w}, {h}: numbers already written the language's way). */
   "size.mm": "{w} x {h} mm",
 
   /* The collapsible side panels of the viewers (Panels.tsx). {name} is the panel's name as its strip shows it
-   * ("Straturi", "Selecție", "Foi"); the titles (the tooltips) say it inside a sentence (lower case). */
-  "panel.hide": "Ascundeți panoul {name}",
+   * ("Straturi", "Selecție", "Foi"); the titles (the tooltips) get its form inside a sentence ("de straturi", "de selecție", "cu foile"). */
+  "panel.hide": "Ascundeți panoul „{name}”",
   "panel.hideTitle": "ascundeți panoul {name}",
-  "panel.show": "Afișați panoul {name}",
+  "panel.show": "Afișați panoul „{name}”",
   "panel.showTitle": "afișați panoul {name}",
 
   /* The full-screen button of the viewers (Fullscreen.tsx). F and Esc are the keys: keep them as they are. */

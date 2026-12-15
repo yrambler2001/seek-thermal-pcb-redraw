@@ -41,17 +41,17 @@ export default {
   /* The renders' captions. */
   "caption.3d.top": "Randare 3D, fața superioară",
   "caption.3d.bottom": "Randare 3D, fața inferioară (văzută de dedesubt)",
-  "caption.3d.iso": "Randare 3D, în perspectivă",
+  "caption.3d.iso": "Randare 3D, oblic",
   "caption.kicad.top": "Randare KiCad, fața superioară",
   "caption.kicad.bottom": "Randare KiCad, fața inferioară (văzută de dedesubt)",
-  "caption.kicad.iso": "Randare KiCad, în perspectivă",
+  "caption.kicad.iso": "Randare KiCad, oblic",
   /* The renders' alt texts; {board}: the board's id. */
   "alt.3d.top": "Randare 3D a plăcii {board} (vederea 3D a site-ului, aspect implicit), vedere de sus",
   "alt.3d.bottom": "Randare 3D a plăcii {board} (vederea 3D a site-ului, aspect implicit), vedere de jos",
-  "alt.3d.iso": "Randare 3D a plăcii {board} (vederea 3D a site-ului, aspect implicit), vedere în perspectivă",
+  "alt.3d.iso": "Randare 3D a plăcii {board} (vederea 3D a site-ului, aspect implicit), vedere oblică",
   "alt.kicad.top": "Randare 3D KiCad a plăcii {board}, vedere de sus",
   "alt.kicad.bottom": "Randare 3D KiCad a plăcii {board}, vedere de jos",
-  "alt.kicad.iso": "Randare 3D KiCad a plăcii {board}, vedere în perspectivă",
+  "alt.kicad.iso": "Randare 3D KiCad a plăcii {board}, vedere oblică",
 
   /* Overview: the Facts table (the row names, and the values that have words). Numbers arrive written the language's
    * way. */

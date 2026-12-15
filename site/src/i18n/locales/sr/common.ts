@@ -22,17 +22,17 @@ export default {
   "count.footprints": { one: "{count} otisak", few: "{count} otiska", other: "{count} otisaka" },
   "count.pads": { one: "{count} pad", few: "{count} pada", other: "{count} padova" },
 
-  /* Sizes. {size} is a number already written the language's way (1,2); KB and MB as the toolkit writes them. */
-  "size.kB": "{size} KB",
+  /* Sizes. {size} is a number already written the language's way (1,2); kB and MB as the site's English writes them. */
+  "size.kB": "{size} kB",
   "size.MB": "{size} MB",
   /* A board's outline, width x height in millimetres ({w}, {h}: numbers already written the language's way). */
   "size.mm": "{w} x {h} mm",
 
   /* The collapsible side panels of the viewers (Panels.tsx). {name} is the panel's name as its strip shows it
-   * ("Slojevi", "Izbor", "Listovi"); the titles (the tooltips) say it inside a sentence (lower case). */
-  "panel.hide": "Sakrij panel {name}",
+   * ("Slojevi", "Izbor", "Listovi"); the titles (the tooltips) get its genitive ("slojeva", "izbora", "listova"). */
+  "panel.hide": "Sakrij panel „{name}“",
   "panel.hideTitle": "sakrij panel {name}",
-  "panel.show": "Prikaži panel {name}",
+  "panel.show": "Prikaži panel „{name}“",
   "panel.showTitle": "prikaži panel {name}",
 
   /* The full-screen button of the viewers (Fullscreen.tsx). F and Esc are the keys: keep them as they are. */

@@ -26,10 +26,10 @@ export default {
   "size.mm": "{w} x {h} мм",
 
   /* The collapsible side panels of the viewers (Panels.tsx). {name} is the panel's name as its strip shows it
-   * ("Слоеве", "Избор", "Листове"); the titles (the tooltips) say it inside a sentence (lower case). */
-  "panel.hide": "Скрий панела {name}",
+   * ("Слоеве", "Избор", "Листове"); the titles (the tooltips) get its form inside a sentence ("на слоевете", "на избраното", "на листовете"). */
+  "panel.hide": "Скрий панела „{name}“",
   "panel.hideTitle": "скрий панела {name}",
-  "panel.show": "Покажи панела {name}",
+  "panel.show": "Покажи панела „{name}“",
   "panel.showTitle": "покажи панела {name}",
 
   /* The full-screen button of the viewers (Fullscreen.tsx). F and Esc are the keys: keep them as they are. */
