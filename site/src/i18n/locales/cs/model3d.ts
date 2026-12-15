@@ -52,7 +52,7 @@ export default {
   "drawer.yours": "Vaše nastavení",
   "start.default": "Výchozí vzhled této desky",
   "start.outline": "S tenkým obrysem",
-  "start.orthographic": "Ortografická kamera (jako vykreslení KiCadu)",
+  "start.orthographic": "Ortografická kamera (jako KiCad)",
   /* Only on the dev server. */
   "start.old": "Starý vzhled (jen vývojový web)",
   /* Three lists: the lighting, the colours (a palette), the outline round the copper. The lighting names agree with
@@ -64,8 +64,8 @@ export default {
   "rig.L1": "Bez stínování (přesné barvy)",
   "rig.L3": "Saténové",
   "rig.L0": "Studiové (lesklé, s odlesky)",
-  "pal.PB": "Modrá (výchozí pro modré desky)",
-  "pal.PG": "Zelená (výchozí pro zelené desky)",
+  "pal.PB": "Modrá (pro modré desky)",
+  "pal.PG": "Zelená (pro zelené desky)",
   "pal.P1": "Naměřené barvy této desky",
   "pal.P2": "Referenční barvy",
   "pal.P3": "Barvy KiCadu",
@@ -89,7 +89,7 @@ export default {
   "gloss.title": "Lesk masky (měkké matné a saténové osvětlení)",
   "partsLight.title": "Jak světlé jsou součástky vedle desky",
   "partsGloss.title":
-    "Jak lesklé jsou součástky: jejich plastová těla, kovové vývody a cívka dohromady (0 = zcela matné, 1 = jak modely přicházejí, víc = lesklejší)",
+    "Jak lesklé jsou součástky: jejich plastová těla, kovové vývody a cívka dohromady (0 = zcela matné, 1 = jak jsou modely dodány, víc = lesklejší)",
   "fov.title": "Perspektiva kamery: od ortografické (žádná, jako vykreslení KiCadu) po široký úhel; deska si na obrazovce zachovává velikost",
   /* The field of view's value at 0 (a narrow column: a soft hyphen, U+00AD, lets it break after "orto"). Other values
    * are degrees (45°). */

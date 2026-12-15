@@ -3,7 +3,7 @@ import type { Translation } from "../../types";
 
 /* The interactive schematic. The sheets are KiCad's drawings; sheet names (Power, MCU, USB), references, pin and net
  * names arrive as params: kept as they are. Kept: PDF, F and Enter (keys). KiCad's cs terms: list, symbol, vývod,
- * vývod listu, kořenový list; "návěští" for a label ("označení" is the board's marking here). */
+ * vývod listu, kořenový list, označení (a label, KiCad 10 cs; also the board's marking elsewhere). */
 export default {
   /* The left panel: its name for screen readers; its name on its collapsed strip (also the legend over the sheet
    * tree) and inside a sentence (the tooltip "zobrazit panel {name}", common:panel.*; a panel's name keeps its capital
@@ -24,7 +24,7 @@ export default {
   /* The link to the schematic as PDF. */
   pdf: "PDF",
   keys:
-    "Tažení = posun, kolečko / sevření prstů = zoom. Klik na symbol ukáže jeho součástku, na vývod, vodič nebo návěští jeho síť, na blok listu otevře jeho list. F: celá obrazovka.",
+    "Tažení = posun, kolečko / sevření prstů = zoom. Klik na symbol ukáže jeho součástku, na vývod, vodič nebo označení jeho síť, na blok listu otevře jeho list. F: celá obrazovka.",
   /* The sheet's name for screen readers (the view, the drawing's alt text); {sheet}: the sheet's name. */
   "sheet.label": "List schématu {sheet}",
   /* A sheet block on the drawing (for screen readers: Tab, then Enter opens it); {sheet}: the sheet it opens. */
@@ -43,7 +43,7 @@ export default {
     other: "{count} listů",
   },
   /* The selection panel with nothing selected. */
-  hint: "Klik na symbol ukáže jeho součástku, na vývod, vodič nebo návěští jeho síť, na blok listu otevře jeho list; hledejte podle reference nebo textu.",
+  hint: "Klik na symbol ukáže jeho součástku, na vývod, vodič nebo označení jeho síť, na blok listu otevře jeho list; hledejte podle reference nebo textu.",
   /* A selected net: the schematic's own names for it, when they differ from the board's ({names}: a list) ... */
   "net.schNames": "ve schématu: {names}",
   /* ... where it is: {wires} = schematic:count.wires, {pins} = schematic:count.pins, {sheets}: the sheets' names. */

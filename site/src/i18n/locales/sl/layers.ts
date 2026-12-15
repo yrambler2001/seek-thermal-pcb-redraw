@@ -40,13 +40,13 @@ export default {
   "mode.both": "oboje",
   "mode.render": "KiCad",
   /* The drawing's opacity over the photo; {pct}: 0-100. */
-  opacity: "neprosojnost KiCada {pct} %",
+  opacity: "neprosojnost risbe {pct} %",
   /* A checkbox: a line across the view, the photo on its left, KiCad's drawing on its right. */
   "swipe.label": "ločnica (foto | KiCad)",
   "swipe.handle": "Ločnica: povlecite",
   /* A checkbox: each part's outline drawn over the view (and its tooltip). */
   "outlines.label": "obrisi komponent",
-  "outlines.title": "telo vsake komponente (njena risba v sloju Fab, sicer njeno zaščitno območje, sicer okvir okoli njenih otočkov: kot v Boardview)",
+  "outlines.title": "telo vsake komponente (njena risba v sloju Fab, sicer njeno zaščitno območje, sicer okvir okoli njenih otočkov: kot v zavihku Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
   "search.placeholder": "oznaka, MPN, vozlišče",

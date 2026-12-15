@@ -53,5 +53,5 @@ export default {
 
   /* The full-screen button of the viewers (Fullscreen.tsx). F and Esc are the keys: kept as they are. */
   "fullscreen.enter": "Celá obrazovka (F)",
-  "fullscreen.leave": "Ukončit celou obrazovku (Esc)",
+  "fullscreen.leave": "Ukončit režim celé obrazovky (Esc)",
 } satisfies Translation<"common", "cs">;

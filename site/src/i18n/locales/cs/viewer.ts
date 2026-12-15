@@ -51,7 +51,7 @@ export default {
   "link.layers": "na kartě Vrstvy",
   "link.schematic": "ve schématu",
   "link.3d": "ve 3D",
-  "link.stack": "ve 3D skladbě vrstev",
+  "link.stack": "ve 3D s oddálenými vrstvami",
   /* The link to a part's datasheet. */
   "link.datasheet": "katalogový list",
   /* Buttons: zoom the view to the selected part / net; clear the selection (Esc: the key that does it too). */

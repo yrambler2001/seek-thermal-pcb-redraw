@@ -63,7 +63,7 @@ export default {
   "help.inner":
     "Fotografie vnútorných vrstiev: obrazec medi sedí; vŕtané otvory sú o ~2-3 mil mimo nakreslených prekovov (posun vnútorných vrstiev u výrobcu originálu).",
   keys:
-    "Ukázanie: čo je pod ukazovateľom; kliknutie na plôšku / vodivú cestu / prekov / zónu: jej spoj na každej medenej vrstve; kliknutie na súčiastku: jej vývody. Klávesy: šípky, + / -, 0, Space strana, r / R, h / v, [ ], / hľadanie, Esc, F celá obrazovka.",
+    "Ukázanie myšou: čo je pod ukazovateľom; kliknutie na plôšku / vodivú cestu / prekov / zónu: jej spoj na každej medenej vrstve; kliknutie na súčiastku: jej vývody. Klávesy: šípky, + / -, 0, Space strana, r / R, h / v, [ ], / hľadanie, Esc, F celá obrazovka.",
 
   /* The selection panel (right) with nothing selected. */
   "sel.hint": "Kliknite na plôšku, vodivú cestu, prekov alebo zónu a uvidíte jej spoj, alebo na súčiastku a uvidíte jej vývody. Hľadajte podľa súčiastky, MPN alebo spoja.",
@@ -92,7 +92,7 @@ export default {
   "fallback.help.xray":
     "Vnútorné vrstvy senzorových dosiek sa nedali odfotografovať: ich fotografiou je röntgenová snímka celej dosky (všetky vrstvy naraz). X-ray 1 je surová snímka (fotografia vnútorných vrstiev; meď a prekovy tmavé), 2-4 sú jej spracovania (2: jedna globálna krivka kontrastu, meď tmavá; 3: s pridaným miestnym detailom; 4: len miestny detail, meď svetlejšia než okolie). Vnútorná meď bola prečítaná z nich.",
   "fallback.help.photos":
-    "Jedna fotografia originálu samotná, zarovnaná na dosku (bez výkresu z KiCadu). Fotografie sú uložené v pohľade zhora: fotografie spodnej strany sa zobrazujú zrkadlovo; tlačidlom „{bottom}“ ich uvidíte ako zdola.",
+    "Samotná fotografia originálu, zarovnaná na dosku (bez výkresu z KiCadu). Fotografie sú uložené v pohľade zhora: fotografie spodnej strany sa zobrazujú zrkadlovo; tlačidlom „{bottom}“ ich uvidíte ako zdola.",
   "fallback.help.inner":
     "Vnútorné vrstvy boli odfotografované po zbrúsení dosky. Obrazec medi sedí; vŕtané otvory sú na týchto fotografiách o ~2-3 mil mimo nakreslených prekovov (posun vnútorných vrstiev u výrobcu pôvodnej dosky).",
   "fallback.help.bottom": "Všetky fotografie sú uložené v pohľade zhora: spodná vrstva sa zobrazuje zrkadlovo. Tlačidlom „{bottom}“ ju uvidíte ako zdola.",

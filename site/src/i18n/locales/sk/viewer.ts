@@ -50,7 +50,7 @@ export default {
   "link.layers": "na karte Vrstvy",
   "link.schematic": "v schéme",
   "link.3d": "v 3D",
-  "link.stack": "v 3D skladbe vrstiev",
+  "link.stack": "v 3D s oddialenými vrstvami",
   /* The link to a part's datasheet. */
   "link.datasheet": "technický list",
   /* Buttons: zoom the view to the selected part / net; clear the selection (Esc: the key that does it too). */

@@ -92,7 +92,7 @@ export default {
   "fallback.help.xray":
     "Vnitřní vrstvy senzorových desek nebylo možné vyfotografovat: jejich fotografií je rentgenový snímek celé desky (všechny vrstvy najednou). X-ray 1 je surový snímek (fotografie vnitřních vrstev; měď a prokovy tmavé), 2-4 jsou jeho zpracování (2: jedna globální křivka kontrastu, měď tmavá; 3: s přidaným místním detailem; 4: jen místní detail, měď světlejší než okolí). Vnitřní měď byla přečtena z nich.",
   "fallback.help.photos":
-    "Jedna fotografie originálu samotná, zarovnaná na desku (bez výkresu z KiCadu). Fotografie jsou uložené v pohledu shora: fotografie spodní strany se zobrazují zrcadlově; tlačítkem „{bottom}“ je uvidíte jako zespodu.",
+    "Samotná fotografie originálu, zarovnaná na desku (bez výkresu z KiCadu). Fotografie jsou uložené v pohledu shora: fotografie spodní strany se zobrazují zrcadlově; tlačítkem „{bottom}“ je uvidíte jako zespodu.",
   "fallback.help.inner":
     "Vnitřní vrstvy byly vyfotografovány po zbroušení desky. Obrazec mědi sedí; vrtané otvory jsou na těchto fotografiích o ~2-3 mil mimo nakreslené prokovy (posun vnitřních vrstev u výrobce původní desky).",
   "fallback.help.bottom": "Všechny fotografie jsou uložené v pohledu shora: spodní vrstva se zobrazuje zrcadlově. Tlačítkem „{bottom}“ ji uvidíte jako zespodu.",

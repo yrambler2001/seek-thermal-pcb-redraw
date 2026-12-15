@@ -12,7 +12,7 @@ export default {
   "Compact_Pro_PN_714_REV_D.title": "Hlavná doska Seek CompactPRO",
   "Compact_Pro_PN_714_REV_D.text": "Doska kamery Seek CompactPRO; čip obrazového snímača je osadený priamo na doske.",
   "Nano_PCB5070_REV_8.title": "Hlavná doska Nano",
-  "Nano_PCB5070_REV_8.text": "Doska kamery (hlavná) s konektorom USB-C, používa sa so senzorovou doskou S304_Nano_27FPS.",
+  "Nano_PCB5070_REV_8.text": "Doska kamery (hlavná) so zástrčkou USB-C, používa sa so senzorovou doskou S304_Nano_27FPS.",
   "S206_32FPS.title": "Senzorová doska S206, 32 FPS",
   "S206_32FPS.text": "Senzorová doska s holým čipom senzora a cievkovou uzávierkou na jednej strane a konektorom doska–doska na druhej.",
   "S206_8FPS.title": "Senzorová doska S206, 8 FPS",

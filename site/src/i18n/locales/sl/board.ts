@@ -75,7 +75,7 @@ export default {
    * repository (docs/SITE.md). */
   "photos.title": "Fotografije izvirnika",
   "photos.text":
-    "Vsaka fotografija je poravnana s ploščo ({doc}, razdelek 7). Kliknite jo, da jo odprete v zavihku Sloji (njen vnos pod Fotografije ali Rentgen; tam izberite bakreni sloj, da čeznjo položite risbo iz KiCada).",
+    "Vsaka fotografija je poravnana s ploščo ({doc}, razdelek 7). Kliknite jo, da jo odprete v zavihku Sloji (njen vnos v skupini Fotografije ali Rentgen; tam izberite bakreni sloj, da čeznjo položite risbo iz KiCada).",
   /* {layers}: the layer names the photo shows (F.Cu / F.Mask, X-ray 2 global): they stay as they are. */
   "photos.alt": "Fotografija: {layers}",
   "photos.readme": "README plošče (metoda, meritve, stanje)",

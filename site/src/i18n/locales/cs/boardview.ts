@@ -24,7 +24,7 @@ export default {
   "orient.flipH": "Převrátit zleva doprava",
   "orient.flipV": "Převrátit shora dolů",
   "orient.rotationLabel": "Otočení, stupně",
-  "zoom.fitTitle": "přizpůsobit (0)",
+  "zoom.fitTitle": "celá deska (0)",
   /* The colour key (a legend, then one line per colour of the drawing). */
   "key.label": "Barvy",
   "key.padTop": "ploška (horní)",

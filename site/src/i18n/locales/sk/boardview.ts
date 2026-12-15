@@ -25,7 +25,7 @@ export default {
   "orient.flipH": "Prevrátiť zľava doprava",
   "orient.flipV": "Prevrátiť zhora nadol",
   "orient.rotationLabel": "Otočenie, stupne",
-  "zoom.fitTitle": "prispôsobiť (0)",
+  "zoom.fitTitle": "celá doska (0)",
   /* The colour key (a legend, then one line per colour of the drawing). */
   "key.label": "Farby",
   "key.padTop": "plôška (horná)",
@@ -97,7 +97,7 @@ export default {
   /* Nothing selected: the help, then the board's size ({parts} common:count.parts, {pads} common:count.pads, {nets}
    * boardview:count.nets, {vias} boardview:count.vias). */
   hint:
-    "Kliknutím na plôšku alebo prekov zobrazíte ich spoj (plôšky spoja na druhej strane sa ukážu ako čiarkované krúžky). Kliknutím na súčiastku zobrazíte jej údaje a vývody. Spodná strana je zobrazená zdola (zrkadlovo zľava doprava). Ukázanie: čo je pod ukazovateľom.",
+    "Kliknutím na plôšku alebo prekov zobrazíte ich spoj (plôšky spoja na druhej strane sa ukážu ako čiarkované krúžky). Kliknutím na súčiastku zobrazíte jej údaje a vývody. Spodná strana je zobrazená zdola (zrkadlovo zľava doprava). Ukázanie myšou: čo je pod ukazovateľom.",
   summary: "{parts}, {pads}, {nets}, {vias}.",
   "count.nets": {
     one: "{count} spoj",

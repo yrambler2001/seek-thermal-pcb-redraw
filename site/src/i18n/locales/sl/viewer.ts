@@ -51,7 +51,7 @@ export default {
   "link.layers": "v zavihku Sloji",
   "link.schematic": "v shemi",
   "link.3d": "v 3D",
-  "link.stack": "v 3D-zgradbi slojev",
+  "link.stack": "v 3D-pogledu razmaknjenih slojev",
   /* The link to a part's datasheet. */
   "link.datasheet": "podatkovni list",
   /* Buttons: zoom the view to the selected part / net; clear the selection (Esc: the key that does it too). */
