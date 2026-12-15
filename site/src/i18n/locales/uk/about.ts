@@ -33,7 +33,7 @@ export default {
 
   "credits.title": "Подяки",
   "credits.models":
-    "Моделі стандартних компонентів у 3D-виглядах узято з бібліотеки KiCad (CC-BY-SA-4.0 з винятком бібліотек KiCad для проєктів і згенерованих файлів). Кристали сенсорів, затвор, роз’єми, фільтри та феритові збірки — власні моделі автора, побудовані за документацією компонентів.",
+    "Моделі стандартних компонентів у 3D-виглядах узято з бібліотеки KiCad (CC-BY-SA-4.0 з ліцензійним винятком бібліотек KiCad для проєктів і згенерованих файлів). Кристали сенсорів, затвор, роз’єми, фільтри та феритові збірки — власні моделі автора, побудовані за документацією компонентів.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Зроблено в KiCad {kicad}. Сайт використовує React, three.js, deck.gl (з luma.gl, loaders.gl, math.gl, earcut) і Vite (MIT / ISC): <notices>їхні ліцензійні повідомлення</notices>.",
@@ -42,7 +42,7 @@ export default {
   "site.title": "Цей сайт",
   /* {tag}: the release tag; {commit}: the git commit; {built}: the build date. <repo/>: the link to the repository. */
   "site.text":
-    "Зібрано GitHub Actions з релізу `{tag}` (коміт `{commit}`, {built}). Без cookie, без аналітики, без запитів до інших сайтів. Вихідний код і повідомлення про проблеми: <repo/>.",
+    "Зібрано за допомогою GitHub Actions з релізу `{tag}` (коміт `{commit}`, {built}). Без cookie, без аналітики, без запитів до інших сайтів. Вихідний код і повідомлення про проблеми: <repo/>.",
 
   "cite.title": "Як цитувати",
 } satisfies Translation<"about", "uk">;

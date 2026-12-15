@@ -55,11 +55,11 @@ export default {
   "sel.clear": "очистити",
   "sel.clearEsc": "очистити (Esc)",
   /* Where a pad's, via's or pin's net name would be, when it has none. */
-  noNet: "(немає кола)",
+  noNet: "(немає зв’язку)",
   /* A selected net's heading; {net}: its name. */
-  "net.title": "Коло {net}",
+  "net.title": "Зв’язок {net}",
   /* The search field's name for screen readers (Layers, Boardview). */
-  "search.label": "Пошук компонентів і кіл",
+  "search.label": "Пошук компонентів і зв’язків",
   "loading.geometry": "Завантаження геометрії плати…",
   /* The right panel: its name on its strip, then the same name inside a sentence (quoted, so it keeps its capital). */
   "panel.selection": "Виділення",
@@ -76,5 +76,5 @@ export default {
   /* The pins table's columns. */
   "pins.pin": "вивід",
   "pins.name": "назва",
-  "pins.net": "коло",
+  "pins.net": "зв’язок",
 } satisfies Translation<"viewer", "uk">;

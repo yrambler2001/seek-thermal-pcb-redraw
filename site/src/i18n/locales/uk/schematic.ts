@@ -15,13 +15,13 @@ export default {
   "search.label": "Пошук у схемі",
   "search.miss": "На аркушах немає тексту, що відповідає «{query}».",
   /* The top sheet's name, where KiCad names it "/" (the sheet tree, the path over the drawing, the info line). */
-  root: "корінь",
+  root: "кореневий аркуш",
   /* The tooltip of the dot after a sheet's name in the tree. */
-  "sheet.hasNet": "вибране коло є на цьому аркуші",
+  "sheet.hasNet": "вибраний зв’язок є на цьому аркуші",
   /* The link to the schematic as PDF. */
   pdf: "PDF-версія",
   keys:
-    "Перетягування — зсув, коліщатко / щипок — масштаб. Клацніть символ, щоб побачити його компонент, вивід, провід або мітку — їхнє коло, блок аркуша — щоб відкрити його аркуш. F — на весь екран.",
+    "Перетягування — зсув, коліщатко / щипок — масштаб. Клацніть символ, щоб побачити його компонент; вивід, провідник або мітку — щоб побачити їхній зв’язок; блок аркуша — щоб відкрити його аркуш. F — на весь екран.",
   /* The sheet's name for screen readers; {sheet}: the sheet's name (or schematic:root). */
   "sheet.label": "Аркуш схеми: {sheet}",
   /* A sheet block on the drawing (Tab, then Enter opens it); {sheet}: the sheet it opens. */
@@ -40,17 +40,17 @@ export default {
     other: "{count} аркуша",
   },
   /* The selection panel with nothing selected. */
-  hint: "Клацніть символ, щоб побачити його компонент, вивід, провід або мітку — їхнє коло, блок аркуша — щоб відкрити його аркуш; пошук за позначенням або текстом.",
+  hint: "Клацніть символ, щоб побачити його компонент; вивід, провідник або мітку — щоб побачити їхній зв’язок; блок аркуша — щоб відкрити його аркуш. Пошук за позначенням або текстом.",
   /* A selected net: the schematic's own names for it ({names}: a list) ... */
   "net.schNames": "на схемі: {names}",
   /* ... where it is: {wires} = schematic:count.wires, {pins} = schematic:count.pins, {sheets}: the sheets' names. */
   "net.here": "{wires} і {pins} на цьому аркуші;",
   "net.hereAndSheets": "{wires} і {pins} на цьому аркуші; на аркушах: {sheets}",
   "count.wires": {
-    one: "{count} провід",
-    few: "{count} проводи",
-    many: "{count} проводів",
-    other: "{count} проводу",
+    one: "{count} провідник",
+    few: "{count} провідники",
+    many: "{count} провідників",
+    other: "{count} провідника",
   },
   "count.pins": {
     one: "{count} вивід",

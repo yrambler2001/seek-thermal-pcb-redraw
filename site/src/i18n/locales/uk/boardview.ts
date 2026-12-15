@@ -29,14 +29,14 @@ export default {
   "key.label": "Кольори",
   "key.padTop": "площадка (верх)",
   "key.padBottom": "площадка (низ)",
-  "key.noNet": "немає кола",
-  "key.selNet": "вибране коло",
+  "key.noNet": "немає зв’язку",
+  "key.selNet": "вибраний зв’язок",
   "key.selPart": "вибраний компонент / площадка",
   /* The boardview's files; `.brd`, `.d356`: file types, kept as they are. */
   "files.label": "Файли",
   "files.text":
-    "`.brd` відкривається в OpenBoardView, FlexBV та інших переглядачах boardview; `.d356` — список кіл плати IPC-D-356 з KiCad.",
-  keys: "Перетягування — зсув, коліщатко або щипок — масштаб. Клавіші: Space — бік, 0 — вмістити, r / R — поворот, h / v — віддзеркалення, + / -, стрілки, / — пошук, Esc — скинути, F — на весь екран.",
+    "`.brd` відкривається в OpenBoardView, FlexBV та інших переглядачах boardview; `.d356` — список зв’язків плати IPC-D-356 з KiCad.",
+  keys: "Перетягування — зсув, коліщатко або щипок — масштаб. Клавіші: Space — бік, 0 — вмістити, r / R — поворот, h / v — віддзеркалення, + / -, стрілки, / — пошук, Esc — очистити, F — на весь екран.",
 
   /* The view's name for screen readers; {board}: the board's id. */
   "view.top": "Boardview {board}, верхній бік",
@@ -57,9 +57,9 @@ export default {
   "panel.infoInSentence": "Інформація",
   "panel.infoLabel": "Інформація Boardview",
   /* A search with several nets: the list's heading; a search with no match. {query}: what was typed. */
-  "found.title": "Кола, що відповідають «{query}»",
+  "found.title": "Зв’язки, що відповідають «{query}»",
   "found.none": "Не знайдено",
-  "found.noneText": "На платі {board} немає компонента, кола чи MPN, що відповідають «{query}».",
+  "found.noneText": "На платі {board} немає компонента, зв’язку чи MPN, що відповідають «{query}».",
   /* A clicked pad: {pad} (U2.A1), its pin's name {name}, <part/> the part's reference (a link). */
   "net.clicked": "вибрано: площадка {pad} компонента <part/>",
   "net.clickedName": "вибрано: площадка {pad} ({name}) компонента <part/>",
@@ -87,17 +87,17 @@ export default {
   "part.sideTht": "{side} (монтаж в отвори)",
   "part.pins": "виводи",
   /* A net or part the link asked for that this board lacks. */
-  "notHere.net": "Немає на цій платі: коло {net}.",
+  "notHere.net": "Немає на цій платі: зв’язок {net}.",
   "notHere.part": "Немає на цій платі: компонент {part}.",
   /* Nothing selected: the help, then the board's size. */
   hint:
-    "Клацніть площадку або перехідний отвір, щоб побачити коло (його площадки на іншому боці показано пунктирними кільцями). Клацніть компонент, щоб побачити його дані й виводи. Нижній бік показано так, як його видно знизу (дзеркально по горизонталі). Наведення: що під вказівником.",
+    "Клацніть площадку або перехідний отвір, щоб побачити зв’язок (його площадки на іншому боці показано пунктирними кільцями). Клацніть компонент, щоб побачити його дані й виводи. Нижній бік показано так, як його видно знизу (дзеркально по горизонталі). Наведення: що під вказівником.",
   summary: "{parts}, {pads}, {nets}, {vias}.",
   "count.nets": {
-    one: "{count} коло",
-    few: "{count} кола",
-    many: "{count} кіл",
-    other: "{count} кола",
+    one: "{count} зв’язок",
+    few: "{count} зв’язки",
+    many: "{count} зв’язків",
+    other: "{count} зв’язку",
   },
   "count.vias": {
     one: "{count} перехідний отвір",

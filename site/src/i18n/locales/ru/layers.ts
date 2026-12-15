@@ -43,7 +43,7 @@ export default {
   /* A checkbox: each part's outline drawn over the view (and its tooltip). */
   "outlines.label": "контуры компонентов",
   "outlines.title":
-    "корпус каждого компонента (его рисунок на слое Fab, иначе контур занимаемой площади, иначе прямоугольник вокруг его площадок: как в Boardview)",
+    "корпус каждого компонента (его рисунок на слое Fab, иначе его область установки, иначе прямоугольник вокруг его площадок: как в Boardview)",
 
   /* The search field ({board}: the board's id; {query}: what was typed). The placeholder leaves out "; Enter": with it
    * the words do not fit the panel's field (194 px at 1440). */

@@ -13,9 +13,9 @@ export default {
   "photos.group": "По фото на шар",
   "photos.title": "фото на {layer}",
   /* The picked net: "net" then its name (<net/>: the name, bold). */
-  net: "коло <net/>",
+  net: "зв’язок <net/>",
   /* The planes' order and the help; {layers}: the layer names, top to bottom. */
-  order: "Згори вниз: {layers}. Клацніть перехідний отвір або мідь, щоб побачити коло.",
+  order: "Згори вниз: {layers}. Клацніть перехідний отвір або мідь, щоб побачити зв’язок.",
   /* The view's name for screen readers; {board}: the board's id. */
   label: "Шари {board} у рознесеному вигляді",
 } satisfies Translation<"stack3d", "uk">;

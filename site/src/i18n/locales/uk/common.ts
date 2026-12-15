@@ -6,7 +6,7 @@ export default {
   loading: "Завантаження…",
   loadingSchematic: "Завантаження схеми…",
   /* A board pin or a connector pin that has no net (a table cell). */
-  noNet: "немає кола",
+  noNet: "немає зв’язку",
 
   /* Two names in a plain list ("S206_8FPS, S206_32FPS"); listComma() and listNodes() use it. */
   "list.comma": "{first}, {second}",

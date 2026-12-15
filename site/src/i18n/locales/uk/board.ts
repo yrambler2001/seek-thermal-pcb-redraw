@@ -35,7 +35,7 @@ export default {
   "renders.label": "Рендери",
   "renders.3d": "3D-рендер",
   "renders.kicad": "Рендер KiCad",
-  "renders.kicadNote": "Власний рендер KiCad (kicad-cli) у кольорах структури шарів плати",
+  "renders.kicadNote": "Власний рендер KiCad (kicad-cli) у кольорах стека шарів плати",
   /* <view>…</view>: the link to the board's 3D tab. */
   "renders.3dNote": "<view>3D-вигляд</view> сайту в стандартному оформленні цієї плати",
   /* The renders' captions. */
@@ -67,7 +67,7 @@ export default {
   "facts.parts": "Компоненти",
   /* {parts}: the number of parts; {footprints}: common:count.footprints; {pads}: common:count.pads. */
   "facts.partsValue": "{parts} ({footprints}, {pads})",
-  "facts.nets": "Кола / перехідні отвори / доріжки / зони",
+  "facts.nets": "Зв’язки / перехідні отвори / доріжки / зони",
 
   /* Overview: the photos of the original board. "Шари", "Фото" and "Рентген" are the Layers tab's own names.
    * {doc}: a document of the repository (docs/SITE.md). */
@@ -90,7 +90,7 @@ export default {
   "parts.description": "Опис",
   "parts.datasheet": "Документація",
   /* The tooltip of a part's reference, which opens the part's pins. */
-  "parts.pinsTitle": "виводи та кола",
+  "parts.pinsTitle": "виводи та зв’язки",
   /* A part marked "do not populate" (not fitted). */
   "parts.dnp": "DNP",
   /* The side a part sits on (a table cell). */
@@ -102,7 +102,7 @@ export default {
   "parts.fpSheet": "{fp} · аркуш схеми {sheet}",
   "pins.pin": "Вивід",
   "pins.name": "Назва",
-  "pins.net": "Коло",
+  "pins.net": "Зв’язок",
   /* A pin whose net the schematic names differently: {net} the board's net, {schNet} the schematic's. */
   "pins.schNet": "{net} (на схемі: {schNet})",
   "note.untested":
@@ -110,7 +110,7 @@ export default {
 
   /* The Schematic tab without its interactive view: the PDF. {size}: common:size.*; {board}: the board's id. */
   "pdf.none": "У цій збірці немає PDF схеми.",
-  "pdf.text": "Схема у PDF ({size}), накреслена за списком кіл з урахуванням документації компонентів.",
+  "pdf.text": "Схема в PDF ({size}), накреслена за списком зв’язків з урахуванням документації компонентів.",
   "pdf.open": "Відкрити PDF",
   "pdf.download": "Завантажити",
   "pdf.label": "Схема {board}",
@@ -130,7 +130,7 @@ export default {
   "dl.served": "На цьому сайті",
   "dl.schematicPdf": "Схема (PDF)",
   "dl.brd": "Boardview (.brd): відкривається в OpenBoardView, FlexBV та інших переглядачах boardview",
-  "dl.d356": "Список кіл IPC-D-356 (.d356, експорт KiCad): кожна контактна площадка з її колом і положенням",
+  "dl.d356": "Список зв’язків IPC-D-356 (.d356, експорт KiCad): кожна контактна площадка з її зв’язком і положенням",
   "dl.glb": "3D-модель (GLB, стиснення meshopt)",
   /* Followed by the layer names (F.Cu, B.Mask, …), each a link to its SVG. */
   "dl.layers": "Креслення шарів (SVG, координати KiCad у мм; viewBox — кадр фото):",

@@ -25,7 +25,7 @@ export default {
   "what.photo": "фото",
   "what.drawing": "креслення KiCad",
   "what.photoPlusDrawing": "фото + креслення KiCad",
-  "what.photoAndDrawing": "фото і креслення KiCad",
+  "what.photoAndDrawing": "фото й креслення KiCad",
   "fallback.view": "{board} {layer}: {what}",
   /* The eye button beside a layer: draw it too, under the active one. */
   "extra.label": "також показати {layer}",
@@ -43,7 +43,7 @@ export default {
   /* A checkbox: each part's outline drawn over the view (and its tooltip). */
   "outlines.label": "контури компонентів",
   "outlines.title":
-    "корпус кожного компонента (його малюнок на шарі Fab, інакше контур займаної площі, інакше прямокутник навколо його площадок: як у Boardview)",
+    "корпус кожного компонента (його малюнок на шарі Fab, інакше його область встановлення, інакше прямокутник навколо його площадок: як у Boardview)",
 
   /* The search field ({board}: the board's id; {query}: what was typed). The placeholder leaves out "; Enter": with it
    * the words do not fit the panel's field (194 px at 1440). */
@@ -60,11 +60,11 @@ export default {
   "help.inner":
     "Фото внутрішніх шарів: малюнок міді збігається; просвердлені отвори зміщені на ~2–3 mil від накреслених перехідних отворів (зміщення внутрішніх шарів у виробника оригіналу).",
   keys:
-    "Наведення: що під вказівником; клацання на площадці / доріжці / перехідному отворі / зоні: коло на всіх мідних шарах; клацання на компоненті: його виводи. Клавіші: стрілки, + / -, 0, Space — бік, r / R, h / v, [ ], / — пошук, Esc, F — на весь екран.",
+    "Наведення: що під вказівником; клацання на площадці / доріжці / перехідному отворі / зоні: зв’язок на всіх мідних шарах; клацання на компоненті: його виводи. Клавіші: стрілки, + / -, 0, Space — бік, r / R, h / v, [ ], / — пошук, Esc, F — на весь екран.",
 
   /* The selection panel (right) with nothing selected. */
   "sel.hint":
-    "Клацніть площадку, доріжку, перехідний отвір або зону, щоб побачити коло, або компонент, щоб побачити його виводи. Пошук за компонентом, MPN або колом.",
+    "Клацніть площадку, доріжку, перехідний отвір або зону, щоб побачити зв’язок, або компонент, щоб побачити його виводи. Пошук за компонентом, MPN або зв’язком.",
   /* A selected net: the names the schematic gives it, when they differ ({names}: a list) ... */
   "net.schNames": "на схемі називається: {names}",
   /* ... and its size: {pads} = layers:count.pads, {vias} = layers:count.vias, {layers}: the copper layers it is on. */

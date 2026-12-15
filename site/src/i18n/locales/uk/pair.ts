@@ -16,12 +16,12 @@ export default {
 
   "join.title": "Де вони з’єднуються",
   "join.text":
-    "Клацніть рядок карти з’єднань або контактну площадку роз’єму: з’являться вивід на обох платах, його коло на кожній із них і коло на схемі пари нижче.",
+    "Клацніть рядок карти з’єднань або контактну площадку роз’єму: з’являться вивід на обох платах, його зв’язок на кожній із них і зв’язок на схемі пари нижче.",
   /* One connector join: {aBoard}, {bBoard} board ids; {aRef}, {bRef} the connectors' references (P3, J3). */
   "connector.title": "З’єднання роз’ємів: {aBoard} {aRef} ↔ {bBoard} {bRef}",
   /* The join map's columns: {ref} a connector's reference, {board} a board's id. */
   "connector.pin": "Вивід {ref}",
-  "connector.net": "Коло {board}",
+  "connector.net": "Зв’язок {board}",
   /* A badge on a pin that is open (not connected) on one board; its tooltip is the pair map's note. */
   "connector.open": "не під’єднано",
   "contacts.title": "Контакти без з’єднання",

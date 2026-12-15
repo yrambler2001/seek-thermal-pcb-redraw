@@ -52,7 +52,7 @@ export default {
   "drawer.yours": "Ваши настройки",
   "start.default": "Стандартное для этой платы",
   "start.outline": "С тонким контуром",
-  "start.orthographic": "Ортогональная (как в KiCad)",
+  "start.orthographic": "Ортогональная камера (KiCad)",
   /* Only on the dev server. */
   "start.old": "Старое оформление (dev)",
   /* Three lists: the lighting, the colours, the outline round the copper. The options are short: the closed list is

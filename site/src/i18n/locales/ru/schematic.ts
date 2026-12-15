@@ -15,13 +15,13 @@ export default {
   "search.label": "Поиск по схеме",
   "search.miss": "На листах нет текста, соответствующего «{query}».",
   /* The top sheet's name, where KiCad names it "/" (the sheet tree, the path over the drawing, the info line). */
-  root: "корень",
+  root: "корневой лист",
   /* The tooltip of the dot after a sheet's name in the tree. */
   "sheet.hasNet": "выбранная цепь есть на этом листе",
   /* The link to the schematic as PDF. */
   pdf: "PDF-версия",
   keys:
-    "Перетаскивание — сдвиг, колесо / щипок — масштаб. Щёлкните символ, чтобы увидеть его компонент, вывод, провод или метку — их цепь, блок листа — чтобы открыть его лист. F — весь экран.",
+    "Перетаскивание — сдвиг, колесо / щипок — масштаб. Щёлкните символ, чтобы увидеть его компонент; вывод, проводник или метку — чтобы увидеть их цепь; блок листа — чтобы открыть его лист. F — весь экран.",
   /* The sheet's name for screen readers; {sheet}: the sheet's name (or schematic:root). */
   "sheet.label": "Лист схемы: {sheet}",
   /* A sheet block on the drawing (Tab, then Enter opens it); {sheet}: the sheet it opens. */
@@ -40,17 +40,17 @@ export default {
     other: "{count} листа",
   },
   /* The selection panel with nothing selected. */
-  hint: "Щёлкните символ, чтобы увидеть его компонент, вывод, провод или метку — их цепь, блок листа — чтобы открыть его лист; поиск по обозначению или тексту.",
+  hint: "Щёлкните символ, чтобы увидеть его компонент; вывод, проводник или метку — чтобы увидеть их цепь; блок листа — чтобы открыть его лист. Поиск по обозначению или тексту.",
   /* A selected net: the schematic's own names for it ({names}: a list) ... */
   "net.schNames": "на схеме: {names}",
   /* ... where it is: {wires} = schematic:count.wires, {pins} = schematic:count.pins, {sheets}: the sheets' names. */
   "net.here": "{wires} и {pins} на этом листе;",
   "net.hereAndSheets": "{wires} и {pins} на этом листе; на листах: {sheets}",
   "count.wires": {
-    one: "{count} провод",
-    few: "{count} провода",
-    many: "{count} проводов",
-    other: "{count} провода",
+    one: "{count} проводник",
+    few: "{count} проводника",
+    many: "{count} проводников",
+    other: "{count} проводника",
   },
   "count.pins": {
     one: "{count} вывод",

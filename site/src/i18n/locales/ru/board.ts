@@ -35,7 +35,7 @@ export default {
   "renders.label": "Рендеры",
   "renders.3d": "3D-рендер",
   "renders.kicad": "Рендер KiCad",
-  "renders.kicadNote": "Собственный рендер KiCad (kicad-cli) в цветах структуры слоёв платы",
+  "renders.kicadNote": "Собственный рендер KiCad (kicad-cli) в цветах структуры платы",
   /* <view>…</view>: the link to the board's 3D tab. */
   "renders.3dNote": "<view>3D-вид</view> сайта в стандартном оформлении этой платы",
   /* The renders' captions. */

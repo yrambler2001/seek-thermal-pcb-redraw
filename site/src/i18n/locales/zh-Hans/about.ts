@@ -10,7 +10,7 @@ export default {
   "what.title": "这是什么",
   /* <method/>, <sensors/>, <schematic/>: links to docs/METHOD.md, docs/SENSORS.md, docs/SCHEMATIC.md. */
   "what.text":
-    "用 KiCad 10 重绘的九块 Seek Thermal 热像仪印刷电路板：四块相机主板和五块传感器板。每块电路板都依据原板照片逐层重绘。原板先在显微镜下拍照，再逐层研磨，露出每一个内部铜层；传感器板还拍摄了 X 射线图像。AI 智能体读取照片，把每一项设计决策连同其照片依据写入 YAML 文件；脚本将这些文件转换为 KiCad 项目；独立的审查智能体检查了每个区域；KiCad 的 DRC 检查无错误；作者在 KiCad 中对照底层照片审查了每一块电路板。详情：<method/>、<sensors/>、<schematic/>。",
+    "用 KiCad 10 重绘的九块 Seek Thermal 热像仪印刷电路板：四块相机主板和五块传感器板。每块电路板都依据原板照片逐层重绘。原板先在显微镜下拍照，再逐层研磨，露出每一个内部铜层；传感器板还拍摄了 X 射线图像。AI 智能体读取照片，把每一项设计决策连同其照片依据写入 YAML 文件；脚本将这些文件转换为 KiCad 项目；独立的审查智能体检查了每个区域；KiCad 的 DRC 检查无错误；作者在 KiCad 中以照片为底图审查了每一块电路板。详情：<method/>、<sensors/>、<schematic/>。",
   untested:
     "**未经制板和测试。**尚未有人用这些文件制作过电路板。根据照片重绘的电路板可能存在识读错误：在依赖某个细节之前，请先加以核实。",
 

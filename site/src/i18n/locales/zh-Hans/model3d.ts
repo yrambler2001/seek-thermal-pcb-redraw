@@ -72,7 +72,7 @@ export default {
   "edge.thin": "细深色轮廓",
   "edge.soft": "柔和阴影",
   /* The sliders. */
-  "slider.light": "光照",
+  "slider.light": "光照强度",
   "slider.contrast": "对比度",
   "slider.gloss": "光泽",
   "slider.partsLight": "元件亮度",
@@ -87,7 +87,7 @@ export default {
   "contrast.title": "阻焊下的铜比无铜处的阻焊亮多少（0 = 自动）",
   "gloss.title": "阻焊的光泽（柔和哑光和缎面光照下）",
   "partsLight.title": "元件相对于电路板的亮度",
-  "partsGloss.title": "元件的光亮程度：塑料外壳、金属引脚和线圈一起调整（0 = 完全哑光，1 = 模型原样，更高 = 更亮）",
+  "partsGloss.title": "元件的光泽程度：塑料外壳、金属引脚和线圈一起调整（0 = 完全哑光，1 = 模型原样，更高 = 光泽更强）",
   "fov.title": "相机的透视：从正交（无透视，与 KiCad 渲染图相同）到广角；电路板在屏幕上的大小保持不变",
   /* The field of view's value at 0 (a narrow column). */
   "fov.ortho": "正交",

@@ -20,7 +20,7 @@ export default {
   "sheet.hasNet": "所选网络位于此图纸上",
   /* The link to the schematic as PDF. */
   pdf: "PDF 版本",
-  keys: "拖动 = 平移，滚轮 / 双指捏合 = 缩放。点击符号查看其元件，点击引脚、导线或标签查看其网络，点击图纸框打开其图纸。F：全屏。",
+  keys: "拖动 = 平移，滚轮 / 双指捏合 = 缩放。点击符号查看其元件，点击引脚、连线或标签查看其网络，点击图纸框打开其图纸。F：全屏。",
   /* The sheet's name for screen readers; {sheet}: the sheet's name (or schematic:root). */
   "sheet.label": "原理图图纸：{sheet}",
   /* A sheet block on the drawing (Tab, then Enter opens it); {sheet}: the sheet it opens. */
@@ -34,13 +34,13 @@ export default {
   "info.sheet": "图纸：{sheet} · {count}",
   "count.sheets": { other: "共 {count} 张图纸" },
   /* The selection panel with nothing selected. */
-  hint: "点击符号查看其元件，点击引脚、导线或标签查看其网络，点击图纸框打开其图纸；可按位号或文本搜索。",
+  hint: "点击符号查看其元件，点击引脚、连线或标签查看其网络，点击图纸框打开其图纸；可按位号或文本搜索。",
   /* A selected net: the schematic's own names for it ({names}: a list) ... */
   "net.schNames": "原理图中：{names}",
   /* ... where it is: {wires} = schematic:count.wires, {pins} = schematic:count.pins, {sheets}: the sheets' names. */
   "net.here": "此图纸上有 {wires}、{pins}；",
   "net.hereAndSheets": "此图纸上有 {wires}、{pins}；位于图纸：{sheets}",
-  "count.wires": { other: "{count} 条导线" },
+  "count.wires": { other: "{count} 条连线" },
   "count.pins": { other: "{count} 个引脚" },
   /* On a pair's page: a part of one board in that board's Layers tab (“图层”) and in its own schematic. */
   "pair.inLayers": "{ref} 在“图层”中（{board}）",

@@ -35,7 +35,7 @@ export default {
   "renders.label": "渲染图",
   "renders.3d": "3D 渲染图",
   "renders.kicad": "KiCad 渲染图",
-  "renders.kicadNote": "KiCad 自身的渲染图（kicad-cli），采用电路板层叠设置中的颜色",
+  "renders.kicadNote": "KiCad 自身的渲染图（kicad-cli），采用电路板叠层设置中的颜色",
   /* <view>…</view>: the link to the board's 3D tab. */
   "renders.3dNote": "本网站的 <view>3D 视图</view>，采用此电路板的默认外观",
   /* The renders' captions. */
@@ -67,7 +67,7 @@ export default {
   "facts.parts": "元件",
   /* {parts}: the number of parts; {footprints}: common:count.footprints; {pads}: common:count.pads. */
   "facts.partsValue": "{parts}（{footprints}，{pads}）",
-  "facts.nets": "网络 / 过孔 / 走线 / 覆铜区",
+  "facts.nets": "网络 / 过孔 / 走线 / 填充区",
 
   /* Overview: the photos of the original board. "图层", "照片" and "X 射线" are the Layers tab's own names.
    * {doc}: a document of the repository (docs/SITE.md). */

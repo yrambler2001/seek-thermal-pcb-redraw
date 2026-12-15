@@ -42,7 +42,7 @@ export default {
   "swipe.handle": "对比分割线：拖动",
   /* A checkbox: each part's outline drawn over the view (and its tooltip). */
   "outlines.label": "元件轮廓",
-  "outlines.title": "每个元件的本体（取其 Fab 图形，没有则取其庭院，再没有则取其焊盘的外框：与 Boardview 相同）",
+  "outlines.title": "每个元件的本体（取其 Fab 图形，没有则取其元件外框，再没有则取其焊盘的包围框：与 Boardview 相同）",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
   "search.placeholder": "元件、MPN 或网络；Enter",
@@ -50,17 +50,17 @@ export default {
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone. */
   "tip.via": "过孔 · {net}",
   "tip.track": "走线 {width} mm · {net} · {layer}",
-  "tip.zone": "覆铜区 · {net} · {layer}",
+  "tip.zone": "填充区 · {net} · {layer}",
 
   /* Under the panel: the X-ray entries' help, the inner layers' help, the keys. */
   "help.xray":
     "X-ray 1 是整块电路板的原始 X 射线图像（所有层叠在一起；铜和过孔为深色），即内层的照片；2–4 是它的处理图（2：全局对比度，铜为深色；3：加上局部细节；4：仅局部细节，铜较浅）。",
   "help.inner": "内层照片：铜图形对齐；钻孔与绘制的过孔偏离约 2–3 mil（原板制造商的内层偏移）。",
   keys:
-    "悬停：显示指针下的内容；点击焊盘 / 走线 / 过孔 / 覆铜区：显示其在所有铜层上的网络；点击元件：显示其引脚。按键：方向键、+ / -、0、Space 切换面、r / R、h / v、[ ]、/ 搜索、Esc、F 全屏。",
+    "悬停：显示指针下的内容；点击焊盘 / 走线 / 过孔 / 填充区：显示其在所有铜层上的网络；点击元件：显示其引脚。按键：方向键、+ / -、0、Space 切换面、r / R、h / v、[ ]、/ 搜索、Esc、F 全屏。",
 
   /* The selection panel (right) with nothing selected. */
-  "sel.hint": "点击焊盘、走线、过孔或覆铜区查看其网络，点击元件查看其引脚。可按元件、MPN 或网络搜索。",
+  "sel.hint": "点击焊盘、走线、过孔或填充区查看其网络，点击元件查看其引脚。可按元件、MPN 或网络搜索。",
   /* A selected net: the names the schematic gives it, when they differ ({names}: a list) ... */
   "net.schNames": "原理图中的名称：{names}",
   /* ... and its size: {pads} = layers:count.pads, {vias} = layers:count.vias, {layers}: the copper layers it is on. */

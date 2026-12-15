@@ -12,13 +12,13 @@ export default {
   "S206_32FPS+Mosaic_PCB604_REV_B.note1":
     "Кристал з 18 площадками працює через SPI (парний ряд P3); непарний ряд P3 (шина камери 304) на S206_32FPS не під’єднано.",
   "S206_32FPS+Mosaic_PCB604_REV_B.contact1":
-    "P3.7 на S206_32FPS не під’єднано (його коло P3_7 з однієї площадки); J3.17 плати Mosaic_PCB604_REV_B — GND",
+    "P3.7 на S206_32FPS не під’єднано (його зв’язок P3_7 з однієї площадки); J3.17 плати Mosaic_PCB604_REV_B — GND",
   "S206_8FPS+Mosaic_PCB604_REV_B.split":
     "S206_8FPS + Mosaic_PCB604_REV_B = розділений варіант плати Compact_PN_297_REV_2: блок кристала з 18 площадками плати Compact_PN_297_REV_2 переходить на плату сенсора.",
   "S206_8FPS+Mosaic_PCB604_REV_B.note1":
     "Кристал з 18 площадками працює через SPI (парний ряд P3); непарний ряд P3 (шина камери 304) на S206_8FPS не під’єднано.",
   "S206_8FPS+Mosaic_PCB604_REV_B.contact1":
-    "P3.7 на S206_8FPS не під’єднано (його коло P3_7 з однієї площадки); J3.17 плати Mosaic_PCB604_REV_B — GND",
+    "P3.7 на S206_8FPS не під’єднано (його зв’язок P3_7 з однієї площадки); J3.17 плати Mosaic_PCB604_REV_B — GND",
   "S304_18FPS+Mosaic_PCB604_REV_B.split":
     "S304_18FPS + Mosaic_PCB604_REV_B = розділений варіант плати Compact_Pro_PN_714_REV_D: блок кристала з 23 площадками плати Compact_Pro_PN_714_REV_D переходить на плату сенсора.",
   "S304_18FPS+Mosaic_PCB604_REV_B.note1":
@@ -38,5 +38,5 @@ export default {
   "S304_Nano_27FPS+Nano_PCB5070_REV_8.note1":
     "На S304_Nano_27FPS немає LDO: P3.22 подає +2V8 плати Nano_PCB5070_REV_8 (J3.4) безпосередньо на шини живлення кристала (R2).",
   "S304_Nano_27FPS+Nano_PCB5070_REV_8.contact1":
-    "Обидва не під’єднано: FPA_EN на S304_Nano_27FPS не використовується (немає LDO), J3.14 плати Nano_PCB5070_REV_8 не має кола",
+    "Обидва не під’єднано: FPA_EN на S304_Nano_27FPS не використовується (немає LDO), J3.14 плати Nano_PCB5070_REV_8 не має зв’язку",
 } satisfies Translation<"pairs", "uk">;
