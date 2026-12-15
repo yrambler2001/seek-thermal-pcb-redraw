@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { BoardSummary, SiteIndex } from "../types";
 import { dataUrl } from "../data";
 import { boardHref, href } from "../router";
+import { listComma, useT } from "../i18n";
 
 // The tile's picture has four INVISIBLE hover zones (the owner, 2026-12-14; docs/SITE.md section 40): top left = our
 // render of the front (the top face), top right = our render of the back (the bottom face seen from below, mirrored
@@ -19,6 +20,7 @@ const ZONES: { z: Zone; at: string }[] = [{ z: "rf", at: "tl" }, { z: "rb", at: 
 const canHover = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover)").matches;
 
 function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
+  const { t, num } = useT();
   const [zone, setZone] = useState<Zone>("rf");
   const [over, setOver] = useState(false);                // a mouse / pen over the picture: the corner dot
   const [asked, setAsked] = useState(false);              // the three other images asked for (first pointer enter)
@@ -33,7 +35,7 @@ function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
       <a href={boardHref(b.id)} onPointerEnter={(e) => { if (e.pointerType !== "touch") setAsked(true); }}>
         <div className="thumb" onPointerLeave={() => { setZone("rf"); setOver(false); }}>
           {b.thumb && <img src={dataUrl(b.thumb)} loading="lazy" className={show === "rf" ? "" : "hide"} data-z="rf"
-                           alt={b.thumb_kind === "3d" ? `3D render of ${b.id}, top side` : `KiCad render of ${b.id}, top side`} />}
+                           alt={b.thumb_kind === "3d" ? t("home:tile.alt3d", { board: b.id }) : t("home:tile.altKicad", { board: b.id })} />}
           {extras && ZONES.slice(1).map(({ z }) => src[z] && (
             <img key={z} src={dataUrl(src[z]!)} loading="lazy" alt="" aria-hidden="true" data-z={z}
                  className={show === z ? "" : "hide"} onLoad={() => setLoaded((l) => ({ ...l, [z]: true }))} />
@@ -45,9 +47,13 @@ function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
           <strong>{b.id}</strong>
           <span>{b.marking}</span>
           <span className="muted">
-            {b.copper} copper layers, {b.size_mm[0]} x {b.size_mm[1]} mm, {b.parts} parts
+            {t("home:tile.facts", {
+              layers: t("common:count.copperLayers", { count: b.copper }),
+              size: t("common:size.mm", { w: num(b.size_mm[0]), h: num(b.size_mm[1]) }),
+              parts: t("common:count.parts", { count: b.parts }),
+            })}
           </span>
-          {b.used_with.length > 0 && <span className="muted">used with {b.used_with.join(", ")}</span>}
+          {b.used_with.length > 0 && <span className="muted">{t("home:tile.usedWith", { boards: listComma(b.used_with) })}</span>}
         </div>
       </a>
     </li>
@@ -55,6 +61,7 @@ function Tile({ b, idle }: { b: BoardSummary; idle: boolean }) {
 }
 
 export default function Home({ index }: { index: SiteIndex }) {
+  const { t } = useT();
   // the tiles' other images when the page is idle after its load and the front renders (at most 4 s for those), on
   // devices that can hover (not on touch screens): they never compete with the first view
   const [idle, setIdle] = useState(false);
@@ -82,20 +89,15 @@ export default function Home({ index }: { index: SiteIndex }) {
     };
   }, []);
   const groups: [string, string, BoardSummary[]][] = [
-    ["camera", "Camera boards", index.boards.filter((b) => b.group === "camera")],
-    ["sensor", "Sensor boards", index.boards.filter((b) => b.group === "sensor")],
+    ["camera", t("home:group.camera"), index.boards.filter((b) => b.group === "camera")],
+    ["sensor", t("home:group.sensor"), index.boards.filter((b) => b.group === "sensor")],
   ];
   return (
     <>
       <section className="intro">
-        <h1>KiCad redraws of nine Seek Thermal boards</h1>
-        <p>
-          Four camera (main) boards and five sensor boards, each redrawn in KiCad 10 from photographs of the original, layer
-          by layer: copper, outline, holes, solder mask, silkscreen and netlist. Look at every layer as KiCad draws it and
-          as photographed, the 3D model, the boardview and the schematic; the files are on the release.
-          {/* touch screens have no hover zones (a tap opens the board): the sentence only where a pointer hovers (site review 7, N2) */}
-          {canHover() && " Point at a tile's picture: its upper half shows the redraw, its lower half the photo of the original; the left half the top side, the right half the bottom side (seen from below)."}
-        </p>
+        <h1>{t("home:intro.title")}</h1>
+        {/* touch screens have no hover zones (a tap opens the board): the sentence only where a pointer hovers (site review 7, N2) */}
+        <p>{canHover() ? t("home:intro.withHover", { text: t("home:intro.text"), hover: t("home:intro.hover") }) : t("home:intro.text")}</p>
       </section>
       {groups.map(([key, title, list]) => (
         <section key={key} aria-labelledby={`h-${key}`}>
@@ -104,15 +106,15 @@ export default function Home({ index }: { index: SiteIndex }) {
         </section>
       ))}
       <section aria-labelledby="h-pairs">
-        <h2 id="h-pairs">Pairs</h2>
-        <p className="muted">Each sensor board plugs into a main board; the pair schematics show the two as one circuit.</p>
+        <h2 id="h-pairs">{t("home:pairs.title")}</h2>
+        <p className="muted">{t("home:pairs.text")}</p>
         <ul className="pairs">
           {index.pairs.map((p) => (
             <li key={p.id}>
               <a href={href(`/pair/${encodeURIComponent(p.id)}`)}>
                 {p.sensor} + {p.main}
               </a>
-              <span className="muted"> (split variant of {p.complete})</span>
+              <span className="muted"> {t("home:pairs.splitOf", { board: p.complete })}</span>
             </li>
           ))}
         </ul>

@@ -5,6 +5,7 @@
 // and the strips and shows the panels whatever the state.
 // Kinds: layers-left, layers-right, schematic-left, schematic-right, boardview-left, boardview-right.
 import { useCallback, useState } from "react";
+import { useT } from "../i18n";
 
 const PREFIX = "seek-thermal-pcb-redraw:panel:";
 
@@ -33,17 +34,23 @@ export function usePanel(kind: string, fs = false): [boolean, () => void] {
   return [fs ? st.fs : st.page, toggle];
 }
 
-/** The panel's button: open = « / » on its inner edge; collapsed = the strip with its name. */
-export function PanelFold({ side, name, open, onToggle }: { side: "l" | "r"; name: string; open: boolean; onToggle: () => void }) {
+/** The panel's button: open = « / » on its inner edge; collapsed = the strip with its name. `name`: the panel's name as
+ *  its strip shows it; `inSentence`: the same name said inside a sentence, for the tooltips (common:panel.*Title).
+ *  Without it the name is lower-cased, which is right for English only: a caller with translated names passes both
+ *  (the name's own key and an `…InSentence` key next to it, as German keeps its nouns' capitals). */
+export function PanelFold({ side, name, inSentence, open, onToggle }:
+  { side: "l" | "r"; name: string; inSentence?: string; open: boolean; onToggle: () => void }) {
+  const { t } = useT();
   const hide = side === "l" ? "«" : "»", show = side === "l" ? "»" : "«";
+  const lower = inSentence ?? name.toLowerCase();
   return open
     ? (
       <button type="button" className={`fold fold-${side}`} onClick={onToggle} aria-expanded="true"
-              aria-label={`Hide the ${name} panel`} title={`hide the ${name.toLowerCase()} panel`}>{hide}</button>
+              aria-label={t("common:panel.hide", { name })} title={t("common:panel.hideTitle", { name: lower })}>{hide}</button>
     )
     : (
       <button type="button" className={`strip strip-${side}`} onClick={onToggle} aria-expanded="false"
-              aria-label={`Show the ${name} panel`} title={`show the ${name.toLowerCase()} panel`}>
+              aria-label={t("common:panel.show", { name })} title={t("common:panel.showTitle", { name: lower })}>
         <span aria-hidden="true">{show}</span><span className="strip-name">{name}</span>
       </button>
     );

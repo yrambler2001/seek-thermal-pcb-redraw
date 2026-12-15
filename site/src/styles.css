@@ -34,9 +34,27 @@ button.on { border-color: var(--acc); color: var(--acc); }
        flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; font-weight: 600; }
 .tag { font-size: 0.8rem; color: var(--mut); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; }
-.top nav { margin-left: auto; display: flex; gap: 16px; }
+/* the links, the theme button and the language switch: one group on the right, wrapping to a second row as a whole */
+.top-ctl { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.top nav { display: flex; gap: 16px; }
 .theme-tgl { display: inline-grid; place-items: center; padding: 5px; background: transparent; color: var(--mut); }
 .theme-tgl:hover { color: var(--fg); border-color: var(--acc); }
+/* the language switch (LanguageSwitch.tsx, docs/SITE.md section 45): a pill drawn like the theme button (its border,
+   radius, colour and 28 px height) with the translate icon, the language's own name from 720 px up (below it the name
+   would push the group to a second row in English) and a caret; an
+   invisible native <select> over it takes the clicks (16 px: iOS zooms into a smaller one on focus) */
+.lang-sw { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 5px;
+           border: 1px solid var(--line); border-radius: 5px; color: var(--mut); font-size: 0.8rem; white-space: nowrap; }
+.lang-sw:hover { color: var(--fg); border-color: var(--acc); }
+.lang-sw:has(select:focus-visible) { color: var(--fg); outline: 2px solid var(--acc); outline-offset: 2px; }
+.lang-sw svg { flex: none; }
+.lang-sw .lang-name { display: none; }
+.lang-sw select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none;
+                  font-size: 16px; border: 0; padding: 0; margin: 0; }
+@media (min-width: 720px) { .lang-sw .lang-name { display: inline; } }
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+           white-space: nowrap; border: 0; }
 .main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 14px 18px 30px; }
 /* the board pages: the whole window (the viewer tabs use all of it); Overview / Downloads keep their readable width */
 .main.full { max-width: none; }
@@ -290,7 +308,7 @@ table.join tr.sel td { background: rgba(255, 196, 0, 0.35); }
 }
 @media (max-width: 600px) {
   .main { padding: 10px 10px 24px; }
-  .top { padding: 8px 10px; gap: 8px; } .top nav { gap: 10px; }
+  .top { padding: 8px 10px; gap: 8px; } .top-ctl { gap: 8px; } .top nav { gap: 10px; }
   .renders { grid-template-columns: 1fr; } .renders figure:last-child { grid-column: auto; }
   .renders img { height: 220px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -5,6 +5,7 @@
 //   One line for any viewer:  <Fullscreen target={hostRef} />   (the button, placed inside the viewer box)
 //   With the state as well:   const fs = useFullscreen(hostRef); ... <FullscreenButton fs={fs} />
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useT } from "../i18n";
 
 export type FsMode = null | "api" | "fallback";
 export interface Fs {
@@ -112,7 +113,8 @@ export function useFullscreen(ref: RefObject<HTMLElement | null>, opts: { keys?:
 }
 
 export function FullscreenButton({ fs, className }: { fs: Fs; className?: string }) {
-  const label = fs.active ? "Leave full screen (Esc)" : "Full screen (F)";
+  const { t } = useT();
+  const label = fs.active ? t("common:fullscreen.leave") : t("common:fullscreen.enter");
   return (
     <button type="button" className={`fs-btn${fs.active ? " on" : ""}${className ? " " + className : ""}`} onClick={fs.toggle}
             aria-pressed={fs.active} aria-label={label} title={label}>

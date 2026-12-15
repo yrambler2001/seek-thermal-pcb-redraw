@@ -1,0 +1,214 @@
+// The dictionaries (docs/SITE.md section 45; ported from seek-thermal-firmware-toolkit packages/web/src/i18n's
+// locales.test.ts, key-usage.test.ts and languages.test.tsx, MIT, the same owner). No browser: Node reads
+// site/src/i18n. Run once (the desktop project).
+//  - parity: every locale folder against English (every key and no other, the {params}, the <slots>, and exactly the
+//    plural categories its language's Intl.PluralRules uses), and the folder's name a code of the table;
+//  - the registry: the table's order (English, then Latin, Cyrillic, Chinese names, each by its native name), its
+//    twenty codes, and their plural categories as the runtime gives them (PluralCategoriesOf in types.ts);
+//  - key usage: every English key is named in the source, and every "ns:key" the source names exists;
+//  - the data's English: the boards namespace says exactly what the data says (site/content/boards.yaml via
+//    index.json), and every release file label of the data has its key;
+//  - the types: a missing / extra key, a missing param, a wrong plural form do not compile (tsc in `npm run build`).
+import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { en } from "../src/i18n/locales/en";
+import { LANGUAGE_TABLE } from "../src/i18n/languages";
+import { pluralCategories } from "../src/i18n/format";
+import type {
+  LooseDictionary, Message, MessageKey, PluralCategoriesOf, PluralCategory, PluralLanguage, TArgs, Translation,
+} from "../src/i18n/types";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const SRC = path.resolve(here, "..", "src");
+const LOCALES = path.join(SRC, "i18n", "locales");
+const ENGLISH: LooseDictionary = en;
+
+test.skip(({ isMobile }) => isMobile, "Node only: once is enough");
+
+function texts(message: Message): readonly string[] {
+  return typeof message === "string" ? [message] : Object.values(message);
+}
+function names(message: Message, pattern: RegExp): string {
+  const found = new Set<string>(typeof message === "string" ? [] : ["count"]);
+  for (const text of texts(message)) for (const match of text.matchAll(pattern)) found.add(match[1] ?? "");
+  return [...found].sort().join(", ");
+}
+const PLACEHOLDER = /\{([A-Za-z_]\w*)\}/g;
+const SLOT_TAG = /<([A-Za-z][\w-]*)\s*\/?>/g;
+
+/** Every way `dict` (in language `code`) differs from English, as readable lines. */
+function parityProblems(code: string, dict: LooseDictionary): string[] {
+  const problems: string[] = [];
+  const needed = pluralCategories(code);
+  for (const [namespace, messages] of Object.entries(ENGLISH)) {
+    if (dict[namespace] === undefined) problems.push(`namespace ${namespace} is missing`);
+    for (const [key, english] of Object.entries(messages ?? {})) {
+      const id = `${namespace}:${key}`;
+      const own = dict[namespace]?.[key];
+      if (own === undefined) { problems.push(`${id} is missing`); continue; }
+      if (typeof own !== typeof english) {
+        problems.push(`${id} should be ${typeof english === "string" ? "a string" : "plural forms"}`);
+        continue;
+      }
+      if (typeof own === "object") {
+        for (const category of needed) if (own[category] === undefined) problems.push(`${id} lacks the "${category}" form`);
+        for (const category of Object.keys(own))
+          if (!(needed as readonly string[]).includes(category)) problems.push(`${id} has a "${category}" form, which ${code} never picks`);
+      }
+      for (const [what, pattern] of [["params", PLACEHOLDER], ["slots", SLOT_TAG]] as const) {
+        const want = names(english, pattern), have = names(own, pattern);
+        if (want !== have) problems.push(`${id} has ${what} [${have}], English has [${want}]`);
+      }
+    }
+  }
+  for (const [namespace, messages] of Object.entries(dict))
+    for (const key of Object.keys(messages ?? {}))
+      if (ENGLISH[namespace]?.[key] === undefined) problems.push(`${namespace}:${key} is not in English`);
+  return problems;
+}
+
+/** The translated folders on disk (every folder of locales/ but en). */
+function folders(): string[] {
+  return fs.readdirSync(LOCALES, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "en").map((d) => d.name);
+}
+
+test.describe("i18n dictionaries", () => {
+  test("every translated folder matches English (keys, params, slots, its language's plural forms)", async () => {
+    const codes = LANGUAGE_TABLE.map((entry) => entry.code as string);
+    const found = folders();
+    for (const code of found) {
+      expect(codes, `locales/${code}/ is no language of the table (languages.ts LANGUAGE_TABLE)`).toContain(code);
+      const file = path.join(LOCALES, code, "index.ts");
+      expect(fs.existsSync(file), `locales/${code}/index.ts`).toBe(true);
+      const dict = ((await import(`../src/i18n/locales/${code}/index.ts`)) as { default: LooseDictionary }).default;
+      expect(parityProblems(code, dict), code).toEqual([]);
+    }
+    console.log(`translated folders: ${found.length ? found.join(", ") : "none (English only)"}`);
+    expect(parityProblems("en", ENGLISH)).toEqual([]);
+  });
+
+  test("the parity check itself finds a missing key, a dropped param or slot, a plural form, an extra key", () => {
+    const fake: LooseDictionary = {
+      ...ENGLISH,
+      app: { ...ENGLISH.app, "nav.boards": undefined as unknown as string, "tag.built": "built", notFound: "Nothing here", invented: "x" },
+      common: { ...ENGLISH.common, "count.parts": { one: "{count} деталь", other: "{count} деталі" } },
+    };
+    const problems = parityProblems("uk", fake);
+    expect(problems).toEqual(expect.arrayContaining([
+      "app:nav.boards is missing",
+      "app:tag.built has params [], English has [commit, date]",
+      "app:notFound has params [], English has [path]",
+      "app:notFound has slots [], English has [home]",
+      'common:count.parts lacks the "few" form',
+      'common:count.parts lacks the "many" form',
+      "app:invented is not in English",
+    ]));
+    const lv = parityProblems("lv", { ...ENGLISH, common: { ...ENGLISH.common, "count.parts": { one: "x", few: "y", other: "z" } } });
+    expect(lv.filter((line) => line.startsWith("common:count.parts"))).toEqual([
+      'common:count.parts lacks the "zero" form',
+      'common:count.parts has a "few" form, which lv never picks',
+    ]);
+  });
+
+  test("the registry: twenty languages in the switcher's order, with the plural categories the runtime gives them", () => {
+    /* The agreed order: English, then the native names in Latin script, Cyrillic, Chinese, each alphabetically. */
+    const PLANNED = [
+      ["en", "English"], ["cs", "Čeština"], ["de", "Deutsch"], ["et", "Eesti"], ["es", "Español"], ["fr", "Français"],
+      ["it", "Italiano"], ["lv", "Latviešu"], ["lt", "Lietuvių"], ["hu", "Magyar"], ["pl", "Polski"], ["pt", "Português", "pt-PT"],
+      ["ro", "Română"], ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["sr", "Srpski", "sr-Latn"], ["bg", "Български"],
+      ["ru", "Русский"], ["uk", "Українська"], ["zh-Hans", "简体中文"],
+    ];
+    expect(LANGUAGE_TABLE.map((e) => [e.code, e.name, ...(e.htmlLang ? [e.htmlLang] : [])])).toEqual(PLANNED);
+    const rank = (name: string) => (/^\p{Script=Latin}/u.test(name) ? 0 : /^\p{Script=Cyrillic}/u.test(name) ? 1 : 2);
+    const collator = new Intl.Collator("und");
+    const rest = LANGUAGE_TABLE.slice(1);
+    expect([...rest].sort((a, b) => rank(a.name) - rank(b.name) || collator.compare(a.name, b.name))).toEqual(rest);
+
+    /* PluralCategoriesOf (types.ts) as values; the types make this table list every category of it, and only those. */
+    const TABLE = {
+      en: ["one", "other"], bg: ["one", "other"], cs: ["one", "few", "many", "other"], de: ["one", "other"],
+      es: ["one", "many", "other"], et: ["one", "other"], fr: ["one", "many", "other"], hu: ["one", "other"],
+      it: ["one", "many", "other"], lt: ["one", "few", "many", "other"], lv: ["zero", "one", "other"],
+      pl: ["one", "few", "many", "other"], pt: ["one", "many", "other"], ro: ["one", "few", "other"],
+      ru: ["one", "few", "many", "other"], sk: ["one", "few", "many", "other"], sl: ["one", "two", "few", "other"],
+      sr: ["one", "few", "other"], uk: ["one", "few", "many", "other"], "zh-Hans": ["other"],
+    } as const satisfies { readonly [L in PluralLanguage]: readonly PluralCategoriesOf[L][] };
+    type Unlisted = { [L in PluralLanguage]: Exclude<PluralCategoriesOf[L], (typeof TABLE)[L][number]> }[PluralLanguage];
+    const complete: [Unlisted] extends [never] ? true : false = true;
+    expect(complete).toBe(true);
+    for (const [code, categories] of Object.entries(TABLE)) expect([code, pluralCategories(code)]).toEqual([code, categories]);
+    expect(Object.keys(TABLE).sort()).toEqual(LANGUAGE_TABLE.map((e) => e.code).sort());
+  });
+
+  test("every English key is used, and every key the source names exists", () => {
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, d.name);
+        if (d.isDirectory()) { if (p !== LOCALES) walk(p); } else if (/\.tsx?$/.test(d.name)) files.push(p);
+      }
+    };
+    walk(SRC);
+    const source = files.map((f) => fs.readFileSync(f, "utf-8")).join("\n");
+    expect(files.length).toBeGreaterThan(30);
+    expect(source).toContain('t("app:nav.boards")');
+    /* Keys the code builds from the data: boards:<id>.title / .text (boardText() in pages/Board.tsx); the data test
+     * below checks them against the data. */
+    const dynamic = (key: string) => key.startsWith("boards:");
+    expect(source).toContain("dataText(`boards:${id}.${field}`, english)");
+    const keys = Object.entries(ENGLISH).flatMap(([ns, messages]) => Object.keys(messages ?? {}).map((k) => `${ns}:${k}`));
+    const dead = keys.filter((key) => !dynamic(key) && !new RegExp(`["'\`]${key.replace(/[.$]/g, "\\$&")}["'\`]`).test(source));
+    expect(dead, "English keys no source file names").toEqual([]);
+    const all = new Set(keys);
+    const pattern = new RegExp(`["'\`]((?:${Object.keys(ENGLISH).join("|")}):[A-Za-z][\\w.]*)["'\`]`, "g");
+    const named = [...new Set([...source.matchAll(pattern)].map((m) => m[1]!))];
+    expect(named.filter((key) => !all.has(key)), "keys the source names that English lacks").toEqual([]);
+  });
+
+  test("the boards namespace says what the data says; every release file label has its key", async ({ request }) => {
+    const index = await (await request.get("data/index.json")).json();
+    const ids: string[] = index.boards.map((b: { id: string }) => b.id);
+    for (const b of index.boards) {
+      expect(ENGLISH.boards?.[`${b.id}.title`], `boards:${b.id}.title (site/content/boards.yaml)`).toBe(b.title);
+      expect(ENGLISH.boards?.[`${b.id}.text`], `boards:${b.id}.text (site/content/boards.yaml)`).toBe(b.text);
+    }
+    expect(Object.keys(ENGLISH.boards ?? {}).sort()).toEqual(ids.flatMap((id) => [`${id}.text`, `${id}.title`]).sort());
+    /* the labels tools/site_data.py gives the release files: each must be one of the keys downloadLabel() matches */
+    const known = new Set<string>([en.board["dl.boardZip"], en.board["dl.allZip"], en.pair["dl.pairZip"]]);
+    const labels = new Set<string>();
+    for (const id of ids) for (const d of (await (await request.get(`data/boards/${id}/board.json`)).json()).downloads) labels.add(d.label);
+    for (const p of index.pairs) for (const d of (await (await request.get(`data/pairs/${p.slug}/pair.json`)).json()).downloads) labels.add(d.label);
+    expect([...labels].filter((l) => !known.has(l))).toEqual([]);
+    expect(labels.size).toBe(3);
+  });
+
+  test("the types refuse a missing or extra key, a missing param and a wrong plural form (tsc checks this file)", () => {
+    // @ts-expect-error -- every English key is required
+    const missing: Translation<"app"> = {};
+    const extra: Translation<"pair"> = {
+      ...en.pair,
+      // @ts-expect-error -- a key English does not have
+      invented: "y",
+    };
+    const plural: Translation<"common">["count.parts"] = { one: "x", other: "y" };
+    // @ts-expect-error -- plural forms need `other`
+    const noOther: Translation<"common">["count.parts"] = { one: "x" };
+    // @ts-expect-error -- Latvian needs `zero`
+    const noZero: Translation<"common", "lv">["count.parts"] = { one: "o", other: "x" };
+    // @ts-expect-error -- Latvian never picks `few`
+    const lvFew: Translation<"common", "lv">["count.parts"] = { zero: "z", one: "o", few: "f", other: "x" };
+    const sl: Translation<"common", "sl">["count.parts"] = { one: "o", two: "t", few: "f", other: "x" };
+    const key: MessageKey = "app:nav.boards";
+    // @ts-expect-error -- no such key
+    const noKey: MessageKey = "app:nav.boardz";
+    const noParams: TArgs<"app:nav.boards"> = [];
+    // @ts-expect-error -- tag.built needs {commit} and {date}
+    const someParams: TArgs<"app:tag.built"> = [{ commit: "abc" }];
+    // @ts-expect-error -- an unknown param
+    const badParam: TArgs<"app:skip"> = [{ x: 1 }];
+    const categories = Object.keys(sl) as PluralCategory[];
+    expect([missing, extra, plural, noOther, noZero, lvFew, sl, key, noKey, noParams, someParams, badParam, categories]).toHaveLength(13);
+  });
+});

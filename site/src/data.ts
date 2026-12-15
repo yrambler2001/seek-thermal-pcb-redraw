@@ -1,6 +1,7 @@
 // Loading the baked-in data (docs/SITE.md section 5): one cached promise per URL.
 import { useEffect, useState } from "react";
 import type { SiteIndex } from "./types";
+import { formatNumber, t } from "./i18n";
 
 export const DATA = import.meta.env.BASE_URL + "data/";
 
@@ -58,8 +59,9 @@ export function repoTree(index: SiteIndex, rel: string): string {
   return github(index, `/tree/${encodeURIComponent(index.release.ref)}/${rel.split("/").map(encodeURIComponent).join("/")}`);
 }
 
+/** A file's size, "980 kB" / "1.2 MB", in the language in use (its decimal sign and units: common:size.*). */
 export function mb(bytes?: number): string {
   if (bytes == null) return "";
-  if (bytes < 1e6) return `${Math.max(1, Math.round(bytes / 1e3))} kB`;
-  return `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`;
+  if (bytes < 1e6) return t("common:size.kB", { size: formatNumber(Math.max(1, Math.round(bytes / 1e3))) });
+  return t("common:size.MB", { size: formatNumber(bytes / 1e6, bytes < 1e7 ? 1 : 0) });
 }
