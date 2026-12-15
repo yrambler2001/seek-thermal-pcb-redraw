@@ -5,7 +5,7 @@ import { boardHref, href, setQuery, TABS, type Tab } from "../router";
 import LayerView from "../components/LayerView";
 import { pinName } from "../pinname";
 import { dataText, englishText, listNodes, t, useT, type MessageKey } from "../i18n";
-import { LICENCE } from "../components/Layout";
+import { LICENCE } from "../site";
 
 const Model3D = lazy(() => import("../components/Model3D"));
 const Layers = lazy(() => import("../components/Layers"));

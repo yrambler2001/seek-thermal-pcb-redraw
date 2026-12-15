@@ -1,7 +1,7 @@
 import type { SiteIndex } from "../types";
 import { github, repoTree } from "../data";
 import { useT } from "../i18n";
-import { LICENCE, SITE_NAME } from "../components/Layout";
+import { LICENCE, SITE_NAME } from "../site";
 
 export default function About({ index }: { index: SiteIndex }) {
   const { t, rich } = useT();

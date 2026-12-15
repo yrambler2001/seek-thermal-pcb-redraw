@@ -3,12 +3,8 @@ import type { SiteIndex } from "../types";
 import { github } from "../data";
 import { useTheme } from "../theme";
 import { useT } from "../i18n";
+import { LICENCE, SITE_NAME } from "../site";
 import LanguageSwitch from "./LanguageSwitch";
-
-/** The project's name: the same in every language. */
-export const SITE_NAME = "seek-thermal-pcb-redraw";
-/** This project's licences (LICENSE): their ids are the same in every language. */
-export const LICENCE = { hardware: "CERN-OHL-S-2.0", docs: "CC-BY-SA-4.0", code: "MIT" } as const;
 
 /** width: "text" = the readable column (home, pairs, About); "full" = the whole window (the board pages: the viewer
  *  tabs use all of it, Overview / Downloads keep a readable width inside; docs/SITE.md section 29). */

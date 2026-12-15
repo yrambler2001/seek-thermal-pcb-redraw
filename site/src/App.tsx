@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect } from "react";
 import { useIndex } from "./data";
 import { useLocation } from "./router";
 import { offeredLanguages, t, useLanguage, rich } from "./i18n";
-import Layout, { SITE_NAME } from "./components/Layout";
+import Layout from "./components/Layout";
+import { SITE_NAME } from "./site";
 import Home from "./pages/Home";
 import About from "./pages/About";
 

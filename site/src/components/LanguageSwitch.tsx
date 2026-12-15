@@ -7,9 +7,10 @@
  * everywhere, with nothing to position. It sits invisible over a pill drawn like the theme button — a translate icon,
  * the language's own name from 720 px up, a caret — so the header keeps one look; on a phone the pill is the icon
  * alone, which keeps the header's rows inside 360 px. (The toolkit shows the name from 640 px; this header is wider
- * (the release badge), and from 640 to 720 px the name would push the links and buttons to a second row in English.) Its `<label>` (screen-reader only) says "Language" in the
- * language in use, and each option is the language's own name, marked with its own `lang` so a screen reader
- * pronounces it right. No flags: a flag is a country, not a language.
+ * (the release badge), and from 640 to 720 px the name would push the links and buttons to a second row in English.)
+ * Its `<label>` (screen-reader only) says "Language" in the language in use, and each option is the language's own
+ * name, marked with its own `lang` so a screen reader pronounces it right. No flags: a flag is a country, not a
+ * language.
  *
  * A pick loads the language first and then switches (src/i18n/store.ts), keeps the choice in localStorage and drops
  * `?lang=` from the address. A language that fails to load leaves the page as it was. While a pick loads, the select

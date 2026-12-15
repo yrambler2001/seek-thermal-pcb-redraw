@@ -9,9 +9,9 @@ import { PSEUDO, addLanguages } from "./i18n_helpers";
 
 /* ASCII the page shows on purpose, in every language. Keep it short; say why for each line. */
 const ALLOW: [RegExp, string][] = [
-  [/\bseek-thermal-pcb-redraw\b/g, "the project's name (Layout SITE_NAME), passed as a param"],
+  [/\bseek-thermal-pcb-redraw\b/g, "the project's name (src/site.ts SITE_NAME), passed as a param"],
   [/\bGitHub\b/g, "the header's GitHub link: a name, not in the dictionary"],
-  [/\b(?:CERN-OHL-S-2\.0|CC-BY-SA-4\.0|MIT)\b/g, "this project's licence ids (Layout LICENCE), params"],
+  [/\b(?:CERN-OHL-S-2\.0|CC-BY-SA-4\.0|MIT)\b/g, "this project's licence ids (src/site.ts LICENCE), params"],
   [/\bhttps?:\/\/\S+/g, "URLs (About's citation)"],
   [/\bgithub\.com\/[\w./-]*/g, "the repository link's own text (About: github.com/<owner>/<repo>)"],
   [/\bdocs\/[A-Z]+\.md\b|\bLICENSES?\/?|\b(?:pcb|photo)\/(?:<board>\/)?/g, "repository paths (params, link texts: pcb/<id>/, photo/<id>/)"],
