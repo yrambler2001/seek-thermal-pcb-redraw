@@ -33,7 +33,7 @@ export default {
 
   "credits.title": "Crédits",
   "credits.models":
-    "Les modèles des composants standard des vues 3D proviennent de la bibliothèque KiCad (CC-BY-SA-4.0 avec l’exception des bibliothèques KiCad pour les conceptions et les fichiers générés). Les puces des capteurs, l’obturateur, les connecteurs, les filtres et les réseaux de ferrites sont des modèles propres à l’auteur, dessinés d’après les fiches techniques des composants.",
+    "Les modèles des composants standard des vues 3D proviennent de la bibliothèque KiCad (CC-BY-SA-4.0 avec la clause d’exception des bibliothèques KiCad pour les conceptions et les fichiers générés). Les puces des capteurs, l’obturateur, les connecteurs, les filtres et les réseaux de ferrites sont des modèles propres à l’auteur, dessinés d’après les fiches techniques des composants.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Réalisé avec KiCad {kicad}. Le site utilise React, three.js, deck.gl (avec luma.gl, loaders.gl, math.gl, earcut) et Vite (MIT / ISC) : <notices>leurs mentions de licence</notices>.",

@@ -23,7 +23,7 @@ export default {
   /* ... a checkbox: the parts shown ... */
   parts: "composants",
   /* ... and the help. F: the key. */
-  keys: "Glisser = tourner, glisser clic droit / deux doigts = déplacer, molette / pincement = zoom ; cliquez sur un composant ; F = plein écran.",
+  keys: "Glisser = tourner, glisser avec le clic droit / deux doigts = déplacer, molette / pincement = zoom ; cliquez sur un composant ; F = plein écran.",
   /* Phones load the model on a tap; {size}: common:size.*. */
   gate: "Charger le modèle 3D ({size})",
   /* The status line over the view. {error}: the browser's own message (English, as it comes). */
@@ -50,7 +50,7 @@ export default {
   /* "Start from": a list of whole looks; "Your settings" while the look is none of them. */
   "drawer.start": "Partir de",
   "drawer.yours": "Vos réglages",
-  "start.default": "Par défaut de cette carte",
+  "start.default": "Apparence par défaut",
   "start.outline": "Avec un contour fin",
   "start.orthographic": "Caméra orthographique (comme KiCad)",
   /* Only on the dev server. */
@@ -88,7 +88,7 @@ export default {
   "gloss.title": "Le lustre du masque (éclairages mat doux et satiné)",
   "partsLight.title": "La luminosité des composants à côté de la carte",
   "partsGloss.title":
-    "La brillance des composants : leurs boîtiers en plastique, leurs broches métalliques et la bobine ensemble (0 = entièrement mat, 1 = tels que les modèles sont livrés, plus = plus brillants)",
+    "La brillance des composants : leurs boîtiers en plastique, leurs broches métalliques et la bobine ensemble (0 = entièrement mat, 1 = tels que les modèles sont livrés, au-delà = plus brillants)",
   "fov.title":
     "La perspective de la caméra : d’orthographique (aucune, comme les rendus de KiCad) à grand angle ; la carte garde sa taille à l’écran",
   /* The field of view's value at 0 (a narrow column; a soft hyphen lets it break). */
@@ -112,7 +112,7 @@ export default {
   "colour.reset": "rétablir",
   "colour.resetTitle": "revenir à {colour}",
   /* ... else what the colour is: the board's default, or the look's own, or no coil on this board. */
-  "colour.default": "défaut",
+  "colour.default": "par défaut",
   "colour.defaultTitle": "la couleur par défaut de cette carte",
   "colour.auto": "auto",
   "colour.autoTitle": "la couleur propre à l’apparence",
@@ -123,7 +123,7 @@ export default {
   "drawer.copy": "copier le lien",
   "drawer.copied": "lien copié",
   "drawer.copyBlocked": "copie bloquée",
-  "drawer.reset": "rétablir le défaut",
+  "drawer.reset": "rétablir par défaut",
   "drawer.everyBoard": "appliquer à toutes les cartes",
   "drawer.everyBoardTitle":
     "Garder cette apparence sur cet appareil pour toutes les cartes, jusqu’à désactivation ou réinitialisation",

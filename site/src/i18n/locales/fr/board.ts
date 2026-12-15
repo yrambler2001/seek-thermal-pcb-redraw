@@ -120,7 +120,7 @@ export default {
   /* Downloads. {tag}: the release tag. */
   "dl.fromRelease": "De la version {tag}",
   "dl.releaseText":
-    "Les projets KiCad ne sont pas dans le dépôt : la CI les génère à partir des fichiers de décisions et les publie comme fichiers de la version. Ouvrez-les avec KiCad 10.0.x ; les noms de dossier contiennent des espaces.",
+    "Les projets KiCad ne sont pas dans le dépôt : l’intégration continue (CI) les génère à partir des fichiers de décisions et les publie comme fichiers de la version. Ouvrez-les avec KiCad 10.0.x ; les noms de dossier contiennent des espaces.",
   /* The release's files, as the data names them (matched by the English words). */
   "dl.boardZip": "Cette carte : projet KiCad, fichiers de fabrication, boardview, PDF du schéma, photos",
   "dl.allZip": "Les neuf cartes et les cinq paires",

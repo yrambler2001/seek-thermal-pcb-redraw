@@ -20,7 +20,7 @@ export default {
 
   "licences.title": "Licenze",
   /* {owner}: the copyright holder. */
-  "licences.intro": "Copyright 2026 {owner}. Le licenze coprono il lavoro dell’autore:",
+  "licences.intro": "Copyright 2026 {owner}. Le licenze coprono solo il lavoro dell’autore:",
   /* {licence}: the licence's id (CERN-OHL-S-2.0, CC-BY-SA-4.0, MIT). */
   "licences.hardware":
     "Hardware: i progetti KiCad e tutto ciò che questo sito ne ricava (disegni degli strati, rendering, modelli 3D, geometria, schemi): **{licence}**.",
@@ -33,7 +33,7 @@ export default {
 
   "credits.title": "Riconoscimenti",
   "credits.models":
-    "I modelli dei componenti standard nelle viste 3D provengono dalla libreria di KiCad (CC-BY-SA-4.0 con l’eccezione delle librerie di KiCad per i progetti e i file generati). I die dei sensori, l’otturatore, i connettori, i filtri e gli array di ferriti sono modelli dell’autore, disegnati a partire dai datasheet dei componenti.",
+    "I modelli dei componenti standard nelle viste 3D provengono dalla libreria di KiCad (CC-BY-SA-4.0 con la clausola di eccezione delle librerie di KiCad per i progetti e i file generati). I die dei sensori, l’otturatore, i connettori, i filtri e gli array di ferriti sono modelli dell’autore, disegnati a partire dai datasheet dei componenti.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Realizzato con KiCad {kicad}. Il sito usa React, three.js, deck.gl (con luma.gl, loaders.gl, math.gl, earcut) e Vite (MIT / ISC): <notices>le loro note di licenza</notices>.",

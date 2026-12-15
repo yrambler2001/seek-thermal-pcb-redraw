@@ -135,6 +135,6 @@ export default {
   "drawer.green": "{board}: una placa verde",
 
   /* The axis legend of both 3D views: its name for screen readers and its tooltip (the balls: X, Y, Z). */
-  "axes.label": "Ejes: haz clic en una bola para mirar a lo largo de ella (arriba, abajo, delante, detrás, izquierda, derecha)",
+  "axes.label": "Ejes: haz clic en una bola para mirar a lo largo de su eje (arriba, abajo, delante, detrás, izquierda, derecha)",
   "axes.title": "Haz clic en una bola: mirar a lo largo de ese eje",
 } satisfies Translation<"model3d", "es">;

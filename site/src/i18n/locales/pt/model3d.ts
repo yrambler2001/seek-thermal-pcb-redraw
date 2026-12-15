@@ -135,6 +135,6 @@ export default {
 
   /* The axis legend of both 3D views: its name for screen readers and its tooltip (the balls: X, Y, Z). */
   "axes.label":
-    "Eixos: clique numa esfera para olhar ao longo dela (cima, baixo, frente, trás, esquerda, direita)",
+    "Eixos: clique numa esfera para olhar ao longo do seu eixo (cima, baixo, frente, trás, esquerda, direita)",
   "axes.title": "Clique numa esfera: olhar ao longo desse eixo",
 } satisfies Translation<"model3d", "pt">;

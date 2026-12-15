@@ -58,7 +58,7 @@ export default {
   "help.xray":
     "X-ray 1 est la radiographie brute de toute la carte (toutes les couches à la fois ; cuivre et vias sombres), la photo des couches internes ; 2-4 en sont des rendus (2 contraste global, cuivre sombre ; 3 + détail local ; 4 le détail local seul, cuivre plus clair).",
   "help.inner":
-    "Photos des couches internes : le dessin du cuivre coïncide ; les trous percés sont décalés d’environ 2-3 mil par rapport aux vias dessinés (le décalage des couches internes du fabricant de l’original).",
+    "Photos des couches internes : le dessin du cuivre coïncide ; les trous percés sont décalés d’environ 2-3 mil (millièmes de pouce) par rapport aux vias dessinés (le décalage des couches internes du fabricant de l’original).",
   keys:
     "Survol : ce qui est sous le pointeur ; clic sur un pad / une piste / un via / une zone : son net sur toutes les couches de cuivre ; clic sur un composant : ses broches. Touches : flèches, + / -, 0, Space face, r / R, h / v, [ ], / recherche, Esc, F plein écran.",
 
@@ -81,7 +81,7 @@ export default {
   "fallback.help.photos":
     "Une photo de l’original seule, alignée sur la carte (sans dessin KiCad). Les photos sont stockées en vue de dessus : les photos de la face inférieure apparaissent en miroir ; utilisez « {bottom} » pour les voir comme depuis le dessous.",
   "fallback.help.inner":
-    "Les couches internes ont été photographiées après ponçage de la carte. Le dessin du cuivre coïncide ; sur ces photos, les trous percés sont décalés d’environ 2-3 mil par rapport aux vias dessinés (le décalage des couches internes du fabricant de la carte originale).",
+    "Les couches internes ont été photographiées après ponçage de la carte. Le dessin du cuivre coïncide ; sur ces photos, les trous percés sont décalés d’environ 2-3 mil (millièmes de pouce) par rapport aux vias dessinés (le décalage des couches internes du fabricant de la carte originale).",
   "fallback.help.bottom":
     "Toutes les photos sont stockées en vue de dessus : une couche inférieure apparaît en miroir. Utilisez « {bottom} » pour la voir comme depuis le dessous.",
   "fallback.keys":

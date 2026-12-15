@@ -77,8 +77,8 @@ export default {
   "part.sideTht": "{side} (foro passante)",
   "part.pins": "pin",
   /* A net or part the link asked for that this board lacks. */
-  "notHere.net": "Non su questa scheda: collegamento {net}.",
-  "notHere.part": "Non su questa scheda: componente {part}.",
+  "notHere.net": "Non presente su questa scheda: collegamento {net}.",
+  "notHere.part": "Non presente su questa scheda: componente {part}.",
   /* Nothing selected: the help, then the board's size. */
   hint:
     "Fai clic su una piazzola o una via: il suo collegamento (le sue piazzole sull’altro lato appaiono come anelli tratteggiati). Fai clic su un componente: i suoi dati e i pin. La vista dal basso è vista da sotto (speculare sinistra-destra). Passa il puntatore: ciò che c’è sotto.",

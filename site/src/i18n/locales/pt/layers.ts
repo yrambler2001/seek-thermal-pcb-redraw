@@ -59,7 +59,7 @@ export default {
   "help.xray":
     "X-ray 1 é a radiografia em bruto de toda a placa (todas as camadas de uma vez; cobre e vias escuros), a fotografia das camadas internas; 2-4 são as suas renderizações (2 contraste global, cobre escuro; 3 + detalhe local; 4 só o detalhe local, cobre mais claro).",
   "help.inner":
-    "Fotografias das camadas internas: o desenho do cobre coincide; os furos ficam desviados ~2-3 mil das vias desenhadas (o desvio das camadas internas do fabricante do original).",
+    "Fotografias das camadas internas: o desenho do cobre coincide; os furos ficam desviados ~2-3 mil (milésimas de polegada) das vias desenhadas (o desvio das camadas internas do fabricante do original).",
   keys:
     "Passar o ponteiro: o que está por baixo; clique numa ilha / pista / via / zona: a sua rede em todas as camadas de cobre; clique num componente: os seus pinos. Teclas: setas, + / -, 0, Space face, r / R, h / v, [ ], / procurar, Esc, F ecrã inteiro.",
 
@@ -80,9 +80,9 @@ export default {
   "fallback.help.xray":
     "As camadas internas das placas de sensor não puderam ser fotografadas: a sua fotografia é uma radiografia de toda a placa (todas as camadas de uma vez). X-ray 1 é a imagem em bruto (a fotografia das camadas internas; cobre e vias escuros), 2-4 são as suas renderizações (2: uma curva de contraste global, cobre escuro; 3: com o detalhe local acrescentado; 4: só o detalhe local, cobre mais claro do que o que o rodeia). O cobre interno foi lido a partir delas.",
   "fallback.help.photos":
-    "Uma fotografia do original sozinha, alinhada com a placa (sem desenho do KiCad). As fotografias são guardadas em vista superior: as fotografias da face inferior aparecem espelhadas; use «{bottom}» para as ver como de baixo.",
+    "Só uma fotografia do original, alinhada com a placa (sem desenho do KiCad). As fotografias são guardadas em vista superior: as fotografias da face inferior aparecem espelhadas; use «{bottom}» para as ver como de baixo.",
   "fallback.help.inner":
-    "As camadas internas foram fotografadas depois de desbastar a placa. O desenho do cobre coincide; nestas fotografias, os furos ficam desviados ~2-3 mil das vias desenhadas (o desvio das camadas internas do fabricante da placa original).",
+    "As camadas internas foram fotografadas depois de desbastar a placa. O desenho do cobre coincide; nestas fotografias, os furos ficam desviados ~2-3 mil (milésimas de polegada) das vias desenhadas (o desvio das camadas internas do fabricante da placa original).",
   "fallback.help.bottom":
     "Todas as fotografias são guardadas em vista superior: uma camada inferior aparece espelhada. Use «{bottom}» para a ver como de baixo.",
   "fallback.keys":

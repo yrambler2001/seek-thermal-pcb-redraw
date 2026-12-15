@@ -53,7 +53,7 @@ export default {
   /* The link to a part's datasheet. */
   "link.datasheet": "hoja de datos",
   /* Buttons: zoom the view to the selected part / net; clear the selection (Esc: the key that does it too). */
-  "sel.zoomTo": "acercar",
+  "sel.zoomTo": "encuadrar",
   "sel.clear": "deseleccionar",
   "sel.clearEsc": "deseleccionar (Esc)",
   /* Where a pad's, via's or pin's net name would be, when it has none. */

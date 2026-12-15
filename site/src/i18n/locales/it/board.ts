@@ -120,10 +120,10 @@ export default {
   /* Downloads. {tag}: the release tag. */
   "dl.fromRelease": "Dalla versione {tag}",
   "dl.releaseText":
-    "I progetti KiCad non sono nel repository: la CI li genera dai file delle decisioni e li pubblica come file della versione. Aprili con KiCad 10.0.x; i nomi delle cartelle contengono spazi.",
+    "I progetti KiCad non sono nel repository: l’integrazione continua (CI) li genera dai file delle decisioni e li pubblica come file della versione. Aprili con KiCad 10.0.x; i nomi delle cartelle contengono spazi.",
   /* The release's files, as the data names them (matched by the English words). */
   "dl.boardZip": "Questa scheda: progetto KiCad, file di fabbricazione, boardview, PDF dello schema, foto",
-  "dl.allZip": "Tutte le nove schede e le cinque coppie",
+  "dl.allZip": "Tutte e nove le schede e le cinque coppie",
   "dl.siteData":
     "I dati di questo sito per tutte le schede: modelli 3D, disegni degli strati, geometria, tile delle foto",
   /* After a file of a release not published yet, or missing from it. */

@@ -24,13 +24,13 @@ export default {
   "S304_18FPS+Mosaic_PCB604_REV_B.note1":
     "S304_18FPS liga P3.4 / 6 / 10 / 14 a GND: com ela, as linhas SSP0 de Mosaic_PCB604_REV_B MOSI, SCLK, SCT_NSS, MISO ficam em GND.",
   "S304_18FPS+Mosaic_PCB604_REV_B.contact1":
-    "GND de S304_18FPS encontra MOSI de Mosaic_PCB604_REV_B (U2 K1): mantido em nível baixo enquanto as placas estão ligadas",
+    "GND de S304_18FPS encontra MOSI de Mosaic_PCB604_REV_B (U2 K1): mantido no nível baixo enquanto as placas estão ligadas",
   "S304_18FPS+Mosaic_PCB604_REV_B.contact2":
-    "GND de S304_18FPS encontra SCLK de Mosaic_PCB604_REV_B (U2 A8 + J1): mantido em nível baixo",
+    "GND de S304_18FPS encontra SCLK de Mosaic_PCB604_REV_B (U2 A8 + J1): mantido no nível baixo",
   "S304_18FPS+Mosaic_PCB604_REV_B.contact3":
-    "GND de S304_18FPS encontra SCT_NSS de Mosaic_PCB604_REV_B (U2 A10 + J2): mantido em nível baixo",
+    "GND de S304_18FPS encontra SCT_NSS de Mosaic_PCB604_REV_B (U2 A10 + J2): mantido no nível baixo",
   "S304_18FPS+Mosaic_PCB604_REV_B.contact4":
-    "GND de S304_18FPS encontra MISO de Mosaic_PCB604_REV_B (através de R2 para U2 K2, BOOT0): mantido em nível baixo",
+    "GND de S304_18FPS encontra MISO de Mosaic_PCB604_REV_B (através de R2 para U2 K2, BOOT0): mantido no nível baixo",
   "S304_9FPS+Mosaic_PCB604_REV_B.split":
     "S304_9FPS + Mosaic_PCB604_REV_B = uma variante dividida da placa Compact_Pro_PN_714_REV_D: o bloco do chip de 23 contactos de Compact_Pro_PN_714_REV_D passa para a placa de sensor.",
   "S304_Nano_27FPS+Nano_PCB5070_REV_8.split":

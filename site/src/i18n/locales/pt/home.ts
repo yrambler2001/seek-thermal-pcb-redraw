@@ -7,7 +7,7 @@ export default {
     "Quatro placas de câmara (principais) e cinco placas de sensor, cada uma redesenhada no KiCad 10 a partir de fotografias do original, camada a camada: cobre, contorno, furos, máscara de solda, serigrafia e netlist. Veja cada camada tal como o KiCad a desenha e tal como foi fotografada, o modelo 3D, o boardview e o esquema; os ficheiros estão na versão publicada.",
   /* Said only where a mouse or a pen can hover (not on touch screens): each tile's picture has four invisible zones. */
   "intro.hover":
-    "Aponte para a imagem de um mosaico: a metade de cima mostra o redesenho, a de baixo a fotografia do original; a metade esquerda a face superior, a direita a face inferior (vista de baixo).",
+    "Aponte para a imagem de um cartão: a metade de cima mostra o redesenho, a de baixo a fotografia do original; a metade esquerda a face superior, a direita a face inferior (vista de baixo).",
   /* The intro with the hover sentence after it: {text} is intro.text, {hover} intro.hover. */
   "intro.withHover": "{text} {hover}",
 

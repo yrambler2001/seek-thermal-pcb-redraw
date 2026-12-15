@@ -120,7 +120,7 @@ export default {
   /* Downloads. {tag}: the release tag. */
   "dl.fromRelease": "De la versión {tag}",
   "dl.releaseText":
-    "Los proyectos de KiCad no están en el repositorio: el CI los genera a partir de los archivos de decisiones y los publica como archivos de la versión. Ábrelos con KiCad 10.0.x; los nombres de las carpetas contienen espacios.",
+    "Los proyectos de KiCad no están en el repositorio: la integración continua (CI) los genera a partir de los archivos de decisiones y los publica como archivos de la versión. Ábrelos con KiCad 10.0.x; los nombres de las carpetas contienen espacios.",
   /* The release's files, as the data names them (matched by the English words). */
   "dl.boardZip": "Esta placa: proyecto de KiCad, archivos de fabricación, boardview, PDF del esquema, fotos",
   "dl.allZip": "Las nueve placas y los cinco pares",

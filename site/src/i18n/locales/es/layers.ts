@@ -58,9 +58,9 @@ export default {
   "help.xray":
     "X-ray 1 es la radiografía sin procesar de toda la placa (todas las capas a la vez; el cobre y las vías, oscuros), la foto de las capas internas; 2-4 son sus renderizados (2 contraste global, cobre oscuro; 3 + detalle local; 4 solo el detalle local, cobre más claro).",
   "help.inner":
-    "Fotos de las capas internas: el dibujo del cobre coincide; los taladros quedan a ~2-3 mil de las vías dibujadas (el desfase de las capas internas del fabricante del original).",
+    "Fotos de las capas internas: el dibujo del cobre coincide; los taladros quedan a ~2-3 mil (milésimas de pulgada) de las vías dibujadas (el desfase de las capas internas del fabricante del original).",
   keys:
-    "Pasar el puntero: lo que hay debajo; clic en un pad / pista / vía / zona: su red en todas las capas de cobre; clic en un componente: sus pines. Teclas: flechas, + / -, 0, Space cara, r / R, h / v, [ ], / buscar, Esc, F pantalla completa.",
+    "Pasar el puntero: lo que hay debajo; clic en un pad / una pista / una vía / una zona: su red en todas las capas de cobre; clic en un componente: sus pines. Teclas: flechas, + / -, 0, Space cara, r / R, h / v, [ ], / buscar, Esc, F pantalla completa.",
 
   /* The selection panel (right) with nothing selected. */
   "sel.hint":
@@ -81,7 +81,7 @@ export default {
   "fallback.help.photos":
     "Una foto del original sola, alineada con la placa (sin dibujo de KiCad). Las fotos se guardan en vista superior: las fotos de la cara inferior aparecen reflejadas; usa «{bottom}» para verlas como desde abajo.",
   "fallback.help.inner":
-    "Las capas internas se fotografiaron tras desbastar la placa. El dibujo del cobre coincide; en estas fotos los taladros quedan a ~2-3 mil de las vías dibujadas (el desfase de las capas internas del fabricante de la placa original).",
+    "Las capas internas se fotografiaron tras desbastar la placa. El dibujo del cobre coincide; en estas fotos los taladros quedan a ~2-3 mil (milésimas de pulgada) de las vías dibujadas (el desfase de las capas internas del fabricante de la placa original).",
   "fallback.help.bottom":
     "Todas las fotos se guardan en vista superior: una capa inferior aparece reflejada. Usa «{bottom}» para verla como desde abajo.",
   "fallback.keys":

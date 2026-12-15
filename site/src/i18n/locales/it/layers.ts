@@ -58,7 +58,7 @@ export default {
   "help.xray":
     "X-ray 1 è la radiografia grezza dell’intera scheda (tutti gli strati insieme; rame e via scuri), la foto degli strati interni; 2-4 sono i suoi rendering (2 contrasto globale, rame scuro; 3 + dettaglio locale; 4 solo il dettaglio locale, rame più chiaro).",
   "help.inner":
-    "Foto degli strati interni: il disegno del rame coincide; i fori sono spostati di ~2-3 mil rispetto alle via disegnate (lo scostamento degli strati interni del produttore dell’originale).",
+    "Foto degli strati interni: il disegno del rame coincide; i fori sono spostati di ~2-3 mil (millesimi di pollice) rispetto alle via disegnate (lo scostamento degli strati interni del produttore dell’originale).",
   keys:
     "Passa il puntatore: ciò che c’è sotto; clic su una piazzola / pista / via / zona: il suo collegamento su tutti gli strati di rame; clic su un componente: i suoi pin. Tasti: frecce, + / -, 0, Space lato, r / R, h / v, [ ], / cerca, Esc, F schermo intero.",
 
@@ -81,7 +81,7 @@ export default {
   "fallback.help.photos":
     "Una foto dell’originale da sola, allineata alla scheda (senza disegno di KiCad). Le foto sono salvate in vista dall’alto: le foto del lato inferiore appaiono speculari; usa «{bottom}» per vederle come da sotto.",
   "fallback.help.inner":
-    "Gli strati interni sono stati fotografati dopo aver levigato la scheda. Il disegno del rame coincide; in queste foto i fori sono spostati di ~2-3 mil rispetto alle via disegnate (lo scostamento degli strati interni del produttore della scheda originale).",
+    "Gli strati interni sono stati fotografati dopo aver levigato la scheda. Il disegno del rame coincide; in queste foto i fori sono spostati di ~2-3 mil (millesimi di pollice) rispetto alle via disegnate (lo scostamento degli strati interni del produttore della scheda originale).",
   "fallback.help.bottom":
     "Tutte le foto sono salvate in vista dall’alto: uno strato inferiore appare speculare. Usa «{bottom}» per vederlo come da sotto.",
   "fallback.keys":

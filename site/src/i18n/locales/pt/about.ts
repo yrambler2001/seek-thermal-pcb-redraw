@@ -33,7 +33,7 @@ export default {
 
   "credits.title": "Créditos",
   "credits.models":
-    "Os modelos de componentes padrão nas vistas 3D vêm da biblioteca do KiCad (CC-BY-SA-4.0 com a exceção das bibliotecas do KiCad para projetos e ficheiros gerados). Os chips dos sensores, o obturador, os conectores, os filtros e as matrizes de ferrites são modelos próprios do autor, desenhados a partir das fichas técnicas dos componentes.",
+    "Os modelos de componentes padrão nas vistas 3D vêm da biblioteca do KiCad (CC-BY-SA-4.0 com a cláusula de exceção das bibliotecas do KiCad para projetos e ficheiros gerados). Os chips dos sensores, o obturador, os conectores, os filtros e as matrizes de ferrites são modelos próprios do autor, desenhados a partir das fichas técnicas dos componentes.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Feito com o KiCad {kicad}. O site usa React, three.js, deck.gl (com luma.gl, loaders.gl, math.gl, earcut) e Vite (MIT / ISC): <notices>os seus avisos de licença</notices>.",
@@ -42,7 +42,7 @@ export default {
   "site.title": "Este site",
   /* {tag}: the release tag; {commit}: the git commit; {built}: the build date. <repo/>: the link to the repository. */
   "site.text":
-    "Gerado pelo GitHub Actions a partir da versão `{tag}` (commit `{commit}`, {built}). Sem cookies, sem análises, sem pedidos a outros sites. Código-fonte e problemas: <repo/>.",
+    "Gerado pelo GitHub Actions a partir da versão `{tag}` (commit `{commit}`, {built}). Sem cookies, sem estatísticas de visitas, sem pedidos a outros sites. Código-fonte e problemas: <repo/>.",
 
   "cite.title": "Como citar",
 } satisfies Translation<"about", "pt">;
