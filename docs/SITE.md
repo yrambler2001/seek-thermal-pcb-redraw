@@ -1961,7 +1961,7 @@ plurals and slots.
 - **The search fields (S3)**: the left panels are 20 px wider (Layers / Boardview 250 -> 270 px, Schematic 230 ->
   250 px; section 29's widths), the hint is the panel's small size (0.85em), the field's side padding 6 px, and
   Chrome's clear button (x) takes no room while the field is empty (it kept 14 px of the hint). The hint now has
-  214 px in all three; the widest of the 20 languages with DejaVu Sans uses 176 (bg, Layers / Boardview) and 167
+  214 px in Layers and Boardview, 194 in the Schematic; the widest of the 20 languages with DejaVu Sans uses 176 (bg, Layers / Boardview) and 167
   (hu, Schematic). Room for the words the translators cut: the plausible full hints measure 183-212 px (bg, ro, ru,
   uk, hu, et, sl, fr, es, pt, lv: they fit), lt 230 and it 262 (they do not). A longer hint ends in an ellipsis, and
   the tests fail on it.
