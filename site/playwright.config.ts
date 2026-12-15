@@ -22,8 +22,10 @@ export default defineConfig({
   reporter: [["list"]],
   // CI: the screenshot at a failure and the retry's trace go into test-results/, which pages.yml uploads when the smoke
   // tests fail (a CI-only failure can be read; the v1.2.0 run had none). Nothing recorded on a passing first try.
+  // locale en-US: navigator.languages is English on any machine, so the site picks English (docs/SITE.md section 45) and
+  // the tests keep asserting English once other languages exist; the i18n tests set their own languages
   use: {
-    baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, ...sw,
+    baseURL: "http://localhost:5179/seek-thermal-pcb-redraw/", channel, locale: "en-US", ...sw,
     trace: ci ? "on-first-retry" : "off", screenshot: ci ? "only-on-failure" : "off",
   },
   projects: [
