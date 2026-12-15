@@ -25,7 +25,7 @@ export default {
 
   /* The 3D tab's two modes (a button pair; lower case, as a phrase). */
   "mode.label": "Vista 3D",
-  "mode.parts": "la scheda con i suoi componenti",
+  "mode.parts": "la scheda con i componenti",
   "mode.stack": "i suoi strati, separati",
   "loading.3d": "Caricamento del visualizzatore 3D...",
   "loading.layers": "Caricamento del visualizzatore degli strati...",
