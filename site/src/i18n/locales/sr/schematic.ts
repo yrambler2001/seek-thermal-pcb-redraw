@@ -46,6 +46,6 @@ export default {
   "count.pins": { one: "{count} pin", few: "{count} pina", other: "{count} pinova" },
   /* On a pair's page: a part of one board in that board's Layers tab ("Slojevi": board:tab.layers) and in that board's
    * own schematic. */
-  "pair.inLayers": "{ref} u Slojevima ({board})",
+  "pair.inLayers": "{ref} u kartici „Slojevi“ ({board})",
   "pair.ownSchematic": "u sopstvenoj šemi",
 } satisfies Translation<"schematic", "sr">;

@@ -62,7 +62,7 @@ export default {
   "facts.thickness": "Grosime",
   "facts.thicknessValue": "{mm} mm",
   "facts.finish": "Finisaj",
-  "facts.maskSilk": "Mască de lipire / serigrafie",
+  "facts.maskSilk": "Mască de lipit / serigrafie",
   /* The silkscreen's colour as KiCad's stack-up names it. */
   "facts.colourWhite": "Alb",
   "facts.parts": "Componente",

@@ -85,7 +85,7 @@ export default {
   /* The sliders' tooltips. "Culori, mai jos": the drawer's Colours section (colours.summary). */
   "contrast.offTitle": "Oprit: culoarea cuprului este setată manual (Culori, mai jos)",
   "contrast.title": "Cu cât este mai deschis cuprul de sub mască decât masca simplă (0 = auto)",
-  "gloss.title": "Luciul măștii (iluminare mat moale și satinată)",
+  "gloss.title": "Luciul măștii (la iluminarea „Mat moale” și „Satinat”)",
   "partsLight.title": "Cât de luminoase sunt componentele față de placă",
   "partsGloss.title":
     "Cât de lucioase sunt componentele: corpurile din plastic, pinii metalici și bobina, împreună (0 = complet mat, 1 = ca în modele, mai mult = mai lucios)",

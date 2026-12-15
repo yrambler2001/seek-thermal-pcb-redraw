@@ -23,7 +23,7 @@ export default {
   /* ... a checkbox: the parts shown ... */
   parts: "komponente",
   /* ... and the help. F: the key. */
-  keys: "Prevlačenje = rotacija, desno prevlačenje / dva prsta = pomeranje, točkić / štipanje = zum; kliknite na komponentu; F = ceo ekran.",
+  keys: "Prevlačenje = rotacija, prevlačenje desnim tasterom / dva prsta = pomeranje, točkić / štipanje = zum; kliknite na komponentu; F = ceo ekran.",
   /* Phones load the model on a tap; {size}: common:size.* (1,4 MB). */
   gate: "Učitaj 3D model ({size})",
   /* The status line over the view. {size}: common:size.*; {error}: the browser's own message (English, as it comes). */

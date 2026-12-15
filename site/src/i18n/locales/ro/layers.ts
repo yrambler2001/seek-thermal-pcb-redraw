@@ -14,7 +14,7 @@ export default {
   "panel.layersInSentence": "de straturi",
   /* The panel's groups of layers (legends). */
   "group.copper": "Cupru",
-  "group.mask": "Mască de lipire",
+  "group.mask": "Mască de lipit",
   "group.silk": "Serigrafie",
   "group.xray": "Raze X",
   "group.photos": "Fotografii",

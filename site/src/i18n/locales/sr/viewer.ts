@@ -47,7 +47,7 @@ export default {
   photoCredit: "Fotografija: {owner}, {licence}, poravnata sa pločom",
 
   /* Links from a selected part or net to the same part / net in the other tabs ("Slojevi": board:tab.layers). */
-  "link.layers": "u Slojevima",
+  "link.layers": "u kartici „Slojevi“",
   "link.schematic": "u šemi",
   "link.3d": "u 3D prikazu",
   "link.stack": "u 3D prikazu razmaknutih slojeva",

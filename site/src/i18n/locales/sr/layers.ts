@@ -46,7 +46,7 @@ export default {
   /* A checkbox: each part's outline drawn over the view (and its tooltip). */
   "outlines.label": "obrisi komponenata",
   "outlines.title":
-    "telo svake komponente (njen Fab crtež, inače njena zona zauzeća (courtyard), inače okvir njenih padova: kao u Boardview)",
+    "telo svake komponente (njen Fab crtež, inače njena zona zauzeća (courtyard), inače okvir njenih padova: kao u Boardviewu)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
   "search.placeholder": "oznaka, MPN, mreža; Enter",
@@ -60,7 +60,7 @@ export default {
   "help.xray":
     "X-ray 1 je sirovi rendgenski snimak cele ploče (svi slojevi odjednom; bakar i vije su tamni), fotografija unutrašnjih slojeva; 2-4 su njegove obrade (2 globalni kontrast, bakar taman; 3 + lokalni detalji; 4 samo lokalni detalji, bakar svetliji).",
   "help.inner":
-    "Fotografije unutrašnjih slojeva: bakarni crtež se poklapa; izbušene rupe su pomerene ~2-3 mil od nacrtanih vija (pomak unutrašnjih slojeva iz fabrike originala).",
+    "Fotografije unutrašnjih slojeva: bakarni crtež se poklapa; izbušene rupe su pomerene ~2-3 mil od nacrtanih vija (pomeraj unutrašnjih slojeva iz fabrike originala).",
   keys:
     "Pokazivač: šta je ispod njega; klik na pad / vod / viju / zonu: mreža kojoj pripada, na svakom bakarnom sloju; klik na komponentu: njeni pinovi. Tasteri: strelice, + / -, 0, Space strana, r / R, h / v, [ ], / pretraga, Esc, F ceo ekran.",
 
@@ -84,7 +84,7 @@ export default {
   "fallback.help.photos":
     "Jedna fotografija originala, sama, poravnata sa pločom (bez KiCad crteža). Fotografije se čuvaju u pogledu odozgo: fotografije donje strane izgledaju preslikano; koristite „{bottom}“ da biste ih videli kao odozdo.",
   "fallback.help.inner":
-    "Unutrašnji slojevi su fotografisani posle brušenja ploče. Bakarni crtež se poklapa; na ovim fotografijama izbušene rupe su pomerene ~2-3 mil od nacrtanih vija (pomak unutrašnjih slojeva iz fabrike originalne ploče).",
+    "Unutrašnji slojevi su fotografisani posle brušenja ploče. Bakarni crtež se poklapa; na ovim fotografijama izbušene rupe su pomerene ~2-3 mil od nacrtanih vija (pomeraj unutrašnjih slojeva iz fabrike originalne ploče).",
   "fallback.help.bottom":
     "Sve fotografije se čuvaju u pogledu odozgo: donji sloj izgleda preslikano. Koristite „{bottom}“ da biste ga videli kao odozdo.",
   "fallback.keys":

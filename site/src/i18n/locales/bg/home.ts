@@ -27,5 +27,5 @@ export default {
   "pairs.text":
     "Всяка сензорна платка се включва в основна платка; схемите на двойките показват двете платки като една обща схема.",
   /* After a pair's link: {board} is the complete board (one board in the original camera) the pair splits in two. */
-  "pairs.splitOf": "(разделен на две вариант на {board})",
+  "pairs.splitOf": "(разделен вариант на {board})",
 } satisfies Translation<"home", "bg">;

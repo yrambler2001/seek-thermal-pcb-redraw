@@ -4,7 +4,7 @@ import type { Translation } from "../../types";
 export default {
   "intro.title": "Nouă plăci Seek Thermal, redesenate în KiCad",
   "intro.text":
-    "Patru plăci de cameră (principale) și cinci plăci de senzor, fiecare redesenată în KiCad 10 după fotografii ale originalului, strat cu strat: cupru, contur, găuri, mască de lipire, serigrafie și lista de rețele. Priviți fiecare strat așa cum îl desenează KiCad și așa cum a fost fotografiat, modelul 3D, Boardview și schema; fișierele se află în versiunea publicată.",
+    "Patru plăci de cameră (principale) și cinci plăci de senzor, fiecare redesenată în KiCad 10 după fotografii ale originalului, strat cu strat: cupru, contur, găuri, mască de lipit, serigrafie și lista de rețele. Priviți fiecare strat așa cum îl desenează KiCad și așa cum a fost fotografiat, modelul 3D, Boardview și schema; fișierele se află în versiunea publicată.",
   /* Said only where a mouse or a pen can hover (not on touch screens): each tile's picture has four invisible zones. */
   "intro.hover":
     "Duceți cursorul pe imaginea unei plăci: jumătatea de sus arată redesenarea, cea de jos fotografia originalului; jumătatea stângă arată fața superioară, cea dreaptă fața inferioară (văzută de dedesubt).",

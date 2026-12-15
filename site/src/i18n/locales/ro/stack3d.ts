@@ -15,7 +15,7 @@ export default {
   /* The picked net: "rețeaua" then its name (<net/>: the name, bold), then a "deselectare" button. */
   net: "rețeaua <net/>",
   /* The planes' order and the help; {layers}: the layer names, top to bottom, as a list. */
-  order: "De sus în jos: {layers}. Faceți clic pe o via sau pe cupru pentru rețeaua lui.",
+  order: "De sus în jos: {layers}. Faceți clic pe un via sau pe cupru pentru rețeaua lui.",
   /* The view's name for screen readers; {board}: the board's id. */
   label: "Straturile plăcii {board}, depărtate",
 } satisfies Translation<"stack3d", "ro">;

@@ -35,7 +35,7 @@ export default {
 
   "credits.title": "Zasluge",
   "credits.models":
-    "Modeli standardnih komponenata u 3D prikazima potiču iz KiCad biblioteke (CC-BY-SA-4.0, uz izuzetak KiCad biblioteka za dizajne i generisane datoteke). Goli čipovi senzora, zatvarač, konektori, filteri i nizovi feritnih perli autorovi su sopstveni modeli, nacrtani prema tehničkim listovima komponenata.",
+    "Modeli standardnih komponenata u 3D prikazima potiču iz KiCad biblioteke (CC-BY-SA-4.0, sa licencnim izuzetkom KiCad biblioteka za dizajne i generisane datoteke). Goli čipovi senzora, zatvarač, konektori, filteri i nizovi feritnih perli autorovi su sopstveni modeli, nacrtani prema tehničkim listovima komponenata.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Napravljeno u KiCadu {kicad}. Sajt koristi React, three.js, deck.gl (sa luma.gl, loaders.gl, math.gl, earcut) i Vite (MIT / ISC): <notices>njihova obaveštenja o licencama</notices>.",

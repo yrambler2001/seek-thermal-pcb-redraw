@@ -61,7 +61,7 @@ export default {
   "panel.infoLabel": "Informații Boardview",
   /* A search with several nets: the list's heading; a search with no match. {query}: what was typed. */
   "found.title": "Rețele care corespund cu „{query}”",
-  "found.none": "Nimic găsit",
+  "found.none": "Niciun rezultat",
   "found.noneText": "Nicio componentă, rețea sau MPN de pe {board} nu corespunde cu „{query}”.",
   /* A clicked pad's line over its net: {pad} (U2.A1), its pin's name {name}, <part/> the part's reference (a link). */
   "net.clicked": "clic: pad-ul {pad} de pe <part/>",
@@ -86,7 +86,7 @@ export default {
   /* Nothing selected: the help, then the board's size ({parts} common:count.parts, {pads} common:count.pads, {nets}
    * boardview:count.nets, {vias} boardview:count.vias). */
   hint:
-    "Faceți clic pe un pad sau pe o via: rețeaua lor (pad-urile ei de pe cealaltă față apar ca inele punctate). Faceți clic pe o componentă: datele și pinii ei. Vederea de jos este văzută de dedesubt (în oglindă stânga-dreapta). Cursor deasupra: ce se află sub indicator.",
+    "Faceți clic pe un pad sau pe un via: rețeaua lui (pad-urile ei de pe cealaltă față apar ca inele punctate). Faceți clic pe o componentă: datele și pinii ei. Vederea de jos este văzută de dedesubt (în oglindă stânga-dreapta). Cursor deasupra: ce se află sub indicator.",
   summary: "{parts}, {pads}, {nets}, {vias}.",
   "count.nets": { one: "{count} rețea", few: "{count} rețele", other: "{count} de rețele" },
   "count.vias": { one: "{count} via", few: "{count} via-uri", other: "{count} de via-uri" },
