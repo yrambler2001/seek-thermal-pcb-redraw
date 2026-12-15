@@ -13,7 +13,7 @@ export default {
   "panel.sheetsInSentence": "Listy",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match ({query}: what was
    * typed). */
-  "search.placeholder": "reference či text; Enter",
+  "search.placeholder": "reference nebo text; Enter",
   "search.label": "Hledat ve schématu",
   "search.miss": "Žádný text na listech neodpovídá „{query}“.",
   /* The top sheet's name, where KiCad names it "/" (the sheet tree, the path over the drawing, the info line; KiCad cs:

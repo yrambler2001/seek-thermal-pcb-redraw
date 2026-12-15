@@ -14,7 +14,7 @@ export default {
   "panel.sheetsInSentence": "Listi",
   /* The search field (Enter: the key) and its name for screen readers; a search with no match ({query}: what was
    * typed). */
-  "search.placeholder": "oznaka, besedilo; Enter",
+  "search.placeholder": "oznaka ali besedilo; Enter",
   "search.label": "Iskanje po shemi",
   "search.miss": "Nobeno besedilo na listih se ne ujema z »{query}«.",
   /* The top sheet's name, where KiCad names it "/" (the sheet tree, the path over the drawing, the info line; a name

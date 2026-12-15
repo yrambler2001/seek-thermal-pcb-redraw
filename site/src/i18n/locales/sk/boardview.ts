@@ -13,7 +13,7 @@ export default {
   "panel.view": "Zobrazenie",
   "panel.viewInSentence": "Zobrazenie",
   /* The search field (Enter: the key). */
-  "search.placeholder": "súčiastka, spoj, MPN; Enter",
+  "search.placeholder": "súčiastka, spoj alebo MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "prekovy",
   "show.other": "druhá strana, slabo",

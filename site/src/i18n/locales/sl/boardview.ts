@@ -12,7 +12,7 @@ export default {
   "panel.view": "Pogled",
   "panel.viewInSentence": "Pogled",
   /* The search field (Enter: the key). */
-  "search.placeholder": "oznaka, vozlišče, MPN",
+  "search.placeholder": "oznaka, vozlišče ali MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "skoznje luknje",
   "show.other": "druga stran, bledo",
@@ -24,7 +24,7 @@ export default {
   "orient.flipH": "Prezrcali levo-desno",
   "orient.flipV": "Prezrcali gor-dol",
   "orient.rotationLabel": "Zasuk, stopinje",
-  "zoom.fitTitle": "prilagodi (0)",
+  "zoom.fitTitle": "cela plošča (0)",
   /* The colour key (a legend, then one line per colour of the drawing). */
   "key.label": "Barve",
   "key.padTop": "otoček (zgoraj)",

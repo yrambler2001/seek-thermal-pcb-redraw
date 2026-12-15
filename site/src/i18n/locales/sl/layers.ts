@@ -49,7 +49,7 @@ export default {
   "outlines.title": "telo vsake komponente (njena risba v sloju Fab, sicer njeno zaščitno območje, sicer okvir okoli njenih otočkov: kot v zavihku Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "oznaka, MPN, vozlišče",
+  "search.placeholder": "oznaka, MPN ali vozlišče; Enter",
   "search.miss": "Na plošči {board} se nič ne ujema z »{query}«.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm, three decimals), a copper zone; {net} the net
    * (or viewer:noNet), {layer} the layer's name. A pad's tooltip has no words of its own. */

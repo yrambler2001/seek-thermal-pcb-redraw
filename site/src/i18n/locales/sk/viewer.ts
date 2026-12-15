@@ -24,12 +24,12 @@ export default {
   /* The rotation slider; {deg}: whole degrees, 0-359. */
   "orient.rotation": "otočenie {deg}°",
   /* A button: back to the board's default orientation (and its tooltip). */
-  "orient.reset": "pôvodná",
+  "orient.reset": "predvolená",
   "orient.resetTitle": "predvolená orientácia dosky, bez prevrátenia",
   "zoom.in": "Priblížiť",
   "zoom.out": "Oddialiť",
   /* A button: the whole board in the view. */
-  "zoom.fit": "všetko",
+  "zoom.fit": "celá doska",
 
   /* The info line under the view: which side is seen ... */
   "info.top": "pohľad zhora",

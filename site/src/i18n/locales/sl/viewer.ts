@@ -30,7 +30,7 @@ export default {
   "zoom.in": "Povečaj",
   "zoom.out": "Pomanjšaj",
   /* A button: the whole board in the view. */
-  "zoom.fit": "vse",
+  "zoom.fit": "cela plošča",
 
   /* The info line under the view: which side is seen ... */
   "info.top": "pogled od zgoraj",
@@ -80,7 +80,7 @@ export default {
   /* After the side, for a part marked "do not populate" (komponenta: feminine). */
   "part.notFitted": "ni nameščena",
   /* The pins table's columns: the pin's number, its name, its net. */
-  "pins.pin": "št.",
+  "pins.pin": "priključek",
   "pins.name": "ime",
   "pins.net": "vozlišče",
 } satisfies Translation<"viewer", "sl">;

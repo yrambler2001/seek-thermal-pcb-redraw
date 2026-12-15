@@ -49,7 +49,7 @@ export default {
   "outlines.title": "telo každej súčiastky (jej kresba vo vrstve Fab, inak jej montážna oblasť, inak obdĺžnik okolo jej plôšok: ako v Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "súčiastka, MPN, spoj; Enter",
+  "search.placeholder": "súčiastka, MPN alebo spoj; Enter",
   "search.miss": "Na doske {board} nič nezodpovedá „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm, three decimals), a copper zone; {net} the net
    * (or viewer:noNet), {layer} the layer's name. A pad's tooltip has no words of its own. */

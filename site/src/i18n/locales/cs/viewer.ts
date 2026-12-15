@@ -29,7 +29,7 @@ export default {
   "zoom.in": "Přiblížit",
   "zoom.out": "Oddálit",
   /* A button: the whole board in the view. */
-  "zoom.fit": "vše",
+  "zoom.fit": "celá deska",
 
   /* The info line under the view: which side is seen ... */
   "info.top": "pohled shora",

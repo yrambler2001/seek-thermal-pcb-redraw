@@ -12,7 +12,7 @@ export default {
   "panel.view": "Zobrazení",
   "panel.viewInSentence": "Zobrazení",
   /* The search field (Enter: the key). */
-  "search.placeholder": "součástka, síť, MPN; Enter",
+  "search.placeholder": "součástka, síť nebo MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "prokovy",
   "show.other": "druhá strana, slabě",
