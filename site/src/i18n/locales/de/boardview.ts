@@ -13,7 +13,7 @@ export default {
   "panel.view": "Ansicht",
   "panel.viewInSentence": "Ansicht",
   /* The search field (Enter: the key). */
-  "search.placeholder": "Bauteil, Netz, MPN; Enter",
+  "search.placeholder": "Bauteil, Netz oder MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "Vias",
   "show.other": "die andere Seite, blass",

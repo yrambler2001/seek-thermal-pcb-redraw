@@ -48,7 +48,7 @@ export default {
     "der Körper jedes Bauteils (seine Fab-Zeichnung, sonst seine Sperrfläche, sonst das Rechteck um seine Pads: wie im Boardview)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "Bauteil, MPN, Netz; Enter",
+  "search.placeholder": "Bauteil, MPN oder Netz; Enter",
   "search.miss": "Nichts auf {board} passt zu „{query}“.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone; {net}, {layer}. */
   "tip.via": "Via · {net}",

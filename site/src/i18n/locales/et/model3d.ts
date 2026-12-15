@@ -53,9 +53,9 @@ export default {
   "drawer.yours": "Teie sätted",
   "start.default": "Selle plaadi vaikimisi välimus",
   "start.outline": "Õhukese kontuuriga",
-  "start.orthographic": "Ortograafiline (nagu KiCad)",
+  "start.orthographic": "Ortograafiline kaamera (nagu KiCadis)",
   /* Only on the dev server. */
-  "start.old": "Vana välimus (arendussait)",
+  "start.old": "Vana välimus (ainult arendussaidil)",
   /* Three lists: the lighting, the colours (a palette), the outline round the copper. */
   "field.lighting": "Valgustus",
   "field.palette": "Värvid",
@@ -64,8 +64,8 @@ export default {
   "rig.L1": "Valgustamata (täpsed värvid)",
   "rig.L3": "Satiin",
   "rig.L0": "Stuudio (läikiv, peegeldused)",
-  "pal.PB": "Sinine (sinistel plaatidel)",
-  "pal.PG": "Roheline (rohelistel plaatidel)",
+  "pal.PB": "Sinine (siniste plaatide vaikimisi)",
+  "pal.PG": "Roheline (roheliste plaatide vaikimisi)",
   "pal.P1": "Selle plaadi mõõdetud värvid",
   "pal.P2": "Võrdlusvärvid",
   "pal.P3": "KiCadi värvid",
@@ -76,8 +76,8 @@ export default {
   "slider.light": "Valgus",
   "slider.contrast": "Kontrast",
   "slider.gloss": "Läige",
-  "slider.partsLight": "Kompo\u00ADnentide heledus",
-  "slider.partsGloss": "Kompo\u00ADnentide läige",
+  "slider.partsLight": "Komponentide heledus",
+  "slider.partsGloss": "Komponentide läige",
   "slider.fov": "Vaateväli",
   "slider.outlineWidth": "Kontuuri laius",
   /* The contrast's value: off (a copper colour set by hand), or auto with the ratio in effect ({ratio}: 1,98). */

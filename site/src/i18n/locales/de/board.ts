@@ -26,7 +26,7 @@ export default {
   /* The 3D tab's two modes (a button pair; lower case in English, as a phrase). */
   "mode.label": "3D-Ansicht",
   "mode.parts": "die Platine mit ihren Bauteilen",
-  "mode.stack": "ihre Lagen, aufgefächert",
+  "mode.stack": "ihre Lagen, auseinandergezogen",
   "loading.3d": "3D-Betrachter wird geladen...",
   "loading.layers": "Lagen-Betrachter wird geladen...",
   "loading.boardview": "Boardview wird geladen...",

@@ -14,7 +14,7 @@ export default {
   "panel.view": "Nézet",
   "panel.viewInSentence": "nézet",
   /* The search field (Enter: the key). */
-  "search.placeholder": "alkatrész, hálózat, MPN",
+  "search.placeholder": "alkatrész, hálózat, MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "viák",
   "show.other": "a másik oldal, halványan",

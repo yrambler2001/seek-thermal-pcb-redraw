@@ -49,7 +49,7 @@ export default {
     "minden alkatrész teste (a Fab-rajza, ennek híján a helyigény-kontúrja, ennek híján a forrszemeit befoglaló téglalap: ahogy a Boardview-ban)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "alkatrész, MPN, hálózat",
+  "search.placeholder": "alkatrész, MPN, hálózat; Enter",
   "search.miss": "Semmi sem felel meg ennek a keresésnek: „{query}” ({board}).",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone; {net}, {layer}. */
   "tip.via": "via · {net}",

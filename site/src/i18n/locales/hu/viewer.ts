@@ -24,7 +24,7 @@ export default {
   /* The rotation slider; {deg}: whole degrees, 0-359. */
   "orient.rotation": "forgatás {deg}°",
   /* A button: back to the board's default orientation (and its tooltip). */
-  "orient.reset": "alap\u00ADhelyzet",
+  "orient.reset": "alaphelyzet",
   "orient.resetTitle": "a panel alapértelmezett tájolása, tükrözés nélkül",
   "zoom.in": "Nagyítás",
   "zoom.out": "Kicsinyítés",

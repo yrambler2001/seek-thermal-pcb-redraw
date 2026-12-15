@@ -48,7 +48,7 @@ export default {
     "iga komponendi korpus (selle Fab-joonis, muidu selle kaitsetsoon, muidu selle kontaktpatjade ümbris: nagu Boardview-vaates)",
 
   /* The search field (Enter: the key). {board}: the board's id; {query}: what was typed. */
-  "search.placeholder": "komponent, MPN, võrk",
+  "search.placeholder": "komponent, MPN või võrk; Enter",
   "search.miss": "Plaadil {board} ei vasta päringule „{query}“ midagi.",
   /* The tooltip of what is under the pointer: a via, a track ({width}: mm), a copper zone; {net}, {layer}. */
   "tip.via": "läbiviik · {net}",

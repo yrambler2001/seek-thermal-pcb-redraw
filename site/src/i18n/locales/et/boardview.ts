@@ -13,7 +13,7 @@ export default {
   "panel.view": "Vaade",
   "panel.viewInSentence": "Vaade",
   /* The search field (Enter: the key). */
-  "search.placeholder": "komponent, võrk, MPN",
+  "search.placeholder": "komponent, võrk või MPN; Enter",
   /* Show: three checkboxes. */
   "show.vias": "läbiviigud",
   "show.other": "teine pool, tuhmilt",
