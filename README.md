@@ -8,6 +8,15 @@ holes, solder mask, silkscreen and netlist follow the original as closely as the
 layer beside the aligned photos and X-rays, the boardview, the schematics and the downloads, in the browser (no
 KiCad needed). The site is built from the latest release (`site/`, docs/SITE.md).
 
+The site is in English, Čeština, Deutsch, Eesti, Español, Français, Italiano, Latviešu, Lietuvių, Magyar, Polski,
+Português (European), Română, Slovenčina, Slovenščina, Srpski, Български, Русский, Українська and 简体中文. It opens in
+your browser's language, or in English when the site does not have it; the language switch next to the theme switch
+picks another one, and this browser remembers it. To link to one language, put `?lang=` and its code (`en`, `cs`,
+`de`, `et`, `es`, `fr`, `it`, `lv`, `lt`, `hu`, `pl`, `pt`, `ro`, `sk`, `sl`, `sr`, `bg`, `ru`, `uk` or `zh-Hans`)
+before the `#`: https://yrambler2001.github.io/seek-thermal-pcb-redraw/?lang=de#/ opens the boards in German. Names
+from the boards themselves (references, nets, pins, layers such as F.Cu, part values, file names) and the schematic
+sheets stay as they are in every language.
+
 > **Not affiliated with Seek Thermal.** This project is not affiliated with, endorsed by or sponsored by
 > Seek Thermal, Inc. "Seek Thermal", "Compact", "CompactPRO", "Nano", "Mosaic" and other product names are
 > trademarks of their owners and are used here only to say which boards these redraws describe. The original board
