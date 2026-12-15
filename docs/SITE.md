@@ -1814,3 +1814,104 @@ is three rows with the dev badge (decision 8).
   Boardview, Schematic, with their panels and drawers open) to `PAGES`; the phone test's `PAGES` likewise.
 - `scripts/screens.mjs` opens its own browser context without a locale: once a language exists, a machine set to it
   would take the screenshots in it; give the context `locale: "en-US"` (or `?lang=`) when that matters.
+
+### Phase 2: the viewers' text, the pair maps' sentences (2026-12-15)
+
+The viewers' own words moved into English dictionaries, English exactly as before: the Layers tab and its fallback
+without WebGL 2 (components/Layers.tsx, LayerView.tsx), the 3D tab (Model3D.tsx with the Customise drawer, the looks'
+names in looks.ts, the axis legend in turn.ts), the layer stack (Stack3D.tsx), Boardview.tsx, Schematic.tsx (the
+board's tab and the pair page) and the pair page's board previews (BoardMini.tsx), with the info line of
+src/viewxf.ts (`orientNote`). The pair maps' sentences on a pair's page are a namespace of their own. Phase 1's seven
+namespaces were not changed (translators were writing them at the same time).
+
+| Namespace | Keys (plural entries) | What |
+| --- | --- | --- |
+| `viewer` | 47 | the words the viewers share: side, orientation, zoom, the info line, the photo credit, the links to the other tabs, a part's rows, the pins table, the selection panel |
+| `layers` | 46 (2) | Layers and its fallback (`fallback.*`) |
+| `model3d` | 94 | the 3D view, the Customise drawer, the looks' names, the axis legend |
+| `stack3d` | 7 | the layer stack |
+| `boardview` | 56 (4) | Boardview |
+| `schematic` | 25 (3) | the schematic viewer |
+| `boardMini` | 4 | the pair page's previews |
+| `pairs` | 16 | the pair maps' sentences, by pair id (data) |
+
+Decisions (and why):
+
+1. **A shared `viewer` namespace** (not one of the six planned): a word two viewers say with one meaning ("top",
+   "Rotate 90 degrees clockwise", "in the schematic", "zoom to it", a part's "replacement" row) is one key, so every
+   viewer says it alike in every language and the translators write it once. A viewer's own words stay in its
+   namespace; a key of another area with the same meaning is used as it is (Boardview's loading line
+   `board:loading.boardview`, the schematic's `common:loadingSchematic`, BoardMini's `common:noNet`, Boardview's
+   counts `common:count.parts` / `count.pads`).
+2. **English exactly as before, also where it reads oddly.** Layers' net line says "1 vias" and Boardview's "1 pad(s)":
+   these four are plural entries whose English `one` is the same as `other`, so English does not change and a
+   translation gives its real forms (the README tells the translators). Where English already chose singular or
+   plural (the schematic's wires and pins), or a count is never 1 (sheets 3-11, a board's nets and vias), they are
+   ordinary plurals.
+3. **The pair maps' sentences are translated** (phase 1 left them English, decision 5): the `pairs` namespace, keyed
+   `<pair id>.split`, `.note1` …, `.contact1` … in the data's order, English copied from pair.json; the page shows them
+   through `dataText()` as the boards' texts (`pairText()` in pages/Pair.tsx): the translation while the dictionary's
+   English is the data's, else the data's English, then marked `lang="en"`. A contact's note is also the tooltip of
+   its "open" badge in the join map.
+4. **The photos' credit** ("Photo: <owner>, CC BY-SA 4.0, aligned to the board", tools/site_data.py) is translated by
+   its form (`photoCredit()` in src/data.ts, `viewer:photoCredit`), as phase 1 matched the release labels; another
+   wording shows as it is.
+5. **What stays English, added:** "X-ray 1 raw" (the raw X-ray's name in the Layers list, beside the X-ray renders'
+   names X-ray 2 global … that are data), the 3D looks' codes, colour values, the axis letters X / Y / Z; the part
+   descriptions now carry `lang="en"` in the viewers' part panels and the 3D part card too. The top schematic sheet's
+   name "root" is the data's but a word: it translates (`schematic:root`) wherever a sheet's name shows.
+6. **A sentence that names a viewer's own button gets the button's word as a param** (`{bottom}` in the fallback's
+   help, `{render}`, `{photos}`, `{customise}` in the 3D note and the drawer), so the two never differ.
+7. **Text made outside a render follows a switch:** the 3D views' status lines are kept as functions that make the
+   text (`setStatus(() => t(...))`), the layer stack's loading line is derived at render, a search's miss keeps the
+   query and the drawer's "link copied" its key; the axis legend's `aria-label` / `title` (a canvas made by turn.ts)
+   are set again by `AxisGizmo.label()` from an effect on `lang` in Model3D and Stack3D; the hover tooltips of Layers
+   and Boardview are hidden on a switch. The canvases draw data only (refs, pin numbers, X / Y / Z): nothing to redraw.
+8. The English dictionaries are bundled (phase 1's design): the entry chunk grew from 255.2 to 270.8 kB (+5.0 kB gzip),
+   the chunks are the same as before.
+
+The checks:
+
+- `i18n_dict.spec.ts`: the `pairs` keys are built from the data like the `boards` keys (`pairText`); the `pairs`
+  namespace must equal the pair maps' sentences in pair.json; every photo credit of the data must have the form
+  `photoCredit()` translates.
+- `i18n_pseudo.spec.ts`: no `SKIP` for the previews and the schematic any more; `VIEWS` adds the viewer tabs (the 3D
+  view with the photos, a picked part and the Customise drawer open with a look that has a colour set by hand and an
+  outline; the layer stack with a net and the photos; Layers with a part and a missed search, an X-ray layer with a
+  net turned and flipped with the outlines and the swipe line, the turned board; Boardview with a part, a clicked pad
+  turned and flipped, a net it lacks, a search with several nets and one with none; schematic sheets with a part, and
+  a net on a sub-sheet with the path over the drawing and a missed search; a pair with a join row clicked), and a
+  second page opens Layers without WebGL 2 (its fallback, four views). The data strings now include the schematic,
+  the boardview and the copper's net names; the data's own translated texts (the pair sentences, the photo credit) are
+  left out; the data is subtracted longest first. The allowlist grew by two commented lines ("X-ray 1 raw", colour
+  values).
+- `i18n_phone.spec.ts`: the viewer tabs (3D, the layer stack with a net, Layers, Boardview and Schematic with a part) in
+  every language at 360 and 390 px.
+- The scripts that open a browser (`scripts/screens.mjs`, `screens3d.mjs`, `shot.mjs`, `shots.mjs`) use `locale:
+  "en-US"`, as the tests do.
+- English before and after, compared by a scratch script (work/site/i18n_p2/scripts/compare.mjs, the build of 6944ac9
+  against this one): the phase-1 pages and 20 viewer views (3D with the Customise drawer open, three looks; the layer
+  stack; Layers with a part, a net, a missed search, an X-ray layer turned and flipped, a bottom view; Boardview with
+  a part, a clicked pad, a net it lacks, two searches; schematic sheets; two pairs with a join row clicked) and five
+  views of the fallback without WebGL 2, at 1440 and 360 px: every text line, every aria-label / title / alt /
+  placeholder, every list option, the document titles, and the hover tooltips of Layers and Boardview over a grid of
+  points; 76 page loads a build, 98 views, 15003 lines and labels: 0 differences.
+
+Runs (final code, commit 6666776):
+
+| Run | Passed | Skipped | Failed / flaky | Time |
+| --- | --- | --- | --- | --- |
+| Windows (Edge), normal | 225 (48 of them i18n) | 65 | 0 / 0 | 2.4 min |
+| Windows (Edge), `CI=1` (one worker, retries) | 225 | 65 | 0 / 0 | 8.0 min |
+| Linux container (`mcr.microsoft.com/playwright:v1.66.0-noble`, DejaVu Sans, 4 CPUs, `CI=1`) | 225 | 65 | 0 / 0 | 31.8 min (memory peak 3.9 GB) |
+
+The suite has 290 tests now, 8 of them new (i18n_dict 2, i18n_pseudo 2, each on both projects; the Node-only and
+own-context ones skip on mobile). The `CI=1` run on Windows ran beside the Linux one. On the way: the pseudo test found
+the top sheet's name "root" (data) left untranslated in a sheet's name for screen readers and in a net's list of
+sheets (now `schematic:root` wherever a sheet's name shows), and its own data subtraction cutting "USB_DM_CONN" short
+after a searched "USB" (the data now subtracted longest first).
+
+For the translators of round 2: the namespaces above (`viewer`, `layers`, `model3d`, `stack3d`, `boardview`,
+`schematic`, `boardMini`, `pairs`); site/src/i18n/README.md has the conventions, the glossary (new: track, zone,
+drawing, swipe line, look, field of view, layer stack, the schematic's terms, order code) and the notes on params,
+plurals and slots.
