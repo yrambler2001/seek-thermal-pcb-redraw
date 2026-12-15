@@ -123,7 +123,7 @@ export default {
   "drawer.copy": "kopēt saiti",
   "drawer.copied": "saite nokopēta",
   "drawer.copyBlocked": "kopēšana bloķēta",
-  "drawer.reset": "atiestatīt noklusējumu",
+  "drawer.reset": "atjaunot noklusējumu",
   "drawer.everyBoard": "lietot visām platēm",
   "drawer.everyBoardTitle": "Paturēt šo izskatu šajā ierīcē visām platēm, līdz tas tiek izslēgts vai atiestatīts",
   /* The look's code: "izskats" then the code (<code/>: the code itself); its tooltip with the board's default code. */

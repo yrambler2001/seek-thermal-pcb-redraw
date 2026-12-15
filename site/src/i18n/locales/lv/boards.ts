@@ -8,13 +8,13 @@ import type { Translation } from "../../types";
 export default {
   "Mosaic_PCB604_REV_B.title": "Mosaic galvenā plate",
   "Mosaic_PCB604_REV_B.text":
-    "Kameras (galvenā) plate ar NXP LPC4330 TFBGA-100 korpusā, izmanto kopā ar četrām no sensora platēm.",
+    "Kameras (galvenā) plate ar NXP LPC4330 TFBGA-100 korpusā, ko izmanto kopā ar četrām no sensora platēm.",
   "Compact_PN_297_REV_2.title": "Seek Compact galvenā plate",
   "Compact_PN_297_REV_2.text": "Seek Compact kameras plate; attēla sensora kristāls atrodas uz pašas plates.",
   "Compact_Pro_PN_714_REV_D.title": "Seek CompactPRO galvenā plate",
   "Compact_Pro_PN_714_REV_D.text": "Seek CompactPRO kameras plate; attēla sensora kristāls atrodas uz pašas plates.",
   "Nano_PCB5070_REV_8.title": "Nano galvenā plate",
-  "Nano_PCB5070_REV_8.text": "Kameras (galvenā) plate ar USB-C spraudni, izmanto kopā ar sensora plati S304_Nano_27FPS.",
+  "Nano_PCB5070_REV_8.text": "Kameras (galvenā) plate ar USB-C spraudni, ko izmanto kopā ar sensora plati S304_Nano_27FPS.",
   "S206_32FPS.title": "S206 sensora plate, 32 FPS",
   "S206_32FPS.text":
     "Sensora plate: vienā pusē sensora kristāls bez korpusa un aizslēgs ar spoli, otrā – savienotājs starp platēm.",

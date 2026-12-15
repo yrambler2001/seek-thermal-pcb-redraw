@@ -22,7 +22,7 @@ export default {
   /* ... a checkbox: the parts shown ... */
   parts: "elementy",
   /* ... and the help. F: the key. */
-  keys: "Przeciągnij = obrót, prawy przycisk / dwa palce = przesunięcie, kółko / szczypanie = powiększenie; kliknij element; F = pełny ekran.",
+  keys: "Przeciągnij = obrót, przeciągnij prawym przyciskiem / dwoma palcami = przesunięcie, kółko / szczypanie = powiększenie; kliknij element; F = pełny ekran.",
   /* Phones load the model on a tap; {size}: common:size.* (1,4 MB). */
   gate: "Wczytaj model 3D ({size})",
   /* The status line over the view. {size}: common:size.*; {error}: the browser's own message (English, as it comes). */

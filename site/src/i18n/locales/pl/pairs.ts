@@ -12,13 +12,13 @@ export default {
   "S206_32FPS+Mosaic_PCB604_REV_B.note1":
     "Struktura z 18 polami komunikuje się przez SPI (parzysty rząd P3); nieparzysty rząd P3 (magistrala kamery 304) jest niepodłączony na S206_32FPS.",
   "S206_32FPS+Mosaic_PCB604_REV_B.contact1":
-    "P3.7 jest niepodłączony na S206_32FPS (jego jednopolowa sieć P3_7); J3.17 płytki Mosaic_PCB604_REV_B to GND",
+    "P3.7 jest niepodłączony na S206_32FPS (jego sieć P3_7 z jednym polem lutowniczym); J3.17 płytki Mosaic_PCB604_REV_B to GND",
   "S206_8FPS+Mosaic_PCB604_REV_B.split":
     "S206_8FPS + Mosaic_PCB604_REV_B = dzielony wariant płytki Compact_PN_297_REV_2: blok struktury z 18 polami z płytki Compact_PN_297_REV_2 przechodzi na płytkę czujnika.",
   "S206_8FPS+Mosaic_PCB604_REV_B.note1":
     "Struktura z 18 polami komunikuje się przez SPI (parzysty rząd P3); nieparzysty rząd P3 (magistrala kamery 304) jest niepodłączony na S206_8FPS.",
   "S206_8FPS+Mosaic_PCB604_REV_B.contact1":
-    "P3.7 jest niepodłączony na S206_8FPS (jego jednopolowa sieć P3_7); J3.17 płytki Mosaic_PCB604_REV_B to GND",
+    "P3.7 jest niepodłączony na S206_8FPS (jego sieć P3_7 z jednym polem lutowniczym); J3.17 płytki Mosaic_PCB604_REV_B to GND",
   "S304_18FPS+Mosaic_PCB604_REV_B.split":
     "S304_18FPS + Mosaic_PCB604_REV_B = dzielony wariant płytki Compact_Pro_PN_714_REV_D: blok struktury z 23 polami z płytki Compact_Pro_PN_714_REV_D przechodzi na płytkę czujnika.",
   "S304_18FPS+Mosaic_PCB604_REV_B.note1":

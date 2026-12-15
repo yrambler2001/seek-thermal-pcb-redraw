@@ -132,7 +132,7 @@ export default {
   "dl.schematicPdf": "Schema (PDF)",
   "dl.brd": "Boardview (.brd): atveriamas OpenBoardView, FlexBV ir kitose boardview žiūryklėse",
   "dl.d356": "IPC-D-356 grandinių sąrašas (.d356, KiCad eksportas): kiekviena aikštelė su jos grandine ir padėtimi",
-  "dl.glb": "3D modelis (GLB, suglaudintas meshopt)",
+  "dl.glb": "3D modelis (GLB, suglaudintas su meshopt)",
   /* Followed by the layer names (F.Cu, B.Mask, …), each a link to its SVG. */
   "dl.layers": "Sluoksnių brėžiniai (SVG, KiCad milimetrai; viewBox – nuotraukos kadras):",
   "dl.repo": "Saugykloje",

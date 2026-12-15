@@ -47,5 +47,5 @@ export default {
 
   /* The full-screen button of the viewers (Fullscreen.tsx). F and Esc are the keys: kept as they are. */
   "fullscreen.enter": "Pełny ekran (F)",
-  "fullscreen.leave": "Zamknij pełny ekran (Esc)",
+  "fullscreen.leave": "Wyjdź z pełnego ekranu (Esc)",
 } satisfies Translation<"common", "pl">;

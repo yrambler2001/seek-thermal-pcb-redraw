@@ -15,7 +15,7 @@ export default {
   "what.text":
     "Odrysowania w KiCad 10 dziewięciu płytek drukowanych z kamer termowizyjnych Seek Thermal: czterech płytek kamery (głównych) i pięciu płytek czujnika. Każdą płytkę odrysowano ze zdjęć oryginału, warstwa po warstwie. Oryginalne płytki sfotografowano pod mikroskopem, a następnie zeszlifowywano warstwa po warstwie, aby odsłonić każdą wewnętrzną warstwę miedzi; płytki czujników prześwietlono też rentgenem. Agenci AI odczytali zdjęcia i zapisali każdą decyzję projektową w plikach YAML wraz z jej dowodem na zdjęciach; skrypty przekształcają te pliki w projekty KiCad; niezależni agenci recenzenci sprawdzili każdy obszar; DRC w KiCad nie zgłasza błędów; autor przejrzał każdą płytkę w KiCad z podłożonymi zdjęciami. Szczegóły: <method/>, <sensors/>, <schematic/>.",
   untested:
-    "**Nie wyprodukowano ani nie przetestowano.** Z tych plików nie wykonano jeszcze żadnej płytki. Odrysowania ze zdjęć mogą zawierać błędy odczytu: sprawdź szczegół, zanim na nim polegasz.",
+    "**Nie wyprodukowano ani nie przetestowano.** Z tych plików nie wykonano jeszcze żadnej płytki. Odrysowania ze zdjęć mogą zawierać błędy odczytu: sprawdź szczegół, zanim zaczniesz na nim polegać.",
 
   "affiliation.title": "Brak powiązań z Seek Thermal",
   "affiliation.text":
@@ -36,7 +36,7 @@ export default {
 
   "credits.title": "Źródła",
   "credits.models":
-    "Standardowe modele elementów w widokach 3D pochodzą z biblioteki KiCad (CC-BY-SA-4.0 z wyjątkiem bibliotek KiCad dla projektów i plików wygenerowanych). Struktury czujników, migawka, złącza, filtry i zestawy koralików ferrytowych to własne modele autora, narysowane na podstawie not katalogowych elementów.",
+    "Standardowe modele elementów w widokach 3D pochodzą z biblioteki KiCad (CC-BY-SA-4.0 z klauzulą wyjątku bibliotek KiCad dla projektów i plików wygenerowanych). Struktury czujników, migawka, złącza, filtry i zestawy koralików ferrytowych to własne modele autora, narysowane na podstawie not katalogowych elementów.",
   /* {kicad}: KiCad's version (10.0.8). <notices>…</notices>: the link to the bundled libraries' licence notices. */
   "credits.tools":
     "Wykonano w KiCad {kicad}. Strona korzysta z React, three.js, deck.gl (z luma.gl, loaders.gl, math.gl, earcut) i Vite (MIT / ISC): <notices>ich informacje licencyjne</notices>.",

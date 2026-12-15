@@ -12,7 +12,7 @@ export default {
   /* The head under the board's id: the board's title (boards namespace) · this · the copper layer count · used with. */
   "head.marking": "marķējums „{marking}“",
   /* <boards/>: the linked ids of the boards it pairs with. */
-  "head.usedWith": "izmanto kopā ar <boards/>",
+  "head.usedWith": "izmantota kopā ar <boards/>",
 
   /* The tab row (its screen-reader name, then the tabs). Layers, Boardview, Schematic: the viewers' names. */
   "tabs.label": "Plates skati",

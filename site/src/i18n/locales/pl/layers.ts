@@ -85,11 +85,11 @@ export default {
   "fallback.help.xray":
     "Warstw wewnętrznych płytek czujników nie dało się sfotografować: ich zdjęciem jest zdjęcie rentgenowskie całej płytki (wszystkie warstwy naraz). X-ray 1 to surowy obraz (zdjęcie warstw wewnętrznych; miedź i przelotki ciemne), 2-4 to jego przetworzone wersje (2: jedna globalna krzywa kontrastu, miedź ciemna; 3: z dodanymi lokalnymi szczegółami; 4: same lokalne szczegóły, miedź jaśniejsza od otoczenia). Z nich odczytano miedź wewnętrzną.",
   "fallback.help.photos":
-    "Samo zdjęcie oryginału, dopasowane do płytki (bez rysunku KiCad). Zdjęcia są zapisane w widoku z góry: zdjęcia strony dolnej wyglądają na odbite lustrzanie; użyj „{bottom}”, aby zobaczyć je jak od spodu.",
+    "Samo zdjęcie oryginału, dopasowane do płytki (bez rysunku KiCad). Zdjęcia są zapisane w widoku z góry: zdjęcia strony dolnej wyglądają na odbite lustrzanie; użyj przycisku „{bottom}”, aby zobaczyć je jak od spodu.",
   "fallback.help.inner":
     "Warstwy wewnętrzne sfotografowano po zeszlifowaniu płytki. Wzór miedzi się pokrywa; wiercone otwory leżą na tych zdjęciach ~2-3 mil obok narysowanych przelotek (przesunięcie warstw wewnętrznych u producenta oryginalnej płytki).",
   "fallback.help.bottom":
-    "Wszystkie zdjęcia są zapisane w widoku z góry: warstwa dolna wygląda na odbitą lustrzanie. Użyj „{bottom}”, aby zobaczyć ją jak od spodu.",
+    "Wszystkie zdjęcia są zapisane w widoku z góry: warstwa dolna wygląda na odbitą lustrzanie. Użyj przycisku „{bottom}”, aby zobaczyć ją jak od spodu.",
   "fallback.keys":
     "Przeciągnij = przesuń, kółko / szczypanie = powiększenie, klawisze: strzałki, + / -, 0 dopasuj, Space strona, r / R obrót, h / v odbicie, [ ] warstwa, F pełny ekran.",
 } satisfies Translation<"layers", "pl">;

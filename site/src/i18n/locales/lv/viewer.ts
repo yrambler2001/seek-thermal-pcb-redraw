@@ -36,7 +36,7 @@ export default {
   "info.bottom": "skats no apakšas (spoguļattēlā)",
   /* ... then, when the view is turned or flipped, how; the phrases follow each other with a space. {deg}: degrees. */
   "info.rotated": "pagriezts par {deg}°",
-  "info.asDrawn": "kā zīmēts KiCad",
+  "info.asDrawn": "kā zīmēts KiCad vidē",
   "info.flippedH": "apgriezts horizontāli",
   "info.flippedV": "apgriezts vertikāli",
   /* At the default view of a board the site shows turned (S304_Nano_27FPS: {deg} = 90, counter-clockwise). */

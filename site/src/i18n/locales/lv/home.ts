@@ -21,7 +21,7 @@ export default {
   /* A tile's facts: {layers} is common:count.copperLayers, {size} common:size.mm, {parts} common:count.parts. */
   "tile.facts": "{layers}, {size}, {parts}",
   /* {boards}: board ids, joined with common:list.comma. */
-  "tile.usedWith": "izmanto kopā ar {boards}",
+  "tile.usedWith": "izmantota kopā ar {boards}",
 
   "pairs.title": "Pāri",
   "pairs.text": "Katra sensora plate tiek pievienota galvenajai platei; pāru shēmas rāda abas kā vienu ķēdi.",
