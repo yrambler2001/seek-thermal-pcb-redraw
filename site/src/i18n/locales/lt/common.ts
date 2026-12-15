@@ -27,8 +27,8 @@ export default {
   "count.footprints": { one: "{count} korpusas", few: "{count} korpusai", many: "{count} korpuso", other: "{count} korpusų" },
   "count.pads": { one: "{count} aikštelė", few: "{count} aikštelės", many: "{count} aikštelės", other: "{count} aikštelių" },
 
-  /* Sizes. {size} is a number already written the language's way (1,2); KB and MB as the toolkit writes them. */
-  "size.kB": "{size} KB",
+  /* Sizes. {size} is a number already written the language's way (1,2); kB and MB as this site's English writes them. */
+  "size.kB": "{size} kB",
   "size.MB": "{size} MB",
   /* A board's outline, width x height in millimetres ({w}, {h}: numbers already written the language's way). */
   "size.mm": "{w} x {h} mm",
