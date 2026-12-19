@@ -22,7 +22,10 @@ the intersheet references beside global labels ("[2,5]": KiCad's place; the proj
 setting that shows them is merged into <B>.kicad_pro, every other key kept), the MPN (order code) shown under the
 Value (one unit of a multi-unit part) and a replacement part's MPN under it, printed with its field name
 ("Replacement MPN: ..."; same unit), pad maps (`padmaps:`: a part's lands drawn from its footprint as sheet
-graphics in one KiCad group, as seen from the part's side).
+graphics in one KiCad group, as seen from the part's side), tables (`tables:`: a shared table file
+schematic_common/tables/<name>.yaml drawn in its own dashed block frame as a grid of sheet lines with its cells and
+legend as ordinary sheet texts, one KiCad group; column widths from the measured text widths; `own:` = the row drawn
+bold and boxed).
 
 Coordinates on sheets / templates: mil (KiCad's 50 mil = 1.27 mm grid), x right, y down, page origin top-left; a value
 may carry its unit as a string ("12.7mm"). Symbol files (schematic_common/symbols/*.yaml): mm (the common contract).
@@ -58,6 +61,7 @@ FAMILY = "family"
 SYMBOL_DIR = ROOT / "schematic_common" / "symbols"
 TEMPLATE_DIR = ROOT / "schematic_common" / "templates"
 TEMPLATE_DIRS = [TEMPLATE_DIR]        # + --template-dir (tests)
+TABLE_DIR = ROOT / "schematic_common" / "tables"      # `tables:` (D1, 2026-12-19): one file per shared table
 GRID = 1.27                   # mm: 50 mil, KiCad's connection grid
 PIN_PITCH = 2.54
 PIN_LEN = 2.54
@@ -835,7 +839,12 @@ class BoardData:
 
 
 # ============================================================================================ schematic decisions
-SHEET_KEYS = {"symbols", "wires", "labels", "power", "flags", "nc", "texts", "frames", "padmaps", "templates", "note"}
+SHEET_KEYS = {"symbols", "wires", "labels", "power", "flags", "nc", "texts", "frames", "padmaps", "tables", "templates",
+              "note"}
+# `tables:` (agent D1, 2026-12-19): {table: <name> = schematic_common/tables/<name>.yaml, at: [x, y] = its block
+# frame's top-left (mil, 50 mil grid), own: <row key> (that row bold and boxed; left out: none), wrap: <mil> (the
+# legend's width; default the table file's `wrap`, else no wrap)}. The table file: title (the frame title), header
+# (the column titles, bold), rows [{key, cells}], legend [paragraphs], wrap (Drawing._table, docs/DRAFTING.md)
 ITEM_KEYS = {
     "symbols": ({"ref", "at"}, {"unit", "rot", "mirror", "fields", "show", "hide", "field_at", "id", "note"}),
     "wires": ({"pts"}, {"id", "note"}),
@@ -846,6 +855,7 @@ ITEM_KEYS = {
     "texts": ({"at", "text"}, {"size", "justify", "rot", "bold", "id", "note"}),
     "frames": ({"at", "size"}, {"title", "id", "note"}),
     "padmaps": ({"ref", "at"}, {"view", "scale", "names", "names_rot", "title", "id", "note"}),
+    "tables": ({"table", "at"}, {"own", "wrap", "id", "note"}),
     "templates": ({"template", "at"}, {"refs", "nets", "omit", "turn", "id", "note"}),
 }
 TOP_KEYS = {"title", "original", "date", "rev", "company", "comments", "detail", "paper", "sheets", "note",
@@ -1035,6 +1045,7 @@ class Sheet:
         self.wires, self.junctions, self.labels, self.power, self.flags = [], [], [], [], []
         self.ncs, self.texts, self.frames = [], [], []
         self.padmaps = []           # pad maps: sheet graphics + texts (Drawing._padmap)
+        self.tables = []            # tables: block frame, grid lines, cell / legend texts (Drawing._table)
         self.children = []          # Sheet symbols on this sheet: dicts (sheet, at, size, pins)
         self.libs: dict[str, LibSym] = {}
         self.hier_labels = {}
@@ -1496,6 +1507,11 @@ class Drawing:
             pm = self._padmap(e, sh)
             if pm is not None:
                 sh.padmaps.append(pm)
+        # tables ------------------------------------------------------------------------------------------------
+        for e in content["tables"]:
+            tb = self._table(e, sh)
+            if tb is not None:
+                sh.tables.append(tb)
         # per-pin hints against the PCB nets -----------------------------------------------------------------------
         nc_pts = {K(p) for p in sh.ncs}
         attached = set(deg) | label_pts | set(pwr_pts) | set(sheetpin_pts)
@@ -1539,10 +1555,38 @@ class Drawing:
                     P.warn(pm["where"], f"pad map {pm['ref']}: a label / power symbol / text at {mil(q[0])}, "
                                         f"{mil(q[1])} mil lies on it")
                     break
+        for tb in sh.tables:         # a table is a block of its own: nothing else in its frame, no frame across it
+            f = tb["frame"]
+
+            def hits(b, f=f):
+                return b[0] < f[2] and f[0] < b[2] and b[1] < f[3] and f[1] < b[3]
+            for pl in sh.placed:
+                if hits(pl.bbox):
+                    P.warn(tb["where"], f"table {tb['name']} overlaps {pl.ref}" +
+                           (f" unit {pl.unit}" if len(pl.ls.units) > 1 else ""))
+            for a, b, w in wires:
+                if hits((min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]))):
+                    P.warn(tb["where"], f"table {tb['name']}: a wire runs across it ({w})")
+                    break
+            for q in [lb["at"] for lb in sh.labels] + [q["at"] for q in sh.power + sh.flags] + \
+                     [t["at"] for t in sh.texts] + sh.ncs:
+                if f[0] <= q[0] <= f[2] and f[1] <= q[1] <= f[3]:
+                    P.warn(tb["where"], f"table {tb['name']}: a label / power symbol / text / no-connect flag at "
+                                        f"{mil(q[0])}, {mil(q[1])} mil lies on it")
+                    break
+            for fr in sh.frames:
+                b = (fr["at"][0], fr["at"][1], fr["at"][0] + fr["size"][0], fr["at"][1] + fr["size"][1])
+                if hits(b):
+                    P.warn(tb["where"], f"table {tb['name']} overlaps the frame '{fr['title']}'")
+            for o in sh.padmaps + [t for t in sh.tables if t is not tb]:
+                if hits(o["frame"]):
+                    P.warn(tb["where"], f"table {tb['name']} overlaps " +
+                           (f"pad map {o['ref']}" if "ref" in o else f"table {o['name']}"))
         pw, ph = PAPER.get(sh.paper, PAPER["A3"])
         pts = [p for a, b, w in wires for p in (a, b)] + [pl.bbox[:2] for pl in sh.placed] + \
               [pl.bbox[2:] for pl in sh.placed] + [lb["at"] for lb in sh.labels] + \
-              [p for pm in sh.padmaps for p in (pm["frame"][:2], pm["frame"][2:])]
+              [p for pm in sh.padmaps for p in (pm["frame"][:2], pm["frame"][2:])] + \
+              [p for tb in sh.tables for p in (tb["frame"][:2], tb["frame"][2:])]
         tx, ty = pw - FRAME_MARGIN - TITLE_BLOCK[0], ph - FRAME_MARGIN - TITLE_BLOCK[1]
         for p in pts:
             if not (FRAME_MARGIN <= p[0] <= pw - FRAME_MARGIN and FRAME_MARGIN <= p[1] <= ph - FRAME_MARGIN):
@@ -1988,6 +2032,136 @@ class Drawing:
                       f"{mil(frame[1])}] - [{mil(frame[2])}, {mil(frame[3])}] mil")
         return {"ref": ref, "where": w, "frame": frame, "gfx": out_g, "texts": out_t, "title_default": title_default}
 
+    # a table's measures (mil): cell padding left / right, row height, the cell text's anchor below the row's top
+    # (bottom-justified 50 mil text: caps 59-109 mil down a 150 mil row, descenders inside), the frame's inset (also
+    # under the last legend line, as style 7.2), the title's room above the grid, the legend's line pitch (150 mil as
+    # the grid's rows: the legend's lines run to 170 characters and wrap, they are no 7.2 notes; D1: the board_id
+    # legend's 9 lines fit above the title block only so). The grid's rows run 25 mil off the 50 mil grid so that
+    # every text anchor is on it (as `texts:`)
+    TB_PAD, TB_ROW, TB_BASE, TB_INSET, TB_TOP, TB_LINE = 50, 150, 125, 200, 275, 150
+    TB_OWN_PEN = 0.3048          # mm: the own row's box (the grid: KiCad's default line)
+    TB_BOLD = 0.3048             # mm: a bold text is this much wider than kicad_text_w (kicad-cli's SVG textLength,
+                                 # measured on the board_id cells, D1 2026-12-19); every cell is sized as if bold, so
+                                 # the columns are the same whichever row is the own row
+
+    def _table(self, e, sh: Sheet):
+        """A table (`tables:` item) from the shared file schematic_common/tables/<table>.yaml: its own dashed block
+        frame (title = the file's `title`, style 1.3) whose top-left = `at`; inside, 275 mil below the frame's top and
+        200 mil in, the grid (sheet lines: KiCad's default width) with the header row (bold) and one row per `rows`
+        entry; the row whose `key` = `own` bold with a box around it; under the grid the legend, one paragraph per
+        line (wrapped at a space where wider than `wrap` mil), 150 mil apart. Column width = the widest text of the
+        column (kicad_text_w, the measured KiCad advances, + the bold's extra width) + 50 mil each side, in 50 mil
+        steps: no text crosses a grid line, and the columns are the same whichever row is `own`. The cells and the
+        legend are ordinary sheet texts (50 mil; the site's search, the lint), all of it one KiCad group
+        "Table <name>". Nothing in the BOM, netlist or parity."""
+        P, w = self.P, e["_where"]
+        name = str(e["table"])
+        if not re.fullmatch(r"[A-Za-z0-9_\-]+", name):
+            P.err(w, f"table {name!r}: a file name (letters, digits, _ -)")
+            return None
+        tp = TABLE_DIR / f"{name}.yaml"
+        if not tp.is_file():
+            P.err(w, f"table {name}: {rel(tp)} not found")
+            return None
+        spec = load_yaml(tp, P)
+        if not isinstance(spec, dict):
+            P.err(rel(tp), "expected a mapping (title, header, rows, legend)")
+            return None
+        check_keys(spec, {"title", "header", "rows"}, {"legend", "wrap", "note"}, rel(tp), P)
+        header = spec.get("header")
+        if not (isinstance(header, list) and header and all(isinstance(h, (str, int, float)) for h in header)):
+            P.err(rel(tp), "header: a list of column titles")
+            return None
+        header = [str(h) for h in header]
+        ncol = len(header)
+        rows, keys = [], set()
+        for i, r in enumerate(spec.get("rows") or []):
+            rw = f"{rel(tp)} rows {i + 1}"
+            if not isinstance(r, dict):
+                P.err(rw, "not a mapping {key, cells}")
+                continue
+            check_keys(r, {"key", "cells"}, {"note"}, rw, P)
+            cells = r.get("cells")
+            if not (isinstance(cells, list) and len(cells) == ncol):
+                P.err(rw, f"cells: a list of {ncol} texts (one per header column)")
+                continue
+            k = str(r.get("key"))
+            if k in keys:
+                P.err(rw, f"key {k} twice")
+            keys.add(k)
+            rows.append((k, [str(c) for c in cells]))
+        if not rows:
+            P.err(rel(tp), "rows: none")
+            return None
+        legend = spec.get("legend") or []
+        if not (isinstance(legend, list) and all(isinstance(x, str) for x in legend)):
+            P.err(rel(tp), "legend: a list of paragraphs (texts)")
+            legend = []
+        own = e.get("own")
+        if own is not None and str(own) not in keys:
+            P.err(w, f"table {name}: own {own!r} is no row key ({', '.join(k for k, _ in rows)})")
+        own = None if own is None else str(own)
+        wrap = e.get("wrap", spec.get("wrap"))
+        if wrap is not None and (isinstance(wrap, bool) or not isinstance(wrap, (int, float)) or wrap <= 0):
+            P.err(w, f"table {name}: wrap {wrap!r}: the legend's width in mil")
+            wrap = None
+        at = self.pt(e["at"], w, sh, {}, allow_pin=False)       # refuses a point off the 50 mil grid
+        if at is None:
+            return None
+        M = 0.0254                   # mm per mil
+        # the legend's lines: each paragraph on one line, or wrapped at a space before `wrap`
+        lines = []
+        for para in legend:
+            words, cur = para.split(), ""
+            for wd in words:
+                nxt = f"{cur} {wd}" if cur else wd
+                if cur and wrap is not None and kicad_text_w(nxt) > wrap * M:
+                    lines.append(cur)
+                    cur = wd
+                else:
+                    cur = nxt
+            if cur:
+                lines.append(cur)
+        for ln in lines:
+            if wrap is not None and kicad_text_w(ln) > wrap * M:
+                P.err(w, f"table {name}: legend word(s) wider than wrap {wrap} mil: {ln[:40]}...")
+        # the grid
+        texts_of = [[header[c]] + [r[1][c] for r in rows] for c in range(ncol)]
+        cw = [ceil_to(max(kicad_text_w(t) for t in col) + self.TB_BOLD + 2 * self.TB_PAD * M, 50 * M)
+              for col in texts_of]
+        gx = r4(at[0] + self.TB_INSET * M)
+        gy = r4(at[1] + self.TB_TOP * M)
+        xs = [gx]
+        for c in cw:
+            xs.append(r4(xs[-1] + c))
+        nrow = 1 + len(rows)
+        ys = [r4(gy + i * self.TB_ROW * M) for i in range(nrow + 1)]
+        gfx = [("line", (xs[0], y), (xs[-1], y)) for y in ys] + [("line", (x, ys[0]), (x, ys[-1])) for x in xs]
+        texts = []
+        for ri in range(nrow):
+            bold = ri == 0 or rows[ri - 1][0] == own
+            for c in range(ncol):
+                t = header[c] if ri == 0 else rows[ri - 1][1][c]
+                if t.strip():
+                    texts.append({"text": t, "at": (r4(xs[c] + self.TB_PAD * M), r4(ys[ri] + self.TB_BASE * M)),
+                                  "bold": bold})
+            if ri and rows[ri - 1][0] == own:
+                gfx.append(("own", (xs[0], ys[ri]), (xs[-1], ys[ri + 1])))
+        ly = r4(ceil_to(ys[-1] - at[1] + self.TB_LINE * M, 50 * M) + at[1] - self.TB_LINE * M)   # 1st line on the grid
+        for i, ln in enumerate(lines):
+            texts.append({"text": ln, "at": (gx, r4(ly + (i + 1) * self.TB_LINE * M)), "bold": False})
+        # the frame: around the grid and the legend, 200 mil margins, in 100 mil steps
+        width = max([xs[-1] - gx] + [kicad_text_w(ln) for ln in lines])
+        W = ceil_to(width + 2 * self.TB_INSET * M, 100 * M)
+        bottom = (ly + len(lines) * self.TB_LINE * M) if lines else ly
+        H = ceil_to(bottom - at[1] + self.TB_INSET * M, 50 * M)
+        frame = (at[0], at[1], r4(at[0] + W), r4(at[1] + H))
+        P.info.append(f"{rel(sh.content_path)}: table {name} (own {own}): frame [{mil(frame[0])}, {mil(frame[1])}] - "
+                      f"[{mil(frame[2])}, {mil(frame[3])}] mil; columns {[mil(c) for c in cw]} mil; "
+                      f"{len(lines)} legend line(s)")
+        return {"name": name, "where": w, "frame": frame, "title": str(spec.get("title") or ""), "gfx": gfx,
+                "texts": texts}
+
     @staticmethod
     def _pad_size(pd, L):
         sz = pd.get("size")
@@ -2233,6 +2407,8 @@ def sheet_items(dr: Drawing, sh: Sheet, ctx: Ctx, inst_path: str, child_paths: d
                            S("uuid", sch_ids.uid(f"{board}/{sh.id}/frame/{i}/title"))))
     for i, pm in enumerate(sh.padmaps):
         items += padmap_items(pm, ctx, f"{board}/{sh.id}/padmap/{i}/{pm['ref']}")
+    for i, tb in enumerate(sh.tables):
+        items += table_items(tb, f"{board}/{sh.id}/table/{i}/{tb['name']}")
     for c in sh.children:
         items.append(emit_sheet_symbol(c, ctx, inst_path, child_paths[c["sheet"].id][1], child_paths[c["sheet"].id][0]))
     return items
@@ -2271,6 +2447,40 @@ def padmap_items(pm, ctx: Ctx, key):
                        eff(TEXT, t["justify"]), S("uuid", u)))
         members.append(u)
     items.append(S("group", f"Pad map {ref}", S("uuid", sch_ids.uid(f"{key}/group")), S("members", *members)))
+    return items
+
+
+def table_items(tb, key):
+    """A table's block frame (dashed, bold title: as `frames:`), grid lines, the own row's box and its cell / legend
+    texts (ordinary sheet texts, 50 mil, left-justified) + one KiCad group holding them all ("Table <name>")."""
+    items, members = [], []
+    (x0, y0, x1, y1) = tb["frame"]
+    u = sch_ids.uid(f"{key}/frame")
+    items.append(S("rectangle", S("start", x0, y0), S("end", x1, y1), S("stroke", S("width", 0.254), S("type", Sym("dash"))),
+                   S("fill", S("type", Sym("none"))), S("uuid", u)))
+    members.append(u)
+    if tb["title"]:
+        u = sch_ids.uid(f"{key}/title")
+        items.append(S("text", tb["title"], S("exclude_from_sim", Sym("no")), S("at", r4(x0 + 1.27), r4(y0 + 2.54), 0),
+                       eff(1.524, "left bottom", bold=True), S("uuid", u)))
+        members.append(u)
+    for i, g in enumerate(tb["gfx"]):
+        u = sch_ids.uid(f"{key}/g/{i}")
+        if g[0] == "own":
+            it = S("rectangle", S("start", *g[1]), S("end", *g[2]),
+                   S("stroke", S("width", Drawing.TB_OWN_PEN), S("type", Sym("solid"))), S("fill", S("type", Sym("none"))))
+        else:
+            it = S("polyline", S("pts", S("xy", *g[1]), S("xy", *g[2])),
+                   S("stroke", S("width", 0), S("type", Sym("solid"))), S("fill", S("type", Sym("none"))))
+        it.append(S("uuid", u))
+        items.append(it)
+        members.append(u)
+    for i, t in enumerate(tb["texts"]):
+        u = sch_ids.uid(f"{key}/t/{i}")
+        items.append(S("text", t["text"], S("exclude_from_sim", Sym("no")), S("at", t["at"][0], t["at"][1], 0),
+                       eff(TEXT, "left bottom", bold=t["bold"]), S("uuid", u)))
+        members.append(u)
+    items.append(S("group", f"Table {tb['name']}", S("uuid", sch_ids.uid(f"{key}/group")), S("members", *members)))
     return items
 
 

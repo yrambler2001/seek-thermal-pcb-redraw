@@ -625,6 +625,7 @@ exactly that (it never moves anything), checks and reviewers verify. Background:
 |---|---|---|
 | `schematic_common/symbols/<Name>.yaml` | symbol agents | one family symbol each (format: "Symbol files" below; mm); `tools/sch.py --lib` builds them into the KiCad library `family` (lib_id `family:<Name>`) and checks them |
 | `schematic_common/templates/<name>.yaml` | template agents | a circuit drawn once in local coordinates with generic refs (`T_C1`), placed by sheets |
+| `schematic_common/tables/<name>.yaml` | the table's author | a table shared by several boards' sheets (title, header, rows, legend; `tables:` below): one edit corrects every copy |
 | `pcb/<board>/decisions/schematic/schematic.yaml` | orchestrator | title block, root paper, the sheet tree (sub-sheets, their sheet symbols and pins) |
 | `pcb/<board>/decisions/schematic/symbols.yaml` | orchestrator / symbol agents | the symbol of every part |
 | `pcb/<board>/decisions/schematic/sheets/<id>.yaml` | one drafter per sheet | everything placed on that sheet (`root.yaml` = the root sheet) |
@@ -781,6 +782,11 @@ padmaps:                                                # a part's lands as the 
   - {ref: J1, at: [10500, 1000]}                        # at = the map frame's top-left; optional (defaults below):
                                                         # view: bottom | top, scale: 6, names: {9: "D+"},
                                                         # names_rot: 0 | 90, title: "...", id: (templates' omit)
+tables:                                                 # a shared table in a block frame of its own (Tables below)
+  - {table: board_id, at: [5800, 7200], own: Mosaic_PCB604_REV_B}  # schematic_common/tables/board_id.yaml; at = the
+                                                        # frame's top-left (50 mil grid); own = the row key drawn bold
+                                                        # and boxed (optional); wrap: the legend's width in mil
+                                                        # (optional; default the table file's `wrap`, else no wrap)
 templates:
   - {template: buck, at: [1900, 2100], refs: {T_U1: U4, T_C1: C1, T_R2: R19}, nets: {VOUT: VDD}, omit: [T_C4, w_extra],
      turn: [T_C1, T_R2]}                                # 2-pin parts whose pads run the other way on this board
@@ -824,6 +830,30 @@ templates:
   (no symbol: nothing in the BOM, netlist or parity), held in one KiCad group "Pad map J1" (moved as one item in
   the editor); the tool warns when a symbol, wire, label or text lies on the map, the lint finds it as
   `*_over_drawing`.
+- **Tables** (`tables:`; agent D1, 2026-12-19: the board-identification table on the four camera boards' MCU sheets).
+  The content lives in ONE file `schematic_common/tables/<name>.yaml`, shared by every sheet that places it, so a
+  correction is one edit:
+  ```yaml
+  title: "Board identification: U2 balls the firmware reads at boot"   # the block frame's title
+  header: ["Board (silk)", "P6_5 (F9)", ...]            # the column titles (drawn bold)
+  rows:                                                 # one row per entry, in this order; cells = one text per column
+    - {key: Mosaic_PCB604_REV_B, cells: ["Mosaic PCB604 Rev B", "1 open", ...]}
+  wrap: 9600                                            # optional: the legend's width (mil); a wider paragraph wraps
+  legend: ["Read with U2's internal pull-ups ...", ...] # paragraphs under the grid, one line each (or wrapped)
+  ```
+  Drawn (tools/sch.py `Drawing._table`): a dashed block frame (style 1.3, the title 60 mil bold) whose top-left = `at`;
+  275 mil under its top and 200 mil in, the grid of thin sheet lines (KiCad's default width): a 150 mil row per
+  header / row, column width = the column's widest text as KiCad draws it in bold (`kicad_text_w` + 0.3048 mm, measured)
+  + 50 mil each side, in 50 mil steps, so no text crosses a grid line and the columns do not depend on `own`; the
+  header row bold; the `own` row bold with a 0.3 mm box around it; the legend under the grid (left with the grid),
+  its lines 150 mil apart like the grid's rows (a table legend's lines are long and wrap: not the one-line notes of
+  7.2), the frame 200 mil around everything (width in 100 mil steps). Cells and legend are ordinary sheet texts
+  (50 mil, anchors on the 50 mil grid: the grid's rows run 25 mil off it), so the site's schematic search
+  (`tools/site_data.py`, kicad-cli's SVG texts) and the lint see them; frame, title, lines and texts are one KiCad
+  group "Table <name>" (moved as one item; the lint treats it as a drawing: no other text, wire, symbol or block frame
+  on it, its own texts checked like any text). Nothing in the BOM, netlist or parity. The tool prints the frame and
+  the column widths as an `info` line and warns when a symbol, wire, label, power symbol, text, no-connect flag,
+  block frame, pad map or other table lies in the frame, or the frame reaches the title block / page frame.
 - **Wires**: the tool splits a wire where another wire ends (or a power symbol / flag sits) on its middle and puts a
   junction dot where 3 or more ends meet (wire ends, pins, sheet pins, power pins); it warns at 4 wire ends in one
   point and at a wire running across a symbol body.
@@ -851,10 +881,11 @@ missing pin or a unit not on that sheet; a label / power symbol / flag not on a 
 wired pin or on a pin whose pad has a PCB net; a symbol that does not fit its land; a unit placed twice; sheet pins
 and hierarchical labels that do not pair up; unknown keys, refs, units, fields; a pad map of a part that is not on
 the board, with a bad `view` / `scale` / `names_rot`, a `names` key that is not a pad, a pad on an unlabelled net
-without `names`, a field of more than 2 rows and 2 columns. Warnings (written anyway): parts or units not placed, a
-pin with a PCB net and nothing attached, a pin without net and without a no-connect flag, overlapping symbol bodies,
-items off the page frame or on the title block, a pad map whose part has no unit on its sheet or that lies on a
-symbol, wire, label or text.
+without `names`, a field of more than 2 rows and 2 columns; a table file that is missing or malformed (a row whose
+cells do not match the header, a key twice), an `own` that is no row key, a table `at` off the grid. Warnings
+(written anyway): parts or units not placed, a pin with a PCB net and nothing attached, a pin without net and without
+a no-connect flag, overlapping symbol bodies, items off the page frame or on the title block, a pad map whose part has
+no unit on its sheet or that lies on a symbol, wire, label or text, a table with anything else in its frame.
 
 ### Net names (KiCad 10.0.8, tested)
 
@@ -1123,6 +1154,16 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
 3. **Overview notes** (frame "Board"): what the board is and which board it mates through J3 / P3; the power tree,
    one line per rail ("VIN -> L27 -> VIN_A -> U1 LDO -> +2V8: flash U5, USB PHY"); the net legend (power symbols
    = supplies, global labels = between sheets / at J3, wires inside); U2's unit map.
+4. **Tables** (agent D1, 2026-12-19): facts that compare boards (the board-identification table: which strap balls
+   each camera board ties, what the firmware reads) are a table, not note lines: `tables:` (the decision files
+   section) with the content in one shared file `schematic_common/tables/<name>.yaml`, never copied per board (the
+   copies would drift). Drawn by the tool, never by hand: a block of its own (dashed frame, title, 300 mil from
+   other blocks, in free page space; an existing block moves only when nothing else fits, and never a net), 50 mil
+   text like every note (7.1), a thin grid, the header row bold, the board's own row bold and boxed (`own:`), the
+   legend under the grid in normal text, 150 mil apart like the rows (its lines run past 7.2's 100 characters and
+   wrap). The legend's lines may be re-wrapped to fit, the words stay. Where a table names balls / pins, a short tag ("ID model") may stand beside the pin end, wire end or
+   no-connect flag of each ball drawn on that sheet: an ordinary 50 mil text on the ball's row (anchor 50 mil under
+   the row); left out where it would clutter (another text within a few mil, a wire or bus in its way).
 
 ### 8. Templates (`schematic_common/templates/`)
 

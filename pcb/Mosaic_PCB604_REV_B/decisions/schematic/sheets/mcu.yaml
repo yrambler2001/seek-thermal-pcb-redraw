@@ -10,6 +10,10 @@
 #     nc_g4; port 6: P6_1, P6_4, P6_9, P6_11 to GND (comb x 1200), P6_0, P6_5 open; six note lines: the frame is drawn
 #     4000 tall (omit straps_frame).
 #   spi_flash: C22 has +2V8 on pad 1 -> turn.
+# Board ID (agent D1, 2026-12-19; work/board_id/TABLE_SPEC.md, the firmware check): the table `board_id` (one shared
+#   source, schematic_common/tables/board_id.yaml) in its own frame right of the Straps block, 300 mil under SPI flash
+#   (x 5800, y 7200: the only free band wide enough, frame to y 9800, above the title block); tags at the strap balls;
+#   the old "Inferred: board-version strap" line replaced by the confirmed "Board ID:" line.
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -23,6 +27,10 @@ templates:
     at: [5800, 4000]
     refs: {T_U2: U2, T_U5: U5, T_C22: C22}
     turn: [T_C22]
+
+tables:
+  # D1 (2026-12-19): the board-identification table, Mosaic's row bold and boxed
+  - {table: board_id, at: [5800, 7200], own: Mosaic_PCB604_REV_B}
 
 frames:
   # sn1 (2026-12-11): 5000 tall (was 4000) for the five firmware-check note lines at y 8000-8800
@@ -66,9 +74,11 @@ texts:
   - {at: [11700, 3100], text: "Top side, right edge, beside U2's corner"}
   - {at: [11700, 3300], text: "Oval lands 0.47 x 0.66 mm, pad 1 a rounded rectangle"}
   - {at: [11700, 3500], text: "Silk dot above pad 1"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
-  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
-  - {at: [900, 7400], text: "Inferred: board-version strap: P6_1, P6_4, P6_9, P6_11 to GND; P6_0, P6_5 open (differs per main board)"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200); the boot line refers to the template's P2_9 line
+  # (rv5-2). D1 (2026-12-19): port 6 confirmed by the firmware check (TABLE_SPEC.md): the "Inferred: board-version
+  # strap" line (rv6-6) replaced; P6_5 (F9) open = 1, P6_9 (F8) GND = 0: model code 2 -> loop test (B10 - H1 linked)
+  # -> 603; P6_4 / P6_1 / P6_11 (F6, G5, C9) on GND = revision 0; P6_0 (H7) open, read by no firmware
+  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps, P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
   - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
@@ -80,3 +90,13 @@ texts:
   - {at: [900, 8400], text: "While streaming they drive a copy of the sensor clock (CLK0) into this tie."}
   - {at: [900, 8600], text: "As built: BUCK_MODE is P1_10 (H6); these firmwares drive P1_12 (K7, FRAME line) as MODE instead:"}
   - {at: [900, 8800], text: "H6 stays on U2's internal pull-up against R1: forced PWM, harmless."}
+  # Board ID tags at the strap balls (D1, 2026-12-19; TABLE_SPEC.md "Tags"): 50 mil texts on the ball's row (anchor
+  # 50 mil under it, on the grid). The B10 - H1 link: one "ID loop" left of its upper corner (x 1300), above the
+  # SSP0_SSEL label. Port 6: left of the GND comb (x 1200), right-justified at x 1150 (the comb passes F9's row: its
+  # no-connect flag sits between the comb and the pin)
+  - {at: [1250, 4900], text: "ID loop", justify: right}
+  - {at: [1150, 6050], text: "ID rev b1", justify: right}
+  - {at: [1150, 6150], text: "ID rev b2", justify: right}
+  - {at: [1150, 6250], text: "ID model", justify: right}
+  - {at: [1150, 6350], text: "ID model", justify: right}
+  - {at: [1150, 6450], text: "ID rev b0", justify: right}

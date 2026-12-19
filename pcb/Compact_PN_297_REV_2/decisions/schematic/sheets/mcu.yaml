@@ -12,6 +12,10 @@
 #   spi_flash: U5 is family:S25FL032P (the template's T_U5 is the stock W25Q32JVSS) -> omit T_U5 and its GND symbol,
 #     Compact_PN_297_REV_2's U5 at the template's spot ([3000, 1400] local = [8800, 5400]) with the same six wires (the SPIFI labels stay
 #     on them), its VCC / GND pins 100 mil right of the origin; fields as the template's U5. C22 as Compact_Pro_PN_714_REV_D (no turn).
+# Board ID (agent D1, 2026-12-19; work/board_id/TABLE_SPEC.md, the firmware check): the table `board_id` (one shared
+#   source, schematic_common/tables/board_id.yaml) in its own frame right of the Straps block, 300 mil under SPI flash
+#   (x 5800, y 7200: the only free band wide enough, frame to y 9800, above the title block); tags at the strap balls;
+#   the old "Inferred: board-version strap" line replaced by the confirmed "Board ID:" line.
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -24,6 +28,10 @@ templates:
     at: [5800, 4000]
     refs: {T_U2: U2, T_C22: C22}
     omit: [T_U5, u5_gnd]
+
+tables:
+  # D1 (2026-12-19): the board-identification table, Compact's row bold and boxed
+  - {table: board_id, at: [5800, 7200], own: Compact_PN_297_REV_2}
 
 frames:
   # sn1 (2026-12-11): 5600 tall (was 4200) for the seven firmware-check note lines at y 8200-9400
@@ -55,10 +63,14 @@ texts:
   # J1's pad map caption (PADS2x5_P50_24.8x17.75_bs1: ovals 24.8 x 17.75 mil; printed dot beside pad 1)
   - {at: [11700, 3300], text: "Bottom side, lower edge, between U2 and H3"}
   - {at: [11700, 3500], text: "All lands oval 0.63 x 0.45 mm; silk dot at pad 1"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
-  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
-  - {at: [900, 7400], text: "Inferred: board-version strap: P6_0, P6_1, P6_4, P6_5, P6_9, P6_11 all open (differs per main board)"}
-  - {at: [900, 7600], text: "Unused, tied to GND as built: P1_10"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200); the boot line refers to the template's P2_9 line
+  # (rv5-2). D1 (2026-12-19): the board ID confirmed by the firmware check (TABLE_SPEC.md): the "Inferred:
+  # board-version strap" line (rv6-6) and "Unused, tied to GND as built: P1_10" (P1_10 is revision bit 3) replaced by
+  # two lines in their places. P6_5 (F9) / P6_9 (F8) open = 1, 1: model code 3 -> 297; revision P1_10 (H6, GND) =
+  # 0, P1_9 (J5, Camera sheet), P1_8 (H5), P1_7 (G4) open = 1: 0111 = 7; P6_0 / P6_1 / P6_4 / P6_11 open, read by no
+  # firmware on this board
+  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps (open: 297), P1_10 - P1_7 = revision (table at right)"}
+  - {at: [900, 7600], text: "P1_10 (revision bit 3) tied to GND as built; P6_0, P6_1, P6_4, P6_11 open, unused"}
   - {at: [900, 7800], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to the die"}
   - {at: [900, 8000], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
@@ -74,3 +86,13 @@ texts:
   - {at: [900, 9000], text: "pulse P1_7 (G4, open here): U6 gets no warm reset but still answers on I2C."}
   - {at: [900, 9200], text: "As built: P1_10 (H6) on GND. The Compact Pro and Mosaic 304-sensor firmwares drive it high, so they"}
   - {at: [900, 9400], text: "should not be loaded on this board."}
+  # Board ID tags at the strap balls (D1, 2026-12-19; TABLE_SPEC.md "Tags"): 50 mil texts on the ball's row (anchor
+  # 50 mil under it, on the grid). The B10 - H1 link: one "ID loop" left of its upper corner (x 1300), above the
+  # SSP0_SSEL label. F9 / F8 (open): left of their no-connect flags. Right side: G4 right of its no-connect flag, H6
+  # right of its GND stub's end. No tag at J5 (revision bit 2: unit E, the Camera sheet) and H5 (revision bit 1: a
+  # tag right of its no-connect flag touches the "GND" of H6's stub at 1x; spec: no tag where it clutters)
+  - {at: [1250, 4900], text: "ID loop", justify: right}
+  - {at: [1350, 6250], text: "ID model", justify: right}
+  - {at: [1350, 6350], text: "ID model", justify: right}
+  - {at: [3250, 4950], text: "ID rev b0"}
+  - {at: [3700, 5150], text: "ID rev b3"}

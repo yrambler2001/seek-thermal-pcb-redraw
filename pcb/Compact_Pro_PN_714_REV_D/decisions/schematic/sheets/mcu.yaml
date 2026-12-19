@@ -6,6 +6,10 @@
 # drops 1200 apart, Reset and debug 10600 wide with J1's staircase moved right of C19's code, J1's pad map beside J1,
 # R3 right of the map; SPI flash 4900 wide); this file's own items are unchanged. Review rv4: R3 back beside J1, the
 # map at the block's right end (rv4-4), U5's fields lower (rv4-2), and Compact_Pro_PN_714_REV_D's caption under J1's map (rv4-5, below).
+# Board ID (agent D1, 2026-12-19; work/board_id/TABLE_SPEC.md, the firmware check): the table `board_id` (one shared
+#   source, schematic_common/tables/board_id.yaml) in its own frame right of the Straps block, 300 mil under SPI flash
+#   (x 5800, y 7200: the only free band wide enough, frame to y 9800, above the title block); tags at the strap balls;
+#   the old "Inferred: board-version strap" line replaced by the confirmed "Board ID:" line.
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -17,6 +21,10 @@ templates:
   - template: spi_flash
     at: [5800, 4000]
     refs: {T_U2: U2, T_U5: U5, T_C22: C22}
+
+tables:
+  # D1 (2026-12-19): the board-identification table, Compact Pro's row bold and boxed
+  - {table: board_id, at: [5800, 7200], own: Compact_Pro_PN_714_REV_D}
 
 # ---- Compact_Pro_PN_714_REV_D's own items in the Straps block (template at [700, 4000]: U2 unit G at [2300, 5500], left pins x 1400,
 #      right pins x 3200)
@@ -41,8 +49,10 @@ power:
 nc: [U2.B10, U2.H1, U2.H7, U2.F8]
 
 texts:
-  # port 6 note: an inferred board-version strap (phase 2 review rv6-6, the orchestrator's decision; xm)
-  - {at: [900, 7200], text: "Inferred: board-version strap: P6_1, P6_4, P6_5, P6_11 to GND; P6_0, P6_9 open (differs per main board)"}
+  # port 6 note. D1 (2026-12-19): confirmed by the firmware check (TABLE_SPEC.md): the "Inferred: board-version strap"
+  # line (rv6-6, xm) replaced; P6_5 (F9) GND = 0, P6_9 (F8) open = 1: model code 1 -> 714 (no loop test: B10 / H1
+  # open); P6_4 / P6_1 / P6_11 (F6, G5, C9) on GND = revision 0; P6_0 (H7) open, read by no firmware
+  - {at: [900, 7200], text: "Board ID: P6_5, P6_9 = model straps, P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
   - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
   - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}
   # Firmware-check note (sn1, 2026-12-11; the user's answer 2): none of Compact_Pro_PN_714_REV_D's firmwares (4.18.2.0, 4.9.1.15, 4.9.2.0,
@@ -52,3 +62,14 @@ texts:
   # PADS2x5_P50_BE: oval 26.25 x 18.7 mil; printed pin-1 dot beside pad 1)
   - {at: [11700, 3300], text: "Bottom side, lower edge, between U2 and H3"}
   - {at: [11700, 3500], text: "Oval lands 0.67 x 0.47 mm, silk dot at pad 1"}
+  # Board ID tags at the strap balls (D1, 2026-12-19; TABLE_SPEC.md "Tags"): 50 mil texts on the ball's row (anchor
+  # 50 mil under it, on the grid). B10 / H1 open (no link; tagged: the model code decides that no loop test runs):
+  # left of their no-connect flags. Port 6: left of the GND comb (x 1200), right-justified at x 1150 (the comb
+  # passes F8's row: its no-connect flag sits between the comb and the pin)
+  - {at: [1350, 4950], text: "ID loop", justify: right}
+  - {at: [1350, 5050], text: "ID loop", justify: right}
+  - {at: [1150, 6050], text: "ID rev b1", justify: right}
+  - {at: [1150, 6150], text: "ID rev b2", justify: right}
+  - {at: [1150, 6250], text: "ID model", justify: right}
+  - {at: [1150, 6350], text: "ID model", justify: right}
+  - {at: [1150, 6450], text: "ID rev b0", justify: right}

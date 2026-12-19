@@ -11,6 +11,10 @@
 #     C9 (omit gnd_adc: one GND symbol at the bottom), the two VDD balls cross it to a VDD bus at x 1000; six note
 #     lines: the frame is drawn 4000 tall (omit straps_frame).
 #   spi_flash: C22 has +2V8 on pad 1 -> turn.
+# Board ID (agent D1, 2026-12-19; work/board_id/TABLE_SPEC.md, the firmware check): the table `board_id` (one shared
+#   source, schematic_common/tables/board_id.yaml) in its own frame right of the Straps block, 300 mil under SPI flash
+#   (x 5800, y 7200: the only free band wide enough, frame to y 9800, above the title block); tags at the strap balls;
+#   the old "Inferred: board-version strap" line replaced by the confirmed "Board ID:" line.
 templates:
   - template: mcu_system
     at: [700, 700]
@@ -25,6 +29,10 @@ templates:
     at: [5800, 4000]
     refs: {T_U2: U2, T_U5: U5, T_C22: C22}
     turn: [T_C22]
+
+tables:
+  # D1 (2026-12-19): the board-identification table, Nano's row bold and boxed
+  - {table: board_id, at: [5800, 7200], own: Nano_PCB5070_REV_8}
 
 frames:
   # sn1 (2026-12-11): 4800 tall (was 4000) for the four firmware-check note lines at y 8000-8600
@@ -68,9 +76,11 @@ texts:
   # J1's pad map caption (PADS2x5_P50: round lands d 35.2 mil, pad 1 an octagon 35.9; no silk mark)
   - {at: [11700, 3300], text: "Top side, right edge, beside U2's corner"}
   - {at: [11700, 3500], text: "Round lands 0.89 mm, pad 1 octagonal"}
-  # Straps block notes (template lines at local 2800 / 3000 / 3200). Fix round rv5-rv7: port 6 = an inferred
-  # board-version strap (orchestrator, rv6-6); the boot line refers to the template's P2_9 line (rv5-2)
-  - {at: [900, 7400], text: "Inferred: board-version strap: P6_0, P6_1, P6_5, P6_11 to GND; P6_4, P6_9 to VDD (differs per main board)"}
+  # Straps block notes (template lines at local 2800 / 3000 / 3200); the boot line refers to the template's P2_9 line
+  # (rv5-2). D1 (2026-12-19): port 6 confirmed by the firmware check (TABLE_SPEC.md): the "Inferred: board-version
+  # strap" line (rv6-6) replaced; P6_5 (F9) GND = 0, P6_9 (F8) VDD = 1: model code 1 -> 714; P6_4 (F6) VDD = 1,
+  # P6_1 / P6_11 (G5, C9) GND = 0: revision 4; P6_0 (H7) on GND, read by no firmware
+  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps, P6_4, P6_1, P6_11 = revision (table at right); P6_0 on GND, unused"}
   - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:
@@ -81,3 +91,9 @@ texts:
   - {at: [900, 8200], text: "streaming it drives a copy of the sensor clock (CLK0) into this tie; Nano 300 leaves it unused."}
   - {at: [900, 8400], text: "As built: BUCK_MODE is P1_10 (H6); Nano 200 drives P1_12 (K7, FRAME line) as MODE instead:"}
   - {at: [900, 8600], text: "H6 stays on U2's internal pull-up against R1: forced PWM, harmless."}
+  # Board ID tags at the strap balls (D1, 2026-12-19; TABLE_SPEC.md "Tags"): 50 mil texts on the ball's row (anchor
+  # 50 mil under it, on the grid). The B10 - H1 link: one "ID loop" left of its upper corner (x 1300), above the
+  # SSP0_SSEL label. Port 6: only C9 (left of the GND comb's end); G5, F6, F9, F8 left out: the VDD bus (x 1000), its
+  # wires across the GND comb and its VDD symbol fill the 300 mil left of the comb (spec: no tag where it clutters)
+  - {at: [1250, 4900], text: "ID loop", justify: right}
+  - {at: [1150, 6450], text: "ID rev b0", justify: right}
