@@ -52,7 +52,7 @@ texts:
   # port 6 note. D1 (2026-12-19): confirmed by the firmware check (TABLE_SPEC.md): the "Inferred: board-version strap"
   # line (rv6-6, xm) replaced; P6_5 (F9) GND = 0, P6_9 (F8) open = 1: model code 1 -> 714 (no loop test: B10 / H1
   # open); P6_4 / P6_1 / P6_11 (F6, G5, C9) on GND = revision 0; P6_0 (H7) open, read by no firmware
-  - {at: [900, 7200], text: "Board ID: P6_5, P6_9 = model straps, P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
+  - {at: [900, 7200], text: "Board ID: P6_5, P6_9 = model straps; P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
   - {at: [900, 7400], text: "As built: boot pins all HIGH: P2_8 on VDD; P2_9, P1_2, P1_1 (unit E) open, pulled up inside"}
   - {at: [900, 7600], text: "As built: no pin boot mode is all HIGH, so the boot source must come from the OTP (BOOT_SRC)"}
   # Firmware-check note (sn1, 2026-12-11; the user's answer 2): none of Compact_Pro_PN_714_REV_D's firmwares (4.18.2.0, 4.9.1.15, 4.9.2.0,

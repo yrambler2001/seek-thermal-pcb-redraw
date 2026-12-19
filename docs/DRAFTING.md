@@ -838,7 +838,7 @@ templates:
   header: ["Board (silk)", "P6_5 (F9)", ...]            # the column titles (drawn bold)
   rows:                                                 # one row per entry, in this order; cells = one text per column
     - {key: Mosaic_PCB604_REV_B, cells: ["Mosaic PCB604 Rev B", "1 open", ...]}
-  wrap: 9600                                            # optional: the legend's width (mil); a wider paragraph wraps
+  wrap: 7800                                            # optional: the legend's width (mil); a wider paragraph wraps
   legend: ["Read with U2's internal pull-ups ...", ...] # paragraphs under the grid, one line each (or wrapped)
   ```
   Drawn (tools/sch.py `Drawing._table`): a dashed block frame (style 1.3, the title 60 mil bold) whose top-left = `at`;
@@ -1161,9 +1161,10 @@ Units: mil, the page's top-left = (0, 0), y down (as "Schematic decision files")
    other blocks, in free page space; an existing block moves only when nothing else fits, and never a net), 50 mil
    text like every note (7.1), a thin grid, the header row bold, the board's own row bold and boxed (`own:`), the
    legend under the grid in normal text, 150 mil apart like the rows (its lines run past 7.2's 100 characters and
-   wrap). The legend's lines may be re-wrapped to fit, the words stay. Where a table names balls / pins, a short tag ("ID model") may stand beside the pin end, wire end or
-   no-connect flag of each ball drawn on that sheet: an ordinary 50 mil text on the ball's row (anchor 50 mil under
-   the row); left out where it would clutter (another text within a few mil, a wire or bus in its way).
+   wrap). The legend's lines may be re-wrapped to fit, the words stay. Where a table names balls / pins, a short tag
+   ("ID model") may stand beside the pin end, wire end or no-connect flag of each ball drawn on that sheet: an
+   ordinary 50 mil text on the ball's row (anchor 50 mil under the row); left out where it would clutter (another
+   text within a few mil, a wire or bus in its way).
 
 ### 8. Templates (`schematic_common/templates/`)
 

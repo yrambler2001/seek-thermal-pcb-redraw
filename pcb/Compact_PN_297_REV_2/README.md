@@ -249,6 +249,9 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   pins on sensor lands (Compact_PN_297_REV_2 boots from OTP, as Mosaic_PCB604_REV_B / Compact_Pro_PN_714_REV_D / Nano_PCB5070_REV_8); no port-6 board-ID straps (code 1111); P2_9 joined to P1_0 only
   (as Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8); L27 (30 mA) feeds all of +2V8; USB0 analogue supply 2.8 V; 18 pF load caps on the 6 pF crystal; CLK2 on
   GND; VBAT open.
+  (2026-12-19, the board-ID check: port 6 does carry the board ID, left open. P6_5 / P6_9 are the model straps (both
+  open = model 297); the revision is on P1_10 - P1_7 (H6 = P1_10 on GND: revision 7); port 6's other balls are open
+  and unused. Confirmed in `docs/FIRMWARE.md` section 3 and shown in the board-ID table on the MCU sheet.)
 - Values: the notes show 2u2 on C3 / C4 / C5 and 1n on C15 / C16 / C17 (crops), as drafted.
 - **`pcb/Compact_PN_297_REV_2/decisions/nets.yaml`: 53 nets** (names: Compact_Pro_PN_714_REV_D's where the signal is the same; P2_9_P1_0 from Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8; new CAM_VCC14 /
   CAM_VCC16 / CAM_VBIAS / CAM_DATA0 / CAM_DATA1 / CAM_CTRL / U3_3); 56 pads join nothing. Every via has its net in

@@ -69,7 +69,7 @@ texts:
   # two lines in their places. P6_5 (F9) / P6_9 (F8) open = 1, 1: model code 3 -> 297; revision P1_10 (H6, GND) =
   # 0, P1_9 (J5, Camera sheet), P1_8 (H5), P1_7 (G4) open = 1: 0111 = 7; P6_0 / P6_1 / P6_4 / P6_11 open, read by no
   # firmware on this board
-  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps (open: 297), P1_10 - P1_7 = revision (table at right)"}
+  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps (open: 297); P1_10 - P1_7 = revision (table at right)"}
   - {at: [900, 7600], text: "P1_10 (revision bit 3) tied to GND as built; P6_0, P6_1, P6_4, P6_11 open, unused"}
   - {at: [900, 7800], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to the die"}
   - {at: [900, 8000], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}

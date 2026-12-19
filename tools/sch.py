@@ -1583,11 +1583,20 @@ class Drawing:
                     P.warn(tb["where"], f"table {tb['name']} overlaps " +
                            (f"pad map {o['ref']}" if "ref" in o else f"table {o['name']}"))
         pw, ph = PAPER.get(sh.paper, PAPER["A3"])
+        tx, ty = pw - FRAME_MARGIN - TITLE_BLOCK[0], ph - FRAME_MARGIN - TITLE_BLOCK[1]
+        for tb in sh.tables:         # a table's frame vs the page frame / title block: its own warning that names the
+                                     # table (review R1 N7, FX1 2026-12-19; the other items: the generic check below)
+            f = tb["frame"]
+            fm = f"[{mil(f[0])}, {mil(f[1])}] - [{mil(f[2])}, {mil(f[3])}] mil"
+            if not (FRAME_MARGIN <= f[0] and f[2] <= pw - FRAME_MARGIN and FRAME_MARGIN <= f[1] and
+                    f[3] <= ph - FRAME_MARGIN):
+                P.warn(tb["where"], f"table {tb['name']}: its frame {fm} leaves the page frame ({sh.paper})")
+            elif f[2] > tx and f[3] > ty:
+                P.warn(tb["where"], f"table {tb['name']}: its frame {fm} reaches the title block (x > {mil(tx):.0f}, "
+                                    f"y > {mil(ty):.0f} mil)")
         pts = [p for a, b, w in wires for p in (a, b)] + [pl.bbox[:2] for pl in sh.placed] + \
               [pl.bbox[2:] for pl in sh.placed] + [lb["at"] for lb in sh.labels] + \
-              [p for pm in sh.padmaps for p in (pm["frame"][:2], pm["frame"][2:])] + \
-              [p for tb in sh.tables for p in (tb["frame"][:2], tb["frame"][2:])]
-        tx, ty = pw - FRAME_MARGIN - TITLE_BLOCK[0], ph - FRAME_MARGIN - TITLE_BLOCK[1]
+              [p for pm in sh.padmaps for p in (pm["frame"][:2], pm["frame"][2:])]
         for p in pts:
             if not (FRAME_MARGIN <= p[0] <= pw - FRAME_MARGIN and FRAME_MARGIN <= p[1] <= ph - FRAME_MARGIN):
                 P.warn(rel(sh.content_path), f"item at {mil(p[0])}, {mil(p[1])} mil is outside the page frame "

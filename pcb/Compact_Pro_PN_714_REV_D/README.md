@@ -290,6 +290,10 @@ Sense checks sP (power, clocks, reset, boot) and sS (signals) against the datash
   the 6 pF crystal; L27 (30 mA) feeds all of +2V8 incl. the sensor; VBAT open (RTC unused); unlike Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 no P2_9-P1_0
   link. U3.3 / U3.22 / U3.23 open, U3.4 only to TP5; TP3 + TP4 both on U3.2's supply branch (n3_Y: TP4 -> VW010 = U3.2's
   fan-out via; U3.3 has no fan-out, R2.5 isolated).
+  (2026-12-19, the board-ID check: the port-6 strap is confirmed, on other balls than read here. F9 (P6_5) and F8
+  (P6_9) are the model straps, F6 (P6_4), G5 (P6_1) and C9 (P6_11) the revision bits; H7 (P6_0) has no GPIO and is
+  unused. Compact_Pro_PN_714_REV_D: model 714, revision 0. Confirmed in `docs/FIRMWARE.md` section 3 and shown in the
+  board-ID table on the MCU sheet.)
 - **`pcb/Compact_Pro_PN_714_REV_D/decisions/nets.yaml`: 68 nets** (pads of the agreed reading's sets with 2+ pads), names from the two checks
   (board Mosaic_PCB604_REV_B's / Nano_PCB5070_REV_8's where the signal is the same; new: CAM_DATA0..7, CAM_ARESET_N / FRAME / RW / PCLK / MCLK, CAM_VCC2 /
   19 / 21 -- the orchestrator chose the CAM_ prefix for sP's SENS_ proposals --, SHUTTER_A / B, CP_RST, P1_14, U3_4);

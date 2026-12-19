@@ -78,7 +78,7 @@ texts:
   # (rv5-2). D1 (2026-12-19): port 6 confirmed by the firmware check (TABLE_SPEC.md): the "Inferred: board-version
   # strap" line (rv6-6) replaced; P6_5 (F9) open = 1, P6_9 (F8) GND = 0: model code 2 -> loop test (B10 - H1 linked)
   # -> 603; P6_4 / P6_1 / P6_11 (F6, G5, C9) on GND = revision 0; P6_0 (H7) open, read by no firmware
-  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps, P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
+  - {at: [900, 7400], text: "Board ID: P6_5, P6_9 = model straps; P6_4, P6_1, P6_11 = revision (table at right); P6_0 open, unused"}
   - {at: [900, 7600], text: "As built: boot pins P2_9 (above) and P2_8 (on VDD) both HIGH; P1_2, P1_1 (unit E) to J3"}
   - {at: [900, 7800], text: "As built: no pin boot mode has P2_9 and P2_8 HIGH, so the boot source comes from the OTP (BOOT_SRC)"}
   # Firmware-check notes (sn1, 2026-12-11; the user's answer 2: note only, no circuit change). Facts:

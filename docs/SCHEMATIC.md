@@ -315,7 +315,8 @@ Reviews (`review_rv5.md` Mosaic_PCB604_REV_B: 0 error / 0 major / 3 minor; `revi
 Orchestrator's decisions on their questions: Mosaic_PCB604_REV_B's L27 gets an "As built:" note (TDK MLF1005 rated 30 mA, feeds U1 and
 the sensor board's LDO through J3.4; drawn as built, not changed); Nano_PCB5070_REV_8's cable ground labelled `USB_GND_CONN` (else the
 sync names it `Net-(P1-GND)`); the port-6 ties (a different pattern on each of the camera boards) noted "Inferred: board-version
-strap" on all four boards incl. Compact_Pro_PN_714_REV_D. Fixes by the same drafters (commits 3c3c35d .. a860d8b; "Fix round" sections in
+strap" on all four boards incl. Compact_Pro_PN_714_REV_D (replaced 2026-12-19 by the board-ID table and the "Board ID:" lines,
+f017431). Fixes by the same drafters (commits 3c3c35d .. a860d8b; "Fix round" sections in
 their reports): Compact_PN_297_REV_2's SPI note names the SSP0 pins and the balls tied in parallel (rv7-1, the major); Mosaic_PCB604_REV_B / Nano_PCB5070_REV_8 boot-pin
 note; one boot note per board; J1 captions name pad 1's shape; Nano_PCB5070_REV_8's U7 / I2C0 notes with datasheet figures, CX60
 symbol shield pin spaced; Compact_PN_297_REV_2's TP9 on a short stub; Nano_PCB5070_REV_8's overview J3 line. Every board after the fixes: lint 0, netlist
@@ -354,7 +355,8 @@ The user's SC2 answers (2026-12-04): Compact_PN_297_REV_2's GND contact lands: "
 
 Open for the user at SC2: Compact_PN_297_REV_2's six GND contact lands J3-J5 / J7-J9 (what touches them; pinned on Compact_PN_297_REV_2's page); for their
 information: Mosaic_PCB604_REV_B's L27 (30 mA part feeding U1 + the sensor board's LDO, an "As built:" note), the port-6 ties read as a
-board-version strap ("Inferred:"), Nano_PCB5070_REV_8's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
+board-version strap ("Inferred:"; replaced 2026-12-19 by the board-ID table and the "Board ID:" lines, f017431),
+Nano_PCB5070_REV_8's U7 powered from 5 V VBUS above its 4.4 V operating maximum (note).
 
 Phase 2 ended (2026-12-04): stop SC2 answered ("schema ok"). Then phase 3 (SC3): the five sensor boards from
 `die18` / `die23` + the planned `sensor_ldo` / `p3_plug` / `sensor_flash` / `mclk_osc` templates (A4 sheets, style 9),
@@ -596,3 +598,41 @@ The firmware-vs-PCB pin check (`schematic/reviews/fw_pins/`: per-board reports, 
   (Nano_PCB5070_REV_8's six label shapes + comment, docs/DRAFTING.md template rows; Nano_PCB5070_REV_8's schematic and the S304_Nano_27FPS + Nano_PCB5070_REV_8 pair to rebuild).
 - The whole firmware check (which firmware runs on which board, straps, every finding, the decisions, the renames):
   `docs/FIRMWARE.md`.
+
+## After the stage: the board-ID table (2026-12-19)
+
+The user (2026-12-19) asked for the board-specific U2 pins the firmware reads to identify the board, as a table on the
+schematic. Their choices: on the MCU sheet, all four camera boards with the own row highlighted, tags at the strap
+balls; content: the ID straps and the revision; texts and graphics only (no net, symbol or copper change).
+
+- **Facts:** read from the s-f targets' code (all 51 targets: the source and a disassembly of every factory image) and
+  reviewed independently against the images and the built PCBs (review FR: every cell and tag right; legend lines 2,
+  6 and 7 corrected). The rules (model code = P6_9 + 2 x P6_5, the 603 / 714 loop test on P1_0 - P2_9, the revision
+  balls, which firmware reads what): `docs/FIRMWARE.md` section 3, "Board identification, per firmware"; the same
+  check corrected 14 statements there (92d9033).
+- **Drawing** (f017431): on each camera board's MCU sheet, right of the Straps block and under SPI flash, a block of
+  its own titled "Board identification: U2 balls the firmware reads at boot". One row per board (model straps, the
+  loop link, model, revision balls, revision, what the P6_9-only firmwares see), the own row bold and boxed, the rules
+  in a legend under it. The five pair projects show it on the main board's MCU page, with that board's row
+  highlighted.
+- **Tags** ("ID model", "ID loop", "ID rev b0" .. "b3") beside the strap balls drawn on the sheet. Left out where they
+  would clutter: Compact_PN_297_REV_2's J5 (on the Camera sheet) and H5 (the tag touched the "GND" of H6's stub);
+  Nano_PCB5070_REV_8's F9 / F8 / F6 / G5 (the VDD bus and its symbol fill the room left of the GND comb).
+- **Strap lines:** each board's "Inferred: board-version strap" line is now a "Board ID:" line naming the model and
+  revision balls; on Compact_PN_297_REV_2 a second line replaces "Unused, tied to GND as built: P1_10", which
+  contradicted the table (P1_10 is revision bit 3).
+- **Tooling:** the sheet key `tables:` in `tools/sch.py` (the tool draws frame, grid, bold header, own-row box and the
+  wrapped legend; errors for a malformed table, warnings for an overlap, the title block or the page edge); one shared
+  source `schematic_common/tables/board_id.yaml` (title, header, rows keyed by board, legend, `wrap`) that the four
+  `mcu.yaml` place with `own: <board>`; docs/DRAFTING.md: the `tables:` key and style rule 7.4.
+- **Checks** (the board-ID check, 2026-12-19): netlist, ERC and parity unchanged on the four boards and the five
+  pairs, lint 0; only the MCU sheet file changes, and a board without `tables:` builds byte-identical to its published
+  files. Review R1 (the drawing): 0 must / 1 should / 7 nice. Fixed (FX1): N1 the legend's `wrap` 9600 -> 7800 (the
+  frame's right edge in line with the Reset and debug block; legend line 7 no longer breaks inside its bracket), N2 a
+  semicolon between the model and revision groups of the "Board ID:" lines, S1 the `mcu_gpio` template's stale header
+  comment, N5 schcheck's docstrings name tables, N7 sch.py's title-block / page-edge warning names the table. R1's
+  docs items N3, N4 and N6: dated pointers in three board READMEs' step-4 records, the two phase-2 notes above, rule
+  7.4's wrap.
+- **Still to do: the shared rebuild** of the four camera schematics (`sch.py <board>`) and the five pairs
+  (`sch.py --pair ... --publish`), with their review pages and the site data. PCBs and fab outputs stay unchanged (no
+  part, net or copper change, so no draw.py / fab.py run).

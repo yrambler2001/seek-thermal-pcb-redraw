@@ -253,6 +253,9 @@ Drafters vu / vl (`pcb/Nano_PCB5070_REV_8/reviews/step4a_vias_upper_draft_vu.md`
   F9 / H7 differ from Mosaic_PCB604_REV_B: a board-ID strap?); the plug shell not grounded. **Unlike Mosaic_PCB604_REV_B: J3.14 and U2.E8 (P2_10) are
   unconnected** (orchestrator, photos: J3.14 cut off from the pour above it, U2.E8 a free land) and there is no
   USB0_ID net.
+  (2026-12-19, the board-ID check: yes, a board-ID strap, now confirmed. F9 (P6_5) on GND and F8 (P6_9) on VDD give
+  model 714; F6 (P6_4) on VDD, G5 (P6_1) and C9 (P6_11) on GND give revision 4; H7 (P6_0, no GPIO) and K6 (CLK2) are
+  no ID balls. Confirmed in `docs/FIRMWARE.md` section 3 and shown in the board-ID table on the MCU sheet.)
 - **`pcb/Nano_PCB5070_REV_8/decisions/nets.yaml`: 70 nets** (team 1's merged reading; pad sets checked equal to the sense check's table),
   **65 with board Mosaic_PCB604_REV_B's names** (GND, VDD, +2V8, VBUS, VIN, VIN_LDO, USB0_*, XTAL1 / 2, SPIFI_*, JTAG, J3_n, ...), 5 new:
   USB_DP_SW, USB_DM_SW (between U7 and U3), USB_CC, I2C0_SCL, I2C0_SDA (U6, the authentication chip). 39 pads join

@@ -22,7 +22,7 @@ rows:
   - key: Nano_PCB5070_REV_8
     cells: ["Nano PCB5070 Rev 8", "0 GND", "1 VDD", "linked, not tested", "714", "F6 G5 C9 = 1 0 0", "4",
             "297 (not its firmware)"]
-wrap: 9600
+wrap: 7800   # mil (review R1 N1, FX1 2026-12-19): frame x 5800-14000, its right edge = the Reset and debug block's
 legend:
   - "Read with U2's internal pull-ups (open = 1). Model code = P6_9 + 2 x P6_5: 3 -> 297, 1 -> 714, 0 -> unknown,"
   - "2 -> loop test: P1_0 drives high, then low (5 ms each); P2_9, read against its pull-down, then its pull-up,

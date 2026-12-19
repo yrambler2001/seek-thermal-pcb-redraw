@@ -27,10 +27,11 @@ Checks (each section lists its problems; exit code 0 even with problems, 2 when 
            pin; overlapping texts (fields, labels, pin names / numbers, notes), texts over symbol bodies or wires,
            symbols overlapping, wires through bodies, pins ending in another body; fields stored turned 180 / 270
            (KiCad shows them turned back: "upside down"); drawings (a KiCad group of sheet graphics: the pad maps of
-           tools/sch.py `padmaps:`): no text, wire, symbol body or pin of the circuit on one, no block frame line
-           through one, no two overlapping (their own texts are checked like any text); style notes (redundant
-           junctions, a field on its own body, vertical field text). Text boxes are estimated from KiCad's stroke-font advance widths (measured
-           from its SVG export) and its placement rules; tolerance 0.1 mm.
+           tools/sch.py `padmaps:` and tables (`tables:`)): no text, wire, symbol body or pin of the circuit on one,
+           no block frame line through one, no two overlapping (their own texts are checked like any text); style
+           notes (redundant junctions, a field on its own body, vertical field text). Text boxes are estimated
+           from KiCad's stroke-font advance widths (measured from its SVG export) and its placement rules;
+           tolerance 0.1 mm.
   --pair   the combined pair project (work/pairs/<S>_<M>/<S>_<M>.kicad_sch as tools/sch.py --pair writes it; --work NAME:
            work/pairs/NAME/; --dir) vs the complete board
            through the role map schematic_common/pairs/<pair>.yaml (format in that folder's files): series parts
@@ -679,8 +680,8 @@ def graphic_box(g):
 
 
 def sheet_drawings(sh):
-    """Drawings of a sheet: each KiCad group holding sheet graphics (a pad map: tools/sch.py `padmaps:`) ->
-    (group name, box over its graphics and texts, member uuids)."""
+    """Drawings of a sheet: each KiCad group holding sheet graphics (a pad map: tools/sch.py `padmaps:`; a table:
+    `tables:`) -> (group name, box over its graphics and texts, member uuids)."""
     out = []
     for gr in sh.groups:
         bs = [g["box"] for g in sh.graphics if g["uuid"] in gr["members"]]
