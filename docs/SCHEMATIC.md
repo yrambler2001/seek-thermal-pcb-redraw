@@ -633,6 +633,8 @@ balls; content: the ID straps and the revision; texts and graphics only (no net,
   comment, N5 schcheck's docstrings name tables, N7 sch.py's title-block / page-edge warning names the table. R1's
   docs items N3, N4 and N6: dated pointers in three board READMEs' step-4 records, the two phase-2 notes above, rule
   7.4's wrap.
-- **Still to do: the shared rebuild** of the four camera schematics (`sch.py <board>`) and the five pairs
-  (`sch.py --pair ... --publish`), with their review pages and the site data. PCBs and fab outputs stay unchanged (no
-  part, net or copper change, so no draw.py / fab.py run).
+- **Shared rebuild (2026-12-19):** `tools/build_all.py`'s graph filtered to the schematic chain (the four camera
+  boards' sch -> schcheck -> review page -> PDF, the five pairs' `--publish` chain; no draw.py / fab.py run: PCBs and
+  fab outputs unchanged): 50 steps, 0 failures, ERC / parity / lint 0, pairs 0 unexplained. Site data
+  (`site_data.py --only schematic,files --check`): 0 problems; the table's texts are in the schematic search. Site
+  suite: Windows 275 passed / 115 skipped / 0 failed; Linux container (CI=1, DejaVu) 275 / 115 / 0.
