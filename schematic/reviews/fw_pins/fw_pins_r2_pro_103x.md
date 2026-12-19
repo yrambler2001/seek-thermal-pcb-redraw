@@ -142,6 +142,7 @@ trace as the baseline's (`pdiff.py`: only log calls and the delay helper differ)
 | 603 | 0xF0 (USB), return 1 | 0xF0, "Guessing Windows", return 1 | same |
 | 368 | 0xF0, return 1 | **reboot** ("Firmware does not support target hardware") | **reboot** ("Firmware supports 80k but HW is for 32k") |
 | 297, 0 | return 4 (runs on) | **reboot** (same message) | **reboot** (same message) |
+> Correction (board-ID check, 2026-12-19), row 714, column 1.0.3.2: not "same as 1.0.3.0": 0xF1, return **1** (img 0x10006DA8-0x10006DCA: `movs r0,#0xF1` -> `bl usb_set_state`, `movs r0,#1`), so the next FSM state is 1 (`fsm_load_default_cfg`), not 4. The platform 0xF1 is right; no pin involved.
 
 `device_reboot` = `system_reset(0)`: USB0 run bit off, SPIFI back to memory mode, RGU core reset, spin (listing
 0x10000592 / 0x10000BA8 in 1.0.3.0, 0x100005A6 / 0x10000BBC in 1.0.3.2). The switch runs at the very end of

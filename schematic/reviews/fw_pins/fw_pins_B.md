@@ -110,6 +110,8 @@ The XR image reads its straps in **app_init** (`s-f/targets/compact_xr_8hz_4_8_2
 - **Model: B gives 297, which matches the top silk "PN 297, Rev 2".** The only other XR model is 603 (P6_9 low).
   The model is used in exactly one place, `gpio_1000569C` (0x10001F58: 297 -> GPIO5[2] = P2_2, 368 -> GPIO4[15],
   603 / **715** -> GPIO1[2] = P1_9; the XR image pairs 603 with 715, not 714, `src/gpio.c:301`).
+  > Correction (board-ID check, 2026-12-19): not exactly one place: XR's app_init also branches on the model twice, for the revision balls (img 0x10005678) and for the 297 / 603 pin set-up (img 0x10005770 / 0x1000578C: P2_2 vs P1_9 + P2_10).
+  > Correction (board-ID check, 2026-12-19): 715 is not XR's alone: all five 4.8.x images (4.8.1.7, 4.8.1.9, 4.8.1.20, FF 4.16.1.7, XR) pair 603 with 715 there, and so do 3.8.1.24, 8.108.1.19 and Nano 200; unreachable in all of them.
 - **Revision: B reads 0b0111 = 7, not 2.** The four revision balls are three open balls (internal pull-ups, read 1)
   and H6 tied to GND (0). The XR firmware only stores the value and returns it to the host (cmd_GetFirmwareInfo
   selector 16 returns the 20-byte record at 0x10080EC4: revision, model, OTP id; asm line 13572); no code branches
